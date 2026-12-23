@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the passage and options.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
   registered:
     people:
     - Ilse Torrance
@@ -37,7 +36,7 @@ passage:
   - The explorer Ilse Torrance had three sisters, and all three sisters kept travel journals for exactly fifty years. Historians distinguish text printed in the journal of Ilse’s sister ______ from text printed in the other two journals.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English and identifies which of Ilse’s three sisters is meant?
+  text: "Select the option that completes the text in edited Standard English and identifies which of Ilse’s three sisters is meant."
 options:
   A: ', Odile'
   B: 'Odile,'

@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the novelist and the novel are invented for this form and written from the author's own ideas; no published text, review or reference was consulted, quoted or adapted.
+  statement: "The notes, the novelist and the novel are invented for this form and written from the author's own ideas. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
   registered:
     people:
     - Edda Lund
@@ -43,7 +43,7 @@ passage:
   - Since 1991, the novel has been assigned in more than forty high school courses.
 stem:
 - type: paragraph
-  text: The student wants to emphasize how critics' judgment of the novel's pacing and structure changed between 1952 and 1991. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: "The student wants to emphasize how critics' judgment of the novel's pacing and structure changed between 1952 and 1991. Which version best draws on the notes to achieve this goal?"
 options:
   A: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but a new edition appeared in 1991 after a literature teacher campaigned for it.
   B: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but critics of the 1991 edition praised the same pacing and structure.

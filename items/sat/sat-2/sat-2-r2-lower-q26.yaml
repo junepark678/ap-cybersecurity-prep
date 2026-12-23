@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
   registered:
     settings: [Bell Shoal Lighthouse]
 fingerprint:
@@ -41,8 +40,7 @@ passage:
   - A small visitor center opened nearby in 1998.
 stem:
 - type: paragraph
-  text: The student wants to describe how far the lighthouse’s signal could be seen on a clear night.
-    Which choice most effectively uses the notes to accomplish this goal?
+  text: "The student wants to describe how far the lighthouse’s signal could be seen on a clear night. Which version best draws on the notes to achieve this goal?"
 options:
   A: Completed in 1884, the Bell Shoal Lighthouse still operates automatically on a low island at
     the mouth of a busy bay.

@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
 fingerprint:
   task_shape: identify-main-idea
   concept: shared-song-backbone-and-reared-phrases
@@ -34,7 +33,7 @@ passage:
     Researchers raised young warblers under two controlled conditions. Birds reared without hearing adult songs produced the same rough backbone found in the songs of birds reared near adult singers, but did not produce the distinctive phrases associated with any valley. Birds reared near singers in each valley added that valley’s distinctive phrases to the backbone. An exception complicated the pattern: some pupils heard singers from their own valley and from a different valley during rearing, yet their songs retained the same rough backbone and included phrases associated with both valleys.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: "What finding about warbler song develops across the rearing conditions and the exception?"
 options:
   A: A rough backbone develops without adult songs, while hearing singers shapes local phrases.
   B: A rough backbone and local phrases both develop only after young warblers hear adult songs.

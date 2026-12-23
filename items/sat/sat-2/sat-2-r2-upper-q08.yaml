@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: summarize-main-point
   concept: shortened-performance-leaves-character-choice-unresolved
@@ -38,7 +37,7 @@ passage:
     program lists the full play.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the passage?
+  text: "What central idea about the storm-shortened performance and the surviving records does the passage convey?"
 options:
   A: Storm damage shortened the performance, leaving audience members to debate how the heroine might keep her promise.
   B: The company deliberately changed the play so the heroine would break her promise.

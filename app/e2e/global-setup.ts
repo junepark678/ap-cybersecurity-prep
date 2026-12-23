@@ -1,3 +1,4 @@
+import { integratedRun } from './support/integrated-run.ts';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -21,12 +22,20 @@ export default async function globalSetup() {
     try { await stat(join(dist, required)); }
     catch { throw new Error(`${join(dist, required)} is missing: run \`pnpm build\` before the browser tests (APCY_E2E_DIST selects another build).`); }
   }
+  const candidate = integratedRun();
+  if (candidate) {
+    const names = await listFiles(dist);
+    if (JSON.stringify(names) !== JSON.stringify(Object.keys(candidate.files).sort()))
+      throw new Error('Browser build inventory differs from the candidate');
+    for (const name of names) if (await digest(join(dist, name)) !== candidate.files[name])
+      throw new Error(`Browser build differs from the candidate at ${name}`);
+  }
   const out = outDir();
   // Empty only the directories this harness owns, so a reused APCY_E2E_OUT cannot leak an earlier run into this one.
   for (const owned of ['coverage', 'screenshots', 'file root', 'test-results', 'report']) await rm(join(out, owned), { recursive: true, force: true });
   await rm(join(out, 'results.json'), { force: true });
   await mkdir(out, { recursive: true });
-  await writeFile(join(out, 'run.json'), `${JSON.stringify({ runId: runId(), startedAt: new Date().toISOString(), dist }, null, 2)}\n`);
+  await writeFile(join(out, 'run.json'), `${JSON.stringify({ runId: runId(), ...candidate?.metadata, startedAt: new Date().toISOString(), dist }, null, 2)}\n`);
 
   // file:// mode runs from a copy of dist in a path with a space and a non-ASCII character; prove it is the same build.
   const destination = fileRootDir();

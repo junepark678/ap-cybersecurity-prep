@@ -5,8 +5,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { startDriver } from './driver.mjs';
 
 const id = 'sat/1/sat-1';
+const integrated = process.env.PROFILE === 'sat';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const candidate = integrated ? readJson('/test-plan/candidate.json').plans?.find((plan) => plan.id === id) : null;
+if (integrated) assert(candidate && /^[a-f0-9]{64}$/.test(candidate.exam_hash), `Candidate manifest has no valid ${id} plan`);
+const expectedHash = candidate?.exam_hash ?? '7c67d7d0d17bb3b2d99a1c4f9c2ca78c50e065c84133cac32be1fff35b9900e6';
 const routes = readJson('/test-plan/routes.json');
 const route = routes.find((value) => value.name === process.env.ROUTE);
 assert(['0', '1'].includes(process.env.TIMED), 'Set TIMED explicitly to 0 or 1');
@@ -152,8 +156,39 @@ try {
         identity.catalogue.some(([form, name]) => form === id && name === 'Reading, Writing and Math Practice, form 1'),
         JSON.stringify(identity.catalogue)
     );
-    await click('label:has(input[type=radio][value="sat"])');
-    await click(`.ExamCard[data-exam="${id}"] .ExamCard__head button`);
+    if (integrated) {
+        assert.equal(identity.catalogue.length, 10, 'production must expose all ten versioned plans');
+        const listed = await js((formId) => window.APCY_DATA?.planCatalogue?.find((plan) => plan.id === formId), id);
+        assert(listed, `Native catalogue missing ${id}`);
+        assert.equal(listed.hash, expectedHash, 'candidate and native catalogue hashes differ');
+    }
+    if (integrated) {
+        const programSelector = await wait(() => js(() => {
+            const fieldset = [...document.querySelectorAll('fieldset')].find((set) =>
+                /program/i.test(set.querySelector('legend')?.textContent ?? '') &&
+                [...set.querySelectorAll('label')].some((label) => /Reading, Writing and Math/i.test(label.textContent)));
+            const label = [...(fieldset?.querySelectorAll('label') ?? [])].find((item) => /Reading, Writing and Math/i.test(item.textContent));
+            const radio = label?.querySelector('input[type=radio]');
+            if (!radio) return null;
+            radio.dataset.smokeTarget = 'yes';
+            return 'input[data-smoke-target=yes]';
+        }), 'Reading, Writing and Math program');
+        await click(programSelector);
+        await js((s) => document.querySelector(s)?.removeAttribute('data-smoke-target'), programSelector);
+        const formSelector = await wait(() => js((formId) => {
+            const card = [...document.querySelectorAll('.ExamCard--plan')].find((item) =>
+                item.dataset.exam === formId && item.querySelector('.ExamCard__title')?.textContent.trim() === 'Practice Exam 1');
+            const button = card?.querySelector('.ExamCard__head button');
+            if (!button) return null;
+            button.dataset.smokeTarget = 'yes';
+            return 'button[data-smoke-target=yes]';
+        }, id), 'Practice Exam 1 SAT-1 card');
+        await click(formSelector);
+        await js((s) => document.querySelector(s)?.removeAttribute('data-smoke-target'), formSelector);
+    } else {
+        await click('label:has(input[type=radio][value="sat"])');
+        await click(`.ExamCard[data-exam="${id}"] .ExamCard__head button`);
+    }
     await css('.Setup--plan');
 
     assert.equal(await js(() => document.querySelector('input[name=plan-timing]:checked')?.value), 'standard');
@@ -192,18 +227,47 @@ try {
                 checkpoint.items = saved.snapshot.state.items;
                 assert.equal(
                     saved.snapshot.examHash,
-                    '7c67d7d0d17bb3b2d99a1c4f9c2ca78c50e065c84133cac32be1fff35b9900e6'
+                    expectedHash
                 );
+                assert.equal(saved.snapshot.examId, id);
+                if (integrated && process.env.APCY_SUSPEND === '1') {
+                    checkpoint.pauseRequested = Date.now();
+                    writeFileSync(out + '/pause-ready', String(checkpoint.pauseRequested), { flag: 'wx' });
+                    await wait(() => existsSync(out + '/resumed'), 'container unpause');
+                    checkpoint.unpaused = Date.now();
+                    assert(checkpoint.unpaused - checkpoint.pauseRequested >= 3000);
+                    const afterPause = (await snapshot()).snapshot;
+                    assert.equal(afterPause.state.deadline, checkpoint.deadline);
+                    assert.deepEqual(afterPause.state.items, checkpoint.items);
+                }
                 await client.refresh();
                 await css('.Home');
                 await sleep(3000);
-                await click('label:has(input[type=radio][value="sat"])');
-                await click('.ExamCard--plan [data-plan-attempt] button');
+                if (integrated) {
+                    const programSelector = await wait(() => js(() => {
+                        const fieldset = [...document.querySelectorAll('fieldset')].find((set) =>
+                            /program/i.test(set.querySelector('legend')?.textContent ?? '') &&
+                            [...set.querySelectorAll('label')].some((label) => /Reading, Writing and Math/i.test(label.textContent)));
+                        const label = [...(fieldset?.querySelectorAll('label') ?? [])].find((item) => /Reading, Writing and Math/i.test(item.textContent));
+                        const radio = label?.querySelector('input[type=radio]');
+                        if (!radio) return null;
+                        radio.dataset.smokeTarget = 'yes';
+                        return 'input[data-smoke-target=yes]';
+                    }), 'Reading, Writing and Math program after refresh');
+                    await click(programSelector);
+                    await js((s) => document.querySelector(s)?.removeAttribute('data-smoke-target'), programSelector);
+                    await click(`.ExamCard[data-exam="${id}"] [data-plan-attempt] button`);
+                } else {
+                    await click('label:has(input[type=radio][value="sat"])');
+                    await click('.ExamCard--plan [data-plan-attempt] button');
+                }
                 await css(
                     `.QuestionPane[data-item="${item.id}"] [role=radio][aria-checked=true][data-option="${item.entry}"]`
                 );
                 const resumed = (await snapshot()).snapshot;
                 assert.equal(resumed.id, saved.snapshot.id);
+                assert.equal(resumed.examId, id);
+                assert.equal(resumed.examHash, expectedHash);
                 assert.deepEqual(resumed.state.items, checkpoint.items);
                 assert.equal(resumed.state.deadline, checkpoint.deadline);
                 checkpoint.resumedAt = Date.now();
@@ -234,6 +298,8 @@ try {
         return s?.snapshot.state.phase.kind === 'finished' ? s : null;
     }, 'finished sitting');
     const state = saved.snapshot.state;
+    assert.equal(saved.snapshot.examId, id);
+    assert.equal(saved.snapshot.examHash, expectedHash);
     assert.equal(state.routes.r1.branch, route.name.split('-')[0]);
     assert.equal(state.routes.m1.branch, route.name.split('-')[1]);
     assert.deepEqual(
@@ -341,7 +407,7 @@ try {
     writeFileSync(
         `${out}/native.json`,
         JSON.stringify(
-            { route: route.name, attempt: saved, promptIds: presented, reviewIds, checkpoint, figures },
+            { route: route.name, candidateId: id, examHash: expectedHash, attempt: saved, promptIds: presented, reviewIds, checkpoint, figures },
             null,
             2
         )

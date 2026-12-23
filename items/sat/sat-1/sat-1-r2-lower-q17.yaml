@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage and the dam in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted, and no real dam or region is described. Copy edit: gpt-6-luna (openai) narrowed the punctuation rationale.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
   registered:
     objects:
     - Lowen Dam
@@ -36,7 +35,7 @@ passage:
   - After the Lowen Dam was completed in 1931, the families who had farmed the low fields beside the river for ______ their land to the water authority and moved uphill. A few held out for another decade before they, too, accepted the offer.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: generations, sold
   B: generations; sold

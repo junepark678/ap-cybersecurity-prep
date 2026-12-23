@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: summarize-main-point
   concept: grant-participation-and-shop-survival
@@ -38,7 +37,7 @@ passage:
     a modest public investment can help preserve businesses that otherwise face pressure to close.'
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the passage?
+  text: "What conclusion about the sign-restoration grants is supported, and what causal claim remains unestablished?"
 options:
   A: The grants raised participating shops’ survival, though the records cannot measure the size of any effect.
   B: Shops with steadier finances alone could complete applications and receive grants in the program.

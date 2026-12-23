@@ -7,7 +7,7 @@ import { desktopExams, installedExams } from '../../scripts/read-package.ts';
 import { releasedIds } from '../../scripts/released.ts';
 import globalSetup from '../global-setup.ts';
 import { distDir, outDir, repoRoot, runId } from '../support/paths.ts';
-import { SLOTS, candidates, formPlan, verifyBuild, verifyCandidates, type Plan } from './plan.ts';
+import { SLOTS, candidates, formPlan, integratedCandidates, verifyBuild, verifyCandidates, type Plan } from './plan.ts';
 
 // Run this check before spending CI time on rendering, packaging or downloading browsers.
 async function releaseInputs() {
@@ -21,12 +21,24 @@ export default async function setup() {
   const directory = join(outDir(), 'sweep');
   rmSync(directory, { recursive: true, force: true });
   const development = process.env.APCY_SWEEP_DEVELOPMENT === 'fx-full';
+  const integratedValue = process.env.APCY_INTEGRATED;
+  assert(integratedValue === undefined || integratedValue === '1', 'APCY_INTEGRATED must be 1 when set');
+  const integrated = integratedValue === '1';
   assert(!development || !process.env.CI, 'fixture rehearsals are local only');
   const qualification = process.env.APCY_SWEEP_QUALIFICATION;
-  assert(!qualification || !development, 'select one sweep input mode');
-  const expected = qualification
-    ? candidates(readFileSync(join(repoRoot, 'tests/fixtures/legacy-package-hashes.json'), 'utf8'))
-    : development ? null : await releaseInputs();
+  assert(!(qualification && development) && !(integrated && (qualification || development)),
+    'integrated, qualification and development sweep modes cannot be combined');
+  const baseline = readFileSync(join(repoRoot, 'tests/fixtures/legacy-package-hashes.json'), 'utf8');
+  if (integrated) {
+    assert(process.env.APCY_CANDIDATE_MANIFEST, 'APCY_CANDIDATE_MANIFEST must name the candidate manifest JSON');
+    assert(process.env.APCY_INTEGRATED_PACKAGES, 'APCY_INTEGRATED_PACKAGES must name compiled legacy release packages');
+  }
+  const integratedInputs = integrated ? integratedCandidates(
+    readFileSync(process.env.APCY_CANDIDATE_MANIFEST!, 'utf8'), baseline, process.env.APCY_INTEGRATED_REVISION,
+  ) : undefined;
+  const expected = integratedInputs?.expected ?? (qualification
+    ? candidates(baseline)
+    : development ? null : await releaseInputs());
   let qualificationRevision: string | undefined;
   if (qualification) {
     const manifest = JSON.parse(readFileSync(join(distDir(), 'QUALIFICATION-ONLY.json'), 'utf8'));
@@ -37,7 +49,9 @@ export default async function setup() {
     qualificationRevision = manifest.revision;
   }
   // #96 compiles and checks clearance afresh. Never use an adjacent package.json as the oracle.
-  const { packages, figures } = qualification
+  const { packages, figures } = integrated
+    ? await desktopExams(repoRoot, process.env.APCY_INTEGRATED_PACKAGES!)
+    : qualification
     ? await desktopExams(repoRoot, qualification)
     : await installedExams(!development);
   if (expected) verifyCandidates(expected, packages);
@@ -52,7 +66,7 @@ export default async function setup() {
   });
   const plan: Plan = {
     runId: runId(), development, candidates: expected, forms,
-    commit: qualificationRevision ?? (development ? 'local fixture rehearsal' : execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()),
+    commit: integratedInputs?.revision ?? qualificationRevision ?? (development ? 'local fixture rehearsal' : execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()),
     ...(qualification ? { qualification: true } : {}),
   };
   mkdirSync(directory, { recursive: true });

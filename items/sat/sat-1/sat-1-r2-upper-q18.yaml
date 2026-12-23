@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation-and-parallel-list
@@ -33,7 +32,7 @@ passage:
   - After the premiere of the theater's new production, the director reviewed the rehearsal logs and considered why the second act had dragged. In interviews, the actors recalled spending three weeks rehearsing on a bare stage before the set was finished. The director could ______
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: 'identify: two causes of the slow pace—a late change to the set and a shortage of rehearsal time.'
   B: 'identify: two causes of the slow pace—a late change to the set and the actors lacked rehearsal time.'

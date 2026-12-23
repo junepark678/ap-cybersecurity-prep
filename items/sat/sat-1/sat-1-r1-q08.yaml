@@ -16,7 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
   registered:
     settings: [Harlow Valley]
     objects: [Harlow Valley songbook]
@@ -37,7 +37,7 @@ passage:
         - "Reviewing Voss's edition, the critic Dev Aldous writes that an edition's first duty is to the people who sang the songs rather than to those who will sing them next. Calloway's odd spellings, he points out, are the only surviving trace of how those people spoke a century and a half ago. Replace them, he warns, and that trace is gone from the printed page for good."
 stem:
   - type: paragraph
-    text: "Based on the texts, how would Dev Aldous most likely respond to Marit Voss's reason for replacing Ines Calloway's spellings?"
+    text: "How would Dev Aldous answer Marit Voss’s claim that unfamiliar spellings may discourage choirs from learning the songs?"
 options:
   A: He would agree that choirs deserve first consideration and add that old spellings should be modernised in modern editions.
   B: He would deny that choirs ever stumble over unfamiliar spellings and say that the new edition solves a problem that does not exist.

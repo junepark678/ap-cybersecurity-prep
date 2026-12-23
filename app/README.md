@@ -1,4 +1,50 @@
-# Static development app
+# Practice Exam app guide
+
+The internal Linux x86-64 AppImage has five forms each for Cybersecurity,
+Calculus BC and SAT, in that order. Distribution approval is pending.
+The Calculus AB profile is used only for development.
+
+On Home, select a program and then **Choose** beside a form. For SAT,
+select **Reading, Writing and Math**. Enter a name or alias, select
+standard time, time and a half, or untimed, and press **Begin**. Practice mode
+starts on and permits an early finish during a timed sitting. Turn it off to
+require timed sections to run to expiry. Untimed always allows an early
+finish. Read the directions and select **Start** to begin. The clock continues
+while the app is closed. Return with **Resume**.
+
+At Results, review multiple-choice answers and self-score written responses
+against the supplied criteria. Written responses are not scored automatically.
+All scoring and timing are practice aids. They do not provide official scores,
+cut scores, or predictions.
+
+Attempts are saved on this device. Use **Export** on Home before moving
+devices or changing installations, and keep the JSON file private. Import an
+export to restore it with the same form version. Malformed or unsupported
+exports cannot be restored. Readable attempts for a changed or unavailable
+form can be exported as recovery files, but cannot be resumed unless that
+exact version is available. An export is not a general backup of app settings.
+
+The built-in graph is a local aid for practice. Its sampler may not show every
+feature at every zoom level, and some expressions are unsupported. Verify
+important results independently.
+
+To print, use the [legacy pilot instructions](../#print-the-pilot), the
+[Calculus BC study plan](../study-bc/plan.md), or the
+[SAT study plan](../study-sat/plan.md). To generate the full A4 and Letter sets, prepare the
+[print environment](../docs/pdf.md) and run
+`bash tools/print-candidate.sh "$HOME/new-print-proofs"` from the repository root.
+Use a fresh directory outside the checkout. Keep the response sheets and
+booklets separate from the keys and scoring guides.
+For project and third-party notices, see [NOTICE.md](../NOTICE.md) and the
+bundled notices under **Help** in the app.
+
+## Legacy app testing and development
+
+The sections below retain the established instructions for the legacy five
+form app and its development fixtures. They describe repository checks and
+qualification evidence, not user steps for the integrated 15-form release.
+The older generated question-count blocks elsewhere in the repository also
+describe the legacy material only.
 
 This folder builds a static browser app from the committed fixture packages. Run `pnpm install --frozen-lockfile`, `pnpm gen`, `pnpm build`, then open `dist/index.html` directly in Chromium. Home lists the 8 and 60 question development fixtures; Choose and Setup start a sitting of Section I in the exam frame.
 
@@ -10,9 +56,9 @@ The orchestrator maintains [released.yaml](../exams/released.yaml). It lists `ex
 
 Install the repository tools with `make setup` at the repository root. The build uses `uv run --locked` and the same entry point as `apcy compile` in a temporary directory. It checks all five current hashes together because the batch decision covers all five. Every exam needs council clearance, and the latest batch rounds must approve that same set of hashes at every stage. If the decisions include page inventories, run `apcy render` for those exams in the [print environment](../docs/pdf.md) first. `node scripts/released.ts --renders` lists them. The app job reproduces them on a clean checkout. A missing or changed inventory blocks packaging.
 
-The Alpine desktop build passes its fresh compilation to a separate container stage.
+For BC and SAT, the production build also stages ten versioned plans with `uv run --locked --offline python -m apcy.stage_plans --output NEW_DIRECTORY`. That command verifies compiled assets against reviewed hashes. The Alpine desktop build passes its fresh compilation to a separate container stage.
 
-Only listed exams reach the catalogue, the attempt import metadata and the output directory. Each validated package must have 60 questions and 14 distinct one-point criteria. Its scripts are `exams/<id>.questions.js` and `exams/<id>.answers.js`. Only referenced SVGs are copied. The app loads answers at results, and anyone with the distribution can read them. Changing the embedded exams requires rebuilding the desktop app.
+The five legacy forms come from this list. Each legacy package must have 60 questions and 14 distinct one-point criteria. Its scripts are `exams/<id>.questions.js` and `exams/<id>.answers.js`. Only referenced SVGs are copied. The app loads answers at results, and anyone with the distribution can read them. Changing the embedded exams requires rebuilding the desktop app.
 
 The build reports the byte count and checks for development content, source maps and prohibited Python files. The PR job builds this tree separately from its development artifact. `pnpm exec vitest run scripts/release.test.ts` exercises the compiler and gates in temporary repositories with synthetic records. `node --test scripts/check-release-content.test.mjs` exercises the standalone content check.
 
@@ -225,7 +271,7 @@ The release profile is `dev.apcyprep.practice`. The web stage uses pinned Node
 26.15.0 and pnpm 12.29.0. Alpine 3.25.1 uses its Rust and Cargo 1.100.1 packages.
 Prepare the [reviewed render inventories](#release-exam-packaging-96) before
 building. The release AppImage lists **Practice Exam 1** through
-**Practice Exam 5** in order on Home.
+**Practice Exam 5** in order within each program on Home.
 
 Run the complete candidate gate from the repository root.
 

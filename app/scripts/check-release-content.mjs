@@ -1,10 +1,32 @@
 #!/usr/bin/env node
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFile, readdir } from 'node:fs/promises';
 import { checkWebFile, defaultRoot, walk } from './check-no-python-files.mjs';
 
-const developmentProfiles = JSON.parse(readFileSync(
-  path.resolve(import.meta.dirname, '../src/content/generated/profiles.development.json'), 'utf8'));
+const profileRoot = path.resolve(import.meta.dirname, '../../profiles');
+const profilesSource = path.resolve(import.meta.dirname, '../src/content/generated/profiles.ts');
+
+async function registeredProfileIds(directory = profileRoot, prefix = '') {
+  const ids = [];
+  for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) ids.push(...await registeredProfileIds(path.join(directory, entry.name), relative));
+    else if (entry.name.endsWith('.json')) {
+      const profile = JSON.parse(await readFile(path.join(directory, entry.name), 'utf8'));
+      if (profile.id !== relative.slice(0, -5)) throw new Error(`profile ID disagrees with ${relative}`);
+      ids.push(profile.id);
+    }
+  }
+  return ids;
+}
+
+async function developmentProfileIds() {
+  const source = await readFile(profilesSource, 'utf8');
+  const registry = source.match(/const RELEASE_PROFILES:[^=]*=\s*\{([\s\S]*?)\n\};/);
+  if (!registry) throw new Error('generated release profile registry is missing');
+  const releaseIds = [...registry[1].matchAll(/["']([^"']+)["']\s*:/g)].map(match => match[1]);
+  return (await registeredProfileIds()).filter(id => !releaseIds.includes(id));
+}
 
 function rejectDevelopmentPath(name) {
   if (/(?:^|[\/._-])(?:fixtures?|gallery|fx)(?=[\/._-]|\d|$)|\.map(?:\.gz|\.br)?$/i.test(name)) {
@@ -14,11 +36,22 @@ function rejectDevelopmentPath(name) {
 
 function hasProfileDefinition(source, id) {
   const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?:\\bid\\s*:\\s*|["']id["']\\s*:\\s*)["']${escaped}["']`).test(source);
+  const variables = new Map([...source.matchAll(/(?:const|let|var)\s+([\w$]+)\s*=\s*(["'])([^"']*)\2/g)]
+    .map(match => [match[1], match[3]]));
+  const idValue = `(?:["']${escaped}["']|([\\w$]+))`;
+  return [...source.matchAll(new RegExp(`(?:\\bid\\s*:\\s*|["']id["']\\s*:\\s*)${idValue}`, 'g'))].some(match => {
+    const value = match[1] ? variables.get(match[1]) : id;
+    if (value !== id) return false;
+    const object = source.slice(match.index, match.index + 8192);
+    return /(?:\bsubjects\s*:|["']subjects["']\s*:)/.test(object) &&
+      /(?:\bscoring\s*:|["']scoring["']\s*:)/.test(object) &&
+      /(?:\bpolicies\s*:|["']policies["']\s*:)/.test(object);
+  });
 }
 
 try {
   if (process.argv.length > 3) throw new Error('usage: node scripts/check-release-content.mjs [dist-directory]');
+  const developmentProfiles = await developmentProfileIds();
   const root = path.resolve(process.argv[2] || defaultRoot);
   const files = await walk(root, (name, file, bytes) => {
     rejectDevelopmentPath(name);
