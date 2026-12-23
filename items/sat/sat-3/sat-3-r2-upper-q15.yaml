@@ -38,22 +38,22 @@ stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: After reviewing the ledger, visitors can trace how goods moved through the region.
-  B: After reviewing the ledger visitors can trace how goods moved through the region.
-  C: After reviewing, the ledger visitors can trace how goods moved through the region.
-  D: After reviewing the ledger; visitors can trace how goods moved through the region.
+  A: Because the curators grouped the entries by decade, visitors can trace how goods moved through the region.
+  B: Because the curators grouped the entries by decade visitors can trace how goods moved through the region.
+  C: Because the curators grouped, the entries by decade visitors can trace how goods moved through the region.
+  D: Because the curators grouped the entries by decade; visitors can trace how goods moved through the region.
 key: A
 support:
   quotes:
   - grouped the entries by decade
-  - After reviewing the ledger, visitors can trace how goods moved through the region.
+  - Because the curators grouped the entries by decade, visitors can trace how goods moved through the region.
   convention: introductory-element-comma
 rationale:
 - type: paragraph
   text: Choice A is correct. The introductory phrase ends before the independent clause, so a comma
     marks its boundary.
 - type: paragraph
-  text: Choice B is incorrect. Without the comma, the introductory phrase runs into the main clause.
+  text: Choice B is incorrect. Without the comma, the long introductory dependent clause runs into the main clause.
 - type: paragraph
   text: Choice C is incorrect. This comma separates reviewing from its object and leaves the sentence
     structure unclear.
@@ -63,10 +63,10 @@ rationale:
 distractors:
 - option: B
   error: missing-introductory-comma
-  note: Without the comma, the introductory phrase runs into the main clause.
+  note: Without the comma, the long introductory dependent clause runs into the main clause.
 - option: C
   error: misplaced-boundary-comma
-  note: This comma separates reviewing from its object and leaves the sentence structure unclear.
+  note: This comma separates the verb grouped from its object, the entries, and disrupts the dependent clause.
 - option: D
   error: semicolon-after-dependent-intro
   note: The opening phrase is not an independent clause, so a semicolon cannot join it to the main

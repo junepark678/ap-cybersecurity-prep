@@ -40,7 +40,7 @@ stem:
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: In the meantime
-  B: For instance
+  B: Previously
   C: Consequently
   D: Nevertheless
 key: C
@@ -56,8 +56,7 @@ rationale:
   text: Choice A is incorrect. This signals events happening at the same time, but the final sentence
     reports what the tags make possible.
 - type: paragraph
-  text: Choice B is incorrect. This introduces an instance of tagging, whereas the final sentence
-    states the outcome of the change.
+  text: Choice B is incorrect. This signals an earlier condition, but the final sentence describes what the newly added tags allow.
 - type: paragraph
   text: Choice D is incorrect. This signals a contrast, but the final sentence follows from the
     cataloging change.
@@ -68,8 +67,7 @@ distractors:
     tags make possible.
 - option: B
   error: example-mismatch
-  note: This introduces an instance of tagging, whereas the final sentence states the outcome of
-    the change.
+  note: The final sentence describes the result of the new tags, not an earlier condition.
 - option: D
   error: concession-mismatch
   note: This signals a contrast, but the final sentence follows from the cataloging change.

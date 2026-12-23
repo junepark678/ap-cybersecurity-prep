@@ -30,7 +30,7 @@ passage:
   kind: text
   paragraphs:
   - The conservator compared recordings from several positions around the old fort. The ridge
-    listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+    listeners, ______ still heard the recovered signal bell, even though a stone passage
     muffled the notes for visitors beside the lower courtyard wall. Recordings from open ground
     confirmed that the bell carried beyond the outer wall.
 stem:
@@ -44,7 +44,7 @@ options:
 key: B
 support:
   quotes:
-  - The ridge listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+  - The ridge listeners, ______ still heard the recovered signal bell, even though a stone passage
     muffled the notes for visitors beside the lower courtyard wall.
   convention: dependent-clause-boundary
 rationale:
