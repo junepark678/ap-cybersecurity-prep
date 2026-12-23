@@ -36,8 +36,13 @@ def check_q06() -> dict:
     )
     y = F(revenue - cx * total, cy - cx)
     x = F(total) - y
+    # Independently search the finite integer counts allowed by the package total.
+    feasible_y = [candidate for candidate in range(int(total) + 1)
+                  if cx * (total - candidate) + cy * candidate == revenue]
+    substituted_y = F(feasible_y[0]) if len(feasible_y) == 1 else F(-1)
     c.need(x == 2 and y == 6, "equation solution differs")
     c.need(F(revenue) - cx * total == (cy - cx) * y, "one subtraction does not isolate y")
+    c.need(len(feasible_y) == 1 and substituted_y == y, "finite-count method differs")
     key = c.entry_checks(i, [y])
     wrong = {
         "reports-first-variable": x,
@@ -48,7 +53,12 @@ def check_q06() -> dict:
         all(F(d["value"]) == wrong[d["error"]] for d in i["distractors"]),
         "distractor calculation differs",
     )
-    return c.record("exact", "subtract scaled total equation", ["weighted-total subtraction"], key)
+    return c.record(
+        "exact",
+        "elimination and finite-count methods agree",
+        ["weighted-total elimination", "enumerate feasible integer counts"],
+        key,
+    )
 
 
 def check_q07() -> dict:
@@ -181,7 +191,11 @@ def check_q09() -> dict:
         ],
     )
     area = F(radius**2)
+    # A circle's area is half its circumference times its radius.
+    circumference = 2 * F(radius)
+    sector_area = circumference * F(radius) / 2
     c.need(area == 25, "area differs")
+    c.need(sector_area == area, "circumference-radius method differs")
     opts = {k: bc_items.plain_option(v) for k, v in i["options"].items()}
     c.need(opts == {"A": "5π", "B": "10π", "C": "25π", "D": "625π"}, "options differ")
     c.keyed(i, [k for k, v in opts.items() if v == f"{area}π"])
@@ -190,7 +204,11 @@ def check_q09() -> dict:
         == [opts["A"], opts["B"], opts["D"]],
         "distractors do not reproduce",
     )
-    return c.record("exact", "apply area formula", ["square radius"])
+    return c.record(
+        "exact",
+        "area and circumference-radius methods agree",
+        ["square radius", "half circumference times radius"],
+    )
 
 
 def check_q10() -> dict:
@@ -213,7 +231,11 @@ def check_q10() -> dict:
     c.need(zero == 0, "normalized equation differs")
     b = -b_abs
     disc = F(b * b - factor * constant)
+    # Complete the square: (x+b/2)^2 = (b^2-4c)/4 at a root.
+    completed_square_remainder = F(b * b, 4) - constant
+    completed_square_discriminant = 4 * completed_square_remainder
     c.need(disc == 17, "discriminant differs")
+    c.need(completed_square_discriminant == disc, "completing-square method differs")
     opts = c.numeric_options(i)
     c.keyed(i, [letter for letter, value in opts.items() if value == disc])
     c.need(
@@ -222,7 +244,11 @@ def check_q10() -> dict:
         and opts["D"] == constant * constant,
         "distractors do not reproduce",
     )
-    return c.record("exact", "evaluate discriminant", ["coefficient formula"])
+    return c.record(
+        "exact",
+        "formula and completing-square methods agree",
+        ["coefficient formula", "complete the square"],
+    )
 
 
 def records() -> dict[str, dict]:

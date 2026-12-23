@@ -67,6 +67,7 @@ def check_q01(i: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q02(i: dict[str, Any]) -> dict[str, Any]:
+    need(i.get("accepted_forms", []) == [], "choice item must have no accepted forms")
     y, a, b, total = inputs(
         i,
         "y",
@@ -97,12 +98,19 @@ def check_q02(i: dict[str, Any]) -> dict[str, Any]:
         == (opts["A"], opts["B"], opts["C"], opts["D"]),
         "wrong answers differ",
     )
+    need(
+        "5x + 6 = 51" in i["rationale"][0]["text"]
+        and "5x = 45" in i["rationale"][0]["text"]
+        and "5(9) + 3(2) = 45 + 6 = 51" in i["rationale"][0]["text"],
+        "reference arithmetic differs",
+    )
     return record(
         "exact", "substitution and isolation", ["substitution", "equation verification"], [x]
     )
 
 
 def check_q03(i: dict[str, Any]) -> dict[str, Any]:
+    need(i.get("accepted_forms", []) == [], "choice item must have no accepted forms")
     hyp, num, den = inputs(
         i,
         "hyp",
@@ -143,6 +151,11 @@ def check_q03(i: dict[str, Any]) -> dict[str, Any]:
         "options differ",
     )
     keyed(i, [k for k, v in opts.items() if v == opposite])
+    need(
+        "s/20 = 4/5" in i["rationale"][0]["text"]
+        and "20(4/5) = 16" in i["rationale"][0]["text"],
+        "reference arithmetic differs",
+    )
     return record(
         "exact",
         "sine ratio and source triangle",
