@@ -20,46 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: comma-between-list-items
-  concept: list-item-boundary-punctuation
+  task_shape: close-direct-question
+  concept: question-mark-placement
   evidence_kind: syntax
-  direction: list-boundary
+  direction: distinguish-quotation-from-attribution
 passage:
   kind: text
   paragraphs:
-  - "The conservator is documenting a fragile sheet of handmade paper for a museum exhibit. To prepare the sample, the conservator ______ measured its thickness, and photographed it."
+  - A conservator is preparing a fragile sheet of handmade paper for a museum exhibit. Before choosing
+    a frame, the conservator asks the curator a question about the display. “How much space should I
+    leave around the ______ the conservator asks.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "weighed it,"
-  B: "weighed it"
-  C: "weighed it."
-  D: "weighed it:"
+  A: sheet?”
+  B: sheet,”
+  C: sheet”?
+  D: sheet.”
 key: A
 support:
-  convention: comma-between-items-in-a-series
+  convention: question-mark-inside-direct-quotation
   quotes:
-  - "To prepare the sample, the conservator ______ measured its thickness, and photographed it."
+  - asks the curator a question
+  - “How much space should I leave around the ______ the conservator asks.
 rationale:
 - type: paragraph
-  text: "Choice A is correct. The three verbs form a series; commas separate the first two actions, and and joins the final action."
+  text: Choice A is correct. The quoted words ask a direct question. The question mark belongs inside
+    the closing quotation mark, and the attribution continues with lowercase “the.”
 - type: paragraph
-  text: "Choice B is incorrect. Without a comma after weighed it, the first two actions run together without the punctuation needed in this series."
+  text: Choice B is incorrect. A comma may close a quoted statement before an attribution, but it would
+    omit the question mark required by “How much space should I leave” here.
 - type: paragraph
-  text: "Choice C is incorrect. A period would end the sentence before the remaining two verbs."
+  text: Choice C is incorrect. The quoted words themselves ask the question. Putting the question mark
+    outside the quotation marks would assign it to the surrounding narration.
 - type: paragraph
-  text: "Choice D is incorrect. A colon cannot separate the introductory list action from the next verb in the series."
+  text: Choice D is incorrect. A period would incorrectly end the direct question as a statement.
 distractors:
 - option: B
-  error: missing-comma-between-list-items
-  note: Without a comma after weighed it, the first two actions run together without the punctuation needed in this series.
+  error: comma-for-question
+  note: A comma may close a quoted statement before an attribution, but it would omit the question mark
+    required by “How much space should I leave” here.
 - option: C
-  error: period-ends-sentence-before-list-completes
-  note: A period would end the sentence before the remaining two verbs.
+  error: question-mark-outside-quotation
+  note: The quoted words themselves ask the question. Putting the question mark outside the quotation
+    marks would assign it to the surrounding narration.
 - option: D
-  error: colon-before-list-continuation
-  note: A colon cannot separate the introductory list action from the next verb in the series.
+  error: period-for-direct-question
+  note: A period would incorrectly end the direct question as a statement.

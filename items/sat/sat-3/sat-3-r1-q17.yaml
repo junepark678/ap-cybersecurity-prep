@@ -20,20 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: indirect-question-boundary
-  concept: no-punctuation-before-indirect-question
+  concept: unbroken-indirect-question-after-why
   evidence_kind: syntax
-  direction: verb-clause-boundary
+  direction: join-question-word-to-subject
 passage:
   kind: text
   paragraphs:
   - A theater archivist reviewed notes from a touring production that had traveled between several small
-    venues. The crew changed the set at each stop, but the lighting plan stayed nearly the same. The archivist
-    compared the dated notes with the stage diagrams before writing a summary. The archivist wanted to
-    know ______ the lighting plan had survived so many changes to the set.
+    venues. The crew changed the set at each stop, but the lighting plan stayed nearly the same. The
+    archivist compared the dated notes with the stage diagrams before writing a summary. The archivist
+    wanted to know ______ the lighting plan had survived so many changes to the set.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -44,31 +44,32 @@ options:
   D: why;
 key: B
 support:
-  convention: no-punctuation-between-verb-and-indirect-question
+  convention: integrated-indirect-question
   quotes:
-  - The archivist wanted to know
-  - the lighting plan stayed nearly the same
+  - wanted to know ______ the lighting plan had survived so many changes to the set.
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Why” introduces the indirect question that completes “wanted to know,” so
-    no punctuation belongs between the verb phrase and the clause.
+  text: Choice B is correct. The word “why” introduces an indirect question that completes “wanted to
+    know.” It connects directly to “the lighting plan had survived” without intervening punctuation.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot separate the verb phrase “wanted to know” from its indirect-question
-    complement.
+  text: Choice A is incorrect. A comma after “why” would interrupt the indirect question immediately
+    before its subject, “the lighting plan.”
 - type: paragraph
-  text: Choice C is incorrect. A colon cannot follow “know” because the indirect question is an integrated
-    complement, not an announced explanation or list.
+  text: Choice C is incorrect. The text ending in “wanted to know why” does not introduce a list or
+    an explanation. The clause that follows is part of the question itself.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon separates independent clauses, and “why the lighting plan had
-    survived...” is a dependent indirect question.
+  text: Choice D is incorrect. A semicolon would detach the words that specify what the archivist was
+    asking about and turn them into a separate assertion.
 distractors:
 - option: A
-  error: comma-separates-verb-from-complement
-  note: The indirect question is the complement of “know,” so a comma wrongly breaks the clause.
+  error: comma-after-why
+  note: A comma after “why” would interrupt the indirect question immediately before its subject, “the
+    lighting plan.”
 - option: C
-  error: colon-before-integrated-complement
-  note: The indirect question is integrated with “know”; it is not a list or explanation introduced by
-    a colon.
+  error: colon-after-why
+  note: The text ending in “wanted to know why” does not introduce a list or an explanation. The clause
+    that follows is part of the question itself.
 - option: D
-  error: semicolon-before-dependent-clause
-  note: The indirect question is dependent and cannot follow a semicolon as an independent clause.
+  error: semicolon-after-why
+  note: A semicolon would detach the words that specify what the archivist was asking about and turn
+    them into a separate assertion.

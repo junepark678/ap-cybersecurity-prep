@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: singular-pronoun-antecedent-agreement
   concept: pronoun-number-and-form
@@ -30,11 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A museum educator planned a short activity for visitors examining a set of historical maps. The activity
-    asked each group to compare a route shown on two maps and to explain why the route changed. After
-    testing the instructions with volunteers, the educator revised the final step so that every group
-    would perform the same kind of task. The map with the two routes on it was too small to read, so the
-    educator enlarged ______ before printing it.
+  - A museum educator was preparing a handout for a walking tour. A historical map was to fill the center
+    of the page, with a brief introduction printed above it. In a trial print, the map was too small
+    to read. To make the entire map legible, the educator enlarged ______ to twice its original size.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,28 +43,29 @@ options:
   D: it
 key: D
 support:
-  convention: pronoun-agreement-with-singular-antecedent
+  convention: singular-object-pronoun
   quotes:
-  - The map with the two routes on it
-  - before printing it
+  - the map was too small to read
+  - To make the entire map legible, the educator enlarged ______ to twice its original size.
 rationale:
 - type: paragraph
-  text: Choice D is correct. “It” is a singular object pronoun referring to the singular antecedent “map,”
-    the object the educator enlarged.
+  text: Choice D is correct. The singular object pronoun “it” refers to the entire map and supplies
+    the direct object of “enlarged.”
 - type: paragraph
-  text: Choice A is incorrect. “Them” is plural, but its antecedent “map” is singular.
+  text: Choice A is incorrect. “Them” is plural here. The educator enlarged a single map.
 - type: paragraph
-  text: Choice B is incorrect. “These” is a plural demonstrative, but “map” is singular.
+  text: Choice B is incorrect. “These” points to multiple things, but the sentence refers to the entire
+    map as one object.
 - type: paragraph
-  text: Choice C is incorrect. “Its” is possessive, but the blank needs an object pronoun receiving the
-    action “enlarged.”
+  text: Choice C is incorrect. “Its” would require a noun to specify what part or feature of the map
+    the educator enlarged.
 distractors:
 - option: A
-  error: plural-object-pronoun-for-singular-antecedent
-  note: “Them” is plural, while the antecedent “map” is singular.
+  error: plural-object
+  note: “Them” is plural here. The educator enlarged a single map.
 - option: B
-  error: plural-demonstrative-for-singular-antecedent
-  note: “These” is plural and cannot refer to the singular “map.”
+  error: plural-demonstrative
+  note: “These” points to multiple things, but the sentence refers to the entire map as one object.
 - option: C
-  error: possessive-pronoun-in-object-position
-  note: “Its” expresses possession; the blank requires an object pronoun after “enlarged.”
+  error: possessive-form
+  note: “Its” would require a noun to specify what part or feature of the map the educator enlarged.

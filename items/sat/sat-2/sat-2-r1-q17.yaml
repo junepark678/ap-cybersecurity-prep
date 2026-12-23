@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: separators-in-complex-series
@@ -30,46 +30,45 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In the early republic, county officials kept tax rolls to track property assessments. A clerk
-    copied each entry into a bound volume so that later assessors could consult earlier valuations.
-    The surviving books are uneven: some years are complete, while others have missing pages. In
-    the best-preserved volume, each entry lists ______ before the clerk recorded the township assessments.'
+  - A county’s oldest surviving tax rolls contain an entry for each property. The entries mention three
+    people in a fixed order, with each person’s occupation immediately following the name. One entry
+    lists the owner, a ______ and the tenant, a carpenter.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: 'the date, in local time, the port, as recorded by clerks, and the cargo, by category'
-  B: 'the date, in local time; the port, as recorded by clerks; and the cargo, by category'
-  C: 'the date; in local time, the port; as recorded by clerks, and the cargo; by category'
-  D: 'the date, in local time: the port, as recorded by clerks: and the cargo, by category'
+  A: weaver, the assessor, a miller;
+  B: weaver; the assessor, a miller;
+  C: weaver; the assessor; a miller,
+  D: 'weaver: the assessor, a miller:'
 key: B
 support:
   quotes:
-  - each entry lists
-  - recorded the township assessments
+  - three people in a fixed order
+  - the owner, a ______ and the tenant, a carpenter.
   convention: semicolons-separate-series-items-containing-commas
 rationale:
 - type: paragraph
-  text: Choice B is correct. Each item contains an internal comma, so semicolons clearly separate
-    the three listed details; the conjunction joins the final item.
+  text: Choice B is correct. Each of the three role–occupation pairs contains a comma. Semicolons after
+    “weaver” and “miller” separate the pairs consistently.
 - type: paragraph
-  text: Choice A is incorrect. Commas between these items would be hard to distinguish from the
-    commas within each item.
+  text: Choice A is incorrect. A comma after “weaver” and a semicolon after “miller” would mark the
+    same kind of boundary in two different ways. The occupations are already set off by commas.
 - type: paragraph
-  text: Choice C is incorrect. It places semicolons inside the items and commas between the items.
+  text: Choice C is incorrect. A semicolon after “assessor” would separate the assessor from that person’s
+    occupation, “a miller.”
 - type: paragraph
-  text: Choice A is incorrect. Commas between these items would be hard to distinguish from the
-    commas within each item.
-- type: paragraph
-  text: Choice D is incorrect. Colons do not separate the listed items and would wrongly introduce
-    each later item as an explanation.
+  text: Choice D is incorrect. The three pairs have equal standing in a list. A colon would wrongly
+    introduce the next pair as an explanation of the preceding one.
 distractors:
 - option: A
-  error: ambiguous-comma-series
-  note: Commas between these items would be hard to distinguish from the commas within each item.
+  error: inconsistent-series-separators
+  note: A comma after “weaver” and a semicolon after “miller” would mark the same kind of boundary in
+    two different ways. The occupations are already set off by commas.
 - option: C
-  error: misplaced-semicolons
-  note: Semicolons belong between the complex items, not within their phrases.
+  error: separates-role-from-occupation
+  note: A semicolon after “assessor” would separate the assessor from that person’s occupation, “a miller.”
 - option: D
-  error: colon-series
-  note: Colons do not separate the listed items and imply an explanatory relationship.
+  error: colons-between-parallel-items
+  note: The three pairs have equal standing in a list. A colon would wrongly introduce the next pair
+    as an explanation of the preceding one.

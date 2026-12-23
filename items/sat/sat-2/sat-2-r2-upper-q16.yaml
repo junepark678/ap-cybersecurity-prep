@@ -20,10 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
   registered:
-    settings: [Alder Bay]
+    settings:
+    - Alder Bay
 fingerprint:
   task_shape: conjunction-between-independent-clauses
   concept: comma-before-coordinating-conjunction
@@ -32,13 +33,14 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The Alder Bay council reviewed a shoreline map and a set of tide records after residents reported that the spring tides had reached a footpath near the harbor. ______
+  - The Alder Bay council reviewed a shoreline map and a set of tide records after residents reported
+    that the spring tides had reached a footpath near the harbor. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The council revised the map, and added the latest high-water mark.
-  B: The council revised the map; and the survey team checked the tide records.
+  A: The council revised the map and the survey team, checked the tide records.
+  B: The council revised the map and. The survey team checked the tide records.
   C: The council revised the map, and the survey team checked the tide records.
   D: The council revised the map, the survey team checked the tide records.
 key: C
@@ -49,20 +51,24 @@ support:
   convention: comma-before-conjunction-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice C is correct. “The council revised the map” and “the survey team checked the tide records” are independent clauses, so a comma precedes the coordinating conjunction “and.”
+  text: Choice C is correct. “The council revised the map” and “the survey team checked the tide records”
+    are independent clauses, so a comma precedes the coordinating conjunction “and.”
 - type: paragraph
-  text: Choice A is incorrect. “Added” shares the subject “The council” and forms a second predicate, so the comma before “and” is unnecessary.
+  text: Choice A is incorrect. The comma separates the subject “the survey team” from its verb “checked.”
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot be followed by the coordinating conjunction “and” in this construction; the two clauses should be joined with a comma and conjunction.
+  text: Choice B is incorrect. The period after “and” cuts off the coordination before the second clause
+    begins.
 - type: paragraph
-  text: Choice D is incorrect. A comma alone cannot join the two independent clauses; this is a comma splice.
+  text: Choice D is incorrect. A comma alone cannot join the two independent clauses; this is a comma
+    splice.
 distractors:
 - option: A
-  error: comma-between-compound-predicates
-  note: “Revised” and “added” share the subject, so the comma wrongly separates compound predicates.
+  error: break-subject-and-verb
+  note: The comma separates the subject “the survey team” from its verb “checked.”
 - option: B
-  error: semicolon-before-coordinating-conjunction
-  note: The semicolon is misplaced before “and”; the independent clauses take a comma before the conjunction.
+  error: stranded-coordinator
+  note: The period after “and” cuts off the coordination before the second clause begins.
 - option: D
   error: comma-splice
-  note: The comma alone joins two independent clauses; a coordinating conjunction or stronger punctuation is needed.
+  note: The comma alone joins two independent clauses; a coordinating conjunction or stronger punctuation
+    is needed.
