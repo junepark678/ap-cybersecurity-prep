@@ -346,44 +346,37 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q22") if item is None else item
-    a, b, c, d, e, f = checks.inputs(
+    a, b, c, d = checks.inputs(
         item,
         "a",
         "b",
         "c",
         "d",
-        "e",
-        "f",
         task="What is the value",
         bindings=[
             checks.bound(
                 "stem",
-                r"The ordered pair \( (x,y) \) is the solution to the system of equations \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x-<<e>>y=<<f>>\). What is the value of \(x+y\)?",  # noqa: E501
+                r"The ordered pair \((x,y)\) is the solution to the system of equations \(x=<<a>>y−<<b>>\) and \(<<c>>(x+y)+y=<<d>>\). What is the value of \(xy\)?",  # noqa: E501
             )
         ],
     )
-    det = -a * e - b * d
-    x = (c * e + b * f) / (-det)
-    y = (d * c - a * f) / (-det)
-    ans = x + y
-    y2 = (d * c - a * f) / (d * b + a * e)
-    x2 = (c - b * y2) / a
-    checks.need(
-        (x, y) == (x2, y2) == (12, 17) and ans == 29, "elimination and substitution disagree"
-    )
+    y = (d + c * b) / (c * (a + 1) + 1)
+    x = a * y - b
+    ans = x * y
+    checks.need((x, y, ans) == (7, 4, 28), "substitution solution or product differs")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "reports-coordinate-difference": abs(x - y),
-        "reports-x-coordinate": x,
-        "subtraction-arithmetic-error": x + 13,
+        "subtracts-coordinates": x - y,
+        "adds-coordinates": x + y,
+        "subtraction-arithmetic-error": d,
     }
     for dstr in item["distractors"]:
         checks.need(opts[dstr["option"]] == wrong[dstr["error"]], f"unreproduced {dstr['error']}")
     return checks.record(
         "exact",
-        f"solution=({x},{y}); x+y={ans}",
-        ["eliminate y then back substitute", "solve by substitution"],
+        f"solution=({x},{y}); xy={ans}",
+        ["substitute then solve", "multiply coordinates"],
     )
 
 
