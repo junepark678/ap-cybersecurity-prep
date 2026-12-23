@@ -72,13 +72,13 @@ rationale:
     the medium.
 distractors:
 - option: A
-  error: setting-and-purpose
+  error: definition-without-features
   note: This accurately defines a field-guide diagram but does not explain either of the two design
     features requested.
 - option: B
-  error: single-feature-only
+  error: features-without-definition
   note: This explains two design features but never defines what a field-guide diagram is.
 - option: D
-  error: reader-activity-only
+  error: unsupported-use-of-scale-bar
   note: This mentions two features but describes the scale bar as checking page reproduction, not
     comparing an organism’s size with a known length; it also does not define the medium.

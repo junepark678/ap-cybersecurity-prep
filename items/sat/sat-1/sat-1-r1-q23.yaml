@@ -47,14 +47,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The wide, shallow roots of this cactus in the third sentence are the reason it can draw water from a wide patch of ground in the fourth, so the fourth sentence states a result of the third. As a result signals that relationship, and lowercase “it” continues the sentence after the comma.
 - type: paragraph
-  text: Choice A signals a contrast, but the third sentence follows from the second and does not oppose it. Choice B signals that the third sentence repeats an idea in a parallel case, but it states a consequence. Choice D signals an earlier time, though both sentences describe how the plants live now. Each option is followed by the lowercase continuation “it can draw.”
+  text: Choice A signals a contrast. The ability to collect rain across a wide area is exactly what the root description leads us to expect. Choice B would introduce a parallel example. The fourth sentence explains what the same cactus can do because of its roots. Choice D shifts to an earlier time, while the last two sentences both describe the cactus in the present.
 distractors:
 - option: A
   error: contrast-for-consequence
   note: However signals a contrast, but the cactus's wide reach follows from its wide roots and does not oppose them.
 - option: B
   error: addition-for-consequence
-  note: Similarly signals a parallel example, but the third sentence is a result of the roots and not a comparison.
+  note: Similarly would introduce a parallel example. The fourth sentence describes a consequence of the root structure in the third sentence.
 - option: D
   error: time-for-consequence
   note: Previously signals an earlier time, but the sentences describe how desert plants live now, and one follows from the other.
