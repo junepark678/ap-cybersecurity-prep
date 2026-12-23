@@ -32,8 +32,8 @@ passage:
   kind: text
   paragraphs:
   - At an observatory, astronomer Nerin tracked a brief lunar occultation with a small telescope.
-    The event lasted less than a minute. Nerin's notes captured a useful detail______ the star
-    reappeared several seconds earlier than the model predicted.
+    The event lasted less than a minute. Nerin's notes captured a useful detail______ the star's
+    reappearance several seconds earlier than the model predicted.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
@@ -46,7 +46,7 @@ key: A
 support:
   quotes:
   - Nerin's notes captured a useful detail
-  - the star reappeared several seconds earlier than the model predicted.
+  - the star's reappearance several seconds earlier than the model predicted.
   convention: colon-between-independent-clause-and-explanation
 rationale:
 - type: paragraph
@@ -55,23 +55,22 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. “Which the star reappeared several seconds earlier than the model
-    predicted” is an interrogative clause asking which star reappeared. Without a boundary or a
-    construction that licenses a question, this clause cannot attach to the preceding complete
-    clause, and it does not explain “a useful detail.”
+  text: Choice C is incorrect. In “which the star's reappearance several seconds earlier than the
+    model predicted,” the noun phrase “the star's reappearance” has no predicate. Which cannot
+    introduce this fragment as a relative clause explaining “a useful detail.”
 - type: paragraph
-  text: Choice D is incorrect. A period would end the sentence before the lowercase word the,
-    which cannot begin the next sentence as printed.
+  text: Choice D is incorrect. A period would leave “the star's reappearance several seconds earlier
+    than the model predicted” as a lowercase noun phrase without a verb, so it cannot stand as a
+    sentence.
 distractors:
 - option: B
   error: comma-splice
   note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: interrogative-clause-boundary
-  note: “Which the star reappeared several seconds earlier than the model predicted” asks which
-    star reappeared; it is an interrogative clause, not a relative clause, and cannot attach to
-    the preceding complete clause or explain “a useful detail” as printed.
+  error: relative-clause-fragment
+  note: “Which the star's reappearance several seconds earlier than the model predicted” has a noun
+    phrase but no predicate, so which cannot introduce it as a relative clause.
 - option: D
   error: lowercase-after-period
-  note: A period would end the sentence before the lowercase word the, which cannot begin the
-    next sentence as printed.
+  note: A period would leave a lowercase noun phrase without a verb, so the text after it cannot
+    stand as a sentence.
