@@ -23,52 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: semicolon-plus-conjunctive-adverb
-  concept: conjunctive-adverb-contrast
+  task_shape: interrupted-direct-quotation-with-attribution
+  concept: quotation-punctuation
   evidence_kind: punctuation-structure
-  direction: signal-contrast
+  direction: punctuate-interrupted-quotation
 passage:
   kind: text
   paragraphs:
-  - Researchers predicted that a new coating would make ceramic filters clog sooner; ______ tests
-    showed that the coated filters remained permeable longer than untreated ones. The team repeated
-    the measurements with water from three sources.
+  - During a durability study, researchers compared coated ceramic filters with untreated ones. “We
+    expected the coated filters,” the researcher ______ “to clog sooner than the untreated ones.”
+    The team repeated the measurements with water from three sources.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: because,
-  B: however,
-  C: however;
-  D: although,
+  A: "said."
+  B: "said,"
+  C: "said;"
+  D: "said:"
 key: B
 support:
   quotes:
-  - predicted that a new coating would make ceramic filters clog sooner
-  - tests showed that the coated filters remained permeable longer than untreated ones
-  convention: conjunctive-adverb-after-semicolon
+  - “We expected the coated filters,”
+  - “to clog sooner than the untreated ones.”
+  convention: comma-after-interrupted-quotation-before-continuation
 rationale:
 - type: paragraph
-  text: Choice B is correct. The second independent clause reverses the earlier forecast, so “however”
-    supplies the needed contrast. After a semicolon, the conjunctive adverb takes a comma, not another
-    semicolon.
+  text: Choice B is correct. The researcher’s attribution interrupts one quotation, and the lowercase
+    “to clog sooner than the untreated ones” continues the same sentence. A comma closes the attribution
+    before that continuation, while the quotation marks enclose the quoted words.
 - type: paragraph
-  text: Choice A is incorrect. “Because” makes the following clause dependent, so the semicolon
-    cannot join it to the preceding clause.
+  text: Choice A is incorrect. “Said.” ends the sentence after “the researcher”; the lowercase quoted
+    infinitive then lacks a grammatical lead-in, and the quotation is split into two sentences.
 - type: paragraph
-  text: Choice C is incorrect. “However” expresses the right contrast, but the semicolon after it
-    is incorrect; a conjunctive adverb between independent clauses takes a comma.
+  text: Choice C is incorrect. A semicolon cannot mark the interruption in a single quoted sentence;
+    the attribution must be set off with a comma before the quotation resumes.
 - type: paragraph
-  text: Choice D is incorrect. “Although” makes the clause dependent, and no main clause follows
-    to complete it.
+  text: Choice D is incorrect. A colon incorrectly signals an explanation or introduction after
+    “the researcher,” rather than marking an attribution interrupting a quotation; the continuation
+    must follow the attribution with a comma.
 distractors:
 - option: A
-  error: subordinator-after-semicolon
-  note: “Because” makes the following clause dependent, so the semicolon cannot join it to the preceding
-    clause.
+  error: sentence-ending-punctuation-in-interruption
+  note: The period in “said.” ends the sentence, leaving lowercase “to clog sooner than the untreated
+    ones” without a grammatical lead-in.
 - option: C
-  error: conjunctive-adverb-punctuation
-  note: “However” fits the contrast, but it must be followed by a comma here, not a semicolon.
+  error: semicolon-in-interrupted-quotation
+  note: The semicolon in “said;” cannot separate an attribution from the continuing quoted sentence;
+    use a comma before the resumed quotation.
 - option: D
-  error: dependent-clause-without-main-clause
-  note: “Although” makes the clause dependent, and no main clause follows to complete it.
+  error: colon-in-interrupted-quotation
+  note: The colon in “said:” wrongly introduces the following quotation as an explanation; an interruption
+    within one quoted sentence takes a comma before the quotation resumes.
