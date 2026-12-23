@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from copy import deepcopy
 from fractions import Fraction
-from math import isqrt
 from typing import Any
 
 import pytest
@@ -17,40 +16,32 @@ def _base(n: int) -> dict[str, Any]:
 
 def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(17) if item is None else item
-    ln, ld, a, off, den, upper = checks.inputs(
-        item,
-        "lower_num",
-        "lower_den",
-        "coef",
-        "offset",
-        "den",
-        "upper",
-        task="How many integer values satisfy",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"How many integer values satisfy \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq <<upper>>\)?",  # noqa: E501
-            )
-        ],
+    ln, ld, a, off, den, count = checks.inputs(
+        item, "lower_num", "lower_den", "coef", "offset", "den", "count",
+        task="What is the least integer",
+        bindings=[checks.bound(
+            "stem",
+            r"What is the least integer \(k\) for which \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq\frac{k}{<<den>>}\) holds for exactly <<count>> integer values of \(x\)?",  # noqa: E501
+        )],
     )
     checks.need(item["slot"]["calculator_use"] == "none", "calculator policy changed")
-    lo, hi = (1 - den * ln / ld) / a, (den * upper + off) / a
-    ans = hi.numerator // hi.denominator - (lo.numerator // lo.denominator)
-    checks.need((lo, hi, ans) == (Fraction(-23, 6), Fraction(46, 3), 19), "integer bounds disagree")
+    lo = (1 - den * ln / ld) / a
+    first = lo.numerator // lo.denominator + 1
+    last = first + count - 1
+    ans = a * last - off
+    checks.need((lo, first, last, ans) == (Fraction(-23, 6), -3, 15, 44), "least bound disagrees")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "omits-negative-solutions": max(0, hi.numerator // hi.denominator + 1),
-        "floors-and-includes-lower-bound": ans + 1,
-        "omits-inclusive-count": ans - 1,
+        "subtracts-endpoints-without-inclusive-one": 41,
+        "treats-inclusive-upper-bound-as-strict": 45,
+        "counts-one-extra-integer": 47,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")
     return checks.record(
-        "exact",
-        "−23/6<x≤46/3; integers −3…15: 19",
-        ["isolate x and count", "check endpoint integers"],
-        [Fraction(ans)],
+        "exact", "First integer −3; 19 values end at 15, so k=44",
+        ["count consecutive integers", "test the upper endpoint"], [Fraction(ans)],
     )
 
 
@@ -245,42 +236,33 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(22) if item is None else item
-    x1, y1, x3, y3, t = checks.inputs(
-        item,
-        "x_one",
-        "y_one",
-        "x_three",
-        "y_three",
-        "x_target",
-        task="what value does the function have",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"A function is defined by \(f(x)=a b^x\), where \(a\) and \(b\) are positive constants. If \(f(<<x_one>>)=<<y_one>>\) and \(f(<<x_three>>)=<<y_three>>\), what value does the function have at \(x=<<x_target>>\)?",  # noqa: E501
-            )
-        ],
+    x0, y0, x1, y1, x2, y2, target = checks.inputs(
+        item, "x_zero", "y_zero", "x_one", "y_one", "x_two", "y_two", "x_target",
+        task="what is",
+        bindings=[checks.bound(
+            "stem",
+            r"A function is defined by \(f(x)=a b^x+c\), where \(a\), \(b\), and \(c\) are positive constants. If \(f(<<x_zero>>)=<<y_zero>>\), \(f(<<x_one>>)=<<y_one>>\), and \(f(<<x_two>>)=<<y_two>>\), what is \(f(<<x_target>>)\)?",  # noqa: E501
+        )],
     )
-    ratio = y3 / y1
-    b = Fraction(isqrt(int(ratio)))
-    a = y1 / b**x1
-    ans = a * b**t
-    gm = Fraction(isqrt(int(y1 * y3)))
-    checks.need((ratio, b, a, ans, gm) == (25, 5, 4, 20, 20), "exponential evaluations disagree")
+    d1, d2 = y1 - y0, y2 - y1
+    b = d2 / d1
+    a = d1 / (b - 1)
+    c = y0 - a
+    ans = a * b**target + c
+    checks.need((d1, d2, b, a, c, ans) == (6, 18, 3, 3, 4, 85), "exponential evaluations disagree")
     opts = checks.numeric_options(item)
     checks.keyed(item, [label for label, v in opts.items() if v == ans])
     wrong = {
-        "reports-growth-factor": 5,
-        "arithmetic-midpoint": 52,
-        "copies-second-endpoint": 100,
+        "adds-latest-difference": 49,
+        "omits-offset-after-multiplying-function-value": 93,
+        "multiplies-whole-output-and-adds-offset": 97,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")
-    checks.need((x1, x3, y1, y3) != (x1, x3, y1, y1), "second function value is unnecessary")
+    checks.need(x1 - x0 == x2 - x1, "inputs are not equally spaced")
     return checks.record(
-        "exact",
-        "b²=100/4=25, so b=5 and a=4; f(1)=20=√(4·100)",
-        ["solve a,b then evaluate", "geometric mean of endpoint values"],
-        [ans],
+        "exact", "Differences 6 and 18 give b=3; then a=3,c=4 and f(3)=85",
+        ["use successive differences", "solve for a and c"], [ans],
     )
 
 
@@ -311,7 +293,7 @@ def test_changed_key_rejected(fn: Any, n: int) -> None:
         (q19, 19, "n4"),
         (q20, 20, "x"),
         (q21, 21, "new_c"),
-        (q22, 22, "y_three"),
+        (q22, 22, "y_two"),
     ],
 )
 def test_changed_param_rejected(fn: Any, n: int, param: str) -> None:
