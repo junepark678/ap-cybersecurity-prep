@@ -23,50 +23,54 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: contrast-response
-  evidence_kind: design-limitation
-  direction: prototype-test
+  task_shape: transition-choice
+  concept: prototype-finds-strength-limit-despite-fit
+  evidence_kind: design-test-and-result
+  direction: concession-to-revision
 passage:
   kind: text
   paragraphs:
-  - A theater workshop is building a lightweight set that can be reused for several productions. The design
-    team has measured the stage door and marked panels that fit through it. They plan to use hinged frames
-    so the walls can fold flat between shows. ______ The workshop therefore tested a cardboard corner
-    first, checking whether it stayed upright when a performer leaned against it. If the test holds, the
-    crew can build the full frames with less material waste.
+  - A theater workshop measured its stage door and designed hinged panels that fit through it and
+    fold flat between shows. The crew made a cardboard corner to check those features before
+    committing to the full frame. It fit through the door and folded as planned, but tipped when a
+    performer leaned on it. The workshop will adjust the frame before building the set. ______ the
+    first prototype met its size and storage goals, its instability showed that the design needed
+    revision.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: As a result, the crew canceled the next three productions.
-  B: However, the sketch left the hinged corner’s strength untested.
-  C: For example, the stage door is painted dark green.
-  D: Similarly, other theaters often build temporary walls.
-key: B
+  A: Consequently,
+  B: Likewise,
+  C: Although
+  D: For instance,
+key: C
 support:
   quotes:
-  - A theater workshop is building a lightweight set that can be reused for several productions.
+  - It fit through the door and folded as planned
+  - tipped when a performer leaned on it
+  - the first prototype met its size and storage goals
+  - its instability showed that the design needed revision
 rationale:
 - type: paragraph
-  text: Choice B is correct. The sentence introduces a limitation in the initial design, and the next
-    sentence responds with a test of that specific concern. ‘However’ signals a contrast with the earlier
-    plan.
+  text: Choice C is correct. The prototype met two goals but failed the stability test, and the
+    conclusion concedes the successes before emphasizing the unresolved flaw.
 - type: paragraph
-  text: Choice A is incorrect. Nothing indicates that the reusable-set plan caused canceled shows.
+  text: Choice A is incorrect. The conclusion frames success and failure as competing aspects of
+    the prototype, rather than stating that one caused the other.
 - type: paragraph
-  text: Choice C is incorrect. The door's color does not illustrate a design problem or motivate the corner
-    test.
+  text: Choice B is incorrect. The size and storage results do not resemble the instability result;
+    they qualify it.
 - type: paragraph
-  text: Choice D is incorrect. A general comparison does not identify the unresolved issue that the test
-    addresses.
+  text: Choice D is incorrect. The conclusion assesses the combined test results instead of giving
+    a specific example of the prototype's goals.
 distractors:
 - option: A
-  error: unsupported-consequence
-  note: Nothing indicates that the reusable-set plan caused canceled shows.
-- option: C
-  error: irrelevant-example
-  note: The door's color does not illustrate a design problem or motivate the corner test.
+  error: concession-miscast-as-causation
+  note: The successful fit and folding do not cause the instability; the sentence weighs both.
+- option: B
+  error: concession-miscast-as-similarity
+  note: The successes and the failed stability test are unlike outcomes, not parallel examples.
 - option: D
-  error: weak-comparison
-  note: A general comparison does not identify the unresolved issue that the test addresses.
+  error: conclusion-miscast-as-example
+  note: The sentence evaluates the mixed test results rather than illustrating one goal.

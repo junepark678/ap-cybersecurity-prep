@@ -23,48 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: repeat-observations-and-documentation
-  evidence_kind: field-observation
-  direction: follow-up
+  task_shape: transition-choice
+  concept: observations-support-recovery-conclusion
+  evidence_kind: repeated-field-records
+  direction: evidence-to-result
 passage:
   kind: text
   paragraphs:
   - A coastal ecology class monitored a salt marsh over three spring tides. Students counted young
-    plants in marked squares and noted how long each square stayed underwater. Some seedlings disappeared
-    after the highest tide, while others remained rooted. The class returned to the same points
-    each week to repeat the counts. ______ The later records showed that plant cover recovered in
-    most squares, although two low areas remained sparse.
+    plants in marked squares and noted how long each square stayed underwater. Some seedlings
+    disappeared after the highest tide, while others remained rooted. Returning to the same points
+    each week let the class compare plant counts over time. ______ the later records show that plant
+    cover recovered in most squares, although two low areas remained sparse.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: The class chose the marsh because it was close to campus.
-  B: Salt marshes support fish, insects, and migrating birds.
-  C: The tide chart was printed in blue ink for easy reading.
-  D: At the final visit, students photographed each square.
+  A: For example,
+  B: Even so,
+  C: In addition,
+  D: Therefore,
 key: D
 support:
   quotes:
-  - The class returned to the same points each week to repeat the counts.
+  - Returning to the same points each week let the class compare plant counts over time.
+  - the later records show that plant cover recovered in most squares
+  - although two low areas remained sparse
 rationale:
 - type: paragraph
-  text: Choice D is correct. The photographs provide another record of plant cover that can be compared
-    with the repeated counts.
+  text: Choice D is correct. The repeated counts provide evidence from which the later recovery
+    pattern follows, so “Therefore” introduces the result of the monitoring.
 - type: paragraph
-  text: Choice A is incorrect. The location explains the choice of site but adds nothing to the
-    monitoring record.
+  text: Choice A is incorrect. The recovery pattern is a finding from the later records, not an
+    example of a preceding general statement.
 - type: paragraph
-  text: Choice B is incorrect. This general fact does not add an observation from the class.
+  text: Choice B is incorrect. The sentence reports what the counts revealed and does not introduce
+    a result that conflicts with the repeated monitoring.
 - type: paragraph
-  text: Choice C is incorrect. The chart’s appearance does not extend the field observations.
+  text: Choice C is incorrect. The later records state the outcome of comparing counts, rather than
+    adding another separate monitoring action.
 distractors:
 - option: A
-  error: irrelevant-background
-  note: The location explains the choice of site but adds nothing to the monitoring record.
+  error: finding-miscast-as-example
+  note: The recovery pattern is a result revealed by the records, not an illustrative instance.
 - option: B
-  error: unrelated-fact
-  note: This general fact does not add an observation from the class.
+  error: result-miscast-as-contrast
+  note: The later finding follows from the monitoring and does not oppose it.
 - option: C
-  error: irrelevant-detail
-  note: The chart’s appearance does not extend the field observations.
+  error: outcome-miscast-as-addition
+  note: The records give the monitoring's outcome rather than an additional action.
