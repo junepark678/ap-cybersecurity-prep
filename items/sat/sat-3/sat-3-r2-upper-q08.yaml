@@ -25,10 +25,10 @@ provenance:
   registered:
     people: [Nera]
 fingerprint:
-  task_shape: evidence-based-inference
-  concept: connecting-archival-references-to-location
+  task_shape: summarize-main-point
+  concept: cross-referenced-letters-and-building-plan
   evidence_kind: cross-referenced-documentary-details
-  direction: possible-explanation
+  direction: summarize-cataloging-choice
 passage:
   kind: text
   paragraphs:
@@ -40,39 +40,37 @@ passage:
     the curator asked why, Nera pointed to a penciled mark on a plan that matched the odd phrase.
 stem:
 - type: paragraph
-  text: Which conclusion about Nera’s decision is best supported by the text?
+  text: Which choice best states the main idea of the passage?
 options:
-  A: The former caretaker wrote every letter in the box.
-  B: The letters could help identify a location in the building.
-  C: The blue room was damaged by a ceiling leak.
-  D: Nera is setting aside letters about routine deliveries.
-key: B
+  A: Nera filed unsigned letters beside plans because a repeated room reference matched a mark there.
+  B: Nera established that the former caretaker wrote the letters by matching an invoice to the building plans.
+  C: Nera determined that the ceiling leak damaged the blue room after finding the same phrase in two letters.
+  D: Nera separated routine delivery requests from the box so the curator could focus on building repairs.
+key: A
 support:
   quotes:
   - the same phrase in a later letter describing a ceiling leak
   - a penciled mark on a plan that matched the odd phrase
 rationale:
 - type: paragraph
-  text: Choice B is correct. The repeated “blue room” reference and matching penciled mark on a
-    building plan suggest the letters could help locate the blue room in the building shown on the
-    plan.
+  text: Choice A is correct. Nera connects a repeated phrase in unsigned letters with a mark on the
+    plans, which explains why she cataloged the letters alongside them while leaving authorship uncertain.
 - type: paragraph
-  text: Choice A is incorrect. The invoice is addressed to the caretaker, but the passage does not
-    identify the letter writer.
+  text: Choice B is incorrect. An invoice addressed to the caretaker does not establish who wrote
+    the unsigned letters.
 - type: paragraph
-  text: Choice C is incorrect. The letters mention a leak and a matching plan mark, but no confirmed
-    room or damage is established.
+  text: Choice C is incorrect. The leak appears in a letter, but the passage does not confirm that
+    it damaged the blue room.
 - type: paragraph
-  text: Choice D is incorrect. She groups the letters with plans; no letter is discarded or excluded.
+  text: Choice D is incorrect. Nera places the letters beside the plans; the passage does not say
+    she removed any requests or focused on repairs.
 distractors:
-- option: A
+- option: B
   error: unsupported-authorship
-  note: The invoice is addressed to the caretaker, but the passage does not identify the letter
-    writer.
+  note: The invoice recipient is not identified as the writer of the unsigned letters.
 - option: C
-  error: overstated-confirmation
-  note: The letters mention a leak and a matching plan mark, but no confirmed room or damage is
-    established.
+  error: overstates-damage
+  note: A letter mentions a leak, but the passage does not say it damaged the blue room.
 - option: D
-  error: unsupported-disposal
-  note: She groups the letters with plans; no letter is discarded or excluded.
+  error: invents-sorting-action
+  note: Nera groups the letters with plans and is not said to remove any from the box.
