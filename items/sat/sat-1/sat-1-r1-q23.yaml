@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and every name in it are invented for this form and written from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
 fingerprint:
   task_shape: choose-transition
   concept: wide-roots-and-water
@@ -32,7 +32,7 @@ passage:
   - Rain is rare in deserts, and a brief shower may wet only the surface layer of the soil. Many desert plants have wide, shallow root systems instead of deep ones. ______ a single cactus can draw rainwater from a patch of ground many times wider than the plant itself.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: However,
   B: Similarly,

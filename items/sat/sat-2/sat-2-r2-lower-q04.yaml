@@ -23,6 +23,7 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     the item was revised after review, and no published, practice or public-domain material was consulted,
     quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: contextual-word-choice
   concept: council-authorization-staff-signoff
@@ -38,7 +39,7 @@ passage:
     is ______.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Read for context, then select a precise single word or phrase for the blank that completes the text.
 options:
   A: advisory
   B: pending

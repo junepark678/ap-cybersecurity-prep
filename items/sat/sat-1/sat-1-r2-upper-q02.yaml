@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: >-
     The passage and the childhood-street account it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: complete-with-word
   concept: precision-versus-reconstruction
@@ -39,7 +40,7 @@ passage:
     seen the street in thirty years.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Select a single word or phrase that fits the blank and completes the text precisely.
 options:
   A: exacting
   B: comprehensive

@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the farming district and its creamery are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage, the farming district and its creamery are invented for this form and written from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
   registered:
     settings:
     - Fenwick Dale
@@ -35,7 +35,7 @@ passage:
   - In the early years of the creamery in the invented farming district of Fenwick Dale, many local farmers were ______ to send their milk there. Each family had always made its own butter, and few saw any reason to trust a shared building with the morning's milking. Only after the first season's profits were posted did the holdouts begin to sign up.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Select a single word or phrase that fits the blank and completes the text precisely.
 options:
   A: eager
   B: reluctant
