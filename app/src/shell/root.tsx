@@ -5,6 +5,7 @@ import { LineReaderMask, useLineReader } from '../components';
 import { allowsNativeContextMenu } from '../components/focus';
 import { commitResponseInput } from './hooks/response-editor';
 import { qualifiedFormTitle, readCatalogue } from '../content/exam-catalogue';
+import { createExamDataLoader, type ExamDataLoader } from '../content/loader';
 import type { CatalogueEntry } from '../content/types';
 import type { AnnotationStore } from '../annotations';
 import { useAnnotateTool } from '../screens/annotate';
@@ -37,6 +38,7 @@ import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
 import { maxPlanFileBytes } from '../storage/plan-attempts';
 import { downloadAttempt } from '../storage/files';
 import { TrainerHost } from './trainer-host';
+import { createTrainerMocks, type MockSources } from './trainer-mocks';
 
 /** How much of an attempt file over the version 2 limit Home reads to tell a legacy file from any other. */
 const FILE_HEAD_BYTES = 64;
@@ -495,8 +497,8 @@ function Screens({ session, plans, trainer, calculatorStores }: { session: Windo
 }
 
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
-function Window({ exams, plans, trainer }: { exams: CatalogueEntry[]; plans?: PlanHost; trainer: HomeTrainer }) {
-  const [session] = useState(() => createWindowSession(exams));
+function Window({ exams, loader, plans, trainer }: { exams: CatalogueEntry[]; loader: ExamDataLoader; plans?: PlanHost; trainer: HomeTrainer }) {
+  const [session] = useState(() => createWindowSession(exams, { loader }));
   const [calculatorStores] = useState(() => new CalculatorStores());
   useEffect(() => {
     const stop = startTicker(session.engine, window, commitResponseInput);
@@ -510,15 +512,16 @@ function Window({ exams, plans, trainer }: { exams: CatalogueEntry[]; plans?: Pl
  * The Trainer over the window (#531). The window stays mounted and hidden beneath, as under a plan sitting, so its
  * clocks and records go on; coming back puts focus on Home's Trainer button.
  */
-function useTrainer(): { home: HomeTrainer; screen: VNode | null } {
+function useTrainer(sources: Omit<MockSources, 'storage'>): { home: HomeTrainer; screen: VNode | null } {
   const [open, setOpen] = useState(false);
+  const [mocks] = useState(() => createTrainerMocks({ ...sources, storage: () => localStorage }));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const returning = useRef(false);
   useLayoutEffect(() => {
     if (!open && returning.current) buttonRef.current?.focus();
     returning.current = open;
   }, [open]);
-  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadAttempt} /> : null };
+  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadAttempt} mocks={mocks} /> : null };
 }
 
 /**
@@ -537,18 +540,20 @@ export function Root({ catalogue, planCatalogue }: { catalogue: unknown; planCat
 }
 
 function LegacyWindow({ exams }: { exams: CatalogueEntry[] }) {
-  const trainer = useTrainer();
+  const [loader] = useState(() => createExamDataLoader());
+  const trainer = useTrainer({ exams, examLoader: loader, plans: [], planLoader: null });
   return <>
-    <div hidden={!!trainer.screen}><Window exams={exams} trainer={trainer.home} /></div>
+    <div hidden={!!trainer.screen}><Window exams={exams} loader={loader} trainer={trainer.home} /></div>
     {trainer.screen}
   </>;
 }
 
 function PlanWindow({ exams, entries }: { exams: CatalogueEntry[]; entries: Parameters<typeof usePlanHost>[0] }) {
+  const [loader] = useState(() => createExamDataLoader());
   const plans = usePlanHost(entries);
-  const trainer = useTrainer();
+  const trainer = useTrainer({ exams, examLoader: loader, plans: entries, planLoader: plans.loader });
   return <>
-    <div hidden={!!plans.screen || !!trainer.screen}><Window exams={exams} plans={plans} trainer={trainer.home} /></div>
+    <div hidden={!!plans.screen || !!trainer.screen}><Window exams={exams} loader={loader} plans={plans} trainer={trainer.home} /></div>
     {plans.screen}
     {trainer.screen}
   </>;

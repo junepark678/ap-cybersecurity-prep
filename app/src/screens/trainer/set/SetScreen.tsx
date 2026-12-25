@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dialog } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
+import { goalsText } from '../../../text/trainer-goals';
 import { reasonText, setText } from '../../../text/trainer-set';
 import { gradeAnswer } from '../../../trainer/grade';
 import type { SetController, SetView } from '../../../trainer/set';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
+import { placementLength } from '../welcome/placement';
 import { Choices, Entry, Verdict, verdictWord } from './Answer';
 import { Content } from './Content';
 import { Flag, type FlagRecord } from './Flag';
@@ -31,6 +33,10 @@ export interface SetScreenProps {
 
 type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
 
+/** A placement also says how far it is: it is the one set whose length is a number of questions. */
+const titleOf = (index: TrainerIndex, { plan, n }: Running): string => plan.mode === 'placement' && plan.program
+  ? fill(goalsText.questionOf, { n, of: Math.max(n, placementLength(index, plan.program)) }) : fill(setText.question, { n });
+
 /** The running set (#532): one question at a time with its feedback. */
 export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap }: SetScreenProps) {
   const view = useSetView(sets);
@@ -43,7 +49,7 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   if (view.phase === 'idle' || view.phase === 'ended') return <Page title={trainerText.area} />;
   const skill = index.skills.find(({ id }) => id === view.pick.skill)?.title ?? '';
   return <>
-    <Question key={`${view.plan.set} ${view.n}`} view={view} sets={sets} items={items} skill={skill} keys={!guard.asking}
+    <Question key={`${view.plan.set} ${view.n}`} view={view} title={titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
       onFlag={onFlag} onLeave={onLeave} onTrap={onTrap} />
     {guard.asking ? <Dialog class="TrainerAsk" title={setText.leaveUnsaved} closeLabel={setText.stay} onClose={guard.stay}
       actions={<><Button onClick={guard.leave}>{setText.leave}</Button><Button onClick={guard.stay}>{setText.stay}</Button></>}>
@@ -71,8 +77,8 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
-  view: Running; sets: SetController; items: Items; skill: string;
+function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
+  view: Running; title: string; sets: SetController; items: Items; skill: string;
   /** False while a dialog takes the keys. */
   keys: boolean;
   onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap'];
@@ -181,7 +187,7 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
   const trap = grade && grade.status !== 'not-a-number' ? grade.trap : null;
   const finish = view.phase === 'checked' && view.last;
 
-  return <Page title={fill(setText.question, { n })} class={`TrainerSet${item?.passage ? ' TrainerSet--split' : ''}`}
+  return <Page title={title} class={`TrainerSet${item?.passage ? ' TrainerSet--split' : ''}`}
     trailing={<><span class="TrainerSet__reason">{reasonText[pick.why]}</span><Button onClick={onLeave}>{setText.leave}</Button></>}
     action={<>
       <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>

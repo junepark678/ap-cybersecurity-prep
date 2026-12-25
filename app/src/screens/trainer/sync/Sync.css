@@ -6,7 +6,7 @@
   .Trainer .TrainerSync__lead { font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
   .Trainer .TrainerSync__quiet { padding-top: 11px; border-top: 1px solid var(--trainer-rule); color: var(--trainer-ink-quiet); }
   .TrainerSync code { font-family: inherit; font-weight: var(--weight-medium); overflow-wrap: anywhere; }
-  .TrainerSettings .Hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .Program .Hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* Settings. The switch is a choice and not the page's action, so it takes the soft fill and never the accent. */
   .TrainerList > .Program { display: block; padding: 3px 0; }
@@ -24,7 +24,8 @@
   .Program__exam input { width: 10.5rem; }
   .Program__remove { display: inline-flex; align-items: center; justify-content: center; width: var(--trainer-touch); height: var(--trainer-touch); margin-right: -12px; border-radius: var(--trainer-radius-small); }
   .Program__remove .Icon { width: 20px; height: 20px; }
-  .TrainerList > .SettingsRow { padding: 0; border-bottom: 1px solid var(--trainer-rule); }
+  .TrainerList > .SettingsRow { padding: 0; }
+  .TrainerList > .SettingsRow:last-child { border-bottom: 1px solid var(--trainer-rule); }
   .SettingsRow button { display: flex; align-items: center; gap: var(--trainer-space-1); width: 100%; min-height: 56px; border-radius: var(--focus-radius); }
   .SettingsRow button > :first-child { margin-right: auto; }
   .SettingsRow .Icon { width: 20px; height: 20px; color: var(--trainer-ink-quiet); }

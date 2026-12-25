@@ -166,7 +166,7 @@ export function usePlanHost(entries: readonly PlanCatalogueEntry[]) {
         memoryOnly={store.memoryOnly}
         results={results => <PlanResults {...results} />} onLeave={() => home({ kind: 'plan', id: view.session.id })} />
       : null;
-  return { forms, screen, loading, errors, focus, focusTaken, choose, resume, importJson, memoryOnly: store.memoryOnly };
+  return { loader, forms, screen, loading, errors, focus, focusTaken, choose, resume, importJson, memoryOnly: store.memoryOnly };
 }
 
 export type PlanHost = ReturnType<typeof usePlanHost>;

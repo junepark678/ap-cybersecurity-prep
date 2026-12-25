@@ -26,7 +26,7 @@ export interface StartScreenProps {
 const LISTED = 5;
 const LENGTH_GROUP = 'trainer-set-length';
 
-function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
+export function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
   return <button type="button" class="SetButton" aria-label={words.name} onClick={onClick}>
     <span class="SetButton__action">{words.action}</span>
     <span class="SetButton__holds">{words.holds}</span>
@@ -44,7 +44,7 @@ export function StartScreen({ state, index, open, now, minutes, notice, onMinute
   // Nothing to tap yet: Continue would come up where Start had just been.
   if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" notice={notice} />;
   return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>
-    {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open)} onClick={onContinue} /></div> : null}
+    {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open, index)} onClick={onContinue} /></div> : null}
     {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
       <SetButton words={start} onClick={onStart} />
       <fieldset class="SetLengths" {...radios}>
