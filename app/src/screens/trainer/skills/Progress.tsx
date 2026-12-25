@@ -7,6 +7,7 @@ import type { SetController } from '../../../trainer/set';
 import type { EventLog, Program, SetPlan, TrainerIndex, TrainerPack } from '../../../trainer/types';
 import { ActivityPage } from '../activity/ActivityPage';
 import { Notice } from '../layout';
+import { useNow } from '../now';
 import { SummaryPage } from '../summary/SummaryPage';
 import { useSetView } from '../set/hooks';
 import { itemFinder } from '../set/question';
@@ -22,8 +23,6 @@ import './Skills.css';
 /** How the list of skills was left. The host holds it, so that it also outlasts a set. */
 export interface ListView { program: Program | null; left: ListLeft }
 export const wholeList = (): ListView => ({ program: null, left: { skill: null, scroll: 0 } });
-
-const NOW_TICK_MS = 60_000;
 
 export interface ProgressProps {
   place: ProgressPlace;
@@ -55,7 +54,7 @@ function anchorOf(page: Element): Element | undefined {
 export function Progress({ place, index, log, clock, sets, list, pack, go, back, startSet, openSheet, saveFile }: ProgressProps) {
   const root = useRef<HTMLDivElement>(null);
   const [version, setVersion] = useState(0);
-  const [now, setNow] = useState(clock);
+  const now = useNow(clock);
   const held = useRef<{ anchor: Element; top: number } | null>(null);
   useLayoutEffect(() => log.subscribe(() => {
     const page = root.current?.querySelector('.TrainerPage');
@@ -63,7 +62,6 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
     if (anchor) held.current ??= { anchor, top: anchor.getBoundingClientRect().top };
     setVersion(value => value + 1);
   }), [log]);
-  useEffect(() => { const tick = setInterval(() => setNow(clock()), NOW_TICK_MS); return () => clearInterval(tick); }, [clock]);
   // Records that arrive may make what is above longer. What the learner is looking at stays where it was.
   useLayoutEffect(() => {
     const page = root.current?.querySelector('.TrainerPage');

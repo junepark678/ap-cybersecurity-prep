@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { Button, createSheetMemory, FocusScreen, isInSet, isProgress, isSheetPlace, leaveSheets, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, useSetClock, wholeList, type SheetMemory, type SyncSetup } from '../screens/trainer';
+import { Button, createSheetMemory, FocusScreen, isInSet, isProgress, isSheetPlace, leaveSheets, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, useNow, useSetClock, wholeList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
@@ -29,8 +29,6 @@ export interface TrainerBackend {
   fold: FoldLearner;
   clock(): number;
 }
-
-const NOW_TICK_MS = 60_000;
 
 const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
@@ -186,10 +184,9 @@ async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPl
 function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav }) {
   const { log, fold, clock } = backend;
   const [version, setVersion] = useState(0);
-  const [now, setNow] = useState(clock);
+  const now = useNow(clock);
   // Before the first paint: a change just after it must not be missed.
   useLayoutEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
-  useEffect(() => { const tick = setInterval(() => setNow(clock()), NOW_TICK_MS); return () => clearInterval(tick); }, [clock]);
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
 
   // The controller also counts the draft's time, which the log does not hold.
