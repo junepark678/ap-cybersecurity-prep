@@ -1,0 +1,173 @@
+schema_version: 1
+skill: sat-m-pda-02
+items:
+  - id: sat-m-pda-02-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A survey asked 200 commuters how they travel to work. Of them, 35% named a bicycle and 20% named a bus.'}
+      - {type: paragraph, text: 'How many more of the commuters named a bicycle than a bus?'}
+    answer:
+      kind: numeric
+      accept: ['30']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '15', trap: percent-as-number, feedback: '15 is the gap between the two percents. It is 15% of 200 people, not 15 people.'}
+        - {value: '70', trap: wrong-base, feedback: 'This is the number who named a bicycle. Take away those who named a bus.'}
+        - {value: '110', trap: added-percents, feedback: 'The two groups were added. The question asks how many more.'}
+    explanation:
+      - {type: paragraph, text: 'The gap is 35% - 20% = 15% of the 200 commuters:'}
+      - {type: math-display, tex: '0.15 \cdot 200 = 30'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s01'}
+  - id: sat-m-pda-02-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The equation \(n = 1.15m\) gives the number of members \(n\) that a gym has this year in terms of the number \(m\) that it had last year.'}
+      - {type: paragraph, text: 'Which statement is true?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The gym has 15% more members this year than it had last year.'}], feedback: '1.15 times m is all of m and 15 hundredths of m more.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The gym has 115% more members this year than it had last year.'}], trap: wrong-factor, feedback: '115% more would be m and 1.15 times m together, which is 2.15m.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The gym has 15% as many members this year as it had last year.'}], trap: wrong-factor, feedback: '15% as many would be 0.15m, far fewer than last year.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The gym had 15% fewer members last year than it has this year.'}], trap: wrong-base, feedback: 'Last year compares with n, and m is n divided by 1.15. That is about 13% fewer.'}
+    explanation:
+      - {type: paragraph, text: '\(1.15m = m + 0.15m\), so this year is last year and 15% of last year more.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s02'}
+  - id: sat-m-pda-02-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'At a company, 40% of the employees work in the warehouse and the rest work in the office. Of the warehouse employees, 30% cycle to work. Of all the employees, 18% cycle to work.'}
+      - {type: paragraph, text: 'What percent of the office employees cycle to work?'}
+    answer:
+      kind: numeric
+      accept: ['10']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '6', trap: wrong-base, feedback: '6 is the percent of all employees who work in the office and cycle. The question asks what percent of the office that is.'}
+        - {value: '15', trap: wrong-base, feedback: '6 was divided by 40, the share of the warehouse. The office has 60% of the employees.'}
+        - {value: '12', trap: added-percents, feedback: 'This takes 30% away from 18% as if both were percents of the same group. 30% of the warehouse is 12% of everyone.'}
+    explanation:
+      - {type: paragraph, text: 'Take 100 employees. 40 work in the warehouse, and 30% of 40 is 12 cyclists. That leaves 18 - 12 = 6 cyclists among the 60 in the office:'}
+      - {type: math-display, tex: '\frac{6}{60} = 10\%'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s03'}
+  - id: sat-m-pda-02-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The table shows the populations of four towns in two years.'}
+      - type: table
+        columns: ['Town', '2015', '2025']
+        rows:
+          - ['Alder', '800', '1,000']
+          - ['Birch', '2,000', '2,300']
+          - ['Cedar', '500', '660']
+          - ['Dover', '1,500', '1,650']
+      - {type: paragraph, text: 'Which town had the greatest percent increase in population?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Cedar'}], feedback: 'Cedar grew by 160 on 500, which is 32%, more than the other three.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Birch'}], trap: percent-as-number, feedback: 'Birch added the most people, 300, but on 2,000 that is only 15%.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Alder'}], feedback: 'Alder grew by 200 on 800, which is 25%. One town grew by a larger percent.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Dover'}], feedback: 'Dover grew by 150 on 1,500, which is 10%.'}
+    explanation:
+      - {type: paragraph, text: 'Divide each increase by the 2015 population: Alder 25%, Birch 15%, Cedar 32%, Dover 10%.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s04'}
+  - id: sat-m-pda-02-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/loans.svg
+        sha256: 39f194ec27b3fec6827b9d75c56a81b30ecadce46fae87ec5d95250d06e51478
+        alt: 'Bar graph of the number of books a branch library lent in each of four months.'
+        long_description: 'The vertical axis is books lent, from 0 to 180 in steps of 30. The bars show January 120, February 90, March 150 and April 180.'
+      - {type: paragraph, text: 'The number of books lent in April was what percent greater than the number lent in January?'}
+    answer:
+      kind: numeric
+      accept: ['50']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '100/3', trap: wrong-base, feedback: 'The 60 extra books were divided by April. "Greater than the number in January" compares with January.'}
+        - {value: '150', trap: wrong-factor, feedback: 'April is 150% of January. It is that much minus 100% that April is greater.'}
+        - {value: '60', trap: percent-as-number, feedback: '60 is how many more books were lent, not a percent of January.'}
+    explanation:
+      - {type: paragraph, text: 'April is 180 - 120 = 60 books above January, and the comparison is with January:'}
+      - {type: math-display, tex: '\frac{60}{120} = 50\%'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s05'}
+  - id: sat-m-pda-02-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'After a sale begins, a shirt costs 60% of its regular price.'}
+      - {type: paragraph, text: 'Which statement is true?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The shirt is 40% off.'}], feedback: 'The price left is 60%, so 40% of the regular price was taken off.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The shirt is 60% off.'}], trap: wrong-factor, feedback: '60% is what is still paid, not what was taken off.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The shirt now costs 40% of its regular price.'}], trap: wrong-factor, feedback: '40% is the part taken off. The price now is 60% of the regular price.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The regular price is 40% more than the sale price.'}], trap: wrong-base, feedback: 'Compared with the sale price, the regular price is 100 divided by 60, about 67% more.'}
+    explanation:
+      - {type: paragraph, text: 'The regular price is 100%. A price of 60% of it is 100% - 60% = 40% lower.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s06'}
+  - id: sat-m-pda-02-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A store lowered the price of a chair by 20%. Later it wants to sell the chair at the earlier price again.'}
+      - {type: paragraph, text: 'By what percent must it raise the lowered price?'}
+    answer:
+      kind: numeric
+      accept: ['25']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '20', trap: wrong-base, feedback: '20% of the lowered price is less than the 20% that was taken off the higher price.'}
+        - {value: '80', trap: wrong-factor, feedback: '80% is what is left of the price. The rise needed is the gap between 80 and 100, compared with 80.'}
+        - {value: '125', trap: wrong-factor, feedback: '125% of the lowered price is the earlier price. The rise is the part above 100%.'}
+    explanation:
+      - {type: paragraph, text: 'Take a price of 100. It falls to 80, and going back to 100 adds 20 to 80:'}
+      - {type: math-display, tex: '\frac{20}{80} = 25\%'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_02:s07'}
