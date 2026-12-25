@@ -8,6 +8,7 @@ import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
 import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { AnswerEvent, TrainerItem } from '../src/trainer/types.ts';
+import { gradeAnswer } from '../src/trainer/grade.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
@@ -63,17 +64,24 @@ const ownFile = (page: Page, name: string) => page.evaluate(part => {
 }, name);
 const answers = async (page: Page) => (await ownFile(page, 'own/')).trimEnd().split('\n').map(line => JSON.parse(line) as AnswerEvent).filter(({ type }) => type === 'answer');
 
-/** The question on screen. Its draft names it. */
+/** The question on screen, which its draft names, with a right and a wrong answer to it: options to choose, or text to type. */
 async function question(page: Page, n: number) {
   await expect(heading(page, fill(setText.question, { n }))).toBeFocused();
-  await expect(page.locator('.TrainerChoiceRow').first()).toBeVisible();
+  await expect(page.locator('.TrainerChoiceRow, .TrainerEntry').first()).toBeVisible();
   const item = items.get((JSON.parse(await ownFile(page, 'draft.json')) as { item: string }).item)!;
   const { answer } = item;
-  if (answer.kind !== 'choice') throw new Error(`${item.id} is no choice question`);
+  const all = answer.kind === 'choice' ? answer.options.map(({ id }) => id) : [answer.accept[0], '1', '2', '3'];
+  const one = (status: 'right' | 'wrong') => all.find(given => gradeAnswer(answer, given).status === status)!;
   await page.waitForTimeout(SETTLED);
-  return { item, right: answer.options.find(({ correct }) => correct)!.id, wrong: answer.options.find(({ correct }) => !correct)! };
+  return { item, typed: answer.kind !== 'choice', right: one('right'), wrong: one('wrong') };
 }
+type Question = Awaited<ReturnType<typeof question>>;
 const option = (page: Page, id: string) => page.locator(`[data-option="${id}"]`);
+const field = (page: Page) => page.getByLabel(setText.answer, { exact: true });
+const give = (page: Page, { typed }: Question, answer: string) => typed ? field(page).fill(answer) : option(page, answer).click();
+const expectGiven = (page: Page, { typed }: Question, answer: string) =>
+  typed ? expect(field(page)).toHaveValue(answer) : expect(option(page, answer)).toHaveAttribute('aria-checked', 'true');
+const verdict = (page: Page, status: 'right' | 'wrong') => page.locator(`.TrainerVerdict--${status}`);
 const start = (page: Page) => page.getByRole('button', { name: /^Start 5 minutes/ });
 
 /** The app goes out of sight or comes back, as the system tells the page. */
@@ -120,39 +128,43 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
 
     await start(page).click();
     const first = await question(page, 1), shown = await order(page);
-    await option(page, first.wrong.id).click();
-    await expect.poll(() => ownFile(page, 'draft.json')).toContain(`"given":"${first.wrong.id}"`);
+    await give(page, first, first.wrong);
+    await expect.poll(() => ownFile(page, 'draft.json')).toContain(`"given":"${first.wrong}"`);
     await keep('03-question');
     // In the middle of a question the app is closed and opened again.
     await open(page, appUrl, host);
     await page.getByRole('button', { name: `${startText.resume}, ${startText.noneDone}` }).click();
     expect((await question(page, 1)).item.id).toBe(first.item.id);
     expect(await order(page)).toEqual(shown);
-    await expect(option(page, first.wrong.id)).toHaveAttribute('aria-checked', 'true');
+    await expectGiven(page, first, first.wrong);
     await button(page, setText.check).click();
-    await expect(page.locator('.TrainerChoiceRow--wrong')).toContainText(setText.wrong);
+    await expect(verdict(page, 'wrong')).toContainText(setText.wrong);
     await keep('04-wrong');
     await page.waitForTimeout(SETTLED);
     await button(page, setText.next).click();
 
     const second = await question(page, 2);
-    await option(page, second.right).click();
+    await give(page, second, second.right);
     await page.clock.fastForward(5 * MINUTE);
     await button(page, setText.check).click();
-    await expect(page.locator('.TrainerChoiceRow--right')).toContainText(setText.right);
+    await expect(verdict(page, 'right')).toContainText(setText.right);
     await page.waitForTimeout(SETTLED);
     await button(page, setText.finish).click();
 
     const end = heading(page, fill(skillsText.result, { right: 1, count: 2 }));
     await expect(end).toBeFocused();
     await keep('05-summary');
-    expect((await answers(page)).map(({ item, given, ok, n }) => [n, item, given, ok])).toEqual([[1, first.item.id, first.wrong.id, false], [2, second.item.id, second.right, true]]);
+    expect((await answers(page)).map(({ item, given, ok, n }) => [n, item, given, ok])).toEqual([[1, first.item.id, first.wrong, false], [2, second.item.id, second.right, true]]);
 
-    // The missed question, as it was: the same order, the same choice, its feedback.
+    // The missed question, as it was: the same order, the same answer, its feedback.
     const review = async () => {
-      await expect(page.locator('.TrainerChoiceRow--wrong')).toHaveAttribute('data-row', first.wrong.id);
+      await expect(verdict(page, 'wrong')).toBeVisible();
       expect(await order(page)).toEqual(shown);
-      await expect(page.locator('.TrainerChoiceRow--right')).toHaveAttribute('data-row', first.right);
+      if (first.typed) await expect(field(page)).toHaveValue(first.wrong);
+      else {
+        await expect(page.locator('.TrainerChoiceRow--wrong')).toHaveAttribute('data-row', first.wrong);
+        await expect(page.locator('.TrainerChoiceRow--right')).toHaveAttribute('data-row', first.right);
+      }
       await expect(page.getByRole('region', { name: setText.explanation })).toBeVisible();
     };
     await page.getByRole('region', { name: skillsText.missed }).getByRole('button').click();
@@ -163,7 +175,7 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await way(page, trainerText.skills).click();
     // Only programs with questions are offered: a row for each of their skills, and a filter for each beside the one for all.
     await expect(page.locator('.SkillRow')).toHaveCount(new Set([...items.values()].map(({ skill }) => skill)).size);
-    await expect(page.getByRole('radio')).toHaveCount(RELEASE_PROGRAMS.length + 1);
+    await expect(page.getByRole('radio')).toHaveCount(RELEASE_PROGRAMS.length > 1 ? RELEASE_PROGRAMS.length + 1 : 0);
     await keep('06-skills');
     const titles = await page.locator('.SkillRow__title').allTextContents();
     let missed = '';
@@ -198,10 +210,10 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await keep('10-sheet-end');
     await page.locator('.Sheet__checks').getByRole('button').click();
     for (let n = 1; ; n += 1) {
-      const { right } = await question(page, n);
-      await option(page, right).click();
+      const check = await question(page, n);
+      await give(page, check, check.right);
       await button(page, setText.check).click();
-      await expect(page.locator('.TrainerChoiceRow--right')).toContainText(setText.right);
+      await expect(verdict(page, 'right')).toContainText(setText.right);
       await page.waitForTimeout(SETTLED);
       const last = await button(page, setText.finish).count() > 0;
       await button(page, last ? setText.finish : setText.next).click();
@@ -257,11 +269,11 @@ test('a set started hours after the last one runs, for only time away from it co
   await begin(page, appUrl, 'browser');
   await start(page).click();
   for (const n of [1, 2]) {
-    const { right } = await question(page, n);
-    await option(page, right).click();
+    const asked = await question(page, n);
+    await give(page, asked, asked.right);
     await page.clock.fastForward(5 * MINUTE);
     await button(page, setText.check).click();
-    await expect(page.locator('.TrainerChoiceRow--right')).toBeVisible();
+    await expect(verdict(page, 'right')).toBeVisible();
     await page.waitForTimeout(SETTLED);
     await button(page, n === 1 ? setText.next : setText.finish).click();
   }
@@ -270,9 +282,9 @@ test('a set started hours after the last one runs, for only time away from it co
   await page.clock.fastForward(13 * 60 * MINUTE);
   await page.goBack();
   await start(page).click();
-  const { right } = await question(page, 1);
-  await option(page, right).click();
-  await expect(option(page, right)).toHaveAttribute('aria-checked', 'true');
+  const next = await question(page, 1);
+  await give(page, next, next.right);
+  await expectGiven(page, next, next.right);
   await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
 });
 
@@ -280,8 +292,8 @@ test('inside the app an answer saved by the "Try again" on Start is not written 
   await page.setViewportSize({ width: 412, height: 915 });
   await begin(page, appUrl, 'linux');
   await start(page).click();
-  const { wrong } = await question(page, 1);
-  await option(page, wrong.id).click();
+  const asked = await question(page, 1);
+  await give(page, asked, asked.wrong);
   // The disk is full.
   await page.evaluate(() => window.native!.fail('append', 'no-space'));
   await button(page, setText.check).click();
@@ -293,7 +305,7 @@ test('inside the app an answer saved by the "Try again" on Start is not written 
   await button(page, syncStates.unsaved.action).click();
   await expect(page.getByText(syncStates.unsaved.words)).toHaveCount(0);
   await page.getByRole('button', { name: `${startText.resume}, 1 done` }).click();
-  await expect(page.locator('.TrainerChoiceRow--wrong')).toBeVisible();
+  await expect(verdict(page, 'wrong')).toBeVisible();
   await expect(page.getByText(setText.unsaved)).toHaveCount(0);
   await expect(page.getByRole('button', { name: trainerText.tryAgain })).toHaveCount(0);
   expect(await answers(page)).toHaveLength(1);
@@ -349,18 +361,18 @@ test('inside the app the screen stays on only for a question, and going out of s
   const sent = () => page.evaluate(() => [...window.native!.shared.values()].join('').split('\n').filter(line => line.includes('"type":"answer"')).length);
   expect(await awake()).toBe(false);
   await start(page).click();
-  const { wrong } = await question(page, 1);
+  const asked = await question(page, 1);
   expect(await awake()).toBe(true);
   await see(page, false);
   await expect.poll(awake).toBe(false);
   await see(page, true);
   await expect.poll(awake).toBe(true);
 
-  await option(page, wrong.id).click();
+  await give(page, asked, asked.wrong);
   // Time stands still, so that only going out of sight can bring the answer into the folder.
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await button(page, setText.check).click();
-  await expect(page.locator('.TrainerChoiceRow--wrong')).toBeVisible();
+  await expect(verdict(page, 'wrong')).toBeVisible();
   expect(await sent()).toBe(0);
   await see(page, false);
   await expect.poll(sent).toBe(1);
@@ -369,7 +381,7 @@ test('inside the app the screen stays on only for a question, and going out of s
   await page.waitForTimeout(SETTLED);
   await button(page, setText.next).click();
   const second = await question(page, 2);
-  await option(page, second.right).click();
+  await give(page, second, second.right);
   await see(page, false);
   await expect.poll(() => ownFile(page, 'draft.json')).toContain(`"given":"${second.right}"`);
   await see(page, true);

@@ -1,0 +1,63 @@
+{
+ "items": {
+  "bc-u1-ivt-s01": {
+   "hash": "1fc4c0382c3df0757fa32ea9195de56657b36d4a99fd691205e47f86b02f140a",
+   "rev": 1
+  },
+  "bc-u1-ivt-s02": {
+   "hash": "b5c7dce39f7c6de62e00f4dacb191efd554b75caaec8421d3cbf913fa34954a1",
+   "rev": 1
+  },
+  "bc-u1-ivt-s03": {
+   "hash": "f55981a3953f161ab1562b9a3d341708eda558e2987025580c3b497c26002109",
+   "rev": 1
+  },
+  "bc-u1-ivt-s04": {
+   "hash": "112136127fc758aa8d6bd5c588e55bd6a6c03265ab0c7517464794feaaebac64",
+   "rev": 1
+  },
+  "bc-u1-ivt-s05": {
+   "hash": "62942eab321224ba8b66288213407d9b347e1a1f720c9aaed69adeae68b3598f",
+   "rev": 1
+  },
+  "bc-u1-ivt-s06": {
+   "hash": "2f42b891a312f58b41c9be57c833723cb76cb09e4e28ca9d365abffa84180143",
+   "rev": 1
+  },
+  "bc-u1-ivt-s07": {
+   "hash": "3ab76b1e1f0216dc6d6aa9138faf87ab163616e9baddda2bbfae714a466a79e6",
+   "rev": 1
+  },
+  "bc-u1-ivt-s08": {
+   "hash": "bb134ac7867278894b53d3e50ffcf381d0f115bb58140b994802cd788a60145f",
+   "rev": 1
+  },
+  "bc-u1-ivt-s09": {
+   "hash": "a278b594af0d93337b752977e6d3f709cf6a5584ef0dfbed4dc57067d6bde812",
+   "rev": 1
+  },
+  "bc-u1-ivt-s10": {
+   "hash": "f9836cb0b3caf14fe023fc1f52876898e751bd2861d98d923014b4c8e45cc108",
+   "rev": 1
+  },
+  "bc-u1-ivt-s11": {
+   "hash": "67e289938db66c9201328580ed6d317c33e50c9e5a4a8722031490cb47808503",
+   "rev": 1
+  },
+  "bc-u1-ivt-s12": {
+   "hash": "a5f5ce6bf78a10ce41600d0691662991b210a06aa3e57c55c086bd7cb5eb707a",
+   "rev": 1
+  },
+  "bc-u1-ivt-s13": {
+   "hash": "7531042b9585c1a58be04294c5b9e71cafc7282d39c528725f98b36f75ab4492",
+   "rev": 1
+  },
+  "bc-u1-ivt-s14": {
+   "hash": "bd9c5dfdc0eba4190b1dde9048a88b6a5a5b18e63f7576f0b423efa2d7cac283",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u1-ivt",
+ "templates": {}
+}

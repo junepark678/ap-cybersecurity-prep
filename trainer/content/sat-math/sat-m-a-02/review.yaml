@@ -1,0 +1,210 @@
+schema_version: 1
+skill: sat-m-a-02
+reviews:
+- item: sat-m-a-02-t2e-018
+  rev: 1
+  hash: 34ee3fca4c85e68f079b0360fc45c58ba2039ebf096fc7d0e18e045c03b18b65
+  author: sonnet-5.6
+  solver: luna
+  given: '381'
+  agrees: true
+  note: 'level: easy; 300+9(9)=381 followers'
+  ruling: null
+- item: sat-m-a-02-t2m-035
+  rev: 1
+  hash: 6ca5e192f3c995ee72015ae1411e0e5df307516e0587f6b8ab823d1251759ef5
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: easy; (340-220)/12=10 hours'
+  ruling: null
+- item: sat-m-a-02-t1e-035
+  rev: 1
+  hash: 6641c7dcbc996f84d03025cb5f0b692d354e58ed9ae2bebb01388f8f6c5f99e7
+  author: sonnet-5.6
+  solver: luna
+  given: '-27'
+  agrees: true
+  note: 'level: easy; substitute 4: f(4)=-7(4)+1=-27.'
+  ruling: null
+- item: sat-m-a-02-t1e-037
+  rev: 1
+  hash: c38ec19cc71c5d58e41704dcb0e553dc9494bff2cb62f4d28f4d747c415e1dab
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; f(-2)=-5(-2)-6=4.'
+  ruling: null
+- item: sat-m-a-02-t1e-040
+  rev: 1
+  hash: b43c305b92768b04c2c2da11f17de63cf451edb7428f1c7a77f48ca95e383be7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; initial height is 6 and sinking gives slope -13, so B(t)=6-13t.'
+  ruling: null
+- item: sat-m-a-02-t1m-037
+  rev: 1
+  hash: 1f1e848b190b88f7554b8a61a1f0bab2b9393ae5602f19e95dbf6e6a7bab9c76
+  author: sonnet-5.6
+  solver: luna
+  given: '72'
+  agrees: true
+  note: 'level: easy; slope -9 over an 8-unit increase changes output by -9(8)=-72, a decrease of 72.'
+  ruling: null
+- item: sat-m-a-02-t1m-030
+  rev: 1
+  hash: 02c820fad30b0cd90cb299a1735426c6d02c8d034650f044805061ff63c486cd
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: easy; slope 8 times the 4-unit input increase gives output increase 32.'
+  ruling: null
+- item: sat-m-a-02-t1m-035
+  rev: 1
+  hash: e8f1c1a57b1d0034c77e0d2d00fafdc6e76290a04c8af03117564a2957f796df
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; table slope is (14-(-2))/(3-1)=8 and intercept is -10, so f(x)=8x-10.'
+  ruling: null
+- item: sat-m-a-02-t2e-028
+  rev: 1
+  hash: faf56d0b150525e2c4365588eeb98954624c9b704d55e4ff65773599c93500f8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; set y=0: -x/4+4=0 gives x=16, the x-intercept (16,0).'
+  ruling: null
+- item: sat-m-a-02-t2e-033
+  rev: 1
+  hash: 5491f414d15d8991eb846f12376f7d3e9a1babb34aa3030c5457037af6cd1ad2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; at x=0 the function value is -5, so the y-intercept is (0,-5).'
+  ruling: null
+- item: sat-m-a-02-t2e-019
+  rev: 1
+  hash: e069e9c0834ee7f883d20dca1db12246fbef5954ea1b0b34c9a5b72173e0378e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; C(21)=0 states there are zero cans 21 days after filling.'
+  ruling: null
+- item: sat-m-a-02-t2e-036
+  rev: 1
+  hash: 842ed5dab921bc4f20db18386f21d6439dcbd82ff9482617ea0f10536b4154cb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; D(1)=95 means that one hour after departure 95 miles remain.'
+  ruling: null
+- item: sat-m-a-02-t2e-038
+  rev: 1
+  hash: 1de47831bdcdf41f5d39559c9aba5abcd1aa7d51e1c2020d83f4a3bf60292846
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the constant term 44 is the number of pages left at h=0, when the reader starts.'
+  ruling: null
+- item: sat-m-a-02-t2h-024
+  rev: 1
+  hash: 861c42883a3ab47bc51e25ccad4121c489e64981369bbc1cbc3d911fb6e09fe7
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; g has slope -5 and g(x)=-5x+80, so 2x-4=-5x+80 gives x=12.'
+  ruling: null
+- item: sat-m-a-02-t2h-007
+  rev: 1
+  hash: 11fe90e3795a3b93fcaa5e2a6f37ff2ffe0b1fe41debc5fd65d7b40be4ed6138
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; shifting left 4 gives g(x)=f(x+4)=4x+9, whose y-intercept is 9.'
+  ruling: null
+- item: sat-m-a-02-t2h-025
+  rev: 1
+  hash: f3b0a97efb0c48ceea2605d701727f50fc1afb4065c3e83351b6668885f08f2b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; linear slope is 14/2=7 and f(-2)=-11 fixes intercept 3, so f(x)=7x+3.'
+  ruling: null
+- item: sat-m-a-02-t2e-010
+  rev: 1
+  hash: 3165d0a9087043baef1c1e2774f6b818fec6f7c9de71a7ce82a0695234eb65a6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; P(13)=0 means no pages remain after 13 hours, so the reader finishes then.'
+  ruling: null
+- item: sat-m-a-02-s01
+  rev: 1
+  hash: 7e9044b14dbf1ba2c1f94b655440e9752d60f5d9898c69918bff5398a169d15c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; constant weekly growth adds a fixed amount over time.'
+  ruling: null
+- item: sat-m-a-02-t1e-023
+  rev: 1
+  hash: e3aecdec5e48ac4817171ace6ff413e512a65244083b16a31f29558edabd0931
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; solve 2x + 10 = 26.'
+  ruling: null
+- item: sat-m-a-02-t1e-022
+  rev: 1
+  hash: fbe5e1659ee7eccae01f831e966e49c477a9c95f63793579c451069a2eb15b8f
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: easy; solve -7x + 3 = -39.'
+  ruling: null
+- item: sat-m-a-02-t1h-003
+  rev: 1
+  hash: ccaf641cc49e34eb363862c1e50f5ba8e448c882aeda71dc7e92688ab879ce73
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: medium; increase of 25 over 5 input units gives slope 5.'
+  ruling: null
+- item: sat-m-a-02-t1m-032
+  rev: 1
+  hash: 1f737cd0496acfaee1cdb3a03c12330ed0440fab8391d52bfd6660b149bf9130
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; slope from the two points is 6, then advance one input unit from f(3).'
+  ruling: null
+- item: sat-m-a-02-t2m-016
+  rev: 1
+  hash: 591e6431ed27f3acbf4416c72578dcae686cf8bd4640aa4a2c7f3b4a7e80bf1d
+  author: sonnet-5.6
+  solver: luna
+  given: 13/5
+  agrees: true
+  note: 'level: easy; set 5x - 13 = 0.'
+  ruling: null

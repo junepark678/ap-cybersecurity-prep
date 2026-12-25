@@ -1,0 +1,499 @@
+schema_version: 1
+skill: sat-m-pda-02
+reviews:
+- item: sat-m-pda-02-t1e-035
+  rev: 1
+  hash: da57adbcb8119bbae6327ff3096bc1b39fd42036f1175a30f8ebd6c1c1f91440
+  author: sonnet-5.6
+  solver: luna
+  given: '299'
+  agrees: true
+  note: 'level: easy; 0.65 × 460 = 299 cats; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-014
+  rev: 1
+  hash: 1173c06377f977d7b9b0aacaf294af3d2c5bbb66dbcb59c2f8c3aaa4f8a53463
+  author: sonnet-5.6
+  solver: luna
+  given: '240'
+  agrees: true
+  note: 'level: easy; noncats are 64%: 0.64 × 375 = 240; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-024
+  rev: 1
+  hash: b966cb172773db6b7aff3a66c6f3ec808b7b5706401dc6964e6a911833e3e0fa
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: easy; 0.12 × 250 = 30 mysteries; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-016
+  rev: 1
+  hash: fbe66cf0a93d568f1919177e0c9964e727a9991ef972295a72a75f806d7f153f
+  author: sonnet-5.6
+  solver: luna
+  given: '91'
+  agrees: true
+  note: 'level: easy; nonmysteries are 28%: 0.28 × 325 = 91; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-022
+  rev: 1
+  hash: 93fcce664c9d551f9c50583102b6eedfe4d0e87361c8a042f8573aba014783e1
+  author: sonnet-5.6
+  solver: luna
+  given: '240'
+  agrees: true
+  note: 'level: easy; 0.64 × 375 = 240 electric cars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-019
+  rev: 1
+  hash: 1ce794bdc3bf4b7d2e361dec03e34320653f79d5d7f006d4f59b5495a406ac4f
+  author: sonnet-5.6
+  solver: luna
+  given: '266'
+  agrees: true
+  note: 'level: easy; non-electric cars are 76%: 0.76 × 350 = 266; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-026
+  rev: 1
+  hash: be87bb94dbf42005f8ef4c39b85cb99d32c85311ae832db088ab6b6a1e8ffeb2
+  author: sonnet-5.6
+  solver: luna
+  given: '143'
+  agrees: true
+  note: 'level: easy; 0.65 × 220 = 143 drummers; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-006
+  rev: 1
+  hash: 69001fbe5e808c8e51c3b841367b1e6294d5ac43dde3069af5c8a397ae4d8e4f
+  author: sonnet-5.6
+  solver: luna
+  given: '266'
+  agrees: true
+  note: 'level: easy; nondrummers are 95%: 0.95 × 280 = 266; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-018
+  rev: 1
+  hash: 211415af84b86de30b5ddd7f4b82ec773d945b634a2d885f7f4df047f6709c0c
+  author: sonnet-5.6
+  solver: luna
+  given: '288'
+  agrees: true
+  note: 'level: easy; 0.64 × 450 = 288 blueberry muffins; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-040
+  rev: 1
+  hash: 2ff0a750bd04eb1969a858ada8b1efe111d3897e1e04b9e46604c79f881acfe4
+  author: sonnet-5.6
+  solver: luna
+  given: '99'
+  agrees: true
+  note: 'level: easy; non-blueberry muffins are 45%: 0.45 × 220 = 99; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-036
+  rev: 1
+  hash: 19a525070cbcc655bc4aeea460457f98751339ddf1f9bff3b8692974d457d338
+  author: sonnet-5.6
+  solver: luna
+  given: '33'
+  agrees: true
+  note: 'level: easy; 0.15 × 220 = 33 ferns; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-001
+  rev: 1
+  hash: aa63185c58d81fe8d09f061b357ec51963f975d4721037b42394ffcefe1b2d8d
+  author: sonnet-5.6
+  solver: luna
+  given: '63'
+  agrees: true
+  note: 'level: easy; nonferns are 35%: 0.35 × 180 = 63; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-011
+  rev: 1
+  hash: c59b5c3edaf81f24848b252d81875ad6d07782ac48f8b4d98d4d9493f8c39d69
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: easy; 99 ÷ 275 = 0.36, so cats are 36%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-015
+  rev: 1
+  hash: 8a514fcb6b3f17028216fca3d2084197cd5a839391b410cf3d6739157c092b64
+  author: sonnet-5.6
+  solver: luna
+  given: '76'
+  agrees: true
+  note: 'level: easy; nonmysteries are 95 of 125, and 95 ÷ 125 = 76%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-023
+  rev: 1
+  hash: 4920b022e49c5554b062d498755f76f402678c2b6e27c14127e10bde70e0c403
+  author: sonnet-5.6
+  solver: luna
+  given: '35'
+  agrees: true
+  note: 'level: easy; 91 ÷ 260 = 0.35, so electric cars are 35%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-010
+  rev: 1
+  hash: 3dd0217ebe69ae6249f7cdf18ba5127b84838f9c7fdad7821a70500eeebed4fc
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; nonelectric cars are 6 of 40, so 6 ÷ 40 = 15%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-017
+  rev: 1
+  hash: f3d19853885650090c33662d96c22c41f7380b82ae7868f4d8b039215d7479a4
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: easy; 12 ÷ 50 = 0.24, so drummers are 24%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-002
+  rev: 1
+  hash: 21cf3eaa4839fb574eeffbc248bd9d736d051e94640d8f6841419b9ca5267e2d
+  author: sonnet-5.6
+  solver: luna
+  given: '35'
+  agrees: true
+  note: 'level: easy; nondrummers are 126 of 360, and 126 ÷ 360 = 35%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-031
+  rev: 1
+  hash: 2954128cdc2048a955b414727381ddddb0efe95c36aabd5c9ca4f239a776da8c
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; non-blueberry muffins are 21 of 140, so 21 ÷ 140 = 15%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1e-037
+  rev: 1
+  hash: 924c1f79ada25cf025e8f4266eec2e62feaf9ad8fbfa055be8d99684a14e23b4
+  author: sonnet-5.6
+  solver: luna
+  given: '76'
+  agrees: true
+  note: 'level: easy; nonferns are 247 of 325, so 247 ÷ 325 = 76%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1h-010
+  rev: 1
+  hash: 3b2187ff98f50938b3f57377c710f4edd4afda5f36aba4b9152b5d0b3733b2c5
+  author: sonnet-5.6
+  solver: luna
+  given: '400'
+  agrees: true
+  note: 'level: medium; 125% greater means 2.25 times morning, so 900 ÷ 2.25 = 400; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1h-017
+  rev: 1
+  hash: ea2a5a4de34896016a4977d0fafd05ff9ed39e316fe32d055b99f5c1e71ebe8d
+  author: sonnet-5.6
+  solver: luna
+  given: '120'
+  agrees: true
+  note: 'level: medium; 160% greater means 2.6 times April, so 312 ÷ 2.6 = 120; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1h-011
+  rev: 1
+  hash: 35968deb12aa98e839fae6035701a67300ab0162dab78d6befeae4bf53612780
+  author: sonnet-5.6
+  solver: luna
+  given: '380'
+  agrees: true
+  note: 'level: medium; 125% greater means 2.25 times last year, so 855 ÷ 2.25 = 380; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1h-018
+  rev: 1
+  hash: e9327a29682aeaba4f4640d0d83e82d22f115459b5f10e56300f078132f38299
+  author: sonnet-5.6
+  solver: luna
+  given: '120'
+  agrees: true
+  note: 'level: medium; 110% greater means 2.1 times Friday, so 252 ÷ 2.1 = 120; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1h-019
+  rev: 1
+  hash: 3261d83745337f99d9d8d7c62d05d5e048badd48adebdccd4dc6e88f248395f6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; c = 1.25 × 1.5a = 1.875a, hence a = c/1.875; B states c/1.875.'
+  ruling: null
+- item: sat-m-pda-02-t1h-002
+  rev: 1
+  hash: fa125204bf93ca411456e04eb6fe2781eb641dab364619c0896d0098e7996db5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; c = 0.50 × 0.75a = 0.375a; A states 0.375a.'
+  ruling: null
+- item: sat-m-pda-02-t1m-014
+  rev: 1
+  hash: 2c395ce0a3ebceaaa2e913d4c266a38cdc2c22ffdb2982d65e794a0fee82c83c
+  author: sonnet-5.6
+  solver: luna
+  given: '220'
+  agrees: true
+  note: 'level: medium; total = 187 ÷ 0.85 = 220 books; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-030
+  rev: 1
+  hash: aa8342677dda80010c7423116696fe0a1a973f3bb11229e8f55c0e73708dcf1e
+  author: sonnet-5.6
+  solver: luna
+  given: '120'
+  agrees: true
+  note: 'level: medium; total = 6 ÷ 0.05 = 120 cars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-034
+  rev: 1
+  hash: cd74ff2ba37bb359ea0782002d40c4362cf5bc3c25ffb971d10ec9f2a2d24b82
+  author: sonnet-5.6
+  solver: luna
+  given: '125'
+  agrees: true
+  note: 'level: medium; total = 15 ÷ 0.12 = 125 members; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-007
+  rev: 1
+  hash: 9d76b30fc6a88da863b5fcd5166556dceee3b5c9759ab767678977ac120ec544
+  author: sonnet-5.6
+  solver: luna
+  given: '280'
+  agrees: true
+  note: 'level: medium; total = 14 ÷ 0.05 = 280 muffins; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-018
+  rev: 1
+  hash: be2f38605dde4af645582089a41c67707cb28c7368d8f296a2d9a6af6a055e67
+  author: sonnet-5.6
+  solver: luna
+  given: '48'
+  agrees: true
+  note: 'level: medium; total = 272 ÷ 0.85 = 320, so 15% noncats = 48; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-025
+  rev: 1
+  hash: 54ecb4f6de1674ec4962775d267aaf3fde32b5aad957477aaed960afd63d4a26
+  author: sonnet-5.6
+  solver: luna
+  given: '132'
+  agrees: true
+  note: 'level: medium; total = 108 ÷ 0.45 = 240, so 55% nonelectric = 132; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-020
+  rev: 1
+  hash: dd5c1a118efe0b6720f6c45c39c1df14239a63487adab94a2ef2303070ce882a
+  author: sonnet-5.6
+  solver: luna
+  given: '91'
+  agrees: true
+  note: 'level: medium; total = 49 ÷ 0.35 = 140, so 65% non-blueberry = 91; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-033
+  rev: 1
+  hash: 877366b04d5f25ed94294f2dd4e99b2ead5cd1d692c6709f9a1046a789673ec5
+  author: sonnet-5.6
+  solver: luna
+  given: '323'
+  agrees: true
+  note: 'level: medium; total = 102 ÷ 0.24 = 425, so 76% nonferns = 323; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-016
+  rev: 1
+  hash: a9381cfa10b77c436d8881795145a5b87f029829dd1b4797d2f4769a3db4fe1f
+  author: sonnet-5.6
+  solver: luna
+  given: '75'
+  agrees: true
+  note: 'level: medium; total = 18 ÷ 0.24 = 75 plants; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-036
+  rev: 1
+  hash: 59fce42d036d0429256b783f62f603b01d825e4f717f4cdea72bf28e223f8404
+  author: sonnet-5.6
+  solver: luna
+  given: '504'
+  agrees: true
+  note: 'level: easy; 140% of 360 = 1.4 × 360 = 504; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-022
+  rev: 1
+  hash: 68807c51c84ca10b27c1f536febdab0481bb12f3e86a2691cb2f55375a34255e
+  author: sonnet-5.6
+  solver: luna
+  given: '910'
+  agrees: true
+  note: 'level: easy; 250% greater means 350% of April: 3.5 × 260 = 910; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-040
+  rev: 1
+  hash: f13d2f014074be354775c847c601a51fd53e3437981d576a5d2aa2bc2e198b3a
+  author: sonnet-5.6
+  solver: luna
+  given: '520'
+  agrees: true
+  note: 'level: easy; 160% greater means 260% of Friday: 2.6 × 200 = 520; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-035
+  rev: 1
+  hash: 6f757aeb241452dfefb313d216123b8b2a59478c24b74e0f076a2ae20370bb23
+  author: sonnet-5.6
+  solver: luna
+  given: '300'
+  agrees: true
+  note: 'level: easy; 250% of 120 = 2.5 × 120 = 300; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-038
+  rev: 1
+  hash: 55d8be89519fd12c88562199a31c4798cc28dfad891e4d84fa58f82770f29136
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: easy; decrease is 26 of 260, and 26 ÷ 260 = 10%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-013
+  rev: 1
+  hash: 55da483880e82b74f8324797e6c7c997370e7ac4814a21b293c8ff5eb9f6b3b9
+  author: sonnet-5.6
+  solver: luna
+  given: '40'
+  agrees: true
+  note: 'level: easy; increase is 72 of 180, and 72 ÷ 180 = 40%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-019
+  rev: 1
+  hash: 7ea07955bda2fcbbceb9a37b7f9eb4e9342d5481033698e54d5d75f9f19f35be
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: easy; increase is 70 of 280, and 70 ÷ 280 = 25%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t1m-037
+  rev: 1
+  hash: 9af9f270dadb31e8233916649c1b231d6ebe7a4a1006aa00c92ee712765b8b5f
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: easy; increase is 75 of 300, and 75 ÷ 300 = 25%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2e-026
+  rev: 1
+  hash: ed885b34c749a6487a0183bc0ff21d673a0b08454bf3651afb0e9c56fff51fb7
+  author: sonnet-5.6
+  solver: luna
+  given: '506'
+  agrees: true
+  note: 'level: easy; increase by 15% means multiply by 1.15: 440 × 1.15 = 506; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2e-023
+  rev: 1
+  hash: c9ba502649aba483bce392e3c42fbef2c5d326adb2ef47ccef5dd2aa07e2f368
+  author: sonnet-5.6
+  solver: luna
+  given: '130'
+  agrees: true
+  note: 'level: easy; decrease by 35% leaves 65%: 200 × 0.65 = 130; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2e-016
+  rev: 1
+  hash: 641b58c213788a8a07d7b7bddf60b68ead920195f7cb98adf4b6d80a88231e5d
+  author: sonnet-5.6
+  solver: luna
+  given: '0.82'
+  agrees: true
+  note: 'level: easy; an 18% reduction leaves multiplier 1 − 0.18 = 0.82; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2e-037
+  rev: 1
+  hash: 55ab6f181eda6d0d20138b7de4ad062ad4ec6a5c961371b0b7546d55fe904d2a
+  author: sonnet-5.6
+  solver: luna
+  given: '266'
+  agrees: true
+  note: 'level: easy; 30% off leaves 70%: 380 × 0.70 = 266 dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2h-023
+  rev: 1
+  hash: 3df7a069e110f3c6b7f8589e5a020571fabd593006b9c0922d90a34dddfd26ac
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: hard; 1.40(1 − r) = 1.05 gives 1 − r = 0.75, so r = 25%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2h-027
+  rev: 1
+  hash: 42aad42cb37fa53aecafcb94736a8b26a2d23279c344147ff556172f697f3800
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: hard; 0.80(1 + r) = 1.20 gives 1 + r = 1.50, so r = 50%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2h-018
+  rev: 1
+  hash: 48cebf9c53edc357ca56656fe7ba53ecb97283936ebc6a0901cef517ec48d47f
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: medium; successive multipliers give 1.30 × 0.90 = 1.17, a 17% increase; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2h-001
+  rev: 1
+  hash: 1466f50d0dc59d31075b6d49cb5f2ff9dd9893a6b31ec6747094cf70b1175b23
+  author: sonnet-5.6
+  solver: luna
+  given: '80'
+  agrees: true
+  note: 'level: medium; successive reductions leave 0.50 × 0.40 = 0.20, so 80% less; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2m-005
+  rev: 1
+  hash: 73b6e3db3df0a080aa2c4f4a39393e0b2c59c4e53904600bf4837ef8ed9935af
+  author: sonnet-5.6
+  solver: luna
+  given: '250'
+  agrees: true
+  note: 'level: medium; pretax price × 1.08 = 270, so pretax price = 270 ÷ 1.08 = 250 dollars; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-02-t2m-009
+  rev: 1
+  hash: 245f3d0e219a3baa5f425ea3ae9b644e21fcf03fd1ce732029e6ee870634db72
+  author: sonnet-5.6
+  solver: luna
+  given: '205'
+  agrees: true
+  note: 'level: easy; half-price is 102.50, so original price = 2 × 102.50 = 205 dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2m-002
+  rev: 1
+  hash: 2d5c6bf2b6781fb91fffc6557c0a8b199ddfd30518a1cc4560c34d015347e94e
+  author: sonnet-5.6
+  solver: luna
+  given: '165'
+  agrees: true
+  note: 'level: medium; original price × 1.15 = 189.75, so 189.75 ÷ 1.15 = 165 dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-02-t2m-019
+  rev: 1
+  hash: e7f6ff4a552f69e27c54f786de087a2af8c9699d346ddf377bb93f0463db2103
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; apply discount then tax: 0.85x × 1.07 = 0.85 × 1.07x; C states this expression.'
+  ruling: null

@@ -1,0 +1,68 @@
+schema_version: 1
+skill: sat-m-pda-02
+rev: 1
+title: Percentages
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First ask what the percent is a percent of: that amount is 100%. To find p% of N, multiply N by p hundredths. A rise of p% multiplies by 1 + p/100 and a cut by 1 − p/100, so “p% greater than” is not “p% of”.'
+  - type: paragraph
+    text: 'To go back to an earlier amount, divide by the multiplier. Two changes in a row multiply their factors, because the second percent is taken of the new amount. A percent change is the difference divided by the old amount.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A coat’s price is raised by 20% and then cut by 20%. Which statement about the final price is true?'
+      - type: paragraph
+        text: '1. It equals the original price.'
+      - type: paragraph
+        text: '2. It is 4% less than the original price.'
+      - type: paragraph
+        text: '3. It is 4% more than the original price.'
+      - type: paragraph
+        text: '4. It is 40% less than the original price.'
+    steps:
+      - do: [{type: paragraph, text: 'Multiply the factors: 1.2 · 0.8 = 0.96. The price ends at 96% of where it began, choice 2.'}]
+        why: 'The cut is taken of the raised price.'
+      - do: [{type: paragraph, text: 'Rule out choice 1.'}]
+        why: '20% of the higher price is more money than 20% of the original.'
+      - do: [{type: paragraph, text: 'Rule out choice 3. It has the right size and the wrong direction.'}]
+        why: '0.96 is below 1, so the price fell.'
+      - do: [{type: paragraph, text: 'Rule out choice 4. It adds the two percents as two cuts.'}]
+        why: 'One change was a rise, and percents of different amounts do not add.'
+    answer: [{type: paragraph, text: '4% less than the original, choice 2.'}]
+  - prompt:
+      - type: paragraph
+        text: 'Eighteen students in a club walk to school, and they are 60% of the club. How many students in the club do not walk?'
+      - type: paragraph
+        text: '1. 30'
+      - type: paragraph
+        text: '2. 12'
+      - type: paragraph
+        text: '3. 7.2'
+      - type: paragraph
+        text: '4. 22'
+    steps:
+      - do: [{type: paragraph, text: 'The whole club is 18 ÷ 0.6 = 30, so 30 − 18 = 12 do not walk, choice 2.'}]
+        why: '18 is the part, so dividing by 0.6 gives the whole.'
+      - do: [{type: paragraph, text: 'Rule out 30. It is the whole club.'}]
+        why: 'The question asks for those who do not walk.'
+      - do: [{type: paragraph, text: 'Rule out 7.2. It takes 40% of 18.'}]
+        why: 'The 40% is of the whole club, and students are not split.'
+      - do: [{type: paragraph, text: 'Rule out 22. It treats 40% as 40 − 18 students.'}]
+        why: 'A percent is not a count.'
+    answer: [{type: paragraph, text: '12 students, choice 2.'}]
+traps:
+  - id: wrong-base
+    wrong: 'Take the percent of the wrong amount, such as the new price when the old one is meant.'
+    right: 'Name the amount that is 100% before you calculate.'
+  - id: percent-as-number
+    wrong: 'Add, subtract or compare a percent as if it were a count or a number of dollars.'
+    right: 'Turn the percent into an amount of its own base first.'
+  - id: added-percents
+    wrong: 'Add or subtract percents that belong to different amounts.'
+    right: 'Multiply the factors, one change after another.'
+  - id: wrong-factor
+    wrong: 'Mix up “p% of”, “p% more” and “p% off”, or a multiplier and the change it makes.'
+    right: 'Write the multiplier: p% of is p/100, p% more is 1 + p/100, p% off is 1 − p/100.'
+checks: [sat-m-pda-02-s03, sat-m-pda-02-s07]
+see_also: []

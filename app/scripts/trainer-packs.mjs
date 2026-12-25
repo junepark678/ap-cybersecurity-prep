@@ -15,7 +15,7 @@ import { walk } from './check-no-python-files.mjs';
  * program. The change that lands a program's last content adds its name. Were the list empty, the desktop release would
  * carry no Trainer and a Trainer-only release would be refused.
  */
-export const RELEASE_PROGRAMS = ['cy', 'sat-rw'];
+export const RELEASE_PROGRAMS = ['cy', 'sat-rw', 'sat-math'];
 
 export const FIXTURE_BANK = resolve(import.meta.dirname, '../e2e/fixtures/trainer/compiled');
 

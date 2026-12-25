@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u2-definition
+rev: 1
+title: Derivative as a limit of difference quotients
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Look for a change of \(f\) over a change of \(x\). Find the function, then the number \(a\) that stays fixed.'
+  - type: paragraph
+    text: '\(f''(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}\). If the step or the bottom is not exactly this, match it and keep the factor.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Evaluate \(\lim_{h \to 0} \frac{\sqrt{9 + h} - 3}{h}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Here \(f(x) = \sqrt{x}\) and \(a = 9\), since \(f(a) = 3\).'}]
+        why: 'The top is \(f(a + h) - f(a)\).'
+      - do: [{type: paragraph, text: 'So the limit is \(f''(9)\).'}]
+        why: 'No algebra is needed once the function is named.'
+      - do: [{type: paragraph, text: '\(f''(x) = \frac{1}{2\sqrt{x}}\), so \(f''(9) = \frac{1}{6}\).'}]
+        why: 'Use the derivative rule, then put in \(a\).'
+    answer: [{type: paragraph, text: '\(\frac{1}{6}\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Evaluate \(\lim_{h \to 0} \frac{(1 + 4h)^{3} - 1}{h}\).'
+    steps:
+      - do: [{type: paragraph, text: 'With \(f(x) = x^{3}\) and \(a = 1\), the step on top is \(4h\), not \(h\).'}]
+        why: 'The bottom must equal the step for the definition.'
+      - do: [{type: paragraph, text: 'Write it as \(4 \cdot \frac{f(1 + 4h) - f(1)}{4h}\).'}]
+        why: 'Multiply and divide by 4.'
+      - do: [{type: paragraph, text: 'The quotient tends to \(f''(1) = 3\), so the limit is \(12\).'}]
+        why: 'As \(h \to 0\), so does \(4h\).'
+    answer: [{type: paragraph, text: '12'}]
+traps:
+  - id: wrong-point
+    wrong: 'Take another number than \(a\), or another bottom than the change of \(x\).'
+    right: 'The fixed number is \(a\). The bottom must be exactly the step that \(f\) takes.'
+  - id: lost-factor
+    wrong: 'Drop or misplace a factor from the step, the bottom or the top.'
+    right: 'Write the quotient as a factor times the plain difference quotient.'
+  - id: value-for-derivative
+    wrong: 'Answer with \(f(a)\), with \(f''\) as the function, or with 0 because both parts vanish.'
+    right: 'The limit is the slope \(f''(a)\) of the function whose values are subtracted.'
+  - id: lost-sign
+    wrong: 'Lose the sign of a step or of the order of the two terms.'
+    right: 'Compare the order on top with the direction of the step.'
+checks: [bc-u2-definition-s03, bc-u2-definition-s04]
+see_also: []

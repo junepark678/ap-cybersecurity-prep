@@ -3,13 +3,14 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
+import { syncText } from '../../../text/trainer-sync';
 import { hasPrefs, prefsChange, type NewPrefs } from '../../../trainer/prefs';
 import type { LearnerState, Line, Prefs, Program, TrainerIndex } from '../../../trainer/types';
 import { Programs } from '../goals/Programs';
 import { Page } from '../layout';
 import { outlook, startWords } from '../start/plan';
 import { SetButton } from '../start/StartScreen';
-import type { SyncSetup } from '../sync/setup';
+import { holdings, type SyncSetup } from '../sync/setup';
 import { useSync } from '../sync/SyncNotice';
 import { placementLength } from './placement';
 import './Welcome.css';
@@ -19,6 +20,20 @@ const BEFORE = new Set(['device', 'prefs', 'evidence', 'sheet']);
 /** No set was ever begun, here or on a device whose records have arrived. */
 export const isNew = (lines: readonly Line[], state: LearnerState): boolean =>
   lines.every(({ type }) => BEFORE.has(type)) && !state.seen.size && !state.openSets.size && !state.recent.length;
+
+/** Whether `lines` hold any progress, or any that device `dev` made. */
+export const hasProgress = (lines: readonly Line[], dev?: string): boolean =>
+  lines.some(line => line.type !== 'device' && line.type !== 'prefs' && (dev === undefined || line.dev === dev));
+
+/**
+ * The devices whose progress this one now has, while it has made none of its own: for the line on Start after a join.
+ * Empty when nothing has arrived, or when there was something here before.
+ */
+export function arrivedFrom(lines: readonly Line[], dev: string): string[] {
+  if (hasProgress(lines, dev)) return [];
+  const from = new Set(lines.filter(({ type }) => !BEFORE.has(type)).map(line => line.dev));
+  return holdings(lines.filter(line => from.has(line.dev))).map(({ name }) => name ?? syncText.another);
+}
 
 /** What the learner has chosen on the first page and has not begun with. The host holds it, so that it outlasts a
  * visit to Sync; `held` while there, since the goals of the other device come first. `tried` is what is being saved or

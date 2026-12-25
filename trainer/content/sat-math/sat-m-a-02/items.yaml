@@ -1,0 +1,275 @@
+schema_version: 1
+skill: sat-m-a-02
+items:
+  - id: sat-m-a-02-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which quantity is a linear function of time?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The height of a sapling that grows 3 centimeters every week'}], feedback: 'The same amount is added in each equal stretch of time, which is what a linear function does.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The number of bacteria in a dish, which doubles every hour'}], feedback: 'The amount added each hour keeps growing with the size of the colony, so the rate is not constant.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The value of a car that loses 15 percent of its value every year'}], feedback: '15 percent of a smaller value is a smaller amount, so the drop is not the same each year.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The area of a square whose side grows 2 centimeters every minute'}], feedback: 'The side is linear, but the area is the side squared, which grows faster and faster.'}
+    explanation:
+      - type: paragraph
+        text: 'A linear function changes by the same amount over every step of the same length. Only the sapling does: 3 centimeters each week.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-02-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/falling-line.svg
+        sha256: 228cf54931283fc5eb1b0ccb679717a1ad8bd8c33607b63476e550f2a5451158
+        alt: 'A straight line in the xy-plane that falls from left to right.'
+        long_description: 'The horizontal axis runs from −2 to 6 and the vertical axis from −2 to 8. A straight line falls from upper left to lower right through (0, 6), (1, 4), (2, 2) and (3, 0).'
+        caption: 'The graph of y = f(x).'
+      - type: paragraph
+        text: 'Which equation defines the linear function \(f\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'f(x) = -2x + 6'}], feedback: 'The line starts at 6 on the y-axis and drops 2 for each step of 1 to the right.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'f(x) = -2x + 3'}], trap: input-output, feedback: '3 is where the line meets the x-axis. The constant is the height on the y-axis.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'f(x) = -\frac{1}{2}x + 6'}], trap: input-output, feedback: 'The slope is upside down: the line drops 2 for 1 step across, not 1 for 2 steps.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'f(x) = -\frac{1}{2}x + 3'}], trap: input-output, feedback: 'Both numbers are off. The constant is the height on the y-axis, 6, and the line drops 2 for 1 step across.'}
+    explanation:
+      - type: paragraph
+        text: 'The line meets the y-axis at 6, which is the constant. From (0, 6) to (3, 0) it drops 6 while moving 3 to the right, a slope of \(-2\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_02:s02'}
+  - id: sat-m-a-02-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Paper cups are stacked one inside another. A stack of 3 cups is 14 centimeters tall, a stack of 8 cups is 24 centimeters tall, and the height is a linear function of the number of cups.'
+      - type: paragraph
+        text: 'How tall, in centimeters, is a stack of 15 cups?'
+    answer:
+      kind: numeric
+      accept: ['38']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '45', trap: rate-start, feedback: 'This takes each cup to add 3 centimeters, as 24 for 8 would. The first cup is much taller than what each further cup adds.'}
+        - {value: '44', trap: rate-start, feedback: '14 is the height of 3 cups, so only 12 more cups are added to it, not 15.'}
+        - {value: '94', trap: partial-step, feedback: 'The extra 10 centimeters come from 5 cups, so each cup adds 2, not 10.'}
+    explanation:
+      - type: paragraph
+        text: 'Five more cups add 10 centimeters, so each cup adds 2. Going from 8 cups to 15 adds 7 cups.'
+      - {type: math-display, tex: '24 + 7 \cdot 2 = 38'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_02:s03'}
+  - id: sat-m-a-02-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For the linear function \(f\), \(f(p) = q\) and \(f(q) = p\), where \(p\) and \(q\) are different positive constants.'
+      - type: paragraph
+        text: 'What is the value of \(f(p + q)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '0'}], feedback: 'The slope is -1, so the rule is p + q minus x, which is 0 at x = p + q.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'p + q'}], trap: input-output, feedback: 'This is f(0). The input asked for is p + q, the other way round.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '-(p + q)'}], trap: partial-step, feedback: 'This is the slope -1 times the input, with the constant left out. The rule is -x + (p + q).'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '2(p + q)'}], trap: lost-sign, feedback: 'This adds the input to the constant p + q. The slope is -1, so the input is taken away from it.'}
+    explanation:
+      - type: paragraph
+        text: 'The slope is the change in output over the change in input.'
+      - {type: math-display, tex: '\frac{p - q}{q - p} = -1'}
+      - type: paragraph
+        text: 'So \(f(x) = -x + b\), and \(f(p) = q\) gives \(b = p + q\). Therefore \(f(p + q) = 0\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_02:s04'}
+  - id: sat-m-a-02-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is defined by \(f(x) = 3x - 4\).'
+      - type: paragraph
+        text: 'What is the value of \(f(2) + f(5)\)?'
+    answer:
+      kind: numeric
+      accept: ['13']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '17', trap: partial-step, feedback: 'This is f(7). Apply the function to 2 and to 5 separately, then add the two results.'}
+        - {value: '21', trap: partial-step, feedback: 'The 4 was left out. It is taken away in each of the two values.'}
+        - {value: '29', trap: lost-sign, feedback: 'The 4 was added. The rule takes it away.'}
+    explanation:
+      - type: paragraph
+        text: 'Work out each value, then add.'
+      - {type: math-display, tex: 'f(2) = 2'}
+      - {type: math-display, tex: 'f(5) = 11'}
+      - type: paragraph
+        text: 'The sum is 13.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_02:s05'}
+  - id: sat-m-a-02-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/shifted-line.svg
+        sha256: 9295f837a94382cd06de79095f2f7e8e5f0a4de0dabc79e5ff090f34be94a1ee
+        alt: 'A straight line in the xy-plane that falls from left to right.'
+        long_description: 'The horizontal axis runs from −4 to 8 and the vertical axis from −6 to 10. A straight line, labeled y = f(x + 4), falls from upper left to lower right through (0, 7) and (2, 4).'
+        caption: 'The graph of y = f(x + 4).'
+      - type: paragraph
+        text: 'The function \(f\) is linear. What is the value of \(f(0)\)?'
+    answer:
+      kind: numeric
+      accept: ['13']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '7', trap: input-output, feedback: 'This is the shown graph at x = 0, which is f(4), not f(0).'}
+        - {value: '1', trap: lost-sign, feedback: 'The shift was taken the other way. f(0) needs x + 4 = 0, so x = -4.'}
+        - {value: '3', trap: partial-step, feedback: 'The shift of 4 is in the input, so it is multiplied by the slope before it changes the value.'}
+    explanation:
+      - type: paragraph
+        text: 'The shown graph is y = f(x + 4). Its value is f(0) where \(x + 4 = 0\), that is at \(x = -4\). From (0, 7) and (2, 4) the slope is \(-\frac{3}{2}\), so the line at \(x = -4\) is at \(7 + 6 = 13\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_02:s06'}
+  - id: sat-m-a-02-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/draining.svg
+      sha256: f174e9f85ca19ca5f654fc703ad8a149370af78beef3c469d89ecea01aa3eb77
+      alt: A straight line segment that falls from the vertical axis to the horizontal axis.
+      long_description: The horizontal axis runs from −1 to 7 and the vertical axis from −2 to 14. A straight line segment starts on the vertical axis, falls through (2, 8) and (4, 4), and ends on the horizontal axis.
+      caption: The liters of water y in a tank x minutes after it starts to drain.
+    - type: paragraph
+      text: How many liters of water were in the tank when it started to drain?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: input-output
+        feedback: 'This is where the line meets the x-axis: the minutes until the tank is empty.'
+      - value: '2'
+        trap: partial-step
+        feedback: This is the number of liters that drain in one minute.
+    explanation:
+    - type: paragraph
+      text: The start is x = 0, where the line meets the vertical axis.
+    - type: paragraph
+      text: The line drops 2 liters each minute, so from \((2, 8)\) it goes back to \((0, 12)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s07
+  - id: sat-m-a-02-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives three values of the linear function \(f\).
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - \(1\)
+        - \(11\)
+      - - \(3\)
+        - \(17\)
+      - - \(5\)
+        - \(23\)
+    - type: paragraph
+      text: Which equation defines \(f\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: f(x) = 3x + 8
+        feedback: The slope is 6 over 2, and f(1) = 3 + 8 = 11.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(x) = 3x + 11
+        feedback: 11 is f(1), not f(0).
+        trap: input-output
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(x) = 6x + 8
+        feedback: 6 is the change from one row to the next, where x goes up by 2.
+        trap: rate-start
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(x) = 6x + 11
+        feedback: x goes up by 2 from row to row, and 11 is f(1), not f(0).
+        trap: rate-start
+    explanation:
+    - type: paragraph
+      text: From one row to the next, x goes up by 2 and f(x) by 6, so the slope is 3.
+    - type: math-display
+      tex: f(1) = 3 + b = 11, \quad b = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s08

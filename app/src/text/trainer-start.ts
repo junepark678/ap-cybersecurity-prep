@@ -7,6 +7,8 @@ export const startText = {
   stretch: 'harder questions',
 
   resume: 'Continue',
+  /** On Continue while its question is waited for. */
+  resuming: 'Opening…',
   done: '{count} done',
   noneDone: 'none done yet',
 
@@ -31,6 +33,11 @@ export const startText = {
   nothingToAsk: 'There are no questions for the programs that are switched on.',
   openSettings: 'Open Settings',
 
+  /** Once, after another device's progress came to a device that had none. */
+  arrived: 'This device now has your progress from {names}.',
+  arrivedSeen: 'OK',
+
   startFailed: 'The set did not start, because it could not be saved.',
+  packMissing: 'The pack with your last question has not loaded yet. Try Continue later, or start a new set.',
   lengthFailed: 'The set length could not be saved.',
 } as const;

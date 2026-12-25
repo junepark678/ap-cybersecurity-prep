@@ -1,0 +1,246 @@
+schema_version: 1
+skill: sat-m-a-05
+items:
+  - id: sat-m-a-05-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A family plan allows at most 40 hours of streaming a month. After a 10-hour series, the number of 2-hour movies \(m\) that still fit satisfies \(2m + 10 \le 40\), which gives \(m \le 15\).'
+      - type: paragraph
+        text: 'What does \(m \le 15\) mean here?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The family can still watch 15 movies or any smaller number.'}], feedback: 'Every number up to 15 keeps the month within 40 hours.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The family has to watch exactly 15 more movies.'}], trap: boundary, feedback: '15 is only the edge. Fewer movies also keep the month within the limit.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The family has to watch 15 more movies or even more.'}], trap: direction, feedback: 'The sign says m is at most 15. More movies would pass 40 hours.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Each movie may last at most 15 hours.'}], trap: partial-step, feedback: 'm counts movies. The length of a movie is the 2 that multiplies it.'}
+    explanation:
+      - type: paragraph
+        text: '\(m\) counts movies, and \(m \le 15\) allows any whole number of them from 0 through 15.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-05-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/region.svg
+        sha256: dd9ec08d7f7e1c246f735e61c3b8e6ca389c9d7b5024744a6b6df6f98a5479d6
+        alt: 'A dashed line in the xy-plane with the region on one side of it shaded.'
+        long_description: 'The horizontal axis runs from −4 to 6 and the vertical axis from −6 to 6. A dashed line rises from lower left to upper right through (0, −3) and (3, 3). The region above and to the left of the line is shaded.'
+        caption: 'The shaded region shows the solutions of an inequality.'
+      - type: paragraph
+        text: 'Which inequality is graphed?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'y > 2x - 3'}], feedback: 'The dashed line leaves its own points out, and the shaded side lies above it.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'y \ge 2x - 3'}], trap: boundary, feedback: 'A dashed line means that points on the line are not solutions.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'y < 2x - 3'}], trap: direction, feedback: 'At (0, 0), which is shaded, 0 is greater than -3, not less.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'y \le 2x - 3'}], trap: direction, feedback: 'This takes the side below a solid line. The shading is above a dashed one.'}
+    explanation:
+      - type: paragraph
+        text: 'The line is \(y = 2x - 3\). The point \((0, 0)\) is shaded and \(0 > -3\), so the sign is greater than, and the dashed line makes it strict.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_05:s02'}
+  - id: sat-m-a-05-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: table
+        columns: ['\(x\)', '\(y\)']
+        rows:
+          - ['\(-2\)', '\(-9\)']
+          - ['\(0\)', '\(-5\)']
+          - ['\(1\)', '\(-1\)']
+          - ['\(2\)', '\(1\)']
+          - ['\(3\)', '\(5\)']
+          - ['\(4\)', '\(7\)']
+      - type: paragraph
+        text: 'How many of the pairs \((x, y)\) in the table are solutions to \(y \ge 3x - 4\)?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '1', trap: boundary, feedback: 'Two pairs make the two sides equal, and the sign allows equality.'}
+        - {value: '5', trap: direction, feedback: 'This counts the pairs with y at most 3x - 4. The sign asks for y at least that.'}
+        - {value: '2', feedback: 'Check every row, the one with negative numbers included: -9 is greater than -10.'}
+    explanation:
+      - type: paragraph
+        text: 'Compare each \(y\) with \(3x - 4\), which runs through \(-10, -4, -1, 2, 5, 8\).'
+      - type: paragraph
+        text: 'The pairs with \(x = -2\), 1 and 3 have \(y\) at least that large, so there are 3.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_05:s03'}
+  - id: sat-m-a-05-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In the inequality \(2x + n > 4\), \(n\) is a constant. Every number \(x\) that is greater than 5 satisfies the inequality.'
+      - type: paragraph
+        text: 'Which of these describes all possible values of \(n\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'n \ge -6'}], feedback: 'The solutions start at (4 - n) / 2, and that start must not be beyond 5.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'n > -6'}], trap: boundary, feedback: 'With n = -6 the solutions are x > 5, which holds every number greater than 5.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'n \le -6'}], trap: direction, feedback: 'With n = -10 the inequality needs x > 7, so 6 fails it.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'n = -6'}], trap: partial-step, feedback: 'This makes the two sets the same. The solutions may also start before 5.'}
+    explanation:
+      - type: paragraph
+        text: 'The inequality says \(x > \frac{4 - n}{2}\). All numbers greater than 5 are among these when the start is at most 5.'
+      - {type: math-display, tex: '\frac{4 - n}{2} \le 5'}
+      - {type: math-display, tex: 'n \ge -6'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_05:s04'}
+  - id: sat-m-a-05-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The numbers \(a\) and \(b\) satisfy \(a < b\), and \(c < 0\).'
+      - type: paragraph
+        text: 'Which inequality must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'ac > bc'}], feedback: 'Multiplying both sides of a < b by a negative number turns the sign round.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'ac < bc'}], trap: no-flip, feedback: 'The sign keeps its direction only when the number multiplied is positive. With a = 1, b = 2 and c = -1 this reads -1 < -2.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'a - c > b - c'}], trap: direction, feedback: 'Taking the same number from both sides keeps the sign as it is, whatever the sign of the number.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '\frac{a}{c} < \frac{b}{c}'}], trap: no-flip, feedback: 'Dividing by a negative number turns the sign round too.'}
+    explanation:
+      - type: paragraph
+        text: 'Adding or subtracting keeps the sign. Multiplying or dividing by a negative number turns it round, so \(a < b\) becomes \(ac > bc\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_05:s05'}
+  - id: sat-m-a-05-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/above.svg
+      sha256: 5e8026f5700e854167648865956def746e902a003512fc809c6b212acf2e4d4e
+      alt: A dashed line in the xy-plane with the region on one side of it shaded.
+      long_description: The horizontal axis runs from −5 to 6 and the vertical axis from −4 to 7. A dashed line rises from lower left to upper right through (0, 1) and (3, 4). The region above and to the left of the line is shaded.
+      caption: The shaded region shows the solutions of an inequality.
+    - type: paragraph
+      text: Which point is a solution of the inequality?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (-1, 3)
+        feedback: The point lies in the shaded region.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (3, -1)
+        feedback: This point lies on the other side of the line.
+        trap: direction
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (2, 3)
+        feedback: This point is on the dashed line, and such points are not solutions.
+        trap: boundary
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (4, 2)
+        feedback: This point lies below the line, where nothing is shaded.
+        trap: direction
+    explanation:
+    - type: paragraph
+      text: Only (-1, 3) lies in the shaded part. The point (2, 3) is on the dashed line, which is left out.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s06
+  - id: sat-m-a-05-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/wedge.svg
+      sha256: 84cc1e815a65e84c47df35eb6f586311ac3aef906feee3f0fe4728d1d2945c2e
+      alt: Two solid lines that cross, with the region between them on one side shaded.
+      long_description: The horizontal axis runs from −4 to 5 and the vertical axis from −5 to 7. A solid line rises through (0, 2) and (3, 5). A second solid line falls through (0, 0) and (3, −3). The region between the lines, to the right of the point where they cross, is shaded.
+      caption: The shaded region shows the solutions of a system of inequalities.
+    - type: paragraph
+      text: The point \((12, k)\) is a solution of the system, where \(k\) is an integer.
+    - type: paragraph
+      text: How many values can \(k\) have?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '26'
+        trap: boundary
+        feedback: Both lines are solid, so the points on them count at both ends.
+      - value: '25'
+        trap: boundary
+        feedback: 'Both lines are solid: neither end is left out.'
+      - value: '14'
+        trap: direction
+        feedback: This is the greatest value of k. The values start at -12, not at 1.
+    explanation:
+    - type: paragraph
+      text: The lines are y = x + 2 and y = -x, and the region lies between them.
+    - type: math-display
+      tex: -12 \le k \le 14
+    - type: paragraph
+      text: From -12 to 14 there are 14 + 12 + 1 = 27 integers.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s07

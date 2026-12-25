@@ -82,9 +82,10 @@ export async function checkCatalogue(dist, ids, { packages, figures, releasePlan
   assert.deepEqual(Object.keys(examFiles).sort(), [...files.keys()].sort(), 'missing release files');
   const hashes = { 'app.js': sha256(readFileSync(join(dist, 'app.js'))) };
   for (const [name, hash] of Object.entries(examFiles)) hashes['exams/' + name] = hash;
-  // The Trainer's scripts and figures are embedded too where the release carries it (#526).
-  if (existsSync(join(dist, 'trainer'))) {
-    for (const [name, hash] of Object.entries(await walk(join(dist, 'trainer'), () => {}))) hashes['trainer/' + name] = hash;
+  // The Trainer's scripts and figures are embedded too where the release carries it (#526), and those of its Licences page (#606).
+  for (const folder of ['licences', 'trainer']) {
+    if (!existsSync(join(dist, folder))) continue;
+    for (const [name, hash] of Object.entries(await walk(join(dist, folder), () => {}))) hashes[`${folder}/${name}`] = hash;
   }
   return { catalogue, planCatalogue: expectedPlans, hashes };
 }

@@ -1,0 +1,73 @@
+schema_version: 1
+skill: bc-u1-ivt
+reviews:
+- item: bc-u1-ivt-s14
+  rev: 1
+  hash: 3db85547c43ae616cd1a5537f593acf06daa1d6293b06553f88cd9900c297bec
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f′ is continuous because f″ exists, and its endpoint values straddle zero.'
+  ruling: null
+- item: bc-u1-ivt-s01
+  rev: 1
+  hash: 60232bd3dd38ab2efb42c8f4781d5f6239b0807285a2e2ab321c06e72d17afd6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; IVT needs continuity on the closed interval, including endpoint values; reread D.
+    Question values: [1,2].'
+  ruling: null
+- item: bc-u1-ivt-s02
+  rev: 1
+  hash: 6420e97f9ed5fde9adac7c445b57fc8e0ad9f5f5d584b45076c176e971710dc3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Zero lies strictly between endpoint values, so IVT guarantees an interior zero;
+    reread C. Question values: [2,7], f(2)=-3, f(7)=4.'
+  ruling: null
+- item: bc-u1-ivt-s06
+  rev: 1
+  hash: 41b9e6d68bd7cc1ba6c4740bbd5af0b3fa8ae6e72db9acb4c5782074e2dc5496
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; g is undefined at 2, so it is not continuous on [1,3]; reread C. Question values:
+    g(x)=1/(x-2), [1,3].'
+  ruling: null
+- item: bc-u1-ivt-s08
+  rev: 1
+  hash: c0da028678f63edbb3fd2fc904ca3cec2894f0e703c2b84d4551959c6b014dca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Differentiability implies continuity and 60 lies between endpoint values; this
+    relies on differentiability/continuity through the endpoints being included in “differentiable function.”
+    Reread B. Question values: t=0, t=5, temperatures 20, 95, and 60.'
+  ruling: null
+- item: bc-u1-ivt-s09
+  rev: 1
+  hash: 6b02b14e37f36e7e156a7dc6bc2532a788aacd2778671924ca38afb97cfca481
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; No zero occurs on [0,4]; discontinuity at 4 removes the IVT guarantee, without
+    the IVT proving nonexistence; reread C. Question values: [0,4], f(0)=1 and f(4)=-3.'
+  ruling: null
+- item: bc-u1-ivt-s12
+  rev: 1
+  hash: 3a455ef36d2e4c19085b3955973c968eb9f747b60f7a18aa2a58e88da4a30764
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Continuity forces an interior value 5 between endpoint values 2 and 8; reread
+    D. Question values: endpoints (1,2) and (5,8), target 5.'
+  ruling: null

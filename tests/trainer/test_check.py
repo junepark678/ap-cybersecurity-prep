@@ -203,6 +203,7 @@ def numeric(accept: str, **changes: Any) -> dict[str, Any]:
         (numeric("3", entry="sat", tolerance="0.001"), "SAT entry rules ignore a tolerance"),
         (numeric("1/3"), "1/3 has no exact decimal form"),
         (numeric("8/3", tolerance="0"), "8/3 has no exact decimal form"),
+        (numeric("2/3", tolerance="0.0001"), "give a tolerance of at least 0.001"),
         (numeric("1/3", tolerance="0.001"), None),
         (numeric("3/8"), None),
         (numeric("1/3", entry="sat"), None),

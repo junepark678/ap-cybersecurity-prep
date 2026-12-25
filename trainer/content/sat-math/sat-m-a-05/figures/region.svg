@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="444" viewBox="0 0 390 444" role="img" font-family="sans-serif" font-size="13">
+<title>A shaded region of the xy-plane</title>
+<rect width="390" height="444" fill="#ffffff"/>
+<polygon class="region" points="40,414 120.0,414 312.0,30 40,30" fill="#bdbdbd" fill-opacity="0.55"/>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.8">
+<line x1="40" y1="30" x2="40" y2="414"/>
+<line x1="72" y1="30" x2="72" y2="414"/>
+<line x1="104" y1="30" x2="104" y2="414"/>
+<line x1="136" y1="30" x2="136" y2="414"/>
+<line x1="168" y1="30" x2="168" y2="414"/>
+<line x1="200" y1="30" x2="200" y2="414"/>
+<line x1="232" y1="30" x2="232" y2="414"/>
+<line x1="264" y1="30" x2="264" y2="414"/>
+<line x1="296" y1="30" x2="296" y2="414"/>
+<line x1="328" y1="30" x2="328" y2="414"/>
+<line x1="360" y1="30" x2="360" y2="414"/>
+<line x1="40" y1="414" x2="360" y2="414"/>
+<line x1="40" y1="382" x2="360" y2="382"/>
+<line x1="40" y1="350" x2="360" y2="350"/>
+<line x1="40" y1="318" x2="360" y2="318"/>
+<line x1="40" y1="286" x2="360" y2="286"/>
+<line x1="40" y1="254" x2="360" y2="254"/>
+<line x1="40" y1="222" x2="360" y2="222"/>
+<line x1="40" y1="190" x2="360" y2="190"/>
+<line x1="40" y1="158" x2="360" y2="158"/>
+<line x1="40" y1="126" x2="360" y2="126"/>
+<line x1="40" y1="94" x2="360" y2="94"/>
+<line x1="40" y1="62" x2="360" y2="62"/>
+<line x1="40" y1="30" x2="360" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="40" y1="222" x2="370" y2="222"/>
+<line x1="168" y1="418" x2="168" y2="24"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="40" y="432">−4</text>
+<text x="72" y="432">−3</text>
+<text x="104" y="432">−2</text>
+<text x="136" y="432">−1</text>
+<text x="168" y="432">0</text>
+<text x="200" y="432">1</text>
+<text x="232" y="432">2</text>
+<text x="264" y="432">3</text>
+<text x="296" y="432">4</text>
+<text x="328" y="432">5</text>
+<text x="360" y="432">6</text>
+<text x="32" y="418" text-anchor="end">−6</text>
+<text x="32" y="386" text-anchor="end">−5</text>
+<text x="32" y="354" text-anchor="end">−4</text>
+<text x="32" y="322" text-anchor="end">−3</text>
+<text x="32" y="290" text-anchor="end">−2</text>
+<text x="32" y="258" text-anchor="end">−1</text>
+<text x="32" y="226" text-anchor="end">0</text>
+<text x="32" y="194" text-anchor="end">1</text>
+<text x="32" y="162" text-anchor="end">2</text>
+<text x="32" y="130" text-anchor="end">3</text>
+<text x="32" y="98" text-anchor="end">4</text>
+<text x="32" y="66" text-anchor="end">5</text>
+<text x="32" y="34" text-anchor="end">6</text>
+</g>
+<text x="376" y="226" font-style="italic" fill="#111111">x</text>
+<text x="168" y="18" text-anchor="middle" font-style="italic" fill="#111111">y</text>
+<polyline class="curve" points="120.0,414 312.0,30" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="8 6"/>
+</svg>

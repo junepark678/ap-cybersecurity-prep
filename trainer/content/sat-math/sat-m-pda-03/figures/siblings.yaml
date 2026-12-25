@@ -1,0 +1,11 @@
+schema_version: 1
+id: siblings
+kind: bar-graph
+scale: 24
+title: Siblings of the students in a club
+x_label: Number of siblings
+y_label: Number of students
+y: {min: 0, max: 10, step: 1}
+categories: [0, 1, 2, 3, 4]
+series:
+  - {id: students, label: Students, values: [4, 9, 6, 3, 2]}

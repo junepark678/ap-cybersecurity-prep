@@ -195,7 +195,7 @@ test.describe('the More menu (#86)', () => {
     // ADR 0002 section 13: the licence notices, every line from the catalogue; quitting is the window's own control.
     await checkRequirement('UI-MORE-06', async () => {
       const notices = help.locator('.MoreHelp__licences li');
-      await expect(notices).toHaveText([text.licenceAjv, text.licenceFastDeepEqual, text.licenceFastUri, text.licenceJsonSchemaTraverse,
+      await expect(notices).toHaveText([text.licenceTauriApi, text.licenceAjv, text.licenceFastDeepEqual, text.licenceFastUri, text.licenceJsonSchemaTraverse,
         text.licencePreact, text.licenceRequireFromString,
         text.licenceOrderedmap, text.licenceProsemirrorCommands, text.licenceProsemirrorHistory, text.licenceProsemirrorKeymap,
         text.licenceProsemirrorModel, text.licenceProsemirrorState, text.licenceProsemirrorTransform, text.licenceProsemirrorView,

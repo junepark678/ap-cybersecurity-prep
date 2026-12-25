@@ -4,7 +4,7 @@ import type { PrivateStore } from '../native/types';
 import { draftFile, type Draft } from './draft';
 import { findItem, nextPick } from './picker';
 import type {
-  AnswerEvent, DoneAnswer, EventLog, FoldLearner, LearnerState, NewEvent, OpenSet, Pick, SetPlan, TrainerIndex
+  AnswerEvent, Difficulty, DoneAnswer, EventLog, FoldLearner, LearnerState, NewEvent, OpenSet, Pick, SetPlan, TrainerIndex
 } from './types';
 
 /** How long after the last sign of life an interrupted set is offered again. */
@@ -17,7 +17,14 @@ const KEEP_MS = 10_000;
 const LEAST = 2;
 
 export interface SetDeps {
-  log: EventLog; store: PrivateStore; index: TrainerIndex; fold: FoldLearner;
+  log: EventLog; store: PrivateStore; fold: FoldLearner;
+  /** Read at each use: dropped packs change it while the app runs. */
+  index: TrainerIndex;
+  /**
+   * True once the sync folder has been looked into for dropped packs; false when the wait for that ran out, or the
+   * folder cannot be read. None where there is no such folder.
+   */
+  packsArrive?: () => Promise<boolean>;
   /** Epoch milliseconds, whole. */
   clock: () => number;
   /** That many random bytes as lower-case hex. */
@@ -52,8 +59,13 @@ export interface SetController {
    * them. After the last one a focus session goes on with what the picker finds, and any other set is done.
    */
   start(choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]): Promise<boolean>;
-  /** Puts the interrupted question back with what was typed. False when there is nothing to continue. */
+  /**
+   * Puts the interrupted question back with what was typed. False when there is nothing to continue, and, with nothing
+   * changed, when the question is from a dropped pack that is not here: `lacksPack` then says so.
+   */
   resume(): Promise<boolean>;
+  /** Whether `resume` left the set as it was for want of a pack, which still has not come. */
+  lacksPack(): boolean;
   type(text: string): Promise<void>;
   check(answer: Answer): Promise<void>;
   dontKnow(kind: AnswerEvent['kind']): Promise<void>;
@@ -80,7 +92,8 @@ type SetDraft = Draft & {
   reading?: string | null;
 };
 
-export function createSetController({ log, store, index, fold, clock, random }: SetDeps): SetController {
+export function createSetController(deps: SetDeps): SetController {
+  const { log, store, fold, clock, random } = deps;
   const drafts = draftFile(store);
   const listeners = new Set<() => void>();
   let view: SetView = { phase: 'idle' };
@@ -91,6 +104,11 @@ export function createSetController({ log, store, index, fold, clock, random }: 
   let pending: NewEvent | null = null;
   /** The learner as folded when the question on screen was chosen. */
   let known: LearnerState;
+  /** The level of the question on screen, kept so that it can be answered after its pack is gone. */
+  let level: Difficulty | undefined;
+  /** The dropped question that `resume` could not find. */
+  let lacking: { skill: string; item: string } | null = null;
+  const lacksPack = (): boolean => !!lacking && !findItem(deps.index, lacking.skill, lacking.item);
   /** Whether the time was up when the answer on screen was checked. */
   let over = false;
   /** The time the set is to take, which `extend` moves. */
@@ -161,15 +179,17 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     return Math.max(draft?.elapsed ?? 0, answers);
   }
 
-  const ownOpen = (): OpenSet | undefined => fold(log.lines(), index).openSets.get(log.dev);
+  const ownOpen = (): OpenSet | undefined => fold(log.lines(), deps.index).openSets.get(log.dev);
   async function leave(set: string, ms: number): Promise<void> {
     await log.append({ type: 'set_end', set, reason: 'left', ms });
   }
   async function openSet(): Promise<{ open: OpenSet; draft: SetDraft | null } | null> {
     const open = ownOpen();
-    if (!open) return null;
+    // With no set left to continue, nothing is left waiting for a pack.
+    if (!open) { lacking = null; return null; }
     const draft = await draftOf(open.plan.set);
     if (clock() - Math.max(open.lastT, draft?.at ?? 0) <= RESUME_MS) return { open, draft };
+    lacking = null;
     // Where the record cannot be written, the set stays open and the next call tries again.
     await leave(open.plan.set, storedMs(open.plan.set, draft)).catch(() => undefined);
     return null;
@@ -201,13 +221,14 @@ export function createSetController({ log, store, index, fold, clock, random }: 
   async function ask(plan: SetPlan, next: Pick, text = '', before = 0): Promise<void> {
     tick();
     spent = before;
+    level = findItem(deps.index, next.skill, next.item)?.d;
     show({ phase: 'question', plan, pick: next, n: done.length + 1, text });
     await saveDraft();
   }
 
   /** The question a step asks, or undefined when it was answered, is flagged or is gone from the bank. */
   const stepItem = ({ ask: id, skill }: { ask: string; skill: string }, answered: readonly DoneAnswer[]) =>
-    known.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(index, skill, id);
+    known.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(deps.index, skill, id);
 
   /** What follows `answered`, and the steps left after it: first the set's own steps, then the picker. */
   function following(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): { next: Pick | { read: string } | null; left: Step[] | null } {
@@ -217,7 +238,7 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       const item = stepItem(step, answered);
       if (item) return { next: { item: item.item, rev: item.rev, skill: step.skill, why: 'chosen' }, left };
     }
-    return { next: stepsOnly(plan, own) ? null : nextPick(known, index, plan, answered, clock()), left: own && left };
+    return { next: stepsOnly(plan, own) ? null : nextPick(known, deps.index, plan, answered, clock()), left: own && left };
   }
 
   async function read(plan: SetPlan, skill: string): Promise<void> {
@@ -230,7 +251,7 @@ export function createSetController({ log, store, index, fold, clock, random }: 
 
   /** Shows what comes next, with the learner read afresh. The caller has judged the time. */
   async function advance(plan: SetPlan): Promise<void> {
-    known = fold(log.lines(), index);
+    known = fold(log.lines(), deps.index);
     const { next, left } = following(plan, done, steps);
     steps = left;
     if (!next) return finish(plan, 'done');
@@ -250,18 +271,18 @@ export function createSetController({ log, store, index, fold, clock, random }: 
   async function answer(kind: AnswerEvent['kind'], given: string | null, ok: boolean): Promise<void> {
     if (view.phase !== 'question') return;
     const { plan, pick: asked, n } = view;
-    const item = findItem(index, asked.skill, asked.item);
-    if (!item) return;
+    const d = level;
+    if (!d) return;
     // Not awaited: a slow disk must not hold back the verdict. The draft file writes in the order asked.
     void saveDraft(given ?? undefined);
     tick();
     pending = {
-      type: 'answer', set: plan.set, n, item: asked.item, rev: asked.rev, skill: asked.skill, d: item.d, kind, given, ok,
+      type: 'answer', set: plan.set, n, item: asked.item, rev: asked.rev, skill: asked.skill, d, kind, given, ok,
       ms: spent, why: asked.why
     };
     // Both judged now and not again, so that `next` does what the screen said it would.
     over = timeUp(plan, n);
-    const answered = { item: asked.item, skill: asked.skill, d: item.d, ok, why: asked.why };
+    const answered = { item: asked.item, skill: asked.skill, d, ok, why: asked.why };
     const last = (over && plan.mode !== 'focus') || !following(plan, [...done, answered], steps).next;
     show({ phase: 'checked', plan, pick: asked, n, given, ok, saved: 'saving', last });
     await save();
@@ -283,9 +304,10 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     start: (choice, own) => queued(async () => {
       if (unsaved()) return false;
       const plan: SetPlan = { set: random(16), ...choice };
-      known = fold(log.lines(), index);
+      known = fold(log.lines(), deps.index);
       const { next: first, left: rest } = following(plan, [], own ? [...own] : null);
       if (!first) return false;
+      lacking = null;
       const state = known;
       // This device's open set, whether it is on screen or was left behind, ends here.
       tick();
@@ -314,6 +336,16 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       const found = await openSet();
       if (!found) return false;
       const { open: { plan, done: answered }, draft } = found;
+      // A dropped pack arrives with the first look into the sync folder, which may not have been taken yet. Going on
+      // without it would replace the question and the typed text, or end a set that only packs have questions for.
+      if (draft?.item?.startsWith('x-')) {
+        const { skill, item } = draft;
+        const here = () => !!findItem(deps.index, skill, item);
+        const looked = here() || !!await deps.packsArrive?.();
+        // Gone from the folder with its answer already in the log, there is nothing of it to put back: the set goes on.
+        lacking = here() || (looked && answered.some(answer => answer.item === item)) ? null : { skill, item };
+        if (lacking) return false;
+      }
       pending = null;
       done = [...answered];
       // `openSet` has judged the time before now. It does not count a second time when the screen comes.
@@ -322,14 +354,14 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       limit = draft?.limit ?? plan.minutes * 60_000;
       steps = draft?.steps ?? null;
       clockOn = draft?.clock ?? clockOn;
-      known = fold(log.lines(), index);
+      known = fold(log.lines(), deps.index);
       if (draft?.item === null && draft.reading) {
         await read(plan, draft.reading);
         return true;
       }
       // A draft whose question already has an answer is dropped (section 3.6); only its time was wanted.
       if (draft && draft.item !== null && !done.some(a => a.item === draft.item)) {
-        const item = known.flagged.has(draft.item) ? undefined : findItem(index, draft.skill, draft.item);
+        const item = known.flagged.has(draft.item) ? undefined : findItem(deps.index, draft.skill, draft.item);
         if (item) {
           const pick = { item: item.item, rev: item.rev, skill: draft.skill, why: draft.why };
           await ask(plan, pick, draft.given ?? '', draft.spent);
@@ -340,6 +372,8 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       else await advance(plan);
       return running() !== null;
     }),
+
+    lacksPack,
 
     // The text is on screen at once. Its draft is written in turn, unless a newer one has replaced it by then.
     type(text) {

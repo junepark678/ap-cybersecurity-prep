@@ -10,7 +10,7 @@ import { useSync } from './SyncNotice';
 import './Sync.css';
 
 /** Draws what stands between backticks as a name to look for. */
-const Words = ({ children }: { children: string }) => <>{children.split('`').map((part, k) => k % 2 ? <code key={k}>{part}</code> : part)}</>;
+export const Words = ({ children }: { children: string }) => <>{children.split('`').map((part, k) => k % 2 ? <code key={k}>{part}</code> : part)}</>;
 
 const answersOf = (count: number): string =>
   count === 0 ? syncText.noAnswers : count === 1 ? syncText.oneAnswer : fill(syncText.answers, { count: count.toLocaleString() });
@@ -61,6 +61,7 @@ export function SyncScreen({ sync, clock, onBack }: { sync: SyncSetup | null; cl
     <div class="TrainerSync__state">
       {explained && all.some(({ action }) => action?.act === 'details') ? <ul class="TrainerSync__details">{details(view, now).map(line => <li key={line}>{line}</li>)}</ul> : null}
       {(failure || !first.attention ? all : all.slice(1)).map(({ state, words }, k) => <p key={`${state}${k}`} class="TrainerSync__lead">{words}</p>)}
+      {first.state === 'ready' || first.state === 'readyFrom' ? <p>{syncText.readyMeans}</p> : null}
     </div>
     <Devices view={view} log={sync.log} now={now} />
     <Folder view={view} sync={sync} now={now} />

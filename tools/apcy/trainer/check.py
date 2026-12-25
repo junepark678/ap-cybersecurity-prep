@@ -114,6 +114,7 @@ ALL_OR_NONE = re.compile(
 )
 KEY_IDEA_WORDS = 120
 PLAIN_LENGTH = 16
+PLACES = Fraction(1, 1000)  # how near three decimal places come
 FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
@@ -481,12 +482,13 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
         tolerance = answer.get("tolerance")
         if answer.get("entry") == "sat" and tolerance is not None:
             yield "answer.tolerance", "the SAT entry rules ignore a tolerance; use null"
-        if answer.get("entry") == "plain" and not review.number(tolerance or "0"):
+        # The answer box asks for three places where the tolerance allows them.
+        if answer.get("entry") == "plain" and (review.number(tolerance or "0") or 0) < PLACES:
             for value in accept:
                 if (key := review.number(value)) is not None and not _terminates(key):
                     yield (
                         "answer.tolerance",
-                        f"{value} has no exact decimal form; give a tolerance such as 0.001",
+                        f"{value} has no exact decimal form; give a tolerance of at least 0.001",
                     )
                     break
         for value in accept:
@@ -560,10 +562,14 @@ def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
 
 
 def _item_rules(
-    rules: Rules, skill: Skill, item: Item, traps: set[str]
+    rules: Rules, skill: Skill, item: Item, traps: set[str], pack: str | None = None
 ) -> Iterator[tuple[str, str]]:
+    """`pack` names a dropped pack the item is for, whose ids are its own (ADR 0010 section 3.5)."""
     data = item.data
-    if not re.fullmatch(rf"{re.escape(skill.id)}-{ID_FORMS[item.origin]}", item.id):
+    if pack:
+        if not re.fullmatch(rf"x-{re.escape(pack)}-\d{{3}}", item.id):
+            yield "id", f"an id in the pack {pack} looks like x-{pack}-001"
+    elif not re.fullmatch(rf"{re.escape(skill.id)}-{ID_FORMS[item.origin]}", item.id):
         form = {"authored": "s01", "drill": "d01", "template": "t1m-001"}[item.origin]
         yield "id", f"an id in {skill.id} looks like {skill.id}-{form}"
     tags = data.get("tags") if isinstance(data.get("tags"), dict) else {}

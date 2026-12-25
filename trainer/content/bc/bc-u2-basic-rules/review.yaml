@@ -1,0 +1,129 @@
+schema_version: 1
+skill: bc-u2-basic-rules
+reviews:
+- item: bc-u2-basic-rules-t1e-009
+  rev: 1
+  hash: 8d56f7b1e80d9672b9de567e201c5c839ebaa2d6ceebce66f614797084e74aa0
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; differentiate to -x⁻²+4x⁻¹/² and substitute 1.'
+  ruling: null
+- item: bc-u2-basic-rules-t1h-038
+  rev: 1
+  hash: c03eee70ad00b591d1e0be05f34be09cd79639897cc41940aa5bf8ceb5cd9ee7
+  author: sonnet-5.6
+  solver: luna
+  given: 165/4
+  agrees: true
+  note: 'level: medium; product expansion gives f′=5x^(3/2)+(5/2)x^(-1/2), then evaluate at 4.'
+  ruling: null
+- item: bc-u2-basic-rules-s03
+  rev: 1
+  hash: 93950af555e9c7fbf66644d83506bcfbf4ae95542e48d076c1425c188938d661
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; g''(a)=f''(a)-4=0, so f''(a)=4.'
+  ruling: null
+- item: bc-u2-basic-rules-t1e-037
+  rev: 1
+  hash: f1b0e6ab0e2c3dc267fdf3091c265924aa709d6e7f70e23e1ff8eb09f447fd36
+  author: sonnet-5.6
+  solver: luna
+  given: '115'
+  agrees: true
+  note: 'level: easy; f''(-3)=12(9)-4(-3)-5=115.'
+  ruling: null
+- item: bc-u2-basic-rules-t1h-040
+  rev: 1
+  hash: b7bda0db819d38b68d0e3c42ea636555771e40defcaeedadf81ea43a34bed9b4
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: easy; at x=1, k/2+15=14, giving k=-2.'
+  ruling: null
+- item: bc-u2-basic-rules-t1h-028
+  rev: 1
+  hash: 5357566bb23a155d0c871abaf300afe2f803cde89435345d6c7d36b028bd2128
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; at x=1, k/2-4=-2, giving k=4.'
+  ruling: null
+- item: bc-u2-basic-rules-t1h-009
+  rev: 1
+  hash: 7237d37ed244b76b7b12bc0a2f4b3ab257714f91e21e83a4515ae7decf835fde
+  author: sonnet-5.6
+  solver: luna
+  given: '-9'
+  agrees: true
+  note: 'level: easy; at x=1, k/2+3=-3/2, giving k=-9.'
+  ruling: null
+- item: bc-u2-basic-rules-t1h-030
+  rev: 1
+  hash: b812733e748508010e3df3e715e36fde1876b12bd11808f6cc969eda4b1c5e7a
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: medium; at x=9, k/6+90=179/2, giving k=-3.'
+  ruling: null
+- item: bc-u2-basic-rules-t1m-032
+  rev: 1
+  hash: 8ecee1ddedffe0862ae212ab4104070123ca250b2af78838bb72bd7e7faaf243
+  author: sonnet-5.6
+  solver: luna
+  given: 20/3
+  agrees: true
+  note: 'level: easy; at x=3, 5/x+2x-1=5/3+6-1=20/3.'
+  ruling: null
+- item: bc-u2-basic-rules-t1m-016
+  rev: 1
+  hash: 32193acb55ba3fd9b13df4d4021b18dd2f62acb70a4f30e5936f4cb09e9842c8
+  author: sonnet-5.6
+  solver: luna
+  given: '-12'
+  agrees: true
+  note: 'level: easy; at x=π/2, cos x-5 sin x-7=0-5-7=-12.'
+  ruling: null
+- item: bc-u2-basic-rules-t1m-009
+  rev: 1
+  hash: 76974daa02b233641b216ae42ba967ce8813438194dba83e85218f919f8058f4
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; at x=π, -7 cos x-6 sin x-6=7-6=1.'
+  ruling: null
+- item: bc-u2-basic-rules-t2e-013
+  rev: 1
+  hash: 059720a973b794c4b80302c34864818c1d92d1d1e13004fda3e8039d8f1b9fc5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; -3x⁵+3x⁻⁵ differentiates to -15x⁴-15x⁻⁶ (A).'
+  ruling: null
+- item: bc-u2-basic-rules-t2h-033
+  rev: 1
+  hash: 77db4d83ec4b72b185705376a84569f2bb87e1adafdbde4b89f5bc3c69e92a6d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; (3x⁴+8x²-3)/x²=3x²+8-3x⁻², so f''=6x+6/x³ (D).'
+  ruling: null
+- item: bc-u2-basic-rules-t2m-038
+  rev: 1
+  hash: 9fd0ffb4f87af91b01e450eb3961a94cafacf82192d93aeecd346ac4a50d4cff
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; 3·10ˣ differentiates to 3·10ˣ ln 10 and 3x² to 6x (C).'
+  ruling: null

@@ -50,7 +50,7 @@ function hasProfileDefinition(source, id) {
 }
 
 // What a Trainer-only release may hold at its top: no exam package, plan, answer key or catalogue (#526).
-const TRAINER_ONLY = ['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'fonts', 'index.html', 'trainer'];
+const TRAINER_ONLY = ['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'fonts', 'index.html', 'licences', 'trainer'];
 
 try {
   const args = process.argv.slice(2);

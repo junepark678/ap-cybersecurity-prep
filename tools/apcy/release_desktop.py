@@ -881,7 +881,7 @@ def desktop_files(directory: Path, commit: str) -> list[Path]:
         notices = (where / _NOTICES).read_bytes()
         web, marker, body = notices.partition(_RUST)
         _require(
-            web.startswith(b"Third-party software included in app.js.\n")
+            web.startswith(b"Third-party software in this program.\n")
             and web.split(b"\n", 1)[1].strip()
             and marker
             and body.strip(),

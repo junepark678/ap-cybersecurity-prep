@@ -15,6 +15,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkApkLicences } from '../licences.mjs';
 import { checkText, checkWebFile, decodeText, walk } from '../check-no-python-files.mjs';
 import { binaryType, checkRuntime, inspectBinary } from '../native-binary.mjs';
 
@@ -63,5 +64,7 @@ async function scanApk(apk) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.length < 3) throw new Error('usage: node scripts/android/scan-apk.mjs APK...');
   console.log(`scan-apk: ${await scanPage(fileURLToPath(new URL('../..', import.meta.url)))}`);
+  // The Licences page of the APK must name every crate and library on the two lists.
+  console.log(`scan-apk: ${await checkApkLicences(fileURLToPath(new URL('../../dist-trainer', import.meta.url)))}`);
   for (const apk of process.argv.slice(2)) console.log(`scan-apk: ${await scanApk(apk)}`);
 }

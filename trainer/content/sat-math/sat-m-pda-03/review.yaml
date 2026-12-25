@@ -1,0 +1,367 @@
+schema_version: 1
+skill: sat-m-pda-03
+reviews:
+- item: sat-m-pda-03-t1e-039
+  rev: 1
+  hash: c7b6bf25b7fc58fd2f9903892b7093d59a35aa40925538a11f2da6020a3b8bba
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: easy; (15 + 20 + 26 + 10 + 4 + 21) ÷ 6 = 16 cm; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-011
+  rev: 1
+  hash: ad98f234fb5e51c9e5eca1121f3494d42738139238d2dada05d887bdf3818bb5
+  author: sonnet-5.6
+  solver: luna
+  given: '34'
+  agrees: true
+  note: 'level: easy; (36 + 41 + 43 + 36 + 21 + 27) ÷ 6 = 34 pages; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-015
+  rev: 1
+  hash: b1ff3df6737a28fe87559923ebe9f73fbe52764ae97004dab92d76a371512887
+  author: sonnet-5.6
+  solver: luna
+  given: '42.25'
+  agrees: true
+  note: 'level: easy; the scores sum to 338, and 338 ÷ 8 = 42.25; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-033
+  rev: 1
+  hash: 86177069f4460bb52d0880523f2e880d3395eecd28bf5c49fd7166c6a0694a1f
+  author: sonnet-5.6
+  solver: luna
+  given: '20.8'
+  agrees: true
+  note: 'level: easy; temperatures sum to 104, and 104 ÷ 5 = 20.8 °C; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-018
+  rev: 1
+  hash: 16175e3b1f8ca06512d3516fc78b37111a70ee2d18b95355a0e10ff5163e66b3
+  author: sonnet-5.6
+  solver: luna
+  given: '9.5'
+  agrees: true
+  note: 'level: easy; ordered middle lengths are 8 and 11, whose mean is 9.5 cm; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-037
+  rev: 1
+  hash: 847e44393dac26bf12f1fe4b619b53bffadcfeb58ea3322379a8c3cb329edb6a
+  author: sonnet-5.6
+  solver: luna
+  given: '24.5'
+  agrees: true
+  note: 'level: easy; ordered middle counts are 20 and 29, whose mean is 24.5 pages; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-031
+  rev: 1
+  hash: 63d7c792fe9a69b1a0c6996a34da3180b2a70cc1c778f084e6fd1f9ed33e10cd
+  author: sonnet-5.6
+  solver: luna
+  given: '39'
+  agrees: true
+  note: 'level: easy; ordered middle scores are 38 and 40, whose mean is 39; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1e-013
+  rev: 1
+  hash: d0accc5fb2bd8ae9e5cce88e0d518269a89e042a67ab3ee243227f5d1fbb7354
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: easy; the fourth of the ordered seven temperatures is 22 °C; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1h-032
+  rev: 1
+  hash: e3c6b0b74efb9708975c9d728ad49802da808b673f1ae3204495ec9e878df4d5
+  author: sonnet-5.6
+  solver: luna
+  given: '200'
+  agrees: true
+  note: 'level: hard; total is 270; smallest distinct first values 1, 2 and then 33, 34 leave largest
+    200; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1h-020
+  rev: 1
+  hash: eb3de4e1813ee70cb4c2d6da216f9a945d78441a307e9f491b1e4e9e3d95fd63
+  author: sonnet-5.6
+  solver: luna
+  given: '60'
+  agrees: true
+  note: 'level: medium; new parcel mass = 10 × 24 − 9 × 20 = 60 kg; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1h-001
+  rev: 1
+  hash: 791d464d777ce0f4f1ad41674f3ed3f45ee6ddfe9674bd8f34d1040c068106e0
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; removed mass = 11 × 45 − 10 × 48 = 15 kg; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1m-039
+  rev: 1
+  hash: f1911d3c259028620ba25413f80125cf87ad5ee43c5e471f6d19ca8d46bc7e78
+  author: sonnet-5.6
+  solver: luna
+  given: '75'
+  agrees: true
+  note: 'level: medium; weighted mean = (30 × 79 + 24 × 70) ÷ 54 = 75; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t1m-007
+  rev: 1
+  hash: 79c4cdeff9a34c84792bd46ff7cadd703b457721f464694f9d5d3be2bb959ab8
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: medium; four-test total is 4 × 64 = 256, so last score = 256 − 76 − 72 − 58 = 50; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-012
+  rev: 1
+  hash: 8e6cc477ea7e3683b17591e172d703f7111243e809c1fc1738afb113fa6c1566
+  author: sonnet-5.6
+  solver: luna
+  given: '80'
+  agrees: true
+  note: 'level: medium; total books = 1 × 6 + 2 × 1 + 3 × 8 + 4 × 7 + 5 × 4 = 80; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-021
+  rev: 1
+  hash: fed07e08a441b396197afbe93addc0ecabfc3b36aeca728ade68cca8c023bbf5
+  author: sonnet-5.6
+  solver: luna
+  given: '88'
+  agrees: true
+  note: 'level: medium; total goals = 1 × 3 + 2 × 5 + 3 × 1 + 4 × 8 + 5 × 8 = 88; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-004
+  rev: 1
+  hash: 0a00003297254091c9cfe0e21763d52c146d8acb2dd6884d72a9ddfe1716e68d
+  author: sonnet-5.6
+  solver: luna
+  given: '73'
+  agrees: true
+  note: 'level: medium; total pets = 1 × 5 + 2 × 1 + 3 × 3 + 4 × 3 + 5 × 9 = 73; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-032
+  rev: 1
+  hash: 81d4153fd06ed8f3f03bf6438d66bdf205012f8debf51c7474c977fd5965fe21
+  author: sonnet-5.6
+  solver: luna
+  given: '73'
+  agrees: true
+  note: 'level: medium; total siblings = 0 × 6 + 1 × 8 + 2 × 4 + 3 × 7 + 4 × 9 = 73; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-005
+  rev: 1
+  hash: 86912649d7f7b57194e4fccb9588d1a31d2c50a9dff32b778695231474de1895
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; 4 books has the largest frequency, 9 members; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-020
+  rev: 1
+  hash: 21fb80ce12621cd67445a2873e543f52e2abd3e521f56adb874a3882ced11d7b
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; 1 goal has the largest frequency, 9 matches; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-010
+  rev: 1
+  hash: b0059ebf926a3992e1c0343729c5b26b38620fae10c29900b05090a90d7c8fc8
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: easy; 5 pets has the largest frequency, 7 students; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-003
+  rev: 1
+  hash: 6d094a44e12d8d8ece5554bb95cb12e854d1a9fc6c239cf5716fb24720c257e2
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; 4 siblings has the largest frequency, 8 runners; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-027
+  rev: 1
+  hash: 7a1191fb93032610e42616448c0b6e5e802eadebb1ff8e8ec89e3bb29e88d892
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: easy; range = 7 − 1 = 6 books; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-002
+  rev: 1
+  hash: 06218127f1a52091f0c022aed7c571449cc0196405a7edbd4db0c8583f7398f5
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; range = 9 − 1 = 8 pets; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2e-025
+  rev: 1
+  hash: 0816634a73d9af3b674a1a752fee725152a492fc241aa84f0f65d09575569f76
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; range = 9 − 1 = 8 siblings; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2h-007
+  rev: 1
+  hash: c154ff86a98d8f6f10fa313ba6e0d5bfcbc9b0a575e58db190c8145f52078268
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: hard; the 2-value block must contain the center rank(s); at greatest k = 16, list size
+    37 has center rank 19, the first 2; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2h-020
+  rev: 1
+  hash: f1884df05addaa8ee83a82f1e85b292146ca55a26fe96802453386bfc06aec92
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: hard; with k = 6, n = 33 and the middle rank 17 is a 2; smaller k puts the middle below
+    the 2 block; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2h-019
+  rev: 1
+  hash: 26f78d3397bfb0413adb3adbb4b4ec4d7b28a8148a816ec72689991f6f9c79be
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: hard; weighted total is 44 and count is k + 18; 44 ÷ (k + 18) = 1.76 gives k = 7; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-009
+  rev: 1
+  hash: de4c4a42210b26aa3d096d8855f7aa6b556aba089ded91b22a1eb9ca9dbd3d88
+  author: sonnet-5.6
+  solver: luna
+  given: '21.4'
+  agrees: true
+  note: 'level: medium; new mean = (14 × 20 + 41) ÷ 15 = 21.4 cm; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-026
+  rev: 1
+  hash: 689925e3ab4ac17afc6e6b6f078f617a30b49841a553fd9d359dbc13faef24db
+  author: sonnet-5.6
+  solver: luna
+  given: '31'
+  agrees: true
+  note: 'level: medium; new mean = (15 × 32 + 16) ÷ 16 = 31 cm; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-022
+  rev: 1
+  hash: 8bd8c4d9d49c4ca81a3de8f773216c98961d6ddb2d82b929bf40505e50d42b32
+  author: sonnet-5.6
+  solver: luna
+  given: '39.75'
+  agrees: true
+  note: 'level: medium; new mean = (7 × 42 + 24) ÷ 8 = 39.75 minutes; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-037
+  rev: 1
+  hash: 9a90eb2e77f60bd1a6e5976540da8e212acc87779146b9a6773c40f039b04e7a
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; new mean = (4 × 17 + 12) ÷ 5 = 16 kg; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-012
+  rev: 1
+  hash: 7c757aa64d7f3137a310b1eae155ddcb8bf39dc618d5a36dc4c18d36b26844f0
+  author: sonnet-5.6
+  solver: luna
+  given: '2.35'
+  agrees: true
+  note: 'level: medium; weighted mean = (0 × 3 + 1 × 3 + 2 × 4 + 3 × 4 + 4 × 6) ÷ 20 = 2.35; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-031
+  rev: 1
+  hash: 7e14b4a098fe71f0f76f5b5bc19fc01427296c1b2a7fa201d15763d4fc333f16
+  author: sonnet-5.6
+  solver: luna
+  given: '2.8'
+  agrees: true
+  note: 'level: medium; weighted mean = (1 × 5 + 2 × 5 + 3 × 8 + 4 × 4 + 5 × 3) ÷ 25 = 2.8; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-004
+  rev: 1
+  hash: 5775463ab0bd89e00c4f1034e887aca539feb7d5e2f3f74b3d7131f46f0b4145
+  author: sonnet-5.6
+  solver: luna
+  given: '1.9'
+  agrees: true
+  note: 'level: medium; weighted mean = (0 × 2 + 1 × 5 + 2 × 7 + 3 × 5 + 4 × 1) ÷ 20 = 1.9; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-029
+  rev: 1
+  hash: fe1f78861780242f48b145c0e87efd185c4ab81e92523e437c4e13700ae7305a
+  author: sonnet-5.6
+  solver: luna
+  given: '2.5'
+  agrees: true
+  note: 'level: medium; 22 observations put the middle pair at ranks 11 and 12, values 2 and 3; median
+    = 2.5; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-028
+  rev: 1
+  hash: f20077caf60e8e1adb41f06b2128ff046ab707397f65c4b27e5f4677bd154d8e
+  author: sonnet-5.6
+  solver: luna
+  given: '2.5'
+  agrees: true
+  note: 'level: medium; 12 observations put the middle pair at ranks 6 and 7, values 2 and 3; median =
+    2.5; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-023
+  rev: 1
+  hash: c9dd90ff2b336aecff8cccb43cc6c1a07b9c70d99f7d55e436e37a034d431d0d
+  author: sonnet-5.6
+  solver: luna
+  given: '3.5'
+  agrees: true
+  note: 'level: medium; 14 observations put middle ranks 7 and 8 at values 3 and 4; median = 3.5; no unclear
+    wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-013
+  rev: 1
+  hash: db89815f1daa9ff4e8ca27950a2641fd8815788bd7951880e27bf727b8c42312
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; 24 observations put middle ranks 12 and 13 within the 4-siblings block; median
+    = 4; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-03-t2m-021
+  rev: 1
+  hash: d588b5b738533c0fcfdeef4603058802d7a69a093dd1c67a7de92bfe92c50c17
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Bakery A mean is 29 versus B''s 33, and A''s values are less spread; C states
+    smaller mean and smaller standard deviation.'
+  ruling: null

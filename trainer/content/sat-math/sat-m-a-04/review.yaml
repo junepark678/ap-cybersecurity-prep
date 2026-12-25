@@ -1,0 +1,196 @@
+schema_version: 1
+skill: sat-m-a-04
+reviews:
+- item: sat-m-a-04-t1e-022
+  rev: 1
+  hash: 922eb31bcdee37735624e996dd9de3d23b996572a2c72b7082ab58edced0b49e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; reflectors are x and bells are y, so the purchases are 4x+3y=17 and 6x+5y=27.'
+  ruling: null
+- item: sat-m-a-04-t2e-038
+  rev: 1
+  hash: 9de31789792a5fe15143d941b342e2006c8a6e4f80cff02ccc19959b87a4133c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; doubling the first left side gives -4x-2y only after multiplying by -2, whose right
+    side would be -16, not 8; parallel distinct lines give zero solutions.'
+  ruling: null
+- item: sat-m-a-04-t2e-014
+  rev: 1
+  hash: 076274b59311764384f378269ee411aef6e32161da09357959d171b054c66463
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; multiplying y=6x+4 by 4 gives 4y=24x+16.'
+  ruling: null
+- item: sat-m-a-04-t2e-019
+  rev: 1
+  hash: 2a6e59d37dfbd940a9483254c257efcebf159caa6183dca80d922a71997b6d6c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; B simplifies to y=5x+35/4, same slope as y=5x+7 but a different intercept, so
+    there is no solution.'
+  ruling: null
+- item: sat-m-a-04-t2m-030
+  rev: 1
+  hash: 8eaaf8b8ea27abbb51f860cab798a46a10d04b9c13e808c423a3cd7a02db9714
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: easy; the second equation must be -2 times the first for infinitely many solutions, so
+    k=-8.'
+  ruling: null
+- item: sat-m-a-04-t2m-031
+  rev: 1
+  hash: e459ff355fa2058e09d1538434ff33bcd53d2c0df0abb1e1dbe918304e1f7f53
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; matching coefficient ratios requires k/5=6/3=2, so k=10; constants then differ
+    from the proportional value -18, giving no solution.'
+  ruling: null
+- item: sat-m-a-04-t2m-029
+  rev: 1
+  hash: 4cf66b7bfa77b4962b58b84aa4dabe018ea1b35b2758c875a14d91644fe35748
+  author: sonnet-5.6
+  solver: luna
+  given: '-9'
+  agrees: true
+  note: 'level: hard; parallel coefficients require a/b=3/7 and b=a-12, yielding 7a=3(a-12), so a=-9.'
+  ruling: null
+- item: sat-m-a-04-t2m-011
+  rev: 1
+  hash: ae2d2478127e8485f01e96b86e4ad769d70a2754d9e0a64b3f0b203b50afeecc
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: medium; proportional coefficients (a,b)=c(7,-6) and b=a-26 give c=2; therefore d=2(11)=22.'
+  ruling: null
+- item: sat-m-a-04-s01
+  rev: 1
+  hash: 019a0930802e9768eed719b056358edfc4ea7921910ce0a75d7c2831fafd942c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the second coordinate g counts large cups.'
+  ruling: null
+- item: sat-m-a-04-t1e-017
+  rev: 1
+  hash: 047915f5eafa5ebacdad314e3d12223ee625a53ce2f5cc88e4200b7c3079b07e
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; substitute y=2x to get 7x=35.'
+  ruling: null
+- item: sat-m-a-04-t1h-021
+  rev: 1
+  hash: a495f2d2c3a0682cafcecdf0bf27083669d97af15c7b6bbd22a546593524d540
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; reduce the first equation to x=5y/7-3 and set y=r.'
+  ruling: null
+- item: sat-m-a-04-t1h-011
+  rev: 1
+  hash: 878e0b074c172620cea7f954547873ea1a144b9188bc12c0e418c9d092068873
+  author: sonnet-5.6
+  solver: luna
+  given: '35'
+  agrees: true
+  note: 'level: hard; solve the two revenue equations to get 22 van and 13 car washes.'
+  ruling: null
+- item: sat-m-a-04-t1m-012
+  rev: 1
+  hash: 07cbad950ce6a2e33cab0324764e3a23a88dc53341480d2d8ac7d2d020dc1601
+  author: sonnet-5.6
+  solver: luna
+  given: '23'
+  agrees: true
+  note: 'level: medium; subtract 3 times the total count from revenue to isolate 8 per fern.'
+  ruling: null
+- item: sat-m-a-04-t1m-022
+  rev: 1
+  hash: 40f4d64112d0c4fea418674c15075530f8fcf37b2c3e54ed745290182bf3e5f6
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: medium; y=2x in the first equation gives (x,y)=(6,12), then use the second.'
+  ruling: null
+- item: sat-m-a-04-t1m-027
+  rev: 1
+  hash: 05f3a89766d55380a3d3aed47e4081bf349981198aa4ff777fb4e67ef3c9b539
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: medium; elimination gives y=-8 and x=1.'
+  ruling: null
+- item: sat-m-a-04-t1m-013
+  rev: 1
+  hash: 0f130a0e419d62c9031ed7cbe42e123a1bd2149fc6864799008833340d739d05
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; elimination gives y=6 and x=-9.'
+  ruling: null
+- item: sat-m-a-04-t1m-015
+  rev: 1
+  hash: b5d70aa6694b7e570ef002df5d07f6a464a7f0194aeda334b109b6c31f092450
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; eliminate x to find y=3.'
+  ruling: null
+- item: sat-m-a-04-t2h-035
+  rev: 1
+  hash: 9dbb63be2a1a905cec569ca68386ebfb01003b899464c4003a5e71cf295e81ca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; proportional coefficients and constants require k=6.'
+  ruling: null
+- item: sat-m-a-04-t2h-019
+  rev: 1
+  hash: 374dbf947d2d2dfdc3b076c36dc6209c15519d43af10c43d3feabfe119bc9fe9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; k=8 makes coefficients proportional while the constants remain inconsistent.'
+  ruling: null
+- item: sat-m-a-04-t2h-030
+  rev: 1
+  hash: 1fb94e46f2becf10604cd947f8480d384cd795c8d736d8a3291441e0633ef47f
+  author: sonnet-5.6
+  solver: luna
+  given: '21'
+  agrees: true
+  note: 'level: hard; rewrite the first equation as 7x-5y=-9 and triple it.'
+  ruling: null
+- item: sat-m-a-04-t2h-008
+  rev: 1
+  hash: 24383a4648b285f2d3ef3ac757b22413dc9cb920a465831a90ec5a46259fe0a6
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: hard; parallel coefficients require k=15, while constants differ.'
+  ruling: null
