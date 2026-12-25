@@ -52,6 +52,8 @@ Rules for authors:
 * When several values can satisfy the stem (a root, an antiderivative, a point on a curve),
   test every option and return the id of the one that fits. Do not compute one value and look
   for it, and never return the nearest option: when nothing fits, fail.
+* The engine also runs ``solve`` with the options in reverse order, so a solver must not rely on
+  their order.
 * A read formula is called by keyword, ``f(x=2, n=3)``. Positional values are taken in the
   alphabetical order of the variables.
 * Raise :class:`Reject` in ``draw`` to throw away an ambiguous draw. Anything ``solve`` raises,
@@ -105,6 +107,8 @@ ATTEMPTS = 1000
 PREFIXES = {"cy": "cy-", "bc": "bc-", "sat_math": "sat-m-"}
 _NUMERIC = re.compile(r"-?(?:\d+(?:\.\d+)?|\d+/[1-9]\d*)")
 _OPTION_IDS = ("a", "b", "c", "d")
+# Agreeing points after which two options are taken for the same: a series costs a second a point.
+_AGREEING = 12
 # Where formula options are compared with each other: both signs over several scales, with small
 # integers for factorials. There are many so that a narrow common domain still holds two.
 _PROBES = (
@@ -544,8 +548,8 @@ def _printed_key(item: dict) -> str:
     return canonical_json([item["passage"], item["stem"], options]).decode()
 
 
-def _option_formula(content: Sequence[Block]) -> mathread.Expr | None:
-    """The formula or number an option consists of, or None when it is words."""
+def _option_tex(content: Sequence[Block]) -> str | None:
+    """The TeX of an option that is nothing but mathematics, or None."""
     if len(content) != 1:
         return None
     block = content[0]
@@ -562,19 +566,42 @@ def _option_formula(content: Sequence[Block]) -> mathread.Expr | None:
             return None
     else:
         return None
+    return tex
+
+
+def _option_formula(content: Sequence[Block]) -> mathread.Expr | None:
+    """The formula or number an option consists of, or None when it is something else."""
+    tex = _option_tex(content)
     try:
-        return mathread.read_expr(tex)
+        return None if tex is None else mathread.read_expr(tex)
     except mathread.ReadError:
         return None
+
+
+def _option_equation(content: Sequence[Block]) -> tuple[mathread.Expr, mathread.Expr] | None:
+    """The two sides of an option that is an equation, or None."""
+    tex = _option_tex(content)
+    try:
+        return None if tex is None else mathread.read_equation(tex)
+    except mathread.ReadError:
+        return None
+
+
+def _points(names: list[str]):
+    """Probe values for the variables, and whether each variable has been negative by now."""
+    negative: set[str] = set()
+    for k in range(len(_PROBES) if names else 1):
+        values = {name: _PROBES[(k + 7 * n) % len(_PROBES)] for n, name in enumerate(names)}
+        negative.update(name for name in names if values[name] < 0)
+        yield values, len(negative) == len(names)
 
 
 def _same_value(first: mathread.Expr, second: mathread.Expr) -> bool:
     """Whether two formulas agree wherever both are defined. Doubt and no common ground raise."""
     names = sorted({*first.variables, *second.variables})
     needed = 2 if names else 1
-    common, doubt = 0, None
-    for k in range(len(_PROBES) if names else 1):
-        values = {name: _PROBES[(k + 7 * n) % len(_PROBES)] for n, name in enumerate(names)}
+    common, agreed, doubt = 0, 0, None
+    for values, signed in _points(names):
         try:
             one = first(**{name: values[name] for name in first.variables})
             two = second(**{name: values[name] for name in second.variables})
@@ -583,9 +610,12 @@ def _same_value(first: mathread.Expr, second: mathread.Expr) -> bool:
         try:
             if not mathread.close(one, two):
                 return False
+            agreed += 1
         except mathread.ReadError as error:
             doubt = error  # a clear difference elsewhere still settles it
         common += 1
+        if signed and agreed >= _AGREEING:
+            break
     if doubt:
         raise doubt
     if common < needed:
@@ -594,6 +624,30 @@ def _same_value(first: mathread.Expr, second: mathread.Expr) -> bool:
             "both are defined"
         )
     return True
+
+
+def _same_equation(first: tuple, second: tuple) -> bool:
+    """Whether left minus right of one equation is a fixed multiple of the other's."""
+    sides = (*first, *second)
+    names = sorted({name for side in sides for name in side.variables})
+    ratio, agreed = None, 0
+    for values, signed in _points(names):
+        try:
+            a, b, c, d = (side(**{name: values[name] for name in side.variables}) for side in sides)
+            holds = mathread.close(a, b), mathread.close(c, d)
+            if all(holds):
+                continue  # both balance here, so there is no ratio to take
+            if any(holds):
+                return False
+            here = (a - b) / (c - d)
+            if ratio is not None and not mathread.close(here, ratio):
+                return False
+        except mathread.ReadError:
+            continue
+        ratio, agreed = here, agreed + 1
+        if signed and agreed >= _AGREEING:
+            break
+    return agreed >= 2
 
 
 def _check_distinct(options: list[dict]) -> None:
@@ -606,6 +660,11 @@ def _check_distinct(options: list[dict]) -> None:
         for second in formulas_read[i + 1 :]:
             if first is not None and second is not None and _same_value(first, second):
                 raise _Wrong("two options have the same value")
+    equations = [_option_equation(option["content"]) for option in options]
+    for i, first in enumerate(equations):
+        for second in equations[i + 1 :]:
+            if first is not None and second is not None and _same_equation(first, second):
+                raise _Wrong("two options are the same equation")
 
 
 def _matches(content: Sequence[Block], answer) -> bool:
@@ -676,24 +735,21 @@ def _check_numeric(item: dict, solve: Callable) -> None:
     if len(set(near)) != len(near):
         raise _Wrong("two near values are the same")
     tolerance = None if record["tolerance"] is None else Fraction(record["tolerance"])
-    with mpmath.workdps(mathread.DPS):
-        for key in keys:
-            if tolerance is None:
-                agrees = (
-                    answer == key if isinstance(answer, Fraction) else mathread.close(answer, key)
-                )
-            else:
-                # Within half the tolerance: nearer the edge the key is not to be trusted.
-                agrees = abs(answer - mathread._mpf(key)) <= mathread._mpf(tolerance / 2)
-            if not agrees:
-                raise _Wrong(f"the solver got {answer}, the key is {key}")
-        for value in near:
-            if tolerance is None:
-                # True for the answer itself and for anything too near to be told from it.
-                if mathread.close(value, answer):
-                    raise _Wrong(f"the near value {value} is the answer")
-            elif abs(mathread._mpf(value) - answer) <= mathread._mpf(10 * tolerance):
-                raise _Wrong(f"the near value {value} is within ten tolerances of the answer")
+    for key in keys:
+        if tolerance is None:
+            agrees = answer == key if isinstance(answer, Fraction) else mathread.close(answer, key)
+        else:
+            # Within half the tolerance: nearer the edge the key is not to be trusted.
+            agrees = abs(answer - mathread._mpf(key)) <= mathread._mpf(tolerance / 2)
+        if not agrees:
+            raise _Wrong(f"the solver got {answer}, the key is {key}")
+    for value in near:
+        if tolerance is None:
+            # True for the answer itself and for anything too near to be told from it.
+            if mathread.close(value, answer):
+                raise _Wrong(f"the near value {value} is the answer")
+        elif abs(mathread._mpf(value) - answer) <= mathread._mpf(10 * tolerance):
+            raise _Wrong(f"the near value {value} is within ten tolerances of the answer")
     if record["entry"] == "sat" and any(abs(key) >= 100_000 for key in keys):
         raise _Wrong("the answer is too long for SAT entry")
 

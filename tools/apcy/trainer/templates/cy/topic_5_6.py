@@ -11,7 +11,7 @@ from random import Random
 from apcy.drills.records import EVIDENCE, RECORDS, SIZE_TASK
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Template, code, paragraph
-from apcy.trainer.templates.cy._drill import drawn
+from apcy.trainer.templates.cy._drill import drawn, ranked
 from apcy.trainer.templates.cy.solvers import topic_5_6 as solvers
 from apcy.verify.helpers import indicators, logs
 
@@ -43,44 +43,64 @@ def _record(text: str):
     return body, line, info, task
 
 
+def _misdistances(size: int, response: int) -> tuple[list, list]:
+    """Wrong distances from the oversized cutoff as (bytes, feedback): misreadings, then slips
+    in the subtraction for when those are all on one side."""
+    cutoff, normal = indicators.OVERSIZED, indicators.NORMAL_LIMIT
+    amount = abs(cutoff - size)
+    misread = [
+        (abs(cutoff - response), "This uses the response size, not request_bytes."),
+        (abs(size - normal), f"{normal:,} is the ordinary limit, not the oversized cutoff."),
+        (size, "That is the size of the request itself, not its distance from the cutoff."),
+        (cutoff + size, "This adds the two sizes. A distance is their difference."),
+    ]
+    slips = [
+        (amount + slip, f"Check the subtraction of {size:,} and {cutoff:,}.")
+        for slip in (-1000, -100, 100, 1000)
+        if amount + slip > 0
+    ]
+    return misread, slips
+
+
 def _size(rng: Random) -> Draft:
-    text, solution = drawn(
-        rng, RECORDS["request-class"], lambda found, _: found.endswith(SIZE_TASK)
-    )
-    body, line, info, _ = _record(text)
-    size = int(info.rsplit("=", 1)[1])
-    response = int(line.rsplit(" ", 1)[1])
+    rank = rng.randint(1, 4)  # of the key's distance among the four offered
+    cutoff = indicators.OVERSIZED
+
+    def sizes(text: str) -> tuple[int, int]:
+        _, line, info, _ = _record(text)
+        return int(info.rsplit("=", 1)[1]), int(line.rsplit(" ", 1)[1])
+
+    def fits(text: str, _) -> bool:
+        if not text.endswith(SIZE_TASK):
+            return False
+        size, response = sizes(text)
+        return ranked(rng, rank, abs(cutoff - size), *_misdistances(size, response)) is not None
+
+    # The drill's solver reports the task in its answer, so filter on the text.
+    text, solution = drawn(rng, RECORDS["request-class"], fits)
+    body = _record(text)[0]
+    size, response = sizes(text)
     amount, relation = re.fullmatch(
         r"([\d,]+) bytes — (below|at|above) the cutoff", solution.answer
     ).groups()
     amount = int(amount.replace(",", ""))
-    cutoff = indicators.OVERSIZED
 
     def claim(gap: int, way: str) -> str:
         return f"{gap:,} bytes {way} the cutoff"
 
-    other = "above" if relation == "below" else "below"
+    # With the key, two options say above and two below, so neither has a majority.
+    same = "below" if relation == "below" else "above"
+    other = "above" if same == "below" else "below"
+    ways = rng.sample((same, other, other), 3)
+    wrong = ranked(rng, rank, amount, *_misdistances(size, response))
     mistakes = [
         (
-            claim(abs(cutoff - response), "below" if response < cutoff else "above"),
-            "This uses the response size. request_bytes is the size of the request.",
-        ),
-        (
-            claim(amount, other),
-            f"Check which is larger, the request size or {cutoff:,}.",
-        ),
-        (
-            claim(
-                abs(size - indicators.NORMAL_LIMIT),
-                "below" if size < indicators.NORMAL_LIMIT else "above",
-            ),
-            f"{indicators.NORMAL_LIMIT:,} is the ordinary limit. The oversized cutoff is "
-            f"{cutoff:,}.",
-        ),
-        (
-            claim(size, relation),
-            "That is the size of the request itself, not its distance from the cutoff.",
-        ),
+            claim(gap, way),
+            feedback
+            if way == same
+            else f"{feedback} Check which is larger, the request size or {cutoff:,}.",
+        )
+        for (gap, feedback), way in zip(wrong, ways)
     ]
     return Draft(
         stem=[

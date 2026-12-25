@@ -5,13 +5,14 @@ The drill draws each problem and supplies the key; solvers/topic_5_4.py proves i
 
 from __future__ import annotations
 
+import math
 import re
 from random import Random
 
 from apcy.drills.crypto import CRYPTO
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Numeric, Template, code, paragraph
-from apcy.trainer.templates.cy._drill import drawn
+from apcy.trainer.templates.cy._drill import drawn, ranked
 from apcy.trainer.templates.cy.solvers import topic_5_4 as solvers
 from apcy.verify.helpers import keys
 
@@ -138,6 +139,32 @@ def _count(rng: Random, level: str) -> Draft:
     text, solution = drawn(rng, CRYPTO["keyspace"], lambda found, _: found.startswith("Count keys"))
     bits = int(re.findall(r"\d+", text)[0])
     key = solution.answer
+    # (size as a power of two, option, feedback); the sizes only need to sort as the values do.
+    mistakes = [
+        (bits - 1, f"2^{bits - 1}", "That is half of them: the average number of guesses."),
+        (
+            math.log2(2 * bits),
+            f"2 × {bits}",
+            "Each bit doubles the count. Doubling is repeated, not added.",
+        ),
+        (
+            2 * math.log2(bits),
+            f"{bits}^2",
+            "This squares the length. Two choices are made once per bit.",
+        ),
+        (bits + 1, f"2^{bits + 1}", "One doubling too many. There is one choice of two per bit."),
+        (
+            8 * bits,
+            f"2^{8 * bits}",
+            "This reads the length as bytes. It is already in bits.",
+        ),
+        (
+            bits * math.log2(10),
+            f"10^{bits}",
+            "This gives each position ten choices. A bit has two.",
+        ),
+    ]
+    offered = ranked(rng, rng.randint(1, 4), bits, mistakes)
     return Draft(
         stem=(
             f"An algorithm uses keys that are {bits} bits long, and every bit string of that "
@@ -145,12 +172,7 @@ def _count(rng: Random, level: str) -> Draft:
         ),
         answer=distract.choices(
             key,
-            [
-                (f"2^{bits - 1}", "That is half of them: the average number of guesses."),
-                (f"2 × {bits}", "Each bit doubles the count. Doubling is repeated, not added."),
-                (f"{bits}^2", "This squares the length. Two choices are made once per bit."),
-                (f"2^{bits + 1}", "One doubling too many. There is one choice of two per bit."),
-            ],
+            [(shown, feedback) for _, shown, feedback in offered],
             why=f"Two choices at each of {bits} positions.",
         ),
         explanation=f"{solution.reason} That is {key} keys.",
@@ -209,7 +231,8 @@ def _compare(rng: Random) -> Draft:
 
     def wide(found: str, _) -> bool:
         numbers = [int(n) for n in re.findall(r"\d+", found)]
-        return found.startswith("Compare") and abs(numbers[0] - numbers[1]) >= 2
+        # From five extra bits there are three smaller wrong factors, as well as larger ones.
+        return found.startswith("Compare") and abs(numbers[0] - numbers[1]) >= 5
 
     text, solution = drawn(rng, CRYPTO["keyspace"], wide)
     a, b = (int(n) for n in re.findall(r"\d+", text))
@@ -222,6 +245,28 @@ def _compare(rng: Random) -> Draft:
         return f"{more} has {times:,} times as many keys as {less}"
 
     key = claim(winner, factor, loser)
+    wrong = ranked(
+        rng,
+        rng.randint(1, 4),
+        factor,
+        [
+            (gap, "This is the difference in bits. Each bit doubles."),
+            (2 * gap, "Each extra bit doubles the count; it is a power."),
+            (keys.keyspace(gap - 1), "One doubling short."),
+            (keys.keyspace(gap - 2), "Two doublings short."),
+            (keys.keyspace(gap + 1), "One doubling too many."),
+            (keys.keyspace(gap + 2), "Two doublings too many."),
+            (keys.keyspace(2 * gap), "This doubles twice for each extra bit."),
+        ],
+    )
+    # Two of the three name the shorter key as the larger, so neither direction has a majority.
+    reversed_ = rng.sample(range(3), 2)
+    mistakes = [
+        (claim(loser, times, winner), f"The longer key has the larger keyspace. {feedback}")
+        if index in reversed_
+        else (claim(winner, times, loser), feedback)
+        for index, (times, feedback) in enumerate(wrong)
+    ]
     return Draft(
         stem=(
             f"Two settings of one algorithm use {a}-bit keys (setting A) and {b}-bit keys "
@@ -229,13 +274,7 @@ def _compare(rng: Random) -> Draft:
         ),
         answer=distract.choices(
             key,
-            [
-                (claim(loser, factor, winner), "The longer key has the larger keyspace."),
-                (claim(winner, gap, loser), "This is the difference in bits. Each bit doubles."),
-                (claim(winner, 2 * gap, loser), "Each extra bit doubles the count; it is a power."),
-                (claim(winner, keys.keyspace(gap - 1), loser), "One doubling short."),
-                (claim(winner, keys.keyspace(gap + 1), loser), "One doubling too many."),
-            ],
+            mistakes,
             why=f"The {gap} extra bits double the keyspace {gap} times.",
         ),
         explanation=f"{solution.reason}, so {key}.",

@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import ast
+import collections
 import copy
+import inspect
 import json
+import math
 import os
 import re
 import subprocess
@@ -361,8 +364,17 @@ TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
         ((r"\sqrt{x - 5000}", r"\sqrt{-x - 5000}", "3", "4"), "cannot compare"),
         ((r"\sqrt{x - 50}", r"\sqrt{x - 50} + 2", "x", "4"), None),
         ((r"\sin^2 x + \cos^2 x", "1", "x", "4"), "have the same value"),
+        (("y = 16x - 32", "y - 32 = 16(x - 4)", "x", "4"), "are the same equation"),
+        (("y = 16x - 32", "y = 16x + 32", "x", "4"), None),
     ],
-    ids=["same far out", "no common domain", "narrow but different", "constant in disguise"],
+    ids=[
+        "same far out",
+        "no common domain",
+        "narrow but different",
+        "constant in disguise",
+        "one line, two forms",
+        "parallel lines",
+    ],
 )
 def test_formula_options_are_compared_inside_their_domain(tmp_path, options, complaint):
     found = failures(module(tmp_path, f"OPTIONS = {options!r}\n" + FORMULA_OPTIONS))
@@ -608,7 +620,94 @@ def test_port_levels_ask_for_more(ports):
         assert any(mark in text for text in precedence), mark
 
 
+def _named_number(origin: str, level: str, text: str) -> float | None:
+    """The number a learner could rank an option by, as something that sorts the same way."""
+    pattern = {
+        ("packet-trace", "easy"): r"Rule (\d+)",
+        ("packet-trace", "medium"): r"Rule (\d+)",
+        ("packet-trace", "hard"): r"Rule (\d+)",
+        ("login-window", "medium"): r".* with (\d+) failure",
+        ("request-class", "easy"): r"([\d,]+) bytes",
+        ("keyspace", "hard"): r".* has ([\d,]+) times",
+    }.get((origin, level))
+    if pattern:
+        return int(re.match(pattern, text)[1].replace(",", ""))
+    if (origin, level) != ("keyspace", "easy"):
+        return None
+    base, mark, other = re.fullmatch(r"(\d+)(\^| × )(\d+)", text).groups()
+    return (int(other) if mark == "^" else 1) * math.log2(int(base)) + (
+        0 if mark == "^" else math.log2(int(other))
+    )
+
+
+def test_no_port_key_is_found_by_its_size(ports):
+    ranks = collections.defaultdict(collections.Counter)
+    for item in (item for items in ports.variants.values() for item in items):
+        origin, level = item["origin"]["from"], item["difficulty"]
+        options = item["answer"].get("options", [])
+        values = [_named_number(origin, level, engine.plain_text(o["content"])) for o in options]
+        if not values or values[0] is None:
+            continue
+        assert len(set(values)) == 4, item["id"]  # a number offered twice would be a tell too
+        key = next(value for value, option in zip(values, options) if option["correct"])
+        ranks[origin, level][sorted(values).index(key)] += 1
+        if origin == "login-window":  # nor may the sources say which one is meant
+            named = collections.Counter(engine.plain_text(o["content"]).split()[0] for o in options)
+            assert sorted(named.values()) == [2, 2], item["id"]
+    assert len(ranks) == 7
+    for where, found in ranks.items():
+        assert set(found) == {0, 1, 2, 3} and max(found.values()) <= 26, (where, found)
+
+
 # -- what authors copy ---------------------------------------------------------------
+
+
+def reached(function, root: Path, seen: set) -> set:
+    """The template and helper functions a function refers to, directly or through others."""
+    cells = (cell.cell_contents for cell in function.__closure__ or ())
+    scope = {**function.__globals__, **dict(zip(function.__code__.co_freevars, cells))}
+
+    def value_of(node):
+        if isinstance(node, ast.Name):
+            return scope.get(node.id)
+        base = value_of(node.value) if isinstance(node, ast.Attribute) else None
+        return getattr(base, node.attr, None) if inspect.ismodule(base) else None
+
+    for node in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(function)))):
+        value = value_of(node)
+        inside = value.values() if isinstance(value, dict) else value
+        for found in inside if isinstance(value, (dict, list, tuple)) else [value]:
+            if not inspect.isfunction(found) or found in seen:
+                continue
+            path = Path(found.__code__.co_filename)
+            ours = path.is_relative_to(root) or path.is_relative_to(engine.SOURCE_ROOT / "apcy")
+            if ours and path.parent != engine.SOURCE_ROOT / "apcy/trainer":
+                seen.add(found)
+                reached(found, root, seen)
+    return seen
+
+
+def shared_by_draw_and_solve(root: Path) -> list[str]:
+    return [
+        f"{path.stem}-{template.key}: {function.__qualname__}"
+        for path in engine.discover(root)
+        for template in engine.load(path).TEMPLATES
+        for function in reached(template.draw, root, set()) & reached(template.solve, root, set())
+    ]
+
+
+@pytest.mark.parametrize("root", [engine.TEMPLATE_ROOT, SAMPLES], ids=["ports", "samples"])
+def test_no_solver_shares_a_function_with_its_draw(root):
+    assert engine.discover(root)
+    assert shared_by_draw_and_solve(root) == []
+
+
+def test_a_shared_helper_is_seen(tmp_path):
+    shared = "def seven():\n    return 7\n\n\ndef draw(rng, level):\n    seven()"
+    body = BASE.replace("def draw(rng, level):", shared)
+    solve = "def again():\n    return seven()\n\n\ndef solve(q):\n    again()"
+    body = body.replace("def solve(q):", solve)
+    assert shared_by_draw_and_solve(module(tmp_path, body=body)) == ["seeded-t1: seven"]
 
 
 def test_the_sample_templates_pass():

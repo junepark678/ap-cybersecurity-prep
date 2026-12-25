@@ -46,6 +46,11 @@ def test_the_small_helpers():
     assert mathwrite.term(3, "2^{x}") == r"3 \cdot 2^{x}"
     assert mathwrite.term(3, "-x") == "-3x" and mathwrite.term(-2, r"-\sin x") == r"2\sin x"
     assert mathwrite.term(3, "-x + 1") == r"3\left(-x + 1\right)"
+    assert mathwrite.term(2, "x - 1") == r"2\left(x - 1\right)"
+    assert mathwrite.term(-1, "x + 1") == r"-\left(x + 1\right)"
+    # A plus or minus that is already inside brackets or braces needs no more.
+    for factor in (r"\left(x - 1\right)", r"\sin\left(x + 1\right)", "x^{n - 1}"):
+        assert mathwrite.term(2, factor) == f"2{factor}"
     assert mathwrite.shift("x", -2) == "x + 2" and mathwrite.shift("x", 0) == "x"
     assert mathwrite.group("x + 1") == r"\left(x + 1\right)"
     assert mathwrite.group("x^{2}") == "x^{2}"

@@ -1204,8 +1204,10 @@ def integral(function: Callable, low, high, points: Sequence = ()) -> mpmath.mpf
         return results[1]
 
 
-# (method, terms in a batch, most terms). nsum also stops when two partial sums match, as they do
-# when the last term of a batch is zero, so each method needs its own batch size to disagree then.
+# (method, first batch, most terms). Every batch is one first batch longer than the one before, so
+# a method looks after 10, 30, 60, ... terms (11, 33, 66, ...; 7, 21, 42, ...). nsum takes a batch
+# that ends on a zero term for convergence, strict or not. series() refuses zero terms before it
+# gets there, and the different sizes keep two methods from stopping at the same place.
 _METHODS = (("levin", 10, None), ("r+s", 11, None), ("euler-maclaurin", 7, 60))
 
 
@@ -1225,6 +1227,7 @@ def series(term: Callable, low, high) -> mpmath.mpf:
             )
             return _real(total, "the sum")
         _check_decay(term, start)
+        _check_gaps(term, start)
         found: list = []
         for method, batch, most in _METHODS:
             try:
@@ -1244,6 +1247,17 @@ def series(term: Callable, low, high) -> mpmath.mpf:
                     return value
             found.append(value)
         raise ReadError("the series does not converge to the needed accuracy")
+
+
+def _check_gaps(term: Callable, start: int) -> None:
+    """Refuse a zero term, or one vanishing beside its neighbours, among the first sixty."""
+    sizes = [abs(_real(term(mpmath.mpf(start + i)), "a term")) for i in range(61)]
+    for i in range(60):
+        if sizes[i] <= max(sizes[max(i - 1, 0)], sizes[i + 1]) * mpmath.mpf("1e-40"):
+            raise ReadError(
+                f"the term at n = {start + i} is zero or nearly so, which can pass for "
+                "convergence: give the closed form, or start the sum after that term"
+            )
 
 
 def _check_decay(term: Callable, start: int) -> None:

@@ -87,6 +87,8 @@ EXPRESSIONS = [
     (r"\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}", {}, lambda: mp.sin(1)),
     (r"\sum_{n=1}^{\infty} \frac{1}{n^2}", {}, lambda: mp.pi**2 / 6),
     (r"\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}", {}, lambda: mp.log(2)),
+    (r"\sum_{n=1}^{\infty} \frac{n}{2^n}", {}, "2"),
+    (r"\sum_{n=10}^{\infty} \frac{n-6}{2^n}", {}, "0.009765625"),
     (r"\sin\left(x\right) e^{x}", {"x": 2}, lambda: mp.sin(2) * mp.e**2),
     (r"|\sin x|", {"x": 4}, lambda: -mp.sin(4)),
     (r"\lim_{x \to 0} \frac{\sin x}{x}", {}, "1"),
@@ -189,6 +191,25 @@ def test_printed_statements_are_taken_apart():
     assert abs(mathread.read_limit(r"\lim_{h \to 0} \frac{(3+h)^2 - 9}{h}") - 6) < mpf("1e-20")
     assert mathread.read_derivative(r"\frac{d}{dx}\left(x^2\right)")(5) == 10
     assert mathread.read_expr(r"\frac{1}{3} + x").exact(Fraction(1, 6)) == Fraction(1, 2)
+
+
+@pytest.mark.parametrize(
+    ("tex", "zero_at"),
+    [
+        # Zero at every third index: the sum is sqrt(3)/3, and mpmath would give 0.568.
+        (r"\sum_{n=0}^{\infty} \frac{\sin(n\pi/3)}{2^n}", 0),
+        (r"\sum_{n=1}^{\infty} \frac{\sin(n\pi/3)}{2^n}", 3),
+        (r"\sum_{n=1}^{\infty} \frac{n(n-3)(n-6)(n-9)}{3^n}", 3),
+        (r"\sum_{n=0}^{\infty} \frac{n-3}{2^n}", 3),
+        # The sum is -10; taking one method's failure as a miss gave -10.03125.
+        (r"\sum_{n=0}^{\infty} \frac{n-6}{2^n}", 6),
+    ],
+)
+def test_a_series_with_a_zero_term_is_refused_with_advice(tex, zero_at):
+    with pytest.raises(mathread.ReadError) as found:
+        mathread.read_sum(tex)
+    assert f"term at n = {zero_at} is zero" in found.value.message
+    assert "closed form, or start the sum after" in found.value.message
 
 
 def test_two_numbers_that_are_almost_equal_are_a_doubt():

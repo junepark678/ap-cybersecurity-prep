@@ -1,8 +1,9 @@
 """Topic 3.4: ports of the packet trace and rule order drills.
 
-The drill draws each rule table and the firewall helper decides the packet; solvers/topic_3_4.py
-proves every key from the print. Hard traces add near-miss rows to a drill table. Rule swaps
-include moves that change nothing, which the drill itself leaves out.
+The drill draws each packet and the firewall helper decides it; solvers/topic_3_4.py proves every
+key from the print. A trace table is built around where the key's rule number is to stand among
+the four offered: its other rows match the packet or fail it in one column. Rule swaps include
+moves that change nothing, which the drill itself leaves out.
 """
 
 from __future__ import annotations
@@ -11,7 +12,6 @@ import re
 from random import Random
 
 from apcy.drills.model import Reject as DrillReject
-from apcy.drills.model import Solution
 from apcy.drills.network import HEADER as DRILL_HEADER
 from apcy.drills.network import NETWORK, POLICY, SEPARATOR
 from apcy.drills.network import read as drill_read
@@ -22,7 +22,8 @@ from apcy.trainer.templates.cy.solvers import topic_3_4 as solvers
 from apcy.verify.helpers import firewall as fw
 
 SKILL = "cy-3-4"
-ROWS = {"easy": 4, "medium": 5, "hard": 6}
+TOTALS = {"easy": (4,), "medium": (5,), "hard": (7, 8)}  # rows in a trace table
+SWAP_ROWS = {"medium": 5, "hard": 6}
 PORTS = (22, 53, 80, 123, 443, 993, 8080, 8443)  # the drill's
 HEADER = ("Rule", "Action", "Direction", "Protocol", "Port", "Source")
 _ANSWER = re.compile(r"rule (\d+) — (Allow|Deny)")
@@ -61,16 +62,9 @@ def _differences(rule: fw.Rule, packet: fw.Packet) -> list[str]:
     return [name for name, matches in checks if not matches]
 
 
-def _plain_table(rows: list[list[str]]) -> bool:
-    return not any("-" in row[4] or "-" in row[5] for row in rows)
-
-
-def _suits(level: str):
-    def keep(text: str, _: Solution) -> bool:
-        rows = _rows(text)
-        return len(rows) == ROWS[level] and (level != "easy" or _plain_table(rows))
-
-    return keep
+def _plain(columns: list[str]) -> bool:
+    """Whether a row's port and source are single values or ALL, with no range."""
+    return not any("-" in cell for cell in columns[2:])
 
 
 def _near_miss(rng: Random, description: str) -> list[str]:
@@ -97,83 +91,75 @@ def _near_miss(rng: Random, description: str) -> list[str]:
     return row
 
 
-def _longer(rng: Random) -> str:
-    """A drill table with near-miss rows added: seven or eight rows, the deciding one anywhere
-    from the second to the seventh."""
-    above = rng.randint(1, 6)  # drawn first, so that each depth is as likely as the next
+def _trace_table(rng: Random, total: int, position: int, plain: bool) -> str:
+    """A packet and ``total`` rules of which the one in ``position`` decides. Every other row
+    matches or fails in exactly one column, and one below it matches with the other action."""
     for _ in range(100):
         text, _solution = drawn(rng, NETWORK["packet-trace"], lambda *_: True)
         description = text.splitlines()[0]
         packet, rules = _read(text)
-        rows = [row[1:] for row in _rows(text)]
-        hits = [row for row, rule in zip(rows, rules) if rule.matches(packet)]
-        misses = [row for row, rule in zip(rows, rules) if not rule.matches(packet)]
-        totals = [total for total in (7, 8) if total - len(hits) >= above]
-        if not totals:
-            continue
-        total = rng.choice(totals)
-        while len(hits) + len(misses) < total:
-            columns = _near_miss(rng, description)
-            if all(row[1:] != columns for row in rows + misses):
-                misses.append([rng.choice(fw.ACTIONS).title(), *columns])
+        hits = [row[2:] for row, rule in zip(_rows(text), rules) if rule.matches(packet)]
+        hits = [columns for columns in hits if not plain or _plain(columns)]
+        if len(hits) < 2:
+            continue  # one to decide and one to come too late
         rng.shuffle(hits)
-        rng.shuffle(misses)
-        rest = hits[1:] + misses[above:]
+        later = hits[1 : 1 + rng.randint(1, 2)][: total - position]
+        misses: list[list[str]] = []
+        while len(misses) + len(later) + 1 < total:
+            columns = _near_miss(rng, description)
+            if columns not in misses and (not plain or _plain(columns)):
+                misses.append(columns)
+        rest = later + misses[position - 1 :]
         rng.shuffle(rest)
+        rows = [*misses[: position - 1], hits[0], *rest]
+        actions = [rng.choice(fw.ACTIONS).title() for _ in rows]
+        if later:
+            other = "Deny" if actions[position - 1] == "Allow" else "Allow"
+            actions[rows.index(later[0])] = other
         step = rng.choice((1, 10))
         lines = [description, "", DRILL_HEADER, SEPARATOR]
-        for index, row in enumerate([*misses[:above], hits[0], *rest], 1):
-            lines.append(f"| {index * step} | " + " | ".join(row) + " |")
-        longer = "\n".join(lines)
-        try:
-            drill_read(longer)  # the drill's own rules: opposing matches, no unreachable row
-        except DrillReject:
-            continue
-        return longer
-    raise Reject("no longer table without an unreachable row")
+        for index, (action, row) in enumerate(zip(actions, rows), 1):
+            lines.append(f"| {index * step} | {action} | " + " | ".join(row) + " |")
+        built = "\n".join(lines)
+        if not fw.shadowed_rules(_read(built)[1]):
+            return built
+    raise Reject("no table without an unreachable row")
 
 
 def packet_trace(rng: Random, level: str) -> Draft:
-    if level == "hard":
-        text = _longer(rng)
-    else:
-        text, _solution = drawn(rng, NETWORK["packet-trace"], _suits(level))
+    rank = rng.randint(1, 4)  # of the key's rule number among the four offered
+    total = rng.choice(TOTALS[level])
+    # rank - 1 offered rows stand above the key and 4 - rank below it. Only an easy trace may
+    # be decided by the first row.
+    position = rng.randint(rank if level == "easy" else max(rank, 2), total - 4 + rank)
+    text = _trace_table(rng, total, position, plain=level == "easy")
     packet, rules = _read(text)
     verdict = fw.evaluate(rules, packet)
     number, action = verdict.rule.number, verdict.action.title()
-    key = _verdict(number, action)
-    matching = [rule for rule in rules if rule.matches(packet)]
-    mistakes = [
-        (
-            _verdict(matching[-1].number, matching[-1].action),
-            "A later rule also matches, but the firewall stops at the first match.",
-        )
-    ]
-    for rule in rules:
+    below = rules[position:]
+    matching = [rule for rule in below if rule.matches(packet)]
+    offered = rng.sample(rules[: position - 1], rank - 1)
+    if rank < 4:
+        trap = rng.choice(matching)
+        others = [rule for rule in below if rule != trap]
+        offered += [trap, *rng.sample(others, 3 - rank)]
+    rng.shuffle(offered)
+    mistakes = []
+    for rule in offered:
         wrong = _differences(rule, packet)
-        if len(wrong) == 1:
-            mistakes.append(
-                (
-                    _verdict(rule.number, rule.action),
-                    f"Rule {rule.number} fails on its {wrong[0]}. Every column must match.",
-                )
-            )
-    mistakes.append(
-        (
-            _verdict(number, "deny" if action == "Allow" else "allow"),
-            f"Rule {number} is the right row. Read its Action column again.",
+        said = (
+            f"Rule {rule.number} fails on its {wrong[0]}. Every column must match."
+            if wrong
+            else f"Rule {rule.number} also matches, but the firewall stops at rule {number}, "
+            "which matches first."
         )
-    )
-    mistakes += [
-        (_verdict(r.number, r.action), f"Rule {number} matches first, so this is not reached.")
-        for r in matching[1:]
-    ]
-    later = [str(rule.number) for rule in matching[1:]]
-    also = (
-        f"Rule {later[0]} also matches but is never reached."
-        if len(later) == 1
-        else f"Rules {', '.join(later[:-1])} and {later[-1]} also match but are never reached."
-    )
+        mistakes.append((_verdict(rule.number, rule.action), said))
+    later = [str(rule.number) for rule in matching]
+    also = ""
+    if len(later) == 1:
+        also = f" Rule {later[0]} also matches but is never reached."
+    elif later:
+        also = f" Rules {', '.join(later[:-1])} and {later[-1]} also match but are never reached."
     return Draft(
         stem=[
             paragraph(POLICY.strip()),
@@ -181,11 +167,13 @@ def packet_trace(rng: Random, level: str) -> Draft:
             paragraph("Which rule decides what happens to this packet, and what is its action?"),
         ],
         answer=distract.choices(
-            key, mistakes, why="It is the first row whose four columns all match."
+            _verdict(number, action),
+            mistakes,
+            why="It is the first row whose four columns all match.",
         ),
         explanation=(
             f"Reading from the top, rule {number} is the first row that matches direction, "
-            f"protocol, port and source. {also}"
+            f"protocol, port and source.{also}"
         ),
     )
 
@@ -196,7 +184,7 @@ def _move(rng: Random, level: str, decides: bool):
     for _ in range(600):
         text = NETWORK["rule-swap"].draw(rng)
         body, _, task = text.rpartition("\n\n")
-        if len(_rows(body)) != ROWS[level]:
+        if len(_rows(body)) != SWAP_ROWS[level]:
             continue
         try:
             packet, rules = drill_read(body)
@@ -205,8 +193,8 @@ def _move(rng: Random, level: str, decides: bool):
         labels = [str(rule.number) for rule in rules]
         moving, target = (labels.index(label) for label in re.findall(r"\d+", task))
         first = rules.index(fw.evaluate(rules, packet).rule)
-        if moving == first or not rules[moving].matches(packet):
-            continue
+        if moving == first or moving == len(rules) - 1 or not rules[moving].matches(packet):
+            continue  # a row under the moved one can be offered, so its number is not the top one
         if (target <= first) == decides:
             return body, task, packet, rules, moving, target
     raise Reject("no drill draw gives this kind of move")
@@ -227,15 +215,20 @@ def rule_order(rng: Random, level: str) -> Draft:
     def both(before: fw.Rule, after: fw.Rule) -> str:
         return f"Before: {said(before)}. After: {said(after)}."
 
-    # A rule a hasty reader might name instead of the first match.
-    decoy = rng.choice(
-        [
-            rule
-            for rule in rules
-            if rule not in (first, moved)
-            and (rule.matches(packet) or len(_differences(rule, packet)) == 1)
-        ]
-    )
+    # A rule a hasty reader might name instead of the first match, as often above it as below,
+    # so that the lower of the two rule numbers is no better a guess. Below it, as often past
+    # the moved row as not, so that the moved row's number is not usually the highest offered.
+    above = rng.random() < 0.5
+    at = rules.index(first)
+    nearby = [
+        rule
+        for rule in (rules[:at] if above else rules[at + 1 :])
+        if rule != moved and (rule.matches(packet) or len(_differences(rule, packet)) == 1)
+    ]
+    if not above:
+        past = rng.random() < 0.5
+        nearby = [rule for rule in nearby if (rules.index(rule) > moving) == past] or nearby
+    decoy = rng.choice(nearby)
     misread = (
         f"Rule {decoy.number} also matches, but rule {first.number} stands above it before the "
         "move."

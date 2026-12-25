@@ -41,13 +41,11 @@ def power(base: str, exponent: Number) -> str:
 def term(coefficient: Number, factor: str = "") -> str:
     """One product such as ``-x``, ``3x^{2}`` or ``\\frac{1}{2}\\sin x``. Zero is ``0``."""
     coefficient = Fraction(coefficient)
-    if factor.startswith("-"):
+    if factor.startswith("-") and not _is_sum(factor[1:]):
         # A signed factor joins the sign: term(3, "-x") is -3x, never 3-x.
-        rest = factor[1:]
-        if group(rest) == rest:
-            coefficient, factor = -coefficient, rest
-        else:
-            factor = group(factor)
+        coefficient, factor = -coefficient, factor[1:]
+    else:
+        factor = group(factor)  # term(2, "x - 1") is 2(x - 1), never 2x - 1
     if coefficient == 0:
         return "0"
     if not factor or factor == "1":
@@ -97,10 +95,23 @@ def shift(var: str, by: Number) -> str:
     return linear(1, -Fraction(by), var)
 
 
+# A braced or bracketed part with nothing bracketed inside it.
+_ENCLOSED = re.compile(
+    r"\{[^{}]*\}|\\left\s*[(\[|][^()\[\]|]*?\\right\s*[)\]|]|\([^()]*\)|\[[^\[\]]*\]"
+)
+
+
+def _is_sum(tex: str) -> bool:
+    """Whether a plus or minus stands outside every bracket."""
+    found = 1
+    while found:
+        tex, found = _ENCLOSED.subn("", tex)
+    return re.search(r"(?<!^) [+-] ", tex) is not None
+
+
 def group(tex: str) -> str:
     """Bracket a sum so it can be multiplied or raised to a power."""
-    bare = re.sub(r"\{[^{}]*\}", "", tex)
-    if re.search(r"(?<!^) [+-] ", bare) or tex.startswith("-"):
+    if _is_sum(tex) or tex.startswith("-"):
         return rf"\left({tex}\right)"
     return tex
 

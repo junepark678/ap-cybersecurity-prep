@@ -8,11 +8,12 @@ from __future__ import annotations
 import re
 from datetime import time
 from random import Random
+from types import SimpleNamespace
 
 from apcy.drills.records import RECORDS
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Numeric, Template, bullets, log, paragraph
-from apcy.trainer.templates.cy._drill import drawn
+from apcy.trainer.templates.cy._drill import drawn, ranked
 from apcy.trainer.templates.cy.solvers import topic_4_4 as solvers
 from apcy.verify.helpers import logs
 
@@ -39,21 +40,69 @@ def _plural(count: int) -> str:
     return f"{count} failure" if count == 1 else f"{count} failures"
 
 
-def login(rng: Random, level: str) -> Draft:
-    text, solution = drawn(rng, RECORDS["login-window"], lambda *_: True)
+def _tally(text: str, solution) -> SimpleNamespace:
+    """The log's failures by source, inside the window and in all of it, and the drill's key."""
     header, first, second, *lines = text.splitlines()
     start, end = map(time.fromisoformat, header.removeprefix("Window ").split(" through "))
     rows = logs.parse_rows(lines, "auth_log")
     failures = logs.select(rows, "Failed password for ")
-    inside = logs.group_by(logs.select(failures, window=(start, end)), "source")
-    whole = logs.group_by(failures, "source")
-    accepted = logs.select(rows, "Accepted", window=(start, end))
     counted, busiest, pattern = re.fullmatch(r"(.+) — (\S+) — (.+)", solution.answer).groups()
     counts = {s: int(n) for s, n in (part.split(" = ") for part in counted.split(", "))}
-    quiet = next(source for source in counts if source != busiest)
-    record = log([line.split(" - ", 1)[1] for line in lines])
+    return SimpleNamespace(
+        lines=lines,
+        facts=[first, second],
+        start=start,
+        end=end,
+        failures=failures,
+        inside=logs.group_by(logs.select(failures, window=(start, end)), "source"),
+        whole=logs.group_by(failures, "source"),
+        accepted=logs.select(rows, "Accepted", window=(start, end)),
+        counts=counts,
+        busiest=busiest,
+        quiet=next(source for source in counts if source != busiest),
+        pattern=pattern,
+    )
+
+
+def _from(rows, source: str) -> int:
+    return sum(row.fields["message"].endswith(f"from {source}") for row in rows)
+
+
+def _miscounts(t: SimpleNamespace) -> list[tuple[int, str]]:
+    """Every (count, feedback) that a misreading of the log gives for the busiest source."""
+    most, fewer = t.inside[t.busiest], t.inside[t.quiet]
+    ends = sum(
+        row.fields["message"].endswith(f"from {t.busiest}") and row.clock in (t.start, t.end)
+        for row in t.failures
+    )
+    return [
+        (fewer, "That is the count for the other source."),
+        (t.whole[t.quiet], "That is the other source's count, with failures outside the window."),
+        (t.whole[t.busiest], "This counts a failure outside the window."),
+        (most + _from(t.accepted, t.busiest), "An Accepted line is not a failure."),
+        (most - ends, "Both ends of the window are included."),
+        (most + fewer, "This counts the failures of both sources."),
+        (len(t.failures), "This counts every failure in the log, from both sources."),
+    ]
+
+
+def login(rng: Random, level: str) -> Draft:
+    # Medium: the rank of the key's count among the four offered, drawn before the log.
+    rank = rng.randint(1, 4) if level == "medium" else 0
+
+    def fits(text: str, solution) -> bool:
+        if level != "medium":
+            return True
+        t = _tally(text, solution)
+        return ranked(rng, rank, t.inside[t.busiest], _miscounts(t)) is not None
+
+    text, solution = drawn(rng, RECORDS["login-window"], fits)
+    t = _tally(text, solution)
+    start, end, failures, inside = t.start, t.end, t.failures, t.inside
+    counts, busiest, quiet = t.counts, t.busiest, t.quiet
+    record = log([line.split(" - ", 1)[1] for line in t.lines])
     window = paragraph(f"The window runs from {start} to {end}, both ends included.")
-    facts = bullets([first, second])
+    facts = bullets(t.facts)
 
     if level == "easy":
         source = rng.choice(list(counts))
@@ -63,10 +112,7 @@ def login(rng: Random, level: str) -> Draft:
         mistakes = [
             (str(len(by_clock)), "This also counts failures outside the window."),
             (str(key - ends), "Both ends of the window are included."),
-            (
-                str(key + sum(r.fields["message"].endswith(f"from {source}") for r in accepted)),
-                "An Accepted line is not a failure.",
-            ),
+            (str(key + _from(t.accepted, source)), "An Accepted line is not a failure."),
             (str(sum(counts.values())), "This counts both sources. Count only the one named."),
         ]
         return Draft(
@@ -88,22 +134,14 @@ def login(rng: Random, level: str) -> Draft:
             return f"{source} with {_plural(count)}"
 
         key = claim(busiest, inside[busiest])
-        ends = sum(
-            row.fields["message"].endswith(f"from {busiest}") and row.clock in (start, end)
-            for row in failures
-        )
-        with_accepted = inside[busiest] + sum(
-            row.fields["message"].endswith(f"from {busiest}") for row in accepted
-        )
+        # With the key, two options name each source, so the options do not say which it is.
+        named = rng.sample((busiest, quiet, quiet), 3)
+        fewer = f"{quiet} has {_plural(inside[quiet])} inside the window, fewer than {busiest}."
         mistakes = [
-            (claim(quiet, inside[quiet]), "The other source has more failures in the window."),
-            (claim(busiest, whole[busiest]), "This counts a failure outside the window."),
-            (claim(busiest, with_accepted), "An Accepted line is not a failure."),
-            (claim(busiest, inside[busiest] - ends), "Both ends of the window are included."),
-            (claim(quiet, whole[quiet]), "This source is not the busiest inside the window."),
-            (claim(busiest, sum(inside.values())), "This counts the failures of both sources."),
-            (claim(quiet, inside[busiest]), "That count belongs to the other source."),
-            (claim(busiest, inside[quiet]), "That count belongs to the other source."),
+            (claim(source, count), feedback if source == busiest else fewer)
+            for source, (count, feedback) in zip(
+                named, ranked(rng, rank, inside[busiest], _miscounts(t))
+            )
         ]
         return Draft(
             stem=[
@@ -122,7 +160,7 @@ def login(rng: Random, level: str) -> Draft:
             ),
         )
 
-    key = pattern.capitalize()
+    key = t.pattern.capitalize()
     return Draft(
         passage=[paragraph("Use these rules for a short burst of failures:"), bullets(RULES)],
         stem=[
