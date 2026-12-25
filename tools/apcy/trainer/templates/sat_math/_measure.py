@@ -46,7 +46,8 @@ def picks(family: Callable) -> Callable:
 
 def _printed(key, stem) -> bool:
     """Whether a typed answer is a number the question already shows, so it can be copied."""
-    shown = (number(found) for found in re.findall(NUMBER, plain_text(stem)))
+    # Read here and not with ``number``: a solver reads with that, and shares nothing with a draw.
+    shown = (Fraction(found.replace(",", "")) for found in re.findall(NUMBER, plain_text(stem)))
     return Fraction(key) in shown
 
 

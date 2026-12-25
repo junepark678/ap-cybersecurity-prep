@@ -1,0 +1,50 @@
+schema_version: 1
+skill: sat-m-pda-06
+reviews:
+- item: sat-m-pda-06-s03
+  rev: 1
+  hash: 2b6461d02228603ec1b7935af0e1eac15a2d7c9db5ed9afebfcdbde4d52a44b0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 182 ± 6 gives 176 to 188 for the orchard mean.'
+  ruling: null
+- item: sat-m-pda-06-s04
+  rev: 1
+  hash: fe50b98d771a79595ca9b8cb18275887bc2c7159ebb55f3620f411c31a100e20
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a larger random sample reduces sampling variability and margin of error.'
+  ruling: null
+- item: sat-m-pda-06-s09
+  rev: 1
+  hash: 104d8f67a22f83ce7af0a428bc974f61aad4b89f125916b6909a60534d8494d9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; east is 44–52% and west is 47–55%, so overlapping intervals leave the ordering
+    unsettled.'
+  ruling: null
+- item: sat-m-pda-06-s08
+  rev: 1
+  hash: bd203bc97892783476401668bb1c4be187911a3ddf929a1230f8d5f87debfd3d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 17% ±4 points is 13%–21%, entirely below the required 25%; option B says this.'
+  ruling: null
+- item: sat-m-pda-06-s10
+  rev: 1
+  hash: fb29e7cc4a92dbffb9aa3b1c18d460c18c505a269f3b72aa2a6c75a48ab71f01
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 52% ±4 points is 48%–56%, crossing 50%; option A says the sample cannot settle
+    a majority.'
+  ruling: null

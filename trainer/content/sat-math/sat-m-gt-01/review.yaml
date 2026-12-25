@@ -1,0 +1,363 @@
+schema_version: 1
+skill: sat-m-gt-01
+reviews:
+- item: sat-m-gt-01-t2m-002
+  rev: 1
+  hash: 025018ad4435450a1afc2904a08c79b2b9894f9b48a159f072d4d9714af44808
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; one circular end has area πr² = π·5²; cylinder height is irrelevant.'
+  ruling: null
+- item: sat-m-gt-01-t2e-006
+  rev: 1
+  hash: f9bb2f6573c4960a0447710fde5f181cc48e248e2a8a7517e46a457d64a1c674
+  author: sonnet-5.6
+  solver: luna
+  given: '14700'
+  agrees: true
+  note: 'level: easy; rectangular volume = 35·21·20 = 14,700 cubic centimeters.'
+  ruling: null
+- item: sat-m-gt-01-t2m-010
+  rev: 1
+  hash: 38943f9684de63e94ccf8802ee9bf07ba73dfa483e59ae4b41767106d76d2cde
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; cylinder volume = πr²h = π·6²·32.'
+  ruling: null
+- item: sat-m-gt-01-t2h-037
+  rev: 1
+  hash: 728a42d76381cb853f42cbf1427dd4cff50bc773d8314b7ee09717af3db7ae7e
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: medium; whole cubes per dimension are floor(16/5)=3, floor(12/5)=2, floor(28/5)=5; 3·2·5=30.'
+  ruling: null
+- item: sat-m-gt-01-t2m-013
+  rev: 1
+  hash: eb69ba5fd9494094d8ebf5d179faed2e60a7432e3588bdfb9ddb64439064a745
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; circumference of one circular end is 2πr = 2π·6; height is irrelevant.'
+  ruling: null
+- item: sat-m-gt-01-t2e-004
+  rev: 1
+  hash: e39320eabdd2816b0d87860443595ef87f8cf2e2c8853ce3f685c8a5e964500b
+  author: sonnet-5.6
+  solver: luna
+  given: '7644'
+  agrees: true
+  note: 'level: easy; V=πr²h, so k=14²·39=196·39=7,644.'
+  ruling: null
+- item: sat-m-gt-01-t2e-028
+  rev: 1
+  hash: 5eefe527ce030ce06d206135038f972c252986f653969f5f871eff407bd6e653
+  author: sonnet-5.6
+  solver: luna
+  given: '6840'
+  agrees: true
+  note: 'level: easy; rectangular volume = 38·18·10 = 6,840 cubic inches.'
+  ruling: null
+- item: sat-m-gt-01-t2m-011
+  rev: 1
+  hash: 2ce9f178e643f61384b4350057dc0c3ff25b927d081ea7047d5d4ddb50933585
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; curved side area is circumference times height = 2π·6·19.'
+  ruling: null
+- item: sat-m-gt-01-t2h-032
+  rev: 1
+  hash: 57952ef4b3d8bb4f4b6a264866eb5e2b1bec40e34fc5e90e6532ff9a619bd165
+  author: sonnet-5.6
+  solver: luna
+  given: '120'
+  agrees: true
+  note: 'level: medium; whole cubes per dimension are floor(32/5)=6, floor(28/5)=5, floor(24/5)=4; 6·5·4=120.'
+  ruling: null
+- item: sat-m-gt-01-s02
+  rev: 1
+  hash: 7824bce100b6c159f067ca6cce3f6efb88117b88bb38bd0d86c1a28ff34899d0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 5×3 is the floor area.'
+  ruling: null
+- item: sat-m-gt-01-t1e-015
+  rev: 1
+  hash: 633b2f27a17760c3bc3ef4f2b6fb505c46af78899685d0d238b458c1536c2539
+  author: sonnet-5.6
+  solver: luna
+  given: '130'
+  agrees: true
+  note: 'level: easy; Triangle area is base×height÷2.'
+  ruling: null
+- item: sat-m-gt-01-t1e-023
+  rev: 1
+  hash: c47e509d173d6510ec12b8f946d4e76ea08119d2d6e503d7d7ee1e055a39eb74
+  author: sonnet-5.6
+  solver: luna
+  given: '40'
+  agrees: true
+  note: 'level: easy; Triangle area is 5×16÷2.'
+  ruling: null
+- item: sat-m-gt-01-t1e-028
+  rev: 1
+  hash: 783133385a29397730c8ce87cee56056f15dec2bb7a5bb0a2af8fafe26e52872
+  author: sonnet-5.6
+  solver: luna
+  given: '224'
+  agrees: true
+  note: 'level: easy; Triangle area is 28×16÷2.'
+  ruling: null
+- item: sat-m-gt-01-t1e-011
+  rev: 1
+  hash: aeb6d1828ef844cce4baa1a8994864b0e2eb5b5886403e7a2b679f470c36f472
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: easy; Triangle area is 24×3÷2.'
+  ruling: null
+- item: sat-m-gt-01-t1e-005
+  rev: 1
+  hash: 9d1492311dbdd08fc33bf4ac57f0f99e506e6a0aa42c68dd8a5275f504c28e2e
+  author: sonnet-5.6
+  solver: luna
+  given: '76'
+  agrees: true
+  note: 'level: easy; Perimeter is 2(24+14).'
+  ruling: null
+- item: sat-m-gt-01-t1e-038
+  rev: 1
+  hash: 934e67b495b59797fed9e1b684b34ce11151b9b24882bd2f07dc71187c77d891
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: easy; Perimeter is 2(8+6).'
+  ruling: null
+- item: sat-m-gt-01-t1e-007
+  rev: 1
+  hash: 81c8a9664bb50657fa1f1e7a06077b3b1ae74ebd7c131df2253f0e2711164205
+  author: sonnet-5.6
+  solver: luna
+  given: '46'
+  agrees: true
+  note: 'level: easy; Perimeter is 2(16+7).'
+  ruling: null
+- item: sat-m-gt-01-t1h-004
+  rev: 1
+  hash: efb7a791212a66ce32e6ce6b81b52b81e13cfaff89cc1104d4e35f3f20b3cb76
+  author: sonnet-5.6
+  solver: luna
+  given: '448'
+  agrees: true
+  note: 'level: medium; Outer dimensions 38×26; subtract photo area 540 from 988.'
+  ruling: null
+- item: sat-m-gt-01-t1h-035
+  rev: 1
+  hash: 960db0b99129fed47b039e14723565c3a4eac04c858bca3e226cd9aabaef87f0
+  author: sonnet-5.6
+  solver: luna
+  given: '464'
+  agrees: true
+  note: 'level: medium; Outer dimensions 46×20; subtract 456 from 920.'
+  ruling: null
+- item: sat-m-gt-01-t1h-016
+  rev: 1
+  hash: d3737dfe1d6a5c6833f8f59d411d4848cb208dd59e0e26ca2230845c4294aae6
+  author: sonnet-5.6
+  solver: luna
+  given: '348'
+  agrees: true
+  note: 'level: medium; Outer dimensions 35×29; subtract rug area 667 from 1015.'
+  ruling: null
+- item: sat-m-gt-01-t1h-034
+  rev: 1
+  hash: e0c3dd09fc2ab3936cc19885e73e3856602d40a4d19786be0f4b7d8029e47fab
+  author: sonnet-5.6
+  solver: luna
+  given: '369'
+  agrees: true
+  note: 'level: medium; Volume ratio 324/12=27 gives linear scale 3 and area scale 9.'
+  ruling: null
+- item: sat-m-gt-01-t1h-017
+  rev: 1
+  hash: 391318f3f4573093ebc964ffe7583c9fe0d565b0eb64ec8f98eec3ffe8531ec0
+  author: sonnet-5.6
+  solver: luna
+  given: '625'
+  agrees: true
+  note: 'level: medium; Area ratio 850/306=25/9 gives volume ratio 125/27.'
+  ruling: null
+- item: sat-m-gt-01-t1m-030
+  rev: 1
+  hash: edef18d2a4aeba6eb1a942dbbbdc95f228ad0ae9b5ac555249d2fa3b198ef9cf
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; Solve w(w+2)=168; positive width 12, so length 14.'
+  ruling: null
+- item: sat-m-gt-01-t1m-012
+  rev: 1
+  hash: aa827bc2ba14de0e51269b142e255427af655a9e9ebaf094e15455ceef717fdd
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; Solve w(w+7)=144; positive width 9, so length 16.'
+  ruling: null
+- item: sat-m-gt-01-t1m-032
+  rev: 1
+  hash: 34be2f94eb14aed923fce16f61d3e0be0e7fc42ea4cfd186b54afd00b83e7644
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: medium; Solve w(w+9)=286; positive width 13, so length 22.'
+  ruling: null
+- item: sat-m-gt-01-t1m-001
+  rev: 1
+  hash: 9c0f7471e5022ee2e4eccd60d7af354166794a60900613a7a2f8cf229953141d
+  author: sonnet-5.6
+  solver: luna
+  given: '62'
+  agrees: true
+  note: 'level: easy; Other side is 198/22=9; perimeter 2(22+9).'
+  ruling: null
+- item: sat-m-gt-01-t1m-036
+  rev: 1
+  hash: c04c98b4c135f1c623ba2672303a5ce94011ee21c5f73bfa8409204524c75433
+  author: sonnet-5.6
+  solver: luna
+  given: '56'
+  agrees: true
+  note: 'level: easy; Other side is 187/11=17; perimeter 2(11+17).'
+  ruling: null
+- item: sat-m-gt-01-t1m-005
+  rev: 1
+  hash: af39332afaa00eb7d7ad7a06bc34c0c2b6a90e0600557be6b3fb9832a34a38c0
+  author: sonnet-5.6
+  solver: luna
+  given: '42'
+  agrees: true
+  note: 'level: easy; Other side is 108/9=12; perimeter 2(9+12).'
+  ruling: null
+- item: sat-m-gt-01-t1m-003
+  rev: 1
+  hash: e6ab25ec4744856e4fff19bfbe15ffe9a00fb492d5b845b7049831137f852132
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; Solve w(w+9)=52; positive width is 4.'
+  ruling: null
+- item: sat-m-gt-01-t1m-014
+  rev: 1
+  hash: 02b5b50a2a3cb31e4b2ea37f4b5c2db60208ef903f19e25bfd72caec40f41923
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; Solve w(w+8)=84; positive root is 6.'
+  ruling: null
+- item: sat-m-gt-01-t1m-028
+  rev: 1
+  hash: db3a98f0c572c58981c18dd48abd052af2501994d0cd97960c7ccefc238a3bab
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; Solve w(w+4)=252; positive root is 14.'
+  ruling: null
+- item: sat-m-gt-01-t2h-030
+  rev: 1
+  hash: a172b22a9f9c290934154af2910f74f8c074008ed0b70a78d90757436f33c34c
+  author: sonnet-5.6
+  solver: luna
+  given: '6.12'
+  agrees: true
+  note: 'level: medium; Equate volumes: 6²×17=10²h.'
+  ruling: null
+- item: sat-m-gt-01-t2h-021
+  rev: 1
+  hash: 14c59747103b8d3e8cbf7afae1fa5f42cbd8fc47dbfc6a2a36494a39e09cd8ed
+  author: sonnet-5.6
+  solver: luna
+  given: '60'
+  agrees: true
+  note: 'level: medium; Base area halves from 240 to 60, so depth is 4×15.'
+  ruling: null
+- item: sat-m-gt-01-t2h-036
+  rev: 1
+  hash: 27610f74b150b14aab28616a4e070d3cd8b5824d94cf7315ad060ccbd57281dc
+  author: sonnet-5.6
+  solver: luna
+  given: '125'
+  agrees: true
+  note: 'level: medium; Independent fit count: floor(22/4)³=5³.'
+  ruling: null
+- item: sat-m-gt-01-t2m-007
+  rev: 1
+  hash: c58ca02760549c6ad7f61a08b4b34ef509947e70d5f8f7263bf5a13c0e503d40
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; 2(48+14h)=348 gives h=9? Wait solving: 48+14h=174, h=9. Correct answer 9.'
+  ruling: null
+- item: sat-m-gt-01-t2m-028
+  rev: 1
+  hash: a9b73dc4ed5a2dc03e4c02ae5dfb1f3354deec2a69d1d06656ea80d6010d6890
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; 2(35+12h)=310 gives h=10.'
+  ruling: null
+- item: sat-m-gt-01-t2m-040
+  rev: 1
+  hash: 039ec6fe6b5691e1e65472c0764f58e4b77dfd7135797278e1ef4cdbe1774810
+  author: sonnet-5.6
+  solver: luna
+  given: '64'
+  agrees: true
+  note: 'level: easy; Cone coefficient is (1/3)×4²×12=64.'
+  ruling: null
+- item: sat-m-gt-01-t2m-004
+  rev: 1
+  hash: b5f703fc9888678baad4c82b1b54888d24b3109413c81fddf6fffc0deb30e6d8
+  author: sonnet-5.6
+  solver: luna
+  given: '343'
+  agrees: true
+  note: 'level: medium; Edge is √(294/6)=7; cube volume 7³.'
+  ruling: null
+- item: sat-m-gt-01-t2m-012
+  rev: 1
+  hash: 4e8922f804fc8f554c68ad7c29b6e8a3148e030ddc92962adc92d4184d6c5980
+  author: sonnet-5.6
+  solver: luna
+  given: '125'
+  agrees: true
+  note: 'level: medium; Edge is √(150/6)=5; cube volume 5³.'
+  ruling: null
+- item: sat-m-gt-01-t2m-025
+  rev: 1
+  hash: 256eb8a9ff4473a1c271cc02d6e0f0390e599b98ed210c5ff7164679d4c868c8
+  author: sonnet-5.6
+  solver: luna
+  given: '150'
+  agrees: true
+  note: 'level: easy; Volume is one third×5²×18.'
+  ruling: null
