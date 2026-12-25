@@ -20,11 +20,6 @@ export const trainerText = {
   sheetsEmpty: 'Focus sheets will be listed here. Each one explains a single skill, with an example and the usual traps.',
   settingsEmpty: 'Programs, exam dates and the sync folder will be set here.',
 
-  // The stand-in for the question screen, until #532 replaces it.
-  setTitle: '{minutes}-minute set',
-  setPending: 'The questions of this set will appear here.',
-  leaveSet: 'Leave set',
-
   // On the exam Home.
   homeOpen: 'Open the Trainer',
   homeLead: 'Short sets on the skills that need work.',

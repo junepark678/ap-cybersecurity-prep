@@ -40,14 +40,14 @@ export function useSetClock(sets: SetController): void {
 const pageOf = (inside: Element | null | undefined): HTMLElement | null => inside?.closest<HTMLElement>('.TrainerPage') ?? null;
 
 /**
- * Keeps the page in the part of the window that an on-screen keyboard leaves free. Some hosts shrink the window for the
- * keyboard, which needs nothing. Others only lay it over the page, and then the button would be under it.
+ * Keeps the page in the part of the window that an on-screen keyboard leaves free, and the field in view. Some hosts
+ * shrink the window for the keyboard. Others only lay it over the page, and then the button would be under it.
  */
 export function useKeyboardRoom(inside: RefObject<HTMLElement | null>): void {
   useLayoutEffect(() => {
     const seen = window.visualViewport;
     if (!seen) return undefined;
-    const fit = () => {
+    const fit = (event?: Event) => {
       const page = pageOf(inside.current);
       if (!page) return;
       const covered = window.innerHeight - seen.height;
@@ -56,13 +56,30 @@ export function useKeyboardRoom(inside: RefObject<HTMLElement | null>): void {
       page.style.setProperty('--room-above', open ? `${seen.offsetTop}px` : '0px');
       page.style.setProperty('--room-below', open ? `${Math.max(0, covered - seen.offsetTop)}px` : '0px');
       const field = document.activeElement;
-      if (open && field instanceof HTMLInputElement && page.contains(field)) reveal(field.closest('form') ?? field, field, false);
+      if (event?.type === 'resize' && seen.scale <= 1.01 && field instanceof HTMLInputElement && page.contains(field)) reveal(field.closest('form') ?? field, field, false);
     };
     fit();
     seen.addEventListener('resize', fit);
     seen.addEventListener('scroll', fit);
     return () => { seen.removeEventListener('resize', fit); seen.removeEventListener('scroll', fit); };
   }, [inside]);
+}
+
+/** Beside the question a long passage scrolls by itself, so the keyboard has to reach it. */
+export function useScrollStop(box: RefObject<HTMLElement | null>, content: unknown): void {
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element) return undefined;
+    const read = () => {
+      if (element.scrollHeight > element.clientHeight + 1) element.tabIndex = 0;
+      else element.removeAttribute('tabindex');
+    };
+    const sizes = new ResizeObserver(read);
+    sizes.observe(element);
+    if (element.firstElementChild) sizes.observe(element.firstElementChild);
+    read();
+    return () => sizes.disconnect();
+  }, [box, content]);
 }
 
 const MARGIN = 16;

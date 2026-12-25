@@ -1,0 +1,111 @@
+import type { Ref } from 'preact';
+import { useRef } from 'preact/hooks';
+import { choiceBox, Icon, onChoiceKey } from '../../../components';
+import { fill } from '../../../text/trainer';
+import { setText } from '../../../text/trainer-set';
+import { gradeAnswer } from '../../../trainer/grade';
+import type { TrainerItem } from '../../../trainer/types';
+import { Content, Sentence } from './Content';
+import type { Choice } from './question';
+
+type Typed = Extract<TrainerItem['answer'], { kind: 'numeric' | 'short' }>;
+
+/** The learner's answer once it is checked: an option id, the typed text, or null for "I don't know". */
+export type Given = string | null;
+
+/** The word, its icon and the feedback for the answer given. The word is announced by the screen, not from here. */
+export function Verdict({ item, given, ok, id, boxRef }: { item: TrainerItem; given: Given; ok: boolean; id: string; boxRef: Ref<HTMLDivElement> }) {
+  const grade = gradeAnswer(item.answer, given);
+  const feedback = grade.status === 'not-a-number' ? null : grade.feedback;
+  const { answer } = item;
+  return <div ref={boxRef} id={id} class={`TrainerVerdict TrainerVerdict--${ok ? 'right' : 'wrong'}`}>
+    <p class="TrainerVerdict__word"><Icon icon={ok ? 'check' : 'close'} />{verdictWord(given, ok)}</p>
+    {feedback ? <Sentence item={item} id="feedback" words={feedback} /> : null}
+    {!ok && answer.kind !== 'choice' ? <p class="TrainerVerdict__answer">
+      {fill(setText.rightAnswer, { answer: [answer.accept[0], answer.kind === 'numeric' && answer.unit].filter(Boolean).join(' ') })}
+    </p> : null}
+  </div>;
+}
+
+export const verdictWord = (given: Given, ok: boolean): string => ok ? setText.right : given === null ? setText.notKnown : setText.wrong;
+
+export interface ChoicesProps {
+  item: TrainerItem;
+  order: readonly Choice[];
+  selected: string | null;
+  /** The answer is given, and no choice can be made any more. */
+  locked: boolean;
+  /** Set once the verdict is shown. */
+  verdict: { given: Given; ok: boolean; id: string; boxRef: Ref<HTMLDivElement> } | null;
+  onChoose: (option: string) => void;
+}
+
+/**
+ * The options as one radio group, with the exam's radios and keys. After the check each row keeps its place: the one
+ * chosen carries the verdict with its feedback, and the right one is marked.
+ */
+export function Choices({ item, order, selected, locked, verdict, onChoose }: ChoicesProps) {
+  const boxes = useRef<(HTMLDivElement | null)[]>([]);
+  const stop = Math.max(0, order.findIndex(({ id }) => id === selected));
+  return <div class="TrainerChoices" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
+    {order.map((option, index) => {
+      const scope = `${item.id}-option-${option.id}`;
+      const chosen = option.id === selected;
+      const mark = !verdict ? null : option.correct ? 'right' : chosen ? 'wrong' : 'other';
+      return <div key={option.id} class={`TrainerChoiceRow${mark ? ` TrainerChoiceRow--${mark}` : ''}`} data-row={option.id}>
+        {mark === 'right' && !chosen ? <p class="TrainerChoiceRow__tag" id={`${scope}--tag`}>{setText.rightChoice}</p> : null}
+        {choiceBox({
+          block: 'TrainerChoice', scope, option: option.id, checked: chosen, tabIndex: index === stop ? 0 : -1,
+          badge: mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : index + 1,
+          describedBy: verdict && chosen ? verdict.id : mark === 'right' ? `${scope}--tag` : undefined,
+          boxRef: element => { boxes.current[index] = element; },
+          onKeyDown: event => {
+            // Enter on the chosen option goes on to the check, and after it to the next question.
+            if ((event.key === 'Enter' || event.code === 'Enter') && (locked || chosen)) return;
+            onChoiceKey(event, index, order.length, to => boxes.current[to]?.focus(), () => { if (!locked) onChoose(option.id); });
+          },
+          onClick: () => { if (!locked) onChoose(option.id); },
+          content: <Content item={item} id={`option-${option.id}`} blocks={option.content} />,
+        })}
+        {verdict && chosen ? <Verdict item={item} {...verdict} /> : null}
+      </div>;
+    })}
+  </div>;
+}
+
+export interface EntryProps {
+  item: TrainerItem;
+  answer: Typed;
+  value: string;
+  locked: boolean;
+  problem: string | null;
+  fieldRef: Ref<HTMLInputElement>;
+  onType: (text: string) => void;
+  onEnter: () => void;
+}
+
+const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterkeyhint: 'done', inputMode: 'text' } as const;
+
+/** A number or a few words, typed. The log takes up to 64 characters. */
+export function Entry({ item, answer, value, locked, problem, fieldRef, onType, onEnter }: EntryProps) {
+  const id = `${item.id}-answer`;
+  const help = answer.kind === 'short' ? answer.format : answer.entry === 'sat' ? setText.formatSat : setText.formatPlain;
+  return <form class="TrainerEntry" noValidate onSubmit={event => { event.preventDefault(); onEnter(); }}>
+    <label class="TrainerEntry__label" for={id}>{setText.answer}</label>
+    <div class="TrainerEntry__line">
+      {/* A number pad has no slash and often no minus sign, so numbers use the whole keyboard. */}
+      <input {...PLAIN_FIELD} ref={fieldRef} class="TrainerEntry__field" id={id} type="text" inputMode={answer.kind === 'short' ? answer.keyboard : PLAIN_FIELD.inputMode}
+        maxLength={64} value={value} readOnly={locked}
+        aria-describedby={problem ? `${id}--problem ${id}--help` : `${id}--help`} aria-invalid={problem ? true : undefined}
+        onInput={event => onType(event.currentTarget.value)}
+        onKeyDown={event => {
+          if (event.key !== 'Enter' || event.isComposing) return;
+          event.preventDefault();
+          if (!event.repeat) onEnter();
+        }} />
+      {answer.kind === 'numeric' && answer.unit ? <span class="TrainerEntry__unit">{answer.unit}</span> : null}
+    </div>
+    <p class="TrainerSet__problem" id={`${id}--problem`} role="status">{problem ? <><Icon icon="warning" />{problem}</> : null}</p>
+    {locked ? null : <p class="TrainerEntry__help" id={`${id}--help`}>{help}</p>}
+  </form>;
+}

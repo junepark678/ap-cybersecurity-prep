@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { fill, trainerText } from './trainer';
+import { reasonText, setText } from './trainer-set';
 import { startText } from './trainer-start';
 
 describe('the Trainer words (#531)', () => {
-  const words = Object.values({ ...trainerText, ...startText });
+  const words = Object.values({ ...trainerText, ...startText, ...setText, ...setText.flagReasons, ...reasonText }).filter(value => typeof value === 'string');
 
   it('carry no owner mark; `apcy guard` refuses the spelled-out ones', () => {
     expect(words.filter(value => /\b(?:AP|SAT|PSAT)\b/.test(value))).toEqual([]);

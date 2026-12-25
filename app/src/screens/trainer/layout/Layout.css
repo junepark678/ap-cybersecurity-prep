@@ -8,7 +8,8 @@
     background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui);
     font-size: var(--trainer-body); line-height: var(--trainer-body-line);
   }
-  .Trainer :is(h1, h2, p, ul) { margin: 0; }
+  /* The blocks of a question keep the space that their own renderer gives them. */
+  .Trainer :is(h1, h2, p, ul):where(:not(.Blocks *)) { margin: 0; }
   .Trainer h2 { font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
 
   .TrainerNav {
