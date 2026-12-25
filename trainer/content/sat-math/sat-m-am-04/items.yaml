@@ -1,0 +1,478 @@
+schema_version: 1
+skill: sat-m-am-04
+items:
+- id: sat-m-am-04-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rectangular courtyard is \(x + 8\) meters long and \(x + 3\) meters wide. Which expression represents its area, in square meters?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: x^{2} + 11x + 24
+      feedback: Each part of the length times each part of the width.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{2} + 24
+      trap: distribute
+      feedback: The two products that give the x term are missing.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x + 22
+      trap: asked
+      feedback: This is the distance around the courtyard, not the area.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 2x + 11
+      trap: asked
+      feedback: This adds the two sides; area multiplies them.
+  explanation:
+  - type: paragraph
+    text: 'Area is length times width:'
+  - type: math-display
+    tex: (x + 8)(x + 3) = x^{2} + 3x + 8x + 24
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s01
+- id: sat-m-am-04-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: (x + 7)^{2} = x^{2} + bx + 49
+  - type: paragraph
+    text: The equation above is true for all \(x\), where \(b\) is a constant. What is the value of \(b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '14'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '7'
+      trap: distribute
+      feedback: The product 7x appears twice when the square is multiplied out.
+    - value: '49'
+      trap: asked
+      feedback: 49 is the constant term, not the coefficient of x.
+  explanation:
+  - type: paragraph
+    text: 'Multiply the square out:'
+  - type: math-display
+    tex: (x + 7)(x + 7) = x^{2} + 14x + 49
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s02
+- id: sat-m-am-04-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: (2x - 6)^{2}
+  - type: paragraph
+    text: Which expression is NOT equivalent to the expression above?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 2(x - 3)^{2}
+      feedback: Taking 2 out of the bracket takes it out twice, so the factor is 4.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4(x - 3)^{2}
+      trap: power
+      feedback: 'This one is equivalent: the 2 inside the bracket is squared.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: (6 - 2x)^{2}
+      trap: sign
+      feedback: 'This one is equivalent: a number and its opposite have the same square.'
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x^{2} - 24x + 36
+      trap: distribute
+      feedback: 'This one is equivalent: it is the square multiplied out.'
+  explanation:
+  - type: paragraph
+    text: 'Since 2x − 6 is 2(x − 3), squaring gives:'
+  - type: math-display
+    tex: (2x - 6)^{2} = 4(x - 3)^{2}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s03
+- id: sat-m-am-04-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: 2x^{2} + bx - 15 = (2x - 3)(x + k)
+  - type: paragraph
+    text: The equation above is true for all \(x\), where \(b\) and \(k\) are constants. What is the value of \(b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      trap: asked
+      feedback: This is k. The question asks for b.
+    - value: '2'
+      trap: distribute
+      feedback: The x term comes from 2x times k as well as from −3 times x.
+    - value: '13'
+      trap: sign
+      feedback: The product of −3 and x is negative.
+  explanation:
+  - type: paragraph
+    text: 'The constants give −3k = −15, so k = 5. The x terms are then:'
+  - type: math-display
+    tex: 10x - 3x = 7x
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s04
+- id: sat-m-am-04-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 55
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: m = \frac{p + q + r}{3}
+  - type: paragraph
+    text: The formula above gives the mean \(m\) of three scores \(p\), \(q\) and \(r\). Which equation correctly gives \(r\) in terms of the other variables?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: r = 3m - p - q
+      feedback: Three times the mean is the total; take away the other two scores.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: r = 3m + p + q
+      trap: sign
+      feedback: The other two scores are subtracted from the total, not added.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: r = \frac{m}{3} - p - q
+      trap: distribute
+      feedback: Dividing by 3 is undone by multiplying by 3.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: r = 3m - p + q
+      trap: sign
+      feedback: Both of the other scores are subtracted.
+  explanation:
+  - type: paragraph
+    text: 'Multiply by 3, then subtract p and q:'
+  - type: math-display
+    tex: 3m = p + q + r
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s05
+- id: sat-m-am-04-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \frac{(x^{2}y^{3})^{4}}{x^{5}y^{2}}
+  - type: paragraph
+    text: For positive \(x\) and \(y\), the expression above is equivalent to \(x^{a}y^{b}\). What is the value of \(a + b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '13'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: asked
+      feedback: This is a alone.
+    - value: '10'
+      trap: asked
+      feedback: This is b alone.
+    - value: '6'
+      trap: power
+      feedback: A power of a power multiplies the exponents; it does not add them.
+  explanation:
+  - type: paragraph
+    text: 'Multiply the inner exponents by 4, then subtract:'
+  - type: math-display
+    tex: x^{8 - 5}y^{12 - 2} = x^{3}y^{10}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s06
+- id: sat-m-am-04-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: (x + 3)^{2} - 2(x + 3) - 8
+  - type: paragraph
+    text: Which expression is equivalent to the expression above?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (x - 1)(x + 5)
+      feedback: With u for x + 3 this is (u − 4)(u + 2).
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x - 4)(x + 2)
+      trap: distribute
+      feedback: These are the factors in u; put x + 3 back in place of u.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x + 1)(x - 5)
+      trap: sign
+      feedback: 'The signs are turned: check the x term.'
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x + 7)(x + 1)
+      trap: sign
+      feedback: These come from (u + 4)(u − 2), which has +2u in the middle.
+  explanation:
+  - type: paragraph
+    text: 'Let u stand for x + 3:'
+  - type: math-display
+    tex: u^{2} - 2u - 8 = (u - 4)(u + 2)
+  - type: paragraph
+    text: Putting x + 3 back gives (x − 1)(x + 5).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s07
+- id: sat-m-am-04-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 95
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: x^{4} - 29x^{2} + 100
+  - type: paragraph
+    text: The expression above is equivalent to \((x - a)(x + a)(x - b)(x + b)\), where \(a\) and \(b\) are constants and \(a > b > 0\). What is the value of \(a - b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '21'
+      trap: power
+      feedback: This is the difference of the squares of a and b; take square roots first.
+    - value: '7'
+      trap: asked
+      feedback: This is a + b.
+    - value: '5'
+      trap: asked
+      feedback: This is a alone.
+  explanation:
+  - type: paragraph
+    text: 'Treat x² as the unknown:'
+  - type: math-display
+    tex: (x^{2} - 25)(x^{2} - 4)
+  - type: paragraph
+    text: So a = 5 and b = 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s08
+- id: sat-m-am-04-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: One pipe fills a tank alone in \(x\) hours. A second pipe takes 3 hours longer to fill it alone. Which expression represents the fraction of the tank that both fill in one hour?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{2x + 3}{x(x + 3)}
+      feedback: Add the parts each pipe fills in one hour.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{2}{2x + 3}
+      trap: distribute
+      feedback: Adding numerators and denominators does not add fractions.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{1}{2x + 3}
+      trap: asked
+      feedback: This adds the times; the parts filled per hour are what add.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{3}{x(x + 3)}
+      trap: sign
+      feedback: This is the difference of the two parts, not their sum.
+  explanation:
+  - type: paragraph
+    text: 'In one hour the pipes fill these parts of the tank:'
+  - type: math-display
+    tex: \frac{1}{x} + \frac{1}{x + 3} = \frac{(x + 3) + x}{x(x + 3)}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s09
+- id: sat-m-am-04-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The expression \(3(2x - 5) + 4\) can be written as \(6x - k\), where \(k\) is a constant. What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '11'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '1'
+      trap: distribute
+      feedback: The 3 multiplies the 5 as well as the 2x.
+    - value: '19'
+      trap: sign
+      feedback: The 4 is added back after 15 is taken away.
+    - value: '-11'
+      trap: sign
+      feedback: The form already has a minus sign, so k is positive.
+  explanation:
+  - type: paragraph
+    text: 'Multiply out, then combine the numbers:'
+  - type: math-display
+    tex: 6x - 15 + 4 = 6x - 11
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s10
