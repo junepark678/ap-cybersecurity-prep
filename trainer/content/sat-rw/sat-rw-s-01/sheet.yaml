@@ -1,0 +1,54 @@
+schema_version: 1
+skill: sat-rw-s-01
+rev: 1
+title: Boundaries
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: "Find each subject and its verb, then ask whether the words on each side of the blank could stand alone as a sentence."
+  - type: paragraph
+    text: "Two that can need a period, a semicolon, a colon that explains, or a comma with a word such as and, but or so. “However” and “therefore” cannot join them, and belong with the clause that makes the turn."
+  - type: paragraph
+    text: "If one side cannot, use a comma, a matched pair around an aside, a colon after a complete sentence, before what it announced, or nothing. Nothing separates a subject from its verb, a verb from its object, or words that say which one is meant."
+worked:
+  - prompt:
+      - type: paragraph
+        text: "The clock in the station hall, which was stopped for repairs most of last ______ keeps better time than any phone."
+      - type: paragraph
+        text: "Which choice completes the text so that it follows the conventions of standard English? winter, now / winter now / winter; now / winter. Now"
+    steps:
+      - do: [{type: paragraph, text: "Find the main subject and verb: “The clock ... keeps.”"}]
+        why: "Everything from “which” to “winter” is an aside dropped between them."
+      - do: [{type: paragraph, text: "Look at how the aside opens: with a comma after “hall.”"}]
+        why: "An aside closes with the same mark that opened it."
+      - do: [{type: paragraph, text: "Test the others. With no comma, the aside never ends. A semicolon or period would leave “The clock” without its verb."}]
+        why: "A long aside can feel like a whole sentence while the main one is still waiting."
+    answer: [{type: paragraph, text: "winter, now"}]
+  - prompt:
+      - type: paragraph
+        text: "Many people water their houseplants on a fixed day. A fern does not follow a ______ it dries out faster in a warm week than in a cool one."
+      - type: paragraph
+        text: "Which choice completes the text so that it follows the conventions of standard English? schedule, however; / schedule; however, / schedule, however, / schedule however,"
+    steps:
+      - do: [{type: paragraph, text: "Split the sentence: “A fern does not follow a schedule” and “it dries out faster ...” can each stand alone."}]
+        why: "So a comma, with or without “however” beside it, cannot join them. That removes the last two choices."
+      - do: [{type: paragraph, text: "Ask which clause goes against what came before: the fern ignoring the schedule, against people who keep one."}]
+        why: "The drying out is the reason for that, not a contrast with it."
+      - do: [{type: paragraph, text: "Keep “however” in the first clause and put the semicolon after it."}]
+        why: "“; however,” would turn the reason into a surprise."
+    answer: [{type: paragraph, text: "schedule, however;"}]
+traps:
+  - id: weak-join
+    wrong: "Joining two complete sentences with nothing, a bare comma, or commas around “however,” “therefore” or “then.”"
+    right: "Test both sides. If each can stand alone, use a period, semicolon, colon, or a comma before and, but, or, so or yet."
+  - id: stray-mark
+    wrong: "Adding a mark because a long phrase makes you want to breathe, or fencing off words that say which one is meant."
+    right: "Name the job of the mark. No job, no mark, however long the subject is."
+  - id: broken-pair
+    wrong: "Opening an aside with one mark and closing it with another, or not closing it at all."
+    right: "Find where the aside starts and stops. Both ends take the same mark: two commas, two dashes or two parentheses."
+  - id: false-stop
+    wrong: "Putting a period or semicolon beside words that cannot stand alone, such as a long “although” clause or an -ing phrase."
+    right: "Length is not completeness. Look for a subject and a main verb that no opening word holds open. One exception: when the items of a list have commas inside them, semicolons separate the items."
+checks: [sat-rw-s-01-s07, sat-rw-s-01-s29, sat-rw-s-01-s50]
+see_also: []
