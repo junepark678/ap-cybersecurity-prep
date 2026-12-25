@@ -944,8 +944,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The caller could not have got the number from the trash'}
-      feedback: 'A whole invoice in the trash was there to be read.'
+      - {type: paragraph, text: 'Nothing about the caller can be said until the trash is checked'}
+      feedback: 'Something can be said already. Several people can learn the number, so quoting it does not identify anyone.'
   explanation:
   - {type: paragraph, text: 'A detail that can be fished out of the trash proves nothing about the person quoting it, and others having it means the trash search is not proved either. Hold the door code back and call the wholesaler on a number the shop already has.'}
   origin: {kind: authored, author: sonnet-5.6}
