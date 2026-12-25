@@ -21,6 +21,7 @@ items:
       content:
       - {type: paragraph, text: Tailgating}
       feedback: A tailgater slips in behind someone who opens the door. Here the badge itself was read while its owner was away.
+      trap: name-by-scene
     - id: b
       correct: true
       content:
@@ -31,11 +32,13 @@ items:
       content:
       - {type: paragraph, text: Piggybacking}
       feedback: That takes an authorized person at the door who lets the intruder in. The badge’s owner was at home.
+      trap: name-by-scene
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Shoulder surfing}
       feedback: Watching someone might reveal a code, but it does not by itself make a reader accept a badge.
+      trap: name-by-scene
   explanation:
   - {type: paragraph, text: The reader saw a credential it trusted although the real card never left home. A duplicate of the card explains both facts.}
   origin: {kind: authored, author: sonnet-5.6}
@@ -60,11 +63,13 @@ items:
       content:
       - {type: paragraph, text: A stranger caught the closing door behind a crew member who had walked on without looking}
       feedback: The crew member did not know anyone came in, which makes this tailgating.
+      trap: name-by-scene
     - id: b
       correct: false
       content:
       - {type: paragraph, text: A stranger walked in through a door that someone had left wedged open}
       feedback: Nobody was talked into letting the stranger in, and nobody was followed. The weakness is the wedged door.
+      trap: name-by-scene
     - id: c
       correct: true
       content:
@@ -75,6 +80,7 @@ items:
       content:
       - {type: paragraph, text: A crew member’s copied badge opened the door for a stranger at midnight}
       feedback: 'This is card cloning: the stranger needed no one’s help at the door.'
+      trap: name-by-scene
   explanation:
   - {type: paragraph, text: 'In this course the difference lies in what the authorized person knew. Deliberately admitting a deceiver is piggybacking, and being followed unawares is tailgating.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -143,6 +149,7 @@ items:
       content:
       - {type: paragraph, text: 'Low: the tablet is cheap to replace and holds nothing private'}
       feedback: Replacement cost and contents cover the tablet alone and leave out what its network connection offers.
+      trap: price-is-risk
     - id: c
       correct: false
       content:
@@ -155,5 +162,307 @@ items:
       feedback: 'This is the moderate case: an item of little value that gives an attacker a foothold toward other resources.'
   explanation:
   - {type: paragraph, text: 'Low risk needs both little value and little chance of use. Here the value lies in the way onward, while the sensitive systems are not directly exposed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A rival learns a salon’s supplier prices from torn sheets in its outside bin, and its door code by filming the keypad from a parked car.'}
+  stem:
+  - {type: paragraph, text: 'Which two attacks are these, in that order?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Dumpster diving, then card cloning'}
+      feedback: No badge was read or copied. The code was watched.
+      trap: name-by-scene
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Dumpster diving, then shoulder surfing'}
+      feedback: Searching discarded paper is dumpster diving, and watching a code being entered, even by camera, is shoulder surfing.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Shoulder surfing, then dumpster diving'}
+      feedback: The two are the right pair in the wrong order.
+      trap: name-by-scene
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Shoulder surfing, then tailgating'}
+      feedback: Nobody followed anyone through a door.
+      trap: name-by-scene
+  explanation:
+  - {type: paragraph, text: 'Ask how each thing was learned. Waste gave up the prices, and watching gave up the code.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A cleaner’s badge is copied at lunch. A stranger tries the copy at 14:00 that day.'}
+  - type: table
+    columns: [Badge, Doors, Hours]
+    rows:
+    - [cleaner, 'lobby, store', '18:00 to 22:00']
+    - [manager, 'lobby, office, store', '07:00 to 23:00']
+  stem:
+  - {type: paragraph, text: 'What will the copy open then?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The lobby and store doors}
+      feedback: Those are the cleaner’s doors, but 14:00 is outside the badge’s hours.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The lobby, office and store doors'}
+      feedback: That is the manager’s access. A copy carries the rights of the badge it was made from.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The office door}
+      feedback: The office is not on the cleaner’s badge at any hour.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: No door at that time}
+      feedback: A copy has the access of its original, and the cleaner’s badge works from 18:00.
+  explanation:
+  - {type: paragraph, text: 'A cloned card gets the same access as the original, limits included. It becomes useful to its holder once the cleaner’s hours begin.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A visitor to a garden center photographs a list of members’ addresses left on the counter, puts it back where it was and leaves.'}
+  stem:
+  - {type: paragraph, text: 'Which form of compromise is this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Unauthorized access}
+      feedback: Someone with no right to the addresses has read and copied them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Unauthorized modification}
+      feedback: Nothing on the list was altered.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Theft or destruction}
+      feedback: The list is still on the counter, undamaged.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Disruption of service}
+      feedback: The center can carry on using the list and everything else.
+  explanation:
+  - {type: paragraph, text: 'The list looks untouched, yet what it held is no longer confidential. Seeing information without permission is a compromise by itself.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: A records office’s fuse box stands open beside the road where delivery trucks back up. A truck could clip it and cut the office’s power.}
+  stem:
+  - {type: paragraph, text: 'Which of these is the vulnerability?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The trucks that back up along the road}
+      feedback: A truck is the threat, the thing that could do the harm.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The hours of lost power that could follow}
+      feedback: That is the impact if the threat gets through.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: The fuse box standing open to the road}
+      feedback: It is the weak point that lets harm reach the office’s power.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The paper and computer records inside}
+      feedback: Records are assets, the things worth protecting.
+  explanation:
+  - {type: paragraph, text: 'A threat can cause harm, a vulnerability is what lets it, and an asset is what stands to be lost.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An intruder at an accountant’s office switches off one breaker. Staff laptops still show full Wi-Fi, but the shared files will not open. The card reader still takes payments.'}
+  - type: table
+    columns: [Breaker, Feeds]
+    rows:
+    - ['1', Wi-Fi access points]
+    - ['2', server closet]
+    - ['3', till and card reader]
+    - ['4', hall and office lights]
+  stem:
+  - {type: paragraph, text: 'Which breaker was switched off?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Breaker 1}
+      feedback: With the access points off, the laptops would lose Wi-Fi.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Breaker 2}
+      feedback: The shared files sit in the server closet. Laptops and Wi-Fi run on, so they look normal.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Breaker 3}
+      feedback: The card reader still works, so its circuit is live.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Breaker 4}
+      feedback: Lighting has nothing to do with opening files.
+  explanation:
+  - {type: paragraph, text: Trace each symptom to a circuit. A power attack can stop one service and leave the rest looking healthy.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: A walk round a hired hall during a public event finds four things.}
+  - type: table
+    columns: [Finding, What and where]
+    rows:
+    - ['1', '$4,000 projector, in the busy hall']
+    - ['2', 'old PC with payroll, open lobby']
+    - ['3', 'new TV, locked staff room']
+    - ['4', 'spare keyboard, open lobby']
+  stem:
+  - {type: paragraph, text: 'Which finding rates high on the course’s three levels?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Finding 1}
+      feedback: It is the dearest item, but it holds no sensitive information.
+      trap: price-is-risk
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Finding 2}
+      feedback: Sensitive information sits where anyone can reach it, with nothing to hold them back.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Finding 3}
+      feedback: A locked room already restricts access, and a TV holds little of concern.
+      trap: price-is-risk
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Finding 4}
+      feedback: A spare keyboard is worth little and offers no way onward.
+  explanation:
+  - {type: paragraph, text: High physical risk is about sensitive systems or information left without adequate restriction. An old machine can matter far more than a costly one.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'Three findings from a community hall:'}
+  - type: list
+    style: ordered
+    items: [A foyer screen playing photos from a memory stick. It is on no network., A foyer printer on the office network. It stores no documents., A server of members’ medical forms in a cupboard with no lock.]
+  stem:
+  - {type: paragraph, text: 'Which order runs from the highest rating to the lowest?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: '3, 2, 1'}
+      feedback: 'The forms are sensitive and exposed: high. The printer is a foothold toward other systems: moderate. The screen leads nowhere: low.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '1, 2, 3'}
+      feedback: This runs from lowest to highest.
+      trap: price-is-risk
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: '2, 3, 1'}
+      feedback: The printer is a way onward, but the medical forms are exposed themselves.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: '3, 1, 2'}
+      feedback: The screen connects to nothing, while the printer sits on the office network.
+      trap: price-is-risk
+  explanation:
+  - {type: paragraph, text: 'Rate by what is exposed: sensitive material first, then a route toward it, then things that are small and lead nowhere.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

@@ -1,0 +1,37 @@
+schema_version: 1
+skill: cy-2-2
+rev: 1
+title: Physical Weaknesses and Attacks
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Physical attacks: piggybacking (a deceived person knowingly lets someone in), tailgating (following unnoticed), shoulder surfing (watching, in person or by camera), dumpster diving (searching waste), card cloning (copying a badge).'}
+- {type: paragraph, text: 'Harm comes as unauthorized access, unauthorized change, disrupted service, or theft and destruction, from people, natural events, cut power or hands on a device.'}
+- {type: paragraph, text: 'Physical risk is high where sensitive systems or information lack adequate restriction, moderate where a thing of little value gives a foothold, and low where value and likelihood of use are both small.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'An employee walks through a door reading their phone. A stranger catches the door as it closes and follows. Which attack is it?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Ask what the employee knew.}
+    why: They did not notice anyone behind them.
+  - do:
+    - {type: paragraph, text: Match it to the term.}
+    why: Following without the person’s knowledge is tailgating. Knowingly letting them in would be piggybacking.
+  answer:
+  - {type: paragraph, text: Tailgating}
+- prompt:
+  - {type: paragraph, text: 'A laptop holding payroll sits unlocked to the desk in a room that visitors walk through. How does its physical risk rate?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Ask what the item holds.}
+    why: Payroll is sensitive information.
+  - do:
+    - {type: paragraph, text: Ask what holds a stranger back.}
+    why: Visitors pass through and nothing secures the laptop.
+  answer:
+  - {type: paragraph, text: High}
+traps:
+- {id: name-by-scene, wrong: 'Naming a physical attack by where it happens, such as calling anything at a door tailgating.', right: 'Ask how access or information was gained: watched, found in waste, followed, let in or copied.'}
+- {id: price-is-risk, wrong: Rating physical risk by what the item costs., right: 'Rate by what is exposed: sensitive material, a foothold toward it, or neither, and how likely use is.'}
+checks: [cy-2-2-s04, cy-2-2-s09, cy-2-2-s11]
+see_also: []
