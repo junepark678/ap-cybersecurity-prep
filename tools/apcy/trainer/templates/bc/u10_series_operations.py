@@ -288,30 +288,37 @@ def _times_power(rng: Random) -> Draft:
 
 def _estimate_integral(rng: Random) -> Draft:
     kind = rng.choice(("e", "sin", "cos"))
-    k = rng.choice((-3, -2, -1, 2, 3) if kind == "e" else (1, 2, 3))
+    k = rng.choice((-3, -2, -1, 1, 2, 3) if kind == "e" else (1, 2, 3))
     p = rng.choice((2, 3, 4) if kind != "sin" else (2, 3))
-    upper = rng.choice((Fraction(1), Fraction(1), Fraction(1, 2), Fraction(2)))
+    upper = rng.choice((Fraction(1), Fraction(1, 2)))
+    # Two terms estimate the integral only while what is put into the series stays small.
+    if abs(k) * upper**p > 1:
+        raise Reject("the series has not settled after two terms")
+    m = rng.choice((0, 0, 1, 2))
     degrees = [d for d in range(0, 30) if _of(kind, k, p, d)][:3]
-    terms = [_of(kind, k, p, d) * upper ** (d + 1) / (d + 1) for d in degrees]
+    terms = [_of(kind, k, p, d) * upper ** (d + m + 1) / (d + m + 1) for d in degrees]
     key = terms[0] + terms[1]
     if key.denominator > 1000 or abs(key) > 100:
         raise Reject("awkward")
     rows = [
-        (sum(_of(kind, k, p, d) * upper**d for d in degrees[:2]),
+        (sum(_of(kind, k, p, d) * upper ** (d + m) for d in degrees[:2]),
          "That adds the terms at the upper limit without integrating them.", POWER),
         (terms[0], "Use two terms.", POWER),
         (sum(terms), "That uses three terms.", POWER),
         (terms[0] - terms[1], "Check the sign of the second term.", CHAIN),
     ]  # fmt: skip
     shown = mathwrite.number(upper)
+    integrand = _written(kind, k, p)
+    if m:
+        integrand = rf"{_x(m)} {integrand}"
     return typed(
         [
             "Use the first two nonzero terms of the Maclaurin series of the function under the "
             "integral sign to estimate this integral.",
-            math(rf"\int_0^{{{shown}}} {_written(kind, k, p)} \, dx", display=True),
+            math(rf"\int_0^{{{shown}}} {integrand} \, dx", display=True),
         ],
         key,
-        [row for row in rows if row[0] != key],
+        [row for row in rows if abs(row[0] - key) > Fraction(1, 100)],
         work(
             "Integrate the two terms from 0 to the upper limit and add them.",
             f"{mathwrite.number(terms[0])} + \\left({mathwrite.number(terms[1])}\\right) = "
