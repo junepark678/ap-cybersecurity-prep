@@ -47,20 +47,20 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A solution of a differential equation is increasing and concave down for \(0 \le x \le 2\). Euler's method starting at \(x = 0\) gives \(E_2\) with 2 steps and \(E_4\) with 4 steps for \(y(2)\).
+    text: A solution of \(\frac{dy}{dx} = g(x)\) is increasing and concave down for \(0 \le x \le 2\). Euler's method starting at \(x = 0\) gives \(E_2\) with 2 steps and \(E_4\) with 4 steps for \(y(2)\).
   - type: paragraph
     text: Which order do these numbers have?
   answer:
     kind: choice
     order: shuffle
     options:
-    - {id: a, correct: true, content: [{type: math-inline, tex: y(2) < E_4 < E_2}], feedback: 'Each step follows a tangent line, which lies above the curve. Shorter steps turn sooner and stay closer.'}
+    - {id: a, correct: true, content: [{type: math-inline, tex: y(2) < E_4 < E_2}], feedback: 'Each step takes the slope at its left end, and the slope is falling. Shorter steps follow the fall more closely.'}
     - {id: b, correct: false, trap: concave-side, content: [{type: math-inline, tex: E_2 < E_4 < y(2)}], feedback: This is the order for a solution that is concave up.}
     - {id: c, correct: false, trap: step-size, content: [{type: math-inline, tex: y(2) < E_2 < E_4}], feedback: 'More steps bring the value closer to the solution, not farther.'}
-    - {id: d, correct: false, trap: concave-side, content: [{type: math-inline, tex: E_4 < E_2 < y(2)}], feedback: 'A concave down curve lies below its tangent lines, so the values are too large.'}
+    - {id: d, correct: false, trap: concave-side, content: [{type: math-inline, tex: E_4 < E_2 < y(2)}], feedback: 'A falling slope taken at the left end of each step is too large, so both values are too large.'}
   explanation:
   - type: paragraph
-    text: Both are too large, since tangent lines lie above a concave down curve. The one with more steps is nearer.
+    text: Concave down means the slope is falling, so each step uses a slope that is too large. The values with more steps are nearer.
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: bc-u7-euler-s03
