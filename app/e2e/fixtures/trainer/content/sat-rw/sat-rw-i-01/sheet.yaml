@@ -1,0 +1,41 @@
+schema_version: 1
+skill: sat-rw-i-01
+rev: 1
+title: Main idea
+minutes: 6
+key_idea:
+- type: paragraph
+  text: The main idea covers the whole text. A detail that is true can still be too narrow.
+worked:
+- prompt:
+  - type: paragraph
+    text: A text describes a plan, its failure and the fix. Which part is the main idea?
+  steps:
+  - do:
+    - type: paragraph
+      text: Name what changes.
+    why: The change ties the sentences together.
+  - do:
+    - type: paragraph
+      text: Reject anything the text never says.
+    why: An added fact cannot be the idea.
+  answer:
+  - type: paragraph
+    text: The fix and why it was needed.
+traps:
+- id: reversed
+  wrong: A choice with the right words is right.
+  right: Check the direction of each claim.
+- id: added-fact
+  wrong: A sensible claim counts.
+  right: It must be in the text.
+- id: too-broad
+  wrong: The widest claim is safest.
+  right: Claim only what the text shows.
+- id: half-comparison
+  wrong: One number supports a comparison.
+  right: A comparison needs two.
+checks:
+- x-fxtrainer-037
+- x-fxtrainer-038
+see_also: []

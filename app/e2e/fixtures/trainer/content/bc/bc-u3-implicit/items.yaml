@@ -1,0 +1,213 @@
+schema_version: 1
+skill: bc-u3-implicit
+items:
+- id: x-fxtrainer-025
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((3,4)\) lies on this circle. Find the slope of the tangent line there as a decimal.
+  - type: math-display
+    tex: x^2+y^2=25
+  answer:
+    kind: numeric
+    accept:
+    - '-0.75'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.75'
+      feedback: The slope here is negative.
+      trap: sign-slip
+  explanation:
+  - type: paragraph
+    text: Differentiate both sides and solve for the slope.
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.implicit:circle-3-4
+- id: x-fxtrainer-026
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((4,3)\) lies on this circle. Find the slope of the tangent line there as a decimal.
+  - type: math-display
+    tex: x^2+y^2=25
+  answer:
+    kind: numeric
+    accept:
+    - '-1.333'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.333'
+      feedback: The slope here is negative.
+      trap: sign-slip
+  explanation:
+  - type: paragraph
+    text: Differentiate both sides and solve for the slope.
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.implicit:circle-4-3
+- id: x-fxtrainer-027
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((8,6)\) lies on this circle. Find the slope of the tangent line there as a decimal.
+  - type: math-display
+    tex: x^2+y^2=100
+  answer:
+    kind: numeric
+    accept:
+    - '-1.333'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.333'
+      feedback: The slope here is negative.
+      trap: sign-slip
+  explanation:
+  - type: paragraph
+    text: Differentiate both sides and solve for the slope.
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.implicit:circle-8-6
+- id: x-fxtrainer-028
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((6,8)\) lies on this circle. Find the slope of the tangent line there as a decimal.
+  - type: math-display
+    tex: x^2+y^2=100
+  answer:
+    kind: numeric
+    accept:
+    - '-0.75'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.75'
+      feedback: The slope here is negative.
+      trap: sign-slip
+  explanation:
+  - type: paragraph
+    text: Differentiate both sides and solve for the slope.
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.implicit:circle-6-8
+- id: x-fxtrainer-029
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((5,12)\) lies on this circle. Find the slope of the tangent line there as a decimal.
+  - type: math-display
+    tex: x^2+y^2=169
+  answer:
+    kind: numeric
+    accept:
+    - '-0.417'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.417'
+      feedback: The slope here is negative.
+      trap: sign-slip
+  explanation:
+  - type: paragraph
+    text: Differentiate both sides and solve for the slope.
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.implicit:circle-5-12
+- id: x-fxtrainer-030
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((12,5)\) lies on this circle. Find the slope of the tangent line there as a decimal.
+  - type: math-display
+    tex: x^2+y^2=169
+  answer:
+    kind: numeric
+    accept:
+    - '-2.4'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '2.4'
+      feedback: The slope here is negative.
+      trap: sign-slip
+  explanation:
+  - type: paragraph
+    text: Differentiate both sides and solve for the slope.
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.implicit:circle-12-5

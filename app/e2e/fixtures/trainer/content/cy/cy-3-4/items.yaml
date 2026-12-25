@@ -1,0 +1,246 @@
+schema_version: 1
+skill: cy-3-4
+items:
+- id: x-fxtrainer-013
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: Write a rule that denies inbound TCP traffic to port 23 (Telnet). Use the order action, direction, protocol,
+      port.
+  answer:
+    kind: short
+    accept:
+    - deny in tcp 23
+    normalize: space
+    format: Four words separated by spaces, like allow out udp 53
+    keyboard: text
+    near:
+    - value: allow in tcp 23
+      feedback: That rule permits the traffic.
+      trap: wrong-action
+  explanation:
+  - type: paragraph
+    text: The action is deny, the direction in, the protocol tcp and the port 23.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-014
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.B
+  passage: null
+  stem:
+  - type: paragraph
+    text: Rules are read from the top and the first match decides. Which rule number decides an inbound TCP packet
+      to port 443?
+  - type: list
+    style: ordered
+    items:
+    - deny in tcp 23
+    - allow in tcp 443
+    - deny in tcp any
+    - allow in tcp 80
+  - type: figure
+    src: figures/fxtrainer-network.svg
+    alt: A firewall between an outside network and an office network
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: This rule names a different port.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: This is the first rule that matches the packet.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: A rule above it already matches.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: A rule above it already matches.
+      trap: last-rule
+  explanation:
+  - type: paragraph
+    text: Rule 2 is the first one whose port matches.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-015
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rule must allow HTTPS only. Which destination port number belongs in it?
+  answer:
+    kind: short
+    accept:
+    - '443'
+    normalize: exact
+    format: Digits only
+    keyboard: decimal
+    near:
+    - value: '80'
+      feedback: That port belongs to a different service.
+      trap: wrong-port
+  explanation:
+  - type: paragraph
+    text: HTTPS uses port 443 by default.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-016
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: Write a rule that denies inbound TCP traffic to port 21 (FTP). Use the order action, direction, protocol,
+      port.
+  answer:
+    kind: short
+    accept:
+    - deny in tcp 21
+    normalize: space
+    format: Four words separated by spaces, like allow out udp 53
+    keyboard: text
+    near:
+    - value: allow in tcp 21
+      feedback: That rule permits the traffic.
+      trap: wrong-action
+  explanation:
+  - type: paragraph
+    text: The action is deny, the direction in, the protocol tcp and the port 21.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-017
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.B
+  passage: null
+  stem:
+  - type: paragraph
+    text: Rules are read from the top and the first match decides. Which rule number decides an inbound TCP packet
+      to port 22?
+  - type: list
+    style: ordered
+    items:
+    - allow in tcp 80
+    - allow in tcp 443
+    - deny in tcp 22
+    - allow in tcp any
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: This rule names a different port.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: This rule names a different port.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: This is the first rule that matches the packet.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: A rule above it already matches.
+      trap: last-rule
+  explanation:
+  - type: paragraph
+    text: Rule 3 is the first one whose port matches.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-018
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rule must allow SSH only. Which destination port number belongs in it?
+  answer:
+    kind: short
+    accept:
+    - '22'
+    normalize: exact
+    format: Digits only
+    keyboard: decimal
+    near:
+    - value: '23'
+      feedback: That port belongs to a different service.
+      trap: wrong-port
+  explanation:
+  - type: paragraph
+    text: SSH uses port 22 by default.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind

@@ -1,0 +1,35 @@
+schema_version: 1
+skill: sat-m-a-01
+rev: 1
+title: Linear equations
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Undo operations in reverse order, doing the same thing to both sides.
+worked:
+- prompt:
+  - type: paragraph
+    text: Solve 2x + 1 = 9.
+  steps:
+  - do:
+    - type: paragraph
+      text: Subtract 1.
+    why: It removes the constant.
+  - do:
+    - type: paragraph
+      text: Divide by 2.
+    why: It removes the coefficient.
+  answer:
+  - type: paragraph
+    text: x = 4.
+traps:
+- id: stop-early
+  wrong: Stop after moving the constant.
+  right: Divide by the coefficient too.
+- id: one-side
+  wrong: Change one side only.
+  right: Change both sides.
+checks:
+- x-fxtrainer-046
+- x-fxtrainer-047
+see_also: []

@@ -1,0 +1,38 @@
+schema_version: 1
+skill: bc-u3-implicit
+rev: 1
+title: Implicit differentiation
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Differentiate both sides with respect to x. Each y term brings its own slope factor.
+worked:
+- prompt:
+  - type: paragraph
+    text: Find the slope on this curve.
+  - type: math-display
+    tex: x^2+y^2=25
+  steps:
+  - do:
+    - type: paragraph
+      text: Differentiate both sides.
+    why: Both sides stay equal.
+  - do:
+    - type: paragraph
+      text: Solve for the slope.
+    why: It is the only unknown.
+  answer:
+  - type: math-display
+    tex: \frac{dy}{dx}=-\frac{x}{y}
+traps:
+- id: sign-slip
+  wrong: Drop the minus sign when solving.
+  right: Moving a term changes its sign.
+- id: missing-slope
+  wrong: Treat y as a constant.
+  right: y depends on x.
+checks:
+- x-fxtrainer-025
+- x-fxtrainer-026
+see_also:
+- bc-u3-chain

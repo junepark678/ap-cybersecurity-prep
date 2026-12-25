@@ -16,6 +16,7 @@ Owned by milestone A0.3 (content and exam-package contracts). Store data schemas
 | `bc-item.schema.json`, `bc-figure.schema.json` | a drafted Calculus BC question and its figure spec (`items/calculus-bc/`), read by `apcy blueprint bc items` |
 | `bc-frq.schema.json` | a drafted Calculus BC free-response question in lettered parts, with one rubric criterion for each blueprint point (`items/calculus-bc/`), read by `apcy blueprint bc items` |
 | `samples/` | valid and invalid package samples with their expected verdicts (`verdicts.json`) |
+| `trainer-{skills,item,sheet,pack,index}.schema.json` | the Trainer's content ([contracts](../docs/contracts.md#trainer-content)), with its samples in `trainer-samples/` |
 | `sat-blueprint.schema.json` | one SAT practice-form blueprint (`blueprints/sat/sat-N.yaml`), closed at every depth |
 | `sat-review-blueprint.schema.json`, `sat-review-checks.schema.json`, `sat-review-screen.schema.json` | SAT freeze evidence, draft checks and the cross-form screening ledger under `reviews/sat/` |
 | `sat-item.schema.json`, `sat-figure.schema.json` | a drafted SAT question of either section and the spec of its data display (`items/sat/`), read by `apcy blueprint sat items` |
