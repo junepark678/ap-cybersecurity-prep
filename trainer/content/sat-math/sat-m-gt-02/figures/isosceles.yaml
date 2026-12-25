@@ -1,0 +1,17 @@
+schema_version: 1
+id: isosceles
+kind: geometry
+title: Triangle ABC with segment AD
+scale: 25
+points:
+  - {id: A, x: 5, y: "3.9064", label: A}
+  - {id: B, x: 0, y: 0, label: B}
+  - {id: C, x: 10, y: 0, label: C}
+  - {id: D, x: 10, y: "3.9064", label: D}
+segments:
+  - {from: A, to: B}
+  - {from: A, to: C}
+  - {from: B, to: C}
+  - {from: A, to: D}
+angles:
+  - {at: A, from: D, to: C, label: "38°"}

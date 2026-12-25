@@ -1,0 +1,21 @@
+schema_version: 1
+id: parallel
+kind: geometry
+title: Two lines crossed by a third
+scale: 25
+points:
+  - {id: a, x: -1, y: 4}
+  - {id: b, x: 10, y: 4}
+  - {id: c, x: -1, y: 0}
+  - {id: d, x: 10, y: 0}
+  - {id: e, x: "3.596", y: -1}
+  - {id: f, x: "6.424", y: 6}
+  - {id: p, x: "5.616", y: 4}
+  - {id: q, x: 4, y: 0}
+segments:
+  - {from: a, to: b, label: m, side: left}
+  - {from: c, to: d, label: n, side: right}
+  - {from: e, to: f, label: t, side: left}
+angles:
+  - {at: q, from: d, to: f, label: "68°"}
+  - {at: p, from: b, to: e, label: "x°"}

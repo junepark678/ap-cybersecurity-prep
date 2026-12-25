@@ -1,0 +1,11 @@
+schema_version: 1
+id: seasons
+kind: bar-graph
+scale: 16
+title: Favorite season of the students in a class
+x_label: Season
+y_label: Number of students
+y: {min: 0, max: 14, step: 2}
+categories: [Spring, Summer, Autumn, Winter]
+series:
+  - {id: students, label: Students, values: [6, 12, 8, 4]}

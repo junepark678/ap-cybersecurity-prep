@@ -79,6 +79,13 @@ async function reach(kind, also = () => true) {
   }
   throw new Error(`no question with ${kind}`);
 }
+/** From Settings to the sync page. Its row may lie behind the tabs, where a tap would open one of them. */
+async function sync() {
+  await page(() => [...document.querySelectorAll('button')].find(({ textContent }) => textContent.startsWith('Sync')).scrollIntoView({ block: 'center' }));
+  await settled();
+  await tap(/^Sync/);
+  await find('Choose folder');
+}
 /** From a question to the first sheet of a focus session. */
 async function session() {
   await tap('Leave');
@@ -327,8 +334,7 @@ const checks = {
     await find(/^Continue, 1 done/);
 
     await tap('Settings');
-    await tap(/^Sync/);
-    await find('Choose folder');
+    await sync();
     swipe();
     await find('Programs');
     swipe();
@@ -364,7 +370,7 @@ const checks = {
       await clear(`verdict-${bar}`);
       await tap('Leave');
       for (const name of ['Skills', 'Settings']) { await tap(name); await clear(`${name.toLowerCase()}-${bar}`); }
-      await tap(/^Sync/);
+      await sync();
       await clear(`sync-${bar}`);
       await tap('Sheets');
       await clear(`sheets-${bar}`);

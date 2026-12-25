@@ -1,0 +1,17 @@
+schema_version: 1
+id: midline
+kind: geometry
+title: Triangle ABC with segment DE
+scale: 23
+points:
+  - {id: A, x: "4.5", y: "7.794", label: A}
+  - {id: B, x: 0, y: 0, label: B}
+  - {id: C, x: 12, y: 0, label: C}
+  - {id: D, x: "1.5", y: "2.598", label: D}
+  - {id: E, x: "9.5", y: "2.598", label: E}
+segments:
+  - {from: A, to: D, label: "6"}
+  - {from: D, to: B, label: "3"}
+  - {from: A, to: C}
+  - {from: B, to: C}
+  - {from: D, to: E, label: "8"}
