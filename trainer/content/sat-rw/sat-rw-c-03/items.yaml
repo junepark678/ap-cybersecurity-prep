@@ -15,9 +15,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "A visitor who comes carrying a bottle may still need a fountain in order to refill it."}], feedback: "The people in line have bottles and need more water, so carrying one does not remove the call for a tap."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Text 1 is right that fountains get little use, since people bring water from home."}], feedback: "This takes over the view of Text 1 and misses Text 2’s line at the fountain."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Text 1 is wrong that visitors bring bottles, since those who use the fountain have none."}], feedback: "This misreads Text 2, where nearly everyone waiting is holding a bottle."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Text 1 is wrong to hold that most visitors get all of their water from fountains."}], feedback: "Text 1 holds nearly the opposite: that most visitors now bring water with them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Text 1 is right that fountains get little use, since people bring water from home."}], feedback: "This takes over the view of Text 1 and misses Text 2’s line at the fountain.", trap: swapped}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Text 1 is wrong that visitors bring bottles, since those who use the fountain have none."}], feedback: "This misreads Text 2, where nearly everyone waiting is holding a bottle.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Text 1 is wrong to hold that most visitors get all of their water from fountains."}], feedback: "Text 1 holds nearly the opposite: that most visitors now bring water with them.", trap: turned-around}
     explanation: [{type: paragraph, text: "Text 1 moves from “people carry bottles” to “fountains are not needed.” Text 2 shows people with bottles queuing to refill them, which breaks that step."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -35,10 +35,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The rise was due to the fire alone, so the page of drawings should be dropped."}], feedback: "Text 2 never says the drawings sold nothing or should go; its author is fond of them and says the figures cannot settle it."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The rise shows that the drawings helped, though the fire added to their effect."}], feedback: "Text 2 denies that these figures show any effect of the drawings, large or small."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The rise was due to the fire alone, so the page of drawings should be dropped."}], feedback: "Text 2 never says the drawings sold nothing or should go; its author is fond of them and says the figures cannot settle it.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The rise shows that the drawings helped, though the fire added to their effect."}], feedback: "Text 2 denies that these figures show any effect of the drawings, large or small.", trap: turned-around}
         - {id: c, correct: true, content: [{type: paragraph, text: "The rise may owe much to the fire, so it does not show that the drawings won buyers."}], feedback: "A second event in the same month could have produced the rise, leaving the effect of the drawings unknown."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Text 1 is right that the fire brought in buyers, but one month cannot show they will stay."}], feedback: "Text 1 says nothing about the fire; it gives the credit to the drawings."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Text 1 is right that the fire brought in buyers, but one month cannot show they will stay."}], feedback: "Text 1 says nothing about the fire; it gives the credit to the drawings.", trap: swapped}
     explanation: [{type: paragraph, text: "Text 1 reads the April rise as the work of the new page. Text 2 points to another April event that sold papers, so the rise cannot be assigned to the drawings."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -56,10 +56,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "A tuning app has no proper place in a beginning violinist’s practice."}], feedback: "The author of Text 2 credits the app with keeping them at the violin, so they would not rule it out."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "A tuning app has no proper place in a beginning violinist’s practice."}], feedback: "The author of Text 2 credits the app with keeping them at the violin, so they would not rule it out.", trap: too-far}
         - {id: b, correct: true, content: [{type: paragraph, text: "Watching an app’s display is not enough by itself to train a violinist’s ear."}], feedback: "Text 1 says so outright, and the writer of Text 2 learned by ear only after switching the app off."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "A beginner who uses an app long enough will in time learn to hear pitch."}], feedback: "Text 1 says watching the needle teaches no one to hear, and Text 2 reports that the app did not teach it."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "An app is most valuable as a way of keeping a beginner from giving up."}], feedback: "Text 2 values the app for this, but Text 1 says nothing about a beginner’s wish to continue."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A beginner who uses an app long enough will in time learn to hear pitch."}], feedback: "Text 1 says watching the needle teaches no one to hear, and Text 2 reports that the app did not teach it.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "An app is most valuable as a way of keeping a beginner from giving up."}], feedback: "Text 2 values the app for this, but Text 1 says nothing about a beginner’s wish to continue.", trap: swapped}
     explanation: [{type: paragraph, text: "The two authors weigh the app differently, yet both hold that the ear is not trained by reading its needle. That is the ground they share."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -77,10 +77,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "It is worth following, since veterans that are never felled will go on giving shelter."}], feedback: "Text 2 agrees with sparing veterans but says every one will fall, so sparing them cannot keep the shelter going."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "It is not needed, since young trees that a forester picks can provide the same shelter now."}], feedback: "Text 2 picks young trees to age into the role and says that nothing young can stand in for a veteran."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is worth following, since veterans that are never felled will go on giving shelter."}], feedback: "Text 2 agrees with sparing veterans but says every one will fall, so sparing them cannot keep the shelter going.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is not needed, since young trees that a forester picks can provide the same shelter now."}], feedback: "Text 2 picks young trees to age into the role and says that nothing young can stand in for a veteran.", trap: turned-around}
         - {id: c, correct: true, content: [{type: paragraph, text: "It is worth following, but on its own it will not keep such shelter in the forest."}], feedback: "Sparing veterans is called half the task; the other half is raising their successors."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly asks for successors to be chosen, but it forgets how slowly a hollow forms."}], feedback: "This swaps the two texts: Text 1 says nothing about successors, and it is Text 1 that stresses the century a hollow needs."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly asks for successors to be chosen, but it forgets how slowly a hollow forms."}], feedback: "This swaps the two texts: Text 1 says nothing about successors, and it is Text 1 that stresses the century a hollow needs.", trap: swapped}
     explanation: [{type: paragraph, text: "Both authors value what old trees provide. The second adds that old trees die, so a ban on felling them protects the shelter only while they last unless replacements are already being grown."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -98,9 +98,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "By granting that accuracy matters but ranking design above it, since no walker can use a crowded map."}], feedback: "Text 2 calls accuracy a test any map must pass, so its author does not move design above it."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "By agreeing that design is a minor matter once each path is drawn where it really lies."}], feedback: "Text 2 complains that accurate maps still fail walkers through crowded design, which is no minor matter."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "By rejecting the claim that design counts for nothing in a map meant for walkers."}], feedback: "Text 1 makes no such claim; it says that design matters too."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "By granting that accuracy matters but ranking design above it, since no walker can use a crowded map."}], feedback: "Text 2 calls accuracy a test any map must pass, so its author does not move design above it.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "By agreeing that design is a minor matter once each path is drawn where it really lies."}], feedback: "Text 2 complains that accurate maps still fail walkers through crowded design, which is no minor matter.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "By rejecting the claim that design counts for nothing in a map meant for walkers."}], feedback: "Text 1 makes no such claim; it says that design matters too.", trap: not-said}
         - {id: d, correct: true, content: [{type: paragraph, text: "By accepting that accuracy comes first while holding that design is where maps now fall short."}], feedback: "The order of the two qualities stands, but the trouble walkers meet today lies in the second."}
     explanation: [{type: paragraph, text: "Text 2 grants the test that Text 1 puts first and then turns attention to the other quality, the crowded drawing that defeats a tired reader."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -119,10 +119,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "It matters most when the next task is quite different, since old comments will not carry over."}], feedback: "This reverses Text 2, which says speed buys much less when the next task differs."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "It matters most when the next task is quite different, since old comments will not carry over."}], feedback: "This reverses Text 2, which says speed buys much less when the next task differs.", trap: turned-around}
         - {id: b, correct: true, content: [{type: paragraph, text: "It matters greatly for work that will be revised, but less when the next task is quite different."}], feedback: "Text 2 gives two cases and ranks the value of speed differently in each."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "It should be dropped, since a comment a student can carry over is useful however late it comes."}], feedback: "Text 2 still wants a quick return for revision, and speed buying much less elsewhere is not speed never mattering."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly holds that comments stay useful for months, but it forgets about work to be revised."}], feedback: "Text 1 says the opposite: after a month a comment has lost its hold on the writer."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It should be dropped, since a comment a student can carry over is useful however late it comes."}], feedback: "Text 2 still wants a quick return for revision, and speed buying much less elsewhere is not speed never mattering.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly holds that comments stay useful for months, but it forgets about work to be revised."}], feedback: "Text 1 says the opposite: after a month a comment has lost its hold on the writer.", trap: turned-around}
     explanation: [{type: paragraph, text: "Text 2 neither accepts nor rejects the rule outright. It makes the value of speed depend on what the student does next."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -140,9 +140,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "They are a surprise, since the plant colors had been expected to last the longer."}], feedback: "This turns Text 1’s expectation around: it was the mineral pigments that ought to last."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "They merely repeat a comparison already made on a wall of that kind in the town."}], feedback: "Text 1 says that no one there had yet made this comparison."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "They leave the question open, since both kinds of color faded on the library wall."}], feedback: "Text 2 says the mineral colors looked unchanged; only the plant colors faded."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "They are a surprise, since the plant colors had been expected to last the longer."}], feedback: "This turns Text 1’s expectation around: it was the mineral pigments that ought to last.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "They merely repeat a comparison already made on a wall of that kind in the town."}], feedback: "Text 1 says that no one there had yet made this comparison.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "They leave the question open, since both kinds of color faded on the library wall."}], feedback: "Text 2 says the mineral colors looked unchanged; only the plant colors faded.", trap: turned-around}
         - {id: d, correct: true, content: [{type: paragraph, text: "They bear out what had been expected of how the two kinds of color would fare in sun."}], feedback: "The mineral colors held and the plant colors faded, just as Text 1 supposed they would."}
     explanation: [{type: paragraph, text: "Text 1 makes a prediction that it says is untested locally. Text 2 runs the test and finds what was predicted."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -162,9 +162,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "The evidence cannot support it, since many insects the garden may draw are not out at noon."}], feedback: "A count taken when the likely visitors are absent cannot say whether they come."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "It is mistaken, since the garden now draws far more insects at dusk than the lawn did."}], feedback: "Text 2 reports no count at dusk; it says only that a noon count could not tell."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "It holds for insects in general, since butterflies are what these flowers are meant to attract."}], feedback: "Text 2 names moths as the flowers’ visitors and says a butterfly count at noon misses them."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful, since butterflies did become more common but were counted at the wrong hour."}], feedback: "Text 1 found no more butterflies than before; the timing problem concerns other insects."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is mistaken, since the garden now draws far more insects at dusk than the lawn did."}], feedback: "Text 2 reports no count at dusk; it says only that a noon count could not tell.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It holds for insects in general, since butterflies are what these flowers are meant to attract."}], feedback: "Text 2 names moths as the flowers’ visitors and says a butterfly count at noon misses them.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful, since butterflies did become more common but were counted at the wrong hour."}], feedback: "Text 1 found no more butterflies than before; the timing problem concerns other insects.", trap: turned-around}
     explanation: [{type: paragraph, text: "Text 2 does not claim to know that the garden succeeded. It shows that the method could not have detected success among night-time visitors, so the verdict goes beyond the evidence."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -182,10 +182,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "It is best settled by letting students talk without a break and leaving their errors uncorrected."}], feedback: "Text 2 does let the student talk on, but then goes back over errors."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "It is best settled by correcting each error as it occurs and then letting the student talk."}], feedback: "The author of Text 2 says nothing while the student is speaking."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is best settled by letting students talk without a break and leaving their errors uncorrected."}], feedback: "Text 2 does let the student talk on, but then goes back over errors.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is best settled by correcting each error as it occurs and then letting the student talk."}], feedback: "The author of Text 2 says nothing while the student is speaking.", trap: turned-around}
         - {id: c, correct: true, content: [{type: paragraph, text: "It need not be made, since corrections can wait until a student has finished speaking."}], feedback: "Saving corrections for afterward keeps the flow and still attends to accuracy."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It is a false one, since even Text 1 allows that a single lesson can serve both ends."}], feedback: "Text 1 says flatly that no lesson can serve both ends."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is a false one, since even Text 1 allows that a single lesson can serve both ends."}], feedback: "Text 1 says flatly that no lesson can serve both ends.", trap: turned-around}
     explanation: [{type: paragraph, text: "Text 1 assumes correction must interrupt. Text 2 moves it to the end of the turn, which removes the trade-off."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -203,10 +203,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "It is a tempting idea but a false one, since slope makes no difference to an orchard’s life."}], feedback: "Text 2 only supposes “no difference” to test the reasoning, and says north slopes may well help."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is a tempting idea but a false one, since slope makes no difference to an orchard’s life."}], feedback: "Text 2 only supposes “no difference” to test the reasoning, and says north slopes may well help.", trap: too-far}
         - {id: b, correct: true, content: [{type: paragraph, text: "It may be true, but old orchards cannot establish it without a count of what was planted."}], feedback: "The claim stays open; what is missing is the number of orchards that started on each side."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "It is sound, since nine in ten of the orchards planted on north slopes have survived."}], feedback: "The nine in ten is an imagined share of survivors, not a measured share of plantings that survived."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful, since Text 1 compared old orchards with young ones without counting how many were planted."}], feedback: "Text 1 looked only at old orchards and made no comparison with young ones."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is sound, since nine in ten of the orchards planted on north slopes have survived."}], feedback: "The nine in ten is an imagined share of survivors, not a measured share of plantings that survived.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful, since Text 1 compared old orchards with young ones without counting how many were planted."}], feedback: "Text 1 looked only at old orchards and made no comparison with young ones.", trap: not-said}
     explanation: [{type: paragraph, text: "Survivors alone reflect both how many were planted and how many lasted. Text 2 grants that slope might matter and asks for the starting numbers that would separate the two."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -245,7 +245,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Text 1 is right to credit the mussels, though it forgets what the rule did for the streams."}], feedback: "Text 1 never mentions mussels; it gives the credit to the fertilizer rule.", trap: swapped}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Text 1 is right to credit the mussels, though it forgets all that the rule has done for the streams."}], feedback: "Text 1 never mentions mussels; it gives the credit to the fertilizer rule.", trap: swapped}
         - {id: b, correct: true, content: [{type: paragraph, text: "The water has cleared, but the murky inlets suggest that mussels, not the rule, are the cause."}], feedback: "Where the rule applies without mussels, nothing has changed."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The water only seems clearer, since the two inlets show that the mere is as murky as before."}], feedback: "Text 2 says the mere is far clearer; only the two unreached inlets stayed murky.", trap: turned-around}
         - {id: d, correct: false, content: [{type: paragraph, text: "The rule cut the algae back first, and the mussels then finished the work that it had begun."}], feedback: "If the rule had cut algae, the mussel-free inlets fed from the same farms should have cleared somewhat.", trap: not-said}
@@ -287,7 +287,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The old seats have nothing worth saving, so modern armchairs should take their place."}], feedback: "Text 2 wants the handsome frames kept.", trap: too-far}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The old seats have nothing worth saving, so modern padded armchairs should take their place."}], feedback: "Text 2 wants the handsome frames kept.", trap: too-far}
         - {id: b, correct: false, content: [{type: paragraph, text: "It is wrong to claim that padded seats would drive the theater’s audience away."}], feedback: "Text 1 worries that padded chairs would change the theater, not that they would lose its audience.", trap: not-said}
         - {id: c, correct: true, content: [{type: paragraph, text: "The theater’s character matters, but it cannot be kept at the price of losing the audience."}], feedback: "Saving the frames respects the character, and padding answers the walkouts."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Cushions brought from home are enough to stop people from leaving at the interval."}], feedback: "That is the remedy Text 1 offers; Text 2 asks for the seats to be padded.", trap: swapped}
@@ -301,18 +301,18 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Text 1: Students who mark one another’s drafts go on to write better final essays. The reason is plain: each writer receives several more sets of comments than one teacher could ever supply."}
-      - {type: paragraph, text: "Text 2: In my classes, too, peer marking lifts the final essays. Last term, though, I collected one section’s drafts before anyone could write on them, so that its students had only read one another’s work. Their final essays improved as much as those in my other sections."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s account of why peer marking helps?"}]
+      - {type: paragraph, text: "Text 1: Students in a drawing class who comment on one another’s sketches go on to make better final drawings. The reason is plain: each of them receives many more comments than one teacher could ever give."}
+      - {type: paragraph, text: "Text 2: In my classes, too, these exchanges lift the final drawings. Last term, though, I had one group pin up their sketches and look at them in silence, with no comments spoken or written. Their final drawings improved as much as those in my other groups."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s account of why the exchanges help?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The gain is doubtful, since a section that received no comments could not really have improved."}], feedback: "Text 2 says peer marking does lift the essays.", trap: turned-around}
-        - {id: b, correct: false, content: [{type: paragraph, text: "It is half right: the comments add to an improvement that reading others’ drafts begins."}], feedback: "If comments added anything, the sections that got them should have improved more, and they did not.", trap: not-said}
-        - {id: c, correct: true, content: [{type: paragraph, text: "It is mistaken: the improvement comes from reading classmates’ work and needs no comments at all."}], feedback: "The section that received no comments gained as much as the rest, so reading alone accounts for the gain."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly credits the reading of drafts, but it overlooks the comments that writers get back."}], feedback: "This swaps the accounts: Text 1 credits the comments and says nothing of reading.", trap: swapped}
-    explanation: [{type: paragraph, text: "The two agree that essays improve. One section did the reading without receiving any comments and gained just as much, which leaves the comments with nothing to explain."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "The gain is doubtful, since a group that received no comments could not really have improved."}], feedback: "Text 2 reports that it did.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is half right: the comments add to an improvement that looking at others’ sketches begins."}], feedback: "If comments added anything, the groups that got them should have improved more, and they did not.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It is mistaken: the improvement comes from studying others’ work and needs no comments at all."}], feedback: "The group that received no comments gained as much as the rest, so looking alone accounts for the gain."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly credits the looking, but it overlooks the comments that each student gets back."}], feedback: "This swaps the accounts: Text 1 credits the comments and says nothing of looking.", trap: swapped}
+    explanation: [{type: paragraph, text: "The two agree that the drawings improve. One group did the looking without receiving any comments and gained just as much, which leaves the comments with nothing to explain."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -406,7 +406,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Text 1: We were promised that taking down the old mill dam would bring the trout back. Two summers on, the river below is a brown trench, the gravel where trout once laid their eggs is buried in silt from behind the dam, and anglers catch fewer fish than before. The removal has failed."}
+      - {type: paragraph, text: "Text 1: We were promised that taking down the old stone dam would bring the trout back. Two summers on, the river below is a brown trench, the gravel where trout once laid their eggs is buried in silt from behind the dam, and anglers catch fewer fish than before. The removal has failed."}
       - {type: paragraph, text: "Text 2: A dam that has trapped mud for a century lets much of it go when it falls, and the first years downstream are usually ugly. High water then carries the silt away over several seasons and uncovers the gravel again. The thing to watch is whether trout come to breed above the old wall, where they could not go before."}
     stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict at the end of Text 1?"}]
     answer:
@@ -582,7 +582,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Being read to can be a pleasure for people who know perfectly well how to read."}], feedback: "One says so of any adult, and the other sees it in residents who once read widely."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Grown people who can still read for themselves gain little from being read to."}], feedback: "Text 1 calls giving up the pleasure foolish.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Grown people who can still read for themselves have very little to gain from being read to."}], feedback: "Text 1 calls giving up the pleasure foolish.", trap: turned-around}
         - {id: c, correct: false, content: [{type: paragraph, text: "Reading aloud is chiefly worth doing as a means of teaching people to read."}], feedback: "Both treat it as something with a value apart from teaching.", trap: turned-around}
         - {id: d, correct: false, content: [{type: paragraph, text: "Hearing stories read aloud helps older people to keep their eyes from tiring."}], feedback: "Tired eyes are why the residents listen; no effect on the eyes is claimed.", trap: not-said}
     explanation: [{type: paragraph, text: "Both separate being read to from learning to read and see enjoyment in it for adults."}]
@@ -679,14 +679,14 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Text 1: The town music school has far more applicants than violin places, and this year it drew names from a hat. Nothing could be fairer. No child was helped by a parent who knew whom to ask, and none was turned away for playing badly at the age of seven."}
-      - {type: paragraph, text: "Text 2: A hat treats every name alike, and that is worth something. But one girl had been begging for a violin since she was four, and one boy’s name was put in by a hopeful aunt while he was at football practice. They had exactly the same chance."}
+      - {type: paragraph, text: "Text 1: The town dance school has far more applicants than places, and this year it drew names from a hat. Nothing could be fairer. No child was helped by a parent who knew whom to ask, and none was turned away for dancing badly at the age of seven."}
+      - {type: paragraph, text: "Text 2: A hat treats every name alike, and that is worth something. But one girl had been begging to learn to dance since she was four, and one boy’s name was put in by a hopeful aunt while he was at football practice. They had exactly the same chance."}
     stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the sentence “Nothing could be fairer” in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Fairness requires that the places go to the children who play best when they are heard."}], feedback: "Text 2 asks about wanting to play, not about playing well.", trap: not-said}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Fairness requires that the places go to the children who dance best when they are tried out."}], feedback: "Text 2 asks about wanting to dance, not about dancing well.", trap: not-said}
         - {id: b, correct: false, content: [{type: paragraph, text: "The draw is unfair because parents who know whom to ask can still get their children in."}], feedback: "Neither text says the draw could be swayed that way.", trap: turned-around}
         - {id: c, correct: true, content: [{type: paragraph, text: "Equal chances are not the whole of fairness, which should also heed how much a child wants it."}], feedback: "The girl and the boy are offered as a case where treating alike is not enough."}
         - {id: d, correct: false, content: [{type: paragraph, text: "The draw would be perfectly fair if only relatives were barred from putting names into the hat."}], feedback: "The complaint is that eagerness counts for nothing, which barring aunts would not change.", trap: not-said}
@@ -868,8 +868,8 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Text 1: I believe the beams of the old mill were felled in the winter of 1611. My only evidence is a line in a miller’s account book, “for oak, new wheel house,” and a busy man may write down a payment long after the thing was bought."}
-      - {type: paragraph, text: "Text 2: We took cores from six of the mill’s beams. In each, the outermost ring, complete right up to the bark, grew in the summer of 1611, and none shows any growth from the following spring."}
+      - {type: paragraph, text: "Text 1: I believe the beams of the old tithe barn were felled in the winter of 1611. My only evidence is a line in a steward’s account book, “for oak, great barn,” and a busy man may write down a payment long after the thing was bought."}
+      - {type: paragraph, text: "Text 2: We took cores from six of the barn’s beams. In each, the outermost ring, complete right up to the bark, grew in the summer of 1611, and none shows any growth from the following spring."}
     stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the results in Text 2?"}]
     answer:
       kind: choice
@@ -889,18 +889,18 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Text 1: The water clock in the old village was a poor timekeeper. It ran fast in summer and slow in winter, and it stopped in hard frosts. That people kept it for two hundred years shows how little they cared about time."}
-      - {type: paragraph, text: "Text 2: Its hours were rough, no question. But the clock’s chief work was to share out water from the common ditch: each household’s turn lasted until the bowl had filled once. Neighbors needed equal turns one after another, not a June hour that matched a January one."}
+      - {type: paragraph, text: "Text 1: The old ice house behind the manor was a poor store. By August half of what had gone into it had melted away. That the family went on using it for eighty years shows how little they minded waste."}
+      - {type: paragraph, text: "Text 2: Half did melt, no question. But the ice cost nothing beyond a week’s cutting each winter on the family’s own pond, and what was left in August was still more than the dairy and the sickroom could use."}
     stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "It judges the clock by the wrong job; for sharing water fairly, rough hours could serve."}], feedback: "What the villagers timed was turns, and turns on the same day came out alike."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The villagers cared little about time, though they found other uses for the clock."}], feedback: "Sharing water by measured turns is itself a way of caring about time.", trap: not-said}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The village kept the clock because nothing that worked in a frost could then be made."}], feedback: "Neither text says what other clocks could or could not be made.", trap: not-said}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The clock kept far better time than Text 1 allows, staying steady in every season."}], feedback: "Text 2 grants that its hours were rough.", trap: turned-around}
-    explanation: [{type: paragraph, text: "Text 1 measures the clock against steady hours. Text 2 shows that it was built into a task where steady hours did not matter."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "It judges by the wrong measure: with free ice and enough left over, the loss hardly mattered."}], feedback: "What melted cost next to nothing and was not needed."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The family cared little about waste, though they did find the ice useful in the summer."}], feedback: "Text 2 explains the long use by cost and supply, not by carelessness.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The family kept the ice house because no better way of storing ice was then known."}], feedback: "Neither text says what other stores could or could not be built.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The ice house kept far more of its ice than Text 1 allows, losing very little by August."}], feedback: "Text 2 grants that half melted.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 counts the melted ice as waste. Text 2 shows that what mattered was having enough at little cost, which the ice house managed."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1141,18 +1141,18 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Text 1: The council should refuse the new garden plots on the low ground by the river. Sooner or later, whoever digs there will stand ankle-deep in the ruin of a summer’s work."}
-      - {type: paragraph, text: "Text 2: I have gardened on that ground for nine years and lost my crop twice. I knew that I might. The soil is the best in the district, and seven good summers are worth two bad ones to me. Warn people, and let them choose."}
+      - {type: paragraph, text: "Text 1: The council should refuse the new garden plots in the hollow below the church. Frost settles there, and sooner or later whoever digs will wake to a spring’s seedlings turned black."}
+      - {type: paragraph, text: "Text 2: I have gardened in that hollow for nine years and lost my early crop twice. I knew that I might. The soil is the best in the district, and seven good springs are worth two bad ones to me. Warn people, and let them choose."}
     stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The council is right to refuse, since two ruined summers in nine are far too many."}], feedback: "For the author of Text 2 the good summers outweigh the bad.", trap: turned-around}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The council should pay gardeners for any crop that the river happens to destroy."}], feedback: "Neither text mentions paying for losses.", trap: not-said}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The council is right to refuse, since two ruined springs in nine are far too many."}], feedback: "For the author of Text 2 the good springs outweigh the bad.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The council should pay gardeners for any seedlings that the frost happens to kill."}], feedback: "Neither text mentions paying for losses.", trap: not-said}
         - {id: c, correct: true, content: [{type: paragraph, text: "The danger is real, but people who have been told of it should be free to accept it."}], feedback: "Text 2 confirms the losses and still finds the plots worth having."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The danger has been much exaggerated, since good soil protects a crop from flooding."}], feedback: "Text 2 lost two crops and praises the soil for its yield, not as a defense.", trap: turned-around}
-    explanation: [{type: paragraph, text: "Both accept that floods will come. They differ on who should decide whether the risk is worth taking."}]
+        - {id: d, correct: false, content: [{type: paragraph, text: "The danger has been much exaggerated, since good soil protects a crop from frost."}], feedback: "Text 2 lost two crops and praises the soil for its yield, not as a defense.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Both accept that frost will come. They differ on who should decide whether the risk is worth taking."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 

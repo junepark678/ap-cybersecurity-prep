@@ -20,9 +20,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "In each year, the share returning seed was at least 33 points higher for members who had the lesson than for the rest."}], feedback: "The gaps are 33, 42 and 33 points, so attending members came out well ahead every time."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "In each year, the share returning seed was more than twice as high for members who had the lesson as for the rest."}], feedback: "This would favor the belief, but it misreads 2023: twice 35 is 70, and attending members reached only 68."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "For members who had the lesson, the share returning seed rose from 64% in 2021 to 70% in 2022 and was 68% in 2023."}], feedback: "The figures are right, but with no figure for other members they cannot show that the lesson made a return more likely."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "For members who had no lesson, the share returning seed was 35% in 2023, higher than in either of the two years before."}], feedback: "This is true, but it follows only the members without the lesson and so compares nothing with attending."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In each year, the share returning seed was more than twice as high for members who had the lesson as for the rest."}], feedback: "This would favor the belief, but it misreads 2023: twice 35 is 70, and attending members reached only 68.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "For members who had the lesson, the share returning seed rose from 64% in 2021 to 70% in 2022 and was 68% in 2023."}], feedback: "The figures are right, but with no figure for other members they cannot show that the lesson made a return more likely.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "For members who had no lesson, the share returning seed was 35% in 2023, higher than in either of the two years before."}], feedback: "This is true, but it follows only the members without the lesson and so compares nothing with attending.", trap: half-claim}
     explanation: [{type: paragraph, text: "The belief compares two groups, so the support must set them side by side and report the figures correctly. In every row the first column beats the second by at least 33 points."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -39,10 +39,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The largest crabs on a beach were usually found living in much heavier shells than the smallest crabs were."}], feedback: "This links crabs and weight, but big crabs need big openings, and shells with big openings are heavy anyway."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Crabs that were carrying heavy shells walked more slowly across a tank than crabs that were carrying light ones."}], feedback: "A heavy shell has a cost, which makes this tempting, but walking speed does not show that crabs weigh that cost when choosing."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The largest crabs on a beach were usually found living in much heavier shells than the smallest crabs were."}], feedback: "This links crabs and weight, but big crabs need big openings, and shells with big openings are heavy anyway.", trap: rival-open}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Crabs that were carrying heavy shells walked more slowly across a tank than crabs that were carrying light ones."}], feedback: "A heavy shell has a cost, which makes this tempting, but walking speed does not show that crabs weigh that cost when choosing.", trap: off-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "Given two shells alike except that one had been made heavier with resin, crabs usually moved into the lighter one."}], feedback: "Only weight differs between the two shells, so the preference shows that weight affects the choice."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight whose openings differed in size, crabs usually moved into the one that suited their bodies."}], feedback: "This is a test of choice, but of opening size, which was already known to matter; weight is the same in both shells."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight whose openings differed in size, crabs usually moved into the one that suited their bodies."}], feedback: "This is a test of choice, but of opening size, which was already known to matter; weight is the same in both shells.", trap: off-claim}
     explanation: [{type: paragraph, text: "The proposal is about weight as something separate from fit. A test that changes weight and nothing else, and sees the choice follow it, speaks to exactly that."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -59,10 +59,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "“‘You know I think the world of you,’ he told me at breakfast, and then he told me again.”"}], feedback: "The man’s care is plain here, but it comes entirely through words."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘You know I think the world of you,’ he told me at breakfast, and then he told me again.”"}], feedback: "The man’s care is plain here, but it comes entirely through words.", trap: half-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "“He never spoke of my fear of the dark stairs; he simply fixed a lamp halfway up and left it burning.”"}], feedback: "He says nothing and acts, and the act answers the child’s fear."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "“He spent whole Saturdays polishing his own boots at the kitchen table and would not be spoken to until both of them shone.”"}], feedback: "He is busy doing and not talking, but the work is for himself and shows the child no care."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "“My mother always said that he was very fond of me, though I cannot now recall a thing he did to show it.”"}], feedback: "This mentions fondness but says the narrator remembers no act that showed it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“He spent whole Saturdays polishing his own boots at the kitchen table and would not be spoken to until both of them shone.”"}], feedback: "He is busy doing and not talking, but the work is for himself and shows the child no care.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“My mother always said that he was very fond of me, though I cannot now recall a thing he did to show it.”"}], feedback: "This mentions fondness but says the narrator remembers no act that showed it.", trap: half-claim}
     explanation: [{type: paragraph, text: "The argument needs two things at once: care for the child, and care shown by action. Fixing a lamp on the stairs without a word has both."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -79,9 +79,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Boat owners went on loading and unloading cargo at the quay for many years after the market had left it."}], feedback: "The quay stayed in use, but boats have to load at the water; that says little about what stallholders were willing to risk."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Some traders complained that fewer customers were willing to climb the hill than had once strolled along the quay."}], feedback: "A drawback of the new site does not show the flooding was not the reason; people accept costs to escape a worse one."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The account books record no payments for flood repairs to the hill square in the years after the market moved there."}], feedback: "A lack of payments sounds like missing evidence, but it agrees with the historian that the square does not flood."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Boat owners went on loading and unloading cargo at the quay for many years after the market had left it."}], feedback: "The quay stayed in use, but boats have to load at the water; that says little about what stallholders were willing to risk.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Some traders complained that fewer customers were willing to climb the hill than had once strolled along the quay."}], feedback: "A drawback of the new site does not show the flooding was not the reason; people accept costs to escape a worse one.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The account books record no payments for flood repairs to the hill square in the years after the market moved there."}], feedback: "A lack of payments sounds like missing evidence, but it agrees with the historian that the square does not flood.", trap: off-claim}
         - {id: d, correct: true, content: [{type: paragraph, text: "Every payment for flood repairs that she found in the account books was made some years after the market had left the quay."}], feedback: "Repairs made later cannot show that floods were already frequent when the traders decided to leave."}
     explanation: [{type: paragraph, text: "A cause has to be in place before its effect. The historian’s evidence of frequent flooding is the repair payments, and if they all come after the move, nothing shows the floods that are meant to have driven the traders away."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -105,10 +105,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Shaded stretches held more larvae than open ones in all three seasons, and the gap was widest in summer, when the counts were 38 and 14."}], feedback: "The summer figures are right, but spring is not: shaded stretches held 42 to the open stretches’ 45."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Shaded stretches held more larvae than open ones in all three seasons, and the gap was widest in summer, when the counts were 38 and 14."}], feedback: "The summer figures are right, but spring is not: shaded stretches held 42 to the open stretches’ 45.", trap: misread}
         - {id: b, correct: true, content: [{type: paragraph, text: "The two kinds of stretch held similar numbers in spring and autumn, but in summer shaded ones held 38 per sample and open ones 14."}], feedback: "Shade goes with a large difference in the hot season and only small ones outside it."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Open stretches held 45 larvae per sample in spring, the highest figure anywhere in the table, but only 14 in summer, the lowest."}], feedback: "The fall is striking, but without the shaded figure for summer it could be a seasonal drop that happens with or without shade."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Shaded stretches held 42 larvae per sample in spring, more than they held in summer or in autumn, when the count had fallen to 30."}], feedback: "These shaded counts are correct, but with no open stretches to compare they show nothing about what shade does."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Open stretches held 45 larvae per sample in spring, the highest figure anywhere in the table, but only 14 in summer, the lowest."}], feedback: "The fall is striking, but without the shaded figure for summer it could be a seasonal drop that happens with or without shade.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Shaded stretches held 42 larvae per sample in spring, more than they held in summer or in autumn, when the count had fallen to 30."}], feedback: "These shaded counts are correct, but with no open stretches to compare they show nothing about what shade does.", trap: off-claim}
     explanation: [{type: paragraph, text: "To say shade matters mainly in heat, one needs the gap between shaded and open water in each season. It is 3 larvae in spring and autumn but 24 in summer."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -126,9 +126,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Soil from the floors of the pits turns out to hold large numbers of charred barley grains mixed with bits of straw."}], feedback: "Grain left inside the pits is direct evidence of what they held."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The fields on the valley floor below the settlement show signs of having once been planted with barley."}], feedback: "Grain was grown nearby, but nothing here shows that it ever went into these pits."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The pits are all of roughly the same depth, and each is lined with flat stones taken from the same outcrop."}], feedback: "Careful building suggests the pits had a purpose, but it does not say which."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "A worn stone for grinding grain was found inside one of the houses that stand closest to the row of pits."}], feedback: "This shows that people ground grain at home, not that they kept it in the pits."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The fields on the valley floor below the settlement show signs of having once been planted with barley."}], feedback: "Grain was grown nearby, but nothing here shows that it ever went into these pits.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The pits are all of roughly the same depth, and each is lined with flat stones taken from the same outcrop."}], feedback: "Careful building suggests the pits had a purpose, but it does not say which.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A worn stone for grinding grain was found inside one of the houses that stand closest to the row of pits."}], feedback: "This shows that people ground grain at home, not that they kept it in the pits.", trap: off-claim}
     explanation: [{type: paragraph, text: "The idea is about what the pits contained. Barley grains and straw on their floors point to that directly, while the other finds concern only the surroundings or the construction."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -151,9 +151,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The puzzle group solved 66% of the unfamiliar positions, well ahead of the 48% and 50% reached by the other two groups."}], feedback: "This shows a lead on unfamiliar positions, but with no familiar scores it cannot show that the advantage lies mainly there."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The puzzle group trailed the replaying group by 6 points on familiar positions but led it by 18 points on unfamiliar ones."}], feedback: "The 6-point difference is between the puzzle and match groups; against the replaying group the puzzle group was 3 points ahead."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The puzzle group solved 74% of familiar positions but only 66% of unfamiliar ones, so familiar ones stayed easier."}], feedback: "This compares one group with itself, while the conclusion is about what puzzles add over replaying games."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The puzzle group solved 66% of the unfamiliar positions, well ahead of the 48% and 50% reached by the other two groups."}], feedback: "This shows a lead on unfamiliar positions, but with no familiar scores it cannot show that the advantage lies mainly there.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The puzzle group trailed the replaying group by 6 points on familiar positions but led it by 18 points on unfamiliar ones."}], feedback: "The 6-point difference is between the puzzle and match groups; against the replaying group the puzzle group was 3 points ahead.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The puzzle group solved 74% of familiar positions but only 66% of unfamiliar ones, so familiar ones stayed easier."}], feedback: "This compares one group with itself, while the conclusion is about what puzzles add over replaying games.", trap: off-claim}
         - {id: d, correct: true, content: [{type: paragraph, text: "The puzzle group led the replaying group by only 3 points on familiar positions but by 18 on unfamiliar ones."}], feedback: "Setting the two gaps side by side shows that nearly all of the extra gain is on unfamiliar positions."}
     explanation: [{type: paragraph, text: "The word “mainly” asks for two comparisons with replaying games, one for each kind of position. Those gaps are 74 minus 71 and 66 minus 48, and the second is far larger."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -171,10 +171,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "“The snow has shut its ledger on the field; / no green thing there has anything to add.”"}], feedback: "A closed ledger says that everything has stopped, which is the view the student says the speaker does not take."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "“Come April, how the whole slope hurries, / its hedges loud, its furrows flecked with green.”"}], feedback: "Life is busy here, but in spring and in plain view, not hidden in winter."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "“The snow has shut its ledger on the field; / no green thing there has anything to add.”"}], feedback: "A closed ledger says that everything has stopped, which is the view the student says the speaker does not take.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“Come April, how the whole slope hurries, / its hedges loud, its furrows flecked with green.”"}], feedback: "Life is busy here, but in spring and in plain view, not hidden in winter.", trap: half-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "“Down under all that white the roots are counting, / as patient as a clerk who stays up late.”"}], feedback: "Under the snow the roots are at work like someone busy after others have stopped."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "“I beat my hands together at the gate / and count the weeks until the ground gives way.”"}], feedback: "The counting here is the speaker’s own waiting, not anything alive working unseen."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“I beat my hands together at the gate / and count the weeks until the ground gives way.”"}], feedback: "The counting here is the speaker’s own waiting, not anything alive working unseen.", trap: off-claim}
     explanation: [{type: paragraph, text: "The argument needs activity, concealment and winter. Only the roots counting beneath the snow supply all three."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -198,9 +198,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but so did trips on Routes B and C, neither of which got a lane."}], feedback: "The same saving appeared without a lane, so something else may explain all three."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but trips on Routes B and C, with no lane, shortened by even more."}], feedback: "This would count against the claim, but each of Routes B and C also saved exactly 5 minutes, not more."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Trips on Route A still took 29 minutes after the lane was added, which was 3 minutes longer than trips on Route B."}], feedback: "Routes can differ in length for many reasons; the claim is about how much Route A changed."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Trips on Route C took longer than trips on the other two routes both before the lane was added and afterward."}], feedback: "This is true, but it says which route is slowest and nothing about what the lane did."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but trips on Routes B and C, with no lane, shortened by even more."}], feedback: "This would count against the claim, but each of Routes B and C also saved exactly 5 minutes, not more.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Trips on Route A still took 29 minutes after the lane was added, which was 3 minutes longer than trips on Route B."}], feedback: "Routes can differ in length for many reasons; the claim is about how much Route A changed.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Trips on Route C took longer than trips on the other two routes both before the lane was added and afterward."}], feedback: "This is true, but it says which route is slowest and nothing about what the lane did.", trap: off-claim}
     explanation: [{type: paragraph, text: "If the lane were the reason, Route A should have improved more than routes without one. All three dropped by 5 minutes."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -217,10 +217,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Over ten years, the summers in which the mats covered most of the lake were also the summers in which the most dead fish washed up."}], feedback: "Algae and deaths rising together fits the idea, but a hot summer could raise both, and nothing here shows oxygen running out."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Over ten years, the summers in which the mats covered most of the lake were also the summers in which the most dead fish washed up."}], feedback: "Algae and deaths rising together fits the idea, but a hot summer could raise both, and nothing here shows oxygen running out.", trap: rival-open}
         - {id: b, correct: true, content: [{type: paragraph, text: "On the nights before fish were found dead, oxygen under the mats fell almost to nothing but stayed far higher in open water."}], feedback: "It catches the proposed step: a night-time shortage, under the mats, just before the deaths."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "On sunny summer afternoons, the water just beneath the mats holds more oxygen than the water anywhere else in the lake."}], feedback: "This fits what algae do by day, but the proposal turns on what happens after dark."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "In tanks, fish of the kinds found dead soon suffocated when nearly all of the oxygen was taken out of their water."}], feedback: "Lack of oxygen can kill these fish, as expected, but this does not show that the mats cause any such lack in the lake."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "On sunny summer afternoons, the water just beneath the mats holds more oxygen than the water anywhere else in the lake."}], feedback: "This fits what algae do by day, but the proposal turns on what happens after dark.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In tanks, fish of the kinds found dead soon suffocated when nearly all of the oxygen was taken out of their water."}], feedback: "Lack of oxygen can kill these fish, as expected, but this does not show that the mats cause any such lack in the lake.", trap: half-claim}
     explanation: [{type: paragraph, text: "The proposal is a chain: mats, then a drop in oxygen at night, then dead fish. The strongest support observes the middle link where and when the chain says it should occur."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -266,7 +266,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Ants were common on the shrubs where these caterpillars feed, and many were seen walking close to them."}], feedback: "Ants are a real presence, but nothing here shows that the hairs hold them off.", trap: off-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "Trimmed caterpillars of this species were carried off by ants more often than a larger hairy species was."}], feedback: "The two kinds differ in size and much else, so the hairs cannot be singled out.", trap: rival-open}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Birds found trimmed caterpillars far more often than hairy ones, though ants carried off both equally."}], feedback: "This shows the hairs doing the reverse of what is proposed: helping against birds, not ants."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Birds found trimmed caterpillars far more often than hairy ones, though ants took equal numbers of each."}], feedback: "This shows the hairs doing the reverse of what is proposed: helping against birds, not ants."}
         - {id: d, correct: true, content: [{type: paragraph, text: "Ants carried off trimmed caterpillars far more often than hairy ones, while birds took both about equally."}], feedback: "Removing the hairs changed what ants could do and made no difference with birds."}
     explanation: [{type: paragraph, text: "The proposal has two parts, a large effect on ants and little on birds. Only a comparison of the same species with and without hairs, scored against both enemies, reaches both."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -278,7 +278,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "An old stone bridge and a village church tower stand twelve miles apart, and no record says who built either. Masons often cut a personal mark into the stones they had shaped, so that their work could be counted for pay. Some chose a plain cross or arrow; others devised shapes of their own. A local historian argues that the same team of masons worked on both."}
+      - {type: paragraph, text: "An old stone bridge and a village church tower stand twelve miles apart. Both went up at some time in the same century, but the parish papers of those years are lost, and no record says who built either one. Masons often cut a personal mark into the stones they had shaped, so that their work could be counted for pay. Some chose a plain cross or arrow; others devised shapes of their own. A local historian argues that the same team of masons worked on both."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
     answer:
       kind: choice
@@ -351,7 +351,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Singers in two-hour choirs more often say that they feel tired by the time rehearsal ends."}], feedback: "Tiredness is a drawback, but it does not show that the extra hour fails to raise scores.", trap: off-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Singers in two-hour choirs more often say that they are worn out by the time each rehearsal ends."}], feedback: "Tiredness is a drawback, but it does not show that the extra hour fails to raise scores.", trap: off-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "The choirs that now meet for two hours were already the top scorers back when they met for one."}], feedback: "The difference in scores came before the difference in length, so length did not create it."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Scores of two-hour choirs vary more from one year to the next than scores of one-hour choirs."}], feedback: "Uneven results can seem to undercut the advice, but they say nothing about why the long choirs score higher.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "A few choirs that meet for only one hour score higher than some choirs that meet for two."}], feedback: "Exceptions are compatible with longer rehearsals helping on the whole."}
@@ -365,24 +365,24 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "After volunteers built small dams of brush across a dry gully, a hydrologist measured how far down she had to dig to reach water. She argues that the dams raised the water underground, and that the effect fades with distance from the gully."}
+      - {type: paragraph, text: "After a tall wall was built beside a highway, an engineer compared the noise at four spots in the fields behind it with readings she had taken at the same spots a year earlier. She argues that the wall made those spots quieter, and that the effect fades with distance from the wall."}
       - type: table
-        columns: ["Distance (m)", "Depth before (cm)", "Depth after (cm)"]
+        columns: ["Distance (m)", "Noise before (dB)", "Noise after (dB)"]
         rows:
-          - ["5", "140", "60"]
-          - ["20", "150", "100"]
-          - ["50", "155", "140"]
-          - ["120", "160", "160"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the hydrologist’s argument?"}]
+          - ["10", "74", "62"]
+          - ["40", "68", "60"]
+          - ["100", "62", "58"]
+          - ["250", "55", "55"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the engineer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Before the dams, the depth to water already grew with distance, from 140 cm at 5 m to 160 cm at 120 m."}], feedback: "True, but it describes the ground before the dams and so shows no effect of them.", trap: off-claim}
-        - {id: b, correct: true, content: [{type: paragraph, text: "The water rose 80 cm at 5 m from the gully, 50 cm at 20 m, 15 cm at 50 m and not at all at 120 m."}], feedback: "The rise is large close by and shrinks steadily to nothing farther out."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The water rose 60 cm at 5 m from the gully but only 15 cm at 50 m and not at all at 120 m."}], feedback: "The pattern sounds right, but 60 cm is the depth afterward; the rise at 5 m was 80 cm.", trap: misread}
-        - {id: d, correct: false, content: [{type: paragraph, text: "After the dams, water lay 60 cm down at 5 m from the gully but 160 cm down at 120 m from it."}], feedback: "Without the earlier depths this cannot show a rise; water was already nearer the surface by the gully.", trap: rival-open}
-    explanation: [{type: paragraph, text: "The argument is about change and how the change shrinks. Subtracting each later depth from the earlier one gives 80, 50, 15 and 0."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "Before the wall went up, noise already faded with distance, from 74 decibels at 10 m to 55."}], feedback: "True, but it describes the fields without the wall and so shows nothing the wall did.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Noise fell 12 decibels at 10 m from the wall, 8 at 40 m, 4 at 100 m and not at all at 250 m."}], feedback: "The drop is large close by and shrinks steadily to nothing farther out."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Noise fell 14 decibels at 10 m from the wall but only 4 at 100 m and not at all at 250 m."}], feedback: "The pattern sounds right, but at 10 m the noise went from 74 to 62, a drop of 12.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "After the wall went up, the noise was 62 decibels at 10 m from it and 55 decibels at 250 m."}], feedback: "Without the earlier readings this shows no drop at all; it was quieter farther off even before.", trap: rival-open}
+    explanation: [{type: paragraph, text: "The argument is about change and how the change shrinks. Subtracting each later reading from the earlier one gives 12, 8, 4 and 0."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -419,7 +419,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Some scribes went on making their ink from oak galls for many years after the traders had come."}], feedback: "Keeping an old recipe later says nothing about what was possible before.", trap: off-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Oak trees grew thickly across the kingdom, and their galls could easily be gathered every autumn."}], feedback: "Plentiful galls fit the statement; they do not show that anything else was used.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Oak trees grew thickly across the kingdom, and their galls could easily be gathered there every autumn."}], feedback: "Plentiful galls fit the statement; they do not show that anything else was used.", trap: off-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "A page written there long before the traders came is inked in soot and gum, with no trace of galls."}], feedback: "One early black ink made without galls is enough to defeat “only.”"}
         - {id: d, correct: false, content: [{type: paragraph, text: "Several books kept by the kingdom’s scribes include a recipe for making black ink from oak galls."}], feedback: "This confirms that gall ink was made, which the statement already says.", trap: off-claim}
     explanation: [{type: paragraph, text: "A statement that something was done only one way is weakened by a single case of another way at the right time. The soot ink is such a case."}]
@@ -478,24 +478,24 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A gardener grew tomatoes in four equal beds and gave each a different amount of compost. She reports that adding compost helped only up to a point."}
+      - {type: paragraph, text: "A trainer had four equal groups of new typists practice for different lengths of time each day for a month. She reports that longer practice raised their gains only up to a point."}
       - type: table
-        columns: ["Compost (kg)", "Tomatoes picked (kg)"]
+        columns: ["Daily practice (min)", "Gain (words per minute)"]
         rows:
-          - ["0", "8"]
-          - ["5", "14"]
-          - ["10", "19"]
-          - ["20", "18"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the gardener’s report?"}]
+          - ["0", "1"]
+          - ["15", "9"]
+          - ["30", "15"]
+          - ["60", "14"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the trainer’s report?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "The harvest climbed from 8 kg to 19 kg as compost rose to 10 kg, but 20 kg of compost gave only 18 kg."}], feedback: "Gains up to 10 kg followed by none at 20 kg is a limit."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The bed with 5 kg of compost gave 14 kg of tomatoes, which was 6 kg more than the bed with none."}], feedback: "True, but two low amounts cannot show what happens when much more is added.", trap: half-claim}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The bed with 10 kg of compost gave 19 kg of tomatoes, more than twice the 8 kg of the bed with none."}], feedback: "True, but it shows only that compost helped, not that the help stopped.", trap: half-claim}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The harvest climbed from 8 kg to 14 kg with 5 kg of compost and did not rise at all beyond that."}], feedback: "This has a limit in it, but the wrong one: the bed with 10 kg of compost gave 19 kg.", trap: misread}
-    explanation: [{type: paragraph, text: "A report of a limit needs both the rise and the place where it ends. The last row shows that doubling the compost from 10 to 20 kg brought nothing more."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "The gain climbed from 1 word to 15 as practice rose to 30 minutes, but at 60 minutes it was 14."}], feedback: "The gain grows up to 30 minutes and then stops growing, which is the limit."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The group that practiced for 15 minutes gained 9 words a minute, which was 8 more than with no practice."}], feedback: "True, but two short practice times cannot show what happens with longer ones.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The group that practiced for 30 minutes gained 15 words a minute, far more than the 1 gained with none."}], feedback: "True, but it shows only that practice helped, not that the help stopped.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The gain climbed from 1 word to 9 with 15 minutes of practice and did not rise at all beyond that."}], feedback: "This has a limit in it, but the wrong one: the group practicing 30 minutes gained 15.", trap: misread}
+    explanation: [{type: paragraph, text: "A report of a limit needs both the rise and the place where it ends. The last row shows that doubling practice from 30 to 60 minutes brought nothing more."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -525,7 +525,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A glacier in a mountain valley has been shrinking for more than a century, leaving bare ground behind it. A botanist argues that the longer a patch of that ground has been free of ice, the older the oldest tree growing there."}
+      - {type: paragraph, text: "A glacier in a mountain valley has been shrinking for more than a century, leaving bare gravel behind it. Old photographs and survey maps show roughly when the ice drew back from each spot, and counting the rings in a thin core gives a living tree’s age. A botanist argues that the longer a patch of that ground has been free of ice, the older the oldest tree growing there."}
       - type: table
         columns: ["Site", "Ice left it in", "Oldest tree (years)"]
         rows:
@@ -572,22 +572,22 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A publisher claims that printing recipes in larger type leads home cooks to make fewer mistakes when they follow them. To test this, it gave the same recipe to three groups."}
+      - {type: paragraph, text: "A maker of flat-packed shelves claims that printing the instructions in larger type leads people to make fewer mistakes when building them. To test this, it gave the same shelf to three groups."}
       - type: table
-        columns: ["Type size", "Cooks", "Average mistakes"]
+        columns: ["Type size", "Builders", "Average mistakes"]
         rows:
           - ["Small", "30", "2.1"]
           - ["Medium", "30", "2.0"]
           - ["Large", "30", "2.1"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the publisher’s claim?"}]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the maker’s claim?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Each of the three sizes of type was tried on the same number of cooks, 30 in every group."}], feedback: "Equal groups make the test fairer but say nothing about its result.", trap: off-claim}
-        - {id: b, correct: true, content: [{type: paragraph, text: "Cooks reading large type averaged 2.1 mistakes, the same as cooks reading small type."}], feedback: "Going from the smallest type to the largest changed nothing."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Cooks reading large type averaged 2.1 mistakes, more than those reading either smaller size."}], feedback: "This would count against the claim, but the small-type group also averaged 2.1.", trap: misread}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Even the cooks who read the large type still averaged more than 2 mistakes with the recipe."}], feedback: "The claim is that large type brings fewer mistakes, not none.", trap: off-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Each of the three sizes of type was tried on the same number of builders, 30 in every group."}], feedback: "Equal groups make the test fairer but say nothing about its result.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Builders reading large type averaged 2.1 mistakes, the same as builders reading small type."}], feedback: "Going from the smallest type to the largest changed nothing."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Builders reading large type averaged 2.1 mistakes, more than those reading either smaller size."}], feedback: "This would count against the claim, but the small-type group also averaged 2.1.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Even the builders who read the large type still averaged more than 2 mistakes on the shelf."}], feedback: "The claim is that large type brings fewer mistakes, not none.", trap: off-claim}
     explanation: [{type: paragraph, text: "A claim that bigger type helps predicts a lower figure in the bottom row than in the top one. The two are identical."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -598,7 +598,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "On some spring evenings, all the frogs of one pond start calling within a few minutes of one another, and light rain is often falling when they do. A zoologist doubts that the rain is what sets them off. In her view each frog is prompted by the calls of others, so that once a handful begin, the rest join in."}
+      - {type: paragraph, text: "On some spring evenings, all the frogs of one pond start calling within a few minutes of one another, after hours in which hardly a sound has come from the reeds. Light rain is often falling when this happens, and people who live nearby say that the rain wakes the frogs. A zoologist doubts that the rain is what sets them off. In her view each frog is prompted by the calls of others, so that once a handful begin, the rest join in."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s view?"}]
     answer:
       kind: choice
@@ -625,7 +625,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "“I lie awake wondering whether you are getting enough to eat, and I am not ashamed to tell you so.”"}], feedback: "The worry is stated openly, with nothing hiding it.", trap: half-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "“Mother says your new moustache looks like a dishcloth, and I have been laughing about it all week.”"}], feedback: "This is teasing with no worry underneath it.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“Mother says your new moustache looks like a dishcloth, and I have been laughing about it all week long.”"}], feedback: "This is teasing with no worry underneath it.", trap: half-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "“I suppose you are far too grand to eat these days. I ask only because your trousers may want taking in.”"}], feedback: "The joke about grandness and trousers covers a question about whether he has enough food."}
         - {id: d, correct: false, content: [{type: paragraph, text: "“I have sent the socks you asked for, with a cake that will not, I fear, survive the journey to you.”"}], feedback: "The fear concerns a cake, and there is no teasing of him.", trap: off-claim}
     explanation: [{type: paragraph, text: "The quotation has to do two jobs: sound like mockery and carry real concern. Only the remark about his being too grand to eat does both."}]
@@ -638,7 +638,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Before a town set benches with shelves of free books along its main street, people who liked to read outdoors went to the library steps or the park. Reading on the street is now common. A council officer argues that the benches have created outdoor readers and not simply moved them from one spot to another."}
+      - {type: paragraph, text: "Before a town set benches along its main street, each with a small shelf of free books, people who liked to read outdoors had two places to go, the library steps and the park. Now reading on the street is a common sight, especially in the late afternoon. A council officer argues that the benches have created outdoor readers and not simply moved them from one spot to another."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the officer’s argument?"}]
     answer:
       kind: choice
@@ -718,7 +718,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "In streams where no leaves fall, the young of this kind build their tubes entirely from sand."}], feedback: "Where only one material is available, using it shows no preference.", trap: off-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Tubes made of sand grains are harder for hungry fish to crush than tubes made of leaf scraps."}], feedback: "This compares how well the tubes protect, not which material the builders choose.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Tubes made of sand grains are far harder for hungry fish to crush than tubes made of leaf scraps."}], feedback: "This compares how well the tubes protect, not which material the builders choose.", trap: off-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "Offered sand grains and leaf scraps of the same size, most of the young built with the leaf scraps."}], feedback: "With size held equal, they picked the lighter material."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Young that were taken out of their tubes built new ones within a day from either material."}], feedback: "Speed of rebuilding says nothing about which material is preferred.", trap: off-claim}
     explanation: [{type: paragraph, text: "A preference shows when both materials are on offer and alike in other ways. There the lighter one was taken."}]
@@ -757,7 +757,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "“‘A penny now, a penny then,’ said he, / ‘and two more when the harvest’s in.’”"}], feedback: "Repayment is certainly expected, but this miller is naming a price, which the one in the ballad will not do.", trap: half-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘A penny now, a penny then,’ said he, / ‘and two pennies more on the day the harvest’s in.’”"}], feedback: "Repayment is certainly expected, but this miller is naming a price, which the one in the ballad will not do.", trap: half-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "“He filled their sacks and shut his book, / and never asked a man his name.”"}], feedback: "A man who records nothing and asks no names does not seem to expect anything back.", trap: half-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "“‘Take it and welcome,’ the miller said, / ‘and when my roof wants thatching, I know your door.’”"}], feedback: "He presents it as a welcome gift and in the same breath names the labor he will look for."}
         - {id: d, correct: false, content: [{type: paragraph, text: "“The miller’s loft was full that year, / and every other loft was bare.”"}], feedback: "This shows why he could give, not what he wanted in return.", trap: off-claim}
@@ -771,22 +771,22 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A college put picture labels on the recycling bins in one hall and changed nothing in another. An organizer says that the labels cut sorting mistakes, though not by as much as the fall in the first hall suggests."}
+      - {type: paragraph, text: "A hospital put picture labels on the supply drawers in one ward and changed nothing in another. A nurse in charge says that the labels cut restocking mistakes, though not by as much as the fall in the first ward suggests."}
       - type: table
-        columns: ["Hall", "Wrong before (%)", "Wrong after (%)"]
+        columns: ["Ward", "Wrong before (%)", "Wrong after (%)"]
         rows:
           - ["A (labels added)", "40", "22"]
           - ["B (no change)", "38", "30"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s statement?"}]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the nurse’s statement?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Mistakes fell 22 points where labels were added and 8 points where nothing had changed."}], feedback: "The reasoning would work, but Hall A fell from 40 to 22, a drop of 18; 22 is the figure afterward.", trap: misread}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Before the change, the two halls sorted much alike, with 40% and 38% of items wrong."}], feedback: "This shows a fair starting point but nothing about the effect of the labels.", trap: off-claim}
-        - {id: c, correct: false, content: [{type: paragraph, text: "After the change, 22% of items were wrongly sorted in Hall A, compared with 30% in Hall B."}], feedback: "One later snapshot cannot show how much either hall changed.", trap: rival-open}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Mistakes fell 18 points where labels were added but 8 points even where nothing had changed."}], feedback: "Part of the fall in Hall A happened anyway; the extra 10 points can be put down to the labels."}
-    explanation: [{type: paragraph, text: "The statement says there was an effect smaller than the raw fall. That requires the fall in the untouched hall to set against the fall in the labelled one."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "Mistakes fell 22 points where labels were added and 8 points where nothing had changed."}], feedback: "The reasoning would work, but Ward A fell from 40 to 22, a drop of 18; 22 is the figure afterward.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Before the change, the two wards restocked much alike, with 40% and 38% of items wrong."}], feedback: "This shows a fair starting point but nothing about the effect of the labels.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "After the change, 22% of items were wrongly shelved in Ward A, compared with 30% in Ward B."}], feedback: "One later snapshot cannot show how much either ward changed.", trap: rival-open}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Mistakes fell 18 points where labels were added but 8 points even where nothing had changed."}], feedback: "Part of the fall in Ward A happened anyway; the extra 10 points can be put down to the labels."}
+    explanation: [{type: paragraph, text: "The statement says there was an effect smaller than the raw fall. That requires the fall in the untouched ward to set against the fall in the labeled one."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -824,7 +824,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "“I told him on my very first morning that I would be the better clockmaker, and I have not wavered.”"}], feedback: "The rivalry is there from the start, so nothing turns.", trap: half-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "“I never tired of watching his hands, and I hoped that mine might some day be half as sure as they were.”"}], feedback: "This is admiration still, with no wish to do better than the master.", trap: half-claim}
-        - {id: c, correct: true, content: [{type: paragraph, text: "“Where once I only watched his hands, I now caught myself thinking how much sooner mine would have finished.”"}], feedback: "“Once” and “now” mark the change from watching in wonder to measuring against him."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“Once I only watched his hands; now I caught myself thinking how much sooner mine would have finished.”"}], feedback: "“Once” and “now” mark the change from watching in wonder to measuring against him."}
         - {id: d, correct: false, content: [{type: paragraph, text: "“He was growing slow, and some days I had the clock running before he had so much as found his glasses.”"}], feedback: "The apprentice does outpace him, but no earlier admiration or new wish appears.", trap: half-claim}
     explanation: [{type: paragraph, text: "The argument describes a change, so the quotation needs both the earlier feeling and the later one."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -836,7 +836,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "When wet mud dries, it splits into many-sided pieces, and, other things being equal, a thicker layer of mud splits into larger pieces. A geologist finds unusually large pieces preserved in one layer of rock and infers that the mud there must have been unusually thick."}
+      - {type: paragraph, text: "When wet mud dries in the sun, it shrinks and splits into many-sided pieces, and, other things being equal, a thicker layer of mud splits into larger pieces. Such patterns are sometimes preserved when a later flood buries them and the whole slowly turns to stone. A geologist finds unusually large pieces preserved in one layer of rock and infers that the mud there must have been unusually thick."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the geologist’s inference?"}]
     answer:
       kind: choice
@@ -950,14 +950,14 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Weavers in two valleys, divided by high mountains, make cloth with the same pattern of stepped diamonds. No one knows when either valley began. An anthropologist argues that the pattern must have passed from one to the other, probably with the salt traders who crossed between them for centuries, because a design so intricate is unlikely to have been devised twice."}
+      - {type: paragraph, text: "Weavers in two valleys, divided by high mountains, weave a heavy wool cloth with the same pattern of stepped diamonds, in which each row is offset from the one below by a few threads. No one knows when weavers in either valley first produced it. An anthropologist argues that the pattern must have passed from one to the other, probably with the salt traders who crossed between them for centuries, because a design so intricate is unlikely to have been devised twice."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the anthropologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Weavers with the same kind of loom, in places with no contact, have often hit on these diamonds."}], feedback: "If the loom leads weavers to this design, two valleys could easily have found it separately."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "No record of the salt traders mentions that they ever carried woven cloth across the mountains."}], feedback: "A pattern can travel in people’s memory or clothing even if cloth was never traded."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "No record of the salt traders mentions that they ever carried any woven cloth across the mountains."}], feedback: "A pattern can travel in people’s memory or clothing even if cloth was never traded."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Weavers in the two valleys color their stepped diamonds with dyes made from different plants."}], feedback: "Borrowers would use whatever dyes grew nearby, so this is compatible with borrowing.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "In each valley, people tell of an ancestor of their own who was the first to weave the pattern."}], feedback: "Such stories are common even for borrowed things and are weak evidence of invention.", trap: off-claim}
     explanation: [{type: paragraph, text: "The argument rests on the design being hard to arrive at. Repeated independent discovery on the same kind of loom removes that support."}]
@@ -970,7 +970,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "For five years an ecologist has noted the day when the first lily opens in one mountain meadow. Having watched the plants seem to wait for the last drifts to melt, he proposes that the date is set by the winter’s snow: the deeper the snow, the later the first bloom."}
+      - {type: paragraph, text: "For five years an ecologist has measured the snow lying on one mountain meadow at the end of each winter and noted the day when its first lily opens. Having watched the plants seem to wait for the last drifts to melt, he proposes that the date is set by the winter’s snow: the deeper the snow, the later the first bloom."}
       - type: table
         columns: ["Year", "Snow depth (cm)", "First bloom"]
         rows:
@@ -1018,14 +1018,14 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A museum painted footprints on its floor leading to a room that few people found. It reports that the footprints have drawn visitors into the room."}
+      - {type: paragraph, text: "A science center painted footprints on its floor leading to a room that few people found. It reports that the footprints have drawn visitors into the room."}
       - type: table
         columns: ["Week", "Footprints?", "Visitors", "Entered the room"]
         rows:
           - ["1", "No", "500", "60"]
           - ["2", "No", "520", "65"]
           - ["3", "Yes", "510", "150"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the museum’s report?"}]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the center’s report?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1091,16 +1091,16 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A theater installed a loop that sends sound from the stage straight into hearing aids, though only into aids with a certain setting. That summer it also replaced its seats. Since then, people who wear hearing aids have more often reported that they can follow the plays. The manager believes that the loop, not the new seating, is responsible."}
+      - {type: paragraph, text: "A lecture hall that holds talks every week installed a loop that sends a speaker’s voice straight into hearing aids, though only into aids with a certain setting. That summer it also put in new loudspeakers. On the short forms handed out after each talk since then, people who wear hearing aids have more often reported that they can follow the talks. The manager believes that the loop, not the new loudspeakers, is responsible."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s belief?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "People with hearing aids who sit near the front now follow the plays better than those at the back."}], feedback: "Where people sit matters here, which points toward the seating as much as anything.", trap: off-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Those whose aids have the setting go to more plays each year than those whose aids lack it."}], feedback: "How often people attend could itself make plays easier to follow, and no change is measured.", trap: rival-open}
-        - {id: c, correct: false, content: [{type: paragraph, text: "More people who wear hearing aids have bought tickets since the theater announced the new loop."}], feedback: "Larger sales do not show that anyone hears better.", trap: off-claim}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Reports improved among those whose aids have the setting but not among those whose aids lack it."}], feedback: "Both groups got the new seats; only the group the loop reaches got better."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "People with hearing aids who sit near the new loudspeakers now follow better than those far off."}], feedback: "Nearness to a loudspeaker matters here, which points toward the speakers as much as anything.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Those whose aids have the setting go to more talks each year than those whose aids lack it."}], feedback: "How often people attend could itself make talks easier to follow, and no change is measured.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "More people who wear hearing aids have come to talks since the hall announced the new loop."}], feedback: "Larger attendance does not show that anyone hears better.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Reports improved among those whose aids have the setting but not among those whose aids lack it."}], feedback: "Both groups heard the new loudspeakers; only the group the loop reaches got better."}
     explanation: [{type: paragraph, text: "Two changes came at once. Only one of them depends on the setting, so an improvement confined to aids that have it belongs to the loop."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1164,7 +1164,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "“‘It grows itself,’ said Mr. Abel, and lowered himself into his chair, both knees still black with soil.”"}], feedback: "No one answers him, yet the soil on his knees gives him away."}
         - {id: b, correct: false, content: [{type: paragraph, text: "“‘It grows itself,’ said Mr. Abel, and he dozed all afternoon while the beans climbed without him.”"}], feedback: "Here events seem to bear the boast out.", trap: off-claim}
-        - {id: c, correct: false, content: [{type: paragraph, text: "“‘You’re out there with a lamp till midnight,’ said his wife. ‘Grows itself, indeed!’”"}], feedback: "The boast is shown to be false, but by someone who disputes it aloud.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“‘You’re out there with a lamp till midnight,’ said his wife. ‘Grows itself, does it? Indeed it does!’”"}], feedback: "The boast is shown to be false, but by someone who disputes it aloud.", trap: half-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "“Mr. Abel’s roses were the largest in the street, and people stopped at his gate to stare at them.”"}], feedback: "Fine roses do not show whether he worked for them.", trap: off-claim}
     explanation: [{type: paragraph, text: "Two conditions have to hold: the boast is shown to be untrue, and no character says so. A detail of his appearance does both."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1203,7 +1203,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A geologist wants to date the boulders dropped by an old rockfall. One kind of lichen spreads outward in a rough circle from wherever it settles, so a wider patch should mean a surface that has been exposed for longer. The rate of spread is known to differ from place to place. Before relying on the method, she needs to know that in this valley the patches widen steadily with time."}
+      - {type: paragraph, text: "A geologist wants to date the boulders dropped by an old rockfall that no written record mentions. One kind of lichen spreads outward in a rough circle from wherever it settles, so a wider patch should mean a surface that has been exposed for longer. The rate of spread is known to differ from place to place. Before relying on the method to put an age on the fall, she needs to know that in this valley the patches widen steadily with time."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly give the geologist grounds to rely on the method here?"}]
     answer:
       kind: choice
@@ -1243,14 +1243,14 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A family of river otters slides again and again down one muddy bank. A zoologist proposes that the sliding is play and not some form of practice for getting food. As she uses the word, play is what an animal does when nothing more pressing claims it: hunger or danger should crowd it out, even though the chance to do it remains."}
+      - {type: paragraph, text: "On many afternoons a family of river otters slides down one muddy bank, climbs back to the top and slides again, sometimes a dozen times in a row. A zoologist who has followed the family through a whole year proposes that the sliding is play and not some form of practice for getting food. As she uses the word, play is what an animal does when nothing more pressing claims it: hunger or danger should crowd it out, even though the chance to do it remains."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Otters have been seen sliding down banks on many rivers, including rivers where fish are plentiful."}], feedback: "Sliding where food is easy is allowed by her account, but nothing shows it stopping where food is hard.", trap: half-claim}
-        - {id: b, correct: true, content: [{type: paragraph, text: "In weeks when fish were scarce and hunting took longer, the sliding all but stopped, slick as the bank was."}], feedback: "Hunger crowded the sliding out while the chance to slide remained, as her account of play requires."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "When fish were scarce and hunting took longer, the sliding all but stopped, slick as the bank was."}], feedback: "Hunger crowded the sliding out while the chance to slide remained, as her account of play requires."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The family used the same stretch of bank year after year, even after a gentler one became available."}], feedback: "A favorite spot says nothing about what the sliding is for.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "Young otters slid far more often than the adults did, and they also caught fewer fish than adults."}], feedback: "This is what one would see if the young were practicing a skill they still lack.", trap: rival-open}
     explanation: [{type: paragraph, text: "Her definition makes a prediction: take away the spare time, leave the bank, and the sliding should stop. It did."}]
@@ -1269,7 +1269,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Both announce events that were to be held in the town’s public hall in the same month of spring."}], feedback: "Customers of the hall could have gone to any of the shops.", trap: rival-open}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Both announce events that were due to be held in the town’s public hall in the same month of spring."}], feedback: "Customers of the hall could have gone to any of the shops.", trap: rival-open}
         - {id: b, correct: false, content: [{type: paragraph, text: "Both are printed on the same thin yellowish paper that was sold to shops all over the town."}], feedback: "Every shop could buy it, so it cannot tell one compositor from another.", trap: rival-open}
         - {id: c, correct: false, content: [{type: paragraph, text: "Both print the date of the event in larger letters than the price of admission to the hall."}], feedback: "This is an ordinary way to lay out a notice and marks out no one.", trap: rival-open}
         - {id: d, correct: true, content: [{type: paragraph, text: "Both leave a wide space before every question mark, a habit not seen in other printing from the town."}], feedback: "A personal quirk shared by both, and by nothing else, points to one pair of hands."}
@@ -1330,7 +1330,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A volunteer fire brigade began holding weekly drills in the spring of one year. Over the next three years its crews reached fires noticeably faster than they had in the year before the drills, and the chief gives the drills the credit. The brigade has logged the time taken on every call since long before she took charge."}
+      - {type: paragraph, text: "A volunteer fire brigade that covers a scattered farming district began holding weekly drills in the spring of one year, practicing how to load the trucks and who should drive them. Over the next three years its crews, all of them people with other jobs, reached fires noticeably faster than they had in the year before the drills, and the chief gives the drills the credit. She has told the town that they were the best change made to the brigade in her time, and she wants money to run them twice a week."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the chief’s view?"}]
     answer:
       kind: choice
