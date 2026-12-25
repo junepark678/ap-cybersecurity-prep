@@ -2,7 +2,7 @@ r"""Unit 6, accumulation functions: g(x) as an integral of f, its values, deriva
 
 ``t1`` is typed: a value of g or of g' from a formula or from a table of a function that is
 straight between the entries. ``t2`` is chosen: where g rises or bends, where it has a relative
-extreme, and g' when both limits move. Each solver works from the printed g by quadrature and
+extreme, and where it does one of each. Each solver works from the printed g by quadrature and
 numeric derivatives, not by the rule that wrote the key. The hand-written questions read graphs;
 their checks read the printed figure.
 """
@@ -43,7 +43,6 @@ WHAT_IS = r"What is \(g'({})\)?"
 VALUE_OF = r"What is \(g({})\)?"
 LINEAR_F = r"The function \(f\) is linear between the values in the table."
 GREATEST = r"What is the {} value of \(g(x)\) for \(0 \le x \le {}\)?"
-WHICH_DERIVATIVE = r"Which of these is \(g'(x)\)?"
 
 FROM_F = r"\(g'(x) = f(x)\): the derivative of an integral with a moving upper limit is the "
 
@@ -501,8 +500,8 @@ def draw_typed(rng: Random, level: str) -> Draft:
 # -- t2: chosen -------------------------------------------------------------
 
 
-def _factor(root: int) -> str:
-    return "t" if root == 0 else rf"\left({mathwrite.shift('t', root)}\right)"
+def _factor(root: int, letter: str = "t") -> str:
+    return letter if root == 0 else rf"\left({mathwrite.shift(letter, root)}\right)"
 
 
 def _turned(root: int) -> str:
@@ -641,102 +640,56 @@ def _extreme(rng: Random) -> Draft:
     )
 
 
-def _integrand_of(kind: str, coefficient: int, power: int) -> str:
-    """The integrand at ``coefficient · x^power``."""
-    squared = mathwrite.term(coefficient**2, f"x^{{{2 * power}}}")
-    if kind == "exp":
-        return rf"e^{{{squared}}}"
-    if kind in ("sin", "cos"):
-        return rf"\{kind}\left({squared}\right)"
-    return rf"\sqrt{{{squared} + 1}}"
-
-
-_IN_T = {
-    "exp": r"e^{t^{2}}",
-    "sin": r"\sin\left(t^{2}\right)",
-    "cos": r"\cos\left(t^{2}\right)",
-    "root": r"\sqrt{t^{2} + 1}",
-}
-
-
-def _times(front: str, body: str) -> str:
-    if not front:
-        return body
-    return rf"{front} {body}" if body.startswith((r"\sin", r"\cos")) else front + body
-
-
-def _derivative_choice(rng: Random) -> Draft:
-    """g' with both limits moving, as a 2 by 2: the sign and one limit's factor."""
-    kind = rng.choice(("exp", "sin", "cos", "root"))
-    m = rng.choice((2, 2, 3))
-    k = rng.choice((2, 3, 4, 5))
-    swapped = rng.random() < 0.4
-    moving, line = f"x^{{{m}}}", f"{k}x"
-    lower, upper = (moving, line) if swapped else (line, moving)
-    high = _integrand_of(kind, 1, m)
-    low = _integrand_of(kind, k, 1)
-    high_front = mathwrite.term(m, "x" if m == 2 else "x^{2}")
-    fronts = {"up": high_front, "low": str(k)}
-    bodies = {"up": high, "low": low}
-    spoiled = rng.choice(("up", "low"))
-    longer = rng.random() < 0.5
-    if spoiled == "low":
-        wrong_front = line if longer else ""
-        words = (
-            rf"The factor of \({line}\) is its derivative, {k}, not the limit itself."
-            if longer
-            else rf"The derivative of \({line}\) is missing."
-        )
+def _both_signs(rng: Random) -> Draft:
+    """Where g both rises or falls and bends up or down, for a quadratic integrand: f gives the
+    one and its slope the other. The four intervals are the four cases."""
+    p = rng.randint(-6, 3)
+    q = p + rng.choice((2, 4, 6))
+    middle = (p + q) // 2
+    turn = rng.choice((1, -1))  # -1: the integrand is written the other way round
+    rising, bent = rng.choice((True, False)), rng.choice((True, False))
+    if turn > 0:
+        integrand = _factor(p) + _factor(q)
     else:
-        wrong_front = f"x^{{{m}}}" if longer else ""
-        words = (
-            rf"The factor of \({moving}\) is its derivative, not the limit itself."
-            if longer
-            else rf"The derivative of \({moving}\) is missing."
-        )
-    other = "low" if spoiled == "up" else "up"
-    first, second = ("low", "up") if swapped else ("up", "low")
-
-    def option(factors: dict, right: bool = True) -> str:
-        parts = [_times(factors[name], bodies[name]) for name in (first, second)]
-        if right:
-            return f"{parts[0]} - {parts[1]}"
-        return f"{parts[0]} + {parts[1]}" if added else f"{parts[1]} - {parts[0]}"
-
-    bad = {spoiled: wrong_front, other: fronts[other]}
-    # Added now and then, else the wrong way round: a minus alone does not mark the key.
-    added = rng.random() < 0.25
-    sign_words = (
-        "The part of the lower limit is subtracted, not added."
-        if added
-        else "This takes the upper limit's part from the lower limit's. It is the other way round."
+        integrand = rf"-{_factor(p)}{_factor(q)}"
+    # The sign of f and of f' on each piece, with the leading coefficient positive.
+    pieces = (
+        (_spans((None, p)), 1, -1),
+        (_spans((p, middle)), -1, -1),
+        (_spans((middle, q)), -1, 1),
+        (_spans((q, None)), 1, 1),
     )
-    key = option(fronts)
-    wrong = [
-        (option(fronts, right=False), sign_words, LOWER),
-        (option(bad), words, CHAIN),
-        (option(bad, right=False), f"{words} {sign_words}", CHAIN),
-    ]
-    if len({key, *(row[0] for row in wrong)}) != 4:
-        raise Reject("two options alike")
+    wanted = (1 if rising else -1, 1 if bent else -1)
+    told = []
+    for text, value, slope in pieces:
+        runs = "rises" if value * turn > 0 else "falls"
+        bends = "up" if slope * turn > 0 else "down"
+        told.append((text, (value * turn, slope * turn), f"Here g {runs} and bends {bends}."))
+    (key,) = [text for text, signs, _ in told if signs == wanted]
+    run = "increasing" if rising else "decreasing"
+    bend = "concave up" if bent else "concave down"
+    g = _g(rng.randint(-3, 3), "x", integrand)
     stem = [
-        math(_g(lower, upper, _IN_T[kind]), display=True),
-        paragraph(WHICH_DERIVATIVE),
+        math(g, display=True),
+        paragraph(rf"On which of these intervals is \(g\) both {run} and {bend}?"),
     ]
+    product = _factor(p, "x") + _factor(q, "x")
+    sign = "" if turn > 0 else "-"
     return Draft(
         stem=stem,
         answer=distract.choices(
             key,
-            wrong,
-            why="Each limit goes into the integrand and brings its derivative; the lower part is "
-            "subtracted.",
-            show=math,
+            [(text, words, VALUE_FOR) for text, signs, words in told if signs != wanted],
+            why=f"Here g' is {'positive' if rising else 'negative'} and g'' is "
+            f"{'positive' if bent else 'negative'}.",
+            show=lambda text: [paragraph(text)],
         ),
         explanation=work(
-            "Upper limit's part minus lower limit's part, each with its derivative.",
-            rf"g'(x) = {key}",
+            "g' is the integrand, so its sign says whether g rises and its slope how g bends.",
+            rf"g'(x) = {sign}{product}, \quad g''(x) = "
+            rf"{mathwrite.linear(2 * turn, -turn * (p + q))}",
         ),
-        identity=plain_text(stem),
+        identity=f"{p} {q} {turn} {run} {bend}",
     )
 
 
@@ -815,23 +768,23 @@ def _spans(*parts) -> str:
 
 
 def _moving_top(rng: Random) -> Draft:
-    """Where g rises or falls when the chain factor, or its absence, decides the answer."""
-    kind = rng.choice(("square",) * 4 + ("inside",) * 3 + ("cube",) * 3)
-    k = rng.choice((1, 2, 3))
+    """Where g rises or falls when the chain factor, or its absence, decides the answer. Both
+    kinds print the same four sets, and each set is the key as often as any other."""
+    kind = rng.choice(("square", "inside"))
+    k = rng.choice((1, 2, 3, 4))
     turn = rng.choice((1, -1))  # -1: the integrand is written the other way round
     ask = rng.choice(("increasing", "decreasing"))
     up = turn == (1 if ask == "increasing" else -1)
     lower = rng.randint(-3, 3)
-    root = {"square": k * k, "inside": k * k, "cube": k**3}[kind]
+    root = k * k
     term = "t^{2}" if kind == "inside" else "t"
     body = f"{term} - {root}" if turn > 0 else f"{root} - {term}"
-    upper = {"square": "x^{2}", "inside": "x", "cube": "x^{3}"}[kind]
+    upper = "x^{2}" if kind == "square" else "x"
     integrand = rf"\left({body}\right)"
 
-    # The two shapes of the answer to each kind of question: where g' > 0 and where g' < 0.
+    # Where g' is positive and where negative: with the factor 2x, and without it.
     three = (_spans((-k, 0), (k, None)), _spans((None, -k), (0, k)))
     two = (_spans((None, -k), (k, None)), _spans((-k, k)))
-    one = (_spans((k, None)), _spans((None, k)))
     at = 0 if up else 1
     turned = "Every sign is turned: check the sign of g' at one point."
     if kind == "square":
@@ -840,60 +793,16 @@ def _moving_top(rng: Random) -> Draft:
             (three[1 - at], turned),
             (two[at], r"The factor \(2x\) of the chain rule is missing: it is negative for x < 0."),
             (two[1 - at], r"The factor \(2x\) is missing, and the signs are turned."),
-            (
-                one[0] if up else _spans((0, k)),
-                r"This takes x to be positive. For negative x the factor \(2x\) turns the sign.",
-            ),
         ]
-        if k != 1:
-            wrong.append(
-                (
-                    _spans((root, None)) if up else _spans((None, root)),
-                    r"\(f\) is taken at \(x^{2}\), not at x.",
-                )
-            )
         rate = rf"g'(x) = 2x\left({body.replace('t', 'x^{2}')}\right)"
-    elif kind == "inside":
+    else:
         key = two[at]
         wrong = [
             (two[1 - at], turned),
             (three[at], r"There is no factor \(2x\): the upper limit is x."),
             (three[1 - at], r"There is no factor \(2x\), and the signs are turned."),
-            (
-                one[0] if up else _spans((0, k)),
-                rf"\(x^{{2}} - {root}\) has one sign at x and at -x: the negative side is lost.",
-            ),
         ]
-        if k != 1:
-            wrong.append(
-                (
-                    _spans((root, None)) if up else _spans((None, root)),
-                    rf"\(x^{{2}} = {root}\) at \(x = \pm {k}\), not at {root}.",
-                )
-            )
         rate = rf"g'(x) = {body.replace('t', 'x')}"
-    else:
-        key = one[at]
-        wrong = [
-            (one[1 - at], turned),
-            (
-                _spans((None, 0), (k, None)) if up else _spans((0, k)),
-                r"The chain factor is \(3x^{2}\), which is never negative.",
-            ),
-            (two[at], rf"\(x^{{3}} = {root}\) only at \(x = {k}\): an odd power keeps the sign."),
-        ]
-        if k != 1:
-            wrong.append(
-                (
-                    _spans((root, None)) if up else _spans((None, root)),
-                    r"\(f\) is taken at \(x^{3}\), not at x.",
-                )
-            )
-        rate = rf"g'(x) = 3x^{{2}}\left({body.replace('t', 'x^{3}')}\right)"
-    wrong = rng.sample(wrong, 3)
-    shared = distract.sharing([[paragraph(text)] for text in (key, *(row[0] for row in wrong))])
-    if shared[0] == max(shared) > min(shared) and rng.random() < 0.6:
-        raise Reject("the key shares most with the others")
     g = _g(lower, upper, integrand)
     stem = [math(g, display=True), paragraph(rf"On which of these is \(g\) {ask}?")]
     return Draft(
@@ -916,7 +825,7 @@ def draw_choice(rng: Random, level: str) -> Draft:
     families = {
         "easy": (_shape, _order),
         "medium": (_extreme, _shape_back),
-        "hard": (_derivative_choice, _moving_top),
+        "hard": (_both_signs, _moving_top),
     }[level]
     return drawn(families, rng, level)
 
@@ -1032,7 +941,7 @@ def _members(text: str):
     return lambda x: any(test(x) for test in tests)
 
 
-def _solve_shape(q: Printed, kind: str) -> list[str]:
+def _solve_shape(q: Printed, kinds: tuple) -> list[str]:
     lower, upper, f = _printed_g(q.stem[0]["tex"])
 
     def rate(x):
@@ -1041,18 +950,23 @@ def _solve_shape(q: Printed, kind: str) -> list[str]:
             lower, x
         )
 
-    rising = kind in ("increasing", "decreasing")
-    # g' or g'' at half steps; where it is 0 the point is an end of an interval.
-    signed = []
+    # Whether each of ``kinds`` holds at half steps; where g' or g'' is 0 a point is an end.
+    held = []
     for x in (mpmath.mpf(n) / 2 for n in range(-23, 28)):
-        value = rate(x) if rising else mathread.derivative(rate, x)
-        if abs(value) > mpmath.mpf("1e-8"):
-            signed.append((x, value > 0))
-    positive = kind in ("increasing", "concave up")
+        values = [
+            rate(x) if kind in ("increasing", "decreasing") else mathread.derivative(rate, x)
+            for kind in kinds
+        ]
+        if all(abs(value) > mpmath.mpf("1e-8") for value in values):
+            holds = all(
+                (value > 0) == (kind in ("increasing", "concave up"))
+                for kind, value in zip(kinds, values)
+            )
+            held.append((x, holds))
     right = []
     for name, content in q.options:
         member = _members(plain_text(content))
-        if all(member(x) == (above == positive) for x, above in signed):
+        if all(member(x) == holds for x, holds in held):
             right.append(name)
     return right
 
@@ -1092,21 +1006,12 @@ def _solve_order(q: Printed, points: list) -> list[str]:
 
 def solve_choice(q: Printed):
     question = plain_text([q.stem[-1]])
-    if question == plain_text([paragraph(WHICH_DERIVATIVE)]):
-        lower, upper, f = _printed_g(q.stem[0]["tex"])
-        points = [mpmath.mpf(v) for v in ("-0.7", "0.3", "0.8", "1.1")]
-        with mpmath.workdps(40):
-            truth = [
-                mathread.derivative(lambda x: mpmath.quad(f, [lower(x), upper(x)]), p)
-                for p in points
-            ]
-        right = []
-        for name, content in q.options:
-            (tex,) = formulas(content)
-            expr = mathread.read_expr(tex)
-            if all(mathread.close(expr(x=p), t) for p, t in zip(points, truth)):
-                right.append(name)
-        return right
+    if both := re.fullmatch(
+        r"On which of these intervals is \\\(g\\\) both (increasing|decreasing) and "
+        r"(concave up|concave down)\?",
+        question,
+    ):
+        return _solve_shape(q, both.groups())
     if asked := re.fullmatch(
         r"Which statement about \\\(g\((-?\d+)\)\\\), \\\(g\((-?\d+)\)\\\) and "
         r"\\\(g\((-?\d+)\)\\\) is true\?",
@@ -1119,7 +1024,7 @@ def solve_choice(q: Printed):
         question,
     )
     if shape:
-        return _solve_shape(q, shape[1] or shape[2])
+        return _solve_shape(q, (shape[1] or shape[2],))
     asked = re.fullmatch(
         r"At which of these values of \\\(x\\\) does \\\(g\\\) have a relative "
         r"(maximum|minimum)\?",
@@ -1290,5 +1195,9 @@ CHECKS = {
     "s05": when_asked(r"What is \(h''(1)\)?", _s05),
     "s06": when_asked(r"Which line is tangent to the graph of \(g\) where \(x = 4\)?", _s06),
     "s07": when_asked("Which must be true?", _s07),
-    "s08": when_asked(r"What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)?", _s08),
+    "s08": when_asked(
+        r"What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)? "
+        "Give a fraction or a decimal to three places.",
+        _s08,
+    ),
 }

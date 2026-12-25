@@ -3,7 +3,7 @@ r"""Variants for Calculus BC, ``bc-u6-substitution``.
 ``t1`` is a choice of antiderivative: a linear inside (easy); an inside whose derivative stands
 beside it (medium); a factor of x left over that must be written in u, or an inverse
 trigonometric form (hard). ``t2`` is definite: a typed value or the same integral written in u
-(easy and medium); an integral of an unknown function, or a leftover x with new limits (hard).
+(easy and medium); an integral of an unknown function, or a leftover x between limits, typed (hard).
 
 ``draw`` substitutes by the rule. ``solve`` uses none of it: it differentiates each option
 numerically and compares with the integrand (``_u6.antiderivatives``), or evaluates the printed
@@ -45,9 +45,7 @@ from apcy.trainer.templates.bc._u6 import (
     quadrature,
     scaled,
     solve_antiderivative,
-    square,
     u_power,
-    unmarked,
     unread,
     when_asked,
 )
@@ -91,30 +89,53 @@ def _choice(rng: Random, integrand: str, built: tuple, why: str, steps: list) ->
     )
 
 
-def _front(rng: Random, divisor) -> int:
-    """A constant in front of the integrand, 1 half of the time, else a multiple of what du
-    divides by, so that the right constant is not always a fraction."""
-    if rng.random() < 0.5:
-        return 1
-    return rng.choice((2, 3, 4, 5)) * max(1, abs(Fraction(divisor).numerator))
-
-
 def _slope(rng: Random, ks=(2, 3, 4, 5)) -> Fraction:
     """A constant k or 1/k, about half each, so that neither end of the order is the key."""
     k = rng.choice(ks)
     return Fraction(1, k) if rng.random() < 0.5 else Fraction(k)
 
 
-def _constants(value: Fraction, slope: Fraction, top: int, turns: bool = False) -> list:
-    """Wrong constants that come from du, for a right constant ``value``: ``top / slope``, with
-    what the form's own rule adds. ``turns`` where a sign can really go wrong: a sine, a cosine
-    or a falling inside. Elsewhere a stray minus only marks the other two options."""
-    rows = [(value * slope, FORGOT, DU), (value * slope * slope, MULTIPLIED, DU)]
-    if turns:
-        rows.append((-value, SIGN, RULE))
-    if top != 1:
-        rows.append((value / top, "The constant in front of the integrand was lost.", RULE))
-    return rows
+ONCE = "Differentiate it: the constant from du divides exactly once."
+
+
+def _tops(rng: Random, unit: Fraction, s) -> tuple[int, list]:
+    """The number in front of an integrand, and the three it is one of."""
+    s = abs(Fraction(s))
+    step = max(s.numerator, s.denominator)
+    step = step if step > 1 else 2
+    u = rng.choice((1, 2, 3))
+    tops = [u * unit.denominator * step**n for n in range(3)]
+    if tops[-1] > 150:
+        raise Reject("a large constant in front")
+    return rng.choice(tops), tops
+
+
+def _from_du(ratio: Fraction, s, forgot: str = FORGOT) -> str:
+    """What makes a constant ``ratio`` times the right one, where du = s dx."""
+    s = abs(Fraction(s))
+    return forgot if ratio == s else MULTIPLIED if ratio == s * s else ONCE
+
+
+def _three(
+    rng: Random, unit: Fraction, s, right: Callable, shapes: list, forgot: str = FORGOT
+) -> tuple[int, str, list]:
+    """(the number in front of the integrand, the key, three slips). ``unit`` times that number
+    is the key's constant, and ``s`` is the constant from du.
+
+    The stem's number is one of three, each a fixed factor times the one before, and two of the
+    slips are the answers for the other two. So the options do not show which number the stem
+    has, and no constant among them is more likely than another. The third slip is one of
+    ``shapes`` for one of the three numbers.
+    """
+    top, tops = _tops(rng, unit, s)
+    mistakes = [
+        (right(other * unit), _from_du(Fraction(other, top), s, forgot), DU)
+        for other in tops
+        if other != top
+    ]
+    form, words, trap = rng.choice(shapes)
+    mistakes.append((form(rng.choice(tops) * unit), words, trap))
+    return top, right(top * unit), mistakes
 
 
 # -- t1 easy ----------------------------------------------------------------
@@ -131,30 +152,27 @@ def _linear_power(rng: Random) -> Draft:
     if n == HALF and -c / s > 8:
         raise Reject("defined at too few of the points the solver looks at")
     up = n + 1
-    top = _front(rng, s * up)
-    if top > 40:
-        raise Reject("a large constant in front")
-    value = top / (s * up)
+    unit = 1 / (s * up)
 
     def form(exponent):
         return lambda k: power_of(k, inside, exponent)
 
-    constants = _constants(value, s, top) + [
-        (top / (s * n), OLD, RULE),
-        (top / s, NO_DIVIDE, RULE),
-    ]
     shapes = [
         (form(n), "The power was not raised: integrating adds 1 to it.", RULE),
         (form(n - 1), "The power was lowered, as in a derivative. Integrating raises it.", RULE),
         (form(n + 2), "The power goes up by 1, not by 2.", RULE),
+        (lambda k: form(up)(k * up / n), OLD, RULE),
+        (lambda k: form(up)(k * up), NO_DIVIDE, RULE),
     ]
     if n == -2:
-        shapes.pop()  # its power would be 0
+        shapes.pop(2)  # its power would be 0
+    top, key, mistakes = _three(rng, unit, s, form(up), shapes)
+    value = top * unit
     u_form = power_of(1, "u", n)
     return _choice(
         rng,
         power_of(top, inside, n),
-        square(rng, value, form(up), constants, shapes),
+        (key, mistakes),
         rf"With \(u = {inside}\), \({over(s)}\), then the power rule applies.",
         work(
             "Let u be the inside and change dx too.",
@@ -196,13 +214,12 @@ def _wave(rng: Random) -> Draft:
     s = _slope(rng, (2, 3, 4, 5, 6))
     c = rng.choice((0, nonzero(rng, -5, 5)))
     argument = linear_inside(s, c)
-    top = _front(rng, s)
 
     def form(body: str):
         return lambda k: scaled(k, body)
 
     if kind == "exp":
-        value = top / s
+        unit = 1 / s
         body = rf"e^{{{argument}}}"
         raised = rf"e^{{{linear_inside(s, c + 1)}}}"
         shapes = [
@@ -221,24 +238,27 @@ def _wave(rng: Random) -> Draft:
                     RULE,
                 )
             )
-        integrand = mathwrite.term(top, body)
+        printed = body
         rule = r"\int e^{u}\,du = e^{u} + C"
     else:
-        sign = -1 if kind == "sin" else 1
-        value = sign * top / s
+        unit = (-1 if kind == "sin" else 1) / s
         turned = _trig("cos" if kind == "sin" else "sin", argument)
         same = _trig(kind, argument)
         body = turned
         # With its own sign, as the other integral has it: the sign then tells nothing.
-        shapes = [(lambda k: scaled(-k, same), OTHER_FUNCTION[kind], RULE)]
-        integrand = mathwrite.term(top, same)
+        shapes = [
+            (lambda k: scaled(-k, same), OTHER_FUNCTION[kind], RULE),
+            (lambda k: scaled(-k, body), SIGN, RULE),
+        ]
+        printed = same
         rule = (
             r"\int \sin u\,du = -\cos u + C" if kind == "sin" else r"\int \cos u\,du = \sin u + C"
         )
+    top, key, mistakes = _three(rng, unit, s, form(body), shapes)
     return _choice(
         rng,
-        integrand,
-        square(rng, value, form(body), _constants(value, s, top, kind != "exp"), shapes),
+        mathwrite.term(top, printed),
+        (key, mistakes),
         rf"With \(u = {argument}\), \({over(s)}\).",
         work(
             "Let u be the inside and change dx too.",
@@ -252,9 +272,7 @@ def _reciprocal(rng: Random) -> Draft:
     k, c = rng.choice((2, 3, 4, 5, 6, 7)), nonzero(rng, -9, 9)
     if gcd(k, c) > 1:
         raise Reject("the fraction would reduce")
-    top = 1 if rng.random() < 0.3 else k * rng.choice((2, 3, 4, 5))
     inside = mathwrite.linear(k, c)
-    value = Fraction(top, k)
 
     def log(argument: str):
         return lambda q: scaled(q, rf"\ln\left|{argument}\right|")
@@ -267,11 +285,12 @@ def _reciprocal(rng: Random) -> Draft:
             RULE,
         ),
     ]
-    constants = _constants(value, Fraction(k), top)
+    top, key, mistakes = _three(rng, Fraction(1, k), k, log(inside), shapes)
+    value = Fraction(top, k)
     return _choice(
         rng,
         frac(str(top), inside),
-        square(rng, value, log(inside), constants, shapes),
+        (key, mistakes),
         rf"With \(u = {inside}\), \(dx = \frac{{du}}{{{k}}}\).",
         work(
             "Let u be the bottom and change dx too.",
@@ -315,18 +334,15 @@ def _inner_power(rng: Random) -> Draft:
         raise Reject("a fraction inside a fraction")
     if n < 0 and gcd(int(s), c) > 1:
         raise Reject("the fraction would reduce")
-    top = _front(rng, d)
     front = _term_x(m - 1)
     inside = _inside_of(s, m, c)
     part = _term_x(m)
     kept = "The factor beside the inside belongs to du, so it does not stay in the answer."
     put_back = "u was put back without its constant."
-    front_tex = mathwrite.term(top, front)
 
     if n == -1:
-        value = top / d
+        unit = 1 / d
         log = rf"\ln\left|{inside}\right|"
-        integrand = frac(front_tex, inside)
 
         def right(q):
             return scaled(q, log)
@@ -344,13 +360,9 @@ def _inner_power(rng: Random) -> Draft:
                 RULE,
             ),
         ]
-        extra = []
-        u_part = r"\int \frac{1}{u}\,du"
-        result = scaled(value, r"\ln\left|u\right|")
     else:
         up = n + 1
-        value = top / (d * up)
-        integrand = power_of(top, inside, n, front)
+        unit = 1 / (d * up)
 
         def right(q):
             return power_of(q, inside, up)
@@ -373,21 +385,27 @@ def _inner_power(rng: Random) -> Draft:
             # Its power would be 0, and x^m over the inside is a right constant over the inside
             # less a constant: the same answer as another option.
             shapes = shapes[:1] + shapes[2:-1]
-        extra = [(top / (d * n), OLD, RULE), (top / d, NO_DIVIDE, RULE)]
+        shapes += [
+            (lambda q: right(q * up / n), OLD, RULE),
+            (lambda q: right(q * up), NO_DIVIDE, RULE),
+        ]
+    if d < 0:
+        shapes.append((lambda q: right(-q), SIGN, RULE))
+    top, key, mistakes = _three(rng, unit, d, right, shapes)
+    value = top * unit
+    if n == -1:
+        integrand = frac(mathwrite.term(top, front), inside)
+        u_part = r"\int \frac{1}{u}\,du"
+        result = scaled(value, r"\ln\left|u\right|")
+    else:
+        integrand = power_of(top, inside, n, front)
         u_part = r"\int " + power_of(1, "u", n) + r"\,du"
         result = power_of(value, "u", up)
     du = rf"du = {mathwrite.term(d, front)}\,dx"
     return _choice(
         rng,
         integrand,
-        square(
-            rng,
-            value,
-            right,
-            _constants(value, d, top, d < 0) + extra,
-            shapes,
-            weak=(put_back, kept),
-        ),
+        (key, mistakes),
         rf"With \(u = {inside}\), \({du}\).",
         work(
             "The factor beside the inside is its derivative, up to a constant.",
@@ -417,7 +435,6 @@ def _outer_of_power(rng: Random, kind: str) -> Draft:
     d = m * s
     if d == 1:
         raise Reject("nothing to divide out")
-    top = _front(rng, d)
     front = _term_x(m - 1)
     part = _term_x(m)
     inside = _inside_of(s, m, 0) if s > 0 else f"-{part}"
@@ -433,9 +450,7 @@ def _outer_of_power(rng: Random, kind: str) -> Draft:
         return lambda q: scaled(q, body)
 
     anti, sign = {"exp": ("exp", 1), "sin": ("cos", -1), "cos": ("sin", 1)}[kind]
-    value = sign * top / d
     inner = outer(kind, inside)
-    integrand = mathwrite.term(top, f"{front} {inner}" if kind == "exp" else rf"{front}{inner}")
     shapes = [
         (
             form(anti, beside=part),
@@ -452,6 +467,11 @@ def _outer_of_power(rng: Random, kind: str) -> Draft:
     shapes.append((form(anti, plain), rf"u was put back wrongly: it is \({inside}\).", RULE))
     if kind != "exp":
         shapes.append((lambda q: scaled(-q, rf"\{kind} {inside}"), OTHER_FUNCTION[kind], RULE))
+    if kind != "exp" or d < 0:
+        shapes.append((lambda q: form(anti)(-q), SIGN, RULE))
+    top, key, mistakes = _three(rng, sign / d, d, form(anti), shapes)
+    value = sign * top / d
+    integrand = mathwrite.term(top, f"{front} {inner}" if kind == "exp" else rf"{front}{inner}")
     name = {"exp": "e^{u}", "cos": r"\cos u", "sin": r"\sin u"}[kind]
     result = {"exp": "e^{u}", "cos": r"\sin u", "sin": r"\cos u"}[kind]
     du = rf"du = {mathwrite.term(d, front)}\,dx"
@@ -459,7 +479,7 @@ def _outer_of_power(rng: Random, kind: str) -> Draft:
     return _choice(
         rng,
         integrand,
-        square(rng, value, form(anti), _constants(value, d, top, kind != "exp" or d < 0), shapes),
+        (key, mistakes),
         rf"With \(u = {inside}\), \({du}\).",
         work(
             "The factor outside is the derivative of the inside, up to a constant.",
@@ -477,7 +497,6 @@ def _trig_power(rng: Random, sine: bool) -> Draft:
     base, partner = ("sin", "cos") if sine else ("cos", "sin")
     sign = 1 if sine else -1
     up = n + 1
-    top = _front(rng, s * up)
 
     def powered(name: str, exponent: int) -> str:
         return rf"\{name}^{{{exponent}}}{wrapped}"
@@ -485,8 +504,7 @@ def _trig_power(rng: Random, sine: bool) -> Draft:
     def form(body: str):
         return lambda q: scaled(q, body)
 
-    value = sign * top / (s * up)
-    integrand = mathwrite.term(top, rf"{powered(base, n)}\{partner}{wrapped}")
+    unit = sign / (s * up)
     shapes = [
         (
             form(rf"{powered(base, up)}\{partner}{wrapped}"),
@@ -501,15 +519,19 @@ def _trig_power(rng: Random, sine: bool) -> Draft:
             RULE,
         ),
     ]
-    constants = _constants(value, s, top, turns=True) + [
-        (sign * top / (s * n), OLD, RULE),
-        (sign * top / s, NO_DIVIDE, RULE),
+    shapes += [
+        (lambda q: scaled(q * up / n, powered(base, up)), OLD, RULE),
+        (lambda q: scaled(q * up, powered(base, up)), NO_DIVIDE, RULE),
+        (lambda q: scaled(-q, powered(base, up)), SIGN, RULE),
     ]
+    top, key, mistakes = _three(rng, unit, s, form(powered(base, up)), shapes)
+    value = top * unit
+    integrand = mathwrite.term(top, rf"{powered(base, n)}\{partner}{wrapped}")
     du = rf"du = {mathwrite.term(sign * s, rf'\{partner}{wrapped}')}\,dx"
     return _choice(
         rng,
         integrand,
-        square(rng, value, form(powered(base, up)), constants, shapes),
+        (key, mistakes),
         rf"With \(u = \{base}{wrapped}\), \({du}\).",
         work(
             "Let u be the function that is raised to the power.",
@@ -524,8 +546,6 @@ def _log_power(rng: Random) -> Draft:
     n = rng.choice((2, 3, 4, 5, 6, 7))
     up = n + 1
     log = r"\ln x"
-    top = _front(rng, up)
-    value = Fraction(top, up)
 
     def form(exponent: int):
         return lambda q: scaled(q, u_power(log, exponent))
@@ -544,13 +564,13 @@ def _log_power(rng: Random) -> Draft:
             RULE,
         ),
     ]
-    constants = [(top, NO_DIVIDE, RULE), (Fraction(top, n), OLD, RULE)]
-    if top != 1:
-        constants.append((value / top, "The constant in front of the integrand was lost.", RULE))
+    shapes.append((lambda q: form(up)(q * up / n), OLD, RULE))
+    top, key, mistakes = _three(rng, Fraction(1, up), up, form(up), shapes, NO_DIVIDE)
+    value = Fraction(top, up)
     return _choice(
         rng,
         frac(mathwrite.term(top, u_power(log, n)), "x"),
-        square(rng, value, form(up), constants, shapes),
+        (key, mistakes),
         r"With \(u = \ln x\), \(du = \frac{dx}{x}\).",
         work(
             "The factor 1/x is the derivative of the logarithm.",
@@ -567,8 +587,6 @@ def _exp_fraction(rng: Random) -> Draft:
     head = rf"e^{{{linear_inside(s, 0)}}}"
     bottom = f"{head} + {c}"
     log = rf"\ln\left({bottom}\right)"
-    top = _front(rng, s)
-    value = top / s
 
     def form(body: str):
         return lambda q: scaled(q, body)
@@ -590,11 +608,13 @@ def _exp_fraction(rng: Random) -> Draft:
             RULE,
         ),
     ]
+    top, key, mistakes = _three(rng, 1 / s, s, form(log), shapes)
+    value = top / s
     numerator = mathwrite.term(top, head)
     return _choice(
         rng,
         frac(numerator, bottom),
-        square(rng, value, form(log), _constants(value, s, top), shapes),
+        (key, mistakes),
         rf"With \(u = {bottom}\), the top is du up to a constant.",
         work(
             "The top is the derivative of the bottom, up to a constant.",
@@ -700,7 +720,7 @@ def _leftover(rng: Random) -> Draft:
     a = nonzero(rng, -7, 7)
     n = {"root": HALF, "under": -HALF}.get(kind) or rng.choice((4, 5, 6, 7))
     first, second = n + 2, n + 1
-    p = rng.choice((1, 1, 1, 2, 3, -1))
+    p = rng.choice((1, 1, -1, -1, 2, -2))
     # x = u - a, so p·x + q = p·u + r with r = q - p·a.
     r = _constant_term(rng, second)
     q = r + p * a
@@ -748,7 +768,7 @@ def _leftover_square(rng: Random) -> Draft:
     c = rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
     n = rng.choice((3, 4, 5, 6, HALF))
     first, second = n + 2, n + 1
-    p = rng.choice((1, 1, 1, 2, 3, -1))
+    p = rng.choice((1, 1, -1, -1, 2, -2))
     r = _constant_term(rng, second)
     q = r + p * c
     if abs(q) > 12:
@@ -803,8 +823,6 @@ def _log_bottom(rng: Random, a: int) -> Draft:
     m = rng.choice((1, 2, 3))
     front = _term_x(2 * m - 1)
     bottom = rf"{a * a} + x^{{{2 * m}}}"
-    top = _front(rng, 2 * m)
-    value = Fraction(top, 2 * m)
     log = rf"\ln\left({bottom}\right)"
     u = _term_x(m)
 
@@ -840,14 +858,13 @@ def _log_bottom(rng: Random, a: int) -> Draft:
             RULE,
         )
     )
-    constants = [(value * 2 * m, FORGOT, DU), (value * 4 * m * m, MULTIPLIED, DU)]
-    if top != 1:
-        constants.append((value / top, "The constant in front of the integrand was lost.", RULE))
+    top, key, mistakes = _three(rng, Fraction(1, 2 * m), 2 * m, form(log), shapes)
+    value = Fraction(top, 2 * m)
     integrand = frac(mathwrite.term(top, front), bottom)
     return _choice(
         rng,
         integrand,
-        square(rng, value, form(log), constants, shapes),
+        (key, mistakes),
         rf"With \(u = {bottom}\), the top is du up to a constant.",
         work(
             "Before using an inverse form, see whether the top is the derivative of the bottom.",
@@ -880,7 +897,6 @@ def _inverse(rng: Random) -> Draft:
         sign = 1 if sine else -1
     name = "arcsin" if kind == "asin" else "arctan"
     scale = 1 if kind == "asin" else a  # the arctangent form carries 1/a
-    top = _front(rng, m * scale)
 
     def angle(over_: int, inner: str = u) -> str:
         return inner if over_ == 1 else frac(inner, str(over_))
@@ -888,24 +904,6 @@ def _inverse(rng: Random) -> Draft:
     def form(argument: str, function: str = name):
         return lambda q: scaled(q, rf"\{function}\left({argument}\right)")
 
-    value = Fraction(sign * top, m * scale)
-    constants = [
-        (value * m, FORGOT, DU),
-        (value * m * m, MULTIPLIED, DU),
-    ]
-    if kind == "trig":
-        constants.append((-value, SIGN, DU))
-    if a > 1:
-        if kind == "asin":
-            constants.append(
-                (value / a, r"The arcsine form has no \(\frac{1}{a}\) in front.", RULE)
-            )
-        else:
-            constants.append(
-                (value * a, r"The arctangent form has \(\frac{1}{a}\) in front.", RULE)
-            )
-    if top != 1:
-        constants.append((value / top, "The constant in front of the integrand was lost.", RULE))
     shapes = [(form(angle(a, "x")), "The inside of the form is the whole of u, not x.", RULE)]
     if a > 1:
         shapes += [
@@ -914,7 +912,7 @@ def _inverse(rng: Random) -> Draft:
         ]
     if kind == "asin":
         square_of_u = rf"x^{{{2 * m}}}"
-        integrand = frac(mathwrite.term(top, front), rf"\sqrt{{{a * a} - {square_of_u}}}")
+        below = rf"\sqrt{{{a * a} - {square_of_u}}}"
         shapes.append((form(angle(a), "arctan"), "The arctangent form has no root below.", RULE))
         rule = r"\int \frac{du}{\sqrt{a^{2} - u^{2}}} = \arcsin\left(\frac{u}{a}\right) + C"
     else:
@@ -924,7 +922,7 @@ def _inverse(rng: Random) -> Draft:
             bottom = rf"{a * a} + \{u[1:4]}^{{2}} x"
         else:
             bottom = rf"{a * a} + x^{{{2 * m}}}"
-        integrand = frac(mathwrite.term(top, front), bottom)
+        below = bottom
         log = rf"\ln\left({bottom}\right)"
         shapes += [
             (
@@ -936,10 +934,16 @@ def _inverse(rng: Random) -> Draft:
         ]
         rule = r"\int \frac{du}{a^{2} + u^{2}} = \frac{1}{a}\arctan\left(\frac{u}{a}\right) + C"
     du = {1: front, -1: f"-{front}"}[sign] if kind == "trig" else mathwrite.term(m, front)
+    if kind == "trig":
+        shapes.append((lambda q: form(angle(a))(-q), SIGN, RULE))
+    unit = Fraction(sign, m * scale)
+    top, key, mistakes = _three(rng, unit, m * scale, form(angle(a)), shapes)
+    value = top * unit
+    integrand = frac(mathwrite.term(top, front), below)
     return _choice(
         rng,
         integrand,
-        square(rng, value, form(angle(a)), constants, shapes),
+        (key, mistakes),
         rf"With \(u = {u}\), this is a standard inverse form.",
         work(
             rf"Name the inside u and match the standard form with a = {a}.",
@@ -1060,54 +1064,34 @@ def _one_limits(rng: Random, right: tuple, printed: tuple, rows: list) -> tuple:
     return rng.choice(fitting)
 
 
-def _off_the_middle(rng: Random, values: list) -> None:
-    """Refuses, more often than not, a draw whose key is nearest the mean of the four values,
-    and now and then one whose key is second in order."""
-    mean = sum(values) / 4
-    nearest = min(abs(value - mean) for value in values)
-    if abs(values[0] - mean) <= nearest and rng.random() < 0.7:
-        raise Reject("the key is in the middle")
-    # Second smallest is where the key falls most often once it is not nearest the mean.
-    if rng.random() < {1: 0.55, 2: 0.15}.get(sorted(values).index(values[0]), 0):
-        raise Reject("the key is in the middle")
-
-
 def _rewrite(
     rng: Random,
     stem_tex: str,
     u_text: str,
     factor,
-    wrong_factor: tuple,
+    wrong_factors: list,
     limits: tuple,
     wrong_limits: tuple,
     body: Callable,
     steps,
     why: str,
-    spread: bool = False,
 ) -> Draft:
-    """A choice among integrals in u, a 2 by 2 of factor and limits, checked apart by
-    quadrature. ``wrong_factor`` is (factor, words, trap), ``wrong_limits`` (low, high, words).
-    ``spread`` is for a form whose key would often have the middle value of the four."""
+    """A choice among integrals in u, checked apart by quadrature: the right limits with three
+    factors, and one of the three with wrong limits. ``wrong_factors`` are (factor, words,
+    trap), ``wrong_limits`` (low, high, words)."""
     stem = [
         math(stem_tex, display=True),
         paragraph(rf"Use \(u = {u_text}\)."),
         paragraph(EQUAL_TO),
     ]
-    other, factor_words, factor_trap = wrong_factor
     low, high, limit_words = wrong_limits
     if (low, high) == limits:
         raise Reject("these limits are right")
     key = body(factor, *limits)
-    mistakes = [
-        (body(other, *limits), factor_words, factor_trap),
-        (body(factor, low, high), limit_words, LIMITS),
-        (body(other, low, high), f"{limit_words} {factor_words}", LIMITS),
-    ]
-    values = [quadrature(tex) for tex in (key, *(row[0] for row in mistakes))]
-    apart(values)
-    unmarked(rng, key, [row[0] for row in mistakes])
-    if spread:
-        _off_the_middle(rng, values)
+    mistakes = [(body(other, *limits), words, trap) for other, words, trap in wrong_factors]
+    beside, words, _ = rng.choice([(factor, "", None), *wrong_factors])
+    mistakes.append((body(beside, low, high), f"{limit_words} {words}".strip(), LIMITS))
+    apart([quadrature(tex) for tex in (key, *(row[0] for row in mistakes))])
     return Draft(
         stem=stem,
         answer=distract.choices(key, mistakes, why=why, show=math),
@@ -1140,9 +1124,11 @@ def _linear_rewrite(rng: Random) -> Draft:
     def t(factor, lo, hi) -> str:
         return _scaled_integral(factor, _num(lo), _num(hi), _outer(shape, "u"))
 
+    top, tops = _tops(rng, 1 / s, s)
     factors = [
-        (s, "The factor is upside down: solve du = (constant) dx for dx.", DU),
-        (Fraction(1), "dx is not du, so a factor is needed.", DU),
+        (other / s, _from_du(Fraction(other, top), s, "dx is not du: divide by the constant."), DU)
+        for other in tops
+        if other != top
     ]
     printed = (x_low, x_high, "The limits are still those of x: put each into u.")
     rows = [
@@ -1161,10 +1147,10 @@ def _linear_rewrite(rng: Random) -> Draft:
     ]
     return _rewrite(
         rng,
-        _definite(x_low, x_high, _outer(shape, inside)),
+        _definite(x_low, x_high, mathwrite.term(top, _outer(shape, inside))),
         inside,
-        1 / s,
-        rng.choice(factors),
+        top / s,
+        factors,
         (low, high),
         _one_limits(rng, (low, high), printed, rows),
         t,
@@ -1296,7 +1282,12 @@ def _composite_rewrite(rng: Random) -> Draft:
         return _scaled_integral(factor, _num(lo), _num(hi), _outer(shape, "u"))
 
     du = rf"du = {mathwrite.term(d, 'x')}\,dx"
-    wrong = sorted({Fraction(1, 2), Fraction(1), Fraction(2), d} - {1 / d})
+    top, tops = _tops(rng, 1 / d, d)
+    factors = [
+        (other / d, _from_du(Fraction(other, top), d, rf"Check the factor: \({du}\)."), DU)
+        for other in tops
+        if other != top
+    ]
     printed = (x_low, x_high, "The limits are still those of x: put each into u.")
     rows = [
         (
@@ -1315,10 +1306,10 @@ def _composite_rewrite(rng: Random) -> Draft:
     original = "x" + ("" if name in ("root", "power") else " ") + _outer(shape, inside)
     return _rewrite(
         rng,
-        _definite(x_low, x_high, original),
+        _definite(x_low, x_high, mathwrite.term(top, original)),
         inside,
-        1 / d,
-        (rng.choice(wrong), rf"Check the factor: \({du}\).", DU),
+        top / d,
+        factors,
         (low, high),
         _one_limits(rng, (low, high), printed, rows),
         t,
@@ -1416,58 +1407,48 @@ def _unknown(rng: Random) -> Draft:
     )
 
 
-def _leftover_rewrite(rng: Random) -> Draft:
-    """An x left over with new limits: the integral in u, chosen."""
-    a = nonzero(rng, -5, 5)
-    x_low = rng.choice((0, 0, 1, 2))
-    x_high = x_low + rng.choice((1, 2, 3, 4))
-    low, high = x_low + a, x_high + a
-    n = rng.choice((HALF, -HALF, 4, 5, 6))
-    if n in (HALF, -HALF) and (low < 0 or (n == -HALF and low == 0)):
-        raise Reject("a root of a negative number, or an improper integral")
+def _leftover_definite(rng: Random) -> Draft:
+    """c x (x + a)^n between limits, typed: the x left over is u - a."""
+    n, sizes = rng.choice(((2, (3, 6, 12)), (3, (1, 2, 4)), (4, (6, 30))))
+    c, a = rng.choice(sizes), nonzero(rng, -5, 5)
+    low = rng.choice((-2, -1, 0, 1))
+    high = low + rng.choice((1, 2, 3))
+    if high > 2:
+        raise Reject("large powers")
+    x_low, x_high = low - a, high - a
+
+    def anti(u, shift: int) -> Fraction:
+        u = Fraction(u)
+        return c * (u ** (n + 2) / (n + 2) - shift * u ** (n + 1) / (n + 1))
+
+    key = anti(high, a) - anti(low, a)
     inside = mathwrite.shift("x", -a)
-    shift_ok = mathwrite.shift("u", a)
-
-    def t(shift, lo, hi) -> str:
-        if shift == "u" and n > 1:
-            body = f"u^{{{n + 1}}}"
-        elif shift == "u" and n == HALF:
-            body = r"u\sqrt{u}"
-        elif n == -HALF:
-            body = frac(shift, r"\sqrt{u}")
-        else:
-            body = rf"\left({shift}\right){power_of(1, 'u', n)}"
-        return _definite(lo, hi, body, "u")
-
-    factors = [
-        (mathwrite.shift("u", -a), rf"Solve \(u = {inside}\) for x: the sign is reversed.", LEFT),
-        ("u", rf"x is not u: solve \(u = {inside}\) for x.", LEFT),
+    front = "x" if c == 1 else f"{c}x"
+    tex = _definite(x_low, x_high, rf"{front}\left({inside}\right)^{{{n}}}")
+    moved = mathwrite.shift("u", a)
+    plain = Fraction(c, n + 2) * (Fraction(high) ** (n + 2) - Fraction(low) ** (n + 2))
+    mistakes = [
+        (anti(high, -a) - anti(low, -a), rf"x is \({moved}\): check the sign.", LEFT),
+        (plain, rf"x is not u: it is \({moved}\).", LEFT),
+        (anti(x_high, a) - anti(x_low, a), "These are the limits of x. Change them to u.", LIMITS),
+        (-key, "The value at the lower limit is taken from the value at the upper one.", RULE),
+        (
+            Fraction(c, n + 1) * (Fraction(high) ** (n + 1) - Fraction(low) ** (n + 1)),
+            "The factor x was left out of the integral.",
+            LEFT,
+        ),
     ]
-    printed = (x_low, x_high, "The limits are still those of x: put each into u.")
-    rows = [
-        (x_low - a, x_high - a, "These take the number the wrong way: put x into u."),
-        (low, x_high, "Only the lower limit was changed. Put both into u."),
-        (x_low, high, "Only the upper limit was changed. Put both into u."),
-    ]
-    original = power_of(1, inside, n, "x")
-    if n == -HALF:
-        original = frac("x", rf"\sqrt{{{inside}}}")
-    return _rewrite(
-        rng,
-        _definite(x_low, x_high, original),
-        inside,
-        shift_ok,
-        rng.choice(factors),
-        (low, high),
-        _one_limits(rng, (low, high), printed, rows),
-        t,
+    scaled_u = rf"u^{{{n + 1}}} {'-' if a > 0 else '+'} {mathwrite.term(abs(a), f'u^{{{n}}}')}"
+    return _typed_value(
+        tex,
+        key,
+        mistakes,
         work(
             "Write the leftover x in u and change both limits.",
-            rf"u = {inside}, \quad x = {shift_ok}, \quad dx = du",
-            rf"x = {x_low} \to u = {low}, \quad x = {x_high} \to u = {high}",
+            rf"u = {inside}, \quad x = {moved}, \quad u: {low} \to {high}",
+            rf"{mathwrite.term(c, rf'\int_{{{low}}}^{{{high}}} \left({scaled_u}\right)du')} = "
+            rf"{mathwrite.number(key)}",
         ),
-        rf"x becomes \({shift_ok}\), and each limit is the value of u there.",
-        spread=True,
     )
 
 
@@ -1484,7 +1465,7 @@ def draw_definite(rng: Random, level: str) -> Draft:
     families = {
         "easy": (_linear_definite, _linear_rewrite),
         "medium": (_composite_definite, _composite_rewrite),
-        "hard": (_unknown, _leftover_rewrite),
+        "hard": (_unknown, _leftover_definite),
     }[level]
     return drawn(families, rng, level)
 

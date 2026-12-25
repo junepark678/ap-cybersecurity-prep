@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import re
 from collections.abc import Callable
+from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 from random import Random
@@ -28,7 +29,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import drawn, typed
+from apcy.trainer.templates.bc._shared import drawn, terminates, typed
 
 INTEGRAL_IS = "Which of these is this integral?"
 EQUAL_TO = "Which integral is equal to this one?"
@@ -119,73 +120,7 @@ def apart(values: list) -> None:
                 raise Reject("two options of one value")
 
 
-# -- four options of one shape ----------------------------------------------
-
-
-def visible(tex: str) -> int:
-    return distract.lengths([[math(tex)]])[0]
-
-
-def square(
-    rng: Random,
-    value: Fraction,
-    right: Callable,
-    constants: list,
-    shapes: list,
-    weak: tuple = (),
-) -> tuple[str, list]:
-    """The key and three slips as a 2 by 2: a right or wrong constant with a right or wrong form.
-
-    ``right`` and each form in ``shapes`` print an antiderivative for a constant;
-    ``constants`` are wrong ``(value, words, trap)`` and ``shapes`` wrong ``(form, words, trap)``.
-    Whether the wrong constant is the larger or the smaller one is drawn first, and so is whether
-    the wrong form prints longer or shorter, so that neither size nor length points at the key.
-    A form whose words are in ``weak`` can be dropped at sight, so only one option shows it.
-    """
-    key = right(value)
-    wrong = [row for row in constants if Fraction(row[0]) != value]
-    sides: dict[int, list] = {}
-    for row in wrong:
-        size = abs(Fraction(row[0]))
-        sides.setdefault((size > abs(value)) - (size < abs(value)), []).append(row)
-    side = 1 if rng.random() < 0.5 else -1
-    if side not in sides:
-        # A sign slip leaves the sizes level; without one, draw another question.
-        side = 0
-    if side not in sides or not shapes:
-        raise Reject("no constant on the drawn side")
-    constant, words, trap = rng.choice(sides[side])
-    # Longer, shorter or the same length as the right form: drawn first, for the same reason.
-    pick = rng.random()
-    wanted = 1 if pick < 0.4 else -1 if pick < 0.8 else 0
-    lengths = [(row, visible(row[0](value)) - visible(key)) for row in shapes]
-    fitting = [row for row, more in lengths if (more > 0) - (more < 0) == wanted]
-    chosen = rng.choice(fitting or shapes)
-
-    def alone(row) -> tuple:
-        return (row[0](value), row[1], row[2])
-
-    def with_constant(row) -> tuple:
-        return (row[0](constant), f"{row[1]} {words}", row[2])
-
-    slipped = (right(constant), words, trap)
-    if chosen[1] not in weak:
-        mistakes = [slipped, alone(chosen), with_constant(chosen)]
-    else:
-        strong = [row for row in shapes if row[1] not in weak]
-        if not strong:
-            raise Reject("only forms that can be dropped at sight")
-        other = rng.choice(strong)
-        # One weak option at most. The form shown twice is the right one or another one, so
-        # that neither the repeated form nor the single one marks the key.
-        if rng.random() < 0.5:
-            first, second = (other, chosen) if rng.random() < 0.5 else (chosen, other)
-            mistakes = [slipped, alone(first), with_constant(second)]
-        else:
-            mistakes = [alone(other), with_constant(other), with_constant(chosen)]
-    if len({key, *(row[0] for row in mistakes)}) != 4:
-        raise Reject("two options alike")
-    return key, mistakes
+# -- what keeps options from showing the key -----------------------------------
 
 
 def unread(key, stem: str, mistakes: list) -> None:
@@ -317,28 +252,51 @@ def seldom(rng: Random, key: str, wrong: list, *rules: str, odds: float = 0.65) 
             raise Reject("the key stands out")
 
 
+def joined(*terms: str) -> str:
+    """The terms as one sum; a term with a minus keeps its sign."""
+    total = terms[0]
+    for term in terms[1:]:
+        total += f" - {term[1:]}" if term.startswith("-") else f" + {term}"
+    return total
+
+
+def two_by_two(make: Callable, first: tuple, second: tuple) -> tuple[str, list]:
+    """The key and three slips as a 2 by 2. ``first`` and ``second`` are each
+    ``(right, wrong, words, trap)`` for one of the two things ``make`` takes."""
+    (a, b, one, trap), (c, d, two, other) = first, second
+    wrong = [(make(b, c), one, trap), (make(a, d), two, other), (make(b, d), f"{one} {two}", trap)]
+    return make(a, c), wrong
+
+
 def value_typed(
     stem: list, key, mistakes: list, steps: list, *, printed: str = "", identity=None
 ) -> Draft:
-    """A typed number that is small enough to type, that no slip gives and that the question does
-    not print."""
+    """A typed number with an exact decimal that is small enough to type, that no slip gives and
+    that the question does not print. The answer is stored as the decimal, which the app shows."""
     key = Fraction(key)
-    if key.denominator > 60 or abs(key) > 500:
+    if not terminates(key) or key.denominator > 40 or abs(key) > 500:
         raise Reject("an awkward value")
     unread(key, printed, mistakes)
-    return typed(stem, key, mistakes, steps, identity=identity)
+    draft = typed(stem, key, mistakes, steps, identity=identity)
+    decimal = f"{key.numerator / key.denominator:g}"
+    return replace(draft, answer=replace(draft.answer, accept=decimal))
 
 
 # -- solving ----------------------------------------------------------------
 
 
-def when_asked(question: str, check: Callable) -> Callable:
-    """``check``, refused when the last line of the question is not ``question``."""
+def when_asked(question: str, check: Callable, *context: str) -> Callable:
+    """``check``, refused when the last line of the question is not ``question``, or when one of
+    the sentences of ``context``, which the check does not read, is not printed as written."""
 
     def read(q):
         said = plain_text(q.stem[-1:])
         if said != question:
             raise ValueError(f"a question this does not know: {said!r}")
+        printed = [plain_text([block]) for block in q.stem if block["type"] == "paragraph"]
+        for sentence in context:
+            if sentence not in printed:
+                raise ValueError(f"the question no longer says: {sentence!r}")
         return check(q)
 
     return read

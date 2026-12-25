@@ -241,7 +241,7 @@ items:
       - type: math-display
         tex: 'h(x) = g(x) - x'
       - type: paragraph
-        text: 'What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)?'
+        text: 'What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)? Give a fraction or a decimal to three places.'
     answer:
       kind: numeric
       accept: ['8/3']
