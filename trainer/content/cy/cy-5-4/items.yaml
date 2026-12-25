@@ -823,3 +823,341 @@ items:
       - {type: paragraph, text: "Encryption protects the copy it produces. Other copies need their own protection."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-4-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A records office wants a brute force search against its encrypted archive to take longer."}
+    stem:
+      - {type: paragraph, text: "Which change does that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Publish which algorithm was used"}]
+          feedback: "Knowing the algorithm does not slow the search."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Encrypt it with a longer key"}]
+          feedback: "Each added bit doubles the number of candidate keys."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Encrypt a longer file under the key"}]
+          feedback: "The search is over keys. More data does not add keys."
+          trap: bigger-is-better
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Give the archive a longer file name"}]
+          feedback: "The name has no part in the search."
+    explanation:
+      - {type: paragraph, text: "Guessing time depends on the number of possible keys and the speed of guessing."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A colleague says, “With a 20-bit key, an attacker needs exactly half a million tries to find it.”"}
+    stem:
+      - {type: paragraph, text: "Which statement corrects this?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Half a million is the average; one search may need more"}]
+          feedback: "A single search can succeed on the first try or need nearly the whole list."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The attacker needs exactly a million tries each time"}]
+          feedback: "That is the size of the keyspace, the worst case."
+          trap: bigger-is-better
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The attacker needs exactly twenty tries, one per bit"}]
+          feedback: "Each bit cannot be tested on its own."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No number can be given, as keys are chosen at random"}]
+          feedback: "Random keys are why an average can be worked out."
+    explanation:
+      - {type: paragraph, text: "2^(n−1) is an average over many searches, not a promise about one."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "An attacker’s computers become twice as fast. A lab wants its average search time to stay as it was."}
+    stem:
+      - {type: paragraph, text: "How many bits must be added to its key length?"}
+    answer:
+      kind: numeric
+      accept: ["1"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "2"
+          feedback: "Two bits multiply the keys by four, more than is needed."
+        - value: "4"
+          feedback: "That would multiply the keys by sixteen."
+          trap: bigger-is-better
+        - value: "8"
+          feedback: "Bits are not counted like bytes. One bit doubles the work."
+          trap: bigger-is-better
+    explanation:
+      - {type: paragraph, text: "One extra bit doubles the number of keys, which offsets a doubling of speed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "An attacker now guesses 4 times as fast as before. A school has lengthened its key from 40 bits to 44 bits in the meantime."}
+    stem:
+      - {type: paragraph, text: "How does the average search time now compare with before?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "It is the same as before"}]
+          feedback: "Speed rose 4 times while the keys rose 16 times."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "It is 4 times as short"}]
+          feedback: "The key grew by more than the speed did."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "It is 4 times as long"}]
+          feedback: "Four more bits mean 16 times the keys, searched 4 times as fast: 16 ÷ 4 = 4."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "It is 16 times as long"}]
+          feedback: "That counts the longer key and leaves out the faster guessing."
+          trap: bigger-is-better
+    explanation:
+      - {type: paragraph, text: "Work out the change in the number of keys, then divide by the change in speed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Each row is a key length and an attacker’s guessing speed, compared with speed 1."}
+      - type: table
+        columns: ["Case", "Key length", "Speed"]
+        rows:
+          - ["P", "40 bits", "1"]
+          - ["Q", "44 bits", "32"]
+          - ["R", "42 bits", "2"]
+          - ["S", "43 bits", "16"]
+    stem:
+      - {type: paragraph, text: "In which case is the average search longest?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Case P"}]
+          feedback: "Against speed 1, this is 2^40 in relative terms."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Case Q"}]
+          feedback: "2^44 ÷ 32 is 2^39, the shortest with S."
+          trap: bigger-is-better
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Case R"}]
+          feedback: "2^42 ÷ 2 is 2^41, more than the others."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Case S"}]
+          feedback: "2^43 ÷ 16 is 2^39."
+          trap: bigger-is-better
+    explanation:
+      - {type: paragraph, text: "Divide the number of keys by the speed for each case before comparing."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s28
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A helpline moves its RSA keys from 2,048 to 4,096 bits."}
+    stem:
+      - {type: paragraph, text: "What is one cost to its honest users?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Each key operation takes more computation"}]
+          feedback: "Longer keys make encryption and decryption slower for everyone who uses them."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Old messages can no longer be read with old keys"}]
+          feedback: "Old keys still open what was made for them."
+          trap: bigger-is-better
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The public key is now to be kept secret"}]
+          feedback: "It is still meant to be published."
+          trap: public-not-secret
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Clients now need one shared password too"}]
+          feedback: "Public-key encryption needs no shared password."
+    explanation:
+      - {type: paragraph, text: "Security bought with length is paid for in computing."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "An attacker has tried half of the possible keys of a file’s key length, and none has worked."}
+    stem:
+      - {type: paragraph, text: "What follows?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The file is encrypted with a longer key than thought"}]
+          feedback: "Failing over half the list says nothing about the length."
+          trap: bigger-is-better
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The attacker has made a mistake in testing"}]
+          feedback: "Needing more than half is as likely as needing less."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The next few tries are bound to succeed"}]
+          feedback: "Nothing about the failures makes the remaining keys likelier to come early."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The key is among those not yet tried"}]
+          feedback: "The average is not a limit. The right key can be anywhere in the other half."
+    explanation:
+      - {type: paragraph, text: "Half the keyspace is what a search takes on average. It is not where it must end."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A toy lock uses a 16-bit key. An attacker learns the first 4 bits."}
+    stem:
+      - {type: paragraph, text: "On average, how many guesses does the attacker now need?"}
+    answer:
+      kind: numeric
+      accept: ["2048"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "4096"
+          feedback: "That is the whole of the remaining list, the worst case."
+        - value: "32768"
+          feedback: "That ignores the four known bits."
+          trap: bigger-is-better
+        - value: "2044"
+          feedback: "Known bits halve the space each; they are not subtracted from the count."
+    explanation:
+      - {type: paragraph, text: "12 bits remain unknown: 2^12 = 4,096 candidates, and half of that on average is 2^11 = 2,048."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A salesman says AES-256 is twice as hard to brute force as AES-128, because 256 is twice 128."}
+    stem:
+      - {type: paragraph, text: "What is wrong with that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing: twice the bits give twice the work"}]
+          feedback: "Work doubles with each single bit, not with the length."
+          trap: bigger-is-better
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "It has 2^128 times as many keys, not twice as many"}]
+          feedback: "Each added bit doubles the count, and 128 bits are added."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "It has half as many keys, since the block is unchanged"}]
+          feedback: "The block size does not set the number of keys."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "It has the same number of keys, since both are AES"}]
+          feedback: "Key length sets the number of keys."
+    explanation:
+      - {type: paragraph, text: "Keyspaces grow by doubling per bit."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A test machine checks 8 keys each second against a 10-bit key."}
+    stem:
+      - {type: paragraph, text: "How many seconds does the search take on average?"}
+    answer:
+      kind: numeric
+      accept: ["64"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "128"
+          feedback: "That is the time to try the whole list."
+        - value: "512"
+          feedback: "That is the number of tries, not the seconds."
+        - value: "5"
+          feedback: "Ten bits give 2^10 values, not 10 times anything."
+    explanation:
+      - {type: paragraph, text: "A 10-bit key has 1,024 values, so 512 tries on average. At 8 each second that is 64 seconds."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
