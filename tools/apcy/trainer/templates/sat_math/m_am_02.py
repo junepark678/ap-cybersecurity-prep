@@ -249,7 +249,7 @@ def _absolute(rng: Random) -> Draft:
 
 HOW_MANY = "How many distinct real solutions does this equation have?"
 # per status: how often the end terms are squares, a multiple of squares, or neither
-SHAPES = {"none": (55, 35, 10), "one": (60, 40, 0), "two": (55, 35, 10)}
+SHAPES = {"none": (58, 35, 7), "one": (60, 40, 0), "two": (58, 35, 7)}
 
 
 def _count(status: str, rng: Random) -> Draft:
@@ -270,7 +270,7 @@ def _count(status: str, rng: Random) -> Draft:
         else:
             # mostly even, since the middle term of a perfect square is even
             b = 2 * c.nonzero(rng, -10, 10) if rng.random() < 0.85 else c.nonzero(rng, -20, 20)
-    if status == "two" and rng.random() < 0.12:
+    if status == "two" and rng.random() < 0.06:
         constant = -constant
     a, b, constant = times * a, times * b, times * constant
     under = b * b - 4 * a * constant
@@ -426,7 +426,7 @@ def _excluded(rng: Random) -> Draft:
     if r == s:
         raise Reject("the wanted number of solutions")
     k, m = r + s, -r * s
-    if not k or abs(k) > 15 or abs(m) > 60 or (k == 1 and m == -s):
+    if not k or abs(k) > 15 or abs(m) > 60 or abs(r) in (abs(k), abs(m), abs(s)):
         raise Reject("plain numbers")
     slips = [
         (r + s, f"x = {s} makes the denominator zero, so it is not a solution.", "check"),
