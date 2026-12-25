@@ -1,0 +1,389 @@
+schema_version: 1
+skill: bc-u5-implicit-behavior
+items:
+- id: bc-u5-implicit-behavior-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((3, 4)\) is on the circle \(x^{2} + y^{2} = 25\). There \(\frac{dy}{dx} = -\frac{x}{y}\) and \(\frac{d^{2}y}{dx^{2}} = -\frac{25}{y^{3}}\).
+  - type: paragraph
+    text: Which describes the curve near that point?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It falls and is concave down.
+      feedback: \(\frac{dy}{dx} = -\frac{3}{4}\) and \(\frac{d^{2}y}{dx^{2}} = -\frac{25}{64}\) are both negative.
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: It falls and is concave up.
+      feedback: \(\frac{d^{2}y}{dx^{2}}\) is negative at \(y = 4\).
+    - id: c
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: It rises and is concave down.
+      feedback: \(\frac{dy}{dx} = -\frac{3}{4}\) is negative.
+    - id: d
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: It rises and is concave up.
+      feedback: Both derivatives are negative at this point.
+  explanation:
+  - type: paragraph
+    text: Put \(x = 3\) and \(y = 4\) into both derivatives. Each comes out negative.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((2, 1)\) is on the curve \(x^{2} + 3y^{2} = 7\).
+  - type: paragraph
+    text: Near that point, what does \(y\) do as \(x\) increases?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It decreases, because \(\frac{dy}{dx} = -\frac{2}{3}\) there.
+      feedback: Differentiating gives \(2x + 6y\frac{dy}{dx} = 0\).
+    - id: b
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: It increases, because \(\frac{dy}{dx} = \frac{2}{3}\) there.
+      feedback: The term \(2x\) moves to the other side with a minus.
+    - id: c
+      correct: false
+      trap: dy-dx-flipped
+      content:
+      - type: paragraph
+        text: It decreases, because \(\frac{dy}{dx} = -\frac{3}{2}\) there.
+      feedback: 'This is the reciprocal: solve for \(\frac{dy}{dx}\) again.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It stays level, because \(\frac{dy}{dx} = 0\) there.
+      feedback: The slope is 0 only where \(x = 0\).
+  explanation:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = -\frac{x}{3y} = -\frac{2}{3}\), which is negative.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: At what value of \(x\) does the circle \(x^{2} + y^{2} - 6x = 0\) have its horizontal tangents?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      feedback: This is where the circle crosses the \(x\)-axis again. Set \(\frac{dy}{dx} = 0\).
+    - value: '-3'
+      trap: slope-sign
+      feedback: Solve \(2x - 6 = 0\) again.
+    - value: '0'
+      trap: dy-dx-flipped
+      feedback: At \(x = 0\) the tangent is vertical.
+  explanation:
+  - type: paragraph
+    text: \(2x + 2y\frac{dy}{dx} - 6 = 0\), so \(\frac{dy}{dx} = \frac{3 - x}{y}\), which is 0 at \(x = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_implicit_behavior:s03
+- id: bc-u5-implicit-behavior-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The point \((-2, 4)\) is on the curve \(x^{2} + xy + y^{2} = 12\).
+  - type: paragraph
+    text: Which statement about the curve at that point is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y\) has a relative maximum there.
+      feedback: The slope is 0 and \(\frac{d^{2}y}{dx^{2}} = -\frac{1}{3}\).
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \(y\) has a relative minimum there.
+      feedback: \(\frac{d^{2}y}{dx^{2}} = -\frac{2}{x + 2y}\) is negative there.
+    - id: c
+      correct: false
+      trap: dy-dx-flipped
+      content:
+      - type: paragraph
+        text: The tangent there is vertical.
+      feedback: The denominator \(x + 2y\) is 6, and the numerator is 0.
+    - id: d
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: The curve is rising there.
+      feedback: \(\frac{dy}{dx} = -\frac{2x + y}{x + 2y} = 0\) at the point.
+  explanation:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = -\frac{2x + y}{x + 2y}\) is 0 at \((-2, 4)\). Differentiating again at a point with \(\frac{dy}{dx} = 0\) gives \(\frac{d^{2}y}{dx^{2}} = -\frac{2}{x + 2y} = -\frac{1}{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: At how many points does the curve \(x = y^{3} - 3y\) have a vertical tangent?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      feedback: Both \(y = 1\) and \(y = -1\) make the slope undefined.
+    - value: '0'
+      trap: dy-dx-flipped
+      feedback: \(\frac{dy}{dx} = \frac{1}{3y^{2} - 3}\) is undefined where \(y = \pm 1\).
+    - value: '3'
+      feedback: These are the points where the curve crosses the \(y\)-axis.
+  explanation:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = \frac{1}{3y^{2} - 3}\). The denominator is 0 at \(y = 1\) and \(y = -1\), which gives two points.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_implicit_behavior:s05
+- id: bc-u5-implicit-behavior-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: On a curve, \(\frac{dy}{dx} = \frac{4 - x}{y}\) wherever \(y \neq 0\). The point \((4, 4)\) is on the curve.
+  - type: paragraph
+    text: What is \(\frac{d^{2}y}{dx^{2}}\) at that point?
+  answer:
+    kind: numeric
+    accept:
+    - '-0.25'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0.25'
+      trap: second-sign
+      feedback: The derivative of \(4 - x\) is \(-1\).
+    - value: '0'
+      feedback: The slope is 0 there, but the slope is still changing.
+    - value: '-4'
+      feedback: The quotient leaves \(-\frac{1}{y}\), not \(-y\).
+  explanation:
+  - type: paragraph
+    text: 'Differentiate: \(\frac{d^{2}y}{dx^{2}} = \frac{-y - (4 - x)\frac{dy}{dx}}{y^{2}}\). At \((4, 4)\) the slope is 0, so this is \(-\frac{1}{4}\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_implicit_behavior:s06
+- id: bc-u5-implicit-behavior-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: At how many points does the curve \(x^{2} + y^{3} = 12y\) have a vertical tangent?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: point-on-curve
+      feedback: \(y = -2\) gives \(x^{2} = -16\), which has no solution, so no point there.
+    - value: '1'
+      trap: point-on-curve
+      feedback: For \(y = 2\) there are two values of \(x\).
+    - value: '3'
+      trap: dy-dx-flipped
+      feedback: These are the points with a horizontal tangent, where \(x = 0\).
+  explanation:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = \frac{2x}{12 - 3y^{2}}\). The denominator is 0 at \(y = \pm 2\). The curve gives \(x^{2} = 16\) at \(y = 2\) and \(x^{2} = -16\) at \(y = -2\), so there are two points.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_implicit_behavior:s07
+- id: bc-u5-implicit-behavior-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the greatest value of \(y\) on the curve \(x^{2} - xy + y^{2} = 27\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      feedback: This is the \(x\)-coordinate of the highest point.
+    - value: '5.196'
+      feedback: This is the height where the curve crosses the \(y\)-axis. It gets higher than that.
+    - value: '-6'
+      feedback: This is the least value of \(y\).
+  explanation:
+  - type: paragraph
+    text: 'The highest point has a horizontal tangent: \(\frac{dy}{dx} = \frac{y - 2x}{2y - x} = 0\) gives \(y = 2x\). Then \(3x^{2} = 27\), so the points are \((3, 6)\) and \((-3, -6)\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_implicit_behavior:s08
+- id: bc-u5-implicit-behavior-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A curve has the equation \(x = y^{3} + y\).
+  - type: paragraph
+    text: Which describes the curve?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It rises everywhere and is concave up where \(x < 0\).
+      feedback: \(\frac{dy}{dx} = \frac{1}{3y^{2} + 1} > 0\), and \(\frac{d^{2}y}{dx^{2}} = -\frac{6y}{(3y^{2} + 1)^{3}}\) is positive where \(y < 0\), which is where \(x < 0\).
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: It rises everywhere and is concave up where \(x > 0\).
+      feedback: \(\frac{d^{2}y}{dx^{2}}\) has the sign of \(-y\).
+    - id: c
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: It falls everywhere and is concave up where \(x < 0\).
+      feedback: \(1 = (3y^{2} + 1)\frac{dy}{dx}\) makes the slope positive.
+    - id: d
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: It falls everywhere and is concave up where \(x > 0\).
+      feedback: The slope \(\frac{1}{3y^{2} + 1}\) is never negative.
+  explanation:
+  - type: paragraph
+    text: 'Differentiating gives \(1 = (3y^{2} + 1)\frac{dy}{dx}\). Differentiate once more: \(\frac{d^{2}y}{dx^{2}} = -\frac{6y}{(3y^{2} + 1)^{3}}\). Since \(x\) and \(y\) have the same sign here, the curve is concave up for \(x < 0\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
