@@ -243,7 +243,7 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Clear the papers from the counter every evening}
+      - {type: paragraph, text: Clear the papers off the counter at closing time}
       feedback: That deals with documents left out, not with a screen in view.
       trap: misses-the-fault
   explanation:
