@@ -34,8 +34,9 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import decimal, frac, terminates, typed, work
+from apcy.trainer.templates.bc._shared import decimal, frac, typed, work
 from apcy.trainer.templates.bc._u10 import (
+    apart,
     asked,
     exact_term,
     named,
@@ -98,7 +99,7 @@ def _alternating(rest: str, plus_first: bool = True) -> str:
 
 def _value(value: Fraction) -> str:
     """A tolerance or a point as it is printed: a decimal where that is short."""
-    if terminates(value) and value.denominator <= 10000:
+    if (value * 10000).denominator == 1 and abs(value) < 100:  # six digits, all kept
         return decimal(value)
     return mathwrite.number(value)
 
@@ -152,7 +153,7 @@ def _bound(rng: Random, factorials: bool) -> Draft:
     body, size, name = _family(rng, factorials)
     count = rng.randint(2, 7) if factorials else rng.randint(3, 49)
     key = size(count + 1)
-    if not terminates(key) or key.denominator > 10000 or key >= 2:
+    if (key * 10000).denominator != 1 or key >= 2:
         raise Reject("no short decimal")
     mistakes = [
         (size(count), "That is the last term used. The bound is the first term left out.", TERM),
@@ -285,6 +286,8 @@ def _least_degree(rng: Random) -> Draft:
     place = next(i for i, d in enumerate(degrees[1:]) if _size_at(name, d, x) < tolerance)
     # The terms up to degrees[place] are used, and degrees[place + 1] is the first left out.
     key = degrees[place]
+    if any(_size_at(name, d, x) == tolerance for d in degrees[1 : place + 2]):
+        raise Reject("a bound equal to the tolerance")
     if not 2 <= key <= 9:
         raise Reject("out of range")
     mistakes = [
@@ -324,7 +327,7 @@ def _bound_at(rng: Random) -> Draft:
     x = rng.choice(POINTS if MACLAURIN[name][2] else POINTS[:8])
     omitted = degrees[place + 1]
     key = _size_at(name, omitted, x)
-    if degree < 1 or not terminates(key) or key.denominator > 10000:
+    if degree < 1 or (key * 10000).denominator != 1:
         raise Reject("no short decimal")
     mistakes = [
         (_size_at(name, degree, x), "That is the last term used.", TERM),
@@ -468,6 +471,8 @@ def _sized(rng: Random, sort: str) -> str:
     if gcd(k, c) > 1:
         raise Reject("reduces")
     if sort == "falls":
+        # The root over n + k rises first when k is above 2c + 1.
+        k = min(k, 2 * c + 1)
         return rng.choice(
             (
                 frac(str(k), f"n^{{2}} + {c}"),
@@ -574,6 +579,7 @@ def _which_expression(rng: Random) -> Draft:
     text, _, factorials = MACLAURIN[name]
     omitted = degrees[place + 1]
     neighbor = degrees[place] if rng.random() < 0.5 else degrees[place + 2]
+    apart([x**at / over for at in (omitted, neighbor) for over in (at, factorial(at))])
     options = []
     for at in (omitted, neighbor):
         for has in (factorials, not factorials):

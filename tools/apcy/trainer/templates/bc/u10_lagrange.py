@@ -35,8 +35,8 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._shared import decimal, terminates, typed, work
-from apcy.trainer.templates.bc._u10 import asked, templates, when_asked
+from apcy.trainer.templates.bc._shared import decimal, typed, work
+from apcy.trainer.templates.bc._u10 import apart, asked, templates, when_asked
 
 SKILL = "bc-u10-lagrange"
 
@@ -52,10 +52,15 @@ GIVEN = (
 BOUND_ASK = "What bound does the Lagrange error bound give for the error?"
 
 
+def _four_places(value: Fraction) -> bool:
+    """Whether ``decimal`` writes the value exactly: it keeps six significant digits."""
+    return (value * 10000).denominator == 1 and abs(value) < 100
+
+
 def _value(value: Fraction) -> str:
     if value.denominator == 1:
         return str(value.numerator)
-    if terminates(value) and value.denominator <= 10000:
+    if _four_places(value):
         return decimal(value)
     return mathwrite.number(value)
 
@@ -65,7 +70,7 @@ def _bound(m: Fraction, h: Fraction, degree: int) -> Fraction:
 
 
 def _short(value: Fraction) -> bool:
-    return terminates(value) and value.denominator <= 10000 and 0 < value < 1000
+    return value > 0 and _four_places(value)
 
 
 def _setup(rng: Random) -> tuple[int, Fraction, Fraction, Fraction]:
@@ -250,6 +255,8 @@ def _least_degree(rng: Random) -> Draft:
     h = Fraction(rng.choice(("0.2", "0.3", "0.4", "0.5", "0.8", "1", "1.5", "2")))
     tolerance = Fraction(1, rng.choice((100, 200, 500, 1000, 5000, 10**4, 10**5)))
     key = next(n for n in range(1, 30) if _bound(Fraction(m), h, n) < tolerance)
+    if _bound(Fraction(m), h, key - 1) == tolerance:
+        raise Reject("a bound equal to the tolerance")
     if not 3 <= key <= 9:
         raise Reject("out of range")
     point = center + h
@@ -426,6 +433,7 @@ def _which_form(rng: Random) -> Draft:
     order = degree + 1
     slip = rng.choice((degree, degree + 2))
     bounds = dict(zip((degree, order, degree + 2), rng.sample(range(2, 31), 3)))
+    apart([_bound(Fraction(bounds[d]), h, p - 1) for d in (order, slip) for p in (order, slip)])
     low, high = sorted((center, point))
     options = []
     for derivative in (order, slip):
@@ -587,6 +595,8 @@ def _listed_degree(rng: Random) -> Draft:
     h = Fraction(rng.choice(("0.5", "0.8", "1", "1.5", "2", "2.5", "3")))
     tolerance = Fraction(1, rng.choice((10, 20, 50, 100, 200, 500, 1000, 5000, 10**4, 10**5)))
     key = next(n for n in range(1, 40) if _bound(Fraction(m), h, n) < tolerance)
+    if _bound(Fraction(m), h, key - 1) == tolerance:
+        raise Reject("a bound equal to the tolerance")
     if not 4 <= key <= 12:
         raise Reject("out of range")
     below = rng.choice((1, 2, 3))

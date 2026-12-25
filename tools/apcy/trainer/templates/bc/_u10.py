@@ -102,6 +102,13 @@ def finish(draft: Draft, places: int = 3) -> Draft:
     return replace(draft, stem=stem, answer=answer)
 
 
+def apart(values: list[Fraction]) -> None:
+    """Refuse options too close to tell apart: the engine compares numbers to about 12 places."""
+    ordered = sorted(values)
+    if any(high - low < Fraction(1, 10**9) for low, high in zip(ordered, ordered[1:])):
+        raise Reject("two options too close")
+
+
 def four(rows: list[tuple]) -> Choices:
     """Four options from rows ``(content, feedback, is key, trap)``, refused when two are alike or
     more or fewer than one is the key."""
