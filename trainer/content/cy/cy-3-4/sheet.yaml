@@ -47,79 +47,77 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A realtor’s office has a firewall on its internet line and then adds a second line from another provider
-      for backup. Where is a firewall now needed?
+    text: A rule reads “Allow inbound TCP port 443 from ALL;”. Whose requests does its source cover?
   - type: paragraph
-    text: 1. On the first line alone, which carries the usual traffic
+    text: 1. The requests of computers inside the office alone
   - type: paragraph
-    text: 2. Between each desk PC and the switch
+    text: 2. The requests of the computer named in the rule above
   - type: paragraph
-    text: 3. On the first line and on the new line
+    text: 3. The requests from any source address
   - type: paragraph
-    text: 4. On the new line alone, as it is the newer one
+    text: 4. The requests from each port on one computer
   steps:
   - do:
     - type: paragraph
-      text: Find each place data can leave for the internet or come in from it.
-    why: There are now two such places.
+      text: 'Read the last field: it is the source.'
+    why: ALL means that no address is ruled out.
   - do:
     - type: paragraph
-      text: A line left without a firewall is a way in and out that nothing filters.
-    why: It does not matter which line is used more.
+      text: The port is named separately, as 443.
+    why: Other rules do not lend this one a source.
   answer:
   - type: paragraph
-    text: 3. On the first line and on the new line
+    text: 3. The requests from any source address
 - level: medium
   prompt:
   - type: paragraph
-    text: A florist wants the accounts PC, 10.63.60.8, to reach a payroll server on TCP port 443, and nothing
-      else to reach it. The firewall stops at the first rule that fits. Which inbound list does this?
+    text: 'An outbound list reads: rule 1, deny any traffic to destination 203.0.113.70; rule 2, allow any traffic.
+      A PC inside opens a web page at 203.0.113.70 on TCP port 443. What happens?'
   - type: paragraph
-    text: 1. Allow TCP 443 from 10.63.60.8, then deny ALL from ALL
+    text: 1. Rule 1 denies it
   - type: paragraph
-    text: 2. Deny ALL from ALL, then allow TCP 443 from 10.63.60.8
+    text: 2. Rule 2 allows it, as it is web traffic
   - type: paragraph
-    text: 3. Allow TCP 443 from 10.63.60.0/24, then deny ALL from ALL
+    text: 3. Rule 1 is skipped, as it names no port
   - type: paragraph
-    text: 4. Allow TCP ALL from 10.63.60.8, then deny ALL from ALL
+    text: 4. Both rules fit, so the allow wins
   steps:
   - do:
     - type: paragraph
-      text: 'Write the exception with each field the requirement names: one source, one port.'
-    why: A /24 or port ALL lets in more than was asked.
+      text: 'Read rule 1’s criterion: a destination address.'
+    why: A rule can test an address at either end.
   - do:
     - type: paragraph
-      text: Put it above the rule that refuses the rest.
-    why: A deny ALL read first leaves the allow rule unread.
+      text: The page is at that address, so rule 1 fits and the list stops.
+    why: A rule that names no port fits any port.
   answer:
   - type: paragraph
-    text: 1. Allow TCP 443 from 10.63.60.8, then deny ALL from ALL
+    text: 1. Rule 1 denies it
 - level: medium
   prompt:
   - type: paragraph
-    text: 'A library’s next-generation firewall has this rule: deny outbound, application: file sharing, from
-      ALL. A computer runs a file sharing program that uses TCP port 443, and a browser on the same port. What
-      does the rule stop?'
+    text: A shop’s one firewall is on its internet link. A guard’s PC and a door camera are both on the shop’s
+      one segment. Does the firewall filter the guard’s viewing of the camera?
   - type: paragraph
-    text: 1. Both, as they use the same port
+    text: '1. Yes: it filters the traffic of the whole shop'
   - type: paragraph
-    text: 2. The browser, which is the usual user of port 443
+    text: '2. Yes: the camera’s picture counts as inbound'
   - type: paragraph
-    text: 3. Neither, as the rule names no port
+    text: '3. No: a firewall cannot filter video traffic'
   - type: paragraph
-    text: 4. The file sharing program
+    text: '4. No: that traffic does not cross the internet link'
   steps:
   - do:
     - type: paragraph
-      text: 'Read the criterion: it is an application, not a port.'
-    why: A next-generation firewall can tell programs apart on one port.
+      text: Trace the path from the camera to the PC.
+    why: It stays inside, on one segment.
   - do:
     - type: paragraph
-      text: Match each program against it. One is file sharing and the other is a browser.
-    why: A rule needs no port when its criterion is the program.
+      text: A firewall filters what passes through it.
+    why: The video never reaches the internet link.
   answer:
   - type: paragraph
-    text: 4. The file sharing program
+    text: '4. No: that traffic does not cross the internet link'
 - level: hard
   prompt:
   - type: paragraph
@@ -153,32 +151,32 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: 'An inbound list reads: rule 1, allow TCP port 443 from ALL; rule 2, deny TCP port 22 from ALL; rule
-      3, deny ALL from ALL. A technician deletes rule 2. Which packets are now treated differently?'
+    text: 'An inbound list reads: rule 1, allow TCP port 443 from 10.63.60.0/24; rule 2, deny TCP ALL from 10.63.60.7;
+      rule 3, deny ALL from ALL. A technician swaps rules 1 and 2. Which packets are treated differently?'
   - type: paragraph
-    text: 1. SSH packets, which are now allowed
+    text: 1. SSH packets from 10.63.60.7
   - type: paragraph
-    text: 2. Web packets, which are now denied
+    text: 2. Web packets from the rest of the block
   - type: paragraph
-    text: 3. No packets
+    text: 3. Web packets from 10.63.60.7
   - type: paragraph
-    text: 4. Packets on ports other than 22 and 443
+    text: 4. No packets, as both lists end in a deny
   steps:
   - do:
     - type: paragraph
-      text: 'Ask what rule 2 caught: TCP port 22.'
-    why: Only those packets could be affected.
+      text: 'Find the packets that fit both swapped rules: port 443 from .7.'
+    why: Only an overlap can be decided differently.
   - do:
     - type: paragraph
-      text: Follow one down the shorter list. It misses rule 1 and fits the deny ALL rule.
-    why: It is denied as before.
+      text: Before the swap rule 1 allows them. After it, the deny for .7 is read first.
+    why: Their result changes from allowed to denied.
   - do:
     - type: paragraph
-      text: Web packets still fit rule 1, and other ports still reach the last rule.
-    why: So deleting rule 2 changes no decision.
+      text: .7’s SSH and the rest of the block fit one of the two rules at most.
+    why: Their results stay the same.
   answer:
   - type: paragraph
-    text: 3. No packets
+    text: 3. Web packets from 10.63.60.7
 traps:
 - id: order-ignored
   wrong: Judge a rule without asking what stands above it.

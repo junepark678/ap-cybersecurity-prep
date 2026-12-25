@@ -58,121 +58,112 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A desk port on a tax office’s switch allows two hardware addresses, and a phone and a PC use it. A visitor
-      adds a small switch there and plugs a laptop into it. What happens to the laptop’s frames?
+    text: A company’s accounts staff sit on two floors, each with its own switch, and the two switches are linked.
+      Can the staff be in one VLAN without moving desks?
   - type: paragraph
-    text: 1. They pass, as the port counts cables and not addresses
+    text: '1. No: a VLAN stops at the edge of one switch'
   - type: paragraph
-    text: 2. They pass, and the PC’s frames are dropped instead
+    text: '2. No: each floor needs its own router first'
   - type: paragraph
-    text: 3. They are dropped, as theirs is a third address
+    text: '3. Yes: give their ports on both switches that VLAN'
   - type: paragraph
-    text: 4. They pass into a VLAN of their own
+    text: '4. Yes: give their PCs the same wallpaper and names'
   steps:
   - do:
     - type: paragraph
-      text: 'Count the addresses already in use on the port: the phone and the PC.'
-    why: Both places are taken.
+      text: 'Ask what puts a device in a VLAN: the setting of its switch port.'
+    why: The group is logical, so it does not follow the walls.
   - do:
     - type: paragraph
-      text: The laptop brings its own hardware address through the small switch.
-    why: Port security counts addresses, so a third one is past the limit.
-  - do:
-    - type: paragraph
-      text: No line says the switch gives up a learned address or changes a VLAN.
-    why: So the new frames are the ones refused.
+      text: Set the ports on both switches to the accounts VLAN.
+    why: The link between the switches carries the group across.
   answer:
   - type: paragraph
-    text: 3. They are dropped, as theirs is a third address
+    text: '3. Yes: give their ports on both switches that VLAN'
 - level: medium
   prompt:
   - type: paragraph
-    text: A cinema keeps guest and office ports in separate VLANs with nothing passing between them. A laptop
-      on a guest port floods the switch with made-up addresses until it copies frames out widely. Whose frames
-      can the laptop now collect?
+    text: A records segment accepts connections from the two clerks’ PCs alone. An intruder has a clerk’s password
+      and is working on a sales PC. Can the intruder reach the records server from there?
   - type: paragraph
-    text: 1. Frames of the guest VLAN
+    text: '1. No: the boundary refuses connections from that PC'
   - type: paragraph
-    text: 2. Frames of the office VLAN too, as the table is shared
+    text: '2. Yes: the password belongs to a clerk'
   - type: paragraph
-    text: 3. Frames of neither, as VLANs stop a flood from starting
+    text: '3. Yes: the sales PC is inside the building'
   - type: paragraph
-    text: 4. Frames from anywhere the router can reach
+    text: '4. No: a password stops working outside its segment'
   steps:
   - do:
     - type: paragraph
-      text: A flooded switch sends a frame out of the ports that could need it.
-    why: Those ports are the ones in the same VLAN.
+      text: 'Ask what the boundary checks: where the connection comes from.'
+    why: The sales PC is not one of the two it admits.
   - do:
     - type: paragraph
-      text: The office VLAN has no forwarding to the guest VLAN.
-    why: Its frames are not sent to a guest port.
-  - do:
-    - type: paragraph
-      text: The VLAN did not prevent the flood. It limits where the copies go.
-    why: Port security on the guest port is what would limit the flood.
+      text: The password would matter once a connection reached the server.
+    why: None is made, and the password itself has not changed.
   answer:
   - type: paragraph
-    text: 1. Frames of the guest VLAN
+    text: '1. No: the boundary refuses connections from that PC'
 - level: hard
   prompt:
   - type: paragraph
-    text: A brewery’s web server in the screened subnet must fetch updates from a vendor on the internet over
-      TCP 443. It may open no other new connection. Which rule should be added?
+    text: A shop wants guests on the internet alone, office PCs on the internet and the file server, and card
+      readers on the bank alone. What is the smallest number of segments for those three kinds of device that
+      keeps each rule enforceable at a boundary?
   - type: paragraph
-    text: 1. Any internet host to the web server, TCP 443
+    text: 1. Two
   - type: paragraph
-    text: 2. The web server to internet hosts, TCP 443
+    text: 2. Three
   - type: paragraph
-    text: 3. The web server to the internal network, TCP 443
+    text: 3. One
   - type: paragraph
-    text: 4. The web server to any zone, TCP 443
+    text: 4. Six
   steps:
   - do:
     - type: paragraph
-      text: 'Say who opens the connection: the server, to fetch.'
-    why: A rule is written from the side that opens it.
+      text: List what each kind may reach. The three lists differ.
+    why: A boundary can only treat two kinds differently if they are apart.
   - do:
     - type: paragraph
-      text: Choice 1 lets outsiders open connections to the server.
-    why: That is the other direction.
+      text: Put any two kinds together and they reach each other through the switch.
+    why: Guests beside office PCs, or readers beside either, breaks an aim.
   - do:
     - type: paragraph
-      text: Choices 3 and 4 let the server open connections inward.
-    why: The vendor is on the internet, so no inward path is needed.
+      text: Three groups are enough.
+    why: No kind needs splitting further.
   answer:
   - type: paragraph
-    text: 2. The web server to internet hosts, TCP 443
+    text: 2. Three
 - level: hard
   prompt:
   - type: paragraph
-    text: A college has guest, office and file server segments. Office PCs may reach the file server on the file-sharing
-      port, and nothing else crosses. A worm that spreads over that port takes one office PC. Which machines can
-      it try next?
+    text: A company says its guests are cut off from the office. Yet a guest phone prints a page on the printer
+      in the office segment. What does this show?
   - type: paragraph
-    text: 1. The other office PCs alone, as each crossing is filtered
+    text: 1. Guests can reach each PC in the office
   - type: paragraph
-    text: 2. Each machine in the college, as the port is open
+    text: 2. The printer has moved to the guest segment
   - type: paragraph
-    text: 3. The file server and the guest phones
+    text: 3. The office and guest segments now share a name
   - type: paragraph
-    text: 4. The other office PCs, and the file server
+    text: 4. Some path from the guest segment into the office is open
   steps:
   - do:
     - type: paragraph
-      text: Start with the neighbors in the office segment.
-    why: Traffic within a segment does not cross a boundary.
+      text: The page came out of a printer in the office segment.
+    why: So traffic from the guest phone got there.
   - do:
     - type: paragraph
-      text: 'Then follow the permitted crossings from the office: the file server on that port.'
-    why: The worm uses that port, so the rule lets its attempt through.
+      text: It shows one destination and one kind of traffic.
+    why: That is not evidence about each PC, so choice 1 claims too much.
   - do:
     - type: paragraph
-      text: Look for a rule that reaches the guest segment.
-    why: There is none, so the guest phones are out of reach.
+      text: The claim of being cut off is false as it stands.
+    why: The rule between the segments needs checking.
   answer:
   - type: paragraph
-    text: 4. The other office PCs, and the file server
+    text: 4. Some path from the guest segment into the office is open
 traps:
 - id: mixed-tools
   wrong: Using an address, a VLAN or a port limit to do another one’s job.

@@ -76,11 +76,11 @@ def _open_jack(printed):
 
 
 def _reachable_network(printed):
-    """The network heard outside, joined without a sign-in and holding the tills."""
+    """The network heard outside, joined without a sign-in and holding the registers."""
     fits = []
     for line in _items(printed):
         name, facts = line.split(": ", 1)
-        if facts.split("; ") == ["no sign-in", "tills on it", "heard in street"]:
+        if facts.split("; ") == ["no sign-in", "registers on it", "heard in street"]:
             fits.append(name)
     (found,) = fits
     return _option(printed, found)

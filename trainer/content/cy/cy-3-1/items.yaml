@@ -780,21 +780,18 @@ items:
       - type: paragraph
         text: 'Jobs print with changes: the gateway edits them on the way'
       feedback: The gateway delivers them to the laptop, and nothing reaches the printer to be printed.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: 'Jobs print as usual: the laptop takes a copy of each'
       feedback: That would need the laptop to forward the jobs. It passes nothing on.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
         text: 'Jobs do not print: they stop at the gateway'
       feedback: The gateway believes its changed table, so it delivers the jobs on to the laptop.
-      trap: wrong-table
   explanation:
   - type: paragraph
     text: Ask where the traffic ends up. It ends at the laptop, so the printer’s users lose the service.
@@ -818,7 +815,7 @@ items:
     variant: terminal
     text: 'device      IP    card
 
-      till        .20   ...1a
+      register        .20   ...1a
 
       scale       .31   ...2b
 
@@ -838,7 +835,7 @@ items:
       .40   ...4d'
   stem:
   - type: paragraph
-    text: Replies meant for the till now reach which device?
+    text: Replies meant for the register now reach which device?
   answer:
     kind: choice
     order: shuffle
@@ -847,9 +844,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The till
-      feedback: The table no longer pairs .20 with the till’s own card, 1a.
-      trap: wrong-table
+        text: The register
+      feedback: The table no longer pairs .20 with the register’s own card, 1a.
     - id: b
       correct: false
       content:
@@ -870,7 +866,7 @@ items:
       feedback: 4d stands against .40 alone.
   explanation:
   - type: paragraph
-    text: Follow the till’s address to the card the gateway now holds for it, then find whose card that is.
+    text: Follow the register’s address to the card the gateway now holds for it, then find whose card that is.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -908,7 +904,6 @@ items:
       - type: paragraph
         text: Send the clerk’s next visit to the imitation page again
       feedback: The server now gives the true address.
-      trap: wrong-table
     - id: c
       correct: false
       content:
@@ -962,21 +957,18 @@ items:
       - type: paragraph
         text: Set the gateway to drop requests sent by the web server
       feedback: The server sent none. The requests merely carry its address as sender.
-      trap: wrong-side
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Set the switch to accept one hardware address on each port
       feedback: That limits made-up addresses at a port. These requests go to a broadcast address.
-      trap: wrong-table
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Set the gateway to drop records sent by unknown DNS servers
       feedback: No name record is involved in pings and their replies.
-      trap: wrong-table
   explanation:
   - type: paragraph
     text: A smurf attack needs the gateway to hand one request to every device. Stop that step and the replies
@@ -988,8 +980,8 @@ items:
     kind: blind
 - id: cy-3-1-s17
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.1.A
@@ -1078,12 +1070,11 @@ items:
       - type: paragraph
         text: Both, since a flooded switch strips the encryption off
       feedback: A switch passes frames on as they are. It does not decrypt them.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Neither, since a switch sends each frame to one port
+        text: 'Neither: a switch sends each frame to one port'
       feedback: That is normal switching. This switch is flooded and sends out of every port.
   explanation:
   - type: paragraph
@@ -1125,14 +1116,12 @@ items:
       - type: paragraph
         text: The gateway’s table is unchanged, so what the PC sends goes straight to it
       feedback: The gateway’s entry for the PC is the one that was changed.
-      trap: wrong-table
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The switch floods its frames, so the laptop has a copy of them anyway
       feedback: Nothing says the switch is flooded.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
@@ -1189,7 +1178,6 @@ items:
       - type: paragraph
         text: sdahl’s and cbrodie’s
       feedback: sdahl opened the page, and no form from them is recorded.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
@@ -1248,14 +1236,12 @@ items:
       - type: paragraph
         text: Claim 500 hardware addresses, using the printer’s IP address
       feedback: The port accepts one. The other 499 are dropped.
-      trap: wrong-table
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Claim the printer’s IP address, using 500 hardware addresses
       feedback: The claim itself is possible, but the port drops the extra hardware addresses.
-      trap: wrong-table
   explanation:
   - type: paragraph
     text: A limit on hardware addresses stops flooding. It does not check which IP address a device says it has.
@@ -1314,7 +1300,6 @@ items:
       - type: paragraph
         text: Backup, web, files
       feedback: The backup server was reached from web, which therefore came first.
-      trap: wrong-side
   explanation:
   - type: paragraph
     text: Each compromised machine is the step to the next. Read the times and the source named on each line.
@@ -1355,9 +1340,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Nothing, since the jack takes the printer’s address alone
+        text: 'Nothing: the jack takes the printer’s address alone'
       feedback: The setting says any address. It limits how many, not which.
-      trap: wrong-side
     - id: c
       correct: false
       content:
@@ -1454,7 +1438,7 @@ items:
 
       J2    waiting room    switched off
 
-      J3    locked store    open
+      J3    locked closet   open
 
       J4    staff office    one listed card'
   stem:
@@ -1476,13 +1460,12 @@ items:
       - type: paragraph
         text: J2
       feedback: A switched-off jack connects nothing.
-      trap: wrong-side
     - id: c
       correct: false
       content:
       - type: paragraph
         text: J3
-      feedback: It is open, but a patient cannot get into the locked store.
+      feedback: It is open, but a patient cannot get into the locked closet.
       trap: wrong-side
     - id: d
       correct: false
@@ -1509,15 +1492,15 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: A bike shop wants to fix first the Wi-Fi that lets someone in the street reach its tills with the least
-      effort.
+    text: A bike shop wants to fix first the Wi-Fi that lets someone in the street reach its registers with the
+      least effort.
   - type: list
     style: unordered
     items:
-    - 'Staff: sign-in needed; tills on it; heard in street'
-    - 'Guest: no sign-in; no path to tills; heard in street'
-    - 'Workshop: no sign-in; tills on it; heard indoors'
-    - 'Stock: no sign-in; tills on it; heard in street'
+    - 'Staff: sign-in needed; registers on it; heard in street'
+    - 'Guest: no sign-in; no path to registers; heard in street'
+    - 'Workshop: no sign-in; registers on it; heard indoors'
+    - 'Stock: no sign-in; registers on it; heard in street'
   stem:
   - type: paragraph
     text: Which network should it fix first?
@@ -1530,31 +1513,30 @@ items:
       content:
       - type: paragraph
         text: Staff
-      feedback: The signal and the tills are there, but a stranger has to get past the sign-in.
+      feedback: The signal and the registers are there, but a stranger has to get past the sign-in.
       trap: wrong-side
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Guest
-      feedback: Anyone can join from the street, but it gives no path to the tills.
-      trap: more-than-shown
+      feedback: Anyone can join from the street, but it gives no path to the registers.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Workshop
-      feedback: It asks for nothing and holds the tills, but the street cannot hear it.
-      trap: wrong-side
+      feedback: It asks for nothing and holds the registers, but the street cannot hear it.
     - id: d
       correct: true
       content:
       - type: paragraph
         text: Stock
-      feedback: It can be heard outside, lets anyone join and has the tills on it.
+      feedback: It can be heard outside, lets anyone join and has the registers on it.
   explanation:
   - type: paragraph
-    text: 'Three things have to line up: the stranger hears the network, can join it, and finds the tills there.'
+    text: 'Three things have to line up: the stranger hears the network, can join it, and finds the registers
+      there.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1600,7 +1582,6 @@ items:
       - type: paragraph
         text: The file server is sending data out to someone on the internet
       feedback: These lines are packets arriving, not leaving.
-      trap: wrong-side
     - id: c
       correct: false
       content:
@@ -1614,7 +1595,6 @@ items:
       - type: paragraph
         text: Someone inside has changed the gateway’s table for the server
       feedback: No table is shown, and the packets come from the internet side.
-      trap: wrong-table
   explanation:
   - type: paragraph
     text: A firewall would refuse packets from outside that claim an inside address. Without one, an outsider
@@ -1655,21 +1635,18 @@ items:
       - type: paragraph
         text: The neighbor can read them but has no way to change them
       feedback: Defeating wireless encryption opens the traffic to tampering too.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Nothing, since the cafe’s firewall still faces the internet
+        text: Nothing, with the cafe’s firewall still facing the internet
       feedback: The neighbor comes in by radio and does not cross the internet firewall.
-      trap: wrong-side
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Nothing, since the neighbor is not inside the cafe
       feedback: The signal reaches the neighbor, which is all a radio attack needs.
-      trap: wrong-side
   explanation:
   - type: paragraph
     text: Wireless encryption was the only thing between the orders and anyone in range.
@@ -1717,7 +1694,6 @@ items:
       - type: paragraph
         text: AP 2
       feedback: The lobby and stage are both inside the secured space.
-      trap: wrong-side
     - id: c
       correct: true
       content:
@@ -1763,7 +1739,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Its neighbors on the LAN, with no firewall between them
+        text: Its neighbors on the LAN, since no firewall is between them
       feedback: The laptop is already inside, so its traffic to nearby machines does not cross the firewall.
     - id: b
       correct: false
@@ -1771,21 +1747,18 @@ items:
       - type: paragraph
         text: Nothing, since the firewall refuses connections from outside
       feedback: The malware did not come through the firewall and does not start outside.
-      trap: wrong-side
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Nothing, since the laptop was infected at home and not at work
+        text: 'Nothing: the laptop was infected at home and not at work'
       feedback: Where it was infected does not matter once it is on the network.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
         text: The machines that the firewall leaves open to the internet
       feedback: The firewall refuses connections from the internet, and the laptop sits beside the staff machines.
-      trap: wrong-side
   explanation:
   - type: paragraph
     text: A firewall at the edge guards the crossing. A compromised device inside is a stepping stone to the rest.
@@ -1825,21 +1798,18 @@ items:
       - type: paragraph
         text: The firewall lets file requests in from the internet
       feedback: The laptop was plugged in inside, so nothing came from the internet.
-      trap: wrong-side
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The Wi-Fi signal reaches past the meeting room wall
       feedback: The visitor used a cable.
-      trap: wrong-table
     - id: d
       correct: false
       content:
       - type: paragraph
         text: The DNS server holds a false record for the files
       feedback: No name led anyone to the wrong place.
-      trap: wrong-table
   explanation:
   - type: paragraph
     text: Plugging in was enough. Port security or a disabled jack would have stopped it there.
@@ -1858,11 +1828,11 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: A community center sets a meeting room port to allow one hardware address at a time. Visiting speakers
-      plug a small unmanaged switch into it, with a laptop and a projector behind.
+    text: A community center shuts off each wall jack that nothing is plugged into. Its staff move desks about
+      from time to time.
   stem:
   - type: paragraph
-    text: What will the setting cost the speakers?
+    text: What will this cost them?
   answer:
     kind: choice
     order: shuffle
@@ -1871,31 +1841,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: One of their two devices will be refused
-      feedback: The port sees two hardware addresses arriving through the small switch and allows one.
+        text: A jack has to be switched on before a moved desk can use it
+      feedback: A jack that is off connects nothing, whoever plugs into it.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Both devices will be refused, as the small switch is unknown
-      feedback: The setting counts addresses. It holds no list of approved equipment.
+        text: A PC that stays at its desk loses its link
+      feedback: Its jack has something plugged in and stays on.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Neither is refused, as the small switch counts as one device
-      feedback: The port sees the laptop’s and the projector’s own addresses.
-      trap: wrong-table
+        text: The guest Wi-Fi stops until the jacks are switched on
+      feedback: The Wi-Fi does not come through the empty wall jacks.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The next room’s port refuses devices while theirs are on
-      feedback: The limit is counted port by port, so other ports are not affected.
-      trap: more-than-shown
+        text: A visitor can use a jack that staff have just left
+      feedback: An empty jack is shut off, which is the point of the rule.
   explanation:
   - type: paragraph
-    text: A limit that stops floods of made-up addresses also counts honest extra devices.
+    text: Closing unused ways in also closes them to the people who later want them.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1911,14 +1879,14 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: 'A print shop wants nobody to be able to add a wireless box of their own to its staff network. Its plan:'
+    text: 'A dentist wants strangers in the street kept off the office Wi-Fi. The plan:'
   - type: list
     style: ordered
     items:
-    - Switch off the wall ports nothing uses
-    - Leave the waiting area port live on the staff network
-    - Set each used port to its listed device
-    - Check the ports against the list monthly
+    - Use WPA3 with a long passphrase
+    - Print the passphrase on the sign by the front door
+    - Put patients on a separate guest network
+    - Change the passphrase when a worker leaves
   stem:
   - type: paragraph
     text: Which step defeats the aim?
@@ -1931,28 +1899,28 @@ items:
       content:
       - type: paragraph
         text: Step 1
-      feedback: An unused port that is off cannot take a box.
+      feedback: A long passphrase with strong encryption keeps strangers out.
     - id: b
       correct: true
       content:
       - type: paragraph
         text: Step 2
-      feedback: Anyone waiting can plug a box into a live port that leads to the staff network.
+      feedback: Anyone passing the door can read the passphrase and join.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Step 3
-      feedback: A port held to its listed device refuses a box.
+      feedback: A separate network keeps patients away from the office machines.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Step 4
-      feedback: A regular check finds what was added. It does not let anything in.
+      feedback: It shuts out a worker who has left. It lets no stranger in.
   explanation:
   - type: paragraph
-    text: One open port within public reach is enough for someone to add a radio link onto the network.
+    text: A secret shown to the street is no longer a secret.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2003,7 +1971,6 @@ items:
       - type: paragraph
         text: 'Moderate: it tells a guest which bedrooms the hotel has'
       feedback: The panel unlocks bedrooms. That is far more than learning about them.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
@@ -2056,7 +2023,6 @@ items:
       - type: paragraph
         text: 'The second: it gives away more than the first'
       feedback: Both open the same store, so the harm is alike.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
@@ -2110,7 +2076,6 @@ items:
       - type: paragraph
         text: 'High: guests still reach the board over the same Wi-Fi'
       feedback: Reaching it to read its version is not reaching its settings.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
@@ -2123,7 +2088,6 @@ items:
       - type: paragraph
         text: 'High: a shop that had prices changed keeps that rating'
       feedback: A rating describes the weakness as it is now. Nothing says any price was changed.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: Rate what remains after the fix. Information about a system, with no way to change it, is the middle
@@ -2164,7 +2128,6 @@ items:
       - type: paragraph
         text: Confidentiality and integrity
       feedback: The invoice arrives unchanged, so integrity holds.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
@@ -2206,7 +2169,7 @@ items:
     columns:
     - Finding
     - Scanner
-    - What it takes and gives
+    - Takes and gives
     rows:
     - - J
       - Low
@@ -2275,7 +2238,7 @@ items:
 
       stock server    Critical
 
-      till            High
+      register        High
 
       booking screen  Medium
 
@@ -2297,7 +2260,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The till’s
+        text: The register’s
       feedback: It is High, but a guest cannot reach it.
     - id: c
       correct: true
@@ -2351,14 +2314,12 @@ items:
       - type: paragraph
         text: The scan ran on a Sunday, when the office PCs were off
       feedback: It ran on Tuesday.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The scan covered the guest network and not the office PCs
       feedback: 'That is the wrong way round: the office PCs were scanned.'
-      trap: wrong-side
     - id: d
       correct: false
       content:
@@ -2424,7 +2385,6 @@ items:
       - type: paragraph
         text: 'High: the controller has a port that takes a cable'
       feedback: The port is behind a locked door and using it takes knowledge, so it is not easy.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: Check ease and harm separately. Here they point different ways, which the rule puts in the middle.
@@ -2494,11 +2454,11 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: A cinema’s scanner report says to switch off an old protocol on its ticket server. The door scanners
-      can use nothing else until they are replaced in spring.
+    text: A cinema’s scanner report says to update the ticket server. The update restarts the server and takes
+      half an hour. Tickets are sold from 6 to 10 each evening.
   stem:
   - type: paragraph
-    text: What would following that advice today break?
+    text: What would running the update at 7 this evening break?
   answer:
     kind: choice
     order: shuffle
@@ -2507,31 +2467,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The door scanners lose their link to the ticket server
-      feedback: They depend on the old protocol until they are replaced.
+        text: Ticket sales, while the server restarts
+      feedback: The server is down for half an hour during selling time.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The office PCs lose their link to the ticket server
-      feedback: Nothing says the office PCs use the old protocol.
-      trap: more-than-shown
+        text: Ticket sales from tomorrow, once it is updated
+      feedback: The outage lasts half an hour, not from then on.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The office PCs lose their link to the door scanners
-      feedback: The protocol in question is on the ticket server’s link with the scanners.
-      trap: wrong-table
+        text: The record of tickets sold before 7
+      feedback: A restart does not erase what was stored.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Nothing, since the scanners are due to be replaced
-      feedback: Replacement is in spring. The advice would be followed today.
+        text: The scanner’s report on the ticket server
+      feedback: The report is already written.
   explanation:
   - type: paragraph
-    text: A recommended fix can have a price. See what still depends on the thing being removed.
+    text: A recommended fix can have a price, and the time it is applied sets how high.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2625,7 +2583,6 @@ items:
       - type: paragraph
         text: 'Block the switch: Telnet came back on after Tuesday'
       feedback: Today’s test finds the port closed.
-      trap: more-than-shown
     - id: d
       correct: false
       content:

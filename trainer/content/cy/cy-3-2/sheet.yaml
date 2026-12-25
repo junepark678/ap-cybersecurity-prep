@@ -68,87 +68,83 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A museum’s wireless policy says visitor traffic is kept apart from staff devices. Which setting puts
-      that written rule into force?
+    text: A shop’s access point is on the wall beside the street. It has a directional antenna that points out
+      of the window. Which change keeps more of the signal indoors?
   - type: paragraph
-    text: 1. A sign at the desk that names the staff network as private
+    text: 1. Turn off the access point’s beacons
   - type: paragraph
-    text: 2. A visitor network name that leads to its own segment
+    text: 2. Point the antenna into the shop
   - type: paragraph
-    text: 3. A line added to the policy that repeats the rule
+    text: 3. Point the antenna at a second window
   - type: paragraph
-    text: 4. A record of which visitors asked for the passphrase
+    text: 4. Raise the access point’s transmit power
   steps:
   - do:
     - type: paragraph
-      text: Separate the written rule from whatever carries it out.
-    why: A policy says what must happen. A technical control makes it happen.
+      text: Ask where the signal is sent now.
+    why: A directional antenna sends most of it where it points.
   - do:
     - type: paragraph
-      text: Look for the choice that changes where visitor traffic can go.
-    why: A sign, a second sentence and a record leave the traffic where it was.
+      text: Turning it inward moves the signal away from the street.
+    why: Beacons only announce the name, and more power carries farther.
   answer:
   - type: paragraph
-    text: 2. A visitor network name that leads to its own segment
+    text: 2. Point the antenna into the shop
 - level: medium
   prompt:
   - type: paragraph
-    text: A dairy’s router policy asks for firmware on a release the vendor still supports. The router runs release
-      5.3, and the vendor supports 5.x until the end of next month. What should the audit record?
+    text: A dairy’s VPN asks for a password and a code from the worker’s phone. A worker loses the phone. What
+      happens at the next sign-in?
   - type: paragraph
-    text: 1. A failure today, as a newer release exists
+    text: 1. The password alone gets them in, as they still know it
   - type: paragraph
-    text: 2. A pass, with nothing further to plan
+    text: 2. Whoever finds the phone can sign in with the phone alone
   - type: paragraph
-    text: 3. A failure today, as support has an end date
+    text: 3. The VPN drops the phone step for that worker
   - type: paragraph
-    text: 4. A pass today, with an update due before support ends
+    text: 4. They cannot sign in until another second factor is set up
   steps:
   - do:
     - type: paragraph
-      text: Test the line as written, on today’s date.
-    why: 5.x is still supported, so the router meets the line.
+      text: 'List what the sign-in asks for: something known and something held.'
+    why: The worker now has only the first.
   - do:
     - type: paragraph
-      text: Look for anything that will change the result.
-    why: Support ends next month, and 5.3 would then fail the same line.
-  - do:
-    - type: paragraph
-      text: Record both facts.
-    why: A pass that has a known end date needs a planned change.
+      text: The finder has the second and not the first.
+    why: Neither has both, so neither gets in.
   answer:
   - type: paragraph
-    text: 4. A pass today, with an update due before support ends
+    text: 4. They cannot sign in until another second factor is set up
 - level: hard
   prompt:
   - type: paragraph
-    text: 'A firm’s VPN checks these lines top first and stops at the first that fits. 1: Role is staff: admit.
-      2: Account closed: refuse. 3: Anything else: refuse. A former worker’s closed account, still marked staff,
-      gets in. Which change fixes it?'
+    text: A dairy’s router policy takes changes from the management network alone. Each change in this month’s
+      log came from that network. The router’s settings also accept changes from the guest network. Is the requirement
+      met?
   - type: paragraph
-    text: 1. Move the closed account line above the staff line
+    text: '1. No: the router would accept a change the policy forbids'
   - type: paragraph
-    text: 2. Move the last line above the staff line
+    text: '2. Yes: this month’s changes came from the right network'
   - type: paragraph
-    text: 3. Delete the closed account line, which is not used
+    text: '3. Yes: the guest network has not made a change yet'
   - type: paragraph
-    text: 4. Add a second staff line below the last line
+    text: '4. No: the log shows a change from a guest'
   steps:
   - do:
     - type: paragraph
-      text: Follow the closed account down the list.
-    why: Its role is staff, so line 1 fits and the list stops there.
+      text: Separate what has happened from what the router allows.
+    why: A policy sets what the router must accept and refuse.
   - do:
     - type: paragraph
-      text: Line 2 would refuse it but is not reached.
-    why: Order decides which line gets to speak.
+      text: The log shows no bad change this month.
+    why: That does not stop one tomorrow, so choice 4 misreads it.
   - do:
     - type: paragraph
-      text: Put the refusal first. Moving line 3 up would refuse staff and others alike.
-    why: Current staff still reach the staff line.
+      text: 'Read the setting: guests are accepted.'
+    why: The router does not enforce the policy.
   answer:
   - type: paragraph
-    text: 1. Move the closed account line above the staff line
+    text: '1. No: the router would accept a change the policy forbids'
 - level: hard
   prompt:
   - type: paragraph

@@ -67,60 +67,53 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A single computer on a youth club’s network sends the club’s web server so many requests that members
-      cannot load the booking page. Which term fits best?
+    text: An intruder who holds a reception PC at a youth club uses it to sign in to the club’s file server. What
+      is this step called?
   - type: paragraph
-    text: 1. Distributed denial of service
+    text: 1. Network mapping
   - type: paragraph
-    text: 2. A smurf attack
+    text: 2. Credential harvesting
   - type: paragraph
-    text: 3. Denial of service
+    text: 3. Lateral movement
   - type: paragraph
-    text: 4. DNS poisoning
+    text: 4. MAC spoofing
   steps:
   - do:
     - type: paragraph
-      text: 'Ask what the members lose: the page does not load.'
-    why: Losing the use of a service is denial of service.
+      text: Ask where the intruder was and where they are now.
+    why: They have moved from one machine inside to another.
   - do:
     - type: paragraph
-      text: Count the sources. One computer sends the requests.
-    why: A distributed attack uses many devices, so choice 1 does not fit.
-  - do:
-    - type: paragraph
-      text: Look for echo requests in a victim’s name, or a changed name record.
-    why: There are neither, so choices 2 and 4 do not fit.
+      text: Mapping finds out which machines exist, and harvesting collects sign-in details.
+    why: Neither is the move itself, and no hardware address is copied.
   answer:
   - type: paragraph
-    text: 3. Denial of service
+    text: 3. Lateral movement
 - level: medium
   prompt:
   - type: paragraph
-    text: A surveyor’s office finds three wireless boxes. Which one is a rogue access point?
+    text: A theater’s booking site is flooded from thousands of addresses. The team blocks the busiest one. What
+      should they expect?
   - type: paragraph
-    text: 1. One cabled into the office network by a worker who did not ask
+    text: 1. The flood carries on from the other addresses
   - type: paragraph
-    text: 2. A cafe’s box next door, heard at the office windows
+    text: 2. The flood stops, as its main source is gone
   - type: paragraph
-    text: 3. The office’s listed guest box in the hallway
+    text: 3. The flood turns into a smurf attack on the team
   - type: paragraph
-    text: 4. A visitor’s phone joined to the guest network
+    text: 4. The site’s name starts to point somewhere else
   steps:
   - do:
     - type: paragraph
-      text: Ask which of them lets devices onto the office network.
-    why: A rogue access point is a way into the network that nobody approved.
+      text: Count the sources. There are thousands, so this is distributed.
+    why: No one source carries the attack.
   - do:
     - type: paragraph
-      text: The cafe’s box can be heard but is cabled to the cafe’s network.
-    why: Being in range does not connect it to the office.
-  - do:
-    - type: paragraph
-      text: The listed box was approved, and the phone is a user of a network, not a way into it.
-    why: What is left is the box a worker added without asking.
+      text: Blocking one address removes that share alone.
+    why: Nothing about a block changes the kind of attack or a name record.
   answer:
   - type: paragraph
-    text: 1. One cabled into the office network by a worker who did not ask
+    text: 1. The flood carries on from the other addresses
 - level: hard
   prompt:
   - type: paragraph

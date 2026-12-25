@@ -754,16 +754,6 @@ def _over_limit(printed):
     return _option(printed, f"Port {found}")
 
 
-def _lower_range(printed):
-    first, last = re.search(r"lab A gets \.(\d+) to \.(\d+)", _words(printed)).groups()
-    (found,) = [
-        key
-        for key, content in printed.options.items()
-        if int(first) <= int(content[0]["text"].rsplit(".", 1)[1]) <= int(last)
-    ]
-    return found
-
-
 def _neighbors(printed):
     """The other devices in the segment of the one the worm takes over."""
     taken = re.search(r"takes over the (.+?)\.", _words(printed)).group(1)
@@ -794,14 +784,6 @@ def _exposure(printed):
     return _option(printed, ", ".join(zone for zone, _ in order).capitalize())
 
 
-def _shared_range(printed):
-    """Listed devices in the range of 64 that holds the intruder's."""
-    text = _words(printed)
-    size = int(re.search(r"into ranges of (\d+)", text).group(1))
-    held = int(re.search(r"holds the device at \.(\d+)", text).group(1))
-    return str(sum(int(last[1:]) // size == held // size for _, last in _cells(printed)))
-
-
 def _unlisted(printed):
     """The log entry that no rule allows."""
     text = _words(printed)
@@ -823,10 +805,8 @@ def _unlisted(printed):
 CHECKS = {
     "s14": _quarter,
     "s17": _over_limit,
-    "s19": _lower_range,
     "s21": _neighbors,
     "s23": _overlap,
     "s26": _exposure,
-    "s40": _shared_range,
     "s42": _unlisted,
 }

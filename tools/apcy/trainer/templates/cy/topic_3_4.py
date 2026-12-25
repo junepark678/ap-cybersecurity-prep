@@ -445,12 +445,14 @@ def _crossed(printed):
     return _option(printed, f"{wall[start]} and {wall[end]}")
 
 
-def _left_out(printed):
-    source = re.search(r"written ([\d./]+)\.$", _page(printed)).group(1).rstrip(".")
-    (found,) = [
-        key for key, content in printed.options.items() if not _within(content[0]["text"], source)
-    ]
-    return found
+def _carries(printed):
+    """A rule read back in plain words."""
+    action, way, _, port, _ = _code(printed).groups()
+    service = {"22": "SSH", "23": "Telnet"}[port]
+    who, turn = ("outside", "inward") if way == "inbound" else ("inside", "outward")
+    if action != "Deny":
+        raise ValueError("the rule does not deny")
+    return _option(printed, f"No {who} computer may open {service} {turn}")
 
 
 def _new_first(printed):
@@ -633,7 +635,7 @@ CHECKS = {
     "s24": _outward,
     "s25": _dead_rule,
     "s27": _crossed,
-    "s29": _left_out,
+    "s29": _carries,
     "s30": _new_first,
     "s31": _lookups,
     "s32": _wrong_field,

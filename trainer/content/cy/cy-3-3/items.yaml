@@ -729,14 +729,12 @@ items:
       - type: paragraph
         text: Two screened subnets
       feedback: A screened subnet is a zone for public services, set off by a firewall.
-      trap: mixed-tools
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Two port security limits
       feedback: Port security caps the addresses on a port. It does not group ports.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: Grouping switch ports logically is a VLAN. Dividing addresses is subnetting.
@@ -775,21 +773,18 @@ items:
       - type: paragraph
         text: A private internal network
       feedback: The internal network is what the DMZ is kept apart from.
-      trap: public-need
     - id: c
       correct: false
       content:
       - type: paragraph
         text: A staff VLAN
       feedback: A staff VLAN groups workers’ ports. It is not where outsiders connect.
-      trap: public-need
     - id: d
       correct: false
       content:
       - type: paragraph
         text: A port security zone
       feedback: Port security is a limit on a switch port, not a zone.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: 'DMZ and screened subnet name one pattern: a filtered zone for services outsiders need.'
@@ -845,10 +840,11 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A hotel runs these four systems. Guests book rooms from home on one of them.
+    text: A museum has a staff subnet and an exhibits subnet. A curator’s PC in one must reach a file server in
+      the other.
   stem:
   - type: paragraph
-    text: Which belongs in the screened subnet?
+    text: What does that traffic pass through?
   answer:
     kind: choice
     order: shuffle
@@ -857,32 +853,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The booking web page
-      feedback: People on the internet have to reach it.
+        text: A router
+      feedback: Traffic between subnets goes to a router, where it can be filtered.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The staff rota file server
-      feedback: Staff use it from inside.
-      trap: public-need
+        text: The switch’s port security
+      feedback: That limits the addresses on a port. It passes nothing between subnets.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The records of guests’ passports
-      feedback: It is sensitive and no one outside needs to reach it.
-      trap: public-need
+        text: A screened subnet
+      feedback: That is a zone for public services.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The door lock controller
-      feedback: Nothing on the internet needs to open a connection to it.
-      trap: public-need
+        text: A wireless access point
+      feedback: Both machines can be wired, and the access point does not join the subnets.
   explanation:
   - type: paragraph
-    text: The screened subnet is for what outsiders connect to.
+    text: Subnets are separate address ranges, and a router carries traffic from one to another.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -911,13 +904,13 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: In a public-facing segment, as strangers handle it
+        text: In a public-facing segment, since strangers handle it
       feedback: Anyone may tamper with it, so it should sit apart from what it has no need to reach.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: In the staff VLAN, since the theater owns it
+        text: In the staff VLAN, because the theater owns it
       feedback: Ownership does not make it safe. Passers-by handle it.
       trap: public-need
     - id: c
@@ -1070,13 +1063,13 @@ items:
   tags:
     lo:
     - 3.3.A
-    code: 2.D
+    code: 2.A
   passage:
   - type: paragraph
-    text: 'A school splits 10.63.40.0/24: lab A gets .0 to .127 and lab B gets .128 to .255.'
+    text: A technician is asked what network segmentation means.
   stem:
   - type: paragraph
-    text: Which device is in lab A’s range?
+    text: Which is an example of it?
   answer:
     kind: choice
     order: shuffle
@@ -1085,35 +1078,34 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Scanner, 10.63.40.90
-      feedback: 90 is between 0 and 127.
+        text: Splitting one network into parts with filtering between
+      feedback: Segmentation divides a larger network into smaller isolated portions.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Printer, 10.63.40.128
-      feedback: 128 is the first address of lab B.
+        text: Adding a second password to each account
+      feedback: That changes how people sign in, not how the network is divided.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Tablet, 10.63.40.200
-      feedback: 200 is in the upper half.
+        text: Encrypting the traffic on one shared network
+      feedback: Encrypted traffic still shares one network.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Projector, 10.63.40.140
-      feedback: 140 is past 127.
+        text: Copying the files of each PC to a backup server
+      feedback: A backup copies data. It divides nothing.
   explanation:
   - type: paragraph
-    text: Compare the last number with where each range starts and ends.
+    text: To segment is to split.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: cy.topic_3_3:s19
+    kind: blind
 - id: cy-3-3-s20
   rev: 1
   difficulty: easy
@@ -1144,21 +1136,18 @@ items:
       - type: paragraph
         text: The internal network is the more exposed of the two
       feedback: The public does not connect to it directly.
-      trap: public-need
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Both are equally exposed, as each sits behind a firewall
       feedback: A firewall can apply very different rules to each.
-      trap: public-need
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Neither is exposed, as each has its own address range
       feedback: An address range protects nothing without rules, and the public reaches the screened subnet.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: Zones get different rules. The one that serves outsiders ranks lower in protection.
@@ -1232,11 +1221,11 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: Port security on a desk port is set to allow 1000 addresses. A laptop on that port sends frames under
-      900 made-up addresses.
+    text: A faulty card in a lab PC floods the lab subnet with traffic meant for that subnet. A router separates
+      the lab from the office subnet.
   stem:
   - type: paragraph
-    text: What does the setting do about them?
+    text: What do the office PCs find?
   answer:
     kind: choice
     order: shuffle
@@ -1245,31 +1234,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: It lets them in, since 900 is within the limit
-      feedback: The cap is not reached, so nothing is refused and the table still fills.
+        text: Their subnet carries on, as the flood stays in the lab
+      feedback: Local traffic is kept within its subnet.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: It drops the frames after the first, as made-up
-      feedback: Port security counts addresses. It does not tell real from made-up.
-      trap: mixed-tools
+        text: Their subnet is flooded too, as the router copies it on
+      feedback: Traffic meant for the lab subnet is not sent into the office subnet.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: It drops the frames, since a desk has one computer
-      feedback: The switch applies the number it was given, not what a desk usually holds.
+        text: Their addresses change, as the lab’s are in use
+      feedback: A flood does not hand out new addresses.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It moves the laptop to another VLAN by itself
-      feedback: A limit on addresses does not change a port’s VLAN.
-      trap: mixed-tools
+        text: Their link to the router is cut by the lab’s VLAN
+      feedback: Nothing cuts the office’s link.
   explanation:
   - type: paragraph
-    text: A limit protects as much as its number does. Set it from the devices that really share the port.
+    text: Dividing a network keeps trouble in one part from spreading to the others.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1381,14 +1368,12 @@ items:
       - type: paragraph
         text: The database would start to answer requests from the public
       feedback: The move places the two together. It does not publish the database.
-      trap: public-need
     - id: d
       correct: false
       content:
       - type: paragraph
         text: The database’s addresses would change to public ones
       feedback: Moving a server into the network does not give its neighbors new addresses.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: A public service is the likeliest to be attacked, so what it can reach matters.
@@ -1443,14 +1428,12 @@ items:
       - type: paragraph
         text: An intruder on port 7 read the frames of other ports
       feedback: Nothing shows other ports’ traffic reaching port 7.
-      trap: wrong-crossing
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Someone moved port 7 into a different VLAN
       feedback: No line concerns a VLAN.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: The log records an address count, not who was there or why.
@@ -1481,7 +1464,7 @@ items:
       - anyone on the internet
     - - camera store
       - 40 staff
-    - - rota and pay
+    - - schedule and pay
       - 40 staff, 12 agency
   stem:
   - type: paragraph
@@ -1494,26 +1477,26 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Ticket site, rota and pay, camera store, notice board
+        text: Ticket site, schedule and pay, camera store, notice board
       feedback: The public, then 52 people, then 40, then 3.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Ticket site, notice board, camera store, rota and pay
+        text: Ticket site, notice board, camera store, schedule and pay
       feedback: The notice board takes 3 people, the fewest of all.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Rota and pay, ticket site, camera store, notice board
+        text: Schedule and pay, ticket site, camera store, notice board
       feedback: Anyone on the internet is a wider set than 52 named people.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Ticket site, camera store, rota and pay, notice board
-      feedback: Rota and pay takes 52 people, more than the camera store’s 40.
+        text: Ticket site, camera store, schedule and pay, notice board
+      feedback: Schedule and pay takes 52 people, more than the camera store’s 40.
   explanation:
   - type: paragraph
     text: Count who may connect to each zone, and ignore how important its name sounds.
@@ -1554,21 +1537,18 @@ items:
       - type: paragraph
         text: Move the server to the office network for its rules
       feedback: That would put a public service beside the office machines.
-      trap: public-need
     - id: c
       correct: false
       content:
       - type: paragraph
         text: 'Nothing: the office’s stricter rules cover the server too'
       feedback: The server is in the screened subnet, under that zone’s rules.
-      trap: wrong-crossing
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Block the public from the server, as the zone is loose
       feedback: The public is who the page is for.
-      trap: public-need
   explanation:
   - type: paragraph
     text: A less protected zone for public services is the design working.
@@ -1639,8 +1619,9 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A gym splits its network into a member segment and a till segment. The router passes any traffic between
-      them, and each gets the same switch settings. The manager calls the till segment “the secure zone”.
+    text: A gym splits its network into a member segment and a register segment. The router passes any traffic
+      between them, and each gets the same switch settings. The manager calls the register segment “the secure
+      zone”.
   stem:
   - type: paragraph
     text: What is wrong with that name?
@@ -1660,19 +1641,17 @@ items:
       - type: paragraph
         text: It has no address range that is separate from the members’
       feedback: Separate ranges alone would not make it stricter.
-      trap: mixed-tools
     - id: c
       correct: false
       content:
       - type: paragraph
         text: It has no web server that the public can connect to
       feedback: A public server would be a reason for a less protected zone.
-      trap: public-need
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It has no port that is free for a further till
+        text: It has no port that is free for a further register
       feedback: Spare ports have no bearing on how strongly a zone is protected.
   explanation:
   - type: paragraph
@@ -1720,14 +1699,12 @@ items:
       - type: paragraph
         text: The desk PC’s link to the office
       feedback: The desk PC stays in the office VLAN.
-      trap: wrong-crossing
     - id: d
       correct: false
       content:
       - type: paragraph
         text: The cameras’ supply of power
       feedback: A VLAN is a logical group. It does not change wiring or power.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: Isolation stops wanted crossings too, until each one needed is permitted.
@@ -1781,7 +1758,6 @@ items:
       - type: paragraph
         text: Move the office PCs into a screened subnet
       feedback: That zone is for public services, and it would expose the office.
-      trap: public-need
   explanation:
   - type: paragraph
     text: Pick the tool that separates devices on a shared switch.
@@ -1941,7 +1917,6 @@ items:
       - type: paragraph
         text: The sensors’ old software gets updated
       feedback: A boundary changes no software.
-      trap: mixed-tools
     - id: d
       correct: false
       content:
@@ -1988,7 +1963,6 @@ items:
       - type: paragraph
         text: Use the flaw to reach the staff PCs from the server
       feedback: The server may open no connection inward.
-      trap: wrong-crossing
     - id: c
       correct: false
       content:
@@ -2040,7 +2014,6 @@ items:
       - type: paragraph
         text: Recorder to the guard’s PC, TCP 443
       feedback: The guard’s PC opens the connection, so this rule does not let it begin.
-      trap: wrong-crossing
     - id: c
       correct: false
       content:
@@ -2092,21 +2065,18 @@ items:
       - type: paragraph
         text: Web page and database both in the screened subnet
       feedback: The public does not connect to the database, so it need not be exposed.
-      trap: public-need
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Database in the screened subnet, web page inside
       feedback: That exposes the database and hides the service the public needs.
-      trap: public-need
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Web page and database both in the office VLAN
       feedback: It places a public service among the staff machines.
-      trap: public-need
   explanation:
   - type: paragraph
     text: Place each system by who has to reach it, even when two of them work together.
@@ -2117,19 +2087,19 @@ items:
     kind: blind
 - id: cy-3-3-s38
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.3.A
     code: 2.C
   passage:
   - type: paragraph
-    text: A café’s guest Wi-Fi is VLAN 40 with 10.63.40.0/24. Its tills are VLAN 30 with 10.63.30.0/24. A guest
-      gives their phone the address 10.63.30.250. The port and VLAN stay as they were.
+    text: A café’s guest Wi-Fi is VLAN 40 with 10.63.40.0/24. Its registers are VLAN 30 with 10.63.30.0/24. A
+      guest gives their phone the address 10.63.30.250. The port and VLAN stay as they were.
   stem:
   - type: paragraph
-    text: Can the phone now talk to a till directly?
+    text: Can the phone now talk to a register directly?
   answer:
     kind: choice
     order: shuffle
@@ -2144,8 +2114,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Yes: it now shares the tills’ address range'
-      feedback: Sharing a range does not put it on the tills’ VLAN.
+        text: 'Yes: it now shares the registers’ address range'
+      feedback: Sharing a range does not put it on the registers’ VLAN.
       trap: mixed-tools
     - id: c
       correct: false
@@ -2160,7 +2130,6 @@ items:
       - type: paragraph
         text: 'No: the switch puts its old address back'
       feedback: A switch does not rewrite the address a device gives itself.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: Addresses group by range and VLANs by switch port. Changing one does not change the other.
@@ -2179,13 +2148,13 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A museum’s gallery PCs, guides’ tablets and till sit on two floors. The tills handle cards. Guides’
-      tablets and gallery PCs need the exhibit server. One switch serves both floors.
+    text: A museum’s gallery PCs, guides’ tablets and registers sit on two floors. The registers handle cards.
+      Guides’ tablets and gallery PCs need the exhibit server. One switch serves both floors.
   - type: list
     style: unordered
     items:
-    - 'Ground floor: 2 gallery PCs, 1 till'
-    - 'First floor: 2 gallery PCs, 1 till, 4 tablets'
+    - 'Ground floor: 2 gallery PCs, 1 register'
+    - 'First floor: 2 gallery PCs, 1 register, 4 tablets'
   stem:
   - type: paragraph
     text: Which grouping into VLANs fits?
@@ -2197,27 +2166,26 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Tills in one, gallery PCs and tablets in another
+        text: Registers in one, gallery PCs and tablets in another
       feedback: Devices that need the same things and carry the same risk go together.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Ground floor in one, first floor in another
-      feedback: Each floor would still put a till beside the gallery PCs.
-      trap: public-need
+      feedback: Each floor would sregister put a register beside the gallery PCs.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Tills and gallery PCs in one, tablets in another
-      feedback: The tills would share a segment with machines that have no need of them.
+        text: Registers and gallery PCs in one, tablets in another
+      feedback: The registers would share a segment with machines that have no need of them.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: PCs in one, tablets in a second, one till with each
-      feedback: That splits the tills and leaves card data beside other devices.
+        text: PCs in one, tablets in a second, one register with each
+      feedback: That splits the registers and leaves card data beside other devices.
   explanation:
   - type: paragraph
     text: Group by what devices need to reach and what would follow if one were taken, not by where they sit.
@@ -2228,59 +2196,62 @@ items:
     kind: blind
 - id: cy-3-3-s40
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.3.A
     code: 2.D
   passage:
   - type: paragraph
-    text: 'A studio splits 10.63.20.0/24 into ranges of 64: .0 to .63, .64 to .127, and so on. Traffic between
-      ranges is filtered. An intruder holds the device at .70.'
-  - type: table
-    columns:
-    - Device
-    - Last number
-    rows:
-    - - editing PC
-      - '.66'
-    - - scanner
-      - '.100'
-    - - backup box
-      - '.127'
-    - - payroll PC
-      - '.128'
-    - - router port
-      - '.20'
-    - - printer
-      - '.200'
+    text: 'A community hall will move one group a night to its own segment. Its rule: what the public can touch
+      goes first, then what handles cards, then the rest.'
+  - type: list
+    style: unordered
+    items:
+    - 'J: the office printers'
+    - 'K: the card readers'
+    - 'L: the lobby booking kiosk'
+    - 'M: the payroll PC'
   stem:
   - type: paragraph
-    text: How many of these listed devices share the intruder’s range?
+    text: Which order of the first two nights and after follows the rule?
   answer:
-    kind: numeric
-    accept:
-    - '3'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '2'
-      feedback: .127 is the last address of the range, so the backup box is in it.
-    - value: '4'
-      feedback: .128 starts the next range.
-    - value: '6'
-      feedback: Traffic between ranges is filtered. Count the range that holds .70.
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: L, K, then J and M
+      feedback: The kiosk is public, the readers handle cards and the rest follow.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: K, L, then J and M
+      feedback: The card readers are not what the public touches.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: K, M, then L and J
+      feedback: The payroll PC handles no cards, and the public kiosk is left waiting.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: L, M, then K and J
+      feedback: The payroll PC handles no cards. The card readers come second.
   explanation:
   - type: paragraph
-    text: .70 is in .64 to .127, and so are .66, .100 and .127.
+    text: Apply the rule’s steps in the order it gives them.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: cy.topic_3_3:s40
+    kind: blind
 - id: cy-3-3-s41
   rev: 1
   difficulty: hard
@@ -2312,7 +2283,6 @@ items:
       - type: paragraph
         text: That firewall cannot filter traffic for a DMZ
       feedback: A DMZ is built with firewall zones and rules.
-      trap: mixed-tools
     - id: c
       correct: false
       content:
@@ -2325,7 +2295,6 @@ items:
       - type: paragraph
         text: The internal network has no firewall in front of it
       feedback: Nothing says so, and the inside does not take public connections.
-      trap: wrong-crossing
   explanation:
   - type: paragraph
     text: Being behind a firewall says little until you read what the firewall lets through.
@@ -2530,21 +2499,18 @@ items:
       - type: paragraph
         text: Put the two office PCs in their own filtered segment
       feedback: The controllers would stay beside the boaters’ devices.
-      trap: wrong-crossing
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Put the two controllers in one segment with the Wi-Fi
       feedback: That keeps them beside the source of the infections.
-      trap: wrong-crossing
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Limit the boaters’ Wi-Fi port to one hardware address
       feedback: All boaters arrive through one port, so this cuts off the Wi-Fi’s users and parts nothing.
-      trap: mixed-tools
   explanation:
   - type: paragraph
     text: Put the boundary around the likeliest source, between it and all that matters.

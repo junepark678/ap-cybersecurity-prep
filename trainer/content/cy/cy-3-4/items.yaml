@@ -632,11 +632,10 @@ items:
     code: 2.A
   passage:
   - type: paragraph
-    text: A gallery wants its firewall to admit a reply from outside only when it matches a request that someone
-      inside has made.
+    text: A college’s leaflet on firewalls mentions deep packet inspection.
   stem:
   - type: paragraph
-    text: Which is the least advanced firewall type that can do this?
+    text: What does that feature add to filtering by header?
   answer:
     kind: choice
     order: shuffle
@@ -645,30 +644,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: A stateful firewall
-      feedback: It keeps a record of connections and can check a reply against it.
+        text: It looks past the basic headers at what a packet carries
+      feedback: It examines more than the addresses, ports and protocol.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: A stateless firewall
-      feedback: It reads one packet’s header and remembers no request.
-      trap: remembers
+        text: It remembers which connections have been made
+      feedback: That is stateful filtering.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: A next-generation firewall
-      feedback: It can do this, but it is not the least advanced that can.
+        text: It limits the hardware addresses on each port
+      feedback: That is port security on a switch.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A switch with port security
-      feedback: That counts hardware addresses on a port. It tracks no connections.
+        text: It sets the order in which the rules are read
+      feedback: Rules are read from the top whatever the features.
   explanation:
   - type: paragraph
-    text: Matching a reply to a request needs connection state, which stateful filtering adds.
+    text: Deep packet inspection is a next-generation feature that examines more than headers.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -836,10 +834,10 @@ items:
     code: 2.A
   passage:
   - type: paragraph
-    text: A PC in the office segment asks a website on the internet for a page.
+    text: A firewall works from an access control list.
   stem:
   - type: paragraph
-    text: Seen from the office segment’s firewall, which way is the request going?
+    text: Who writes the rules in that list?
   answer:
     kind: choice
     order: shuffle
@@ -848,29 +846,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Outbound
-      feedback: It is leaving the segment that the firewall protects.
+        text: The network administrators
+      feedback: They write the rules that decide what may cross.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Inbound
-      feedback: The reply that comes back would be inbound.
+        text: The firewall’s maker, before it is sold
+      feedback: A maker cannot know which traffic this network wants.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Both at once
-      feedback: The request is a message in one direction. The reply is another.
+        text: Each user, for their own computer’s traffic
+      feedback: The list governs a boundary and is not set user by user.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Neither, as it is a request
-      feedback: A request still crosses the boundary in one direction.
+        text: The internet provider, for each customer
+      feedback: The provider carries traffic. It does not write this list.
   explanation:
   - type: paragraph
-    text: 'Name the protected area first: leaving it is outbound.'
+    text: The list records the organization’s own choices about its traffic.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1067,7 +1065,6 @@ items:
       - type: paragraph
         text: Deny inbound TCP port 443 from 10.63.27.0/24;
       feedback: Port 443 is not SSH.
-      trap: too-broad
     - id: d
       correct: false
       content:
@@ -1127,7 +1124,6 @@ items:
       - type: paragraph
         text: A rule allowing port 443 from one block
       feedback: The public comes from anywhere, so this shuts most of them out.
-      trap: too-broad
   explanation:
   - type: paragraph
     text: A header and a connection record cannot tell a harmful request from a harmless one.
@@ -1202,7 +1198,7 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: 'A firewall stops at the first rule that fits. A packet arrives: inbound TCP port 22 from 10.63.110.5.'
+    text: 'A firewall stops at the first rule that fits. A packet arrives: inbound UDP port 53 from 10.63.10.5.'
   - type: list
     style: ordered
     items:
@@ -1222,29 +1218,28 @@ items:
       content:
       - type: paragraph
         text: Rule 1
-      feedback: 110 is not 10, so the source is outside rule 1’s block.
+      feedback: The source is in rule 1’s block, but rule 1 is for TCP port 22.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Rule 2
-      feedback: 110 is not 11, so the source is outside rule 2’s block.
-      trap: intent-over-order
+      feedback: Rule 2 is for TCP port 22 and another block.
     - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Rule 3
-      feedback: Rule 3 is for UDP port 53.
-    - id: d
       correct: true
       content:
       - type: paragraph
+        text: Rule 3
+      feedback: It is for UDP port 53 from any source, and rules 1 and 2 do not fit.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
         text: Rule 4
-      feedback: The packet misses the first three and fits the last.
+      feedback: Rule 3 fits first, so rule 4 is not read.
   explanation:
   - type: paragraph
-    text: A /24 keeps all three leading numbers fixed. 10.63.110.x is in neither block.
+    text: Each field of a rule must fit. A source that fits one rule does not make the rule fit.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1595,41 +1590,44 @@ items:
     code: 2.A
   passage:
   - type: paragraph
-    text: A rule’s source is written 10.63.41.0/24.
+    text: An outbound list begins with this rule. Telnet uses TCP port 23.
+  - type: code
+    variant: code
+    text: Deny outbound TCP port 23 from ALL;
   stem:
   - type: paragraph
-    text: Which address does that source leave out?
+    text: What does it carry out?
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
       correct: false
       content:
       - type: paragraph
-        text: 10.63.41.0
-      feedback: The block starts at .0.
+        text: No outside computer may open Telnet inward
+      feedback: The rule is for outbound traffic.
     - id: b
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: 10.63.41.128
-      feedback: 128 is within 0 to 255.
+        text: No inside computer may open Telnet outward
+      feedback: It denies, outbound, TCP port 23 from any source.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 10.63.41.255
-      feedback: The block ends at .255.
+        text: No inside computer may open SSH outward
+      feedback: SSH is on port 22.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: 10.63.42.1
-      feedback: The third number is 42, and a /24 keeps it at 41.
+        text: Inside computers may open Telnet and nothing else
+      feedback: The rule denies Telnet. It allows nothing.
   explanation:
   - type: paragraph
-    text: A /24 is the 256 addresses that share the first three numbers.
+    text: Read the action, the direction, the port and the source in turn.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1672,14 +1670,13 @@ items:
       - type: paragraph
         text: It takes the web page from those outside the block
       feedback: Sources outside 10.63.28.0/24 miss the new rule.
-      trap: too-broad
     - id: c
       correct: false
       content:
       - type: paragraph
         text: It leaves 10.63.28.5 its SSH through rule 1
       feedback: Rule 1 is no longer first, and the packet stops at the new rule.
-      trap: order-ignored
+      trap: intent-over-order
     - id: d
       correct: false
       content:
@@ -1847,7 +1844,6 @@ items:
       - type: paragraph
         text: A deny for port 23, placed below rule 3
       feedback: It would never be read, and it is not needed.
-      trap: order-ignored
     - id: c
       correct: false
       content:
@@ -2205,7 +2201,6 @@ items:
       - type: paragraph
         text: Office firewall, rule 2
       feedback: The request is decided at rule 1, before this.
-      trap: order-ignored
     - id: c
       correct: false
       content:
@@ -2229,19 +2224,19 @@ items:
     hook: cy.topic_3_4:s39
 - id: cy-3-4-s40
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.4.C
     code: 2.B
   passage:
   - type: paragraph
-    text: An infected reception PC is attacking the PC beside it. Both are on one segment. Each segment has its
-      own firewall, and the internet link has one.
+    text: A records server must never start a connection to the internet. Each segment has its own firewall, and
+      the other segments are to keep their internet use.
   stem:
   - type: paragraph
-    text: Which statement is right?
+    text: Which rule does this and leaves the others alone?
   answer:
     kind: choice
     order: shuffle
@@ -2250,29 +2245,30 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: A rule on these firewalls does not reach this traffic
-      feedback: Traffic between neighbors in a segment crosses no boundary firewall.
+        text: Deny outbound on the records segment’s firewall
+      feedback: The records segment’s connections leave through it, and no other segment’s do.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: A deny on the segment firewall stops the infected PC
-      feedback: The segment firewall sees what enters or leaves, not what passes between neighbors.
+        text: Deny outbound on the internet link’s firewall
+      feedback: That cuts off the other segments too.
+      trap: too-broad
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: A deny on the internet firewall stops the infected PC
-      feedback: Nothing here goes to or from the internet.
+        text: Deny inbound on the records segment’s firewall
+      feedback: That refuses connections coming in. The server’s own go out.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The PC beside it does not receive the attack
-      feedback: The two are neighbors, so the traffic passes between them without crossing a firewall.
+        text: Deny outbound on the office segment’s firewall
+      feedback: The records server’s connections do not leave through it.
   explanation:
   - type: paragraph
-    text: A firewall can filter only what crosses it.
+    text: Put the rule at the boundary that only the traffic in question has to leave by.
   origin:
     kind: authored
     author: sonnet-5.6
