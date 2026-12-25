@@ -1091,7 +1091,32 @@ def _rental(q) -> Fraction:
     return Fraction(fee)
 
 
-CHECKS = {"s03": _rental, "s05": _one_line, "s06": _table_line}
+def _constants_from_solution(q) -> Fraction:
+    """s08: whole constants are tried until both printed lines hold at the printed solution."""
+    printed = r"the solution \\\(\(x, y\)\\\) is \\\(\((-?\d+), (-?\d+)\)\\\)\."
+    found = re.search(printed, q.stem[-2]["text"])
+    if not found or q.stem[-1]["text"] != r"What is the value of \(a\)?":
+        raise ValueError("another question than the one this check answers")
+    x, y = map(int, found.groups())
+    lines = formulas(q.stem[:2])
+
+    def holds(a: int, b: int) -> bool:
+        for tex in lines:
+            on_x, on_y, right = _coefficients(tex, a=Fraction(a), b=Fraction(b))
+            if on_x * x + on_y * y != right:
+                return False
+        return True
+
+    ((a, _),) = [(a, b) for a in range(-30, 31) for b in range(-30, 31) if holds(a, b)]
+    return Fraction(a)
+
+
+CHECKS = {
+    "s03": _rental,
+    "s05": _one_line,
+    "s06": _table_line,
+    "s08": _constants_from_solution,
+}
 
 
 TEMPLATES = [
