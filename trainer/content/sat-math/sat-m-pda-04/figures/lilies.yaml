@@ -1,0 +1,27 @@
+schema_version: 1
+id: lilies
+kind: scatterplot
+title: Lily pads on a pond
+x_label: Time (weeks)
+y_label: Number of lily pads
+x:
+  min: 0
+  max: 5
+  step: 1
+y:
+  min: 0
+  max: 170
+  step: 10
+points:
+- x: 0
+  y: 10
+- x: 1
+  y: 20
+- x: 2
+  y: 40
+- x: 3
+  y: 80
+- x: 4
+  y: 160
+scale: 2
+label_every: 2

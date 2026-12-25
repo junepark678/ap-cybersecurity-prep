@@ -673,3 +673,669 @@ items:
     check:
       kind: machine
       hook: sat_math.m_pda_04:s18
+  - id: sat-m-pda-04-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/lilies.svg
+      sha256: 92d508b456d559fe0e1552e59c3d26d5eb93c9fbef29c1d3a00a96c833de3b1c
+      alt: Scatterplot of the number of lily pads on a pond against time.
+      long_description: The points are (0, 10), (1, 20), (2, 40), (3, 80) and (4, 160).
+    - type: paragraph
+      text: Which equation models the data, where \(x\) is the time in weeks and \(y\) is the number of lily pads?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = 10(2)^x
+        feedback: There are 10 pads at the start, and the number doubles each week.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 10 + 10x
+        trap: kind-mixed
+        feedback: 'This fits weeks 0 and 1 only. After that the gaps grow: 20, 40 and then 80.'
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 2(10)^x
+        trap: start-and-rate
+        feedback: 'The start and the factor are exchanged: this gives 2 pads at week 0.'
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 10x^2 + 10
+        feedback: This also fits weeks 0 and 1, but at week 2 it gives 50 and the graph shows 40.
+    explanation:
+    - type: paragraph
+      text: At week 0 there are 10 pads, and each week has twice as many as the week before.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s19
+  - id: sat-m-pda-04-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The equation \(y = 96 - 6x\) models the number \(y\) of tickets to a school play that are still unsold \(x\) days after sales open.
+    - type: paragraph
+      text: Which statement best describes the meaning of the point where the graph of this equation crosses the \(x\)-axis?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: All the tickets are predicted to be sold after about 16 days.
+        feedback: On the x-axis no tickets are left, and 96 − 6x is 0 when x is 16.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: All the tickets are predicted to be sold after about 6 days.
+        trap: start-and-rate
+        feedback: 6 is the number of tickets sold each day, not the number of days.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: All the tickets are predicted to be sold after about 96 days.
+        trap: start-and-rate
+        feedback: 96 is the number of tickets at the start. It is where the graph crosses the y-axis.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: About 96 tickets are predicted to be sold on each day.
+        trap: start-and-rate
+        feedback: 96 is the number of tickets when sales open, not a number sold in a day.
+    explanation:
+    - type: paragraph
+      text: 'On the x-axis \(y\) is 0, so no tickets are unsold:'
+    - type: math-display
+      tex: 96 - 6x = 0
+    - type: paragraph
+      text: That gives \(x = 16\) days.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s20
+  - id: sat-m-pda-04-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Washers are hung on a spring. The model \(L = 12 + 0.5n\) gives the length \(L\), in centimeters, with \(n\) washers. The table shows measured lengths.
+    - type: table
+      columns:
+      - Washers
+      - Length (cm)
+      rows:
+      - - '2'
+        - '13.4'
+      - - '4'
+        - '13.1'
+      - - '6'
+        - '15.6'
+      - - '8'
+        - '15.5'
+    - type: paragraph
+      text: What is the greatest difference, in centimeters, between a measured length and the length the model gives?
+    answer:
+      kind: numeric
+      accept:
+      - '0.9'
+      - 9/10
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.6'
+        trap: direction
+        feedback: This looks only at lengths above the model. The length for 4 washers is farther off, below it.
+      - value: '-0.9'
+        trap: direction
+        feedback: This keeps the sign. A difference between two lengths, as asked here, is how far apart they are.
+    explanation:
+    - type: paragraph
+      text: The model gives 13, 14, 15 and 16 cm. The measured lengths are 0.4, 0.9, 0.6 and 0.5 cm away, so the greatest difference is 0.9 cm.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s21
+  - id: sat-m-pda-04-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(A(t) = 40(1.5)^{\frac{t}{3}}\) models the area, in square centimeters, of a patch of moss \(t\) months after it was first measured.
+    - type: paragraph
+      text: Which statement describes how the model says the area changes?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It increases by 50% every 3 months.
+        feedback: The exponent goes up by 1 each 3 months, and each time the area is multiplied by 1.5.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: It increases by 150% every 3 months.
+        feedback: A factor of 1.5 keeps the area and adds half of it, so the increase is 50 percent.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: It increases by 50% three times each month.
+        trap: per-step
+        feedback: 'The exponent is t over 3, not 3t: one change takes 3 months.'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It increases by 150% three times each month.
+        trap: per-step
+        feedback: One change takes 3 months, and a factor of 1.5 is an increase of 50 percent.
+    explanation:
+    - type: paragraph
+      text: When \(t\) grows by 3, the exponent grows by 1 and the area is multiplied by 1.5, an increase of 50%.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s22
+  - id: sat-m-pda-04-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/umbrellas.svg
+      sha256: f79a1aa2a96ffa4fe52006f19c7d4fa1671d95255c19d83d8f9d3e502bacb842
+      alt: Scatterplot of umbrellas sold in a month against days with rain, with a line of best fit.
+      long_description: The points are (2, 30), (4, 50), (6, 40), (8, 60), (10, 70) and (12, 80). The dashed line passes through (2, 30) and (12, 80).
+    - type: paragraph
+      text: A student predicts the sales for a month with 12 days of rain from the line of best fit.
+    - type: paragraph
+      text: 'Step 1: The line passes through (2, 30) and (10, 70).'
+    - type: paragraph
+      text: 'Step 2: Its slope is (70 − 30) ÷ (10 − 2) = 5.'
+    - type: paragraph
+      text: 'Step 3: So the equation of the line is y = 5x + 30.'
+    - type: paragraph
+      text: 'Step 4: For 12 days of rain, y = 5 · 12 + 30 = 90.'
+    - type: paragraph
+      text: Which step is the first one that is wrong?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 1
+        feedback: Both of these points are on the dashed line in the graph.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: The rise is 40 over a run of 8, which is 5.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 3
+        trap: start-and-rate
+        feedback: 30 is the height of the line at 2 days. At 0 days it is at 20, so the equation is y = 5x + 20.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 4
+        feedback: The answer 90 is too high, but Step 4 only uses the equation from the step before.
+    explanation:
+    - type: paragraph
+      text: A line with slope 5 through (2, 30) starts at \(30 - 5 \cdot 2 = 20\), not at 30. Step 3 is the first wrong step.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s23
+  - id: sat-m-pda-04-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A bowl of soup is served at 82°C in a room that stays at 22°C. The difference between the temperature of the soup and that of the room is cut in half every 10 minutes.
+    - type: paragraph
+      text: Which function gives the temperature of the soup, in degrees Celsius, \(t\) minutes after it is served?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 22 + 60(0.5)^{\frac{t}{10}}
+        feedback: The difference starts at 60 and is halved every 10 minutes, and the room's 22 degrees stay.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 82(0.5)^{\frac{t}{10}}
+        feedback: This halves the whole temperature, so the soup would end far below the room's 22 degrees.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 22 + 60(0.5)^{10t}
+        trap: per-step
+        feedback: This halves the difference 10 times each minute, not once in 10 minutes.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 82(0.5)^{10t}
+        trap: per-step
+        feedback: This halves the whole temperature, and 10 times each minute.
+    explanation:
+    - type: paragraph
+      text: Only the part above room temperature, \(82 - 22 = 60\), is halved, once every 10 minutes. Then add the room's 22.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s24
+  - id: sat-m-pda-04-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Model A gives the mass of a puppy, in kilograms, as \(2 + 1.5w\), and model B gives it as \(3 + 1.2w\), where \(w\) is its age in weeks after an adoption.
+    - type: table
+      columns:
+      - Week
+      - Mass (kg)
+      rows:
+      - - '1'
+        - '3.6'
+      - - '2'
+        - '5.5'
+      - - '3'
+        - '6.6'
+      - - '4'
+        - '8.6'
+      - - '5'
+        - '9.6'
+    - type: paragraph
+      text: In how many of the five weeks is model B closer to the measured mass than model A is?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        feedback: This counts the weeks where one model gives the larger mass, or where model A is closer. Compare each model's distance from the measured mass.
+      - value: '5'
+        feedback: Model B is not closer every week. Compare the two distances in each row.
+    explanation:
+    - type: paragraph
+      text: The distances for A are 0.1, 0.5, 0.1, 0.6 and 0.1. For B they are 0.6, 0.1, 0, 0.8 and 0.6. B is smaller in weeks 2 and 3 only.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s25
+  - id: sat-m-pda-04-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A line of best fit has slope 2.5. The data point \((6, 29)\) lies 3 units above the line.
+    - type: paragraph
+      text: What is the \(y\)-intercept of the line?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '17'
+        trap: direction
+        feedback: This puts the line 3 units above the point. The point is above, so the line is at 29 − 3.
+      - value: '14'
+        feedback: This puts the point on the line. It is 3 units above it.
+      - value: '26'
+        trap: start-and-rate
+        feedback: 26 is the height of the line at x = 6. Go back 6 units of x to reach the intercept.
+    explanation:
+    - type: paragraph
+      text: 'At \(x = 6\) the line is at \(29 - 3 = 26\). Going back 6 units of \(x\) takes off \(2.5 \cdot 6 = 15\):'
+    - type: math-display
+      tex: 26 - 15 = 11
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s26
+  - id: sat-m-pda-04-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/medicine.svg
+      sha256: 5a502c50490c4b1b35bec55e1895c74cb1d8185219c504cca326536d8e9a35df
+      alt: A curve that starts on the vertical axis and falls toward the horizontal axis.
+      long_description: The horizontal axis runs from -1 to 5 and the vertical axis from -1 to 10. A curve starts at (0, 9), passes through (2, 4) and keeps falling above the horizontal axis.
+      caption: The amount y of a medicine, in milligrams, in a sample x hours after a test starts.
+    - type: paragraph
+      text: The amount is multiplied by the same number \(b\) each hour. What is the value of \(b\)?
+    answer:
+      kind: numeric
+      accept:
+      - 2/3
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 4/9
+        trap: per-step
+        feedback: This is the factor over 2 hours, from 9 to 4. One hour takes the number that gives 4/9 when used twice.
+      - value: 5/2
+        trap: kind-mixed
+        feedback: This shares the drop of 5 milligrams over 2 hours. The amount is multiplied each hour, not reduced by a fixed number.
+      - value: 3/2
+        trap: direction
+        feedback: A factor above 1 makes the amount grow. The curve falls.
+    explanation:
+    - type: paragraph
+      text: 'In 2 hours the amount goes from 9 to 4, so it is multiplied by \(b^2\):'
+    - type: math-display
+      tex: b^2 = \frac{4}{9}
+    - type: paragraph
+      text: Since \(b\) is positive, \(b = \frac{2}{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s27
+  - id: sat-m-pda-04-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/trees.svg
+      sha256: ce9721963440d34e098cbf86765783c5a619f12306296675560ff291a2619d98
+      alt: Scatterplot of the trunk width of six trees against their age, with a line of best fit.
+      long_description: The points are (1, 15), (2, 10), (3, 20), (4, 20), (5, 35) and (6, 30). The dashed line passes through (1, 10) and (6, 35).
+    - type: paragraph
+      text: Which statement is true according to the graph?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Most of the trees older than 30 years lie below the line.
+        feedback: Three trees are older than 3 decades. Those of 4 and 6 decades are below the line.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The oldest of the trees also has the widest trunk of all.
+        feedback: The tree of 5 decades is wider than the oldest one, at 35 cm against 30.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Most of the trees younger than 30 years lie below the line.
+        feedback: 'Those of 1 and 2 decades are one above and one below: half, not most.'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: By the line, each year of age adds about 5 cm of width.
+        trap: per-step
+        feedback: The axis counts decades. The line adds 5 cm in 10 years, about half a centimeter a year.
+    explanation:
+    - type: paragraph
+      text: The trees older than 3 decades are those of 4, 5 and 6 decades. Two of the three are below the line.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s28
+  - id: sat-m-pda-04-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table shows weekly downloads of two games. Game A gains the same number each week, and Game B is multiplied by the same number each week.
+    - type: table
+      columns:
+      - Week
+      - Game A
+      - Game B
+      rows:
+      - - '0'
+        - '500'
+        - '160'
+      - - '1'
+        - '620'
+        - '240'
+      - - '2'
+        - '740'
+        - '360'
+      - - '3'
+        - '860'
+        - '540'
+    - type: paragraph
+      text: If both patterns go on, what is the number of the first week in which Game B has more downloads than Game A?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: kind-mixed
+        feedback: This keeps adding 180, the last step, to Game B. Its downloads are multiplied by 1.5, so the steps grow.
+      - value: '6'
+        feedback: This counts week 0 as week 1. The table numbers the weeks from 0.
+    explanation:
+    - type: paragraph
+      text: 'Game A adds 120 each week: 980 in week 4 and 1,100 in week 5. Game B is multiplied by 1.5: 810 in week 4 and 1,215 in week 5. Week 5 is the first.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s29
+  - id: sat-m-pda-04-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/mileage.svg
+      sha256: 0c6d6f457785af426103087e3675680e0f073b3372cc3e506bd4b4acb7e39c5e
+      alt: Scatterplot of the distance per liter of fuel against speed, with a line.
+      long_description: The points are (2, 10), (3, 14), (4, 16), (5, 18), (6, 18), (7, 16), (8, 14), (9, 12) and (10, 8). The dashed line passes through (2, 14) and (10, 14).
+    - type: paragraph
+      text: Which statement best describes how well the line models the data?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 'Poorly: the values rise and then fall, so a curve that opens downward fits better.'
+        feedback: The points climb to about 18 and come back down, which a straight line cannot follow.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 'Poorly: the values rise and then fall, so a curve that opens upward fits better.'
+        trap: direction
+        feedback: A curve that opens upward falls first and then rises. These points do the reverse.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 'Well: the line has some of the points above it and others below it.'
+        feedback: 'Points on both sides are not enough: here the ones below are at both ends and the ones above are in the middle.'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 'Well: the line is level, so it shows that speed has no effect on the distance.'
+        feedback: The distance changes a lot with speed. A level line only averages the rise and the fall.
+    explanation:
+    - type: paragraph
+      text: The points are below the line at low and high speeds and above it in between, a pattern a line misses. A curve that opens downward follows it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s30
+  - id: sat-m-pda-04-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/panels.svg
+      sha256: 45296d05b7ff5510d76288bc6f1a6f762d0bfe214f94917543f696c1d14f5ee1
+      alt: Scatterplot of the energy made by solar panel systems against the number of panels, with a line of best fit.
+      long_description: The points are (2, 15), (4, 25), (6, 20), (8, 30), (10, 35) and (12, 40). The dashed line passes through (2, 15) and (12, 40).
+    - type: paragraph
+      text: According to the line of best fit, by what percent is the predicted energy for 10 panels greater than for 4 panels?
+    answer:
+      kind: numeric
+      accept:
+      - '75'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '15'
+        feedback: This is the difference in kilowatt-hours. Compare it with the energy for 4 panels, the smaller one.
+      - value: '175'
+        feedback: The energy for 10 panels is 175 percent of that for 4. It is 75 percent greater.
+    explanation:
+    - type: paragraph
+      text: 'The line gives 20 kilowatt-hours for 4 panels and 35 for 10. The increase, 15, is compared with 20:'
+    - type: math-display
+      tex: \frac{15}{20} = 75\%
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s31

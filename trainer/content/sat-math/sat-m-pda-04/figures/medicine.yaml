@@ -1,0 +1,19 @@
+schema_version: 1
+id: medicine
+kind: function-graph
+title: Amount of a medicine in a sample
+window:
+  x:
+  - -1
+  - 5
+  y:
+  - -1
+  - 10
+grid:
+  step: 1
+curves:
+- id: curve
+  expr: 9*(2/3)^x
+  domain:
+  - 0
+  - 5

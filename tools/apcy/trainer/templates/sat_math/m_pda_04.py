@@ -1362,8 +1362,7 @@ def _association(q) -> str:
     numbers = says(
         q,
         _cloud(9, line=False),
-        "Which best describes the association between the temperature and the number of cups "
-        "sold?",
+        "Which best describes the association between the temperature and the number of cups sold?",
     )
     pairs = _two(numbers)
     slope, start = _least_squares(pairs)
@@ -1511,6 +1510,260 @@ def _daily_fall(q) -> Fraction:
     return (start + slope * 3) - (start + slope * 4)
 
 
+def _doubling(q) -> str:
+    """s19: the equation that takes every point."""
+    numbers = says(
+        q,
+        _cloud(5, line=False),
+        "Which equation models the data, where \\(x\\) is the time in weeks and \\(y\\) is the "
+        "number of lily pads?",
+    )
+    pairs = _two(numbers)
+
+    def through(content) -> bool:
+        expr = mathread.read_expr(formulas(content)[0].removeprefix("y = "))
+        return all(expr.exact(x=x) == y for x, y in pairs)
+
+    return _option(q, through)
+
+
+def _sold_out(q) -> str:
+    """s20: the day on which none is left is found by halving."""
+    tickets, daily = says(
+        q,
+        "The equation \\(y = # - #x\\) models the number \\(y\\) of tickets to a school play "
+        "that are still unsold \\(x\\) days after sales open.",
+        "Which statement best describes the meaning of the point where the graph of this "
+        "equation crosses the \\(x\\)-axis?",
+    )
+    day = walk(lambda t: float(tickets) - float(daily) * t, 0.0, 10_000.0)
+
+    def true(content) -> bool:
+        text = plain_text(content)
+        if found := re.fullmatch(
+            r"All the tickets are predicted to be sold after about (\d+) days\.", text
+        ):
+            return abs(int(found[1]) - day) < 0.5
+        if not re.fullmatch(r"About \d+ tickets are predicted to be sold on each day\.", text):
+            raise ValueError(f"unknown statement: {text!r}")
+        return False  # a number sold each day does not say where the graph meets the axis
+
+    return _option(q, true)
+
+
+def _largest_gap(q) -> Fraction:
+    """s21: each measured length against the model."""
+    numbers = says(
+        q,
+        "Washers are hung on a spring. The model \\(L = # + #n\\) gives the length \\(L\\), in "
+        "centimeters, with \\(n\\) washers. The table shows measured lengths.",
+        "Washers | Length (cm) / # | # / # | # / # | # / # | #",
+        "What is the greatest difference, in centimeters, between a measured length and the "
+        "length the model gives?",
+    )
+    start, each = numbers[:2]
+    return max(abs(length - (start + each * count)) for count, length in _two(numbers[2:]))
+
+
+def _moss(q) -> str:
+    """s22: the model is run forward and each statement held against it."""
+    first, factor, months = says(
+        q,
+        "The function \\(A(t) = #(#)^{\\frac{t}{#}}\\) models the area, in square centimeters, "
+        "of a patch of moss \\(t\\) months after it was first measured.",
+        "Which statement describes how the model says the area changes?",
+    )
+
+    def area(t: float) -> float:
+        return float(first) * float(factor) ** (t / float(months))
+
+    def true(content) -> bool:
+        found = re.fullmatch(
+            r"It increases by (\d+)% (?:every (\d+) months|(three) times each month)\.",
+            plain_text(content),
+        )
+        if not found:
+            raise ValueError(f"unknown statement: {plain_text(content)!r}")
+        grown = 1 + int(found[1]) / 100
+        span, times = (float(found[2]), 1) if found[2] else (1.0, 3)
+        return all(abs(area(t + span) / area(t) - grown**times) < 1e-9 for t in (0.0, 1.0, 5.0))
+
+    return _option(q, true)
+
+
+def _first_wrong(q) -> str:
+    """s23: each step is redone from the figure and the step before."""
+    numbers = says(
+        q,
+        _cloud(6),
+        "A student predicts the sales for a month with # days of rain from the line of best fit.",
+        "Step 1: The line passes through (#, #) and (#, #).",
+        "Step 2: Its slope is (# − #) ÷ (# − #) = #.",
+        "Step 3: So the equation of the line is y = #x + #.",
+        "Step 4: For # days of rain, y = # · # + # = #.",
+        "Which step is the first one that is wrong?",
+    )
+    _, slope, start = _through(numbers[:16], 6)
+    days, x0, y0, x1, y1, up, low, right, left, found, m, b, at, m4, x4, b4, result = numbers[16:]
+    right_steps = [
+        y0 == start + slope * x0 and y1 == start + slope * x1,
+        (up, low, right, left) == (y1, y0, x1, x0) and found == (y1 - y0) / (x1 - x0),
+        b + m * x0 == y0 and b + m * x1 == y1,
+        (m4, b4, x4, at) == (m, b, days, days) and result == m * days + b,
+    ]
+    wrong = right_steps.index(False) + 1
+    return _option(q, lambda content: plain_text(content) == f"Step {wrong}")
+
+
+def _cooling(q) -> str:
+    """s24: the difference is halved step by step and each function held against it."""
+    served, room, minutes = says(
+        q,
+        "A bowl of soup is served at #°C in a room that stays at #°C. The difference between the "
+        "temperature of the soup and that of the room is cut in half every # minutes.",
+        "Which function gives the temperature of the soup, in degrees Celsius, \\(t\\) minutes "
+        "after it is served?",
+    )
+    readings, above = [], served - room
+    for step in range(3):
+        readings.append((step * minutes, room + above))
+        above /= 2
+
+    def holds(content) -> bool:
+        expr = mathread.read_expr(formulas(content)[0])
+        return all(expr.exact(t=t) == value for t, value in readings)
+
+    return _option(q, holds)
+
+
+def _nearer(q) -> Fraction:
+    """s25: the two distances in every week."""
+    numbers = says(
+        q,
+        "Model A gives the mass of a puppy, in kilograms, as \\(# + #w\\), and model B gives it "
+        "as \\(# + #w\\), where \\(w\\) is its age in weeks after an adoption.",
+        "Week | Mass (kg) / # | # / # | # / # | # / # | # / # | #",
+        "In how many of the five weeks is model B closer to the measured mass than model A is?",
+    )
+    a0, a1, b0, b1 = numbers[:4]
+    return Fraction(
+        sum(
+            abs(mass - b0 - b1 * week) < abs(mass - a0 - a1 * week)
+            for week, mass in _two(numbers[4:])
+        )
+    )
+
+
+def _undone(q) -> Fraction:
+    """s26: the start that puts the point so far above the line, found by halving."""
+    slope, x, y, above = says(
+        q,
+        "A line of best fit has slope #. The data point \\((#, #)\\) lies # units above the line.",
+        "What is the \\(y\\)-intercept of the line?",
+    )
+    gap = walk(lambda c: float(y) - (float(slope) * float(x) + c) - float(above), -1e4, 1e4)
+    return exact(gap)
+
+
+def _factor_read(q) -> Fraction:
+    """s27: the factor that, used over the hours between the two points, gives the second."""
+    x0, y0, x1, y1 = says(
+        q,
+        "The horizontal axis runs from -1 to 5 and the vertical axis from -1 to 10. A curve "
+        "starts at (#, #), passes through (#, #) and keeps falling above the horizontal axis.",
+        "The amount is multiplied by the same number \\(b\\) each hour. What is the value of "
+        "\\(b\\)?",
+    )
+    hours = float(x1 - x0)
+    return exact(walk(lambda b: float(y0) * b**hours - float(y1), 0.0, 100.0))
+
+
+def _tree_claim(q) -> str:
+    """s28: each claim is read against the points and the line."""
+    numbers = says(q, _cloud(6), "Which statement is true according to the graph?")
+    trees, slope, start = _through(numbers, 6)
+
+    def true(content) -> bool:
+        text = plain_text(content)
+        if found := re.fullmatch(
+            r"Most of the trees (older|younger) than (\d+) years lie below the line\.", text
+        ):
+            side = 1 if found[1] == "older" else -1
+            named = [(x, y) for x, y in trees if side * (x * 10 - int(found[2])) > 0]
+            return 2 * sum(y < start + slope * x for x, y in named) > len(named)
+        if text == "The oldest of the trees also has the widest trunk of all.":
+            return max(trees)[1] == max(y for _, y in trees)
+        found = re.fullmatch(r"By the line, each year of age adds about (\d+) cm of width\.", text)
+        if not found:
+            raise ValueError(f"unknown statement: {text!r}")
+        return int(found[1]) == slope / 10
+
+    return _option(q, true)
+
+
+def _overtakes(q) -> Fraction:
+    """s29: both games are run forward week by week."""
+    numbers = says(
+        q,
+        "The table shows weekly downloads of two games. Game A gains the same number each week, "
+        "and Game B is multiplied by the same number each week.",
+        "Week | Game A | Game B / # | # | # / # | # | # / # | # | # / # | # | #",
+        "If both patterns go on, what is the number of the first week in which Game B has more "
+        "downloads than Game A?",
+    )
+    weeks, a, b = numbers[::3], numbers[1::3], numbers[2::3]
+    steps = {y - x for x, y in zip(a, a[1:], strict=False)}
+    factors = {y / x for x, y in zip(b, b[1:], strict=False)}
+    if weeks != [0, 1, 2, 3] or len(steps) != 1 or len(factors) != 1:
+        raise ValueError("other patterns")
+    (step,), (factor,) = steps, factors
+    week, first, second = 0, a[0], b[0]
+    while second <= first and week < 1000:
+        week, first, second = week + 1, first + step, second * factor
+    return Fraction(week)
+
+
+def _curved(q) -> str:
+    """s30: the shape of the points decides, not the line."""
+    numbers = says(
+        q, _cloud(9), "Which statement best describes how well the line models the data?"
+    )
+    points, _, _ = _through(numbers, 9)
+    values = [y for _, y in sorted(points)]
+    bends = [a - 2 * b + c for a, b, c in zip(values, values[1:], values[2:], strict=False)]
+    peak = values.index(max(values))
+    if 0 < peak < len(values) - 1 and all(bend <= 0 for bend in bends):
+        shape = "rise and then fall, so a curve that opens downward"
+    else:
+        raise ValueError("another shape")
+
+    def true(content) -> bool:
+        text = plain_text(content)
+        if text.startswith("Poorly: the values "):
+            return text == f"Poorly: the values {shape} fits better."
+        if text not in (
+            "Well: the line has some of the points above it and others below it.",
+            "Well: the line is level, so it shows that speed has no effect on the distance.",
+        ):
+            raise ValueError(f"unknown statement: {text!r}")
+        return False  # a line that misses a bend in the data does not model it well
+
+    return _option(q, true)
+
+
+def _percent_more(q) -> Fraction:
+    """s31: the line at both counts, and the second as parts of the first."""
+    numbers = says(
+        q,
+        _cloud(6),
+        "According to the line of best fit, by what percent is the predicted energy for # panels "
+        "greater than for # panels?",
+    )
+    _, slope, start = _through(numbers[:-2], 6)
+    more, fewer = numbers[-2:]
+    return (start + slope * more) / (start + slope * fewer) * 100 - 100
+
+
 CHECKS = {
     "s01": _predicted,
     "s02": _meaning,
@@ -1530,6 +1783,19 @@ CHECKS = {
     "s16": _copied_wrong,
     "s17": _runs_out,
     "s18": _daily_fall,
+    "s19": _doubling,
+    "s20": _sold_out,
+    "s21": _largest_gap,
+    "s22": _moss,
+    "s23": _first_wrong,
+    "s24": _cooling,
+    "s25": _nearer,
+    "s26": _undone,
+    "s27": _factor_read,
+    "s28": _tree_claim,
+    "s29": _overtakes,
+    "s30": _curved,
+    "s31": _percent_more,
 }
 
 TEMPLATES = [
