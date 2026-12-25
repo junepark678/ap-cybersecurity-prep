@@ -1698,7 +1698,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A survey team cannot ask every household in a district exactly what it earns, so this one counted something easier to see: the number of rooms each family heats in winter. The authors present the count as no more than a ______ for income, since a rich and thrifty household may well heat fewer rooms than a poorer, careless one."}]
+  passage: [{type: paragraph, text: "A survey team cannot ask every household in a district exactly what it earns, so this one counted something easier to learn: how many days in a month each family bought meat. The authors present the count as no more than a ______ for income, since a rich and thrifty household may well buy meat less often than a poorer, careless one."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -1706,9 +1706,9 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "ceiling"}], feedback: "A ceiling is an upper limit, and nothing suggests that income can be no higher than the count.", trap: wrong-shade}
       - {id: b, correct: false, content: [{type: paragraph, text: "motive"}], feedback: "This would make the count a reason for earning. The team uses it to estimate earnings it cannot ask about.", trap: half-read}
-      - {id: c, correct: true, content: [{type: paragraph, text: "proxy"}], feedback: "The room count stands in for a figure that the team cannot get directly."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "source"}], feedback: "Sources of income are things like wages and rents. Heating a room brings in no money.", trap: topic-match}
-  explanation: [{type: paragraph, text: "The team wants income, cannot get it and counts rooms instead. The last clause shows why that stand-in is rough."}]
+      - {id: c, correct: true, content: [{type: paragraph, text: "proxy"}], feedback: "The count stands in for a figure that the team cannot get directly."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "source"}], feedback: "Sources of income are things like wages and rents. Buying meat brings in no money.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The team wants income, cannot get it and counts purchases instead. The last clause shows why that stand-in is rough."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s96
@@ -1788,14 +1788,14 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "When a school moved its first lesson to a later hour, the principal held three evening meetings for angry parents. She served coffee, thanked each speaker and offered to look at the matter again in the spring. Her diary shows that she had already settled that the new hour would stay, whatever anyone said at these meetings, and that she thought few parents could be talked round. “If they go home less cross,” she wrote, “that will do.” The meetings were meant to ______ the parents."}]
+  passage: [{type: paragraph, text: "When a community garden doubled its yearly fee for a plot, the secretary held three evening meetings for angry members. She served coffee, thanked each speaker and offered to look at the matter again in the spring. Her diary shows that she had already settled that the new fee would stay, whatever anyone said at these meetings, and that she thought few members could be talked round. “If they go home less cross,” she wrote, “that will do.” The meetings were meant to ______ the members."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "placate"}], feedback: "Her stated aim was that they leave less angry."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "persuade"}], feedback: "Persuading would change what parents thought about the new hour. She hoped only to lower their anger.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "persuade"}], feedback: "Persuading would change what members thought about the fee. She hoped only to lower their anger.", trap: wrong-shade}
       - {id: c, correct: false, content: [{type: paragraph, text: "consult"}], feedback: "The thanks and the promise of another look sound like seeking views, but the decision was already made.", trap: half-read}
       - {id: d, correct: false, content: [{type: paragraph, text: "inform"}], feedback: "Meetings often pass on facts, but nothing says she had any to give, and her own note is about mood.", trap: topic-match}
   explanation: [{type: paragraph, text: "The sentence alone allows consulting or persuading. The diary rules on both: nothing was open to change, and calm was enough."}]
@@ -1806,7 +1806,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "When the first electric kettle reached my grandmother’s village, neighbors walked over in the evenings to watch it boil. The ______ soon wore off. By spring half the houses on her street had a kettle of their own, and nobody crossed the road to see water do what water does."}]
+  passage: [{type: paragraph, text: "When the first electric kettle reached our valley, neighbors walked over in the evenings to watch it boil. The ______ soon wore off. By spring half the houses along the road had a kettle of their own, and nobody crossed it to see water do what water does."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -1950,16 +1950,16 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "In her first month the new mayor courted the anger of the market traders by moving their stalls off the square while the drains were relaid. She had been round the market twice to explain why, and she found every trader a pitch by the station, hoping to keep the grumbling small. But the drains could not wait for everyone to agree, and she knew what some of them would say."}]
+  passage: [{type: paragraph, text: "In her first month the new head librarian courted the anger of the chess club by moving its tables out of the bay window while the floor was relaid. She had been to two of its meetings to explain why, and she found every player a seat by the radiators, hoping to keep the grumbling small. But the floor could not wait for everyone to agree, and she knew what some of them would say."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “courted” most nearly mean?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "soothed"}], feedback: "She did try to calm the traders, yet the anger here is what the moving of the stalls brought on.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "soothed"}], feedback: "She did try to calm the players, yet the anger here is what the moving of the tables brought on.", trap: half-read}
       - {id: b, correct: true, content: [{type: paragraph, text: "risked"}], feedback: "She went ahead knowing that anger was likely, while trying to keep it down."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "sought"}], feedback: "To court can mean to try to win something, but her visits and the new pitches were efforts to have less anger, not more.", trap: usual-meaning}
-      - {id: d, correct: false, content: [{type: paragraph, text: "flattered"}], feedback: "Courting a person can mean flattering them, and what she courted here was anger, by moving stalls.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "sought"}], feedback: "To court can mean to try to win something, but her visits and the new seats were efforts to have less anger, not more.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "flattered"}], feedback: "Courting a person can mean flattering them, and what she courted here was anger, by moving tables.", trap: usual-meaning}
   explanation: [{type: paragraph, text: "She did something that she knew might anger people and took pains to limit it. She accepted a danger; she did not go looking for it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2094,17 +2094,17 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The town’s leaflets describe the new pool as open to all, and it is perfectly true that nobody is turned away at the door for who they are or where they come from. An hour’s swim, however, costs what a cleaner earns in half a morning. For a family of five from the flats across the road the price is ______, and their children still swim in the canal."}]
+  passage: [{type: paragraph, text: "When a new tea stall opened beside the station, the cab drivers’ association hurried to tell the magistrates that its charcoal stove was a danger to the whole street, and asked for the fire to be put out. The complaint was a ______. Three older stoves stood closer to timber houses than this one did, and the association had never objected to any of them. It dropped the matter, without a word of explanation, in the very week that the stallholder agreed to rent her cart from one of its members."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "prohibitive"}], feedback: "The cost is so high that it keeps them out, as the canal swimming shows."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "negotiable"}], feedback: "“Open to all” may suggest some give, but nothing says the price can be bargained.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "unremarkable"}], feedback: "If the price were nothing out of the ordinary, the children would not be swimming in the canal.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "deceptive"}], feedback: "The town’s slogan might mislead, yet the price itself is stated plainly: half a morning’s pay.", trap: topic-match}
-  explanation: [{type: paragraph, text: "The doors are open and the price closes them. A price that stops people from buying is prohibitive."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "pretext"}], feedback: "Fire was the reason given, and the real concern was who earned money from the stall."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "precaution"}], feedback: "It reads like care for safety until one sees which stoves the drivers ignored.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "petition"}], feedback: "It may well have taken that form, but the next sentences test whether the stated reason was the real one.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "blunder"}], feedback: "The association got what it wanted, so the complaint was no mistake.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The drivers ignored worse dangers and lost interest once the cart was settled. The fire was a cover for another aim."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s118
@@ -2112,14 +2112,14 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one market town, for instance, the council announced early in March that it had listened very carefully to worries about cost and would therefore excuse all pensioners from its new charge for parking near the market. Nothing about the charge was made public until the last week of April, and the many letters that residents sent to the town hall during March were almost all about the leaking library roof."}]
+  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one market town, for instance, the council announced early in March that it had listened very carefully to worries about cost and would therefore excuse all pensioners from its new charge for collecting garden waste. Nothing about the charge was made public until the last week of April, and the many letters that residents sent to the town hall during March were almost all about the leaking library roof."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "answer"}], feedback: "The council says it “listened”, but nobody could yet have written about a charge that had not been announced.", trap: half-read}
-      - {id: b, correct: false, content: [{type: paragraph, text: "provoke"}], feedback: "Parking charges do stir protest, yet a concession to pensioners is a move to reduce it.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "provoke"}], feedback: "New charges do stir protest, yet a concession to pensioners is a move to reduce it.", trap: topic-match}
       - {id: c, correct: false, content: [{type: paragraph, text: "dismiss"}], feedback: "Dismissing an objection turns it down, and here the council gives way on it.", trap: wrong-shade}
       - {id: d, correct: true, content: [{type: paragraph, text: "forestall"}], feedback: "Pensioners were excused before anyone could have known of the charge, so the gift came ahead of any protest."}
   explanation: [{type: paragraph, text: "The first sentence alone could mean answering. The dates show that there was nothing yet to answer: the council acted in advance."}]
@@ -2130,17 +2130,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Our only ground for saying that the two valley villages traded with each other is a single shard, found in the upper one, from a pot made in the lower. The shard is genuine, and the source of its clay is not in doubt. Yet a pot can cross a ridge in a bride’s baggage as easily as in a peddler’s pack, and it may have sat for two generations on her family’s shelf before it broke. As proof of trade, then, the shard is ______."}]
+  passage: [{type: paragraph, text: "Our only ground for saying that the two poets ever met is a copy of one’s first book, found among the other’s things with the author’s name signed inside the cover. The signature is genuine, and nobody doubts whose shelf the copy came from. Yet a signed book can pass through a sale, a loan or a bequest as easily as from hand to hand, and this one may have been signed for a stranger. As proof of a meeting, then, the book is ______."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "irrelevant"}], feedback: "A pot from the other village bears on the question; it simply cannot carry the point alone.", trap: wrong-shade}
-      - {id: b, correct: false, content: [{type: paragraph, text: "spurious"}], feedback: "The shard is genuine. What is weak is the step from a pot that moved to goods that were sold.", trap: wrong-shade}
-      - {id: c, correct: false, content: [{type: paragraph, text: "decisive"}], feedback: "The shard’s origin is certain, but how it travelled is not.", trap: half-read}
-      - {id: d, correct: true, content: [{type: paragraph, text: "tenuous"}], feedback: "It allows trade but fits other journeys just as well, so it supports the claim only weakly."}
-  explanation: [{type: paragraph, text: "A sure fact can be thin support. The pot moved, but a bride could have moved it."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "irrelevant"}], feedback: "A signed copy does bear on the question; it simply cannot carry the point alone.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "spurious"}], feedback: "The signature is genuine. What is weak is the step from a book that moved to two people who met.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "decisive"}], feedback: "The signature and the shelf are certain, but how the book got from one to the other is not.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "tenuous"}], feedback: "It allows a meeting but fits other histories just as well, so it supports the claim only weakly."}
+  explanation: [{type: paragraph, text: "A sure fact can be thin support. The book reached the second poet, but not necessarily from the first one’s hand."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s120
@@ -2256,17 +2256,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Since the flood closed the doctor’s office, the village hall has served in a new capacity. Ninety people can still be seated in it, as before. But on two mornings a week the chairs are stacked along the wall, a curtain is hung across the stage and a nurse sees patients behind it."}]
+  passage: [{type: paragraph, text: "Since fire destroyed the post office, the village hall has served in a new capacity. Ninety people can still be seated in it, as before. But on two mornings a week the chairs are stacked along the wall, a counter is set up below the stage and a clerk sells stamps and weighs parcels behind it."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “capacity” most nearly mean?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "role"}], feedback: "The hall now does a different job, acting as a clinic."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "role"}], feedback: "The hall now does a different job, acting as a post office."}
       - {id: b, correct: false, content: [{type: paragraph, text: "schedule"}], feedback: "The mornings are part of a timetable, but the word names what the hall serves as.", trap: topic-match}
       - {id: c, correct: false, content: [{type: paragraph, text: "volume"}], feedback: "The mention of ninety seats invites this, but the seating has not changed, so size is not what is new.", trap: usual-meaning}
       - {id: d, correct: false, content: [{type: paragraph, text: "ability"}], feedback: "Capacity can be what someone is able to do, yet the passage describes a job the hall has been given, not a power it gained.", trap: usual-meaning}
-  explanation: [{type: paragraph, text: "“New” rules out the number of seats, which stays at ninety. What is new is the use: a hall serving as a clinic."}]
+  explanation: [{type: paragraph, text: "“New” rules out the number of seats, which stays at ninety. What is new is the use: a hall serving as a post office."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s127
@@ -2310,7 +2310,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "When the founder of a community orchard announced that she was stepping back, the members gave her a dinner and a framed drawing of the first tree. A year later it is fair to ask what she has in fact ______. The answer is the title of chair and the box of old minutes. The key to the tool shed is still on her ring, the bank account is still in her name, and her successor has yet to order a single sapling without telephoning her first."}]
+  passage: [{type: paragraph, text: "When the founder of a village choir announced that she was stepping back, the singers gave her a dinner and a framed program from their first concert. A year later it is fair to ask what she has in fact ______. The answer is the title of chair and the box of old minutes. The key to the music cupboard is still on her ring, the bank account is still in her name, and her successor has yet to choose a single song without telephoning her first."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2382,17 +2382,17 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A village’s watering rule, meant to save water in a dry summer, in fact ______ the shortage that it was made to relieve. To make cheating easy to spot, the council allowed gardens to be watered only between noon and two. Water sprinkled at the hottest time of day is largely lost to the air before it can reach any roots. Gardeners who wanted their beans to live therefore used more of it than they had when they could water in the cool of the evening."}]
+  passage: [{type: paragraph, text: "A school’s one-way rule for its two staircases, meant to ease the crush between lessons, in fact ______ it. A pupil whose next room lay just one floor below could no longer drop down the nearest stairs. She had to walk the length of the building, descend at the far end and walk all the way back. Hundreds were doing the same, so that the corridors stayed full for most of every break, and the queue at the foot of the far staircase often reached past the library."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "exacerbated"}], feedback: "People ended up using more water, so the shortage became worse."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "eased"}], feedback: "This is what the rule was meant to do, and the extra water used shows that it did the reverse.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "measured"}], feedback: "Watering hours might help a council keep watch, yet the rest of the text shows an effect on the shortage itself.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "concealed"}], feedback: "The rule was about catching cheats, but nothing it did hid how little water there was.", trap: topic-match}
-  explanation: [{type: paragraph, text: "The text ends with more water being used than before. A rule that makes its problem worse exacerbates it."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "exacerbated"}], feedback: "Longer routes put more people in the corridors for longer, so the crush became worse."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "eased"}], feedback: "This is what the rule was meant to do, and the full corridors show that it did the reverse.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "measured"}], feedback: "A rule might help staff judge the crowding, yet the rest of the text shows an effect on the crowding itself.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "concealed"}], feedback: "The rule moved pupils about, but nothing it did hid how crowded the school was.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The text ends with more crowding than a short walk would have caused. A rule that makes its problem worse exacerbates it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s134
@@ -2418,17 +2418,17 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The pools that form on the salt flat after a storm are ______. Within a week or two the sun has drunk them, and the tiny shrimp whose eggs lay waiting in the mud must hatch, grow and lay eggs of their own before the last water goes."}]
+  passage: [{type: paragraph, text: "The bands of color on a soap bubble are ______. As the water drains toward the bottom, the film grows thinner, each patch turns from one shade to the next, and within a minute or so the whole display has ended with a tiny pop."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "transient"}], feedback: "The pools last a week or two and then are gone."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "deep"}], feedback: "Water deep enough to matter would hardly vanish within a week or two.", trap: wrong-shade}
-      - {id: c, correct: false, content: [{type: paragraph, text: "treacherous"}], feedback: "Water on a flat may be risky to cross, but the next sentence is about how soon it goes, not about any danger.", trap: topic-match}
-      - {id: d, correct: false, content: [{type: paragraph, text: "lifeless"}], feedback: "Shrimp hatch and breed in the pools.", trap: half-read}
-  explanation: [{type: paragraph, text: "The second sentence gives the pools a short life and shows what that means for the shrimp."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "transient"}], feedback: "The colors change from moment to moment and are gone within a minute."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "faint"}], feedback: "The colors may be pale or strong, but the next sentence is about how soon they change and vanish.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "artificial"}], feedback: "Such colors can look painted on, yet they arise in the draining film itself.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "uniform"}], feedback: "The bubble shows different patches that keep changing, which is far from one even color.", trap: half-read}
+  explanation: [{type: paragraph, text: "The second sentence gives the colors a very short life: they shift and then the bubble bursts."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s136
@@ -2472,7 +2472,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The last twelve pages of my grandmother’s recipe book are empty, and for years I supposed that she had simply run out of time. A note inside the cover says otherwise. The pages were left blank by design, for whoever came next to fill."}]
+  passage: [{type: paragraph, text: "The last twelve pages of my aunt’s photograph album are empty, and for years I supposed that she had simply run out of time. A note inside the cover says otherwise. The pages were left blank by design, for whoever came next to fill."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “design” most nearly mean?"}]
   answer:
     kind: choice
