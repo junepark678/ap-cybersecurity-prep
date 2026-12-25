@@ -177,6 +177,17 @@ def test_the_mock_cache_depends_on_the_whole_comparison(
     assert similar._cache_key(tmp_path, tmp_path / "registry.yaml") != before
 
 
+def test_a_check_of_one_skill_prints_only_what_concerns_it(tree: Tree) -> None:
+    tree.items("cy-1-1", [make_item("cy-1-1")])
+    tree.items("cy-1-2", [{"id": "cy-1-2-s01"}])
+    tree.template("cy/broken.py", 'SKILL = "cy-1-3"\nraise RuntimeError("broken")\n')
+    _, report = check(tree.root, ["cy-1-1"])
+    assert not [line for line in report.problems if "cy-1-2" in line or "broken" in line]
+    for targets in (["cy-1-3"], None):
+        _, report = check(tree.root, targets)
+        assert any("broken" in line for line in report.problems), report.problems
+
+
 def numeric(accept: str, **changes: Any) -> dict[str, Any]:
     answer = {"kind": "numeric", "accept": [accept], "tolerance": None, "entry": "plain"}
     return {**answer, "unit": None, "near": [], **changes}
@@ -669,3 +680,20 @@ def test_a_template_whose_key_shows_by_its_shape_is_refused(longest_of_forty, re
     found = "\n".join(map(str, report.problems))
     assert ("picking the longest finds 19.0 of 40 keys (limit 18.2)" in found) is refused
     assert "shortest" not in found
+
+
+def test_a_row_changed_since_the_last_check_is_checked_again(mocked: Tree) -> None:
+    directory, skill = MOCKS["exams"]
+    mock_id, copy = copied_item(directory, skill)
+    item = make_item(skill)
+
+    def problems() -> list[str]:
+        mocked.items(skill, [item])
+        return check(mocked.root, [skill])[1].problems
+
+    assert not [line for line in problems() if "near-duplicate" in line]
+    assert (mocked.root / similar.TEXTS / "bank.json").is_file()
+    item.update(copy, id=item["id"])  # the same row, now with a mock's question
+    assert any(f"near-duplicate of mock exams {mock_id}" in line for line in problems())
+    item["surprise"] = 1
+    assert any("surprise" in line for line in problems())

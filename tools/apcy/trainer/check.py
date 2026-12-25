@@ -36,7 +36,7 @@ from apcy.guard import APP_MARKS
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import format_path, validator
 from apcy.trainer import distract, lock, review
-from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml
+from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml, select
 from apcy.versioned import MATH_DELIMITER, enterable_numeric_key
 
 ID_FORMS = {
@@ -874,29 +874,8 @@ def _duplicates(bank: Bank, skills: list[Skill], report: Report) -> None:
             )
 
 
-def select(bank: Bank, targets: list[str], report: Report) -> list[Skill]:
-    """Skills named by id or by a directory at or above their own; all of them without targets."""
-    if not targets:
-        return list(bank.skills.values())
-    chosen: dict[str, Skill] = {}
-    for target in targets:
-        if target in bank.skills:
-            chosen[target] = bank.skills[target]
-            continue
-        directory = Path(target).resolve()
-        found = [
-            skill
-            for skill in bank.skills.values()
-            if skill.directory.resolve().is_relative_to(directory) and skill.directory.is_dir()
-        ]
-        if not found:
-            report.add(target, "not a skill id or a directory with skill content")
-        chosen.update((skill.id, skill) for skill in found)
-    return list(chosen.values())
-
-
 def check(root: Path, targets: list[str] | None = None) -> tuple[Bank, Report]:
-    bank, report = load(root)
+    bank, report = load(root, targets=targets)
     skills = select(bank, targets or [], report)
     rules = Rules(root)
     report.problems.extend(rules.errors)

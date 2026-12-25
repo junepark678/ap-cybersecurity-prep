@@ -145,6 +145,48 @@ def test_two_right_options_fail(tmp_path, solve):
     assert found[0] == "bc-u2-basic-rules t1 easy variant 1: two options have the same value"
 
 
+INFINITE = r"""
+import mpmath
+
+def draw(rng, level):
+    n = rng.randint(2, 10**6)
+    options = (
+        Option(math(r"-\infty"), "Yes.", True),
+        Option(math(f"{n}"), "No."),
+        Option(math("0"), "No."),
+        Option(math(r"OTHER"), "No."),
+    )
+    return Draft([paragraph("The limit."), math(f"-{n} \\cdot x")], Choices(options), "Falls.")
+
+def solve(q):
+    return -mpmath.inf
+
+TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+"""
+
+
+@pytest.mark.parametrize(
+    ("other", "fault"),
+    [
+        (r"\infty", None),
+        (r"-(\infty)", "two options are the same infinity"),
+        (r"-(-(-\infty))", "two options are the same infinity"),
+    ],
+)
+def test_options_may_mix_numbers_and_infinities(tmp_path, other, fault):
+    found = failures(module(tmp_path, INFINITE.replace("OTHER", other)))
+    if fault is None:
+        assert found == []
+    else:
+        assert found[0] == f"bc-u2-basic-rules t1 easy variant 1: {fault}"
+
+
+def test_two_forms_of_positive_infinity_are_one(tmp_path):
+    body = INFINITE.replace(r"-\infty", r"\infty").replace("OTHER", r"-(-\infty)")
+    found = failures(module(tmp_path, body.replace("-mpmath.inf", "mpmath.inf")))
+    assert found[0].endswith("two options are the same infinity")
+
+
 def test_two_options_that_satisfy_a_lazy_solver_fail(tmp_path):
     # The options are words, so only reversing them can show the solver took the first fit.
     root = module(

@@ -107,7 +107,10 @@ class Bank:
 
 
 def item_line(text: str, item_id: str) -> int | None:
-    match = re.search(rf"(?<![\w-]){re.escape(item_id)}(?![\w-])", text)
+    # The id leads the pattern, so the search can skip to it: a look back first would be tried
+    # at every character of the file, once for each item.
+    name = re.escape(item_id)
+    match = re.search(rf"{name}(?<![\w-]{name})(?![\w-])", text)
     return text.count("\n", 0, match.start()) + 1 if match else None
 
 
@@ -181,9 +184,11 @@ def _authored(skill: Skill) -> list[Item]:
     ]
 
 
-def _variants(skill: Skill) -> list[Item]:
-    rows = templates.variants(skill.id)
-    authors = templates.authors(skill.id) if rows else {}
+def _variants(skill: Skill, only: frozenset[str] | None) -> list[Item]:
+    if only is not None and skill.id not in only:
+        return []
+    rows = templates.variants(skill.id, only)
+    authors = templates.authors(skill.id, only) if rows else {}
     items = []
     for data in rows:
         key = TEMPLATE_KEY.search(str(data.get("id")))
@@ -192,8 +197,10 @@ def _variants(skill: Skill) -> list[Item]:
     return items
 
 
-def _template_failures(skills: dict[str, Skill], report: Report) -> None:
-    for failure in templates.failures():
+def _template_failures(
+    skills: dict[str, Skill], only: frozenset[str] | None, report: Report
+) -> None:
+    for failure in templates.failures(only):
         skill = skills.get(failure.skill)
         if skill is None:  # a module that could not be read names its file, not a skill
             report.add("tools/apcy/trainer/templates", f"template {failure}")
@@ -202,12 +209,38 @@ def _template_failures(skills: dict[str, Skill], report: Report) -> None:
             report.add(skill.path, f"template {failure}")
 
 
-def load(root: Path, source: Path | None = None) -> tuple[Bank, Report]:
+def select(bank: Bank, targets: list[str], report: Report) -> list[Skill]:
+    """Skills named by id or by a directory at or above their own; all of them without targets."""
+    if not targets:
+        return list(bank.skills.values())
+    chosen: dict[str, Skill] = {}
+    for target in targets:
+        if target in bank.skills:
+            chosen[target] = bank.skills[target]
+            continue
+        directory = Path(target).resolve()
+        found = [
+            skill
+            for skill in bank.skills.values()
+            if skill.directory.resolve().is_relative_to(directory) and skill.directory.is_dir()
+        ]
+        if not found:
+            report.add(target, "not a skill id or a directory with skill content")
+        chosen.update((skill.id, skill) for skill in found)
+    return list(chosen.values())
+
+
+def load(
+    root: Path, source: Path | None = None, targets: list[str] | None = None
+) -> tuple[Bank, Report]:
     """The whole bank under `root`, and the problems met while reading it.
 
     `source` names another tree of authored content laid out like trainer/ (`content/` and
     `withdrawn.yaml`), such as a test fixture. It is read alone, without the drills or the
     template engine.
+
+    `targets` are the skills a command was asked for, as `select` takes them. The templates of no
+    other skill are built, and what is wrong with another skill is not reported.
     """
     report = Report()
     content = source / "content" if source else root / CONTENT
@@ -216,6 +249,9 @@ def load(root: Path, source: Path | None = None) -> tuple[Bank, Report]:
     for row in load_json(root / SKILLS)["skills"]:
         directory = content / row["program"] / row["id"]
         skills[row["id"]] = Skill(row, directory, _shown(root, directory))
+    only = None
+    if targets:
+        only = frozenset(skill.id for skill in select(Bank(root, skills), targets, Report()))
     for program in sorted(content.iterdir()) if content.is_dir() else []:
         for directory in sorted(program.iterdir()) if program.is_dir() else [program]:
             skill = skills.get(directory.name)
@@ -229,11 +265,20 @@ def load(root: Path, source: Path | None = None) -> tuple[Bank, Report]:
     bank = Bank(root, skills, _withdrawn(withdrawn, _shown(root, withdrawn), report))
     drills = {} if source else drill_import.drill_items(root, report)
     if not source:
-        _template_failures(skills, report)
+        _template_failures(skills, only, report)
     for skill in skills.values():
         skill.items = [
             *drill_import.with_revs(drills.get(skill.id, []), skill.lock),
             *_authored(skill),
-            *([] if source else _variants(skill)),
+            *([] if source else _variants(skill, only)),
         ]
+    if only is not None:
+        others = tuple(
+            f"{name}{end}"
+            for skill in skills.values()
+            if skill.id not in only
+            for name in (skill.path, skill.directory.as_posix())
+            for end in "/:"
+        )
+        report.problems = [line for line in report.problems if not line.startswith(others)]
     return bank, report
