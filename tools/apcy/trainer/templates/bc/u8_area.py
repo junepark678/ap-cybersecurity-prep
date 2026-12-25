@@ -1,13 +1,13 @@
 r"""Variants for Calculus BC, ``bc-u8-area``.
 
-``t1`` mixes typed areas and choices of an integral. Easy: the area enclosed by a parabola and a
-line; one of four regions cut out by a parabola, a line and the axes, in x. Medium: the area
-between two parabolas; the area between x = y^2 and a line, taken in y; one of the four regions in
-y. Hard: an area between graphs that cross inside the interval, or a region on both sides of one
-cubic; one of four quantities of two graphs that cross.
+``t1`` mixes typed areas and, at hard, a choice of an integral. Easy: the area enclosed by a
+parabola and a line; the area between a parabola, a horizontal line and the y-axis. Medium: the
+area between two parabolas; the area between x = y^2 and a line, taken in y. Hard: an area between
+graphs that cross inside the interval, or a region on both sides of one cubic; one of four
+quantities of two graphs that cross.
 
-Each choice form has four options that give four different quantities of the same two graphs,
-asked equally often, so the options alone say nothing.
+In the choice form the four questions share one set of options, and each wrong one is a slip on
+each question (the split left out, the other part, the crossing taken as a limit).
 
 ``draw`` works from the crossing points and integrates by formula. ``solve`` reads the printed
 functions and finds the crossings and the areas by numbers, and evaluates each printed integral.
@@ -39,7 +39,10 @@ REGION = "wrong-region"
 ENCLOSED = r"What is the area of the region enclosed by the graphs of \({}\) and \({}\)?"
 ACROSS = r"What is the area between the graphs of \({}\) and \({}\) for \(0 \le x \le {}\)?"
 PAIR = r"Let \(f({v}) = {f}\) and \(g({v}) = {g}\)."
-WHICH = "Which integral gives the area of the region {}?"
+CORNER = (
+    r"What is the area of the region in the first quadrant bounded by the graph of \({}\), the "
+    r"line \(y = {}\) and the \(y\)-axis?"
+)
 
 
 def _whole(terms: dict, low, high) -> Fraction:
@@ -94,63 +97,35 @@ def _e_line(rng: Random) -> Draft:
     )
 
 
-_REGIONS = (
-    r"enclosed by the graphs of {f} and {g}",
-    r"between the graph of {f} and the \({v}\)-axis for \(0 \le {t} \le {m}\)",
-    r"between the graph of {g} and the \({v}\)-axis for \(0 \le {t} \le {m}\)",
-    r"between the graphs of {f} and {g} for \({m} \le {t} \le {h}\)",
-)
-
-
-def _four_regions(rng: Random, var: str) -> Draft:
-    """A parabola f = v^2 + q and a line g = mv + q: the four regions of the module note. The
-    variable is t, and the axis beside which a region lies is the t-axis."""
-    m, q = rng.randint(2, 7), rng.randint(0, 6)
-    h = m + rng.randint(1, 3)
-    curve = mathwrite.polynomial({2: 1, 0: q}, var)
-    line = mathwrite.linear(m, q, var)
-    under = mathwrite.polynomial({2: -1, 1: m}, var)
-    over = mathwrite.polynomial({2: 1, 1: -m}, var)
-    integrals = (
-        _integral(0, m, under, var),
-        rf"\int_{{0}}^{{{m}}} \left({curve}\right)\,d{var}",
-        rf"\int_{{0}}^{{{m}}} \left({line}\right)\,d{var}",
-        _integral(m, h, over, var),
-    )
-    told = (
-        "The line is past the parabola between their crossings.",
-        "The area between the parabola and the axis.",
-        "The area between the line and the axis.",
-        "Past the crossing the parabola is past the line.",
-    )
-    asked = rng.randrange(4)
-    names = (r"\(f\)", r"\(g\)") if var == "x" else (r"\(x = f(y)\)", r"\(x = g(y)\)")
-    region = _REGIONS[asked].format(
-        f=names[0], g=names[1], v="x" if var == "x" else "y", t=var, m=m, h=h
-    )
-    stem = [PAIR.format(v=var, f=curve, g=line), WHICH.format(region)]
-    rows = [(rf"\({integrals[asked]}\)", told[asked], None)]
-    rows += [
+def _e_corner(rng: Random) -> Draft:
+    b, c = rng.randint(0, 6), rng.randint(1, 6)
+    curve = {2: 1, 1: b}
+    top = c * c + b * c
+    under = _whole(curve, 0, c)
+    key = c * top - under
+    slips = [
         (
-            rf"\({integrals[i]}\)",
-            rf"This is another region: {told[i][0].lower()}{told[i][1:]}",
+            under,
+            "This is the area under the parabola. The region lies between it and the line.",
             REGION,
-        )
-        for i in range(4)
-        if i != asked
+        ),
+        (c * top, "This is the whole rectangle. Take away the area under the parabola.", REGION),
+        (-key, "An area is positive: subtract the lower graph from the upper one.", ORDER),
     ]
-    if len({mathread.read_expr(e)() for e in integrals}) != 4:
-        raise Reject("two regions of one area")
-    return four(
-        stem,
-        rows,
-        work(told[asked], integrals[asked]),
-        identity=f"regions {var} {m} {q} {h} {asked}",
+    shown = mathwrite.polynomial(curve)
+    return number(
+        [CORNER.format("y = " + shown, top)],
+        key,
+        slips,
+        work(
+            rf"The parabola reaches the line at \(x = {c}\), so integrate the line less the "
+            "parabola from 0 to there.",
+            rf"\int_{{0}}^{{{c}}} \left({top} - \left({shown}\right)\right)\,dx = "
+            rf"{mathwrite.number(key)}",
+        ),
+        identity=f"corner {b} {c}",
+        places=True,
     )
-
-
-def _e_four(rng: Random) -> Draft:
-    return _four_regions(rng, "x")
 
 
 # -- medium -----------------------------------------------------------------
@@ -185,7 +160,7 @@ def _m_two(rng: Random) -> Draft:
             rf"x = {r} \text{{ and }} x = {s}",
             rf"\text{{area}} = {mathwrite.number(key)}",
         ),
-        identity=f"two {r} {s} {b} {c} {times}",
+        identity=f"two {r} {s} {times}",
         places=True,
     )
 
@@ -224,13 +199,9 @@ def _m_dy(rng: Random) -> Draft:
             rf"y = {r} \text{{ and }} y = {s}",
             rf"\text{{area}} = {mathwrite.number(key)}",
         ),
-        identity=f"dy {r} {s} {move}",
+        identity=f"dy {r} {s}",
         places=True,
     )
-
-
-def _m_four(rng: Random) -> Draft:
-    return _four_regions(rng, "y")
 
 
 # -- hard -------------------------------------------------------------------
@@ -290,7 +261,7 @@ def _h_odd(rng: Random) -> Draft:
             rf"The graphs meet at \(x = -{k}\), \(0\) and \({k}\), and they change places at 0.",
             rf"\text{{area}} = 2 \cdot {mathwrite.number(key / 2)} = {mathwrite.number(key)}",
         ),
-        identity=f"odd {k} {lead}",
+        identity=f"odd {k}",
     )
 
 
@@ -350,8 +321,8 @@ def _h_four(rng: Random) -> Draft:
 
 
 _T1 = {
-    "easy": (_e_line, _e_four),
-    "medium": (_m_two, _m_dy, _m_four),
+    "easy": (_e_line, _e_corner),
+    "medium": (_m_two, _m_dy),
     "hard": (_h_split, _h_odd, _h_four),
 }
 
@@ -393,24 +364,6 @@ def _part(f, g, low, high, sign: int):
     return mpmath.quad(gap, [low, *cuts, high])
 
 
-def _quantity(f, g, asked: str):
-    zero = lambda t: mpmath.mpf(0)  # noqa: E731
-    if re.fullmatch(r"enclosed by the graphs of .+", asked):
-        meetings = _meetings(f, g)
-        return _area(f, g, meetings[0], meetings[-1])
-    if found := re.fullmatch(
-        r"between the graph of \\\((?:x = )?([fg])(?:\(y\))?\\\) and the \\\([xy]\\\)-axis for "
-        r"\\\(0 \\le [xy] \\le (\d+)\\\)",
-        asked,
-    ):
-        return _area(f if found[1] == "f" else g, zero, 0, int(found[2]))
-    found = match(
-        r"between the graphs of .+ for \\\((\d+) \\le [xy] \\le (\d+)\\\)",
-        asked,
-    )
-    return _area(f, g, int(found[1]), int(found[2]))
-
-
 def _agreeing(q: Printed, truth) -> list[str]:
     return [
         identifier
@@ -438,14 +391,22 @@ def solve(q: Printed):
     ):
         (_, f), (_, g) = _graph(found[1]), _graph(found[2])
         return Fraction(float(_area(f, g, 0, int(found[3])))).limit_denominator(1000)
+    if found := re.fullmatch(
+        r"What is the area of the region in the first quadrant bounded by the graph of \\\("
+        + _TEX
+        + r"\\\), the line \\\(y = (\d+)\\\) and the \\\(y\\\)-axis\?",
+        last,
+    ):
+        _, f = _graph(found[1])
+        top = lambda t: mpmath.mpf(int(found[2]))  # noqa: E731
+        end = _meetings(f, top)[-1]
+        return Fraction(float(_area(f, top, 0, end))).limit_denominator(1000)
     given = match(
         r"Let \\\(f\(([xy])\) = " + _TEX + r"\\\) and \\\(g\([xy]\) = " + _TEX + r"\\\)\.",
         plain_text(q.stem[:1]),
     )
     var = given[1]
     f, g = function(given[2], var), function(given[3], var)
-    if found := re.fullmatch(r"Which integral gives the area of the region (.+)\?", last):
-        return _agreeing(q, _quantity(f, g, found[1]))
     if found := re.fullmatch(
         r"Which gives the total area between the graphs of \\\(f\\\) and \\\(g\\\) for "
         r"\\\(0 \\le x \\le (\d+)\\\)\?",
