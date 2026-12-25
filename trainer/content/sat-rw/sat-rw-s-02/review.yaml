@@ -552,3 +552,570 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: sat-rw-s-02-s69
+  rev: 1
+  hash: 71b48678a7d519acf88ccb7cc0317db73f92d6ee29b4187f702bc5801dc133b5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s71
+  rev: 1
+  hash: 9635118ed1f2da1a580d5612c894d1ed233213e16d20704921ccc8fd8fb09083
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s72
+  rev: 1
+  hash: 8d7c6c8b657dffbb9d24e06d3c9d28fce1a8114df580a419be4a425d32eda5e8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s81
+  rev: 1
+  hash: 040c11bf492d7f9f4db11f91bac16a57fe24e872e2ed4ef04fc922cec7f92f8f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s85
+  rev: 1
+  hash: b1734579b199135ac3e6f734c5757e53216709e74a7713bbf050f6bfa61985b8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s86
+  rev: 1
+  hash: 2a29585077b162052249987228acbe0a5a660a2b973aa4711eeaac4b1556a819
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s92
+  rev: 1
+  hash: 5a32305a459081882f192acb1c656a6ea06b8947d3ad5a1770da362415bec7b0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the opening modifier describes the subtitler, so the answer''s subject must identify
+    the person doing the dropping.'
+  ruling: null
+- item: sat-rw-s-02-s97
+  rev: 1
+  hash: 3453c5bef4b10a2cfa08a2ae778425ea8cbe0454c996f0deaff4c1b9d71109b1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s99
+  rev: 1
+  hash: fe7ecee54d249bf4ac402139f0c3e56c0f6c78d0c8c6fa0ffdd63a781a1fc064
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s102
+  rev: 1
+  hash: 0db4836703e8160810f8d25a59599a4787cae8deeef58b7fa11ed461ae4e2e84
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s104
+  rev: 1
+  hash: c826d763e4c5f8aff3ff4edebe75683445b1adc34f160e376c41a2ff5ce880fa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s107
+  rev: 1
+  hash: 517a2b91d8ee2e0f23273af2dfa0bd32744a78bf82f62c0797ee9d44d3754720
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s120
+  rev: 1
+  hash: dafff855282a573a0b0ac49d9c28904aecd5ce585341842955d230a646c5724e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s61
+  rev: 1
+  hash: 57453e84f3f41b6b08bed415bb4ab6eb7ca5e4bb8e6828e12774efde578f4b3d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s62
+  rev: 1
+  hash: 3a89628e4c0f18a7fec9b0ba425cab46b0a6142456271cfbd6b89a6e405995b4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s63
+  rev: 1
+  hash: 1ff6144bbee8eb1b83b57b14872c14a4ef59d12a402b4273d1c1773133492f75
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s64
+  rev: 1
+  hash: 79faa00bf6d23adbb107fc5d54130eab22d15f6e92c8cacd09b1f6451c902a5f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s65
+  rev: 1
+  hash: d6d855e295e0512efdc98ff62be91467ce0aee360150cf639bd100d0c3e0f17b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s66
+  rev: 1
+  hash: 462675275f1d43f98e66b3a3d4092892b36d4904ff571e2aafdefb11410d9148
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s67
+  rev: 1
+  hash: d42e0afd8ea7b8ba943bb4d6efaf50716b0d3f454a548964139fbd194a21f68f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s68
+  rev: 1
+  hash: c504849aaa623b4e6e30e1c7a8dc2f7310bfaddcb70ffec6e31b8747b6cd93e2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s70
+  rev: 1
+  hash: 6b57ddc03a1d19cdb219d3971744244d5e6f0371d8c0bd2d7f8502beba1ca0d9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s73
+  rev: 1
+  hash: 98590077c31b54e773a53078f75edce53140295eb793ad5dc7e7ccea888d4ccb
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s74
+  rev: 1
+  hash: 4eedfc2c094681bcf87fced19f4dec59944a8b3ce810e456eac8d335deb175d5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s75
+  rev: 1
+  hash: 07f555f225cf8a7f2d613b349ff9b14069848abc31435c9502e1e9a5bc6690f1
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s76
+  rev: 1
+  hash: bf42c13d8fb2cc56bbf467811f6b4f3f775a0c21573321f2e4fb5f0093175615
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The main sentence is complete before the last comma, so a full verb after “its bones, muscles,
+      and nerves” would start a second sentence joined by a comma alone.
+- item: sat-rw-s-02-s77
+  rev: 1
+  hash: d916e1de20d4a5b34eb8b0004b582ce561fd51f9a69b8000b3403d4d942e7fea
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s78
+  rev: 1
+  hash: 33279067ed0b58d3ab149e51432c8f7c17ce9e38476553da3c31e7fe4dd896a5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s79
+  rev: 1
+  hash: f87422fb904311f906c87bff216a7f615fe2f4736b01bee419be02cb2e07a3b7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s80
+  rev: 1
+  hash: 5e08fa10f2c1c619d1efee7ada0fdcc0e80cd117f7fe005c2afc339b03c68e54
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Checks, gives, and spreads” are three verbs of one singular subject.
+- item: sat-rw-s-02-s82
+  rev: 1
+  hash: 4f54377b5622ed4e6e489aa39a1d861b8d723d6188e1e022fda49c91b58250a7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s83
+  rev: 1
+  hash: 2102e658026b84c4ce425e25b838d8058eebee11835379f83db4425749febf6a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: What was made from the swellings and mixed with a salt of iron is the ink, and only “it went
+      onto the page pale” has the ink as its subject.
+- item: sat-rw-s-02-s84
+  rev: 1
+  hash: 5f26c6c77172cf7c89b94fb746d6a28146c99b2b8c5a015174ef469cfab1db81
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s87
+  rev: 1
+  hash: 403e93e1c0d1df378048f56aea08f2a853fd5814cf289605c91f770a114a10bc
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s88
+  rev: 1
+  hash: 12f0cd61dc40732564eaf571924ede0f9a57c008920d65d44d85f0029b3b4b8e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s89
+  rev: 1
+  hash: 984c9ddfd87edeb1acf3c04fc872321d12239f091394806e5f1029facb162f7f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s90
+  rev: 1
+  hash: e02704687ca0878297d794cad41062a2091ce389a083295c946b8fb4f0b69de2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s91
+  rev: 1
+  hash: da203a3f3a1f7671c144d4bdb47ee3124119265420dc3198ddb15d6c36b8de8d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s93
+  rev: 1
+  hash: 1093d7c3b68c3ac4a0dca6351f0223268060e38a65e0ee48facd58b2c6c3227b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s94
+  rev: 1
+  hash: 2a2f88d561a2db39e48fc2bb28a428a4ff5e8b2f5fa98753c4c29f3a775ff07d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s95
+  rev: 1
+  hash: 2fcbe6b4327ff33e876d8c5a746c46a237a15cd391e57bf37f1755e37cd77e03
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s96
+  rev: 1
+  hash: 674c6285c244eeb83efffa747bf156c4942f75a194f64e6655044347215537f0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Each autumn it sheds” is complete, so a full verb after the comma has no subject and no joining
+      word.
+- item: sat-rw-s-02-s98
+  rev: 1
+  hash: a61e6e9fb55eaac6bfd2bb0b52605c5cb198b67d6525d17fa3bd4e4c42882583
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s100
+  rev: 1
+  hash: 158a8665bf0351c6243ce8d75c3cda5542b9b7759a8bd3a94f29d17d7739f666
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s101
+  rev: 1
+  hash: 74eb267c3b368d558869ed8337c05fd41c6a8e72c9e4ff7c1ef23a1d9a4947ab
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s103
+  rev: 1
+  hash: a07d1190e00a24cd114d8defed065219c6d1a869cd90dae20b4a76bc4f2d5f38
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s105
+  rev: 1
+  hash: f1266b4467fa888d8420cea4b41f34615e4567f11665279143be503d8771d97f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s106
+  rev: 1
+  hash: 36e67c53410285ab09b6a223ecaa04f0fa0daae3d43c7a7e629a820659c456e4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “It shows a hunt” is the main clause; a full verb after “the riders, dogs, and fleeing stag”
+      would join a second sentence with a comma alone.
+- item: sat-rw-s-02-s108
+  rev: 1
+  hash: 43c9cf17644e5c4f15f3da0fec8d773f3ea4e54d3b0c8edb76596e66070be022
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s109
+  rev: 1
+  hash: d30153c37a28c5e33337f37f5b400e9f397c6563e2735d2c881e9987ffe5ddec
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s110
+  rev: 1
+  hash: d63b2dd2ff1a39229d3448d5857f4cb3442e4d2501732d975fa9bba95595d03a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s111
+  rev: 1
+  hash: a7cb6734e0a366827abd1fb9cab7b79bed2b8a8df3ded0f90529a94432dbb76c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The water is in the tunnels, a plural, and the word follows “in,” so it is “them.”
+- item: sat-rw-s-02-s112
+  rev: 1
+  hash: 70f1c2ff9fe669a85d1bb6a2151908a77056c295a8ba466da7a01105de0410ae
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s113
+  rev: 1
+  hash: a2c297055654326a8b0448be0f3620185fa5d521b1f13dc7c31a04481af00d18
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s114
+  rev: 1
+  hash: a3f7235aa096a5dab8e1fe3dae48740fad3c2e6ee68d092c20ae81e5e45e1e31
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s115
+  rev: 1
+  hash: d19be24a379b4494d6d7ce871c3faa6cc1afeeb36153dc0e73806842ee61648d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s116
+  rev: 1
+  hash: 60e5211ddfecf6277da1f157793e41d99fcb447e73599c665944b96d3b071e9a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Pools” and “soaks away” complete the main sentence; a full verb after “the soil and the matted
+      roots” would join a second sentence with a comma alone.
+- item: sat-rw-s-02-s117
+  rev: 1
+  hash: e197dc24ee81af9c6f1d74480b27f2680c9ae3cfd04224eea183abf614c3e6c6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s118
+  rev: 1
+  hash: ff6a89e0df8ab574abbed7a49639e909595259ff828c6410016c3eeb21584ddd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s119
+  rev: 1
+  hash: ceb1f17f92637a476027200576dc3437842b3b69220e4cba96da1b54e30648e2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
