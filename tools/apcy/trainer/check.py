@@ -13,6 +13,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
+from fractions import Fraction
 from functools import cached_property
 from importlib import import_module
 from pathlib import Path
@@ -83,6 +84,7 @@ ALL_OR_NONE = re.compile(
 )
 KEY_IDEA_WORDS = 120
 PLAIN_LENGTH = 16
+FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
 LEVEL_SHARE_PERCENT = 25
@@ -361,6 +363,17 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
     accept = [str(value) for value in answer.get("accept") or []]
     near = [str(row.get("value")) for row in _rows(answer.get("near"))]
     if kind == "numeric":
+        tolerance = answer.get("tolerance")
+        if answer.get("entry") == "sat" and tolerance is not None:
+            yield "answer.tolerance", "the SAT entry rules ignore a tolerance; use null"
+        if answer.get("entry") == "plain" and not review.number(tolerance or "0"):
+            for value in accept:
+                if (key := review.number(value)) is not None and not _terminates(key):
+                    yield (
+                        "answer.tolerance",
+                        f"{value} has no exact decimal form; give a tolerance such as 0.001",
+                    )
+                    break
         for value in accept:
             if review.number(value) is None:
                 yield "answer.accept", f"{value!r} is not an integer, decimal or fraction"
@@ -376,6 +389,32 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
             return  # a malformed answer; the schema names it
     if len(set(near)) != len(near):
         yield "answer.near", "values repeat"
+
+
+def _terminates(value: Fraction) -> bool:
+    """Whether the number can be typed exactly as a decimal."""
+    rest = value.denominator
+    for factor in (2, 5):
+        while rest % factor == 0:
+            rest //= factor
+    return rest == 1
+
+
+def _agrees(answer: dict[str, Any], solved: Any) -> bool:
+    """Whether a machine check found the key. A float or mpf may also miss it by rounding."""
+    if review.is_correct(answer, str(solved)):
+        return True
+    computed = isinstance(solved, float) or type(solved).__name__ == "mpf"
+    value = review.number(str(solved)) if computed else None
+    if value is None or answer["kind"] != "numeric":
+        return False
+    tolerance = review.number(answer.get("tolerance") or "0") or 0
+    keys = (review.number(key) for key in answer["accept"])
+    return any(
+        abs(value - key) <= tolerance + FLOAT_SLACK * (abs(key) or 1)
+        for key in keys
+        if key is not None
+    )
 
 
 def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
@@ -399,7 +438,7 @@ def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
     )
     try:
         solved = solve(printed)
-        agrees = review.is_correct(answer, str(solved))
+        agrees = _agrees(answer, solved)
     except Exception as error:  # the hook is author code; report it and keep checking
         return f"machine check {hook!r} failed: {error!r}"
     return None if agrees else f"machine check {hook!r} got {solved}, not the key"

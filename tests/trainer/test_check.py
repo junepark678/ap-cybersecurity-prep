@@ -5,7 +5,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
+import sys
 from collections.abc import Callable
+from fractions import Fraction
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -100,6 +103,51 @@ def test_unknown_skill_and_learning_objective(tree: Tree) -> None:
     assert "trainer/content/sat-math/sat-m-a-99: unknown skill" in text
     assert "cy-1-1-s01: tags.lo: unknown learning objective '9.9.Z'" in text
     assert "not an assessed skill code" in text
+
+
+def numeric(accept: str, **changes: Any) -> dict[str, Any]:
+    answer = {"kind": "numeric", "accept": [accept], "tolerance": None, "entry": "plain"}
+    return {**answer, "unit": None, "near": [], **changes}
+
+
+@pytest.mark.parametrize(
+    ("answer", "message"),
+    [
+        (numeric("3", entry="sat", tolerance="0.001"), "SAT entry rules ignore a tolerance"),
+        (numeric("1/3"), "1/3 has no exact decimal form"),
+        (numeric("8/3", tolerance="0"), "8/3 has no exact decimal form"),
+        (numeric("1/3", tolerance="0.001"), None),
+        (numeric("3/8"), None),
+        (numeric("1/3", entry="sat"), None),
+    ],
+)
+def test_a_numeric_key_must_be_typeable(tree: Tree, answer: dict, message: str | None) -> None:
+    tree.items(SAT, [make_item(SAT, answer=answer)])
+    tree.finish(SAT)
+    problems = tree.problems(SAT)
+    assert any(message in p for p in problems) if message else problems == []
+
+
+@pytest.mark.parametrize(
+    ("solved", "key", "passes"),
+    [
+        (0.7999999999785955, "4/5", True),
+        (1e-12, "0", True),
+        (0.799999, "4/5", False),
+        (Fraction(7999999999785955, 10**16), "4/5", False),
+        ("0.7999999999785955", "4/5", False),
+    ],
+)
+def test_a_machine_check_may_round_only_in_floats(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch, solved: object, key: str, passes: bool
+) -> None:
+    module = SimpleNamespace(CHECKS={"s01": lambda question: solved})
+    monkeypatch.setitem(sys.modules, "apcy.trainer.templates.probe", module)
+    check_field = {"kind": "machine", "hook": "probe:s01"}
+    tree.items(SAT, [make_item(SAT, answer=numeric(key), check=check_field)])
+    tree.finish(SAT)
+    problems = tree.problems(SAT)
+    assert problems == [] if passes else any("machine check 'probe:s01'" in p for p in problems)
 
 
 def figure(**changes: Any) -> dict[str, Any]:
