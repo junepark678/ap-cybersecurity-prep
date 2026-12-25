@@ -210,3 +210,423 @@ items:
     explanation: [{type: paragraph, text: "Survivors alone reflect both how many were planted and how many lasted. Text 2 grants that slope might matter and asks for the starting numbers that would separate the two."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Our branch library sees few visitors on Friday mornings. The town should close it then and save the cost of heating and staffing a nearly empty room."}
+      - {type: paragraph, text: "Text 2: Friday mornings are quiet, it is true. That is when the staff can take books to residents who cannot leave home, a job that a busy afternoon never allows."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "A quiet morning is a chance to use the staff’s time differently, not a reason to close."}], feedback: "Both see the lull; only the second finds work that needs it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Closing the branch for the whole week would be a mistake, since home visits need a base."}], feedback: "Text 1 proposes closing only on Friday mornings.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The branch should close on Fridays and have its staff make home visits on busy afternoons."}], feedback: "Text 2 says busy afternoons never allow those visits.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The library is in fact busy on Friday mornings, so closing it then would save nothing."}], feedback: "Text 2 agrees outright that Friday mornings are quiet.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The authors agree about the fact and part ways over what follows from it. For the second, the empty room frees the staff for a task that otherwise goes undone."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Twenty years ago you could not see your feet in the shallows of the mere. Today you can watch perch three meters down. The change followed the county’s rule that farms keep fertilizer well back from the water. Less fertilizer washing in meant fewer algae, and fewer algae meant clear water. The neighboring county should adopt the same rule."}
+      - {type: paragraph, text: "Text 2: The mere is far clearer than it was. But small striped mussels, unknown here until the rule was a few years old, now crust almost every rock, and each one strains algae from the water all day. The two inlets they have not reached, both fed by streams that cross the same farms as the rest, are as murky as ever."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s explanation of the clearer water?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Text 1 is right to credit the mussels, though it forgets what the rule did for the streams."}], feedback: "Text 1 never mentions mussels; it gives the credit to the fertilizer rule.", trap: swapped}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The water has cleared, but the murky inlets suggest that mussels, not the rule, are the cause."}], feedback: "Where the rule applies without mussels, nothing has changed."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The water only seems clearer, since the two inlets show that the mere is as murky as before."}], feedback: "Text 2 says the mere is far clearer; only the two unreached inlets stayed murky.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The rule cut the algae back first, and the mussels then finished the work that it had begun."}], feedback: "If the rule had cut algae, the mussel-free inlets fed from the same farms should have cleared somewhat.", trap: not-said}
+    explanation: [{type: paragraph, text: "The inlets are the test. They share the farms and the rule with the rest of the mere but lack the mussels, and they have not cleared."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Subtitles in the language of a film are a gift to anyone learning it. A word that slips past the ear is caught by the eye, and the learner stays with the story instead of giving up."}
+      - {type: paragraph, text: "Text 2: In my first year of Portuguese, subtitles kept me watching. By my third, I noticed that I was reading each film and hardly hearing it. Now I switch them on only for a second viewing."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Subtitles should be kept switched off when a learner watches a film for a second time."}], feedback: "A second viewing is exactly when the author of Text 2 does switch them on.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Subtitles help learners at every stage to improve their understanding of speech by ear."}], feedback: "The author of Text 2 found that by the third year they were hardly listening.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Subtitles can draw a learner’s attention away from the sounds of what is being said."}], feedback: "This is what the author of Text 2 noticed; Text 1 reports only help.", trap: swapped}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Subtitles can keep a learner following a film that might otherwise be hard to stick with."}], feedback: "One says learners stay with the story, the other that subtitles kept them watching."}
+    explanation: [{type: paragraph, text: "The authors differ about later stages and side effects. What they share is that subtitles help a learner stay with a film."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s14
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The hard wooden seats are part of what our old theater is. Put in padded armchairs and you have a new theater inside an old shell. Patrons who want comfort can bring cushions."}
+      - {type: paragraph, text: "Text 2: People walk out of our theater at the interval rubbing their backs. A building that sends its audience home early will not stay open long enough to be preserved. Keep the handsome old seat frames, and pad them."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the position taken in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The old seats have nothing worth saving, so modern armchairs should take their place."}], feedback: "Text 2 wants the handsome frames kept.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is wrong to claim that padded seats would drive the theater’s audience away."}], feedback: "Text 1 worries that padded chairs would change the theater, not that they would lose its audience.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The theater’s character matters, but it cannot be kept at the price of losing the audience."}], feedback: "Saving the frames respects the character, and padding answers the walkouts."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Cushions brought from home are enough to stop people from leaving at the interval."}], feedback: "That is the remedy Text 1 offers; Text 2 asks for the seats to be padded.", trap: swapped}
+    explanation: [{type: paragraph, text: "Both care about the old theater. The second author adds that an empty house cannot be preserved and looks for a change that keeps the look."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Students who mark one another’s drafts go on to write better final essays. The reason is plain: each writer receives several more sets of comments than one teacher could ever supply."}
+      - {type: paragraph, text: "Text 2: In my classes, too, peer marking lifts the final essays. Last term, though, I collected one section’s drafts before anyone could write on them, so that its students had only read one another’s work. Their final essays improved as much as those in my other sections."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s account of why peer marking helps?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The gain is doubtful, since a section that received no comments could not really have improved."}], feedback: "Text 2 says peer marking does lift the essays.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is half right: the comments add to an improvement that reading others’ drafts begins."}], feedback: "If comments added anything, the sections that got them should have improved more, and they did not.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It is mistaken: the improvement comes from reading classmates’ work and needs no comments at all."}], feedback: "The section that received no comments gained as much as the rest, so reading alone accounts for the gain."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It rightly credits the reading of drafts, but it overlooks the comments that writers get back."}], feedback: "This swaps the accounts: Text 1 credits the comments and says nothing of reading.", trap: swapped}
+    explanation: [{type: paragraph, text: "The two agree that essays improve. One section did the reading without receiving any comments and gained just as much, which leaves the comments with nothing to explain."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Ramps cut into curbs were built for people in wheelchairs. Anyone who has pushed a stroller or dragged a suitcase knows that they now serve far more people than that. Design for those who find a task hardest, and others often gain."}
+      - {type: paragraph, text: "Text 2: Captions were added to videos for viewers who cannot hear them. Today they are read on crowded trains, in waiting rooms and beside sleeping babies by people whose hearing is perfectly good."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the information in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It is one more case of something made for a particular group that came to help many others."}], feedback: "Captions follow the same path as the ramps."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is a case of something made for everyone that happened to suit deaf viewers as well."}], feedback: "This reverses the order: captions were added for viewers who cannot hear.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It breaks the pattern, since captions, unlike ramps, were never meant for people with a disability."}], feedback: "Text 2 says captions were added for viewers who cannot hear.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is a warning that what is built for one group should be kept from being used by others."}], feedback: "Text 1 welcomes wider use and calls it a gain.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 states a general pattern and gives one example. Captions, made for deaf viewers and used by many hearing ones, are a second."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: I am tired of gardeners who call their plots wild and then spend weekends in them with a hoe. A wild garden is one that is left alone. The moment you decide what may grow there, it is simply a garden."}
+      - {type: paragraph, text: "Text 2: My meadow garden is wild: nothing in it was bred by a nursery, and the bees treat it as their own. It would not last without me. Each spring I pull up the young ash trees that would turn it into a wood."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the definition of a wild garden in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "A garden can be wild because of what lives in it, even if someone works to keep it so."}], feedback: "Wildness here lies in the plants and visitors, not in the absence of a gardener."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right that a wild garden needs a hoe, though it forgets to mention the bees."}], feedback: "Text 1 says the opposite: a wild garden is left alone.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A garden is wild once nursery plants are gone, and from then on it needs no work at all."}], feedback: "Text 2 says the meadow would not last without yearly work.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A garden is wild only if no one interferes, so young trees must be allowed to take over."}], feedback: "This is the view of Text 1; the author of Text 2 pulls the trees up.", trap: swapped}
+    explanation: [{type: paragraph, text: "The quarrel is over the word. One author means untouched; the other means filled with unbred, living things, which may take work to protect."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The handwritten thank-you note is dying, and no one will miss it. A message on a phone can carry the very same words, and it arrives the same day."}
+      - {type: paragraph, text: "Text 2: My neighbor keeps a shoebox of notes from people she once fed or put up for the night, and on bad days she reads through it. I have yet to meet anyone who keeps a shoebox of phone messages."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim that no one will miss the handwritten note?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The claim is wrong because a phone message cannot carry the same words as a note."}], feedback: "Text 2 raises no doubt about the words; its point is what happens to the note afterward.", trap: not-said}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Some people would miss it, since a note gets kept and reread as a message seldom does."}], feedback: "The neighbor’s shoebox shows a use for notes that messages do not seem to serve."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Every kind of thanks should be written by hand, and phone messages should be given up."}], feedback: "Text 2 defends something notes can do; it does not ask anyone to stop sending messages.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The claim is right, since even those who are sent such notes seldom look at them again."}], feedback: "The neighbor rereads hers on bad days.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 judges a note by what it says and when it arrives. Text 2 points to something else, that it is saved."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A pun is the one thing a translator cannot carry across. Words that sound alike in one language will not sound alike in another, so the honest course is to give the meaning and admit the loss in a footnote."}
+      - {type: paragraph, text: "Text 2: When my author puns, I do not reach for a footnote. I build a new pun close by, even if the baker in the joke has to become a butcher. Readers came to laugh, and no footnote has ever made them do it."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A footnote is a poor way to give readers what a pun was meant to give them."}], feedback: "The author of Text 2 says this; Text 1 recommends the footnote.", trap: swapped}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A translator should hold to the original meaning even if the joke is lost."}], feedback: "Text 1 takes this course, but the author of Text 2 changes a baker to save the joke.", trap: swapped}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A translator who is patient enough can usually keep both a pun and its meaning."}], feedback: "Neither author reports keeping both: one gives up the joke and the other changes the sense.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "A pun generally cannot be moved into another language just as it stands."}], feedback: "One calls it impossible to carry across, and the other has to build a new one."}
+    explanation: [{type: paragraph, text: "Their remedies are opposite, but both start from the same difficulty, that the original play on sound does not survive the move."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s20
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: We were promised that taking down the old mill dam would bring the trout back. Two summers on, the river below is a brown trench, the gravel where trout once laid their eggs is buried in silt from behind the dam, and anglers catch fewer fish than before. The removal has failed."}
+      - {type: paragraph, text: "Text 2: A dam that has trapped mud for a century lets much of it go when it falls, and the first years downstream are usually ugly. High water then carries the silt away over several seasons and uncovers the gravel again. The thing to watch is whether trout come to breed above the old wall, where they could not go before."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict at the end of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is mistaken, since trout have already begun to breed in the river above the old dam."}], feedback: "Text 2 names this as something to watch for, not something that has happened.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is mistaken, since the river below the dam cannot have become as muddy as described."}], feedback: "Text 2 says such mud is usual after a dam falls.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is right about the gravel, which will stay buried, but it overlooks the river upstream."}], feedback: "Text 2 expects high water to uncover the gravel again.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It is premature: the damage is expected to pass, and a key test has yet to be made upstream."}], feedback: "Two summers fall within the ugly early years, and the question about breeding upstream is still open."}
+    explanation: [{type: paragraph, text: "Text 2 accepts the muddy scene and denies that it settles anything. Such damage is normally temporary, and the gain hoped for upstream has not yet been checked."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A museum that shows a copy where visitors expect the real thing lets them down. People travel to stand before what was actually there. A replica, however skillful, shows only what something looked like."}
+      - {type: paragraph, text: "Text 2: Our replica of the old loom can be worked. Visitors throw the shuttle and feel the frame jar their arms, and they leave knowing something about weaving that the silent original behind its glass could never have told them."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A replica is as good as the original, so the old loom no longer needs to be kept."}], feedback: "Text 2 praises what the copy can do without calling the original unneeded.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "A replica can convey more than looks, such as what it is like to use the thing."}], feedback: "Working the copy teaches something that seeing the original does not."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A copy shows how a thing looked and no more, so the original should stay behind glass."}], feedback: "The first half is what Text 1 holds, and Text 2 disputes it.", trap: swapped}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Visitors should be let loose on the original loom, since a copy teaches them little."}], feedback: "It is the copy that Text 2 says teaches by being worked.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 limits what a replica gives to appearance. Text 2 offers something a replica gave that was not appearance at all."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: When our street lamps were fitted with hoods that throw light only downward, the people on the hill got their stars back. The glow that had hidden all but the brightest was gone, and the pavements stayed as well lit as before."}
+      - {type: paragraph, text: "Text 2: The meadow behind my house had no fireflies while the old lamp glared into it. They find mates by flashing, which is hard to do against a glare. Since the lamp was hooded, I have counted dozens on a June night."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the report in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "As a surprise, since hooded lamps ought to send more light into a meadow."}], feedback: "The hoods send light downward, so less of it reaches places off to the side.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "As another benefit of keeping light from spilling where it is not wanted."}], feedback: "Hoods that gave back the stars also gave back darkness to the meadow."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "As proof that lamps should be taken down wherever there are insects nearby."}], feedback: "Both texts concern shading lamps, not removing them.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "As a sign that the hoods have left the pavements too dark for walking safely."}], feedback: "Text 1 says the pavements are as well lit as before.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 values hoods for stopping stray light. The fireflies are a second thing that stray light had spoiled."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: This spring the town council ordered that grain be sold only by a measure stamped at the hall. The motive is not hard to find. For years buyers had complained that one dealer’s bushel was smaller than another’s, and the order answered them at last: a stamped measure holds what it claims to hold."}
+      - {type: paragraph, text: "Text 2: Buyers had grumbled about short measure for longer than anyone can remember, and successive councils had heard them with great patience. What was new this spring was a town toll, charged on each bushel of grain sold. A toll counted in bushels is of little use to a treasurer if every dealer’s bushel is a different size. Buyers have gained by the order, and the council is pleased to say so."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s account of why the order was made?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The order cannot have helped buyers, since it was made in order to collect a toll."}], feedback: "Text 2 says that buyers have gained.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It takes a welcome result for the motive: the new toll is why the council acted now."}], feedback: "The complaints were old and had moved no one; the toll was new and needed one size of bushel."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The complaints brought about the order, and the new toll then gave it a second use."}], feedback: "Complaints heard for that long without action are a poor explanation for acting this spring.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The complaints were too recent to have moved a council to act as soon as this spring."}], feedback: "Text 2 says they are older than anyone can remember.", trap: turned-around}
+    explanation: [{type: paragraph, text: "An explanation of why something happened now has to point to what changed. The complaints had not; the toll had."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The river has now reached our lower streets three times in five years, and no one can call that bad luck any longer. We should raise a wall along the bank before another wet winter comes."}
+      - {type: paragraph, text: "Text 2: A wall would keep our own feet dry and hurry the water on to the villages below. If the town bought back the meadows upstream and let the river spread across them, the flood would arrive lower and later, for them and for us."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Something should be done, but giving the water room upstream would serve better than a wall."}], feedback: "Text 2 takes the flooding seriously and offers a different remedy."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right to let the river spread over the meadows, though the villages gain nothing by it."}], feedback: "Spreading water on the meadows is Text 2’s idea, and it says the villages do gain.", trap: swapped}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The wall should go up, and the meadows upstream should be drained to keep the river low."}], feedback: "Text 2 wants the meadows to fill with water, not to be drained.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Nothing need be done yet, since three floods in five years may well be a matter of chance."}], feedback: "Text 2 proposes buying land; it does not counsel waiting.", trap: not-said}
+    explanation: [{type: paragraph, text: "The two share a problem and differ over the cure. The second objects to what a wall does to the places downstream."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Strict forms are good for a young poet. Hunting for a rhyme drives the mind past its first thought to a second and a third, and the third is often the one worth keeping."}
+      - {type: paragraph, text: "Text 2: I learned a great deal from writing sonnets, chiefly how many bad lines a rhyme can talk a person into. What pushed me past my first thought was reading each poem aloud to a friend who would not pretend to like it."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Strict forms have nothing to teach a young poet, who had better leave them to old hands."}], feedback: "The author of Text 2 says that writing sonnets taught a great deal.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "A rhyme can just as easily lead a poet downhill, and an honest listener did more for me."}], feedback: "Rhyme is charged with bad lines, and the credit for improvement goes to the friend."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A rhyme does carry the mind on to better thoughts, as my own years of sonnets showed."}], feedback: "That is the view of Text 1; the sonnets taught Text 2’s author something less welcome.", trap: swapped}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Reading aloud matters chiefly because it is the surest way of finding a better rhyme."}], feedback: "Text 2 values the friend’s honesty, not any help with rhyming.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 gives rhyme the credit for second thoughts. Text 2 doubts that and names another source."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Letting pupils choose their own books is often praised as a way to get them reading. The praise should be tempered. A child who already loves stories will seize the chance and read more. One who dislikes them has no favorites to reach for, and free choice is no gift to someone who wants none of what is offered."}
+      - {type: paragraph, text: "Text 2: Last autumn I gave the twelve pupils in my class who said they hated reading the run of the library cart. By December ten of them were finishing more books than they had all year. My keen readers, who had always managed to find what they wanted, carried on much as before. One boy had never known that there were books about engines."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It holds for most reluctant pupils, though a few may chance on a subject they like."}], feedback: "Ten of twelve is far more than a lucky few.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right that keen readers gain most, since they know what they want to reach for."}], feedback: "This is the view in Text 1; the class in Text 2 showed the opposite.", trap: swapped}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It has matters backward: in my class it was reluctant pupils whom free choice moved."}], feedback: "The gain came among those Text 1 expects to get nothing."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is mistaken, since free choice raised the reading of every kind of pupil alike."}], feedback: "The keen readers carried on much as before.", trap: too-far}
+    explanation: [{type: paragraph, text: "Text 1 predicts gains for keen readers and none for reluctant ones. The class report has the gains among the reluctant and little change among the keen."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s27
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: I would like our school to compost its lunch scraps, but I doubt that it can. Young children cannot be expected to sort peelings from wrappers, and a bin full of plastic spoils the whole heap."}
+      - {type: paragraph, text: "Text 2: We began composting lunch scraps last September. The six-year-olds turned out to be the strictest sorters we had. They would fish a wrapper out of the bin and march it back to whoever had dropped it."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the doubt expressed in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The doubt is justified, since wrappers kept turning up among our youngest pupils."}], feedback: "In Text 2 the young ones remove the wrappers others drop.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Composting does work, but only where adults take over the sorting from children."}], feedback: "Text 2 describes children doing the sorting.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Plastic does little harm to a compost heap, so careful sorting hardly matters."}], feedback: "Neither text says that plastic is harmless.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Our experience suggests that young children can sort well enough for it to work."}], feedback: "The youngest pupils policed the bins themselves."}
+    explanation: [{type: paragraph, text: "The doubt rests on what young children can do. Text 2 reports them doing it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s28
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: We stop reading to children once they can read for themselves, as though teaching them had been the only point. A voice telling a story is a pleasure at any age, and grown people are foolish to give it up."}
+      - {type: paragraph, text: "Text 2: On night shifts at the care home I read to residents whose eyes tire quickly. Most of them were once great readers. They are not looking to be taught anything. They want to know what happens next."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Being read to can be a pleasure for people who know perfectly well how to read."}], feedback: "One says so of any adult, and the other sees it in residents who once read widely."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Grown people who can still read for themselves gain little from being read to."}], feedback: "Text 1 calls giving up the pleasure foolish.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Reading aloud is chiefly worth doing as a means of teaching people to read."}], feedback: "Both treat it as something with a value apart from teaching.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Hearing stories read aloud helps older people to keep their eyes from tiring."}], feedback: "Tired eyes are why the residents listen; no effect on the eyes is claimed.", trap: not-said}
+    explanation: [{type: paragraph, text: "Both separate being read to from learning to read and see enjoyment in it for adults."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A realist novel owes us the ordinary. This one, set in a mill town, begins faithfully enough with shift bells and rent books. Then the mill burns, a long-lost uncle leaves a fortune, and by the last page a weaver’s daughter owns half the valley. Whatever the book is, it is not realism."}
+      - {type: paragraph, text: "Text 2: Mills did burn, and now and then a poor woman did come into money. What makes this novel realist is not how common its events are but how they are lived through. The new heiress still counts coal into the scuttle lump by lump, wakes at the hour of a bell that no longer rings for her, and hides bread from her own servants."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A realist novel does owe us the ordinary, and this one supplies it in its bells and rents."}], feedback: "The ordinary as a test is Text 1’s idea, and it says the bells and rents give way.", trap: swapped}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It looks for realism in the wrong place, which is in how people act, not in what befalls them."}], feedback: "The heiress keeps the habits of want, and that is where Text 2 finds the realism."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The plot is too far-fetched for realism, though the heroine’s habits are lifelike touches."}], feedback: "Text 2 treats those habits as what makes the book realist, not as touches in some other kind of book.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Nothing in the plot is unusual, since mills often burned and the poor often inherited."}], feedback: "Text 2 says “now and then,” which grants that such luck was rare.", trap: too-far}
+    explanation: [{type: paragraph, text: "The two mean different things by realism. For the second, an unlikely windfall does no harm so long as the person who receives it behaves as such a person would."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Since we moved into one open room, people talk to colleagues on other teams far more than they used to. Chance remarks now solve problems that once waited for a meeting. We should never go back to separate offices."}
+      - {type: paragraph, text: "Text 2: There is far more talk, as anyone can hear, and some of it has spared us meetings. But the people who write our reports now come in an hour early to finish before it starts. Give them two quiet rooms and leave the rest open."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the final sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "The open room has real gains, but people whose work needs quiet should have a place for it."}], feedback: "Text 2 keeps most of the open room and adds somewhere quiet."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The open room has brought no real gain, so everyone should return to a separate office."}], feedback: "Text 2 says some of the talk has spared meetings.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Two quiet rooms would let chance remarks solve even more problems than they do now."}], feedback: "Solving problems by chance talk is Text 1’s point; the quiet rooms are for writing.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The report writers should go on coming in early so that the room can stay as it is."}], feedback: "Their early start is offered as a problem that the quiet rooms would solve.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Both accept that talk has helped. The second sees a cost that falls on some workers and proposes a limited change."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
