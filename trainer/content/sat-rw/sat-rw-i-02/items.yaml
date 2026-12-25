@@ -1081,3 +1081,183 @@ items:
     explanation: [{type: paragraph, text: "Both ages could steer. After displacement, steering the old bearing was not enough, and the birds that had arrived before made for the place."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-02-s61
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A household’s electricity bill came to the same sum this winter as last, to the cent. The bill is nothing but the number of units used multiplied by the price of a unit, and that price doubled between the two winters. It follows that this winter the household ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "used half as many units as it had the winter before."}], feedback: "An unchanged sum with a doubled price leaves exactly half the units."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "paid twice as much for its electricity as it had before."}], feedback: "The price of a unit doubled, but the step to the bill fails: the sum is the same as last winter.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "made a determined effort to save energy when the price rose."}], feedback: "Fewer units were used, but nothing gives the step to why. A mild winter or an empty house would do the same.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "used as many units as before and paid a lower price for each."}], feedback: "The price of a unit is stated to have doubled, so there is no lower price to step from.", trap: reverses}
+    explanation: [{type: paragraph, text: "The same total at twice the price per unit can only come from half the units."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s62
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When Ottoline lets herself in, the house is silent and her brother’s note says only “Gone out.” The kettle, though, is still too hot to touch. Their old kettle cools enough to be held within half an hour of boiling, and apart from Ottoline only her brother has a key. Ottoline can reasonably conclude that her brother ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "had already left more than half an hour before she came in."}], feedback: "For this the kettle would have to stay too hot to hold for longer than half an hour, and it does not.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "was still at home within the half hour before she got in."}], feedback: "A hot kettle means a recent boil, and he is the only other person who could have boiled it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has gone to buy something for the tea that he meant to make."}], feedback: "Nothing in the note or the kettle gives the step to where he went or why.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "is still somewhere in the house and only pretending to be out."}], feedback: "A hot kettle shows he was there lately, not that he stayed. The silence and the note give no step to a trick.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A kettle that hot was boiled within the last half hour, and only he could have been in to boil it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s63
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pendulum clock keeps time by the swing of its rod, and a longer rod swings more slowly. Metal grows very slightly longer as it warms. The brass rod in a certain hall clock has no device to make up for this, and the hall is far warmer in August than in January. If the clock is right in January, then in August it should ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "run a little ahead, since warm brass swings more freely."}], feedback: "No step leads from warmth to a freer swing; the facts give a longer and therefore slower rod.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "run a little behind, since each of its swings takes longer."}], feedback: "Both steps are used: heat lengthens the rod, and length slows the swing."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "stop altogether once the rod has grown too long to swing."}], feedback: "The rod grows “very slightly longer.” Nothing takes that small change as far as stopping.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "keep the same time, since so small a change cannot matter."}], feedback: "The clock has no device to make up for the change, and a longer rod swings more slowly.", trap: reverses}
+    explanation: [{type: paragraph, text: "Warm brass lengthens, a longer rod swings more slowly, and a slower swing loses time."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s64
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two counts of one hill parish survive, made forty years apart by the same rules. The number of inhabited houses is exactly the same in both. The number of people living in the parish, however, fell by a third between them, and neither count lists anyone as living outside a house. It therefore follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a third of the families in the parish had moved away before the second count."}], feedback: "A third fewer people is not a third fewer families: the inhabited houses are as many as before.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the average house held fewer people at the second count than at the first."}], feedback: "Fewer people shared among the same number of houses must mean fewer per house."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "many of the houses stood empty by the time the second count was made."}], feedback: "The number of inhabited houses is the same in both counts.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "fewer children were being born there than had been forty years before."}], feedback: "Fewer births could shrink households, but so could people leaving. No fact gets to births.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Everyone lives in a house, the houses are as many as before and the people are fewer, so each house holds fewer on average."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s65
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Light from a flash of lightning reaches an onlooker almost at once, while the sound of the thunder takes about three seconds to cover each kilometer. Siv, watching from her window, counts twelve seconds between a flash and its thunder and, some minutes later, six seconds for another. It follows that the second stroke ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "belonged to a storm that will pass directly over her house."}], feedback: "Two distances do not give a path. A storm can come nearer and then go by to one side.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "was about half as far from her as the first stroke had been."}], feedback: "Twelve seconds is about four kilometers and six is about two."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was about twice as far from her as the first stroke had been."}], feedback: "A shorter wait means less ground for the sound to cover, not more.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was a weaker one, so that its sound died away much sooner."}], feedback: "The count measures when the sound arrived, and nothing connects that with its strength.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Each gap measures a distance, so half the gap means half the distance."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s66
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In the first printing of a novel, the heroine rows out to “a small island.” In the second, through a printer’s slip that stood for many years, she rows to “a small inland.” A translation made soon afterward sends her, puzzlingly, rowing to “a little stretch of countryside” in the middle of a lake. This suggests that the translator ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "had the first printing at hand but misread the word for island."}], feedback: "This needs the translator to make, by chance, the same slip as the printer. No fact supplies that.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "moved the scene on purpose to suit readers in another country."}], feedback: "A deliberate change would not explain countryside lying in the middle of a lake.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "worked from a text that carried the printer’s slip."}], feedback: "“Countryside” renders “inland,” and “inland” stands only in text that repeats the slip."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "did not know the author’s language well enough to translate it."}], feedback: "One odd phrase that follows a misprint is no measure of the translator’s command of the language.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The odd countryside makes sense as an attempt to render “inland,” a word found only where the slip was copied."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s67
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A head teacher reports that attendance has risen: last year, on a typical day, 90 of every 100 enrolled pupils were present, and this year 95 of every 100 are. Yet the cafeteria, which serves a lunch to every pupil present, now dishes up fewer lunches on a typical day than it did last year. If both accounts are right, then ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "more pupils now go without lunch although they are at school."}], feedback: "The cafeteria serves a lunch to every pupil present.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the head teacher has counted some absent pupils as present."}], feedback: "Both accounts are taken to be right, and a smaller roll fits them without any miscount.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "attendance has in truth fallen, whatever the share may say."}], feedback: "Fewer are present, but attendance here is a share of the roll, which the report says rose.", trap: keeps-old-answer}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the school has fewer pupils on its roll than it had last year."}], feedback: "A higher share present and fewer pupils present require a smaller roll."}
+    explanation: [{type: paragraph, text: "A larger share of a number can still be fewer pupils, but only if the number itself has shrunk."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s68
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In one old city a loaf of bread always cost a penny, by law. What changed with the price of grain was the weight the loaf had to be: the dearer the grain, the lighter the loaf, and inspectors fined any baker who sold short. A widow’s accounts show the same number of pence spent at the baker’s in a winter when grain had doubled in price as in the winter before. It follows that in the dear winter her household ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "went hungrier than the winter before, having less of everything to eat."}], feedback: "Less bread from the baker does not give the step to less food: the household may have baked or eaten other things.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "got less bread from the baker for its money than the winter before."}], feedback: "As many loaves as before, each lighter, add up to less bread bought."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "bought as many loaves as before and so had just as much bread."}], feedback: "The number of loaves is the same, but dearer grain meant a lighter loaf.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "spent more on bread than before, as grain had doubled in price."}], feedback: "Her accounts show the same number of pence in both winters.", trap: reverses}
+    explanation: [{type: paragraph, text: "The same pence buy the same number of loaves, and the law made each loaf lighter."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s69
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A certain flatworm lives as an adult in herons. Its eggs pass into the water, where the young must enter a particular kind of snail; only after growing there can they leave it and infect a fish, and a heron that eats the fish completes the round. Nothing else will serve at any step. In a pond joined to no other water, fish that hatched there are found to carry the worm, though two careful searches have turned up no snail of that kind. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "snails of that kind live in the pond now or did so not long ago."}], feedback: "The fish caught the worm in this pond, and only such a snail could have passed it to them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the two searches were too careless to find snails that are still there."}], feedback: "The snails may have died out since the fish were infected, so a fault in the searches is not forced.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "herons passed the worm to these fish directly while hunting there."}], feedback: "No step leads from heron to fish: the young must pass through the snail.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the fish picked up the worm elsewhere and afterward reached the pond."}], feedback: "These fish hatched in a pond that joins no other water.", trap: reverses}
+    explanation: [{type: paragraph, text: "A fish can be infected only by young worms that left the right snail, and these fish have never been anywhere else."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s70
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A dramatist left three full drafts of one play. In the first, the heroine’s mother is alive at the final curtain; in the second and third, she has died before the play begins. A loose page, on the yellow paper of the first draft and unlike the paper of the others, has the heroine speak of “the year we buried Mother.” If the page was written for this play, it suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the page is a cast-off part of the first draft, as the kind of paper shows."}], feedback: "In the first draft the mother is alive at the end, so nobody there can recall burying her.", trap: keeps-old-answer}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the drafts are wrongly numbered, and the mother was dead in the earliest."}], feedback: "The paper of one loose page gives no step to reordering three whole drafts.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the mother’s death was the first thing the dramatist settled about the play."}], feedback: "The first draft keeps her alive to the end.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the mother was already being written out while the yellow paper was still in use."}], feedback: "A speech about her burial, on that paper, puts the change of plan before the paper ran out."}
+    explanation: [{type: paragraph, text: "The words fit only the later story, while the paper is that of the first draft, so the story changed before that paper was given up."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
