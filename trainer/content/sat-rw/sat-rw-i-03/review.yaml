@@ -104,7 +104,10 @@ reviews:
   given: c
   agrees: true
   note: 'level: hard'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: One case of ink made without galls defeats “only”, and one option gives such a case.
 - item: sat-rw-i-03-s20
   rev: 1
   hash: ddc280a9c85d5cbe3bd3ff202ad8282dc2223a22356d11cce7d00e2424c5f5c4
@@ -136,7 +139,11 @@ reviews:
   given: b
   agrees: true
   note: 'level: easy'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Each wrong option meets one of the two conditions; only the key shows both the resolve and the
+      small delays.
 - item: sat-rw-i-03-s26
   rev: 1
   hash: ba87f625e675b0c6f5c199afef78ecde52eab99c9678ca2d11a0d9c26b3251a5
@@ -191,7 +198,10 @@ reviews:
   given: b
   agrees: true
   note: 'level: hard'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Without a long break” and “several decades” under turf meet in a single step.
 - item: sat-rw-i-03-s37
   rev: 1
   hash: 18fa026c199573aa87703514705553ae1688a993e5e2c3b88167d07f41a77f08
@@ -582,4 +592,60 @@ reviews:
   given: d
   agrees: true
   note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s02
+  rev: 2
+  hash: 368beb415b108e47b65fbc9563bdc376a36c2e605b41e7668fc41a13bceaca8b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s12
+  rev: 2
+  hash: e1ae7e133f4a1a3dcd3d04cbad70fcb4cd76fead910b930aea349049871c96ad
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s27
+  rev: 2
+  hash: 4c338ad60841dbe7963cf2f337672925ee795f2b3d366360c68ebbe3482ee456
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'also defensible: a. level: medium; C is compatible because a few calls precede the chorus, but
+    that sequence alone does not show the later frogs were prompted by the calls; A directly triggers
+    calling on a dry night.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Someone is always first, so this order would occur even if each frog answered the weather in
+      its own time.
+- item: sat-rw-i-03-s36
+  rev: 2
+  hash: 780386a2f90b8bd42940df489d2ec46625ea4d4883966e53999f1b9033b87ca6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; D is also evidence of congestion at the entrance, but it shows
+    collisions rather than that the narrow entrance is what keeps many foragers indoors; A compares flight
+    after changing the door width.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Collisions show the crowding that the beekeeper already reports, not that it keeps any bee indoors.
+- item: sat-rw-i-03-s47
+  rev: 2
+  hash: cc1ea4a8af71a2107b2a91a99507f1335758d90ec78a7caebba0358b8ea81908
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
   ruling: null

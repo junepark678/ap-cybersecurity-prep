@@ -1152,8 +1152,8 @@ items:
 
   - id: sat-rw-i-03-s52
     rev: 1
-    difficulty: hard
-    est_seconds: 95
+    difficulty: medium
+    est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a story, Mr. Abel likes to tell people that his garden needs no work from him. A student argues that the story exposes this boast as false without having anyone in it dispute what he says."}
