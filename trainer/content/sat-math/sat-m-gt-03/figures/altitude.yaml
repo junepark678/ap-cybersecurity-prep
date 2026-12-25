@@ -1,0 +1,19 @@
+schema_version: 1
+id: altitude
+kind: geometry
+title: Triangle ABC with segment CD
+scale: 30
+points:
+  - {id: A, x: 0, y: 0, label: A}
+  - {id: B, x: 10, y: 0, label: B}
+  - {id: C, x: "3.6", y: "4.8", label: C}
+  - {id: D, x: "3.6", y: 0, label: D}
+segments:
+  - {from: A, to: D, label: "3.6"}
+  - {from: D, to: B, label: "6.4"}
+  - {from: B, to: C}
+  - {from: C, to: A}
+  - {from: C, to: D}
+angles:
+  - {at: C, from: A, to: B, right: true}
+  - {at: D, from: B, to: C, right: true}

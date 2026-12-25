@@ -1,0 +1,133 @@
+schema_version: 1
+skill: sat-m-pda-07
+reviews:
+- item: sat-m-pda-07-s05
+  rev: 1
+  hash: 22e963e70450f245c72f590e920f15f089c9fb85f3a8a3a5b47653ad6136196f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the random county sample supports an association for county adults, while the
+    observational comparison shows no cause.'
+  ruling: null
+- item: sat-m-pda-07-s06
+  rev: 1
+  hash: 996d8425008908cc5da0883e48171887a86423051e519c6e58e4c6e5583196c9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the 90 observed students show an association, and self-selection does not establish
+    that club membership caused grades.'
+  ruling: null
+- item: sat-m-pda-07-s08
+  rev: 1
+  hash: dd1ef49586cc2c4258cc9330116d48a8a10727a3a54ca058a42c2f0eed59673a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the systematic sample is drawn only from Saturday morning visitors at that park,
+    so that is the supported group.'
+  ruling: null
+- item: sat-m-pda-07-s13
+  rev: 1
+  hash: 0d590b946e5f7b2db5a4f1666a0cd3164b1bddc9f2e9a9dcea9e1c4a841bbc0b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a random countrywide sample supports the association for the country''s adults,
+    but does not establish causation.'
+  ruling: null
+- item: sat-m-pda-07-s01
+  rev: 1
+  hash: 635321cc489c5542a17e5b67bd427abe6fa7aee483a2ca059281a831cccc9fb3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Random selection from the university supports inference to all 9,000 university
+    students; option C names them.'
+  ruling: null
+- item: sat-m-pda-07-s02
+  rev: 1
+  hash: b25834e70d0e182326e1b10b6b7057282189373dff1389854a4bd62ee846ece8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Random assignment supports a causal effect, and random sampling supports applying
+    it to company office workers; option D says this.'
+  ruling: null
+- item: sat-m-pda-07-s03
+  rev: 1
+  hash: 790da347d53081b8cf44a2bfb10be7cf12698dae9ac862ac7dd77fce9ea42e8f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Callers self-selected and may differ from town adults; option C states the selection
+    bias.'
+  ruling: null
+- item: sat-m-pda-07-s04
+  rev: 1
+  hash: a2f416eed773ed04be8c6ac19eb7010bbd084d363bd85fa21afeb8592831ef90
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Random assignment supports causation among people represented by the volunteers,
+    not all adults; option C matches.'
+  ruling: null
+- item: sat-m-pda-07-s07
+  rev: 1
+  hash: 78064e5204ee21fbcfe14c1c2873b65c0e799bd7a07689a64cb33a32516e7ff6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Randomly assigning fertilizer removes the plot-location confound and supports
+    a causal comparison.'
+  ruling: null
+- item: sat-m-pda-07-s09
+  rev: 1
+  hash: 8f34111335ebab8101f9ced99e10da2d5d6b34fd5a308121a465cf4a58fb7666
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Training frequency can affect both shake use and lifting, so it is a confounder;
+    option A says this.'
+  ruling: null
+- item: sat-m-pda-07-s10
+  rev: 1
+  hash: d1ee4b3ffbd74c8ee890168a43377d19dfc857dc147cd0482011c2648892833e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; “Stop wasting money” is leading wording that biases answers; option C identifies
+    it.'
+  ruling: null
+- item: sat-m-pda-07-s11
+  rev: 1
+  hash: d419f8ccac65bc3c2d3940388c547c1211862ac9f87e31294a6c8fd8f58c75f2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Random assignment supports causation and random sampling supports the clinic’s
+    patients with frequent mild headaches; option A matches.'
+  ruling: null
+- item: sat-m-pda-07-s12
+  rev: 1
+  hash: e46b6f19fc3eab12560f21b618c4162512ec9990dd507207d38f09aaa0bf0a69
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Random assignment supports causation for these volunteers and similar participants;
+    option C states this scope.'
+  ruling: null

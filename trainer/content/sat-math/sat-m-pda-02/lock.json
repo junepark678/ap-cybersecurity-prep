@@ -1,0 +1,46 @@
+{
+ "items": {
+  "sat-m-pda-02-s01": {
+   "hash": "bb01bdbae4dd8f53726cd8b78dd2cfb73f373ee158f948f00409b9b5e006d8ec",
+   "rev": 1
+  },
+  "sat-m-pda-02-s02": {
+   "hash": "9de6052156fd1c669d88c7b11e4dcffc315bb34e18f1ed5cacc09380977a8df1",
+   "rev": 1
+  },
+  "sat-m-pda-02-s03": {
+   "hash": "fb8792e9406f2f8193e99ddfa7833efe93d7029f194033216456b8b6589c2d0a",
+   "rev": 1
+  },
+  "sat-m-pda-02-s04": {
+   "hash": "1dc8356e1c4c3daa05b833301dc481ac87da4e5925bdb6b23e25f8ca7a9483b4",
+   "rev": 1
+  },
+  "sat-m-pda-02-s05": {
+   "hash": "37990cd3d37b535bb4cc59374363722e152f52da8c39afd82ddabe60ac0badc5",
+   "rev": 1
+  },
+  "sat-m-pda-02-s06": {
+   "hash": "1d13376a8b8fa37ddaeb0fff201c1c5318bcf103b45a0871e3f5f5d2fd9d683e",
+   "rev": 1
+  },
+  "sat-m-pda-02-s07": {
+   "hash": "d87fcae4950b2fa3730a08e3538503b35a6bb053dd6464e1924c7661e353a7d4",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "sat-m-pda-02",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "872e407969219f47e95df8a86ace61e013e61a10475dad5c73f2426ec5c2f983",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "066949eb4ace254a3625e44e7e5f282bcc31c7f89df4ccc0ac2e2b076e201ba4",
+   "version": 1
+  }
+ }
+}

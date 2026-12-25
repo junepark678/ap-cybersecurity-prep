@@ -1,0 +1,20 @@
+schema_version: 1
+id: inscribed
+kind: geometry
+title: Circle with center O and points A, B, C
+scale: 28
+points:
+  - {id: O, x: 0, y: 0, label: O}
+  - {id: A, x: "-4.0958", y: "-2.8679", label: A}
+  - {id: B, x: "4.0958", y: "-2.8679", label: B}
+  - {id: C, x: 0, y: 5, label: C}
+segments:
+  - {from: O, to: A}
+  - {from: O, to: B}
+  - {from: C, to: A}
+  - {from: C, to: B}
+angles:
+  - {at: O, from: A, to: B, label: "110°"}
+  - {at: C, from: A, to: B, label: "x°"}
+circles:
+  - {center: O, radius: 5}
