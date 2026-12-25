@@ -36,6 +36,7 @@ from apcy.trainer.templates.bc._u6 import (
     options,
     quadrature,
     value_typed,
+    when_asked,
 )
 
 SKILL = "bc-u6-sum-limit"
@@ -436,4 +437,75 @@ TEMPLATES = [
     ),
 ]
 
-CHECKS: dict = {}
+def _right_sum(q) -> str:
+    """Each option with x cubed for f, against the right sum added up directly."""
+    said = re.fullmatch(
+        r"The interval \\\(\[(\d+), (\d+)\]\\\) is cut into \\\(n\\\) subintervals of equal width\.",
+        plain_text(q.stem[:1]),
+    )
+    low, high = int(said[1]), int(said[2])
+    width = mpmath.mpf(high - low) / 7
+    truth = sum((low + k * width) ** 3 for k in range(1, 8)) * width
+    right = []
+    for name, content in q.options.items():
+        tex = re.sub(r"f\\left\((.*?)\\right\)", r"\\left(\1\\right)^{3}", content[0]["tex"])
+        if abs(mathread.read_sum(tex.replace("{n}", "{7}")) - truth) < mpmath.mpf("1e-10"):
+            right.append(name)
+    (name,) = right
+    return name
+
+
+def _settled(total: Callable) -> mpmath.mpf:
+    """The limit of ``total(n)`` from a few values of n, each step removing one power of 1/n."""
+    values = [total(40 * 2**i) for i in range(6)]
+    for power in range(1, 6):
+        values = [(2**power * b - a) / (2**power - 1) for a, b in zip(values, values[1:])]
+    return mpmath.nint(values[0] * 10**9) / 10**9
+
+
+def _added_constant(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"The function \\\(f\\\) is continuous, and \\\(\\int_\{1\}\^\{5\} f\(x\)\\,dx = (\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    given = int(said[1])
+    # The sum of f alone tends to the integral given; the 2 is added up term by term.
+    return _settled(lambda n: given + sum(mpmath.mpf(2) * 4 / n for _ in range(n)))
+
+
+def _left_sum(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"What is \\\(\\lim_\{n\\to\\infty\}\\sum_\{k=0\}\^\{n-1\}\\left\((\d+) \+ "
+        r"\\frac\{(\d+)k\}\{n\}\\right\)\^\{(\d+)\}\\frac\{(\d+)\}\{n\}\\\)\?",
+        plain_text(q.stem[-1:]),
+    )
+    start, step, power, width = map(int, said.groups())
+    return _settled(
+        lambda n: sum((start + mpmath.mpf(step) * k / n) ** power for k in range(n)) * width / n
+    )
+
+
+def _hidden_width(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"What is \\\(\\lim_\{n\\to\\infty\}\\left\(\\frac\{n\}\{\(n\+1\)\^\{2\}\} \+ "
+        r"\\frac\{n\}\{\(n\+2\)\^\{2\}\} \+ \\cdots \+ \\frac\{n\}\{\((\d+)n\)\^\{2\}\}\\right\)\\\)\?",
+        plain_text(q.stem[-1:]),
+    )
+    last = int(said[1]) - 1  # the last term is n over (n + k) squared with k = last * n
+    return _settled(lambda n: sum(mpmath.mpf(n) / (n + k) ** 2 for k in range(1, last * n + 1)))
+
+
+CHECKS = {
+    "s01": when_asked(
+        "Which sum adds the areas of the rectangles whose heights are the values of "
+        r"\(f\) at the right ends?",
+        _right_sum,
+    ),
+    "s02": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\left(f\left(1 + \frac{4k}{n}\right) + 2"
+        r"\right)\frac{4}{n}\)?",
+        _added_constant,
+    ),
+    "s03": _left_sum,
+    "s04": _hidden_width,
+}
