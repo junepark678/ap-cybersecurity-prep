@@ -10,6 +10,7 @@ their checks read the printed figure.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from fractions import Fraction
 from random import Random
 
@@ -492,7 +493,7 @@ def draw_typed(rng: Random, level: str) -> Draft:
         "easy": (_derivative_formula, _table_value),
         "medium": (_backwards, _chain_value),
         # Both limits moving is one question in four.
-        "hard": (_two_limits_value, _greatest_value, _product_value, _product_value),
+        "hard": (_two_limits_value, _greatest_value, _product_value),
     }[level]
     return drawn(families, rng, level)
 
@@ -1181,23 +1182,64 @@ def _s07(q) -> str:
     return _one(right)
 
 
+def _as_defined(check: Callable, *lines: str) -> Callable:
+    """``check``, refused when a line that defines g or h is not printed as written. The checks
+    take the limits of g from here and not from the question, so a changed limit must stop them."""
+
+    def read(q):
+        printed = [
+            plain_text([block]) if block["type"] == "paragraph" else block.get("tex")
+            for block in q.stem
+        ]
+        for line in lines:
+            if line not in printed:
+                raise ValueError(f"the question no longer says: {line!r}")
+        return check(q)
+
+    return read
+
+
+G_SHOWN = r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\), where the graph of \(f\) is shown."
+
 CHECKS = {
-    "s01": _value_asked,
-    "s02": _value_asked,
+    "s01": _as_defined(
+        _value_asked,
+        r"The graph of \(f\) is five straight segments. Let \(g(x) = \int_{0}^{x} f(t)\,dt\).",
+    ),
+    "s02": _as_defined(
+        _value_asked,
+        r"An accumulation function starts at 0 here: \(g(x) = \int_{0}^{x} f(t)\,dt\). "
+        "The input may lie left of the start.",
+    ),
     "s03": when_asked(
-        r"At which of these values of \(x\) is \(g\) greatest on \(0 \le x \le 8\)?", _s03
+        r"At which of these values of \(x\) is \(g\) greatest on \(0 \le x \le 8\)?", _s03, G_SHOWN
     ),
     "s04": when_asked(
         r"At which values of \(x\), with \(0 < x < 8\), does the graph of \(g\) have a point of "
         "inflection?",
         _s04,
+        G_SHOWN,
     ),
-    "s05": when_asked(r"What is \(h''(1)\)?", _s05),
-    "s06": when_asked(r"Which line is tangent to the graph of \(g\) where \(x = 4\)?", _s06),
-    "s07": when_asked("Which must be true?", _s07),
+    "s05": when_asked(
+        r"What is \(h''(1)\)?",
+        _s05,
+        r"With \(f\) as drawn, define \(g(x) = \int_{0}^{x} f(t)\,dt\) and then \(h(x) = g(2x)\).",
+    ),
+    "s06": when_asked(
+        r"Which line is tangent to the graph of \(g\) where \(x = 4\)?",
+        _s06,
+        r"The function \(g\) gathers the signed area under this graph from 0, so "
+        r"\(g(x) = \int_{0}^{x} f(t)\,dt\).",
+    ),
+    "s07": when_asked(
+        "Which must be true?",
+        _s07,
+        r"The function \(f\) is positive and decreasing for all \(x\), and "
+        r"\(g(x) = \int_{0}^{x} f(t)\,dt\).",
+    ),
     "s08": when_asked(
         r"What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)? "
         "Give a fraction or a decimal to three places.",
-        _s08,
+        _as_defined(_s08, r"g(x) = \int_{0}^{x} f(t)\,dt", "h(x) = g(x) - x"),
     ),
 }
