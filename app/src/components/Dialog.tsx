@@ -55,8 +55,11 @@ export function Dialog({ title, closeLabel, onClose, icon, actions, inline = fal
     const root = panel.current;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const first = () => focusables(root)[0] ?? root;
-    // The first control after the title row, so a keyboard user starts in the body rather than on Close.
-    (focusables(root).find(element => !element.closest('.Dialog__titleRow')) ?? first()).focus();
+    // The control that a dialog marks as its safe answer. A dialog taller than the window stays at its title all the same.
+    const marked = root.querySelector<HTMLElement>('[data-focus-first]');
+    if (marked) marked.focus({ preventScroll: true });
+    // Else the first control after the title row, so a keyboard user starts in the body rather than on Close.
+    else (focusables(root).find(element => !element.closest('.Dialog__titleRow')) ?? first()).focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (isKey(event, 'Escape')) { event.preventDefault(); event.stopPropagation(); close.current(); return; }
       if (!isKey(event, 'Tab')) return;

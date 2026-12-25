@@ -3,13 +3,17 @@ import { useMemo } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { classes } from '../../../components/state';
 import { fill } from '../../../text/trainer';
+import { goalsText } from '../../../text/trainer-goals';
 import { bandNames, skillsText } from '../../../text/trainer-skills';
+import { startText } from '../../../text/trainer-start';
 import type { Line, SetPlan, TrainerIndex } from '../../../trainer/types';
 import { Button, Page } from '../layout';
 import { BandMark } from '../skills/BandMark';
 import type { History } from '../skills/history';
 import { titleOf } from '../skills/model';
 import { useWide } from '../skills/view';
+import { unitsOf } from '../welcome/placement';
+import { Units } from '../welcome/Units';
 import { summarise, type Move } from './summary';
 import './Summary.css';
 
@@ -35,17 +39,21 @@ export function SummaryPage({ set, lines, index, history, notice, onSkill, onAns
   const { answers, moves, stillNew } = useMemo(() => summarise(lines, index, history, set), [lines, index, history, set]);
   const plan = history.sets.get(set);
   const missed = answers.filter(({ ok }) => !ok);
-  const title = answers.length ? fill(skillsText.result, { right: answers.length - missed.length, count: answers.length }) : skillsText.noResult;
+  // A placement tells of units, not of how many were right in all, and what follows it is a set like any other.
+  const units = plan?.mode === 'placement' && plan.program && answers.length ? unitsOf(index, plan.program, answers) : null;
+  const early = useMemo(() => lines.some(({ type, raw }) => type === 'set_end' && raw.includes(set) && (JSON.parse(raw) as { reason?: string }).reason === 'left'), [lines, set]);
+  const next: SetPlan | undefined = plan?.mode === 'placement' ? { ...plan, mode: 'quick', program: null } : plan;
+  const title = units ? early ? goalsText.placementLeft : goalsText.placementDone : answers.length ? fill(skillsText.result, { right: answers.length - missed.length, count: answers.length }) : skillsText.noResult;
   const first = useWide() && answers.length > 0;
   const action = <>
     <Button variant="primary" onClick={onDone}>{skillsText.done}</Button>
-    {plan ? <Button onClick={() => onAgain(plan)}>{fill(skillsText.again, { minutes: plan.minutes })}</Button> : null}
+    {next ? <Button onClick={() => onAgain(next)}>{fill(units ? startText.start : skillsText.again, { minutes: next.minutes })}</Button> : null}
   </>;
   return <Page title={title} class={classes('SummaryPage', answers.length > 0 && 'SummaryPage--answers')} notice={notice} action={first ? null : action}>
     {first ? <div class="TrainerPage__action">{action}</div> : null}
     {answers.length ? null : <p>{skillsText.noneAnswered}</p>}
     <div class="SummaryPage__about">
-      {moves.length ? <section aria-labelledby="summary-moved">
+      {units ? <Units units={units} missed={missed.length > 0} /> : moves.length ? <section aria-labelledby="summary-moved">
         <h2 id="summary-moved">{skillsText.moved}</h2>
         <ul class="TrainerList">{moves.map(move => <li key={move.skill}><button type="button" class="SummaryRow" onClick={() => onSkill(move.skill)}>
           <BandMark band={move.band} />
@@ -53,7 +61,7 @@ export function SummaryPage({ set, lines, index, history, notice, onSkill, onAns
           <span class="TrainerList__state">{move.up === null ? null : <Icon icon={move.up ? 'chevron-up' : 'chevron-down'} />}{moveWords(move)}</span>
         </button></li>)}</ul>
       </section> : null}
-      {stillNew ? <p class="SummaryPage__new">{skillsText.stillNew}</p> : null}
+      {stillNew && !units ? <p class="SummaryPage__new">{skillsText.stillNew}</p> : null}
       {missed.length ? <section aria-labelledby="summary-missed">
         <h2 id="summary-missed">{skillsText.missed}</h2>
         <ul class="TrainerList">{missed.map(({ id, skill, answer }) => <li key={id}><button type="button" class="SummaryRow" onClick={() => onAnswer(id)}>

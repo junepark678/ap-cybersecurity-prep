@@ -1,0 +1,9 @@
+@layer screens {
+  /* Start for a new learner (#534): the page of Start, with what may be said first above its buttons. */
+  .Welcome .TrainerPage__body { align-content: start; }
+  .Welcome .TrainerPage__action > p { max-width: var(--trainer-measure); font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
+  .Welcome__ways { width: 100%; max-width: var(--trainer-measure); }
+  .SettingsRow .WelcomeRow { padding: 10px 0; }
+  .WelcomeRow__why { display: block; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+  .Welcome__waiting { display: grid; gap: var(--trainer-space-1); }
+}

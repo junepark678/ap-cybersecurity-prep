@@ -10,3 +10,9 @@ export { SettingsScreen, SyncNotice, SyncScreen, openSyncSetup, type SyncSetup }
 export { Progress, wholeList, type ListView } from './skills/Progress';
 export { isProgress, sectionOf, type ProgressPlace } from './skills/places';
 export { useNow } from './now';
+export { Goals } from './goals/Goals';
+export { isGoals, type GoalsPlace } from './goals/places';
+export { MOCK_PROGRAMS, unusedEvidence, usedMocks, type FinishedMock, type FinishedMocks } from './goals/mocks';
+export { isNew, Welcome, type Asked } from './welcome/Welcome';
+export { JoinScreen } from './welcome/JoinScreen';
+export { outlook, startWords } from './start/plan';

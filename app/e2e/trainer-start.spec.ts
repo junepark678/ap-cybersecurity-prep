@@ -148,8 +148,7 @@ test('a change that arrives just as Start appears is on it', async ({ page, appU
       if (!document.querySelector('.TrainerStart')) return;
       watch.disconnect();
       const { log } = window.trainer!;
-      const programs = { on: true, exam: null };
-      void log.append({ type: 'prefs', programs: { cy: programs, bc: programs, 'sat-rw': programs, 'sat-math': programs }, minutes: 20, stars: [] });
+      void log.append({ type: 'prefs', minutes: 20 });
       done();
     }).observe(document.body, { childList: true, subtree: true });
     (element as HTMLElement).click();
