@@ -2,6 +2,7 @@
 //!
 //! Only the URL is used for routing. The shell chooses all export paths.
 
+#[cfg(any(target_os = "linux", test))]
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use tauri::Url;
@@ -11,8 +12,17 @@ use tauri::Url;
 pub const EXPORT_FRAGMENT: &str = "attempt-export";
 
 /// Tauri simplifies the embedded index.html URL to the origin root.
+const LINUX_ENTRY: &str = "tauri://localhost/";
+/// Android's WebView has no custom schemes, so Tauri serves the app from here.
+const ANDROID_ENTRY: &str = "http://tauri.localhost/";
+
 pub fn entry_url() -> Url {
-    Url::parse("tauri://localhost/").expect("the app entry URL is valid")
+    let entry = if cfg!(target_os = "android") {
+        ANDROID_ENTRY
+    } else {
+        LINUX_ENTRY
+    };
+    Url::parse(entry).expect("the app entry URL is valid")
 }
 
 /// Canonical lowercase 8-4-4-4-12 hexadecimal, the shape of `crypto.randomUUID()`.
@@ -43,12 +53,19 @@ pub fn is_attempt_export(url: &Url, entry: &Url) -> bool {
         && inner.path().strip_prefix('/').is_some_and(is_uuid)
 }
 
-/// `on_navigation`: the exact entry URL or an attempt-export blob; nothing else.
+/// `on_navigation`: the exact entry URL or, where the shell can save one, an
+/// attempt-export blob; nothing else.
 pub fn allows_navigation(url: &Url, entry: &Url) -> bool {
-    url == entry || is_attempt_export(url, entry)
+    // Android has no export, so it allows the entry URL alone.
+    allows(url, entry, cfg!(target_os = "linux"))
+}
+
+fn allows(url: &Url, entry: &Url, exports: bool) -> bool {
+    url == entry || (exports && is_attempt_export(url, entry))
 }
 
 /// `YYYYMMDD-HHMMSS` in UTC (civil-from-days, no date dependency).
+#[cfg(any(target_os = "linux", test))]
 pub fn utc_stamp(now: SystemTime) -> String {
     let secs = now
         .duration_since(UNIX_EPOCH)
@@ -86,15 +103,14 @@ mod tests {
         url("tauri://localhost/")
     }
 
-    #[test]
-    fn entry_is_exact() {
-        let entry = entry();
-        assert!(allows_navigation(&entry, &entry));
+    /// URLs that are not the entry URL of the app served from `origin`.
+    fn other_urls(origin: &str) -> Vec<String> {
+        let mut others: Vec<String> = ["index.html", "?x=1", "#x"]
+            .iter()
+            .map(|rest| format!("{origin}/{rest}"))
+            .collect();
+        others.push(format!("{origin}:1/"));
         for other in [
-            "tauri://localhost/index.html",
-            "tauri://localhost/?x=1",
-            "tauri://localhost/#x",
-            "tauri://localhost:1/",
             "tauri://evil/",
             "https://tauri.localhost/",
             "https://example.com/",
@@ -103,7 +119,46 @@ mod tests {
             "about:blank",
             "javascript:alert(1)",
         ] {
-            assert!(!allows_navigation(&url(other), &entry), "{other}");
+            others.push(other.to_string());
+        }
+        others
+    }
+
+    /// Blobs that are not this app's attempt export.
+    fn other_blobs(origin: &str) -> Vec<String> {
+        let (scheme, host) = origin.split_once("://").unwrap();
+        let upper = ID.to_uppercase();
+        vec![
+            format!("blob:{origin}/{ID}"),
+            format!("blob:{origin}/{ID}#"),
+            format!("blob:{origin}/{ID}#attempt-export2"),
+            format!("blob:{origin}/{ID}#Attempt-Export"),
+            format!("blob:{origin}/{ID}?x#attempt-export"),
+            format!("blob:{scheme}://evil/{ID}#attempt-export"),
+            format!("blob:https://tauri.localhost/{ID}#attempt-export"),
+            format!("blob:https://example.com/{ID}#attempt-export"),
+            format!("blob:{scheme}://user:pw@{host}/{ID}#attempt-export"),
+            format!("blob:{scheme}://user@{host}/{ID}#attempt-export"),
+            format!("blob:{origin}/{upper}#attempt-export"),
+            format!("blob:{origin}/{ID}/x#attempt-export"),
+            format!("blob:{origin}/{ID}x#attempt-export"),
+            format!("blob:{origin}/prefix{ID}#attempt-export"),
+            format!("blob:{origin}/report#attempt-export"),
+            format!("blob:{origin}/#attempt-export"),
+            format!("blob:{origin}//{ID}#attempt-export"),
+            format!("blob:null/{ID}#attempt-export"),
+            format!("blob:blob:{origin}/{ID}#attempt-export"),
+            format!("blob:{origin}:9/{ID}#attempt-export"),
+        ]
+    }
+
+    #[test]
+    fn entry_is_exact() {
+        let entry = entry();
+        assert_eq!(entry, entry_url());
+        assert!(allows_navigation(&entry, &entry));
+        for other in other_urls("tauri://localhost") {
+            assert!(!allows_navigation(&url(&other), &entry), "{other}");
         }
     }
 
@@ -123,32 +178,23 @@ mod tests {
     #[test]
     fn other_blobs_are_denied() {
         let entry = entry();
-        for other in [
-            format!("blob:tauri://localhost/{ID}"),
-            format!("blob:tauri://localhost/{ID}#"),
-            format!("blob:tauri://localhost/{ID}#attempt-export2"),
-            format!("blob:tauri://localhost/{ID}#Attempt-Export"),
-            format!("blob:tauri://localhost/{ID}?x#attempt-export"),
-            format!("blob:tauri://evil/{ID}#attempt-export"),
-            format!("blob:https://tauri.localhost/{ID}#attempt-export"),
-            format!("blob:https://example.com/{ID}#attempt-export"),
-            format!("blob:tauri://user:pw@localhost/{ID}#attempt-export"),
-            format!("blob:tauri://user@localhost/{ID}#attempt-export"),
-            format!(
-                "blob:tauri://localhost/{}#attempt-export",
-                ID.to_uppercase()
-            ),
-            format!("blob:tauri://localhost/{ID}/x#attempt-export"),
-            format!("blob:tauri://localhost/{ID}x#attempt-export"),
-            format!("blob:tauri://localhost/prefix{ID}#attempt-export"),
-            "blob:tauri://localhost/report#attempt-export".to_string(),
-            "blob:tauri://localhost/#attempt-export".to_string(),
-            format!("blob:tauri://localhost//{ID}#attempt-export"),
-            format!("blob:null/{ID}#attempt-export"),
-            format!("blob:blob:tauri://localhost/{ID}#attempt-export"),
-            format!("blob:tauri://localhost:9/{ID}#attempt-export"),
-        ] {
+        for other in other_blobs("tauri://localhost") {
             assert!(!allows_navigation(&url(&other), &entry), "{other}");
+        }
+    }
+
+    #[test]
+    fn android_allows_the_entry_url_alone() {
+        let entry = url(ANDROID_ENTRY);
+        assert!(allows(&entry, &entry, false));
+        let origin = "http://tauri.localhost";
+        let mut others = other_urls(origin);
+        others.extend(other_blobs(origin));
+        // Not even the desktop's entry URL or this origin's own export blob.
+        others.push(LINUX_ENTRY.to_string());
+        others.push(format!("blob:{origin}/{ID}#attempt-export"));
+        for other in others {
+            assert!(!allows(&url(&other), &entry, false), "{other}");
         }
     }
 
