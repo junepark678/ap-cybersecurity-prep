@@ -296,22 +296,86 @@ def test_a_reference_to_an_option_fails(tree: Tree, sentence: str) -> None:
 @pytest.mark.parametrize(
     "sentence",
     [
-        "Point B is where the line crosses.",
-        "Vitamin D is correct here.",
+        "B drops the comma.",
+        "Only B keeps the parallel form.",
+        "Eliminate D.",
+        "The answer must be B.",
+        "The correct choice, B, keeps the verb.",
+        "(a) drops the comma.",
+        "The first choice keeps the verb.",
+    ],
+)
+@pytest.mark.parametrize("field", ["answer.options[1].feedback", "explanation[0].text"])
+def test_a_lone_capital_names_an_option(tree: Tree, field: str, sentence: str) -> None:
+    item = make_item(SAT)
+    if field.startswith("explanation"):
+        item["explanation"] = paragraph(sentence)
+    else:
+        item["answer"]["options"][1]["feedback"] = sentence
+    tree.items(SAT, [item])
+    assert any(f"{SAT}-s01: {field}:" in p and "by letter" in p for p in tree.problems(SAT))
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
         "P(A) counts everyone surveyed.",
         "A comma is needed here.",
         "The key is a comma after the clause.",
         "The answer is A = 12 square units.",
-        "Events A and B are independent.",
-        "Vitamin D is the key nutrient in the study.",
         "The clerk has the option a manager gave them.",
         "Choose the answer a reader would expect.",
-        "Vitamin C is listed, and the plan B team is right on time.",
-        "The set A and the point B lie on one line.",
+        "Her first choice was biology.",
+        "That was the writer's last choice.",
+        "It is the first choice of most readers.",
+        "Use two facts: (a) the slope is 2 and (b) the line passes through zero.",
+        "Two facts help. (a) The slope is 2. (b) The line is straight.",
+        "The water was 20 °C in Washington, D.C. that day.",
+        r"Add \(B + C\) first, so that C = 2 and f(B) agree.",
     ],
 )
 def test_ordinary_sentences_are_not_letter_references(tree: Tree, sentence: str) -> None:
     tree.items(SAT, [make_item(SAT, explanation=paragraph(sentence))])
+    assert not any("by letter" in line for line in tree.problems(SAT))
+
+
+@pytest.mark.parametrize(
+    ("stem", "sentence"),
+    [
+        ("Events A and B are independent.", "A and B are independent, so multiply."),
+        (r"The events \(A\) and \(B\) are independent.", "A and B are independent, so multiply."),
+        ("For which p does the series D converge?", "D is correct only if the series converges."),
+        ("The team has a Plan B.", "Plan B is the best option."),
+        ("The study gave Vitamin D to half of them.", "Vitamin D is the key."),
+        ("The set A and the point B lie on one line.", "Point B is where the line crosses."),
+        ("The label lists vitamin C.", "Vitamin C is listed, and the rest is not."),
+    ],
+)
+def test_a_letter_the_question_uses_is_free(tree: Tree, stem: str, sentence: str) -> None:
+    item = make_item(SAT, stem=paragraph(stem), explanation=paragraph(sentence))
+    item["answer"]["options"][1]["feedback"] = sentence
+    tree.items(SAT, [item])
+    assert not any("by letter" in line for line in tree.problems(SAT))
+
+
+def test_the_constant_c_of_an_antiderivative_is_not_an_option(tree: Tree) -> None:
+    skill = "bc-u1-ivt"
+    item = make_item(skill, explanation=paragraph("The constant C vanishes on differentiating."))
+    for option, power in zip(item["answer"]["options"], (2, 3, 4, 5), strict=True):
+        option["content"] = paragraph(rf"\(x^{power} + C\)")
+    item["answer"]["options"][1]["feedback"] = "Keep C, and check the exponent."
+    tree.items(skill, [item])
+    assert not any("by letter" in line for line in tree.problems(skill))
+    item["explanation"] = paragraph("B drops the constant.")
+    tree.items(skill, [item])
+    assert any("by letter" in line for line in tree.problems(skill))
+
+
+def test_code_and_numeric_questions_carry_no_letter_rules(tree: Tree) -> None:
+    run = [{"type": "paragraph", "text": ["Set ", {"code": "B"}, " to the total."]}]
+    item = make_item(SAT, explanation=[{"type": "code", "text": "x = B"}, *run])
+    typed = make_item(SAT, 2, answer=numeric("3"), explanation=paragraph("Eliminate D."))
+    tree.items(SAT, [item, typed])
     assert not any("by letter" in line for line in tree.problems(SAT))
 
 
