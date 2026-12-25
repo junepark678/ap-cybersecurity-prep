@@ -15,6 +15,29 @@ describe('the Trainer history', () => {
     expect(nav.back()).toBe(false);
   });
 
+  it('goes back page by page, and makes a set and its end one stop', () => {
+    const nav = createTrainerNav();
+    nav.go('skills');
+    nav.go('skill/bc-u3-chain');
+    nav.go('set');
+    nav.go('summary/one');
+    nav.go('answer/7');
+    nav.back();
+    expect(nav.place()).toBe('summary/one');
+    // Another set from the end of the first.
+    nav.go('set');
+    nav.go('summary/two');
+    nav.back();
+    expect(nav.place()).toBe('skill/bc-u3-chain');
+    nav.back();
+    expect(nav.place()).toBe('skills');
+    // A destination starts over.
+    nav.go('skill/bc-u3-chain');
+    nav.go('sheets');
+    nav.back();
+    expect(nav.place()).toBe('start');
+  });
+
   it('leaves for Home once from Start, where there is a Home', () => {
     let left = 0;
     const nav = createTrainerNav(() => { left += 1; });

@@ -1,0 +1,134 @@
+@layer screens {
+  /* Skills and the pages opened from it (#535). The page scrolls in `.TrainerPage`; this element only groups. */
+  .Progress { display: contents; }
+  /* The headings here are short or may break, so the buttons beside them keep the same line at 320 px. */
+  .Trainer .Progress .TrainerPage__title { flex-basis: 5rem; }
+  /* What arrives while a page is open is held still by `Progress`, the same way in every engine. */
+  .Progress .TrainerPage { overflow-anchor: none; }
+  .Progress .TrainerList > li { display: block; padding: 0; }
+  .Progress .TrainerList button { width: 100%; }
+  .Progress .TrainerList button:active { background: var(--trainer-soft); }
+  .Progress .TrainerList button:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+
+  .BandMark { width: 20px; height: 20px; }
+  .Icon--band-shaky { color: var(--trainer-band-shaky); }
+  .Icon--band-building { color: var(--trainer-band-building); }
+  .Icon--band-solid { color: var(--trainer-band-solid); }
+  .Icon--band-new { color: var(--trainer-ink-quiet); }
+
+  /* The list. */
+  .SkillsPage__about { display: grid; justify-items: start; gap: var(--trainer-space-2); }
+  .ProgramFilter { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: var(--trainer-measure); margin: 0; padding: 0; border: 0; }
+  .ProgramFilter legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ProgramFilter__option { position: relative; display: flex; align-items: center; justify-content: center; min-width: var(--trainer-touch); min-height: var(--trainer-touch); padding: 0 14px;
+    border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small); cursor: pointer; }
+  .ProgramFilter__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .ProgramFilter__option:has(:checked) { border-color: var(--colour-accent); background: var(--trainer-soft); font-weight: var(--weight-medium); }
+  .ProgramFilter__option:has(:focus-visible), .ProgramFilter[data-radio-arrows] .ProgramFilter__option:focus-within { outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; }
+  .Trainer .BandCounts { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; list-style: none; }
+  .BandCounts li { display: inline-flex; align-items: center; gap: 6px; }
+  .BandCounts strong { font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+
+  .SkillsPage section { max-width: var(--trainer-measure); padding-top: var(--trainer-space-3); }
+  .SkillGroup { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--trainer-space-2); margin-bottom: var(--trainer-space-1); }
+  .SkillGroup > span { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); }
+  .SkillRow { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 60px; padding: 8px 0; }
+  .SkillRow .BandMark, .SkillRow__title { grid-row: 1 / 3; }
+  .SkillRow__title { overflow-wrap: anywhere; }
+  .SkillRow__star { display: inline-block; margin-left: 6px; color: var(--trainer-ink-quiet); vertical-align: -2px; }
+  .SkillRow__star .Icon { width: 16px; height: 16px; }
+  .SkillRow__band, .SkillRow__due { grid-column: 3; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); text-align: right; }
+  .SkillRow__band { grid-row: 1; align-self: end; }
+  .SkillRow__band:last-child { grid-row: 1 / 3; align-self: center; }
+  .SkillRow__due { grid-row: 2; align-self: start; }
+  .SkillRow__due--now { color: var(--colour-ink); font-weight: var(--weight-bold); }
+
+  /* A page opened from another: the way back stands before its heading, which may be a long name. */
+  .TrainerCorner.TrainerCorner--here { display: inline-flex; }
+  .Trainer .TrainerSub .TrainerPage__title { padding: 8px 0; font-size: var(--trainer-action); line-height: var(--trainer-action-line); }
+  .StarButton[aria-pressed="true"] { color: var(--colour-ink); }
+
+  /* One skill. */
+  .SkillPage__state { display: grid; justify-items: start; gap: 12px; max-width: var(--trainer-measure); }
+  .SkillPage__place { color: var(--trainer-ink-quiet); }
+  .SkillPage__band { display: flex; align-items: center; gap: 10px; font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
+  .SkillPage__band .BandMark { width: 24px; height: 24px; }
+  .SkillPage__answers { max-width: var(--trainer-measure); padding-top: var(--trainer-space-3); }
+  .SkillPage__answers h2 { margin-bottom: var(--trainer-space-1); }
+  .SkillPage__earlier { padding-top: 11px; border-top: 1px solid var(--trainer-rule); color: var(--trainer-ink-quiet); }
+  .AnswerRow { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: var(--trainer-touch); padding: 8px 0; }
+  .AnswerRow__about, .AnswerRow__day { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+  .Verdict { display: inline-flex; align-items: center; gap: 8px; }
+  .Verdict .Icon { width: 20px; height: 20px; }
+  .Verdict--right .Icon, .OldOption--right .OldOption__mark { color: var(--trainer-right); }
+  .Verdict--wrong .Icon, .OldOption--wrong .OldOption__mark { color: var(--colour-danger); }
+
+  /* An old question. */
+  .AnswerPage .TrainerPage__body > * + * { margin-top: var(--trainer-space-2); }
+  .Trainer .AnswerPage .TrainerPage__body > p { font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+  .AnswerPage__verdict { display: flex; align-items: center; gap: 16px; }
+  .AnswerPage__verdict > :last-child { color: var(--trainer-ink-quiet); }
+  .OldQuestion { max-width: var(--trainer-measure); }
+  .Trainer .OldQuestion > * + * { margin-top: var(--trainer-space-2); }
+  .OldQuestion .Blocks { font: var(--trainer-body)/var(--trainer-body-line) var(--font-ui); }
+  .OldQuestion .OldQuestion__passage .Blocks { font: var(--trainer-reading)/var(--trainer-reading-line) var(--font-reading); }
+  .Trainer .OldOptions { padding: 0; list-style: none; }
+  .OldOption { padding: 12px 14px; border: 1px solid var(--trainer-rule); border-radius: var(--trainer-radius-small); }
+  .OldOption + .OldOption { margin-top: 8px; }
+  .OldOption--right { border-color: var(--trainer-right); background: var(--trainer-right-soft); }
+  .OldOption--wrong { border-color: var(--colour-danger); background: var(--trainer-wrong-soft); }
+  .OldOption__mark { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--trainer-small); font-weight: var(--weight-bold); line-height: var(--trainer-small-line); }
+  .OldOption__mark .Icon { width: 18px; height: 18px; }
+  .OldAnswers { margin: 0; }
+  .OldAnswers dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .OldQuestion section { padding-top: var(--trainer-space-1); }
+  .OldQuestion h2 { margin-bottom: var(--trainer-space-1); }
+
+  @media (hover: hover) {
+    .Progress .TrainerList button:hover:not(:active) { background: var(--trainer-quiet); }
+    .ProgramFilter__option:not(:has(:checked)):hover { background: var(--trainer-quiet); }
+  }
+
+  /* As on Start: away from the thumb, the action comes before what may be a long list. */
+  @media (min-width: 720px), (max-height: 480px) {
+    .SkillPage .TrainerPage__body { display: contents; }
+    .SkillPage .TrainerPage__notice { order: 1; }
+    .SkillPage__state { order: 1; padding: var(--trainer-space-2) 0 var(--trainer-space-3); }
+    .SkillPage .TrainerPage__action { order: 2; padding: 0; }
+    .SkillPage__answers { order: 3; }
+  }
+  @media (min-width: 720px) {
+    /* All five on one line of the measure. */
+    .ProgramFilter { gap: 6px; }
+    .ProgramFilter__option { padding: 0 8px; }
+    .SkillRow { grid-template-columns: 20px minmax(0, 1fr) 4.5rem 5.5rem; min-height: var(--trainer-touch); }
+    .SkillRow .BandMark, .SkillRow__title, .SkillRow__band, .SkillRow__band:last-child, .SkillRow__due { grid-row: 1; align-self: center; }
+    .SkillRow__band { text-align: left; }
+    .SkillRow__due { grid-column: 4; }
+  }
+  @media (min-width: 960px) and (min-height: 481px) {
+    /* The heading keeps the line of the text below it, and the way back stands in the margin. */
+    .TrainerSub .TrainerPage__header > .TrainerCorner { margin: 0 -12px 0 -48px; }
+  }
+  @media (min-width: 1200px) and (min-height: 481px) {
+    .SkillsPage .TrainerPage__header { max-width: calc(18rem + 64px + 38rem); }
+    .SkillsPage .TrainerPage__body { display: grid; grid-template-columns: 18rem minmax(0, 38rem); column-gap: 64px; }
+    .SkillsPage__about { align-content: start; }
+    .SkillsPage .ProgramFilter { flex-direction: column; gap: 8px; width: 100%; }
+    .SkillsPage .ProgramFilter__option { justify-content: flex-start; padding: 0 14px; }
+    .SkillsPage .BandCounts { flex-direction: column; }
+    .SkillsPage section { max-width: none; }
+    .SkillsPage section:first-child { padding-top: 0; }
+
+    .SkillPage { display: grid; grid-template: auto auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
+    .SkillPage :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; order: 0; }
+    .SkillPage__state, .SkillPage .TrainerPage__action { grid-column: 1; }
+    .SkillPage__answers { grid-area: 3 / 2 / 5 / 3; padding-top: var(--trainer-space-2); }
+  }
+
+  @media (forced-colors: active) {
+    .BandMark { color: CanvasText; }
+    .ProgramFilter__option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .OldOption--right, .OldOption--wrong { border-width: 2px; }
+  }
+}

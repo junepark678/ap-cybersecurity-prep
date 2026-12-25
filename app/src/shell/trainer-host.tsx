@@ -1,10 +1,11 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Button, Notice, Page, SetPlaceholder, StartScreen, TrainerLayout } from '../screens/trainer';
+import { Button, isProgress, Notice, Page, Progress, sectionOf, SetPlaceholder, StartScreen, TrainerLayout } from '../screens/trainer';
+import { downloadAttempt } from '../storage/files';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { fakeEventLog, fakeLearner } from '../trainer/fakes';
-import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerEvent, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerEvent, TrainerIndex, TrainerPack } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `index` is null when the build carries no questions. */
@@ -63,12 +64,31 @@ export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome
   useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  return <TrainerLayout rootRef={root} at={place === 'set' ? null : place} onGo={nav.go} onHome={onHome}>
+  return <TrainerLayout rootRef={root} at={place === 'set' ? null : isProgress(place) ? sectionOf(place) : place} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
       : place === 'start' || place === 'set' ? backend.index ? <Sets key={place} backend={backend} index={backend.index} nav={nav} place={place} /> : message(trainerText.noQuestions)
+      : isProgress(place) ? backend.index ? <Progress place={place} index={backend.index} log={backend.log} clock={backend.clock} go={nav.go} back={nav.back}
+        openItem={heldItem(backend.index)} startSet={choice => startSet(backend, backend.index!, nav, choice)} saveFile={onHome && downloadAttempt} /> : message(trainerText.noQuestions)
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
+}
+
+/** Finds a question in the packs this window has loaded. The loader of the question screen (#532) takes its place. */
+const heldItem = (index: TrainerIndex) => async (skill: string, item: string) => {
+  const pack = index.packs.find(({ skills }) => skills.includes(skill));
+  if (!pack) return null;
+  const held = window.APCY_DATA?.[`trainer/pack/${pack.id}`] as TrainerPack | undefined;
+  if (!held) throw new Error(`${pack.file} is not loaded`);
+  return held.items.find(({ id }) => id === item) ?? null;
+};
+
+/** Begins a set from a skill's page or the end of another set. The set controller (#530) takes this over, as it does Start's. */
+async function startSet({ log, fold }: TrainerBackend, index: TrainerIndex, nav: TrainerNav, choice: Omit<SetPlan, 'set'>): Promise<void> {
+  const open = fold(log.lines(), index).openSets.get(log.dev);
+  if (open) await log.append({ type: 'set_end', set: open.plan.set, reason: 'left', ms: 0 });
+  await log.append({ type: 'set_start', set: randomHex(16), ...choice });
+  nav.go('set');
 }
 
 /** Start and the running set, over the learner's state as the log gives it. */

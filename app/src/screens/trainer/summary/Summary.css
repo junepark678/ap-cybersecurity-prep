@@ -1,0 +1,24 @@
+@layer screens {
+  /* The end of a set (#535). */
+  .SummaryPage .TrainerPage__action { display: grid; gap: 12px; }
+  .SummaryPage .TrainerPage__action > .TrainerButton--quiet { width: 100%; max-width: var(--trainer-measure); }
+  .SummaryPage section { max-width: var(--trainer-measure); }
+  .SummaryPage .TrainerPage__body { display: grid; align-content: start; gap: var(--trainer-space-3); }
+  .SummaryPage h2 { margin-bottom: var(--trainer-space-1); }
+  .Trainer .SummaryPage__new { max-width: var(--trainer-measure); color: var(--trainer-ink-quiet); font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+  .SummaryRow { display: flex; align-items: center; gap: 12px; min-height: var(--trainer-touch); padding: 8px 0; }
+  .SummaryRow__title { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .SummaryRow .TrainerList__state { display: inline-flex; align-items: center; gap: 4px; }
+  .SummaryRow .TrainerList__state .Icon { width: 16px; height: 16px; }
+
+  /* As on Start. */
+  @media (min-width: 720px), (max-height: 480px) {
+    .SummaryPage--answers .TrainerPage__action { order: 1; padding: var(--trainer-space-2) 0 0; background: none; }
+    .SummaryPage--answers .TrainerPage__body { order: 2; }
+  }
+  @media (min-width: 1200px) and (min-height: 481px) {
+    .SummaryPage--answers { display: grid; grid-template: auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
+    .SummaryPage--answers :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; }
+    .SummaryPage--answers .TrainerPage__action { padding-top: var(--trainer-space-3); }
+  }
+}
