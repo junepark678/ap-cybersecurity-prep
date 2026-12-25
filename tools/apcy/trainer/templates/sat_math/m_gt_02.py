@@ -1506,14 +1506,14 @@ def _matched(q) -> Fraction:
         r"Triangle \\\(ABC\\\) is congruent to triangle \\\(KLM\\\), with \\\(A\\\), \\\(B\\\), "
         r"and \\\(C\\\) corresponding to \\\(([KLM])\\\), \\\(([KLM])\\\), and \\\(([KLM])\\\), "
         r"in that order\. \\\(AB = (\d+)\\\), \\\(BC = (\d+)\\\), and \\\(AC = (\d+)\\\)\.",
-        r"What is the length of \\\(KL\\\)\?",
+        r"What is the value of \\\(KL \+ KM\\\)\?",
     )
     image = dict(zip("ABC", second, strict=True))
     sides = {
         frozenset((image[left], image[right])): int(value)
         for (left, right), value in zip(("AB", "BC", "AC"), (one, two, three), strict=True)
     }
-    return Fraction(sides[frozenset("KL")])
+    return Fraction(sides[frozenset("KL")] + sides[frozenset("KM")])
 
 
 def _longest_third(q) -> Fraction:

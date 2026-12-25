@@ -155,19 +155,19 @@ items:
       - type: paragraph
         text: 'Triangle \(ABC\) is congruent to triangle \(KLM\), with \(A\), \(B\), and \(C\) corresponding to \(M\), \(K\), and \(L\), in that order. \(AB = 7\), \(BC = 9\), and \(AC = 11\).'
       - type: paragraph
-        text: 'What is the length of \(KL\)?'
+        text: 'What is the value of \(KL + KM\)?'
     answer:
       kind: numeric
-      accept: ['9']
+      accept: ['16']
       tolerance: null
       entry: sat
       unit: null
       near:
-        - {value: '7', trap: wrong-pair, feedback: 'This is AB. A matches M, so AB matches MK, not KL.'}
-        - {value: '11', trap: wrong-pair, feedback: 'This is AC. A matches M and C matches L, so AC matches ML.'}
+        - {value: '18', trap: wrong-pair, feedback: 'This adds AB and AC, as if A matched K. A matches M, B matches K and C matches L.'}
+        - {value: '20', trap: wrong-pair, feedback: 'KL is right, but KM matches AB, which is 7. The side AC matches ML.'}
     explanation:
       - type: paragraph
-        text: 'K matches B and L matches C, so KL matches BC, which is 9.'
+        text: 'K matches B, L matches C and M matches A. So KL matches BC, which is 9, and KM matches AB, which is 7: the sum is 16.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_02:s06'}
   - id: sat-m-gt-02-s07
