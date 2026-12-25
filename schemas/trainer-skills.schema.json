@@ -7,7 +7,7 @@
   "required": ["schema_version", "skills"],
   "properties": {"schema_version": {"const": 1}, "skills": {"type": "array", "items": {"$ref": "#/$defs/skill"}}},
   "$defs": {
-    "program": {"enum": ["cy", "bc", "sat-rw", "sat-math"]},
+    "program": {"title": "Program", "enum": ["cy", "bc", "sat-rw", "sat-math"]},
     "skill_id": {
       "type": "string",
       "pattern": "^(?:cy-[a-z0-9]+(?:-[a-z0-9]+)*|bc-u(?:[1-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*|sat-rw-[a-z]-[0-9]{2}|sat-m-[a-z]+-[0-9]{2})(?![\\s\\S])"

@@ -83,7 +83,7 @@ items:
       content:
       - type: paragraph
         text: Rule 4
-      feedback: A rule above it already matches.
+      feedback: This rule names a different port, and rule 2 has already decided.
       trap: last-rule
   explanation:
   - type: paragraph
