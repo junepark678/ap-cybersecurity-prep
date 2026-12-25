@@ -1297,11 +1297,12 @@ def test_the_dupes_gate_and_its_artifact_are_documented_in_ci_docs() -> None:
 # -- repository --------------------------------------------------------------------------------
 
 
-def test_the_gate_is_registered_and_the_repository_passes() -> None:
+def test_the_gate_is_registered_and_the_repository_passes(tmp_path: Path) -> None:
     gates = Path("registry/gates.txt").read_text(encoding="utf-8").splitlines()
     assert "uv run apcy dupes" in gates
-    assert dupes_main([]) == 0
-    assert Path("build/dupes.md").is_file() and Path("build/leaks.md").is_file()
+    # Reports go outside the checkout, which other tests read while this one runs.
+    assert dupes_main(["--out-dir", str(tmp_path)]) == 0
+    assert (tmp_path / "dupes.md").is_file() and (tmp_path / "leaks.md").is_file()
 
 
 def test_the_shipped_waiver_file_is_valid() -> None:

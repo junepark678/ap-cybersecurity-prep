@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -40,6 +41,7 @@ if [ "$(basename "$0")" = gh ]; then
     echo "$*" >> "$dir/api"
     case "$*" in
         *--method*) test ! -f "$dir/reject" ;;
+        *git/ref/heads/other*) cat "$dir/tip-other" ;;
         *) cat "$dir/tip"; if [ -f "$dir/move" ]; then echo moved > "$dir/tip"; fi ;;
     esac
     exit
@@ -47,6 +49,7 @@ fi
 echo "$*" >> "$dir/log"
 test -z "${GH_TOKEN-}${GITHUB_TOKEN-}"
 test "$HOME" != "$dir"
+echo "$UV_PROJECT_ENVIRONMENT $UV_CACHE_DIR" >> "$dir/environments"
 test ! -e .git
 test "$(cat marker)" = clean
 case "$*" in
@@ -55,6 +58,13 @@ case "$*" in
 esac
 if [ "$*" = "-k check" ]; then
     test "$PYTEST_ADDOPTS" = --junitxml=junit.xml
+    echo '<testsuites><testsuite time="12.5"/></testsuites>' > junit.xml
+    echo "${PYTEST_WORKERS-default}" >> "$dir/workers"
+    # Hold the job until the test lets it finish.
+    if [ -f "$dir/hold" ]; then
+        touch "$dir/started-$PPID"
+        while [ -f "$dir/hold" ]; do sleep 0.05; done
+    fi
 fi
 test ! -f "$dir/$*"
 """)
@@ -77,6 +87,52 @@ def test_default_is_offline_and_isolated(repo):
         "run apcy guard",
     ]
     assert not Path("api").exists()
+    environments = set(Path("environments").read_text().splitlines())
+    assert len(environments) == 1 and Path("workers").read_text() == "default\n"
+    assert "    12.5  pytest, part of make -k check" in result.stdout
+
+
+def test_the_worker_count_reaches_the_content_job(repo, monkeypatch):
+    monkeypatch.setenv("PYTEST_WORKERS", "1")
+    assert verify("--job", "content").returncode == 0
+    assert Path("workers").read_text() == "1\n"
+
+
+def start(sha, branch, *args):
+    command = [sys.executable, SCRIPT, sha, "--job", "content", "--publish", "--branch", branch]
+    return subprocess.Popen([*command, *args], stdout=subprocess.PIPE, text=True)
+
+
+def wait_for(condition):
+    for _ in range(600):
+        if condition():
+            return
+        time.sleep(0.05)
+    raise AssertionError("timed out")
+
+
+@pytest.mark.parametrize("slots", [1, 2])
+def test_two_commits_verify_side_by_side_up_to_the_slot_count(repo, slots):
+    Path("tip").write_text(repo)
+    Path("marker").write_text("clean")
+    git("commit", "--allow-empty", "-qm", "b")
+    other = git("rev-parse", "HEAD")
+    Path("tip-other").write_text(other)
+    Path("hold").touch()
+    first = start(repo, "fix/example", "--slots", str(slots))
+    wait_for(lambda: list(Path().glob("started-*")))
+    second = start(other, "other", "--slots", str(slots))
+    if slots == 2:
+        wait_for(lambda: len(list(Path().glob("started-*"))) == 2)
+    else:
+        assert second.stdout is not None
+        wait_for(lambda: "Waiting for a free" in second.stdout.readline())
+        assert len(list(Path().glob("started-*"))) == 1
+    Path("hold").unlink()
+    assert first.communicate(timeout=60) and second.communicate(timeout=60)
+    assert (first.returncode, second.returncode) == (0, 0)
+    posts = [line for line in Path("api").read_text().splitlines() if "--method POST" in line]
+    assert sorted(line.split("/statuses/")[1].split()[0] for line in posts) == sorted([repo, other])
 
 
 @pytest.mark.parametrize("attributes", [".gitattributes", ".git/info/attributes"])
