@@ -159,7 +159,8 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, cor
 
   const onKey = useRef<(event: KeyboardEvent) => void>(() => {});
   onKey.current = event => {
-    if (!keys || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    // The listener outlives the page by a frame.
+    if (!body.current || !keys || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('input, textarea, select')) return;
     const key = shortcut(event);

@@ -86,7 +86,7 @@ function Reading({ skill, index, pack, memory, clock, corner, onRead, onNext }: 
   onRead: FocusScreenProps['onRead']; onNext: () => void;
 }) {
   const loaded = useSheet(index, pack, skill), { sheet } = loaded;
-  return <Page title={index.sheets.find(sheet => sheet.skill === skill)?.title ?? ''} class="SheetPage SheetPage--session" trailing={corner}
+  return <Page title={index.sheets.find(sheet => sheet.skill === skill)?.title ?? ''} class="SheetPage SheetPage--middle SheetPage--session" trailing={corner}
     action={<Button variant="primary" onClick={onNext}>{sheet ? fill(sheetText.goToChecks, { count: sheet.checks.length }) : sheetText.goToQuestions}</Button>}>
     {sheet ? <SheetBody sheet={sheet} kept={openSheet(memory, skill)} clock={clock} onRead={ms => onRead(sheet, ms)} /> : <NoSheet {...loaded} />}
   </Page>;

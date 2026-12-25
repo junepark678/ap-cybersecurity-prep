@@ -29,7 +29,7 @@ export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBac
   const loaded = useSheet(index, pack, skill), { sheet } = loaded;
   const about = index.skills.find(({ id }) => id === skill);
   const listed = index.sheets.find(sheet => sheet.skill === skill);
-  return <SubPage title={listed?.title ?? about?.title ?? ''} class="SheetPage" onBack={onBack} notice={notice}
+  return <SubPage title={listed?.title ?? about?.title ?? ''} class={trap === undefined ? 'SheetPage' : 'SheetPage SheetPage--middle'} onBack={onBack} notice={notice}
     action={trap === undefined ? <Button variant="primary" onClick={onPractise}>{skillsText.practise}</Button>
       : <Button variant="primary" onClick={onBack}>{sheetText.toQuestion}</Button>}>
     {about && listed ? <p class="SheetPage__about">{fill(sheetText.about, { group: about.group_title, program: programNames[about.program], minutes: listed.minutes })}</p> : null}

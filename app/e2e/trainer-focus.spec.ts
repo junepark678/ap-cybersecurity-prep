@@ -260,6 +260,8 @@ test('the clock stands while the app is hidden or the session is paused, and the
   await page.locator('[data-option="d"]').click();
   await button(page, setText.check).click();
   await button(page, setText.trap).click();
+  await expect(page.locator('.SheetTrap--yours')).toBeFocused();
+  await settle(page);
   await page.clock.fastForward(2 * MINUTE);
   await leaveFor(9 * MINUTE, () => setHidden(page, true), () => setHidden(page, false));
   await button(page, sheetText.toQuestion).click();
@@ -328,8 +330,7 @@ test('a session interrupted by closing the app goes on at the same stage, with i
   const reopen = async () => {
     const left = await clock(page).count() ? await seconds(page) : null;
     // What the app does on its own every ten seconds of counted time.
-    await page.waitForTimeout(100);
-    await page.reload();
+      await page.reload();
     await page.clock.fastForward(60 * MINUTE);
     await resume(page);
     return left;

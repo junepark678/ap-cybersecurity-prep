@@ -67,11 +67,23 @@
   .Sheet__checks { display: grid; align-content: start; justify-items: start; }
   .Trainer .Sheet__checks p { margin-bottom: 14px; }
 
-  /* In a session the page has the measure and the middle place of the questions that follow, under the same small heading. */
-  .Trainer .SheetPage--session.TrainerPage { --column: var(--trainer-measure); --side: max(var(--edge), calc((100% - var(--column)) / 2));
+  /* Before or beside a question the page has the measure and the middle place of the question. In a session it has the same small heading too. */
+  .Trainer .SheetPage--middle.TrainerPage { --column: var(--trainer-measure); --side: max(var(--edge), calc((100% - var(--column)) / 2));
     padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
-  .SheetPage--session .TrainerPage__header { flex-wrap: nowrap; max-width: none; padding-top: 10px; }
+  .SheetPage--middle .TrainerPage__header { max-width: none; }
+  .SheetPage--session .TrainerPage__header { padding-top: 10px; }
   .Trainer .SheetPage--session .TrainerPage__title { padding: 10px 0; font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
+
+  /* Large text in a narrow window: what stays in place would cover what is read, and a long word needs its hyphen. */
+  .SheetPage, .SheetsPage, .FocusSetup, .FocusStop { container-type: inline-size; }
+  @container (max-width: 15rem) {
+    .Trainer:not(.Trainer--bare) :is(.SheetPage, .SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__header { position: static; }
+    /* Not static: the hidden legend of the lengths is placed in it. */
+    :is(.SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__action { position: relative; }
+    :is(.SheetPage, .SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__title { hyphens: auto; }
+    :is(.SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__action::before { display: none; }
+    .FocusSetup .SetLengths { flex-direction: column; }
+  }
 
   @media (hover: hover) {
     .SheetRow:hover:not(:active) { background: var(--trainer-quiet); }
@@ -92,7 +104,7 @@
     .SheetPage .Sheet { grid-template-columns: minmax(0, 34rem) minmax(0, 27rem); column-gap: 64px; }
     .Sheet > :not(.Sheet__traps) { grid-column: 1; }
     .Sheet .Sheet__traps { grid-area: 1 / 2 / span 3; align-self: start; }
-    .Trainer .SheetPage--session.TrainerPage { --column: calc(61rem + 64px); }
+    .Trainer .SheetPage--middle.TrainerPage { --column: calc(61rem + 64px); }
     .SheetPage--session .TrainerPage__header { padding-top: 20px; }
   }
   @media (min-width: 1200px) and (min-height: 840px) {

@@ -99,6 +99,7 @@ Two devices holding the same records and app version show the same strengths and
 - Interrupted sets offer "Continue, 4 done" for 12 hours. Everything answered was saved when Check was pressed. The open question returns with what was typed.
 - **Focus sheets**: key idea, worked example, traps, quick checks. **Focus session**: 15, 25 or 45 minutes on one or two skills, with sheet, worked example, checks,
   then a set. No navigation, a small clock that can be hidden, no streaks, no sounds.
+  A session is one set in the log, from the first sheet to the last question. Its `ms` is all active time, reading included. When the time is up the learner stops or adds 5 minutes; `minutes` in `set_start` stays what was chosen.
 - **Skills**: weakest first, each with a word (New, Shaky, Building, Solid), the next due date, and why.
 - Phone: three tabs (Start, Skills, Sheets) and a gear. Desktop: the same three as a side column. Floor 320 CSS px.
 

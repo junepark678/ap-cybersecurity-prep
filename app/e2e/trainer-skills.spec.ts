@@ -336,8 +336,10 @@ test('from 720 px, Tab goes through a skill and the end of a set in the order se
     await go(page, 'skill/bc-u3-chain');
     await expect(heading(page, 'Chain rule')).toBeFocused();
     const action = 'TrainerButton TrainerButton--primary', practise = button(page, skillsText.practise);
-    expect(await tabs(2)).toEqual([skillsText.star, first ? action : 'AnswerRow']);
+    expect(await tabs(3)).toEqual([skillsText.star, 'TrainerButton TrainerButton--quiet', first ? action : 'AnswerRow']);
     const above = async () => (await practise.boundingBox())!.y < (await page.locator('.AnswerRow').last().boundingBox())!.y;
+    // On a phone the action floats over the list until the end of the page is reached.
+    await page.locator('.TrainerPage').evaluate(element => { element.scrollTop = element.scrollHeight; });
     expect(await above()).toBe(first);
     await go(page, `summary/${SET}`);
     await expect(page.locator('.SummaryPage')).toBeVisible();
@@ -383,8 +385,11 @@ test('a skill is starred and starts its own set, and a write that fails says so'
   await go(page, 'skills');
   await expect(heading(page, trainerText.skills)).toBeFocused();
   await go(page, 'skill/bc-u3-chain');
-  // The link to the focus sheet waits for the sheets (#533).
-  await expect(button(page, skillsText.sheet)).toHaveCount(0);
+  // Its focus sheet opens from it, and leads back to it (#533).
+  await button(page, skillsText.sheet).click();
+  await expect(page.locator('.SheetPage')).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, 'Chain rule')).toBeFocused();
 });
 
 for (const [timezoneId, today, yesterday] of [['Asia/Seoul', 2, 1], ['America/New_York', 1, 2], ['UTC', 1, 2]] as const) {
