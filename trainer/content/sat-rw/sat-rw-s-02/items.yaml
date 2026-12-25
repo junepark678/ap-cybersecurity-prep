@@ -1801,3 +1801,183 @@ items:
     explanation: [{type: paragraph, text: "The pillow holds many pins and the positions are theirs, which calls for the plural possessive."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-02-s101
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An opera audience seldom understands every word, even when the singing is in its own language. Scrolling across a narrow screen above the top of the stage, and sent one at a time by an operator who follows the score in a booth at the back of the hall, ______ the short translated lines that let listeners keep up with the plot."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "are"}], feedback: "The subject comes after the verb: “the short translated lines,” which is plural."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The verb seems to follow the screen, the score, or the hall, but none of them is what scrolls across.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "This is singular and past, while the passage describes how performances run now.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "being"}], feedback: "An “-ing” form gives the sentence no main verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Ask what is “scrolling”: the lines. They come after the verb, so the verb is plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s102
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A glider has no engine, so its pilot hunts for places where warm air is rising. A dark plowed field heats the air above ______ much faster than a green meadow does."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "Nothing plural has air above it here: the sentence speaks of one “dark plowed field.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and no noun follows for the field to own."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a plural subject form, and the word after “above” cannot be either."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The air is above the field, one thing, and “it” stands for it."}
+    explanation: [{type: paragraph, text: "The pronoun follows “above” and stands for “a dark plowed field,” which is singular."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s103
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Some plants do not wait for wind or animals to carry off their seeds. In one common garden weed, the walls of each seed pod dry unevenly, so that strain builds along the seams like the force in a bent bow. Brushed by a passing insect, or simply grown too taut to hold together any longer, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the seeds are flung far from the parent plant by the pod."}], feedback: "The seeds have just been named as cargo, but it is not they that grow taut and fail to hold together.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "an insect can send seeds flying far from the parent plant."}], feedback: "The insect is what does the brushing; it is not brushed or stretched.", trap: lost-subject}
+        - {id: c, correct: true, content: [{type: paragraph, text: "a pod splits and flings its seeds far from the parent plant."}], feedback: "The thing brushed, and grown taut, is the pod, which opens the main clause."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there is a sudden shower of seeds around the parent plant."}], feedback: "“There” names nothing that could be brushed or grow taut.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "The opening describes something under strain that a touch can set off. That is the pod."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s104
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Many desert rocks wear a thin, dark, glossy skin, ______ growth is so slow that a line scratched through it may still look fresh after a hundred years. People who pecked pictures into such rocks long ago were cutting through that skin to the paler stone beneath."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its growth is” reads well alone, but it starts a second complete sentence after nothing more than a comma."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "whose"}], feedback: "The growth belongs to the skin, and “whose” ties the second clause to it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "“It’s” means “it is,” which leaves “it is growth is so slow.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "who’s"}], feedback: "“Who’s” means “who is” or “who has,” and neither fits before “growth is.”"}
+    explanation: [{type: paragraph, text: "The clause after the comma must be tied to the sentence before it. “Whose” does that and also shows that the growth is the skin’s."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s105
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A calligrapher does not so much draw letters as perform them. The pressure of the hand, the angle at which the nib meets the paper, and the speed of each pull, all of which a pupil has to practice separately before they can be combined, ______ the shape of every stroke, and none can be touched up afterward without showing."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "determines"}], feedback: "The verb seems to follow one item, “the speed,” but the subject is all three items together.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "determining"}], feedback: "The sentence already holds several verbs, but they sit inside descriptions; an “-ing” form leaves the three things with none.", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "determine"}], feedback: "The subject names three things, pressure, angle, and speed, and this plural verb serves all three."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to determine"}], feedback: "A “to” form cannot be the main verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Set aside the description that begins “all of which.” Pressure, angle, and speed still need a verb, and they are plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s106
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A plow in a farmer’s field struck what proved to be an old mosaic floor. Cleared of soil, it shows a hunt in full cry, the riders, dogs, and fleeing stag all ______ from thousands of small cubes of colored stone."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "are pieced"}], feedback: "A full verb here turns the description into a second sentence joined by only a comma.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were pieced"}], feedback: "This too is a full verb, and nothing but a comma connects its clause to the one before.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have pieced"}], feedback: "This makes the riders and dogs the ones who did the piecing, with a second full verb besides.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "pieced"}], feedback: "This describes how the figures were made and adds no second full verb."}
+    explanation: [{type: paragraph, text: "“It shows a hunt” is the main statement. The figures after the comma are only described, so a participle is enough."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s107
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A good hand-woven rug feels dense because of how it is built. Tied one at a time around pairs of upright threads and then beaten down tight, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a fine rug may hold hundreds of thousands of knots in all."}], feedback: "The rug is made of the knots; it is not itself tied around pairs of threads.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the knots of a fine rug may number in the hundreds of thousands."}], feedback: "Knots are what get tied around threads, and they open the main clause."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "weavers may tie hundreds of thousands of knots in one rug."}], feedback: "The weavers do the tying and are not tied around anything.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it can take a weaver many months to finish a single rug."}], feedback: "“It” stands for no object that could be tied or beaten down.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "What is tied around threads and beaten down? The knots. They must come first after the comma."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s108
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Certain wild crows make hooked tools from twigs, and a young bird does not learn the craft in a day. The number of spoiled twigs that one of these beginners leaves lying beneath its perch during months of trial, along with the ragged stems it splits and abandons, ______ how hard the skill is to master."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "shows"}], feedback: "The subject is “The number,” which is singular, and “along with” does not add to it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "show"}], feedback: "The verb seems to answer to “twigs” or “stems,” but both only say what the number counts or what comes along with it.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "showing"}], feedback: "An “-ing” form leaves “The number” without a main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to show"}], feedback: "A “to” form cannot be the main verb of the sentence.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Cut “of spoiled twigs ...” and “along with ... abandons.” What is left is “The number shows how hard the skill is.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s109
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A racing boat for eight rowers is built for one thing. It is long and narrow, and its oars are far longer than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a rowboat"}], feedback: "This compares the length of oars with that of a whole boat."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "a rowboat’s"}], feedback: "“A rowboat’s” means “a rowboat’s oars,” so oars are compared with oars."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "that of a rowboat"}], feedback: "“That” is singular, but the things compared are “oars.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a rowboat does"}], feedback: "“Does” would stand for an action, and the sentence compares how long two things are."}
+    explanation: [{type: paragraph, text: "The sentence says that one set of oars is longer than another. The possessive supplies the second set."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s110
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Along rivers that flood every year, many houses stand on tall posts. The posts are meant less to hold the water back than ______, under a floor that stays dry."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "letting it pass by"}], feedback: "An “-ing” form does not match “to hold the water back.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "for letting it pass by"}], feedback: "“For letting” changes the shape of the second half, which should repeat “to.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "to let it pass by"}], feedback: "“Less to hold ... than to let” matches one “to” phrase with another."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "they let it pass by"}], feedback: "A full clause cannot be set against the phrase “to hold the water back.”"}
+    explanation: [{type: paragraph, text: "“Less ... than” weighs two purposes, and they take the same form. The first is “to hold,” so the second begins with “to.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
