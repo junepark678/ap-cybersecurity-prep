@@ -83,7 +83,7 @@ def _s29(q) -> str:
 def _s40(q) -> str:
     (rules,) = _lists(q)
     message = _text(q).rsplit("A stranger", 1)[1]
-    inside = "account" in message  # a taken-over account sends from the shop's own address
+    inside = "@hollowreed.test account" in message  # the shop's own address
 
     def fits(rule: str) -> bool:
         if ".exe" in rule:

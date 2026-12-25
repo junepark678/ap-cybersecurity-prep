@@ -514,8 +514,8 @@ items:
     lo: [1.1.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A ferry ticket seller saved four attachments from an unknown sender. The
-      folder lists:'}
+  - {type: paragraph, text: 'Four attachments arrived from an unknown sender, and a ferry ticket seller
+      saved them. The folder lists:'}
   - type: list
     style: unordered
     items: [weekend-sailings.xlsx, harbor-timetable.pdf, crew-list.pdf.exe, fare-notice.txt]
@@ -601,9 +601,9 @@ items:
     lo: [1.1.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A bike repair shop worker’s supplier account can be reset by answering “What
-      town were you born in?” The worker’s public profile names the town. The site accepts whatever text
-      a user stores as the answer.'}
+  - {type: paragraph, text: '“What town were you born in?” The right reply resets a bike repair shop worker’s
+      supplier account. The worker’s public profile names the town. The site accepts whatever text a user
+      stores as the answer.'}
   stem:
   - {type: paragraph, text: 'Which change closes the weakness?'}
   answer:
@@ -629,7 +629,7 @@ items:
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Store an invented answer in a password manager}
+      - {type: paragraph, text: Save an invented answer in a password manager}
       feedback: Nobody can look up a made-up answer, and the worker does not have to remember it.
   explanation:
   - {type: paragraph, text: 'A challenge answer is only as private as the fact behind it. The site takes
@@ -644,9 +644,9 @@ items:
     lo: [1.1.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A furniture shop’s mail system now strips each attachment from outside senders.
-      Suppliers email their price lists as spreadsheets, customers order through a web form, and staff
-      share files on the shop’s own drive.'}
+  - {type: paragraph, text: 'Since Monday, each attachment from an outside sender has been stripped off
+      by a furniture shop’s mail system. Suppliers email their price lists as spreadsheets, customers
+      order through a web form, and staff share files on the shop’s own drive.'}
   stem:
   - {type: paragraph, text: 'Which work does the new setting stop?'}
   answer:
@@ -703,7 +703,7 @@ items:
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Scanning the code follows a link, perhaps to a copied page'}
+      - {type: paragraph, text: 'Scanning it follows a link, perhaps to a copied page'}
       feedback: A QR code is a web address in picture form, whoever stuck it there.
     - id: c
       correct: false
@@ -1038,9 +1038,9 @@ items:
     lo: [1.1.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A taxi office tells drivers to delete, without acting, any message that threatens
-      a bad result. Last month drivers got a fake parking fine with a threat, and a real notice that a
-      license would lapse unless renewed.'}
+  - {type: paragraph, text: '“Delete, without acting, any message that threatens a bad result.” Taxi drivers
+      were given that rule by their office. Last month they got a fake parking fine with a threat, and
+      a real notice that a license would lapse unless renewed.'}
   stem:
   - {type: paragraph, text: 'What does the rule cost?'}
   answer:
@@ -1124,9 +1124,9 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A photo studio assistant typed their email password on a copied sign-in page.
-      “It’s just email,” they say. “Bookings and payments have their own passwords.” Both of those accounts
-      send password resets to that inbox.'}
+  - {type: paragraph, text: '“It’s just email,” says a photo studio assistant who typed that password
+      on a copied sign-in page. “Bookings and payments have their own passwords.” Both of those accounts
+      send password resets to the inbox.'}
   stem:
   - {type: paragraph, text: 'What is wrong with the assistant’s view?'}
   answer:
@@ -1339,8 +1339,8 @@ items:
     lo: [1.1.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: A plumbing firm’s clerk paid a fake supplier after the message “Pay now or
-      we stop deliveries.” The clerk says they feared being blamed if the plumbers ran out of parts.}
+  - {type: paragraph, text: “Pay now or we stop deliveries.” A clerk at a plumbing firm paid the fake
+      supplier who sent that. The clerk says they feared being blamed if the plumbers ran out of parts.}
   stem:
   - {type: paragraph, text: 'Which change goes after that fear?'}
   answer:
@@ -1380,7 +1380,7 @@ items:
     lo: [1.1.B]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A housing office sent four versions of a practice message, each to 100 staff:'}
+  - {type: paragraph, text: 'Four versions of a practice message each went to 100 staff at a housing office:'}
   - type: table
     columns: [Version, Clicked]
     rows:
@@ -1427,8 +1427,8 @@ items:
     lo: [1.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'An equipment rental app shows a member: “Return the drill by Friday or rentals
-      are paused.” The member opened the app themselves, and their loan list shows that drill, due Friday.
+  - {type: paragraph, text: '“Return the drill by Friday or rentals are paused.” A member sees this in
+      an equipment rental app that they opened themselves. Their loan list shows that drill, due Friday.
       The notice asks for no reply or sign-in.'}
   stem:
   - {type: paragraph, text: 'How should the member treat the notice?'}
@@ -1572,9 +1572,10 @@ items:
     lo: [1.1.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A charity office now holds each outside email that contains a link for one
-      hour, then scans it again. To reset their payroll password, staff use a link emailed by the outside
-      payroll firm. That link works for 30 minutes.'}
+  - {type: paragraph, text: 'To catch bad links, a charity office now holds each outside email that contains
+      a link for one hour. An outside payroll firm emails a monthly notice with no link, and reset links
+      that work for 30 minutes. A supplier emails order links that work for a week. Colleagues send each
+      other links all day.'}
   stem:
   - {type: paragraph, text: 'What does the new hold break?'}
   answer:
@@ -1584,26 +1585,27 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Staff mail, as notes between colleagues wait too'}
-      feedback: The hold applies to outside email that contains a link.
+      - {type: paragraph, text: The links colleagues send one another}
+      feedback: The hold is on outside email, and these come from inside the office.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Payroll resets, as the link expires while it waits'}
-      feedback: The mail is from outside and has a link, so it is held past the link’s life.
+      - {type: paragraph, text: Password resets with the payroll firm}
+      feedback: The mail is from outside and has a link that has expired by the time it arrives.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Payroll sign-ins, as the present password stops working'}
-      feedback: Holding an email changes nothing about a password already set.
+      - {type: paragraph, text: The monthly notice from the payroll firm}
+      feedback: It carries no link, so it is not held.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Link checks, as the links expire before being scanned'}
-      feedback: The scan still runs, whatever the link’s own lifetime is.
+      - {type: paragraph, text: The order links sent by the supplier}
+      feedback: These are held for an hour, but they still work for days afterward.
   explanation:
-  - {type: paragraph, text: 'A link that works for 30 minutes has expired after an hour in the queue.
-      The control needs another route for the payroll firm’s reset mail, or a shorter wait.'}
+  - {type: paragraph, text: 'Three things have to be true for the hold to break something: the email comes
+      from outside, it carries a link, and the link dies within the hour. Only the payroll reset meets
+      all three.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s38
@@ -1719,7 +1721,7 @@ items:
     style: ordered
     items: [Hold outside mail with a .exe file., Deliver mail from @hollowreed.test., Hold mail with
         a link to another site., Deliver the rest.]
-  - {type: paragraph, text: A stranger has taken over an assistant’s shop account and uses it to send
+  - {type: paragraph, text: A stranger has taken over an assistant’s @hollowreed.test account and uses it to send
       the manager prizeclaim.exe with a link to parcel-notice.example.}
   stem:
   - {type: paragraph, text: 'What happens to the message?'}
@@ -1819,18 +1821,19 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: The caller can use the code once it has expired}
-      feedback: An expired code stops working. It does not start to.
+      - {type: paragraph, text: The code text was itself the fake message}
+      feedback: The service sends the code once a password is entered, and the caller needed it. The text
+        did its ordinary job.
     - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The caller can use the code until it expires}
+      feedback: The caller does not have the code, so how long it lasts gives them nothing.
+    - id: c
       correct: false
       content:
       - {type: paragraph, text: Answering the call put software on the phone}
       feedback: Answering a call and hanging up opens no file and follows no link.
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: The caller saw the code at the time it was sent}
-      feedback: The code went to the teacher’s phone, which is why the caller had to ask for it.
     - id: d
       correct: true
       content:
@@ -1849,9 +1852,9 @@ items:
     lo: [1.1.C]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'A customer says that someone from a hair salon phoned at 16:10 and asked
-      for their card number. The customer’s screen showed the salon’s number. Caller numbers can be faked,
-      and the salon’s phone system logs each call it makes.'}
+  - {type: paragraph, text: '“It showed your number,” a customer tells a hair salon, after someone phoned
+      at 16:10 claiming to be the salon and asked for a card number. Caller numbers can be faked, and
+      the salon’s phone system logs each call it makes.'}
   stem:
   - {type: paragraph, text: 'Which check best shows whether the salon made the call?'}
   answer:
@@ -1943,7 +1946,7 @@ items:
   - type: log
     rows:
     - {n: 1, text: 'them: New here! Your staff number?'}
-    - {n: 2, text: 'me:   5173. I’m on lates.'}
+    - {n: 2, text: 'me:   5173. I’m on late shift.'}
     - {n: 3, text: 'them: I turn 30 this year. Scary!'}
     - {n: 4, text: 'me:   I hit 30 the month we opened.'}
     - {n: 5, text: 'them: Aww, when did we open?'}
