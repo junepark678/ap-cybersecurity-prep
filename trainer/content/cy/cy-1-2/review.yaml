@@ -109,3 +109,13 @@ reviews:
   note: 'level: easy; bookings requires a code sent to the manager’s phone, unavailable from the leaked
     password alone; no unclear wording or missing fact.'
   ruling: null
+- item: cy-1-2-s10
+  rev: 1
+  hash: 46c441cf65d676147b72a0337d1b7f5625e76fea539023f6c99c90e6886119b9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; only bookings requires a code sent to the manager’s phone and ID in person if
+    no code arrives; no unclear wording or missing fact.'
+  ruling: null

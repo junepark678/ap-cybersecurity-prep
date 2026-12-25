@@ -141,12 +141,12 @@ items:
     lo: [2.1.D]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud has picked it. Its members have the skill for either of the two flaws the festival knows of.'}
+  - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud has picked it. The festival knows of two flaws. Both take the same skill to exploit, and the crew has it.'}
   - type: table
-    columns: [Flaw in, To exploit it, Can change]
+    columns: [Flaw in, Seen by, Can change]
     rows:
-    - [program page, 'easy, guide online', listings]
-    - [payroll server, 'hard, no guide', bank details]
+    - [program page, the public, listings]
+    - [payroll server, office staff, bank details]
   stem:
   - {type: paragraph, text: 'Which flaw is the crew likelier to exploit, and why?'}
   answer:
@@ -157,12 +157,12 @@ items:
       correct: true
       content:
       - {type: paragraph, text: 'Payroll server: changed bank details would pay them'}
-      feedback: The crew wants money and has the skill, so what this target is worth to them decides.
+      feedback: 'The crew wants money and can use either flaw, so what each target is worth to them decides.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Program page: the steps for it are posted online'}
-      feedback: Ease matters for likelihood, but changing a listing gains this crew nothing.
+      - {type: paragraph, text: 'Neither: equal skill makes both equally likely'}
+      feedback: 'Skill is one factor. What the target is worth to this crew is another, and there the two differ.'
       trap: one-factor
     - id: c
       correct: false
@@ -173,11 +173,11 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Payroll server: harder flaws draw more attackers'}
-      feedback: Needing more skill shrinks the number who can do it. Difficulty is not what attracts this crew.
+      - {type: paragraph, text: 'Program page: its flaw takes less skill to exploit'}
+      feedback: 'Less skill would raise the likelihood, but both flaws take the same skill.'
       trap: one-factor
   explanation:
-  - {type: paragraph, text: 'Likelihood rises with what the target is worth to the attacker and with their skill and motivation, and falls with the skill needed. A skilled crew can manage the harder flaw, and it is the one that pays.'}
+  - {type: paragraph, text: 'Likelihood rises with what the target is worth to the attacker and with their skill and motivation, and falls with the skill needed. Here skill is equal, so ask what this attacker wants.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s05
