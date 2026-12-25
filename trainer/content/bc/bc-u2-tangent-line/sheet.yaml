@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u2-tangent-line
+rev: 1
+title: Tangent line equations
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'Look for two things: a point and a slope. The point is \((a, f(a))\). The slope is \(f''(a)\). Then write \(y - f(a) = f''(a)(x - a)\).'
+  - type: paragraph
+    text: 'A line perpendicular to the graph there has slope \(-\frac{1}{f''(a)}\). If a line is tangent at \(x = a\), it gives both \(f(a)\) and \(f''(a)\).'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the line tangent to \(f(x) = x^{3} - 2x\) at \(x = 2\).'
+    steps:
+      - do: [{type: paragraph, text: 'The point: \(f(2) = 4\).'}]
+        why: 'Use the function itself for the height.'
+      - do: [{type: paragraph, text: 'The slope: \(f''(x) = 3x^{2} - 2\), so \(f''(2) = 10\).'}]
+        why: 'Use the derivative for the slope.'
+      - do: [{type: paragraph, text: 'So \(y - 4 = 10(x - 2)\).'}]
+        why: 'The point is subtracted from x and y.'
+    answer: [{type: paragraph, text: '\(y - 4 = 10(x - 2)\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'The line \(y - 1 = \frac{1}{6}(x - 9)\) is drawn where \(x = 9\). What is it to the graph of \(g(x) = \sqrt{x} - 2\)?'
+    steps:
+      - do: [{type: paragraph, text: '\(g(9) = 1\), so the line meets the graph at \((9, 1)\).'}]
+        why: 'First check the point.'
+      - do: [{type: paragraph, text: '\(g''(x) = \frac{1}{2\sqrt{x}}\), so \(g''(9) = \frac{1}{6}\).'}]
+        why: 'Then check the slope.'
+      - do: [{type: paragraph, text: 'Both match, so it is the tangent line. The perpendicular line there is \(y - 1 = -6(x - 9)\).'}]
+        why: 'A perpendicular slope is the negative reciprocal.'
+    answer: [{type: paragraph, text: 'The tangent line.'}]
+traps:
+  - id: wrong-slope
+    wrong: 'Use \(f(a)\) as the slope, or slip while differentiating.'
+    right: 'The slope is the derivative at the point: differentiate first, then put in \(a\).'
+  - id: wrong-point
+    wrong: 'Exchange the coordinates, flip their signs, or use a point the line does not touch.'
+    right: 'The point is \((a, f(a))\), and both coordinates are subtracted.'
+  - id: tangent-or-normal
+    wrong: 'Give the tangent slope for a perpendicular line, or change only its sign or only flip it.'
+    right: 'Flip the tangent slope and change its sign.'
+  - id: value-or-intercept
+    wrong: 'Mix up the height at the point, the height where a line meets the y-axis, and the slope.'
+    right: 'Name each number before you use it: point, slope or intercept.'
+checks: [bc-u2-tangent-line-s01, bc-u2-tangent-line-s03]
+see_also: []
