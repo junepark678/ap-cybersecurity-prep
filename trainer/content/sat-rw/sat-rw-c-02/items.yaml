@@ -1113,7 +1113,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "To complain that an adult was made to share a swimming class with small children"}], feedback: "The class is described with good humor, and no complaint is made about it.", trap: overreach}
       - {id: b, correct: false, content: [{type: paragraph, text: "To argue that children learn to swim faster than adults because they are fearless"}], feedback: "The contrast is there, but the text tells one person’s story and draws no rule from it.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "To describe how a child of six taught a grown beginner to cross the whole pool"}], feedback: "The smallest child takes charge and claps, but the text never says that the child did the teaching.", trap: wrong-step}
-      - {id: d, correct: true, content: [{type: paragraph, text: "To recount how an adult slowly learned what the children nearby took to with ease"}], feedback: "The narrator’s month of hesitation is set beside the children’s ease, and ends with a crossing."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To recount how an adult slowly learned a skill as children nearby took to it with ease"}], feedback: "The narrator’s month of hesitation is set beside the children’s ease, and ends with a crossing."}
   explanation: [{type: paragraph, text: "The text follows one learner from the first lesson to the first crossing, with the quick children as a foil."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1164,7 +1164,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To report a hopeful result and then warn against crediting all of it to the card"}], feedback: "The fuller jar is granted, and then the short run and the soaked riders are set against it."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "To report a hopeful result and then ask whether the card deserves all the credit"}], feedback: "The fuller jar is granted, and then the short run and the soaked riders are set against it."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To suggest that customers may give more when told just what their tips will buy"}], feedback: "That is the owner’s happy reading, which the last sentence puts in doubt.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "To explain why the café’s delivery riders came to need new rain gear that autumn"}], feedback: "The wet autumn is in the text as a reason for doubt about the jar, not as the subject.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "To show that the owner had no good reason to be pleased with the second card"}], feedback: "“Perhaps rightly” leaves the owner room to be right.", trap: overreach}
@@ -1344,7 +1344,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To explain why neither of two neighbors brings up replacing a worn-out fence"}], feedback: "A cheap cure is at hand, and neither man raises it, having seen what the Saturdays give them."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "To explain why neither of two neighbors brings up replacing their worn-out fence"}], feedback: "A cheap cure is at hand, and neither man raises it, having seen what the Saturdays give them."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To complain that a neighbor keeps putting off a job that is long overdue"}], feedback: "Both put it off, and the narrator is glad enough to.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "To suggest that two neighbors may be unable to afford a new fence for some years"}], feedback: "A new fence would cost “not much”, so money is not the reason.", trap: wrong-step}
       - {id: d, correct: false, content: [{type: paragraph, text: "To describe the way in which two people repair a wooden fence each year"}], feedback: "The patching is mentioned, but not a word says how it is done.", trap: topic-echo}
@@ -1524,7 +1524,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To defend a choice while fully granting the chief complaint against it"}], feedback: "The ugliness is conceded without reserve, and the steps are the reason for the vote."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "To defend a choice as right while fully granting the chief complaint against it"}], feedback: "The ugliness is conceded without reserve, and the steps are the reason for the vote."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To argue that the rejected arch was both better looking and easier to cross"}], feedback: "The arch was handsome, but its steps would have shut out the neighbor.", trap: wrong-step}
       - {id: c, correct: false, content: [{type: paragraph, text: "To criticize a town for spoiling its river with a bridge that nobody admires"}], feedback: "The writer voted for the bridge and argues that it was the right one.", trap: overreach}
       - {id: d, correct: false, content: [{type: paragraph, text: "To describe how a neighbor in a wheelchair now gets to the town’s pharmacy"}], feedback: "The neighbor’s trip is the example that carries the case, not the whole of it.", trap: wrong-part}
@@ -1581,7 +1581,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It explains why the form drew so few replies from the families it was sent to"}], feedback: "The few replies to the form are reported at the start and are not explained here.", trap: wrong-part}
       - {id: b, correct: false, content: [{type: paragraph, text: "It confirms the head teacher’s conclusion that most families are content"}], feedback: "Requests for change sit badly with that and better with politeness.", trap: wrong-step}
       - {id: c, correct: false, content: [{type: paragraph, text: "It shows that asking at the gate told the school no more than the form did"}], feedback: "Only “several” asked for changes, and the gate still brought far more voices than the form.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It adds a fact that fits one reading of the praise more closely than the other"}], feedback: "Parents who were content would hardly ask for changes, while parents who were being polite might."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It adds a fact that fits one reading of the praise better than the other"}], feedback: "Parents who were content would hardly ask for changes, while parents who were being polite might."}
   explanation: [{type: paragraph, text: "Two readings of the praise are on the table. The last fact leans toward politeness without proving it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
