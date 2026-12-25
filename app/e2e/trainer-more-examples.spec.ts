@@ -34,13 +34,15 @@ async function openSheet(page: Page, name = CHAIN) {
   await page.locator('.SheetRow').filter({ hasText: name }).click();
   await expect(page.locator('.Sheet')).toBeVisible();
 }
-/** A session on the chain rule. Its two quick checks are all there is to ask. */
-async function begin(page: Page) {
+/** A session, on the chain rule if nothing else is said. Its two quick checks are all there is to ask. */
+async function begin(page: Page, names = [CHAIN]) {
   await button(page, 'Sheets').click();
   await button(page, sheetText.session).click();
   for (const on of await page.getByRole('checkbox', { checked: true }).all()) await on.uncheck({ force: true });
-  await page.getByRole('searchbox', { name: sheetText.findSkill }).fill('chain');
-  await page.locator('.FocusSkill').filter({ hasText: CHAIN }).click();
+  for (const name of names) {
+    await page.getByRole('searchbox', { name: sheetText.findSkill }).fill(name);
+    await page.locator('.FocusSkill').filter({ hasText: name }).click();
+  }
   await button(page, /^Start 15 minutes/).click();
   await expect(title(page, CHAIN)).toBeFocused();
   await settle(page);
@@ -267,6 +269,46 @@ test('a session offers them when its questions are done before its time, also af
   await expect(title(page, fill(skillsText.result, { right: 0, count: 2 }))).toBeFocused();
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'done' })]);
   expect(await records(page, 'answer')).toHaveLength(2);
+});
+
+for (const [width, height] of [[360, 800], [960, 540]] as const) test(`a pause comes back to the place in the examples of both sheets at ${width}x${height}`, async ({ page, appUrl }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width, height });
+  await openTrainer(page, appUrl, harness, 'ask=-,-');
+  await begin(page, [CHAIN, FIREWALL]);
+  for (let n = 0; n < 40 && !await spare(page).isVisible(); n++) {
+    if (await button(page, setText.dontKnow).isVisible()) await answer(page);
+    await settle(page);
+    await primary(page).click();
+    await settle(page);
+  }
+  await expect(spare(page)).toBeFocused();
+  await expect(rows(page)).toHaveCount(5);
+  for (let n = 0; n < 5; n++) {
+    await rows(page).nth(n).locator('.SheetMore__open').click();
+    // All of its steps, or the only one.
+    await rows(page).nth(n).getByRole('button').last().click();
+  }
+  await still(page);
+  const place = () => page.locator('.TrainerPage').evaluate(box => box.scrollTop);
+  // The very end, which is there only when both sheets are.
+  await page.locator('.TrainerPage').evaluate(box => { box.scrollTop = box.scrollHeight; });
+  await still(page);
+  const left = await place();
+  expect(left).toBeGreaterThan(height);
+  await button(page, sheetText.pause).click();
+  await settle(page);
+  await button(page, sheetText.goOn).click();
+  await expect(spare(page)).toBeFocused();
+  await expect.poll(place, 'after a pause').toBe(left);
+  await settle(page);
+  await button(page, sheetText.pause).click();
+  await settle(page);
+  await button(page, sheetText.leave).click();
+  await button(page, 'Start').click();
+  await button(page, /^Continue/).click();
+  await expect(spare(page)).toBeVisible();
+  await expect.poll(place, 'after leaving it for a while').toBe(left);
 });
 
 test('a session whose time is up does not offer them', async ({ page, appUrl }) => {

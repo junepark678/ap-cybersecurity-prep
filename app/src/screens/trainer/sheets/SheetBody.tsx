@@ -74,11 +74,11 @@ function Example({ owner, n, title, example, shown, onShow }: {
   </section>;
 }
 
-/** Comes back to where the sheet was left, or to the trap that a question named. */
-function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, trap: string | undefined) {
+/** Comes back to where the sheet was left, or to the trap that a question named, once all of the page is there. */
+export function useSheetScroll(root: RefObject<HTMLElement | null>, kept: { scroll: number }, trap?: string, ready = true) {
   useLayoutEffect(() => {
     const page = root.current?.closest<HTMLElement>('.TrainerPage');
-    if (!page) return undefined;
+    if (!page || !ready) return undefined;
     if (trap !== undefined) {
       const row = page.querySelector<HTMLElement>(`[data-trap="${CSS.escape(trap)}"]`);
       row?.scrollIntoView({ block: 'center' });
@@ -89,7 +89,7 @@ function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, tr
     const keep = () => { kept.scroll = page.scrollTop; };
     page.addEventListener('scroll', keep, { passive: true });
     return () => page.removeEventListener('scroll', keep);
-  }, []);
+  }, [ready]);
 }
 
 /** Counts the time the sheet is on screen, and says once that it was read: every step shown and the end seen. */

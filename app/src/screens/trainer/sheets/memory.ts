@@ -8,6 +8,8 @@ export interface SheetMemory {
   opened: string | null;
   scroll: number;
   sheets: Map<string, OpenSheet>;
+  /** The focus session that last offered its further examples, and how far they were scrolled. */
+  spare: { session: string | null; scroll: number };
 }
 export interface OpenSheet {
   /** How many steps of each worked example are shown. */
@@ -23,7 +25,7 @@ export interface OpenSheet {
   readAt: number | null;
 }
 
-export const createSheetMemory = (): SheetMemory => ({ query: '', program: null, opened: null, scroll: 0, sheets: new Map() });
+export const createSheetMemory = (): SheetMemory => ({ query: '', program: null, opened: null, scroll: 0, sheets: new Map(), spare: { session: null, scroll: 0 } });
 
 /** Another destination was opened: the list then begins at its top again. The sheets keep their steps. */
 export const leaveSheets = (memory: SheetMemory): void => { Object.assign(memory, { query: '', opened: null, scroll: 0 }); };

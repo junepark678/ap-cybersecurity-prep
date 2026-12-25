@@ -12,7 +12,7 @@ import { useEarly, useSetClock, useSetView } from '../set/hooks';
 import { SetScreen, type SetScreenProps } from '../set/SetScreen';
 import { openSheet, type SheetMemory } from '../sheets/memory';
 import { ExampleList } from '../sheets/MoreExamples';
-import { NoSheet, SheetBody } from '../sheets/SheetBody';
+import { NoSheet, SheetBody, useSheetScroll } from '../sheets/SheetBody';
 import { useSheet } from '../sheets/view';
 import '../sheets/Sheets.css';
 import './Focus.css';
@@ -65,7 +65,7 @@ export function FocusScreen({ memory, clock, onRead, ...questions }: FocusScreen
     if (view.phase === 'spare') return <Page title={sheetText.spare} class="SheetPage SheetPage--middle SheetPage--session FocusSpare" trailing={corner}
       action={<Button variant="primary" onClick={() => { if (!early()) void sets.end(); }}>{setText.finish}</Button>}>
       <p class="FocusSpare__about">{sheetText.spareAbout}</p>
-      <div class="Sheet">{view.skills.map(skill => <Spare key={skill} skill={skill} index={index} pack={pack} memory={memory} />)}</div>
+      <Spares view={view} index={index} pack={pack} memory={memory} />
     </Page>;
     if (view.phase === 'reading') return <Reading key={view.skill} view={view} index={index} pack={pack} memory={memory} clock={clock} corner={corner}
       onRead={onRead} onNext={() => { if (!early()) void sets.next(); }} />;
@@ -90,9 +90,23 @@ function Clock({ sets }: { sets: SetController }) {
   </div>;
 }
 
+interface SparesProps { index: TrainerIndex; pack: SetScreenProps['pack']; memory: SheetMemory }
+
+/** The further examples of the session's sheets. A pause comes back to where they were left. */
+function Spares({ view: { plan, skills }, memory, ...packs }: SparesProps & { view: Extract<SetView, { phase: 'spare' }> }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [kept] = useState(() => memory.spare.session === plan.set ? memory.spare : memory.spare = { session: plan.set, scroll: 0 });
+  const [loaded, setLoaded] = useState(0);
+  useSheetScroll(root, kept, undefined, loaded === skills.length);
+  return <div class="Sheet" ref={root}>
+    {skills.map(skill => <Spare key={skill} skill={skill} memory={memory} {...packs} onLoad={() => setLoaded(count => count + 1)} />)}
+  </div>;
+}
+
 /** The further examples of one sheet, under its title. */
-function Spare({ skill, index, pack, memory }: { skill: string; index: TrainerIndex; pack: SetScreenProps['pack']; memory: SheetMemory }) {
+function Spare({ skill, index, pack, memory, onLoad }: SparesProps & { skill: string; onLoad: () => void }) {
   const loaded = useSheet(index, pack, skill), { sheet } = loaded;
+  useLayoutEffect(() => { if (sheet !== undefined) onLoad(); }, [sheet !== undefined]);
   return <section aria-labelledby={`spare-${skill}`}>
     <h2 id={`spare-${skill}`}>{index.sheets.find(sheet => sheet.skill === skill)?.title}</h2>
     {sheet ? <ExampleList sheet={sheet} kept={openSheet(memory, skill)} /> : <NoSheet {...loaded} />}
