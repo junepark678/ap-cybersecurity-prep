@@ -1093,7 +1093,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It gives the solution that the two sentences after it then go on to support."}], feedback: "A question gives no solution. The solution is the cooling, which comes next.", trap: wrong-part}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It describes what happens to the bird’s body and heart during a cold night."}], feedback: "That is the work of the sentence after this one.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It reports what happens to the bird’s body and heart during a cold night."}], feedback: "That is the work of the sentence after this one.", trap: wrong-part}
       - {id: c, correct: true, content: [{type: paragraph, text: "It raises a puzzle that the first fact creates and that the rest of the text solves."}], feedback: "A bird that must feed so often should not last the night, and the next sentences say how it does."}
       - {id: d, correct: false, content: [{type: paragraph, text: "It questions whether the bird really needs to feed as often as the text has said."}], feedback: "The question takes the frequent feeding as true and asks what follows from it.", trap: topic-echo}
   explanation: [{type: paragraph, text: "“How, then” turns the first fact into a difficulty. The last two sentences answer it."}]
@@ -1129,9 +1129,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "A difficulty is shown, a change made for another reason is reported, and a welcome use of it follows"}], feedback: "Lost letters, numbers for the sake of taxes, then happy letter carriers."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A custom is shown, a change made for another reason is reported, and the change is then undone"}], feedback: "The first two moves fit, but nothing says that the numbers were taken down.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A tax is described, the public’s objections to it are weighed, and the tax is then dropped"}], feedback: "No one is said to object, and no tax is dropped.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "A difficulty is shown, a change made to solve it is reported, and a fault in the change follows"}], feedback: "The numbers were put up “chiefly” for tax collectors, and no fault in them is mentioned.", trap: wrong-step}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A tax is described, the trouble of collecting it is reported, and a gentler tax replaces it"}], feedback: "Taxes explain why the doors were numbered. No tax is changed.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A tax is described, the trouble of collecting it is reported, and a gentler tax is found to replace it"}], feedback: "Taxes explain why the doors were numbered. No tax is changed.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The word “chiefly” marks the reason for the numbers, and “though” turns to a benefit that was not that reason."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1146,10 +1146,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A mistake is corrected, two causes of the change are compared, and one of them is preferred"}], feedback: "Only one cause is given. What the text compares is two remedies.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A warning is given, two dangers are compared, and the graver one is then described"}], feedback: "Nothing is warned against. The text reassures the reader and then compares two remedies.", trap: wrong-step}
       - {id: b, correct: true, content: [{type: paragraph, text: "A mistake is corrected, the change is explained, and one of two ways to reverse it is preferred"}], feedback: "“It has not spoiled”, then why honey stiffens, then warm water over fierce heat."}
       - {id: c, correct: false, content: [{type: paragraph, text: "A mistake is corrected, the change is explained, and two ways to reverse it are rated as equals"}], feedback: "The last sentence chooses the slow way, because heat costs flavor.", trap: wrong-step}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A warning is given, the danger is explained, and the harm is then shown to be past repair"}], feedback: "The text reassures the reader, and the crystals can be dissolved again.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A warning is given, the danger warned of is explained, and the harm is then shown to be past repair"}], feedback: "The text reassures the reader, and the crystals can be dissolved again.", trap: overreach}
   explanation: [{type: paragraph, text: "Track the three moves. The last one sets a slow remedy beside a fast one and picks the slow."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1164,8 +1164,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To report a hopeful result and warn that the weather may account for part of it"}], feedback: "The fuller jar is granted, and then the short run and the soaked riders are set against it."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "To argue that customers give more when they are told just what their tips will buy"}], feedback: "That is the owner’s happy reading, which the last sentence puts in doubt.", trap: overreach}
+      - {id: a, correct: true, content: [{type: paragraph, text: "To report a hopeful result and then warn against crediting all of it to the card"}], feedback: "The fuller jar is granted, and then the short run and the soaked riders are set against it."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To suggest that customers may give more when told just what their tips will buy"}], feedback: "That is the owner’s happy reading, which the last sentence puts in doubt.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "To explain why the café’s delivery riders came to need new rain gear that autumn"}], feedback: "The wet autumn is in the text as a reason for doubt about the jar, not as the subject.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "To show that the owner had no good reason to be pleased with the second card"}], feedback: "“Perhaps rightly” leaves the owner room to be right.", trap: overreach}
   explanation: [{type: paragraph, text: "The result comes first and the reservation after “however”. The purpose has to hold both."}]
@@ -1182,7 +1182,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "It describes the danger that the grouse runs by staying in a drift until morning"}], feedback: "The cold of snow suggests danger, but the text reports none.", trap: topic-echo}
+      - {id: a, correct: false, content: [{type: paragraph, text: "It warns of a danger that a grouse may run by staying in a drift until morning"}], feedback: "The cold of snow suggests danger, but the text reports none.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "It states the main point that the grouse’s behavior is then brought in to prove"}], feedback: "The text goes on to show that this first impression misleads.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "It explains why the hollow in a drift stays warmer than the air above the snow"}], feedback: "The explanation is the trapped air, two sentences later.", trap: wrong-part}
       - {id: d, correct: true, content: [{type: paragraph, text: "It states a natural expectation that the grouse’s behavior then appears to defy"}], feedback: "“It seems” sets up what one would expect, and “Yet” brings the bird that does otherwise."}
@@ -1200,9 +1200,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A fault is reported, a cure for it is accepted, and a memory brings regret at having accepted it"}], feedback: "“I took it home as it was” shows that the offer was turned down.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A memory is recalled, a change in it over the years is noticed, and doubt follows"}], feedback: "The memory of the father is steady, and it settles the question.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "A memory is recalled, the fault is traced back to it, and a cure is found that spares them both"}], feedback: "The father’s habit answers the fault each day; it does not cause it, and no cure is found.", trap: topic-echo}
-      - {id: c, correct: true, content: [{type: paragraph, text: "A fault is reported, a cure for it is declined, and a memory shows why the fault is worth keeping"}], feedback: "The slow watch, the offer of a new works, then the morning ritual that the fault made."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "A fault is reported, a cure is declined, and a memory shows why the fault is worth keeping"}], feedback: "The slow watch, the offer of a new works, then the morning ritual that the fault made."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A fault is reported, a cure for it is tried and fails, and a memory makes up for the failure"}], feedback: "No new works is ever fitted, so nothing fails.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The narrator nearly agrees, then remembers. The memory is the reason for leaving the watch slow."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1221,7 +1221,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "To prove from the stains on a few cards that the family ate little besides broth and bread"}], feedback: "The wear shows that these cards were used often, which is much less than proof of a whole diet.", trap: overreach}
       - {id: b, correct: true, content: [{type: paragraph, text: "To show how a set of recipes can mislead about daily meals and how its wear partly corrects this"}], feedback: "The box is full of rare dishes, and the stains on the few plain cards point to what was really made."}
       - {id: c, correct: false, content: [{type: paragraph, text: "To explain why the family copied out its cake recipes with more care than its plain ones"}], feedback: "Why cakes get written down is touched on, but no care in copying is compared.", trap: topic-echo}
-      - {id: d, correct: false, content: [{type: paragraph, text: "To argue that a family’s recipe cards can tell us nothing about what its members ate each day"}], feedback: "“The cards themselves help a little” says that they tell us something.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To suggest that a family’s recipe cards may tell us nothing about its daily meals"}], feedback: "“The cards themselves help a little” says that they tell us something.", trap: overreach}
   explanation: [{type: paragraph, text: "The text makes two moves: what is written is not what was usual, and the marks of use give a modest clue back. The purpose covers both."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1236,8 +1236,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "It offers an account of the partnership that requires none of the planning a farm does"}], feedback: "Gain at the moment is enough to keep it going, with no foresight on either side."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that the aphids get less out of the arrangement than the ants do"}], feedback: "“Each side” is said to gain, and the two gains are not compared.", trap: topic-echo}
+      - {id: a, correct: true, content: [{type: paragraph, text: "It explains how the pairing can run with none of the planning that a farm needs"}], feedback: "Gain at the moment is enough to keep it going, with no foresight on either side."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that the aphids may get less out of the arrangement than the ants do"}], feedback: "“Each side” is said to gain, and the two gains are not compared.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "It withdraws the likeness to farming that the sentences before it had accepted"}], feedback: "The likeness is called fair “as far as it goes”. The sentence marks where it stops.", trap: overreach}
       - {id: d, correct: false, content: [{type: paragraph, text: "It gives the clearest case of something that ants do and that farmers also do"}], feedback: "The cases of shared behavior come earlier: guarding, collecting and carrying.", trap: wrong-part}
   explanation: [{type: paragraph, text: "The text grants the likeness, names what a farm has that this does not, and then says how the pairing can work without it."}]
@@ -1255,9 +1255,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A new convenience is described, its gains are listed, and the loss to one group is lamented"}], feedback: "Pipes and lost work are both here, but the text mourns neither and lists no gains.", trap: topic-echo}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A forecast is given, wholly overturned, and then replaced by an account of how the trade grew"}], feedback: "“Many of them were” gone, and nothing says that the trade grew.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A new convenience is described, its failings are listed, and an older way returns"}], feedback: "The pipes are not faulted for failing, and nobody goes back to fetching from the river.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "A forecast is given, borne out in full, and then explained by the arrival of a second invention"}], feedback: "Pumps end the trade only after twenty years that the forecast had not allowed for.", trap: wrong-step}
-      - {id: d, correct: true, content: [{type: paragraph, text: "A forecast is given, borne out in part, and then qualified by a change that kept the work alive"}], feedback: "Many carriers left, and the rest turned to climbing stairs for two more decades."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "A forecast is given, borne out in part, and then qualified by what kept the work alive"}], feedback: "Many carriers left, and the rest turned to climbing stairs for two more decades."}
   explanation: [{type: paragraph, text: "Weigh each step: “Many of them were” grants part of the forecast, and “however” begins the part it missed."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1291,7 +1291,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It states the puzzle about the colors that the rest of the text sets out to solve"}], feedback: "The puzzle of the reversed colors is stated in the first sentence.", trap: wrong-part}
-      - {id: b, correct: true, content: [{type: paragraph, text: "It gives the ordinary case against which the outer bow is then explained"}], feedback: "One reflection for the usual bow prepares the contrast with two for the other."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "It describes the ordinary case against which the outer bow is then explained"}], feedback: "One reflection for the usual bow prepares the contrast with two for the other."}
       - {id: c, correct: false, content: [{type: paragraph, text: "It explains why the second bow is so much fainter than the one below it"}], feedback: "The faintness is accounted for in the last sentence, by the light that escapes.", trap: wrong-part}
       - {id: d, correct: false, content: [{type: paragraph, text: "It corrects a mistaken belief about how many bows a raindrop can produce"}], feedback: "No belief about the number of bows is raised or corrected.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The sentence is the first half of a pair: once for the main bow, twice for the other. The difference does the explaining."}]
@@ -1311,7 +1311,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Two methods are set side by side, and the older one is shown to be better in every way"}], feedback: "The text grants that a printed notice lasts and can be reread.", trap: overreach}
       - {id: b, correct: false, content: [{type: paragraph, text: "A custom is followed from its beginning to its end, with a reason given for each stage"}], feedback: "The text says why the crier was kept, not how the office began or ended.", trap: wrong-step}
       - {id: c, correct: true, content: [{type: paragraph, text: "Strengths of one method are set out, and then reasons why a town still kept the other"}], feedback: "Print’s merits come first, and “Yet” turns to what the crier could do."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Strengths of one method are set out, and then each of them is shown to be an illusion"}], feedback: "None of the merits of the notice is taken back.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Two methods are set side by side, and neither is found to have any lasting merit"}], feedback: "Both the post and the crier are given real strengths.", trap: overreach}
   explanation: [{type: paragraph, text: "The first sentence favors the post. The rest says why that was not enough to end the crier’s work."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1329,7 +1329,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It reopens the question of whether the hump may hold some water after all"}], feedback: "“It is a store of fat” stands. What gets defended is the reasoning of those who guessed.", trap: overreach}
       - {id: b, correct: false, content: [{type: paragraph, text: "It explains by what means a camel manages to go so long without drinking"}], feedback: "The means are the kidneys and the warming body, in the last sentence.", trap: wrong-part}
       - {id: c, correct: false, content: [{type: paragraph, text: "It mocks people who have never taken a close look at a camel"}], feedback: "The sentence does the reverse of mocking, saying the belief is “not as foolish as it sounds”.", trap: topic-echo}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It allows that a mistaken idea has some sense behind it"}], feedback: "The idea is wrong, yet the camel’s endurance and its odd hump make it understandable."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It explains why a mistaken idea is not a foolish one"}], feedback: "The idea is wrong, yet the camel’s endurance and its odd hump make it understandable."}
   explanation: [{type: paragraph, text: "After the correction the author pauses to say why the error is natural, then returns to how water is saved."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1344,9 +1344,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To suggest that a chore is being kept up for the company that it brings"}], feedback: "A cheap cure is at hand, and neither man raises it, having seen what the Saturdays give them."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "To explain why neither of two neighbors brings up replacing a worn-out fence"}], feedback: "A cheap cure is at hand, and neither man raises it, having seen what the Saturdays give them."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To complain that a neighbor keeps putting off a job that is long overdue"}], feedback: "Both put it off, and the narrator is glad enough to.", trap: overreach}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To explain why two neighbors cannot yet afford to replace an old fence"}], feedback: "A new fence would cost “not much”, so money is not the reason.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To suggest that two neighbors may be unable to afford a new fence for some years"}], feedback: "A new fence would cost “not much”, so money is not the reason.", trap: wrong-step}
       - {id: d, correct: false, content: [{type: paragraph, text: "To describe the way in which two people repair a wooden fence each year"}], feedback: "The patching is mentioned, but not a word says how it is done.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The facts that would argue for a new fence are granted. What follows them shows why nobody brings it up."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1362,9 +1362,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A daily movement is described, its means are explained, and young plants are named as an exception"}], feedback: "The young plants are the ones that move. The change comes with maturity.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A question about a plant is asked, an answer is offered, and the answer is withdrawn"}], feedback: "No question is asked, and nothing that the text says is taken back.", trap: topic-echo}
       - {id: b, correct: true, content: [{type: paragraph, text: "A daily movement is described, its means are explained, and its end and a gain from that are given"}], feedback: "Tracking, then uneven growth, then the resting head that bees favor."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A question about a plant is asked, a test of it is reported, and some doubt is left at the end"}], feedback: "The text asks nothing and reports no test.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A question about a plant is asked, a test is reported, and some doubt about the answer is left at the end"}], feedback: "The text asks nothing and reports no test.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "A daily movement is described, two explanations of it are weighed, and one of them is rejected"}], feedback: "Only one account of the movement is offered.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The three sentences take the movement, its cause and its finish in turn."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1383,7 +1383,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "To report a quarrel among archivists over whether old papers should be scanned"}], feedback: "Most are glad, and the reservation is the author’s; no two sides dispute it.", trap: wrong-step}
       - {id: b, correct: false, content: [{type: paragraph, text: "To argue that scanning has done old papers more harm than handling ever did"}], feedback: "Scanning “spares fragile pages”. No damage from it is reported.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "To describe the features of an old page that a camera is unable to record"}], feedback: "These are examples in support of the worry, which the last sentence states.", trap: wrong-part}
-      - {id: d, correct: true, content: [{type: paragraph, text: "To raise a concern that a welcome change may hide what it fails to capture"}], feedback: "The gain is granted, then the worry that unrecorded features will drop out of mind."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To warn that a welcome change may hide what it fails to capture"}], feedback: "The gain is granted, then the worry that unrecorded features will drop out of mind."}
   explanation: [{type: paragraph, text: "The last sentence gathers the text: what is not pictured may be forgotten. The gain for the pages is kept in view."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1400,7 +1400,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It introduces the conclusion that a town ought to charge for every space it has"}], feedback: "The text asks for spaces that turn over and sets no price on any of them.", trap: overreach}
       - {id: b, correct: false, content: [{type: paragraph, text: "It casts doubt on whether a passing driver would really stop for a loaf of bread"}], feedback: "The sentence about the loaf comes after and supports the favor.", trap: wrong-part}
-      - {id: c, correct: true, content: [{type: paragraph, text: "It leaves room for the supposed favor before the text shows what the favor depends on"}], feedback: "The author neither accepts nor denies it yet, and then gives the case for and the condition."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It says neither yes nor no to the supposed favor before showing what it rests on"}], feedback: "The author neither accepts nor denies it yet, and then gives the case for and the condition."}
       - {id: d, correct: false, content: [{type: paragraph, text: "It accepts that free parking helps shopkeepers and so closes that part of the question"}], feedback: "The text goes on to show a way in which free spaces drive buyers off.", trap: overreach}
   explanation: [{type: paragraph, text: "“It may be” holds the claim open. The loaf shows when it is true and “But” shows when it is not."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1419,7 +1419,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "An early impression is recalled, undone on a return visit and then mourned as lost"}], feedback: "The narrator was only “getting ready” to be sorry when the light changed things.", trap: wrong-step}
       - {id: b, correct: true, content: [{type: paragraph, text: "An early impression is recalled, undone on a return visit and then briefly restored"}], feedback: "Huge, then narrow, then huge again for a moment in the yellow light."}
       - {id: c, correct: false, content: [{type: paragraph, text: "A room is described as it was before and after its new owners had altered it"}], feedback: "Nothing says that the owners changed anything. The narrator has grown.", trap: topic-echo}
-      - {id: d, correct: false, content: [{type: paragraph, text: "An early impression is recalled, borne out on a return visit and then accounted for"}], feedback: "The room turns out narrow, against the memory.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A room is described as it was at its sale, and the changes made since are listed"}], feedback: "No sale is described and no changes are listed.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The turn at “Then” matters most: the disappointment that was coming never arrives."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1435,9 +1435,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "A difficulty is posed, one answer to it is described, and a broad reading of that answer is narrowed"}], feedback: "The dolphin’s answer is given, and the seals show that it is not simply a mark of sea mammals."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A difficulty is posed, one answer to it is described, and that answer is then shown to be mistaken"}], feedback: "The account of the dolphin is left standing. What is limited is what to conclude from it.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A difficulty is posed, one answer to it is described, and a second animal shows that answer to be mistaken"}], feedback: "The account of the dolphin is left standing. What is limited is what to conclude from it.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "Two sea animals are described in turn, and their ways of sleeping are shown to be the same"}], feedback: "The seal changes its way of sleeping between land and sea.", trap: wrong-step}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A difficulty is posed, one answer to it is described, and a second animal is used to confirm a broad rule"}], feedback: "The seals break the tidy rule: on land they sleep with both halves.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Two sea animals are described in turn, and only one of them is shown to sleep"}], feedback: "Both animals sleep. The difference is in how, and where.", trap: wrong-step}
   explanation: [{type: paragraph, text: "“It is tempting” announces a reading that the text will trim, and “Yet” brings the case that trims it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1452,7 +1452,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "To describe how a toaster gives a slice of old bread its crisp brown surface"}], feedback: "The toaster is there for its warmth, and nothing is said about browning.", trap: topic-echo}
+      - {id: a, correct: false, content: [{type: paragraph, text: "To show how a toaster may give a slice of old bread its crisp brown surface"}], feedback: "The toaster is there for its warmth, and nothing is said about browning.", trap: topic-echo}
       - {id: b, correct: true, content: [{type: paragraph, text: "To explain what makes bread turn firm and why heat can undo it for a time"}], feedback: "The first two sentences give the cause and the last shows the reversal."}
       - {id: c, correct: false, content: [{type: paragraph, text: "To recommend shutting bread tightly in a bag so that it will stay soft longer"}], feedback: "The bagged loaf turns firm too; that is how drying is ruled out.", trap: overreach}
       - {id: d, correct: false, content: [{type: paragraph, text: "To compare how quickly loaves of several different kinds lose their water"}], feedback: "No kinds of bread are compared.", trap: wrong-step}
@@ -1470,7 +1470,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A habit is described, its beginnings are explained, and a family’s grief is reported"}], feedback: "How the habit began is not told, and no one’s grief is described.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Two habits of a dog are compared, and the older one is shown to be the stronger"}], feedback: "There is one habit, and it is not measured against another.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "A habit is described, its reason goes away, and the habit soon dies out altogether"}], feedback: "The dog keeps going to the gate, now to greet someone else.", trap: wrong-step}
       - {id: c, correct: true, content: [{type: paragraph, text: "A habit is described, its reason goes away, and the habit carries on with a new object"}], feedback: "The wait at the gate outlasts the sister’s going and finds the mail carrier."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Two habits of a dog are described, and the first is shown to have led to the biscuits"}], feedback: "There is one habit, at one gate, and the biscuits are a detail of its later form.", trap: topic-echo}
@@ -1506,7 +1506,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "It shows what practical use the plate was put to once it was on the wall"}], feedback: "The mark told firefighters which houses had paid."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "It describes the use that the plate was put to once it was on the wall"}], feedback: "The mark told firefighters which houses had paid."}
       - {id: b, correct: false, content: [{type: paragraph, text: "It states a popular belief about the plates that the text goes on to reject"}], feedback: "The belief that the text corrects is that the plate is ornament. This sentence is part of the correction.", trap: wrong-step}
       - {id: c, correct: false, content: [{type: paragraph, text: "It explains how the plate came to be mistaken for a piece of decoration"}], feedback: "The mistake is named earlier, and no account of how it arose is given.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "It supports the tales of crews who stood watching while unmarked houses burned"}], feedback: "Those tales come next and are treated with doubt.", trap: wrong-part}
@@ -1544,7 +1544,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A pattern is named, two causes of it are compared, and the weaker one is set aside"}], feedback: "Sun and moon act together and against each other, and neither is dismissed.", trap: wrong-step}
       - {id: b, correct: true, content: [{type: paragraph, text: "A pattern is named, its cause is given, and a change in that cause explains the reverse"}], feedback: "Big tides from a straight line, small ones from a right angle."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A pattern is named, its cause is given, and a case that breaks the pattern is admitted"}], feedback: "The smaller tides are not a breach of any rule. The same account predicts them.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A force is described, its discovery is recounted, and a doubt about it is raised"}], feedback: "Nothing is said about who found the cause, and no doubt is raised.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "A force is described, and its effects are then ranked from the strongest to the weakest"}], feedback: "Two arrangements are described, with no ranking of effects beyond them.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The same two bodies explain both halves; only their positions differ."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1581,7 +1581,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It explains why the poster drew so few replies in the month that it was up"}], feedback: "The poster’s failure concerns people who never agreed at all.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "It confirms the director’s conclusion that people like to be picked out by name"}], feedback: "Quick departures sit badly with that and better with reluctance.", trap: wrong-step}
       - {id: c, correct: false, content: [{type: paragraph, text: "It shows that telephoning people gets the museum no further than a poster did"}], feedback: "Only “some” stopped coming, and the calls still drew far more than two replies.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It adds a fact that fits the second account of the yeses better than the first"}], feedback: "People flattered to be chosen might be expected to stay, while people who could not say no might well drift off."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It adds a fact that fits one reading of the yeses more closely than the other"}], feedback: "People flattered to be chosen might be expected to stay, while people who could not say no might well drift off."}
   explanation: [{type: paragraph, text: "Two readings of the yeses are on the table. The last fact leans toward awkwardness without proving it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1596,8 +1596,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "To criticize a curator for passing off a guess about an old stone as a fact"}], feedback: "Her reason is reported without attack, and the guess “may well” be right.", trap: overreach}
-      - {id: b, correct: true, content: [{type: paragraph, text: "To show what a firm label leaves unsettled and why it may be kept even so"}], feedback: "Other uses would leave the same wear, and the curator has a reason for the plain wording."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "To suggest that a curator may be passing off a guess about a stone as a fact"}], feedback: "Her reason is reported without attack, and the guess “may well” be right.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To explain why a firm label is kept although it leaves something unsettled"}], feedback: "Other uses would leave the same wear, and the curator has a reason for the plain wording."}
       - {id: c, correct: false, content: [{type: paragraph, text: "To explain which kinds of work can leave a deep hollow in a hard stone"}], feedback: "The list of other uses serves to show the doubt.", trap: wrong-part}
       - {id: d, correct: false, content: [{type: paragraph, text: "To defend the label as correct by pointing to the wear inside the stone"}], feedback: "The wear fits grain and several other things, so it cannot show the label to be correct.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The text grants the label, opens the doubt and closes with the curator’s defense. All three belong to the purpose."}]
@@ -1614,8 +1614,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "A rule is drawn, a case that seems to break it is raised, and the rule is widened to hold it"}], feedback: "A sitting parent hides the eggs as a hole would, so the pigeon fits after all."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A rule is drawn, a case that seems to break it is raised, and the case is dismissed as a fluke"}], feedback: "The pigeon is explained, not waved away.", trap: wrong-step}
+      - {id: a, correct: true, content: [{type: paragraph, text: "A rule is drawn, a seeming exception is raised, and the rule is widened to take it in"}], feedback: "A sitting parent hides the eggs as a hole would, so the pigeon fits after all."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Two rules about eggs are compared, and each is found to fail for some bird"}], feedback: "Only one rule is tested, and it survives.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "A rule is drawn, a case that seems to break it is raised, and the rule is then given up"}], feedback: "The last sentence says that “the rule survives”.", trap: wrong-step}
       - {id: d, correct: false, content: [{type: paragraph, text: "Two rules about eggs are compared, and the one that covers more birds is preferred"}], feedback: "One rule is tested. Hole nesters and open nesters are its two sides.", trap: topic-echo}
   explanation: [{type: paragraph, text: "“Yet” brings the awkward bird and “however” brings what it has in common with the owl: its eggs are not seen."}]
@@ -1635,7 +1635,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "To describe how a village came to build an oven that all its households share"}], feedback: "The oven is shared, but nothing is said of how it came to be built.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "To explain why bread baked in a brick oven tastes better than bread made at home"}], feedback: "No bread is compared with any other.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "To complain about bakers who leave their ash behind for others to sweep out"}], feedback: "Ash is mentioned in an instruction, and nobody is blamed for it.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "To tell those who share an oven how to use it and leave it ready for others"}], feedback: "The steps run from sweeping before to shutting up and tidying after."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To tell those who share an oven what they should do to leave it fit for others"}], feedback: "The steps run from sweeping before to shutting up and tidying after."}
   explanation: [{type: paragraph, text: "Every sentence is a direction to the next person who uses the oven."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1651,7 +1651,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A test is described, and a rule is then made up to account for what it showed"}], feedback: "The rule comes first. The counting is done to check it.", trap: wrong-step}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A claim is reported, doubted and then accepted on the authority of an elder"}], feedback: "The narrator does not take the grandfather’s word, but counts.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A test is described, its method is questioned, and a better test is proposed"}], feedback: "The count is made once over twelve evenings, and nobody faults the way it was done.", trap: topic-echo}
       - {id: c, correct: true, content: [{type: paragraph, text: "A claim is reported, doubted, put to a test and found to be nearly right"}], feedback: "The grandfather’s rule, the doubt, twelve evenings of counting and a close match."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A claim is reported, put to a test, found wrong and replaced with a better one"}], feedback: "The rule passes the test, and no other rule is offered.", trap: wrong-step}
   explanation: [{type: paragraph, text: "“I doubted it” leads to the counting, and the counting largely bears the old man out."}]
@@ -1705,7 +1705,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Two views are set out, and a child’s drawing then settles the matter for one"}], feedback: "“Each of them” claimed it, so neither wins.", trap: wrong-step}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Two views are set out, a bitter quarrel follows, and a child’s drawing ends it"}], feedback: "The argument is cheerful and goes on for years.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A family’s morning is described in order, and each person’s work is explained"}], feedback: "No morning is followed from start to finish. The text sets two clocks side by side.", trap: topic-echo}
       - {id: c, correct: true, content: [{type: paragraph, text: "Two views are set out, and a child’s drawing is then taken up by both sides"}], feedback: "Each parent finds support in the same two plates."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A family’s morning is described step by step, and one odd meal stands out"}], feedback: "The text compares two clocks and does not walk through a morning.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The difference between the parents is stated first. The drawing keeps it alive instead of closing it."}]
@@ -1722,7 +1722,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "It gives an example of something in the letters that the English version loses"}], feedback: "The three tries show a writer unsure and persisting, and three correct words cannot."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "It describes one thing in the letters that the English version fails to keep"}], feedback: "The three tries show a writer unsure and persisting, and three correct words cannot."}
       - {id: b, correct: false, content: [{type: paragraph, text: "It describes how the narrator has solved the problem of the poor spelling"}], feedback: "The last two sentences say that no solution has been found.", trap: wrong-step}
       - {id: c, correct: false, content: [{type: paragraph, text: "It shows why the narrator decided that the spelling ought to be tidied up"}], feedback: "The narrator regrets the tidying and has “looked for a way to avoid this”.", trap: overreach}
       - {id: d, correct: false, content: [{type: paragraph, text: "It suggests that the aunt did not much care how her words were spelled"}], feedback: "“She knew it”, and trying each spelling on shows that she did care.", trap: wrong-step}
@@ -1742,7 +1742,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It dismisses the drawback as too slight to make any difference to the planting"}], feedback: "The last sentence draws a change from it: leave gaps.", trap: overreach}
       - {id: b, correct: true, content: [{type: paragraph, text: "It heads off a conclusion that the drawback just described might seem to invite"}], feedback: "A reader might think trees a mistake, and the writer stops that before saying what does follow."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "It gives the writer’s reason for preferring an open street on a still evening"}], feedback: "The reason for openings is the trapped air, stated earlier, and shade is still wanted.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It suggests that some streets might be better left with no trees on them at all"}], feedback: "Nobody is to give up the shade. What the writer asks for is gaps in it, not bare streets.", trap: wrong-step}
       - {id: d, correct: false, content: [{type: paragraph, text: "It restates the case of those who would plant every road in the city with trees"}], feedback: "They want every road planted, and the writer goes on to ask for gaps.", trap: overreach}
   explanation: [{type: paragraph, text: "The text grants a gain, names a cost, refuses one response to the cost and proposes another."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1759,7 +1759,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It shows that light belongs on the list of needs for seeds of every kind"}], feedback: "The point is confined to a seed “that small”.", trap: overreach}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It explains why most other seeds are able to sprout without any light at all"}], feedback: "The other seeds appear in the second sentence, and this one is about the small one.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that most other seeds may sprout better in the dark than in light"}], feedback: "The text says that most seeds start in the dark, not that light would hold them back.", trap: topic-echo}
       - {id: c, correct: true, content: [{type: paragraph, text: "It suggests why a need for light could be of use to a seed of this sort"}], feedback: "Waiting for light keeps a small seed from sprouting where it could never reach the surface."}
       - {id: d, correct: false, content: [{type: paragraph, text: "It reports what happens when the seed is kept on damp paper inside a drawer"}], feedback: "That result is in the sentence before.", trap: wrong-part}
   explanation: [{type: paragraph, text: "The drawer and the windowsill show the need. The last sentence offers a reason for it."}]
@@ -1779,7 +1779,7 @@ items:
       - {id: a, correct: true, content: [{type: paragraph, text: "To show a narrator ceasing to correct a colleague without coming to admire the mess"}], feedback: "The verdict on the desk stands, and only the advice has stopped."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To praise a colleague whose seeming disorder turns out to be the better system"}], feedback: "“It is a disgrace”, and the narrator will not adopt it.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "To admit that the narrator’s labeled drawers are of no real use when time is short"}], feedback: "The drawers were slower once, and the narrator keeps them.", trap: overreach}
-      - {id: d, correct: false, content: [{type: paragraph, text: "To complain that a colleague’s untidiness held up the work of a visiting auditor"}], feedback: "She found the receipt at once, so nothing was held up.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To suggest that a colleague’s untidiness may have held up a visiting auditor"}], feedback: "She found the receipt at once, so nothing was held up.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The ending holds both: the narrator has not changed their opinion of the desk, only what they do about it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1795,7 +1795,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A trouble and a remedy are described, a limit is granted, and the remedy is judged useless"}], feedback: "“But” goes on to say what the iron pound did achieve.", trap: overreach}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A trouble and a remedy are described, and the remedy is shown to have ended the trouble"}], feedback: "“Cheating did not stop.”", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Two remedies are described in turn, and both are shown to have made matters worse"}], feedback: "Only one remedy is tried, and it does some good.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "Two remedies are described in turn, and the second is shown to make up for the first"}], feedback: "There is one remedy. The thumb is a way round it.", trap: topic-echo}
       - {id: d, correct: true, content: [{type: paragraph, text: "A trouble and a remedy are described, a limit is granted, and a narrower gain is named"}], feedback: "Light stones, the iron pound, the surviving thumb and the end of one dispute."}
   explanation: [{type: paragraph, text: "The fourth sentence concedes and the fifth recovers part of the ground: less than honesty, but something."}]
@@ -1812,7 +1812,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A promise is secretly broken, the rider falls at once, and then a second try succeeds"}], feedback: "He rides the whole lane before falling, and no second try is told.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A lesson is planned with care, a gate upsets the plan, and the lesson is put off"}], feedback: "The gate only marks where the parent let go, and the ride goes ahead.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "A lesson is planned step by step, each step is followed, and the skill is mastered"}], feedback: "This is about teaching a skill, but it ends in a fall and follows no plan.", trap: topic-echo}
       - {id: c, correct: true, content: [{type: paragraph, text: "A promise is secretly broken, all goes well, and then the discovery undoes the success"}], feedback: "He rides while he believes he is held, and falls when he learns he is not."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A promise is made and kept, all goes well, and then a gate in the lane undoes the success"}], feedback: "The narrator lets go, and the gate only marks where that happens.", trap: wrong-step}
@@ -1868,7 +1868,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A new device is described, its workings are explained, and its effect on a business is weighed"}], feedback: "How the lift works is never explained.", trap: topic-echo}
       - {id: b, correct: true, content: [{type: paragraph, text: "A fear is shown, a remedy that does not speak to it is tried, and its success is reported"}], feedback: "A mirror says nothing about cables, yet it fills the lift."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A fear is shown, two proofs that the lift is safe are offered, and the second one works"}], feedback: "The certificate is a proof, but the mirror proves nothing about safety.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A new device is described, the reasons for buying it are given, and its cost is regretted"}], feedback: "Neither the reasons for buying the lift nor its cost comes into the text.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "A fear is shown, a remedy is tried and fails, and the fear fades of its own accord by summer"}], feedback: "The certificate fails, but the change comes with the mirror.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The first remedy argues with the fear and the second distracts from it. Only the second succeeds."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1886,8 +1886,8 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Two animals are shown to keep warm alike, and a young one is then offered as an exception"}], feedback: "The fox and the grown seal use different means.", trap: wrong-step}
       - {id: b, correct: false, content: [{type: paragraph, text: "A problem of cold is posed, a seal’s solution is described, and a doubt about it is raised"}], feedback: "The text reports how each animal manages and doubts none of it.", trap: topic-echo}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Two ways of keeping warm are contrasted, and one of them is then shown to be better everywhere"}], feedback: "Fur serves the fox, and it serves the pup on the ice.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "Two ways of keeping warm are contrasted, and one animal is then shown to use each in turn"}], feedback: "Fur against fat, then a pup that passes from the first to the second."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Two animals are shown to keep warm alike, and both are said to be losing the skill"}], feedback: "The fox and the grown seal keep warm by different means, and nothing is being lost.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Two ways of keeping warm are compared, and one animal is then shown to use each in turn"}], feedback: "Fur against fat, then a pup that passes from the first to the second."}
   explanation: [{type: paragraph, text: "The first two sentences set the pair and the third joins them in one life."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1940,7 +1940,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A resolve is stated, small breaches of it are excused, and it is then firmly renewed"}], feedback: "The pencil is planning for spring, not giving the garden up.", trap: wrong-step}
       - {id: b, correct: true, content: [{type: paragraph, text: "A resolve is stated, small breaches of it are excused, and the last shows that it has lapsed"}], feedback: "Each act comes with a reason, until a pencil over a catalog needs none."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A resolve is stated and kept through the autumn, and a catalog then tempts the narrator to drop it"}], feedback: "The breaches begin long before the catalog, with the tomatoes.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A list of garden tasks is given, and each is shown to be harder than the one before"}], feedback: "Nothing ranks the tasks by how hard they are. The last is only reading.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "A list of garden tasks is given in order of season, and the hardest is saved for last"}], feedback: "The months pass, but the point is what each task does to the resolve.", trap: topic-echo}
   explanation: [{type: paragraph, text: "“Only”, “where anyone might trip” and “a pity” are excuses. Their run shows the resolve giving way before the last line."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1956,7 +1956,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To show how a measure used as a tax can alter the very thing that it measures"}], feedback: "Windows stood for wealth until taxing them made people remove them."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "To argue that taxing a measure of wealth can alter the very thing it measures"}], feedback: "Windows stood for wealth until taxing them made people remove them."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To argue that the number of windows never gave any guide to a family’s wealth"}], feedback: "The reasoning “was sound on the day it was made”.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "To explain why so many old houses in a river town have dark stairs and pantries"}], feedback: "The darkness is one result, told to show what happened to the measure.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "To criticize owners who bricked up their windows to escape paying what they owed"}], feedback: "Their conduct is reported without blame, and the tax was on windows that existed.", trap: overreach}
@@ -2013,7 +2013,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "A custom is described, its decline is reported, and a plan to revive it is proposed"}], feedback: "The walk is new, and nothing is being revived.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "A problem is described, a remedy is reported, and a new problem it caused is added"}], feedback: "The last remark is good news.", trap: wrong-step}
       - {id: c, correct: true, content: [{type: paragraph, text: "A problem is described, a remedy is reported, and a further benefit is added"}], feedback: "Crowding, the walking line and then the wide-awake children."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A problem is described, two remedies are tried, and the better of the two is kept"}], feedback: "Only the walking line is tried.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A custom is described, its origin is explained, and objections to it are answered"}], feedback: "The walking line is a new remedy, and nobody is said to object.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The word “add” marks the last point as a bonus beyond the empty curb."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2031,7 +2031,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "To recount how a father’s operation gave him back the pleasure of reading alone"}], feedback: "The operation shows that the habit no longer has its first reason.", trap: wrong-part}
       - {id: b, correct: false, content: [{type: paragraph, text: "To urge families to read to relatives whose eyesight has begun to fail them"}], feedback: "The advice is for “anyone”, and the point is that good eyes change nothing.", trap: wrong-step}
       - {id: c, correct: false, content: [{type: paragraph, text: "To argue that a book is better understood when heard than when read in silence"}], feedback: "Sharing the surprise is praised, and nothing is said about understanding more.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "To recommend a habit that began in need by showing what it gives without the need"}], feedback: "The eyes mend, the reading goes on, and the reader is urged to try it."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To urge a habit begun in need by showing what it gives when the need is gone"}], feedback: "The eyes mend, the reading goes on, and the reader is urged to try it."}
   explanation: [{type: paragraph, text: "The last sentence turns a family story into advice, and the sentence before gives the grounds."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2082,7 +2082,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A complaint about some dogs is made, and a kind resident is praised for stopping it"}], feedback: "The terriers are remembered with humor, and Mrs. Sato does nothing about them.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A route is traced on a map, and the changes made to it over the years are noted"}], feedback: "No map appears and the route is not said to have changed.", trap: topic-echo}
       - {id: b, correct: true, content: [{type: paragraph, text: "A way of remembering is stated, illustrated and then set beside one case outside it"}], feedback: "Dogs, two examples, forgotten owners and the dogless Mrs. Sato."}
       - {id: c, correct: false, content: [{type: paragraph, text: "A route is traced from its first house to its last, with a dog noted at each stop"}], feedback: "Three houses are picked out, not a route walked in order.", trap: topic-echo}
       - {id: d, correct: false, content: [{type: paragraph, text: "A way of remembering is stated, illustrated and then given up as a poor one"}], feedback: "The narrator remembers one person otherwise and takes nothing back about the rest.", trap: wrong-step}
@@ -2121,7 +2121,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It accepts the whole of a criticism before the writer says how it will be met"}], feedback: "“But” refuses the charge of cheating, and no change is planned.", trap: wrong-step}
       - {id: b, correct: false, content: [{type: paragraph, text: "It gives the evidence that the last chapter moves as fast as the editor says"}], feedback: "The evidence, nine years in six pages, is the next sentence.", trap: wrong-part}
       - {id: c, correct: true, content: [{type: paragraph, text: "It grants one part of a criticism so that another part of it can be resisted"}], feedback: "Fast, yes; cheating, no."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It disputes the editor’s sense that the final chapter has been written in haste"}], feedback: "The writer agrees that it moves fast and says nothing about haste in writing.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It disputes in part the editor’s sense that the final chapter was written in haste"}], feedback: "The writer agrees that it moves fast and says nothing about haste in writing.", trap: overreach}
   explanation: [{type: paragraph, text: "The criticism has two halves, speed and cheating. The writer gives up the first to hold the second."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2136,7 +2136,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A remedy and its cost are described, its undoing is reported, and an objection is answered"}], feedback: "The objection is upheld, not answered.", trap: wrong-step}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Two plans for a stream are compared, and the older is preferred in the end"}], feedback: "The old straight channel flooded the village, and the text does not ask for it back.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "Two plans for a stream are compared, and the newer is shown to be better for everyone"}], feedback: "The new plan may put water on the mill owner’s land.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "A remedy is described, its failure at its own aim is reported, and it is therefore undone"}], feedback: "The water did hurry past the mill. The trouble was where it went next.", trap: wrong-step}
       - {id: d, correct: true, content: [{type: paragraph, text: "A remedy and its cost are described, its undoing is reported, and an objection is given weight"}], feedback: "Straightening, flooded cellars, new bends, and a mill owner who “has a point”."}
@@ -2155,7 +2155,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "To reject an unruffled manner as something that does no good to anyone at work"}], feedback: "“A gift to the people she serves” is good done.", trap: overreach}
-      - {id: b, correct: true, content: [{type: paragraph, text: "To qualify a common compliment by showing who may pay for the quality it praises"}], feedback: "The calm is granted to be good for some and costly for others."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To argue that a much praised quality can carry a price for those who are close"}], feedback: "The calm is granted to be good for some and costly for others."}
       - {id: c, correct: false, content: [{type: paragraph, text: "To urge staff to take over late duties from one another without waiting to be asked"}], feedback: "The late duty shows why hidden strain is hard to help with.", trap: wrong-part}
       - {id: d, correct: false, content: [{type: paragraph, text: "To argue that nurses and teachers ought to let those they serve see their bad days"}], feedback: "The calm is called “a gift” to the people served.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The doubt is stated early, but the last two sentences limit it: the praise is half right."}]
