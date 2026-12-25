@@ -90,6 +90,67 @@ fn append_creates_at_size_zero_and_then_only_extends() {
 }
 
 #[test]
+fn an_empty_append_creates_and_syncs() {
+    let root = Scratch::new();
+    let root = &root.0;
+    let synced = std::cell::Cell::new(0);
+    let empty = |expected| {
+        append_synced(root, LOG, b"", expected, |file| {
+            synced.set(synced.get() + 1);
+            file.sync_all()
+        })
+    };
+    assert_eq!(empty(0).unwrap(), 0);
+    assert_eq!(contents(root, LOG), "");
+    assert_eq!(synced.get(), 2, "the file and its directory");
+
+    append(root, LOG, b"one\n", 0).unwrap();
+    assert_eq!(empty(4).unwrap(), 4);
+    assert_eq!(synced.get(), 4);
+    assert_eq!(code(empty(3)), Code::SizeMismatch);
+    assert_eq!(contents(root, LOG), "one\n");
+}
+
+#[test]
+fn a_failed_sync_leaves_the_file_at_its_old_size() {
+    let root = Scratch::new();
+    let root = &root.0;
+    let fail = |file: &File| {
+        let what = if file.metadata()?.is_dir() {
+            "directory"
+        } else {
+            "file"
+        };
+        Err(io::Error::other(format!("cannot sync the {what}")))
+    };
+    let dir_fails = |file: &File| {
+        if file.metadata()?.is_dir() {
+            fail(file)
+        } else {
+            Ok(())
+        }
+    };
+    for (old, text) in [(0, b"one\n"), (4, b"two\n")] {
+        let failed = append_synced(root, LOG, text, old, fail).unwrap_err();
+        assert_eq!(
+            (failed.code, failed.message.as_str()),
+            (Code::Io, "cannot sync the file")
+        );
+        assert_eq!(contents(root, LOG).len() as u64, old);
+        // The retry writes the bytes again.
+        assert_eq!(append(root, LOG, text, old).unwrap(), old + 4);
+    }
+    assert_eq!(contents(root, LOG), "one\ntwo\n");
+
+    fs::remove_file(root.join(LOG)).unwrap();
+    assert_eq!(
+        code(append_synced(root, LOG, b"new\n", 0, dir_fails)),
+        Code::Io
+    );
+    assert_eq!(contents(root, LOG), "");
+}
+
+#[test]
 fn replace_keeps_to_the_size_it_was_given() {
     let root = Scratch::new();
     let root = &root.0;
@@ -327,12 +388,8 @@ fn a_full_disk_is_no_space_and_keeps_what_was_there() {
     replace(root, REPORT, b"report", None).unwrap();
 
     assert_eq!(code(append(root, LOG, &big, 4)), Code::NoSpace);
-    let log = contents(root, LOG);
-    assert!(log.starts_with("one\n"), "the old content stands");
-    assert!(
-        log[4..].bytes().all(|b| b == b'x'),
-        "followed by part of the new"
-    );
+    assert_eq!(contents(root, LOG), "one\n", "the short write is cut off");
+    assert_eq!(append(root, LOG, b"two\n", 4).unwrap(), 8);
 
     assert_eq!(code(replace(root, REPORT, &big, None)), Code::NoSpace);
     assert_eq!(contents(root, REPORT), "report");

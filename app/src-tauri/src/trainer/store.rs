@@ -272,8 +272,24 @@ fn mismatch() -> Failure {
     Failure::new(Code::SizeMismatch, "the file has another size")
 }
 
-/// Adds `text` to a file of `expected` bytes, waits for it to reach the disk and returns the new size.
+/// Adds `text` to a file of `expected` bytes, waits for it to reach the disk and returns the new size. An empty `text`
+/// still syncs the file and its directory, and creates the file when `expected` is 0 and there is none: the log uses
+/// that to make sure of bytes a crash may have left unsynced.
+///
+/// After a short write or a failed sync the file is cut back to `expected` bytes. Linux may report the next sync as done
+/// without having written the lost pages, so a retry has to write them anew.
 pub fn append(root: &Path, path: &str, text: &[u8], expected: u64) -> Result<u64> {
+    append_synced(root, path, text, expected, File::sync_all)
+}
+
+/// `append` with the sync as a parameter, which a test makes fail.
+fn append_synced(
+    root: &Path,
+    path: &str,
+    text: &[u8],
+    expected: u64,
+    sync: impl Fn(&File) -> io::Result<()>,
+) -> Result<u64> {
     // Only an append to nothing may create anything.
     if expected != 0 && size_at(root, path)?.is_none() {
         return Err(mismatch());
@@ -286,10 +302,20 @@ pub fn append(root: &Path, path: &str, text: &[u8], expected: u64) -> Result<u64
     if file.metadata()?.len() != expected {
         return Err(mismatch());
     }
-    file.write_all(text)?;
-    file.sync_all()?;
-    if creating {
-        dir.sync()?;
+    let written = file
+        .write_all(text)
+        .and_then(|()| sync(&file))
+        .and_then(|()| {
+            if creating || text.is_empty() {
+                sync(&dir.0)
+            } else {
+                Ok(())
+            }
+        });
+    if let Err(error) = written {
+        // The first failure is the one to report, whether or not the cut works.
+        let _ = file.set_len(expected).and_then(|()| file.sync_all());
+        return Err(error.into());
     }
     Ok(expected + text.len() as u64)
 }
