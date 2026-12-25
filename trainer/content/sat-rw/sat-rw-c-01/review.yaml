@@ -820,3 +820,12 @@ reviews:
   agrees: true
   note: 'level: easy.'
   ruling: null
+- item: sat-rw-c-01-s63
+  rev: 1
+  hash: 69b2d02144617e3b38065ebf8598120a74199276e3270d163648d3b2d205420f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: ''
+  ruling: null
