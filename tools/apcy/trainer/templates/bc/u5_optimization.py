@@ -6,8 +6,10 @@ a sheet; a rectangle under a parabola; the material of one of four boxes; the re
 four price rules. Hard: the cheapest box with two prices of material; the squared distance for one
 of four points and curves.
 
-In each choice form the four options are the right functions for four scenes on the same numbers,
-and each scene is asked equally often, so the options alone say nothing.
+In each choice form two things vary among the options (a wall or none and one divider or two;
+the top or none and which price goes with which face; which axis the point is on and its sign), so
+two wrong options are one slip from the scene asked, and each option is the key as often as the
+others.
 
 ``draw`` starts from the answer. ``solve`` reads the printed scene, writes down the quantity of
 that scene by itself and finds where it is greatest or least by numbers, or compares the printed
@@ -46,24 +48,27 @@ WALL_SIDE = "What length of the side parallel to the wall, in meters, gives the 
 NUMBERS = r"Two positive numbers \(x\) and \(y\) have a sum of {}."
 PRODUCT = r"What is the greatest possible value of \(x^{2}y\)?"
 WHICH_X = r"What value of \(x\) makes \(x^{2}y\) greatest?"
+# (against a wall, number of dividers)
 PENS = {
-    (False, False): (
-        r"A rectangular pen is fenced on all four sides with {} meters of fence. Two of the "
-        r"sides have length \(x\)."
-    ),
-    (True, False): (
-        r"A rectangular pen is fenced on three sides with {} meters of fence, and a wall is the "
-        r"fourth side. The two sides that meet the wall have length \(x\)."
-    ),
-    (False, True): (
+    (False, 1): (
         r"A rectangular pen is fenced on all four sides and divided into two parts by one more "
         r"fence, using {} meters in all. The divider and the two sides beside it have length "
         r"\(x\)."
     ),
-    (True, True): (
+    (True, 1): (
         r"A rectangular pen against a wall is fenced on three sides and divided into two parts "
         r"by one more fence, using {} meters in all. The divider and the two sides that meet the "
         r"wall have length \(x\)."
+    ),
+    (False, 2): (
+        r"A rectangular pen is fenced on all four sides and divided into three parts by two more "
+        r"fences, using {} meters in all. The two dividers and the two sides beside them have "
+        r"length \(x\)."
+    ),
+    (True, 2): (
+        r"A rectangular pen against a wall is fenced on three sides and divided into three parts "
+        r"by two more fences, using {} meters in all. The two dividers and the two sides that "
+        r"meet the wall have length \(x\)."
     ),
 }
 AREA_OF = r"Which function gives the area of the pen in terms of \(x\)?"
@@ -80,7 +85,7 @@ UNDER = (
 RECT_AREA = "What is the greatest possible area of the rectangle?"
 BOX = (
     r"A box with a square base of side \(x\) centimeters holds {} cubic centimeters. It {}. "
-    r"Material for the bottom{} costs 1 cent per square centimeter, and material for the sides "
+    r"Material for the bottom{} costs {} per square centimeter, and material for the sides "
     r"costs {} per square centimeter."
 )
 COST_OF = r"Which function gives the cost of the material, in cents, in terms of \(x\)?"
@@ -185,19 +190,18 @@ def _e_numbers(rng: Random) -> Draft:
 
 def _e_pens(rng: Random) -> Draft:
     fence = 12 * rng.randint(3, 40)
-    half = fence // 2
     shown = {
-        (False, False): rf"\(x({half} - x)\)",
-        (True, False): rf"\(x({fence} - 2x)\)",
-        (False, True): rf"\(\frac{{x({fence} - 3x)}}{{2}}\)",
-        (True, True): rf"\(x({fence} - 3x)\)",
+        (False, 1): rf"\(\frac{{x({fence} - 3x)}}{{2}}\)",
+        (True, 1): rf"\(x({fence} - 3x)\)",
+        (False, 2): rf"\(\frac{{x({fence} - 4x)}}{{2}}\)",
+        (True, 2): rf"\(x({fence} - 4x)\)",
     }
-    asked = rng.choice(sorted(shown))
+    wall, dividers = asked = rng.choice(sorted(shown))
     other = {
-        (False, False): "with all four sides fenced and no divider",
-        (True, False): "against a wall with no divider",
-        (False, True): "with all four sides fenced and a divider",
-        (True, True): "against a wall with a divider",
+        (False, 1): "with all four sides fenced and one divider",
+        (True, 1): "against a wall with one divider",
+        (False, 2): "with all four sides fenced and two dividers",
+        (True, 2): "against a wall with two dividers",
     }
     rows = [(shown[asked], "Its other side is what the fence leaves over.", None)]
     rows += [
@@ -205,17 +209,18 @@ def _e_pens(rng: Random) -> Draft:
         for case in shown
         if case != asked
     ]
-    remaining = {
-        (False, False): rf"\frac{{{fence} - 2x}}{{2}} = {half} - x",
-        (True, False): rf"{fence} - 2x",
-        (False, True): rf"\frac{{{fence} - 3x}}{{2}}",
-        (True, True): rf"{fence} - 3x",
-    }[asked]
+    left = rf"{fence} - {2 + dividers}x"
+    remaining = left if wall else rf"\frac{{{left}}}{{2}}"
+    across = "one side" if wall else "two sides"
     return four(
         [PENS[asked].format(fence), AREA_OF],
         rows,
-        work("The other side is the fence that is left.", remaining),
-        identity=f"pens {fence} {asked}",
+        work(
+            rf"There are {2 + dividers} fences of length \(x\), and what is left makes "
+            f"{across} the other way.",
+            rf"\text{{other side}} = {remaining}",
+        ),
+        identity=f"pens {wall} {dividers}",
     )
 
 
@@ -296,38 +301,52 @@ def _m_under(rng: Random) -> Draft:
 
 def _m_material(rng: Random) -> Draft:
     volume = rng.choice((8, 16, 27, 32, 54, 64, 108, 125, 128, 216, 250, 343, 500))
-    top, dear = rng.choice((True, False)), rng.choice((True, False))
-    price = "2 cents" if dear else "1 cent"
+    prices = rng.choice(((1, 2), (1, 3), (2, 3)))
+    top, first = rng.choice((True, False)), rng.randrange(2)
 
-    def cost(has_top: bool, double: bool) -> str:
-        base = "2x^{2}" if has_top else "x^{2}"
-        return rf"\({base} + \frac{{{volume * (8 if double else 4)}}}{{x}}\)"
-
-    told = {True: "with a top", False: "without a top"}
-    rows = [(cost(top, dear), "Area times price for each face.", None)]
-    rows += [
-        (
-            cost(has_top, double),
-            rf"This is for a box {told[has_top]} whose sides cost "
-            rf"{'2 cents' if double else '1 cent'}.",
-            CONSTRAINT,
+    def cost(has_top: bool, which: int) -> str:
+        base, sides = prices[which], prices[1 - which]
+        return (
+            rf"\({mathwrite.term(base * (2 if has_top else 1), 'x^{2}')} + "
+            rf"\frac{{{4 * sides * volume}}}{{x}}\)"
         )
+
+    def cents(n: int) -> str:
+        return "1 cent" if n == 1 else f"{n} cents"
+
+    def told(has_top: bool, which: int) -> str:
+        box = "with a top" if has_top else "without a top"
+        return (
+            rf"This is for a box {box} with a base at {cents(prices[which])} and sides at "
+            rf"{cents(prices[1 - which])}."
+        )
+
+    rows = [(cost(top, first), "Area times price for each face.", None)]
+    rows += [
+        (cost(has_top, which), told(has_top, which), CONSTRAINT)
         for has_top in (True, False)
-        for double in (True, False)
-        if (has_top, double) != (top, dear)
+        for which in (0, 1)
+        if (has_top, which) != (top, first)
     ]
     stem = BOX.format(
-        volume, "has a top" if top else "has no top", " and the top" if top else "", price
+        volume,
+        "has a top" if top else "has no top",
+        " and the top" if top else "",
+        cents(prices[first]),
+        cents(prices[1 - first]),
     )
+    base = prices[first] * (2 if top else 1)
     return four(
         [stem, COST_OF],
         rows,
         work(
             rf"The height is \(\frac{{{volume}}}{{x^{{2}}}}\), so the four sides have area "
-            rf"\(\frac{{{4 * volume}}}{{x}}\).",
-            cost(top, dear)[2:-2],
+            rf"\(\frac{{{4 * volume}}}{{x}}\). The area with the base price is "
+            rf"\({mathwrite.term(2 if top else 1, 'x^{2}')}\).",
+            rf"{mathwrite.term(base, 'x^{2}')} + {prices[1 - first]} \cdot "
+            rf"\frac{{{4 * volume}}}{{x}}",
         ),
-        identity=f"material {volume} {top} {dear}",
+        identity=f"material {volume} {prices} {top} {first}",
     )
 
 
@@ -420,36 +439,50 @@ def _h_cheap(rng: Random) -> Draft:
     )
 
 
+# curve: (as printed, its square as printed)
+_CURVES = {
+    "root": (r"\sqrt{x}", "x"),
+    "square": ("x^{2}", "x^{4}"),
+    "cube": ("x^{3}", "x^{6}"),
+    "over": (r"\frac{1}{x}", r"\frac{1}{x^{2}}"),
+    "exp": ("e^{x}", "e^{2x}"),
+}
+
+
 def _h_point(rng: Random) -> Draft:
-    a = rng.randint(2, 30)
-    root, across = rng.choice((True, False)), rng.choice((True, False))
-    # root: the curve is y = sqrt(x); across: the fixed point is (a, 0), else (0, a)
+    a = rng.randint(2, 12)
+    name = rng.choice(sorted(_CURVES))
+    curve, squared = _CURVES[name]
+    on_x, sign = rng.choice((True, False)), rng.choice((1, -1))
 
-    def square(on_root: bool, on_x: bool) -> str:
-        y = r"\sqrt{x}" if on_root else "x^{2}"
-        if on_x:
-            last = "x" if on_root else "x^{4}"
-            return rf"\((x - {a})^{{2}} + {last}\)"
-        return rf"\(x^{{2}} + \left({y} - {a}\right)^{{2}}\)"
+    def square(across: bool, side: int) -> str:
+        step = "-" if side > 0 else "+"
+        if across:
+            return rf"\((x {step} {a})^{{2}} + {squared}\)"
+        return rf"\(x^{{2}} + \left({curve} {step} {a}\right)^{{2}}\)"
 
-    curve = r"\sqrt{x}" if root else "x^{2}"
-    point = (a, 0) if across else (0, a)
-    rows = [(square(root, across), "The squares of the two differences, added.", None)]
+    point = (sign * a, 0) if on_x else (0, sign * a)
+
+    def at(across: bool, side: int) -> str:
+        where = (side * a, 0) if across else (0, side * a)
+        return rf"This is for the point \(({where[0]}, {where[1]})\)."
+
+    rows = [(square(on_x, sign), "The squares of the two differences, added.", None)]
     rows += [
-        (square(r, x), "This is for another curve or another fixed point.", CONSTRAINT)
-        for r in (True, False)
-        for x in (True, False)
-        if (r, x) != (root, across)
+        (square(across, side), at(across, side), CONSTRAINT)
+        for across in (True, False)
+        for side in (1, -1)
+        if (across, side) != (on_x, sign)
     ]
     return four(
         [NEAR.format(curve), DISTANCE_OF.format(*point)],
         rows,
         work(
-            rf"The point is \(\left(x, {curve}\right)\). Add the squares of the differences to "
-            rf"\(({point[0]}, {point[1]})\).",
-            square(root, across)[2:-2],
+            rf"The point is \(\left(x, {curve}\right)\). Take \({point[0]}\) from its first "
+            rf"coordinate and \({point[1]}\) from its second, and add the squares.",
+            square(on_x, sign)[2:-2],
         ),
-        identity=f"point {a} {root} {across}",
+        identity=f"point {name} {on_x} {sign}",
     )
 
 
@@ -529,11 +562,11 @@ def solve(q: Printed):
         x, value = _best(lambda x: x * x * (total - x), 0, total)
         return _rounded(value if asked(PRODUCT) else x)
     if asked(AREA_OF):
-        for (wall, divider), wording in PENS.items():
+        for (wall, dividers), wording in PENS.items():
             found = re.fullmatch(_scene(wording, _N), stem)
             if found:
                 fence = int(found[1])
-                lengths = 2 + divider
+                lengths = 2 + dividers
                 others = 1 if wall else 2
                 return _matching(q, lambda x: x * (fence - lengths * x) / others)
         raise ValueError(f"another pen: {stem!r}")
@@ -548,16 +581,17 @@ def solve(q: Printed):
         _, value = _best(lambda x: 2 * x * curve(x=x), 0, 40)
         return _rounded(value)
     if asked(COST_OF):
+        price = "(1 cent|[23] cents)"
         found = match(
-            _scene(BOX, _N, "(has a top|has no top)", "( and the top)?", "(2 cents|1 cent)"),
+            _scene(BOX, _N, "(has a top|has no top)", "( and the top)?", price, price),
             stem,
         )
         volume, top = int(found[1]), found[2] == "has a top"
         if top != bool(found[3]):
             raise ValueError("the top and its price disagree")
-        price = 2 if found[4] == "2 cents" else 1
+        base, sides = int(found[4].split()[0]), int(found[5].split()[0])
         return _matching(
-            q, lambda x: (2 if top else 1) * x * x + price * 4 * x * (volume / (x * x))
+            q, lambda x: base * (2 if top else 1) * x * x + sides * 4 * x * (volume / (x * x))
         )
     if asked(REVENUE_OF):
         found = match(
@@ -583,7 +617,7 @@ def solve(q: Printed):
         )
         return _rounded(value if asked(CHEAP_COST) else x)
     curve = mathread.read_expr(match(_scene(NEAR, _TEX), stem)[1])
-    found = match(_scene(DISTANCE_OF, r"(\d+)", r"(\d+)"), last)
+    found = match(_scene(DISTANCE_OF, r"(-?\d+)", r"(-?\d+)"), last)
     a, b = int(found[1]), int(found[2])
     return _matching(q, lambda x: (x - a) ** 2 + (curve(x=x) - b) ** 2)
 
