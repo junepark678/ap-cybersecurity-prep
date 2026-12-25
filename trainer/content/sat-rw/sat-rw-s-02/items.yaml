@@ -1261,3 +1261,183 @@ items:
     explanation: [{type: paragraph, text: "The pair “not only ... but also” joins matching parts. The first part is a clause opening with “where,” so the second is a clause opening with a question word too."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-02-s71
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A grower on a steep hillside has spent thirty years collecting old apple trees as cuttings from abandoned farms. Among the forty kinds now standing in her rows, several of which survive nowhere else and two of which her neighbors remember from childhood, ______ a small, rough-skinned russet that no one has yet managed to name."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "grows"}], feedback: "The subject follows the verb: it is “a small, rough-skinned russet,” which is singular."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "grow"}], feedback: "The verb seems to answer to the forty kinds, but they are inside the phrase that says where the russet is.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have grown"}], feedback: "This too is plural, matching “kinds” or “neighbors” and not the one russet named after the blank.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "growing"}], feedback: "With an “-ing” form the sentence has no main verb at all.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Everything from “Among” to “childhood” says where. Turned round, the sentence reads “A russet grows among the forty kinds,” so the verb is singular."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s72
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Some bamboos flower only once in many decades, and when one does, it sheds seed by the basketful. The harvest is so rich that rats feasting on ______ can multiply many times over before turning to farmers’ grain."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "The bamboo is the singular noun in view, but rats that wait for seed are not eating the plant."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a subject form, while this word follows “on.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "them"}], feedback: "The rats feast on the seeds that make up the rich harvest, and several seeds are “them.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and no noun follows for anyone to own."}
+    explanation: [{type: paragraph, text: "What draws the rats is the seed, shed “by the basketful.” The pronoun after “on” that can stand for that mass of seeds here is “them.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s73
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A good sheepdog can hold a flock without making a sound. Crouched low in the wet grass and never taking its eyes off the ewes, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the shepherd’s whistle is what the dog awaits."}], feedback: "A whistle cannot crouch in the grass or keep its eyes on anything.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "there is a long wait for the shepherd’s whistle."}], feedback: "“There” describes nothing, so no one is left to do the crouching.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "a whistle from the shepherd is the dog’s signal."}], feedback: "The opening describes the dog, not the signal it listens for.", trap: lost-subject}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the dog waits for the shepherd’s whistle."}], feedback: "The dog is the one crouching and watching, and it is named right after the comma."}
+    explanation: [{type: paragraph, text: "The opening tells what someone does while crouching. That someone, the dog, must be the subject that follows."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s74
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pitcher plant catches insects without moving at all. ______ rolled leaf holds a little pool of water, and the slick rim sends a visiting ant sliding down into it."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Its"}], feedback: "The leaf belongs to the plant, and “its” shows that with no apostrophe."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It’s"}], feedback: "“It’s” means “it is,” which leaves “It is rolled leaf holds.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Their"}], feedback: "“Their” is plural, but the sentence before speaks of one pitcher plant.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Its’"}], feedback: "No pronoun takes this form: the possessive is “its,” with no apostrophe at all."}
+    explanation: [{type: paragraph, text: "One plant owns the leaf. The possessive form of “it” has no apostrophe."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s75
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Before film, a dance lived on mostly in the bodies of the people who had learned it. A system of written signs that records, bar by bar, which limb moves, in what direction, and at what height while a line of music runs alongside ______ a way to keep what would otherwise be lost. A choreographer who uses one can send a new work to a company that has never seen it danced."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "offer"}], feedback: "The verb seems to follow “signs,” which is nearer and plural, but the subject is the one system.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "offers"}], feedback: "The subject is “A system,” and after the long description of it this is the verb it has been waiting for."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "offering"}], feedback: "Several verbs have already gone by, yet they all sit inside the description; an “-ing” form leaves “A system” with none of its own.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to offer"}], feedback: "A “to” form cannot be the main verb of the sentence.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "“Records,” “moves,” and “runs” belong to clauses that describe the signs. The main subject, “A system,” still needs a singular verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s76
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An axolotl that loses a leg can simply make another. A small bud forms on the stump and over several weeks lengthens into a new limb, its bones, muscles, and nerves ______ back into their proper places."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "grow"}], feedback: "This gives “bones, muscles, and nerves” a full verb of their own, so a second sentence is joined by only a comma.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "have grown"}], feedback: "This also turns the description into a full clause that nothing but a comma joins to the first.", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "growing"}], feedback: "“Its bones, muscles, and nerves growing back” describes how the limb forms, and no second full verb is needed."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are growing"}], feedback: "“Are growing” is a complete verb, which would need a joining word or a stronger mark before “its.”", trap: missing-verb}
+    explanation: [{type: paragraph, text: "The main clause is “A small bud forms ... and lengthens.” What follows the last comma is only a description, so it takes an “-ing” form."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s77
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A silkworm spins its cocoon from one thread that may run for hundreds of meters. A reeler drops several cocoons into hot water to loosen the gum, finds the end of each thread, and twists the ______ strands together into a single strong yarn."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "cocoon’s"}], feedback: "This gives all the strands to a single cocoon, though “several cocoons” are in the water.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "cocoons’"}], feedback: "The strands come from several cocoons, so the apostrophe follows the plural s."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "cocoons"}], feedback: "A plural with no apostrophe does not show that the strands belong to the cocoons."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "cocoons’s"}], feedback: "A plural ending in s takes an apostrophe with no second s."}
+    explanation: [{type: paragraph, text: "More than one cocoon owns the strands: the plural “cocoons” takes an apostrophe after its s."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s78
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Some of the pines on a certain dry, windy ridge are older than any written history of the valley below. When a researcher first drew a thin core from the largest trunk, the tree ______ there for more than four thousand years."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "has been growing"}], feedback: "This runs the growth up to the present, but the sentence measures it up to a past moment, “When a researcher first drew.”", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will have grown"}], feedback: "This looks ahead to a future point, while the coring is already over.", trap: wrong-time}
+        - {id: c, correct: true, content: [{type: paragraph, text: "had been growing"}], feedback: "The growth began long before the past moment of the coring and continued up to it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "grows"}], feedback: "A plain present cannot go with “for more than four thousand years” counted up to a past day.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "The span of years ends at the coring, which is past. A span that leads up to a past moment takes “had.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s79
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In some hot, dry towns, old houses are cooled by a tall shaft that rises above the roof, catches the wind, and turns it downward. The temperature of the air that such a tower delivers to a cellar room, after passing over damp walls on the way, can be many degrees lower than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the air in the courtyard outside"}], feedback: "“Air” is mentioned just before, but the sentence’s subject is a temperature, which cannot be lower than a body of air."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the courtyard outside"}], feedback: "This sets a temperature against a place."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "those of the courtyard outside"}], feedback: "“Those” is plural, while the word it would replace, “temperature,” is singular."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "that of the courtyard outside"}], feedback: "“That” stands for “the temperature,” so one temperature is compared with another."}
+    explanation: [{type: paragraph, text: "Strip the sentence to “The temperature ... can be lower than ______.” The thing on the other side must also be a temperature."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s80
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "After a long run, a careful musher checks the dogs’ paws, gives each animal a hot meal, and ______ straw on the snow for the team to sleep on."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "spreads"}], feedback: "It matches “checks” and “gives”: three present verbs with one subject."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "spreading"}], feedback: "An “-ing” form breaks the series begun by “checks” and “gives.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to spread"}], feedback: "A “to” form does not match the two verbs before it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "spread"}], feedback: "This is the plural or past form, but the one musher “checks” and “gives.”", trap: wrong-time}
+    explanation: [{type: paragraph, text: "The three actions form one series, so the third takes the same form as the first two."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
