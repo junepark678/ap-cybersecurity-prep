@@ -157,6 +157,8 @@ combination. Filtering never changes scores or work.
 
 ## Attempts and privacy
 
+*Amended for the Trainer on 2026-12-25: [sync through a folder](#amendment-2026-12-25-sync-through-a-folder-522).*
+
 **Nothing leaves the device through the app.** There is no account, network
 submission, sync, analytics or remote scoring. Say where work is kept on Home
 and Setup. Use the [local app profile][profile] for the attempt ID index and

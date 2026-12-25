@@ -4,6 +4,7 @@
 - Applies to: every issue of series TE, TU, TS, TA, TC and TR. They consume these contracts and do not redefine them.
 - Amends: [0001](0001-exam-app-architecture.md) section 12, [0002](0002-tauri-desktop-shell.md) (D1, native surface, storage, capabilities) and the privacy paragraph of [practice-and-results](practice-and-results.md). Each carries a dated amendment.
 - Room: clean. Written from the repository, the approved plan on #520 and #522, the published `tauri` 2.13.1 source, and general knowledge. No reference material and no exam form was read.
+- Reviewed: round 1 by Fable and Astra, section 5.
 - Authors: the orchestrator's plan, reconciled from independent answers and approved by the user; recorded, with the corrections in section 6, by Claude Opus 5.6.
 
 ## Summary
@@ -110,7 +111,7 @@ Two devices holding the same records and app version show the same strengths and
   and no compaction is needed. (Findings suggested one file per launch. That creates the many-small-files problem it then has to compact away.)
 - **The private log is the truth. The folder is a mirror** that can be rebuilt at any moment, so a torn write, a deleted folder or a revoked permission never costs an answer.
 - **Never lost:** every record a device holds must exist somewhere in the folder. If another device's records have been missing from it for 24 hours, or the learner presses "Write everything I have", this device republishes them under its own directory. The delay stops a half-copied folder from triggering copies.
-- **Never doubled:** records have random 128-bit ids and are merged by id. A copied installation that shares a device id is detected by foreign records under "my" id, and the device takes a new one.
+- **Never doubled:** records have random 128-bit ids and are merged by id. A copied installation that shares a device id is detected by lines under "my" id that this device does not hold, and the device takes a new one.
 - Linux: a small set of Rust commands and a GTK folder chooser. Android: the same commands implemented over SAF by a Kotlin class in the app module. No third-party SAF plugin,
   no broad storage permission.
 - What the learner sees is in section 3.7.
@@ -123,7 +124,7 @@ Target device (user, 2026-12-25): Nothing Phone (2), arm64, 1080x2412, Android 1
 
 One crate with a `lib` target and platform-specific hooks. `gen/android` is committed (Tauri's normal practice) with a check that it holds only expected files.
 A pinned Debian container builds an unsigned APK. Signing happens on the host, so the release key never enters the container. The key lives outside the repo, and
-a script refuses to sign with any other key. Delivery: `adb install -r` when the phone is plugged in, otherwise the signed APK is copied into the synced folder and opened on the phone.
+a script refuses to sign with any other key. The app is left out of cloud backup and device transfer (`allowBackup=false` and data extraction rules), so an old copy of the log cannot come back under a live device id. Delivery: `adb install -r` when the phone is plugged in, otherwise the signed APK is copied into the synced folder and opened on the phone.
 
 **Reopen if** the phone changes, the app must reach other people (a store then needs its own decision), or the mock exams are wanted on the phone.
 
@@ -162,7 +163,7 @@ several branches can be verified at once and merged in a row. Content PRs land i
 
 ## 3. Contracts
 
-App side, committed with this record: `schemas/trainer-event.schema.json`, `schemas/trainer-samples/trainer-event.json`, `app/src/trainer/types.ts`, `app/src/trainer/fakes.ts`, `app/src/trainer/fixtures/` and `app/src/native/types.ts`. TE0.7 commits the content side (3.1 to 3.5). A marker such as [C1] points to a correction listed in section 6.
+App side, committed with this record: `schemas/trainer-event.schema.json`, `schemas/trainer-samples/trainer-event.json`, `app/src/trainer/types.ts`, `app/src/trainer/fakes.ts`, `app/src/trainer/fixtures/` and `app/src/native/types.ts`. TE0.7 (#523) commits the content side (3.1 to 3.5): the five `schemas/trainer-*.schema.json` files for items, sheets, skills, packs and the index, `trainer/skills.json` and a fixture pack. A marker such as [C1] points to a correction listed in section 6.
 
 ### 3.1 Skills
 
@@ -283,11 +284,21 @@ interface TrainerIndex {
   sheets: { skill: string; rev: number; title: string; minutes: number }[];
   voids: { id: string; revs: 'all' | number[] }[];
 }
-interface PoolEntry { id: string; rev: number; d: 'e'|'m'|'h'; s: number; n?: number }  // n: ids run <id>-001..n
+interface PoolEntry { id: string; rev: number; d: 'e'|'m'|'h'; s: number; n?: number }
+// without n: id is a whole item id. With n: id is a template prefix such as bc-u3-chain-t1m, and the items are <id>-001 to <id>-<n>, three digits.
 interface TrainerPack { format: 1; id: string; items: TrainerItem[]; sheets: TrainerSheet[] }
+// TrainerItem = the authored item of 3.3 plus `skill: string`.
 ```
 
 The index is small enough to load at start, and picking never needs a pack. A dropped pack is the same `TrainerPack` as plain JSON.
+
+Rulings from the #523 review (2026-12-25):
+
+- **Every compiled item carries `skill`.** Authored `items.yaml` names the skill once at the top and the compiler copies it onto each item. A dropped pack has no index, so its pool entries are built from its items: `skill`, `id`, `rev`, `difficulty`, `est_seconds`.
+- **Figure paths.** Authored `src` is `figures/<name>.svg`, relative to the skill's directory. The compiler writes `figures/<skill>/<name>.svg` into the pack.
+- **Block sets.** Chosen by the skill prefix: `cy-` uses `blocks.schema.json`, `bc-` and `sat-` use the block set of `versioned-plan.schema.json`. The schemas refer to those two definitions and do not copy them. This holds for items, sheets and packs.
+- **Pack item ids** keep the pattern `x-[a-z0-9]{1,24}-\d{3}`, so the id of a dropped pack has no hyphen. A compiled group pack has the id of its group, such as `sat-rw-i`, and keeps its hyphens.
+- **Order** runs across the whole program for all four programs (Cybersecurity 1 to 24).
 
 Sheet: `{schema_version, skill, rev, title, minutes, key_idea: blocks, worked: [{prompt: blocks, steps: [{do: blocks, why: text}], answer: blocks}], traps: [{id, wrong: text, right: text}], checks: [item id x 2-3], see_also: [skill]}`.
 Limits: key idea at most 120 words, 1-2 worked examples, 2-4 traps, checks from this skill's hand-written items.
@@ -296,11 +307,13 @@ Limits: key idea at most 120 words, 1-2 worked examples, 2-4 traps, checks from 
 
 One JSON object per line, ASCII only (other characters as `\u`), at most 4096 bytes, ending in `\n`.
 
+**A line is identified by its bytes, a record by its `id`.** Storing a line, looking for it in the folder and noticing a copied installation compare lines. Counting and merging compare ids. Most rules below follow from this.
+
 Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"type":"answer",...}`. Hex digits are lower case. `v`, `seq` and `t` are integers of at least 1.
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `device` | `name, platform: linux\|android\|web, app, tz` | On first launch, on change, and after taking a new device id |
+| `device` | `name, platform: linux\|android\|web, app, tz` | Written by the log itself: on opening, when it holds none for its id or the description changed, and after taking a new id [C11] |
 | `prefs` | `programs: {cy\|bc\|sat-rw\|sat-math: {on, exam: date\|null}}, minutes, stars: [skill]` | Whole record, latest wins. With none, all four programs are on without a date, 5 minutes, no stars. |
 | `set_start` | `set, mode: quick\|skill\|focus\|placement, minutes, program, skills` | `set` is 32 hex. `program` may be null. |
 | `answer` | `set, n, item, rev, skill, d, kind, given, ok, ms, why` | `n` counts from 1. `d` is `e`, `m` or `h`. `given` is an option id, typed text of 1 to 64 characters, or null for "I don't know", and then `ok` is false. |
@@ -308,21 +321,22 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 | `sheet` | `skill, rev, ms` | A sheet was read to the end |
 | `flag` | `item, rev, reason: wrong\|unclear\|hide, on` | Latest per item wins. Flagged items are not picked. |
 | `evidence` | `attempt, question, skill, d, ok` | From a finished mock. `id` is the first 32 hex of `sha256("mock\|" + attempt + "\|" + question)`, so importing twice, or on two devices, counts once. |
-| `reset` | `scope: all \| <skill>, upto: {<dev>: seq}` | The answers and evidence in scope that the learner's device held stop counting [C1] |
+| `reset` | `scope: all \| <skill>, upto: {<dev>: seq}` | The answers and evidence in scope up to these `seq` stop counting [C1] |
 
 `schemas/trainer-event.schema.json` is exact for version 1 and closed: an unlisted field is an error. A new record type keeps `v` at 1. A change to the fields of an existing type raises `v`.
 
 - **Clock.** `t = max(now, last + 1)`, where `last` is the highest `t` seen that is not more than 5 minutes ahead of `now`. The caller filters, `nextStamp(now, last)` does the arithmetic. A device with a fast clock cannot drag others forward.
 - **Latest wins.** A `prefs` or `flag` record counts the `t` of the record it replaces as seen, however far ahead that is. Otherwise a device with a fast clock would fix the preferences until its date arrives [C2].
-- **Identity.** `id` alone. `seq` counts a device's records from 1. It shows gaps ("3 answers from Pixel have not arrived") and bounds a reset, and is never used to merge. A `seq` has arrived when any line with that `dev` and `seq` was read, also one that lost a merge.
+- **Identity.** `id` alone. `seq` counts a device's records from 1. It shows gaps and bounds a reset, and is never used to merge. A `seq` has arrived when a line with that `dev` and `seq` is held.
 - **Merge.** Union by `id`. If two different lines share an id, keep the one with the smaller `(t, dev, line)`. Order by `(t, id)`. Strings compare byte by byte.
-- **Import.** A line is stored when its id is not held, or when it wins against the held line with its id. So two devices end with the same line for the same mock question [C3].
-- **Reset.** An answer or evidence record in scope stops counting when `seq <= upto[dev]`. `upto` is the highest `seq` held from each device when the learner pressed Reset. Records the device had not yet received go on counting. The time of the reset plays no part, so a fast clock cannot make a reset discard later answers [C1].
-- **One answer per showing.** A second answer to the same item in one set is kept but not counted. A set is continued only on the device that started it, because two devices would be handed the same next question.
+- **Import.** Every readable line that is not held byte for byte is stored, whatever its id. The merge decides which one counts, so devices that hold the same lines agree [C3].
+- **Reset.** An answer or evidence record in scope stops counting when `seq <= upto[dev]`. `upto` is the highest `seq` held from each device when the learner pressed Reset. Records with a higher `seq` go on counting. One with a lower `seq` that arrives later is covered as well, since it was made before the reset. The time of the reset plays no part, so a fast clock cannot make a reset discard later answers [C1].
+- **One answer per showing.** A second answer to the same item in one set is kept but not counted. A set is continued only on the device that started it, because two devices would be handed the same next question. After a change of device id an interrupted set is not offered again; its answers stand.
 - **Unknown.** A valid envelope with an unknown `type` or a higher `v` is stored verbatim, ignored by the model, and shown as "made by a newer app version". It counts among `lines` and in `newer`.
 - **Torn or bad lines.** A last line without `\n` is ignored until complete. Any other unreadable line is skipped and counted in `bad`, and the rest of the file is still read. Unreadable means: over 4096 bytes, not ASCII, not a JSON object, an invalid envelope, or a known type of version 1 that does not match the schema. The log checks a record against the schema before writing it, so it never writes such a line itself.
 - **Appending.** The private log is only ever appended to. When the log opens a file that does not end in `\n`, it appends `\n` before anything else [C4]. A fragment then becomes one bad line, and a line that lacked only its newline becomes valid. The next `seq` is one more than the highest `seq` read under this device id.
-- **Failed write.** `append` rejects and the record is not shown as saved. "Try again" continues the same record under the same `id`: the log reads the end of the file, finishes if the line is there, otherwise ends the fragment and writes the line [C4]. On `size-mismatch` it first reads what another process added.
+- **Failed write.** `append` rejects and the record is not shown as saved. "Try again" continues the same record under the same `id`: the log reads the end of the file, finishes if the line is there, otherwise ends the fragment and writes the line [C4]. After `size-mismatch` it reads what another process added and rebuilds the line with the next `seq`.
+- **Draft.** On start, a draft whose set and item already have an answer in the log is dropped [C10].
 
 Files, inside the app data directory:
 
@@ -330,7 +344,8 @@ Files, inside the app data directory:
 |---|---|
 | `trainer/own/<yyyy-mm>.jsonl` | Records made here, by the UTC month of `t`. After a change of device id the older lines stay, under the old id. |
 | `trainer/seen/<dev>.jsonl` | Imported lines, verbatim, by the `dev` in the line |
-| `trainer/device.json` | `{"v":1,"dev":"<16 hex>","missing":{"<dev>":<t>}}`. `missing` is for step 6 of 3.7. Written before the first append. If it cannot be read, the device takes a new id. |
+| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. |
+| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7. Written by the sync pass only. If it cannot be read, it starts empty. |
 | `trainer/draft.json` | The open question and what was typed. Never synced. |
 
 ```ts
@@ -340,18 +355,20 @@ export function mergeLines(groups: Iterable<readonly Line[]>): Line[];       // 
 export function nextStamp(now: number, last: number): number;
 export interface EventLog {
   readonly dev: string;
-  lines(): readonly Line[];                               // merged
+  lines(): readonly Line[];                               // merged: one line per id
+  stored(): readonly Line[];                              // every line held, also those that lost a merge
   append(event: NewEvent): Promise<Line>;                 // resolves only after the private write is durable
   importLines(lines: readonly Line[]): Promise<number>;   // returns how many it stored
   rotateDevice(): Promise<string>;
   subscribe(listener: () => void): () => void;
 }
-export function openEventLog(store: PrivateStore, clock: () => number, random: (bytes: number) => string): Promise<EventLog>;
+export function openEventLog(store: PrivateStore, clock: () => number, random: (bytes: number) => string,
+  describe: () => Promise<DeviceDescription>): Promise<EventLog>;
 ```
 
-`NewEvent` is a record without its envelope. Only `evidence` brings its own `id`, and appending an id that is held returns the held line.
+`random(bytes)` returns that many random bytes as lower-case hex. `describe` gives `name`, `platform`, `app` and `tz`. `NewEvent` is a record without its envelope, and never a `device` record. Only `evidence` brings its own `id`; appending one that is held writes nothing and returns the line that counts.
 
-`app/src/trainer/fixtures/log/<case>/` holds a folder tree and an `expected.json`: per file the number of lines, `torn`, `bad` and `newer`, then the merged order as `path:line`. Cases: every record type, a torn last line, a bad middle line, the other bad lines, an unknown type, a higher version, duplicate ids, a clock 400 days ahead (with expected stamps), and a `.sync-conflict-` copy.
+`app/src/trainer/fixtures/log/<case>/` holds a folder tree and an `expected.json`: per file the number of lines, `torn`, `bad` and `newer`, then the number of distinct lines a device stores and the merged order as `path:line`. Cases: every record type, a torn last line, a bad middle line, the other bad lines, an unknown type, a higher version, duplicate ids, a clock 400 days ahead (with expected stamps), a `.sync-conflict-` copy, and two copies of one installation that imported the same mock.
 
 ### 3.7 Native bridge and sync
 
@@ -364,7 +381,7 @@ export interface PrivateStore {
   list(): Promise<Entry[]>;
   read(path: string, offset: number, max: number): Promise<{ text: string; eof: boolean }>;
   append(path: string, text: string, expectedSize: number): Promise<number>;   // fsync, then the new size
-  replace(path: string, text: string): Promise<void>;                          // temp, fsync, rename
+  replace(path: string, text: string, expectedSize?: number): Promise<void>;   // temp, fsync, rename
 }
 export interface SyncFolder extends PrivateStore {
   status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null }>;
@@ -377,10 +394,10 @@ export interface DeviceHost { info(): Promise<DeviceInfo>; keepAwake(on: boolean
 
 Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,pick,forget,list,read,append,replace}`, `trainer_device_info`, `trainer_keep_awake(on)`.
 
-- **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json`. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
+- **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
 - **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text.
-- **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth.
+- **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
 - **Errors.** `missing`: no such file, or no folder. `no-permission`: the system refused or withdrew access. `read-only`: reading works, writing does not. `no-space`: the disk is full. `bad-path`: outside the patterns. `io`: everything else.
 
 Folder layout: `v1/<dev>/<yyyy-mm>.jsonl`, `v1/<dev>/carry-<other dev>.jsonl`, `packs/<pack>.json`, `reports/<dev>.json`, `app/trainer-<version>.apk`. The files are plain text. Anyone who can open the folder can read the answers, and the setup page says so.
@@ -388,26 +405,27 @@ Folder layout: `v1/<dev>/<yyyy-mm>.jsonl`, `v1/<dev>/carry-<other dev>.jsonl`, `
 One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. Passes never overlap:
 
 1. `status()`. If not `ready`, stop and show the state.
-2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. The first pass after launch, or after choosing a folder, reads every file. A file that cannot be read is tried again on the next pass.
-3. If my own directory holds an id that my private log does not, or any file holds a line with my device id whose id I do not hold, call `rotateDevice()`. This comes before the import, because the import removes the evidence [C6].
-4. `importLines` everything new. The private write finishes before anything is shown.
-5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest with `expectedSize`; otherwise `replace` it with mine.
-6. If records from another device that I hold are nowhere in the folder, note the time under `missing` in `device.json`, and clear it when they are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every record I hold from that device. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id.
+2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12].
+3. If a readable line in my own directory, or a readable line with my device id anywhere in the folder, is not held byte for byte (in `own/` or `seen/`), call `rotateDevice()`. This comes before the import, after which the line would be held [C6].
+4. `importLines` everything that was read. The private write finishes before anything is shown.
+5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first.
+6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id.
 7. Write my report if it changed.
 
-A failure in a step ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
+Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
 
 **What happens when things go wrong**
 
 | Case | Outcome |
 |---|---|
-| A month file arrives half-copied | Its complete lines count. The torn last line is ignored, neither counted nor reported as bad. The missing records show as a gap in `seq`. The file is read again when its size or time changes. If it is my own file, it is a prefix of mine and step 5 completes it. |
-| A file is replaced by an older copy | Nothing is lost, because every device keeps what it imported. The owner completes the file on its next pass. If the owner is gone, a device that holds the records carries them after 24 hours. |
-| Two installations share a device id | Each finds ids it does not hold in "its" directory or in a conflict copy, takes a new id, then imports them. Every answer counts once. The old directory stays and is no longer written. If the first one made records under the old id, the other finds those and takes a new id too. |
-| A device has a fast clock | Its answers count once. They sort last, so on every device their skills look most recently practised, and are due at once (3.8), until the date arrives. Other devices keep their own time. Preferences can still be changed, and its resets do not reach later answers. |
-| The app is killed during an append | The answer was not yet confirmed. On the next start the fragment is ended and skipped, and the question returns from the draft to be checked again. If the whole line had been written, it counts, and checking again adds nothing. If the kill came during the folder write, step 5 completes the file. |
-| The folder is deleted and chosen again | Sync stops with `missing`, and practice goes on. After choosing, each device writes its own months at once. Records of a device that is gone follow after 24 hours, or at once with "Write everything I have". A folder that already holds other logs is merged with them. |
-| A new phone joins after the old one is gone | It takes its own id and imports everything in the folder, including the old phone's directory. If that was deleted, it gets those records from the carry file of a device that held them. Answers that never left the old phone are lost with it. |
+| A month file arrives half-copied | Its complete lines count. The torn last line is ignored, neither counted nor reported as bad. The rest is read when the size or time changes. If a later month was already read, the gap in `seq` is shown until then. If it is my own file, it is a prefix of mine and step 5 completes it. |
+| A file is replaced by an older copy | Nothing is lost, because every device keeps what it imported. The owner completes the file on its next pass. If the owner is gone, a device that holds the lines carries them after 24 hours. |
+| A file changes while a pass runs | Each file was read whole, in one version. A write to it fails with `size-mismatch`, and the next pass reads the new version before writing. |
+| Two installations share a device id | Whichever first reads a line under the old id that it does not hold takes a new id, then imports the line. The other keeps the id, unless it finds such a line too. This also holds when both imported the same mock: the ids match, but the lines differ. Every answer counts once, and in the end no two installations write the same file. |
+| A device has a fast clock | Its answers count once. They sort last, so on every device their skills look most recently practised, and are due but ranked last (3.8, 3.9), until the date arrives. Other devices keep their own time. Preferences can still be changed, and its resets do not reach later answers. |
+| The app is killed during an append | The answer was not yet confirmed. If the line is incomplete, the next start ends and skips the fragment, and the question returns from the draft to be checked again. If the whole line had been written, it counts and the draft is dropped. If the kill came during the folder write, step 5 completes the file. |
+| The folder is deleted and chosen again | Sync stops with `missing`, and practice goes on. After choosing, each device writes its own months at once. Lines of a device that is gone follow after 24 hours, or at once with "Write everything I have". A folder that already holds other logs is merged with them. |
+| A new phone joins after the old one is gone | It takes its own id and imports everything in the folder, including the old phone's directory. If that was deleted, it gets those lines from the carry file of a device that held them. Answers that never left the old phone are lost with it. |
 
 What the learner sees (one line on Start when attention is needed, all of it under Settings, Sync):
 
@@ -415,12 +433,12 @@ What the learner sees (one line on Start when attention is needed, all of it und
 |---|---|---|
 | `off` | Progress stays on this device. | Choose folder |
 | `ready` | Up to date. Last answers from Pixel: today, 10:14. | none |
-| gap in `seq` | 3 answers from Pixel have not arrived. Syncthing may still be copying. | none |
+| gap in `seq` | Some progress from Pixel has not arrived (3 records). Syncthing may still be copying. | none |
 | `missing` | The sync folder is not there. Your progress is safe on this device. | Choose folder |
 | `no-permission` | Android withdrew access to the folder. Your progress is safe. | Allow again |
 | `read-only`, `no-space`, `io` | Could not write to the folder. Will try again. | Details |
 | newer version | Another device uses a newer Trainer. Its new records are kept but not counted here. | none |
-| clock | This device's clock looks wrong. Review dates may be off. | none |
+| clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | none |
 | private write failed | This answer is not saved yet. Do not close the app. | Try again |
 
 "Up to date" only ever means the folder. The app cannot see whether Syncthing itself is running, and says so on the setup page.
@@ -438,11 +456,11 @@ export interface LearnerState {
   skills: Map<string, SkillState>;                    // every skill of the index
   seen: Map<string, { t: number; ok: boolean }>;      // latest answer to each item, counted or not
   flagged: Set<string>; recent: Program[];            // for the picker [C8]
-  prefs: Prefs; openSet: OpenSet | null;
+  prefs: Prefs; openSets: Map<string, OpenSet>;       // open sets by device [C13]
 }
 ```
 
-`n` is the number of counted records, answers and evidence alike, and `misses` is how many of them were wrong. `flagged` holds the items whose latest flag is on. `recent` holds the programs of the last 50 answers, oldest first. `openSet` is the latest set without a `set_end`, with the device that started it.
+`n` is the number of counted records, answers and evidence alike, and `misses` is how many of them were wrong. `flagged` holds the items whose latest flag is on. `recent` holds the programs of the last 50 answers, oldest first. `openSets` holds, for each device, the latest set it started that has no `set_end`. `lastT` is the `t` of the latest counted record.
 
 For each counted answer or evidence record of a skill, in `(t, id)` order, with weight `w`:
 
@@ -457,7 +475,7 @@ Group rate `P = (1 + sum of G) / (2 + sum of W)` over the group's skills, added 
 Bands: `n` under 3 is `new`; under 0.5 `shaky`; under 0.75 `building`; otherwise `solid`.
 
 Ladder, in days: `[0, 1, 3, 7, 14, 30, 60]`. Right, and either `step == 0` or at least 90% of the interval has passed since `stepAt` (`(t - stepAt) * 10 >= interval * 9`): `step = min(6, step + 1)`, `stepAt = t`. Right but early: nothing moves, so cramming cannot push a skill away.
-Wrong: `step = max(0, step - 2)`, `stepAt = t`. `dueAt = stepAt + interval`. A day is 86,400,000 ms, not a calendar day. If `stepAt` lies more than a day in the future, the skill is due now. The fold has no clock, so the reader of `dueAt` applies this: `dueAt - interval > asOf + 1 day` means due. `dueAt` is null until the skill has a counted record.
+Wrong: `step = max(0, step - 2)`, `stepAt = t`. `dueAt = stepAt + interval`. A day is 86,400,000 ms, not a calendar day. If `stepAt` lies more than a day in the future, the skill is due now. The fold has no clock, so the reader of `dueAt` applies this: `dueAt - interval > asOf + 1 day` means due, and such a skill ranks last among the due ones. `dueAt` is null until the skill has a counted record.
 
 Not counted: void items, answers and evidence covered by a matching `reset` (3.6), unknown skills, a second answer to the same item in one set.
 
@@ -471,15 +489,15 @@ export function nextPick(state: LearnerState, index: TrainerIndex, plan: SetPlan
 ```
 
 1. **Retry.** A skill missed 3 questions ago in this set comes back once, one level easier, as a different item.
-2. **Program.** Among those switched on, the one furthest below its share of the last 50 answers. A program whose exam is within 21 days counts double.
+2. **Program.** Among those switched on, the one furthest below its share of the last 50 answers. A program counts double from 21 days before its exam date through the date, and normally after it. Dates are compared as UTC calendar days. A set that names a program or skills stays within them.
 3. **Slot.** The rhythm `weak, due, weak, new, due, weak, due, new, weak, stretch` by position. An empty slot tries weak, due, new, stretch in that order.
-   Weak: 3 or more answers and not solid, lowest strength first. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: starred first, then curriculum order. Stretch: solid and not due.
-4. **Interleave.** Not the skill of either of the last two questions, unless the set was started for chosen skills.
+   Weak: `n` of 3 or more and not solid, lowest strength first. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then curriculum order, so a new skill soon has the three answers its estimate needs. Stretch: solid and not due.
+4. **Interleave.** Not the skill of either of the last two questions, unless the set was started for chosen skills. If that leaves nothing in any slot, allow the older of the two, then both, then take the next program by the ranking of rule 2. The result is null only when no allowed program has a pickable item [C14].
 5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. If a level is empty, take the nearest lower, then higher.
-6. **Item.** Never-seen items first. Then the least recently seen that is at least 30 days old, or 3 days after a miss. Then the least recently seen of all. Flagged and voided items are excluded.
+6. **Item.** Never-seen items first. Then the least recently seen that is at least 30 days old, or 3 days after a miss. Then the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
 7. **Ties** break by FNV-1a (32-bit, `Math.imul`) of `set + candidate id`.
 
-Placement: 10 to 12 questions a program, one per group and then a second in groups that were ambiguous, starting at medium and moving one level after each answer. Skippable at any point. Its answers are ordinary `answer` records.
+Placement: at most 12 questions a program and at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose rate `P` is nearest 0.5, ties in curriculum order. The skill is the one in the group with the fewest answers, ties in curriculum order. Difficulty runs per group: medium first, one level up after a right answer and one down after a miss. Skippable at any point. Its answers are ordinary `answer` records.
 
 ### 3.10 Module boundaries
 
@@ -514,25 +532,47 @@ Skill `S` is in a group whose other skills have no records, unless stated. Days 
 
 ## 5. Reviews
 
-Fable reads the whole record; Astra reads 3.6 and 3.7. Rulings are recorded here.
+Round 1, 2026-12-25, on `7cce29ac2`. The orchestrator ruled.
+
+**Claude Fable 5.2, the whole change.** No blocker. Fable recomputed the twelve worked examples, both evidence ids and the 49 sample verdicts, and confirmed C1 to C9.
+
+- Accepted: the order when nothing fits (R1), membership of the New slot (R2), one open set per device (R3), who writes the `device` record (R4), the wording on resets and gaps (R6, R7), one writer for each private file (R8), reading the own id at each write (R9), missing definitions (R10), pointers to the amendments (R11).
+- Rejected as a protocol change: two desktop instances without a session bus (R5). It is a known limit in section 6.
+
+**GPT-6.3 Astra, sections 3.6 and 3.7 only.** Nine findings.
+
+- Accepted: whole-file reads (S3), `replace` with an expected size (S4), comparing lines and not ids to notice a copied installation (S5) and to find records in the folder (S6), remembering a file only once its lines are stored (S7, without a periodic re-read, since each launch reads everything), dropping an answered draft (S8), storing every line (S9, by a simpler import rule).
+- Rejected: naming every record in a reset. A record made before the reset that arrives after it is covered (S1), which is what the learner asked for. A device restored from a backup after a reset (S2) is kept rare by leaving the Android app out of backups, and is a known limit.
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed these gaps. Everything else in section 3 stands as approved.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Everything else in section 3 stands as approved.
 
 | | Approved | Now | Why |
 |---|---|---|---|
 | C1 | `reset` had only `scope`; "earlier answers stop counting" | It also names the last `seq` of each device it covers, and covers exactly those | A reset made by a device 400 days fast would have discarded every answer of the next 400 days |
 | C2 | "Latest wins" for `prefs` and `flag` | The replacing record is stamped after the one it replaces | Preferences or flags from a fast device could not have been changed until its date arrived |
-| C3 | `importLines` returns "how many were new" | It also takes a different line that wins under the merge rule | Two devices that imported the same mock would have kept different lines and shown different strengths |
+| C3 | `importLines` returns "how many were new", by id | It stores every line not held byte for byte, and the merge decides | Two devices that imported the same mock would have kept different lines and shown different strengths, and a losing line would have looked like a gap for ever |
 | C4 | A torn last line is "ignored until complete" | True for files from others. In the private log the fragment is ended before the next append, and a retry keeps its id | The next answer would have been glued to the fragment and lost with it. A retry after a late error could have written the answer twice. |
 | C5 | Not stated | Sizes are bytes, files are ASCII, `read` maps other bytes one to one | A multi-byte character would have shifted every later offset |
-| C6 | Import, then `rotateDevice()`, on foreign ids in my directory | Rotate, then import; also when a line with my id turns up elsewhere | Killed in between, the device would have kept the shared id with the evidence gone |
-| C7 | "Has appeared nowhere for 24 hours" | The time it was first missed is stored in `device.json`; the carry file always holds all records of that device | Kept in memory, the 24 hours would never pass on a phone |
+| C6 | Import, then `rotateDevice()`, on foreign ids in my directory | Rotate, then import, on any line in my directory or under my id that I do not hold | Killed in between, the device would have kept the shared id. Two copies that imported the same mock have equal ids and would have overwritten each other's file for ever |
+| C7 | A record that "has appeared nowhere for 24 hours" | Presence is judged by line, the time it was first missed is stored in `sync.json`, and the carry file always holds every line of that device | Kept in memory, the 24 hours would never pass on a phone. Judged by id, a losing line could have hidden the absence of the one that counts |
 | C8 | `LearnerState` without `flagged` and `recent` | Both added | The picker must leave out flagged items and look at the last 50 answers, and receives nothing else |
 | C9 | `trainer` may import `contracts` and generated types | Also `native/types` and the generated validators | `openEventLog` takes a `PrivateStore`, and reading or writing a record needs the validator |
+| C10 | Not stated | An answered draft is dropped on start | After a kill at the wrong moment the learner would have been asked the same question again |
+| C11 | `openEventLog(store, clock, random)`; a `device` record "on first launch and on change" | It also takes `describe`, and the log writes the record itself. `EventLog.stored()` gives every line held | `rotateDevice()` had nothing to write, and nobody was named to write the first record. The sync pass compares lines, which the merged view leaves out |
+| C12 | `replace(path, text)`; how to read a file and when to skip it not stated | `replace` takes an expected size, a folder file is read in one call, and its size and time are remembered only once its lines are stored | A write could have removed lines that arrived during the pass, a reader could have joined two versions into one false line, and a stopped pass could have skipped a file |
+| C13 | `openSet` | `openSets`, by device | A later open set on the phone would have hidden the interrupted one on the desktop |
+| C14 | No rule when the program or the skills are used up; New not defined by `n` | The order in 3.9, rules 3 and 4 | With content for one program only, the learner would have been offered nothing. Picker and Start button must count "new" alike |
+| C15 | Placement "10 to 12 questions", a second one in "ambiguous" groups | At most 12 a program and 3 a group, chosen by `P` | "Ambiguous" was not defined, and programs have different numbers of groups |
+| C16 | "3 answers from Pixel have not arrived" | "Some progress from Pixel has not arrived (3 records)" | `seq` counts every type of record, so the number of answers is not known |
 
-Known limits. While two installations still share a device id, a reset on one can also cover the other's records with the same `seq`. And if two devices hold the same mock evidence and the learner resets before the second copy arrives, and that copy is older, it counts again at half weight. Resetting once more removes it.
+**Known limits**
+
+- While two installations still share a device id, a reset on one can also cover the other's records with the same `seq`.
+- If two devices hold the same mock evidence and the learner resets before the second copy arrives, and that copy is older, it counts again at half weight. Resetting once more removes it.
+- A device whose log is restored from an older backup uses `seq` numbers again until its first sync. If another device made a reset before that, answers given in between can be covered by it. The Android app is left out of backup and device transfer for this reason. On the desktop it takes a restored home directory.
+- Without a session bus, two desktop instances can run on one private log. Each can take the other for a copied installation and take a new id, and the folder writes of the other then fail with `bad-path` until it restarts. No answer is lost or counted twice.
 
 ## 7. Not verified
 

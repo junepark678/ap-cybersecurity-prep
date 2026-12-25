@@ -1,7 +1,8 @@
 # 0001: Exam-app architecture
 
 Amended by [0002 (Tauri 2 desktop shell)](0002-tauri-desktop-shell.md) and
-[R17 in #21](ui-unknowns.md#section-starts) for the transition out of the break.
+[R17 in #21](ui-unknowns.md#section-starts) for the transition out of the break. Section 12 is extended by the
+[amendment of 2026-12-25](#amendment-2026-12-25-the-trainer-522) for the Trainer.
 
 - Status: accepted (2026-12-17), issue #70
 - Applies to: every issue in series B
