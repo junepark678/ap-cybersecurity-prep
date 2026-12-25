@@ -1686,26 +1686,26 @@ items:
     - type: paragraph
       text: The field shown belongs to \(\frac{dy}{dx} = k(x - a)(y - b)\), where \(k\), \(a\) and \(b\) are constants.
     - type: paragraph
-      text: What is the slope of the field at \((5, 6)\)?
+      text: What is the slope of the field at \((5, 8)\)?
     answer:
       kind: numeric
       accept:
-      - '16'
+      - '20'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '12'
+      - value: '18'
         trap: sign-region
         feedback: This takes \(a = -1\) and \(b = 2\). The flat column is \(x = 1\) and the flat row is \(y = -2\).
-      - value: '32'
+      - value: '40'
         trap: one-feature
         feedback: This leaves out \(k\). The segment at \((0, 0)\) has slope \(-1\), so \(k = \frac{1}{2}\).
     explanation:
     - type: paragraph
       text: The flat column gives \(a = 1\), the flat row \(b = -2\), and the slope \(-1\) at \((0, 0)\) gives \(k = \frac{1}{2}\).
     - type: math-display
-      tex: \frac{1}{2} \cdot 4 \cdot 8 = 16
+      tex: \frac{1}{2} \cdot 4 \cdot 10 = 20
     origin:
       kind: authored
       author: sonnet-5.6

@@ -526,16 +526,16 @@ items:
   stem:
   - type: figure
     src: figures/bent.svg
-    sha256: fbcd7a615cb1b9d3f76ee8a969b7c476ab568b0261e49b6162b9f9145f0e4c99
+    sha256: 9465a66ea4577b18ea84817358a663f6a51392eadfef291ffad0a447d3fa61ef
     alt: Graph of f, made of four straight segments for x from 0 to 4.
-    long_description: The horizontal axis x runs from 0 to 4 and the vertical axis from 0 to 6. The graph of f is made of straight segments through the points (0, 1), (1, 5), (2, 3), (3, 1) and (4, 1).
+    long_description: The horizontal axis x runs from 0 to 4 and the vertical axis from 0 to 7. The graph of f is made of straight segments through the points (0, 1), (1, 6), (2, 3), (3, 1) and (4, 1).
     caption: The graph of f.
   - type: paragraph
     text: By how much is \(\int_{0}^{4} f(x)\,dx\) greater than the trapezoidal sum with 2 equal subintervals?
   answer:
     kind: numeric
     accept:
-    - '2'
+    - '3'
     tolerance: null
     entry: plain
     unit: null
@@ -543,15 +543,15 @@ items:
     - value: '0'
       trap: trapezoid-mid
       feedback: A trapezoidal sum is exact only if every corner of the graph is at an end of a subinterval. The corners at 1 and 3 are not.
-    - value: '3'
+    - value: '4'
       feedback: This counts what the first subinterval misses. In the second the sum is too large by 1.
-    - value: '-2'
+    - value: '-3'
       feedback: This is the sum minus the integral.
   explanation:
   - type: paragraph
     text: The sum uses the points at 0, 2 and 4 only.
   - type: math-display
-    tex: \int_{0}^{4} f = 3 + 4 + 2 + 1 = 10, \quad T = 4 + 4 = 8
+    tex: \int_{0}^{4} f = 3.5 + 4.5 + 2 + 1 = 11, \quad T = 4 + 4 = 8
   origin:
     kind: authored
     author: sonnet-5.6
@@ -627,30 +627,30 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For \(\int_{0}^{12} f(x)\,dx\), the left Riemann sum with 4 equal subintervals is 30. Also \(f(0) = 5\) and \(f(12) = 9\).
+    text: For \(\int_{0}^{12} f(x)\,dx\), the left Riemann sum with 4 equal subintervals is 30. Also \(f(0) = 5\) and \(f(12) = 11\).
   - type: paragraph
     text: What is the trapezoidal sum with the same subintervals?
   answer:
     kind: numeric
     accept:
-    - '36'
+    - '39'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '42'
+    - value: '48'
       trap: trapezoid-mid
       feedback: This is the right sum. The trapezoidal sum is halfway from the left sum to it.
-    - value: '32'
+    - value: '33'
       trap: width
       feedback: The difference of the end values is multiplied by the width, 3, before it is halved.
-    - value: '37'
+    - value: '38'
       feedback: This adds the average of the end values once. What changes is one end value for the other, times the width, halved.
   explanation:
   - type: paragraph
-    text: The right sum is the left sum plus \(3(9 - 5) = 12\), and the trapezoidal sum is the average of the two.
+    text: The right sum is the left sum plus \(3(11 - 5) = 18\), and the trapezoidal sum is the average of the two.
   - type: math-display
-    tex: T = \frac{30 + 42}{2} = 36
+    tex: T = \frac{30 + 48}{2} = 39
   origin:
     kind: authored
     author: sonnet-5.6

@@ -428,7 +428,7 @@ items:
     stem:
     - *id001
     - type: paragraph
-      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{4}^{x} f(t)\,dt\).
+      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{6}^{x} f(t)\,dt\).
     - type: paragraph
       text: For every \(x\) from 0 to 10, what is \(g(x) - h(x)\)?
     answer:
@@ -441,18 +441,18 @@ items:
       near:
       - value: '-4'
         trap: lower-limit
-        feedback: This is \(h(x) - g(x)\). \(g\) starts at 0, so it has the extra piece from 0 to 4.
+        feedback: This is \(h(x) - g(x)\). \(g\) starts at 0, so it has the extra piece from 0 to 6.
       - value: '0'
         trap: lower-limit
         feedback: \(g\) and \(h\) have the same derivative, but they start in different places.
-      - value: '2'
+      - value: '-2'
         trap: f-for-g
-        feedback: This is \(f(4)\). The difference is the area from 0 to 4.
+        feedback: This is \(f(6)\). The difference is the area from 0 to 6.
     explanation:
     - type: paragraph
       text: The two differ by the piece of area that \(h\) does not count.
     - type: math-display
-      tex: g(x) - h(x) = \int_{0}^{4} f(t)\,dt = 4
+      tex: g(x) - h(x) = \int_{0}^{6} f(t)\,dt = 4
     origin:
       kind: authored
       author: sonnet-5.6

@@ -1050,10 +1050,12 @@ def _excess(q) -> mpmath.mpf:
 def _from_left(q) -> mpmath.mpf:
     said = re.fullmatch(
         r"For \\\(\\int_\{0\}\^\{(\d+)\} f\(x\)\\,dx\\\), the left Riemann sum with (\d+) equal "
-        r"subintervals is (\d+)\. Also \\\(f\(0\) = (\d+)\\\) and \\\(f\(\d+\) = (\d+)\\\)\.",
+        r"subintervals is (\d+)\. Also \\\(f\(0\) = (\d+)\\\) and \\\(f\((\d+)\) = (\d+)\\\)\.",
         plain_text(q.stem[:1]),
     )
-    b, n, left, first, last = map(mpmath.mpf, said.groups())
+    b, n, left, first, end, last = map(mpmath.mpf, said.groups())
+    if end != b:
+        raise ValueError("the end value is not at the upper limit")
     # A line with those ends, then moved in the middle until its left sum is the printed one.
     width = b / n
     inner = [first + (last - first) * i / n for i in range(1, int(n))]
@@ -1063,30 +1065,36 @@ def _from_left(q) -> mpmath.mpf:
 
 
 def _bounds(q) -> str:
-    """Tries each interval on convex functions through the table's values."""
+    """The least and the greatest integral of a convex f through the table: under the chords,
+    over the neighboring chords carried on into each step."""
     xs, ys = _table_cells(q)
+    slopes = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(len(xs) - 1)]
+    if any(later <= now for now, later in zip(slopes, slopes[1:])):
+        raise ValueError("the values do not bend upward")
+    least = 0
+    for i in range(len(slopes)):
+        lines = []
+        if i > 0:
+            lines.append((i, slopes[i - 1]))
+        if i < len(slopes) - 1:
+            lines.append((i + 1, slopes[i + 1]))
 
-    def bent(extra):
-        """The chords of the table, pushed down between the points: convex for a small push."""
+        def floor(x, lines=lines):
+            return max(ys[at] + slope * (x - xs[at]) for at, slope in lines)
 
-        def f(x):
-            for i in range(len(xs) - 1):
-                if xs[i] <= x <= xs[i + 1]:
-                    s = x - xs[i]
-                    chord = ys[i] + (ys[i + 1] - ys[i]) * s
-                    return chord - extra * s * (1 - s)
-            raise ValueError("outside the table")
-
-        return f
-
-    totals = [mpmath.quad(bent(mpmath.mpf(n) / 10), xs) for n in (0, 1, 3, 5)]
-    totals.append(mpmath.quad(lambda x: x * x + 1, [0, 4]))
+        cuts = [xs[i], xs[i + 1]]
+        if len(lines) == 2:
+            (p, m), (q_, n) = lines
+            cross = (ys[q_] - ys[p] + m * xs[p] - n * xs[q_]) / (m - n)
+            cuts = sorted({xs[i], xs[i + 1], min(max(cross, xs[i]), xs[i + 1])})
+        least += mpmath.quad(floor, cuts)
+    most = _trapezoids(xs, ys)
     right = []
     for name, content in q.options.items():
         parts = [part.strip() for part in _value(content).split("<")]
         low = -mpmath.inf if parts[0] == "I" else mpmath.mpf(parts[0])
         high = mpmath.mpf(parts[-1])
-        if all(low < total < high for total in totals):
+        if low < least and most < high:
             right.append(name)
     return _one(right)
 

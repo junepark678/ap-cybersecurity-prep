@@ -1227,7 +1227,7 @@ def _check_order(q) -> str:
 def _check_between(q) -> mpmath.mpf:
     """g - h at a few points, which must agree."""
     f, xs = read_graph(SKILL, q.stem[0])
-    found = [graph_area(f, xs, 0, x) - graph_area(f, xs, 4, x) for x in (0, 3, 7, 10)]
+    found = [graph_area(f, xs, 0, x) - graph_area(f, xs, 6, x) for x in (0, 3, 7, 10)]
     if any(not mathread.close(found[0], value) for value in found):
         raise ValueError("the difference is not constant")
     return found[0]
@@ -1316,7 +1316,7 @@ CHECKS = {
     "s12": when_asked(
         r"For every \(x\) from 0 to 10, what is \(g(x) - h(x)\)?",
         _check_between,
-        r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{4}^{x} f(t)\,dt\).",
+        r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{6}^{x} f(t)\,dt\).",
     ),
     "s14": when_asked(
         r"For how many values of \(x\) with \(0 \le x \le 10\) is \(g(x) = 0\)?",

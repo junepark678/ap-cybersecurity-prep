@@ -526,7 +526,9 @@ def _drawn_and_printed_in_words(q) -> Callable:
 
 def _rising_count(q) -> int:
     f = _function(_given(q))
-    return sum(f(x, y) > 0 for x in range(-3, 4) for y in range(-3, 4))
+    ends = re.search(r"from \\\((-?\d+)\\\) to \\\((-?\d+)\\\)", plain_text(q.stem[:1]))
+    grid = range(int(ends[1]), int(ends[2]) + 1)
+    return sum(f(x, y) > 0 for x in grid for y in grid)
 
 
 def _maximum_column(q) -> str:
@@ -683,7 +685,12 @@ CHECKS = {
         r"these points has a segment parallel to the one at \((1, 3)\)?",
         _parallel_point,
     ),
-    "s22": when_asked(r"At what value of \(x\) is it? Give a fraction or a decimal.", _flat_x),
+    "s22": when_asked(
+        r"At what value of \(x\) is it? Give a fraction or a decimal.",
+        _flat_x,
+        r"In the slope field of \(\frac{dy}{dx} = y - 4x\), one segment on the row \(y = 6\) is "
+        "horizontal.",
+    ),
     "s23": when_asked(
         "In the field shown, at which of these points is the segment steepest?", _steepest
     ),
@@ -731,6 +738,13 @@ CHECKS = {
     "s39": when_asked(
         r"What is \(\frac{d^{2}y}{dx^{2}}\) on the solution through \((3, 1)\), at that point?",
         _second_from_table,
+        r"A slope field belongs to \(\frac{dy}{dx} = ax + by\), where \(a\) and \(b\) are "
+        "constants.",
     ),
-    "s40": when_asked(r"What is the slope of the field at \((5, 6)\)?", _outside),
+    "s40": when_asked(
+        r"What is the slope of the field at \((5, 8)\)?",
+        _outside,
+        r"The field shown belongs to \(\frac{dy}{dx} = k(x - a)(y - b)\), where \(k\), \(a\) and "
+        r"\(b\) are constants.",
+    ),
 }

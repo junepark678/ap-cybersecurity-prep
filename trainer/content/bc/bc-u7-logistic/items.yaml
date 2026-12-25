@@ -381,7 +381,7 @@ items:
       trap: sign-region
       content:
       - type: paragraph
-        text: \(\frac{dP}{dt}\) is positive for every \(t\), so \(P\) must change from concave up to concave down.
+        text: \(\frac{dP}{dt}\) is positive for every \(t > 0\), so the graph of \(P\) must change at some time from concave up to concave down.
       feedback: A function can rise for all time and bend one way only.
     - id: d
       correct: false
@@ -564,7 +564,7 @@ items:
       trap: capacity-form
       content:
       - type: paragraph
-        text: \(P\) stays below 600, and \(\frac{dP}{dt}\) is 0 only at \(P = 0\) and \(P = 600\).
+        text: \(P\) stays below 600 for every \(t\), and \(\frac{dP}{dt}\) is 0 only at the two sizes \(P = 0\) and \(P = 600\).
       feedback: This bounds the population. It does not say whether its rate rises or falls.
     - id: d
       correct: false
