@@ -164,8 +164,8 @@ items:
       - type: log
         rows:
           - {n: 1, text: "10:04 seat=14 accepted"}
-          - {n: 2, text: "10:06 seat tokens=[', OR, 1=1, --] rejected"}
-          - {n: 3, text: "10:09 seat=140 rejected"}
+          - {n: 2, text: "10:06 seat tokens=[', OR, 1=1, --] refused"}
+          - {n: 3, text: "10:09 seat=140 refused"}
           - {n: 4, text: "10:12 seat=[fourteen] rejected"}
       - {type: paragraph, text: "This log is from a booking form’s seat field, which takes a number. For one entry it lists the pieces found in the typed text."}
     stem:

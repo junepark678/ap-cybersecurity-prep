@@ -248,7 +248,7 @@ items:
         - id: b
           correct: false
           content: [{type: paragraph, text: "A 256-bit key takes minutes to work through"}]
-          feedback: "Nothing gives a key length, and a longer key adds far less than minutes to 16 bytes."
+          feedback: "No key length is given, and a longer key adds far less than minutes to 16 bytes."
         - id: c
           correct: true
           content: [{type: paragraph, text: "A block cipher has to fill its block first"}]

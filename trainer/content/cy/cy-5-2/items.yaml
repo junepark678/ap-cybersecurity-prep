@@ -257,7 +257,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Each file’s owner grants and removes access, file by file"}]
           feedback: "That is a change for every file, made by several owners, and one can easily be missed."
-          trap: model-by-clue
         - id: b
           correct: true
           content: [{type: paragraph, text: "Each job is a role, and the person’s role is swapped"}]
@@ -266,12 +265,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The café files get a higher level than the ticket files"}]
           feedback: "Levels rank people and files. A higher level for café work would not stop the person reading ticket files."
-          trap: model-by-clue
         - id: d
           correct: false
           content: [{type: paragraph, text: "A rule opens each set of files during that job’s hours"}]
           feedback: "A rule checks conditions on a request. It does not say which job this person now holds."
-          trap: model-by-clue
     explanation:
       - {type: paragraph, text: "When rights follow the job, put them on the job. That is role-based access control: the person changes roles, and the rights come along."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -391,7 +388,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Request 1"}]
           feedback: "Reading above one’s level breaks the simple security property, and no author can waive a mandatory rule."
-          trap: model-by-clue
         - id: b
           correct: false
           content: [{type: paragraph, text: "Request 2"}]
