@@ -896,3 +896,231 @@ items:
     explanation: [{type: paragraph, text: "The belief concerns returns that no one can check. A high rate of return from an unwatched stand shows exactly that."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-i-03-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Cork oaks can be stripped of their bark again and again, growing a new layer each time. The owners of one grove sell the cork for bottle stoppers, which need a thick layer, so a forester measured how fast it grew back on trees of several ages, all on the same soil. She reports that the youngest trees are not the ones that regrow it fastest."}
+      - type: table
+        columns: ["Tree age (years)", "Cork regrown per year (mm)"]
+        rows:
+          - ["30", "2.6"]
+          - ["60", "3.4"]
+          - ["90", "3.1"]
+          - ["150", "2.0"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the forester’s report?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Regrowth fell from 3.4 mm a year at age 60 to 3.1 mm at age 90 and 2.0 mm at age 150."}], feedback: "True, but it leaves out the youngest trees, which are what the report is about.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trees aged 30 regrew 2.6 mm a year, less than the trees of any of the three older ages."}], feedback: "This would suit the report, but the trees aged 150 regrew only 2.0 mm, less than the youngest.", trap: misread}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Trees aged 30 regrew 2.6 mm a year, while trees aged 60 and 90 each regrew more than 3 mm."}], feedback: "Two older groups outpaced the youngest one."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Trees aged 90 regrew 3.1 mm a year, over one and a half times as much as trees aged 150."}], feedback: "True, but it compares two groups of old trees and says nothing about young ones.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The report is about the youngest trees, so their figure must be set against older ones that did better: those aged 60 and 90."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s42
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Some of the students in a language class follow fast speech far better than others. Their teacher believes that listening to radio plays at home is what helps them learn to do it."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the teacher’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Among students who began at the same level, those who heard more plays gained more on fast speech."}], feedback: "Equal starting points and larger gains with more listening point to the plays."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Most students said that they found the radio plays livelier than the recordings in their textbook."}], feedback: "Enjoying the plays is not the same as learning from them.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The actors in the radio plays speak a good deal faster than the teacher usually does in class."}], feedback: "This shows that the plays contain fast speech, not that students learn from it.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Students who could already follow fast speech well chose to listen to far more plays than others."}], feedback: "Here the skill came first and may explain the listening.", trap: rival-open}
+    explanation: [{type: paragraph, text: "The belief is that listening produces a gain. The support needs more listening to go with more gain among students who were level to begin with."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s43
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Weavers in two valleys, divided by high mountains, make cloth with the same pattern of stepped diamonds. No one knows when either valley began. An anthropologist argues that the pattern must have passed from one to the other, probably with the salt traders who crossed between them for centuries, because a design so intricate is unlikely to have been devised twice."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the anthropologist’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Weavers with the same kind of loom, in places with no contact, have often hit on these diamonds."}], feedback: "If the loom leads weavers to this design, two valleys could easily have found it separately."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "No record of the salt traders mentions that they ever carried woven cloth across the mountains."}], feedback: "A pattern can travel in people’s memory or clothing even if cloth was never traded."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Weavers in the two valleys color their stepped diamonds with dyes made from different plants."}], feedback: "Borrowers would use whatever dyes grew nearby, so this is compatible with borrowing.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In each valley, people tell of an ancestor of their own who was the first to weave the pattern."}], feedback: "Such stories are common even for borrowed things and are weak evidence of invention.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument rests on the design being hard to arrive at. Repeated independent discovery on the same kind of loom removes that support."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "For five years an ecologist has noted the day when the first lily opens in one mountain meadow. Having watched the plants seem to wait for the last drifts to melt, he proposes that the date is set by the winter’s snow: the deeper the snow, the later the first bloom."}
+      - type: table
+        columns: ["Year", "Snow depth (cm)", "First bloom"]
+        rows:
+          - ["2019", "80", "June 2"]
+          - ["2020", "140", "June 20"]
+          - ["2021", "60", "May 28"]
+          - ["2022", "150", "June 4"]
+          - ["2023", "100", "June 10"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the ecologist’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "In 2022, after the deepest snow of all, the first lily opened 16 days earlier than in 2020."}], feedback: "The winter with most snow should have had the latest bloom, and it did not come close."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In 2020, after 140 cm of snow, the first lily did not open until June 20, the latest date listed."}], feedback: "A late bloom after deep snow agrees with the proposal.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Across the five years, snow depth ran from 60 to 150 cm and first blooms from May 28 to June 20."}], feedback: "The two ranges do not show which depths went with which dates.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In 2021, after the shallowest snow of all, the first lily opened later than it did in 2019."}], feedback: "This would count against him, but the 2021 bloom, May 28, came before the 2019 one.", trap: misread}
+    explanation: [{type: paragraph, text: "A rule of deeper snow, later bloom is tested year against year. The year 2022 breaks it: more snow than 2020, yet a much earlier flower."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s45
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A novel takes the form of a river ferryman’s diary. A student argues that the calm in his entries during the flood is put on chiefly for his own benefit: he writes that there is nothing to fear in order to make himself believe it."}
+    stem: [{type: paragraph, text: "Which quotation from the novel most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“Water over the second step. I told the passengers there was no danger, and watched their faces ease.”"}], feedback: "Here the calm is for the passengers, not for himself.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "“Water over the second step. Nothing here to trouble a sensible man. Nothing. There, I have written it twice.”"}], feedback: "Repeating the word and remarking on it shows him working to convince himself."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“Water over the second step. I slept soundly, ate two eggs and gave the river hardly a thought all day.”"}], feedback: "This calm seems real, with no sign of effort behind it.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“Water over the second step. I am badly frightened, and there is no use in this book pretending otherwise.”"}], feedback: "He admits the fear instead of putting on calm.", trap: half-claim}
+    explanation: [{type: paragraph, text: "Put-on calm aimed at oneself must show both the reassurance and the need for it, in words meant for no one else. Writing “Nothing” twice does that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s46
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A museum painted footprints on its floor leading to a room that few people found. It reports that the footprints have drawn visitors into the room."}
+      - type: table
+        columns: ["Week", "Footprints?", "Visitors", "Entered the room"]
+        rows:
+          - ["1", "No", "500", "60"]
+          - ["2", "No", "520", "65"]
+          - ["3", "Yes", "510", "150"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the museum’s report?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "With footprints, 150 visitors entered the room, over three times as many as in either earlier week."}], feedback: "This would support the report, but three times 65 is 195, well above 150.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In week 2, before any footprints, 65 people entered the room, 5 more than had done so in week 1."}], feedback: "Both weeks came before the footprints, so they cannot show an effect.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The number of visitors to the museum stayed close in all three weeks, running from 500 to 520."}], feedback: "Steady attendance matters, but by itself says nothing about who entered the room.", trap: half-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "With footprints, 150 of 510 visitors entered the room; without them, no more than 65 did in a week."}], feedback: "Attendance was about the same, but far more people went in."}
+    explanation: [{type: paragraph, text: "The footprints appear only in week 3. Entries leap from about 60 to 150 while the number of visitors barely moves."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s47
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A gardener grows lettuces in several beds and waters some far more than others. Slugs feed on the leaves at night. She suspects that the damper a bed is, the more its lettuces will suffer."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the gardener’s suspicion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A damp bed shaded by a stone wall lost more leaves to slugs than a dry bed out in the full sun."}], feedback: "The wall and the shade could shelter slugs whatever the soil’s dampness.", trap: rival-open}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Of three like beds, the one watered most lost the most leaves and the one watered least the fewest."}], feedback: "Damage rose step by step with water while the beds were otherwise alike."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Slugs were seen in the garden far more often in a wet spring than in the dry spring before it."}], feedback: "Two springs may differ in warmth and much else, and sightings are not damage to lettuce.", trap: rival-open}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A heavily watered bed grew larger lettuces than a lightly watered bed of exactly the same size."}], feedback: "Bigger lettuces say nothing about how much slugs ate.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A claim of “the damper, the more” is best met by several levels of water, everything else alike, with damage rising at each step."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s48
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A cook filled jars with the same milk and the same spoonful of starter, held each at its own temperature, and tipped them every half hour to see which had set into yogurt. She concludes that warmth speeds the setting only up to a point."}
+      - type: table
+        columns: ["Temperature (°C)", "Hours to set"]
+        rows:
+          - ["30", "10"]
+          - ["36", "6"]
+          - ["43", "4"]
+          - ["50", "9"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the cook’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "At 50 °C the milk took 9 hours to set, only 1 hour less than it had taken at 30 °C."}], feedback: "Without the faster middle temperatures, this looks like slight but steady speeding.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "At 43 °C the milk set in 4 hours, less than half of the 10 hours that it needed at 30 °C."}], feedback: "This shows warmth speeding things but not where it stops.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Setting time dropped from 10 hours at 30 °C to 4 hours at 43 °C, but at 50 °C it was 9 hours."}], feedback: "Warmer meant faster up to 43 °C and then much slower."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Setting time dropped from 10 hours at 30 °C to 6 hours at 36 °C and fell no further above that."}], feedback: "This has a stopping point, but at 43 °C the time fell again, to 4 hours.", trap: misread}
+    explanation: [{type: paragraph, text: "The conclusion has two halves, a gain and its end. The table shows the gain through 43 °C and the reversal at 50 °C."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s49
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A theater installed a loop that sends sound from the stage straight into hearing aids, though only into aids with a certain setting. That summer it also replaced its seats. Since then, people who wear hearing aids have more often reported that they can follow the plays. The manager believes that the loop, not the new seating, is responsible."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "People with hearing aids who sit near the front now follow the plays better than those at the back."}], feedback: "Where people sit matters here, which points toward the seating as much as anything.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Those whose aids have the setting go to more plays each year than those whose aids lack it."}], feedback: "How often people attend could itself make plays easier to follow, and no change is measured.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "More people who wear hearing aids have bought tickets since the theater announced the new loop."}], feedback: "Larger sales do not show that anyone hears better.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Reports improved among those whose aids have the setting but not among those whose aids lack it."}], feedback: "Both groups got the new seats; only the group the loop reaches got better."}
+    explanation: [{type: paragraph, text: "Two changes came at once. Only one of them depends on the setting, so an improvement confined to aids that have it belongs to the loop."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s50
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A sign in a hill village says that its oldest footpath was worn by shepherds, who drove their flocks up it to summer pasture long before the church was built."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the sign’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Shepherds were still driving their sheep along the path when the oldest villagers were children."}], feedback: "Later use fits with the path being old.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "No written record from before the church was built mentions the path or the shepherds’ drives."}], feedback: "Few humble paths would be written down, so silence is weak evidence."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A trench across the path shows that it was first laid over rubble left from building the church."}], feedback: "A path resting on the builders’ rubble cannot be older than the church."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The path is far too narrow for a cart, though it is wide enough for sheep to pass in a line."}], feedback: "A width suited to sheep agrees with the story and gives no date.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The statement is about which came first. Rubble under the path puts the building of the church before it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

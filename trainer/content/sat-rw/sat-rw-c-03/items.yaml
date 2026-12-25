@@ -840,3 +840,213 @@ items:
     explanation: [{type: paragraph, text: "The authors agree on how the ants behave when they meet. They differ over what the word “colony” requires."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s41
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The quiet car on our trains has been a failure. Someone always takes a call in it, and the rest of us spend the journey glaring. The railway should give up and do away with it."}
+      - {type: paragraph, text: "Text 2: Calls in the quiet car are maddening. But on my line there is no sign on the door, only a small sticker beside one seat. Before we abolish the thing, let us try telling people where it is."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The railway should keep things as they are, since calls in the quiet car bother few."}], feedback: "Text 2 calls them maddening and wants something done.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right that clear signs have been tried and have failed to stop people calling."}], feedback: "Text 1 mentions no signs, and Text 2 says there is none on the door.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The quiet car should be clearly marked before anyone concludes that it cannot work."}], feedback: "Callers who do not know where they are have not shown that the idea fails."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The railway should abolish it, since a mere sticker shows that silence was never meant."}], feedback: "Text 2 proposes better marking before any abolishing.", trap: not-said}
+    explanation: [{type: paragraph, text: "Both dislike the calls. The second thinks a remedy has not yet been tried."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: I believe the beams of the old mill were felled in the winter of 1611. My only evidence is a line in a miller’s account book, “for oak, new wheel house,” and a busy man may write down a payment long after the thing was bought."}
+      - {type: paragraph, text: "Text 2: We took cores from six of the mill’s beams. In each, the outermost ring, complete right up to the bark, grew in the summer of 1611, and none shows any growth from the following spring."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the results in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "They support the date and ease the worry that the payment was written down late."}], feedback: "Trees last growing in summer 1611 were cut before spring 1612."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "They show that the trees were felled a year before the date given in the account book."}], feedback: "A complete 1611 ring means the trees were still standing through that summer.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "They show that the line about oak cannot have referred to these particular beams."}], feedback: "The rings agree with the entry and give no reason to separate them.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "They settle nothing, since only a written record can fix when a tree was cut down."}], feedback: "Text 1 treats its written record as doubtful and would welcome other evidence.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 offers a date with a stated weakness. The rings are independent of the account book and land on the same winter."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s43
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The water clock in the old village was a poor timekeeper. It ran fast in summer and slow in winter, and it stopped in hard frosts. That people kept it for two hundred years shows how little they cared about time."}
+      - {type: paragraph, text: "Text 2: Its hours were rough, no question. But the clock’s chief work was to share out water from the common ditch: each household’s turn lasted until the bowl had filled once. Neighbors needed equal turns one after another, not a June hour that matched a January one."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It judges the clock by the wrong job; for sharing water fairly, rough hours could serve."}], feedback: "What the villagers timed was turns, and turns on the same day came out alike."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The villagers cared little about time, though they found other uses for the clock."}], feedback: "Sharing water by measured turns is itself a way of caring about time.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The village kept the clock because nothing that worked in a frost could then be made."}], feedback: "Neither text says what other clocks could or could not be made.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The clock kept far better time than Text 1 allows, staying steady in every season."}], feedback: "Text 2 grants that its hours were rough.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 measures the clock against steady hours. Text 2 shows that it was built into a task where steady hours did not matter."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Every winter evening, thousands of crows settle in the trees around the mall’s parking lot. What draws them is warmth. The pavement soaks up sun all day and gives it back after dark, and on a cold night a crow needs every degree."}
+      - {type: paragraph, text: "Text 2: The warmth is worth something to them; on the bitterest nights they crowd the trees nearest the pavement. Yet on mild evenings too they fly over the old quarry, a wider and darker sweep of sun-baked rock with good trees on it, and carry on to the mall. The quarry has no lamps. Under lamps a roosting crow can see an owl coming."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the explanation given in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Warmth is of no use at all to the crows, and only the lamps have any hold on them."}], feedback: "Text 2 says warmth is worth something and shows them seeking it on bitter nights.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Warmth fully accounts for the choice, since pavement gives off more heat than rock."}], feedback: "Neither text says that the pavement is warmer than the quarry rock.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Warmth may matter at times, but it cannot be why they pick the mall over the quarry."}], feedback: "The quarry offers heat too and is passed by even on mild nights; light is what it lacks."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Warmth and lamps both repel owls, which is why the crows pass over the dark quarry."}], feedback: "Text 2 says light lets crows see owls, not that warmth keeps owls away.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 2 keeps a small place for warmth and takes away its main one. A place with heat but no light is rejected, so light is what decides."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s45
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Watching a film a second time is a wasted evening. There are more good films than anyone could see, and the surprise that makes a story work is already spent."}
+      - {type: paragraph, text: "Text 2: The second time is when I see how the thing was built: the glance in the first scene that I took for nothing, the door left open on purpose. I would give up three new films for that."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the first sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "New films are seldom worth an evening, since the best have already been seen."}], feedback: "Text 2 would trade three new films for one insight, not give them all up.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A second viewing is worthwhile because the surprise is just as strong as before."}], feedback: "Text 2 praises what is noticed afterward, not surprise felt again.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A second viewing gives what a first cannot, a sight of how the story was made."}], feedback: "Details that meant nothing before now show their purpose."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right that once the surprise is spent, a new film is the better choice."}], feedback: "That is the view of Text 1, which Text 2 rejects.", trap: swapped}
+    explanation: [{type: paragraph, text: "Text 1 counts only surprise. Text 2 names a second pleasure that depends on already knowing the story."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s46
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: People tell me that one green bottle dropped into the bin for clear glass does no harm. It does: clear glass made from a mixed batch comes out tinted, and tinted glass cannot be sold as clear."}
+      - {type: paragraph, text: "Text 2: At the plant where I work, cameras and jets of air pick colored pieces out of the crushed glass, and they catch nearly all of them. Pieces too small for them to see are another story, so a load that arrives already sorted still fetches a better price."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Keeping colors apart at the bin still helps in making clear glass of good quality."}], feedback: "One warns of tint from mixing, and the other says that sorted loads are worth more."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Modern machines have made it pointless for anyone to sort glass by color at home."}], feedback: "Text 2 says some pieces slip past and sorted loads fetch more.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Glass that comes out tinted cannot be used for anything and has to be thrown away."}], feedback: "Text 1 says only that it cannot be sold as clear.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "One stray bottle is certain to spoil the whole of any load of clear glass at a plant."}], feedback: "Text 2 says machines remove nearly all colored pieces.", trap: too-far}
+    explanation: [{type: paragraph, text: "The second writer’s machines catch most mistakes but not all. Both conclude that sorting by color is worth doing."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s47
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A farmer who gives up the plow keeps the soil’s structure. Roots and worms open channels that a blade would smear shut, rain soaks in where it once ran off, and after a few seasons the harvests equal or beat what plowing gave. There is no longer any good reason to turn the earth."}
+      - {type: paragraph, text: "Text 2: On the light, sloping field above my house that account holds in every particular; I stopped plowing it ten years ago and would not go back. The heavy clay by the creek is another matter. Left unturned, it stayed cold and waterlogged into May, I sowed late, and the harvest fell short three springs running."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The clay would have matched the plowed harvest if it had been left alone for longer."}], feedback: "Text 2 reports three short harvests and predicts no recovery.", trap: not-said}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Some land does give a reason: where soil drains badly, not plowing can delay sowing."}], feedback: "The claim holds on one field and fails on the other because of how the soil holds water."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The case against plowing fails even on the light field, where rain still runs off."}], feedback: "On that field, Text 2 says, the account holds in every particular.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The rule holds wherever ground slopes and fails wherever it is flat, whatever the soil."}], feedback: "Text 2 blames the trouble on cold, wet clay, not on flatness alone.", trap: too-far}
+    explanation: [{type: paragraph, text: "Text 2 confirms Text 1 on light soil and limits it on heavy soil. “No longer any good reason” is true of one field and not of the other."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s48
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Our streets honor people whose names mean nothing to anyone now. The town should rename them for those who served it within living memory."}
+      - {type: paragraph, text: "Text 2: We ought to honor our recent neighbors, and gladly. But a renamed street sends mail astray and drivers round in circles for years. The new footbridge, the playground and the reading room have no names at all."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Recent neighbors should not be honored, as old names mean more than new ones can."}], feedback: "Text 2 says we ought to honor them.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The old names should stay, since the people they honor are still widely remembered."}], feedback: "Neither text says that the old names are still remembered.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The aim is a good one, and it can be met by naming places that have no name yet."}], feedback: "The bridge, playground and room offer honor without the confusion."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The streets should be renamed at once, and the new bridge and playground as well."}], feedback: "Text 2 objects to the trouble that renamed streets cause.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The authors share the wish to honor. They differ over what should carry the names."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s49
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: In the old river towns, written agreements appear first in dealings between strangers. A man selling timber to his cousin took the cousin’s word; selling to a merchant he would never see again, he wanted marks on paper. Writing, on this showing, is what people reach for when trust is thin."}
+      - {type: paragraph, text: "Text 2: The same towns left a later set of papers: agreements between brothers dividing a father’s land. Few men can have trusted one another more than some of these did, as their letters show. But they knew that their children, who might not, would one day farm the two halves. The paper was written for readers not yet born."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It can still hold, if the thin trust a paper guards against may lie far in the future."}], feedback: "The brothers trusted each other but not what would pass between their heirs."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is refuted, since the brothers show that writing is a product of very strong trust."}], feedback: "Their trust did not produce the paper; concern for later, doubtful readers did.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is confirmed, since brothers who wrote things down must secretly have had doubts."}], feedback: "Text 2 says few men can have trusted one another more.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It applies to sales of timber and can have no bearing on how families handle land."}], feedback: "Text 2 brings family land into the same question instead of setting it apart.", trap: not-said}
+    explanation: [{type: paragraph, text: "The brothers look like an exception. Their reason for writing, however, is still doubt, only it is doubt about people who do not yet exist."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s50
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The nurses on our night ward are sharper since we raised the lights to daytime brightness, and they miss fewer entries on the charts. The lights should stay as they are all night."}
+      - {type: paragraph, text: "Text 2: The nurses are more alert, and that protects patients. The patients, however, are trying to sleep. Bright lamps at the desk and in the medicine room, with the beds left in dim light, would serve both."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Move the sleeping patients into the medicine room, where the light can be kept low."}], feedback: "The medicine room is one of the places to be kept bright.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Return the whole ward to dim light, since bright lamps do little to keep anyone alert."}], feedback: "Text 2 agrees that the nurses are more alert.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Keep the brightness where the nurses work, but not where the patients are sleeping."}], feedback: "The gain in alertness is kept and the cost to sleep removed."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Leave every light bright, since alert nurses matter a good deal more than sleep does."}], feedback: "Text 2 wants both and does not rank one above the other.", trap: not-said}
+    explanation: [{type: paragraph, text: "The second writer accepts the finding and changes the plan, placing light only where it does the good."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
