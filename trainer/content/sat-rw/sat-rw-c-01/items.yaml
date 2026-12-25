@@ -1081,3 +1081,183 @@ items:
   explanation: [{type: paragraph, text: "The child who follows at first hearing shows what the original had. Readers who must stop and untangle have lost it: the poet’s clarity."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-c-01-s61
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For the reproduction of one island orchid, the long-tongued moth that visits it after dark turns out to be ______. The orchid holds its nectar at the bottom of a spur longer than a finger, and bees crowd over its flowers all day. A researcher sealed one set of flower stalks in fine netting each evening and another set each morning, and lifted the nets twelve hours later. The stalks covered by day bore as much seed as stalks never covered at all. Those covered by night bore none."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "supplementary"}], feedback: "With bees busy all day, the moth looks like an extra helper. But without the night visits there was no seed for it to add to.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "incidental"}], feedback: "One visitor after dark against crowds of bees can seem a minor detail. The netted stalks show that the seed depends on it.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "interchangeable"}], feedback: "Both bees and moth visit the flowers, which suggests either would do. Only the stalks closed to night visitors failed.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "indispensable"}], feedback: "Keeping the night visitor away ends seed production entirely, while keeping the bees away changes nothing."}
+  explanation: [{type: paragraph, text: "The two sets of nets separate the day visitors from the night ones. Seed is unaffected when bees are shut out and vanishes when the moth is, so the orchid cannot do without the moth."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s62
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The year that textbooks use to end one river civilization and begin the next is, as a dividing line, ______, though it is far from useless. A student can remember it, and two historians who cite it know that they mean the same span of time. But the pottery made in the decade after it looks just like the pottery made in the decade before, the same families farmed the same fields, and the script changed so slowly that no one who learned it could have noticed."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "erroneous"}], feedback: "If nothing changed, the date can look like a mistake. A mistake would mean that some other year is the right one, and the change was too slow to have one.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "symbolic"}], feedback: "A date that textbooks repeat can seem to stand for something larger. The text gives it only a practical job, fixing what span is meant.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "arbitrary"}], feedback: "Nothing in the pots, farms or writing picks this year out, so it was chosen for convenience."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "contested"}], feedback: "Historians often argue over dates, but here two who cite it simply understand each other. No dispute is mentioned.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The year helps people refer to the same thing, yet nothing that can be observed changes there. A line of that kind is a convention, set where it is by choice."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s63
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A violinist and an accordion player who work the same small square have never exchanged more than a nod, yet their sharing of it, in which neither ever drowns out the other, is entirely ______. The violinist comes when her morning pupils have gone home and leaves to fetch her son from school. The accordion player arrives on the one bus from his village, which gets to town in mid-afternoon, and plays until the cafés close. A shopkeeper who praises their good manners has never asked either of them about it."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "tacit"}], feedback: "Two people who only nod could well have an unspoken understanding, and the shopkeeper thinks so. Each one’s hours are set by something that has nothing to do with the other.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "unwitting"}], feedback: "Pupils, a school day and a single bus fix each one’s hours, so the two keep apart without either of them arranging it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "grudging"}], feedback: "Sharing a small square suggests rivalry, but nothing shows either one resenting the other.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "precarious"}], feedback: "Hours that hang on pupils and a bus could change, but the text names no threat and is concerned with how the sharing comes about.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The shopkeeper reads courtesy into the pattern. The details give a separate reason for each player’s hours, so the neat result is one that neither has set out to produce."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s64
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The only account of the survey team’s final week is the log kept by its quartermaster, who had quarreled with the leader and made no secret of disliking him. The inquiry has therefore checked every remark about the leader against letters and pay sheets, and has struck out whatever it could not confirm. That does nothing about the river crossing, where the pack holding the log went under. Only the pages for Monday to Wednesday can still be read. What the inquiry has, after all its checking, is a partial record of the week."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “partial” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "biased"}], feedback: "The quarrel makes this the first meaning to come to mind. The doubtful remarks have been struck out, and what still falls short is how much of the week is covered.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "incomplete"}], feedback: "The pages survive for three days only, so the log records part of the week."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "favorable"}], feedback: "Someone can be partial to a thing they like, but the quartermaster disliked the leader.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "divided"}], feedback: "A thing in parts may sound like a thing divided, yet what matters is that some parts are missing.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "Two faults are raised, the writer’s dislike and the soaked pages. The checking deals with the first and cannot touch the second, so what remains wrong with the record is that days are missing."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s65
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A small crustacean lives in the cold depths of one basin and is missing from a second basin, just as cold, that lies beyond a shallow ridge. The adults never leave the deep mud. The young drift for about three days before settling, and a current could carry them over the ridge in one. Under present conditions, however, the ridge ______ the animal’s spread. Its young die within an hour in water warmer than ten degrees, and the water over the ridge has never been recorded below fifteen."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "precludes"}], feedback: "Any young carried over would spend hours in water that kills them within one, so none can arrive alive."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "delays"}], feedback: "A current and three days of drifting suggest that they get there in the end. The temperature kills them on the way, however long they are given.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "discourages"}], feedback: "A warm ridge sounds like something an animal would avoid. These young drift with the current and die; nothing turns them back.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "redirects"}], feedback: "The current is mentioned, but nothing says it takes the young anywhere else.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The crossing would take about a day, the young survive warm water for under an hour, and the ridge is always warm. Together these make the passage impossible for now."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s66
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A school rewards its pupils for the number of pages they read each week. A child who races through a long adventure story earns more stars than one who spends the same evenings puzzling over a short poem. The scheme is meant to encourage good reading, but it ______ reading a great deal with reading well."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "contrasts"}], feedback: "The example sets two children apart, but the scheme itself makes no distinction between amount and quality.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "compares"}], feedback: "Comparing the two would mean noticing that they differ, and the page count does not.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "reconciles"}], feedback: "To reconcile two things is to settle a conflict between them. The scheme simply overlooks the difference.", trap: wrong-shade}
+      - {id: d, correct: true, content: [{type: paragraph, text: "conflates"}], feedback: "By counting only pages, the scheme treats quantity as if it were quality."}
+  explanation: [{type: paragraph, text: "The aim is good reading and the measure is pages. Using one as the other blends two different things into one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s67
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The samples were collected with great care and frozen within the hour. A week later a technician found that the freezer door had failed to seal one night and that the temperature inside had climbed for several hours. The team did not throw the samples away, but it could no longer be sure what they showed. The warming had compromised them."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “compromised” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "conceded"}], feedback: "To compromise can mean to give up part of a claim, but samples make no claims.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "reconciled"}], feedback: "A compromise can settle a quarrel, but nothing here is in dispute.", trap: usual-meaning}
+      - {id: c, correct: true, content: [{type: paragraph, text: "impaired"}], feedback: "After the thaw the samples could not be trusted as before: they had lost some of their worth as evidence."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "embarrassed"}], feedback: "A person can be compromised by a scandal. The team may be sorry, but the word describes the samples.", trap: usual-meaning}
+  explanation: [{type: paragraph, text: "The sentence before says what the warming did: it left the team unsure what the samples showed. Here the word means weakened."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s68
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Keeping a wide belt of mangroves in front of a coastal village ______ the danger from storm surges. The tangle of roots and trunks slows the water that a storm drives ashore, so that the surge is lower by the time it reaches the houses. In the largest storms on record, however, water still entered ground-floor rooms."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "removes"}], feedback: "A lower surge sounds safe, but in the largest storms water still got into homes.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "postpones"}], feedback: "Slowing the water can sound like delaying the harm. What the text reports is a lower surge, not a later one.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "mitigates"}], feedback: "The trees lower the water without keeping all of it out, so the danger is less but remains."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "relocates"}], feedback: "The trees stand between the sea and the village, yet nothing says the water is sent elsewhere.", trap: topic-match}
+  explanation: [{type: paragraph, text: "Two facts fix the strength of the word: the trees bring the water down, and the biggest storms still get through. That is a reduction."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s69
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The little theater company lost its lease, two of its leading actors and most of a season’s takings in a single winter. That it weathered all this surprised even its founders, who opened again in spring with a smaller cast and a rented hall."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “weathered” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "eroded"}], feedback: "Rock that weathers wears away, but here the company is the one that comes through.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "survived"}], feedback: "Despite the losses the company was still there to open in spring."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "aged"}], feedback: "Wood or a face can weather with age. One hard winter and a reopening are about getting through.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "forecast"}], feedback: "Weather suggests forecasting, but the losses surprised no one in advance in this account; the company outlasted them.", trap: topic-match}
+  explanation: [{type: paragraph, text: "Three losses are followed by a reopening. A company that does that has come through them."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s70
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Tiny plastic fibers now appear to be ______. Researchers have found them near large cities, as might be guessed, but also in mountain snow, in mud from the deep ocean and in rain falling on islands where no one lives."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "ubiquitous"}], feedback: "Cities, peaks, the sea floor and empty islands amount to nearly everywhere."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "scarce"}], feedback: "Remote places might be expected to have few, but the fibers turned up in all of them.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "harmless"}], feedback: "The passage says where the fibers are, not what they do.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "visible"}], feedback: "They are tiny, and finding them took research. The text says nothing about seeing them by eye.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The list runs from the most expected place to the least, so the point is how widely the fibers have spread."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
