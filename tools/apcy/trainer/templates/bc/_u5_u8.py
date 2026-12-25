@@ -14,21 +14,21 @@ from apcy.trainer.template import plain_text
 CONTENT = Path(__file__).resolve().parents[5] / "trainer/content/bc"
 
 
-def asked(question, line: str) -> None:
-    """Refuses a question whose last paragraph is not ``line``, so that a changed question is
-    not solved to the old key."""
-    found = plain_text([question.stem[-1]])
-    if found != line:
-        raise ValueError(f"another question: {found!r}")
+def when_asked(wording: tuple[str, ...], check):
+    """``check`` for the question it was written for. ``wording`` has one pattern for each
+    paragraph of the stem, open only in the numbers and formulas the check reads, and the check
+    gets the match. Any other wording is refused, so that a changed question is not solved to
+    the old key. Figures and tables are left to the check, which reads them."""
+    pattern = "\n".join(wording)
 
+    def checked(question):
+        lines = [plain_text([b]) for b in question.stem if b["type"] == "paragraph"]
+        found = re.fullmatch(pattern, "\n".join(lines))
+        if found is None or len(lines) != len(wording):
+            raise ValueError(f"another question: {lines!r}")
+        return check(question, found)
 
-def said(question, pattern: str) -> re.Match:
-    """``fullmatch`` of the question's paragraphs, figure and tables left out."""
-    text = plain_text([block for block in question.stem if block["type"] == "paragraph"])
-    found = re.fullmatch(pattern, text)
-    if found is None:
-        raise ValueError(f"a question this does not know: {text!r}")
-    return found
+    return checked
 
 
 def drawn_curve(skill: str, question) -> list[tuple[float, float]]:

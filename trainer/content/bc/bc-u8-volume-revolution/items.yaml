@@ -104,8 +104,8 @@ items:
         - id: c
           correct: false
           trap: radius-from-axis
-          content: [{type: paragraph, text: '\(\pi \int_{0}^{4} \left(\sqrt{x}\right)^{2}\,dx\)'}]
-          feedback: 'This turns \(R\) about the \(x\)-axis. The radii start at the dashed line.'
+          content: [{type: paragraph, text: '\(\pi \int_{0}^{4} \left(\sqrt{x} - 1\right)^{2}\,dx\)'}]
+          feedback: 'The distance from \(y = -1\) up to the graph is \(\sqrt{x} + 1\), and the solid also has a hole.'
         - id: d
           correct: false
           trap: radius-from-axis
@@ -145,9 +145,9 @@ items:
           feedback: 'This is \(\pi \int_{0}^{2} x^{4}\,dx\), the hole that is left out of the solid asked for.'
         - id: d
           correct: false
-          trap: washer-difference
-          content: [{type: paragraph, text: 'The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis, revolved about the line \(y = 4\)'}]
-          feedback: 'Here each cross section is a disk of radius \(4 - x^{2}\). Its square is not \(16 - x^{4}\).'
+          trap: wrong-variable
+          content: [{type: paragraph, text: 'The region bounded by \(y = x^{2}\), the \(x\)-axis and \(x = 2\), revolved about the \(y\)-axis'}]
+          feedback: 'About the \(y\)-axis this region gives washers in \(y\): \(\pi \int_{0}^{4} (4 - y)\,dy\).'
     explanation:
       - type: paragraph
         text: 'Read the integrand as \(4^{2} - (x^{2})^{2}\): an outer radius of 4 and an inner radius of \(x^{2}\), both measured from the \(x\)-axis.'
@@ -166,7 +166,7 @@ items:
         text: 'What is \(h\)?'
     answer:
       kind: numeric
-      accept: ['3/2']
+      accept: ['1.5']
       tolerance: null
       entry: plain
       unit: null

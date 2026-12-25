@@ -11,25 +11,25 @@ key_idea:
 worked:
   - prompt:
       - type: paragraph
-        text: 'The region enclosed by \(y = x^{2}\) and \(y = 2x\) is revolved about the \(x\)-axis. What is the volume?'
+        text: 'The region enclosed by \(y = 3x\) and \(y = x^{2} + 2\) is revolved about the \(x\)-axis. What is the volume?'
       - type: paragraph
-        text: '1. \(\frac{16\pi}{15}\)'
+        text: '1. \(\frac{\pi}{30}\)'
       - type: paragraph
-        text: '2. \(\frac{4\pi}{3}\)'
+        text: '2. \(\frac{\pi}{6}\)'
       - type: paragraph
-        text: '3. \(\frac{64\pi}{15}\)'
+        text: '3. \(\frac{22\pi}{15}\)'
       - type: paragraph
-        text: '4. \(\frac{32\pi}{3}\)'
+        text: '4. \(21\pi\)'
     steps:
-      - do: [{type: paragraph, text: 'The graphs meet at \(x = 0\) and \(x = 2\). The axis is horizontal, so integrate in \(x\).'}]
+      - do: [{type: paragraph, text: 'The graphs meet at \(x = 1\) and \(x = 2\). The axis is horizontal, so integrate in \(x\).'}]
         why: 'The limits are x-values of the meeting points.'
-      - do: [{type: paragraph, text: 'Between them the line is farther from the axis: \(R = 2x\) and \(r = x^{2}\).'}]
-        why: 'Test \(x = 1\): the heights are 2 and 1.'
-      - do: [{type: paragraph, text: '\(\pi \int_{0}^{2} \left(4x^{2} - x^{4}\right)\,dx = \pi \left(\frac{32}{3} - \frac{32}{5}\right) = \frac{64\pi}{15}\): choice 3.'}]
+      - do: [{type: paragraph, text: 'Between them the line is farther from the axis: \(R = 3x\) and \(r = x^{2} + 2\).'}]
+        why: 'Test \(x = 1.5\): the heights are 4.5 and 4.25.'
+      - do: [{type: paragraph, text: '\(\pi \int_{1}^{2} \left(9x^{2} - \left(x^{2} + 2\right)^{2}\right)\,dx = \frac{22\pi}{15}\): choice 3.'}]
         why: 'Each radius is squared before subtracting.'
-      - do: [{type: paragraph, text: 'Choice 1 squares \(2x - x^{2}\), choice 2 is \(\pi\) times the area, and choice 4 forgets the hole.'}]
+      - do: [{type: paragraph, text: 'Choice 1 squares \(3x - x^{2} - 2\), choice 2 is \(\pi\) times the area, and choice 4 forgets the hole.'}]
         why: 'These are the three usual slips.'
-    answer: [{type: paragraph, text: '\(\frac{64\pi}{15}\)'}]
+    answer: [{type: paragraph, text: '\(\frac{22\pi}{15}\)'}]
   - prompt:
       - type: paragraph
         text: 'The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis is revolved about the line \(y = 6\). Which integral gives the volume?'

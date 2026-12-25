@@ -9,7 +9,7 @@ from __future__ import annotations
 import mpmath
 
 from apcy.trainer import mathread
-from apcy.trainer.templates.bc._u5_u8 import drawn_curve, said
+from apcy.trainer.templates.bc._u5_u8 import drawn_curve, when_asked
 
 SKILL = "bc-u5-mvt"
 _TEX = r"((?:(?!\\\)).)*)"
@@ -41,48 +41,22 @@ def _point(f, a: int, b: int) -> float:
     return float(mpmath.nint(c * 10**9) / 10**9)
 
 
-def _s01(q):
-    found = said(
-        q,
-        r"Let \\\(f\(x\) = " + _TEX + r"\\\)\. The Mean Value Theorem applies to \\\(f\\\) on "
-        r"\\\(\[(-?\d+), (-?\d+)\]\\\)\.\s+What is the value of \\\(c\\\) in \\\(\(\2, \3\)\\\) "
-        r"that the theorem guarantees\?",
-    )
+def _s01(q, found):
     return _point(_function(found[1]), int(found[2]), int(found[3]))
 
 
-def _s04(q):
-    found = said(
-        q,
-        r"Let \\\(f\(x\) = " + _TEX + r"\\\)\.\s+Find the value of \\\(c\\\) in "
-        r"\\\(\((-?\d+), (-?\d+)\)\\\) that satisfies the conclusion of the Mean Value Theorem "
-        r"for \\\(f\\\) on \\\(\[\2, \3\]\\\)\.",
-    )
+def _s04(q, found):
     return _point(_function(found[1]), int(found[2]), int(found[3]))
 
 
-def _s07(q):
-    found = said(
-        q,
-        r"The function \\\(f\\\) is differentiable for all \\\(x\\\), "
-        r"\\\(f\((\d+)\) = (-?\d+)\\\), "
-        r"and \\\(f'\(x\) \\le (\d+)\\\) for all \\\(x\\\)\.\s+What is the greatest possible "
-        r"value of \\\(f\((\d+)\)\\\)\?",
-    )
+def _s07(q, found):
     start, value, bound, end = map(int, found.groups())
     if end <= start:
         raise ValueError("the bound gives a least value to the left")
     return value + bound * (end - start)
 
 
-def _s09(q):
-    found = said(
-        q,
-        r"The graph of \\\(f'\\\) is shown for \\\(0 \\le x \\le (\d+)\\\), with "
-        r"\\\(f\(0\) = (-?\d+)\\\) and \\\(f\(\1\) = (-?\d+)\\\)\.\s+How many values of "
-        r"\\\(c\\\) in \\\(\(0, \1\)\\\) satisfy the conclusion of the Mean Value Theorem for "
-        r"\\\(f\\\) on \\\(\[0, \1\]\\\)\?",
-    )
+def _s09(q, found):
     end, first, last = map(int, found.groups())
     points = drawn_curve(SKILL, q)
     area = sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
@@ -102,13 +76,7 @@ def _s09(q):
     return len(met)
 
 
-def _s11(q):
-    said(
-        q,
-        r"The function \\\(f\\\) is twice differentiable\. The table gives some values of "
-        r"\\\(f\\\)\.\s+What is the least number of zeros that \\\(f'\\\) can have in "
-        r"\\\(\(0, 10\)\\\)\?",
-    )
+def _s11(q, found):
     (table,) = [block for block in q.stem if block["type"] == "table"]
     values = [int(value) for _, value in table["rows"]]
     signs = [(b > a) - (b < a) for a, b in zip(values, values[1:])]
@@ -124,14 +92,7 @@ def _s11(q):
     return turns + flat
 
 
-def _s14(q):
-    found = said(
-        q,
-        r"Let \\\(f\(x\) = " + _TEX + r"\\\) for \\\((-?\d+) \\le x \\le (-?\d+)\\\), and "
-        r"\\\(f\(x\) = " + _TEX + r"\\\) for \\\(\3 < x \\le (-?\d+)\\\)\.\s+Which statement is "
-        r"true about the numbers \\\(c\\\) in \\\(\(\2, \5\)\\\) with "
-        r"\\\(f'\(c\) = \\frac\{f\(\5\) - f\(\2\)\}\{(\d+)\}\\\)\?",
-    )
+def _s14(q, found):
     left, right = _function(found[1]), _function(found[4])
     a, join, b, width = int(found[2]), int(found[3]), int(found[5]), int(found[6])
     if width != b - a:
@@ -146,7 +107,6 @@ def _s14(q):
     )
     start = {
         (1, False): "There is one, though",
-        (1, True): "There is one, as",
         (0, False): "There is none",
         (2, False): "There are two",
     }[count, smooth]
@@ -158,14 +118,7 @@ def _s14(q):
     return picked
 
 
-def _s15(q):
-    found = said(
-        q,
-        r"Let \\\(f\(x\) = " + _TEX + r"\\\) for \\\(x \\le (-?\d+)\\\), and "
-        r"\\\(f\(x\) = ax \+ b\\\) for \\\(x > \2\\\)\. The constants \\\(a\\\) and \\\(b\\\) are "
-        r"chosen so that the Mean Value Theorem applies to \\\(f\\\) on \\\(\[0, (\d+)\]\\\)\."
-        r"\s+What is \\\(f\(\3\)\\\)\?",
-    )
+def _s15(q, found):
     left, join, end = _function(found[1]), int(found[2]), int(found[3])
     if not 0 < join < end:
         raise ValueError("the pieces do not meet inside the interval")
@@ -175,11 +128,69 @@ def _s15(q):
 
 
 CHECKS = {
-    "s01": _s01,
-    "s04": _s04,
-    "s07": _s07,
-    "s09": _s09,
-    "s11": _s11,
-    "s14": _s14,
-    "s15": _s15,
+    "s01": when_asked(
+        (
+            r"Let \\\(f\(x\) = " + _TEX + r"\\\)\. The Mean Value Theorem applies to \\\(f\\\) on "
+            r"\\\(\[(-?\d+), (-?\d+)\]\\\)\.",
+            r"What is the value of \\\(c\\\) in \\\(\(\2, \3\)\\\) that the theorem "
+            r"guarantees\?",
+        ),
+        _s01,
+    ),
+    "s04": when_asked(
+        (
+            r"Let \\\(f\(x\) = " + _TEX + r"\\\)\.",
+            r"Find the value of \\\(c\\\) in \\\(\((-?\d+), (-?\d+)\)\\\) that satisfies the "
+            r"conclusion of the Mean Value Theorem for \\\(f\\\) on \\\(\[\2, \3\]\\\)\.",
+        ),
+        _s04,
+    ),
+    "s07": when_asked(
+        (
+            r"The function \\\(f\\\) is differentiable for all \\\(x\\\), \\\(f\((\d+)\) = "
+            r"(-?\d+)\\\), and \\\(f'\(x\) \\le (\d+)\\\) for all \\\(x\\\)\.",
+            r"What is the greatest possible value of \\\(f\((\d+)\)\\\)\?",
+        ),
+        _s07,
+    ),
+    "s09": when_asked(
+        (
+            r"The graph of \\\(f'\\\) is shown for \\\(0 \\le x \\le (\d+)\\\), with "
+            r"\\\(f\(0\) = (-?\d+)\\\) and \\\(f\(\1\) = (-?\d+)\\\)\.",
+            r"How many values of \\\(c\\\) in \\\(\(0, \1\)\\\) satisfy the conclusion of the "
+            r"Mean Value Theorem for \\\(f\\\) on \\\(\[0, \1\]\\\)\?",
+        ),
+        _s09,
+    ),
+    "s11": when_asked(
+        (
+            r"The function \\\(f\\\) is twice differentiable\. The table gives some values of "
+            r"\\\(f\\\)\.",
+            r"What is the least number of zeros that \\\(f'\\\) can have in \\\(\(0, "
+            r"10\)\\\)\?",
+        ),
+        _s11,
+    ),
+    "s14": when_asked(
+        (
+            r"Let \\\(f\(x\) = "
+            + _TEX
+            + r"\\\) for \\\((-?\d+) \\le x \\le (-?\d+)\\\), and \\\(f\(x\) "
+            r"= " + _TEX + r"\\\) for \\\(\3 < x \\le (-?\d+)\\\)\.",
+            r"Which statement is true about the numbers \\\(c\\\) in \\\(\(\2, \5\)\\\) with "
+            r"\\\(f'\(c\) = \\frac\{f\(\5\) - f\(\2\)\}\{(\d+)\}\\\)\?",
+        ),
+        _s14,
+    ),
+    "s15": when_asked(
+        (
+            r"Let \\\(f\(x\) = "
+            + _TEX
+            + r"\\\) for \\\(x \\le (-?\d+)\\\), and \\\(f\(x\) = ax \+ b\\\) "
+            r"for \\\(x > \2\\\)\. The constants \\\(a\\\) and \\\(b\\\) are chosen so that "
+            r"the Mean Value Theorem applies to \\\(f\\\) on \\\(\[0, (\d+)\]\\\)\.",
+            r"What is \\\(f\(\3\)\\\)\?",
+        ),
+        _s15,
+    ),
 }

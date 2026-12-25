@@ -2,7 +2,9 @@ r"""Variants for Calculus BC, ``bc-u8-volume-revolution``.
 
 The stem states the region by its bounding graphs and lines and names the axis. ``t1`` asks which
 integral gives the volume, ``t2`` for the volume. Easy is disks about the x-axis or the y-axis,
-medium washers about the x-axis or the y-axis, hard a line y = k or x = k.
+medium washers about an axis or about a line along the region's far corner, hard a line
+y = k or x = k past the region. The four integrals of ``t1`` are the volumes of four solids of one
+drawing, and the stem asks for each of them equally often.
 
 ``draw`` adds up disks: it squares the two radii of the region as polynomials with fractional
 powers and integrates term by term, in y where the axis is vertical. ``solve`` reads the printed
@@ -16,7 +18,7 @@ from __future__ import annotations
 
 import itertools
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from random import Random
 
@@ -33,8 +35,8 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import PI, chosen, drawn, match, work
-from apcy.trainer.templates.bc._u5_u8 import CONTENT
+from apcy.trainer.templates.bc._shared import PI, decimal, drawn, match, terminates, typed, work
+from apcy.trainer.templates.bc._u5_u8 import CONTENT, when_asked
 
 SKILL = "bc-u8-volume-revolution"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -45,7 +47,8 @@ AXIS = "radius-from-axis"
 VARIABLE = "wrong-variable"
 
 WHICH = "Which integral gives the volume of the solid?"
-HOW_MUCH = "What is the volume of the solid?"
+HOW_MUCH = r"The volume of the solid is \(k\pi\). What is \(k\)?"
+PLACES = " Give a fraction or a decimal to three places."
 
 
 # -- the region and its graphs, as draw knows them ---------------------------------------
@@ -161,6 +164,17 @@ def _line_root(rng: Random, k: int) -> Region:
     return Region(words, top, bottom, 0, k * k, right, left, 0, k, f"root {k}")
 
 
+def _flat_parabola(rng: Random, m: int, b: int) -> Region:
+    """y = x/m over y = x^2/(mb), mb a square: the x-values pass the y-values."""
+    top = _graph(rf"\frac{{x}}{{{m}}}", (1, Fraction(1, m)))
+    bottom = _graph(rf"\frac{{x^{{2}}}}{{{m * b}}}", (2, Fraction(1, m * b)))
+    half = _root(m * b, 2)
+    right = _graph(mathwrite.term(half, r"\sqrt{y}"), (Fraction(1, 2), half))
+    left = _graph(mathwrite.term(m, "y"), (1, m))
+    words = _enclosed(rng, top, bottom, False)
+    return Region(words, top, bottom, 0, b, right, left, 0, b // m, f"flat {m} {b}")
+
+
 def _root_over(rng: Random, r: int, m: int) -> Region:
     """y = rm sqrt(x) over y = mx."""
     k = r * m
@@ -206,6 +220,7 @@ def _two_parabolas(rng: Random, k: int) -> Region:
 _BOTH_WAYS = (
     *((_line_parabola, m, p) for m in (1, 2, 3, 4) for p in (1, 4, 9)),
     *((_line_root, k) for k in (1, 2, 3, 4)),
+    *((_flat_parabola, m, b) for m, b in ((2, 2), (2, 8), (3, 3), (4, 4))),
     *((_root_over, r, m) for r in (2, 3) for m in (1, 2, 3)),
     *((_cubic_line, k) for k in (1, 2, 3)),
 )
@@ -250,6 +265,12 @@ def _less(outer: str, inner: str) -> str:
     return rf"\left({_squared(outer)} - {_squared(inner)}\right)"
 
 
+def _plain(tex: str) -> str:
+    """A side as an integrand of its own."""
+    summed = " + " in tex or " - " in tex or tex.startswith("-")
+    return rf"\left({tex}\right)" if summed else tex
+
+
 def _revolved(region_words: str, axis: str) -> str:
     return rf"{region_words} \(R\) is revolved about {axis}."
 
@@ -262,517 +283,314 @@ def _line(name: str, value: int) -> str:
     return rf"the line \({name} = {value}\)"
 
 
-def _picked(rng: Random, key: str, pool: list) -> list:
-    """Three of ``pool``. The key's place by value is drawn and held; its places by length and by
-    what it shares with the others are drawn and come as near as the pool allows."""
-    seen, rows = [mathread.read_expr(key)()], []
-    for row in pool:
-        value = mathread.read_expr(row[0])()
-        if not any(mathread.close(value, other) for other in seen):
-            seen.append(value)
-            rows.append((value, row))
-    wanted = [rng.randrange(4) for _ in range(3)]
-    triples = list(itertools.combinations(rows, 3))
-    rng.shuffle(triples)
-    if not triples:
-        raise Reject("fewer than three different wrong options")
-
-    def distance(triple: tuple) -> float:
-        options = [[math(key)], *([math(row[0])] for _, row in triple)]
-        above = sum(value > seen[0] for value, _ in triple)
-        total = 3 * abs(above - wanted[0])
-        orders = ((distract.lengths, 2), (distract.sharing, 3))
-        for (score, weight), place in zip(orders, wanted[1:]):
-            scores = score(options)
-            higher = sum(other > scores[0] for other in scores)
-            total += weight * abs(higher + (scores.count(scores[0]) - 1) / 2 - place)
-        return total
-
-    return [row for _, row in min(triples, key=distance)]
+# -- t1: which integral --------------------------------------------------------
+#
+# The four options are the volumes of four solids, all built from the numbers of the question,
+# each with limits that fit its variable. The stem asks for each of them equally often, so the
+# options alone say nothing.
 
 
-def _which(
-    rng: Random, stem: str, key: str, why: str, pool: list, explanation: list, identity: str
+def _four(
+    rng: Random, stem: str, options: dict, asked: str, why: str, explanation: list, identity: str
 ) -> Draft:
-    """A choice among printed integrals: the key and three of ``pool`` ``(tex, feedback, trap)``."""
+    """``options`` maps a name to ``(tex, what that integral is, trap)``; ``asked`` is the key."""
+    values = [mathread.read_expr(tex)() for tex, _, _ in options.values()]
+    if any(mathread.close(x, y) for x, y in itertools.combinations(values, 2)):
+        raise Reject("two options of one value")
     return Draft(
         stem=[paragraph(stem), paragraph(WHICH)],
-        answer=distract.choices(key, _picked(rng, key, pool), why=why, show=math),
+        answer=distract.choices(
+            options[asked][0],
+            [row for name, row in options.items() if name != asked],
+            why=why,
+            show=math,
+        ),
         explanation=explanation,
         identity=identity,
     )
 
 
-def _whole_square(low, high, body: str, var: str = "x") -> str:
-    return rf"{PI} \left(\int_{{{low}}}^{{{high}}} {body}\,d{var}\right)^{{2}}"
-
-
-def _round(low, high, body: str, var: str = "x") -> str:
-    return rf"2{PI} \int_{{{low}}}^{{{high}}} {body}\,d{var}"
-
-
-def _plain(tex: str) -> str:
-    """A side as an integrand of its own."""
-    summed = " + " in tex or " - " in tex or tex.startswith("-")
-    return rf"\left({tex}\right)" if summed else tex
-
-
-# -- t1: which integral --------------------------------------------------------
-
-NOT_SQUARED = r"The area of a disk is \(\pi r^{2}\), and here the radius is not squared."
-OUTSIDE = (
-    r"This squares the whole integral. Each disk's radius has to be squared inside the integral."
-)
-AROUND = r"\(2\pi r\) is the length of a circle. The area of a disk is \(\pi r^{2}\)."
-
-
-DOUBLED = r"The factor is \(\pi\), not \(2\pi\): a disk's area is \(\pi r^{2}\)."
-DIAMETER = "This uses the diameter of each disk as its radius."
-
-
-def _twice(tex: str) -> str:
-    return rf"\left(2{_plain(tex) if ' ' in tex else tex}\right)^{{2}}"
-
-
-def _under(rng: Random) -> tuple:
-    """A graph above the x-axis over [a, b]: (graph, a, b, words)."""
-    kind = rng.choice(("square", "root", "exp", "line"))
-    if kind == "square":
-        c = rng.randint(1, 5)
-        top = _graph(rf"x^{{2}} + {c}", (2, 1), (0, c))
-        a, b = rng.choice(((0, 1), (0, 2), (1, 2), (1, 3), (0, 3), (2, 3)))
-    elif kind == "root":
-        c = rng.randint(1, 8)
-        top = _graph(rf"\sqrt{{x + {c}}}")
-        a, b = rng.choice(((0, 2), (0, 4), (1, 3), (1, 5), (0, 6), (2, 7)))
-    elif kind == "exp":
-        top = _graph(rng.choice(("e^{x}", "e^{-x}", r"e^{\frac{x}{2}}", "e^{2x}")))
-        a, b = rng.choice(((0, 1), (0, 2), (1, 2), (1, 3)))
+def _disk(rng: Random, bound: Graph, inverse: Graph, h: int, end: int) -> Draft:
+    """A graph through the origin, up to (end, h). The solids are the region under it and the
+    region left of it, each turned about each axis."""
+    asked = rng.choice((("under", "x"), ("under", "y"), ("left", "y"), ("left", "x")))
+    solids = {
+        ("under", "x"): _integral(0, end, _squared(bound.tex)),
+        ("under", "y"): _integral(0, h, _less(str(end), inverse.tex), "y"),
+        ("left", "y"): _integral(0, h, _squared(inverse.tex), "y"),
+        ("left", "x"): _integral(0, end, _less(str(h), bound.tex)),
+    }
+    washers = (("under", "y"), ("left", "x"))
+    named = {"under": "the region under the graph", "left": r"the region beside the \(y\)-axis"}
+    options = {
+        (part, axis): (
+            tex,
+            rf"This turns {named[part]} about the \({axis}\)-axis.",
+            VARIABLE if axis != asked[1] else HOLE if asked in washers else None,
+        )
+        for (part, axis), tex in solids.items()
+    }
+    part, axis = asked
+    if part == "under":
+        region = (
+            rf"Let \(R\) be the region bounded by the graph of \(y = {bound.tex}\), the "
+            rf"\(x\)-axis, and the line \(x = {end}\)."
+        )
     else:
-        m, c = rng.randint(1, 4), rng.randint(1, 5)
-        top = _graph(mathwrite.linear(m, c), (1, m), (0, c))
-        a, b = rng.choice(((0, 1), (0, 2), (1, 2), (1, 3), (0, 3), (1, 4)))
-    words = (
-        rf"Let \(R\) be the region bounded by the graph of \(y = {top.tex}\), the \(x\)-axis, "
-        rf"and the lines \(x = {a}\) and \(x = {b}\)."
-    )
-    return top, a, b, words
-
-
-def _which_disk_x(rng: Random) -> Draft:
-    top, a, b, words = _under(rng)
-    squared, plain = _squared(top.tex), _plain(top.tex)
-    key = _integral(a, b, squared)
-    pool = [
-        (_integral(a, b, plain), NOT_SQUARED, SQUARE),
-        (_whole_square(a, b, plain), OUTSIDE, SQUARE),
-        (
-            rf"\left(\int_{{{a}}}^{{{b}}} {plain}\,dx\right)^{{2}}",
-            r"This squares the area of \(R\). Square the radius inside the integral, and keep "
-            r"the \(\pi\) of the disk.",
-            SQUARE,
+        region = (
+            rf"Let \(R\) be the region in the first quadrant bounded by the graph of "
+            rf"\(y = {bound.tex}\), the line \(y = {h}\), and the \(y\)-axis."
+        )
+    why, steps = {
+        ("under", "x"): (
+            "Cut across the x-axis: each disk has the height of the graph as its radius.",
+            rf"Disks across the x-axis, with radius \(y = {bound.tex}\), for x from 0 to {end}.",
         ),
-        (_round(a, b, plain), AROUND, SQUARE),
-        (_round(a, b, squared), DOUBLED, SQUARE),
-        (_integral(a, b, _twice(top.tex)), DIAMETER, SQUARE),
-        (
-            _integral(a, b, squared, pi=False),
-            r"The factor \(\pi\) of the disk's area is missing.",
-            None,
+        ("under", "y"): (
+            "Cut across the y-axis: each washer runs from the graph out to the line at the side.",
+            rf"For y from 0 to {h}, the outer radius is {end} and the inner radius "
+            rf"\(x = {inverse.tex}\).",
         ),
-        (
-            _integral(a, b, plain, pi=False),
-            r"This is the area of \(R\), not the volume of the solid.",
-            SQUARE,
+        ("left", "y"): (
+            "Cut across the y-axis: each disk has radius x, written in terms of y.",
+            rf"Disks across the y-axis, with radius \(x = {inverse.tex}\), for y from 0 to {h}.",
         ),
-    ]
-    return _which(
+        ("left", "x"): (
+            "Cut across the x-axis: each washer runs from the graph up to the line on top.",
+            rf"For x from 0 to {end}, the outer radius is {h} and the inner radius "
+            rf"\(y = {bound.tex}\).",
+        ),
+    }[asked]
+    return _four(
         rng,
-        _revolved(words, X_AXIS),
-        key,
-        "Each cross section is a disk of radius equal to the height of the graph.",
-        pool,
-        [*work("A cut across the x-axis is a disk whose radius is the height of the graph.", key)],
-        f"disk x {top.tex} {a} {b}",
+        _revolved(region, X_AXIS if axis == "x" else Y_AXIS),
+        options,
+        asked,
+        why,
+        [*work(steps, options[asked][0])],
+        f"disk {part} {axis} {bound.tex} {end}",
     )
 
 
-def _cap(rng: Random) -> tuple:
-    """The region left of a rising graph: (graph in x, x as a graph in y, height, xh, words)."""
-    kind = rng.choice(("square", "cube", "root", "line"))
-    if kind == "square":
-        h = rng.choice((4, 9, 16, 25))
-        bound = _graph("x^{2}", (2, 1))
-        inverse = _graph(r"\sqrt{y}", (Fraction(1, 2), 1))
-        end = _root(h, 2)
-    elif kind == "cube":
-        h = rng.choice((8, 27, 64))
-        bound = _graph("x^{3}", (3, 1))
-        inverse = _graph(r"\sqrt[3]{y}", (Fraction(1, 3), 1))
-        end = _root(h, 3)
-    elif kind == "root":
-        h = rng.choice((2, 3, 4, 5))
-        bound = _graph(r"\sqrt{x}", (Fraction(1, 2), 1))
-        inverse = _graph("y^{2}", (2, 1))
-        end = h * h
+# A graph through the origin of a square or a square root is left out: the solids it sweeps come
+# in halves of one cylinder, so two of the four integrals would have one value.
+
+# x^n over a number, up to a whole height below ``end``: (n, the number, end)
+_SHALLOW = ((3, 8, 2), (3, 27, 3), (3, 32, 4), (3, 64, 4), (4, 16, 2), (4, 27, 3), (4, 81, 3))
+
+
+def _disk_power(rng: Random) -> Draft:
+    """A third or fourth power of x, whose height passes its width in half the draws."""
+    if rng.random() < 0.5:
+        k, n = rng.choice((1, 2, 3)), rng.choice((3, 3, 4))
+        end = rng.randint(2, 3 if n == 3 else 2)
+        bound = _graph(mathwrite.term(k, f"x^{{{n}}}"), (n, k))
+        under, height = "y" if k == 1 else rf"\frac{{y}}{{{k}}}", k * end**n
     else:
-        k = rng.choice((2, 3, 4))
-        end = rng.randint(1, 4)
-        h = k * end
+        n, p, end = rng.choice(_SHALLOW)
+        bound = _graph(rf"\frac{{x^{{{n}}}}}{{{p}}}", (n, Fraction(1, p)))
+        under, height = f"{p}y", end**n // p
+    inverse = _graph(rf"\sqrt[{n}]{{{under}}}", (Fraction(1, n), 1))
+    return _disk(rng, bound, inverse, height, end)
+
+
+# k times the cube root of x up to x = root^3: (k, root), higher than wide and then wider than high
+_CUBE_ROOT_TALL = ((2, 1), (3, 1), (4, 1), (5, 2), (6, 2))
+_CUBE_ROOT_WIDE = ((1, 2), (2, 2), (3, 2), (1, 3), (2, 3), (4, 3))
+
+
+def _disk_flat(rng: Random) -> Draft:
+    """A line or a cube root, higher than it is wide in half the draws."""
+    tall = rng.random() < 0.5
+    if rng.random() < 0.5:
+        k, root = rng.choice(_CUBE_ROOT_TALL if tall else _CUBE_ROOT_WIDE)
+        bound = _graph(mathwrite.term(k, r"\sqrt[3]{x}"), (Fraction(1, 3), k))
+        inverse = _graph("y^{3}" if k == 1 else rf"\frac{{y^{{3}}}}{{{k**3}}}", (3, 1))
+        return _disk(rng, bound, inverse, k * root, root**3)
+    k, j = rng.choice((2, 3, 4, 5)), rng.randint(1, 3)
+    if tall:
         bound = _graph(mathwrite.term(k, "x"), (1, k))
         inverse = _graph(rf"\frac{{y}}{{{k}}}", (1, Fraction(1, k)))
-    words = (
-        rf"Let \(R\) be the region in the first quadrant bounded by the graph of "
-        rf"\(y = {bound.tex}\), the line \(y = {h}\), and the \(y\)-axis."
-    )
-    return bound, inverse, h, end, words
+        return _disk(rng, bound, inverse, k * j, j)
+    bound = _graph(rf"\frac{{x}}{{{k}}}", (1, Fraction(1, k)))
+    inverse = _graph(mathwrite.term(k, "y"), (1, k))
+    return _disk(rng, bound, inverse, j, k * j)
 
 
-def _in_y(tex: str) -> str:
-    """The formula of a graph in x with y written for x."""
-    return tex.replace("x", "y")
+def _about(r: Region, name: str, at: int) -> str:
+    """The integral for ``r`` turned about the line ``name`` = ``at``, which the region does not
+    cross: ``name`` y is a level line, x an upright one, and 0 an axis."""
+    if name == "y":
+        sides, low, high, var = (r.top.tex, r.bottom.tex), r.a, r.b, "x"
+    else:
+        sides, low, high, var = (r.right.tex, r.left.tex), r.c, r.d, "y"
+    far, near = sides
+    if at == 0:
+        body = _less(far, near)
+    elif at < 0:
+        body = _less(f"{far} + {-at}", f"{near} + {-at}")
+    else:
+        body = _less(f"{at} - {_plain(near)}", f"{at} - {_plain(far)}")
+    return _integral(low, high, body, var)
 
 
-def _which_disk_y(rng: Random) -> Draft:
-    bound, inverse, h, end, words = _cap(rng)
-    squared, once = _squared(inverse.tex), inverse.tex
-    key = _integral(0, h, squared, "y")
-    pool = [
-        (_integral(0, h, once, "y"), NOT_SQUARED, SQUARE),
-        (_whole_square(0, h, once, "y"), OUTSIDE, SQUARE),
-        (_round(0, h, once, "y"), AROUND, SQUARE),
-        (_round(0, h, squared, "y"), DOUBLED, SQUARE),
-        (_integral(0, h, _twice(inverse.tex), "y"), DIAMETER, SQUARE),
-        (
-            _integral(0, end, squared, "y"),
-            rf"With \(dy\) the limits are values of y, from 0 to {h}. {end} is an x-value.",
-            VARIABLE,
+def _axis_words(name: str, at: int) -> str:
+    if at == 0:
+        return X_AXIS if name == "y" else Y_AXIS
+    return _line(name, at)
+
+
+def _washer(rng: Random, r: Region) -> Draft:
+    """A region between two graphs, about an axis or about the line through its far corner."""
+    lines = (("y", 0), ("y", r.d), ("x", 0), ("x", r.b))
+    asked = rng.choice(lines)
+    options = {
+        (name, at): (
+            _about(r, name, at),
+            rf"This is the integral for {_axis_words(name, at)}.",
+            AXIS if name == asked[0] else VARIABLE,
+        )
+        for name, at in lines
+    }
+    name, at = asked
+    top, bottom, right, left = r.top.tex, r.bottom.tex, r.right.tex, r.left.tex
+    steps = {
+        ("y", True): (
+            rf"For x from {r.a} to {r.b}, \(y = {top}\) is farther from the x-axis than "
+            rf"\(y = {bottom}\)."
         ),
-        (
-            _integral(0, end, _squared(bound.tex)),
-            r"This turns the area under the graph about the \(x\)-axis.",
-            VARIABLE,
+        ("y", False): (
+            rf"No point of the region is above \(y = {at}\), so the lower graph "
+            rf"\(y = {bottom}\) is farther from that line and gives the outer radius."
         ),
-        (
-            _integral(0, h, _squared(_in_y(bound.tex)), "y"),
-            r"The radius is a value of x. Solve the equation of the graph for x first.",
-            VARIABLE,
+        ("x", True): (
+            rf"For y from {r.c} to {r.d}, the outer radius is \(x = {right}\) and the inner "
+            rf"radius \(x = {left}\)."
         ),
-        (
-            _integral(0, h, _squared_gap(str(end), inverse.tex), "y"),
-            rf"This measures the radius from the line \(x = {end}\), not from the y-axis.",
-            AXIS,
+        ("x", False): (
+            rf"No point of the region is right of \(x = {at}\), so the left graph "
+            rf"\(x = {left}\) is farther from that line and gives the outer radius."
         ),
-    ]
-    # two slips at once, so that the key is not the option all the others are built from
-    pool += [
-        (
-            _integral(0, end, once, "y"),
-            "The limits are values of x, and the radius is not squared.",
-            SQUARE,
-        ),
-        (
-            _round(0, end, once, "y"),
-            r"This has \(2\pi r\), a circumference, for the disk's area, and limits that are "
-            "values of x.",
-            SQUARE,
-        ),
-        (
-            _integral(0, end, _squared(_in_y(bound.tex)), "y"),
-            "The radius is a value of x, and with \\(dy\\) the limits are values of y.",
-            VARIABLE,
-        ),
-    ]
-    return _which(
+    }[name, at == 0]
+    return _four(
         rng,
-        _revolved(words, Y_AXIS),
-        key,
-        "The disks are stacked along the y-axis, each with radius equal to x.",
-        pool,
-        [
-            *work(
-                rf"Cut across the y-axis. Each cut is a disk of radius \(x = {inverse.tex}\), for "
-                rf"y from 0 to {h}.",
-                key,
-            )
-        ],
-        f"disk y {bound.tex} {h}",
+        _revolved(r.words, _axis_words(name, at)),
+        options,
+        asked,
+        "Each radius is the distance from the axis of revolution to a graph, and the cuts are "
+        "across it.",
+        [*work(steps, options[asked][0])],
+        f"washer {name} {at} {r.name}",
     )
 
 
-HOLE_ADDED = "The hole was added. It has to be taken away."
-EXCHANGED = "The radii are exchanged. The graph farther from the axis gives the outer radius."
-NO_HOLE = "This is the solid without its hole."
-TOO_SOON = (
-    r"This is one disk of radius equal to the gap. A washer has area \(\pi R^{2} - \pi r^{2}\)."
+# Each list is drawn from in half the draws of its form: y-values past x-values, then the reverse.
+_PARABOLA_TALL = (
+    *((_line_parabola, m, p) for m in (2, 3, 4) for p in (1, 4, 9)),
+    *((_cubic_line, k) for k in (2, 3)),
+)
+_PARABOLA_WIDE = tuple(
+    (_flat_parabola, m, b)
+    for m, b in ((2, 2), (2, 8), (3, 3), (3, 12), (4, 4), (4, 16), (2, 18), (5, 5))
+)
+_ROOT_TALL = tuple((_root_over, r, m) for r in (2, 3, 4) for m in (2, 3, 4))
+_ROOT_WIDE = tuple((_line_root, k) for k in (2, 3, 4, 5, 6, 7, 8))
+
+
+def _cubic_under_line(rng: Random, m: int, p: int) -> Region:
+    """y = mx over y = x^3/p in the first quadrant, mp a square."""
+    end = _root(m * p, 2)
+    top = _graph(mathwrite.term(m, "x"), (1, m))
+    bottom = _graph("x^{3}" if p == 1 else rf"\frac{{x^{{3}}}}{{{p}}}", (3, Fraction(1, p)))
+    right = _graph(r"\sqrt[3]{y}" if p == 1 else rf"\sqrt[3]{{{p}y}}", (Fraction(1, 3), 1))
+    left = _graph("y" if m == 1 else rf"\frac{{y}}{{{m}}}", (1, Fraction(1, m)))
+    words = _enclosed(rng, top, bottom, True)
+    return Region(words, top, bottom, 0, end, right, left, 0, m * end, f"cubic {m} {p}")
+
+
+def _cubic_under_square(rng: Random, k: int) -> Region:
+    """y = kx^2 over y = x^3."""
+    top = _graph(mathwrite.term(k, "x^{2}"), (2, k))
+    bottom = _graph("x^{3}", (3, 1))
+    right = _graph(r"\sqrt[3]{y}", (Fraction(1, 3), 1))
+    left = _graph(r"\sqrt{y}" if k == 1 else rf"\sqrt{{\frac{{y}}{{{k}}}}}", (Fraction(1, 2), 1))
+    words = _enclosed(rng, top, bottom, False)
+    return Region(words, top, bottom, 0, k, right, left, 0, k**3, f"square {k}")
+
+
+def _root_over_square(rng: Random, a: int, b: int) -> Region:
+    """y = b sqrt(x) over y = x^2/a, ab a cube."""
+    t = _root(a * b, 3)
+    top = _graph(mathwrite.term(b, r"\sqrt{x}"), (Fraction(1, 2), b))
+    bottom = _graph("x^{2}" if a == 1 else rf"\frac{{x^{{2}}}}{{{a}}}", (2, Fraction(1, a)))
+    right = _graph(r"\sqrt{y}" if a == 1 else rf"\sqrt{{{a}y}}", (Fraction(1, 2), 1))
+    left = _graph("y^{2}" if b == 1 else rf"\frac{{y^{{2}}}}{{{b * b}}}", (2, Fraction(1, b * b)))
+    words = _enclosed(rng, top, bottom, False)
+    return Region(words, top, bottom, 0, t * t, right, left, 0, b * t, f"rootsquare {a} {b}")
+
+
+# Regions that no line halves: about the four lines of ``_washer`` their volumes differ.
+_CUBICS = (
+    *(
+        (_cubic_under_line, m, p)
+        for m, p in ((1, 4), (4, 1), (1, 9), (9, 1), (2, 2), (3, 3), (2, 8), (4, 4), (1, 16))
+    ),
+    *((_cubic_under_square, k) for k in (1, 2, 3)),
+)
+_ROOT_SQUARES = tuple(
+    (_root_over_square, a, b)
+    for a, b in ((1, 1), (8, 1), (4, 2), (2, 4), (1, 8), (27, 1), (9, 3), (3, 9), (1, 27))
 )
 
 
-def _washer_pool(rng: Random, outer: str, inner: str, low: int, high: int, var: str) -> list:
-    """Wrong integrals with the right limits. The exchanged radii, whose value is the key's
-    negative, come in half the draws."""
-    gap = rf"\left({outer} - {_plain(inner)}\right)"
-    return [
-        (_integral(low, high, _squared_gap(outer, inner), var), TOO_SOON, HOLE),
-        _bare_gap(low, high, outer, inner, var),
-        _squared_after(low, high, outer, inner, var),
-        (
-            _integral(low, high, rf"\left({_squared(outer)} + {_squared(inner)}\right)", var),
-            HOLE_ADDED,
-            HOLE,
-        ),
-        *(
-            [(_integral(low, high, _less(inner, outer), var), EXCHANGED, HOLE)]
-            if rng.random() < 0.5
-            else []
-        ),
-        (_integral(low, high, _squared(outer), var), NO_HOLE, HOLE),
-        (
-            _integral(low, high, rf"\left({outer} + {_plain(inner)}\right)^{{2}}", var),
-            "This squares the sum of the radii. Square each, then subtract.",
-            HOLE,
-        ),
-        (
-            _round(low, high, _less(outer, inner), var),
-            r"The factor is \(\pi\), not \(2\pi\): a disk's area is \(\pi r^{2}\).",
-            SQUARE,
-        ),
-        (
-            _integral(low, high, gap, var),
-            r"This is \(\pi\) times the area of \(R\). Each radius has to be squared.",
-            SQUARE,
-        ),
-    ]
+def _washer_cubic(rng: Random) -> Draft:
+    return _washer(rng, _between(rng, _CUBICS))
 
 
-def _bare_gap(low, high, outer: str, inner: str, var: str) -> tuple:
-    """The gap squared, with the factor pi left out as well."""
-    return (
-        _integral(low, high, _squared_gap(outer, inner), var, pi=False),
-        r"The radii were subtracted before squaring, and \(\pi\) is missing.",
-        HOLE,
-    )
+def _washer_root(rng: Random) -> Draft:
+    return _washer(rng, _between(rng, _ROOT_SQUARES))
 
 
-def _squared_gap(outer: str, inner: str) -> str:
-    return rf"\left({outer} - {_plain(inner)}\right)^{{2}}"
+def _moved(rng: Random, r: Region) -> Draft:
+    """A region between two graphs about a line y = k or x = k. The four options are the
+    volumes about y = k, y = -k, x = k and x = -k, and ``k`` is past the region."""
+    k = max(r.b, r.d) + rng.randint(1, 3)
+    asked = rng.choice((("y", k), ("y", -k), ("x", k), ("x", -k)))
 
-
-def _which_washer_x(rng: Random) -> Draft:
-    r = _between(rng, _BOTH_WAYS + _ABOUT_X)
-    outer, inner = r.top.tex, r.bottom.tex
-    key = _integral(r.a, r.b, _less(outer, inner))
-    pool = _washer_pool(rng, outer, inner, r.a, r.b, "x")
-    pool.append(
-        (
-            _integral(r.a, r.b, _less(outer, inner), pi=False),
-            r"The factor \(\pi\) of each disk's area is missing.",
-            None,
+    options = {}
+    for name, at in (("y", k), ("y", -k), ("x", k), ("x", -k)):
+        other = asked[1] == -at and asked[0] == name
+        options[name, at] = (
+            _about(r, name, at),
+            rf"This is the integral for the line \({name} = {at}\).",
+            AXIS if other else VARIABLE,
         )
+    name, at = asked
+    side = {("y", True): "below", ("y", False): "above", ("x", True): "left of"}.get(
+        (name, at < 0), "right of"
     )
-    if r.d and r.d != r.b:
-        pool.append(
-            (
-                _integral(r.c, r.d, _less(outer, inner)),
-                r"These limits are y-values of the meeting points. With \(dx\) the limits are "
-                "x-values.",
-                VARIABLE,
-            )
-        )
-    return _which(
+    var = "x" if name == "y" else "y"
+    steps = (
+        rf"The line is {side} the region, so integrate in {var}. The outer radius is the distance "
+        "from the line to the graph farther from it."
+    )
+    return _four(
         rng,
-        _revolved(r.words, X_AXIS),
-        key,
-        "A washer is the outer disk less the hole, each squared on its own.",
-        pool,
-        [
-            *work(
-                rf"For x from {r.a} to {r.b}, \(y = {outer}\) is farther from the x-axis than "
-                rf"\(y = {inner}\).",
-                key,
-            )
-        ],
-        f"washer x {r.name}",
+        _revolved(r.words, _line(name, at)),
+        options,
+        asked,
+        "Each radius is the distance from this line to a graph, and the cuts are across it.",
+        [*work(steps, options[asked][0])],
+        f"moved {name} {at} {r.name}",
     )
 
 
-def _which_washer_y(rng: Random) -> Draft:
-    r = _between(rng, _BOTH_WAYS)
-    outer, inner = r.right.tex, r.left.tex
-    key = _integral(r.c, r.d, _less(outer, inner), "y")
-    pool = _washer_pool(rng, outer, inner, r.c, r.d, "y")
-    pool.append(
-        (
-            _integral(r.a, r.b, _less(r.top.tex, r.bottom.tex)),
-            "This turns the region about the x-axis, not about the y-axis.",
-            VARIABLE,
-        )
-    )
-    if r.b != r.d:
-        pool.append(
-            (
-                _integral(r.a, r.b, _less(outer, inner), "y"),
-                r"These limits are x-values of the meeting points. With \(dy\) the limits are "
-                "y-values.",
-                VARIABLE,
-            )
-        )
-    return _which(
-        rng,
-        _revolved(r.words, Y_AXIS),
-        key,
-        "About the y-axis the radii are x-values, written in terms of y.",
-        pool,
-        [
-            *work(
-                rf"Cut across the y-axis. For y from {r.c} to {r.d} the outer radius is "
-                rf"\(x = {outer}\) and the inner radius \(x = {inner}\).",
-                key,
-            )
-        ],
-        f"washer y {r.name}",
-    )
+def _moved_power(rng: Random) -> Draft:
+    return _moved(rng, _between(rng, _PARABOLA_TALL + _PARABOLA_WIDE, _small))
 
 
-def _squared_after(low, high, outer: str, inner: str, var: str) -> tuple:
-    """Each radius integrated and then squared."""
-    body = (
-        rf"{_whole_square(low, high, _plain(outer), var)} - "
-        rf"{_whole_square(low, high, _plain(inner), var)}"
-    )
-    return body, "This integrates each radius and squares afterward. Square inside.", SQUARE
-
-
-def _axis_below(rng: Random, outer: str, inner: str) -> tuple:
-    """A line at -p, beyond both graphs: (axis, the key's integrand, wrong integrands)."""
-    p = rng.randint(1, 4)
-    far, near = f"{outer} + {p}", f"{inner} + {p}"
-    less_far, less_near = f"{outer} - {p}", f"{inner} - {p}"
-    pool = [
-        (
-            _less(less_far, less_near),
-            rf"A distance to the line at \(-{p}\) adds {p} to the coordinate. This subtracts it.",
-            AXIS,
-        ),
-        (_less(far, inner), "The inner radius is measured from the axis too, not from 0.", AXIS),
-        (
-            _less(less_far, inner),
-            rf"Both radii must be measured from the line at \(-{p}\), which adds {p} to each "
-            "coordinate.",
-            AXIS,
-        ),
-        (
-            _less(outer, inner),
-            "These radii are measured from a coordinate axis, not from the line.",
-            AXIS,
-        ),
-        (
-            _squared_gap(outer, inner),
-            "The radii were subtracted before squaring, so the axis dropped out.",
-            HOLE,
-        ),
-        *([(_less(near, far), EXCHANGED, HOLE)] if rng.random() < 0.5 else []),
-        (_squared(far), NO_HOLE, HOLE),
-        (rf"\left({_squared(far)} + {_squared(near)}\right)", HOLE_ADDED, HOLE),
-    ]
-    return -p, _less(far, near), pool
-
-
-def _axis_beyond(rng: Random, near: str, far: str, size: int) -> tuple:
-    """A line at q on the far side of the region: ``near`` is the graph nearer to the line,
-    ``far`` the one farther off."""
-    q = size + rng.randint(0, 3)
-    outer, inner = f"{q} - {_plain(far)}", f"{q} - {_plain(near)}"
-    plus_far, plus_near = f"{q} + {far}", f"{q} + {near}"
-    added = rf"The distance to the line at {q} is {q} less the coordinate, not their sum."
-    pool = [
-        *([(_less(inner, outer), EXCHANGED, HOLE)] if rng.random() < 0.5 else []),
-        (_squared(outer), NO_HOLE, HOLE),
-        (rf"\left({_squared(outer)} + {_squared(inner)}\right)", HOLE_ADDED, HOLE),
-        (_less(plus_far, plus_near), added, AXIS),
-        (
-            _less(plus_near, plus_far),
-            rf"The distances were added to {q}, and the graph nearer to the axis was taken as "
-            "the outer one.",
-            AXIS,
-        ),
-        (
-            _less(near, far),
-            "These radii are measured from a coordinate axis, not from the line.",
-            AXIS,
-        ),
-        (
-            _squared_gap(near, far),
-            "The radii were subtracted before squaring, so the axis dropped out.",
-            HOLE,
-        ),
-        (_less(outer, near), "Only one radius was measured from the line.", AXIS),
-    ]
-    return q, _less(outer, inner), pool
-
-
-def _bare(side: str) -> str:
-    """A radius as ``_squared`` printed it, without its bracket."""
-    return side[len(r"\left(") : -len(r"\right)")] if side.startswith(r"\left(") else side
-
-
-def _shifted(
-    rng: Random,
-    r: Region,
-    name: str,
-    axis: int,
-    body: str,
-    pool: list,
-    low: int,
-    high: int,
-    var: str,
-    why: str,
-) -> Draft:
-    key = _integral(low, high, body, var)
-    rows = [(_integral(low, high, other, var), note, trap) for other, note, trap in pool]
-    radii = re.fullmatch(r"\\left\((.*)\^\{2\} - (.*)\^\{2\}\\right\)", body)
-    rows.append(_squared_after(low, high, *(_bare(side) for side in radii.groups()), var))
-    return _which(
-        rng,
-        _revolved(r.words, _line(name, axis)),
-        key,
-        "Each radius is the distance from the axis to a graph.",
-        rows,
-        [*work(why, key)],
-        f"shift {name} {r.name} {axis}",
-    )
-
-
-def _which_shift_y(rng: Random) -> Draft:
-    r = _between(rng, _BOTH_WAYS, _small)
-    if rng.random() < 0.5:
-        axis, body, pool = _axis_below(rng, r.top.tex, r.bottom.tex)
-    else:
-        if r.d > 9:
-            raise Reject("a far line")
-        axis, body, pool = _axis_beyond(rng, r.top.tex, r.bottom.tex, r.d)
-    side = "below" if axis < 0 else "above"
-    why = (
-        rf"The line is {side} the region. The outer radius reaches the graph farther from it and "
-        "the inner radius the nearer one."
-    )
-    return _shifted(rng, r, "y", axis, body, pool, r.a, r.b, "x", why)
-
-
-def _which_shift_x(rng: Random) -> Draft:
-    r = _between(rng, _BOTH_WAYS, _small)
-    if rng.random() < 0.5:
-        axis, body, pool = _axis_below(rng, r.right.tex, r.left.tex)
-    else:
-        if r.b > 9:
-            raise Reject("a far line")
-        axis, body, pool = _axis_beyond(rng, r.right.tex, r.left.tex, r.b)
-    side = "left" if axis < 0 else "right"
-    why = (
-        rf"Cut across the axis, so integrate in y. The line is {side} of the region; the outer "
-        "radius reaches the graph farther from it."
-    )
-    return _shifted(rng, r, "x", axis, body, pool, r.c, r.d, "y", why)
+def _moved_root(rng: Random) -> Draft:
+    return _moved(rng, _between(rng, _ROOT_TALL + _ROOT_WIDE, _small))
 
 
 # -- t2: the volume ------------------------------------------------------------
@@ -783,32 +601,28 @@ def _pi(value: Fraction) -> str:
 
 
 def _valued(
-    rng: Random,
-    stem: str,
-    key: Fraction,
-    mistakes: list,
-    words: str,
-    setup: str,
-    identity: str,
+    stem: str, key: Fraction, mistakes: list, words: str, setup: str, identity: str
 ) -> Draft:
-    """The volume in units of pi as a choice; slips ``(value, feedback, trap)`` that are not
-    positive are left out."""
+    """The volume in units of pi, typed. The near values are the slips ``(value, feedback, trap)``
+    that come out positive."""
     if key.denominator > 420 or key > 5000:
         raise Reject("an awkward volume")
     rows = [
-        (_pi(value), feedback, trap)
+        (value, feedback, trap)
         for value, feedback, trap in mistakes
         if value > 0 and value != key and value.denominator <= 420
     ]
-    return chosen(
-        rng,
-        [stem, HOW_MUCH],
-        _pi(key),
+    ends = terminates(key)
+    draft = typed(
+        [stem, HOW_MUCH if ends else HOW_MUCH + PLACES],
+        key,
         rows,
-        "This adds up the areas of the cross sections of the solid.",
         work(words, f"{setup} = {_pi(key)}"),
-        identity,
+        identity=identity,
     )
+    if not ends:
+        return draft
+    return replace(draft, answer=replace(draft.answer, accept=decimal(key)))
 
 
 def _value_disk_x(rng: Random) -> Draft:
@@ -869,7 +683,6 @@ def _value_disk_x(rng: Random) -> Draft:
             )
         )
     return _valued(
-        rng,
         _revolved(words, X_AXIS),
         key,
         mistakes,
@@ -881,6 +694,37 @@ def _value_disk_x(rng: Random) -> Draft:
 
 def _plain_value(terms: dict, x) -> Fraction:
     return sum((c * _at(x, p) for p, c in terms.items()), Fraction(0))
+
+
+def _cap(rng: Random) -> tuple:
+    """The region left of a rising graph: (graph in x, x as a graph in y, height, xh, words)."""
+    kind = rng.choice(("square", "cube", "root", "line"))
+    if kind == "square":
+        h = rng.choice((4, 9, 16, 25))
+        bound = _graph("x^{2}", (2, 1))
+        inverse = _graph(r"\sqrt{y}", (Fraction(1, 2), 1))
+        end = _root(h, 2)
+    elif kind == "cube":
+        h = rng.choice((8, 27, 64))
+        bound = _graph("x^{3}", (3, 1))
+        inverse = _graph(r"\sqrt[3]{y}", (Fraction(1, 3), 1))
+        end = _root(h, 3)
+    elif kind == "root":
+        h = rng.choice((2, 3, 4, 5))
+        bound = _graph(r"\sqrt{x}", (Fraction(1, 2), 1))
+        inverse = _graph("y^{2}", (2, 1))
+        end = h * h
+    else:
+        k = rng.choice((2, 3, 4))
+        end = rng.randint(1, 4)
+        h = k * end
+        bound = _graph(mathwrite.term(k, "x"), (1, k))
+        inverse = _graph(rf"\frac{{y}}{{{k}}}", (1, Fraction(1, k)))
+    words = (
+        rf"Let \(R\) be the region in the first quadrant bounded by the graph of "
+        rf"\(y = {bound.tex}\), the line \(y = {h}\), and the \(y\)-axis."
+    )
+    return bound, inverse, h, end, words
 
 
 def _value_disk_y(rng: Random) -> Draft:
@@ -904,7 +748,6 @@ def _value_disk_y(rng: Random) -> Draft:
         (2 * _safe(inverse.terms, 0, h), r"This uses \(2\pi r\), a circumference.", SQUARE),
     ]
     return _valued(
-        rng,
         _revolved(words, Y_AXIS),
         key,
         mistakes,
@@ -989,7 +832,6 @@ def _value_washer_x(rng: Random) -> Draft:
             )
         )
     return _valued(
-        rng,
         _revolved(r.words, X_AXIS),
         key,
         mistakes,
@@ -1012,7 +854,6 @@ def _value_washer_y(rng: Random) -> Draft:
         )
     )
     return _valued(
-        rng,
         _revolved(r.words, Y_AXIS),
         key,
         mistakes,
@@ -1084,7 +925,6 @@ def _value_shift(rng: Random, vertical: bool) -> Draft:
         r"The graph farther from the line gives the outer radius."
     )
     return _valued(
-        rng,
         _revolved(r.words, _line(name, axis)),
         key,
         _shift_slips(axis, outer, inner, low, high, around)
@@ -1104,9 +944,9 @@ def _value_shift_x(rng: Random) -> Draft:
 
 
 _T1 = {
-    "easy": (_which_disk_x, _which_disk_y),
-    "medium": (_which_washer_x, _which_washer_y),
-    "hard": (_which_shift_y, _which_shift_x),
+    "easy": (_disk_power, _disk_flat),
+    "medium": (_washer_cubic, _washer_root),
+    "hard": (_moved_power, _moved_root),
 }
 _T2 = {
     "easy": (_value_disk_x, _value_disk_y),
@@ -1156,8 +996,8 @@ def _function(tex: str):
 def _whole_points(gap, start: int) -> list[int]:
     """The whole numbers from ``start`` where ``gap`` is zero."""
     found = []
-    for n in range(start, 41):
-        if abs(gap(mpmath.mpf(n))) < mpmath.mpf("1e-30"):
+    for n in range(start, 81):
+        if abs(gap(mpmath.mpf(n))) < mpmath.mpf("1e-9"):
             found.append(n)
     return found
 
@@ -1206,7 +1046,9 @@ def _volume(stem_text: str) -> mpmath.mpf:
             return 2 * mpmath.pi * abs(x - at) * (top(x) - bottom(x))
 
     else:
-        if not (all(at <= bottom(x) for x in samples) or all(at >= top(x) for x in samples)):
+        slack = mpmath.mpf("1e-9")  # the line may touch the region at a corner
+        below = all(at <= bottom(x) + slack for x in samples)
+        if not (below or all(at >= top(x) - slack for x in samples)):
             raise ValueError("the axis crosses the region")
 
         def ring(x):
@@ -1216,15 +1058,19 @@ def _volume(stem_text: str) -> mpmath.mpf:
     return mpmath.quad(ring, [a, b])
 
 
-def solve(q: Printed) -> list[str]:
+def solve(q: Printed):
     question = plain_text([q.stem[-1]])
-    if question not in (WHICH, HOW_MUCH):
+    if question not in (WHICH, HOW_MUCH, HOW_MUCH + PLACES):
         raise ValueError("a question this does not know")
     volume = _volume(plain_text(q.stem[:-1]))
+    if question != WHICH:
+        if q.options:
+            raise ValueError("options under a typed question")
+        return volume / mpmath.pi
     right = []
     for identifier, content in q.options:
         (tex,) = formulas(content)
-        if (question == WHICH) != (r"\int" in tex):
+        if r"\int" not in tex:
             raise ValueError("an option of another kind")
         if mathread.close(mathread.read_expr(tex)(), volume):
             right.append(identifier)
@@ -1255,10 +1101,6 @@ TEMPLATES = [
 # -- machine checks of the hand-written questions ------------------------------
 
 
-def _paragraphs(q) -> str:
-    return plain_text([block for block in q.stem if block["type"] == "paragraph"])
-
-
 def _pick(q, volume) -> str:
     """The option whose printed value or integral is ``volume``."""
     (found,) = [
@@ -1281,37 +1123,29 @@ def _zero(x):
     return mpmath.mpf(0)
 
 
-def _s01(q):
+def _s01(q, found):
     """The area of the washer: the strip at that x times the path of its middle."""
-    text = _paragraphs(q)
-    first, second = re.findall(r"\\\(y = " + _TEX + r"\\\)", text)
-    one, two = _function(first), _function(second)
-    x = mpmath.mpf(match(r"(?s).*at \\\(x = (\d+)\\\) has area .*What is \\\(k\\\)\?", text)[1])
+    one, two = _function(found[1]), _function(found[2])
+    x = mpmath.mpf(found[3])
     low, high = sorted((one(x), two(x)))
-    if low < 0 or "about the \\(x\\)-axis" not in text:
+    if low < 0:
         raise ValueError("not a washer about the x-axis")
     return int(mpmath.nint((low + high) * (high - low)))
 
 
-def _s02(q):
-    if "right Riemann sum" not in _paragraphs(q):
-        raise ValueError("another sum")
+def _s02(q, found):
     (table,) = [block for block in q.stem if block["type"] == "table"]
+    if table["columns"] != [r"\(h\)", r"\(r(h)\)"]:
+        raise ValueError("another table")
     rows = [(int(h), int(r)) for h, r in table["rows"]]
     total = sum((h - before) * r * r for (before, _), (h, r) in zip(rows, rows[1:]))
     return _pick(q, total * mpmath.pi)
 
 
-def _s03(q):
+def _s03(q, found):
     """The dashed line is read from the drawing."""
-    text = _paragraphs(q)
-    found = match(
-        r"The shaded region \\\(R\\\) is bounded by the graph of \\\(y = " + _TEX + r"\\\), "
-        r"the \\\(x\\\)-axis, and the line \\\(x = (\d+)\\\)\. \\\(R\\\) is revolved about the "
-        r"dashed line\.\s+Which integral gives the volume of the solid\?",
-        text,
-    )
-    svg = (CONTENT / SKILL / "figures/root-region.svg").read_text(encoding="utf-8")
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    svg = (CONTENT / SKILL / figure["src"]).read_text(encoding="utf-8")
     frame = {
         name: float(re.search(rf'data-{name}="([-\d.]+)"', svg)[1])
         for name in ("ymax", "top", "scale")
@@ -1321,25 +1155,14 @@ def _s03(q):
     return _pick(q, _strips(_zero, _function(found[1]), 0, int(found[2]), axis))
 
 
-def _s05(q):
-    found = match(
-        r"The region bounded by the graph of \\\(y = " + _TEX + r"\\\), the \\\(x\\\)-axis, "
-        r"and the lines \\\(x = (\d+)\\\) and \\\(x = (\d+)\\\) is revolved about the "
-        r"\\\(x\\\)-axis\. The plane \\\(x = h\\\) divides the solid into two parts of equal "
-        r"volume\.\s+What is \\\(h\\\)\?",
-        _paragraphs(q),
-    )
+def _s05(q, found):
     top, a, b = _function(found[1]), int(found[2]), int(found[3])
     half = _strips(_zero, top, a, b, 0) / 2
     h = mpmath.findroot(lambda h: _strips(_zero, top, a, h, 0) - half, (a, b), solver="illinois")
     return float(h)
 
 
-def _s06(q):
-    text = _paragraphs(q)
-    found = match(r"(?s).*the volume of the solid is \\\((.*?)\\\)\.\s+What is \\\(k\\\)\?", text)
-    if r"\(y = kx\) and \(y = x^{2}\) is revolved about the \(x\)-axis" not in text:
-        raise ValueError("another region")
+def _s06(q, found):
     volume = mathread.read_expr(found[1])()
 
     def excess(k):
@@ -1348,4 +1171,56 @@ def _s06(q):
     return float(mpmath.findroot(excess, (mpmath.mpf("0.5"), 10), solver="illinois"))
 
 
-CHECKS = {"s01": _s01, "s02": _s02, "s03": _s03, "s05": _s05, "s06": _s06}
+_X = r"\\\(x\\\)"
+_R = r"\\\(R\\\)"
+
+CHECKS = {
+    "s01": when_asked(
+        (
+            r"Let " + _R + r" be the region enclosed by the graphs of \\\(y = " + _TEX + r"\\\) "
+            r"and \\\(y = " + _TEX + r"\\\)\. " + _R + r" is revolved about the " + _X + r"-axis\.",
+            r"The cross section of the solid perpendicular to the " + _X + r"-axis at "
+            r"\\\(x = (\d+)\\\) has area \\\(k\\pi\\\)\. What is \\\(k\\\)\?",
+        ),
+        _s01,
+    ),
+    "s02": when_asked(
+        (
+            r"A vase is 12 centimeters tall\. At height \\\(h\\\) centimeters above its base, a "
+            r"horizontal cross section of the vase is a disk of radius \\\(r\(h\)\\\) "
+            r"centimeters\. The table gives some values of \\\(r\(h\)\\\)\.",
+            r"Which is the right Riemann sum approximation, with the three subintervals in the "
+            r"table, for the volume of the vase in cubic centimeters\?",
+        ),
+        _s02,
+    ),
+    "s03": when_asked(
+        (
+            r"The shaded region " + _R + r" is bounded by the graph of \\\(y = " + _TEX + r"\\\), "
+            r"the " + _X + r"-axis, and the line \\\(x = (\d+)\\\)\. " + _R + r" is revolved "
+            r"about the dashed line\.",
+            r"Which integral gives the volume of the solid\?",
+        ),
+        _s03,
+    ),
+    "s05": when_asked(
+        (
+            r"The region bounded by the graph of \\\(y = " + _TEX + r"\\\), the " + _X + r"-axis, "
+            r"and the lines \\\(x = (\d+)\\\) and \\\(x = (\d+)\\\) is revolved about the "
+            + _X
+            + r"-axis\. The plane \\\(x = h\\\) divides the solid into two parts of equal "
+            r"volume\.",
+            r"What is \\\(h\\\)\?",
+        ),
+        _s05,
+    ),
+    "s06": when_asked(
+        (
+            r"Let \\\(k\\\) be a positive constant\. The region enclosed by the graphs of "
+            r"\\\(y = kx\\\) and \\\(y = x\^\{2\}\\\) is revolved about the " + _X + r"-axis, "
+            r"and the volume of the solid is \\\((.*?)\\\)\.",
+            r"What is \\\(k\\\)\?",
+        ),
+        _s06,
+    ),
+}

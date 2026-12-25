@@ -153,8 +153,8 @@ items:
         - id: b
           correct: false
           trap: wrong-theorem
-          content: [{type: paragraph, text: '\(f(c) = -3\) for some \(c\) in \((3, 6)\)'}]
-          feedback: '\(-3\) is a slope, not a value of \(f\). Nothing forces \(f\) below 1.'
+          content: [{type: paragraph, text: '\(f(c) = 3\) for some \(c\) in \((1, 3)\)'}]
+          feedback: '3 is the rate of change there, not a value of \(f\). Nothing forces \(f\) below 4.'
         - id: c
           correct: false
           trap: wrong-theorem
@@ -262,8 +262,8 @@ items:
         - id: b
           correct: false
           trap: wrong-theorem
-          content: [{type: paragraph, text: 'The velocity equals 2 at some time in \((5, 9)\).'}]
-          feedback: '2 is a rate of change of velocity, so it is a value of the acceleration.'
+          content: [{type: paragraph, text: 'The velocity equals \(-1\) at some time in \((2, 5)\).'}]
+          feedback: '\(-1\) is the rate of change of the velocity there, so it is a value of the acceleration.'
         - id: c
           correct: false
           trap: wrong-theorem
@@ -407,13 +407,13 @@ items:
         - id: c
           correct: false
           trap: interval-ends
-          content: [{type: paragraph, text: 'Yes, and \(f''(c) = 0\) at \(c = -2\), 0 and 2.'}]
+          content: [{type: paragraph, text: 'Yes, and \(f''(c) = 0\) at \(c = -2\) and at \(c = 2\).'}]
           feedback: 'At the ends the tangent is vertical and \(f''\) has no value. \(c\) is inside the interval.'
         - id: d
           correct: false
-          trap: wrong-theorem
-          content: [{type: paragraph, text: 'Yes, and \(c\) is \(-2\) or \(2\), where \(f(c) = 0\).'}]
-          feedback: 'The theorem gives a zero of \(f''\), not a zero of \(f\).'
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'No: \(f\) is not continuous at \(x = -2\) or \(x = 2\).'}]
+          feedback: '\(f(x)\) goes to 0 from inside the interval, which is \(f(\pm 2)\).'
     explanation:
       - type: paragraph
         text: 'The vertical tangents are at the ends, where only continuity is asked. \(f''(x) = \frac{-x}{\sqrt{4 - x^{2}}}\) is zero at 0.'
@@ -484,9 +484,9 @@ items:
           feedback: 'A failed condition only removes the guarantee. Such a number can still exist, and here one does.'
         - id: c
           correct: false
-          trap: conditions-not-checked
-          content: [{type: paragraph, text: 'There is one, as the Mean Value Theorem guarantees.'}]
-          feedback: 'The theorem does not apply: the slopes at 2 are 4 from the left and \(-1\) from the right.'
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'There are infinitely many, since \(f''\) goes from above \(\frac{1}{2}\) to below it.'}]
+          feedback: '\(f''\) jumps from 4 to \(-1\) at the corner. It takes the value \(\frac{1}{2}\) only once.'
         - id: d
           correct: false
           trap: conditions-not-checked

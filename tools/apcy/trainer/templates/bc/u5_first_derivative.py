@@ -27,7 +27,6 @@ from apcy.trainer.template import (
     Printed,
     Reject,
     Template,
-    formulas,
     paragraph,
     plain_text,
 )
@@ -42,7 +41,7 @@ from apcy.trainer.templates.bc._shared import (
     typed,
     work,
 )
-from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve, said
+from apcy.trainer.templates.bc._u5_u8 import crossings, drawn_curve, when_asked
 
 SKILL = "bc-u5-first-derivative"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -81,8 +80,8 @@ def _sign(value) -> int:
 
 def _why_sides(falls_to_rises: bool) -> str:
     if falls_to_rises:
-        return r"\(f'\) changes from negative to positive there, so \(f\) has a relative minimum."
-    return r"\(f'\) changes from positive to negative there, so \(f\) has a relative maximum."
+        return r"\(f'\) changes from negative to positive, so \(f\) has a relative minimum."
+    return r"\(f'\) changes from positive to negative, so \(f\) has a relative maximum."
 
 
 def _extremum_slips(zeros: list, key: int, kind: int) -> list:
@@ -136,6 +135,7 @@ def _from_factors(rng: Random) -> Draft:
             ),
             paragraph(rf"At \(x = {key}\), " + _why_sides(kind == -1)),
         ],
+        identity=f"factors {a} {b} {c > 0} {kind}",
     )
 
 
@@ -338,7 +338,7 @@ def _unknown_constant(rng: Random) -> Draft:
                 rf"The other zero, \(x = {other}\), is where the relative {KINDS[-given]} is."
             ),
         ],
-        identity=f"constant {a} {other} {lead} {constant}",
+        identity=f"constant {a} {other} {lead}",
     )
 
 
@@ -514,6 +514,7 @@ def _e_quadratic(rng: Random) -> Draft:
             ),
             paragraph(rf"So \(f'\) is {sign} {'between' if inside else 'outside'} the zeros."),
         ],
+        identity=f"quadratic {a} {b} {c > 0} {wanted}",
     )
 
 
@@ -589,6 +590,7 @@ def _m_cubic(rng: Random) -> Draft:
             ),
             paragraph(rf"So \(f'\) is {sign} {'between' if inside else 'outside'} the zeros."),
         ],
+        identity=f"cubic {a} {b} {c} {wanted}",
     )
 
 
@@ -677,8 +679,9 @@ def _m_power_exp(rng: Random) -> Draft:
                 "always positive.",
                 factored,
             ),
-            paragraph(rf"So \(f'\) is {sign} on {rows[0][0].replace(' and ', ' and on ')}."),
+            paragraph(rf"So \(f\) is {word} on {rows[0][0].replace(' and ', ' and on ')}."),
         ],
+        identity=f"power {n} {k} {decay} {c > 0} {wanted}",
     )
 
 
@@ -758,8 +761,9 @@ def _h_repeated(rng: Random) -> Draft:
                     else r"an odd power: \(f'\) changes sign there."
                 )
             ),
-            paragraph(rf"So \(f'\) is {sign} on {rows[0][0].replace(' and ', ' and on ')}."),
+            paragraph(rf"So \(f\) is {word} on {rows[0][0].replace(' and ', ' and on ')}."),
         ],
+        identity=f"repeated {a} {b} {m} {c > 0} {wanted}",
     )
 
 
@@ -1010,19 +1014,12 @@ def _inside(found: list, low: int, high: int) -> list:
     return [(x, way) for x, way in found if low < x < high]
 
 
-def _s01(q) -> Fraction:
-    said(
-        q,
-        r"The function \\\(f\\\) is continuous on \\\(\[-3, 6\]\\\), and the graph of its "
-        r"derivative is shown\.\nAt what value of \\\(x\\\) in the open interval \\\(\(-3, "
-        r"6\)\\\) does \\\(f\\\) have a relative minimum\?",
-    )
+def _s01(q, found) -> Fraction:
     turns = _inside(crossings(drawn_curve(SKILL, q)), -3, 6)
     return Fraction(_only([x for x, way in turns if way == 1]))
 
 
-def _s02(q) -> str:
-    asked(q, r"List every interval of this graph's domain on which \(f\) increases.")
+def _s02(q, found) -> str:
     points = drawn_curve(SKILL, q)
 
     def height(x: float) -> float:
@@ -1041,16 +1038,13 @@ def _s02(q) -> str:
     )
 
 
-def _s04(q) -> Fraction:
-    said(q, r"The graph shows .*Let \\\(h\(x\) = f\(x\) - x\\\)\.\nAt what value .*maximum\?")
+def _s04(q, found) -> Fraction:
     turns = _inside(crossings(drawn_curve(SKILL, q), 1.0), 0, 7)
     return Fraction(_only([x for x, way in turns if way == -1]))
 
 
-def _s05(q) -> str:
-    asked(q, r"Which describes all the relative extrema of \(f\)?")
-    tex = formulas(q.stem[:1])[-1]
-    expr = mathread.read_expr(tex.removeprefix("f'(x) = "))
+def _s05(q, found) -> str:
+    expr = mathread.read_expr(found[1])
     truth = {}
     # the sign on each side of every whole number; the formula is undefined at 0
     for point in range(-9, 10):
@@ -1066,10 +1060,8 @@ def _s05(q) -> str:
     return _only(right)
 
 
-def _s06(q) -> str:
-    asked(q, r"On which intervals is \(f\) decreasing?")
-    tex = formulas(q.stem[:1])[-1]
-    expr = mathread.read_expr(tex.removeprefix("f(x) = "))
+def _s06(q, found) -> str:
+    expr = mathread.read_expr(found[1])
     # f falls on a set when it falls across each piece; the point 0 has no value
     samples = [x for x in _GRID if abs(x) > mpmath.mpf("0.05")]
     truth = [(x, mathread.derivative(lambda t: expr(x=t), x) < 0) for x in samples]
@@ -1086,9 +1078,10 @@ def _s06(q) -> str:
     return _only(right)
 
 
-def _s07(q) -> int:
-    asked(q, r"At what value of \(x\) does \(f\) have a relative minimum?")
+def _s07(q, found) -> int:
     (table,) = [block for block in q.stem if block["type"] == "table"]
+    if table["columns"] != ["Interval", r"Sign of \(f'(x)\)"]:
+        raise ValueError("another table")
     signs = [row[1] for row in table["rows"]]
     edges = []
     for cell, _ in table["rows"][:-1]:
@@ -1102,4 +1095,55 @@ def _s07(q) -> int:
     )
 
 
-CHECKS = {"s01": _s01, "s02": _s02, "s04": _s04, "s05": _s05, "s06": _s06, "s07": _s07}
+_SHOWN = r"The function \\\(f\\\) is continuous on \\\(\[-3, 6\]\\\), and the graph of its "
+
+CHECKS = {
+    "s01": when_asked(
+        (
+            _SHOWN + r"derivative is shown\.",
+            r"At what value of \\\(x\\\) in the open interval \\\(\(-3, 6\)\\\) does \\\(f\\\) "
+            r"have a relative minimum\?",
+        ),
+        _s01,
+    ),
+    "s02": when_asked(
+        (
+            r"A continuous function \\\(f\\\) has this derivative for \\\(0 \\le x \\le 7\\\)\.",
+            r"List every interval of this graph's domain on which \\\(f\\\) increases\.",
+        ),
+        _s02,
+    ),
+    "s04": when_asked(
+        (
+            r"The graph shows \\\(f'\\\) for \\\(0 \\le x \\le 7\\\)\. "
+            r"Let \\\(h\(x\) = f\(x\) - x\\\)\.",
+            r"At what value of \\\(x\\\) in the open interval \\\(\(0, 7\)\\\) does \\\(h\\\) "
+            r"have a relative maximum\?",
+        ),
+        _s04,
+    ),
+    "s05": when_asked(
+        (
+            r"The function \\\(f\\\) is continuous for all \\\(x\\\)\. For \\\(x \\ne 0\\\), its "
+            r"derivative is \\\(f'\(x\) = (.*)\\\)\.",
+            r"Which describes all the relative extrema of \\\(f\\\)\?",
+        ),
+        _s05,
+    ),
+    "s06": when_asked(
+        (
+            r"The function \\\(f\\\) is defined for \\\(x \\ne 0\\\) by \\\(f\(x\) = (.*)\\\)\.",
+            r"On which intervals is \\\(f\\\) decreasing\?",
+        ),
+        _s06,
+    ),
+    "s07": when_asked(
+        (
+            r"The function \\\(f\\\) is continuous for all \\\(x\\\)\. The table gives the sign "
+            r"of \\\(f'\(x\)\\\) on four intervals, and \\\(f'\(x\) = 0\\\) at \\\(x = -2\\\), "
+            r"\\\(x = 1\\\) and \\\(x = 4\\\)\.",
+            r"At what value of \\\(x\\\) does \\\(f\\\) have a relative minimum\?",
+        ),
+        _s07,
+    ),
+}
