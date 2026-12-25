@@ -1872,3 +1872,666 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-2-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A worker’s sign-in needs a password and then a code sent to their phone, good for one minute.
+      The worker follows a link to a fake page. The record shows:'
+  - type: log
+    rows:
+    - n: 1
+      text: 10:00:05 fake page gets password
+    - n: 2
+      text: 10:00:20 fake page gets code
+    - n: 3
+      text: 10:00:24 real service accepts both
+  stem:
+  - type: paragraph
+    text: What did the attacker get past, and how?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Just the password, as the phone stayed with the worker
+      feedback: The code was typed into the fake page and used in time.
+      trap: count-prompts
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither factor, as the code went to the worker’s own phone
+      feedback: The worker then gave the code away.
+      trap: count-prompts
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Both factors, as each was handed over and used in time
+      feedback: The password and the code reached the service within the minute.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Both factors, as the phone was copied to make its codes
+      feedback: Nothing shows a copied phone. The worker typed the code.
+  explanation:
+  - type: paragraph
+    text: One incident can give away more than one kind of evidence. A code that is passed on at once
+      serves the attacker.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A clinic asks for two different kinds of factor at sign-in, one of them something the user holds.
+  - type: table
+    columns:
+    - Design
+    - First check
+    - Second check
+    rows:
+    - - '1'
+      - password
+      - fingerprint
+    - - '2'
+      - PIN
+      - issued token
+    - - '3'
+      - issued badge
+      - phone tap
+    - - '4'
+      - password
+      - PIN
+  stem:
+  - type: paragraph
+    text: Which design meets the rule?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Design 1
+      feedback: Two kinds, but nothing the user holds.
+      trap: count-prompts
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Design 2
+      feedback: 'Knowledge and something held: both parts of the rule.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Design 3
+      feedback: Both are things held, so there is one kind.
+      trap: count-prompts
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Design 4
+      feedback: Both are remembered, and nothing is held.
+      trap: count-prompts
+  explanation:
+  - type: paragraph
+    text: 'Test both halves: the two checks differ in kind, and one of them is an object.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s35
+- id: cy-4-2-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A newsroom counts a phone’s time zone as its location factor. A thief takes a reporter’s phone
+      in a cafe down the street and knows the password. A colleague says the location check will stop
+      the thief.
+  stem:
+  - type: paragraph
+    text: What does the colleague miss?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A time zone is a knowledge factor, so it adds no check
+      feedback: It is a test of where, however weak.
+      trap: count-prompts
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The check stops the phone once it leaves the newsroom
+      feedback: The newsroom and the cafe share a time zone.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The check stops the thief, who is not the reporter
+      feedback: A time zone says nothing about who holds the phone.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A thief anywhere in that time zone passes the check
+      feedback: The zone is far wider than the newsroom.
+  explanation:
+  - type: paragraph
+    text: A broad time zone describes many places at once, so it rules out very little nearby.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A school’s history setting refuses the current password and the four used before it. Here are
+      one user’s passwords, newest first:'
+  - type: list
+    style: ordered
+    items:
+    - maple9 (current)
+    - cedar8
+    - birch7
+    - aspen6
+    - willow5
+    - oak4
+  stem:
+  - type: paragraph
+    text: Which may they set as the next password?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: maple9
+      feedback: It is the current password.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: cedar8
+      feedback: It is the newest of the four remembered.
+      trap: wrong-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: willow5
+      feedback: It is the fourth one back, still inside the history.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: oak4
+      feedback: It is five back, which is older than the history holds.
+  explanation:
+  - type: paragraph
+    text: Count back from the current one. A history of four ends at the fourth earlier password.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s37
+- id: cy-4-2-s38
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A site’s rule asks for at least 10 characters, with a capital letter, a small letter, a digit
+      and a symbol. Four proposed passwords:'
+  - type: list
+    style: ordered
+    items:
+    - river-stone-lamp
+    - Tq7!
+    - Summer2026!
+    - PASSWORD99!!
+  stem:
+  - type: paragraph
+    text: Which one passes the rule and is still easy to guess?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: It has no capital and no digit, so the rule refuses it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: It is shorter than ten characters.
+      trap: wrong-setting
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: It meets each requirement and follows a common pattern.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: It has no small letter, so the rule refuses it.
+  explanation:
+  - type: paragraph
+    text: Complexity rules test which characters are present. A season, a year and a symbol pass and are
+      among the first things tried.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s38
+- id: cy-4-2-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: An office makes staff change passwords each 30 days. A review finds that many now use the office’s
+      name and the number of the month, with a symbol.
+  stem:
+  - type: paragraph
+    text: Which change deals with what the review found?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Expire them each 90 days, so that staff have longer to think
+      feedback: The same pattern can be followed every quarter.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep the last ten passwords in the history
+      feedback: Each month’s entry is new, so history refuses none of them.
+      trap: wrong-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Require a capital and a digit in each new password
+      feedback: The office name with a month number meets that already.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: End the schedule and change them on signs of exposure
+      feedback: Without a forced change there is no reason to count through the months.
+  explanation:
+  - type: paragraph
+    text: Scheduled expiry can push people into predictable replacements, which is why some standards
+      discourage it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A warehouse locks an account after five failed sign-ins in a row. A success starts the count
+      again. One account’s morning:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:00 fail
+    - n: 2
+      text: 08:01 fail
+    - n: 3
+      text: 08:02 fail
+    - n: 4
+      text: 08:03 ok
+    - n: 5
+      text: 08:05 fail
+    - n: 6
+      text: 08:06 fail
+    - n: 7
+      text: 08:07 fail
+    - n: 8
+      text: 08:08 fail
+  stem:
+  - type: paragraph
+    text: How many more failures in a row would lock the account?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: Four failures since the success are already counted.
+    - value: '0'
+      feedback: Seven failures happened in the morning, but the success broke the run. Four are in the
+        current one.
+    - value: '2'
+      feedback: 'Count the failures after the success: 08:05 to 08:08 is four.'
+  explanation:
+  - type: paragraph
+    text: The run restarts at 08:03. Four failures follow it, one short of the limit of five.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s40
+- id: cy-4-2-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A standard asks for at least 12 characters, a history of 5 to 10, lockout after 3 to 5 failures
+      and no scheduled expiry.
+  - type: table
+    columns:
+    - Server
+    - Length, history
+    - Lockout, expiry
+    rows:
+    - - fs-records
+      - 14, 6
+      - 5, none
+    - - vet-db
+      - 12, 10
+      - 3, none
+    - - print-srv
+      - 16, 8
+      - 6, none
+    - - nas-64
+      - 13, 5
+      - 4, none
+  stem:
+  - type: paragraph
+    text: Which server breaks the standard?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: fs-records
+      feedback: Each of its four values is inside the standard.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: vet-db
+      feedback: 12 characters, 10 remembered and lockout at 3 are all allowed.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: Lockout at 6 allows more failures than the standard does.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: nas-64
+      feedback: A history of 5 is the low end of the range and is allowed.
+  explanation:
+  - type: paragraph
+    text: Check each value against its own line. A long minimum does not make up for a late lockout.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s41
+- id: cy-4-2-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A hotel’s night desk has no help desk until 7 a.m. Staff must be able to get back in within
+      15 minutes, and guessing at the desk account has to be slowed.
+  stem:
+  - type: paragraph
+    text: Which setting fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Lock after five tries until the help desk resets it
+      feedback: A locked night worker would wait until morning.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Lock for sixty minutes after three failed tries
+      feedback: An hour is longer than the desk can wait.
+      trap: wrong-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: No lockout, with a new password each ninety days
+      feedback: Nothing then slows guessing at the account.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Lock for ten minutes after five failed tries
+      feedback: Guessing is slowed and the wait is inside fifteen minutes.
+  explanation:
+  - type: paragraph
+    text: A lockout has a length as well as a threshold. Both come from what the job can bear.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A cinema keeps the last 10 password hashes. mzhang changed Reel-Room-7 to Reel-Room-8 and the
+      change was accepted. A colleague reports the history setting as faulty.
+  stem:
+  - type: paragraph
+    text: What is the right reply?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Raise the history to 20, so that close copies are caught
+      feedback: A longer history still compares exact values.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Report it, as the old hash should have matched the new one
+      feedback: Different inputs give different digests, however alike they are.
+      trap: salt-mix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Set a 90-day expiry, so that such edits are caught
+      feedback: Expiry forces changes. It does not compare them.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'No fault: the new one differs, so its hash differs too'
+      feedback: History catches exact repeats within the window and no more.
+  explanation:
+  - type: paragraph
+    text: A stored hash can say whether the same password was used, not whether a similar one was.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A program can try each possible password of a set length. Three sites have these rules:'
+  - type: list
+    style: ordered
+    items:
+    - 10 characters, digits alone, 10 choices each
+    - 8 characters, small letters, 26 choices each
+    - 6 characters from the keyboard, 94 choices each
+  stem:
+  - type: paragraph
+    text: Order the sites from most possible passwords to fewest.
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 2, 1
+      feedback: About 690 billion, then 209 billion, then 10 billion.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 2, 3
+      feedback: That orders by length. Ten digits give the fewest choices of the three.
+      trap: wrong-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 3, 1
+      feedback: 26 to the 8th is about 209 billion and 94 to the 6th about 690 billion.
+      trap: wrong-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 1, 2
+      feedback: Ten digits give 10 billion, fewer than eight letters.
+      trap: wrong-setting
+  explanation:
+  - type: paragraph
+    text: The count is the choices multiplied by itself once for each character. A short password from
+      a large set can beat a long one from a small set.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s44

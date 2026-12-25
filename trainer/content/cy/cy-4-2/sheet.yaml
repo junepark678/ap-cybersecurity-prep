@@ -55,6 +55,130 @@ worked:
   answer:
   - type: paragraph
     text: The download is not the file the publisher hashed, so do not use it
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A choir notes the SHA-256 digest of a recording. The file is then renamed and copied to a second
+      drive, with its contents left as they were.
+  - type: paragraph
+    text: What will the digest of the copy be?
+  - type: paragraph
+    text: 1. A new one, since the file has a new name.
+  - type: paragraph
+    text: 2. The same as the one noted.
+  - type: paragraph
+    text: 3. A longer one, since two drives now hold the file.
+  - type: paragraph
+    text: 4. It cannot be known until the copy is opened.
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask what the function reads. It works on the bits of the contents it is given.
+    why: A name and a place on a drive are not part of those bits.
+  - do:
+    - type: paragraph
+      text: The contents are as they were, and the same input gives the same digest.
+    why: A hash function is repeatable, so the copy can be checked against the note.
+  - do:
+    - type: paragraph
+      text: Set aside the length. It is 256 bits however many copies exist.
+    why: The output of a given function has a fixed size.
+  answer:
+  - type: paragraph
+    text: 2. The same as the one noted.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A library’s staff sign-in asks for a password and then for the answer to a security question.
+  - type: paragraph
+    text: Which change makes this multifactor authentication?
+  - type: paragraph
+    text: 1. Add a second security question after the first one.
+  - type: paragraph
+    text: 2. Require a longer password with more kinds of character.
+  - type: paragraph
+    text: 3. Ask for the password a second time after the question.
+  - type: paragraph
+    text: 4. Swap the question for a tap of an issued token.
+  steps:
+  - do:
+    - type: paragraph
+      text: Name the kind that each present check tests. Both are things remembered.
+    why: Two prompts of one kind are still one kind.
+  - do:
+    - type: paragraph
+      text: Look for the change that adds a different kind.
+    why: A token is something held, which a remembered secret does not give away.
+  - do:
+    - type: paragraph
+      text: Set aside the other three. Each asks the memory for more.
+    why: Strength within one kind is not the same as a second kind.
+  answer:
+  - type: paragraph
+    text: 4. Swap the question for a tap of an issued token.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: An accounts office has two invoice files with different amounts. Both have the MD5 digest d41f9a.
+      Their SHA-256 digests are 9c20e4 and 77b1a8. Digests are cut short here.
+  - type: paragraph
+    text: What can be said about the two files?
+  - type: paragraph
+    text: 1. They are the same file, since their MD5 digests agree.
+  - type: paragraph
+    text: 2. SHA-256 has failed, since it disagrees with MD5.
+  - type: paragraph
+    text: 3. They differ, and they are a collision under MD5.
+  - type: paragraph
+    text: 4. Nothing can be said until a third function breaks the tie.
+  steps:
+  - do:
+    - type: paragraph
+      text: Start with the difference. One function applied to one input gives one digest.
+    why: Unequal SHA-256 digests mean unequal files.
+  - do:
+    - type: paragraph
+      text: Now read the MD5 digests. Two different inputs share one value.
+    why: That is what a collision is, and MD5 has practical collision weaknesses.
+  - do:
+    - type: paragraph
+      text: Set aside a vote between functions.
+    why: Agreement under a weak function cannot outweigh a difference under any function.
+  answer:
+  - type: paragraph
+    text: 3. They differ, and they are a collision under MD5.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A service may lock an account after 3 to 5 failures, for 60 minutes at most. A guesser starts
+      again as soon as each lock ends.
+  - type: paragraph
+    text: Which allowed setting gives the guesser the fewest tries in a day?
+  - type: paragraph
+    text: 1. 4 failures, then a lock of 60 minutes.
+  - type: paragraph
+    text: 2. 10 failures, then a lock of 24 hours.
+  - type: paragraph
+    text: 3. 3 failures, then a lock of 5 minutes.
+  - type: paragraph
+    text: 4. 5 failures, then a lock of 30 minutes.
+  steps:
+  - do:
+    - type: paragraph
+      text: Remove what is not allowed. Ten failures is above the limit and 24 hours is too long.
+    why: The fewest tries of all is no use if the setting breaks the rule.
+  - do:
+    - type: paragraph
+      text: Count tries a day as failures allowed times locks that fit in 24 hours.
+    why: 4 by 24 is 96, 3 by 288 is 864 and 5 by 48 is 240.
+  - do:
+    - type: paragraph
+      text: Compare the three.
+    why: A lower threshold does not help when the lock is short.
+  answer:
+  - type: paragraph
+    text: 1. 4 failures, then a lock of 60 minutes.
 traps:
 - id: where-checked
   wrong: Forgetting where a guess is tested.
