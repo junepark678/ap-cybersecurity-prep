@@ -1,0 +1,44 @@
+schema_version: 1
+skill: sat-m-am-04
+rev: 1
+title: Equivalent expressions
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Equivalent expressions have the same value at every allowed value of the letter. Multiply out, factor or combine, and carry each sign. To test a choice, put in an easy number such as x = 2.'
+  - type: paragraph
+    text: 'An identity is true for all x, so the x² terms, the x terms and the constants match one by one. Powers: multiply to get a power of a power, add to multiply, subtract to divide.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For all \(x\), \((x + 4)(2x - 3) = 2x^{2} + bx - 12\). What is \(b\)?'
+    steps:
+      - do: [{type: paragraph, text: 'Collect the two products that give x: \(-3x + 8x\).'}]
+        why: 'Every term of one bracket multiplies every term of the other.'
+      - do: [{type: paragraph, text: 'Match the x terms: \(b = 5\).'}]
+        why: 'The two sides are the same expression.'
+    answer: [{type: paragraph, text: '\(b = 5\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Write \(\frac{3}{x} - \frac{2}{x + 1}\) as one fraction.'
+    steps:
+      - do: [{type: paragraph, text: 'Use the denominator \(x(x + 1)\).'}]
+        why: 'Each numerator is multiplied by the other denominator.'
+      - do: [{type: paragraph, text: 'Numerator: \(3(x + 1) - 2x = x + 3\).'}]
+        why: 'The minus sign belongs to the whole second numerator.'
+    answer: [{type: paragraph, text: '\(\frac{x + 3}{x(x + 1)}\)'}]
+traps:
+  - id: sign
+    wrong: 'Lose a minus sign when a bracket is removed or a term is moved.'
+    right: 'Apply the sign to every term inside the bracket.'
+  - id: distribute
+    wrong: 'Multiply or divide only some of the terms.'
+    right: 'Each term of one factor meets each term of the other.'
+  - id: power
+    wrong: 'Mix up the exponent rules, or forget to square a number with its letter.'
+    right: 'Power of a power multiplies; same base adds or subtracts.'
+  - id: asked
+    wrong: 'Give another constant or quantity than the one asked.'
+    right: 'Reread the last line of the question.'
+checks: [sat-m-am-04-s07, sat-m-am-04-s08]
+see_also: []

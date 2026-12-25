@@ -1,0 +1,24 @@
+schema_version: 1
+id: twice
+kind: function-graph
+title: Graph of a line and a parabola
+window:
+  x:
+  - -4
+  - 6
+  y:
+  - -4
+  - 8
+grid:
+  step: 1
+curves:
+- id: parabola
+  expr: x^2-2*x-1
+  domain:
+  - -2
+  - 4
+- id: line
+  expr: -x+1
+  domain:
+  - -4
+  - 5

@@ -1,0 +1,156 @@
+schema_version: 1
+skill: sat-m-am-04
+reviews:
+- item: sat-m-am-04-t1h-031
+  rev: 1
+  hash: 38eea7db7bebdf0747c9992c25f514edac1682047e977718cfe6ff7b0bb87510
+  author: sonnet-5.6
+  solver: luna
+  given: '-73'
+  agrees: true
+  note: 'level: hard; ab=72 and negative factors minimize a+b at a=-1,b=-72, giving k=-73'
+  ruling: null
+- item: sat-m-am-04-t1h-017
+  rev: 1
+  hash: 45806775e8b0505092709d829a94fc3cdb945a99246306d2fd713f6573df3a57
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: medium; difference of squares gives (x-11)(x+3), so the smaller constant is -3'
+  ruling: null
+- item: sat-m-am-04-t1h-029
+  rev: 1
+  hash: 9ed701a2d891b8fe5fff799970037e670b8179c21dbef75b6f200fe13b3eda7b
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: hard; integer factor pairs of -24 yield eight distinct sums a+b'
+  ruling: null
+- item: sat-m-am-04-t1e-028
+  rev: 1
+  hash: 93eba55d6ff8852a1955004739f39723df28d78b58b802cdb988521a0db52657
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; combining like terms gives 9x squared+x-6, which is option D.'
+  ruling: null
+- item: sat-m-am-04-t1h-004
+  rev: 1
+  hash: 9f6546656928dc5e178c9b673ccabb23476da83d2b4b409ffb7ded075f7c9d48
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: medium; difference of squares gives (x+3)(x+9)=(x-(-3))(x-(-9)); greater constant is -3.'
+  ruling: null
+- item: sat-m-am-04-t1m-019
+  rev: 1
+  hash: b7f526e3ee42f9f27423e27366ecbb853705ad4ca5b3d386fb043acbf99c7809
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; exponent rules give 5 times 4 plus 4 minus 9=15.'
+  ruling: null
+- item: sat-m-am-04-t1m-020
+  rev: 1
+  hash: 34d3b9ac1ba366bed58a88579a7b3a57f4c14b7673a3a3c6018eb6b909cfb58f
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: easy; cross terms are 12x+20x, so k=32.'
+  ruling: null
+- item: sat-m-am-04-t1m-032
+  rev: 1
+  hash: 20bcbb10cfae24711f63476d050f9993265f5d6efdd2bbbdac382f1e41d5e560
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; factorization is (5x+1)(x-9), so x-9 is a factor.'
+  ruling: null
+- item: sat-m-am-04-t2e-007
+  rev: 1
+  hash: 5453020f5aae5ec53a412cf270198576220f26387f7bde924ab98a02c2cba22a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; numerator factors as (x-11)(x+7), simplifying to x-11 for x not equal -7.'
+  ruling: null
+- item: sat-m-am-04-t2h-036
+  rev: 1
+  hash: b75f195eb6eed9612208fe277d273201141728bef256931dbfa0889a1a691606
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; matching coefficients gives A+B=9 and 4A+5B=43, hence A=2.'
+  ruling: null
+- item: sat-m-am-04-t2h-040
+  rev: 1
+  hash: 8d74b8c8c6a4eaafae57a6cd054b9c8ca153473d04fafb53ff43a49ad00c0bc5
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; matching coefficients gives A+B=11 and A-B=1, hence B=5.'
+  ruling: null
+- item: sat-m-am-04-t2h-025
+  rev: 1
+  hash: 124742a015e846fba708065dd298cce4997e92552d2903607a9356d9b6d9d3ca
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: medium; (2x-1)(x+5)=2x squared+9x-5, leaving remainder -5.'
+  ruling: null
+- item: sat-m-am-04-t2m-015
+  rev: 1
+  hash: 64a7df9d8d56c1b757bfe753b0dd248d9afb97849997c884b455e97a560bad1c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; multiplying by 6/n gives 6P/n=a-b, so add b.'
+  ruling: null
+- item: sat-m-am-04-t2m-007
+  rev: 1
+  hash: b27ce82b43fee8eecd165009443b202baa76f692328a39e46095a766ea7ad77d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; multiplying by 2/m gives 2G/m=p-q, so add q.'
+  ruling: null
+- item: sat-m-am-04-t2m-010
+  rev: 1
+  hash: 72bfb662e88f8c95d7653148875fefbd56d2a0a6c7d49f12a354c25baad38dea
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; multiplying by 9/r gives 9M/r=s-t, so add t.'
+  ruling: null
+- item: sat-m-am-04-t2m-016
+  rev: 1
+  hash: 3a2f22fda533f69dfbedafbe0959fcc5606bd9848f2874ea462122ecd5e5d8eb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; multiplying by 2/d gives 2T/d=u-w, so add w.'
+  ruling: null
+- item: sat-m-am-04-t2m-003
+  rev: 1
+  hash: 8d77026e061a5af1f1d32473671b238bf552538f388b5eb945fd6db0f06c5d19
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; common numerator is 3(x-7)+7(x-2)=10x-35; domain excludes x=2,7.'
+  ruling: null

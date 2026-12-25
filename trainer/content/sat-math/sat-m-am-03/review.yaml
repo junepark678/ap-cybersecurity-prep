@@ -1,0 +1,156 @@
+schema_version: 1
+skill: sat-m-am-03
+reviews:
+- item: sat-m-am-03-t1m-001
+  rev: 1
+  hash: 8e56976b25cad7190ab65680a1107bafbe36b1303218df9fb6addd4e6729d68d
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; intersection equation x^2-2x-48=0 has roots 8 and -6'
+  ruling: null
+- item: sat-m-am-03-t2m-033
+  rev: 1
+  hash: 8181d592e7dcb34490acb3eeafc39a77810b9641cb325a78a12877f11c246a3f
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: medium; intersections have x=4,-1; positive x=4 gives y=-7 and x+y=-3'
+  ruling: null
+- item: sat-m-am-03-t1e-030
+  rev: 1
+  hash: fcae873f35bc6e5daedeef85e893a353ec1b56f507905cd98eecd34c146992e4
+  author: sonnet-5.6
+  solver: luna
+  given: '98'
+  agrees: true
+  note: 'level: easy; nonzero intersection solves 2x=14, so x=7 and y=98'
+  ruling: null
+- item: sat-m-am-03-t2e-027
+  rev: 1
+  hash: 13f904574b6741d1a7e33eb2ef245f929049813d652695e32d09455a258cffb4
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: easy; substituting x=2 gives y=4-2+5=7'
+  ruling: null
+- item: sat-m-am-03-t2m-040
+  rev: 1
+  hash: b07eec5e77a9b6ff9c6e7d8273e6a849e86ffe147029695ca4cb74f02071d5e8
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; intersections solve (x-8)^2=4, so points are 4 units apart horizontally'
+  ruling: null
+- item: sat-m-am-03-t2m-013
+  rev: 1
+  hash: 7da29c2c63e3ad188edcbb3c5b0911660619e3673b75cd21050b62ddf29020c7
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: medium; positive intersection is x=1 with y=-1, so xy=-1'
+  ruling: null
+- item: sat-m-am-03-t1e-024
+  rev: 1
+  hash: 4ccb72b4f17963d52b605c88d2f5a1c6501f03c0ea265631fb790c00c3d420b6
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: easy; x^2=-3x gives x=0,-3; the nonzero solution is -3'
+  ruling: null
+- item: sat-m-am-03-t1e-012
+  rev: 1
+  hash: 3267a5560770e5721dca94ac6523d238b59b0f027d498357c0d749308f2536fb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; equating gives roots 7 and -3; at x=7, y=3, matching (7,3).'
+  ruling: null
+- item: sat-m-am-03-t1h-028
+  rev: 1
+  hash: 764b066b8ce494891815ff50c065c0a72e719969d59397629c091ef17e1480fa
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: medium; the parabola minimum is at x=4 with y=-7, the sole horizontal tangent level.'
+  ruling: null
+- item: sat-m-am-03-t1m-013
+  rev: 1
+  hash: 0652e0f9157f018c022d581569ec69843a91f8def10f62f88e8588c846d17fc6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; equating gives x squared+2x+6=0 with negative discriminant, so zero real intersections.'
+  ruling: null
+- item: sat-m-am-03-t1m-028
+  rev: 1
+  hash: 3df743ad43e0e262ade951ca2665f0f199932dba08ccd55414556ea1ea57ef1c
+  author: sonnet-5.6
+  solver: luna
+  given: '-10'
+  agrees: true
+  note: 'level: medium; equating gives x squared+10x+9=0; the roots sum to -10.'
+  ruling: null
+- item: sat-m-am-03-t2e-022
+  rev: 1
+  hash: ce02483ff7ac983d18fb3ba45f47acdd981f7ce798187dea8ccd807471f2d58f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the parabola has minimum 2 and touches y=2 once.'
+  ruling: null
+- item: sat-m-am-03-t2h-015
+  rev: 1
+  hash: 0ad56b8303cce36b220e29e24eefba45d0e967e3768c9f6816faa340c99e8e46
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: hard; tangency needs (k-3)^2=16, so k=-1 or 7 and the greater is 7.'
+  ruling: null
+- item: sat-m-am-03-t2h-007
+  rev: 1
+  hash: 2f4357bcda671d8fea851141f9b16b72b44529e217d2542dd193d7a3c36a4398
+  author: sonnet-5.6
+  solver: luna
+  given: '-13'
+  agrees: true
+  note: 'level: hard; tangency gives (k+9)^2=16, so k=-5 or -13 and the smaller is -13.'
+  ruling: null
+- item: sat-m-am-03-t2h-034
+  rev: 1
+  hash: 7ce69c7f56180b8d7fa607cfeb160af5b3dab95849ba5bc28464387d607f384b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; y=(x+4)^2+3 intersects y=k twice exactly when k>3.'
+  ruling: null
+- item: sat-m-am-03-t2m-012
+  rev: 1
+  hash: c957547e95df8126cd61a46e9bb6f4a1d5c6e6d0f632cb33c4c4b8a5b4cfcf9c
+  author: sonnet-5.6
+  solver: luna
+  given: '27'
+  agrees: true
+  note: 'level: medium; intersections have x=7,-3; x>0 gives y=34 and y-x=27.'
+  ruling: null
+- item: sat-m-am-03-t2m-015
+  rev: 1
+  hash: 43329433671e64ddf89bf15a1ee8e9e7220d97227ee10324680155c907523f16
+  author: sonnet-5.6
+  solver: luna
+  given: '-6'
+  agrees: true
+  note: 'level: medium; equating gives roots x=3 and -6; the other x-coordinate is -6.'
+  ruling: null

@@ -1,0 +1,19 @@
+schema_version: 1
+id: cubic
+kind: function-graph
+title: Graph of a cubic function
+window:
+  x:
+  - -4
+  - 5
+  y:
+  - -6
+  - 10
+grid:
+  step: 1
+curves:
+- id: curve
+  expr: (x+2)*(x-1)*(x-3)
+  domain:
+  - -2.3
+  - 3.4

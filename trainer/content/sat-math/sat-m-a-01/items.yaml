@@ -1,0 +1,134 @@
+schema_version: 1
+skill: sat-m-a-01
+items:
+  - id: sat-m-a-01-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A rain barrel holding 300 liters of water is drained through a hose at a steady 12 liters per minute. The equation \(300 - 12t = 84\) can be used to find \(t\), the number of minutes until 84 liters are left.'
+      - type: paragraph
+        text: 'What does \(12t\) stand for in this equation?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The number of liters drained in \(t\) minutes'}], feedback: '12 liters leave each minute, so after t minutes 12 times t liters have left.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The number of liters left after \(t\) minutes'}], trap: other-quantity, feedback: 'What is left is the whole expression 300 - 12t, the starting amount less what has drained.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The number of liters drained in each minute'}], trap: partial-step, feedback: 'That is 12 alone. Multiplying by t counts every minute.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The number of minutes needed to drain 12 liters'}], trap: other-quantity, feedback: 'The 12 is a number of liters for each minute, not a number of liters to be drained once.'}
+    explanation:
+      - type: paragraph
+        text: 'The barrel starts with 300 liters and ends with 84, so the term taken away is what has drained: 12 liters in each of \(t\) minutes.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-01-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A community center charges $60 to rent a party room, plus $12 for each guest. Priya had a coupon for $24 off and paid $336 in all.'
+      - type: paragraph
+        text: 'How many guests did Priya pay for?'
+    answer:
+      kind: numeric
+      accept: ['25']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '21', trap: lost-sign, feedback: 'The coupon lowered the bill, so it is subtracted in the equation and added back when you solve.'}
+        - {value: '23', trap: partial-step, feedback: 'The coupon was left out. Without it the bill would have been $360.'}
+        - {value: '30', trap: partial-step, feedback: 'The $60 room charge was left out. It is paid once, before any guest is counted.'}
+    explanation:
+      - type: paragraph
+        text: 'With \(g\) guests, the room charge and the guest charges less the coupon make the amount paid.'
+      - {type: math-display, tex: '60 + 12g - 24 = 336'}
+      - {type: math-display, tex: '12g = 300'}
+      - {type: math-display, tex: 'g = 25'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_01:s02'}
+  - id: sat-m-a-01-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which equation has no solution?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '4(x - 2) = 4x - 2'}], feedback: 'The left side is 4x - 8. The x terms match and -8 is not -2, so no value of x works.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '4(x - 2) = 4x - 8'}], trap: early-match, feedback: 'Both sides are 4x - 8, so every value of x is a solution.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '4(x - 2) = 2x - 8'}], feedback: 'This gives 2x = 0. Zero is a number, so x = 0 is a solution.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '4(x - 2) = -4x + 8'}], trap: lost-sign, feedback: 'The x terms are 4x and -4x, which differ, so one value of x works.'}
+    explanation:
+      - type: paragraph
+        text: 'Every left side is \(4x - 8\). No solution needs a right side with the same \(4x\) and a different number, and only \(4x - 2\) has both.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_01:s03'}
+  - id: sat-m-a-01-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: math-display, tex: 'ax - 3a = 4x - 12'}
+      - type: paragraph
+        text: 'In this equation, \(a\) is a constant. Which statement must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(x = 3\) is a solution for every value of \(a\).'}], feedback: 'Putting 3 in for x makes both sides zero, whatever a is.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'There is exactly one solution for every value of \(a\).'}], trap: early-match, feedback: 'When a is 4 the two sides are the same, so every value of x works.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'There is no solution when \(a = 4\).'}], trap: early-match, feedback: 'Matching x terms is half of it. With a = 4 the numbers match too, since both are -12.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '\(x = -3\) is a solution for every value of \(a\).'}], trap: lost-sign, feedback: 'At x = -3 the left side is -6a and the right side is -24, equal only when a is 4.'}
+    explanation:
+      - type: paragraph
+        text: 'Each side has a common factor.'
+      - {type: math-display, tex: 'a(x - 3) = 4(x - 3)'}
+      - type: paragraph
+        text: 'At \(x = 3\) both sides are zero, so 3 always works. It is the only solution unless \(a = 4\), when every number works.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_01:s04'}
+  - id: sat-m-a-01-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'When \(\frac{2}{3}\) of a number is decreased by 4, the result is 10.'
+      - type: paragraph
+        text: 'What is twice the number?'
+    answer:
+      kind: numeric
+      accept: ['42']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '21', trap: other-quantity, feedback: 'This is the number itself. The question asks for twice the number.'}
+        - {value: '18', trap: lost-sign, feedback: 'Undoing a decrease of 4 means adding 4, so two thirds of the number is 14.'}
+        - {value: '56/3', feedback: 'To undo two thirds, divide by it, which means multiplying by three halves.'}
+    explanation:
+      - type: paragraph
+        text: 'With \(n\) for the number, add 4 to both sides, then multiply by \(\frac{3}{2}\).'
+      - {type: math-display, tex: '\frac{2}{3}n - 4 = 10'}
+      - {type: math-display, tex: 'n = 21'}
+      - type: paragraph
+        text: 'So twice the number is 42.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_01:s05'}
