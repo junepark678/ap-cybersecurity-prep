@@ -1,0 +1,102 @@
+schema_version: 1
+skill: bc-u1-limit-graph-table
+reviews:
+- item: bc-u1-limit-graph-table-t2m-034
+  rev: 1
+  hash: c1ea2006dba58d8d974873980c36bef5e62877821874469ab44b91680cb4da3f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: medium; both table rows approach zero proportionally, with f/g approaching 2 on each side.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: 'g changes sign at -3 and f does not: the quotients go to 2 on the left and to -2 on the right.
+      The solver missed the sign.'
+- item: bc-u1-limit-graph-table-t2h-015
+  rev: 1
+  hash: c4c9f9c9eaeb4e513c5a04a0e0bc87ba8b669276193ef3165ea2ef8ef72cb2d0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the one-sided f limits are 7 and 5, so both absolute differences approach 1.'
+  ruling: null
+- item: bc-u1-limit-graph-table-s04
+  rev: 1
+  hash: 50b6e246b6dc32e3e7cae55e6a988b55471775d9450d0e5b36e72ac93ecec28f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Nonexistence of the two individual limits does not determine their sum; cancellation
+    may or may not occur. Reread B. Question values: x=0, p and q.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t1e-007
+  rev: 1
+  hash: 423c578a55691a028816d4f0e84ab7d13263303cc3af9811a98c8b6dfb644f68
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: easy; Values approach -8 from both sides; the value at 5 is irrelevant. Question values:
+    x=5; nearby values approach -8.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t1e-017
+  rev: 1
+  hash: 17f555c1d5c416f47a1d7ac3e17153ad8e4ffcfeb19ee5637c4e37ed5f8e9fb8
+  author: sonnet-5.6
+  solver: luna
+  given: '-18'
+  agrees: true
+  note: 'level: easy; Apply limit laws: 5(-3)-4+1=-18. Question values: 5(-3)-4+1.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t1h-015
+  rev: 1
+  hash: 0aec76badd066802aac8915e6760f549e8b4ed232917d6bc90db02d506bf2f8b
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: hard; g(x) approaches 3 through values above 3, so use the right-hand behavior of f near
+    3; table estimate 6. Question values: g near x=-1 approaches 3; f near x=3.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t1h-033
+  rev: 1
+  hash: afde492f1a8a8d8c903453bb357bdc0266dfc19c0a559175df4380b121e08bc6
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; Solve the two linear equations: limits f=6 and g=2, product 12. Question values:
+    f+g=8 and f-g=4.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t1m-026
+  rev: 1
+  hash: 54db1c12f7968c940da50fb9c770b7bdef04ea96b6347f752bf9531e68245756
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; Table gives f->-8; multiply by g->-1. Question values: f->-8 and g->-1 at x=-4.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t1m-036
+  rev: 1
+  hash: 01a9a311db6fc45eebedc93c301c943f2ca8e995a9d6e5fde2568464d0a7aba0
+  author: sonnet-5.6
+  solver: luna
+  given: -2/5
+  agrees: true
+  note: 'level: easy; Substitute limits: ((-1)^2-3)/(-1+6)=-2/5. Question values: x=-3, f->-1, g->-6.'
+  ruling: null
+- item: bc-u1-limit-graph-table-t2e-011
+  rev: 1
+  hash: f8f09134696a48549cbde98f0fe8ed14ef056f84126e2815a0a1d982c09e03b1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; The nearby values approach -0.5 on each side; the x=4 value is irrelevant; reread
+    B. Question values: x=4; nearby values approach -0.5.'
+  ruling: null

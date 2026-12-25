@@ -1,0 +1,569 @@
+schema_version: 1
+skill: bc-u4-rate-meaning
+items:
+- id: bc-u4-rate-meaning-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The radius \(r\) of a lozenge dissolving in a glass is measured in millimeters, and the time \(t\) in minutes. At \(t = 3\), \(\frac{dr}{dt} = -0.5\).
+  - type: paragraph
+    text: What does this say?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At 3 minutes the radius is shrinking at 0.5 millimeters per minute.
+      feedback: The derivative is a rate at that instant, and its sign says the radius is getting smaller.
+    - id: b
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: At 3 minutes the radius is growing at 0.5 millimeters per minute.
+      feedback: A negative rate means the quantity is getting smaller.
+    - id: c
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: In the first 3 minutes the radius shrinks 0.5 millimeters each minute.
+      feedback: The derivative tells the rate at one instant, not the rate over the 3 minutes before it.
+    - id: d
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: In the first 3 minutes the radius grows 0.5 millimeters each minute.
+      feedback: A negative rate means shrinking, and it describes one instant only.
+  explanation:
+  - type: paragraph
+    text: \(\frac{dr}{dt}\) is in millimeters per minute. At the instant \(t = 3\) it is \(-0.5\), so the radius is decreasing at 0.5 millimeters per minute.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A bakery's cost of making \(x\) loaves in a day is \(C(x)\) dollars, where \(C\) is differentiable and \(C'(200) = 1.5\).
+  - type: paragraph
+    text: Which is the best reading of this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At 200 loaves, the cost is rising by about 1.50 dollars for each extra loaf.
+      feedback: The derivative is the cost per extra loaf at that level of output.
+    - id: b
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: At 200 loaves, the whole cost is about 1.50 dollars for the day.
+      feedback: 1.50 is a rate, in dollars per loaf, not the cost itself.
+    - id: c
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: Over the first 200 loaves, each loaf adds exactly 1.50 dollars to the cost.
+      feedback: \(C'(200)\) speaks only about output near 200.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: Over the first 200 loaves, the cost rises by 1.50 dollars altogether.
+      feedback: That reads a rate near one output as a total over all of them.
+  explanation:
+  - type: paragraph
+    text: \(C'(200)\) is in dollars per loaf. Near 200 loaves, one more loaf adds about 1.50 dollars.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The number of homes in a town with solar panels, \(N(t)\), is modeled by a twice differentiable function of the time \(t\) in years. During one year, \(N'(t) > 0\) and \(N''(t) < 0\).
+  - type: paragraph
+    text: Which describes that year?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The number of homes is rising, and it rises more slowly as the year goes on.
+      feedback: \(N' > 0\) means rising, and \(N'' < 0\) means the rate is falling.
+    - id: b
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: The number of homes is rising, and it rises more quickly as the year goes on.
+      feedback: \(N'' < 0\) means the rate of increase gets smaller.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: The number of homes is falling, and it falls more quickly as the year goes on.
+      feedback: \(N' > 0\), so the number is rising. \(N''\) tells about the rate, not the number.
+    - id: d
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: The number of homes is falling, and it falls more slowly as the year goes on.
+      feedback: \(N' > 0\), so the number is rising.
+  explanation:
+  - type: paragraph
+    text: The sign of \(N'\) tells whether \(N\) rises or falls. The sign of \(N''\) tells whether that rate grows or shrinks.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The depth of snow on a roof is \(h(t)\) centimeters at time \(t\) hours. All afternoon the snow gets shallower, and it loses depth faster and faster.
+  - type: paragraph
+    text: Which signs fit the afternoon?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(h'(t) < 0\) and \(h''(t) < 0\)
+      feedback: The depth falls, and the already negative rate becomes more negative.
+    - id: b
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(h'(t) < 0\) and \(h''(t) > 0\)
+      feedback: 'With \(h'''' > 0\) the negative rate rises toward 0: the loss slows down.'
+    - id: c
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(h'(t) > 0\) and \(h''(t) > 0\)
+      feedback: A shallower layer means the depth is falling.
+    - id: d
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(h'(t) > 0\) and \(h''(t) < 0\)
+      feedback: The word faster is about the size of the loss. The depth itself is falling.
+  explanation:
+  - type: paragraph
+    text: Shallower means \(h' < 0\). Losing depth faster means \(h'\) becomes more negative, so \(h'' < 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: On a mountain the air temperature is \(f(y)\) degrees Celsius at height \(y\) meters, and \(f\) has an inverse \(g\). Suppose \(g'(10) = -150\).
+  - type: paragraph
+    text: Which is the best reading of this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Where the air is at 10 degrees, height falls about 150 meters per degree of warming.
+      feedback: \(g\) takes a temperature and gives a height, so \(g'\) is in meters per degree.
+    - id: b
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Where the height is 10 meters, height falls about 150 meters per degree of warming.
+      feedback: The input of \(g\) is a temperature, so 10 is in degrees.
+    - id: c
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Where the air is at 10 degrees, temperature falls about 150 degrees per meter of climb.
+      feedback: That is the unit of a slope of \(f\). The inverse gives meters per degree.
+    - id: d
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Where the height is 10 meters, temperature falls about 150 degrees per meter of climb.
+      feedback: The input of \(g\) is a temperature, and its output is a height.
+  explanation:
+  - type: paragraph
+    text: '\(g(10)\) is the height where the temperature is 10 degrees. \(g''(10)\) is the change in that height for each degree: about 150 meters lower.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A burning candle has mass \(m(t) = 240 - 3t^{2}\) grams after \(t\) hours, for \(0 \le t \le 6\).
+  - type: paragraph
+    text: At what rate, in grams per hour, is the mass decreasing at \(t = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '24'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-24'
+      feedback: The question asks how fast the mass is decreasing, which is a positive number.
+      trap: wrong-direction
+    - value: '192'
+      feedback: That is the mass at 4 hours, not its rate of change.
+      trap: amount-for-rate
+    - value: '12'
+      feedback: That is the average rate over the first 4 hours.
+      trap: instant-not-span
+  explanation:
+  - type: paragraph
+    text: \(m'(t) = -6t\), so \(m'(4) = -24\). The mass is decreasing at 24 grams per hour.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s06
+- id: bc-u4-rate-meaning-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A sunflower is \(h(t) = 2t^{2} + 4t\) centimeters tall \(t\) weeks after a certain day.
+  - type: paragraph
+    text: How tall is it, in centimeters, when it is growing at 20 centimeters per week?
+  answer:
+    kind: numeric
+    accept:
+    - '48'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      feedback: That is the time in weeks. The question asks for the height then.
+      trap: amount-for-rate
+    - value: '880'
+      feedback: That is \(h(20)\). Here 20 is a rate, so solve \(h'(t) = 20\).
+      trap: amount-for-rate
+  explanation:
+  - type: paragraph
+    text: \(h'(t) = 4t + 4 = 20\) gives \(t = 4\), and \(h(4) = 48\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s07
+- id: bc-u4-rate-meaning-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The mass \(A(t)\) of a medicine in the blood, in milligrams after \(t\) hours, satisfies \(A'(t) = -0.2 A(t)\).
+  - type: paragraph
+    text: What is \(A''(t)\) at a time when \(A(t) = 40\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-1.6'
+      feedback: \(A'' = -0.2 A'\), and \(A'\) is negative, so the product is positive.
+      trap: wrong-direction
+    - value: '-8'
+      feedback: That is \(A'\). Differentiate once more.
+      trap: amount-for-rate
+    - value: '8'
+      feedback: That is how fast the mass falls. \(A''\) is how fast that rate changes.
+      trap: amount-for-rate
+  explanation:
+  - type: paragraph
+    text: \(A''(t) = -0.2 A'(t) = -0.2(-8) = 1.6\), in milligrams per hour each hour. The loss is slowing down.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s08
+- id: bc-u4-rate-meaning-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: In month 5 a company's revenue is rising at 30 thousand dollars per month, and its cost is rising at 45 thousand dollars per month.
+  - type: paragraph
+    text: At what rate, in thousands of dollars per month, is its profit changing then? Profit is revenue minus cost.
+  answer:
+    kind: numeric
+    accept:
+    - '-15'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '15'
+      feedback: The cost is rising faster than the revenue, so the profit is falling.
+      trap: wrong-direction
+    - value: '75'
+      feedback: Profit is revenue minus cost, so the rates are subtracted.
+      trap: wrong-direction
+  explanation:
+  - type: paragraph
+    text: \(P'(5) = R'(5) - C'(5) = 30 - 45 = -15\). Both revenue and cost rise, but the profit falls.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s09
+- id: bc-u4-rate-meaning-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: At a ferry dock, \(N(t)\) cars are waiting \(t\) minutes after noon. Ten minutes after noon, the line is getting shorter by 3 cars per minute.
+  - type: paragraph
+    text: Which equation says this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(N'(10) = -3\)
+      feedback: The line is shrinking, so the derivative is negative.
+    - id: b
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(N'(10) = 3\)
+      feedback: A shorter line means a negative rate.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(N(10) = -3\)
+      feedback: \(N(10)\) counts cars. A rate is a derivative.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(N(10) = 3\)
+      feedback: \(N(10) = 3\) says that 3 cars are waiting.
+  explanation:
+  - type: paragraph
+    text: The rate of change of the number of cars at \(t = 10\) is \(N'(10)\), and it is \(-3\) cars per minute.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A car's fuel economy at a steady speed of \(v\) kilometers per hour is \(E(v)\) kilometers per liter. The function \(E\) is differentiable and \(E'(80) = 0\).
+  - type: paragraph
+    text: Which must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At 80, the economy is changing at a rate of 0 kilometers per liter for each kilometer per hour of speed.
+      feedback: The rate of change of \(E\) with respect to speed is 0 there.
+    - id: b
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: At 80, the speed is changing at a rate of 0 kilometers per hour for each kilometer per liter of economy.
+      feedback: That turns the rate upside down. \(E'\) is a change of economy for each unit of speed.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: At 80, the car travels very few kilometers on each liter that it burns.
+      feedback: \(E'(80) = 0\) says nothing about the value \(E(80)\).
+    - id: d
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: At 80, the car has its greatest number of kilometers on each liter.
+      feedback: 'A slope of 0 alone does not make a greatest value: \(E\) could level off and then rise.'
+  explanation:
+  - type: paragraph
+    text: \(E'(80) = 0\) says that, to first order, \(E\) does not change as the speed moves from 80. By itself it does not give a greatest or a least value.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 30
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A gas is held in a cylinder with a piston. Its volume is \(V(P)\) liters when its pressure is \(P\) kilopascals.
+  - type: paragraph
+    text: What are the units of \(V'(P)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Liters per kilopascal
+      feedback: Units of the output over units of the input.
+    - id: b
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Kilopascals per liter
+      feedback: 'That is upside down: the pressure is the input.'
+    - id: c
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Liters times kilopascals
+      feedback: A derivative is a quotient of changes, not a product.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: Liters
+      feedback: That is the unit of the volume itself, not of its rate of change.
+  explanation:
+  - type: paragraph
+    text: A derivative has the units of the output, liters, per unit of the input, kilopascals.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

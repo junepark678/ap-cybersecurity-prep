@@ -1,0 +1,111 @@
+schema_version: 1
+skill: bc-u1-squeeze
+reviews:
+- item: bc-u1-squeeze-t2m-007
+  rev: 1
+  hash: 6c15a4b754f7b88f806ea63f76d1cba685c0b761aec11a6339e5ae838839e385
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; sin(4x)/x approaches 4, making the limit -4-20=-24.'
+  ruling: null
+- item: bc-u1-squeeze-s02
+  rev: 1
+  hash: 4e514ba15f0b0161d08ca37b6cceb6173e5c983e06920791add9d9d31015ef01
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Both cos(x) and sin(x)/x are even, so the positive-side inequality transfers to
+    negative x; reread A. Question values: 0<x<pi/2 and -pi/2<x<0.'
+  ruling: null
+- item: bc-u1-squeeze-s04
+  rev: 1
+  hash: 2a6d5a4c16526816a813529f1dd36d4d6c8243ce97180e67b13fba261d167d51
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; The bounds hold in a punctured neighborhood and both limits are 5; reread A. Question
+    values: x=2, bounds limit 5.'
+  ruling: null
+- item: bc-u1-squeeze-t1e-021
+  rev: 1
+  hash: 67d71adbb41d2c34807f4571bf30b9c04931a94ea668e0c2c9c4716eac4cc6c5
+  author: sonnet-5.6
+  solver: luna
+  given: 5/4
+  agrees: true
+  note: 'level: easy; tan(5x)/sin(4x) is asymptotic to 5x/(4x). Question values: tan(5x)/sin(4x), x=0.'
+  ruling: null
+- item: bc-u1-squeeze-t1h-035
+  rev: 1
+  hash: fc603616748bf446c13acaaf41e3125b51d63ad924fb22e1ebc215b6298503a9
+  author: sonnet-5.6
+  solver: luna
+  given: 39/8
+  agrees: true
+  note: 'level: medium; The first term tends to 7/8; the bounded oscillatory term times x^2 tends to zero;
+    add 4. Question values: sin(7x)/(8x), 4x^2 sin(6/x), x=0.'
+  ruling: null
+- item: bc-u1-squeeze-t1m-030
+  rev: 1
+  hash: 4e5fdd57008dc84264f0ce063bb6eef1c6ac80326d639335f12f8a18056ec655
+  author: sonnet-5.6
+  solver: luna
+  given: 5/4
+  agrees: true
+  note: 'level: medium; Numerator is asymptotic to 5x^2 and denominator to 4x^2. Question values: x sin(5x)/tan^2(2x),
+    x=0.'
+  ruling: null
+- item: bc-u1-squeeze-t2e-027
+  rev: 1
+  hash: 0139d84a063e6dd1e6934be2cb044c1caf7ef5cbe5cfb8e13bbdb243f7daa0c0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; At -2 bounds tend to -5 and -3, so no forced limit; if it exists it is between
+    them; reread A. Question values: x=-2, bounds -2x^2-5x-7 and x^2+7x+7.'
+  ruling: null
+- item: bc-u1-squeeze-t2e-005
+  rev: 1
+  hash: 0706b24063dbf91a55bf57848555be3049888d49efbea8567d03007ff89fb249
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Since |cos|<=1, the x^2 bounds both tend to -5; reread B. Question values: -5+3x^2
+    cos(9/x), 0<|x|<1.'
+  ruling: null
+- item: bc-u1-squeeze-t2h-007
+  rev: 1
+  hash: d18b0f6403cc5a126154946106e6b92503d27181c3baabbe48060a79eacb4b7b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; For x != -3 the quotient has absolute value at most 8, but may oscillate or converge
+    to different values; reread C. Question values: x=-3 and bound 8.'
+  ruling: null
+- item: bc-u1-squeeze-t2h-036
+  rev: 1
+  hash: 440649224054e701a971d5b6f05a633492e78baf5b89ebe102de865b239a04f9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; At a=-4 both bounds equal -3, so squeeze gives limit -3; reread B. Question values:
+    a=-4, bounds x+1 and x^2+9x+17.'
+  ruling: null
+- item: bc-u1-squeeze-t2m-005
+  rev: 1
+  hash: b6fdcb3a228005c6d3d39e2f8892ce22746c9de271cd261490a9663cd8a3d7be
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Bounds tend to -3/2 and -1/2, so a limit is not forced but if it exists lies between;
+    reread C. Question values: x->infinity, bounds (-3x+4)/(2x+4) and (-x^2-9)/(2x^2+4).'
+  ruling: null

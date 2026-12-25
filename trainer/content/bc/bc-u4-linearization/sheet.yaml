@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u4-linearization
+rev: 1
+title: Local linearization and tangent-line estimates
+minutes: 7
+key_idea:
+  - type: paragraph
+    text: 'Look first for a nearby point where the value and the slope are both easy. Then \(f(x) \approx f(a) + f''(a)(x - a)\).'
+  - type: paragraph
+    text: 'To tell the side, look at how the slope changes. If \(f''''\) is positive (\(f''\) rising), the line lies below the graph: an underestimate. If \(f''''\) is negative, it is an overestimate.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Estimate \(\sqrt{9.3}\) with a tangent line.'
+    steps:
+      - do: [{type: paragraph, text: 'Take \(a = 9\), where \(\sqrt{9} = 3\).'}]
+        why: 'The nearest perfect square.'
+      - do: [{type: paragraph, text: 'The slope of \(\sqrt{x}\) at 9 is \(\frac{1}{6}\).'}]
+        why: 'The derivative is \(\frac{1}{2\sqrt{x}}\).'
+      - do: [{type: paragraph, text: '\(3 + \frac{1}{6}(0.3) = 3.05\).'}]
+        why: 'Value plus slope times the change in x.'
+      - do: [{type: paragraph, text: 'The second derivative of \(\sqrt{x}\) is negative, so 3.05 is a little too large.'}]
+        why: 'The graph bends down, below its tangent line.'
+    answer: [{type: paragraph, text: 'About 3.05, an overestimate.'}]
+  - prompt:
+      - type: paragraph
+        text: 'A curve has \(\frac{dy}{dx} = x - y\) and passes through \((3, 1)\). Estimate \(y\) at \(x = 2.9\).'
+    steps:
+      - do: [{type: paragraph, text: 'The slope at \((3, 1)\) is \(3 - 1 = 2\).'}]
+        why: 'The equation gives the slope at a known point.'
+      - do: [{type: paragraph, text: '\(1 + 2(-0.1) = 0.8\).'}]
+        why: 'The change in x is negative.'
+    answer: [{type: paragraph, text: '0.8'}]
+traps:
+  - id: wrong-line
+    wrong: 'Give only the change, the value at the point, or the exact value, or mix two points.'
+    right: 'The estimate is the height of one tangent line at the new x.'
+  - id: wrong-slope
+    wrong: 'Use a slope from the wrong point or the wrong graph, or slip while differentiating.'
+    right: 'The slope is \(f''(a)\) at the point where the line touches.'
+  - id: wrong-step
+    wrong: 'Use x itself, or lose the sign of the change in x.'
+    right: 'The change is \(x - a\): negative to the left of \(a\).'
+  - id: over-under
+    wrong: 'Decide the side from the sign of the slope or the value.'
+    right: 'Only the bend decides: the sign of the second derivative, or whether the slope rises or falls.'
+checks: [bc-u4-linearization-s01, bc-u4-linearization-s07]
+see_also: []

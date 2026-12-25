@@ -1,0 +1,132 @@
+schema_version: 1
+skill: bc-u2-average-vs-instant
+reviews:
+- item: bc-u2-average-vs-instant-t2e-009
+  rev: 1
+  hash: 755754ed6ae2f9bffb36223aa3f2c6d870532ff353648d8c68d49c42280ed30d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; subtract endpoint values and divide by interval width 3.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t2e-004
+  rev: 1
+  hash: b8f3c5642e7a17b6ea7e3d9c40e9d542e5b6bb551e7fdd891b8342fc36626b85
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; (76-38)/(8-6)=19, so distance rose at 19 km/h on average.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t1h-016
+  rev: 1
+  hash: d0f931bec52f38aecc9713e5cfd1b763ff4ede6b3088744f34eb2642d0bccdd9
+  author: sonnet-5.6
+  solver: luna
+  given: '-38'
+  agrees: true
+  note: 'level: medium; f′(7)=-152 and the secant slope from 5 to 7 is -114.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t1m-032
+  rev: 1
+  hash: 03e2ec723545544154ad25818e225c807f1e128bf91a024e00bdaf81c30402c9
+  author: sonnet-5.6
+  solver: luna
+  given: -13/4
+  agrees: true
+  note: 'level: medium; use the nearest bracketing times 2 and 6: (31-44)/(6-2)=-13/4.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t2e-016
+  rev: 1
+  hash: 7960244f71453630ec1db8d93fb63ef03111bee006d42b3c44a65de1a7aef7ec
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; average rate is (f(9)-f(6))/(9-6).'
+  ruling: null
+- item: bc-u2-average-vs-instant-s02
+  rev: 1
+  hash: 81f3158c8540d2d07895669688266a876124bc68f874a52d9233ad17c09a4509
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; average distance rate 45 for 2 hours means net distance change 90 miles.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t2h-003
+  rev: 1
+  hash: 282f2c3b9ca372723afbbd0b42301b0940c33b691e8a1ffec1bd9bf19fb6827d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the interval slopes are 3, 4, 7, and 3 visitors per hour, so [4,8] is greatest.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t2m-007
+  rev: 1
+  hash: f8df9ed19dfda494049d0a3a51eef169d44d0d0725ef8dedb0225fdf5b9a90a5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; average slopes are 8 for g and 2 for f, while derivatives at 3 are 11 and 2.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t1e-031
+  rev: 1
+  hash: 0f9664331af881d8cbeac035df53d85bffb646edb40b65e38ebbf1554f258898
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; (V(8)-V(4))/(8-4)=(48-36)/4=3 L/min.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t1e-034
+  rev: 1
+  hash: efebeb0b69f053c54cb57a5623c929be7dd6219c0d5f0b4fdf73f789e1a0dfe6
+  author: sonnet-5.6
+  solver: luna
+  given: '-17'
+  agrees: true
+  note: 'level: easy; (f(7)-f(5))/2=(-83+49)/2=-17. Question values: f(5)=-49, f(7)=-83.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t1h-012
+  rev: 1
+  hash: 5c7afca62bd881df09fe8c5dc3cf0ba4855cd3871781dfbff811e699bc7200a9
+  author: sonnet-5.6
+  solver: luna
+  given: 3/5
+  agrees: true
+  note: 'level: medium; Combine changes: 9(4)+(-5)(6)=6 over total length 10. Question values: [1,5] rate
+    9 and [5,11] rate -5.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t1m-039
+  rev: 1
+  hash: e220fe3bac5f068005b1ca6cd5896b1dc5f6e5cde1e5f5c493370b9d6bc28400
+  author: sonnet-5.6
+  solver: luna
+  given: '-109'
+  agrees: true
+  note: 'level: easy; Differentiate f: -3x^2-1; evaluate at 6. Question values: f(x)=-x^3-x, x=6.'
+  ruling: null
+- item: bc-u2-average-vs-instant-t2h-020
+  rev: 1
+  hash: 200e05ebe66b83375656eaac4140c6781fad6a0af2444420a11fce9808ae280b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Expand f(5+h)-f(5) and divide by h to get -37-3h; reread B. Question values: f=-3x^2-7x,
+    [5,5+h].'
+  ruling: null
+- item: bc-u2-average-vs-instant-t2m-031
+  rev: 1
+  hash: ce9dc549a58b9daab3c18790b4bc6d491e8a01857ffa21f212b44e99f844ce29
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Average slope is (77-20)/3=19 and f''(7)=25; reread D. Question values: f=2x^2-3x,
+    [4,7].'
+  ruling: null

@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u1-squeeze
+rev: 1
+title: Squeeze theorem and standard trigonometric limits
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'Look at the angle. If it goes to 0, pair each sine or tangent with its own angle: \(\frac{\sin u}{u} \to 1\), \(\frac{1 - \cos u}{u^{2}} \to \frac{1}{2}\).'
+  - type: paragraph
+    text: 'If a wave runs on without end, bound it between \(-1\) and 1. If the factor in front goes to 0, the squeeze theorem gives the limit: both bounds must tend to one value.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find \(\lim_{x \to 0} \frac{\sin(5x)}{x^{2} + 2x}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Factor the bottom: \(x(x + 2)\).'}]
+        why: 'The sine needs an \(x\) of its own.'
+      - do: [{type: paragraph, text: 'Write \(\frac{\sin(5x)}{x} \cdot \frac{1}{x + 2}\).'}]
+        why: 'The first factor tends to 5, because \(\frac{\sin 5x}{5x} \to 1\).'
+      - do: [{type: paragraph, text: 'The second factor tends to \(\frac{1}{2}\).'}]
+        why: 'Nothing is left that goes to 0 in it.'
+    answer: [{type: paragraph, text: '\(\frac{5}{2}\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find \(\lim_{x \to 0} x^{2} \cos\left(\frac{3}{x}\right)\).'
+    steps:
+      - do: [{type: paragraph, text: 'The cosine has no limit, so the product rule for limits does not apply.'}]
+        why: 'As \(x \to 0\), the angle \(\frac{3}{x}\) runs on without end.'
+      - do: [{type: paragraph, text: 'But \(-1 \le \cos \le 1\) gives \(-x^{2} \le x^{2} \cos\left(\frac{3}{x}\right) \le x^{2}\).'}]
+        why: '\(x^{2}\) is never negative, so multiplying keeps the order.'
+      - do: [{type: paragraph, text: 'Both bounds tend to 0.'}]
+        why: 'That is what the squeeze theorem needs.'
+    answer: [{type: paragraph, text: '0'}]
+traps:
+  - id: argument-not-matched
+    wrong: 'Use a standard limit without matching the angle: drop a square, a half or a coefficient.'
+    right: 'Write \(u\) for the whole angle and give the function exactly \(u\), or \(u^{2}\), in the bottom.'
+  - id: quotient-taken-as-one
+    wrong: 'Take every sine quotient as 1, or every 0 over 0 as 0.'
+    right: '\(\frac{\sin u}{u} \to 1\) only when the bottom is the angle. Find how fast each part goes to 0.'
+  - id: bounds-do-not-meet
+    wrong: 'Use bounds that do not tend to one value, or only one bound.'
+    right: 'Two bounds near the point, with the same limit there.'
+  - id: oscillation-misjudged
+    wrong: 'Decide an oscillating term from the wave alone.'
+    right: 'The wave is bounded. The factor in front decides: to 0, fixed or growing.'
+checks: [bc-u1-squeeze-s03, bc-u1-squeeze-s05]
+see_also: []

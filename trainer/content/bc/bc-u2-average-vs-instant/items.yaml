@@ -1,0 +1,109 @@
+schema_version: 1
+skill: bc-u2-average-vs-instant
+items:
+  - id: bc-u2-average-vs-instant-s01
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/climb.svg
+        sha256: 7e448abfedfb27f46f7ce161a8e39dd50e4c899bccc588ca74e30abd914fe134
+        alt: 'Graph of f in four straight segments for x from 0 to 6: flat, steeply up, gently down, up.'
+        long_description: 'The graph of f is made of straight segments: from (0, 2) to (1, 2), closed at its left end; from (1, 2) to (2, 6); from (2, 6) to (4, 5); from (4, 5) to (6, 8), closed at its right end.'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'For which number \(b\), with \(0 < b \le 6\), is the average rate of change of \(f\) on \([0, b]\) greatest?'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '6', feedback: 'At \(b = 6\) the value of \(f\) is greatest, but the change is spread over 6 units: the average rate is only 1.', trap: change-not-divided}
+        - {value: '1.5', feedback: 'That is inside the steepest segment. The average from 0 is still rising there, because the segment is steeper than the average so far.', trap: average-for-instant}
+        - {value: '1', feedback: 'On \([0, 1]\) the graph is flat, so the average rate is 0.', trap: wrong-interval}
+    explanation:
+      - type: paragraph
+        text: 'The average rate on \([0, b]\) is the slope of the line from \((0, 2)\) to the point at \(b\). Turning that line about \((0, 2)\), it is steepest when it reaches the corner \((2, 6)\), with slope 2.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_average_vs_instant:s01'}
+  - id: bc-u2-average-vs-instant-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'On a two-hour drive, the average rate of change of a car''s distance from its start was 45 miles per hour.'
+      - type: paragraph
+        text: 'Which of these must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'At the end of the drive, the car was 90 miles from its start.'}], feedback: 'The average rate times the length of the time is the change.'}
+        - {id: b, correct: false, trap: average-for-instant, content: [{type: paragraph, text: 'The speedometer read 45 miles per hour at the 1-hour mark.'}], feedback: 'The average says nothing about any one chosen moment.'}
+        - {id: c, correct: false, trap: average-for-instant, content: [{type: paragraph, text: 'The speedometer never read more than 45 miles per hour.'}], feedback: 'An average allows faster stretches balanced by slower ones.'}
+        - {id: d, correct: false, trap: values-averaged, content: [{type: paragraph, text: 'The car drove 45 miles in the first hour.'}], feedback: 'The two hours need not be alike.'}
+    explanation:
+      - type: paragraph
+        text: 'An average rate of change is a total change divided by the time. It fixes the change, \(45 \cdot 2 = 90\) miles, and nothing about single moments or single hours.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u2-average-vs-instant-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For \(f(x) = x^{2}\), the average rate of change on \([1, b]\) equals the instantaneous rate of change at \(x = 4\).'
+      - type: paragraph
+        text: 'What is \(b\)?'
+    answer:
+      kind: numeric
+      accept: ['7']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '8', feedback: 'The average rate on \([1, b]\) is \(b + 1\), not \(b\).', trap: wrong-interval}
+        - {value: '3', feedback: 'The average rate is \(\frac{b^{2} - 1}{b - 1} = b + 1\), and the rate at 4 is \(f''(4) = 8\).', trap: average-for-instant}
+        - {value: '4', feedback: 'The average over an interval is not the rate at its end.', trap: average-for-instant}
+    explanation:
+      - type: math-display
+        tex: '\frac{b^{2} - 1}{b - 1} = b + 1 = f''(4) = 8 \quad \Rightarrow \quad b = 7'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_average_vs_instant:s03'}
+  - id: bc-u2-average-vs-instant-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) has \(f(2) = 7\), and its average rate of change on \([2, 5]\) is \(4\).'
+      - type: paragraph
+        text: 'What is \(f(5)\)?'
+    answer:
+      kind: numeric
+      accept: ['19']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '11', feedback: 'The rate 4 holds for each of 3 units: the change is 12.', trap: change-not-divided}
+        - {value: '12', feedback: 'That is the change. Add it to \(f(2)\).', trap: change-not-divided}
+        - {value: '27', feedback: 'The change is the rate times the width \(5 - 2\), not times 5.', trap: wrong-interval}
+    explanation:
+      - type: math-display
+        tex: 'f(5) = f(2) + 4 \cdot (5 - 2) = 19'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_average_vs_instant:s04'}
