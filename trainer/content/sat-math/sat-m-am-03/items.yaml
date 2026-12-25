@@ -1291,8 +1291,9 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: x > 0
-      feedback: The one solution is at x = m/2, which is negative when m is.
+        tex: c < 0
+      feedback: One solution needs m² − 4c = 0, so 4c is a square and cannot be negative.
+      trap: sign
     - id: d
       correct: false
       content:
