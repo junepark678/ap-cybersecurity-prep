@@ -144,6 +144,19 @@ def _fee_model(rng: Random) -> Draft:
     if each == fixed:
         raise Reject("two different charges")
     total = fixed + each * n
+    # The solutions of the key and of the six wrong equations below, in that order. Two
+    # equations with one solution count as the same option (16m + 32 = 80 and 32m - 16 = 80).
+    solutions = [
+        Fraction(n),
+        Fraction(total - each, fixed),
+        Fraction(total + fixed, each),
+        Fraction(total + each, fixed),
+        Fraction(total, each + fixed),
+        Fraction(total, each),
+        Fraction(total, each) - fixed,
+    ]
+    if len(set(solutions)) < len(solutions):
+        raise Reject("two of the equations have the same solution")
 
     def equation(left: str) -> str:
         return f"{left} = {total}"
@@ -1100,12 +1113,16 @@ TEMPLATES = [
 
 
 def _guests(q) -> Fraction:
+    if q.stem[-1]["text"] != "How many guests did Priya pay for?":
+        raise ValueError("another quantity is asked")
     fee, each, off, paid = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
     (guests,) = [n for n in range(1000) if fee + each * n - off == paid]
     return Fraction(guests)
 
 
 def _none_of_four(q) -> str:
+    if q.stem[-1]["text"] != "Which equation has no solution?":
+        raise ValueError("another question is asked")
     options = q.options.items()
     (found,) = [ident for ident, content in options if _status(*formulas(content)) == "none"]
     return found
@@ -1114,6 +1131,8 @@ def _none_of_four(q) -> str:
 def _always(q) -> str:
     """Each statement about ax - 3a = 4x - 12, tried over many values of a."""
     (tex,) = formulas(q.stem[:1])
+    if not q.stem[-1]["text"].endswith("Which statement must be true?"):
+        raise ValueError("another question is asked")
     left, right = mathread.read_equation(tex)
     constants = range(-20, 21)
 

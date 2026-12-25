@@ -187,7 +187,9 @@ def _point_on(rng: Random) -> Draft:
     a, b = _pair(rng)
     x, y = c.nonzero(rng, -7, 8), c.nonzero(rng, -7, 8)
     total = a * x + b * y
-    others = ((y, x), (x, -y), (-y, -x))
+    # Each of the four is another one exchanged and another one with both signs turned, so the
+    # options alone do not single out the key.
+    others = ((y, x), (-x, -y), (-y, -x))
     if abs(x) == abs(y) or not total or abs(total) > 90:
         raise Reject("four different points")
     if any(a * u + b * v == total for u, v in others):
@@ -208,7 +210,7 @@ def _point_on(rng: Random) -> Draft:
             (
                 option((x, y), "Both numbers put into the equation make it true.", True),
                 option((y, x), f"{gives(y, x)} x comes first.", trap="wrong-variable"),
-                option((x, -y), gives(x, -y), trap="lost-sign"),
+                option((-x, -y), gives(-x, -y), trap="lost-sign"),
                 option((-y, -x), gives(-y, -x), trap="lost-sign"),
             )
         ),
@@ -628,38 +630,58 @@ def _meaning(rng: Random) -> Draft:
 # -- t2, medium --------------------------------------------------------------------
 
 # (the opening, what x counts, what y counts)
+# (the story, the first things, the second things, the sizes of one, what multiplies a size,
+#  whether the first is the larger, the largest total, the largest change that is asked about)
 TRADES = (
     (
         "A cook has ${total} to spend on rice, at ${a} per bag, and beans, at ${b} per bag, and "
         "spends all of it.",
         "bags of rice",
         "bags of beans",
+        (2, 12),
+        1,
+        False,
+        400,
+        30,
     ),
     (
         "A crew paints for exactly {total} hours. Each door takes {a} hours and each window takes "
         "{b} hours.",
         "doors",
         "windows",
+        (2, 5),
+        1,
+        False,
+        120,
+        12,
     ),
     (
         "A truck carries exactly {total} kilograms in large crates of {a} kilograms each and small "
         "crates of {b} kilograms each.",
         "large crates",
         "small crates",
+        (2, 12),
+        5,
+        True,
+        3000,
+        30,
     ),
 )
 
 
 def _trade(rng: Random) -> Draft:
-    opening, firsts, seconds = rng.choice(TRADES)
-    a, b = rng.sample(range(2, 13), 2)
+    opening, firsts, seconds, sizes, scale, ordered, most, widest = rng.choice(TRADES)
+    a, b = rng.sample(range(sizes[0], sizes[1] + 1), 2)
+    if ordered and a < b:
+        a, b = b, a  # a "large" crate is the heavier one
     step = rng.randint(2, 5)
     g = Fraction(a, b)
     more = b // _common_divisor(a, b) * step
     fewer = g * more
     total = a * more * rng.randint(2, 4) + b * rng.randint(2, 9)
-    if more > 40 or fewer > 60 or total > 600 or a % b == 0 or b % a == 0:
+    if more > widest or fewer > 60 or total * scale > most or a % b == 0 or b % a == 0:
         raise Reject("a whole trade")
+    a, b, total = a * scale, b * scale, total * scale
     return Draft(
         stem=[
             paragraph(opening.format(total=total, a=a, b=b)),
@@ -1059,7 +1081,13 @@ def _solve_trade(q: Printed) -> Fraction:
     opening, asked = q.stem[0]["text"], q.stem[-1]["text"]
     numbers = [int(n) for n in re.findall(r"\d+", opening)]
     total, a, b = numbers
-    more = int(re.search(r"increased by (\d+),", asked)[1])
+    found = re.fullmatch(
+        r"If the number of .+ is increased by (\d+), by how much must the number of .+ decrease\?",
+        asked,
+    )
+    if not found:
+        raise ValueError(f"unknown question: {asked}")
+    more = int(found[1])
 
     def seconds(firsts):
         return Fraction(total - a * firsts, b)
@@ -1201,6 +1229,8 @@ def _also_on(q) -> str:
     point, equation = formulas(q.stem[:1])
     if point != "(r, s)":
         raise ValueError("another point is given")
+    if q.stem[-1]["text"] != "Which point must also lie on this graph?":
+        raise ValueError("another question is asked")
     a, b, k = _coefficients(equation)
 
     def fits(tex: str) -> bool:

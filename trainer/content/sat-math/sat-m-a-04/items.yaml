@@ -211,30 +211,31 @@ items:
     tags: {lo: [], code: null}
     passage: null
     stem:
-      - {type: math-display, tex: 'ax + by = 5'}
-      - {type: math-display, tex: 'bx - ay = 12'}
+      - {type: math-display, tex: 'ax + by = 11'}
+      - {type: math-display, tex: 'bx - ay = 16'}
       - type: paragraph
         text: 'In this system, \(a\) and \(b\) are constants, and the solution \((x, y)\) is \((3, -2)\).'
       - type: paragraph
         text: 'What is the value of \(a\)?'
     answer:
       kind: numeric
-      accept: ['3']
+      accept: ['5']
       tolerance: null
       entry: sat
       unit: null
       near:
         - {value: '2', trap: other-quantity, feedback: 'This is b. The question asks for a.'}
-        - {value: '39/5', trap: lost-sign, feedback: 'In the second equation, a times -2 is taken away, which gives plus 2a.'}
-        - {value: '-9/5', trap: lost-sign, feedback: 'In the first equation, b times -2 is -2b.'}
+        - {value: '3', trap: other-quantity, feedback: 'This is x in the solution. The question asks for the constant a.'}
+        - {value: '13', trap: lost-sign, feedback: 'In the second equation, a times -2 is taken away, which gives plus 2a.'}
+        - {value: '1/5', trap: lost-sign, feedback: 'In the first equation, b times -2 is -2b.'}
     explanation:
       - type: paragraph
         text: 'The solution makes both equations true. Put in 3 for \(x\) and -2 for \(y\), which leaves a system in \(a\) and \(b\).'
-      - {type: math-display, tex: '3a - 2b = 5'}
-      - {type: math-display, tex: '2a + 3b = 12'}
+      - {type: math-display, tex: '3a - 2b = 11'}
+      - {type: math-display, tex: '2a + 3b = 16'}
       - type: paragraph
         text: 'Three times the first plus twice the second removes \(b\).'
-      - {type: math-display, tex: '13a = 39'}
-      - {type: math-display, tex: 'a = 3'}
+      - {type: math-display, tex: '13a = 65'}
+      - {type: math-display, tex: 'a = 5'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_04:s08'}

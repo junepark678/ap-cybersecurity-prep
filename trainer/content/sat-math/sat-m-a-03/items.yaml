@@ -99,7 +99,7 @@ items:
         - {id: a, correct: true, content: [{type: math-inline, tex: '(r + 2, s - 3)'}], feedback: 'The two changes add 6 to 3x and take 6 from 2y, so the total stays 12.'}
         - {id: b, correct: false, content: [{type: math-inline, tex: '(r + 3, s - 2)'}], trap: upside-down, feedback: 'This adds 9 and takes away 4, so the left side becomes 17.'}
         - {id: c, correct: false, content: [{type: math-inline, tex: '(r + 2, s + 3)'}], trap: lost-sign, feedback: 'Both changes raise the left side, to 24. On a falling line y drops when x rises.'}
-        - {id: d, correct: false, content: [{type: math-inline, tex: '(r - 2, s - 3)'}], trap: lost-sign, feedback: 'Both changes lower the left side, to 0. When x drops, y has to rise.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(r + 3, s + 2)'}], trap: upside-down, feedback: 'This adds 9 and 4, so the left side becomes 25. The steps are the wrong way round, and y has to drop.'}
     explanation:
       - type: paragraph
         text: 'The slope of the line is \(-\frac{3}{2}\). So every step of 2 to the right goes with a step of 3 down, from any point on it.'

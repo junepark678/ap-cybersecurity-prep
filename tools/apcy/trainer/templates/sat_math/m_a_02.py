@@ -587,6 +587,8 @@ def _meaning(rng: Random) -> Draft:
     s = r * whole
     rate = rng.random() < 0.5
     n = r if rate else s
+    if whole == r:
+        raise Reject("the amount is gone after as many units as it loses in one")
     feedback = (
         "The number beside the variable is the change in one unit of time.",
         "The constant is the value when the time is 0.",
@@ -1119,7 +1121,8 @@ def _graph(q) -> str:
     """The rule that passes through every point the figure's description names."""
     (figure,) = [block for block in q.stem if block["type"] == "figure"]
     points = re.findall(r"\((-?\d+), (-?\d+)\)", figure["long_description"])
-    if len(points) < 2 or "Which equation defines" not in q.stem[-1]["text"]:
+    asked = r"Which equation defines the linear function \(f\)?"
+    if len(points) < 2 or q.stem[-1]["text"] != asked:
         raise ValueError("the figure or the question is not what the check reads")
 
     def fits(content) -> bool:

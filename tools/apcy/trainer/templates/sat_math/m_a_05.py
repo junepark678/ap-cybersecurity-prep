@@ -374,10 +374,16 @@ def _point_constant(rng: Random) -> Draft:
     )
 
 
+STRIP = r"Which of these describes all values of \(k\) for which the system has no solution?"
+
+
 def _strip(rng: Random) -> Draft:
     """y above one line and below a parallel one: for which k is there no point?"""
     m, b = c.nonzero(rng, -5, 6), c.nonzero(rng, -12, 12)
-    above, below = rng.choice(((">", "<"), (GE, "<"), (">", LE), (GE, LE)))
+    # Both signs closed in half of the draws: otherwise "or equal" is right three times in four.
+    above, below = (
+        (GE, LE) if rng.random() < 0.5 else rng.choice(((">", "<"), (GE, "<"), (">", LE)))
+    )
     moving_top = rng.random() < 0.5  # which boundary carries k
     if abs(m) == 1 or abs(b) == 1:
         raise Reject("plain lines")
@@ -392,7 +398,7 @@ def _strip(rng: Random) -> Draft:
     edge = f"At k = {b} the two boundaries are one line, and " + (
         "both signs include it, so the system then has solutions."
         if both
-        else "one sign leaves it out, so the system then has no solution."
+        else "a strict sign leaves its points out, so the system then has no solution."
     )
     way = "The boundaries are the wrong way round: solutions exist on this side."
 
@@ -404,7 +410,7 @@ def _strip(rng: Random) -> Draft:
             math(lines[0], display=True),
             math(lines[1], display=True),
             paragraph(r"In this system of inequalities, \(k\) is a constant."),
-            paragraph(r"For which values of \(k\) does the system have no solution?"),
+            paragraph(STRIP),
         ],
         answer=Choices(
             (
@@ -421,6 +427,14 @@ def _strip(rng: Random) -> Draft:
                 "must stay over:"
             ),
             math(f"k {key} {b}", display=True),
+            paragraph(
+                f"At \\(k = {b}\\) the two boundaries are one line. "
+                + (
+                    "Both signs include that line, so its points are solutions."
+                    if both
+                    else "A strict sign leaves that line out, so no point is left."
+                )
+            ),
         ],
         identity=f"strip {m} {b} {above} {below} {moving_top}",
     )
@@ -489,6 +503,8 @@ def _limit_inequality(rng: Random) -> Draft:
     story, v, counted, upper, fixed_in, each_in, limit_in = rng.choice(LIMITS)
     fixed, each = rng.randint(*fixed_in), rng.randint(*each_in)
     limit = rng.randint(*limit_in) // 5 * 5
+    if fixed == each:
+        raise Reject("exchanging the two numbers changes nothing")
     right, wrong = (LE, GE) if upper else (GE, LE)
 
     def option(rate: int, start: int, sign: str, feedback: str, correct=False, trap=None):
@@ -879,7 +895,7 @@ def solve_solve(q: Printed):
         y = int(re.search(r"The point \\\(\(k, (-?\d+)\)\\\)", q.stem[-2]["text"])[1])
         fits = [k for k in range(-300, 301) if c.holds(tex, x=k, y=y)]
         return Fraction(min(fits) if found[1] == "least" else max(fits))
-    if text == r"For which values of \(k\) does the system have no solution?":
+    if text == STRIP:
         return _judge_strip(q)
     raise ValueError(f"unknown question: {asked}")
 
@@ -928,17 +944,18 @@ def _judge_limit(q: Printed) -> list[str]:
     if not upper and "at least" not in story:
         raise ValueError("no limit in the story")
 
-    def allowed(total: int) -> bool:
-        return total <= limit if upper else total >= limit
-
-    edge = (limit - fixed) // each
-    counts = range(max(edge - 4, 0), edge + 5)
+    # A model is judged as an expression. Over whole numbers alone, two different models can
+    # allow the same counts (10 + 8n and 8 + 10n both stay within 30 up to n = 2).
+    wanted = "<=" if upper else ">="
     right = []
     for ident, content in q.options:
         (tex,) = formulas(content)
-        ((left, _, _),) = c.relations(tex)
+        ((left, name, bound),) = c.relations(tex)
         (var,) = left.variables
-        if all(c.holds(tex, **{var: n}) == allowed(fixed + each * n) for n in counts):
+        if name == wanted and all(
+            c.value(left, **{var: n}) - c.value(bound, **{var: n}) == fixed + each * n - limit
+            for n in (0, 1, 2)
+        ):
             right.append(ident)
     return right
 
@@ -968,18 +985,17 @@ def _judge_two(q: Printed) -> list[str]:
     first_word, second_word = re.findall(r"at most|at least", story)
     p, q_, n, money = map(int, re.findall(r"\d+", story))
 
-    def allowed(word: str, value: int, limit: int) -> bool:
-        return value <= limit if word == "at most" else value >= limit
-
-    pairs = [(x, y) for x in range(0, 111) for y in range(0, 111)]
+    # Each inequality is judged as an expression. Over whole numbers alone, exchanged
+    # coefficients can allow the same pairs (10x + 11y and 11x + 10y with at most 10 items).
+    signs = {"at most": "<=", "at least": ">="}
+    wanted = [((1, 1, -n), signs[first_word]), ((p, q_, -money), signs[second_word])]
     right = []
     for ident, content in q.options:
-        first, second = formulas(content)
-        if all(
-            (c.holds(first, x=x, y=y) and c.holds(second, x=x, y=y))
-            == (allowed(first_word, x + y, n) and allowed(second_word, p * x + q_ * y, money))
-            for x, y in pairs
-        ):
+        found = []
+        for tex in formulas(content):
+            ((left, name, bound),) = c.relations(tex)
+            found.append((c.linear_form(left, bound, ("x", "y")), name))
+        if found == wanted:
             right.append(ident)
     return right
 
@@ -1084,6 +1100,9 @@ def _region(q) -> str:
 def _table_count(q) -> Fraction:
     (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
     (tex,) = formulas(q.stem[-1:])[-1:]
+    asked = r"How many of the pairs \((x, y)\) in the table are solutions to \("
+    if not q.stem[-1]["text"].startswith(asked):
+        raise ValueError("another question is asked")
     return Fraction(sum(c.holds(tex, x=int(x[2:-2]), y=int(y[2:-2])) for x, y in rows))
 
 
@@ -1092,6 +1111,8 @@ def _constant_range(q) -> str:
     tex = formulas(q.stem[:1])[0]
     if "greater than 5 satisfies" not in q.stem[0]["text"]:
         raise ValueError("another set of numbers is named")
+    if q.stem[-1]["text"] != r"Which of these describes all possible values of \(n\)?":
+        raise ValueError("another question is asked")
     above_five = [5 + Fraction(1, 10**6), 6, 7, 50, 10**6]
     values = [-20, -10, -7, -6, -5, 0, 10]
 

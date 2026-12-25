@@ -45,7 +45,7 @@ items:
         - {id: a, correct: true, content: [{type: math-inline, tex: 'f(x) = -2x + 6'}], feedback: 'The line starts at 6 on the y-axis and drops 2 for each step of 1 to the right.'}
         - {id: b, correct: false, content: [{type: math-inline, tex: 'f(x) = -2x + 3'}], trap: input-output, feedback: '3 is where the line meets the x-axis. The constant is the height on the y-axis.'}
         - {id: c, correct: false, content: [{type: math-inline, tex: 'f(x) = -\frac{1}{2}x + 6'}], trap: input-output, feedback: 'The slope is upside down: the line drops 2 for 1 step across, not 1 for 2 steps.'}
-        - {id: d, correct: false, content: [{type: math-inline, tex: 'f(x) = 2x + 6'}], trap: lost-sign, feedback: 'The line falls from left to right, so the slope is negative.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'f(x) = -\frac{1}{2}x + 3'}], trap: input-output, feedback: 'Both numbers are off. The constant is the height on the y-axis, 6, and the line drops 2 for 1 step across.'}
     explanation:
       - type: paragraph
         text: 'The line meets the y-axis at 6, which is the constant. From (0, 6) to (3, 0) it drops 6 while moving 3 to the right, a slope of \(-2\).'
@@ -95,8 +95,8 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: '0'}], feedback: 'The slope is -1, so the rule is p + q minus x, which is 0 at x = p + q.'}
         - {id: b, correct: false, content: [{type: math-inline, tex: 'p + q'}], trap: input-output, feedback: 'This is f(0). The input asked for is p + q, the other way round.'}
-        - {id: c, correct: false, content: [{type: math-inline, tex: '-(p + q)'}], trap: lost-sign, feedback: 'The constant of the rule is p + q, not its opposite, so the two terms cancel here.'}
-        - {id: d, correct: false, content: [{type: math-inline, tex: '2(p + q)'}], trap: lost-sign, feedback: 'The slope is -1, not 1: as the input rises from p to q, the output falls from q to p.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '-(p + q)'}], trap: partial-step, feedback: 'This is the slope -1 times the input, with the constant left out. The rule is -x + (p + q).'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '2(p + q)'}], trap: lost-sign, feedback: 'This adds the input to the constant p + q. The slope is -1, so the input is taken away from it.'}
     explanation:
       - type: paragraph
         text: 'The slope is the change in output over the change in input.'
