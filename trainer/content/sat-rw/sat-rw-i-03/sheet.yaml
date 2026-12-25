@@ -45,21 +45,21 @@ worked:
       - type: paragraph
         text: "First: “Some students say that they prefer the long tables.”"
       - type: paragraph
-        text: "Second: “Noise readings began falling months before the round tables arrived, and fell no faster afterward.”"
+        text: "Second: “In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own.”"
       - type: paragraph
         text: "Third: “The hall with round tables is still louder than the school library.”"
       - type: paragraph
         text: "Fourth: “Fewer students can sit at each round table than sat at each long one.”"
     steps:
-      - do: [{type: paragraph, text: "Say what the explanation needs: the quiet should arrive with the tables, not before."}]
-        why: "A cause cannot come after its effect has started."
+      - do: [{type: paragraph, text: "Say what the explanation needs: nothing else that could quiet the hall should have changed at the same time."}]
+        why: "When two things change at once, the timing cannot say which one did the work."
       - do: [{type: paragraph, text: "Take each finding in turn. A preference is not a noise level, and the library is not the comparison that matters."}]
         why: "Neither bears on why the hall changed."
       - do: [{type: paragraph, text: "Smaller tables might even explain how round tables cut noise. That helps the explanation."}]
         why: "A finding that supplies a mechanism does not weaken the claim."
-      - do: [{type: paragraph, text: "The early fall in noise shows the change was already under way."}]
-        why: "It removes the reason for crediting the tables."
-    answer: [{type: paragraph, text: "“Noise readings began falling months before the round tables arrived, and fell no faster afterward.”"}]
+      - do: [{type: paragraph, text: "The youngest classes left the shared lunch in the same week, which could have quieted the hall by itself."}]
+        why: "It offers another cause that arrived along with the tables."
+    answer: [{type: paragraph, text: "“In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own.”"}]
 traps:
   - id: off-claim
     wrong: "Choosing a statement because it is true, or about the same subject, although it does not bear on the claim."
