@@ -31,7 +31,7 @@ worked:
         why: "What follows shows how far the author is willing to go with the worry."
       - do: [{type: paragraph, text: "Name the job: it admits a little, then the text argues back."}]
         why: "A verb of your own is harder to argue yourself out of."
-      - do: [{type: paragraph, text: "Test each choice. Nothing says health gets worse, so “bad for their riders’ health” goes too far. The distance comes in the next sentence, not this one. “No basis” clashes with “They do take out some of it.”"}]
+      - do: [{type: paragraph, text: "Test each choice. Nothing says health gets worse, so “bad for their riders’ health” goes too far. Riding farther comes in the next sentence, not this one. “No basis” clashes with “They do take out some of it.”"}]
         why: "One choice overshoots, one belongs to another sentence and one reverses this one."
     answer: [{type: paragraph, text: "It grants part of a worry before showing that it is not the whole story."}]
   - prompt:
