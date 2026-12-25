@@ -1069,7 +1069,7 @@ items:
         - id: c
           correct: false
           content: [{type: paragraph, text: "The house number"}]
-          feedback: "Flat 4 of number 12 has become number 124."
+          feedback: "Apartment 4 at number 12 has become number 124."
         - id: d
           correct: false
           content: [{type: paragraph, text: "The count"}]

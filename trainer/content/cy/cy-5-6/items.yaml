@@ -494,7 +494,7 @@ items:
         columns: ["Sheet", "Holds", "Rounds need it"]
         rows:
           - ["1", "client door codes", "yes"]
-          - ["2", "bus timetable", "yes"]
+          - ["2", "bus schedule", "yes"]
           - ["3", "old sick notes", "no"]
           - ["4", "staff lunch orders", "no"]
     stem:
@@ -510,7 +510,7 @@ items:
         - id: b
           correct: true
           content: [{type: paragraph, text: "Sheet 2"}]
-          feedback: "The rounds depend on it, and a public timetable harms nobody by being seen."
+          feedback: "The rounds depend on it, and a public schedule harms nobody by being seen."
         - id: c
           correct: false
           content: [{type: paragraph, text: "Sheet 3"}]

@@ -617,7 +617,7 @@ items:
     tags: {lo: ["5.1.C"], code: "1.C"}
     passage:
       - {type: paragraph, text: "Thieves have taken a community theater’s laptop. Before the theft, this is where its files were."}
-      - {type: paragraph, text: "The price list was on the laptop and on the shared drive. The seating plan was on the laptop and on an office USB stick. The cast notes were on the laptop and nowhere else. The rota was on the shared drive."}
+      - {type: paragraph, text: "The price list was on the laptop and on the shared drive. The seating plan was on the laptop and on an office USB stick. The cast notes were on the laptop and nowhere else. The roster was on the shared drive."}
     stem:
       - {type: paragraph, text: "Which file’s availability has the theater lost?"}
     answer:
@@ -638,7 +638,7 @@ items:
           feedback: "The stick in the office still has it."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The rota"}]
+          content: [{type: paragraph, text: "The roster"}]
           feedback: "It was not on the laptop."
     explanation:
       - {type: paragraph, text: "Availability is lost when the people who need the data can no longer get at it."}

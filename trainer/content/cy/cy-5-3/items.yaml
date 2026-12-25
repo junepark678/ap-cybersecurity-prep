@@ -561,7 +561,7 @@ items:
         rows:
           - ["client list", "256 bits"]
           - ["minutes", "192 bits"]
-          - ["rota", "128 bits"]
+          - ["roster", "128 bits"]
     stem:
       - {type: paragraph, text: "Which command start should encrypt the minutes?"}
     answer:
@@ -571,7 +571,7 @@ items:
         - id: a
           correct: false
           content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -d"}]}]
-          feedback: "-d decrypts, and 128 bits is the rota’s length."
+          feedback: "-d decrypts, and 128 bits is the roster’s length."
         - id: b
           correct: true
           content: [{type: paragraph, text: [{code: "openssl enc -aes-192-cbc -e"}]}]
@@ -579,7 +579,7 @@ items:
         - id: c
           correct: false
           content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -e"}]}]
-          feedback: "128 bits is the length for the rota."
+          feedback: "128 bits is the length for the roster."
         - id: d
           correct: false
           content: [{type: paragraph, text: [{code: "openssl enc -aes-256-cbc -e"}]}]
@@ -1395,10 +1395,10 @@ items:
       - {type: paragraph, text: "This server logs each openssl enc run by its direction, input and output, and other commands as typed."}
       - type: log
         rows:
-          - {n: 1, text: "01:50 cleaner -e rota rota-aes"}
+          - {n: 1, text: "01:50 cleaner -e roster roster-aes"}
           - {n: 2, text: "02:00 cleaner -d payroll-aes tmp7"}
           - {n: 3, text: "02:05 manager cp payroll-aes usb7"}
-          - {n: 4, text: "08:30 clerk   -d rota-aes rota"}
+          - {n: 4, text: "08:30 clerk   -d roster-aes roster"}
     stem:
       - {type: paragraph, text: "Which entry shows a readable copy of the payroll being made?"}
     answer:
@@ -1417,11 +1417,11 @@ items:
         - id: c
           correct: false
           content: [{type: paragraph, text: "The 08:30 entry"}]
-          feedback: "That decrypts the rota, not the payroll."
+          feedback: "That decrypts the roster, not the payroll."
         - id: d
           correct: false
           content: [{type: paragraph, text: "The 01:50 entry"}]
-          feedback: "That encrypts the rota."
+          feedback: "That encrypts the roster."
     explanation:
       - {type: paragraph, text: "Read the direction and the input file. The name of the output tells nothing."}
     origin: {kind: authored, author: sonnet-5.6}
