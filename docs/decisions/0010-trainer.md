@@ -460,7 +460,7 @@ export interface LearnerState {
 }
 ```
 
-`n` is the number of counted records, answers and evidence alike, and `misses` is how many of them were wrong. `flagged` holds the items whose latest flag is on. `recent` holds the programs of the last 50 answers, oldest first. `openSets` holds, for each device, the latest set it started that has no `set_end`. `lastT` is the `t` of the latest counted record.
+`n` is the number of counted records, answers and evidence alike, and `misses` is how many of them were wrong. `flagged` holds the items whose latest flag is on. `recent` holds the programs of the last 50 answers, oldest first. `openSets` holds, for each device, the latest set it started that has no `set_end`. Starting a new set first writes `set_end` with `left` for this device's open one, so it is not offered again. `lastT` is the `t` of the latest counted record.
 
 For each counted answer or evidence record of a skill, in `(t, id)` order, with weight `w`:
 
@@ -488,16 +488,18 @@ export interface Pick { item: string; rev: number; skill: string; why: 'due' | '
 export function nextPick(state: LearnerState, index: TrainerIndex, plan: SetPlan, done: readonly DoneAnswer[], asOf: number): Pick | null;
 ```
 
-1. **Retry.** A skill missed 3 questions ago in this set comes back once, one level easier, as a different item.
-2. **Program.** Among those switched on, the one furthest below its share of the last 50 answers. A program counts double from 21 days before its exam date through the date, and normally after it. Dates are compared as UTC calendar days. A set that names a program or skills stays within them.
+A skill is a candidate only if it has a pickable item (rule 6).
+
+1. **Retry.** A skill missed 3 questions ago in this set comes back once, one level easier, as a different item. A retry without a pickable item is dropped.
+2. **Program.** Among those switched on, the one furthest below its share of the last 50 answers: the largest `w / (sum of w) - count / length`, where `w` is the program's weight and the second term is 0 for an empty history. A program's weight is 1 and counts double from 21 days before its exam date through the date, and normally after it. Dates are compared as UTC calendar days. A set that names a program or skills stays within them.
 3. **Slot.** The rhythm `weak, due, weak, new, due, weak, due, new, weak, stretch` by position. An empty slot tries weak, due, new, stretch in that order.
    Weak: `n` of 3 or more and not solid, lowest strength first. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then curriculum order, so a new skill soon has the three answers its estimate needs. Stretch: solid and not due.
 4. **Interleave.** Not the skill of either of the last two questions, unless the set was started for chosen skills. If that leaves nothing in any slot, allow the older of the two, then both, then take the next program by the ranking of rule 2. The result is null only when no allowed program has a pickable item [C14].
 5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. If a level is empty, take the nearest lower, then higher.
 6. **Item.** Never-seen items first. Then the least recently seen that is at least 30 days old, or 3 days after a miss. Then the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
-7. **Ties** break by FNV-1a (32-bit, `Math.imul`) of `set + candidate id`.
+7. **Ties** break by FNV-1a (32-bit, `Math.imul`) of `set + candidate id`, where the candidate id is that of the program, skill or item. The lowest hash wins.
 
-Placement: at most 12 questions a program and at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose rate `P` is nearest 0.5, ties in curriculum order. The skill is the one in the group with the fewest answers, ties in curriculum order. Difficulty runs per group: medium first, one level up after a right answer and one down after a miss. Skippable at any point. Its answers are ordinary `answer` records.
+Placement: a placement set names its program and has at most 12 questions, at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose rate `P` is nearest 0.5. Distances within 1e-9 of each other are a tie, and ties go in curriculum order. The skill is the one in the group with the fewest answers in `done`, then the lowest `n`, then curriculum order. Difficulty runs per group: medium first, one level up after a right answer and one down after a miss. Skippable at any point. Its answers are ordinary `answer` records.
 
 ### 3.10 Module boundaries
 
@@ -543,6 +545,8 @@ Round 1, 2026-12-25, on `7cce29ac2`. The orchestrator ruled.
 
 - Accepted: whole-file reads (S3), `replace` with an expected size (S4), comparing lines and not ids to notice a copied installation (S5) and to find records in the folder (S6), remembering a file only once its lines are stored (S7, without a periodic re-read, since each launch reads everything), dropping an answered draft (S8), storing every line (S9, by a simpler import rule).
 - Rejected: naming every record in a reset. A record made before the reset that arrives after it is covered (S1), which is what the learner asked for. A device restored from a backup after a reset (S2) is kept rare by leaving the Android app out of backups, and is a known limit.
+
+Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found no loop and no lost or doubled answer in the revised pass. Six small gaps in the picker and placement rules (R12 to R17) are settled in 3.8 and 3.9.
 
 ## 6. Corrections to the approved plan
 
