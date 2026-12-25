@@ -68,7 +68,9 @@ def _lock(arguments: argparse.Namespace) -> int:
     for skill in check.select(bank, arguments.paths, report):
         if not _well_formed(skill, report, "not locked"):
             continue
-        report.problems += write_lock(bank, skill).problems
+        written = write_lock(bank, skill)
+        report.problems += written.problems
+        report.warnings += [note for note in written.warnings if note not in report.warnings]
     return _finish(report, "Trainer locks written")
 
 
