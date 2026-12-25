@@ -473,3 +473,85 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: sat-rw-e-02-s07
+  rev: 1
+  hash: 9851745713704bca57fe4e2bad52a67045cb00ea659130db3daf463f9b5eb347
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s24
+  rev: 1
+  hash: ece9b9ef09d14b32695a591de420160b9cf8ffb51cbfe58d46d38e14817f7654
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s31
+  rev: 1
+  hash: dad3e9b1035fea0c2271b1f242c8522780b92bb368d4f2a338e6ae3f811fadb7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s32
+  rev: 1
+  hash: bfbf4cb7cd1907763568a49ab4bb2b0a615516244e411f320c8b3b35cca40926
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s47
+  rev: 1
+  hash: fcbc88fee2c7209a1a2eb671ca17a76da0e450f1893c0aba27fb0ab49495c609
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: b. level: medium; ''Furthermore'' can add the lead-strip problem as another
+    detail about the roof, but ''In particular'' more clearly introduces an instance of the preceding
+    statement that trouble occurs where the roof meets something else.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The chimney strip is one of the places just named, not a further one.
+- item: sat-rw-e-02-s48
+  rev: 1
+  hash: a3edb1a97122a14cedfcfa47d2170092aeb270e484a37a3c5adc55985a00af03
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s49
+  rev: 1
+  hash: 9a8161ed48a9622de12e25a1d0b336d95194a9d85ce463687a8a534371f25b11
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s60
+  rev: 1
+  hash: b8a5cfa170b6f0bff919df4d35ce9dcc2a63b12bb8104e02b5c78664ae38ecea
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: hard; ''Instead'' can mark the contrast between the night-blooming
+    flower and a hypothetical flower that waits for daylight, though ''Indeed'' more directly introduces
+    evidence for why night blooming suits its visitors.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The daytime blossom is only imagined; the flower does not open then in place of opening at night.

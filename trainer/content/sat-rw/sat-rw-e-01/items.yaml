@@ -635,8 +635,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-01-s27
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
@@ -653,7 +653,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Balloon flights before and after 20 storms showed that ozone levels above the valley rise after them."}], feedback: "This stretches a rise near the ground to all the air above the valley.", trap: wrong-strength}
       - {id: b, correct: false, content: [{type: paragraph, text: "Readings at greater heights were much the same before and after the 20 storms that the team studied."}], feedback: "This covers the heights that did not change and never reports a rise.", trap: half-goal}
-      - {id: c, correct: false, content: [{type: paragraph, text: "After most of the 20 storms, balloon flights recorded higher ozone in the air close to the ground."}], feedback: "It says where the rise was recorded but not what happened elsewhere, so a reader may suppose ozone rose higher up too.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "After most of the 20 storms, balloon flights recorded higher ozone in the air close to the ground."}], feedback: "It says where the rise was recorded but not what happened elsewhere, so a reader may suppose ozone rose higher up too.", trap: half-goal}
       - {id: d, correct: true, content: [{type: paragraph, text: "Ozone near the ground rose after most of the storms, while readings higher up stayed much the same."}], feedback: "The rise and the place where it did not appear are both stated."}
   explanation: [{type: paragraph, text: "Saying where something happened is not the same as saying where it did not. The goal asks for the rise and for the heights it did not reach."}]
   origin: {kind: authored, author: sonnet-5.6}

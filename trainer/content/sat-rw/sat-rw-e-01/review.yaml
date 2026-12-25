@@ -451,3 +451,97 @@ reviews:
   agrees: true
   note: 'level: easy'
   ruling: null
+- item: sat-rw-e-01-s17
+  rev: 1
+  hash: f5f9ffe9004aab2b7a39e3c6ae58f65ad4e4bb2945a1ce2bab0822f464976f75
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; A overstates the felling year, since the notes allow early 1789; D explains that
+    the matched ring was the last ring under the bark, so the date identifies felling rather than only
+    a minimum.'
+  ruling: null
+- item: sat-rw-e-01-s20
+  rev: 1
+  hash: 8cb60ccbcbbb5ffb58a08c2d1e55cbe0afbfcbb7683549d406e5aac91cd8dce2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-01-s26
+  rev: 1
+  hash: f6278775fc22a3d0bce4e06b95987b6e273573318568d97c05c27cd7acb2027a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-01-s27
+  rev: 1
+  hash: 8c69a00d7af37269b80a8689ddf3ac4eabc85fea2dd160640793e053c96f4ad7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-01-s29
+  rev: 1
+  hash: 7068272660a1d982b3fe41b0bec178c92c1b987b91c620ff9d8457b3c1d69a46
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-01-s30
+  rev: 1
+  hash: b2b308975c3fd1874140fc2c9322f9e80b4b569ee68a0e4fc7aaf6ed2376961a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; D incorrectly says the microbes turn pulp sugar into flavor compounds; the notes
+    say the seed''s enzymes make precursor compounds, which become chocolate flavor during roasting.'
+  ruling: null
+- item: sat-rw-e-01-s34
+  rev: 1
+  hash: 63df627e84a232119a1c8f2bf39b3771f52a0350bf8f02a740dbf6427b6c3021
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-01-s39
+  rev: 1
+  hash: 6b16cc9013f9740b8414148f815aaee79288b4cfdaef89205754b5749b517c45
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; comparing percentages tests whether an individual loan was more likely to be late
+    despite the higher total number of loans.'
+  ruling: null
+- item: sat-rw-e-01-s40
+  rev: 1
+  hash: 1e2557c310134e79d18e2a4dbad43e76048c0498c1f44653b08a9ec1b05c9026
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-01-s51
+  rev: 1
+  hash: b9b39aaf1db13069d1ca300278ac1e48a7cd515345e26c0a23fc6f317775bb7f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
