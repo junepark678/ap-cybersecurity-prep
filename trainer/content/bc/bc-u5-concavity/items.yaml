@@ -1,0 +1,597 @@
+schema_version: 1
+skill: bc-u5-concavity
+items:
+- id: bc-u5-concavity-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - &id001
+    type: figure
+    src: figures/derivative-zigzag.svg
+    sha256: 525d8cc05792072756acb225f6ef2a4777e62e0195607298bf17df62b8db045f
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (−3, −1), (−1, 3), (2, −3), (4, 1) and (6, 1), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [−3, 6].
+  - type: paragraph
+    text: The graph of \(f'\), the derivative of a function \(f\), is shown for \(-3 \le x \le 6\).
+  - type: paragraph
+    text: Which gives all the intervals on which the graph of \(f\) is concave up?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \((-3, -1)\) and \((2, 4)\)
+      feedback: \(f'\) rises on these two intervals, so \(f''\) is positive there.
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \((-1, 2)\)
+      feedback: \(f'\) falls here, so the graph of \(f\) is concave down.
+    - id: c
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \((-2.5, 0.5)\) and \((3.5, 6)\)
+      feedback: This is where \(f'\) is positive, so \(f\) increases. Concavity depends on whether \(f'\) rises.
+    - id: d
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \((-3, -2.5)\) and \((0.5, 3.5)\)
+      feedback: This is where \(f'\) is negative, so \(f\) decreases. Concavity depends on whether \(f'\) rises or falls.
+  explanation:
+  - type: paragraph
+    text: 'The graph of \(f\) is concave up where \(f''\) increases: from \(-3\) to \(-1\) and from 2 to 4. After \(x = 4\) the graph of \(f''\) is level.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s01
+- id: bc-u5-concavity-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - *id001
+  - type: paragraph
+    text: The graph of \(f'\), the derivative of a function \(f\), is shown for \(-3 \le x \le 6\).
+  - type: paragraph
+    text: How many points of inflection does the graph of \(f\) have on \((-3, 6)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      trap: slope-not-height
+      feedback: This counts the zeros of \(f'\). A point of inflection is where \(f'\) changes from rising to falling or back.
+    - value: '1'
+      feedback: \(f'\) turns twice, once at \(x = -1\) and once at \(x = 2\).
+  explanation:
+  - type: paragraph
+    text: The direction of \(f'\) changes at \(x = -1\) and at \(x = 2\). At \(x = 4\) it stops rising and stays level, so \(f''\) does not change sign there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s02
+- id: bc-u5-concavity-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - &id002
+    type: figure
+    src: figures/second-derivative.svg
+    sha256: 24cb1a8618c3149c4ebd663aeb29d2fe6db9937c7dbf0322818e5eb1b3ae9dff
+    alt: Graph of the second derivative of f, made of line segments.
+    long_description: The graph of f″ is drawn through the points (−3, 2), (−1, 0), (1, 2), (3, −2), (5, 0) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f″, the second derivative of f, on [−3, 6].
+  - type: paragraph
+    text: Here it is the second derivative \(f''\) that is drawn, for \(-3 \le x \le 6\).
+  - type: paragraph
+    text: At how many values of \(x\) in \((-3, 6)\) does the concavity of the graph of \(f\) change?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      trap: zero-not-change
+      feedback: At \(x = -1\) and \(x = 5\) the graph of \(f''\) touches the axis and turns back. The sign of \(f''\) does not change there.
+    - value: '2'
+      trap: zero-not-change
+      feedback: These are the places where \(f''\) is zero without changing sign.
+  explanation:
+  - type: paragraph
+    text: \(f''\) is zero at \(-1\), 2 and 5. It changes sign only at \(x = 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s03
+- id: bc-u5-concavity-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - *id002
+  - type: paragraph
+    text: The graph of \(f''\), the second derivative of a function \(f\), is shown for \(-3 \le x \le 6\).
+  - type: paragraph
+    text: Which statement about the graph of \(f\) at \(x = -1\) is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It has no point of inflection there, because \(f''\) is positive on both sides.
+      feedback: A zero of \(f''\) without a change of sign gives no point of inflection.
+    - id: b
+      correct: false
+      trap: zero-not-change
+      content:
+      - type: paragraph
+        text: It has a point of inflection there, because \(f''(-1) = 0\).
+      feedback: '\(f''''(-1) = 0\) is not enough: \(f''''\) has to change sign.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It has a relative minimum there, because \(f''\) has one.
+      feedback: A minimum of \(f''\) says nothing about where \(f\) is least.
+    - id: d
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: It is concave down to the left of \(-1\), because \(f''\) is decreasing there.
+      feedback: Concavity follows the sign of \(f''\), and \(f''\) is positive there.
+  explanation:
+  - type: paragraph
+    text: \(f''\) falls to 0 at \(x = -1\) and rises again, so it is positive on both sides and the graph of \(f\) is concave up on both sides.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - *id001
+  - type: paragraph
+    text: 'A second function is built from \(f\), whose derivative is graphed above: \(g(x) = f(x) + x^{2}\).'
+  - type: paragraph
+    text: Which gives all the intervals on which the graph of \(g\) is concave up?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \((-3, -1)\) and \((2, 6)\)
+      feedback: \(g'' = f'' + 2\), and the slope of \(f'\) is greater than \(-2\) on these intervals.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \((-3, -1)\) and \((2, 4)\)
+      feedback: This is where \(f\) is concave up. The term \(x^{2}\) adds 2 to the second derivative.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \((-3, 6)\)
+      feedback: On \((-1, 2)\) the slope of \(f'\) is \(-2\), so \(g'' = 0\) there and the graph of \(g\) is a line piece.
+    - id: d
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \((-1, 2)\)
+      feedback: Here \(g''(x) = -2 + 2 = 0\).
+  explanation:
+  - type: paragraph
+    text: '\(g'''' = f'''' + 2\). The slopes of \(f''\) are 2, \(-2\), 2 and 0, so \(g''''\) is 4, 0, 4 and 2: positive except on \((-1, 2)\), where the graph of \(g\) is straight.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s05
+- id: bc-u5-concavity-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these functions satisfies \(f''(0) = 0\) and has no point of inflection at \(x = 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f(x) = x^{4}\)
+      feedback: \(f''(x) = 12x^{2}\) is zero at 0 and positive on both sides.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(x) = x^{3}\)
+      feedback: \(f''(x) = 6x\) changes sign at 0, so this one has a point of inflection.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(x) = x^{5}\)
+      feedback: \(f''(x) = 20x^{3}\) changes sign at 0.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(x) = \sin x\)
+      feedback: \(f''(x) = -\sin x\) changes sign at 0.
+  explanation:
+  - type: paragraph
+    text: A point of inflection needs a change of sign of \(f''\). For \(x^{4}\) the second derivative \(12x^{2}\) is zero at 0 without changing sign.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is twice differentiable, \(f'(3) = 0\), and \(f''(3) = -4\).
+  - type: paragraph
+    text: Which statement about \(f\) is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) has a relative maximum at \(x = 3\).
+      feedback: The tangent is level and the graph is concave down there.
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \(f\) has a relative minimum at \(x = 3\).
+      feedback: With \(f''(3) < 0\) the graph is concave down, so the level point is a top.
+    - id: c
+      correct: false
+      trap: zero-not-change
+      content:
+      - type: paragraph
+        text: The graph of \(f\) has a point of inflection at \(x = 3\).
+      feedback: That needs \(f''\) to change sign, and \(f''(3)\) is not even 0.
+    - id: d
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \(f\) is decreasing at \(x = 3\).
+      feedback: \(f'(3) = 0\). The negative second derivative says that \(f'\) is decreasing.
+  explanation:
+  - type: paragraph
+    text: '\(f''(3) = 0\) and \(f''''(3) < 0\): by the second derivative test \(f\) has a relative maximum at 3.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) satisfies \(f'(x) = x f(x) - 4\) for all \(x\), and \(f(2) = 2\).
+  - type: paragraph
+    text: Which statement about \(f\) is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) has a relative minimum at \(x = 2\).
+      feedback: \(f'(2) = 0\), and \(f''(2) = f(2) + 2f'(2) = 2 > 0\).
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \(f\) has a relative maximum at \(x = 2\).
+      feedback: \(f''(2) = 2\) is positive, so the graph is concave up there.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) has neither a maximum nor a minimum at \(x = 2\).
+      feedback: \(f'(2) = 0\) and \(f''(2)\) is not 0, so the second derivative test decides.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is increasing at \(x = 2\).
+      feedback: \(f'(2) = 2 \cdot 2 - 4 = 0\).
+  explanation:
+  - type: paragraph
+    text: '\(f''(2) = 2 \cdot 2 - 4 = 0\). Differentiate with the product rule: \(f''''(x) = f(x) + x f''(x)\), so \(f''''(2) = 2\). Level and concave up: a relative minimum.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = \frac{x}{x^{2} + 3}\). How many points of inflection does the graph of \(f\) have?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: \(x = 0\) is also a zero of \(f''\), and \(f''\) changes sign there.
+    - value: '1'
+      feedback: \(f''\) also changes sign where \(x^{2} = 9\).
+    - value: '0'
+      feedback: \(f''(x) = \frac{2x\left(x^{2} - 9\right)}{\left(x^{2} + 3\right)^{3}}\) changes sign three times.
+  explanation:
+  - type: paragraph
+    text: \(f''(x) = \frac{2x\left(x^{2} - 9\right)}{\left(x^{2} + 3\right)^{3}}\). The denominator is positive, and the numerator changes sign at \(-3\), 0 and 3.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s09
+- id: bc-u5-concavity-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = \frac{x^{2}}{4} + \cos x\) for \(0 \le x \le 2\pi\).
+  - type: paragraph
+    text: Which gives all the intervals on which the graph of \(f\) is concave down?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \((0, \frac{\pi}{3})\) and \((\frac{5\pi}{3}, 2\pi)\)
+      feedback: \(f''(x) = \frac{1}{2} - \cos x\) is negative where \(\cos x > \frac{1}{2}\).
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \((\frac{\pi}{3}, \frac{5\pi}{3})\)
+      feedback: Here \(\cos x < \frac{1}{2}\), so \(f''\) is positive and the graph is concave up.
+    - id: c
+      correct: false
+      trap: factor-sign
+      content:
+      - type: paragraph
+        text: \((0, \frac{2\pi}{3})\) and \((\frac{4\pi}{3}, 2\pi)\)
+      feedback: These ends solve \(\cos x = -\frac{1}{2}\). The sign of the constant term is wrong.
+    - id: d
+      correct: false
+      trap: factor-sign
+      content:
+      - type: paragraph
+        text: \((\frac{2\pi}{3}, \frac{4\pi}{3})\)
+      feedback: This solves \(\cos x < -\frac{1}{2}\).
+  explanation:
+  - type: paragraph
+    text: \(f'(x) = \frac{x}{2} - \sin x\) and \(f''(x) = \frac{1}{2} - \cos x\). This is negative where \(\cos x > \frac{1}{2}\), near both ends of the interval.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s10
+- id: bc-u5-concavity-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which statement is true about the graph of \(f(x) = (x - 2)^{5/3}\) at \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It has a point of inflection there, although \(f''(2)\) does not exist.
+      feedback: \(f''(x) = \frac{10}{9}(x - 2)^{-1/3}\) changes sign at 2 and \(f\) is continuous there.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It has a point of inflection there, because \(f''(2) = 0\).
+      feedback: \(f''(x) = \frac{10}{9}(x - 2)^{-1/3}\) is not defined at 2.
+    - id: c
+      correct: false
+      trap: zero-not-change
+      content:
+      - type: paragraph
+        text: It has no point of inflection there, because \(f''(2)\) does not exist.
+      feedback: A change of concavity at a point of the graph is enough.
+    - id: d
+      correct: false
+      trap: zero-not-change
+      content:
+      - type: paragraph
+        text: It has a relative minimum there, because \(f'(2) = 0\).
+      feedback: \(f'(x) = \frac{5}{3}(x - 2)^{2/3}\) is positive on both sides of 2.
+  explanation:
+  - type: paragraph
+    text: \(f''(x) = \frac{10}{9}(x - 2)^{-1/3}\) is negative to the left of 2 and positive to the right, so the concavity changes there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is twice differentiable. Its derivative \(f'\) is increasing on \([0, 3]\) and decreasing on \([3, 8]\). The table gives some values of \(f'\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(f'(x)\)
+    rows:
+    - - '0'
+      - '-4'
+    - - '1'
+      - '-1'
+    - - '3'
+      - '5'
+    - - '5'
+      - '2'
+    - - '8'
+      - '-3'
+  - type: paragraph
+    text: Which statement about \(f\) must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The graph of \(f\) has a point of inflection at \(x = 3\).
+      feedback: \(f'\) turns from increasing to decreasing, so the concavity changes.
+    - id: b
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \(f\) has a relative maximum at \(x = 3\).
+      feedback: \(f'(3) = 5\) is not 0. It is the derivative that is largest there.
+    - id: c
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: The graph of \(f\) is concave down on \((0, 3)\).
+      feedback: \(f'\) increases there, so the graph is concave up.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is increasing on \([0, 8]\).
+      feedback: \(f'\) is negative at 0 and at 8.
+  explanation:
+  - type: paragraph
+    text: 'Concavity follows the direction of \(f''\): up on \((0, 3)\), down on \((3, 8)\). So there is a point of inflection at 3.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
