@@ -1,0 +1,111 @@
+schema_version: 1
+skill: cy-1-3
+reviews:
+- item: cy-1-3-s01
+  rev: 1
+  hash: 5f9df95c56faea71a4e2bca77101dd86050c8932438422057ce0835c81fbde8b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; scanning Wi-Fi while moving around is war driving; wording is clear.'
+  ruling: null
+- item: cy-1-3-s02
+  rev: 1
+  hash: 52c635998cc6335337c2218e39cd1221ebb49f3ee425c4f5b5a3eb3835c46e1a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; entry 3 copies the installed network name but is unlisted and strongest outside;
+    wording is clear.'
+  ruling: null
+- item: cy-1-3-s03
+  rev: 1
+  hash: b6ae0dac9cbad2a44e782f4fd96a87e1d951137ba9be77f5de89b23abb5ba775
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; unencrypted DNS exposes the forum hostname itself while HTTPS hides paths and search
+    text; wording is clear.'
+  ruling: null
+- item: cy-1-3-s04
+  rev: 1
+  hash: 4e4c28dddb12d6799d5b3a8958cb45729b3eba8e5c512562421c6a59f964acee
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; modifying the kit to bypass a new filter suggests skill, and the payment demand
+    shows financial motive; the page gives no threshold for classifying how much modification counts as
+    high skill.'
+  ruling: null
+- item: cy-1-3-s05
+  rev: 1
+  hash: 02ad7825586ea9d77fdd9b2c3a294520373979179e87699bd391b945c9b2f802
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the writer attacks after being dismissed and says the target deserved it; wording
+    is clear.'
+  ruling: null
+- item: cy-1-3-s06
+  rev: 1
+  hash: 6acc09802d2021a90b5866886b6335dda4c1f6fe3c4b9ae223e0baa9c910ebfe
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; attacker 2 wrote novel code and demanded political change; wording is clear.'
+  ruling: null
+- item: cy-1-3-s08
+  rev: 1
+  hash: f17d2959c9d5943aaf85c551a0732874d6c51378ccc0c44f1e2cad6044c54970
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the fake sign-in captures the typed password while HTTPS protects later page contents;
+    wording is clear.'
+  ruling: null
+- item: cy-1-3-s09
+  rev: 1
+  hash: 61ff54c5cae4a975147f1a108dc5ccabe5083b6472253525d98183e4d951ce8f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the exact advertised network name is HarborHostel_5; wording is clear.'
+  ruling: null
+- item: cy-1-3-s10
+  rev: 1
+  hash: 38d5ad542c42a9f74a4da906220537fa96301275103bb25b334073dfbb3aca1d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the browser traffic and DNS lookup bypass the app-only company VPN, exposing the
+    lookup to train Wi-Fi; wording is clear.'
+  ruling: null
+- item: cy-1-3-s07
+  rev: 1
+  hash: 5fe2aced5a89213075e5f8762986316cadfecc6e1aed29a06789eccf77490457
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Wi-Fi alone fails when the van is present while wired service continues, consistent
+    with jamming; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-3-s11
+  rev: 1
+  hash: b376cac3d8f222fdc261610be6ca2fd6fad550d9e86b36cdfbccdd1c114374ca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the work file must use the company VPN, while the personal booking should use
+    the trusted personal VPN to avoid company site logging; no unclear wording or missing fact.'
+  ruling: null

@@ -1,0 +1,465 @@
+schema_version: 1
+skill: cy-1-1
+items:
+- id: cy-1-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A gym member gets a text from a number they do not know:'}
+  - {type: paragraph, text: '“Your locker renewal form is attached. The list closes at noon today, so open it right away. Members who ignore this will have their lockers emptied. Then reply with your date of birth and home address to confirm.”'}
+  stem:
+  - {type: paragraph, text: 'Which sentence is the sender using to intimidate?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: “Your locker renewal form is attached.”}
+      feedback: An unexpected file is a warning sign of its own, but this sentence threatens nothing.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '“The list closes at noon today, so open it right away.”'}
+      feedback: 'This is urgency: a deadline that leaves little time to check. It names no punishment.'
+      trap: pressure-mixed
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: “Members who ignore this will have their lockers emptied.”}
+      feedback: It warns of something bad that happens to someone who does not do as asked, which is what intimidation means.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: “Then reply with your date of birth and home address to confirm.”}
+      feedback: This is the request for private details, the thing the pressure is there to get. It carries no threat.
+  explanation:
+  - {type: paragraph, text: 'Intimidation works through a threatened consequence, and urgency through a shortage of time. One message can use both, so look for the words that say what will be done to you.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'After following a link in a text, a florist’s assistant lands on what looks like the wholesaler’s sign-in. It asks them to confirm who they are with their first school and their pet’s name. They type both, the page says “Service unavailable”, and they close it. Nothing downloads.'}
+  stem:
+  - {type: paragraph, text: 'What does whoever runs the page now most likely have?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The password for the shop’s account with the wholesaler}
+      feedback: The page looked like a sign-in, but it asked for recovery details and no password was typed.
+      trap: password-only
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Answers that could pass the account’s challenge questions}
+      feedback: First school and pet’s name are common recovery questions. With them, someone can pose as the assistant and ask for a new password.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A program on the phone that records what is typed into it}
+      feedback: A harmful link can install malware, so a check is sensible, but nothing here shows that it did.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Nothing that could be of use to them from this one visit}
+      feedback: A counterfeit page records what is typed, whatever message it shows afterward.
+      trap: looks-harmless
+  explanation:
+  - {type: paragraph, text: 'The page imitated the wholesaler to collect recovery details. The assistant should report it and change those answers on the real site, and anywhere else they are used.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A library volunteer gets a direct message from an account they do not know:'}
+  - {type: paragraph, text: '“Love the new reading corner! We’re making a thank-you card for the desk team. When is your birthday, and what town did you grow up in?”'}
+  stem:
+  - {type: paragraph, text: 'Which warning sign does the message carry?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Urgency}
+      feedback: No time limit is set. The message is friendly and unhurried.
+      trap: pressure-mixed
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Elicitation}
+      feedback: The friendly questions draw out a birth date and a home town, which often answer challenge questions.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Intimidation}
+      feedback: Nothing bad is threatened if the volunteer stays silent.
+      trap: pressure-mixed
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A malicious link}
+      feedback: The message asks for a reply and holds nothing to click.
+  explanation:
+  - {type: paragraph, text: 'Social engineering does not need a threat, a deadline or anything to click. A pleasant question that draws out identifying details is elicitation.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A caller posing as tech support got something from each of four bakery workers. Every account needs a password to sign in, and each except the driver’s also needs a phone code.'}
+  - type: table
+    columns: [Worker, Told the caller, A reset needs]
+    rows:
+    - [Baker, password, a visit in person]
+    - [Cashier, birth date, a visit in person]
+    - [Driver, 'pet, birth town', 'pet, birth town']
+    - [Cleaner, 'pet, birth town', 'pet, town, code']
+  stem:
+  - {type: paragraph, text: 'Whose account can the caller most readily take over with what they were told?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The baker’s}
+      feedback: A password is the most direct secret to give away, but this sign-in also needs a code from the worker’s phone, which the caller does not have.
+      trap: password-only
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The cashier’s}
+      feedback: 'A birth date opens nothing here: signing in needs a password and a code, and a reset needs a visit in person.'
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: The driver’s}
+      feedback: The two answers are all a reset asks for. The caller can set a new password, and sign-in asks for nothing more.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The cleaner’s}
+      feedback: The same two answers were given as by a colleague, but here a reset also asks for a phone code that the caller does not have.
+  explanation:
+  - {type: paragraph, text: What a disclosure is worth depends on what the account accepts. Two personal answers are enough where they alone reset the password and no second factor follows.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.1.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'An unsigned text reaches parents at a soccer club: “Your child will lose their place on the team unless you send us their date of birth.” It gives no date to answer by. Most parents replied within minutes and asked no one.'}
+  stem:
+  - {type: paragraph, text: 'Why did the message work?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'A short deadline left them no time to ask about it'}
+      feedback: 'The text sets no deadline. They could have waited and asked the coach.'
+      trap: pressure-mixed
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Fear of losing the place pushed other questions aside'}
+      feedback: 'The text threatens a loss. People move fast to avoid a bad result and may not stop to ask who is writing.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A friendly tone made them trust whoever had sent it'}
+      feedback: 'The wording is a threat, and nobody has signed it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'News that the others had replied made them join in'}
+      feedback: 'The text says nothing about what other parents did.'
+  explanation:
+  - {type: paragraph, text: 'Intimidation works through fear. The reader thinks about the loss and how to prevent it, not about whether the request makes sense. It needs no deadline.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.1.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: “Pay within 30 minutes or lose the booking.” A travel agency has twice paid fake invoices carrying that line. The owner wants one office rule that takes the force out of it.}
+  stem:
+  - {type: paragraph, text: 'Which rule does that best?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Requests marked urgent are passed straight to the manager to pay}
+      feedback: The deadline still sets the pace. It is now the manager who is rushed.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Invoices that contain spelling mistakes are thrown out unpaid}
+      feedback: A fake can be written cleanly, and this rule does nothing about the rush.
+      trap: looks-harmless
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'No payment leaves for an hour, and a known number is phoned first'}
+      feedback: A fixed wait means no deadline can force a payment, and the call checks it by a route the sender did not choose.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Staff reply to the message and ask the sender whether it is real}
+      feedback: The answer comes from whoever sent the invoice.
+  explanation:
+  - {type: paragraph, text: 'Urgency works by leaving no time to check. A rule that builds in the time, and says how to check, removes its hold.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A tennis club member gets this from an unknown address:'}
+  - {type: paragraph, text: '“Your thank-you voucher is waiting. Open the attached prizeclaim.exe, or claim online at prize-claim.example/voucher.”'}
+  stem:
+  - {type: paragraph, text: 'What does the message try to get the reader to do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Open a file or follow a link}
+      feedback: 'An unexpected program is attached and a web address is offered: two ways into the same trap.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Follow a link and reply with details}
+      feedback: The link is there, but the message asks for no reply and no details.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Open a file to escape a threat}
+      feedback: The file is there, but nothing bad is threatened. The pull is a reward.
+      trap: pressure-mixed
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Reply with details to escape a threat}
+      feedback: It asks for no reply and threatens nothing.
+  explanation:
+  - {type: paragraph, text: 'Social engineering steers a person toward giving details, opening a harmful file or following a harmful link. One message can offer more than one of these.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four messages reach the office of a music school.}
+  - type: list
+    style: ordered
+    items: ['“Lovely concert! Which school did you go to, and what was your first pet called?”', “Your pay is on hold. Sign in at parcel-notice.example/pay to release it.”, “Parent night moves to Thursday at 6. No reply needed.”, “Send me the student list by noon or your contract ends.”]
+  stem:
+  - {type: paragraph, text: 'Which message shows no warning sign?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Message 1}
+      feedback: It is friendly, but it draws out a school and a pet’s name, which often answer challenge questions.
+      trap: looks-harmless
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Message 2}
+      feedback: A sign-in link about money that nobody expected is the mark of a malicious link.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Message 3}
+      feedback: It asks for nothing, attaches nothing, links to nothing and puts no pressure on anyone.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Message 4}
+      feedback: It threatens a bad result and sets a deadline.
+  explanation:
+  - {type: paragraph, text: 'Not every message is an attack. Look for a request for details, a file, a link and pressure. A plain notice has none of them.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'Anti-malware at a clinic reports a tool that copies passwords saved in the browser. It came in a file from a stranger, opened by a front desk worker who clicked ‘Enable content’.'}
+  - type: table
+    columns: [Sign-in, Where the password is kept]
+    rows:
+    - [booking system, saved in the browser]
+    - [payroll, 'typed from memory, other PC']
+    - [work email, on the worker’s own phone]
+    - [supplier site, on a card in a drawer]
+  stem:
+  - {type: paragraph, text: 'Which password should be changed first?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Payroll}
+      feedback: It may be the most sensitive, but it was not used on this computer.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The work email}
+      feedback: It is kept on a phone that the file did not touch.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The supplier site}
+      feedback: Software on the computer cannot read a card in a drawer.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: The booking system}
+      feedback: It was saved where the tool looks, so it is the one most likely to have been copied.
+  explanation:
+  - {type: paragraph, text: A harmful file can take what the computer holds. Work out what was within its reach before ranking accounts by how much they matter.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'At 14:02 a caller talks a food bank volunteer into reading out a sign-in code. At 14:03 a stranger signs in. At 14:30 the volunteer changes the password. The service signs every device out when a password changes.'}
+  stem:
+  - {type: paragraph, text: 'What is still left to do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Sign the stranger’s device out from the account page}
+      feedback: The password change already signed every device out.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Check what was done in the account before 14:30'}
+      feedback: The change ended the stranger’s session, yet for 27 minutes they were inside. Messages, settings and recovery details may have been read or altered.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Change the password again, making it much longer'}
+      feedback: The stranger is out. A second change does not undo what happened while they were in.
+      trap: password-only
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Wait for the code from the call to expire}
+      feedback: The code was used at 14:03, so its expiry no longer matters.
+  explanation:
+  - {type: paragraph, text: Shutting someone out stops further access. The harm done while they were in still has to be found and dealt with.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.1.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'The sign-in page was a copy. A catering worker typed their email password into it, then grew doubtful and closed it when it asked for the code the real service had just texted. The same password opens the worker’s supplier portal, which asks for no code.'}
+  stem:
+  - {type: paragraph, text: 'What can whoever runs the page do now?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Get into the supplier portal, but not the email'}
+      feedback: The password was typed and sent. The email still wants a code they did not get, and the portal asks for nothing more.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Get into the email, but not the supplier portal'}
+      feedback: The email is the account the code still protects.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Get into both the email and the supplier portal}
+      feedback: The code was not typed, so the email sign-in cannot be finished.
+      trap: password-only
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Get into neither of the two accounts for now}
+      feedback: Closing the page does not take back what was already typed.
+      trap: looks-harmless
+  explanation:
+  - {type: paragraph, text: 'Follow each account separately: what was handed over, and what that account asks for. A reused password with no second step is the open door.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

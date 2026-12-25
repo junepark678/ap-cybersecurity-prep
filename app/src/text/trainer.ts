@@ -16,8 +16,6 @@ export const trainerText = {
   openFailed: 'Your progress could not be opened. Nothing was deleted.',
   noQuestions: 'This copy of the app has no Trainer questions.',
 
-  sheetsEmpty: 'Focus sheets will be listed here. Each one explains a single skill, with an example and the usual traps.',
-
   // On the exam Home.
   homeOpen: 'Open the Trainer',
   homeLead: 'Short sets on the skills that need work.',

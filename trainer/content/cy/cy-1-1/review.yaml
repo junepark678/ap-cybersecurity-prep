@@ -1,0 +1,108 @@
+schema_version: 1
+skill: cy-1-1
+reviews:
+- item: cy-1-1-s01
+  rev: 1
+  hash: 70016d2532cd210b2c34437a0fbc197f654fa26cbcd2cfa671c7b133c27b678f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the locker-emptying consequence is the threat; wording is clear.'
+  ruling: null
+- item: cy-1-1-s02
+  rev: 1
+  hash: 1335d35d4acdea2c9511299b80432a00e59d0ea8190448c0c27ff37a9b0bf3ab
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the page collected challenge-question answers, not the password; wording is clear.'
+  ruling: null
+- item: cy-1-1-s03
+  rev: 1
+  hash: 2538c239826a59a624199d4ceac116e68d4f6722eef52c107d43c85f222d5210
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the questions seek personal facts; wording is clear.'
+  ruling: null
+- item: cy-1-1-s04
+  rev: 1
+  hash: 2772b794fd85d0cbc168ffd386e6fad5546c84bc479d066c8dd65b99556e0a59
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the driver disclosed both facts required for reset; wording is clear.'
+  ruling: null
+- item: cy-1-1-s06
+  rev: 1
+  hash: c90e78512750d8e53795fbf8385c6174bd5d8fdb9a8c8fbfeb9cfa7ce3b0f6f3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a delay plus callback on a known number defeats the imposed urgency; wording is
+    clear.'
+  ruling: null
+- item: cy-1-1-s09
+  rev: 1
+  hash: 4a15a5b29114fec40cd57d9f6a8100a90e7ce7aded517df9e7a4f02a5b34df38
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the reported tool copies browser-saved passwords and only the booking password
+    is stored there; wording is clear.'
+  ruling: null
+- item: cy-1-1-s10
+  rev: 1
+  hash: 24dc95faac7f18b80333fd0491e7b7bb851ed0691f17c9786a814984122caa90
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; device sign-out already occurred on password change, leaving account activity
+    review; wording is clear.'
+  ruling: null
+- item: cy-1-1-s11
+  rev: 1
+  hash: 8d091c9dda8e15507382538407f7e4985b0a9e763265b1469d97e252607153db
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the attacker has the reused password but not the email code, while the portal needs
+    no code; wording is clear.'
+  ruling: null
+- item: cy-1-1-s05
+  rev: 1
+  hash: b8bcdc5882ecb136696d849b21968b1f5b1aa05f6e1908c3d286742424cbf954
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; fear of losing a place is the stated pressure; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-1-s07
+  rev: 1
+  hash: 2f2a31911dd8819edf64c2c48142a7a0b1c610d380fd1506317f67e384ca8880
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; it explicitly offers both an attachment and a link; no unclear wording or missing
+    fact.'
+  ruling: null
+- item: cy-1-1-s08
+  rev: 1
+  hash: 527e5f3f192dd27aadf32d486d96225b0fb58863a9817278b92f65db86de922c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the routine parent-night notice asks for no risky action; no unclear wording or
+    missing fact.'
+  ruling: null

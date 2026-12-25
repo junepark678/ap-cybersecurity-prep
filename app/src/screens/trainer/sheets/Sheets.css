@@ -1,0 +1,126 @@
+@layer screens {
+  /* The list of sheets (#533). */
+  .SheetsPage__about { display: grid; gap: var(--trainer-space-2); max-width: var(--trainer-measure); }
+  .SheetsPage .SheetsPage__about .TrainerPage__action { padding: 0; }
+  .SheetSearch { display: grid; gap: 6px; min-width: 0; }
+  .SheetSearch label { font-weight: var(--weight-medium); }
+  .SheetSearch input { width: 100%; min-width: 0; min-height: var(--trainer-touch); padding: 8px 14px; border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small); background: var(--colour-page); }
+  .SheetsPage__count { color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
+  .SheetsPage__count:empty { display: none; }
+
+  .SheetsPage__groups { max-width: var(--trainer-measure); padding-top: var(--trainer-space-3); }
+  .SheetsPage__groups section + section { padding-top: var(--trainer-space-3); }
+  .SheetsPage__groups .SheetsPage__program + .SheetsPage__program { padding-top: var(--trainer-space-4); }
+  .SheetsPage__groups h2 { margin-bottom: var(--trainer-space-1); }
+  .Trainer .SheetsPage__groups h3 { margin: 0 0 6px; color: var(--trainer-ink-quiet); font-size: var(--trainer-body); font-weight: var(--weight-medium); line-height: var(--trainer-body-line); }
+  .SheetsPage .TrainerList > li { display: block; padding: 0; }
+  .SheetRow { display: flex; align-items: center; justify-content: space-between; gap: 4px var(--trainer-space-2); width: 100%; min-height: 52px; padding: 8px 0; }
+  .SheetRow:active { background: var(--trainer-soft); }
+  .SheetRow:focus-visible { outline-offset: 2px; }
+  .SheetRow__title { min-width: 0; overflow-wrap: anywhere; }
+  .SheetRow__state { flex: none; display: flex; gap: 12px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+  .SheetRow__state > :last-child { min-width: 3rem; text-align: right; }
+  .SheetRow__state > :first-child:not(:last-child) { color: var(--colour-ink); font-weight: var(--weight-medium); text-align: right; }
+
+  /* One sheet. It is read from top to bottom, so its action comes after it and covers nothing. */
+  .SheetPage {
+    --type-reading: var(--trainer-body); --line-stem: var(--trainer-body-line); --block-gap: 12px;
+    --type-code: 0.9375rem; --line-code: 1.4375rem; --type-table: 0.9375rem; --line-table: 1.375rem; --type-caption: var(--trainer-small);
+  }
+  .SheetPage .Blocks { font-family: var(--font-ui); }
+  .SheetPage .Blocks__scroll { overscroll-behavior-x: contain; }
+  .Trainer .SheetPage .TrainerPage__body > .SheetPage__about { margin-bottom: var(--trainer-space-3); color: var(--trainer-ink-quiet); font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+  .Sheet, .Sheet__examples { display: grid; gap: var(--trainer-space-4); min-width: 0; }
+  .Sheet section { min-width: 0; max-width: var(--trainer-measure); }
+  .Sheet h2 { margin-bottom: 12px; }
+  .Sheet__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .Sheet__state { display: grid; justify-items: start; gap: var(--trainer-space-2); }
+  .Sheet__end { height: 1px; margin-top: calc(-1 * var(--trainer-space-4)); }
+
+  /* The example is a text to read, so it is set like one, beside a rule that says how far it goes. */
+  .SheetExample__prompt { padding-left: 14px; border-left: 3px solid var(--trainer-rule); --type-reading: var(--trainer-reading); --line-stem: var(--trainer-reading-line); }
+  .SheetPage .SheetExample__prompt .Blocks { font-family: var(--font-reading); }
+  .Trainer .SheetExample__try { margin-top: var(--trainer-space-2); color: var(--trainer-ink-quiet); }
+  .SheetSteps { display: grid; margin: 0; padding: 0; list-style: none; }
+  .SheetSteps li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 4px 10px; margin-top: 20px; }
+  .SheetSteps li:focus { outline: none; }
+  .SheetSteps__n { display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--trainer-soft);
+    font-size: var(--trainer-small); font-weight: var(--weight-bold); line-height: 1; }
+  /* A step can be four lines long, so it is not set bold; what stands under it steps back instead. */
+  .SheetSteps__why { grid-column: 2; }
+  .Sheet :is(.SheetSteps__why, .SheetTrap__wrong) :is(.Blocks, .PlanBlocks) { color: var(--trainer-ink-quiet); }
+  .SheetExample__foot { margin-top: 20px; }
+  .SheetExample__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .SheetExample__answer { padding-top: 14px; border-top: 1px solid var(--trainer-rule); font-weight: var(--weight-medium); }
+  .Trainer .SheetExample__answer h3 { margin: 0 0 4px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); font-weight: var(--weight-medium); line-height: var(--trainer-small-line); }
+
+  .Sheet__traps ul { padding: 0; list-style: none; }
+  .SheetTrap { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--trainer-rule); }
+  .SheetTrap > div { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+  .SheetTrap .Icon { width: 20px; height: 20px; margin-top: 2px; color: var(--trainer-ink-quiet); }
+  .SheetTrap__right .Icon { color: var(--colour-accent); }
+  .SheetTrap:focus { outline: none; }
+  .SheetTrap--yours { margin: 0 -12px; padding: 14px 12px; border-radius: var(--trainer-radius-small); border-top-color: transparent; background: var(--trainer-soft); scroll-margin: 80px; }
+  .SheetTrap--yours + .SheetTrap { border-top-color: transparent; }
+  .Sheet .SheetTrap--yours .SheetTrap__wrong :is(.Blocks, .PlanBlocks) { color: var(--colour-ink); }
+  .SheetTrap__yours { font-weight: var(--weight-bold); }
+  .Sheet__checks { display: grid; align-content: start; justify-items: start; }
+  .Trainer .Sheet__checks p { margin-bottom: 14px; }
+
+  /* Before or beside a question the page has the measure and the middle place of the question. In a session it has the same small heading too. */
+  .Trainer .SheetPage--middle.TrainerPage { --column: var(--trainer-measure); --side: max(var(--edge), calc((100% - var(--column)) / 2));
+    padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
+  .SheetPage--middle .TrainerPage__header { max-width: none; }
+  .SheetPage--session .TrainerPage__header { padding-top: 10px; }
+  .Trainer .SheetPage--session .TrainerPage__title { padding: 10px 0; font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
+
+  /* Large text in a narrow window: what stays in place would cover what is read, and a long word needs its hyphen. */
+  .SheetPage, .SheetsPage, .FocusSetup, .FocusStop { container-type: inline-size; }
+  @container (max-width: 15rem) {
+    .Trainer:not(.Trainer--bare) :is(.SheetPage, .SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__header { position: static; }
+    /* Not static: the hidden legend of the lengths is placed in it. */
+    :is(.SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__action { position: relative; }
+    :is(.SheetPage, .SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__title { hyphens: auto; }
+    :is(.SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__action::before { display: none; }
+    .FocusSetup .SetLengths { flex-direction: column; }
+  }
+
+  /* One reads for minutes, so in a session the clock and the pause stay in view: not where a low window or large text would give them more than a fifth of it. */
+  .SheetPage--session { container-type: size; }
+  @container ((min-width: 17rem) and (min-height: 30rem)) or ((min-width: 30rem) and (min-height: 20rem)) {
+    .SheetPage--session .TrainerPage__header { position: sticky; top: 0; z-index: 1; }
+    /* What takes focus comes out from under it. */
+    .SheetPage--session .TrainerPage__body :is(button, [tabindex]) { scroll-margin-top: 5.5rem; }
+  }
+
+  @media (hover: hover) {
+    .SheetRow:hover:not(:active) { background: var(--trainer-quiet); }
+  }
+  @media (max-width: 719px) and (min-height: 481px) {
+    .SheetPage:not(:has(.SheetTrap--yours)) .TrainerPage__action { position: static; padding-bottom: var(--trainer-space-3); }
+    .SheetPage:not(:has(.SheetTrap--yours)) .TrainerPage__action::before { display: none; }
+  }
+  @media (min-width: 1200px) and (min-height: 481px) {
+    .SheetsPage .TrainerPage__header { max-width: calc(20rem + 64px + 38rem); }
+    .SheetsPage .TrainerPage__body { display: grid; grid-template-columns: 20rem minmax(0, 38rem); column-gap: 64px; }
+    .SheetsPage__about { align-content: start; position: sticky; top: var(--trainer-space-3); align-self: start; }
+    .SheetsPage .ProgramFilter { flex-direction: column; gap: 8px; }
+    .SheetsPage .ProgramFilter__option { justify-content: flex-start; padding: 0 14px; }
+    .SheetsPage__groups { max-width: none; padding-top: 0; }
+
+    /* The traps stay beside the example, which is where they bite. */
+    .SheetPage .Sheet { grid-template-columns: minmax(0, 34rem) minmax(0, 27rem); column-gap: 64px; }
+    .Sheet > :not(.Sheet__traps) { grid-column: 1; }
+    .Sheet .Sheet__traps { grid-area: 1 / 2 / span 3; align-self: start; }
+    .Trainer .SheetPage--middle.TrainerPage { --column: calc(61rem + 64px); }
+    .SheetPage--session .TrainerPage__header { padding-top: 20px; }
+  }
+  @media (min-width: 1200px) and (min-height: 840px) {
+    .Sheet .Sheet__traps { position: sticky; top: var(--trainer-space-3); }
+    .SheetPage--session .Sheet__traps { top: 5.5rem; }
+  }
+  @media (forced-colors: active) {
+    .SheetTrap--yours { border: 2px solid Highlight; }
+    .SheetSteps__n { border: 1px solid CanvasText; }
+  }
+}

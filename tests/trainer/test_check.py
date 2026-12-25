@@ -447,6 +447,20 @@ def test_sheet_checks_word_limit_and_traps(tree: Tree) -> None:
     assert "key_idea: 121 words (limit 120)" in text
 
 
+def test_a_worked_example_gives_each_choice_its_own_paragraph(tree: Tree) -> None:
+    tree.items(SAT, [make_item(SAT), make_item(SAT, 2)])
+    value = sheet()
+    example = value["worked"][0]
+    example["prompt"] = paragraph("Is 3 / 4 of it due on 3/4/2026 and/or later? 1 / 2 / 3")
+    tree.write(SAT, "sheet.yaml", value)
+    tree.finish(SAT)
+    assert tree.problems(SAT) == []
+    example["prompt"] += paragraph("Which word fits? calm / quiet / still")
+    tree.write(SAT, "sheet.yaml", value)
+    (problem,) = tree.problems(SAT)
+    assert "worked[0].prompt[1]: give each choice its own paragraph" in problem
+
+
 def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
     skill = "sat-rw-i-01"
     items = []
