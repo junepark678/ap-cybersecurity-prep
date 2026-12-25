@@ -80,3 +80,23 @@ reviews:
   note: 'level: medium; attempt 2 uses AES-256 decryption with the exact password and packed input; no
     unclear wording.'
   ruling: null
+- item: cy-5-3-s07
+  rev: 1
+  hash: f6cce5a2ce2e69888f45b5d3e9435000c50314c7297833be743c5a2a9b8f72f6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 2 bytes per minute reaches the 16 byte block after 8 minutes, matching the observed
+    delay; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-3-s08
+  rev: 1
+  hash: e4a8e6530c643dc9436ef11038382f4bb2b8ab1e3d12ab031668811a5ae6ed0a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; changing to a password known only to the remaining two makes future shared-key
+    files inaccessible to the departed center; no unclear wording or missing fact.'
+  ruling: null

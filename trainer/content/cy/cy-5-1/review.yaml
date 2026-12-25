@@ -70,3 +70,44 @@ reviews:
   note: 'level: medium; two parent-directory steps from /srv/studio/shop/images reach /srv/studio; no
     unclear wording.'
   ruling: null
+- item: cy-5-1-s06
+  rev: 1
+  hash: c694265049a4c5ed5fada5ccb492dc50064e0bc43c7936da6528fd1c7647c1d0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; administrator access enables reaching the payroll officer’s private files, beyond
+    the volunteer’s own files and email; the scope of administrator rights is not defined, so this assumes
+    the usual broad administrative access.'
+  ruling: null
+- item: cy-5-1-s09
+  rev: 1
+  hash: af04fd308122de23d9f2fe1d03af33fcb037c61030e5b0168ed23300482cd9d3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; injected code runs as ticketapp, whose only write permission in the table is sales;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-1-s10
+  rev: 1
+  hash: 22eea53424a6ef3a2df5ea6eef25b93326988023a237521a959372c48c8e77c0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the script comes from the tracking number in the request and is reflected by the
+    page, with no stored script; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-1-s11
+  rev: 1
+  hash: 0cd2d9933e5c49ec9d87bd1c2947d8138caca4247c3ee79d6e78ed0be0bca27d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; patient notes are sensitive with broad staff access, while the less sensitive
+    menu remains low even with loose access; no unclear wording or missing fact.'
+  ruling: null

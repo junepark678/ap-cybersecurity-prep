@@ -15,6 +15,54 @@
   "cy-5-2-d04": {
    "hash": "af82ae631aa223b5b19e2a588a544fb4d2e3cbc3a157536607ac18c873f9aaed",
    "rev": 1
+  },
+  "cy-5-2-s01": {
+   "hash": "1549cb777878c5021f25c0abe1f2f6df983336b8b6f4c52965080f54125f4ed8",
+   "rev": 1
+  },
+  "cy-5-2-s02": {
+   "hash": "279cb18268755fa1b19c39d796f9682e7ada272009366cfd0708c83b44a2fb31",
+   "rev": 1
+  },
+  "cy-5-2-s03": {
+   "hash": "d7d8e74d47e5ec95102bdc4d2ecfe9ca59d56aeb302d0d5f35de480d62fab4e9",
+   "rev": 1
+  },
+  "cy-5-2-s04": {
+   "hash": "846ab9f01975898e2fa98254d20ac6917cca2a5d48675b0fee3fde6282ce98f7",
+   "rev": 1
+  },
+  "cy-5-2-s05": {
+   "hash": "e58db270c9731c31c060c2aca8b3223ddaea6a6f72437e07a61f2f2263398780",
+   "rev": 1
+  },
+  "cy-5-2-s06": {
+   "hash": "829183fe454529819bebd7db54f9d64782e86c37107c28d3eac1609ea3dea720",
+   "rev": 1
+  },
+  "cy-5-2-s07": {
+   "hash": "2c6d12a75decdccac662e2e31fa15ffb7fea5946287c7b09855018133e6c3568",
+   "rev": 1
+  },
+  "cy-5-2-s08": {
+   "hash": "507b77388781d2a0c0f18d82de1bf6bcb130eb351b2672012650118bd8f04bec",
+   "rev": 1
+  },
+  "cy-5-2-s09": {
+   "hash": "d375aabb403fa02337fbdf8998a21298fff1954c25c8ef42fc41f31e96be4bcd",
+   "rev": 1
+  },
+  "cy-5-2-s10": {
+   "hash": "b41a410f86142bcb579c0915ab141f7a78c0ed6a400cbeda42f002c8c3784fae",
+   "rev": 1
+  },
+  "cy-5-2-s11": {
+   "hash": "fb1c934a17af517ba5d3d32bf8c40e68414cbfe38a43a7c6ce8a806978f773e0",
+   "rev": 1
+  },
+  "cy-5-2-s12": {
+   "hash": "3888798b04cff7522cdd83b3e7e7ab986cea8577bc73e0748164f2aba6db58a8",
+   "rev": 1
   }
  },
  "schema_version": 1,

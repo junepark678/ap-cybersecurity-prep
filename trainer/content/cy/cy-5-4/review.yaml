@@ -66,3 +66,33 @@ reviews:
   note: 'level: medium; ten extra bits multiply search by 1024, then fourfold speed reduces 1024 days
     to 256.'
   ruling: null
+- item: cy-5-4-s04
+  rev: 1
+  hash: 03c06dde90d9715f1bfe89a243231452a3c089436d9b754eaee66a919273a7df
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a supplier’s digital signature lets the store verify the list came from the supplier
+    and detect changes; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-4-s05
+  rev: 1
+  hash: ee7ca11c1f684e910269089dfe771a33b4452d96880237c8536d24d23d5b04ba
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; line 2 derives and writes the public key from the still-safe private key; no unclear
+    wording or missing fact.'
+  ruling: null
+- item: cy-5-4-s10
+  rev: 1
+  hash: ad72af68340081a9611643f378852d151f303be993597431007aaef173f05e3a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; line 4 overwrites share.pem with the clerk’s public key, so changing that output
+    preserves the manager’s public key for line 5 to use; no unclear wording or missing fact.'
+  ruling: null

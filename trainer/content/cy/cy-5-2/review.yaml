@@ -80,3 +80,43 @@ reviews:
   note: 'level: hard; Bell-LaPadula permits writing up from Public to Restricted, while the other requests
     violate read-up or write-down; no unclear wording.'
   ruling: null
+- item: cy-5-2-s07
+  rev: 1
+  hash: 9f0d9c3919bb62c89ea7c58fac96a7da05634cdbc0005ae9d53dd4fb5a602a05
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; role based access lets changing the worker’s role swap the associated file access;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-s09
+  rev: 1
+  hash: 164e7d6c513003b4a7f211d752236950fad0a1b7f9790c0ac7d19d151d434ebd
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the owner and named user entries lack write permission, while rtanabe matches the
+    helpers group entry with rw- allowed by the rw- mask; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-s11
+  rev: 1
+  hash: d7fa98f443f2ede110be8010248fe141c9a5fc99d90fd39c4466b2c289db50eb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; hidden card data is still present so copy A fits PCI, and copy B still contains
+    diagnoses so it fits PHI; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-s12
+  rev: 1
+  hash: b3820ef9feaa96201d8272ce4eaaaa8faa8f7c4c460e19abff1690153eb0ab91
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the warehouse orders are in transit and must use AES-256, so the AES-192 key violates
+    policy; no unclear wording or missing fact.'
+  ruling: null

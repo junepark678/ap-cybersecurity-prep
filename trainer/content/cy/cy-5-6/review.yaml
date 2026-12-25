@@ -39,3 +39,73 @@ reviews:
   note: 'level: medium; the 2015 forms are outside the approved 2011 and 2026 records, while the other
     times are within the expanded schedule.'
   ruling: null
+- item: cy-5-6-s05
+  rev: 1
+  hash: 2d6d3baec8cd55ecf3ccfb0e6dc0d9a2ac56238ca11de4b55b289f564672da97
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; entry 2 is the only one showing SQL keywords in the numeric seat field, indicating
+    injected query text; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s06
+  rev: 1
+  hash: eabbf2a4e18970126b3eda0269c01e8ad4501ca4c2fa05c5a2cd80b384013bc5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a nightly check is enough to catch a low impact error by the next day, and retyping
+    is quick; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s07
+  rev: 1
+  hash: 0559b490b4a3f8c84109c8c2b462dfdf9c1ecda3c1ba4640592c30f649c1271a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a shared account does not identify which person opened a chart, while timing is
+    logged and reviewed and the PCI digest check is nightly; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s08
+  rev: 1
+  hash: 2698652b92534ee1fa58905d76943a871a1c3bcc4173d037455613141416d4f5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; changing payroll at 3 p.m. and restoring it at 5 p.m. avoids the 2 a.m. digest comparison,
+    while the decoy remains untouched; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s09
+  rev: 1
+  hash: 2f236220fffc78e50225a405ecdaa7645a9bcb9366bfce331024958ed1eb8ba4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; storing the reference list where the website account cannot alter it prevents
+    that account from hiding page changes; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s10
+  rev: 1
+  hash: dc50180236fce011ff8f5f58e531146154d9825c64113947bd8d31a8ee9e29da
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; invented card data in an unused folder is an enticing decoy that avoids exposing
+    real payment data and routine staff access; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s11
+  rev: 1
+  hash: 5969630e40c045c40ff0eec75db2f92705b1543bcc08930651f2f586aa8317b0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the stored script is present for srao and mgreco’s requests after it was saved and
+    before deletion, but absent at jreyes’s later request; no unclear wording or missing fact.'
+  ruling: null

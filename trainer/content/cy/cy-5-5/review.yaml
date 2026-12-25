@@ -86,3 +86,14 @@ reviews:
   note: 'level: hard; ab;; passes the original four-character check and saves ab after stripping, while
     stripping first makes it fail the minimum length.'
   ruling: null
+- item: cy-5-5-s05
+  rev: 1
+  hash: 7390d575a7a0020b1b3c081ffb6d7ed1eb9f8bf3a65ec63171cc5478f44efbdd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a semicolon can end a database command; the prompt treats semicolon rejection as
+    the control, but rejecting punctuation is not a sound SQL injection defense; parameterized queries
+    should be used.'
+  ruling: null
