@@ -4,10 +4,11 @@ r"""Variants for Calculus BC, ``bc-u8-average-value``.
 one of four quantities of a polynomial on an interval. Medium: the end of an interval found from a
 given average; an integral of a changed function found from a given average; one of four
 quantities of a cosine, an exponential, a root or a reciprocal. Hard: the number where f takes its
-average value; one of four quantities of f and f'.
+average value; a quantity of f'.
 
-The four options of each choice form are the right expressions for four different quantities, and
-each quantity is asked equally often, so the options alone say nothing.
+In each choice form two things vary among the options (the integral or the two end values, f or
+f', divided by the length or not), so two wrong options are one slip from the question asked. Every
+option but one can be the key, each as often as the others.
 
 ``draw`` starts from the answer where it can. ``solve`` reads the printed formula and interval and
 integrates numerically.
@@ -47,13 +48,14 @@ WHERE = (
     r"For what value of \(c\) in \(({}, {})\) is \(f(c)\) equal to the average value of \(f\) on "
     r"\([{}, {}]\)?"
 )
-NAMES = ("average value of \\(f\\)", "average rate of change of \\(f\\)")
-NAMES += ("mean of the two end values of \\(f\\)", "value of the integral of \\(f\\)")
+# The keys a choice form can ask for. The fourth option of the first set is one slip away from
+# the others and is never asked for.
+NAMES = ("average value of \\(f\\)", "average rate of change of \\(f\\)", "change in \\(f\\)")
 PRIMED = (
     "average value of \\(f'\\)",
-    "average value of \\(f\\)",
     "average rate of change of \\(f'\\)",
-    "value of the integral of \\(f\\)",
+    "value of the integral of \\(f'\\)",
+    "change in \\(f'\\)",
 )
 
 
@@ -120,44 +122,75 @@ def _e_poly(rng: Random) -> Draft:
     )
 
 
-def _four_draft(a: int, b: int, shown: str, f, asked: int, identity: str) -> Draft:
-    """``f`` prints f at a number. The four quantities of NAMES."""
-    n = b - a
-    second = f(a) if not f(a).startswith("-") else rf"\left({f(a)}\right)"
-    last = f(b) if not f(b).startswith("-") else rf"\left({f(b)}\right)"
-    expressions = (
-        _average_of(a, b, shown),
-        _over(a, b, f"{f(b)} - {second}"),
-        rf"\frac{{1}}{{2}}\left({f(a)} + {last}\right)",
-        _integral(a, b, shown),
-    )
-    told = (
-        "The integral divided by the length.",
-        "The change in the values divided by the length.",
-        "Half of the sum of the end values.",
-        "The integral alone.",
-    )
-    if n == 1:
-        raise Reject("a length of 1 makes two quantities one")
-    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
-    rows += [
-        (
-            rf"\({expressions[i]}\)",
-            rf"This is the {NAMES[i]}.",
-            INTERVAL if {i, asked} <= {0, 3} else CONFUSED,
-        )
-        for i in range(4)
-        if i != asked
-    ]
-    values = [mathread.read_expr(e)() for e in expressions]
+def _choice(shown: str, asked: str, a: int, b: int, rows: list, step: tuple, identity: str):
+    """``rows`` holds the key first. ``step`` is the sentence and the line that decide."""
+    values = [mathread.read_expr(row[0])() for row in rows]
     if any(abs(x - y) < mpmath.mpf("1e-9") for i, x in enumerate(values) for y in values[:i]):
         raise Reject("two quantities of one value")
     return four(
-        [FUNCTION.format(shown), QUANTITY.format(NAMES[asked], a, b)],
-        rows,
-        work(told[asked], expressions[asked]),
+        [FUNCTION.format(shown), QUANTITY.format(asked, a, b)],
+        [(rf"\({text}\)", told, trap) for text, told, trap in rows],
+        work(*step),
         identity=identity,
     )
+
+
+def _four_draft(a: int, b: int, shown: str, f, asked: int, identity: str) -> Draft:
+    """``f`` prints f at a number. Two things vary: the integral or the two end values, and
+    whether the length divides them. So each question has two options one slip away."""
+    n = b - a
+    if n == 1:
+        raise Reject("a length of 1 makes two quantities one")
+    second = f(a) if not f(a).startswith("-") else rf"\left({f(a)}\right)"
+    change = f"{f(b)} - {second}"
+    average = _average_of(a, b, shown)
+    rate = _over(a, b, change)
+    whole = _integral(a, b, shown)
+    if asked == 0:
+        rows = [
+            (average, "The integral of f, divided by the length.", None),
+            (whole, f"This is the integral. It is not yet divided by the length {n}.", INTERVAL),
+            (
+                rate,
+                "This is the average rate of change: it uses the values of f, not its integral.",
+                CONFUSED,
+            ),
+            (change, "This is the change in f. The average value needs the integral.", CONFUSED),
+        ]
+        step = (
+            f"The average value is the integral of f over the interval, divided by its length {n}.",
+            average,
+        )
+    elif asked == 1:
+        rows = [
+            (rate, "The change in the values of f, divided by the length.", None),
+            (
+                change,
+                f"This is the change in f. It is not yet divided by the length {n}.",
+                INTERVAL,
+            ),
+            (
+                average,
+                "This is the average value of f: it integrates f, and the question is how "
+                "fast f changes.",
+                CONFUSED,
+            ),
+            (whole, "This is the integral of f, which is not a rate of change of f.", CONFUSED),
+        ]
+        step = (
+            f"The average rate of change is the value at {b} minus the value at {a}, "
+            f"divided by the length {n}. No integral is needed.",
+            rate,
+        )
+    else:
+        rows = [
+            (change, "The value at the right end minus the value at the left end.", None),
+            (rate, "This is divided by the length, so it is a rate and not the change.", CONFUSED),
+            (whole, "This integrates f. The integral of f' would give the change in f.", CONFUSED),
+            (average, "This is the average value of f, not its change.", CONFUSED),
+        ]
+        step = (f"The change in f is the value at {b} minus the value at {a}.", change)
+    return _choice(shown, NAMES[asked], a, b, rows, step, f"{identity} {asked}")
 
 
 def _e_four(rng: Random) -> Draft:
@@ -165,7 +198,7 @@ def _e_four(rng: Random) -> Draft:
     b = a + rng.randint(2, 5)
     power = rng.choice((2, 3, 4))
     f = lambda x: f"{x}^{{{power}}}"  # noqa: E731
-    return _four_draft(a, b, f"x^{{{power}}}", f, rng.randrange(4), f"four {power} {a} {b}")
+    return _four_draft(a, b, f"x^{{{power}}}", f, rng.randrange(3), f"four {power} {a} {b}")
 
 
 # -- medium -----------------------------------------------------------------
@@ -255,7 +288,7 @@ def _m_four(rng: Random) -> Draft:
     shown, f = _KINDS[kind]
     a = rng.randint(2, 6)
     b = a + rng.randint(2, 4)
-    return _four_draft(a, b, shown, f, rng.randrange(4), f"four {kind} {a} {b}")
+    return _four_draft(a, b, shown, f, rng.randrange(3), f"four {kind} {a} {b}")
 
 
 # -- hard -------------------------------------------------------------------
@@ -311,43 +344,71 @@ def _h_where(rng: Random) -> Draft:
 
 
 def _h_prime(rng: Random) -> Draft:
+    """f or f' at the two ends, divided by the length or not."""
     power = rng.choice((3, 4, 5))
     k = rng.choice((1, 2, 3))
     a = rng.randint(1, 3)
     b = a + rng.randint(2, 4)
+    n = b - a
     shown = mathwrite.term(k, f"x^{{{power}}}")
     front = "" if k == 1 else rf"{k} \cdot "
     slope = k * power
     f = lambda x: rf"{front}{x}^{{{power}}}"  # noqa: E731
     d = lambda x: rf"{slope} \cdot {x}^{{{power - 1}}}"  # noqa: E731
-    expressions = (
-        _over(a, b, f"{f(b)} - {f(a)}"),
-        _average_of(a, b, shown),
-        _over(a, b, f"{d(b)} - {d(a)}"),
-        _integral(a, b, shown),
-    )
-    told = (
-        r"The integral of \(f'\) is the change in \(f\), and it is divided by the length.",
-        "The integral of f divided by the length.",
-        r"The change in \(f'\) divided by the length.",
-        "The integral alone.",
-    )
+    derived = rf"f'(x) = {mathwrite.term(slope, f'x^{{{power - 1}}}')}"
+    of_f = f"{f(b)} - {f(a)}"
+    of_slope = f"{d(b)} - {d(a)}"
+    mean, rate = _over(a, b, of_f), _over(a, b, of_slope)
     asked = rng.randrange(4)
-    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
-    rows += [
-        (rf"\({expressions[i]}\)", rf"This is the {PRIMED[i]}.", CONFUSED)
-        for i in range(4)
-        if i != asked
-    ]
-    values = [mathread.read_expr(e)() for e in expressions]
-    if any(abs(x - y) < mpmath.mpf("1e-9") for i, x in enumerate(values) for y in values[:i]):
-        raise Reject("two quantities of one value")
-    return four(
-        [FUNCTION.format(shown), QUANTITY.format(PRIMED[asked], a, b)],
-        rows,
-        work(told[asked], expressions[asked]),
-        identity=f"prime {k} {power} {a} {b}",
-    )
+    if asked == 0:
+        rows = [
+            (mean, "The integral of f' is the change in f, and the length divides it.", None),
+            (
+                of_f,
+                f"This is the integral of f'. It is not yet divided by the length {n}.",
+                INTERVAL,
+            ),
+            (rate, "This is the average rate of change of f', not its average value.", CONFUSED),
+            (of_slope, "This is the change in f'.", CONFUSED),
+        ]
+        step = (
+            f"The average value of f' is its integral over the length {n}, and the integral "
+            f"of f' is the change in f.",
+            mean,
+        )
+    elif asked == 1:
+        rows = [
+            (rate, "The change in f', divided by the length.", None),
+            (
+                of_slope,
+                f"This is the change in f'. It is not yet divided by the length {n}.",
+                INTERVAL,
+            ),
+            (mean, "This uses the change in f, which gives the average value of f'.", CONFUSED),
+            (of_f, "This is the integral of f'.", CONFUSED),
+        ]
+        step = (
+            f"The average rate of change of f' is the change in f' over the length {n}.",
+            derived,
+            rate,
+        )
+    elif asked == 2:
+        rows = [
+            (of_f, "The integral of f' is the change in f.", None),
+            (mean, "This divides by the length, which gives the average value of f'.", INTERVAL),
+            (of_slope, "This is the change in f'. Integrating f' gives back f.", CONFUSED),
+            (rate, "This is the average rate of change of f'.", CONFUSED),
+        ]
+        step = (f"An antiderivative of f' is f, so the integral is f at {b} minus f at {a}.", of_f)
+    else:
+        rows = [
+            (of_slope, "The value of f' at the right end minus its value at the left end.", None),
+            (rate, "This is divided by the length, so it is a rate and not the change.", INTERVAL),
+            (of_f, "This is the change in f, not in f'.", CONFUSED),
+            (mean, "This is the average value of f'.", CONFUSED),
+        ]
+        step = ("The change in f' needs f' itself at the two ends.", derived, of_slope)
+    return _choice(shown, PRIMED[asked], a, b, rows, step, f"prime {power} {a} {b} {asked}")
 
 
 _T1 = {
@@ -371,18 +432,21 @@ _PAIR = r"\\\(\[(-?\d+), (-?\d+)\]\\\)"
 def _quantity(f, name: str, a: int, b: int):
     a, b = mpmath.mpf(a), mpmath.mpf(b)
     total = lambda g: mpmath.quad(g, [a, b])  # noqa: E731
+    slope = lambda x: mpmath.diff(f, x)  # noqa: E731
     if name == r"average value of \(f\)":
         return total(f) / (b - a)
     if name == r"average rate of change of \(f\)":
         return (f(b) - f(a)) / (b - a)
-    if name == r"mean of the two end values of \(f\)":
-        return (f(a) + f(b)) / 2
-    if name == r"value of the integral of \(f\)":
-        return total(f)
+    if name == r"change in \(f\)":
+        return f(b) - f(a)
     if name == r"average value of \(f'\)":
-        return total(lambda x: mpmath.diff(f, x)) / (b - a)
+        return total(slope) / (b - a)
     if name == r"average rate of change of \(f'\)":
-        return (mpmath.diff(f, b) - mpmath.diff(f, a)) / (b - a)
+        return (slope(b) - slope(a)) / (b - a)
+    if name == r"value of the integral of \(f'\)":
+        return total(slope)
+    if name == r"change in \(f'\)":
+        return slope(b) - slope(a)
     raise ValueError(f"an unknown quantity: {name!r}")
 
 
