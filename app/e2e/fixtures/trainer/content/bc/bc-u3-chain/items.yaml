@@ -105,7 +105,7 @@ items:
     kind: numeric
     accept:
     - 8/3
-    tolerance: null
+    tolerance: '0.001'
     entry: plain
     unit: null
     near:
@@ -192,7 +192,7 @@ items:
     kind: numeric
     accept:
     - 5/3
-    tolerance: null
+    tolerance: '0.001'
     entry: plain
     unit: null
     near:

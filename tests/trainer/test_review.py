@@ -102,6 +102,9 @@ def test_a_disagreement_needs_a_ruling_from_a_third_model(tree: Tree) -> None:
     assert any(unchanged in problem for problem in tree.problems(SKILL))
     rule(tree, by="fable-5.2", verdict="keep", why="The stem states what is needed.")
     assert tree.problems(SKILL) == []
+    # The line that now owns the item cannot rule on it either.
+    tree.items(SKILL, [make_item(SKILL, origin={"kind": "authored", "author": "fable-5.2"})])
+    assert any("must come from a third model line" in p for p in tree.problems(SKILL))
 
 
 def test_another_defensible_option_is_a_disagreement(tree: Tree) -> None:
@@ -172,6 +175,7 @@ def test_a_row_is_never_replaced(tree: Tree) -> None:
     rule(tree, by="fable-5.2", verdict="keep", why="The stem is clear.")
     before = (tree.directory(SKILL) / "review.yaml").read_text()
     assert answers(tree, wrong) == []  # the same answer again adds nothing
+    assert answers(tree, {**wrong, "note": "Put another way."}) == []
     refused = answers(tree, {**entry, "answer": letter(tree, "a")}, solver="claude-opus-5-5")
     assert any("a row is never replaced" in p for p in refused)
     assert (tree.directory(SKILL) / "review.yaml").read_text() == before
