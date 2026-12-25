@@ -1296,7 +1296,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "It is good advice, though results deserve more praise than effort does."}], feedback: "Text 2 never ranks results above effort.", trap: not-said}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Telling a child that trying matters may well lead to rushed work, so the advice is bad."}], feedback: "Text 2 still praises effort; the words lost force only when they were untrue.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is bad advice, because a child before long stops believing whatever a parent praises."}], feedback: "Text 2 still praises effort; the words lost force only when they were untrue.", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "It is bad advice, since telling a child that trying matters leads to rushed work."}], feedback: "Text 2 does not blame the praise for the rushed work; it says praising such work was empty.", trap: turned-around}
         - {id: d, correct: true, content: [{type: paragraph, text: "It is good advice, so long as the effort being praised was really made by the child."}], feedback: "Text 2 says it follows the advice and adds one condition: the praise has to be true."}
     explanation: [{type: paragraph, text: "“I praise effort too” signals agreement, and the story after “But” shows the limit: praise that the child knows to be false does nothing."}]
@@ -2010,7 +2010,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Writing by hand helps children to remember letters better than typing does."}], feedback: "Only Text 1 says anything about memory.", trap: swapped}
-        - {id: b, correct: true, content: [{type: paragraph, text: "Lessons in penmanship have very much earned their place in the school day."}], feedback: "The two give different reasons for the same recommendation."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Time spent learning penmanship is still well spent in a school day."}], feedback: "The two give different reasons for the same recommendation."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Children should not use keyboards until they can write by hand with ease."}], feedback: "Neither writer sets any rule about keyboards.", trap: not-said}
         - {id: d, correct: false, content: [{type: paragraph, text: "The main value of handwriting is that it works when machines do not."}], feedback: "Only Text 2 makes this point.", trap: swapped}
     explanation: [{type: paragraph, text: "A reason held by one writer is not shared. What both hold is the recommendation itself."}]
@@ -2450,10 +2450,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Nothing is lost by putting such scorn into standard words."}], feedback: "Text 2 says that some of it would die in other speech.", trap: turned-around}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The defense fails, as even a slow reading leaves the words obscure."}], feedback: "Text 2 says the opposite: read aloud and slowly, the strange words mostly explain themselves.", trap: turned-around}
         - {id: b, correct: false, content: [{type: paragraph, text: "Poets should use dialect after all, if the poems are read aloud."}], feedback: "Nothing in Text 1 suggests that its author would give way on these terms.", trap: not-said}
         - {id: c, correct: true, content: [{type: paragraph, text: "Many readers will not take that trouble, so the door stays shut."}], feedback: "The concern in Text 1 is how many can follow, and the remedy in Text 2 asks for extra effort."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Dialect poems are easy for anyone, since the strange words may always explain themselves."}], feedback: "This is stronger than what Text 2 says and is not Text 1’s view.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Dialect poems are easy for anyone, since the strange words always explain themselves."}], feedback: "This is stronger than what Text 2 says and is not Text 1’s view.", trap: too-far}
     explanation: [{type: paragraph, text: "Text 1 judges by who can get in. A reply in that spirit notes that the door Text 2 describes opens only to those who work at it."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
