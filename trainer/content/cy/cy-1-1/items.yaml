@@ -899,17 +899,18 @@ items:
   est_seconds: 65
   tags:
     lo: [1.1.C]
-    code: 3.A
+    code: 3.D
   passage:
-  - {type: paragraph, text: A dental practice’s web filter records each request from the front desk. A
-      form that is filled in and sent to a page is recorded as a POST.}
+  - {type: paragraph, text: 'Anti-malware on a recycling center’s office computer keeps this history of
+      two emailed files:'}
   - type: log
     rows:
-    - {n: 1, text: '09:14 GET parcel-notice.example/track'}
-    - {n: 2, text: '09:14 GET parcel-notice.example/pic'}
-    - {n: 3, text: '09:15 GET mossgate.test/calendar'}
+    - {n: 1, text: '09:02 prizeclaim.exe downloaded'}
+    - {n: 2, text: '09:02 prizeclaim.exe quarantined'}
+    - {n: 3, text: '09:20 inventory.xlsx opened'}
+    - {n: 4, text: '11:00 scan flags inventory.xlsx'}
   stem:
-  - {type: paragraph, text: 'What does the log show about the parcel page?'}
+  - {type: paragraph, text: 'What does the history support?'}
   answer:
     kind: choice
     order: shuffle
@@ -917,28 +918,27 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'It was opened, and it did the computer no harm'}
-      feedback: A list of requests does not show what the page did on the computer.
-      trap: looks-harmless
+      - {type: paragraph, text: Both files were stopped before anyone could open them}
+      feedback: The spreadsheet was opened at 09:20, and nothing flagged it until 11:00.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A password was typed into it but not sent}
-      feedback: The log records requests. What is typed and left unsent does not appear.
+      - {type: paragraph, text: 'Both files were able to run until the 11:00 scan'}
+      feedback: The program was quarantined in the minute it arrived.
     - id: c
       correct: true
       content:
-      - {type: paragraph, text: 'It was opened, and no form was sent to it'}
-      feedback: Both entries for the page are GET requests, and a sent form would be a POST.
+      - {type: paragraph, text: 'The program was held at once, but the spreadsheet was opened'}
+      feedback: The entries show one file held on arrival and the other open long before it was flagged.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: It installed a program on the front desk computer}
-      feedback: Fetching a page and an image is no sign of anything being installed.
+      - {type: paragraph, text: 'The spreadsheet copied the saved passwords at 09:20'}
+      feedback: No entry says what the file did after it was opened.
   explanation:
-  - {type: paragraph, text: 'The entries show the page and its image being fetched, then a visit elsewhere.
-      No POST to the page appears, so no form reached it. Requests cannot show what was typed or what
-      else the page did.'}
+  - {type: paragraph, text: 'A file quarantined as it arrives gets no chance to run. The spreadsheet was
+      open for more than an hour and a half before it was flagged, so what it did in that time still has
+      to be found out.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s23
