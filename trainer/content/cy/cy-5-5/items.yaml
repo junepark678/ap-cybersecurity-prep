@@ -441,8 +441,8 @@ items:
           feedback: "Anyone can look it up, and owners who change nothing are exposed."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The password is blank until the owner sets one"}]
-          feedback: "A camera that is left as it came is open to anyone."
+          content: [{type: paragraph, text: "Each camera has the same password on its label"}]
+          feedback: "A label on each unit does not make the password differ. Whoever knows one knows them all."
         - id: d
           correct: false
           content: [{type: paragraph, text: "A guide explains how to set a strong password"}]
@@ -634,7 +634,7 @@ items:
     explanation:
       - {type: paragraph, text: "Test the value against the whole rule: type and length."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_5:s17"}
 
   - id: cy-5-5-s18
     rev: 1
@@ -1149,7 +1149,7 @@ items:
     explanation:
       - {type: paragraph, text: "Entries 1 and 3 become six digits after trimming. Entry 2 keeps an inner space, entry 4 has five digits and entry 5 has a dash."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_5:s31"}
 
   - id: cy-5-5-s32
     rev: 1
@@ -1212,13 +1212,436 @@ items:
           trap: wrong-characters
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A limit of 20 characters on the size field"}]
-          feedback: "The listed values are already short."
+          content: [{type: paragraph, text: "No more, as the browser shows the listed values"}]
+          feedback: "A request can be sent without the browser, so its list proves nothing."
+          trap: check-in-wrong-place
         - id: d
           correct: true
           content: [{type: paragraph, text: "No more, as the server already checks the listed values"}]
           feedback: "The server’s check decides what may be saved, whatever the browser sends."
     explanation:
       - {type: paragraph, text: "An allow list checked on the server is as tight as a check can be."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A comment filter removes the lowercase text <script> and nothing else."}
+    stem:
+      - {type: paragraph, text: "Which comment still carries a script tag after filtering?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "the word script with no brackets"}]
+          feedback: "Without brackets it is plain text."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "<script> after a long sentence"}]
+          feedback: "The filter finds it wherever it stands."
+          trap: check-in-wrong-place
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "<ScRiPt> in mixed case"}]
+          feedback: "The browser reads tag names without regard to case, and the filter looks for one spelling."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "<script> written twice over"}]
+          feedback: "The filter removes each lowercase copy."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "A filter that matches one spelling misses the others. Show comments as text instead."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "To stop directory traversal, a program removes each ../ from a file name once, scanning from left to right, and then uses the result."}
+    stem:
+      - {type: paragraph, text: "Which request leaves ../ in the result?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "..\\notes.txt"}]
+          feedback: "This holds no ../ before or after the removal."
+          trap: wrong-characters
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "....//notes.txt"}]
+          feedback: "Removing the inner ../ from ....// joins the outer dots and slash into a new ../."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "../../notes.txt"}]
+          feedback: "Both ../ are found and removed, leaving notes.txt."
+          trap: check-in-wrong-place
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "docs/../notes.txt"}]
+          feedback: "The one ../ is removed, leaving docs/notes.txt."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "Removing text can build the very thing removed. Check the cleaned result, or allow listed names."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s35"}
+
+  - id: cy-5-5-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A library site handles these three fields:"}
+      - type: table
+        columns: ["Field", "Where it goes", "Protection"]
+        rows:
+          - ["search", "database query", "value bound"]
+          - ["review", "page", "quotes doubled"]
+          - ["cover", "file name", "from a list"]
+    stem:
+      - {type: paragraph, text: "Which field is left unprotected for where it goes?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "search"}]
+          feedback: "A value bound apart from the query is not read as command text."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "review"}]
+          feedback: "A page needs output shown as text. Doubling quotes is for a database, so a tag still runs."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "cover"}]
+          feedback: "Names from a list cannot lead outside the folder."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "search and cover"}]
+          feedback: "Each is protected for its destination."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Match the protection to the destination: query, page or file path."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s37
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A server receives names in which a dot may arrive as %2e. It runs these steps:"}
+      - type: list
+        style: ordered
+        items:
+          - "Reject a name that holds two dots together"
+          - "Turn each %2e back into a dot"
+          - "Open the file with that name"
+    stem:
+      - {type: paragraph, text: "What goes wrong?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Step 3 opens the file before it is checked"}]
+          feedback: "Step 1 already ran. The problem is what it saw."
+          trap: check-in-wrong-place
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Step 1 should look for single dots instead"}]
+          feedback: "Names such as map.png hold single dots."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Step 2 should run after the file is opened"}]
+          feedback: "Decoding after opening would not change which file was asked for."
+          trap: check-in-wrong-place
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The check runs before the dots are restored"}]
+          feedback: "%2e%2e passes step 1 and becomes two dots in step 2, after the check."
+    explanation:
+      - {type: paragraph, text: "Check a value in the form that will be used."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A program removes semicolons from a search term and then pastes it between single quotes into a query."}
+    stem:
+      - {type: paragraph, text: "What is still wrong?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The term should be checked for < and > too"}]
+          feedback: "Angle brackets matter on a page. This value goes to a database."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The removal should happen after the query runs"}]
+          feedback: "After the query runs it is too late."
+          trap: check-in-wrong-place
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A quote in the term can end the value early"}]
+          feedback: "Semicolons are gone, but a quote closes the text the program opened, so the rest is read as command."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Semicolons should be changed to commas instead"}]
+          feedback: "Removing them already deals with that character."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Pasting input into a command is the fault. Bind it as a value instead."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s39
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A shop rejects any item number holding a quote or a semicolon, then pastes the number, unquoted, into a query."}
+    stem:
+      - {type: paragraph, text: "What check is still needed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "That the value holds no < or > character"}]
+          feedback: "Those matter in a page, not in this query."
+          trap: wrong-characters
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "That the value is a whole number"}]
+          feedback: "An unquoted number needs no quote to add words to the command; a type check stops that."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "That the value holds no double quote"}]
+          feedback: "Quotes are already refused."
+          trap: wrong-characters
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "That the value is shorter than 100 characters"}]
+          feedback: "A short entry can still add command text."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Character filters miss what a field’s type would catch."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A form’s rules: quantity is a whole number 1 to 9; code is two capitals and two digits; note is up to 20 letters and spaces."}
+      - type: table
+        columns: ["Entry", "Field", "Value"]
+        rows:
+          - ["1", "quantity", "7"]
+          - ["2", "code", "QT48"]
+          - ["3", "note", "leave at side door"]
+          - ["4", "code", "Q748"]
+    stem:
+      - {type: paragraph, text: "Which entry should be refused?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entry 1"}]
+          feedback: "7 lies in the range."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Entry 2"}]
+          feedback: "Two capitals and two digits."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Entry 3"}]
+          feedback: "Letters and spaces, within 20 characters."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Entry 4"}]
+          feedback: "One capital and three digits do not match the pattern."
+    explanation:
+      - {type: paragraph, text: "Test each value against its own field’s rule."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s40"}
+
+  - id: cy-5-5-s41
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A clinic’s form takes a patient’s preferred name. The program writes it into a database query and later shows it on a staff page."}
+    stem:
+      - {type: paragraph, text: "What protection does the name need?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A bound value in the query, which covers the page"}]
+          feedback: "Binding stops it changing the query. The page can still run a tag."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Text display on the page, which covers the query"}]
+          feedback: "The query is built before the page is shown."
+          trap: check-in-wrong-place
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Removing apostrophes before it is used anywhere"}]
+          feedback: "That alters real names and leaves the page open to tags."
+          trap: wrong-characters
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Both a bound value in the query and text display"}]
+          feedback: "The database and the page each read input their own way, so each needs its own protection."
+    explanation:
+      - {type: paragraph, text: "A value with two destinations needs two protections."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s42
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A site saves display names safely with bound values. A weekly report builds a new query by pasting each saved name into it."}
+    stem:
+      - {type: paragraph, text: "What is the risk?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A saved name with a tag can change the report’s query"}]
+          feedback: "A tag acts in a browser, not in a database command."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A saved name with a quote can crash the sign-up form"}]
+          feedback: "The sign-up already bound it."
+          trap: check-in-wrong-place
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A saved name with a quote can change the report’s query"}]
+          feedback: "The name was stored intact and is dangerous again where it is pasted into a command."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No risk, as the names were bound when saved to the site"}]
+          feedback: "Binding protected the save, not later use."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "Data from your own database is still input to the next command. Protect each use."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s43
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A program’s rule for a phone number: remove spaces and dashes, then require ten digits. A customer types 302-55 501 44."}
+    stem:
+      - {type: paragraph, text: "What is saved?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "302-5550144"}]
+          feedback: "Spaces and dashes are both removed."
+          trap: check-in-wrong-place
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "3025550144"}]
+          feedback: "After the allowed characters are removed, ten digits remain."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as the dashes are rejected"}]
+          feedback: "The rule says to remove dashes before checking."
+          trap: check-in-wrong-place
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "302-55 501 44"}]
+          feedback: "The stored value is the cleaned one."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "Sanitizing changes the value that is used, and the check applies to the changed value."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s43"}
+
+  - id: cy-5-5-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A new printer ships with its open guest printing off. Its setup wizard turns guest printing on unless the owner unticks a box near the end."}
+    stem:
+      - {type: paragraph, text: "Which statement is correct?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The wizard undoes the safe start for owners who click through"}]
+          feedback: "What matters is what owners get when they accept the steps as offered."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The printer is secure by default, as it leaves the box off"}]
+          feedback: "The setup step most owners follow turns the protection off."
+          trap: design-or-default
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The wizard is secure by design, as it shows the choice"}]
+          feedback: "Showing a choice does not make the preselected answer safe."
+          trap: design-or-default
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The printer is secure by default, as the box can be unticked"}]
+          feedback: "An option that must be changed to stay safe is not a safe default."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Count every step the typical owner takes before judging the default."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

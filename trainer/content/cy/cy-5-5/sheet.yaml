@@ -36,6 +36,71 @@ worked:
         why: "The apostrophe is then part of the name and cannot end or change the command."
     answer:
       - {type: paragraph, text: "Accept O’Neil as typed and pass it as a value, apart from the command."}
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "A nickname field accepts 3 to 12 letters. A visitor enters Bo. What should the form do?"}
+      - {type: paragraph, text: "1. Accept it, as both characters are letters."}
+      - {type: paragraph, text: "2. Refuse it and ask for a longer nickname."}
+      - {type: paragraph, text: "3. Add a letter so that it reaches three."}
+      - {type: paragraph, text: "4. Accept it, as it is under 12 letters."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Read the whole rule: letters, and between 3 and 12 of them."}
+        why: "A value has to meet each part."
+      - do:
+          - {type: paragraph, text: "Ask whether the program can safely fix it."}
+        why: "Any letter it added would be a guess about the person’s name."
+    answer:
+      - {type: paragraph, text: "The second. Too short is as much a failure as too long."}
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A quantity field wants a whole number. Its code removes every character that is not a digit and then uses what is left. A shopper types 1.5. What is the problem?"}
+      - {type: paragraph, text: "1. The value 1.5 reaches the database unchanged."}
+      - {type: paragraph, text: "2. The cleaning turns 1.5 into 15, a different order."}
+      - {type: paragraph, text: "3. The cleaning leaves nothing for the field."}
+      - {type: paragraph, text: "4. The value is refused before it is cleaned."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Run the cleaning on the entry: the dot goes, the digits stay."}
+        why: "1.5 becomes 15."
+      - do:
+          - {type: paragraph, text: "Ask what the shopper meant."}
+        why: "Not fifteen. A change to meaning calls for rejection."
+    answer:
+      - {type: paragraph, text: "The second. Here the safer choice is to refuse the entry and ask again."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A form’s code trims a copy of the reference, checks that the copy is six digits, and if so saves what the user typed. Which entry would be saved with something other than six digits?"}
+      - {type: paragraph, text: "1. 004512"}
+      - {type: paragraph, text: "2. 4512 followed by two spaces"}
+      - {type: paragraph, text: "3. 00 4512"}
+      - {type: paragraph, text: "4. 004512 followed by a space"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Find which value is checked and which is saved."}
+        why: "The trimmed copy is checked; the original is saved."
+      - do:
+          - {type: paragraph, text: "Try each entry."}
+        why: "Only an entry that passes after trimming but has spaces outside gets saved as typed."
+    answer:
+      - {type: paragraph, text: "The fourth. It passes as 004512 and is stored with a space. Save the value that was checked."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A code field takes 4 digits. Its program trims spaces, then removes letters, then checks for 4 digits. Which entry is accepted although the user did not type a valid code?"}
+      - {type: paragraph, text: "1. 12 34"}
+      - {type: paragraph, text: "2. 12a345"}
+      - {type: paragraph, text: "3. 9A081"}
+      - {type: paragraph, text: "4. 12-34"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Run each step in turn on the entries."}
+        why: "12 34 keeps its space. 12a345 becomes 12345. 12-34 keeps its dash."
+      - do:
+          - {type: paragraph, text: "Check what is left of the third."}
+        why: "9A081 becomes 9081, four digits, so it passes."
+    answer:
+      - {type: paragraph, text: "The third. Removing letters turned a mistyped entry into a different, valid-looking code."}
 traps:
   - id: check-in-wrong-place
     wrong: "Trusting a check that a value can get around or that runs before the value changes."
