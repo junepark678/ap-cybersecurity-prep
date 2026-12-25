@@ -1,0 +1,58 @@
+schema_version: 1
+skill: sat-rw-c-02
+rev: 1
+title: Text Structure and Purpose
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: "These questions ask what a text or a sentence does, not only what it says. Before reading the choices, name the job with a verb: explains, grants, limits, rejects, replaces."
+  - type: paragraph
+    text: "For a structure, list the moves in order and test every one. A single false move sinks a choice."
+  - type: paragraph
+    text: "For one sentence, read what comes before and after it. For a main purpose, find a verb that covers the whole text, including any turn near the end."
+worked:
+  - prompt:
+      - type: paragraph
+        text: "Electric bicycles flatten hills, and some riders worry that they also take the exercise out of cycling. They do take out some of it. People who own them, however, tend to ride farther and more often than they did before, which may make up much of the loss."
+      - type: paragraph
+        text: "Which choice best describes the function of the sentence “They do take out some of it”? It grants part of a worry before showing that it is not the whole story / It agrees that electric bicycles are bad for their riders’ health / It reports how much farther the owners of these bicycles travel / It dismisses the worry about lost exercise as having no basis"
+    steps:
+      - do: [{type: paragraph, text: "Read the sentence before: it raises a worry about lost exercise."}]
+        why: "A short sentence usually answers whatever came just before it."
+      - do: [{type: paragraph, text: "Read on to “however”: longer and more frequent rides may make up much of the loss."}]
+        why: "What follows shows how far the author is willing to go with the worry."
+      - do: [{type: paragraph, text: "Name the job: it admits a little, then the text argues back."}]
+        why: "A verb of your own is harder to argue yourself out of."
+      - do: [{type: paragraph, text: "Test each choice. Nothing says health gets worse, so “bad for their riders’ health” goes too far. The distance comes in the next sentence, not this one. “No basis” clashes with “They do take out some of it.”"}]
+        why: "One choice overshoots, one belongs to another sentence and one reverses this one."
+    answer: [{type: paragraph, text: "It grants part of a worry before showing that it is not the whole story."}]
+  - prompt:
+      - type: paragraph
+        text: "In a tall stone church, a choir’s quick pieces came out blurred, because each syllable was still echoing when the next arrived. The director slowed everything down. The words came clear, but the liveliest songs now dragged. For those she kept the old speed and moved the singers forward, close to the listeners."
+      - type: paragraph
+        text: "Which choice best describes the overall structure of the text? A problem, a remedy with a cost, and another remedy where that cost is too high / A problem, a remedy that fails to solve it, and a return to the old practice / A problem, two remedies tried together, and praise for both of them / A claim, an objection to the claim, and a defense of it"
+    steps:
+      - do: [{type: paragraph, text: "List the moves: blurred words; a slower tempo; lively songs drag; a different fix for those songs."}]
+        why: "With your own list in hand, each choice can be checked move by move."
+      - do: [{type: paragraph, text: "Test the second move in each choice. The slower tempo worked, since “the words came clear,” so a remedy that fails is wrong."}]
+        why: "A choice can start well and go wrong halfway."
+      - do: [{type: paragraph, text: "Check the order. The second fix came after the first, so they were not tried together, and nothing is praised."}]
+        why: "“Now” and “for those” show one step answering the last."
+      - do: [{type: paragraph, text: "Drop “a claim, an objection”: the text opens with a difficulty, not an opinion."}]
+        why: "The wrong kind of opening rules out everything after it."
+    answer: [{type: paragraph, text: "A problem, a remedy with a cost, and another remedy where that cost is too high."}]
+traps:
+  - id: topic-echo
+    wrong: "Picking a choice because it is about the right things, though the text does not do with them what the choice says."
+    right: "Say the job in your own verb first, then look for that job, not for familiar words."
+  - id: wrong-step
+    wrong: "Accepting a choice because most of it fits, when one step is something the text never does."
+    right: "Check each move or clause against the text, in order. One false step rules the choice out."
+  - id: overreach
+    wrong: "Choosing a claim stronger or weaker than the text’s: rejects for limits, proves for suggests, or a draw where the author takes a side."
+    right: "Weigh what is granted and what is held. Pick the verb that matches, whether it is bold or cautious."
+  - id: wrong-part
+    wrong: "Giving one sentence the job that another does, or offering one part of the text as the purpose of all of it."
+    right: "Place the sentence among its neighbors. A main purpose has to cover the ending too."
+checks: [sat-rw-c-02-s08, sat-rw-c-02-s16, sat-rw-c-02-s14]
+see_also: []
