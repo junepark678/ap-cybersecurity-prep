@@ -1147,7 +1147,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "biased"}], feedback: "The quarrel makes this the first meaning to come to mind. The doubtful remarks have been struck out, and what still falls short is how much of the week is covered.", trap: half-read}
-      - {id: b, correct: true, content: [{type: paragraph, text: "incomplete"}], feedback: "The pages survive for three days only, so the log records part of the week."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "fragmentary"}], feedback: "The pages survive for three days only, so the log records part of the week."}
       - {id: c, correct: false, content: [{type: paragraph, text: "favorable"}], feedback: "Someone can be partial to a thing they like, but the quartermaster disliked the leader.", trap: usual-meaning}
       - {id: d, correct: false, content: [{type: paragraph, text: "divided"}], feedback: "A thing in parts may sound like a thing divided, yet what matters is that some parts are missing.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "Two faults are raised, the writer’s dislike and the soaked pages. The checking deals with the first and cannot touch the second, so what remains wrong with the record is that days are missing."}]
@@ -1374,7 +1374,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The inspector’s report on the town pool was short and, the manager felt, needlessly critical. It listed the cracked tiles, the slow filter and the faded depth markings, and it had not one word for the new changing rooms."}]
+  passage: [{type: paragraph, text: "The inspector’s report on the town pool was short and, the manager felt, needlessly critical. It listed the cracked tiles and the slow filter, and it had not one word for the new changing rooms."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “critical” most nearly mean?"}]
   answer:
     kind: choice
@@ -1384,7 +1384,7 @@ items:
       - {id: b, correct: false, content: [{type: paragraph, text: "analytical"}], feedback: "A critical essay analyzes, but the complaint is about finding fault and withholding praise.", trap: usual-meaning}
       - {id: c, correct: false, content: [{type: paragraph, text: "precarious"}], feedback: "A patient in a critical state is in danger, and the manager is not describing danger to the report.", trap: usual-meaning}
       - {id: d, correct: true, content: [{type: paragraph, text: "censorious"}], feedback: "A list of faults with no praise is what the manager objects to: the report dwells on what is wrong."}
-  explanation: [{type: paragraph, text: "Three defects are listed and the improvement is passed over, so here the word has its everyday sense of finding fault."}]
+  explanation: [{type: paragraph, text: "Defects are listed and the improvement is passed over, so here the word has its everyday sense of finding fault."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s78
@@ -1392,7 +1392,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "For someone who has twice swum across the strait, our club’s newest coach is oddly ______ about it. Asked at supper how the second crossing went, she said that the water was cold, and then she wanted to hear how the juniors had done on Saturday."}]
+  passage: [{type: paragraph, text: "For someone who has twice swum across the strait, our club’s newest member is oddly ______ about it. Asked at supper how the second crossing went, she said that the water was cold, and then she wanted to hear how the juniors had done on Saturday."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -1439,5 +1439,185 @@ items:
       - {id: c, correct: false, content: [{type: paragraph, text: "strenuous"}], feedback: "Carrying ice is hard work, yet refrigerators did nothing to make it harder.", trap: topic-match}
       - {id: d, correct: false, content: [{type: paragraph, text: "seasonal"}], feedback: "Ice might be wanted more in summer, but the change described ends the round altogether.", trap: topic-match}
   explanation: [{type: paragraph, text: "The last sentence gives the reason: the service was no longer needed, and its building was put to other use."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s81
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For anyone asking whether the celebrated portraitist painted this picture, the blue in the sitter’s coat is ______. The brushwork is very like the master’s, and the canvas is of the sort the studio bought. The blue, however, is a factory-made pigment first produced some forty years after the portraitist’s death. Conservators took samples at five points on the coat, each from the lowest layer of paint, where the garment was first laid in, and found it in all five."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "conclusive"}], feedback: "A paint that did not yet exist, lying in the first layer all over the coat, settles that the portraitist did not put it there."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "suggestive"}], feedback: "With the brushwork and canvas pointing the other way, a cautious word tempts. But no likeness of style lets a painter use paint made after their death.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "inconsequential"}], feedback: "A single pigment may seem a small thing beside brushwork and canvas, yet it is the one clue that fixes a date.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "ambiguous"}], feedback: "Evidence as a whole may look mixed, but the sentence is about the blue, and the samples allow one reading of it.", trap: half-read}
+  explanation: [{type: paragraph, text: "A later repair could explain a new paint on the surface, but these samples come from the first layer. The coat was painted after the portraitist had died."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s82
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Our cellist has been offered the first chair of an orchestra across the country, and three weeks later she is still plainly ______ about it. She has not signed, and she has twice asked for more time. She has also priced flats near the concert hall. On Sunday she drove to see her old teacher, who told her to stay where she is, spent the afternoon disputing every one of his reasons and came home saying how good they were."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "reluctant"}], feedback: "The delay and the unsigned offer suggest that she does not want to go, but she is pricing flats and arguing for the move.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "indifferent"}], feedback: "Leaving an offer unanswered can look like not caring, yet she spends her Sunday on it.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "evasive"}], feedback: "Asking for time puts off the orchestra, but with her teacher she takes the question head on.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "ambivalent"}], feedback: "She acts like someone who means to go and like someone who means to stay."}
+  explanation: [{type: paragraph, text: "Each step toward the job is matched by one away from it, down to disputing the reasons to stay and then praising them. She is pulled both ways."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s83
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The wardens’ decisions this spring make sense only if they take the island’s rats to be ______. They have lifted the last of the bait stations and shipped the unused poison back to the mainland. They have also carried over chicks of a burrowing seabird, which will sit in open holes for weeks and, if all goes well, return to nest in about five years. A few rats left alive could be hundreds within a year."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "suppressed"}], feedback: "A careful manager might claim no more than low numbers. But a few survivors soon become hundreds, and the bait is gone.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "dispersed"}], feedback: "Scattered rats are still rats on the island, able to breed and to find the burrows.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "eradicated"}], feedback: "Removing every defense and bringing in helpless chicks is reasonable only with no rats left at all."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "tolerated"}], feedback: "Lifting the bait could look like learning to live with rats, but no one would then bring them chicks.", trap: half-read}
+  explanation: [{type: paragraph, text: "The wardens have given up their means of control and put easy prey in reach for years. Given how fast rats breed, that only makes sense if none remain."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s84
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The two neighbors agreed to put their quarrel about the well before someone disinterested. They passed over the retired postmaster, whose own field runs down to it, and settled on a schoolteacher from the far end of the valley who had never drawn a bucket there. She walked the boundary twice, read every deed and asked more questions than either of them cared to answer."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “disinterested” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "apathetic"}], feedback: "Disinterested is often used to mean bored. A judge who walks the boundary twice and reads every deed is far from that.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "uninformed"}], feedback: "She comes from outside, but the neighbors are not looking for ignorance, and she sets about learning everything.", trap: wrong-shade}
+      - {id: c, correct: true, content: [{type: paragraph, text: "impartial"}], feedback: "They reject a man with land beside the well and choose a woman with nothing to gain either way."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "reluctant"}], feedback: "Nothing shows her unwilling: she throws herself into the job.", trap: half-read}
+  explanation: [{type: paragraph, text: "What rules out the postmaster is his stake in the result. The word names the lack of such a stake, which is compatible with taking great pains."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s85
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A florist’s new delivery cart ______ the rule that was meant to keep engines off the market street at midday. The rule, drafted after two shoppers were knocked down, bars “motor vehicles with four or more wheels” from ten until four. The cart has an engine, holds as many buckets as the old van and runs on three wheels. The warden who stopped it on the first morning read the sign, counted and waved the driver on."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "violates"}], feedback: "An engine on the street at noon looks like a breach, but the wording covers four wheels or more, and the warden lets it pass.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "circumvents"}], feedback: "The cart does what the rule was written to stop while falling outside its words."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "anticipates"}], feedback: "To anticipate a rule is to act before it arrives, and this rule was already on the sign.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "enforces"}], feedback: "A florist has no part in making others obey, and the cart brings an engine onto the street.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The purpose was to keep engines out; the text of the rule mentions wheels. A three-wheeled engine slips through the gap between them."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s86
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The old tower on the ridge commands the whole valley. It was never manned by more than two people at a time, and it had no gate or wall that could stop anyone on the road below. Its builders opened a window on each of its four sides and fixed on the roof an iron basket in which a fire could be lit to warn the town."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “commands” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "overlooks"}], feedback: "Windows on every side and a warning fire make it a place for seeing from."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "controls"}], feedback: "A military tower that commands a valley may well rule it. Two people with no gate could stop no one; they could only watch and signal.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "demands"}], feedback: "To command can be to order, but a building gives no orders.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "deserves"}], feedback: "One may command respect by deserving it, but a valley is not something a tower earns.", trap: usual-meaning}
+  explanation: [{type: paragraph, text: "Everything said about the tower concerns what could be seen from it and not what it could stop, so it commands the valley by having a view over it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s87
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The mill owners dammed the brook to keep their wheel turning through the dry months, and their account books say nothing about bathing. The wheel stopped long ago. The deep, still pool where children now swim every August was, for the people who made it, an ______ result."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "intended"}], feedback: "The pool is put to good use now, but the dam was for the wheel, and bathing is nowhere in the books.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "unwelcome"}], feedback: "Owners might not want children in their millpond, yet nothing records any complaint.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "immediate"}], feedback: "Water may have collected quickly, but the point concerns what the makers were after, not how soon it came.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "incidental"}], feedback: "The pool came along with a dam built for another purpose."}
+  explanation: [{type: paragraph, text: "The dam’s aim was power. A swimming place that no one planned for is a side effect of it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s88
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In a weekly dance class, a thin turnout ______ itself. A newcomer who finds only four people there, and has to dance every number with a partner who is worn out, seldom comes a second time, and so the next newcomer finds four people too."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "corrects"}], feedback: "Newcomers keep arriving, but they do not stay, so the class never fills.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "contradicts"}], feedback: "Each newcomer might seem a sign against the thinness, but the visit ends by leaving the class as thin as before.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "justifies"}], feedback: "A dull evening may excuse leaving, but the sentence after the blank traces what causes the next small turnout.", trap: wrong-shade}
+      - {id: d, correct: true, content: [{type: paragraph, text: "perpetuates"}], feedback: "The small number drives newcomers away, which keeps the number small."}
+  explanation: [{type: paragraph, text: "The passage describes a circle: few people, so newcomers leave, so there are still few people."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s89
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For years the chemist harbored a doubt about the result that had made her name. She mentioned it to no one, and at last she borrowed a colleague’s bench and ran the whole experiment again."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “harbored” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "sheltered"}], feedback: "A harbor shelters ships, but a doubt is not protected from any danger.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "anchored"}], feedback: "Ships anchor in a harbor, but nothing here is being fixed in place.", trap: topic-match}
+      - {id: c, correct: true, content: [{type: paragraph, text: "held"}], feedback: "The doubt stayed with her for years until she tested it."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "welcomed"}], feedback: "Nothing suggests that she was glad of the doubt; it troubled her enough to repeat the work.", trap: half-read}
+  explanation: [{type: paragraph, text: "A doubt kept for years and then acted on is one that a person has held in mind."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s90
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The surgeon’s memoir is unusually ______ about failure. It describes operations that went badly, says plainly which of them went badly through her own fault and admits that for one of them she still has no explanation."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "vague"}], feedback: "One case is unexplained, but the account says plainly who was at fault in others.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "candid"}], feedback: "She sets out her mistakes and the limits of what she knows without softening them."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "boastful"}], feedback: "Memoirs often dwell on triumphs, and this passage reports the reverse.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "sentimental"}], feedback: "Failure can stir strong feeling, but the text reports what the book admits, not how tenderly.", trap: topic-match}
+  explanation: [{type: paragraph, text: "Naming bad outcomes, taking blame and confessing ignorance are all forms of frankness."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
