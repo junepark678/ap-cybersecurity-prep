@@ -99,3 +99,266 @@ reviews:
   note: 'level: hard; the payroll PC is difficult to attack but would plausibly cause serious harm, so
     it has only one high-risk condition; harm to payroll is implied rather than stated explicitly.'
   ruling: null
+- item: cy-4-1-s04
+  rev: 2
+  hash: 0f457015f2117516090eac56b47917dbaaede485c227737709ee227475913838
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; removing the records and separating the belt makes a successful attack cause little
+    harm; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s14
+  rev: 1
+  hash: 2bf222523dcc4126005ef17544380a2995b6202395a37e2867dbecfd70ab99ac
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; nas-64 initiates the update request at 02:00, so it acts as client; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s16
+  rev: 1
+  hash: cb7154da3f6b2841f08822b743921d494b11f10c5b81f1b104e5d9e9cfff5794
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a laptop receiving its settings is DHCP; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s17
+  rev: 1
+  hash: 69ff03e92ff2ed622e42ceb18421cb61aaf1e909af2ffdc3b4ef428d24b01beb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the scanner is held in the hand, making unit 2 handheld; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s19
+  rev: 1
+  hash: b096e6c5aa8f63fb58b7f168439940a0d98bdd0f7875cb2d23b70b5764225a79
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; get settings, use the already supplied IP to FTP the file, then edit; DNS is unnecessary
+    because the address is printed.'
+  ruling: null
+- item: cy-4-1-s20
+  rev: 1
+  hash: 7f063570306fab6bbdfd0fbed96f4cd2b904774622ed09d624c19bd40dd8b7df
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the unlisted device between keyboard and PC captures keystrokes in hardware; no
+    unclear wording.'
+  ruling: null
+- item: cy-4-1-s23
+  rev: 1
+  hash: f73dadf1daae552463865eebc8557956cc7e2645679d0875afe56b5837746490
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the remote tool remains installed and callable, so it can still provide control;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-1-s26
+  rev: 1
+  hash: 2d0a669f3a5044716286598c472973a5483f32c1381266b8ecb2477fcff4cec6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the program on pos-07 is actively copying itself to other PCs now; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s29
+  rev: 1
+  hash: 6e837e6ae9c8bcf83aa71a87a0ac7577c18167c66df51861883fa2c118e8805e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; with autorun off and startup locked to disk, a person can still manually open
+    the drive''s program; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s34
+  rev: 1
+  hash: 09750a99d6d36d0605baf82fa997bb2aaaae5770630d84d2d5eaf81c38d7b31b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; find the open port, trigger the flaw, gain control, then copy records; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-1-s35
+  rev: 1
+  hash: 896fcd08899cafa031e2890e419cabadbfb874295cfd48897c5bc95d0a63ef63
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the unfamiliar address connected and both recorded sign-ins failed; the log supports
+    an outsider, though it cannot establish who operated the address.'
+  ruling: null
+- item: cy-4-1-s36
+  rev: 1
+  hash: 45bdbbbf9480cf80f38c355d5511dfacc7be74c51690553cf62e48d429de52a5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; immediately remove public-Wi-Fi reachability, then patch and restart after swimming;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-1-s38
+  rev: 1
+  hash: 6ee257d926d755457110835b2a80bce4c10f1575e8229f47cef80a578b69f098
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; moving the stored phone numbers reduces exposed harm while leaving public-Wi-Fi
+    reachability unchanged; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s39
+  rev: 1
+  hash: 569517584f5dacb341b1ecd193c177c94f76f1abde01ff55ef9641a1deca50c7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the stated review date is June and no earlier-review trigger occurred; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-1-s44
+  rev: 1
+  hash: 30ee8e0dd89a55f57e020184520e8561a94aeeb4a04d4ee48656923bac127d2f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; donor PC is High, gate controller Moderate, and roster tablet Low, giving order
+    3, 2, 1; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s11
+  rev: 1
+  hash: 3296d6f5ebfcab27543f45a7c45646239bd43db7b2b0c5fc0a57f80bd87bacec
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a display dedicated to sailing times is an information appliance.'
+  ruling: null
+- item: cy-4-1-s12
+  rev: 1
+  hash: d2037842d21a721680b7aa978e84ef842f1b4de7129452e2309ff88cf13307d7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; DHCP is running and no other machine hands out addresses.'
+  ruling: null
+- item: cy-4-1-s13
+  rev: 1
+  hash: 1772cebf06ebdf9083c36ea7b386432f0dc6d9715f4bd23a5cb1de4140006419
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; access by IP works, so check name resolution in DNS.'
+  ruling: null
+- item: cy-4-1-s18
+  rev: 1
+  hash: 967cb3a3c5699536b809bd7feaa293be018cd6e320ee4706e1fae0df794e23aa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the web-browsing tablet is not dedicated to a set job for the fridge.'
+  ruling: null
+- item: cy-4-1-s21
+  rev: 1
+  hash: b0fa55a149d0ca8cd04b1f78ae20f1296b692d394c7435d8249dc845b09f033b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; line 4 is the first inbound command telling the program to act.'
+  ruling: null
+- item: cy-4-1-s25
+  rev: 1
+  hash: 26f4c2594b461c0982512f2b6b0f724760dc3d10dbfa36bda2a09a32ac0ba3f7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; email attachment advice does not stop spread through a file-sharing flaw.'
+  ruling: null
+- item: cy-4-1-s27
+  rev: 1
+  hash: a17f7279f869937240112994c442334761b45618889251ae65a6e24ee7b62047
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; collecting and sending browsing and file activity is spyware, without key capture.'
+  ruling: null
+- item: cy-4-1-s28
+  rev: 1
+  hash: 7cffa8db5abee7dc065d9910a1ebfd70b056016c464b2c0daa3ecc250262f7db
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; USB is first in the boot order, and the settings lock does not block that boot.'
+  ruling: null
+- item: cy-4-1-s30
+  rev: 1
+  hash: 38274aee4cf10a1e3ab926f386eb05011dcb5c4d271dc51eb492a84e4e0c4055
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; an idle screen lock would stop access after two minutes.'
+  ruling: null
+- item: cy-4-1-s33
+  rev: 1
+  hash: 18dc68148ecbace33160e38c2c0974b7e24e6fff40647a0cdc31d70d796882ff
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; control of the PC also controls the connected vents and watering.'
+  ruling: null
+- item: cy-4-1-s40
+  rev: 1
+  hash: 69ff3352f6837a569983c232b8ed13cd43d73ce4aa4ca50432367b8ca68e9275
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; public Wi-Fi explains likelihood and member card data explains harm.'
+  ruling: null
+- item: cy-4-1-s41
+  rev: 1
+  hash: 1166cebf62e460cc77795c34f9856f7125c453f3d04a34074b05e97850e5e43e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; joining customer Wi-Fi makes the flaw reachable by more people.'
+  ruling: null
+- item: cy-4-1-s42
+  rev: 1
+  hash: 21e7dda46182f74708fb185a1656e946dcd40fb7dfaa772de81458f24830c40b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; likelihood depends on who can connect to the vulnerable PC.'
+  ruling: null

@@ -99,3 +99,188 @@ reviews:
   note: 'level: medium; all configured values meet or exceed the standard, and the leaked password was
     replaced; no unclear wording or missing fact.'
   ruling: null
+- item: cy-4-2-s13
+  rev: 1
+  hash: a278da6b047728f0701101b456130372d8dcaccc4306ef9875a6aeb7c83ca55b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; SHA-256 should be 64 hex digits, while the computed 128-digit value indicates another
+    function, so these values alone do not compare the files.'
+  ruling: null
+- item: cy-4-2-s15
+  rev: 1
+  hash: c56944a0f1c768936a484db27c9be86618a35789495d26d04584cd1dfa20c1c6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; unique salts prevent one guess computation from being reused across accounts even
+    when the salts are visible; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s18
+  rev: 1
+  hash: 1a6a8b596c046e47933f782481741d91b8dac79dcfe76d9462da36a68c40e7df
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; a password hashing function designed to be costly slows each offline guess; longer
+    salts or SHA-512 alone do not.'
+  ruling: null
+- item: cy-4-2-s22
+  rev: 1
+  hash: aa3acaf4efd78120df942182686ab8e79cbe6e7aa48b3346cd80a210dfc51260
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium; the attempts use known model-default username/password pairs from a list, which
+    is a dictionary attack; no unclear wording.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver called trying factory pairs from a public list a dictionary attack. The course counts
+      default username and password pairs tried against services as credential stuffing (4.2.B), and each
+      device got one known pair, not a run through likely words.
+- item: cy-4-2-s23
+  rev: 1
+  hash: c8648738ad362d63b40b7ce0f8ec8057e8ebea5df84b40ba4c468803bc80bce8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the leaked password also opens the inbox needed for the second check, making case
+    3 usable today; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s24
+  rev: 1
+  hash: 271fcecd52dbfe4b6f2deba4792085ed98c0846c0fdcc6e3528b5d1b69325791
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; repeated wrong attempts by another person lock the treasurer out for an hour;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-2-s32
+  rev: 1
+  hash: 174f0b63c17a829a882c26f0973a5e70e2c8a3bfb2b187ef1dcfb6c6cf4c40cc
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the shared public IP indicates traffic through the office connection, not a particular
+    person, desk, or device; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s33
+  rev: 1
+  hash: ae714b751aecb19fa374c5100019a9b1fad191117c175da1556b50ac7be2b01a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the fingerprint verifies the member''s identity, so step 2 is authentication; no
+    unclear wording.'
+  ruling: null
+- item: cy-4-2-s16
+  rev: 1
+  hash: f2e3c167aa252d985c12972d6f88a6c913a85b5f25e569386a239fd3412da82d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; offline guessing can test likely words with each account’s salt; online lockout
+    is irrelevant.'
+  ruling: null
+- item: cy-4-2-s17
+  rev: 1
+  hash: 7297ab83c2fe7e81fa5eebf71a6a10d69108b788ca55c4fc5d5c07887de15c50
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; pre-image resistance makes recovering the key from its digest infeasible.'
+  ruling: null
+- item: cy-4-2-s20
+  rev: 1
+  hash: b552e9da3dfb40963b25b5e9ea2470af50ee4c13308a9abcaaf891eb910e480f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; sequential guesses are being sent to the live sign-in.'
+  ruling: null
+- item: cy-4-2-s21
+  rev: 1
+  hash: 44689e96710f670fac5646838da4540ba43014c8697b1e1afd8e144ec931162a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a successful sign-in from a new address means someone there had the correct password.'
+  ruling: null
+- item: cy-4-2-s27
+  rev: 1
+  hash: 92083da710de0b22d38f96bb63c4d6d93d960c34fa115d6c1caec256d2854d2a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; salting stored hashes does not prevent online spraying.'
+  ruling: null
+- item: cy-4-2-s28
+  rev: 1
+  hash: 3b4a38f86a425c1cf67c63fd838d97f64dbb37c9861b0e0456867d37362c16ac
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the leaked password is different and the usual phone factor was accepted.'
+  ruling: null
+- item: cy-4-2-s29
+  rev: 1
+  hash: bd14518b55fcfd6c1f045c0e82b631d8a3d8d4932091f65e875ada6abc80c8d0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; an issued badge is possession and GPS is location.'
+  ruling: null
+- item: cy-4-2-s31
+  rev: 1
+  hash: f4fe5654362f9afe6b29d5a79986ab0ce1c7b76caee040f38c020da5fecb60ce
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; PIN plus face uses knowledge and biometric factors and avoids the stated barriers.'
+  ruling: null
+- item: cy-4-2-s34
+  rev: 1
+  hash: fa27b7393885ef9a89e2c91d02db1220402b1874d7a8de2cf774e3c3b9ea8268
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the phish captured both factors and replayed the one-minute code in time.'
+  ruling: null
+- item: cy-4-2-s42
+  rev: 1
+  hash: da0ade4f71eddb421b674bfd52ebfabfa13b23cf0935ab790012957fccf4f993
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a ten-minute lock meets the 15-minute recovery limit and slows guessing.'
+  ruling: null
+- item: cy-4-2-s43
+  rev: 1
+  hash: 965fce120260553eb1f570444f5836bdb84379190c5a42d8f0307e68b6b03122
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; changing the final character makes a different password and hash.'
+  ruling: null

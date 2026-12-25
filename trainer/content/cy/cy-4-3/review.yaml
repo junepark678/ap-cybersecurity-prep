@@ -97,3 +97,226 @@ reviews:
   agrees: true
   note: 'level: medium; version 8.2 predates the 8.3 fix for the sign-in flaw; no unclear wording.'
   ruling: null
+- item: cy-4-3-s11
+  rev: 1
+  hash: 9ff4cee731974ddd8d9d9d166670068272ec15b822068c96d11eb08519a076d1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the policy bars streaming on work computers without a break-time exception; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-3-s12
+  rev: 1
+  hash: 9ec52b05e07ad955dd4d86994181f77032dd38841c716933b03bee402c443642
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; chart program version 4 meets the version rule and is on a ward PC; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-3-s13
+  rev: 1
+  hash: 15d3370c9346cbcd6ab8f2e8911c02ecba5cb969dd5e237b069646a100812979
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; using one password for payroll and email breaks the separate-password rule, while
+    storage follows policy.'
+  ruling: null
+- item: cy-4-3-s14
+  rev: 1
+  hash: 5d7a20401491c48d2b4f09465756881a10d488b81c9ab9a675772a8aba4ff88d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the one-day minimum age prevents the worker from changing the exposed password
+    for a day; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s16
+  rev: 1
+  hash: bdaa5b4c6f89436e95b48d1759b3170769a169c7d95e5f3107c94e164856c7cf
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the list, restricted app page, removal, and request form all support approved
+    software control; no step undoes it.'
+  ruling: null
+- item: cy-4-3-s17
+  rev: 1
+  hash: ea3045f9ae7c56f596b3018ee99250622e5b1effb474ab0cc4f524a3607b68f3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the policy''s exception requires a manager''s written note, and the reviewer visited
+    for a work task; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s20
+  rev: 1
+  hash: 77027e4dfdecc0dde139bac7274a598ec54acc28db2df983e214b421592fe920
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the file-open check skips Downloads, so removing that folder from exclusions lets
+    the known malware be checked at opening.'
+  ruling: null
+- item: cy-4-3-s21
+  rev: 1
+  hash: f52d81eba5cd736a84522396a9a53442cc34949f0738bd561b32c51276263194
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; quarantine is emptied at 23:00 nightly, so restoration is possible until Tuesday
+    at 23:00; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s22
+  rev: 1
+  hash: c303993bc18ed2519769f8cab779ba02b385434331ac0300bbb07ba5e4e057ee
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the likely false positive should be reported and held for the maker''s check before
+    restoration; no newer signatures are available.'
+  ruling: null
+- item: cy-4-3-s25
+  rev: 1
+  hash: 103f1ffa3088c9c1dafeade447965631cc5b864312314142a666c270d5ec37fc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the four files matched the withdrawn false-positive signature and can be restored,
+    while the other match remains suspect.'
+  ruling: null
+- item: cy-4-3-s33
+  rev: 1
+  hash: b871b8f9a6424fcb1318562931c1d1147db52358b54d804ca614fdd77a2063ef
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; network isolation blocks reachability of the unfixable flaw and printing by cable
+    still works; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s40
+  rev: 1
+  hash: f498b3c60a6d7c8996e2bf7a94df10278dfd972c7421e180285b038bb101525b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the internal software server is within 10.64.0.0/16, but the maker''s internet
+    address is outside it.'
+  ruling: null
+- item: cy-4-3-s41
+  rev: 1
+  hash: 96cd70b8c87ece435a87ab7da41a94a3004121a3c606803bd502d0ae2225e576
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; entry 2 allows sync.exe to connect to .73 over TCP 443; the TCP 21 attempts are
+    denied.'
+  ruling: null
+- item: cy-4-3-s42
+  rev: 1
+  hash: 4ddf4fdcdd89dbfa1a9e82a5e11d7a20cd6205f21c7b05a39421104604458c3a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; an application-based allow rule covers webkiosk.exe across the move from port 80
+    to 8080; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s18
+  rev: 1
+  hash: 973f1dfe125587dd6960f8cadcee26cd24fcba3418d09a185bc54d7c90a62deb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; only breach 3 puts data outside the firm; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s19
+  rev: 1
+  hash: 9da650f9f68927c9e0cc2d3aa7fdcf8bb3c4d5a1060044907c86aa359a5ffc43
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Downloads is explicitly skipped; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s26
+  rev: 1
+  hash: afdd42c4a40fee881c0c9b654f64b50c35019be6433a1757a22da4898512218d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; sync.exe was matched but its move failed, so it was not contained; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-3-s27
+  rev: 1
+  hash: c9f95d232af79ee90f8f74dfc0af66db0c26ba3cb9f7d1e3d9a6b724bd9af4e5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; restrict the vulnerable service to the sole required computer; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s28
+  rev: 1
+  hash: e557bfdddf37fdc024b7cff58f071e20516756de1072ff9cb020122b7ba13065
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the internet-facing computer is the most exposed; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s29
+  rev: 1
+  hash: 08d51ee3e798502b1390cedea2716376d8a4a992e64159841013607f93846302
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; immediate unprompted restart may interrupt an open sale; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s31
+  rev: 1
+  hash: f989403da615909bf558a5d224cb7c4b2da860da2cb547676b7dffd55f695d1c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the stated flaw is reachable only when web access is enabled; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s37
+  rev: 1
+  hash: 59126368f6580b54c91b84affa30e9ea144aa7ecde0c739a084a6edcf8fd865d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; rule 3 exposes a retired fax service to any source; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s43
+  rev: 1
+  hash: d42003b3cddf8800c76c4931613e7193e6d8f34977a4968c8cc809ea48b99fc9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the final allow-any rule overrides the intended deny-by-default policy; no unclear
+    wording.'
+  ruling: null
