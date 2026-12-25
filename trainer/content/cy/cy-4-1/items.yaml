@@ -2656,8 +2656,8 @@ items:
   - type: list
     style: ordered
     items:
-    - 'Map screen: attacked daily, and a crash blanks the map'
-    - 'Vet records PC: needs a stolen key and rare skill'
+    - 'Map screen: attacked daily, and a crash blanks the map until a restart'
+    - 'Vet records PC: holds owners’ home addresses; needs a stolen key and rare skill'
     - 'Ticket kiosk: public, a known flaw, holds card data'
   stem:
   - type: paragraph
