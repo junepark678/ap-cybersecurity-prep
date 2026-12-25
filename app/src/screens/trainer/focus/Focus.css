@@ -37,6 +37,8 @@
   .TrainerSet .TrainerPage__trailing > .TrainerCorner { margin-right: -12px; }
 
   /* A stop in it: one sentence and what to do next. */
+  .Trainer .FocusStop.TrainerPage { --side: max(var(--edge), calc((100% - var(--trainer-measure)) / 2));
+    padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
   .FocusStop .TrainerPage__action { display: grid; gap: 12px; }
   .FocusStop .TrainerPage__action > .TrainerButton--quiet { width: 100%; max-width: var(--trainer-measure); border-radius: var(--trainer-radius); }
   .FocusStop .TrainerPage__body { display: grid; align-content: start; gap: var(--trainer-space-3); }

@@ -50,7 +50,7 @@
   .Sheet h2 { margin-bottom: 12px; }
   .Sheet__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .Sheet__state { display: grid; justify-items: start; gap: var(--trainer-space-2); }
-  .Sheet__end { display: block; height: 1px; }
+  .Sheet__end { height: 1px; margin-top: calc(-1 * var(--trainer-space-4)); }
 
   /* The example is a text to read, so it is set like one, beside a rule that says how far it goes. */
   .SheetExample__prompt { padding-left: 14px; border-left: 3px solid var(--trainer-rule); --type-reading: var(--trainer-reading); --line-stem: var(--trainer-reading-line); }
@@ -61,9 +61,9 @@
   .SheetSteps li:focus { outline: none; }
   .SheetSteps__n { display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--trainer-soft);
     font-size: var(--trainer-small); font-weight: var(--weight-bold); line-height: 1; }
-  .SheetSteps__do { font-weight: var(--weight-medium); }
-  .SheetSteps__why { grid-column: 2; color: var(--trainer-ink-quiet); }
-  .SheetSteps__why .PlanBlocks { color: inherit; }
+  /* A step can be four lines long, so it is not set bold; what stands under it steps back instead. */
+  .SheetSteps__why { grid-column: 2; }
+  .Sheet :is(.SheetSteps__why, .SheetTrap__wrong) :is(.Blocks, .PlanBlocks) { color: var(--trainer-ink-quiet); }
   .SheetExample__foot { margin-top: 20px; }
   .SheetExample__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
   .SheetExample__answer { padding-top: 14px; border-top: 1px solid var(--trainer-rule); font-weight: var(--weight-medium); }
@@ -73,16 +73,20 @@
   .SheetTrap { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--trainer-rule); }
   .SheetTrap > div { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
   .SheetTrap .Icon { width: 20px; height: 20px; margin-top: 2px; color: var(--trainer-ink-quiet); }
-  .SheetTrap__wrong { color: var(--trainer-ink-quiet); }
-  .SheetTrap__wrong .PlanBlocks { color: inherit; }
   .SheetTrap__right .Icon { color: var(--colour-accent); }
   .SheetTrap:focus { outline: none; }
   .SheetTrap--yours { margin: 0 -12px; padding: 14px 12px; border-radius: var(--trainer-radius-small); border-top-color: transparent; background: var(--trainer-soft); scroll-margin: 80px; }
   .SheetTrap--yours + .SheetTrap { border-top-color: transparent; }
-  .SheetTrap--yours .SheetTrap__wrong, .SheetTrap--yours .Icon { color: var(--colour-ink); }
+  .Sheet .SheetTrap--yours .SheetTrap__wrong :is(.Blocks, .PlanBlocks) { color: var(--colour-ink); }
   .SheetTrap__yours { font-weight: var(--weight-bold); }
-  .Sheet__checks { display: grid; justify-items: start; }
+  .Sheet__checks { display: grid; align-content: start; justify-items: start; }
   .Trainer .Sheet__checks p { margin-bottom: 14px; }
+
+  /* In a session the page has the measure and the middle place of the questions that follow, under the same small heading. */
+  .Trainer .SheetPage--session.TrainerPage { --column: var(--trainer-measure); --side: max(var(--edge), calc((100% - var(--column)) / 2));
+    padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
+  .SheetPage--session .TrainerPage__header { flex-wrap: nowrap; max-width: none; padding-top: 10px; }
+  .Trainer .SheetPage--session .TrainerPage__title { padding: 10px 0; font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
 
   @media (hover: hover) {
     .SheetRow:hover:not(:active) { background: var(--trainer-quiet); }
@@ -101,11 +105,14 @@
     .SheetsPage__groups { max-width: none; padding-top: 0; }
 
     /* The traps stay beside the example, which is where they bite. */
-    .SheetPage .Sheet { grid-template: auto auto 1fr / minmax(0, 34rem) minmax(0, 27rem); column-gap: 64px; }
-    .Sheet__idea { grid-area: 1 / 1; }
-    .Sheet__examples { grid-area: 2 / 1 / 4 / 2; }
-    .Sheet .Sheet__traps { grid-area: 1 / 2 / 3 / 3; }
-    .Sheet .Sheet__checks { grid-area: 3 / 2; }
+    .SheetPage .Sheet { grid-template-columns: minmax(0, 34rem) minmax(0, 27rem); column-gap: 64px; }
+    .Sheet > :not(.Sheet__traps) { grid-column: 1; }
+    .Sheet .Sheet__traps { grid-area: 1 / 2 / span 3; align-self: start; }
+    .Trainer .SheetPage--session.TrainerPage { --column: calc(61rem + 64px); }
+    .SheetPage--session .TrainerPage__header { padding-top: 20px; }
+  }
+  @media (min-width: 1200px) and (min-height: 840px) {
+    .Sheet .Sheet__traps { position: sticky; top: var(--trainer-space-3); }
   }
   @media (forced-colors: active) {
     .SheetFilter__option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }

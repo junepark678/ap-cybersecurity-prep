@@ -20,7 +20,7 @@ export interface SheetBodyProps {
   trap?: string;
   /** The sheet was read to the end, in that many milliseconds. Rejects when that could not be saved. */
   onRead?: (ms: number) => Promise<unknown>;
-  /** What comes after the traps. */
+  /** What comes at its end. */
   children?: ComponentChildren;
 }
 
@@ -54,9 +54,9 @@ export function SheetBody({ sheet, kept, clock, trap, onRead, children }: SheetB
         <div class="SheetTrap__wrong"><Icon icon="close" /><span class="Sheet__word">{sheetText.trap}</span><Sentence item={owner} id={`${id}-wrong`} words={wrong} /></div>
         <div class="SheetTrap__right"><Icon icon="check" /><span class="Sheet__word">{sheetText.instead}</span><Sentence item={owner} id={`${id}-right`} words={right} /></div>
       </li>)}</ul>
-      <span ref={end} class="Sheet__end" />
     </section>
     {children}
+    <span ref={end} class="Sheet__end" />
   </article>;
 }
 
@@ -122,7 +122,7 @@ function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, tr
 /** A sheet seen again within this time, as after its quick checks, was not read a second time. */
 const SAME_READING_MS = 60 * 60 * 1000;
 
-/** Counts the time the sheet is on screen, and says once that it was read: every step shown and the last trap seen. */
+/** Counts the time the sheet is on screen, and says once that it was read: every step shown and the end seen. */
 function useReading(end: RefObject<HTMLElement | null>, kept: OpenSheet, clock: () => number, open: boolean, onRead: SheetBodyProps['onRead']) {
   const [seen, setSeen] = useState(false);
   const since = useRef<number | null>(null);

@@ -13,7 +13,7 @@ export const sheetText = {
   needs: { weak: 'Weak', due: 'Due', new: 'New' },
 
   // One sheet.
-  about: '{group}, {program}. {minutes} minutes.',
+  about: '{minutes} minutes. {group}, {program}.',
   loading: 'Loading the sheet…',
   loadFailed: 'This sheet could not be loaded.',
   missing: 'This sheet is not in this version of the app.',
@@ -34,7 +34,7 @@ export const sheetText = {
   answerChecks: 'Answer {count} quick checks',
   practise: 'Practise this skill',
   toQuestion: 'Back to the question',
-  startFailed: 'The questions did not start, because that could not be saved.',
+  startFailed: 'The questions did not start.',
 
   // Setting up a session.
   session: 'Focus session',

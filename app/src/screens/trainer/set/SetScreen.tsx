@@ -26,7 +26,8 @@ export interface SetScreenProps {
   intercept: (handler: () => boolean) => () => void;
   /** Opens the focus sheet at a trap. Without it there is no link (#533). */
   onTrap?: (skill: string, trap: string) => void;
-  /** What a focus session (#533) puts in the place of Leave. The session then keeps the set's clock itself. */
+  /** What a focus session (#533) puts in the place of Leave. The session then keeps the set's clock
+   * itself, and does not say again that the learner chose the skill. */
   corner?: ComponentChildren;
 }
 
@@ -182,7 +183,7 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, cor
   const finish = view.phase === 'checked' && view.last;
 
   return <Page title={fill(setText.question, { n })} class={`TrainerSet${item?.passage ? ' TrainerSet--split' : ''}`}
-    trailing={<><span class="TrainerSet__reason">{reasonText[pick.why]}</span>{corner ?? <Button onClick={onLeave}>{setText.leave}</Button>}</>}
+    trailing={<>{corner && pick.why === 'chosen' ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? <Button onClick={onLeave}>{setText.leave}</Button>}</>}
     action={<>
       <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
       {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
