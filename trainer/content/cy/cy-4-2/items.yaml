@@ -1557,8 +1557,9 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: 'A leak notice lists a cafe worker’s email address from another shop’s site. The worker used
-      a different password there. The cafe’s sign-in also asks for a phone code. Today’s log:'
+    text: 'A leak notice from another shop lists a cafe worker’s email address, which is also their username
+      at the cafe. The worker used a different password at the shop. The cafe’s sign-in also asks for
+      a phone code. Today’s log:'
   - type: log
     rows:
     - n: 1
@@ -1588,8 +1589,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: a leak at another shop cannot touch a cafe account'
-      feedback: A leak elsewhere matters where the password is shared.
+        text: 'Nothing: the leaked address is not the one used at the cafe'
+      feedback: The address is also the worker’s username at the cafe.
       trap: where-checked
     - id: d
       correct: true
