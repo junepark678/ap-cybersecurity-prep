@@ -1065,29 +1065,12 @@ def _from_left(q) -> mpmath.mpf:
 
 
 def _bounds(q) -> str:
-    """The least and the greatest integral of a convex f through the table: under the chords,
-    over the neighboring chords carried on into each step."""
+    """For a convex f: over the midpoint sum on double steps, under the chords."""
     xs, ys = _table_cells(q)
     slopes = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(len(xs) - 1)]
-    if any(later <= now for now, later in zip(slopes, slopes[1:])):
-        raise ValueError("the values do not bend upward")
-    least = 0
-    for i in range(len(slopes)):
-        lines = []
-        if i > 0:
-            lines.append((i, slopes[i - 1]))
-        if i < len(slopes) - 1:
-            lines.append((i + 1, slopes[i + 1]))
-
-        def floor(x, lines=lines):
-            return max(ys[at] + slope * (x - xs[at]) for at, slope in lines)
-
-        cuts = [xs[i], xs[i + 1]]
-        if len(lines) == 2:
-            (p, m), (q_, n) = lines
-            cross = (ys[q_] - ys[p] + m * xs[p] - n * xs[q_]) / (m - n)
-            cuts = sorted({xs[i], xs[i + 1], min(max(cross, xs[i]), xs[i + 1])})
-        least += mpmath.quad(floor, cuts)
+    if any(later <= now for now, later in zip(slopes, slopes[1:])) or len(xs) % 2 == 0:
+        raise ValueError("the values do not bend upward, or give no midpoint sum")
+    least = sum((xs[i + 1] - xs[i - 1]) * ys[i] for i in range(1, len(xs), 2))
     most = _trapezoids(xs, ys)
     right = []
     for name, content in q.options.items():
