@@ -35,9 +35,11 @@ gates above it finish before a gate that writes what they read.
 Each job ends with the seconds its commands and pytest took, and the gates print
 their own times.
 
-Two verifications may run at once for one user, and a third waits. Choose
-another number with `--slots`. Each has its own trees and temporary files, and
-publishes to the commit it tested. The slot locks are in `~/.cache/apcy-verify`.
+Two verifications may run at once for one user. A run starts once fewer than
+`--slots` others are running (2 by default), counting all of them whatever
+number each was started with. Each run has its own trees and temporary files,
+and publishes to the commit it tested. The lock files are in
+`~/.cache/apcy-verify`.
 
 Each job starts in a fresh directory built directly from the resolved commit's
 Git objects. The two jobs of one run share a synced Python environment and uv

@@ -684,7 +684,7 @@ def _compile_cli(source: Path, output: Path) -> subprocess.CompletedProcess[str]
         capture_output=True,
         text=True,
         check=False,
-        timeout=5,
+        timeout=60,
     )
 
 

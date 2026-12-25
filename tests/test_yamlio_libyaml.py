@@ -1,4 +1,4 @@
-"""libyaml must give the data and diagnostics of PyYAML's own parser, and screens are cached."""
+"""libyaml must give the data and diagnostics of PyYAML's own parser."""
 
 from pathlib import Path
 
@@ -72,35 +72,12 @@ def test_every_repository_yaml_file_loads_as_pyyaml_loads_it(monkeypatch):
         for path in ROOT.rglob(pattern):
             if {".venv", "node_modules", "build", "target"} & set(path.relative_to(ROOT).parts):
                 continue
-            text = path.read_text(encoding="utf-8")
-            # Only the SAT screen is this large; PyYAML takes half a minute to read it.
-            if len(text) >= yamlio.CACHED_SCREEN_CHARS:
+            # PyYAML takes half a minute to read the SAT screen.
+            if path == ROOT / "reviews/sat/batch/screen.yaml":
                 continue
+            text = path.read_text(encoding="utf-8")
             assert outcome(text, yamlio.StrictLoader) == pure_outcome(
                 monkeypatch, text, yamlio.StrictLoader
             ), path
             checked += 1
     assert checked > 1000
-
-
-def test_a_cached_screen_is_parsed_once_and_never_hides_a_change(tmp_path, monkeypatch):
-    monkeypatch.setattr(yamlio, "screen_cache", tmp_path)
-    monkeypatch.setattr(yamlio, "CACHED_SCREEN_CHARS", 1)
-    parses = []
-    original = yamlio._load_yaml_text
-    monkeypatch.setattr(
-        yamlio, "_load_yaml_text", lambda *args: parses.append(args) or original(*args)
-    )
-    screen = tmp_path / "screen.yaml"
-    screen.write_text("items: [1, 2]\n", encoding="utf-8")
-    first = yamlio.load_screen_yaml(screen)
-    first["items"].append(3)
-    assert yamlio.load_screen_yaml(screen) == {"items": [1, 2]}
-    assert len(parses) == 1
-    screen.write_text("items: [1, 9]\n", encoding="utf-8")
-    assert yamlio.load_screen_yaml(screen) == {"items": [1, 9]}
-    assert len(parses) == 2
-    screen.write_text("items: [1]\nitems: [2]\n", encoding="utf-8")
-    for _ in range(2):
-        with pytest.raises(yamlio.LoadError, match="repeated key"):
-            yamlio.load_screen_yaml(screen)

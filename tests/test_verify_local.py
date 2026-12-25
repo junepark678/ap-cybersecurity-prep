@@ -1,11 +1,12 @@
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
 import pytest
-from verify_local import check, materialize
+from verify_local import check, materialize, slot
 
 SCRIPT = Path(__file__).resolve().parents[1] / "tools/verify_local.py"
 PUBLISH = ("--publish", "--branch", "fix/example")
@@ -135,6 +136,26 @@ def test_two_commits_verify_side_by_side_up_to_the_slot_count(repo, slots):
     assert (first.returncode, second.returncode) == (0, 0)
     posts = [line for line in Path("api").read_text().splitlines() if "--method POST" in line]
     assert sorted(line.split("/statuses/")[1].split()[0] for line in posts) == sorted([repo, other])
+
+
+def test_a_run_counts_every_other_run_whatever_slots_it_asked_for(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    first, second = slot(2), slot(2)
+    first.__enter__()
+    second.__enter__()
+    first.__exit__(None, None, None)
+    started = threading.Event()
+
+    def third():
+        with slot(1):
+            started.set()
+
+    thread = threading.Thread(target=third, daemon=True)
+    thread.start()
+    assert not started.wait(2)
+    second.__exit__(None, None, None)
+    assert started.wait(30)
+    thread.join()
 
 
 @pytest.mark.parametrize("attributes", [".gitattributes", ".git/info/attributes"])

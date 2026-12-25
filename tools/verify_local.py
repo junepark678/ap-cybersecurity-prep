@@ -99,25 +99,45 @@ def materialize(sha, root):
             raise subprocess.CalledProcessError(status, cmd)
 
 
+def locked(path, flags=fcntl.LOCK_EX):
+    """Open ``path`` and lock it until it is closed."""
+    lock = path.open("a")
+    try:
+        fcntl.flock(lock, flags)
+    except BaseException:
+        lock.close()
+        raise
+    return lock
+
+
 @contextlib.contextmanager
 def slot(count):
-    """Wait until fewer than ``count`` verifications of this user are running."""
+    """Start once fewer than ``count`` other verifications of this user are running."""
     directory = Path.home() / ".cache" / "apcy-verify"
     directory.mkdir(parents=True, exist_ok=True)
     waiting = False
     while True:
-        for number in range(count):
-            with (directory / f"slot-{number}.lock").open("a") as lock:
+        # One run at a time counts the others and adds itself.
+        with locked(directory / "admission.lock"):
+            running = 0
+            for path in directory.glob("run-*.lock"):
                 try:
-                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    with locked(path, fcntl.LOCK_EX | fcntl.LOCK_NB):
+                        path.unlink(missing_ok=True)
                 except BlockingIOError:
-                    continue
-                yield
-                return
+                    running += 1
+            if running < count:
+                handle, name = tempfile.mkstemp(prefix="run-", suffix=".lock", dir=directory)
+                fcntl.flock(handle, fcntl.LOCK_EX)
+                break
         if not waiting:
             print("Waiting for a free verification slot", flush=True)
             waiting = True
         time.sleep(1)
+    try:
+        yield
+    finally:
+        os.close(handle)
 
 
 def check(sha, commands, shared=None, timings=None):
@@ -177,7 +197,10 @@ def main():
     parser.add_argument("commit", nargs="?", default="HEAD")
     parser.add_argument("--job", choices=JOBS, help="verify only this job (default: both)")
     parser.add_argument(
-        "--slots", type=int, default=2, help="verifications that may run at once (default: 2)"
+        "--slots",
+        type=int,
+        default=2,
+        help="start once fewer than this many others are running (default: 2)",
     )
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--branch", help="current GitHub branch name, required for publication")

@@ -1,19 +1,21 @@
-"""Share one parse of each large SAT screen between the processes of a test run."""
+"""Fail the run when xdist loses part of it."""
 
-import os
-import shutil
-import tempfile
-from pathlib import Path
+import pytest
 
-from apcy import yamlio
-
-_DIRECTORY = "APCY_TEST_SCREEN_CACHE"
+_BROKEN = []
 
 
-def pytest_configure(config):
-    # xdist workers have workerinput and inherit the directory their controller made.
-    if not hasattr(config, "workerinput"):
-        directory = tempfile.mkdtemp(prefix="apcy-screen-")
-        os.environ[_DIRECTORY] = directory
-        config.add_cleanup(lambda: shutil.rmtree(directory, ignore_errors=True))
-    yamlio.screen_cache = Path(os.environ[_DIRECTORY])
+def pytest_internalerror(excrepr):
+    _BROKEN.append(excrepr)
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_testnodedown(error):
+    if error:
+        _BROKEN.append(error)
+
+
+def pytest_sessionfinish(session):
+    # xdist can lose a failed test here and still exit 0.
+    if _BROKEN and not session.exitstatus:
+        session.exitstatus = pytest.ExitCode.INTERNAL_ERROR

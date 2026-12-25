@@ -17,10 +17,8 @@ Unusual text and every failure are loaded again by PyYAML, which decides the dat
 from __future__ import annotations
 
 import errno
-import hashlib
 import json
 import os
-import pickle
 import re
 import stat
 from enum import StrEnum
@@ -47,10 +45,6 @@ _DROPPED_TAGS = {
 MAX_EXPANDED_NODES = 1_000_000
 MAX_LITERAL_SCREEN_NODES = 2_000_000
 MAX_ALIAS_DEPTH = 100
-
-# Set only by the test run: a private directory that shares parsed screens between its processes.
-screen_cache: Path | None = None
-CACHED_SCREEN_CHARS = 1_000_000
 
 # Text on which libyaml and PyYAML are known to disagree: tabs, the other line breaks, byte order
 # marks, directives and a comment that touches a block scalar header.
@@ -403,22 +397,8 @@ def load_yaml(path: Path) -> Any:
 
 
 def load_screen_yaml(path: Path) -> Any:
-    """Load SAT screening evidence with a larger bound for literal-only documents.
-
-    With ``screen_cache`` set, a large screen is parsed once. The entry is named by a digest of the
-    text just read, so a changed file is parsed again, and each call returns its own copy.
-    """
-    text = _read(path)
-    if screen_cache is None or len(text) < CACHED_SCREEN_CHARS:
-        return _load_yaml_text(text, path, ScreenLoader, 0)
-    entry = screen_cache / hashlib.sha256(text.encode()).hexdigest()
-    if entry.exists():
-        return pickle.loads(entry.read_bytes())
-    data = _load_yaml_text(text, path, ScreenLoader, 0)
-    staged = entry.with_name(f"{entry.name}.{os.getpid()}")
-    staged.write_bytes(pickle.dumps(data, pickle.HIGHEST_PROTOCOL))
-    os.replace(staged, entry)
-    return data
+    """Load SAT screening evidence with a larger bound for literal-only documents."""
+    return _load_yaml_text(_read(path), path, ScreenLoader, 0)
 
 
 def _json_pairs(path: Path | str):
