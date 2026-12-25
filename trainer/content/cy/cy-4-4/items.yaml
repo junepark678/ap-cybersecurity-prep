@@ -1944,3 +1944,686 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-4-s34
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A night’s entries from a shop’s devices. Factory means the password a device was sold with.
+  - type: log
+    rows:
+    - n: 1
+      text: 02:11 router admin failed (factory)
+    - n: 2
+      text: 02:11 camera admin accepted (factory)
+    - n: 3
+      text: 02:12 printer admin failed (factory)
+    - n: 4
+      text: 02:12 nas-64 admin failed (factory)
+  stem:
+  - type: paragraph
+    text: Which line shows a factory password that is still in use?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: The router refused it, so its password has been changed.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: The camera accepted the password it was sold with.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: The printer refused it. A refused try shows no working password.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: The storage server refused it, though it may hold the most.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: A refused factory password has been replaced or never fitted. An accepted one still works.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s34
+- id: cy-4-4-s35
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A surgery tests two kinds of detection on two strains of malware. Each does its harm by sending
+      files off, and a flag helps if it comes before the files are gone.
+  - type: table
+    columns:
+    - Strain
+    - Files gone
+    - 'Flagged: sig / anom'
+    rows:
+    - - Old
+      - 2 min
+      - 5 s / 4 min
+    - - New
+      - 3 min
+      - never / 4 min
+  stem:
+  - type: paragraph
+    text: Run together, a strain is flagged as soon as either kind flags it. Which setup flags both strains
+      in time?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Signature matching on its own
+      feedback: It flags the old strain in 5 seconds and never flags the new one.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Anomaly analysis on its own
+      feedback: Both are flagged at 4 minutes, after each strain’s files have gone.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The two run together
+      feedback: The old strain is caught in time. The new one still waits 4 minutes for a flag.
+      trap: more-than-shown
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Not one of these three
+      feedback: Only anomaly analysis flags the new strain, and it takes a minute too long.
+  explanation:
+  - type: paragraph
+    text: Judge each strain alone. Running both together speeds neither up, so the new strain is flagged
+      at 4 minutes and its files are gone at 3.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s35
+- id: cy-4-4-s36
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A gallery assistant says they never asked for the file of sale prices. The manager wants to
+      know whether that account requested it and whether the request was allowed.
+  stem:
+  - type: paragraph
+    text: Which record answers this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The authentication log of the file server
+      feedback: It shows sign-ins. A sign-in does not say which files were asked for.
+      trap: wrong-record
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The access log of the file server
+      feedback: It records each request to use a resource, with the decision.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The system log of the assistant’s computer
+      feedback: It records events on that computer. The file and the decision are on the server.
+      trap: wrong-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The permission list of the sale price file
+      feedback: It says who is allowed to open the file, not who has asked.
+      trap: wrong-record
+  explanation:
+  - type: paragraph
+    text: A request and its outcome belong to the log of the thing that was asked.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s37
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A surgery’s rule: take first the report where someone may be inside an account now.'
+  - type: list
+    style: unordered
+    items:
+    - 'Report 1: the payroll manager’s account locked after 40 failures from outside, with no success'
+    - 'Report 2: fmoss signed in at 3 a.m. from a new address, and the session is open'
+  stem:
+  - type: paragraph
+    text: Which report comes first, and why?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Report 1: forty failures make it the larger attack'
+      feedback: Every one of them failed, and the account is now locked.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Report 1: payroll is worth more than one person’s account'
+      feedback: The account is worth a lot, but nobody has got into it.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Report 2: the lockout failed to protect fmoss’s account'
+      feedback: Report 2 shows no failed tries, so no lockout was due.
+      trap: more-than-shown
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Report 2: somebody may be in that account at this moment'
+      feedback: A session is open, from an address that fmoss has not used.
+  explanation:
+  - type: paragraph
+    text: The rule asks where someone may be inside. A locked account has kept them out so far.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: 'An academy’s rule: hybrid detection for a computer that holds pupil records or that lessons
+      stop without, and signature matching for the rest. Each of these can run either.'
+  - type: table
+    columns:
+    - Computer
+    - Pupil records
+    - Lessons need it
+    rows:
+    - - Records server
+      - 'yes'
+      - 'no'
+    - - Bell computer
+      - 'no'
+      - 'yes'
+    - - Principal’s laptop
+      - 'no'
+      - 'no'
+    - - Science lab PC
+      - 'no'
+      - 'yes'
+  stem:
+  - type: paragraph
+    text: Which computer gets signature matching alone?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The records server
+      feedback: It holds pupil records, so the rule gives it hybrid.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The bell computer
+      feedback: Lessons stop without it, so it gets hybrid.
+      trap: more-than-shown
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The principal’s laptop
+      feedback: It holds no pupil records and lessons carry on without it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The science lab PC
+      feedback: It holds no records, but lessons need it, and either fact is enough.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: Either fact earns hybrid. Only a computer with a no in both columns is left with signatures,
+      however senior its user.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s38
+- id: cy-4-4-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A vet clinic’s system log from last night:'
+  - type: log
+    rows:
+    - n: 1
+      text: 22:06 mferrer ok from 203.0.113.73
+    - n: 2
+      text: 22:09 mferrer adds remote-tool
+    - n: 3
+      text: 22:14 mferrer adds admin desk2
+    - n: 4
+      text: 22:31 remote-tool quarantined
+  - type: paragraph
+    text: At 23:00 the clinic resets mferrer’s password. Its remote sign-in service stays open to the
+      internet.
+  stem:
+  - type: paragraph
+    text: What can the intruder still do after 23:00?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Sign in as mferrer with the password used at 22:06
+      feedback: The reset at 23:00 stops that password for new sign-ins.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Start the copy of the tool that sits in quarantine
+      feedback: A quarantined file is held where it cannot run.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, with the tool held and the password changed
+      feedback: Both steps deal with what was noticed. The account added at 22:14 is untouched.
+      trap: stands-out
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Sign in with the account added at 22:14
+      feedback: desk2 has its own password, has admin rights and can reach the open service.
+  explanation:
+  - type: paragraph
+    text: Read the whole log for what was left behind. The new account was made before the tool was stopped,
+      and neither step touched it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A clinic’s detector matched a file on one computer. The help desk can copy that computer’s
+      logs only over the network, in about a minute. Nothing has left it. The clinic’s rule: keep records
+      before any step that would lose them, then stop the spread, then clean.'
+  - type: list
+    style: ordered
+    items:
+    - Wipe the computer
+    - Copy its logs
+    - Restore its files from backup
+    - Take it off the network
+  stem:
+  - type: paragraph
+    text: Which order follows the rule?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 4, 2, 1, 3
+      feedback: Off the network, the logs can no longer be copied, and the wipe then loses them.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 1, 4, 3
+      feedback: This wipes while the computer can still spread the file.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 2, 4, 1, 3
+      feedback: The logs are safe first, then the computer is cut off, wiped and restored.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 4, 1, 3, 2
+      feedback: After the wipe and restore, the old logs are gone.
+  explanation:
+  - type: paragraph
+    text: Cutting off a computer is often the first move. Here it would end the only way to copy the logs,
+      and the rule puts the records first.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A school’s sign-in viewer lists the newest entry first. The address 203.0.113.73, shown as .73,
+      is not one the school or mzhang uses.
+  - type: log
+    rows:
+    - n: 1
+      text: 09:02 mzhang locked, 5 failures
+    - n: 2
+      text: 09:01 mzhang failed, office PC
+    - n: 3
+      text: 08:12 mzhang password changed, .73
+    - n: 4
+      text: 08:10 mzhang ok at first try, .73
+  stem:
+  - type: paragraph
+    text: What do these entries show happened?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone guessed until the account locked, then got in
+      feedback: That reads the list from the top. The lock at 09:02 came after the sign-in at 08:10.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: mzhang changed the password and then mistyped the new one
+      feedback: The change came from an address mzhang does not use.
+      trap: more-than-shown
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Someone who already had the password got in and changed it
+      feedback: The outside sign-in worked at once, and the change followed two minutes later.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The lockout kept the outside address out of the account
+      feedback: That address signed in at 08:10, long before the lock.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: 'Read by time: a sign-in at the first try, a new password, then failures from the office, most
+      likely the old password no longer working.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A library’s anomaly detector rings the on-call phone at 2 a.m. every night, when the planned
+      backup copies the whole disk. The person on call has started to ignore the phone.
+  stem:
+  - type: paragraph
+    text: Which change fixes this while giving up the least?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Silence its alerts between midnight and 6 a.m.
+      feedback: This also silences any real attack in those six hours.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Swap anomaly analysis for signature matching
+      feedback: The false alarms stop, and so does the notice of unknown behavior.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Tell the detector that this backup job is expected
+      feedback: The one known job stops ringing, and everything else is still watched.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Run the backup at noon, while staff are about
+      feedback: The copying would then slow the computers people are using.
+  explanation:
+  - type: paragraph
+    text: The fault is one known job treated as strange. Fix what the detector knows about that job.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s43
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: Alert rules are read from the top. Overnight, a never-seen address tries one password on 40
+      current staff accounts, once each, in two minutes. Every try fails.
+  - type: list
+    style: ordered
+    items:
+    - 'An account on the leavers list: alert Leaver'
+    - '5 failures on one account in 10 minutes: alert Guess'
+    - 'Success from an address new to the account: alert Place'
+    - 'Anything else: no alert'
+  stem:
+  - type: paragraph
+    text: Which rule settles what happens to these tries?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: The accounts belong to current staff, not leavers.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: There are 40 failures, but each account has only one.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: The address is new, but nothing succeeded.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: No earlier rule fits, so the attempt raises no alert.
+  explanation:
+  - type: paragraph
+    text: Each rule asks about one account or a success. One failure on each of 40 accounts meets neither,
+      so this spraying passes unreported.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s43
+- id: cy-4-4-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'Someone outside has been spraying passwords at a bakery’s staff accounts, so the bakery resets
+      every staff password. Its other devices stand as below:'
+  - type: list
+    style: unordered
+    items:
+    - 'Router: factory password, admin page reachable only from inside'
+    - 'Camera: new password, admin page reachable from anywhere'
+    - 'Label printer: factory password, admin page reachable from anywhere'
+  stem:
+  - type: paragraph
+    text: Which of these could still let that person in from outside?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The old staff passwords
+      feedback: Each of them was reset.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The router’s admin page
+      feedback: Its password is the factory one, but the page is not reachable from outside.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The camera’s admin page
+      feedback: It is reachable, but the factory password is gone.
+      trap: more-than-shown
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The printer’s admin page
+      feedback: It is reachable from outside and still takes the password it was sold with.
+  explanation:
+  - type: paragraph
+    text: 'A way in from outside needs both: a page that can be reached and a password that can be had.
+      Resetting staff accounts changes neither on the printer.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s44

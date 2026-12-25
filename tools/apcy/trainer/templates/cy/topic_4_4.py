@@ -286,4 +286,89 @@ def _s29(q) -> int:
     return tries * len(range(first, 60 * hour + minute, gap))
 
 
-CHECKS = {"s17": _s17, "s25": _s25, "s26": _s26, "s29": _s29}
+def _s34(q) -> str:
+    """The number of the one line in which a factory password was accepted."""
+    (record,) = _blocks(q, "log")
+    (number,) = [
+        row["n"] for row in record["rows"] if re.search(r"accepted \(factory\)", row["text"])
+    ]
+    return _option(q, rf"^Line {number}$")
+
+
+def _minutes(text: str) -> float:
+    """``5 s``, ``4 min`` and ``never`` in minutes."""
+    if text == "never":
+        return float("inf")
+    amount, unit = text.split()
+    return int(amount) / 60 if unit == "s" else int(amount)
+
+
+def _s35(q) -> str:
+    """Which of signature, anomaly, both or neither flags every strain before its files are gone."""
+    (table,) = _blocks(q, "table")
+    flags = [
+        (_minutes(gone), *map(_minutes, flagged.split(" / "))) for _, gone, flagged in table["rows"]
+    ]
+    setups = {
+        "Signature matching on its own": lambda sig, anom: sig,
+        "Anomaly analysis on its own": lambda sig, anom: anom,
+        "The two run together": min,
+    }
+    good = [
+        name
+        for name, first in setups.items()
+        if all(first(sig, anom) < gone for gone, sig, anom in flags)
+    ]
+    return _option(q, f"^{good[0] if good else 'Not one of these three'}$")
+
+
+def _s38(q) -> str:
+    """The one computer with a no in both of the rule's columns."""
+    (table,) = _blocks(q, "table")
+    (name,) = [computer for computer, holds, needs in table["rows"] if holds == needs == "no"]
+    return _option(q, rf"(?i)^The {re.escape(name)}$")
+
+
+def _s43(q) -> str:
+    """The first rule that fits tries of one per account, all failed, from a new address."""
+    (rules,) = [block["items"] for block in _blocks(q, "list")]
+    story = plain_text(q.passage)
+    each = 1 if "once each" in story else None
+    failed = "Every try fails" in story
+    leaver = "leavers" in story.split("\n")[0]
+    for number, rule in enumerate(rules, 1):
+        if "leavers list" in rule:
+            fits = leaver
+        elif found := re.match(r"(\d+) failures on one account", rule):
+            fits = each >= int(found[1])
+        elif rule.startswith("Success"):
+            fits = not failed
+        else:
+            fits = True
+        if fits:
+            return _option(q, rf"^Rule {number}$")
+    raise ValueError("no rule fits")
+
+
+def _s44(q) -> str:
+    """The device whose page is reachable from anywhere and keeps its factory password."""
+    (devices,) = [block["items"] for block in _blocks(q, "list")]
+    (name,) = [
+        item.split(":")[0]
+        for item in devices
+        if "factory password" in item and "from anywhere" in item
+    ]
+    return _option(q, rf"(?i)^The {name.split()[-1]}’s admin page$")
+
+
+CHECKS = {
+    "s17": _s17,
+    "s25": _s25,
+    "s26": _s26,
+    "s29": _s29,
+    "s34": _s34,
+    "s35": _s35,
+    "s38": _s38,
+    "s43": _s43,
+    "s44": _s44,
+}
