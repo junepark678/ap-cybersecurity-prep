@@ -1,0 +1,116 @@
+schema_version: 1
+skill: bc-u2-definition
+items:
+  - id: bc-u2-definition-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The limit below is \(f''(a)\) for \(f(x) = x^{3}\) and a positive number \(a\).'
+      - type: math-display
+        tex: '\lim_{x \to a} \frac{x^{3} - 64}{x - a}'
+      - type: paragraph
+        text: 'What is \(a\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '64', feedback: 'That is \(f(a) = a^{3}\). The number \(a\) itself is its cube root.', trap: value-for-derivative}
+        - {value: '48', feedback: 'That is the value of the limit, \(3a^{2}\). The question asks for \(a\).', trap: wrong-point}
+        - {value: '8', feedback: 'The 64 is \(a^{3}\), so take the cube root.', trap: wrong-point}
+    explanation:
+      - type: paragraph
+        text: 'The definition is \(\lim_{x \to a} \frac{f(x) - f(a)}{x - a}\), so 64 is \(f(a) = a^{3}\). Then \(a = 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_definition:s01'}
+  - id: bc-u2-definition-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = |x - 1|\).'
+      - type: math-display
+        tex: '\lim_{h \to 0} \frac{f(1 + h) - f(1 - h)}{2h}'
+      - type: paragraph
+        text: 'Which of these is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'This limit is 0, and \(f''(1)\) does not exist.'}], feedback: 'The two points are equally far from 1, so the top is always 0. The one-sided slopes are \(-1\) and 1.'}
+        - {id: b, correct: false, trap: wrong-point, content: [{type: paragraph, text: 'This limit is 0, so \(f''(1) = 0\).'}], feedback: 'This is not the quotient of the definition: it never uses \(f(1)\). Each side of 1 has its own slope.'}
+        - {id: c, correct: false, trap: lost-factor, content: [{type: paragraph, text: 'This limit is 1, and \(f''(1)\) does not exist.'}], feedback: 'The top is \(|h| - |-h|\), which is 0 for every \(h\).'}
+        - {id: d, correct: false, trap: lost-factor, content: [{type: paragraph, text: 'This limit does not exist, and \(f''(1)\) does not exist.'}], feedback: 'The quotient is 0 for every \(h \ne 0\), so its limit is 0.'}
+    explanation:
+      - type: paragraph
+        text: '\(f(1 + h) = |h|\) and \(f(1 - h) = |-h|\), so the top is 0. But \(\frac{f(1 + h) - f(1)}{h} = \frac{|h|}{h}\) has no limit, so \(f\) has no derivative at 1.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u2-definition-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) has \(f(2) = 5\), and \(\lim_{x \to 2} \frac{f(x) - 5}{x - 2} = 7\).'
+      - type: math-display
+        tex: '\lim_{x \to 2} \frac{f(x)^{2} - 25}{x - 2}'
+      - type: paragraph
+        text: 'What is the value of this limit?'
+    answer:
+      kind: numeric
+      accept: ['70']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '49', feedback: 'The square of the quotient is not the quotient of squares. Factor the top first.', trap: lost-factor}
+        - {value: '35', feedback: 'The second factor \(f(x) + 5\) tends to 10, not 5.', trap: wrong-point}
+        - {value: '14', feedback: 'The factor in front of the derivative is \(2f(2)\), not 2.', trap: lost-factor}
+        - {value: '7', feedback: 'That is the limit you were given. The factor \(f(x) + 5\) is still there.', trap: lost-factor}
+    explanation:
+      - type: paragraph
+        text: 'Factor the top. Since the limit of the quotient exists, \(f(x)\) tends to 5.'
+      - type: math-display
+        tex: '\frac{f(x) - 5}{x - 2} \cdot (f(x) + 5) \to 7 \cdot 10 = 70'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_definition:s03'}
+  - id: bc-u2-definition-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is differentiable at 3, and \(f''(3) = 5\).'
+      - type: math-display
+        tex: '\lim_{x \to 3} \frac{f(x) - f(3)}{x^{2} - 9}'
+      - type: paragraph
+        text: 'What is the value of this limit?'
+    answer:
+      kind: numeric
+      accept: ['5/6']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - {value: '5', feedback: 'The bottom is not \(x - 3\). Factor it: the other factor stays.', trap: wrong-point}
+        - {value: '30', feedback: 'The factor \(x + 3\) is in the bottom, so it divides.', trap: lost-factor}
+        - {value: '5/3', feedback: 'At \(x = 3\) the factor \(x + 3\) is 6.', trap: wrong-point}
+    explanation:
+      - type: math-display
+        tex: '\frac{f(x) - f(3)}{x - 3} \cdot \frac{1}{x + 3} \to 5 \cdot \frac{1}{6} = \frac{5}{6}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_definition:s04'}
