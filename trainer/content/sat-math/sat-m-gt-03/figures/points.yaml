@@ -1,0 +1,23 @@
+schema_version: 1
+id: points
+kind: scatterplot
+title: Three points on a grid
+x_label: x
+y_label: y
+x:
+  min: 0
+  max: 11
+  step: 1
+y:
+  min: 0
+  max: 10
+  step: 1
+points:
+- x: 2
+  y: 1
+- x: 8
+  y: 9
+- x: 10
+  y: 4
+scale: 28
+x_scale: 28

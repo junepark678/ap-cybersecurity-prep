@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432.24" height="214" viewBox="0 0 432.24 214" role="img" font-family="sans-serif" font-size="14">
+<title>Two special triangles side by side</title>
+<rect width="432.24" height="214" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="21" data-xmin="0" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two special triangles side by side</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="D" x1="44" y1="174" x2="170" y2="174"/>
+<line class="segment" data-from="D" data-to="B" x1="170" y1="174" x2="388.24" y2="174"/>
+<line class="segment" data-from="B" data-to="C" x1="388.24" y1="174" x2="170" y2="48"/>
+<line class="segment" data-from="C" data-to="A" x1="170" y1="48" x2="44" y2="174"/>
+<line class="segment" data-from="C" data-to="D" x1="170" y1="48" x2="170" y2="174" stroke-dasharray="6 4"/>
+<path class="angle-arc" data-at="A" data-from="D" data-to="C" d="M 64 174 A 20 20 0 0 0 58.14 159.86"/>
+<path class="angle-arc" data-at="B" data-from="C" data-to="D" d="M 370.92 164 A 20 20 0 0 0 368.24 174"/>
+<polyline class="right-angle" data-at="D" data-from="B" data-to="C" points="181,174 181,163 170,163"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="174" r="3"/>
+<circle class="vertex" data-id="D" cx="170" cy="174" r="3"/>
+<circle class="vertex" data-id="B" cx="388.24" cy="174" r="3"/>
+<circle class="vertex" data-id="C" cx="170" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="30.3" y="181.89">A</text>
+<text class="point-label" data-id="D" x="161.73" y="190.3">D</text>
+<text class="point-label" data-id="B" x="402.06" y="181.23">B</text>
+<text class="point-label" data-id="C" x="166.68" y="39.4">C</text>
+<text class="segment-label" data-from="C" data-to="D" x="184" y="115">6</text>
+<text class="angle-label" data-at="A" data-from="D" data-to="C" x="77.26" y="165.22">45°</text>
+<text class="angle-label" data-at="B" data-from="C" data-to="D" x="353.46" y="169.68">30°</text>
+</g>
+</g>
+</svg>

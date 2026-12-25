@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="285.45" viewBox="0 0 430 285.45" role="img" font-family="sans-serif" font-size="14">
+<title>Two sightings of the top of a lighthouse</title>
+<rect width="430" height="285.45" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="19" data-xmin="0" data-ymax="10.3923">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two sightings of the top of a lighthouse</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="245.45" x2="272" y2="245.45"/>
+<line class="segment" data-from="B" data-to="F" x1="272" y1="245.45" x2="386" y2="245.45"/>
+<line class="segment" data-from="F" data-to="T" x1="386" y1="245.45" x2="386" y2="48"/>
+<line class="segment" data-from="T" data-to="A" x1="386" y1="48" x2="44" y2="245.45"/>
+<line class="segment" data-from="T" data-to="B" x1="386" y1="48" x2="272" y2="245.45"/>
+<path class="angle-arc" data-at="A" data-from="F" data-to="T" d="M 64 245.45 A 20 20 0 0 0 61.32 235.45"/>
+<path class="angle-arc" data-at="B" data-from="F" data-to="T" d="M 292 245.45 A 20 20 0 0 0 282 228.13"/>
+<polyline class="right-angle" data-at="F" data-from="B" data-to="T" points="375,245.45 375,234.45 386,234.45"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="245.45" r="3"/>
+<circle class="vertex" data-id="B" cx="272" cy="245.45" r="3"/>
+<circle class="vertex" data-id="F" cx="386" cy="245.45" r="3"/>
+<circle class="vertex" data-id="T" cx="386" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="30.32" y="253.42">A</text>
+<text class="point-label" data-id="B" x="272" y="264.45">B</text>
+<text class="point-label" data-id="F" x="398.85" y="256.02">F</text>
+<text class="point-label" data-id="T" x="394.54" y="41.91">T</text>
+<text class="segment-label" data-from="A" data-to="B" x="158" y="263.45">12</text>
+<text class="angle-label" data-at="A" data-from="F" data-to="T" x="78.77" y="241.14">30°</text>
+<text class="angle-label" data-at="B" data-from="F" data-to="T" x="303.18" y="232.45">60°</text>
+</g>
+</g>
+</svg>

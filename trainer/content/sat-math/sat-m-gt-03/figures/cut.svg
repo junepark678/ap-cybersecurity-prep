@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="352" viewBox="0 0 440 352" role="img" font-family="sans-serif" font-size="14">
+<title>A segment inside a right triangle</title>
+<rect width="440" height="352" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="22" data-xmin="0" data-ymax="12">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A segment inside a right triangle</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="C" x1="44" y1="48" x2="44" y2="312"/>
+<line class="segment" data-from="C" data-to="D" x1="44" y1="312" x2="242" y2="312"/>
+<line class="segment" data-from="D" data-to="B" x1="242" y1="312" x2="396" y2="312"/>
+<line class="segment" data-from="B" data-to="A" x1="396" y1="312" x2="44" y2="48"/>
+<line class="segment" data-from="A" data-to="D" x1="44" y1="48" x2="242" y2="312"/>
+<polyline class="right-angle" data-at="C" data-from="A" data-to="D" points="44,301 55,301 55,312"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="C" cx="44" cy="312" r="3"/>
+<circle class="vertex" data-id="A" cx="44" cy="48" r="3"/>
+<circle class="vertex" data-id="B" cx="396" cy="312" r="3"/>
+<circle class="vertex" data-id="D" cx="242" cy="312" r="3"/>
+<text class="point-label" data-id="C" x="31.38" y="323.06">C</text>
+<text class="point-label" data-id="A" x="41.02" y="39.32">A</text>
+<text class="point-label" data-id="B" x="409.38" y="321.12">B</text>
+<text class="point-label" data-id="D" x="251.46" y="327.32">D</text>
+<text class="segment-label" data-from="A" data-to="C" x="30" y="184">12</text>
+<text class="segment-label" data-from="D" data-to="B" x="319" y="330">7</text>
+</g>
+</g>
+</svg>

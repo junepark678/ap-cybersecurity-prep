@@ -1,0 +1,23 @@
+schema_version: 1
+id: tent
+kind: scatterplot
+title: Buoys of a sailing course
+x_label: East (km)
+y_label: North (km)
+x:
+  min: 0
+  max: 14
+  step: 1
+y:
+  min: 0
+  max: 10
+  step: 1
+points:
+- x: 1
+  y: 1
+- x: 13
+  y: 1
+- x: 7
+  y: 9
+scale: 24
+x_scale: 24
