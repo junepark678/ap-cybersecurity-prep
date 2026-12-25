@@ -740,7 +740,7 @@ def _bills(rng: Random) -> Draft:
             [
                 (
                     rate * n,
-                    "The fixed fee was left out. It is paid once on every job.",
+                    "The fixed fee was left out. It is part of every bill, once.",
                     "partial-step",
                 ),
                 (z + rate * n, f"${z} already pays for {q} of them.", "partial-step"),

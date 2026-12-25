@@ -122,9 +122,9 @@ items:
     passage: null
     stem:
       - type: paragraph
-        text: 'Priya has $50 on a transit card and wants to keep at least $12 on it. Each trip takes $4 from the card.'
+        text: 'Tomas has $50 on a transit card and wants to keep at least $12 on it. Each trip takes $4 from the card.'
       - type: paragraph
-        text: 'What is the greatest number of trips Priya can take?'
+        text: 'What is the greatest number of trips Tomas can take?'
     answer:
       kind: numeric
       accept: ['9']

@@ -525,8 +525,8 @@ def _literal(rng: Random) -> Draft:
         return c.shown(rf"\frac{{{top(numerator)}}}{{{bottom(denominator)}}}")
 
     right = f"{mathwrite.term(b, 'x')} {'-' if d < 0 else '+'} {abs(d)}"
-    sided = "When the number left of the equals sign changes sides, its sign changes."
-    under = "When the x term changes sides, its sign changes."
+    sided = f"When {mathwrite.term(-a, 'k')} changes sides, its sign changes."
+    under = f"When {mathwrite.term(b, 'x')} changes sides, its sign changes."
     return Draft(
         stem=[
             c.equation(rf"k{_bracket(-a)}", right),

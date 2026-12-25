@@ -170,7 +170,9 @@ def _solve_negative(rng: Random) -> Draft:
         ],
         answer=Choices(
             (
-                option(TURNED[relation], x, f"{kept} It was turned.", True),
+                option(
+                    TURNED[relation], x, f"The sign is turned, as dividing by {a} requires.", True
+                ),
                 option(relation, x, kept, trap="no-flip"),
                 option(TURNED[relation], other, moved, trap="partial-step"),
                 option(relation, other, f"{moved} {kept}", trap="no-flip"),
