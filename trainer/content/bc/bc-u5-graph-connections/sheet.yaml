@@ -1,0 +1,69 @@
+schema_version: 1
+skill: bc-u5-graph-connections
+rev: 1
+title: Connecting the graphs of f, f′ and f″
+minutes: 4
+key_idea:
+- type: paragraph
+  text: First find out which of \(f\), \(f'\) and \(f''\) is drawn or given. Then translate each word of the question into a statement about that one.
+- type: paragraph
+  text: \(f\) increases where \(f' > 0\). Its graph is concave up where \(f'' > 0\), that is, where \(f'\) rises. On a graph of \(f'\), height tells the direction of \(f\) and slope tells the bending.
+worked:
+- prompt:
+  - type: paragraph
+    text: The graph of \(f'\) is a line from \((0, -2)\) to \((4, 2)\). Which describes \(f\) on \((0, 2)\)?
+  - type: paragraph
+    text: 1. Decreasing, concave up
+  - type: paragraph
+    text: 2. Decreasing, concave down
+  - type: paragraph
+    text: 3. Increasing, concave up
+  - type: paragraph
+    text: 4. Increasing, concave down
+  steps:
+  - do:
+    - type: paragraph
+      text: On \((0, 2)\) the drawn graph is below the axis.
+    why: '\(f'' < 0\): \(f\) decreases, so choices 3 and 4 are wrong.'
+  - do:
+    - type: paragraph
+      text: The drawn graph rises.
+    why: '\(f'''' > 0\): the graph is concave up, so choice 2 is wrong.'
+  answer:
+  - type: paragraph
+    text: 'Choice 1: decreasing and concave up.'
+- prompt:
+  - type: paragraph
+    text: A graph of \(f\) rises through \(x = 2\) and is shaped like an upside-down bowl there. Which is true?
+  - type: paragraph
+    text: 1. \(f'(2) > 0\) and \(f''(2) < 0\)
+  - type: paragraph
+    text: 2. \(f'(2) > 0\) and \(f''(2) > 0\)
+  - type: paragraph
+    text: 3. \(f'(2) < 0\) and \(f''(2) < 0\)
+  - type: paragraph
+    text: 4. \(f'(2) < 0\) and \(f''(2) > 0\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Rising means \(f'(2) > 0\).
+    why: Choices 3 and 4 say the graph falls.
+  - do:
+    - type: paragraph
+      text: An upside-down bowl is concave down, so \(f''(2) < 0\).
+    why: Choice 2 is the bowl the right way up.
+  answer:
+  - type: paragraph
+    text: Choice 1.
+traps:
+- id: slope-not-height
+  wrong: Reading the height of a graph of \(f'\) as its slope, or the reverse.
+  right: Height of \(f'\) gives direction; slope of \(f'\) gives bending.
+- id: second-sign
+  wrong: Turning the sign of \(f''\) around.
+  right: \(f'' > 0\) bends up like a bowl; \(f'' < 0\) bends down.
+checks:
+- bc-u5-graph-connections-s04
+- bc-u5-graph-connections-s08
+- bc-u5-graph-connections-s10
+see_also: []
