@@ -1,0 +1,11 @@
+schema_version: 1
+id: saved
+kind: bar-graph
+scale: 6
+title: Money saved
+x_label: Month
+y_label: Saved (dollars)
+y: {min: 0, max: 50, step: 5}
+categories: [Jan, Feb, Mar]
+series:
+  - {id: saved, label: Saved, values: [35, 20, 45]}
