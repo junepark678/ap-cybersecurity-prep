@@ -1,0 +1,30 @@
+{
+ "items": {
+  "bc-u6-parts-s01": {
+   "hash": "18a578a7d840d343487c957f1a9bc36137bd8ef4ce4ae86978bf1b5ea1fa4171",
+   "rev": 1
+  },
+  "bc-u6-parts-s02": {
+   "hash": "56122f8bf1b386385e23889cb8186c7c2d0e58d5ab55f40af441ce56f5d71ee7",
+   "rev": 1
+  },
+  "bc-u6-parts-s03": {
+   "hash": "e8e6977df01fe43018f4416baa8f2618c70e3e568bc0c7ec8e532d114374dd57",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-parts",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "aa7c48da3ab63536675af67a6466eac5e7a20f33145284c0168fafc25c30f9ca",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "8622c597ff94d0653dd7c79bc17753023ceb603a9522401d9dbeb7ea0f70d7a6",
+   "version": 1
+  }
+ }
+}

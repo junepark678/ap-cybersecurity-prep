@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u6-improper-s01": {
+   "hash": "e052d97ff8493942ce4d4bedf0094c5982ced891f81c893ebf2350e4f8950fdb",
+   "rev": 1
+  },
+  "bc-u6-improper-s02": {
+   "hash": "31f6baae60d9a798f9ea4a6089ccfdcfa918c47507fcdf1553670df0d8c21bf0",
+   "rev": 1
+  },
+  "bc-u6-improper-s03": {
+   "hash": "5915a655dd16f3cc91496f4a2bc2bc938ce7bf044fcf45bee0b732e0a7ce5aa9",
+   "rev": 1
+  },
+  "bc-u6-improper-s04": {
+   "hash": "336cbe43f22827b39f290300bb5cb8ecb955910729772352d4d4a8960958c854",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-improper",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "7f94bf1a0c36a5e94bfb051dbcb56d55279dfe14ad592d7197c71997c1e0320d",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "ba75d59e704902b12757daeaf5f27fbf897126b5fd4e092028127e176a0d92c8",
+   "version": 1
+  }
+ }
+}

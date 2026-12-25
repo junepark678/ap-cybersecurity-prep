@@ -1,0 +1,75 @@
+{
+ "items": {
+  "bc-u7-slope-field-s01": {
+   "hash": "b39632fa18188fae588832681e8e2997e13ab8bf6be703e315d45a5f270da8d4",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s02": {
+   "hash": "d3864f30e83d218f6fb47e510b6547a2445ca0311e8112326bc437e477c3ae69",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s03": {
+   "hash": "df10adfef518ade269cebebe84065a5c403fbd6ead86fd87ed5a579da063b47d",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s04": {
+   "hash": "8851650f18d122cb9a3f06fcb2b05b696c14a6024199a23ba010e689a1a52183",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s05": {
+   "hash": "0c5fc83aef9df191235dfe7a8685f78affdfaee759ba248dd1876345451a128f",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s06": {
+   "hash": "6ac9bbc2f6ea61d7a68f6544332c480903a2d5ba6fe2f10621842c049be28aa4",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s07": {
+   "hash": "9e05797de61fbf972ab8fe5fcbf22cd7e0b662af6fc2fb03b195a9c46e2d0aeb",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s08": {
+   "hash": "bb36d64a76f1b11a8a831764b067a461364512d144cd48cf7c08d175908681d1",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s09": {
+   "hash": "bb10627ad9f6f00ec8528de0af1d4b46e113f14e37f025fb45e19e625ce2697e",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s10": {
+   "hash": "25275fbe5539a13ebb6672f32615f1e7de97564771e75aeea48ce37b34e9f033",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s11": {
+   "hash": "dba108d330f7573978f3a6992cf396e927de08c1328da4a6b2202a8f2be8a2e0",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s12": {
+   "hash": "c16d711b14bf29f549f41fd8fc3edb7c8d5ebc9482895a5d9c70b29bc5a9366c",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s13": {
+   "hash": "6ce04b4d94fffbb6337e0b894d0d8fa0b9b7607c1e14a52ec66e737ca010f15a",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s14": {
+   "hash": "043fba1ed56c4b56aeb8c27fec48b44a338ba9c011b4814bc9c5036a364b8310",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s15": {
+   "hash": "a45a57fb0076f51da81d8d0d79ae1df6fdda81c64a92d6dc180bf8f7612f5e63",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s16": {
+   "hash": "a58d79efccf7ecc8a85dca57fe0db83a8fe733759eac91c90a6c1bde8ea9a0d5",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s17": {
+   "hash": "c48687667217f8fd5415114b9fb7f24e2e96d919290250251ccc3a7c3c494c6d",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u7-slope-field",
+ "templates": {}
+}

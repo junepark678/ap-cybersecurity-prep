@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u6-partial-fractions-s01": {
+   "hash": "5bfe3eb19f9bd423d4ad0a50c9f4711865bebad0fb3eaad2d2b2c6b540fca93d",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s02": {
+   "hash": "36fba6a9630f05ead93b4e489438674011df4816f50bdaac8e7092c7bd0a577d",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s03": {
+   "hash": "321fdaa49c9c91bec0f75e65201348ac689d7dc20cc8856073b5c842d0db444d",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s04": {
+   "hash": "e048cfdc63ee8edfae823c96d37b037021d7aff1de725434e875adf8418e9a44",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-partial-fractions",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "59a3c00c6912370c637f2d4fa76367a606515e4d1271ac910f204adcdb5c2968",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "513fa580280eef351cb3ae1f675671891ff72ce3a8f718f0430083d0181e8374",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "items": {
+  "bc-u6-accumulation-function-s01": {
+   "hash": "781942e4857dbefc2e9506423170b22d6206e9406f77c618d7255f532e665618",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s02": {
+   "hash": "b1cddf8e4f85d394531ce2531acbff386fc7a04e43ce6c710d96aa7c1bc4b672",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s03": {
+   "hash": "298512f6a1bafdceec17e4ce45857370e324cb88076438950cac09c90580f95c",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s04": {
+   "hash": "0c58bd0d1811410c8b1d1c5bd93b79a882eeb781fad596fd99fe6f23e9db160c",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s05": {
+   "hash": "74592400351c432deac202fe49b768b5f8539f5349243b7ae7ff5ba08395b009",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s06": {
+   "hash": "1269973376183e4b1e276d93c010b4fd2fc710ca70c553c3147d9c331b99d206",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s07": {
+   "hash": "686bf5e073534f27444b3c19af0eaded8fd442104346c711edefe51c1f60896b",
+   "rev": 1
+  },
+  "bc-u6-accumulation-function-s08": {
+   "hash": "a57b370c1b755e44b1cc9e195b0189b0bdaa7761b77489175196748b091c4768",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-accumulation-function",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "01f247b1b71eda7e61666112e0e31720441be0d0060948579ac6c74e19e92c0e",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "dc502fdc35c26d250ed15930c0e2b34b65756574f854521eceba22654085263f",
+   "version": 1
+  }
+ }
+}

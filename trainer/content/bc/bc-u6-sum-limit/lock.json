@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u6-sum-limit-s01": {
+   "hash": "c3f688fbaabdae4de2f16ba3713ffb7138f94cb485bd0921f193db8789a7731e",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s02": {
+   "hash": "5e53e68d6be4e1a605fb915262a2e8a54b639f66c74021cae449efa030376b22",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s03": {
+   "hash": "5a97631ae94d0b38719df6f151e7fc0ac8ef2a0fe2a312aae4dd8635de2a0bbc",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s04": {
+   "hash": "827a5ad11eb0b059c6eadac3994ddac5b4fd5668b81875e348146aa07287a8be",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-sum-limit",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "8974bfca2acff7920a359aff3750625148c27f79e73c970f7a96b5fba530c6ec",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "87d8b67ae2d402b7e563b590af57e6ffd488ed905921b2a635770eebb8675564",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u6-algebraic-prep-s01": {
+   "hash": "5044b2b59c58b263c130a60c832e7d3d420e031ec0e371326d0e1ade0ae2ba47",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s02": {
+   "hash": "d6cb62d2b88e2e1c814b7e5d90a831c14984a20808a0e5e116754b74a1ebc22c",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s03": {
+   "hash": "45389e08aa6264b8afe86bda2122bc6d37c41f3173cafb55c163cf48ce991bbf",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s04": {
+   "hash": "f56af54c1f41dfee8c76f66542474a682fd7a9a9dbd1796a24ffc01bcccfd21f",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-algebraic-prep",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "85495126fdbe031057d7a0e89a73c7ddaa099126e220c7ae382868c9253da199",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "af4e4f858863188f6457f4c43794ce9fe9cec74fe7bda6fdc8e648d570830b9f",
+   "version": 1
+  }
+ }
+}

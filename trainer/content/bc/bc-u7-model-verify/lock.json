@@ -1,0 +1,42 @@
+{
+ "items": {
+  "bc-u7-model-verify-s01": {
+   "hash": "c5cda08eeb2e2c4211c01436ed0fa55beceeddfc87c9b1f671c1edd19bde970a",
+   "rev": 1
+  },
+  "bc-u7-model-verify-s02": {
+   "hash": "6ed53d5f2ca55c1e12b956b038eea1a9296b80bcf416948520e2567a99c49554",
+   "rev": 1
+  },
+  "bc-u7-model-verify-s03": {
+   "hash": "e34999abaeff075965eefa356411e69e28b21a3e8f1bc066bb3757da4a1e9efe",
+   "rev": 1
+  },
+  "bc-u7-model-verify-s04": {
+   "hash": "44d50c93d99ba4b95888b19c0826fb22c7bf06bfd5ac24f1846f4d1e49ab4ff1",
+   "rev": 1
+  },
+  "bc-u7-model-verify-s05": {
+   "hash": "4f88e8420992d91b76b97b1d0152dcdaaf519672fc1a3eaa31ef255540550064",
+   "rev": 1
+  },
+  "bc-u7-model-verify-s06": {
+   "hash": "17ef108e52b7dfb29b7ecffde4da703833c266f13f58c27b1992a7f277b01180",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u7-model-verify",
+ "templates": {
+  "t1": {
+   "count": 72,
+   "digest": "3bb9c518d7abb4e6649256aec3d22f215949ac3520e47b62dce11c9918a44166",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "1515aa6c97340c173dfda6816f170b506e5a65e45771ebf40edeca881d73f9f5",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u7-logistic-s01": {
+   "hash": "e09f3b487178e54827827802cf59ed9f2397dec181e36f2b109621ee45463560",
+   "rev": 1
+  },
+  "bc-u7-logistic-s02": {
+   "hash": "94a2b4dc768acb3fa98169bc3993538a879f93bcdb7586db7800a51c1d82095a",
+   "rev": 1
+  },
+  "bc-u7-logistic-s03": {
+   "hash": "4578fffc1559853f8f34351a96e00814fd329e208e4609cfba7a1961919fedd2",
+   "rev": 1
+  },
+  "bc-u7-logistic-s04": {
+   "hash": "de7b452a864bc1d0d22714d73934ff0af5274572734abe4f700545fd13134f51",
+   "rev": 1
+  },
+  "bc-u7-logistic-s05": {
+   "hash": "85823f997f6049e53e070cd35ea4f2350afa6d448aa35e1ffcaec6be3417a2e5",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u7-logistic",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "e89571b75bde9bd386dd0ac7e1fef41d8be7b51899ce9bfea69218e65ca4a793",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "62f910a7f7cdd97a6a3071879117c6dc854f38a26122e34f04406049ce97a241",
+   "version": 1
+  }
+ }
+}
