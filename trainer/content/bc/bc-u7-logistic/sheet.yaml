@@ -137,24 +137,24 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A population has \(M = 120\) and \(P(0) = 30\). How many times after \(t = 0\) does \(\frac{dP}{dt}\) take again the value that it had at \(t = 0\)?
+    text: In \(\frac{dP}{dt} = kP(M - P)\) the capacity \(M\) is doubled and \(k\) is kept. What happens to the greatest rate of growth?
   - type: paragraph
-    text: 1. Never
+    text: 1. It stays the same
   - type: paragraph
-    text: 2. Twice
+    text: 2. It doubles
   - type: paragraph
-    text: 3. Three times
+    text: 3. It becomes eight times as large
   - type: paragraph
-    text: 4. Once
+    text: 4. It becomes four times as large
   steps:
   - do:
     - type: paragraph
-      text: The rate \(kP(120 - P)\) is the same at \(P = 30\) and \(P = 90\).
-    why: The parabola is symmetric about 60.
+      text: 'The greatest rate is at \(P = \frac{M}{2}\): \(k \cdot \frac{M}{2} \cdot \frac{M}{2} = \frac{kM^{2}}{4}\).'
+    why: Write the rate as a formula in M before changing M.
   - do:
     - type: paragraph
-      text: \(P\) rises all the time, so it passes 90 exactly once and never comes back to 30.
-    why: A rising quantity takes each size once.
+      text: It holds \(M^{2}\), so doubling \(M\) multiplies it by 4.
+    why: Both the size and the room left have doubled.
   answer:
   - type: paragraph
-    text: 4. Once
+    text: 4. It becomes four times as large

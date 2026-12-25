@@ -114,31 +114,27 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: The function \(f\) is increasing, \(f(1) = 3\) and \(f(7) = 15\). A right sum \(R\) with 6 equal subintervals estimates \(I = \int_{1}^{7} f(x)\,dx\). What is certain?
+    text: The function \(f\) is linear and \(f(0) = 1\). A midpoint sum with 3 equal subintervals for \(\int_{0}^{6} f(x)\,dx\) is 24. What is \(f(6)\)?
   - type: paragraph
-    text: 1. \(0 < R - I < 12\)
+    text: 1. \(7\)
   - type: paragraph
-    text: 2. \(0 < R - I < 6\)
+    text: 2. \(4\)
   - type: paragraph
-    text: 3. \(0 < R - I < 2\)
+    text: 3. \(3\)
   - type: paragraph
-    text: 4. \(R - I = 12\)
+    text: 4. \(8\)
   steps:
   - do:
     - type: paragraph
-      text: The integral lies between the left sum \(L\) and \(R\), so \(R - I\) is less than \(R - L\).
-    why: Only the two sums are under control; the graph between them is not.
+      text: For a linear function a midpoint sum is exact, so the integral is 24.
+    why: This turns the sum into an area that is easy to write.
   - do:
     - type: paragraph
-      text: \(R - L = 1 \cdot (15 - 3) = 12\).
-    why: All heights but the first and the last cancel.
-  - do:
-    - type: paragraph
-      text: Half of that would need the graph to be straight.
-    why: A graph can rise at once after each left end and use almost all of the gap.
+      text: The integral is \(6 \cdot \frac{1 + f(6)}{2}\), so \(1 + f(6) = 8\).
+    why: The region under a line is a trapezoid.
   answer:
   - type: paragraph
-    text: 1. \(0 < R - I < 12\)
+    text: 1. \(7\)
 - level: hard
   prompt:
   - type: paragraph
