@@ -80,6 +80,7 @@ items:
       - type: paragraph
         text: Run the scan nightly at 02:00, not weekly
       feedback: More scheduled times do not help while the laptop is off at each of them.
+      trap: wrong-fix
     - id: b
       correct: false
       content:
@@ -98,6 +99,7 @@ items:
       - type: paragraph
         text: Update the signature database each hour
       feedback: Fresh signatures help a scan that runs. This one is not running.
+      trap: wrong-fix
   explanation:
   - type: paragraph
     text: A recurring scan protects only if it happens, so its hour has to be one when the computer is
@@ -219,12 +221,14 @@ items:
       - type: paragraph
         text: Letting the help desk use SSH
       feedback: Rule 1 matches that source and port and allows it.
+      trap: first-match
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Letting staff use HTTPS
       feedback: Rule 2 allows port 443 from the whole staff range.
+      trap: first-match
     - id: d
       correct: false
       content:
@@ -232,10 +236,371 @@ items:
         text: Letting no one else open a connection
       feedback: 'No rule is needed to refuse the rest: an incoming connection that matches no rule is
         denied.'
+      trap: first-match
   explanation:
   - type: paragraph
     text: Rule 4 reads as a block on FTP, but it sits below a broader allow that takes the same traffic
       first. Moving it above rule 3 would fix the list.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A charity’s software installation policy allows programs on its approved list, installed by
+      support staff. This month’s installs:'
+  - type: table
+    columns:
+    - Program
+    - On list
+    - Installed by
+    rows:
+    - - Invoice tool
+      - 'yes'
+      - support
+    - - Photo editor
+      - 'yes'
+      - the user
+    - - Card game
+      - 'no'
+      - support
+    - - Screen recorder
+      - 'no'
+      - the user
+  stem:
+  - type: paragraph
+    text: Which install followed the policy?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The invoice tool
+      feedback: It is on the list and support installed it, so both conditions are met.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The photo editor
+      feedback: The program is approved, but the user installed it. Approval of a program is not permission
+        to install.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The card game
+      feedback: Support installed it, but it is not on the list. Who installs does not approve the program.
+      trap: half-rule
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The screen recorder
+      feedback: 'It fails both: it is not listed, and support did not install it.'
+      trap: half-rule
+  explanation:
+  - type: paragraph
+    text: The policy sets two conditions, what may be installed and who may install it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A dentist’s front desk program will not open this morning. Last night’s anti-malware log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 02:04 frontdesk.exe matched a signature
+    - n: 2
+      text: 02:04 frontdesk.exe quarantined
+    - n: 3
+      text: 02:30 scan finished, 1 item
+  stem:
+  - type: paragraph
+    text: What has happened to the program file?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: It is deleted, and has to be installed again
+      feedback: Quarantine is not deletion. The log records no removal.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It is left in place, with a warning on it
+      feedback: A quarantined file is taken out of ordinary use, which is why it will not open.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: It is isolated, and can be restored or removed
+      feedback: Quarantine holds the file where it cannot be run until someone decides what to do with
+        it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It is repaired, and needs the computer restarted
+      feedback: The log records a match and a quarantine, not a repair.
+  explanation:
+  - type: paragraph
+    text: 'Check whether the match was right before restoring: a signature can also catch a harmless file.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A travel agency’s password rules remember the last 5 passwords and set no minimum age. Told
+      to change theirs, a worker changes it six times in five minutes and ends up back on the old one.
+  stem:
+  - type: paragraph
+    text: Which added rule would stop this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A maximum age of 90 days
+      feedback: This forces a change later. It does not limit how soon the next one can follow.
+      trap: wrong-fix
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A minimum age of one day
+      feedback: A new password then has to be kept for a day, so cycling through the history would take
+        most of a week.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A minimum length of 16
+      feedback: Longer passwords can be cycled through in the same way.
+      trap: wrong-fix
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A lockout on the fifth failure
+      feedback: Lockout counts failed sign-ins. Each of these changes succeeded.
+      trap: wrong-fix
+  explanation:
+  - type: paragraph
+    text: History blocks reuse of recent passwords, and a minimum age stops someone from pushing the old
+      one out of that memory at once.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A school office’s scanner has quarantined the program that prints report cards. The vendor confirms
+      that the file is genuine, the signature was wrong and a corrected set of signatures is out.
+  stem:
+  - type: paragraph
+    text: What should the technician do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Restore the file and keep the old signatures
+      feedback: The next scan would match it again and take it away again.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Update the signatures and delete the file
+      feedback: The update is right. The file is genuine and still needed.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Delete the file and keep the old signatures
+      feedback: This loses a genuine program and leaves the faulty match in place.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Update the signatures, then restore the file
+      feedback: The new set no longer matches the genuine file, so it can come back and stay.
+  explanation:
+  - type: paragraph
+    text: 'A false alarm has two parts to put right: the pattern that was wrong and the file it caught.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: Outbound rules in the host firewall of an insurance office’s front desk PC. The first matching
+      rule decides each new connection.
+  - type: list
+    style: ordered
+    items:
+    - Allow, TCP 443, to 10.64.5.20
+    - Deny, TCP 443, to 10.64.0.0/16
+    - Allow, TCP 443, to any address
+    - Deny, all other traffic
+  stem:
+  - type: paragraph
+    text: Which new connection from the PC is refused?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: To 10.64.5.20 on TCP 443
+      feedback: The address is inside the denied range, but rule 1 matches first and allows it.
+      trap: first-match
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: To 203.0.113.72 on TCP 443
+      feedback: It is outside 10.64.0.0/16, so rules 1 and 2 pass it to rule 3, which allows it.
+      trap: first-match
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: To 10.64.7.7 on TCP 443
+      feedback: Rule 1 names a different address. Rule 2 covers 10.64.7.7 and denies it before rule 3
+        is reached.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: To 172.29.0.5 on TCP 443
+      feedback: It starts with 172.29, outside the denied range, so rule 3 allows it.
+      trap: first-match
+  explanation:
+  - type: paragraph
+    text: A narrow allow above a broad deny makes an exception. Check each rule in order and stop at the
+      first that fits.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A surveying firm runs version 8.2 of its mapping program. The vendor writes: “A crash flaw
+      is fixed from 8.1. A flaw that lets strangers sign in is fixed from 8.3.” Today the firm updated
+      the operating system and signatures, and a full scan found nothing.'
+  stem:
+  - type: paragraph
+    text: What still needs doing?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Update the mapping program to 8.3 or later
+      feedback: Version 8.2 has the crash fix but not the sign-in fix, which arrives in 8.3.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as 8.2 is past the fix in 8.1
+      feedback: That covers the crash flaw. The second flaw is fixed later than 8.2.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Scan again each day until the flaw shows
+      feedback: A scanner looks for harmful files. A clean result does not mean the program has no flaw.
+      trap: wrong-fix
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Update the operating system once more
+      feedback: The flaw is in the mapping program, which an operating system update leaves as it is.
+      trap: wrong-fix
+  explanation:
+  - type: paragraph
+    text: Each flaw has its own fixing release. The program has to reach the later one.
   origin:
     kind: authored
     author: sonnet-5.6
