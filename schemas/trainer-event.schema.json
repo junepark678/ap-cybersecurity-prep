@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apcy.invalid/schemas/trainer-event.schema.json",
   "title": "Trainer event",
-  "description": "One line of the Trainer's event log, version 1 (docs/decisions/0010-trainer.md section 3.6). Every record repeats the envelope v, id, dev, seq, t, type. A new record type keeps v at 1; a change to the fields of an existing type raises v. A reader keeps a line whose envelope is valid but whose type or v it does not know; such a line does not match this schema.",
+  "description": "One line of the Trainer's event log, version 1 (docs/decisions/0010-trainer.md section 3.6). Every record repeats the envelope v, id, dev, seq, t, type. A new record type keeps v at 1; a change to the fields of an existing type, or a new value in one of its closed lists, raises v. A reader keeps a line whose envelope is valid but whose type or v it does not know; such a line does not match this schema.",
   "oneOf": [
     { "$ref": "#/$defs/device_event" },
     { "$ref": "#/$defs/prefs_event" },
@@ -32,7 +32,8 @@
     "program_pref": {
       "title": "ProgramPref",
       "type": "object",
-      "required": ["on", "exam"],
+      "description": "What changed of one program.",
+      "minProperties": 1,
       "additionalProperties": false,
       "properties": {
         "on": { "type": "boolean" },
@@ -63,8 +64,10 @@
     },
     "prefs_event": {
       "title": "PrefsEvent",
+      "description": "What the learner changed of the goals: at least one of programs, minutes and stars beside the envelope.",
       "type": "object",
-      "required": ["v", "id", "dev", "seq", "t", "type", "programs", "minutes", "stars"],
+      "required": ["v", "id", "dev", "seq", "t", "type"],
+      "minProperties": 7,
       "additionalProperties": false,
       "properties": {
         "v": { "$ref": "#/$defs/v" },
@@ -75,7 +78,7 @@
         "type": { "const": "prefs" },
         "programs": {
           "type": "object",
-          "required": ["cy", "bc", "sat-rw", "sat-math"],
+          "minProperties": 1,
           "additionalProperties": false,
           "properties": {
             "cy": { "$ref": "#/$defs/program_pref" },
@@ -85,7 +88,13 @@
           }
         },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
-        "stars": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/skill" } }
+        "stars": {
+          "description": "The skills that were starred (true) or are no longer (false).",
+          "type": "object",
+          "minProperties": 1,
+          "patternProperties": { "^(?:cy|bc|sat-m|sat-rw)(?:-[a-z0-9]+)+$": { "type": "boolean" } },
+          "additionalProperties": false
+        }
       }
     },
     "set_start_event": {
@@ -190,7 +199,7 @@
       "title": "EvidenceEvent",
       "description": "One question of a finished mock. id is the first 32 hex digits of sha256(\"mock|\" + attempt + \"|\" + question). It names the question and never carries its text.",
       "type": "object",
-      "required": ["v", "id", "dev", "seq", "t", "type", "attempt", "question", "skill", "d", "ok"],
+      "required": ["v", "id", "dev", "seq", "t", "type", "attempt", "form", "question", "skill", "d", "ok", "taken"],
       "additionalProperties": false,
       "properties": {
         "v": { "$ref": "#/$defs/v" },
@@ -200,10 +209,12 @@
         "t": { "$ref": "#/$defs/t" },
         "type": { "const": "evidence" },
         "attempt": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "form": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Id of the mock exam's form, as the exam catalogue has it." },
         "question": { "type": "string", "minLength": 1, "maxLength": 64 },
         "skill": { "$ref": "#/$defs/skill" },
-        "d": { "$ref": "#/$defs/difficulty" },
-        "ok": { "type": "boolean" }
+        "d": { "anyOf": [{ "$ref": "#/$defs/difficulty" }, { "type": "null" }], "description": "Null when the form does not give the level. It then weighs as medium." },
+        "ok": { "type": "boolean" },
+        "taken": { "type": ["integer", "null"], "minimum": 1, "description": "When the mock was finished, in epoch milliseconds, or null when the attempt does not say. Nothing reads it yet." }
       }
     },
     "reset_event": {

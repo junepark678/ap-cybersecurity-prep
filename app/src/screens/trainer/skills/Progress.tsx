@@ -103,10 +103,7 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
       saveFile(log.stored().map(({ raw }) => `${raw}\n`).join(''), `trainer-log-${isoDay(clock())}.jsonl`);
     })} />;
     if (place.startsWith('skill/')) return <SkillPage key={id} skill={id} state={state} index={index} history={history} now={now} notice={notice} onBack={back}
-      onStar={on => save(() => {
-        const { stars, ...prefs } = foldLearner(log.lines(), index).prefs;
-        return log.append({ type: 'prefs', ...prefs, stars: on ? [...new Set([...stars, id])] : stars.filter(star => star !== id) });
-      }, skillsText.starFailed)}
+      onStar={on => save(() => log.append({ type: 'prefs', stars: { [id]: on } }), skillsText.starFailed)}
       onPractise={() => start({ mode: 'skill', minutes: state.prefs.minutes, program: null, skills: [id] })}
       onAnswer={answer => go(`answer/${answer}`)} onSheet={openSheet && (() => openSheet(id))} />;
     if (place.startsWith('summary/')) return <SummaryPage key={id} set={id} lines={lines} index={index} history={history} notice={notice}
