@@ -1822,7 +1822,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Planners expected that widening the road from two lanes to four would make trips along it much faster."}], feedback: "Only the expectation is given, with no gain and no loss of it.", trap: half-goal}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Traffic on the widened road had nearly doubled by 2021, and the next year the city opened a bike path."}], feedback: "Later events are listed, but what planners expected is missing.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Traffic on the widened road had nearly doubled by 2021, and the next year the city opened a bike path."}], feedback: "Later events are listed, but neither the gain in speed nor its end is among them.", trap: half-goal}
       - {id: c, correct: true, content: [{type: paragraph, text: "Trips became faster for the first year, but by 2021, with traffic nearly doubled, they took about as long as before."}], feedback: "It sets the early gain beside the later outcome."}
       - {id: d, correct: false, content: [{type: paragraph, text: "In the first year after the road was widened, trips along it became faster, as planners had expected."}], feedback: "This stops at the early result and never says that it ended.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The gain is the faster first year. What ended it is the traffic that had nearly doubled by 2021, so the sentence needs both."}]
@@ -2618,7 +2618,7 @@ items:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
   - {type: paragraph, text: "• The stairwell lights in an apartment building stay on all night."}
   - {type: paragraph, text: "• Tenants pay for this electricity through a shared fee."}
-  - {type: paragraph, text: "• The landlord pays for bulbs and repairs."}
+  - {type: paragraph, text: "• The landlord pays for repairs and for bulbs, which burn out sooner the more hours they are lit."}
   - {type: paragraph, text: "• Motion sensors would switch the lights on only when someone is on the stairs."}
   - {type: paragraph, text: "• Installing sensors would cost about 400 dollars."}
   - {type: paragraph, text: "• They would save about 300 dollars’ worth of electricity a year."}

@@ -1489,14 +1489,14 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "The soft rubber strip around a freezer door keeps the kitchen air out. That air is far warmer and damper than the air inside. ______ it creeps in, and frost soon coats every shelf while the motor runs far more than it should."}
+  - {type: paragraph, text: "The soft rubber strip around a freezer door keeps the kitchen air out. That air is far warmer and damper than the air inside. ______ it would creep in, and frost would soon coat every shelf while the motor ran far more than it should."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Otherwise,"}], feedback: "It means “if the strip did not keep that air out,” and the frost shows what would follow."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Because of this,"}], feedback: "The strip keeps the air out, so nothing said about that air can be why it creeps in.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Because of this,"}], feedback: "Warm, damp air does harm inside, but that is not why it would get in. The strip is what keeps it out.", trap: far-sentence}
       - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Frost is not one more good thing the strip does.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Frost on the shelves is no instance of the strip keeping air out.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first sentence says what the strip does and the second why that matters. The last tells what happens when the job is not done, so it reaches back past the second."}]
@@ -1859,7 +1859,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "The walk home comes just before, but the minding goes with the time “while the grain was being brought in,” when the parents were away."}
       - {id: b, correct: false, content: [{type: paragraph, text: "In the same way,"}], feedback: "The old are not doing what the reapers do; they make it possible.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "At the same time,"}], feedback: "The minding goes on during the harvest work described from the start."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Minding infants is not an instance of carrying food or working into the dusk.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Minding infants is not an instance of working into the dusk or of walking home to eat.", trap: same-topic}
   explanation: [{type: paragraph, text: "The opening “While” sets one period, and the last sentence says what others were doing during it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
