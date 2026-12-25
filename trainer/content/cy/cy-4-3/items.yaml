@@ -630,14 +630,12 @@ items:
       - type: paragraph
         text: 'Allowed: a break is the worker’s own time to spend'
       feedback: The rule is about what the computer is used for, and it names no break.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: 'Allowed: the rule bars streaming sites, not matches'
       feedback: Streaming a match is streaming.
-      trap: half-rule
     - id: c
       correct: false
       content:
@@ -684,21 +682,18 @@ items:
       - type: paragraph
         text: Run the program from a drive, with no install
       feedback: The policy counts that as installing it.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Ask a colleague who has admin rights to set it up
       feedback: Admin rights do not make a colleague support, and the program is not listed.
-      trap: half-rule
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Ask support to install it today, as support may
       feedback: Support installs listed programs. This one is not listed.
-      trap: half-rule
     - id: d
       correct: true
       content:
@@ -739,21 +734,18 @@ items:
       - type: paragraph
         text: Whether the copy is kept on paper or on a screen
       feedback: The policy does not turn on paper. It names where passwords go.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Whether the desktop PC asks for a sign-in
       feedback: A locked PC does not turn a spreadsheet into the approved manager.
-      trap: half-rule
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Whether the spreadsheet has a password of its own
       feedback: A protected spreadsheet is still not the manager.
-      trap: half-rule
     - id: d
       correct: true
       content:
@@ -862,14 +854,12 @@ items:
       - type: paragraph
         text: abanks
       feedback: March 10 is the seventh day after the notice.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: blohse
       feedback: The download was late in the week, and the install was still in time.
-      trap: half-rule
     - id: c
       correct: true
       content:
@@ -882,7 +872,6 @@ items:
       - type: paragraph
         text: dpillai
       feedback: March 9 is inside the seven days.
-      trap: half-rule
   explanation:
   - type: paragraph
     text: The rule is about installing. Count from the notice to the day the update was installed.
@@ -923,7 +912,6 @@ items:
       - type: paragraph
         text: Step 1
       feedback: A list is what the other steps work from.
-      trap: half-rule
     - id: b
       correct: true
       content:
@@ -942,7 +930,6 @@ items:
       - type: paragraph
         text: Step 4
       feedback: A request route lets the list grow without users installing.
-      trap: half-rule
   explanation:
   - type: paragraph
     text: A program can be harmless to a scanner and still be unapproved.
@@ -977,7 +964,6 @@ items:
       - type: paragraph
         text: Whether the site has been found to carry malware
       feedback: The rule bars the kind of site, whether or not it is harmful.
-      trap: half-rule
     - id: b
       correct: false
       content:
@@ -991,7 +977,6 @@ items:
       - type: paragraph
         text: Whether the visit fell inside working hours
       feedback: The rule is about work computers, not about the hour.
-      trap: half-rule
     - id: d
       correct: true
       content:
@@ -1039,14 +1024,12 @@ items:
       - type: paragraph
         text: Breach 1
       feedback: A breach, with no sign that data has left.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Breach 2
       feedback: It weakens an account and has not moved any data.
-      trap: half-rule
     - id: c
       correct: true
       content:
@@ -1107,7 +1090,6 @@ items:
       - type: paragraph
         text: Line 2
       feedback: Those two folders were scanned. The file was elsewhere.
-      trap: wrong-fix
     - id: c
       correct: false
       content:
@@ -1259,14 +1241,12 @@ items:
       - type: paragraph
         text: Scan it again with the same set of signatures
       feedback: The same signatures give the same match.
-      trap: wrong-fix
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Fetch newer signatures and scan the program once more
       feedback: No newer set is out yet, so there is nothing to fetch.
-      trap: wrong-fix
     - id: c
       correct: false
       content:
@@ -1331,14 +1311,12 @@ items:
       - type: paragraph
         text: pos-07
       feedback: Daily updates and a weekly scan meet both minimums.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: vet-db
       feedback: Hourly updates are more often than daily, which is allowed.
-      trap: half-rule
     - id: c
       correct: true
       content:
@@ -1351,7 +1329,6 @@ items:
       - type: paragraph
         text: nas-64
       feedback: Daily updates and daily scans are both inside the standard.
-      trap: half-rule
   explanation:
   - type: paragraph
     text: Frequent scanning with old signatures repeats the same blind check. Each line of the standard
@@ -1460,7 +1437,6 @@ items:
       - type: paragraph
         text: Restoring should wait until the next weekly scan ends
       feedback: A scan does not show which matches were errors.
-      trap: wrong-fix
     - id: c
       correct: false
       content:
@@ -1483,13 +1459,15 @@ items:
     kind: blind
 - id: cy-4-3-s26
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.B
     code: 2.B
   passage:
+  - type: paragraph
+    text: The help desk looks first at any match the scanner failed to contain.
   - type: paragraph
     text: 'A scanner’s log for one computer this morning:'
   - type: log
@@ -1612,7 +1590,7 @@ items:
   - type: list
     style: ordered
     items:
-    - The till, on the shop’s own network
+    - The register, on the shop’s own network
     - A spare laptop, unplugged in a drawer
     - The owner’s PC, holding the most valuable files
     - The booking computer, open to the internet
@@ -1641,7 +1619,6 @@ items:
       - type: paragraph
         text: Computer 3
       feedback: Its files matter, and strangers are not said to reach it.
-      trap: half-rule
     - id: d
       correct: true
       content:
@@ -1666,7 +1643,7 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: 'A shop is open from 9 to 18. Its till has these update settings:'
+    text: 'A shop is open from 9 to 18. Its register has these update settings:'
   - type: code
     text: 'check:   each hour
 
@@ -1687,25 +1664,25 @@ items:
       content:
       - type: paragraph
         text: Flaws stay open for weeks before a fix arrives
-      feedback: The till checks each hour.
+      feedback: The register checks each hour.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Updates are lost when staff dismiss the notice
-      feedback: The till installs without asking.
+      feedback: The register installs without asking.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The till stops receiving the fixes that need a restart
+        text: The register stops receiving the fixes that need a restart
       feedback: It restarts at once, so those take effect.
     - id: d
       correct: true
       content:
       - type: paragraph
         text: A restart can cut off a sale during opening hours
-      feedback: An update found at noon restarts the till at noon.
+      feedback: An update found at noon restarts the register at noon.
   explanation:
   - type: paragraph
     text: Fast patching closes flaws early. A restart with no warning can land in the middle of the work.
@@ -1737,9 +1714,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: No one, since the way in from the internet is closed
+        text: 'No one: the way in from the internet is closed'
       feedback: The staff network is another way to the page.
-      trap: wrong-fix
     - id: b
       correct: false
       content:
@@ -1797,14 +1773,12 @@ items:
       - type: paragraph
         text: Whether the anti-malware signatures were updated today
       feedback: Signatures do not decide whether this flaw can be reached.
-      trap: wrong-fix
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Whether the server’s operating system is up to date
       feedback: The flaw is in the mail program.
-      trap: wrong-fix
     - id: d
       correct: true
       content:
@@ -1882,7 +1856,6 @@ items:
       - type: paragraph
         text: nas-64
       feedback: 2.9 is older than the affected range.
-      trap: half-rule
   explanation:
   - type: paragraph
     text: 'Two facts decide each row: whether the version is in the range and whether the named hotfix
@@ -1916,7 +1889,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A weekly check is too slow, so it should run each day
+        text: A weekly check is too slow and should run each day
       feedback: Checking more often does not create a fix.
       trap: wrong-fix
     - id: b
@@ -1979,7 +1952,6 @@ items:
       - type: paragraph
         text: The update undid whatever .73 did on March 5
       feedback: A patch removes the flaw. It does not reverse earlier actions.
-      trap: wrong-fix
     - id: b
       correct: false
       content:
@@ -1992,7 +1964,6 @@ items:
       - type: paragraph
         text: The update came after the entry, so it can be skipped
       feedback: It still closes the flaw for later visitors.
-      trap: wrong-fix
     - id: d
       correct: true
       content:
@@ -2009,8 +1980,8 @@ items:
     kind: blind
 - id: cy-4-3-s35
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 4.3.D
@@ -2039,21 +2010,18 @@ items:
       - type: paragraph
         text: backup.exe to 203.0.113.72
       feedback: Rules 1 to 3 do not match it, so rule 4 denies it.
-      trap: first-match
     - id: b
       correct: false
       content:
       - type: paragraph
         text: browser to 10.64.5.30
       feedback: Rule 1 matches first and denies it, although rule 2 would allow.
-      trap: first-match
     - id: c
       correct: false
       content:
       - type: paragraph
         text: sync.exe to 10.64.9.9
       feedback: It is not the browser and not bound for .30, so rule 4 denies it.
-      trap: first-match
     - id: d
       correct: true
       content:
@@ -2274,21 +2242,18 @@ items:
       - type: paragraph
         text: A rule at the end that denies each other connection
       feedback: Unmatched connections are already denied.
-      trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Rule 2 moved above rule 1, so that it is read first
       feedback: The two rules face different directions and do not compete.
-      trap: first-match
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Rule 1 narrowed to one staff computer
       feedback: Staff in the whole range are to reach the page.
-      trap: half-rule
     - id: d
       correct: true
       content:
@@ -2441,7 +2406,6 @@ items:
       - type: paragraph
         text: Allow in, TCP 80, from 10.64.0.0/16
       feedback: It stops matching when the program moves.
-      trap: wrong-fix
     - id: b
       correct: false
       content:
@@ -2455,7 +2419,6 @@ items:
       - type: paragraph
         text: Allow in, application mailer.exe, from 10.64.0.0/16
       feedback: It names another program.
-      trap: half-rule
     - id: d
       correct: true
       content:
@@ -2508,7 +2471,6 @@ items:
       - type: paragraph
         text: Step 2
       feedback: These are the narrow rules that the job needs.
-      trap: half-rule
     - id: c
       correct: true
       content:
@@ -2547,33 +2509,35 @@ items:
 
       3 allow tcp 443 from any'
   - type: list
-    style: ordered
+    style: unordered
     items:
     - 10.64.9.5 to TCP 22
     - 10.64.3.3 to TCP 22
     - 172.29.1.1 to TCP 22
+    - 10.64.7.7 to TCP 443
     - 10.64.9.5 to TCP 443
     - 203.0.113.72 to TCP 443
   stem:
   - type: paragraph
-    text: How many of the five connections are allowed?
+    text: How many of the six connections are allowed?
   answer:
     kind: numeric
     accept:
-    - '3'
+    - '4'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '4'
-      feedback: Rule 1 denies 10.64.9.5 on port 22 before rule 2 is read.
-    - value: '2'
-      feedback: Rule 3 allows port 443 from any source, 10.64.9.5 included.
     - value: '5'
+      feedback: Rule 1 denies 10.64.9.5 on port 22 before rule 2 is read.
+    - value: '3'
+      feedback: Rule 3 allows port 443 from any source, 10.64.9.5 included.
+    - value: '6'
       feedback: 'Two are refused: one by rule 1 and one that no rule allows.'
   explanation:
   - type: paragraph
-    text: Take each connection down the list. The second, fourth and fifth are allowed.
+    text: Take each connection down the list. Only the port 22 tries from 10.64.9.5 and 172.29.1.1 are
+      refused.
   origin:
     kind: authored
     author: sonnet-5.6
