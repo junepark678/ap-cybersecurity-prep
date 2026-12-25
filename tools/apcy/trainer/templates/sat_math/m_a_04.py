@@ -24,7 +24,6 @@ from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
-    Numeric,
     Option,
     Printed,
     Reject,
@@ -34,6 +33,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.sat_math import _common as common
 
 SKILL = "sat-m-a-04"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -56,38 +56,12 @@ PURCHASES = (
 )
 
 
-def _drawn(families, rng: Random) -> Draft:
-    """One family, drawn until it gives a question. Rejecting the whole draw instead would pick
-    the family again and starve the ones that reject most."""
-    family = rng.choice(families)
-    for _ in range(500):
-        try:
-            return family(rng)
-        except Reject:
-            continue
-    raise Reject(f"{family} gives nothing")
-
-
-def _nonzero(rng: Random, low: int, high: int) -> int:
-    return rng.choice([n for n in range(low, high + 1) if n])
-
-
 def _line(a, b, c, x: str = "x", y: str = "y") -> str:
     return f"{mathwrite.signed_sum([(a, x), (b, y)])} = {mathwrite.number(c)}"
 
 
 def _system(first: str, second: str) -> list:
     return [math(first, display=True), math(second, display=True)]
-
-
-def _paren(value) -> str:
-    """A number that stands after a sign or a factor."""
-    text = mathwrite.number(value)
-    return f"({text})" if value < 0 else text
-
-
-def _typed(key, mistakes) -> Numeric:
-    return Numeric(key, distract.near(key, mistakes, minimum=2), entry="sat")
 
 
 # -- t1, easy: substitute, or choose the model ------------------------------------
@@ -97,7 +71,7 @@ def _substitute(rng: Random) -> Draft:
     x = rng.randint(2, 12)
     a, b = rng.randint(1, 5), rng.randint(2, 5)
     if rng.random() < 0.5:
-        p = _nonzero(rng, -6, 9)
+        p = common.nonzero(rng, -6, 9)
         y = x + p
         given = f"y = {mathwrite.linear(1, p)}"
         working = (
@@ -131,7 +105,7 @@ def _substitute(rng: Random) -> Draft:
             *_system(given, second),
             paragraph(r"What is the value of \(x\) in the solution to this system?"),
         ],
-        answer=_typed(x, slips),
+        answer=common.typed(x, slips),
         explanation=[
             paragraph("The first equation already gives y. Put that expression into the second:"),
             math(working, display=True),
@@ -222,9 +196,9 @@ def _numbers(rng: Random, target: str, shows: str):
     starts with a minus. The mistake ``shows`` gives a whole number that can be an option."""
     at = 0 if target == "x" else 1  # where x stands in (asked, other)
     for _ in range(500):
-        u, w = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+        u, w = common.nonzero(rng, -9, 9), common.nonzero(rng, -9, 9)
         s = rng.choice((2, 3, -2, -3))
-        alpha, beta, gamma = (_nonzero(rng, -7, 7) for _ in range(3))
+        alpha, beta, gamma = (common.nonzero(rng, -7, 7) for _ in range(3))
         rows = [(alpha, beta), (gamma, s * beta)]
         (alpha, beta), (gamma, delta) = [row if row[at] > 0 else (-row[0], -row[1]) for row in rows]
         s = delta // beta
@@ -280,7 +254,6 @@ def _eliminate(rng: Random) -> Draft:
     rest = [row for row in mistakes.values() if Fraction(row[0]).denominator == 1]
     rest = [row for row in rest if abs(row[0]) <= 20]
     rest.append((-w, f"This solves for {other}, with its sign lost.", "other-quantity"))
-    rng.shuffle(rest)
     lines = [line(one), line(two)]
     if rng.random() < 0.5:
         lines.reverse()
@@ -309,6 +282,7 @@ def _eliminate(rng: Random) -> Draft:
             slips + rest,
             why=f"With {other} at {w}, this value makes both equations true.",
             order="fixed",
+            rng=rng,
         ),
         explanation=steps,
         identity=f"eliminate {sorted((one, two))} {target}",
@@ -319,10 +293,10 @@ def _combine(rng: Random) -> Draft:
     """x + y or x - y, which one addition or subtraction gives without x and y."""
     q = rng.choice((1, -1))
     asked = "x + y" if q == 1 else "x - y"
-    x, y = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    x, y = common.nonzero(rng, -9, 9), common.nonzero(rng, -9, 9)
     a, d, adding = rng.randint(1, 9), rng.randint(1, 9), rng.random() < 0.5
     n = a + d if adding else a - d
-    b = _nonzero(rng, -9, 9)
+    b = common.nonzero(rng, -9, 9)
     e = n * q - b if adding else b - n * q
     key = x + q * y
     if not 2 <= n <= 9 or not e or abs(e) > 9 or a * e == b * d or not key or abs(x) == abs(y):
@@ -346,7 +320,7 @@ def _combine(rng: Random) -> Draft:
             *_system(_line(a, b, c), _line(d, e, f)),
             paragraph(rf"What is the value of \({asked}\) in the solution to this system?"),
         ],
-        answer=_typed(key, slips),
+        answer=common.typed(key, slips),
         explanation=[
             paragraph(
                 "Look at what is asked before solving for x and y. "
@@ -383,7 +357,7 @@ def _solve_sale(rng: Random) -> Draft:
         )
     return Draft(
         stem=[paragraph(story), paragraph(f"How many were sold at ${price} each?")],
-        answer=_typed(key, slips),
+        answer=common.typed(key, slips),
         explanation=[
             paragraph(
                 rf"Let \(x\) be the number sold at ${price} and \(y\) the number sold at ${other}. "
@@ -408,18 +382,18 @@ def _solve_sale(rng: Random) -> Draft:
 
 
 def _from_condition(rng: Random) -> Draft:
-    x = _nonzero(rng, -8, 8)
+    x = common.nonzero(rng, -8, 8)
     if rng.random() < 0.5:
         m = rng.choice((2, 3, -2, -3))
         y = m * x
         condition = f"y = {mathwrite.term(m, 'x')}"
     else:
-        p = _nonzero(rng, -7, 7)
+        p = common.nonzero(rng, -7, 7)
         y = x + p
         condition = f"y = {mathwrite.linear(1, p)}"
         m = None
-    a, b = rng.randint(2, 6), _nonzero(rng, -5, 5)
-    k, e = _nonzero(rng, -9, 9), _nonzero(rng, -6, 6)
+    a, b = rng.randint(2, 6), common.nonzero(rng, -5, 5)
+    k, e = common.nonzero(rng, -9, 9), common.nonzero(rng, -6, 6)
     slope = m if m is not None else 1
     if not y or abs(x) == abs(y) or not a + b * slope or k * b == a * e or abs(k) == 1:
         raise Reject("keep one solution and a constant that must be worked out")
@@ -444,14 +418,14 @@ def _from_condition(rng: Random) -> Draft:
             ),
             paragraph(r"What is the value of \(k\)?"),
         ],
-        answer=_typed(k, slips),
+        answer=common.typed(k, slips),
         explanation=[
             paragraph(
                 rf"Use \({condition}\) in the equation without k. It gives \(x = {x}\), "
                 rf"and then \(y = {y}\)."
             ),
             paragraph("Both values must also fit the other equation:"),
-            math(f"{mathwrite.term(x, 'k')} = {f} - {_paren(e * y)}", display=True),
+            math(f"{mathwrite.term(x, 'k')} = {f} - {common.paren(e * y)}", display=True),
             paragraph(rf"So \(k = {k}\)."),
         ],
     )
@@ -466,7 +440,7 @@ def _every_point(rng: Random) -> Draft:
     smaller = rng.random() < 0.5
     free_x = rng.random() < 0.5  # r stands for x and y follows, or the other way round
     for _ in range(500):
-        a, b, t = rng.randint(2, 7), _nonzero(rng, -7, 7), _nonzero(rng, -12, 12)
+        a, b, t = rng.randint(2, 7), common.nonzero(rng, -7, 7), common.nonzero(rng, -12, 12)
         # The coefficient of the variable solved for, and of the one that r stands for.
         solved, free = (b, a) if free_x else (a, b)
         if gcd(a, b) != 1 or abs(b) == 1 or abs(t) == abs(b):
@@ -544,7 +518,7 @@ def _exchanged(rng: Random) -> Draft:
             ),
             paragraph("How many were sold altogether?"),
         ],
-        answer=_typed(
+        answer=common.typed(
             n1 + n2,
             [
                 (
@@ -576,7 +550,7 @@ FAMILIES = {
 
 
 def draw_solve(rng: Random, level: str) -> Draft:
-    return _drawn(FAMILIES[level], rng)
+    return common.drawn(FAMILIES[level], rng)
 
 
 # -- t2: the constant that leaves no solution or infinitely many ------------------
@@ -589,15 +563,15 @@ QUESTIONS = {
 
 def _one_place(rng: Random) -> Draft:
     asked = rng.choice(("none", "many"))
-    a, b = rng.randint(2, 7), _nonzero(rng, -7, 7)
-    c = _nonzero(rng, -12, 12)
+    a, b = rng.randint(2, 7), common.nonzero(rng, -7, 7)
+    c = common.nonzero(rng, -12, 12)
     s = rng.choice((2, 3, 4, 5, -2, -3))
     if abs(b) == 1 or gcd(a, b) != 1 or abs(c) in (a, abs(b)):
         raise Reject("keep the multiple in plain numbers")
     constant = asked == "many" and rng.random() < 0.5
     on_x = not constant and rng.random() < 0.5
     if asked == "none":
-        right = s * c + _nonzero(rng, -9, 9)
+        right = s * c + common.nonzero(rng, -9, 9)
         if not right:
             raise Reject("zero on the right")
     else:
@@ -636,10 +610,12 @@ def _one_place(rng: Random) -> Draft:
             paragraph(r"In this system, \(k\) is a constant."),
             paragraph(QUESTIONS[asked]),
         ],
-        answer=_typed(key, slips),
+        answer=common.typed(key, slips),
         explanation=[
-            paragraph(rf"{matched} The multiple is \({s * known} \div {_paren(known)} = {s}\)."),
-            math(f"k = {s} \\cdot {_paren(unscaled)} = {key}", display=True),
+            paragraph(
+                rf"{matched} The multiple is \({s * known} \div {common.paren(known)} = {s}\)."
+            ),
+            math(f"k = {s} \\cdot {common.paren(unscaled)} = {key}", display=True),
         ],
     )
 
@@ -734,9 +710,9 @@ def _uncollected(asked: str, rng: Random) -> Draft:
     """Terms in y on both sides. The second equation is p/q times the first once collected."""
     q = rng.choice((1, 2, 3))
     for _ in range(500):
-        a0, b0 = rng.randint(1, 7), _nonzero(rng, -7, 7)
-        c0, p = _nonzero(rng, -9, 9), rng.choice((2, 3, 4, 5, -2, -3, -4, -5))
-        right = _nonzero(rng, -9, 9)
+        a0, b0 = rng.randint(1, 7), common.nonzero(rng, -7, 7)
+        c0, p = common.nonzero(rng, -9, 9), rng.choice((2, 3, 4, 5, -2, -3, -4, -5))
+        right = common.nonzero(rng, -9, 9)
         a, b, c = q * a0, q * b0, q * c0
         left = b + right
         if gcd(a0, b0) != 1 or gcd(p, q) != 1 or abs(p) == q or not 2 <= a <= 12 or abs(b) < 2:
@@ -748,7 +724,7 @@ def _uncollected(asked: str, rng: Random) -> Draft:
         raise Reject("terms to collect")
     s = Fraction(p, q)
     e, key, same = p * b0, p * a0, p * c0
-    f = same if asked == "many" else same + _nonzero(rng, -9, 9)
+    f = same if asked == "many" else same + common.nonzero(rng, -9, 9)
     if not f or abs(e) > 24 or abs(key) > 40 or abs(f) > 60:
         raise Reject("plain constants")
     moved = rf"\({mathwrite.term(right, 'y')}\)"
@@ -761,7 +737,7 @@ def _uncollected(asked: str, rng: Random) -> Draft:
         ),
         (-key, "The size is right and the sign is not.", "lost-sign"),
     ]
-    times = rf"{mathwrite.number(s)} \cdot {_paren(c)} = {same}"
+    times = rf"{mathwrite.number(s)} \cdot {common.paren(c)} = {same}"
     return Draft(
         stem=[
             *_system(
@@ -772,12 +748,12 @@ def _uncollected(asked: str, rng: Random) -> Draft:
             paragraph(r"In this system, \(k\) is a constant."),
             paragraph(QUESTIONS[asked]),
         ],
-        answer=_typed(key, slips),
+        answer=common.typed(key, slips),
         explanation=[
             paragraph("Collect the terms of the first equation:"),
             math(_line(a, b, c), display=True),
             paragraph(
-                rf"The terms in y give the multiple, \({e} \div {_paren(b)} = "
+                rf"The terms in y give the multiple, \({e} \div {common.paren(b)} = "
                 rf"{mathwrite.number(s)}\). The terms in x must follow it:"
             ),
             math(rf"k = {mathwrite.number(s)} \cdot {a} = {key}", display=True),
@@ -792,17 +768,14 @@ def _uncollected(asked: str, rng: Random) -> Draft:
     )
 
 
-COUNTS = {"none": "Zero", "one": "Exactly one", "two": "Exactly two", "many": "Infinitely many"}
-
-
 def _how_many(status: str, rng: Random) -> Draft:
-    a, b, c = rng.randint(2, 7), _nonzero(rng, -7, 7), _nonzero(rng, -9, 9)
+    a, b, c = rng.randint(2, 7), common.nonzero(rng, -7, 7), common.nonzero(rng, -9, 9)
     s = rng.choice((2, 3, 4, -2))
     if gcd(a, b) != 1 or a == abs(b):
         raise Reject("a line in lowest terms")
     d, e, f = s * a, s * b, s * c
     if status == "none":
-        f = rng.choice((c, s * c + _nonzero(rng, -6, 6)))
+        f = rng.choice((c, s * c + common.nonzero(rng, -6, 6)))
     elif status == "one":  # two of the three numbers follow the multiple
         e = rng.choice((b, -s * b))
     if not f or (status == "none" and f == s * c):
@@ -814,22 +787,22 @@ def _how_many(status: str, rng: Random) -> Draft:
             "one": "Lines cross once when their slopes differ. These slopes are equal.",
             "many": "The terms in x and y match, but the right side does not follow.",
             "why": rf"{follows} The y term follows it and the right side does not: "
-            rf"\({s} \cdot {_paren(c)} = {s * c}\), not \({f}\). The lines are parallel.",
+            rf"\({s} \cdot {common.paren(c)} = {s * c}\), not \({f}\). The lines are parallel.",
         },
         "one": {
             "none": "Parallel lines need equal slopes. Compare the terms in y as well.",
             "one": "The slopes differ, so the lines cross at one point.",
             "many": "The x term and the right side follow one multiple, but the y term does not.",
-            "why": rf"{follows} For y it would be \({s} \cdot {_paren(b)} = {s * b}\), but the "
-            rf"coefficient is \({e}\). The slopes differ, so the lines cross once.",
+            "why": rf"{follows} For y it would be \({s} \cdot {common.paren(b)} = {s * b}\), "
+            rf"but the coefficient is \({e}\). The slopes differ, so the lines cross once.",
         },
         "many": {
             "none": "The slopes are equal, but the right side follows too: it is one line.",
             "one": "Lines cross once when their slopes differ. These equations are one line.",
             "many": "Every number follows the same multiple, so the equations are one line.",
             "why": rf"{follows} The y term and the right side follow it too, "
-            rf"\({s} \cdot {_paren(b)} = {e}\) and \({s} \cdot {_paren(c)} = {f}\), so both "
-            "equations describe one line.",
+            rf"\({s} \cdot {common.paren(b)} = {e}\) and \({s} \cdot {common.paren(c)} = {f}\), "
+            "so both equations describe one line.",
         },
     }[status]
     feedback["two"] = "Two different lines meet once at most."
@@ -846,7 +819,7 @@ def _how_many(status: str, rng: Random) -> Draft:
                     name == status,
                     "slope-only" if {name, status} == {"none", "many"} else None,
                 )
-                for name, words in COUNTS.items()
+                for name, words in common.COUNTS.items()
             ),
             "fixed",
         ),
@@ -864,14 +837,10 @@ SPECIAL = {
 
 
 def draw_special(rng: Random, level: str) -> Draft:
-    return _drawn(SPECIAL[level], rng)
+    return common.drawn(SPECIAL[level], rng)
 
 
 # -- solvers ----------------------------------------------------------------------
-
-
-def _value(side, **at) -> Fraction:
-    return side.exact(**{name: at[name] for name in side.variables})
 
 
 def _coefficients(tex: str, **more) -> tuple[Fraction, Fraction, Fraction]:
@@ -879,7 +848,7 @@ def _coefficients(tex: str, **more) -> tuple[Fraction, Fraction, Fraction]:
     left, right = mathread.read_equation(tex)
 
     def gap(x: int, y: int) -> Fraction:
-        return _value(left, x=x, y=y, **more) - _value(right, x=x, y=y, **more)
+        return common.value(left, x=x, y=y, **more) - common.value(right, x=x, y=y, **more)
 
     base = gap(0, 0)
     a, b = gap(1, 0) - base, gap(0, 1) - base
@@ -945,7 +914,7 @@ def _solve_from_condition(q: Printed) -> Fraction:
     left, right = mathread.read_equation(two)
 
     def gap(k: int) -> Fraction:
-        return _value(left, x=x, y=y, k=k) - _value(right, x=x, y=y, k=k)
+        return common.value(left, x=x, y=y, k=k) - common.value(right, x=x, y=y, k=k)
 
     k = -gap(0) / (gap(1) - gap(0))
     if _count_solutions((one, two), k) != "one":
@@ -960,7 +929,7 @@ def _judge_points(q: Printed) -> list[str]:
     def lies(content) -> bool:
         first, second = mathread.read_tuple(formulas(content)[0])
         return all(
-            a * _value(first, r=r) + b * _value(second, r=r) == c
+            a * common.value(first, r=r) + b * common.value(second, r=r) == c
             for a, b, c in lines
             for r in (Fraction(-3), Fraction(0), Fraction(1, 2), Fraction(7))
         )
@@ -1035,7 +1004,7 @@ def solve_special(q: Printed):
     lines = tuple(formulas(q.stem[:2]))
     question = plain_text(q.stem[-1:])
     if question == "How many solutions does this system have?":
-        words = COUNTS[_count_solutions(lines, Fraction(0))]
+        words = common.COUNTS[_count_solutions(lines, Fraction(0))]
         return [ident for ident, content in q.options if plain_text(content) == words]
     wanted = {"no solution": "none", "infinitely many": "many"}
     (status,) = [value for words, value in wanted.items() if words in question]
@@ -1092,7 +1061,8 @@ def _table_line(q) -> Fraction:
     found = []
     for b in range(-60, 61):
         values = {
-            _value(left, x=x, y=y, b=b) - _value(right, x=x, y=y, b=b, c=0) for x, y in points
+            common.value(left, x=x, y=y, b=b) - common.value(right, x=x, y=y, b=b, c=0)
+            for x, y in points
         }
         if len(values) == 1:
             found += values
@@ -1131,7 +1101,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_solve,
         solve_solve,
-        est_seconds=75,
+        est_seconds={"easy": 50, "medium": 75, "hard": 100},
         author=AUTHOR,
     ),
     Template(
@@ -1140,7 +1110,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_special,
         solve_special,
-        est_seconds=75,
+        est_seconds={"easy": 50, "medium": 75, "hard": 100},
         author=AUTHOR,
     ),
 ]
