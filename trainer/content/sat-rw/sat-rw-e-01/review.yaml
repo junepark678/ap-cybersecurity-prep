@@ -72,7 +72,10 @@ reviews:
   given: c
   agrees: true
   note: 'level: easy'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Option a names the work too; only “already familiar with Morrow” rules it out.
 - item: sat-rw-e-01-s09
   rev: 1
   hash: c9f4931aab34307f8ce834cca7aec49f19f4dd42488bd18cc7ee859f9b638cc5
@@ -81,7 +84,10 @@ reviews:
   given: d
   agrees: true
   note: 'level: easy'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The larger total tempts; the pace shows only after a subtraction and over two equal periods.
 - item: sat-rw-e-01-s10
   rev: 1
   hash: 7ae3cd6226178c930c3887e92b91176bf8551009b89dee1dd12f62f420d3738c
@@ -396,7 +402,10 @@ reviews:
   given: d
   agrees: true
   note: 'level: easy'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The accurate note about the margins tempts; only “a further use” rules it out.
 - item: sat-rw-e-01-s55
   rev: 1
   hash: ea002111abc192903d4fb6ea22c4a3f720d0e0674a36cd2e59bae9c588c16db8
