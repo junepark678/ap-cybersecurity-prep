@@ -962,10 +962,20 @@ def solve_intervals(q: Printed) -> list[str]:
     else:
         slope = _slope_of(match(_RULE, text)[1], True)
     want = 1 if wanted == "increasing" else -1
-    truth = [(x, mpmath.sign(slope(x)) == want) for x in _GRID]
+    printed = [(identifier, plain_text(content)) for identifier, content in q.options]
+    # the grid is coarse, so f' is also read just to each side of every printed end
+    ends = {
+        mpmath.mpf(end)
+        for _, shown in printed
+        for piece in re.findall(_PIECE, shown)
+        for end in piece
+        if "infty" not in end
+    }
+    near = [end + side for end in sorted(ends) for side in (-0.002, 0.002)]
+    truth = [(x, mpmath.sign(slope(x)) == want) for x in (*_GRID, *near)]
     right = []
-    for identifier, content in q.options:
-        inside = _set(plain_text(content))
+    for identifier, shown in printed:
+        inside = _set(shown)
         if all(inside(x) == holds for x, holds in truth):
             right.append(identifier)
     return right
