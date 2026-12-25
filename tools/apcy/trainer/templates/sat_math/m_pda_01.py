@@ -540,82 +540,91 @@ def _changed(rng: Random) -> Draft:
 
 
 # (the small unit of time, the large one, its letter)
-SPANS = (("seconds", "minutes", "m"), ("minutes", "hours", "h"))
+# (the unit of the stated rate, the unit asked for): each a factor of 60 apart
+SPANS = (("seconds", "minutes"), ("minutes", "hours"), ("minutes", "seconds"), ("hours", "minutes"))
+TIMES = {"seconds": 1, "minutes": 60, "hours": 3600}
 
 
 def _letters(rng: Random) -> Draft:
     """A rate with a letter in it, asked in another unit of time: the count after a time, or the
-    time for a count. The four options are the rate either way up, times 60 or over 60."""
-    small, big, letter = rng.choice(SPANS)
+    time for a count. The four options are the rate either way up, times 60 or over 60.
+
+    The other unit is larger or smaller, and the letter is always x, so that the question alone
+    decides both halves of the options."""
+    given, asked = rng.choice(SPANS)
+    finer = TIMES[asked] < TIMES[given]
     every = rng.choice((7, 11, 13, 17, 19, 23))  # shares no factor with 60
-    one = small.removesuffix("s")
-    story = rf"A printer prints \(p\) pages every {every} {small} at a constant rate."
+    one, goal = given.removesuffix("s"), asked.removesuffix("s")
+    story = rf"A machine makes \(p\) parts every {every} {given} at a constant rate."
+    change = (
+        f"There are 60 {asked} in each {one}" if finer else f"There are 60 {given} in each {goal}"
+    )
     if rng.random() < 0.5:
         question = (
-            rf"At this rate, which expression gives the number of pages it prints in "
-            rf"\({letter}\) {big}?"
+            rf"At this rate, which expression gives the number of parts it makes in "
+            rf"\(x\) {asked}?"
         )
-        key = rf"\frac{{p}}{{{every}}} \cdot 60{letter}"
-        right = f"There are 60 {small} in each of the {letter} {big}."
+        time, turned_time = (r"\frac{x}{60}", "60x") if finer else ("60x", r"\frac{x}{60}")
+        key = rf"\frac{{p}}{{{every}}} \cdot {time}"
+        right = f"{change}, and the rate is p over {every} parts for each {one}."
+        upside = f"The rate is upside down: {every} over p is the number of {given} for one part."
         wrong = [
             (
-                rf"\frac{{p}}{{{every}}} \cdot \frac{{{letter}}}{{60}}",
-                f"The time was converted the wrong way: {letter} {big} are more {small}, not "
-                "fewer.",
+                rf"\frac{{p}}{{{every}}} \cdot {turned_time}",
+                f"The time was converted the wrong way. {change}.",
                 "one-unit",
             ),
+            (rf"\frac{{{every}}}{{p}} \cdot {time}", upside, "wrong-way"),
             (
-                rf"\frac{{{every}}}{{p}} \cdot 60{letter}",
-                f"The rate is upside down: {every} over p is the number of {small} for one page.",
-                "wrong-way",
-            ),
-            (
-                rf"\frac{{{every}}}{{p}} \cdot \frac{{{letter}}}{{60}}",
-                f"The rate is upside down, and the {big} were converted the wrong way.",
+                rf"\frac{{{every}}}{{p}} \cdot {turned_time}",
+                "The rate is upside down, and the time was converted the wrong way.",
                 "wrong-way",
             ),
         ]
         steps = [
             paragraph(
-                rf"It prints \(\frac{{p}}{{{every}}}\) pages each {one}, and \({letter}\) {big} "
-                rf"are \(60{letter}\) {small}:"
+                rf"It makes \(\frac{{p}}{{{every}}}\) parts each {one}. {change}, so \(x\) "
+                rf"{asked} are \({time}\) {given}:"
             ),
             math(key, display=True),
         ]
-        asked = "count"
+        kind = "count"
     else:
         question = (
-            rf"At this rate, which expression gives the number of {big} it takes to print "
-            r"\(k\) pages?"
+            rf"At this rate, which expression gives the number of {asked} it takes to make "
+            r"\(x\) parts?"
         )
-        key = rf"\frac{{{every}}}{{p}} \cdot \frac{{k}}{{60}}"
-        right = f"It takes {every}k over p {small}, and 60 {small} make one of the {big}."
+        right_way, wrong_way = ("60x", r"\frac{x}{60}") if finer else (r"\frac{x}{60}", "60x")
+        key = rf"\frac{{{every}}}{{p}} \cdot {right_way}"
+        right = f"It takes {every} over p {given} for each part. {change}."
+        upside = (
+            f"The rate is upside down: p over {every} is parts for each {one}, so x is divided by "
+            "it."
+        )
         wrong = [
             (
-                rf"\frac{{{every}}}{{p}} \cdot 60k",
-                f"This multiplies by 60. {small.capitalize()} are turned into {big} by dividing.",
+                rf"\frac{{{every}}}{{p}} \cdot {wrong_way}",
+                f"The {given} were turned into {asked} the wrong way. {change}.",
                 "one-unit",
             ),
+            (rf"\frac{{p}}{{{every}}} \cdot {right_way}", upside, "wrong-way"),
             (
-                rf"\frac{{p}}{{{every}}} \cdot \frac{{k}}{{60}}",
-                f"The rate is upside down: p over {every} is pages for each {one}, so k is "
-                "divided by it.",
-                "wrong-way",
-            ),
-            (
-                rf"\frac{{p}}{{{every}}} \cdot 60k",
-                f"The rate is upside down, and the {small} were converted the wrong way.",
+                rf"\frac{{p}}{{{every}}} \cdot {wrong_way}",
+                "The rate is upside down, and the time was converted the wrong way.",
                 "wrong-way",
             ),
         ]
         steps = [
             paragraph(
-                rf"One page takes \(\frac{{{every}}}{{p}}\) {small}, so \(k\) pages take "
-                rf"\(\frac{{{every}k}}{{p}}\) {small}. Sixty of them make one of the {big}:"
+                rf"One part takes \(\frac{{{every}}}{{p}}\) {given}, so \(x\) parts take "
+                rf"\(\frac{{{every}x}}{{p}}\) {given}. {change}:"
             ),
-            math(rf"\frac{{{every}k}}{{p}} \div 60 = \frac{{{every}k}}{{60p}}", display=True),
+            math(
+                rf"\frac{{{every}x}}{{p}} " + (r"\cdot" if finer else r"\div") + " 60",
+                display=True,
+            ),
         ]
-        asked = "time"
+        kind = "time"
     return Draft(
         stem=[paragraph(story), paragraph(question)],
         answer=distract.choices(
@@ -625,7 +634,7 @@ def _letters(rng: Random) -> Draft:
             show=lambda block: [block],
         ),
         explanation=steps,
-        identity=f"letters {every} {small} {asked}",
+        identity=f"letters {every} {given} {asked} {kind}",
     )
 
 
@@ -1334,35 +1343,34 @@ def _solve_changed(story: str, question: str) -> Fraction:
 
 
 def _solve_letters(q: Printed, story: str, question: str) -> list[str]:
-    every, small = _match(
-        r"A printer prints \\\(p\\\) pages every (\d+) (seconds|minutes) at a constant rate\.",
+    every, given = _match(
+        r"A machine makes \\\(p\\\) parts every (\d+) (seconds|minutes|hours) at a constant rate\.",
         story,
     ).groups()
-    big = {"seconds": "minutes", "minutes": "hours"}[small]
     every = int(every)
     counted = re.fullmatch(
-        rf"At this rate, which expression gives the number of pages it prints in "
-        rf"\\\(([a-z])\\\) {big}\?",
+        r"At this rate, which expression gives the number of parts it makes in "
+        r"\\\(x\\\) (seconds|minutes|hours)\?",
         question,
     )
     if counted:
-        letter = counted[1]
-        points = [{"p": p, letter: t} for p, t in ((3, 2), (5, 7), (11, 13))]
-
-        def wanted(at):
-            # Count the stretches of `every` small units that fit in the time.
-            return at["p"] * Fraction(60 * at[letter], every)
-
+        asked = counted[1]
     else:
-        _match(
-            rf"At this rate, which expression gives the number of {big} it takes to print "
-            r"\\\(k\\\) pages\?",
+        asked = _match(
+            r"At this rate, which expression gives the number of (seconds|minutes|hours) it "
+            r"takes to make \\\(x\\\) parts\?",
             question,
-        )
-        points = [{"p": p, "k": k} for p, k in ((3, 4), (5, 9), (11, 2))]
+        )[1]
+    units = {"seconds": 1, "minutes": 60, "hours": 3600}
+    size = Fraction(units[asked], units[given])  # one asked unit, counted in given units
+    if size not in (60, Fraction(1, 60)):
+        raise ValueError("units that are not next to each other")
+    points = [{"p": p, "x": x} for p, x in ((3, 2), (5, 7), (11, 13))]
 
-        def wanted(at):
-            return Fraction(at["k"], at["p"]) * every / 60
+    def wanted(at):
+        if counted:  # the stretches of `every` given units that fit in x asked units
+            return at["p"] * (at["x"] * size / every)
+        return Fraction(at["x"], at["p"]) * every / size
 
     def fits(formula: str) -> bool:
         expr = mathread.read_expr(formula)
@@ -1375,7 +1383,7 @@ def _solve_letters(q: Printed, story: str, question: str) -> list[str]:
 
 def solve_rates(q: Printed):
     story, question = q.stem[0]["text"], plain_text(q.stem[-1:])
-    if " pages every " in story:
+    if " parts every " in story:
         return _solve_letters(q, story, question)
     if "Each works at a constant rate." in story:
         key = _solve_together(story, question)
