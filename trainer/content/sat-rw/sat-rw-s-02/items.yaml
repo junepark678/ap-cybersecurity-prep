@@ -1081,3 +1081,183 @@ items:
     explanation: [{type: paragraph, text: "Ask how many own the name. Each tag is about one branch, so the owner is singular and takes an apostrophe and then s."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-02-s61
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A termite mound can stand taller than a person, yet the crowded nest beneath it does not suffocate. Running through the hard outer shell of the mound ______ dozens of narrow channels, many too thin for a finger, which help trade stale air for fresh as the day warms and cools."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The verb seems to follow “the mound,” but the things running through its shell are the channels, named after the blank.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "has been"}], feedback: "This is singular, like “mound,” while the channels that do the running are plural.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The number is right, but the sentences around it tell what mounds do now, not what one did once.", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "are"}], feedback: "The subject, “dozens of narrow channels,” comes after the verb and is plural."}
+    explanation: [{type: paragraph, text: "Turn the sentence round: “Dozens of narrow channels are running through the shell.” The opening phrase hides that the subject follows the verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s62
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Sap fresh from a maple is thin, clear, and only faintly sweet. A syrup maker boils ______ for hours, until most of the water has gone off as steam and a thick brown syrup is left."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "A plural pronoun has nothing to stand for: “sap” is one mass, and it is what goes into the pot."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The thing being boiled is “sap,” a singular noun that no one owns here, so “it” fits."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and no noun follows the blank for the sap to own."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is plural and is a subject form, but the blank needs the thing the maker boils."}
+    explanation: [{type: paragraph, text: "The pronoun stands for “sap,” which is singular, and it receives the action of “boils.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s63
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Before there were refrigerators, ice was a winter crop. Crews sawed it from frozen ponds, floated the pieces to a chute, and hauled them into a windowless shed with double walls. Stacked in tiers with a blanket of sawdust between them and hardly ever touched by warm air, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the shed could preserve its winter ice until late summer."}], feedback: "The sentence before ends on the shed, but “them” in the opening is plural, and a shed is not stacked in tiers.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "sawdust kept the blocks from melting until late summer."}], feedback: "The sawdust is what lay between the stacked things, not what was stacked.", trap: lost-subject}
+        - {id: c, correct: true, content: [{type: paragraph, text: "the winter’s blocks of ice could last until late summer."}], feedback: "What was stacked in tiers is the blocks, and they are named right after the comma."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it was possible to keep the ice until late summer."}], feedback: "“It” describes nothing, so the opening about stacking has nothing to attach to.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Ask what was stacked in tiers with sawdust “between them.” Only the blocks of ice fit, so they must open the main clause."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s64
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An octopus does much of its thinking outside its head. Most of its nerve cells, far more than are packed into the brain between its eyes, ______ in the eight arms, and an arm that has been cut off can still respond to a touch."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "lie"}], feedback: "The subject is “Most of its nerve cells,” which is plural and needs a main verb."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "lies"}], feedback: "The verb seems to follow “brain,” but that word sits inside the description of how many there are.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "lying"}], feedback: "With an “-ing” form, the cells are described and never get a main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to lie"}], feedback: "A “to” form cannot serve as the main verb of the clause.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Skip the description between the commas: “Most of its nerve cells lie in the eight arms.” The clause needs a full, plural verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s65
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Some cicadas spend almost their whole lives underground, sucking sap from tree roots, and then climb out all at once in their millions. Birds and other hunters gorge for a few weeks but cannot eat them all. The insects’ cycles, ______ thirteen or seventeen years in the best-known groups, both of them prime numbers, may also make it hard for a predator with a shorter cycle to fall into step with them."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "last"}], feedback: "“The insects’ cycles last” sounds complete, but the verb of the sentence, “may also make,” is still to come.", trap: missing-verb}
+        - {id: b, correct: true, content: [{type: paragraph, text: "lasting"}], feedback: "The sentence already has its verb, “may also make,” so this word only needs to describe the cycles."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have lasted"}], feedback: "This adds a second full verb to a clause whose verb is “may also make.”", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to last"}], feedback: "A “to” form would point at something the cycles are meant to do, not describe how long they are."}
+    explanation: [{type: paragraph, text: "Read past the two descriptions and you reach “may also make,” the verb that goes with “cycles.” The blank opens a description, so it takes an “-ing” form."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s66
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A young otter at the rescue center was too small to groom itself, so the keepers brushed it several times a day. An ______ fur keeps out the cold only while air is trapped among the hairs."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "otters"}], feedback: "This is a plural with no sign of ownership, and it cannot follow “An.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "otters’"}], feedback: "An apostrophe after the s shows several owners, but “An” allows only one."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "otters’s"}], feedback: "A plural ending in s takes an apostrophe alone, and “An” calls for a singular noun in any case."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "otter’s"}], feedback: "“An” points to one otter, and the fur belongs to it."}
+    explanation: [{type: paragraph, text: "One otter owns the fur, so the noun is singular and takes ’s."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s67
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A hermit crab does not make a shell of its own. It moves into one that a snail has left behind, and a crab ______ borrowed home has become too tight must go looking for a larger one."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "whose"}], feedback: "The home belongs to the crab, and “whose” shows that ownership."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "who’s"}], feedback: "“Who’s” means “who is” or “who has,” which leaves “a crab who is borrowed home has become too tight.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "who"}], feedback: "“Who” cannot own the home; it would have to be the subject of a verb of its own."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership but cannot tie a description to “a crab,” so two clauses collide."}
+    explanation: [{type: paragraph, text: "The words after the blank name something the crab has: its borrowed home. The word that both owns it and links the description to the crab is “whose.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s68
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A painter in true fresco works against the clock, because the color must go onto plaster that is still damp; as the wall dries, it locks the pigment into its own surface. Each morning, therefore, only as much fresh plaster as the day’s faces, folds of drapery, and patches of sky will cover ______ spread on the wall, and whatever is still bare at night is cut away."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "The verb seems to answer to “faces, folds ... and patches,” but those belong to the clause that measures how much plaster.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The number is right, but “Each morning” and “works” describe a routine, not a past day.", trap: wrong-time}
+        - {id: c, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject is the fresh plaster, a singular mass, however many plural things will cover it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This is both plural and past, though the passage describes what a painter does every day."}
+    explanation: [{type: paragraph, text: "Cut the measuring words: “only as much fresh plaster ... is spread on the wall.” The plural nouns are what the plaster will carry, not the subject."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s69
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A dragonfly can hover, dart sideways, and even fly backward, partly because it can move each of its four wings separately. A bee’s front and hind wings are hooked together, so a dragonfly’s flight is far more agile than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a bee"}], feedback: "This compares a dragonfly’s flight with a whole insect."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "that of a bee"}], feedback: "The comparison is between two kinds of flight, and “that” stands for “flight.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "those of a bee"}], feedback: "“Those” is plural, but the thing compared is “flight.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a bee is"}], feedback: "This sets the flight against how agile the bee itself is, not against its flying."}
+    explanation: [{type: paragraph, text: "Like is compared with like: a dragonfly’s flight with a bee’s flight, and one singular thing is replaced by “that.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s70
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pressed plant is only as useful as the card glued beside it. A label that does its job tells a botanist a century later not only where, on what kind of soil, at what height up the slope, and in which month the collector came upon the specimen but also ______. That last detail may be the one that matters most, since a plant’s companions reveal what sort of place it was before anyone built there."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the collector listed its neighbors"}], feedback: "After “but also” this starts a new full sentence, while “not only” introduced a question word and its clause."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "to list the plants that grew nearby"}], feedback: "A “to” form does not match the clause that began with “where.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "listing whatever else grew nearby"}], feedback: "An “-ing” form does not match “where ... the collector came upon the specimen.”"}
+        - {id: d, correct: true, content: [{type: paragraph, text: "what was growing around it"}], feedback: "“Not only where ...” is followed by “but also what ...”: both halves are the same kind of clause."}
+    explanation: [{type: paragraph, text: "The pair “not only ... but also” joins matching parts. The first part is a clause opening with “where,” so the second is a clause opening with a question word too."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
