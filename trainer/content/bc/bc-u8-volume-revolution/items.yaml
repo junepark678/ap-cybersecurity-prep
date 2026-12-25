@@ -29,7 +29,7 @@ items:
     check: {kind: machine, hook: 'bc.u8_volume_revolution:s01'}
   - id: bc-u8-volume-revolution-s02
     rev: 1
-    difficulty: easy
+    difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
     passage: null
@@ -238,3 +238,53 @@ items:
     check:
       kind: machine
       hook: bc.u8_volume_revolution:s07
+  - id: bc-u8-volume-revolution-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The volume of a solid of revolution is \(\pi \int_{0}^{4} x\,dx\).
+    - type: paragraph
+      text: Which region, revolved about the \(x\)-axis, gives this solid?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The region under the graph of \(y = \sqrt{x}\) and above the \(x\)-axis, for \(0 \le x \le 4\).
+        feedback: Each cut is a disk of radius \(\sqrt{x}\), and \(\pi\left(\sqrt{x}\right)^{2} = \pi x\).
+      - id: b
+        correct: false
+        trap: radius-not-squared
+        content:
+        - type: paragraph
+          text: The region under the graph of \(y = x\) and above the \(x\)-axis, for \(0 \le x \le 4\).
+        feedback: 'This gives \(\pi \int_{0}^{4} x^{2}\,dx\): the radius is squared inside the integral.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The region under the graph of \(y = x^{2}\) and above the \(x\)-axis, for \(0 \le x \le 4\).
+        feedback: This gives \(\pi \int_{0}^{4} x^{4}\,dx\). The integrand is the square of the height.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The region under the graph of \(y = \frac{x}{2}\) and above the \(x\)-axis, for \(0 \le x \le 4\).
+        feedback: This gives \(\pi \int_{0}^{4} \frac{x^{2}}{4}\,dx\). The radius squared has to be \(x\).
+    explanation:
+    - type: paragraph
+      text: In disks about the \(x\)-axis the integrand is \(\pi r^{2}\). Here \(r^{2} = x\), so \(r = \sqrt{x}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

@@ -421,7 +421,7 @@ items:
     check: {kind: blind}
   - id: bc-u5-mvt-s13
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
     passage: null
@@ -599,3 +599,39 @@ items:
         text: 'Slide the line while keeping its direction: it touches the graph once on each of the three bulges. The Mean Value Theorem promises at least one such point.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u5_mvt:s17'}
+  - id: bc-u5-mvt-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is differentiable for all \(x\), \(f(2) = 3\), and \(f(7) = 13\).
+    - type: paragraph
+      text: The Mean Value Theorem guarantees a number \(c\) in \((2, 7)\) with \(f'(c) = k\). What is \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '10'
+        feedback: This is the change in \(f\). Divide it by the length of the interval.
+      - value: '0.5'
+        feedback: This divides the change in \(x\) by the change in \(f\).
+      - value: 16/9
+        feedback: This divides the sum of the values by the sum of the ends. Both are differences.
+    explanation:
+    - type: paragraph
+      text: 'The guaranteed value of \(f''\) is the average rate of change: \(\frac{13 - 3}{7 - 2} = 2\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s18

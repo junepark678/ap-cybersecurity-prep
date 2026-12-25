@@ -9,7 +9,7 @@ from __future__ import annotations
 import mpmath
 
 from apcy.trainer import mathread
-from apcy.trainer.templates.bc._u5_u8 import drawn_curve, when_asked
+from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve, when_asked
 
 SKILL = "bc-u5-mvt"
 _TEX = r"((?:(?!\\\)).)*)"
@@ -136,6 +136,13 @@ def _s17(q, found) -> int:
     return sum(first != second for first, second in zip(above, above[1:]))
 
 
+def _s18(q, found) -> int:
+    a, at_a, b, at_b = (int(found[i]) for i in (1, 2, 3, 4))
+    if (int(found[5]), int(found[6])) != (a, b):
+        raise ValueError("another interval")
+    return (at_b - at_a) // (b - a) if (at_b - at_a) % (b - a) == 0 else (at_b - at_a) / (b - a)
+
+
 CHECKS = {
     "s01": when_asked(
         (
@@ -210,5 +217,11 @@ CHECKS = {
             r"\\\(x = c\\\) parallel to that line\?",
         ),
         _s17,
+    ),
+    "s18": asked(
+        r"The function \(f\) is differentiable for all \(x\), \(f(§) = §\), and \(f(§) = §\).",
+        r"The Mean Value Theorem guarantees a number \(c\) in \((§, §)\) with \(f'(c) = k\). "
+        r"What is \(k\)?",
+        check=_s18,
     ),
 }
