@@ -1,0 +1,171 @@
+# Trainer sync between a phone and a desktop (#540)
+
+Both real apps, a real Syncthing on each side, synthetic answers only. Run on 2026-12-25 and 2026-12-26.
+
+Eleven of the twelve steps passed. The timing step did not: reading 24 months from 4 devices takes more than 2 seconds.
+
+## Environment
+
+| Part | What |
+| --- | --- |
+| Host | Linux x86_64, 20 threads, 62 GB, shared with other work. One-minute load 6 to 13 during the steps |
+| Desktop app | Development AppImage in a Fedora 45 container with its own home, profile, X server and session bus |
+| Desktop Syncthing | v2.2.0, throwaway nodes with their own home on loopback ports |
+| Phone | Emulator `apcy_api37`: Android 17 (API 37), WebView 145.0.7632.218 |
+| Phone app | Development APK (debuggable). The signed release APK for timing only |
+| Phone Syncthing | Syncthing-Fork 2.2.0.2 (Syncthing v2.2.0) |
+
+The builds are those of the fourth Trainer merge train (`72ffa4a99` is the base of this branch):
+
+```
+a49f83061581421b9a0975a3e5428bcf83657e8f6a49e5fcbd2a05fec3329b81  app-x86_64-dev.apk
+d91023a726205c1aa7f4177980a442afa96bad934ba5c75e7e5cb5a1658588c8  Practice_Exam-dev-x86_64.AppImage
+342afadf51483c07b017a83f6b8871f01cd9301f406f474ce2fb39aadf056b1b  trainer-0.1.0-29969954-x86_64.apk
+```
+
+### Syncthing-Fork
+
+- Source: GitHub release `v2.2.0.2` of `researchxxl/syncthing-android`, file `com.github.catfriend1.syncthingfork_release_v2.2.0.2_x86_64.apk`.
+- SHA-256 `5ee9ade8aff01e666a8629996804c428b647503792e670457929f16a8256fb6c`, the same as the release's published digest.
+- Signer certificate SHA-256 `d374b8de5057013143c7d1515a015598c2df403be8160cae01a58c227e6e86aa`, the key F-Droid accepts for this app.
+
+The script installs it, gives it its permissions and taps through its first start. It reads the API key once as root (the emulator allows that) and then uses the REST API over an adb port forward. The phone reaches the desktop node at `10.0.2.2`. Discovery, relays, NAT traversal, upgrades and reports are off on every node. The APK is not in the repository.
+
+## How the answers are made
+
+The script presses the two apps' own buttons: it enters or picks an answer and presses Check, and every fourth time "I don't know". So the apps write every record.
+
+Two steps also need files no app of this run wrote. The script copies app-written records, gives them new ids and a third device id, and puts them in the folder: a long month of 4000 answers in each direction (cut transfer), and two versions of one month (conflict).
+
+Strengths and due dates are computed from the two private logs with the app's own engine code (`foldLearner`). The `offline` step also compares the Skills pages of the two apps.
+
+## Results
+
+"Records" are lines of a private log at the end of the step, the same on both sides.
+
+| Acceptance line | Step | Result | Records / answers | Time | Run |
+| --- | --- | --- | --- | --- | --- |
+| 200 answers made offline on each side arrive on the other, with equal counts, strengths and due dates | `offline` | Pass | 412 / 400 | 342 s | A |
+| Both sides answering at the same time: nothing lost or doubled | `concurrent` | Pass | 208 / 200 | 244 s | A |
+| Killing either app during a set loses at most the question not yet checked | `kill-apps` | Pass | 27 / 23 | 275 s | A |
+| Killing Syncthing during a transfer, the same | `kill-syncthing` | Pass | 8048 / 8042 | 1098 s | A |
+| Rebooting the emulator, the same | `reboot` | Pass | 9 / 6 | 263 s | B |
+| Deleting the shared folder and choosing it again restores every record | `folder-deleted` | Pass | 34 / 30 | 254 s | B |
+| Reinstalling the Android app brings all progress back under a new device id | `reinstall` | Pass | 45 / 40 | 227 s | B |
+| A copied desktop profile ends in the state the decision record describes | `copy` | Pass | 26 / 20 | 228 s | B |
+| A clock set a year ahead, the same, with the right message | `clock` | Pass | 22 / 16 | 282 s | B |
+| A revoked folder grant, the same | `revoke` | Pass | 14 / 10 | 351 s | B |
+| A `.sync-conflict-` file, the same | `conflict` | Pass | 17 / 12 | 154 s | B |
+| Listing and reading 24 months from 4 devices takes under 2 seconds | `saf-time` | **Not met** | none | 437 s | B |
+| The script cleans up and touches neither `oniondial_api35` nor the user's own Syncthing | every run | Pass | none | | B and C |
+
+### Notes per step
+
+**offline.** Each app said "Up to date." while apart. After they met, the phone had the desktop's 200 answers after 47 s and the desktop had the phone's after 50 s. Strengths and due dates were equal for the 12 skills with answers. All 128 rows of the two Skills pages were the same.
+
+**concurrent.** 100 answers on each side at once. The two agreed 52 s after the last one. No conflict copy. Syncthing kept old versions in `.stversions`, which the apps do not read.
+
+**kill-apps.** Each app was killed 0, 10, 25, 50, 100 and 200 ms after Check, and twice after the verdict. On the phone one answer (10 ms) was not yet saved, and the entry was still there. The other 15 kills kept the answer.
+
+**kill-syncthing.** Phone to desktop, the desktop's Syncthing was killed with `.syncthing.2026-12.jsonl.tmp` on disk. Desktop to phone, Syncthing-Fork was force-stopped with the same. Neither app took a line from the temporary file. After the restart all 4000 lines arrived and no temporary file was left. The counts include the two long months.
+
+**reboot.** 5 checked answers before and after. The entry not yet checked was back. Syncthing-Fork had a process after the reboot, but its Syncthing did not answer within 60 s until the app was opened.
+
+**folder-deleted.** Both apps said "The sync folder is not there. Your progress is safe on this device." with "Choose folder". Both Syncthings said "folder path missing". The folder was added again in both, as a new folder. Both apps then said "Up to date." within a minute, before it was chosen again. After choosing it, all 34 records were in the folder.
+
+**reinstall.** The review said the folder already holds progress and listed 20 answers for each device. All 40 came back under a new device id, and a new answer reached the desktop.
+
+**copy.** Original and copy each took a new device id. Every answer counted once on all three. One conflict copy was made. All three said "Up to date."
+
+**clock.** Answers made a year ahead counted once. The desktop kept its own time. With the phone's clock right again, Start and Sync said "This device's clock looks wrong. Review dates may be off." The desktop did not. A new answer had the right time, and 4 skills were due because a clock had been fast.
+
+**revoke.**
+
+| What was taken away | What the app said |
+| --- | --- |
+| Phone: the grant, by clearing Android's storage provider | "Android withdrew access to the folder. Your progress is safe on this device." with "Allow again" |
+| Desktop: all permissions on the folder | "This app may not open the sync folder. Your progress is safe on this device." with "Choose folder" |
+| Desktop: write permission | "Could not write to the folder. Will try again." with "Details" |
+
+Each went back to "Up to date." once the access returned.
+
+**conflict.** Syncthing kept a conflict copy on both sides. Both apps held all 5 lines of the two versions, with 4 answers, and listed the third device.
+
+## Timing of the shared folder on Android
+
+The step puts 24 months from 4 devices (96 files) into the folder, then lists them and reads each one through the app's own folder commands, seven times. Figures are medians.
+
+| Build | Each file | All 96 | Total, median (range) | Listing | Reading | Load |
+| --- | --- | --- | --- | --- | --- | --- |
+| Release APK | 150 kB | 14 MB | 2.30 s (2.10 to 2.36) | 55 ms | 2.24 s | 10 |
+| Release APK | 600 kB | 58 MB | 2.81 s (2.36 to 2.99) | 59 ms | 2.76 s | 11 |
+| Development APK | 150 kB | 14 MB | 3.88 s (3.63 to 4.38) | 82 ms | 3.83 s | 13 |
+| Development APK | 600 kB | 58 MB | 6.93 s (6.50 to 7.17) | 67 ms | 6.88 s | 12 |
+
+The release figures are the ones to judge. An earlier run at load 6 to 8 gave 2.22 s and 2.33 s, also over the limit. 600 kB is the decision record's month at 100 answers a day.
+
+The folder API showed a file changed by another program in 80 to 96 ms, including the time to ask.
+
+Listing is quick. Reading is what takes the time, and it grows with the number of files more than with their size. The reason in the code: each read looks the path up again, one folder query for each level, before it opens the file (`find` in `app/src-tauri/src/trainer/folder_android.rs`). Keeping the ids from the listing would likely remove most of it. That was not tried, because this run builds nothing.
+
+A normal pass reads only files that changed. All files are read at the first pass after a start.
+
+## What the app says, against the real Syncthing-Fork
+
+These match what was seen:
+
+- The folder type is named "Send & Receive".
+- Taking an offered folder opens "Create Folder" with the label and id filled in and "Directory" empty, so `Documents/apcy-sync` can be picked.
+- Android's picker refuses the top level of the storage and `Download` ("Can't use this folder").
+
+These are wrong or missing in the set-up steps of the Sync page:
+
+1. "On the phone, accept it in the Syncthing app." Syncthing-Fork announces the offer in an Android notification (`Device "computer" wants to share folder "apcy-sync (apcy)"`, ACCEPT or IGNORE). Its Folders tab says "No folders found" meanwhile. The phone's own list, "accept it on the other side", has the same gap.
+2. Neither list says to add each device in the other Syncthing first. Without that no folder can be shared.
+3. Neither list says what Syncthing-Fork asks for on its first start: access to all files ("Storage Permission") and, on Android 17, the local network.
+
+Whether Android refuses `Android/data` and `Android/obb` was not checked. BasicSync was not tried. The offer and the picker were looked at once, outside the proof script.
+
+## Other things seen
+
+- A copied desktop profile: both installations took a new id. The device list then shows the computer's name three times, two of them "No answers yet". The decision record allows this.
+- While a Syncthing was dead, the Sync page said "Up to date." That is about the folder, and the page says it cannot see whether Syncthing runs.
+- After the phone's clock was set right, the desktop shows the phone's last answers with a date a year ahead.
+- The desktop accepted Syncthing's hidden `.stfolder` directory, typed into the chooser by accident, as a sync folder and said "Up to date".
+
+## What was not run with real apps
+
+- No physical phone. Only the emulator.
+- The release AppImage was not run. The release APK was used for timing only: it does not let the test read its private log.
+- Network discovery and relays. The nodes connect by a fixed local address.
+- The desktop's clock was not moved.
+
+## The reboot step and the emulator
+
+In the first full run the emulator process died during `adb reboot`: a segmentation fault in its own graphics library (`libgfxstream_backend.so`) while it freed the guest's graphics contexts. It was not out of memory. The same step had passed once before on this emulator. The script then waited for a device that could not come back.
+
+Now every wait on the phone has a limit. If the emulator process dies during the reboot, the script starts it again on the same disk, loading and saving no snapshot and wiping nothing. To the apps that is a power-off and a start, not a reboot, and the run says which of the two happened.
+
+The `reboot` result above is from a plain `adb reboot`. The start-again path was tried once, by changing `adb reboot` to `adb emu kill` in a copy of the step (run C, load 27). It passed with the same checks.
+
+## Which run each result is from
+
+| Run | When | Steps | Script |
+| --- | --- | --- | --- |
+| A | 2026-12-25 evening | `offline`, `concurrent`, `kill-apps`, `kill-syncthing` | Hung at `reboot` after the emulator crash and was stopped by hand. Its last container was removed by hand |
+| B | 2026-12-26 night | `reboot` to `saf-time` | The same steps, with the time limits and the start-again path added |
+| C | 2026-12-26 night | `reboot` | As B, with the emulator killed instead of rebooted |
+
+## How to repeat it
+
+Needs `node`, `podman`, `syncthing`, `sha256sum`, `flock`, `timeout`, the Android SDK, the desktop smoke kit and image that `tools/desktop-linux.sh` builds, `app/node_modules` (`pnpm install --frozen-lockfile`), and a running `apcy_` emulator.
+
+```bash
+ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]
+```
+
+`BUILDS` holds `app-x86_64-dev.apk`, `Practice_Exam-dev-x86_64.AppImage` and, for the release timing, one `trainer-*-x86_64.apk`. Without a step name all steps run, in about 75 minutes. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go.
+
+The run holds the emulator lock. At the end it removes the app, Syncthing-Fork and the folder from the emulator, stops its nodes and containers, sets the clock back and deletes its scratch directory. It does not use the user's own Syncthing or profile.
+
+Every wait on the phone has a limit, and a step that meets one fails and says what did not answer.
