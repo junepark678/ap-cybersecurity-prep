@@ -12,7 +12,7 @@ use std::time::SystemTime;
 
 use tauri::{webview::DownloadEvent, Manager, Runtime, Url};
 
-use crate::guard::{is_attempt_export, utc_stamp};
+use crate::guard::{export_of, utc_stamp, Export};
 
 /// The user's download directory, or `~/Downloads` when none is configured.
 /// Exports and printed summaries both go here.
@@ -72,9 +72,11 @@ impl Exports {
         tell_kept: impl Fn(&Path),
     ) -> bool {
         match event {
-            DownloadEvent::Requested { url, destination } if is_attempt_export(&url, entry) => {
-                let Some(dir) = dir else { return false };
-                let Ok(stage) = Stage::create(&dir, utc_stamp(SystemTime::now())) else {
+            DownloadEvent::Requested { url, destination } => {
+                let (Some(export), Some(dir)) = (export_of(&url, entry), dir) else {
+                    return false;
+                };
+                let Ok(stage) = Stage::for_export(&dir, export) else {
                     return false;
                 };
                 let Ok(mut pending) = self.pending.lock() else {
@@ -98,7 +100,7 @@ impl Exports {
                 drop(pending);
                 for stage in ready {
                     if let Err(unpublished) = stage.publish() {
-                        eprintln!("Could not save attempt export: {unpublished}");
+                        eprintln!("Could not save the export: {unpublished}");
                         if let Some(folder) = &unpublished.kept {
                             tell_kept(folder);
                         }
@@ -173,7 +175,21 @@ pub struct Stage {
 }
 
 impl Stage {
-    /// An export's stage: the engine writes `attempt.json`, published as
+    /// The stage of an export the page asked for. The shell names the file by its
+    /// kind: the attempt's as below, the Trainer's log `trainer-log-{day}[-N].jsonl`.
+    fn for_export(downloads: &Path, export: Export) -> io::Result<Self> {
+        match export {
+            Export::Attempt => Self::create(downloads, utc_stamp(SystemTime::now())),
+            Export::TrainerLog => Self::new(
+                downloads,
+                "export",
+                format!("trainer-log-{}", today()?),
+                vec!["trainer-log.jsonl".into()],
+            ),
+        }
+    }
+
+    /// An attempt's stage: the engine writes `attempt.json`, published as
     /// `practice-attempt-{stamp}[-N].json`.
     fn create(downloads: &Path, stamp: String) -> io::Result<Self> {
         Self::new(
@@ -239,7 +255,8 @@ impl Stage {
 
     fn publish(self) -> Result<PathBuf, Unpublished> {
         let (file, stem) = (self.files[0].clone(), self.stem.clone());
-        self.publish_as(&file, &stem, Some("json"))
+        let extension = file.rsplit_once('.').map(|(_, extension)| extension);
+        self.publish_as(&file, &stem, extension)
     }
 
     /// Links the staged `file` to the first free `{stem}[-N][.{extension}]` in
@@ -303,6 +320,14 @@ impl Stage {
         self.keep = true;
         self.directory.clone()
     }
+}
+
+/// The learner's own day, `YYYY-MM-DD`, as the Trainer counts days.
+fn today() -> io::Result<String> {
+    gtk::glib::DateTime::now_local()
+        .and_then(|now| now.format("%Y-%m-%d"))
+        .map(Into::into)
+        .map_err(io::Error::other)
 }
 
 /// The staged file's metadata, without following a symlink.

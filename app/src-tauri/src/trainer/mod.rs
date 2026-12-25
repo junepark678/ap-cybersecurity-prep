@@ -1,13 +1,24 @@
 //! The Trainer's native commands (ADR 0010 section 3.7). Every path is checked against `paths` before a disk is
 //! touched. The private store is `store` over the app data directory. The sync folder is reached through `folder`,
-//! the one part another platform replaces.
+//! the one part each platform has its own of: `folder` on Linux, `folder_android` over Android's folder picker.
 //!
-//! `build.rs`, `capabilities/main.json` and `app/scripts/check-desktop-config.mjs` name the same commands.
+//! `build.rs`, `capabilities/main.json`, `app/scripts/check-desktop-config.mjs` and `check-android-config.mjs` name the
+//! same commands.
 
+#[cfg(test)]
+mod cases;
+#[cfg(target_os = "linux")]
 mod folder;
+/// Compiled for tests too: all but its plugin calls run over any tree of documents.
+#[cfg(any(target_os = "android", test))]
+mod folder_android;
 mod paths;
+#[cfg(target_os = "linux")]
 mod picker_linux;
 mod store;
+
+#[cfg(target_os = "android")]
+use folder_android as folder;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
@@ -17,6 +28,36 @@ use tauri::{ipc::InvokeResponseBody, AppHandle, Builder, Manager, State, Webview
 
 use store::{Chunk, Code, Entry, Failure, Result};
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum FolderState {
+    Off,
+    Ready,
+    Missing,
+    NoPermission,
+    ReadOnly,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Status {
+    pub state: FolderState,
+    pub label: Option<String>,
+    pub nested: Option<String>,
+}
+
+/// The directory directly inside the chosen one that holds `v1/`, when the chosen one does not: the learner chose one
+/// level too high (ADR 0010 C30). `top` are the directories of the chosen one, each with whatever `inside` needs to give
+/// the names of those below it. Hidden ones, such as Syncthing's `.stversions`, are passed over.
+fn nested<T>(mut top: Vec<(String, T)>, inside: impl Fn(&T) -> Vec<String>) -> Option<String> {
+    if top.iter().any(|(name, _)| name == "v1") {
+        return None;
+    }
+    top.sort_by(|a, b| a.0.cmp(&b.0));
+    top.into_iter()
+        .find(|(name, dir)| !name.starts_with('.') && inside(dir).iter().any(|below| below == "v1"))
+        .map(|(name, _)| name)
+}
+
 /// A writer holds its store's lock from the size check to the last byte. The two stores have a lock each, so that a
 /// slow folder never holds up saving an answer.
 #[derive(Default)]
@@ -24,6 +65,7 @@ struct Trainer {
     private_writes: Mutex<()>,
     folder_writes: Mutex<()>,
     /// GTK's cookie while the screen is kept awake.
+    #[cfg(target_os = "linux")]
     awake: Mutex<Option<u32>>,
 }
 
@@ -39,6 +81,17 @@ fn data_dir(app: &AppHandle) -> Result<PathBuf> {
         .map_err(|error| Failure::new(Code::Io, error))?;
     std::fs::create_dir_all(&dir)?;
     Ok(dir)
+}
+
+/// What `folder` needs to find the sync folder.
+#[cfg(target_os = "linux")]
+fn folder_of(app: &AppHandle) -> Result<PathBuf> {
+    data_dir(app)
+}
+
+#[cfg(target_os = "android")]
+fn folder_of(app: &AppHandle) -> Result<folder::Folder> {
+    Ok(folder::Folder::new(app, data_dir(app)?))
 }
 
 fn check(allowed: bool) -> Result<()> {
@@ -106,35 +159,48 @@ fn trainer_private_replace(
 }
 
 #[tauri::command(async)]
-fn trainer_folder_status(app: AppHandle) -> Result<folder::Status> {
-    folder::status(&data_dir(&app)?)
+fn trainer_folder_status(app: AppHandle) -> Result<Status> {
+    folder::status(&folder_of(&app)?)
 }
 
 #[tauri::command]
 async fn trainer_folder_pick(app: AppHandle, window: WebviewWindow) -> Result<&'static str> {
-    Ok(match picker_linux::pick(window).await? {
-        Some(chosen) => {
-            folder::remember(&data_dir(&app)?, &chosen)?;
-            "picked"
-        }
-        None => "cancelled",
+    Ok(if choose(app, window).await? {
+        "picked"
+    } else {
+        "cancelled"
     })
+}
+
+/// Asks the learner for the folder and remembers it. False when they cancel.
+#[cfg(target_os = "linux")]
+async fn choose(app: AppHandle, window: WebviewWindow) -> Result<bool> {
+    let Some(chosen) = picker_linux::pick(window).await? else {
+        return Ok(false);
+    };
+    folder::remember(&data_dir(&app)?, &chosen)?;
+    Ok(true)
+}
+
+#[cfg(target_os = "android")]
+async fn choose(app: AppHandle, _window: WebviewWindow) -> Result<bool> {
+    folder::pick(&folder_of(&app)?).await
 }
 
 #[tauri::command(async)]
 fn trainer_folder_forget(app: AppHandle) -> Result<()> {
-    folder::forget(&data_dir(&app)?)
+    folder::forget(&folder_of(&app)?)
 }
 
 #[tauri::command(async)]
 fn trainer_folder_list(app: AppHandle) -> Result<Vec<Entry>> {
-    folder::list(&data_dir(&app)?)
+    folder::list(&folder_of(&app)?)
 }
 
 #[tauri::command(async)]
 fn trainer_folder_read(app: AppHandle, path: String, offset: u64, max: u64) -> Result<Chunk> {
     check(paths::folder_read(&path))?;
-    folder::read(&data_dir(&app)?, &path, offset, max)
+    folder::read(&folder_of(&app)?, &path, offset, max)
 }
 
 #[tauri::command(async)]
@@ -148,7 +214,7 @@ fn trainer_folder_append(
     let data = data_dir(&app)?;
     check_folder_write(&data, &path)?;
     let _writing = lock(&state.folder_writes);
-    folder::append(&data, &path, &text, expected_size)
+    folder::append(&folder_of(&app)?, &path, &text, expected_size)
 }
 
 #[tauri::command(async)]
@@ -162,7 +228,7 @@ fn trainer_folder_replace(
     let data = data_dir(&app)?;
     check_folder_write(&data, &path)?;
     let _writing = lock(&state.folder_writes);
-    folder::replace(&data, &path, &text, expected_size)
+    folder::replace(&folder_of(&app)?, &path, &text, expected_size)
 }
 
 #[derive(Serialize)]
@@ -173,18 +239,34 @@ struct DeviceInfo {
     webview: String,
 }
 
-#[tauri::command]
-fn trainer_device_info(app: AppHandle) -> DeviceInfo {
-    DeviceInfo {
-        name: gtk::glib::host_name().into(),
-        platform: "linux",
+#[tauri::command(async)]
+fn trainer_device_info(app: AppHandle) -> Result<DeviceInfo> {
+    let (name, webview) = device(&app)?;
+    Ok(DeviceInfo {
+        name,
+        platform: std::env::consts::OS,
         app: app.package_info().version.to_string(),
-        webview: tauri::webview_version().unwrap_or_default(),
-    }
+        webview,
+    })
+}
+
+/// The device's name and the webview's version.
+#[cfg(target_os = "linux")]
+fn device(_app: &AppHandle) -> Result<(String, String)> {
+    Ok((
+        gtk::glib::host_name().into(),
+        tauri::webview_version().unwrap_or_default(),
+    ))
+}
+
+#[cfg(target_os = "android")]
+fn device(app: &AppHandle) -> Result<(String, String)> {
+    folder::device(&folder_of(app)?)
 }
 
 /// Keeps the screen from blanking while `on`. A session with nothing to ask resolves all the same. GTK runs on the
 /// main thread, which is where a command that is not `async` runs.
+#[cfg(target_os = "linux")]
 #[tauri::command]
 fn trainer_keep_awake(window: WebviewWindow, state: State<'_, Trainer>, on: bool) -> Result<()> {
     use gtk::prelude::{GtkApplicationExt, GtkWindowExt};
@@ -213,8 +295,18 @@ fn trainer_keep_awake(window: WebviewWindow, state: State<'_, Trainer>, on: bool
     Ok(())
 }
 
-/// Adds the commands and their state to the shell.
+/// Off the main thread, where waiting for the plugin would never end.
+#[cfg(target_os = "android")]
+#[tauri::command(async)]
+fn trainer_keep_awake(app: AppHandle, on: bool) -> Result<()> {
+    folder::keep_awake(&folder_of(&app)?, on)
+}
+
+/// Adds the commands and their state to the shell. `shell_info` is in the list because Tauri keeps one handler; only
+/// Android grants it.
 pub fn install(builder: Builder<Wry>) -> Builder<Wry> {
+    #[cfg(target_os = "android")]
+    let builder = builder.plugin(folder::plugin());
     builder
         .manage(Trainer::default())
         .invoke_handler(tauri::generate_handler![
@@ -231,6 +323,7 @@ pub fn install(builder: Builder<Wry>) -> Builder<Wry> {
             trainer_folder_replace,
             trainer_device_info,
             trainer_keep_awake,
+            crate::shell_info,
         ])
 }
 
@@ -246,7 +339,7 @@ pub fn clean_up(app: &AppHandle) {
         }
         let _writing = lock(&state.folder_writes);
         // Without a folder, or with one that is away, there is nothing to do until a later start.
-        let _ = folder::clean(&data);
+        let _ = folder_of(&app).and_then(|folder| folder::clean(&folder));
     });
 }
 

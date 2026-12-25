@@ -15,15 +15,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import subprocess
 from pathlib import Path
 from typing import Any
 
-from apcy.trainer.load import Bank, Report, Skill
+from apcy.trainer.load import TEMPLATE_KEY, Bank, Report, Skill
 
 LEARNER_FIELDS = ("passage", "stem", "answer", "explanation")
-TEMPLATE_KEY = re.compile(r"-(t\d{1,2})[emh]-\d{3}$")
 
 
 def digest(value: Any) -> str:
@@ -110,6 +108,8 @@ def _changes(
                 item.line,
             )
     for key, row in locked.get("templates", {}).items():
+        if key in skill.broken:
+            continue  # its failure is the problem; there is no output to compare
         new = now["templates"].get(key)
         name = f"{skill.id}-{key}"
         if new is None:
@@ -133,6 +133,7 @@ def check_lock(bank: Bank, skill: Skill, report: Report) -> None:
         for part in ("items", "templates")
         for key in sorted(set(now[part]) | set(locked.get(part, {})))
         if now[part].get(key) != locked.get(part, {}).get(key)
+        and not (part == "templates" and key in skill.broken)
     ]
     if stale:
         names = " ".join(name.removeprefix(f"{skill.id}-") for name in stale)

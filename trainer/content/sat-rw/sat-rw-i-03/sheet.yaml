@@ -1,11 +1,11 @@
 schema_version: 1
 skill: sat-rw-i-03
-rev: 1
+rev: 2
 title: Command of Evidence
 minutes: 6
 key_idea:
   - type: paragraph
-    text: "Start with the claim, not the choices. Say what it compares, what it says causes what, and any limit in it, such as “only” or “mainly”. Then say what you would have to see if it were true, or false."
+    text: "Start with the claim, not the choices. Say what it compares, what it says causes what, and any limit in it, such as “only” or “mainly.” Then say what you would have to see if it were true, or false."
   - type: paragraph
     text: "For a table, pick out the rows and columns the claim needs before you read the choices. A choice can be accurate and still useless."
   - type: paragraph
@@ -22,13 +22,13 @@ worked:
       - type: paragraph
         text: "Which choice most effectively uses data from the table to support the worker’s statement?"
       - type: paragraph
-        text: "First: “On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% and 6%.”"
+        text: "1. On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% and 6%."
       - type: paragraph
-        text: "Second: “Uncovered seedlings lost 38% on clear nights and only 6% on cloudy nights.”"
+        text: "2. Uncovered seedlings lost 38% on clear nights and only 6% on cloudy nights."
       - type: paragraph
-        text: "Third: “On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% of each.”"
+        text: "3. On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% of each."
       - type: paragraph
-        text: "Fourth: “Covered seedlings lost 5% on clear nights and 4% on cloudy nights.”"
+        text: "4. Covered seedlings lost 5% on clear nights and 4% on cloudy nights."
     steps:
       - do: [{type: paragraph, text: "Name what is needed: covered against uncovered, once for each kind of sky."}]
         why: "The statement has two halves, “saves many” and “little difference,” so it needs all four figures."
@@ -36,30 +36,30 @@ worked:
         why: "A choice with the right shape can still carry a wrong figure."
       - do: [{type: paragraph, text: "Set aside the second and fourth. Each follows only one column."}]
         why: "Both are true, but with no comparison between covered and uncovered they cannot show what covering does."
-    answer: [{type: paragraph, text: "“On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% and 6%.”"}]
+    answer: [{type: paragraph, text: "On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% and 6%."}]
   - prompt:
       - type: paragraph
-        text: "A head teacher says that the school’s lunch hall became quieter because round tables replaced the long ones."
+        text: "A principal says that the school’s lunchroom became quieter because round tables replaced the long ones."
       - type: paragraph
-        text: "Which finding, if true, would most directly weaken the head teacher’s explanation?"
+        text: "Which finding, if true, would most directly weaken the principal’s explanation?"
       - type: paragraph
-        text: "First: “Some students say that they prefer the long tables.”"
+        text: "1. Some students say that they prefer the long tables."
       - type: paragraph
-        text: "Second: “In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own.”"
+        text: "2. In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own."
       - type: paragraph
-        text: "Third: “The hall with round tables is still louder than the school library.”"
+        text: "3. The lunchroom with round tables is still louder than the school library."
       - type: paragraph
-        text: "Fourth: “Fewer students can sit at each round table than sat at each long one.”"
+        text: "4. Fewer students can sit at each round table than sat at each long one."
     steps:
-      - do: [{type: paragraph, text: "Say what the explanation needs: nothing else that could quiet the hall should have changed at the same time."}]
+      - do: [{type: paragraph, text: "Say what the explanation needs: nothing else that could quiet the lunchroom should have changed at the same time."}]
         why: "When two things change at once, the timing cannot say which one did the work."
       - do: [{type: paragraph, text: "Take each finding in turn. A preference is not a noise level, and the library is not the comparison that matters."}]
-        why: "Neither bears on why the hall changed."
+        why: "Neither bears on why the lunchroom changed."
       - do: [{type: paragraph, text: "Smaller tables might even explain how round tables cut noise. That helps the explanation."}]
         why: "A finding that supplies a mechanism does not weaken the claim."
-      - do: [{type: paragraph, text: "The youngest classes left the shared lunch in the same week, which could have quieted the hall by itself."}]
+      - do: [{type: paragraph, text: "The youngest classes left the shared lunch in the same week, which could have quieted the lunchroom by itself."}]
         why: "It offers another cause that arrived along with the tables."
-    answer: [{type: paragraph, text: "“In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own.”"}]
+    answer: [{type: paragraph, text: "In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own."}]
 traps:
   - id: off-claim
     wrong: "Choosing a statement because it is true, or about the same subject, although it does not bear on the claim."

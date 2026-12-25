@@ -92,8 +92,15 @@ def _views(
     }
 
 
-def item_text(data: dict[str, Any], masks: RegistryMasks | None) -> Text:
-    """The compared text of one Trainer item."""
+def item_text(data: dict[str, Any], masks: RegistryMasks | None, seen: dict | None = None) -> Text:
+    """The compared text of one Trainer item. `seen` keeps lines already normalized."""
+    seen = {} if seen is None else seen
+
+    def read(line: str, literal: bool) -> str:
+        if (line, literal) not in seen:
+            seen[line, literal] = normalize.normalize(line, masks, literal_numbers=literal)
+        return seen[line, literal]
+
     passage = block_lines(data.get("passage"))
     passage += [
         block["long_description"]
@@ -109,10 +116,7 @@ def item_text(data: dict[str, Any], masks: RegistryMasks | None) -> Text:
     raw = (passage, block_lines(data.get("stem")), options)
 
     def normalized(literal: bool) -> tuple[list[str], list[str], list[str]]:
-        return tuple(
-            [normalize.normalize(line, masks, literal_numbers=literal) for line in part]
-            for part in raw
-        )
+        return tuple([read(line, literal) for line in part] for part in raw)
 
     return Text(str(data.get("id")), "trainer", _views(normalized(False), normalized(True)))
 
@@ -260,23 +264,18 @@ class Result:
     errors: list[str]
 
 
-def compare(
-    root: Path, items: list[tuple[dict[str, Any], str]], selected: set[str]
-) -> Result:
+def compare(root: Path, items: list[tuple[dict[str, Any], str]], selected: set[str]) -> Result:
     """Score the selected Trainer items against the mocks and every other item.
 
-    `items` is every item of the bank as (data, origin). A template is compared by the first
-    variant of each level, since its variants are one another's near-duplicates by construction,
-    and against the mocks only.
+    `items` is every item of the bank as (data, origin). Every template variant is compared with
+    the mocks, and with no Trainer item: variants of one template are alike by design.
     """
     masks, errors, registry = _masks(root)
     mocks, mock_errors = _mock_texts(root, masks, registry)
     errors += mock_errors
-    compared = [
-        (item_text(data, masks), origin)
-        for data, origin in items
-        if origin != "template" or str(data.get("id")).endswith("-001")
-    ]
+
+    seen: dict = {}  # the variants of a template repeat most of their lines
+    compared = [(item_text(data, masks, seen), origin) for data, origin in items]
     against = Index(mocks)
     within = Index([text for text, origin in compared if origin != "template"])
     origins = {text.id: origin for text, origin in compared}

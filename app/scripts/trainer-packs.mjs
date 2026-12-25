@@ -10,12 +10,12 @@ import { trainerScript } from '../src/content/trainer-script.ts';
 import { walk } from './check-no-python-files.mjs';
 
 /**
- * The programs of trainer/skills.json whose content is finished. A release holds exactly their questions. While the list
- * is empty the desktop release carries no Trainer and a Trainer-only release is refused. The change that lands a
- * program's last content adds its name: the desktop release, the AppImage pipeline and the candidate manifest then
- * compile the bank and refuse to go on without all of that program.
+ * The programs of trainer/skills.json whose content is finished. A release holds exactly their questions: the desktop
+ * release, the AppImage pipeline and the candidate manifest compile the bank and refuse to go on without all of each
+ * program. The change that lands a program's last content adds its name. Were the list empty, the desktop release would
+ * carry no Trainer and a Trainer-only release would be refused.
  */
-export const RELEASE_PROGRAMS = [];
+export const RELEASE_PROGRAMS = ['cy', 'sat-rw'];
 
 export const FIXTURE_BANK = resolve(import.meta.dirname, '../e2e/fixtures/trainer/compiled');
 

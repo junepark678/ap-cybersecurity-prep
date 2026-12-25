@@ -1,0 +1,75 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { describe, expect, it } from 'vitest';
+import type { TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
+import { setText } from '../../../text/trainer-set';
+import { createItems, numberProblem, optionOrder, shortcut } from './question';
+
+const registry: Record<string, unknown> = {};
+for (const file of ['index', 'packs/cy-u1', 'packs/cy-u3'])
+  runInNewContext(readFileSync(resolve(import.meta.dirname, `../../../../e2e/fixtures/trainer/compiled/${file}.js`), 'utf8'), { self: { APCY_DATA: registry } });
+const index = registry['trainer/index'] as TrainerIndex;
+const packOf = (id: string) => registry[`trainer/pack/${id}`] as TrainerPack;
+const item = (id: string): TrainerItem => [...packOf('cy-u1').items, ...packOf('cy-u3').items].find(found => found.id === id)!;
+const ids = (set: string, id = 'x-fxtrainer-001') => optionOrder(set, item(id)).map(option => option.id).join('');
+
+describe('the order of the options (#532)', () => {
+  it('is the same each time for a set and a question, and fixed where the question says so', () => {
+    expect(ids('5e7')).toBe(ids('5e7'));
+    expect([...ids('5e7')].sort().join('')).toBe('abcd');
+    expect(new Set(Array.from({ length: 50 }, (_, k) => ids(`set${k}`, 'x-fxtrainer-014')))).toEqual(new Set(['abcd']));
+  });
+
+  it('puts every option in every place about equally often, in all 24 orders', () => {
+    const orders = Array.from({ length: 4800 }, (_, k) => ids((k * 7919).toString(16).padStart(32, '0')));
+    expect(new Set(orders).size).toBe(24);
+    for (const option of 'abcd') for (let place = 0; place < 4; place += 1) {
+      const share = orders.filter(order => order[place] === option).length / orders.length;
+      expect(share, `${option} at ${place}`).toBeGreaterThan(0.2);
+      expect(share, `${option} at ${place}`).toBeLessThan(0.3);
+    }
+  });
+});
+
+describe('the questions at hand', () => {
+  const pick = { item: 'x-fxtrainer-001', rev: 1, skill: 'cy-1-1', why: 'new' as const };
+
+  it('are there at once when the pack is loaded, also for another skill of the group', async () => {
+    const asked: string[] = [];
+    const items = createItems(index, async group => { asked.push(group); return packOf(group); });
+    expect(items.ready(pick)).toBeUndefined();
+    await items.load(pick);
+    expect(items.ready(pick)?.id).toBe(pick.item);
+    expect(items.ready({ ...pick, item: 'x-fxtrainer-007', skill: 'cy-1-2' })?.id).toBe('x-fxtrainer-007');
+    expect(asked).toEqual(['cy-u1']);
+  });
+
+  it('are null when the pack holds no such question, and a pack that failed can be asked for again', async () => {
+    let fail = true;
+    const items = createItems(index, async group => { if (fail) throw new Error('missing'); return packOf(group); });
+    await expect(items.load(pick)).rejects.toThrow('missing');
+    expect(items.ready(pick)).toBeUndefined();
+    fail = false;
+    await items.load(pick);
+    expect(items.ready({ ...pick, rev: 9 })).toBeNull();
+  });
+});
+
+it('says of a number that it is too long, and of anything else that it is no number', () => {
+  for (const text of ['1.5000000000000000', '-1.500000000000000', '\u22121.500000000000000', '10000000000/3000000000'])
+    expect(numberProblem('plain', text), text).toBe('This number is too long. Use at most 16 characters.');
+  expect(numberProblem('sat', '3.14159')).toBe('This number is too long. Use at most 5 characters.');
+  expect(numberProblem('sat', '-3.14159')).toBe('This number is too long. Use at most 6 characters.');
+  for (const text of ['1 1/2', '3/', '1.5.0', 'one and a half, or 3/2', '1,500,000,000,000,000']) for (const entry of ['plain', 'sat'] as const)
+    expect(numberProblem(entry, text), text).toBe(setText.notANumber);
+});
+
+it('reads a shortcut by its letter, or by its place on the keyboard where the layout types none', () => {
+  expect(shortcut({ key: 'D', code: 'KeyD' })).toBe('d');
+  expect(shortcut({ key: 'd', code: 'KeyE' }), 'another Latin layout').toBe('d');
+  expect(shortcut({ key: 'ㅇ', code: 'KeyD' })).toBe('d');
+  expect(shortcut({ key: 'Unidentified', code: 'Numpad3' })).toBe('3');
+  expect(shortcut({ key: 'Enter', code: 'NumpadEnter' })).toBe('enter');
+  expect(shortcut({ key: 'ArrowDown', code: 'ArrowDown' })).toBe('');
+});

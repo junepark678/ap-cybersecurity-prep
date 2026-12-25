@@ -1,3 +1,17 @@
 export { TrainerLayout, Page, Button, Notice, type Destination } from './layout';
 export { StartScreen } from './start/StartScreen';
-export { SetPlaceholder } from './set/SetPlaceholder';
+export { SetScreen, type SetScreenProps } from './set/SetScreen';
+export { Sheets } from './sheets/Sheets';
+export { createSheetMemory, leaveSheets, type SheetMemory } from './sheets/memory';
+export { isInSet, isSheetPlace, type SheetPlace } from './sheets/places';
+export { FocusScreen } from './focus/FocusScreen';
+export { useSetClock } from './set/hooks';
+export { SettingsScreen, SyncNotice, SyncScreen, openSyncSetup, type SyncSetup } from './sync';
+export { Progress, wholeList, type ListView } from './skills/Progress';
+export { isProgress, sectionOf, type ProgressPlace } from './skills/places';
+export { Goals } from './goals/Goals';
+export { isGoals, type GoalsPlace } from './goals/places';
+export { MOCK_PROGRAMS, unusedEvidence, usedMocks, type FinishedMock, type FinishedMocks } from './goals/mocks';
+export { isNew, Welcome, type Asked } from './welcome/Welcome';
+export { JoinScreen } from './welcome/JoinScreen';
+export { outlook, startWords } from './start/plan';

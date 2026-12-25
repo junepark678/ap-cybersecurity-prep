@@ -6,7 +6,7 @@ import copy
 import hashlib
 import re
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,7 +15,9 @@ from typing import Any
 import pytest
 from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
-from apcy.trainer.check import check
+from apcy.trainer import template, templates
+from apcy.trainer.check import _shape, check
+from apcy.trainer.load import Report
 from apcy.yamlio import load_yaml
 from conftest import ROOT, Tree, make_item, paragraph, words
 
@@ -445,6 +447,20 @@ def test_sheet_checks_word_limit_and_traps(tree: Tree) -> None:
     assert "key_idea: 121 words (limit 120)" in text
 
 
+def test_a_worked_example_gives_each_choice_its_own_paragraph(tree: Tree) -> None:
+    tree.items(SAT, [make_item(SAT), make_item(SAT, 2)])
+    value = sheet()
+    example = value["worked"][0]
+    example["prompt"] = paragraph("Is 3 / 4 of it due on 3/4/2026 and/or later? 1 / 2 / 3")
+    tree.write(SAT, "sheet.yaml", value)
+    tree.finish(SAT)
+    assert tree.problems(SAT) == []
+    example["prompt"] += paragraph("Which word fits? calm / quiet / still")
+    tree.write(SAT, "sheet.yaml", value)
+    (problem,) = tree.problems(SAT)
+    assert "worked[0].prompt[1]: give each choice its own paragraph" in problem
+
+
 def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
     skill = "sat-rw-i-01"
     items = []
@@ -488,12 +504,14 @@ MOCKS = {
 
 
 @pytest.fixture(scope="module")
-def mocked(tmp_path_factory: pytest.TempPathFactory) -> Tree:
+def mocked(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Tree]:
     """A synthetic bank compared with the repository's own mock sources."""
     tree = Tree(tmp_path_factory.mktemp("mocked"))
     (tree.root / "exams").symlink_to(ROOT / "exams")
     (tree.root / "items").symlink_to(ROOT / "items")
-    return tree
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(templates, "ROOT", tree.root / "templates")
+        yield tree
 
 
 def renumber(value: Any) -> Any:
@@ -560,6 +578,55 @@ def test_a_renumbered_mock_question_fails(mocked: Tree, source: str) -> None:
     assert any(line.startswith(f"highest against {source}:") for line in report.warnings)
 
 
+# One question in every variant, with a case number that sets the variants apart.
+COPIED = """
+from apcy.trainer.template import Choices, Draft, Option, Template, paragraph
+
+SKILL = {skill!r}
+PASSAGE, STEM, OPTIONS = {passage!r}, {stem!r}, {options!r}
+
+
+def draw(rng, level):
+    options = tuple(
+        Option(content, "Read the question again.", number == 0)
+        for number, content in enumerate(OPTIONS)
+    )
+    case = paragraph(f"Case {{rng.randint(1, 10**6)}}.")
+    return Draft([*STEM, case], Choices(options), [paragraph("See the question.")], PASSAGE)
+
+
+def solve(q):
+    return [ident for ident, content in q.options if list(content) == OPTIONS[0]]
+
+
+TEMPLATES = [
+    Template("t1", 1, ("easy",), draw, solve, author="sonnet-5.6", lo=("1.1.A",), code="2.A")
+]
+"""
+
+
+def test_variants_are_compared_with_the_mocks_and_not_each_other(mocked: Tree) -> None:
+    directory, skill = MOCKS["exams"]
+    mock_id, item = copied_item(directory, skill)
+    mocked.template(
+        "cy/copied.py",
+        COPIED.format(
+            skill=skill,
+            passage=item["passage"],
+            stem=item["stem"],
+            options=[option["content"] for option in item["answer"]["options"]],
+        ),
+    )
+    (mocked.directory(skill) / "items.yaml").unlink(missing_ok=True)
+    try:
+        _, report = check(mocked.root, [skill])
+    finally:
+        (mocked.root / "templates/cy/copied.py").unlink()
+    near = [line for line in report.problems if "near-duplicate" in line]
+    assert all(f"of mock exams {mock_id}" in line for line in near), near
+    assert len({re.search(rf"{skill}-t1e-\d{{3}}", line)[0] for line in near}) == template.COUNT
+
+
 GENERIC = [
     (r"Find \(\frac{dy}{dx}\) if \(y=\sin(3x)\).", [r"\(3\cos(3x)\)", r"\(\cos(3x)\)", "0", "1"]),
     (r"What is \(\lim_{x\to 2}\frac{x^2-4}{x-2}\)?", ["4", "0", "2", "The limit does not exist."]),
@@ -583,3 +650,22 @@ def test_short_generic_calculus_stems_pass(mocked: Tree) -> None:
     items[-1]["stem"] = paragraph(r"Evaluate \(\int_0^3 2x^2\,dx\).")
     mocked.items(skill, items)
     assert not [line for line in mocked.problems(skill) if "near-duplicate" in line]
+
+
+@pytest.mark.parametrize(("longest_of_forty", "refused"), [(18, False), (19, True)])
+def test_a_template_whose_key_shows_by_its_shape_is_refused(longest_of_forty, refused) -> None:
+    def variant(number: int) -> SimpleNamespace:
+        key = "a" * (9 if number <= longest_of_forty else 3)
+        options = [
+            {"correct": text == key, "content": paragraph(text)}
+            for text in (key, "b" * 2, "c" * 5, "d" * 6)
+        ]
+        data = {"difficulty": "easy", "answer": {"kind": "choice", "options": options}}
+        return SimpleNamespace(id=f"bc-u3-chain-t1e-{number:03d}", data=data)
+
+    items = [variant(number) for number in range(1, 41)]
+    report = Report()
+    _shape(SimpleNamespace(path="x", of=lambda origin: items), report)
+    found = "\n".join(map(str, report.problems))
+    assert ("picking the longest finds 19.0 of 40 keys (limit 18.2)" in found) is refused
+    assert "shortest" not in found

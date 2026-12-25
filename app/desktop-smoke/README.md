@@ -67,8 +67,9 @@ Run the harness tests from `app/` with `node --test desktop-smoke/*.test.mjs`.
 
 `trainer.mjs` drives the same development AppImage for the native bridge of ADR 0010 section 3.7: the message
 fallback under the unchanged policy, the private store, the GTK folder chooser (answered with `xdotool`), the sync
-folder, and what a relaunch from a second copy of the AppDir keeps. `tools/desktop-linux.sh smoke` runs it after the
-shell checks, with the same options:
+folder, and what a relaunch from a second copy of the AppDir keeps. It then empties the Trainer's files and goes through
+the screens as a new learner: dismiss the folder chooser, answer one question, restart the app, continue the set with
+that answer counted, and save the answers to Downloads, where the file must be `trainer-log-<day>.jsonl`. `tools/desktop-linux.sh smoke` runs it after the shell checks, with the same options:
 
 ```sh
 dbus-run-session -- node desktop-smoke/trainer.mjs --appdir <extracted AppImage> --webkit-driver <wrapper>

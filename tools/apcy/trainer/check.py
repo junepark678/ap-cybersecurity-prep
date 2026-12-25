@@ -2,8 +2,8 @@
 
 Each problem names the file, the line and the item. The checks are the schemas, the rules a schema
 cannot express, the repository's safety, registry and style checks, the locks, the blind solves and
-the near-duplicate comparison. Template variants are proved by the template engine, so the slower
-text checks read one variant of each level.
+the near-duplicate comparison. The template engine proves every variant's key and shape; the rules
+on what a learner reads run here over every variant too.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from apcy.dupes import trainer as similar
 from apcy.guard import APP_MARKS
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import format_path, validator
-from apcy.trainer import lock, review
+from apcy.trainer import distract, lock, review
 from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml
 from apcy.versioned import MATH_DELIMITER, enterable_numeric_key
 
@@ -119,6 +119,8 @@ STATS_MINIMUM = 20
 RW_TARGET = 60  # hand-written questions for each Reading and Writing skill (ADR 0010 section 2.8)
 LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
 LONGEST_KEY_PERCENT = 35
+# A " / " that is not between two digits.
+RUN_IN = re.compile(r"(?<!\d) / | / (?!\d)")
 # The repository's own limit for Cybersecurity keys, counted over a unit as for the drills.
 CYBER_LONGEST_KEY_PERCENT = content_lint.KEY_LONGEST_LIMIT_PERCENT
 NAME_WORD = r"[A-Z][a-zé]+(?:[-’'][A-Z]?[a-zé]+)?"
@@ -205,11 +207,6 @@ def namespace(skill: Skill) -> str:
     return f"trainer-u{skill.id.split('-')[1]}" if skill.program == "cy" else "trainer"
 
 
-def _text_items(skill: Skill) -> list[Item]:
-    """The items whose text the content checks read."""
-    return [i for i in skill.items if i.origin != "template" or i.id.endswith("-001")]
-
-
 def lint_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, list[Segment]]]:
     """Trainer text for `apcy lint safety` and `apcy registry check`."""
     if not (root / "trainer/skills.json").is_file():
@@ -219,8 +216,7 @@ def lint_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, l
     for skill in bank.skills.values():
         # Drills are read where they live, under study/drills, by the same commands.
         for origin, name in (("authored", "items.yaml"), ("template", None)):
-            segments = [s for i in _text_items(skill) if i.origin == origin
-                        for s in item_segments(i.data)]  # fmt: skip
+            segments = [s for i in skill.of(origin) for s in item_segments(i.data)]
             if segments:
                 path = skill.directory / name if name else skill.directory
                 yield ContentFile(namespace(skill), skill.directory, "trainer", path), segments
@@ -240,6 +236,9 @@ class Rules:
 
     def __post_init__(self) -> None:
         self.errors: list[str] = []
+        # Strings already found clean, as (namespace, text, how it is read): the
+        # variants of a template repeat most of theirs.
+        self.clean: set[tuple] = set()
         self.registry = content_lint.load_registry(self.root, self.errors)
         self.lexicon = content_lint.load_lexicon(self.root, self.registry)
         self.denied = content_lint.load_denylist(self.root)
@@ -568,11 +567,21 @@ def _text_rules(
     rules: Rules, skill: Skill, segments: list[Segment], relative: str
 ) -> Iterator[str]:
     """The repository's safety, registry and broken-text checks."""
-    denied = rules.trainer_denied if namespace(skill) == content_lint.TRAINER else rules.denied
+    space = namespace(skill)
+    keys = [(space, s.text, s.ctx, s.file_field, s.inline_code) for s in segments]
+    unread = [s for s, key in zip(segments, keys, strict=True) if key not in rules.clean]
+    found = list(_read_text(rules, space, unread, relative))
+    if not found:
+        rules.clean.update(keys)
+    yield from found
+
+
+def _read_text(rules: Rules, space: str, segments: list[Segment], relative: str) -> Iterator[str]:
+    denied = rules.trainer_denied if space == content_lint.TRAINER else rules.denied
     yield from content_lint.segment_safety(segments, relative, rules.lexicon, denied)
     if rules.registry:
         yield from content_lint.segment_ownership(
-            rules.registry, namespace(skill), segments, relative, rules.lexicon, rules.leaks
+            rules.registry, space, segments, relative, rules.lexicon, rules.leaks
         )
     for segment in segments:
         problems = content_lint.broken_text(segment.text)
@@ -643,6 +652,7 @@ def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
 
 
 def _balance(bank: Bank, skill: Skill, report: Report) -> None:
+    _shape(skill, report)
     path = f"{skill.path}/items.yaml"
     if skill.program == "cy":
         unit = [
@@ -672,6 +682,45 @@ def _balance(bank: Bank, skill: Skill, report: Report) -> None:
             )
 
 
+def _run_in_choices(lists: Iterator[tuple[str, Any]]) -> Iterator[str]:
+    """The paragraphs of a worked example that hold choices run together with " / "."""
+    for field, value in lists:
+        if field.startswith("worked["):
+            for here, block in blocks.iter_blocks(value, field):
+                text = str(block.get("text", ""))
+                if block.get("type") == "paragraph" and len(RUN_IN.findall(text)) > 1:
+                    yield here
+
+
+def _shape(skill: Skill, report: Report) -> None:
+    """A template's keys win at no rule of shape in ``distract.RULES`` more often than chance
+    explains, at any level or over all of them (ADR 0010, C33): at most n/4 + 3·√(3n)/4 of n."""
+    asked: dict[tuple[str, str], list[list]] = defaultdict(list)
+    for item in skill.of("template"):
+        answer = item.data["answer"]
+        if answer["kind"] != "choice":
+            continue
+        options = sorted(answer["options"], key=lambda option: not option["correct"])
+        template = item.id.rsplit("-", 2)[1][:-1]  # bc-u3-chain-t1e-001 is of t1
+        for level in (item.data["difficulty"], "all levels"):
+            asked[template, level].append([option["content"] for option in options])
+    for (template, level), questions in asked.items():
+        count = len(questions)
+        limit = count / 4 + 3 * (3 * count) ** 0.5 / 4
+        for rule, score in distract.RULES:
+            wins = 0.0
+            for options in questions:
+                scores = score(options)
+                if scores[0] == max(scores):  # the key is first; a tie is shared
+                    wins += 1 / scores.count(scores[0])
+            if wins > limit:
+                report.add(
+                    f"{skill.path}/items.yaml",
+                    f"{template} {level}: picking {rule} finds {wins:.1f} of {count} keys "
+                    f"(limit {limit:.1f})",
+                )
+
+
 def _check_sheet(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None:
     sheet = skill.sheet
     path = f"{skill.path}/sheet.yaml"
@@ -695,6 +744,8 @@ def _check_sheet(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None
     if words > KEY_IDEA_WORDS:
         report.add(path, f"key_idea: {words} words (limit {KEY_IDEA_WORDS})")
     lists, strings = _sheet_parts(sheet)
+    for field in _run_in_choices(iter(lists)):
+        report.add(path, f'{field}: give each choice its own paragraph instead of " / "')
     for field, message in _figures(skill, iter(lists)):
         report.add(path, f"{field}: {message}")
     if skill.program != "cy":
@@ -725,12 +776,13 @@ def check_skill(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None:
         traps = {str(trap.get("id")) for trap in _rows(skill.sheet.get("traps"))}
     seen: set[str] = set()
     position = 0
-    for item in _text_items(skill):
+    for item in skill.items:
         problems: list[tuple[str, str]] = []
         if item.origin == "authored":
             problems += schema.get(position, [])
             position += 1
-        else:
+        elif item.origin == "drill" or item.id.endswith("-001"):
+            # The engine holds every variant to the pack schema as it proves it.
             document = {"schema_version": 1, "skill": skill.id, "items": [item.data]}
             problems += [
                 (format_path(where[2:]), message)
@@ -762,7 +814,9 @@ def check_skill(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None:
                     item.line,
                 )
         if item.origin != "drill":  # the repository gates read study/drills where it lives
-            report.problems += _text_rules(rules, skill, item_segments(item.data), item.path)
+            # A variant has no file and line of its own, so the message names it.
+            where = f"{item.path}: {item.id}" if item.origin == "template" else item.path
+            report.problems += _text_rules(rules, skill, item_segments(item.data), where)
     if skill.sheet is not None:
         _check_sheet(rules, bank, skill, report)
     lock.check_lock(bank, skill, report)
@@ -862,7 +916,7 @@ def style_errors(root: Path) -> list[str]:
     rules = Rules(root)
     errors = list(report.problems)
     for skill in bank.skills.values():
-        for item in _text_items(skill):
+        for item in skill.items:
             if item.origin == "drill":
                 continue
             where = f"{item.path}: {item.id}"

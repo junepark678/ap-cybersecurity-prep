@@ -1,12 +1,12 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, choiceGestures, type AnnotationStore, type ChoiceContext } from '../../annotations';
-import { Icon } from '../../components';
+import { choiceBox, Icon, onChoiceKey } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
 import type { HighlightStop } from '../../render/plan';
 import { t, text } from '../../text/catalogue';
-import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } from './model';
+import { blocksOf, OPTION_IDS, scopeId, type Question } from './model';
 
 export interface ChoicesProps {
   question: Question;
@@ -72,9 +72,6 @@ export function useChoiceGestureCleanup(exam: string, number: number) {
 /** The custom property the choice grid reads for its row count: one row per option letter (#341). */
 const CHOICE_ROWS = '--choice-rows';
 
-/** The key a handler reads: by name, or by physical code where an engine reports Unidentified (ADR 0002 section 5). */
-const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.code : event.key);
-
 /**
  * A row's outer control while elimination mode is on (UI-CHOICE-09, UI-ELM-02, UI-ELM-03): our strike icon button on a
  * choice that stands, the bold underlined text Undo on a struck one. It is its own Tab stop and Enter or Space activates
@@ -101,20 +98,6 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * and the keyboard still choose at once. The screen's `read` gives the rule the store's state at each click.
  */
 export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, read, stop, focusChoice, onFocusChoice, onLeave, choiceRef, optionContent }: ChoiceGroupProps) {
-  const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
-    // A nested scrolling table owns its own navigation keys.
-    if (event.target !== event.currentTarget) return;
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const target = moveFocus(keyName(event), index, letters.length);
-    if (target !== null) {
-      event.preventDefault();
-      focusChoice(target);
-    } else if (isChooseKey(event) && !event.shiftKey) {
-      // Space would scroll the band and Enter could repeat: both only choose, once per press.
-      event.preventDefault();
-      if (!event.repeat && !readOnly) onChoose(option);
-    }
-  };
   /** The question's state with its strikes in letter order, so two reads with nothing changed between them compare equal. */
   const state = (): ChoiceState => {
     const now = read();
@@ -154,23 +137,19 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       const checked = option === selected;
       const struck = eliminated.includes(option);
       return <div key={option} class={`ChoiceRow${struck ? ' ChoiceRow--eliminated' : ''}`} data-row={option}>
-        <div ref={(element: HTMLDivElement | null) => {
-          choiceRef?.(index, element);
-          choiceGestures.bind<ChoiceState>(element, binding);
-        }}
-          class={`Choice${checked ? ' Choice--selected' : ''}${struck ? ' Choice--eliminated' : ''}`} role="radio" aria-checked={checked}
-          aria-labelledby={`${scope}--letter ${scope}--text`} aria-describedby={struck ? `${scope}--state` : undefined}
-          tabIndex={index === stop ? 0 : -1} data-option={option}
-          onFocus={() => onFocusChoice(index)}
-          onKeyDown={onKeyDown(index, option)}
-          onClick={(event: MouseEvent) => {
-            // A drag, Shift-click, double or triple click that selects words for Annotate is not a choice. Choosing a
-            // struck choice restores and selects it in one action (DEC-35); the screen sends one command.
-            if (!readOnly) choiceGestures.choose(event, () => onChoose(option));
-          }}>
-          <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
-          <div class="Choice__text" id={`${scope}--text`}>{content}</div>
-        </div>
+        {choiceBox({
+          block: 'Choice', scope, option, badge: option, checked, struck, describedBy: struck ? `${scope}--state` : undefined,
+          tabIndex: index === stop ? 0 : -1, content,
+          boxRef: (element: HTMLDivElement | null) => {
+            choiceRef?.(index, element);
+            choiceGestures.bind<ChoiceState>(element, binding);
+          },
+          onFocus: () => onFocusChoice(index),
+          onKeyDown: event => onChoiceKey(event, index, letters.length, focusChoice, readOnly ? undefined : () => onChoose(option)),
+          // A drag, Shift-click, double or triple click that selects words for Annotate is not a choice. Choosing a
+          // struck choice restores and selects it in one action (DEC-35); the screen sends one command.
+          onClick: event => { if (!readOnly) choiceGestures.choose(event, () => onChoose(option)); },
+        })}
         {/* UI-CHOICE-09: the thin dark line across the row, from just left of the box to just right of it. */}
         {struck ? <span class="ChoiceRow__strike" aria-hidden="true" /> : null}
         {struck ? <span id={`${scope}--state`} hidden>{text.choiceEliminated}</span> : null}

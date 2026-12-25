@@ -1,43 +1,49 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
-import { Button, Notice, Page, SetPlaceholder, StartScreen, TrainerLayout } from '../screens/trainer';
+import { nativeBridge, type NativeBridge } from '../native';
+import type { DeviceHost, PrivateStore } from '../native/types';
+import { Button, createSheetMemory, FocusScreen, Goals, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, MOCK_PROGRAMS, Notice, outlook, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useSetClock, Welcome, wholeList,
+  type Asked, type FinishedMocks, type SheetMemory, type SyncSetup } from '../screens/trainer';
+import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
-import { fakeEventLog, fakeLearner } from '../trainer/fakes';
-import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerEvent, TrainerIndex } from '../trainer/types';
-import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
+import { openEventLog } from '../trainer/log';
+import { foldLearner } from '../trainer/model';
+import { programsWithQuestions } from '../trainer/picker';
+import { hasPrefs, latestPrefs } from '../trainer/prefs';
+import { createSetController, type SetController, type Step } from '../trainer/set';
+import { webPrivateStore } from '../trainer/store-web';
+import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
-/** What the Trainer runs on. `index` is null when the build carries no questions; `pack` reads one group's questions. */
-export interface TrainerBackend { index: TrainerIndex | null; pack: TrainerPackLoader['pack']; log: EventLog; fold: FoldLearner; clock(): number }
+/** What the Trainer runs on. `pack` reads one group's questions. */
+export interface TrainerBackend {
+  /** The questions, and the set that runs over them. Both are null when the build carries no questions. */
+  index: TrainerIndex | null;
+  sets: SetController | null;
+  pack: TrainerPackLoader['pack'];
+  log: EventLog;
+  /** From `openSyncSetup`, whose `log` is then the one above. None in a browser, which has no sync folder. */
+  sync?: SyncSetup;
+  /** The device the app runs on. None in a browser. */
+  device?: DeviceHost;
+  fold: FoldLearner;
+  clock(): number;
+}
 
 const NOW_TICK_MS = 60_000;
 
 const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
-/** Reads the choices and the open sets only, until `foldLearner` (#529) takes its place: every skill counts as new. */
-export const foldChoices: FoldLearner = (lines, index) => {
-  const state = fakeLearner(index);
-  for (const { raw, dev, t } of lines) {
-    const event = JSON.parse(raw) as TrainerEvent;
-    if (event.type === 'prefs') state.prefs = { programs: event.programs, minutes: event.minutes, stars: event.stars };
-    if (event.type === 'set_start') {
-      const { set, mode, minutes, program, skills } = event;
-      state.openSets.set(dev, { plan: { set, mode, minutes, program, skills }, done: [], lastT: t });
-    }
-    if (event.type === 'set_end' && state.openSets.get(dev)?.plan.set === event.set) state.openSets.delete(dev);
-  }
-  return state;
-};
+const timeZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-let windowLoader: TrainerPackLoader | undefined;
-let windowLog: EventLog | undefined;
 /**
- * One loader and one log for the window. The log is in memory until the log (#528) and the private store (#537) exist.
- * A fault in the index other than there being none rejects, and the loader reads the file again when asked again.
+ * Opens the bank, the log and the set over them. Inside the app the log is in the app's own files and sync runs over
+ * it; a browser keeps the log in its storage and has no sync folder. The app never falls back to the browser's storage:
+ * a store that does not open rejects, as does a fault in the index other than there being none.
  */
-export async function openBackend(loader: TrainerPackLoader = (windowLoader ??= createTrainerPackLoader())): Promise<TrainerBackend> {
-  windowLog ??= fakeEventLog(Date.now, randomHex(8), { name: 'Browser', platform: 'web', app: '0.1.0', tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
+export async function openBackend(loader: TrainerPackLoader, native: NativeBridge | null, storage: Storage): Promise<TrainerBackend> {
   let index: TrainerIndex | null = null;
   try {
     const read = await loader.index();
@@ -46,23 +52,60 @@ export async function openBackend(loader: TrainerPackLoader = (windowLoader ??= 
     // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
     if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
   }
-  return { index, pack: loader.pack, log: windowLog, fold: foldChoices, clock: Date.now };
+  const clock = Date.now;
+  const over = (store: PrivateStore, log: EventLog): TrainerBackend => ({
+    index, pack: loader.pack, log, fold: foldLearner, clock,
+    sets: index && createSetController({ log, store, index, fold: foldLearner, clock, random: randomHex }),
+  });
+  if (!native) {
+    const store = webPrivateStore(storage);
+    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: '0.1.0', tz: timeZone() })));
+  }
+  const { store, folder, device } = native;
+  const { name, platform, app } = await device.info();
+  const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app, tz: timeZone() }));
+  const sync = openSyncSetup({ log, store, folder, platform, clock, createSync });
+  return { ...over(store, sync.log), sync, device };
+}
+
+let opened: Promise<TrainerBackend> | undefined;
+/**
+ * One log, one sync and one running set for the window, however often the Trainer is opened: an answer that could not be
+ * saved yet outlives a visit to Home, and sync goes on there. What failed to open is opened anew when asked again.
+ */
+function openForWindow(): Promise<TrainerBackend> {
+  opened ??= openBackend(createTrainerPackLoader(), nativeBridge(), localStorage);
+  opened.catch(() => { opened = undefined; });
+  return opened;
 }
 
 /**
  * The Trainer: its history, its learner's state and the screen for the place it is at. `onHome` is given where the
- * exam app surrounds it; the phone app has none, and there it does not take focus as it opens.
+ * exam app surrounds it; the phone app has none, and there it does not take focus as it opens. `saveFile` saves a text
+ * as a file: the exam app's way to do so, which the Trainer alone does not have. `mocks` reads its finished attempts.
  */
-export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome?: () => void; open?: () => Promise<TrainerBackend>; nav?: TrainerNav }) {
+export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav: given }: {
+  onHome?: () => void; saveFile?: (text: string, name: string) => void; mocks?: FinishedMocks; open?: () => Promise<TrainerBackend>; nav?: TrainerNav;
+}) {
   const [nav] = useState(() => given ?? createTrainerNav(onHome));
   const [place, setPlace] = useState(nav.place);
   const [backend, setBackend] = useState<TrainerBackend | 'opening' | 'failed'>('opening');
   const root = useRef<HTMLDivElement>(null);
   const arrived = useRef(!!onHome);
+  const list = useRef(wholeList());
+  const asked = useRef<Asked>({ prefs: null, tried: null, held: false });
+  const [memory] = useState(createSheetMemory);
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
   useLayoutEffect(() => bindBack(nav), [nav]);
-  useLayoutEffect(() => nav.subscribe(() => { arrived.current = true; setPlace(nav.place()); }), [nav]);
+  useLayoutEffect(() => nav.subscribe(() => {
+    arrived.current = true;
+    const at = nav.place();
+    // The lists of skills and of sheets are as they were left for whoever comes back to them, also after a set. Another destination ends that.
+    if (isDestination(at) && at !== 'skills') list.current.left = wholeList().left;
+    if (isDestination(at) && at !== 'sheets') leaveSheets(memory);
+    setPlace(at);
+  }), [nav]);
   useEffect(() => {
     const title = document.title;
     document.title = trainerText.area;
@@ -72,27 +115,108 @@ export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome
   const attempt = () => { setBackend('opening'); open().then(setBackend, () => setBackend('failed')); };
   useEffect(attempt, []);
 
-  // Each arrival puts focus on the page's heading, also when the page it arrived at has just finished opening.
-  useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
+  // Each arrival puts focus on the page's heading, or on the control the page names for a return to it, also when the page it arrived at has just finished opening.
+  useLayoutEffect(() => {
+    if (arrived.current) (root.current?.querySelector<HTMLElement>('[data-arrive]') ?? root.current?.querySelector('h1'))?.focus({ preventScroll: true });
+  }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  return <TrainerLayout rootRef={root} at={place === 'set' ? null : place} onGo={nav.go} onHome={onHome}>
+  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || isGoals(place) ? 'settings' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
+  return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
-      : place === 'start' || place === 'set' ? backend.index ? <Sets key={place} backend={backend} index={backend.index} nav={nav} place={place} /> : message(trainerText.noQuestions)
-      : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
+      : place === 'start' || place === 'set' || isSheetPlace(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+        : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} mocks={mocks} asked={asked.current} />
+        : <>
+          {backend.device && staysOn(place) ? <Awake device={backend.device} /> : null}
+          {place === 'set' ? <Running key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} memory={memory} /> : <>
+            {isInSet(place) ? <SetClock sets={backend.sets} /> : null}
+            <Sheets index={backend.index} log={backend.log} sets={backend.sets} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
+              startSet={(choice, steps) => startSet(backend.sets!, nav, choice, steps)} />
+          </>}
+        </>
+      : place === 'settings' ? <SettingsScreen programs={backend.index ? programsWithQuestions(backend.index) : []} log={backend.log} sync={backend.sync ?? null} clock={backend.clock} mocks={!!mocks && !!backend.index && programsWithQuestions(backend.index).some(program => MOCK_PROGRAMS.includes(program))} onOpen={nav.go} />
+      : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
+      : place === 'join' ? <JoinScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
+      : isGoals(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+        : <Goals key={place} place={place} index={backend.index} log={backend.log} clock={backend.clock} mocks={mocks} go={nav.go} back={nav.back} resumable={backend.sets.resumable}
+          startPlacement={async program => { if (!await openPlacement(backend, program)) throw new Error('no set was started'); nav.go('set'); }} />
+      : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+        : <Progress place={place} index={backend.index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
+          pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={saveFile} openSheet={skill => nav.go(`sheet/${skill}`)} />
+      : null}
   </TrainerLayout>;
 }
 
-/** Start and the running set, over the learner's state as the log gives it. */
-function Sets({ backend, index, nav, place }: { backend: TrainerBackend; index: TrainerIndex; nav: TrainerNav; place: 'start' | 'set' }) {
+/** Where the learner reads or thinks for longer than a screen waits: a question, a focus session and a sheet. */
+const staysOn = (place: Place): boolean => place === 'set' || isInSet(place) || place.startsWith('sheet/');
+
+/** Keeps the screen on while such a page is open and in view. Where that cannot be had, the screen goes off as it always does. */
+function Awake({ device }: { device: DeviceHost }) {
+  useEffect(() => {
+    const keep = (on: boolean) => { void device.keepAwake(on).catch(() => {}); };
+    const read = () => keep(!document.hidden);
+    read();
+    document.addEventListener('visibilitychange', read);
+    return () => { document.removeEventListener('visibilitychange', read); keep(false); };
+  }, [device]);
+  return null;
+}
+
+/** Reading about the trap of a question is time at its set. */
+function SetClock({ sets }: { sets: SetController }) {
+  useSetClock(sets);
+  return null;
+}
+
+/** The set on screen: a focus session, or any other. */
+function Running({ backend, index, sets, nav, memory }: { backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; memory: SheetMemory }) {
+  const { log, pack, clock } = backend;
+  const view = sets.view();
+  const props = {
+    sets, index, pack, onFlag: log.append.bind(log), onEnd: (set: string) => nav.go(`summary/${set}`), onLeave: () => { nav.back(); }, intercept: nav.intercept,
+    onTrap: (skill: string, trap: string) => nav.go(`trap/${skill}/${trap}`),
+  };
+  return view.phase !== 'idle' && view.plan.mode === 'focus'
+    ? <FocusScreen {...props} memory={memory} clock={clock} onRead={({ skill, rev }, ms) => log.append({ type: 'sheet', skill, rev, ms })} />
+    : <SetScreen {...props} />;
+}
+
+/** Begins a set in place of any open one, from a skill, a sheet or the end of another set. */
+async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]): Promise<void> {
+  await sets.retry();
+  if (!await sets.start(choice, steps)) throw new Error('no set was started');
+  nav.go('set');
+}
+
+/** Goes on with the open placement of that program, or begins one. A set with nothing left to ask ends as it is continued. */
+async function openPlacement({ sets, log }: TrainerBackend, program: Program): Promise<boolean> {
+  if (!sets) return false;
+  await sets.retry();
+  const plan = (await sets.resumable())?.plan;
+  if (plan?.mode === 'placement' && plan.program === program) return await sets.resume() || sets.view().phase === 'ended';
+  return sets.start({ mode: 'placement', minutes: latestPrefs(log.lines()).minutes, program, skills: [] });
+}
+
+/** Start, over the learner's state as the log gives it. For one who has not begun it is the first run. */
+function Start({ backend, index, sets, nav, mocks, asked }: {
+  backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; mocks?: FinishedMocks; asked: Asked;
+}) {
   const { log, fold, clock } = backend;
   const [version, setVersion] = useState(0);
   const [now, setNow] = useState(clock);
-  useEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
+  // Before the first paint: a change just after it must not be missed.
+  useLayoutEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
   useEffect(() => { const tick = setInterval(() => setNow(clock()), NOW_TICK_MS); return () => clearInterval(tick); }, [clock]);
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
-  const own: OpenSet | undefined = state.openSets.get(log.dev);
+
+  // The controller also counts the draft's time, which the log does not hold.
+  const [open, setOpen] = useState<OpenSet | null | undefined>(undefined);
+  useLayoutEffect(() => {
+    let here = true;
+    void sets.resumable().catch(() => null).then(found => { if (here) setOpen(found); });
+    return () => { here = false; };
+  }, [sets, version, now]);
 
   // The choice holds for this visit even if it could not be saved.
   const [chosen, setChosen] = useState<number | null>(null);
@@ -103,29 +227,43 @@ function Sets({ backend, index, nav, place }: { backend: TrainerBackend; index: 
   function choose(value: number) {
     setChosen(value);
     setFailed(null);
-    const prefs: Prefs = { ...state.prefs, minutes: value };
-    log.append({ type: 'prefs', ...prefs }).catch(() => setFailed('lengthFailed'));
+    log.append({ type: 'prefs', minutes: value }).catch(() => setFailed('lengthFailed'));
   }
-  /** Writes the start of a quick set, after the end of the one it replaces. The set controller (#530) takes this over. */
-  async function start() {
+  /** Opens the set that `opening` puts on screen. One at a time, so a second tap opens nothing twice. */
+  async function begin(opening: () => Promise<boolean>, place: 'set' | 'placement' = 'set') {
     if (starting.current) return;
     starting.current = true;
     setFailed(null);
-    try {
-      if (own) await log.append({ type: 'set_end', set: own.plan.set, reason: 'left', ms: 0 });
-      await log.append({ type: 'set_start', set: randomHex(16), mode: 'quick', minutes, program: null, skills: [] });
-      nav.go('set');
-    } catch {
-      setFailed('startFailed');
-    } finally {
-      starting.current = false;
-    }
+    const begun = await opening().catch(() => false);
+    starting.current = false;
+    if (begun) nav.go(place); else setFailed('startFailed');
   }
+  // An answer that could not be saved is tried once more first: no set starts over it.
+  const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
+  // A set with nothing left to ask ends as it is continued, and the set screen leads to its end.
+  const resume = () => begin(async () => await sets.resume() || sets.view().phase === 'ended');
 
-  if (place === 'set' && own) return <SetPlaceholder plan={own.plan} onLeave={() => { nav.back(); }} />;
-  return <StartScreen state={state} index={index} device={log.dev} now={now} minutes={minutes}
-    notice={failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={start}>{startText[failed]}</Notice> : null}
-    onMinutes={choose} onStart={() => { void start(); }} onContinue={() => nav.go('set')} onSettings={() => nav.go('settings')} />;
+  const fresh = isNew(log.lines(), state) && startWords(outlook(state, index, now), minutes) !== null;
+  const programs = programsWithQuestions(index);
+  const finished = useMemo(() => fresh && mocks ? mocks.finished(programs) : [], [fresh, mocks]);
+  /** What the notice tries again: the way that was last taken. */
+  const again = useRef<() => unknown>(start);
+  const go = (way: () => unknown) => { again.current = way; void way(); };
+  const notice = failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={() => again.current()}>{startText[failed]}</Notice>
+    : <SyncNotice sync={backend.sync ?? null} clock={clock} onOpen={() => fresh && (backend.sync?.view().pass?.folder ?? 'off') === 'off' ? join() : nav.go('sync')} />;
+  const join = () => { asked.held = true; nav.go('join'); };
+  if (fresh) {
+    const used = usedMocks(log.lines());
+    return <Welcome state={state} index={index} lines={log.lines()} now={now} programs={programs} asked={asked} sync={backend.sync ?? null}
+      mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
+      // What the page asks about has its answer once goals have arrived, also when it is their arrival that closes the page.
+      onSave={async change => { if (!hasPrefs(log.lines())) await log.append(change); }}
+      onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); }))}
+      onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
+      onOpen={place => place === 'join' ? join() : nav.go(place)} />;
+  }
+  return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice}
+    onMinutes={choose} onStart={() => go(start)} onContinue={() => go(resume)} onSettings={() => nav.go('settings')} />;
 }
 
 /** Draws the Trainer alone, as the phone app does. The result's `back` is what Android's Back calls (#543). */

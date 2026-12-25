@@ -15,6 +15,10 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `app-icon.svg` | Application icon: identifies the practice app on the desktop, in the taskbar and in installers. |
 | `accessibility.svg` | Assistive Technology: opens the view aids, such as the line reader. |
 | `backspace.svg` | Delete back: removes the character before the caret, or the selected characters. |
+| `band-building.svg` | Building: a block filled halfway up, for a skill that is getting better. |
+| `band-new.svg` | New: a small ring, unlike the blocks of the other three, for a skill with too few answers to judge. |
+| `band-shaky.svg` | Shaky: a block tipping over, for a skill that is often wrong. |
+| `band-solid.svg` | Solid: a full block, for a skill that is usually right. |
 | `battery.svg` | Battery: shows device charge in a status readout. |
 | `bold.svg` | Bold: makes the selected response text bold. |
 | `bookmark.svg` | Mark for Review: toggles the review mark on a question; outline when unmarked, filled when marked. |
@@ -45,6 +49,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `more.svg` | More: opens the menu of further tools and options. |
 | `move.svg` | Move panel: drags a floating panel by its title bar, or moves it with the arrow keys. |
 | `paste.svg` | Paste: inserts the clipboard text at the caret. |
+| `pause.svg` | Pause: stops the clock of a focus session and covers the page until the learner goes on. |
 | `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
 | `plus.svg` | Add: adds a new empty entry, such as a calculator expression. |
 | `redo.svg` | Redo: reapplies the change that was undone. |
@@ -55,6 +60,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `sheets.svg` | Sheets: opens the list of focus sheets. |
 | `skills.svg` | Skills: opens the list of skills, weakest first. |
 | `special-characters.svg` | Special characters: opens the picker of symbols to insert at the caret. |
+| `star.svg` | Star: keeps a skill among the starred ones; outline when not starred, filled when starred. |
 | `start.svg` | Start: opens the Trainer page that begins a set. |
 | `strike.svg` | Eliminate choice: crosses out one answer choice while elimination mode is on. |
 | `subscript.svg` | Subscript: lowers the selected response text. |

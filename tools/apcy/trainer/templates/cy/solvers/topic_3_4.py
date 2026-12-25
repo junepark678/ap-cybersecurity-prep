@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from apcy.trainer.template import Printed
+from apcy.trainer.template import Printed, plain_text
 
 
 def _number(address: str) -> tuple[int, ...]:
@@ -60,13 +60,22 @@ def _first(rules: list[dict], packet: dict) -> dict:
     raise ValueError("no rule matches the packet")
 
 
-def packet_trace(q: Printed) -> str:
+def _judged(q: Printed, pattern: str, truth: tuple[str, ...]) -> list[str]:
+    """The options whose words say what the walk found."""
+    return [
+        identifier
+        for identifier, content in q.options
+        if re.fullmatch(pattern, plain_text(content)).groups() == truth
+    ]
+
+
+def packet_trace(q: Printed) -> list[str]:
     packet, rules = _read(q)
     rule = _first(rules, packet)
-    return f"Rule {rule['Rule']}: {rule['Action']}"
+    return _judged(q, r"Rule (\d+): (Allow|Deny)", (rule["Rule"], rule["Action"]))
 
 
-def rule_order(q: Printed) -> str:
+def rule_order(q: Printed) -> list[str]:
     packet, rules = _read(q)
     move = re.match(r"Move rule (\d+) immediately before rule (\d+)\.", q.stem[-1]["text"])
     before = _first(rules, packet)
@@ -79,7 +88,8 @@ def rule_order(q: Printed) -> str:
         if label != moving:
             moved.append(order[label])
     after = _first(moved, packet)
-    return (
-        f"Before: rule {before['Rule']}, {before['Action']}. "
-        f"After: rule {after['Rule']}, {after['Action']}."
+    return _judged(
+        q,
+        r"Before: rule (\d+), (Allow|Deny)\. After: rule (\d+), (Allow|Deny)\.",
+        (before["Rule"], before["Action"], after["Rule"], after["Action"]),
     )

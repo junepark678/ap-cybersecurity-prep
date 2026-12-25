@@ -6,6 +6,7 @@ import { validateTrainerEventShape } from '../content/generated/validators';
 import { explain } from './explain';
 import { fakeEventLog, fakeLearner } from './fakes';
 import { DAY, dueReason, foldLearner, type FoldedState } from './model';
+import { defaultPrefs, type PrefsChange } from './prefs';
 import type { Difficulty, Line, NewEvent, Skill, TrainerIndex } from './types';
 
 const PC = 'a1a1a1a1a1a1a1a1', PHONE = 'b2b2b2b2b2b2b2b2';
@@ -34,8 +35,8 @@ function answer(at: number, ok: boolean, d: Difficulty = 'm', over: Over = {}): 
   const { skill: of = S, item = `${of}-s${String(n % 900 + 100)}`, rev = 1, set = hex(n), dev = PC, seq, given = 'a' } = over;
   return line({ type: 'answer', set, n: 1, item, rev, skill: of, d, kind: 'choice', given, ok: given !== null && ok, ms: 1000, why: 'weak' }, at, dev, seq);
 }
-const evidence = (at: number, ok: boolean, d: Difficulty, over: { id?: string; dev?: string; seq?: number; skill?: string } = {}): Line =>
-  line({ type: 'evidence', id: over.id ?? hex(1_000_000 + made), attempt: 'mock-1', question: `q${made}`, skill: over.skill ?? S, d, ok },
+const evidence = (at: number, ok: boolean, d: Difficulty | null, over: { id?: string; dev?: string; seq?: number; skill?: string; taken?: number | null } = {}): Line =>
+  line({ type: 'evidence', id: over.id ?? hex(1_000_000 + made), attempt: 'mock-1', form: 'mock', question: `q${made}`, skill: over.skill ?? S, d, ok, taken: over.taken ?? null },
     at, over.dev, over.seq);
 const reset = (scope: string, upto: Record<string, number>, at = 0): Line => line({ type: 'reset', scope, upto }, at, PC, 10_000 + made);
 
@@ -199,6 +200,17 @@ describe('what is not counted', () => {
     expect(state.skills.get(S)).toMatchObject({ n: 2, misses: 1 });
   });
 
+  it('weighs mock evidence of unknown level as medium, says so, and does not look at when the mock was taken', () => {
+    const log = (d: Difficulty | null, taken: number | null) => [true, false, true, false].flatMap((ok, i) => [
+      evidence(i * DAY, ok, d, { id: hex(9_000_000 + i), taken }), answer(i * DAY + 1, !ok, 'h', { item: `${S}-s0${i + 1}`, set: hex(8_000_000 + i) })
+    ]);
+    // The records are the same but for the two fields, so the states may differ only in the level of the last miss.
+    const known = fold(log('m', null)), unknown = fold(log(null, T0 - 400 * DAY));
+    expect(text(unknown).replace(/"d":null/g, '"d":"m"')).toBe(text(known));
+    expect(facts(unknown)).toEqual(facts(known));
+    expect(explain(fold([evidence(0, false, null)]), S, T0).lastMiss).toEqual({ t: T0, d: null, mock: true });
+  });
+
   it('counts mock evidence held twice once, as the line that wins the merge', () => {
     const id = hex(77);
     const early = evidence(0, true, 'm', { id, dev: PHONE, seq: 2 }), late = evidence(DAY, true, 'm', { id, dev: PC, seq: 9 });
@@ -265,13 +277,17 @@ describe('the rest of the state', () => {
     expect(recent.slice(-3)).toEqual(['cy', 'bc', 'bc']);
   });
 
-  it('takes the latest preferences whole', () => {
-    const prefs = (at: number, minutes: number, stars: string[]) => {
-      const on = { on: true, exam: null };
-      return line({ type: 'prefs', programs: { cy: { on: false, exam: '2027-05-03' }, bc: on, 'sat-rw': on, 'sat-math': on }, minutes, stars }, at);
-    };
-    const state = fold([prefs(9, 10, [S]), prefs(1, 20, [])]);
-    expect(state.prefs).toMatchObject({ minutes: 10, stars: [S], programs: { cy: { on: false, exam: '2027-05-03' } } });
+  it('applies the goals field by field, in the order of their stamps', () => {
+    const prefs = (at: number, change: PrefsChange, dev = PC) => line({ type: 'prefs', ...change }, at, dev);
+    expect(fold([]).prefs).toEqual(defaultPrefs());
+    const state = fold([
+      prefs(9, { minutes: 10, stars: { [S]: true, [FAR]: false } }), prefs(1, { minutes: 20, programs: { cy: { on: false }, bc: { exam: '2027-05-03' } } }),
+      prefs(5, { programs: { cy: { exam: '2027-05-12' }, bc: { on: false } }, stars: { [FAR]: true, [NEAR]: true } }, PHONE)
+    ]);
+    const { programs } = defaultPrefs();
+    expect(state.prefs).toEqual({
+      programs: { ...programs, cy: { on: false, exam: '2027-05-12' }, bc: { on: false, exam: '2027-05-03' } }, minutes: 10, stars: [NEAR, S]
+    });
     expect(Object.keys(state.prefs)).toEqual(['programs', 'minutes', 'stars']);
   });
 

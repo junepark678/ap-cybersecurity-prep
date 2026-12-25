@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
 # Android APK pipeline (#541): builds unsigned arm64 and x86_64 APKs in a pinned
 # Debian container under rootless Podman, and boots one on an emulator.
-# Usage: tools/android.sh image|fetch|build|install|smoke
+# Usage: tools/android.sh image|fetch|build|dev|install|smoke
 #   image    download and verify the pinned tools, build the container
 #   fetch    one-time dependency fetch: a full build with network access
 #   build    the same build with no network; APKs land in $APCY_ANDROID_CACHE/out
+#   dev      for work on an emulator: an x86_64 debug APK, with no network, that
+#            builds on what the last `dev` run left and is installed on
+#            $ANDROID_SERIAL when that is set
 #   install  sign with a local debug key and install on the emulator $ANDROID_SERIAL
 #   smoke    install, start, and check the page, Back and the log
+# `fetch` and `build` start from fresh sources and compile both processor types:
+# they are the release build, and show that it can be repeated. `dev` proves
+# nothing of that kind. Its APK is debuggable and its webview can be inspected,
+# so it goes on no phone. After its first run a change to Kotlin alone compiles
+# no Rust.
 # The source is exported from the files git tracks, as they are in the checkout.
 # Release signing is separate (#544); no key enters the container.
 # After changing a Gradle dependency, refresh the committed checksums with these
@@ -56,11 +64,47 @@ step_build() { run_build 1 --network=none; }
 
 adb() { "$SDK/platform-tools/adb" "$@"; }
 
-step_install() {
+only_an_emulator() {
   : "${ANDROID_SERIAL:?set ANDROID_SERIAL to the emulator, see adb devices}"
   # A debug-signed install on a phone would have to be uninstalled, progress and
   # all, before a release-signed one. Phones get their APK from #544.
   [ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1 ] || { echo "$ANDROID_SERIAL is not an emulator" >&2; return 1; }
+}
+
+# sign_and_install UNSIGNED SIGNED
+sign_and_install() {
+  local key=$CACHE/debug.keystore
+  [ -f "$key" ] || keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey \
+    -dname "CN=Android Debug" -keyalg RSA -keysize 2048 -validity 10000
+  "$SDK/build-tools/36.0.0/apksigner" sign --ks "$key" --ks-pass pass:android --out "$2" "$1"
+  if [ -n "${ANDROID_SERIAL:-}" ]; then
+    only_an_emulator
+    adb install -r "$2"
+  fi
+}
+
+step_dev() {
+  local dev=$CACHE/dev
+  exec 9>"$CACHE/.lock"
+  flock 9
+  mkdir -p "$dev"/{src,out}
+  # The kept copy follows the checkout: what git no longer tracks goes, the rest
+  # is copied with its times, so that only changed files are compiled again. In
+  # place: a replaced file would change its folder's time, and cargo watches some.
+  git -C "$ROOT" ls-files -z -- app | LC_ALL=C sort -z > "$dev/files.new"
+  if [ -f "$dev/files" ]; then
+    LC_ALL=C comm -z -23 "$dev/files" "$dev/files.new" | (cd "$dev/src" && xargs -0 -r rm -f --)
+  fi
+  mv "$dev/files.new" "$dev/files"
+  tar -C "$ROOT" --null -T "$dev/files" -cf - | tar -C "$dev/src" --overwrite -xf -
+  rm -f "$dev/out"/*.apk
+  podman run --rm --pull=never --network=none -v "$dev/src:/work" -v "$CACHE/deps:/cache" -v "$dev/out:/out" \
+    -e CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" "$TAG" sh /work/app/scripts/android/dev.sh
+  sign_and_install "$dev/out/app-x86_64-debug.apk" "$dev/out/app-x86_64-dev.apk"
+}
+
+step_install() {
+  only_an_emulator
   local abi arch
   abi=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
   case $abi in
@@ -68,12 +112,7 @@ step_install() {
     arm64-v8a) arch=arm64 ;;
     *) echo "no APK for $abi" >&2; return 1 ;;
   esac
-  local key=$CACHE/debug.keystore apk=$CACHE/out/app-$arch-debug-signed.apk
-  [ -f "$key" ] || keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey \
-    -dname "CN=Android Debug" -keyalg RSA -keysize 2048 -validity 10000
-  "$SDK/build-tools/36.0.0/apksigner" sign --ks "$key" --ks-pass pass:android --out "$apk" \
-    "$CACHE/out/app-$arch-release-unsigned.apk"
-  adb install -r "$apk"
+  sign_and_install "$CACHE/out/app-$arch-release-unsigned.apk" "$CACHE/out/app-$arch-debug-signed.apk"
 }
 
 # Waits for TEXT on screen, the web page's text included.
@@ -115,6 +154,6 @@ step_smoke() {
 }
 
 case ${1:-} in
-  image | fetch | build | install | smoke) "step_$1" ;;
-  *) echo "usage: tools/android.sh image|fetch|build|install|smoke" >&2; exit 2 ;;
+  image | fetch | build | dev | install | smoke) "step_$1" ;;
+  *) echo "usage: tools/android.sh image|fetch|build|dev|install|smoke" >&2; exit 2 ;;
 esac

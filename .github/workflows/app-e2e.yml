@@ -34,6 +34,10 @@ jobs:
           node-version-file: app/.node-version
           cache: pnpm
           cache-dependency-path: app/pnpm-lock.yaml
+      # trainer-journey.spec.ts compiles the Trainer's question bank of a release.
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          enable-cache: true
       - name: Install dependencies and build app
         working-directory: app
         run: pnpm install --frozen-lockfile && pnpm build

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Trainer's commands in the real development AppImage (ADR 0010 section 3.7): the message fallback under the
 // unchanged policy, the private store, the GTK folder chooser, the folder, and what survives a relaunch from another
-// AppDir. Run it beside smoke.mjs, under Xvfb and a D-Bus session bus; `tools/desktop-linux.sh smoke` does.
+// AppDir. Then a learner's first answer through the screens themselves, over a restart, and the file of answers saved to Downloads. Run it beside smoke.mjs, under Xvfb and a D-Bus session bus; `tools/desktop-linux.sh smoke` does.
 //
 //   node desktop-smoke/trainer.mjs --appdir <extracted AppImage> --webkit-driver <wrapper> [--artifacts-dir <dir>]
 //
@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import {
-  cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, symlinkSync, writeFileSync,
+  cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync,
 } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
@@ -122,12 +122,8 @@ async function refused(code, command, args) {
 const text = async (kind, path) => (await call(`trainer_${kind}_read`, { path, offset: 0, max: 10_000 })).text;
 const sizes = async (kind) => Object.fromEntries((await call(`trainer_${kind}_list`)).map((entry) => [entry.path, entry.size]));
 
-/** Run the folder chooser and answer it with real key events. */
-async function pick(keys) {
-  await client.execute(`
-    window.__apcyPick = null;
-    window.__TAURI_INTERNALS__.invoke('trainer_folder_pick').then(
-      (value) => { window.__apcyPick = { value }; }, (error) => { window.__apcyPick = { error }; });`);
+/** Answer the open folder chooser with real key events. */
+async function answerChooser(keys) {
   const { stdout } = await run('xdotool', ['search', '--sync', '--onlyvisible', '--name', '^Choose the sync folder$'], { env: profile.env, timeout: 15_000 });
   const window = stdout.split('\n')[0];
   await sleep(500);
@@ -136,7 +132,29 @@ async function pick(keys) {
     await run('xdotool', [verb, ...rest], { env: profile.env, timeout: 15_000 });
     await sleep(500);
   }
+}
+
+async function pick(keys) {
+  await client.execute(`
+    window.__apcyPick = null;
+    window.__TAURI_INTERNALS__.invoke('trainer_folder_pick').then(
+      (value) => { window.__apcyPick = { value }; }, (error) => { window.__apcyPick = { error }; });`);
+  await answerChooser(keys);
   return until(() => client.execute('return window.__apcyPick'), 'the folder chooser to answer');
+}
+
+/** The element that XPath finds, once it is there. */
+const shown = (xpath) => until(async () => (await client.findElements('xpath', xpath))[0], xpath);
+const click = async (xpath) => client.clickElement(await shown(xpath));
+const heading = (words) => shown(`//h1[normalize-space()="${words}"]`);
+const button = (words) => `//button[normalize-space()="${words}"]`;
+const openTrainer = async () => { await click(button('Open the Trainer')); await heading('Trainer'); };
+
+/** The answers in the learner's own log, read from the disk. */
+function answersOnDisk() {
+  const own = join(profile.dataFolder, 'trainer/own');
+  const lines = readdirSync(own).flatMap((name) => readFileSync(join(own, name), 'utf8').trimEnd().split('\n'));
+  return lines.map((line) => JSON.parse(line)).filter(({ type }) => type === 'answer');
 }
 
 const results = [];
@@ -270,15 +288,80 @@ async function main() {
     assert.deepEqual(readdirSync(join(profile.dataFolder, 'trainer')).sort(), ['device.json', 'draft.json', 'own']);
   });
 
+  // From here on the screens write the files, for a learner who has none yet.
+  await close();
+  rmSync(join(profile.dataFolder, 'trainer'), { recursive: true });
+  await launch(appDir);
+
+  await check('trainer.journey-no-folder', async () => {
+    await openTrainer();
+    await click(button('Settings'));
+    await click('//li[@class="SettingsRow"]/button');
+    await heading('Sync');
+    await click(button('Choose folder'));
+    await answerChooser([['key', 'Escape']]);
+    await shown(button('Choose folder'));
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+    await click(button('Start'));
+    await heading('Trainer');
+  });
+
+  let answered;
+  await check('trainer.journey-answer', async () => {
+    await click('//button[starts-with(@aria-label, "Start 5 minutes")]');
+    await heading('Question 1');
+    const field = '//*[@role="radio" and @data-option] | //div[@class="TrainerQuestion"]//input';
+    const answer = await shown(field);
+    // The screen takes a tap this soon after a new question for a slip.
+    await sleep(500);
+    if (await client.elementProperty(answer, 'tagName') === 'INPUT') await client.sendKeys(answer, '1');
+    else await client.clickElement(answer);
+    await click(button('Check'));
+    // The explanation comes once the answer is saved.
+    await shown('//h2[normalize-space()="Explanation"]');
+    answered = answersOnDisk();
+    assert.equal(answered.length, 1);
+  });
+
+  await check('trainer.journey-restart', async () => {
+    await close();
+    await launch(appDir);
+    await openTrainer();
+    await click('//button[@aria-label="Continue, 1 done"]');
+    await heading('Question 2');
+    assert.deepEqual(answersOnDisk(), answered);
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+  });
+
+  await check('trainer.journey-export', async () => {
+    await click(button('Leave'));
+    await heading('Trainer');
+    await click(button('Skills'));
+    await click(button('Activity'));
+    await click(button('Save to Downloads'));
+    // The shell's stage in Downloads is hidden, and the file appears under its public name only when it is whole.
+    const saved = () => readdirSync(profile.downloads).filter((name) => !name.startsWith('.'));
+    await until(() => saved().length, 'the file in Downloads');
+    const [name, ...others] = saved();
+    assert.match(name, /^trainer-log-\d{4}-\d{2}-\d{2}\.jsonl$/);
+    assert.deepEqual(others, []);
+    const own = join(profile.dataFolder, 'trainer/own');
+    const log = readdirSync(own).sort().map((file) => readFileSync(join(own, file), 'utf8')).join('');
+    assert.equal(readFileSync(join(profile.downloads, name), 'utf8'), log);
+  });
+
   await check('trainer.no-page-error', async () => {
     await close();
-    const [first, second] = problems.violations;
+    const [first, ...later] = problems.violations;
     assert.deepEqual(first, [], 'the first launch logged its one refusal before the fallback check, and nothing after');
-    // The second launch logs the refused ipc:// request of its first command, and nothing else.
-    assert.ok(second.length >= 1 && second.length <= 2, JSON.stringify(second));
-    for (const violation of second) {
-      assert.equal(violation.directive, 'connect-src');
-      assert.match(violation.blocked, /^ipc:\/\/localhost\/trainer_/);
+    // Each later launch logs the refused ipc:// request of its first command, and nothing else.
+    assert.equal(later.length, 3);
+    for (const refusals of later) {
+      assert.ok(refusals.length >= 1 && refusals.length <= 2, JSON.stringify(refusals));
+      for (const violation of refusals) {
+        assert.equal(violation.directive, 'connect-src');
+        assert.match(violation.blocked, /^ipc:\/\/localhost\/trainer_/);
+      }
     }
     assert.deepEqual(problems.errors, []);
   });

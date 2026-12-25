@@ -17,14 +17,18 @@ from apcy.drills.network import NETWORK, POLICY, SEPARATOR
 from apcy.drills.network import read as drill_read
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Reject, Template, paragraph, table
-from apcy.trainer.templates.cy._drill import drawn
+from apcy.trainer.templates.cy._drill import drawn, local
 from apcy.trainer.templates.cy.solvers import topic_3_4 as solvers
 from apcy.verify.helpers import firewall as fw
 
 SKILL = "cy-3-4"
+NAMES = {"10.42.": "10.63."}  # unit 3's block in registry/scenarios.yaml
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 TOTALS = {"easy": (4,), "medium": (5,), "hard": (7, 8)}  # rows in a trace table
 SWAP_ROWS = {"medium": 5, "hard": 6}
 PORTS = (22, 53, 80, 123, 443, 993, 8080, 8443)  # the drill's
+# A packet asks for a service that uses that protocol on that port; a rule may name any pair.
+SERVICES = {("TCP", port) for port in PORTS if port != 123} | {("UDP", p) for p in (53, 123, 443)}
 HEADER = ("Rule", "Action", "Direction", "Protocol", "Port", "Source")
 _ANSWER = re.compile(r"rule (\d+) — (Allow|Deny)")
 
@@ -49,6 +53,10 @@ def _blocks(text: str) -> list:
 def _read(text: str) -> tuple[fw.Packet, list[fw.Rule]]:
     packet = fw.parse_packet(text.splitlines()[0], whole=True)
     return packet, fw.parse_rule_table(list(HEADER), _rows(text))
+
+
+def _served(packet: fw.Packet) -> bool:
+    return (packet.protocol, packet.port) in SERVICES
 
 
 def _differences(rule: fw.Rule, packet: fw.Packet) -> list[str]:
@@ -95,7 +103,11 @@ def _trace_table(rng: Random, total: int, position: int, plain: bool) -> str:
     """A packet and ``total`` rules of which the one in ``position`` decides. Every other row
     matches or fails in exactly one column, and one below it matches with the other action."""
     for _ in range(100):
-        text, _solution = drawn(rng, NETWORK["packet-trace"], lambda *_: True)
+        text, _solution = drawn(
+            rng,
+            NETWORK["packet-trace"],
+            lambda found, _: _served(fw.parse_packet(found.splitlines()[0], whole=True)),
+        )
         description = text.splitlines()[0]
         packet, rules = _read(text)
         hits = [row[2:] for row, rule in zip(_rows(text), rules) if rule.matches(packet)]
@@ -126,6 +138,7 @@ def _trace_table(rng: Random, total: int, position: int, plain: bool) -> str:
     raise Reject("no table without an unreachable row")
 
 
+@local(NAMES)
 def packet_trace(rng: Random, level: str) -> Draft:
     rank = rng.randint(1, 4)  # of the key's rule number among the four offered
     total = rng.choice(TOTALS[level])
@@ -190,6 +203,8 @@ def _move(rng: Random, level: str, decides: bool):
             packet, rules = drill_read(body)
         except DrillReject:
             continue
+        if not _served(packet):
+            continue
         labels = [str(rule.number) for rule in rules]
         moving, target = (labels.index(label) for label in re.findall(r"\d+", task))
         first = rules.index(fw.evaluate(rules, packet).rule)
@@ -200,6 +215,7 @@ def _move(rng: Random, level: str, decides: bool):
     raise Reject("no drill draw gives this kind of move")
 
 
+@local(NAMES)
 def rule_order(rng: Random, level: str) -> Draft:
     decides = rng.random() < 0.5
     body, task, packet, rules, moving, target = _move(rng, level, decides)
@@ -290,6 +306,7 @@ def _template(key: str, levels: tuple[str, ...], draw, solve, seconds: int, dril
         lo=("3.4.B",),
         code="2.C",
         drill=drill,
+        author=AUTHOR,
     )
 
 

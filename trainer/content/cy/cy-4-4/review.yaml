@@ -1,0 +1,130 @@
+schema_version: 1
+skill: cy-4-4
+reviews:
+- item: cy-4-4-s01
+  rev: 1
+  hash: ab997adc62dd918f728460b30162ab333c4af454bfac5b4acef53948137fdca2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; system logs may record installation activity, but the file does not specify the
+    operating system or logging configuration, so the exact record is not guaranteed.'
+  ruling: null
+- item: cy-4-4-s03
+  rev: 1
+  hash: 0a1a4e449271143fba472cb9eafffa9e5aa573260552876050e6b362a67d657d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; all accounts in the copied password database have exposed hashes regardless of
+    observed sign-ins; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s04
+  rev: 1
+  hash: 15d44d97e1385eff73a6234120041b8487b94992607a9ad487c51e9d6f73cb81
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; abanks had not badged in since Friday, unlike the other users whose Wednesday or
+    Tuesday locations match their known work; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s05
+  rev: 1
+  hash: cdc15c2f21f75be6f513ab003a3169f09f03d91affd0fb6c0291df49d05ba7e3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the remote helper is the only running program not on the approved list; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-4-s07
+  rev: 1
+  hash: 8ab49b4a44bd9801915bcf616dd4fd520afd0c9158bfb5c60489739efbf09cba
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; hybrid on two costs 16 and signature on ten costs 30, totaling 46 within the 50
+    budget; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s08
+  rev: 1
+  hash: 4d9f0a5bd203b14a62910e8e88f32b7be7e05f55750c8bfeead126bdde54aa82
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; reports have already been gathered and the account already has administrator rights,
+    but upload has not happened; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s10
+  rev: 1
+  hash: e8fc9237d3df599391679f71be87e878be0b9635d18d4a00efc47a59ec82eaf9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the known laptop VPN exits through the listed foreign address, explaining the
+    second successful sign-in; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s02
+  rev: 1
+  hash: 28d1a62dece044186ee4d6aee368e6bae3db026f7212b8e06b38ed64077af8f2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; anomaly-based detection can identify behavior not represented by known signatures,
+    so switching gives up that advantage; the question is clear.'
+  ruling: null
+- item: cy-4-4-s06
+  rev: 1
+  hash: e306ba996d121f6d2a3d0c8c952f9a93de83b65a41171e24adcc48bd3b6300a4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; EDR provides endpoint monitoring and shared visibility across PCs for the technician;
+    wording is clear.'
+  ruling: null
+- item: cy-4-4-s09
+  rev: 1
+  hash: 5e95358c8f389072f7a6032d1b0a8c6eb79587bebd796921bd64fd1d4f010d3f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the program ran under the account after sign-out despite no later sign-in, task
+    or service; the log supports unlogged account use, not a malware classification.'
+  ruling: null
+- item: cy-4-4-t1e-030
+  rev: 1
+  hash: b6bcb6357acf16b82bee4fad1650cc9e85750bf4c694fa5c99348b9b50f061e3
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-4-4-t1h-027
+  rev: 1
+  hash: 56ab298ded0d1b034c1b413c193ff0d49f7816d7495ffc4f079b6ffa2e2eb931
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: cy-4-4-t1m-031
+  rev: 1
+  hash: f8a29d42bf79b182ae850652c49e116ddda2a7934a889486b0cd56746f53d46b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null

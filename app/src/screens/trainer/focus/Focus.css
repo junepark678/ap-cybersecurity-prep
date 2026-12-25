@@ -1,0 +1,57 @@
+@layer screens {
+  /* Beginning a focus session (#533). */
+  .Trainer .FocusSetup .TrainerPage__body > .FocusSetup__about { font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+  .FocusSetup .TrainerPage__body { display: grid; align-content: start; gap: var(--trainer-space-3); }
+  .FocusSetup .TrainerPage__body .TrainerPage__action { padding: 0; }
+  .FocusSkills { display: grid; min-width: 0; max-width: var(--trainer-measure); margin: 0; padding: 0; border: 0; }
+  .FocusSkills legend { margin-bottom: 12px; padding: 0; font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
+  .FocusSkills .TrainerList { margin-top: var(--trainer-space-2); }
+  .FocusSkills .TrainerList > li { display: block; padding: 0; }
+  .FocusSkill { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0; cursor: pointer; }
+  .FocusSkill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .FocusSkill__box { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1.5px solid var(--trainer-edge-ink); border-radius: 6px; background: var(--colour-page); }
+  .FocusSkill:has(:checked) .FocusSkill__box { border-color: var(--colour-accent); background: var(--colour-accent); color: var(--colour-page); }
+  .FocusSkill__box .Icon { width: 18px; height: 18px; }
+  .FocusSkill__title { overflow-wrap: anywhere; }
+  .FocusSkill__title small { display: block; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+  .FocusSkill:has(:checked) .FocusSkill__title { font-weight: var(--weight-medium); }
+  .FocusSkill__title small { font-weight: var(--weight-regular); }
+  .FocusSkill__need { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+  .FocusSkill:has(:disabled) { color: var(--trainer-ink-quiet); cursor: default; }
+  .FocusSkill:has(:disabled) .FocusSkill__box { border-color: var(--trainer-rule); background: var(--trainer-quiet); }
+  .FocusSkill:has(:focus-visible) { outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; border-radius: var(--focus-radius); }
+  .Trainer .FocusSkills__more { padding-top: 11px; color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
+  .Trainer .FocusSkills__more:empty { display: none; }
+  .SetBlock--idle .SetButton { cursor: default; }
+
+  /* During one. */
+  .FocusClock { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--trainer-touch); height: var(--trainer-touch);
+    border-radius: var(--trainer-radius-small); color: var(--trainer-ink-quiet); }
+  .FocusClock .Icon { width: 18px; height: 18px; }
+  .FocusClock > .Icon:first-child { width: 22px; height: 22px; }
+  .FocusClock__time { color: var(--colour-ink); font-variant-numeric: tabular-nums; font-weight: var(--weight-medium); }
+  .FocusClock button { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+  .TrainerPage__trailing:has(.FocusClock) { gap: 8px; }
+  .TrainerPage__trailing .TrainerCorner[aria-disabled] { color: var(--trainer-rule); cursor: default; }
+  .SheetPage--session .TrainerPage__trailing { margin-right: -12px; }
+  .TrainerSet .TrainerPage__trailing > .TrainerCorner { margin-right: -12px; }
+
+  /* A stop in it: one sentence and what to do next. */
+  .Trainer .FocusStop.TrainerPage { --side: max(var(--edge), calc((100% - var(--trainer-measure)) / 2));
+    padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
+  .FocusStop .TrainerPage__action { display: grid; gap: 12px; }
+  .FocusStop .TrainerPage__action > .TrainerButton--quiet { width: 100%; max-width: var(--trainer-measure); border-radius: var(--trainer-radius); }
+
+  @media (hover: hover) {
+    .FocusSkill:not(:has(:disabled)):hover { background: var(--trainer-quiet); }
+    .FocusClock:hover { background: var(--trainer-quiet); }
+  }
+  @media (min-width: 1200px) and (min-height: 481px) {
+    .FocusSetup .TrainerPage__body { grid-template: auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; }
+    .FocusSetup .FocusSkills { grid-area: 1 / 2 / 3 / 3; }
+  }
+  @media (forced-colors: active) {
+    .FocusSkill:has(:checked) .FocusSkill__box { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+    .FocusSkill:has(:disabled), .TrainerPage__trailing .TrainerCorner[aria-disabled] { color: GrayText; }
+  }
+}

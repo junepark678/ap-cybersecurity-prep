@@ -13,18 +13,24 @@ export function serializeAttempt(snapshot: AttemptSnapshot, revision: number | n
   return JSON.stringify({ format, version: 1, revision, examId, examHash, snapshot, results });
 }
 
-export function downloadAttempt(json: string) {
-  const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+/** `name` is what a browser calls the file. The desktop shell takes the marked link and names the file itself. */
+function download(text: string, name: string, marker: 'attempt-export' | 'trainer-log-export') {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   try {
     const link = document.createElement('a');
-    link.href = url + '#attempt-export';
-    link.download = 'practice-attempt.json';
+    link.href = `${url}#${marker}`;
+    link.download = name;
     link.click();
   } finally {
     // The host may consume the URL after the click returns.
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 }
+
+export const downloadAttempt = (json: string, name = 'practice-attempt.json') => download(json, name, 'attempt-export');
+
+/** The Trainer's log, one record to a line. */
+export const downloadTrainerLog = (lines: string, name: string) => download(lines, name, 'trainer-log-export');
 
 export type ImportError = 'attemptInvalid' | 'attemptVersion' | 'attemptUnknownExam' | 'attemptExamChanged' |
   'attemptRevision' | 'attemptLocked' | 'attemptConflict' | 'attemptInUse' | 'attemptConfirm';

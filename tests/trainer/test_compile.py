@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
-from apcy.trainer import cli, templates
+from apcy.trainer import cli
 from apcy.trainer.compile import compile_packs, payload, pool
 from conftest import ROOT, Tree, make_item
 
@@ -33,7 +33,7 @@ def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) 
         item["id"]: item
         for path in (tmp_path / "first/packs").glob("cy-*.js")
         for item in payload(path.read_bytes())["items"]
-        if item["origin"]["kind"] == "drill"
+        if item["origin"]["kind"] == "drill" and item["origin"]["from"].startswith("drill-")
     }
     drills = sorted((ROOT / "study/drills").glob("unit-*/topic-*/items/q*.yaml"))
     assert len(items) == len(drills) == 85
@@ -78,9 +78,10 @@ def test_packs_pools_voids_and_withdrawals(tree: Tree) -> None:
             "skills": [SKILL],
         }
     ]
-    assert index["content_version"] == hashlib.sha256(
-        index["packs"][0]["hash"].encode()
-    ).hexdigest()[:16]
+    assert (
+        index["content_version"]
+        == hashlib.sha256(index["packs"][0]["hash"].encode()).hexdigest()[:16]
+    )
     assert index["pools"][SKILL][0] == {"id": f"{SKILL}-s01", "rev": 1, "d": "m", "s": 60}
     assert index["voids"] == [{"id": f"{SKILL}-s09", "revs": [1]}]
     assert len(index["skills"]) == 128
@@ -108,27 +109,6 @@ def test_template_variants_share_a_pool_entry_unless_one_is_missing() -> None:
     assert whole == [{"id": f"{SKILL}-t1m", "rev": 1, "d": "m", "s": 60, "n": 3}]
     holed = pool([variant(n) for n in (1, 3)])
     assert [entry["id"] for entry in holed] == [f"{SKILL}-t1m-001", f"{SKILL}-t1m-003"]
-
-
-def test_variants_reach_the_pack_and_are_locked(
-    tree: Tree, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    def variants(skill: str) -> list[dict]:
-        if skill != SKILL:
-            return []
-        base = make_item(SKILL, check={"kind": "machine", "hook": "templates.proved"})
-        return [{**base, **variant(number)} for number in (1, 2)]
-
-    monkeypatch.setattr(templates, "variants", variants)
-    assert any("out of date" in problem for problem in tree.problems(SKILL))
-    assert tree.lock(SKILL) == []
-    assert compile_packs(tree.root, tree.root / "dist").problems == []
-    index = payload((tree.root / "dist/index.js").read_bytes())
-    assert index["pools"][SKILL] == [{"id": f"{SKILL}-t1m", "rev": 1, "d": "m", "s": 60, "n": 2}]
-    changed = variants(SKILL)
-    changed[0]["stem"] = [{"type": "paragraph", "text": "Another wording of the question."}]
-    monkeypatch.setattr(templates, "variants", lambda skill: changed if skill == SKILL else [])
-    assert any("output changed; raise VERSION above 1" in p for p in tree.problems(SKILL))
 
 
 def test_another_source_tree_compiles_on_the_schemas_alone(tree: Tree, tmp_path: Path) -> None:

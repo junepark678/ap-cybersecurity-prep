@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
 import { trainerScript } from '../src/content/trainer-script.ts';
-import { bankSizes, FIXTURE_BANK } from './trainer-packs.mjs';
+import { bankSizes, FIXTURE_BANK, RELEASE_PROGRAMS } from './trainer-packs.mjs';
 
 const app = resolve(import.meta.dirname, '..');
 const repo = resolve(app, '..');
@@ -135,6 +135,13 @@ it('gives APCY_TRAINER_BANK no say in a release', () => {
   const given = release(complete, join(temporary, 'env ignored'), { of: ['sat-rw'], env: { APCY_TRAINER_BANK: FIXTURE_BANK } });
   expect(given.status, given.stderr).toBe(0);
 }, 60_000);
+
+it('names the finished programs to the AppImage pipeline, each with content for all of its skills', () => {
+  const run = spawnSync(process.execPath, ['scripts/trainer-packs.mjs', '--release-programs'], { cwd: app, encoding: 'utf8' });
+  expect(run.stdout).toBe('cy sat-rw\n');
+  const lacking = skills.filter(({ id, program }) => RELEASE_PROGRAMS.includes(program) && !existsSync(join(repo, 'trainer/content', program, id)));
+  expect(lacking).toEqual([]);
+});
 
 it('releases one finished program alone and refuses packs of any other', () => {
   const dist = join(temporary, 'one program');

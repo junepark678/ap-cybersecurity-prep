@@ -4,7 +4,8 @@ import {
   FOLDER_READ_PATH, PRIVATE_PATH, folderWritePath,
   type DeviceHost, type DeviceInfo, type Entry, type FolderState, type NativeError, type NativeFailure, type PrivateStore, type SyncFolder
 } from '../native/types';
-import type { DeviceDescription, EventLog, LearnerState, Line, NewEvent, NextPick, Pick, SkillState, TrainerIndex } from './types';
+import { defaultPrefs } from './prefs';
+import type { DeviceDescription, DeviceLog, LearnerState, Line, NewEvent, NextPick, Pick, SkillState, TrainerIndex } from './types';
 
 export const nativeFailure = (code: NativeError): NativeFailure => Object.assign(new Error(code), { code });
 
@@ -101,7 +102,7 @@ export function fakeDeviceHost(info: Partial<DeviceInfo> = {}): DeviceHost & { a
 const beats = (a: Line, b: Line): boolean =>
   a.t !== b.t ? a.t < b.t : a.dev !== b.dev ? a.dev < b.dev : a.raw < b.raw;
 
-export type FakeEventLog = EventLog & { dev: string; fail(code: NativeError | null): void };
+export type FakeEventLog = DeviceLog & { dev: string; fail(code: NativeError | null): void };
 const TEST_DEVICE: DeviceDescription = { name: 'Test device', platform: 'linux', app: '0.0.0', tz: 'UTC' };
 /**
  * A log that lives in memory, open and holding its `device` record. It stamps plainly: `t` is the clock, or one more
@@ -153,6 +154,11 @@ export function fakeEventLog(clock: () => number = () => 1, dev = '0000000000000
       write({ type: 'device', ...device });
       return log.dev;
     },
+    async rename(name) {
+      if (failure) throw nativeFailure(failure);
+      device = { ...device, name };
+      write({ type: 'device', ...device });
+    },
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; }
   };
   write({ type: 'device', ...device });
@@ -161,14 +167,13 @@ export function fakeEventLog(clock: () => number = () => 1, dev = '0000000000000
 
 /** The learner of an empty log: every skill of the index new, or as `known` says. */
 export function fakeLearner(index: TrainerIndex, known: Record<string, Partial<SkillState>> = {}): LearnerState {
-  const program = () => ({ on: true, exam: null });
   return {
     skills: new Map(index.skills.map(({ id }) => [id, {
       skill: id, n: 0, strength: 0.5, band: 'new', step: 0, dueAt: null, lastT: null, misses: 0, ...known[id]
     }])),
     groupRate: new Map(index.skills.map(({ group }) => [group, 0.5])),
     seen: new Map(), flagged: new Set(), recent: [],
-    prefs: { programs: { cy: program(), bc: program(), 'sat-rw': program(), 'sat-math': program() }, minutes: 5, stars: [] },
+    prefs: defaultPrefs(),
     openSets: new Map()
   };
 }
