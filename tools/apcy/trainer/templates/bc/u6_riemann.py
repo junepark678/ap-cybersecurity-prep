@@ -438,7 +438,6 @@ def _unequal_expression(rng: Random) -> Draft:
     u, v = rng.sample((2, 4, 6), 2)
     c = a + u
     b = c + v
-    mean = (u + v) // 2
     points = {"left": (a, c), "right": (c, b), "midpoint": ((a + c) // 2, (c + b) // 2)}
     kind = rng.choice(tuple(points))
     other = rng.choice([name for name in points if name != kind])
@@ -447,12 +446,12 @@ def _unequal_expression(rng: Random) -> Draft:
         p, q = points[name]
         return rf"{first} \cdot f({p}) + {second} \cdot f({q})"
 
-    own = "Each rectangle has its own width."
+    own = "Each rectangle has its own width: the two are swapped here."
     key = form(u, v, kind)
     wrong = [
-        (form(mean, mean, kind), own, WIDTH),
+        (form(v, u, kind), own, WIDTH),
         (form(u, v, other), TAKES[kind], SIDE),
-        (form(mean, mean, other), f"{own} {TAKES[kind]}", SIDE),
+        (form(v, u, other), f"{own} {TAKES[kind]}", SIDE),
     ]
     stem = [
         math(definite(a, b, "f(x)"), display=True),
@@ -468,77 +467,94 @@ def _unequal_expression(rng: Random) -> Draft:
     )
 
 
-GREATER = "It is greater than the integral."
-LESS = "It is less than the integral."
-EQUAL = "It equals the integral."
-OPEN = "That cannot be told from what is given."
-
-# (sum, property) -> +1 over, -1 under, 0 open
-VERDICT = {
-    ("left", "increasing"): -1,
-    ("left", "decreasing"): 1,
-    ("right", "increasing"): 1,
-    ("right", "decreasing"): -1,
-    ("trapezoidal", "concave up"): 1,
-    ("trapezoidal", "concave down"): -1,
-    ("midpoint", "concave up"): -1,
-    ("midpoint", "concave down"): 1,
+SUMS = ("left", "right", "midpoint", "trapezoidal")
+OVER = {
+    ("increasing", "greater"): "right",
+    ("increasing", "less"): "left",
+    ("decreasing", "greater"): "left",
+    ("decreasing", "less"): "right",
+    ("concave up", "greater"): "trapezoidal",
+    ("concave up", "less"): "midpoint",
+    ("concave down", "greater"): "midpoint",
+    ("concave down", "less"): "trapezoidal",
 }
 
 
-def _over_under(rng: Random, kinds: tuple, properties: tuple) -> Draft:
-    kind, prop = rng.choice(kinds), rng.choice(properties)
-    verdict = VERDICT.get((kind, prop), 0)
-    key = {1: GREATER, -1: LESS, 0: OPEN}[verdict]
+def _sides(rng: Random) -> tuple:
     a = rng.randint(-3, 4)
     b = a + rng.randint(2, 7)
-    n = rng.choice((3, 4, 5, 6, 8, 10))
-    ends = kind in ("left", "right")
-    rule = (
-        "A left or right sum is decided by whether f rises or falls."
-        if ends
-        else "A midpoint or trapezoidal sum is decided by how f bends."
-    )
-    words = {
-        GREATER: f"{rule} Sketch one subinterval.",
-        LESS: f"{rule} Sketch one subinterval.",
-        EQUAL: "A sum is exact only for special functions, and nothing here makes f one.",
-        OPEN: f"It can be told. {rule}",
-    }
-    if not verdict:
-        words = {text: f"{rule} What is given says nothing about that." for text in words}
-    wrong = [(text, words[text], SHAPE) for text in (GREATER, LESS, EQUAL, OPEN) if text != key]
-    stem = [
-        paragraph(
-            rf"The graph of \(f\) is {prop} for \({a} < x < {b}\), and \(f\) is positive."
-            if prop.startswith("concave")
-            else rf"The function \(f\) is {prop} and positive for \({a} < x < {b}\)."
-        ),
-        paragraph(
-            rf"What is true of a {kind} sum with {n} equal subintervals for "
-            rf"\(\int_{{{a}}}^{{{b}}} f(x)\,dx\)?"
-        ),
-    ]
-    steps = work(rule, rf"\text{{{key}}}") if False else [paragraph(rule), paragraph(key)]
-    return options(stem, key, wrong, rule, steps, words=True)
+    return a, b, rng.choice((3, 4, 5, 6, 8, 10)), rng.choice(("greater", "less"))
 
 
 def _monotone(rng: Random) -> Draft:
-    """Left and right sums: decided by rising or falling, not by bending."""
-    kind = rng.choice(("left", "right"))
-    prop = rng.choice(
-        ("increasing", "decreasing", "increasing", "decreasing", "concave up", "concave down")
+    """One property, one of the four sums it settles."""
+    prop = rng.choice(("increasing", "decreasing", "concave up", "concave down"))
+    a, b, n, way = _sides(rng)
+    key = OVER[prop, way]
+    ends = prop.endswith("ing")
+    rule = (
+        "Rising or falling decides the left and right sums, not the others."
+        if ends
+        else "Bending decides the trapezoidal and midpoint sums, not the others."
     )
-    return _over_under(rng, (kind,), (prop,))
+    wrong = [
+        (f"The {kind} sum", f"{rule} Sketch one subinterval.", SHAPE)
+        for kind in SUMS
+        if kind != key
+    ]
+    stem = [
+        paragraph(
+            rf"The graph of \(f\) is {prop} for \({a} < x < {b}\), and \(f\) is positive."
+            if not ends
+            else rf"The function \(f\) is {prop} and positive for \({a} < x < {b}\)."
+        ),
+        paragraph(
+            rf"Which sum with {n} equal subintervals is certain to be {way} than "
+            rf"\(\int_{{{a}}}^{{{b}}} f(x)\,dx\)?"
+        ),
+    ]
+    steps = [paragraph(rule), paragraph(f"It is the {key} sum.")]
+    return options(stem, f"The {key} sum", wrong, rule, steps, identity=f"{prop} {way}", words=True)
 
 
 def _bending(rng: Random) -> Draft:
-    """Midpoint and trapezoidal sums: decided by bending, not by rising or falling."""
-    kind = rng.choice(("midpoint", "trapezoidal"))
-    prop = rng.choice(
-        ("concave up", "concave down", "concave up", "concave down", "increasing", "decreasing")
+    """Both properties: one sum from the direction and one from the bend."""
+    moves = rng.choice(("increasing", "decreasing"))
+    bend = rng.choice(("concave up", "concave down"))
+    a, b, n, way = _sides(rng)
+    first, second = OVER[moves, way], OVER[bend, way]
+
+    def says(one: str, two: str) -> str:
+        return f"The {one} and {two} sums"
+
+    swap = {"left": "right", "right": "left", "midpoint": "trapezoidal", "trapezoidal": "midpoint"}
+    direction = f"For f {moves}, the {first} sum is the one {way} than the integral."
+    shape = f"For a graph that is {bend}, the {second} sum is the one {way} than the integral."
+    wrong = [
+        (says(swap[first], second), direction, SHAPE),
+        (says(first, swap[second]), shape, SHAPE),
+        (says(swap[first], swap[second]), f"{direction} {shape}", SHAPE),
+    ]
+    stem = [
+        paragraph(
+            rf"The function \(f\) is positive and {moves}, with a graph that is {bend}, for "
+            rf"\({a} < x < {b}\)."
+        ),
+        paragraph(
+            rf"Which two sums with {n} equal subintervals are certain to be {way} than "
+            rf"\(\int_{{{a}}}^{{{b}}} f(x)\,dx\)?"
+        ),
+    ]
+    steps = [paragraph(direction), paragraph(shape)]
+    return options(
+        stem,
+        says(first, second),
+        wrong,
+        "The direction settles one sum and the bend another.",
+        steps,
+        identity=f"{moves} {bend} {way}",
+        words=True,
     )
-    return _over_under(rng, (kind,), (prop,))
 
 
 def _order(rng: Random) -> Draft:
@@ -577,6 +593,7 @@ def _order(rng: Random) -> Draft:
         wrong,
         "The ends follow the direction, and T against I follows the bend.",
         work("Decide the two questions one at a time.", key),
+        identity=f"{rises} {up}",
     )
 
 
@@ -749,46 +766,58 @@ def _solve_unequal(q: Printed) -> list[str]:
     return right
 
 
-# Functions with a stated property, both ways in everything else.
+# Positive functions on [0, 1] with a stated direction and bend, and a straight line each way.
 SHAPES = {
-    "increasing": (
-        lambda t: mpmath.exp(3 * t),
+    ("increasing", "concave up"): (lambda t: mpmath.exp(3 * t), lambda t: t**2 + 1),
+    ("increasing", "concave down"): (
         lambda t: mpmath.sqrt(t + mpmath.mpf("0.001")),
-        lambda t: t + 1,
+        lambda t: 2 - (1 - t) ** 2,
     ),
-    "decreasing": (
-        lambda t: mpmath.exp(-3 * t),
+    ("decreasing", "concave up"): (lambda t: mpmath.exp(-3 * t), lambda t: (1 - t) ** 2 + 1),
+    ("decreasing", "concave down"): (
         lambda t: 2 - t**3,
-        lambda t: mpmath.sqrt(1.001 - t),
-    ),
-    "concave up": (
-        lambda t: mpmath.exp(3 * t),
-        lambda t: (t - 0.3) ** 2 + 1,
-        lambda t: mpmath.exp(-3 * t),
-    ),
-    "concave down": (
-        lambda t: 2 - (t - 0.3) ** 2,
-        lambda t: mpmath.sqrt(t + mpmath.mpf("0.001")),
-        lambda t: 3 - mpmath.exp(t),
+        lambda t: mpmath.sqrt(mpmath.mpf("1.001") - t),
     ),
 }
+SUMS_NAMED = ("left", "right", "midpoint", "trapezoidal")
+LINES = {"increasing": lambda t: t + 1, "decreasing": lambda t: 2 - t}
+BENDS = {"concave up": lambda t: (t - 0.5) ** 2 + 1, "concave down": lambda t: 2 - (t - 0.5) ** 2}
 
 
 def _solve_verdict(q: Printed) -> list[str]:
+    """Each named sum is tried on several functions that have what the question states."""
     said = plain_text(q.stem[:1])
-    prop = re.search(r"(increasing|decreasing|concave up|concave down)", said)[1]
+    stated = re.findall(r"increasing|decreasing|concave up|concave down", said)
     asked = re.fullmatch(
-        r"What is true of a (left|right|midpoint|trapezoidal) sum with (\d+) equal subintervals "
-        r"for .*",
+        r"Which (?:sum|two sums) with (\d+) equal subintervals (?:is|are) certain to be "
+        r"(greater|less) than .*",
         plain_text(q.stem[-1:]),
     )
-    kind, n = asked[1], int(asked[2])
-    signs = set()
-    for f in SHAPES[prop]:
-        gap = _sum(kind, f, 0, 1, n) - mpmath.quad(f, [0, 1])
-        signs.add(0 if abs(gap) < mpmath.mpf("1e-9") else int(mpmath.sign(gap)))
-    truth = {(1,): GREATER, (-1,): LESS, (0,): EQUAL}.get(tuple(sorted(signs)), OPEN)
-    return [name for name, content in q.options if plain_text(content) == truth]
+    n, way = int(asked[1]), asked[2]
+    moves = next((word for word in stated if word.endswith("ing")), None)
+    bend = next((word for word in stated if word.startswith("concave")), None)
+    tried = [
+        f
+        for (one, two), pair in SHAPES.items()
+        if moves in (None, one) and bend in (None, two)
+        for f in pair
+    ]
+    if bend is None:
+        tried.append(LINES[moves])
+    if moves is None:
+        tried.append(BENDS[bend])
+    sign = 1 if way == "greater" else -1
+    sure = {
+        kind
+        for kind in SUMS_NAMED
+        if all(sign * (_sum(kind, f, 0, 1, n) - mpmath.quad(f, [0, 1])) > 1e-9 for f in tried)
+    }
+    right = []
+    for name, content in q.options:
+        named = set(re.findall("|".join(SUMS_NAMED), plain_text(content)))
+        if named == sure:
+            right.append(name)
+    return right
 
 
 def _solve_order(q: Printed) -> list[str]:
@@ -824,7 +853,7 @@ def solve_choice(q: Printed):
         return _solve_expression(q)
     if question.endswith("Which sum is it?"):
         return _solve_named(q)
-    if question.startswith("What is true of a"):
+    if " certain to be " in question:
         return _solve_verdict(q)
     if question.endswith("Which order is right?"):
         return _solve_order(q)
@@ -845,6 +874,7 @@ TEMPLATES = [
         key="t2",
         version=1,
         levels=("easy", "medium", "hard"),
+        count={"easy": 40, "medium": 16, "hard": 12},
         draw=draw_choice,
         solve=solve_choice,
         est_seconds={"easy": 50, "medium": 70, "hard": 80},
@@ -887,6 +917,9 @@ CHECKS = {
         _graph_sum,
     ),
     "s04": when_asked(
-        r"What is the least \(n\) for which the two sums differ by less than 1?", _least_count
+        r"What is the least \(n\) for which the two sums differ by less than 1?",
+        _least_count,
+        r"Left and right Riemann sums with \(n\) equal subintervals are taken for "
+        r"\(\int_{0}^{4} f(x)\,dx\).",
     ),
 }
