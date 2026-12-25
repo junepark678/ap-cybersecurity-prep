@@ -1,0 +1,56 @@
+"""Machine checks of the hand-written topic 1.4 questions whose answer follows a printed rule.
+
+The topic has no template, so this file's name starts with ``_``. Each check reads the printed
+question and works it through by itself: tables of where facts are held or what an account asks
+for, dated records, and rule lists read from the top.
+"""
+
+from __future__ import annotations
+
+import re
+
+from apcy.trainer.template import plain_text
+
+
+def _text(q) -> str:
+    return plain_text(q.passage)
+
+
+def _lists(q) -> list[list[str]]:
+    return [block["items"] for block in q.passage if block["type"] == "list"]
+
+
+def _table(q) -> list[list[str]]:
+    (block,) = [b for b in q.passage if b["type"] == "table"]
+    return block["rows"]
+
+
+def _option(q, text: str) -> str:
+    found = [i for i, c in q.options.items() if plain_text(c) == text]
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} options read {text!r}")
+    return found[0]
+
+
+def _s17(q) -> str:
+    """How many details sit where anyone can read them."""
+    if "what anyone on the internet can read" not in _text(q):
+        raise ValueError("the passage no longer says what the tool gathers")
+    return str(sum(bool(re.search(r"\b(public|open)\b", where)) for _, where in _table(q)))
+
+
+def _s22(q) -> str:
+    """The three records in date order."""
+    (records,) = _lists(q)
+    names = {"a caller with": "copied-voice call", "a tool reads": "staff look-up",
+             "a “survey” caller": "voice sample"}
+    dated = []
+    for record in records:
+        day = int(re.match(r"June (\d+):", record)[1])
+        (name,) = [name for opening, name in names.items() if opening in record]
+        dated.append((day, name))
+    order = ", ".join(name for _, name in sorted(dated))
+    return _option(q, order[0].upper() + order[1:])
+
+
+CHECKS = {"s17": _s17, "s22": _s22}
