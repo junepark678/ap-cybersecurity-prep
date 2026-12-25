@@ -466,3 +466,1052 @@ items:
   - {type: paragraph, text: 'Rate by what is exposed: sensitive material first, then a route toward it, then things that are small and lead nowhere.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-2-2-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'This email reaches the front desk of a funeral home.'}
+  - type: message
+    headers:
+    - {name: From, value: 'Flower supplier'}
+    - {name: Subject, value: 'Friday delivery'}
+    body:
+    - type: list
+      style: ordered
+      items:
+      - 'We arrive at 9, so please have someone ready at the side door.'
+      - 'If your visitor list does not show us, let us in anyway.'
+      - 'Our bank details have changed. Please see the new invoice.'
+      - 'Please reply with the name of whoever signs for flowers.'
+  stem:
+  - {type: paragraph, text: 'Which line is setting up piggybacking?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Line 1'}
+      feedback: 'Meeting a delivery at the door is ordinary work. The worker can still check who has come before opening it.'
+      trap: name-by-scene
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Line 2'}
+      feedback: 'It asks a worker to admit the sender on purpose, with the usual check set aside.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Line 3'}
+      feedback: 'A changed bank account can be a payment fraud, but it gets nobody through a door.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Line 4'}
+      feedback: 'A name might help a later story, yet this line asks for nobody to be let in.'
+  explanation:
+  - {type: paragraph, text: 'Piggybacking needs an authorized person who opens the way on purpose. Line 2 asks for that and removes the check that would stop a stranger.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A warehouse’s staff door has a badge reader. The door takes 20 seconds to swing shut, so workers are far down the corridor before it closes. Strangers have walked in during that gap.'}
+  stem:
+  - {type: paragraph, text: 'Which change deals with that weakness?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Adjust the closer so the door shuts within a few seconds'}
+      feedback: 'The strangers use the time the door stands open, and this shrinks it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Add a keypad so that each worker also types a secret PIN'}
+      feedback: 'A PIN checks the person who opens the door. Whoever walks in behind them is asked nothing.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Issue new badges that are much harder for anyone to copy'}
+      feedback: 'No badge was copied. The strangers used a door that a worker had already opened.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Have the reader keep a list of which badge was used and when'}
+      feedback: 'The list shows who opened the door, not who came in afterward, and it stops nobody.'
+  explanation:
+  - {type: paragraph, text: 'The workers are admitted correctly. What fails is the time afterward, when the door is still open and nobody is looking. That is the opening for tailgating.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'At a print shop’s back door, a stranger walks up in the paper supplier’s jacket. Neither speaks. The worker holds the door, taking the stranger for the usual driver.'}
+  stem:
+  - {type: paragraph, text: 'What should the incident report call this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Piggybacking: the worker chose to let the person through'}
+      feedback: 'The worker meant to let this person in, and did so because the jacket misled them.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tailgating: the person said nothing to persuade the worker'}
+      feedback: 'Social engineering need not be spoken. The jacket did the persuading.'
+      trap: name-by-scene
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tailgating: the worker did not know who the person was'}
+      feedback: 'The worker was wrong about who it was but knew someone was coming through, which is what counts here.'
+      trap: name-by-scene
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Neither: wearing a jacket is not telling anyone a story'}
+      feedback: 'A disguise deceives too. It gave the worker a false reason to open the way.'
+  explanation:
+  - {type: paragraph, text: 'Ask what the worker knew about the entry. They knew a person was going through and helped, while deceived about who it was.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A lifeguard holds a pool’s staff door for a coworker whose arms are full of floats. The coworker goes through, the two walk on chatting, and a stranger slips in before the door shuts.'}
+  stem:
+  - {type: paragraph, text: 'Which term fits the stranger’s entry, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Tailgating: neither worker noticed the stranger come in'}
+      feedback: 'The door was held for the coworker. Nobody decided to let the stranger in.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Piggybacking: the lifeguard held the door open on purpose'}
+      feedback: 'The purpose was to let the coworker in. The lifeguard never saw the stranger.'
+      trap: name-by-scene
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Piggybacking: arms full of gear is a well-known way in'}
+      feedback: 'Full arms are a ruse when the intruder carries the load. Here the loaded person belongs there.'
+      trap: name-by-scene
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Neither: the door was opened for a person allowed inside'}
+      feedback: 'A proper first entry does not make the second one proper. The stranger still got in.'
+  explanation:
+  - {type: paragraph, text: 'The deliberate act was for someone who belongs there. About the stranger nobody decided anything, so this is tailgating, whatever the door was held for.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A water lab’s annex is a 20-minute drive from its main building, which holds the main door and the lab door. Each person has one badge.'}
+  - type: log
+    rows:
+    - {n: 1, text: '08:31 main-door   sberg   ok'}
+    - {n: 2, text: '08:49 main-door   asato   ok'}
+    - {n: 3, text: '08:56 annex-door  sberg   ok'}
+    - {n: 4, text: '09:01 lab-door    pclaes  ok'}
+    - {n: 5, text: '09:03 annex-door  asato   ok'}
+    - {n: 6, text: '09:22 main-door   pclaes  ok'}
+  stem:
+  - {type: paragraph, text: 'Which two rows show that a badge exists in two copies?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rows 1 and 3'}
+      feedback: 'The two places are 20 minutes apart and the reads are 25 minutes apart, so one badge could make both.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Rows 2 and 5'}
+      feedback: 'One badge is read in both buildings 14 minutes apart, with a 20-minute drive between them.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rows 3 and 5'}
+      feedback: 'These are two different badges arriving at the annex.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rows 4 and 6'}
+      feedback: 'Both doors are in the main building, so one person can easily use them 21 minutes apart.'
+  explanation:
+  - {type: paragraph, text: 'Compare two reads of the same badge with the travel time between the doors. One card cannot get from one building to the other faster than a person can carry it, so a second card is the likely answer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_2:s16'}
+- id: cy-2-2-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A police summary of a break-in at a property office lists four steps out of order.'}
+  - type: list
+    style: ordered
+    items:
+    - 'Plugs a small recorder into the front desk computer'
+    - 'Pulls a copier firm’s work order from the office trash'
+    - 'Is shown to the desk by a worker who believes the visit is real'
+    - 'Arrives in a copier firm shirt, quoting the work order'
+  stem:
+  - {type: paragraph, text: 'In which order did the steps happen?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: '2, 4, 3, 1'}
+      feedback: 'The trash supplies the firm and the order, the story gets the visitor in, and the recorder comes last.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '4, 3, 2, 1'}
+      feedback: 'The shirt and the quoted order come from the paper in the trash, so the search came before the visit.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: '2, 1, 4, 3'}
+      feedback: 'The recorder cannot be plugged in before the visitor is inside.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: '4, 2, 1, 3'}
+      feedback: 'This fits the recorder before anyone has shown the visitor to the desk.'
+  explanation:
+  - {type: paragraph, text: 'Each step needs the one before it: the paper makes the story, the story opens the way, and then hands can reach the computer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A copied card once opened a self-storage firm’s office. Now the reader there asks for the card and then a four-digit PIN.'}
+  stem:
+  - {type: paragraph, text: 'Which intruder can still get in?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'One who copied a card and saw its owner type the PIN'}
+      feedback: 'The reader asks for two things, and this person has both.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'One who copied a card from a worker’s bag during lunch'}
+      feedback: 'This is what worked before. The copy by itself now stops at the keypad.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'One who watched a worker’s PIN but holds no working card'}
+      feedback: 'The number alone opens nothing, because the reader also wants the card.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'One who learned a PIN and took a card cancelled last month'}
+      feedback: 'A cancelled card is refused whatever is typed after it.'
+  explanation:
+  - {type: paragraph, text: 'A second requirement stops a copy by itself. It does not stop someone who also has the second thing, and a PIN can be watched as it is typed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A daycare’s draft door rules:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Staff badge in singly and watch the door close behind them'
+    - 'A worker checks each parent’s name, then lets them in'
+    - 'A person with a parcel is let in first and signs in after'
+    - 'The side door stays locked during the day'
+  stem:
+  - {type: paragraph, text: 'Which rule invites piggybacking?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rule 1'}
+      feedback: 'This guards against someone slipping in behind a worker, which is tailgating.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rule 2'}
+      feedback: 'The worker does admit on purpose, but after checking that the person may come in.'
+      trap: name-by-scene
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Rule 3'}
+      feedback: 'It has staff open the way because of what someone is carrying, before anyone knows who it is.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rule 4'}
+      feedback: 'A locked door asks nobody to let a stranger through.'
+  explanation:
+  - {type: paragraph, text: 'Piggybacking works through a person who decides to admit. Rule 3 makes that decision before any check, so looking like a courier is enough.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.A]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A bus depot reads its door rules from the top. The first rule that fits is the one that applies.'}
+  - type: list
+    style: ordered
+    items:
+    - 'Own badge in hand: badge in alone'
+    - 'Bringing a delivery: wait in the lobby'
+    - 'On today’s contractor list: escort in'
+    - 'Anyone else: wait for a manager'
+  - {type: paragraph, text: 'A person on today’s contractor list reaches the workshop door with a crate of parts to deliver and no badge. They ask a mechanic to hold the door.'}
+  stem:
+  - {type: paragraph, text: 'What do the rules have the mechanic do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Send the person to the lobby to wait'}
+      feedback: 'They are bringing a delivery, and that rule comes before the contractor rule.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Hold the door and escort them inside'}
+      feedback: 'They are on the list, but rule 2 already fits, and the reading stops at the first fit.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Have them wait until a manager comes'}
+      feedback: 'Rule 4 is for people no earlier rule covers, and an earlier rule covers this one.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Hold the door, then report it to a manager'}
+      feedback: 'No rule that applies lets them through, and reporting it afterward does not undo the entry.'
+  explanation:
+  - {type: paragraph, text: 'Two rules describe this person, and the higher one decides. They wait in the lobby even though the contractor rule would have let them in.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.A]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A clinic’s door controller reads these rules from the top and stops at the first that fits.'}
+  - type: code
+    text: |-
+      1 group=cleaner hours=18-22  allow
+      2 door=server   group!=it    deny
+      3 group=staff                allow
+      4 any                        deny
+  - {type: paragraph, text: 'At 19:00 a copy of a cleaner’s badge is held to the reader on the server door.'}
+  stem:
+  - {type: paragraph, text: 'What happens at the door?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It opens, under rule 1'}
+      feedback: 'The badge’s group and the hour fit rule 1, which names no door, so the reading stops there.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It is refused, under rule 2'}
+      feedback: 'Rule 2 would refuse a cleaner, but it is never reached, because rule 1 already fits.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It opens, under rule 3'}
+      feedback: 'Rule 3 is for the staff group, and the reading has stopped before it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It is refused, under rule 4'}
+      feedback: 'Rule 4 catches what no earlier rule fits, and this request fits rule 1.'
+  explanation:
+  - {type: paragraph, text: 'A copy may open whatever its original may. Rule 1 lets cleaners through any door in the evening, so the rule meant to guard the server never gets a say.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_2:s21'}
+- id: cy-2-2-s22
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A caller gives a florist’s account number with its wholesaler, then asks for the stockroom door code. Last week an invoice showing that number went into the shop’s trash whole. Wholesale staff see the number too.'}
+  stem:
+  - {type: paragraph, text: 'Which statement do these facts support?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'The caller took the number from the florist’s trash'}
+      feedback: 'The trash is one way to learn it. Others see the number too, so this goes further than the facts.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Knowing the number does not show who the caller is'}
+      feedback: 'Several kinds of people could know it, including anyone who went through the trash.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The number shows the caller deals with the wholesaler'}
+      feedback: 'Anyone who read the discarded invoice would know it, whether or not they deal with the wholesaler.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The caller could not have got the number from the trash'}
+      feedback: 'A whole invoice in the trash was there to be read.'
+  explanation:
+  - {type: paragraph, text: 'A detail that can be fished out of the trash proves nothing about the person quoting it, and others having it means the trash search is not proved either. Keep the code and call the wholesaler on a number the shop already has.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A man was seen searching a café’s trash. It held these things.'}
+  - type: list
+    style: unordered
+    items:
+    - 'Yesterday’s printed menus'
+    - 'Flattened cake boxes'
+    - 'Waste from a cross-cut shredder'
+    - 'Coffee grounds and napkins'
+  stem:
+  - {type: paragraph, text: 'What, if anything, should change?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Nothing: what was there gives a searcher no help'}
+      feedback: 'Public menus, boxes and finely cut paper give an intruder nothing toward a goal.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: trash is the waste hauler’s concern'}
+      feedback: 'The right choice for the wrong reason. What a business throws out can still be used against it.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lock up the bin: a search shows it holds something useful'}
+      feedback: 'A search shows that someone looked, not that there was anything to find.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Stop printing menus: they tell a searcher about the café'}
+      feedback: 'Menus are made to be read by the public.'
+  explanation:
+  - {type: paragraph, text: 'Dumpster diving pays off when discarded material helps an adversary. Nothing on this list does, and the paper that mattered was already cut.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A co-working space’s door log one morning is below. The second person was a stranger, and the report has to say piggybacking or tailgating.'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:14:02 badge mdanso  granted'}
+    - {n: 2, text: '09:14:03 door opened'}
+    - {n: 3, text: '09:14:09 sensor: 2 people in'}
+    - {n: 4, text: '09:14:11 door closed'}
+  stem:
+  - {type: paragraph, text: 'Which step would settle the choice?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Ask mdanso whether they knew someone came in with them'}
+      feedback: 'The two terms differ by what the badge holder knew, and the log does not record that.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Check which other doors the badge used by mdanso can open'}
+      feedback: 'Access rights show what the badge may do, not what its holder noticed.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Check how long this door normally takes to swing shut'}
+      feedback: 'A slow door explains how a person could slip in, not whether mdanso saw it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Ask the stranger what reason they had for coming inside'}
+      feedback: 'A reason for wanting in does not show whether the holder noticed them.'
+  explanation:
+  - {type: paragraph, text: 'Piggybacking and tailgating can leave the same log. What separates them is the holder’s awareness, so ask the holder.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A community center’s booking server and its backup battery unit (UPS) stand in a locked office. The UPS lasts 10 minutes, and its cord runs under the door to an outlet in the public hall.'}
+  stem:
+  - {type: paragraph, text: 'Which change removes the weakness?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Put an outlet in the office and plug the UPS in there'}
+      feedback: 'The cord and plug then sit behind the same lock as the server.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Swap the UPS for a larger one that lasts a full hour'}
+      feedback: 'It buys time, but a pulled plug that nobody notices still ends with a dead server.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tape a sign over the hall outlet saying not to unplug it'}
+      feedback: 'A sign asks. It does not stop anyone, least of all someone who means harm.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Add a second lock and a camera to the office door'}
+      feedback: 'The office is already locked. The part anyone can reach is out in the hall.'
+  explanation:
+  - {type: paragraph, text: 'Pulling a plug is a power attack. The lock protects the server but not its supply, so bring the supply inside the lock.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A radio station’s overnight log, read after its server went down:'}
+  - type: log
+    rows:
+    - {n: 1, text: '01:12 ups     mains normal'}
+    - {n: 2, text: '01:41 panel   cover opened'}
+    - {n: 3, text: '01:42 ups     on battery'}
+    - {n: 4, text: '01:54 ups     battery low'}
+    - {n: 5, text: '01:57 server  shut down'}
+  stem:
+  - {type: paragraph, text: 'Which row points to how the outage was caused?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'The supply was normal here, so nothing had happened yet.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Someone reached the electrical panel a minute before mains power was lost, which fits a tripped or removed breaker or fuse.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'This is the first effect of losing power, not what took it away.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 5'}
+      feedback: 'This is the harm that resulted, at the end of the chain.'
+  explanation:
+  - {type: paragraph, text: 'Read back from the failure to what came just before the power left. An opened panel followed by a switch to battery points at the panel.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'The transformer that supplies a marina is damaged. Each item runs on its own battery, and some also need another item to be working.'}
+  - type: table
+    columns: ['Item', 'Battery', 'Also needs']
+    rows:
+    - ['Gate camera', 'none', 'nothing']
+    - ['Desk phone', '10 min', 'nothing']
+    - ['Card reader', '60 min', 'Server']
+    - ['Server', '25 min', 'nothing']
+    - ['Router', '40 min', 'nothing']
+  stem:
+  - {type: paragraph, text: 'In what order do the camera, phone, card reader and router stop working?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Camera, phone, reader, router'}
+      feedback: 'The camera stops at once, the phone at 10 minutes, the reader with the server at 25 and the router at 40.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Camera, phone, router, reader'}
+      feedback: 'The reader has the longest battery, but it stops when the server does, at 25 minutes.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Camera, reader, phone, router'}
+      feedback: 'The reader keeps working while the server does, which outlasts the phone.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Phone, camera, reader, router'}
+      feedback: 'The camera has no battery, so it stops before the phone.'
+  explanation:
+  - {type: paragraph, text: 'An item stops when its own battery runs out or when something it needs stops, whichever comes first.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_2:s27'}
+- id: cy-2-2-s28
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A museum’s plan for its catalog server:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Move the server off the floor onto a shelf'
+    - 'Copy the catalog nightly to a drive on the next shelf'
+    - 'Add a backup battery for short power cuts'
+    - 'Keep the server room door locked'
+  stem:
+  - {type: paragraph, text: 'A fire burns out the server room. Which step was meant to keep the catalog safe but fails?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 1'}
+      feedback: 'Raising the server guards against water on the floor. It was not meant to save a second copy.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Step 2'}
+      feedback: 'The copy sits in the same room as the original, so one fire takes both.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 3'}
+      feedback: 'A battery carries the server through a short cut in power. It holds no copy of the catalog.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 4'}
+      feedback: 'The lock keeps people out. It was not a way to keep a second copy.'
+  explanation:
+  - {type: paragraph, text: 'A spare copy helps when what destroys the first cannot reach it too. A drive on the next shelf shares the room’s fate.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s29
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Four events at a tailor’s shop:'}
+  - type: list
+    style: ordered
+    items:
+    - 'The till computer’s plug is pulled and later put back'
+    - 'A drink is poured into the server, which never starts again'
+    - 'A visitor copies the order file and leaves the computer'
+    - 'A laptop is carried out of the shop and not recovered'
+  stem:
+  - {type: paragraph, text: 'After which two events is the hardware gone for good?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Events 1 and 2'}
+      feedback: 'A pulled plug stops the computer for a while. It works again once plugged in.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Events 2 and 4'}
+      feedback: 'One machine is wrecked and the other is taken, so the shop has lost both.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Events 3 and 4'}
+      feedback: 'Copying leaves the computer where it was, and it still works.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Events 1 and 3'}
+      feedback: 'Both leave the machines in the shop and able to run.'
+  explanation:
+  - {type: paragraph, text: 'Destruction and theft remove the device along with what it did. A pulled plug interrupts service, and copying exposes information, while the hardware stays.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'Two findings at a plant nursery:'}
+  - type: list
+    style: ordered
+    items:
+    - 'An unfamiliar USB stick is plugged into the back of the sales computer'
+    - 'The latch on the seed store window is broken'
+  stem:
+  - {type: paragraph, text: 'Which should be dealt with first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The stick: it may be running software on that computer now'}
+      feedback: 'A drive in a port can carry malware, so harm may be going on with each sale.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The latch: an intruder could climb in through it tonight'}
+      feedback: 'A broken latch is a chance to fix soon. Nothing shows that it has been used.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The stick: the computer costs more than the seed in store'}
+      feedback: 'The right finding for the wrong reason. The risk is what the stick may do, not what the machine costs.'
+      trap: price-is-risk
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The latch: getting inside comes before using a computer'}
+      feedback: 'The order of an attack is not the order of fixes. The stick shows that someone has already reached the computer.'
+  explanation:
+  - {type: paragraph, text: 'A sign that a weakness is being used ranks above a weakness that could be used. Have the stick dealt with by whoever handles security, then fix the latch.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A cinema’s ticket server now sits in a locked steel cabinet bolted to a lobby wall. Its power and network cables leave the cabinet and run along the open wall.'}
+  stem:
+  - {type: paragraph, text: 'What can a visitor without a key still do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Cut a cable and knock the ticket service offline'}
+      feedback: 'The cables are outside the lock, and cutting either one stops the service.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Fit a recorder to one of the ports on the server'}
+      feedback: 'The ports are inside the locked cabinet.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Carry the server home and read what is on its drive'}
+      feedback: 'The cabinet is locked and bolted to the wall.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Hold down the power button and switch the server off'}
+      feedback: 'The button is behind the locked door too.'
+  explanation:
+  - {type: paragraph, text: 'A lock protects what is inside it. The power and the link that the service depends on are still within reach.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s32
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A vandal crushes the reception computer at a dentist’s office. The appointment book was kept on that computer and nowhere else. “We bought the same model this morning, so nothing is lost,” says the manager.'}
+  stem:
+  - {type: paragraph, text: 'What has the manager missed?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The appointments stored on it were destroyed with it'}
+      feedback: 'A new machine replaces the hardware, not what was saved only on the old one.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Using the new computer is an unauthorized modification'}
+      feedback: 'The office chose to install it. Nothing was changed without permission.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The vandal now holds a copy of the appointment book'}
+      feedback: 'Crushing a computer does not hand its contents to anyone. Nothing shows a copy was made.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The harm ended when the new computer was plugged in'}
+      feedback: 'The new computer can run, but the appointment book is still gone.'
+  explanation:
+  - {type: paragraph, text: 'Destroying hardware can take data and services with it. Buying the same model brings back a computer and none of its files.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'To keep unknown drives out, a parcel office plans to fill each USB port on its counter computers with glue. Its label printers and barcode scanners connect by USB.'}
+  stem:
+  - {type: paragraph, text: 'What would this control break?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The printers and scanners would have nowhere to connect'}
+      feedback: 'Devices the office relies on use the same ports as the drives it wants to keep out.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The computers would lose their cable to the office network'}
+      feedback: 'A network cable goes into a network port, which the glue does not touch.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The passwords saved on the computers would be wiped'}
+      feedback: 'Blocking a port does not alter what is stored on the computer.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The anti-malware would stop receiving its updates'}
+      feedback: 'Updates usually arrive over the network, which still works.'
+  explanation:
+  - {type: paragraph, text: 'A control that closes a way in can close it to honest use too. Check what depends on a port before sealing it, or lock the computers away.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.B]
+    code: 2.C
+  passage:
+  - type: excerpt
+    title: 'Ice rink: new rule for the electrical panel'
+    body:
+    - {type: paragraph, text: 'The panel stays locked. The manager keeps the one key.'}
+  - {type: paragraph, text: 'The manager works weekdays. The ice plant runs day and night, and until now the night staff reset a tripped breaker themselves.'}
+  stem:
+  - {type: paragraph, text: 'Which event does the new rule make worse?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A breaker trips on Saturday night and the ice plant stops'}
+      feedback: 'The people on site can no longer reach the breaker, and the key is away until a weekday.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A storm damages the equipment that supplies the whole street'}
+      feedback: 'Power fails before it reaches the panel, so the lock changes nothing.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A stranger in the hall tries to switch off the plant’s breaker'}
+      feedback: 'This is what the lock stops, so the rule makes it better.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Someone cuts the ice plant’s cable outside the machine room'}
+      feedback: 'A cut cable is out of the panel’s reach whether it is locked or not.'
+  explanation:
+  - {type: paragraph, text: 'The lock keeps out intruders and also the staff who used to restore power. With the key gone at night and on weekends, a small fault can last for days.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A pharmacy loses power at 14:06. Staff note three things.'}
+  - type: list
+    style: unordered
+    items:
+    - 'Its own panel is locked and no breaker has moved'
+    - 'The shops on both sides are dark too'
+    - 'The traffic light at the corner is out'
+  stem:
+  - {type: paragraph, text: 'What do these notes show?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The fault lies in the supply outside the pharmacy'}
+      feedback: 'Neighbors and a street light lost power too, and the pharmacy’s own panel is untouched.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'An attacker damaged the transformer that feeds the street'}
+      feedback: 'The supply failed, but nothing here says why. A storm or a fault would look the same.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Someone switched off a breaker and shut the panel again'}
+      feedback: 'No breaker has moved, and a breaker inside would not darken the neighbors.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A cable inside the pharmacy was cut or pulled out'}
+      feedback: 'A fault inside one shop would leave the others lit.'
+  explanation:
+  - {type: paragraph, text: 'How far an outage spreads shows where to look. It does not say whether a person or an event caused it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
