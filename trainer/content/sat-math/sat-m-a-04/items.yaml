@@ -1,0 +1,141 @@
+schema_version: 1
+skill: sat-m-a-04
+items:
+  - id: sat-m-a-04-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A stall sold small cups of soup for $3 each and large cups for $5 each. In the system below, \(s\) is the number of small cups sold and \(g\) is the number of large cups sold.'
+      - {type: math-display, tex: 's + g = 50'}
+      - {type: math-display, tex: '3s + 5g = 190'}
+      - type: paragraph
+        text: 'The solution to the system is \((s, g) = (30, 20)\). What does the 20 mean?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The stall sold 20 large cups.'}], feedback: 'The second number of the pair belongs to g, which counts large cups.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The stall sold 20 small cups.'}], trap: other-quantity, feedback: 'This is the meaning of the first number of the pair. Small cups are counted by s.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The stall took $20 for large cups.'}], trap: crossed-numbers, feedback: 'g counts cups, not dollars. The money from large cups is 5 times g.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The stall took $20 for small cups.'}], trap: crossed-numbers, feedback: 'Neither part fits: the second number is g, which counts large cups and not dollars.'}
+    explanation:
+      - type: paragraph
+        text: 'The pair is written as (s, g), so 20 is the value of g, the number of large cups sold.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-04-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: math-display, tex: '3x + 2y = 8'}
+      - type: paragraph
+        text: 'Which equation, together with the one above, makes a system with infinitely many solutions?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '6y = 24 - 9x'}], feedback: 'Moved to one side this is three times the given equation, the number 8 included.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '6y = 8 - 9x'}], trap: slope-only, feedback: 'The x and y terms are three times the given ones but 8 was not multiplied, so the lines are parallel.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '6y = 24 + 9x'}], trap: lost-sign, feedback: 'Moving 9x to the left side makes it negative, so the two lines cross once.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '6y = 8 + 9x'}], trap: lost-sign, feedback: 'The sign of the x term is reversed and 8 was not multiplied. These lines cross once.'}
+    explanation:
+      - type: paragraph
+        text: 'Infinitely many solutions means both equations describe one line. Multiply every term of the given equation by 3 and then move the x term.'
+      - {type: math-display, tex: '9x + 6y = 24'}
+      - {type: math-display, tex: '6y = 24 - 9x'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-04-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A shop rents a canoe for a fixed fee plus the same charge for each hour. A rental of 2 hours costs $19 and a rental of 5 hours costs $34.'
+      - type: paragraph
+        text: 'What is the fixed fee, in dollars?'
+    answer:
+      kind: numeric
+      accept: ['9']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '5', trap: other-quantity, feedback: 'This is the charge for one hour. The question asks for the fee paid before any hours.'}
+        - {value: '29', trap: lost-sign, feedback: 'The charge for 2 hours was added to the $19. It is part of the $19, so subtract it.'}
+        - {value: '15', feedback: 'This is what the 3 extra hours cost. Divide by 3 for one hour, then go back to a rental.'}
+    explanation:
+      - type: paragraph
+        text: 'With fee f and hourly charge h, the two rentals give two equations. Subtracting them removes f.'
+      - {type: math-display, tex: 'f + 2h = 19'}
+      - {type: math-display, tex: 'f + 5h = 34'}
+      - type: paragraph
+        text: 'So \(3h = 15\), \(h = 5\), and \(f = 19 - 2 \cdot 5 = 9\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-04-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'At a climbing gym, Pass A costs $18 plus $4 for each visit, and Pass B costs $30 plus $2 for each visit.'
+      - type: paragraph
+        text: 'Which statement is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Pass A costs less than Pass B for fewer than 6 visits.'}], feedback: 'The totals are equal at 6 visits, and below that the smaller starting cost of Pass A decides.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Pass B costs less than Pass A for fewer than 6 visits.'}], trap: crossed-numbers, feedback: 'With no visits Pass B already costs $30 against $18, so it starts out dearer.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Pass A costs less than Pass B for fewer than 8 visits.'}], trap: lost-sign, feedback: '8 comes from adding the fees and the rates. To find where the totals are equal, subtract.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Pass B costs less than Pass A for fewer than 8 visits.'}], trap: lost-sign, feedback: '8 comes from adding the fees and the rates, and Pass B also starts out dearer.'}
+    explanation:
+      - type: paragraph
+        text: 'The totals are equal where the two expressions agree.'
+      - {type: math-display, tex: '18 + 4v = 30 + 2v'}
+      - type: paragraph
+        text: 'This gives \(v = 6\). Pass A starts $12 lower and gains $2 on Pass B with each visit, so it stays cheaper only up to 6 visits.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-04-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: math-display, tex: 'ax + 8y = 20'}
+      - {type: math-display, tex: '3x + 2y = b'}
+      - type: paragraph
+        text: 'In this system, \(a\) and \(b\) are constants. If the system has infinitely many solutions, what is the value of \(a + b\)?'
+    answer:
+      kind: numeric
+      accept: ['17']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '92', feedback: 'b was multiplied by 4. The first equation is 4 times the second, so b is 20 divided by 4.'}
+        - {value: '32', trap: slope-only, feedback: 'This takes b to be 20. Matching the y term to the x term is not enough: the numbers on the right follow the same multiple.'}
+        - {value: '12', trap: other-quantity, feedback: 'This is a. The question asks for a plus b.'}
+    explanation:
+      - type: paragraph
+        text: 'The two equations must be one line, so every number of the first is the same multiple of the second. The y terms give the multiple, \(8 \div 2 = 4\).'
+      - {type: math-display, tex: 'a = 4 \cdot 3 = 12'}
+      - {type: math-display, tex: '20 = 4b'}
+      - type: paragraph
+        text: 'So \(b = 5\) and \(a + b = 17\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s05'}
