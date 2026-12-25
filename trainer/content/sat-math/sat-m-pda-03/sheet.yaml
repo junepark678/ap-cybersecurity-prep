@@ -1,0 +1,68 @@
+schema_version: 1
+skill: sat-m-pda-03
+rev: 1
+title: One-variable data
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'First see whether the data are single values or values with counts. The mean is the total over the number of values, so a mean and a number of values give the total back. The median is the middle value once all are in order, each counted as often as it occurs.'
+  - type: paragraph
+    text: 'Standard deviation and range measure spread: how far values lie from the center, not where the center is. Adding the same amount to every value moves the mean and median and leaves the spread.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Five numbers have a mean of 12. A sixth number is added and the mean becomes 14. What is the sixth number?'
+      - type: paragraph
+        text: '1. 2'
+      - type: paragraph
+        text: '2. 24'
+      - type: paragraph
+        text: '3. 14'
+      - type: paragraph
+        text: '4. 84'
+    steps:
+      - do: [{type: paragraph, text: 'The totals are 5 · 12 = 60 and 6 · 14 = 84, so the new number is 84 − 60 = 24, choice 2.'}]
+        why: 'A mean and a number of values give the total.'
+      - do: [{type: paragraph, text: 'Rule out 2. It is the change in the mean.'}]
+        why: 'The new value had to lift five other values by 2 each as well.'
+      - do: [{type: paragraph, text: 'Rule out 14. It is the new mean.'}]
+        why: 'One value at 14 would not lift the mean as far as 14.'
+      - do: [{type: paragraph, text: 'Rule out 84. It is the new total.'}]
+        why: 'The first five values are inside it.'
+    answer: [{type: paragraph, text: '24, choice 2.'}]
+  - prompt:
+      - type: paragraph
+        text: 'A list is 3, 8, 8, 9, 22. The 22 is changed to 12. Which statement is true?'
+      - type: paragraph
+        text: '1. The mean and the median both go down.'
+      - type: paragraph
+        text: '2. The mean goes down and the median stays the same.'
+      - type: paragraph
+        text: '3. The median goes down and the mean stays the same.'
+      - type: paragraph
+        text: '4. The mean and the median both stay the same.'
+    steps:
+      - do: [{type: paragraph, text: 'The total drops from 50 to 40, so the mean falls from 10 to 8. The middle value is still 8. Choice 2.'}]
+        why: 'The changed value is still the largest, so the order is the same.'
+      - do: [{type: paragraph, text: 'Rule out choice 1.'}]
+        why: 'Changing an end value does not move the middle one.'
+      - do: [{type: paragraph, text: 'Rule out choice 3.'}]
+        why: 'The mean uses every value, so a smaller total lowers it.'
+      - do: [{type: paragraph, text: 'Rule out choice 4.'}]
+        why: 'One value changed by 10, which the mean feels.'
+    answer: [{type: paragraph, text: 'The mean goes down and the median stays, choice 2.'}]
+traps:
+  - id: center-mixed
+    wrong: 'Give the mean for the median, a center for a value, or read spread from the center.'
+    right: 'Name what is asked: total over count, middle of the ordered values, or distance apart.'
+  - id: count-or-value
+    wrong: 'Read a count as a value: the tallest bar, the biggest frequency or the median of the counts.'
+    right: 'Say what each number in the table measures before using it.'
+  - id: wrong-count
+    wrong: 'Divide by or multiply by the wrong number of values, or average two means of unequal groups.'
+    right: 'Get each total as mean times its number of values, then divide by all of them.'
+  - id: not-sorted
+    wrong: 'Take the middle of a list or table as printed.'
+    right: 'Order the values and count places, each value as often as it occurs.'
+checks: [sat-m-pda-03-s05, sat-m-pda-03-s06]
+see_also: []

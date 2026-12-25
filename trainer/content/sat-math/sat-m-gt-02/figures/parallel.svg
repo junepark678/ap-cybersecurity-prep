@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="363" height="263" viewBox="0 0 363 263" role="img" font-family="sans-serif" font-size="14">
+<title>Two lines crossed by a third</title>
+<rect width="363" height="263" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="25" data-xmin="-1" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two lines crossed by a third</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="a" data-to="b" x1="44" y1="98" x2="319" y2="98"/>
+<line class="segment" data-from="c" data-to="d" x1="44" y1="198" x2="319" y2="198"/>
+<line class="segment" data-from="e" data-to="f" x1="158.9" y1="223" x2="229.6" y2="48"/>
+<path class="angle-arc" data-at="q" data-from="d" data-to="f" d="M 189 198 A 20 20 0 0 0 176.49 179.46"/>
+<path class="angle-arc" data-at="p" data-from="b" data-to="e" d="M 229.4 98 A 20 20 0 0 1 201.91 116.54"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="a" data-to="b" x="181.5" y="88">m</text>
+<text class="segment-label" data-from="c" data-to="d" x="181.5" y="216">n</text>
+<text class="segment-label" data-from="e" data-to="f" x="181.27" y="134.26">t</text>
+<text class="angle-label" data-at="q" data-from="d" data-to="f" x="198.85" y="182.87">68°</text>
+<text class="angle-label" data-at="p" data-from="b" data-to="e" x="229.53" y="132.85">x°</text>
+</g>
+</g>
+</svg>

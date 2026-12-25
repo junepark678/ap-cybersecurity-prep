@@ -1,0 +1,18 @@
+schema_version: 1
+id: tangent
+kind: geometry
+title: Circle with center O and line PT
+scale: 22
+points:
+  - {id: O, x: 0, y: 0, label: O}
+  - {id: T, x: 0, y: -5, label: T}
+  - {id: P, x: "-9.4036", y: -5, label: P}
+segments:
+  - {from: O, to: T}
+  - {from: P, to: T}
+  - {from: O, to: P}
+angles:
+  - {at: P, from: T, to: O, label: "28°"}
+  - {at: O, from: P, to: T, label: "x°"}
+circles:
+  - {center: O, radius: 5}

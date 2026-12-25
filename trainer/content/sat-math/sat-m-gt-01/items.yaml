@@ -1,0 +1,194 @@
+schema_version: 1
+skill: sat-m-gt-01
+items:
+  - id: sat-m-gt-01-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/floor.svg
+        sha256: 0ffc045fd48e72e39e788bbfd62f09013c6676f1516c478082fbd203e9bff394
+        alt: 'A floor in the shape of an L, with four of its six sides labeled.'
+        long_description: 'An L-shaped figure with six sides and only right angles. The bottom side is labeled 12. The right side, going up from the bottom, is labeled 4. The top side of the narrow upright part is labeled 5. The left side is labeled 10. The other two sides are not labeled.'
+      - {type: paragraph, text: 'The figure shows a floor. All lengths are in feet.'}
+      - {type: paragraph, text: 'What is the area of the floor, in square feet?'}
+    answer:
+      kind: numeric
+      accept: ['78']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '120', trap: wrong-measure, feedback: 'This is the area of a full 12 by 10 rectangle. The corner that is missing has to be taken away.'}
+        - {value: '98', trap: missing-part, feedback: 'The part where the two rectangles meet was counted twice. Split the floor so that the pieces do not overlap.'}
+        - {value: '44', trap: wrong-measure, feedback: 'This is the distance around the floor, not its area.'}
+    explanation:
+      - {type: paragraph, text: 'Cut the floor into a bottom piece, 12 by 4, and an upright piece above it, 5 wide and 10 - 4 = 6 high:'}
+      - {type: math-display, tex: '12 \cdot 4 + 5 \cdot 6 = 78'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s01'}
+  - id: sat-m-gt-01-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A tank shaped like a rectangular box is 5 feet long, 3 feet wide, and 2 feet high.'}
+      - {type: paragraph, text: 'Which quantity is found by computing \(5 \cdot 3\)?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The area of the floor of the tank'}], feedback: 'Length times width covers the bottom of the tank.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The volume of the tank'}], trap: wrong-measure, feedback: 'A volume takes all three lengths: 5, 3 and 2.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The distance around the floor of the tank'}], trap: wrong-measure, feedback: 'A distance around adds the sides: 5 + 3 + 5 + 3.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The area of the longest side wall'}], trap: wrong-measure, feedback: 'That wall is 5 feet long and 2 feet high.'}
+    explanation:
+      - {type: paragraph, text: '5 feet and 3 feet are the length and width of the bottom, so their product is its area.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-gt-01-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A rectangular yard is 40 feet long and 25 feet wide. A fence goes all the way around it except for one gate that is 4 feet wide.'}
+      - {type: paragraph, text: 'How many feet of fence are there?'}
+    answer:
+      kind: numeric
+      accept: ['126']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '130', trap: wrong-measure, feedback: 'This is the distance all the way around. The gate has no fence.'}
+        - {value: '61', trap: missing-part, feedback: 'This adds one length and one width. The yard has two of each.'}
+        - {value: '996', trap: wrong-measure, feedback: 'This comes from the area. A fence follows the edge.'}
+    explanation:
+      - {type: paragraph, text: 'The distance around is 2(40 + 25) = 130 feet, and the gate takes 4 of them:'}
+      - {type: math-display, tex: '130 - 4 = 126'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s03'}
+  - id: sat-m-gt-01-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'One closed can shaped like a cylinder has radius \(r\) and height \(h\). A second can has radius \(2r\) and height \(\frac{h}{2}\).'}
+      - {type: paragraph, text: 'How does the volume of the second can compare with the volume of the first?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'It is 2 times as great.'}], feedback: 'The radius is squared, so it gives a factor of 4, and the height gives one half.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'It is the same.'}], trap: wrong-scaling, feedback: 'Doubling the radius and halving the height do not cancel, because the radius is squared.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'It is 4 times as great.'}], trap: missing-part, feedback: '4 is the factor from the radius alone. The height is also halved.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'It is 8 times as great.'}], trap: wrong-scaling, feedback: '8 would be every length of a solid doubled. Here the height is halved.'}
+    explanation:
+      - {type: paragraph, text: 'The second volume is'}
+      - {type: math-display, tex: '\pi (2r)^2 \cdot \frac{h}{2} = 2 \pi r^2 h'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s04'}
+  - id: sat-m-gt-01-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A wooden block is a rectangular box 10 inches long, 8 inches wide, and 3 inches high. A cube with edges of 4 inches is glued onto the top of the box, with one whole face of the cube touching the box.'}
+      - {type: paragraph, text: 'What is the surface area of the solid formed, in square inches?'}
+    answer:
+      kind: numeric
+      accept: ['332']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '364', trap: missing-part, feedback: 'This adds the two surfaces whole. Where the cube sits, neither face is outside.'}
+        - {value: '348', trap: missing-part, feedback: 'The hidden square was taken away once. It is lost from the box and from the cube.'}
+        - {value: '304', trap: wrong-measure, feedback: 'This is the volume of the solid, not its surface area.'}
+    explanation:
+      - {type: paragraph, text: 'The box alone has surface area 2(80 + 30 + 24) = 268 and the cube 6 times 16 = 96. One face of the cube and an equal square of the box are hidden:'}
+      - {type: math-display, tex: '268 + 96 - 2 \cdot 16 = 332'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s05'}
+  - id: sat-m-gt-01-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The volume of a sphere is \(\frac{4}{3}\pi r^3\). Three balls, each with radius \(r\), are stacked in a tube shaped like a cylinder. The balls touch the side of the tube, and the stack reaches exactly from the bottom to the top.'}
+      - {type: paragraph, text: 'What fraction of the volume of the tube do the balls take up?'}
+    answer:
+      kind: numeric
+      accept: ['2/3']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2/9', trap: missing-part, feedback: 'This is one ball. There are three.'}
+        - {value: '1/2', trap: missing-part, feedback: 'This leaves the four thirds out of the volume of a ball.'}
+        - {value: '1/3', trap: wrong-measure, feedback: 'This is the fraction that the balls leave empty.'}
+    explanation:
+      - {type: paragraph, text: 'The tube has radius r and is as high as three diameters, 6r. The balls and the tube are'}
+      - {type: math-display, tex: '3 \cdot \frac{4}{3}\pi r^3 = 4\pi r^3'}
+      - {type: math-display, tex: '\pi r^2 \cdot 6r = 6\pi r^3'}
+      - {type: paragraph, text: 'so the fraction is 4 out of 6, or 2/3.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s06'}
+  - id: sat-m-gt-01-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The length of a rectangular patio is 3 feet more than its width, and its area is 70 square feet.'}
+      - {type: paragraph, text: 'Which equation can be used to find the width \(x\), in feet?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'x(x + 3) = 70'}], feedback: 'The sides are x and x + 3, and an area multiplies them.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '2x + 2(x + 3) = 70'}], trap: wrong-measure, feedback: 'The left side is the distance around the patio. 70 is its area.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'x(3x) = 70'}], trap: wrong-scaling, feedback: '3x is 3 times the width. The length is 3 feet more, x + 3.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '2x + 2(3x) = 70'}], trap: wrong-measure, feedback: 'This gives the distance around a patio that is 3 times as long as it is wide.'}
+    explanation:
+      - {type: paragraph, text: 'The width is x and the length is 3 more, x + 3. Area is one times the other.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s07'}
+  - id: sat-m-gt-01-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A rectangle is changed by making its length 50% greater and its width 20% smaller.'}
+      - {type: paragraph, text: 'The area of the new rectangle is what percent of the area of the old one?'}
+    answer:
+      kind: numeric
+      accept: ['120']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '130', trap: wrong-scaling, feedback: 'The percents were added and taken off. The 20% comes off a rectangle that is already longer.'}
+        - {value: '20', trap: wrong-measure, feedback: '20% is how much greater the area is. The question asks what percent the new area is of the old.'}
+        - {value: '180', trap: wrong-scaling, feedback: 'Both lengths were made greater. The width got smaller.'}
+    explanation:
+      - {type: paragraph, text: 'The new area is 1.5 times 0.8 times the old area:'}
+      - {type: math-display, tex: '1.5 \cdot 0.8 = 1.2'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_01:s08'}

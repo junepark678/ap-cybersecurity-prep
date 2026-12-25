@@ -1,0 +1,19 @@
+schema_version: 1
+id: crossing
+kind: geometry
+title: Segments AD and BC meet at E
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: "-3.2", y: "2.4", label: A}
+  - {id: B, x: "3.6", y: "2.4", label: B}
+  - {id: C, x: "-4.68", y: "-3.12", label: C}
+  - {id: D, x: "4.16", y: "-3.12", label: D}
+  - {id: E, x: 0, y: 0, label: E}
+segments:
+  - {from: A, to: E, label: "4"}
+  - {from: E, to: D}
+  - {from: B, to: E, label: "6"}
+  - {from: E, to: C}
+  - {from: A, to: B}
+  - {from: C, to: D}

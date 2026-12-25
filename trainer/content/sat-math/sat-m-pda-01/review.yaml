@@ -1,0 +1,508 @@
+schema_version: 1
+skill: sat-m-pda-01
+reviews:
+- item: sat-m-pda-01-t1e-020
+  rev: 1
+  hash: e1f01954eb833ff4fd73d58ed074873e3b76a68f8ddcdb9faaedcf374422efd5
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: easy; 80 black = 8 parts, so 1 part is 10 and blue is 3 parts; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t1e-024
+  rev: 1
+  hash: f25d2493289078fa0e045001e627ef6ea9bde33a0dc25a0f59b0a70ba6473f5c
+  author: sonnet-5.6
+  solver: luna
+  given: '20'
+  agrees: true
+  note: 'level: easy; 30 tulips = 3 parts, so 1 part is 10 and daffodils are 2 parts; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t1e-037
+  rev: 1
+  hash: 28d65f5278e2877d6bc75354a0ccceab88f64b1bc593970a47f4bb86103e082b
+  author: sonnet-5.6
+  solver: luna
+  given: '20'
+  agrees: true
+  note: 'level: easy; 12 cats = 3 parts, so 1 part is 4 and dogs are 5 parts; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-030
+  rev: 1
+  hash: 5ec4c9ee9b16eb50628670cb67307dc429e4c7b35e9de18c4855f1b180636e82
+  author: sonnet-5.6
+  solver: luna
+  given: '640'
+  agrees: true
+  note: 'level: easy; convert gallons to cups: 40 × 16 = 640; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-010
+  rev: 1
+  hash: 678922774c767e564e51bac73a974442f07104926941a6d894de4902e5b3e4ef
+  author: sonnet-5.6
+  solver: luna
+  given: '69'
+  agrees: true
+  note: 'level: easy; convert yards to feet: 23 × 3 = 69; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-023
+  rev: 1
+  hash: bb0d8571b97ae988e86fd2a246ddeb6b8ed356a453c9726a1246556e5c74d047
+  author: sonnet-5.6
+  solver: luna
+  given: '16.5'
+  agrees: true
+  note: 'level: easy; convert cups to gallons: 264 ÷ 16 = 16.5; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-012
+  rev: 1
+  hash: 61b66efeaadceb3e4b28a0db711edd97eafc2b499f25f3f12fbab6b82a47015d
+  author: sonnet-5.6
+  solver: luna
+  given: '7000'
+  agrees: true
+  note: 'level: easy; convert kilograms to grams: 7 × 1000 = 7000; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-027
+  rev: 1
+  hash: f789af2f136cfc1160abcbbe43832a593e0b85e3b0f3401539f28d6296d2bb1a
+  author: sonnet-5.6
+  solver: luna
+  given: '114'
+  agrees: true
+  note: 'level: easy; convert feet to inches: 9.5 × 12 = 114; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-006
+  rev: 1
+  hash: 697cb550c9f70fcb758f393702fd23ec0459a42f538622a7e9c8e1316493704b
+  author: sonnet-5.6
+  solver: luna
+  given: '25.3'
+  agrees: true
+  note: 'level: easy; convert grams to kilograms: 25300 ÷ 1000 = 25.3; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-040
+  rev: 1
+  hash: 790563469dada68d1c5856bfa867a6240e917b4adbd3fe313851ab7c8146bb80
+  author: sonnet-5.6
+  solver: luna
+  given: '368'
+  agrees: true
+  note: 'level: easy; convert pounds to ounces: 23 × 16 = 368; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-015
+  rev: 1
+  hash: eb4d30f75c47feaa1f7d352e7840f6c1ef2c8c41a012a4c8017bf4a7dbdfe061
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; convert ounces to pounds: 144 ÷ 16 = 9; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-001
+  rev: 1
+  hash: 4684bbb6a9b67c8c5f677d3ecafe6708f78a1be882c73a9989075573b6d79e5c
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: easy; convert feet to yards: 33 ÷ 3 = 11; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-020
+  rev: 1
+  hash: 772f21b20b57e05b209190ffa35dc236f7abb0f7ac0643a0b6c0f72669697ccd
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; dollars per cup = 48 ÷ 16 = 3; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-036
+  rev: 1
+  hash: 0684b275671615f75284a9ab16c55cc68a96aa441811f89797e9472ad6e0e2e1
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; dollars per foot = 27 ÷ 3 = 9; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-016
+  rev: 1
+  hash: 8bbc1d033a72f73edd154aa1133f05b1521d4a1638d6b5cd476a0258ecf38ce3
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; dollars per yard = 3 × 3 = 9; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-002
+  rev: 1
+  hash: a1f82ad8c47ac58c896cdae84734a7273747649cd9625526082ed42e28744113
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: easy; grams per centimeter = 200 ÷ 100 = 2; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-021
+  rev: 1
+  hash: 6b7b213184525f436cc3bfe24e85e70bd59f9b1012ee415847a4a6590b2e2886
+  author: sonnet-5.6
+  solver: luna
+  given: '500'
+  agrees: true
+  note: 'level: easy; grams per meter = 5 × 100 = 500; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-026
+  rev: 1
+  hash: d3a0a10b1caab5c6f8febfa9fc7ce03b64329ff1576b7d56816284c906da2b61
+  author: sonnet-5.6
+  solver: luna
+  given: '2280'
+  agrees: true
+  note: 'level: easy; milliliters per hour = 38 × 60 = 2280; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2e-031
+  rev: 1
+  hash: 83421886f3860e46adf26f18c3af6938edd0176152c806cde5d2fd22f0e1f186
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: easy; milliliters per minute = 960 ÷ 60 = 16; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2m-005
+  rev: 1
+  hash: 8871d231b25fdefdf598fb82e0c19c4b35c6837e74462e3be4e730cb32d651c7
+  author: sonnet-5.6
+  solver: luna
+  given: '198'
+  agrees: true
+  note: 'level: medium; square the linear conversion factor: 22 × 3² = 198; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2m-028
+  rev: 1
+  hash: f7786fcbe362cca22c016cac23865f99d124bdf438bd5cae7afd35fb87dcff15
+  author: sonnet-5.6
+  solver: luna
+  given: '864'
+  agrees: true
+  note: 'level: medium; square the linear conversion factor: 6 × 12² = 864; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2m-010
+  rev: 1
+  hash: ec3e4f954962d5ad51f38c95cc49cfc3059f87d89a36fddd62288000a0f48c9d
+  author: sonnet-5.6
+  solver: luna
+  given: '648'
+  agrees: true
+  note: 'level: medium; cube the linear conversion factor: 24 × 3³ = 648; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t2m-006
+  rev: 1
+  hash: 6770d93eb0d9f94cda76b9281d7ecceb7866bd55b96c0c54f13cba21cf8668d5
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; one cubic yard is 3³ = 27 cubic feet, so 432 ÷ 27 = 16; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-01-t1e-008
+  rev: 1
+  hash: 13482e6c2dd43edb6a733b630aa3bc36cacbb4b27d98e4829fe39a57a6c9fdc4
+  author: sonnet-5.6
+  solver: luna
+  given: '51'
+  agrees: true
+  note: 'level: easy; Constant rate is 17 bottles/minute; multiply by 3.'
+  ruling: null
+- item: sat-m-pda-01-t1e-027
+  rev: 1
+  hash: b01375cbf7fb64b6139996d8510b58cf6aab368184445e6481096933f0e6bb54
+  author: sonnet-5.6
+  solver: luna
+  given: '57'
+  agrees: true
+  note: 'level: easy; Constant rate is 19 liters/minute; multiply by 3.'
+  ruling: null
+- item: sat-m-pda-01-t1e-004
+  rev: 1
+  hash: 519fec0daaf92b50c3885a2ed6397fde259a8109587ed0684864818f7332c5e6
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; Rate is 22 rolls/minute; 264/22=12 minutes.'
+  ruling: null
+- item: sat-m-pda-01-t1e-022
+  rev: 1
+  hash: 2a562a30496e4d91edc2423f721f25f72028543e2fb5070b2a18eb01369c2a9e
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: easy; Rate is 7 liters/minute; 35/7=5 minutes.'
+  ruling: null
+- item: sat-m-pda-01-t1e-040
+  rev: 1
+  hash: f0fc1b20cf5b28551080c27b05bbc70153cc4160a510f45783ec6cf8229f1099
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: easy; Rate is 8 pages/minute; 48/8=6 minutes.'
+  ruling: null
+- item: sat-m-pda-01-t1e-003
+  rev: 1
+  hash: 5484de191990dc449eb7fae0e05a5dc711cde4bee72e25f85cb64693c76a7cf2
+  author: sonnet-5.6
+  solver: luna
+  given: '88'
+  agrees: true
+  note: 'level: easy; Rate is 11 pages/minute; multiply by 8.'
+  ruling: null
+- item: sat-m-pda-01-t1e-032
+  rev: 1
+  hash: 15bb12c69cd9b714f4b6f791c99e593500f5ee2e3ebbc074f44389a32f218ead
+  author: sonnet-5.6
+  solver: luna
+  given: '170'
+  agrees: true
+  note: 'level: easy; Rate is 17 rolls/minute; multiply by 10.'
+  ruling: null
+- item: sat-m-pda-01-t1e-030
+  rev: 1
+  hash: b76cf1f1cbdf7c75ca35800eb37cdf176129cf96be8821d25b554f62f04ece42
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: easy; There are 11 ratio parts; each is 5 flowers, and the larger group is 6 parts.'
+  ruling: null
+- item: sat-m-pda-01-t1e-019
+  rev: 1
+  hash: 45f867374c2d38f788ccb8f696ffc55f7198aa415c36638173c308952e2ed3f6
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; There are 11 parts of 5 animals; smaller group is 3 parts.'
+  ruling: null
+- item: sat-m-pda-01-t1e-013
+  rev: 1
+  hash: 1d033d54faf40fe2f7935482c2a272d1e752280e59b2fbc3d232e995738784b6
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: easy; Three ratio parts equal 9 tulips, so 10 parts total 30.'
+  ruling: null
+- item: sat-m-pda-01-t1h-002
+  rev: 1
+  hash: d69643122579d27d3beef642de399f32e52d7b19d27794f30eeba0aa2b52231b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; Time is 19x/p minutes, then divide by 60 for hours; option C says 19/p·x/60.'
+  ruling: null
+- item: sat-m-pda-01-t1h-022
+  rev: 1
+  hash: 8ec1e7f35ad690bd807bc34318e146adfcf854e31220dcc30f76cc670fc6e2b8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Time is 17x/p seconds, then divide by 60 for minutes; option A matches.'
+  ruling: null
+- item: sat-m-pda-01-t1h-026
+  rev: 1
+  hash: 37d6cf3e7c9e8c43f546307361842a18cfaed7dadebbae38d194f6df72dacede
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; x minutes is 60x seconds; parts=(p/17)·60x; option A matches.'
+  ruling: null
+- item: sat-m-pda-01-t1h-006
+  rev: 1
+  hash: 0e678d6ebf2e2d91c525968d4f61fa9e4819f8529adeac8f3d9b169a462bbe81
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; x seconds is x/60 minutes; parts=(p/7)·x/60; option A matches.'
+  ruling: null
+- item: sat-m-pda-01-t1h-032
+  rev: 1
+  hash: 0978fa1b28e724ed8161ff192b125428db8663cb459270fb86ba1fb011c99a85
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Time is 23x/p minutes; multiply by 60 seconds/minute; option D matches.'
+  ruling: null
+- item: sat-m-pda-01-t1h-020
+  rev: 1
+  hash: 44e8ea74915687880ab5fcc5b2224f731351f55406c1f8632de0a5f4c9756c09
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; (7k+14)/(5k)=7/3 gives k=3, hence 5k=15 atlases.'
+  ruling: null
+- item: sat-m-pda-01-t1h-035
+  rev: 1
+  hash: eba4fb14b729d4bbba4c8505717b311ff18298a10aaf4b5e996f4b4cf859d9b4
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: medium; (5k−6)/(8k)=1/2 gives k=6, so initially there were 5k=30 cats.'
+  ruling: null
+- item: sat-m-pda-01-t1h-036
+  rev: 1
+  hash: 710f8f0b99d7a15a8a950b3adaffb4b85ed48777a637c1ed407da146fdc01c7d
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; (8k−17)/(3k)=5/4 gives k=4; after removal 5×3k=15 ferns.'
+  ruling: null
+- item: sat-m-pda-01-t1h-018
+  rev: 1
+  hash: 505c9ec09ebb732604f3de67ef2b2aabd5a9b2f3f41c300db46c6c9b2e2f36e6
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; Total distance 72 km over 1+3=4 hours gives 18 km/h.'
+  ruling: null
+- item: sat-m-pda-01-t1h-037
+  rev: 1
+  hash: abde875ab9793b53244587ed47bc5d6e6ed959d9504646a145594db3d97eed53
+  author: sonnet-5.6
+  solver: luna
+  given: '33.75'
+  agrees: true
+  note: 'level: medium; Total distance 270 miles over 2+6=8 hours gives 33.75 mph.'
+  ruling: null
+- item: sat-m-pda-01-t1m-015
+  rev: 1
+  hash: 17b73f16e99ef882f7fd49e0bf63f54ca609af7ab2fb90d312ed19a6123cbea0
+  author: sonnet-5.6
+  solver: luna
+  given: '96'
+  agrees: true
+  note: 'level: easy; Grit is 1 of 8 ratio parts, so total mass is 12×8.'
+  ruling: null
+- item: sat-m-pda-01-t1m-020
+  rev: 1
+  hash: 5dbffb544db23960ebe2bd5b4db3d9e1b60b036b776e86ba5528760a3baa8c87
+  author: sonnet-5.6
+  solver: luna
+  given: '42'
+  agrees: true
+  note: 'level: easy; Largest ingredient is 7 of 12 parts; 72×7/12=42.'
+  ruling: null
+- item: sat-m-pda-01-t1m-005
+  rev: 1
+  hash: ef34dca2d4633a58d47f9dc35239100bbe03c422e845511820dbcac3dc168eb1
+  author: sonnet-5.6
+  solver: luna
+  given: '75'
+  agrees: true
+  note: 'level: easy; Smallest is 3 of 14 parts; 350×3/14=75.'
+  ruling: null
+- item: sat-m-pda-01-t1m-040
+  rev: 1
+  hash: 3f3e13d420acad7e052c31bc734b06683d0ee844f8181eda1402c0c59c98eb9a
+  author: sonnet-5.6
+  solver: luna
+  given: '80'
+  agrees: true
+  note: 'level: easy; Six parts weigh 240, so 40 per part; largest minus smallest is (3−1)×40.'
+  ruling: null
+- item: sat-m-pda-01-t1m-028
+  rev: 1
+  hash: 01ca2229d0c9cb8289f13fa7cdfe23158318a75ce2e3ee1807b399379136fcaf
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; Combined rate is 40/2+40/4=30 pages/minute; 420/30=14.'
+  ruling: null
+- item: sat-m-pda-01-t2h-011
+  rev: 1
+  hash: 89006555b46045c0c4bdd52dae2aa1a74d6839b5264cac0627565327768a8b2b
+  author: sonnet-5.6
+  solver: luna
+  given: '273'
+  agrees: true
+  note: 'level: medium; Floor area is 63 ft²=7 yd²; 7×$39=$273.'
+  ruling: null
+- item: sat-m-pda-01-t2h-017
+  rev: 1
+  hash: 89d121b70c297c8be66ca4e24dae27ca31733e273520a92ff1da5d8d7840d457
+  author: sonnet-5.6
+  solver: luna
+  given: '120'
+  agrees: true
+  note: 'level: medium; 0.04 m³=40,000 cm³; at 3 g/cm³ mass is 120,000 g=120 kg.'
+  ruling: null
+- item: sat-m-pda-01-t2m-040
+  rev: 1
+  hash: fb8e4b52ef479e887c64d696b7f481a3f1b846e6a167b2ada94e7da4e0b95e50
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; 21 gal/day×16 cups/gal÷24 hours/day=14 cups/hour.'
+  ruling: null
+- item: sat-m-pda-01-t2m-001
+  rev: 1
+  hash: 9cab6248df366937fc4454f77786481057558bd591ea25eb7371c63533e45077
+  author: sonnet-5.6
+  solver: luna
+  given: '60'
+  agrees: true
+  note: 'level: medium; 40 cups/hour×24÷16=60 gallons/day.'
+  ruling: null
+- item: sat-m-pda-01-t2m-032
+  rev: 1
+  hash: 577fe91cd066dd0a6078044a2fcf478fc70af6a373d59b2bed0af965f05343cf
+  author: sonnet-5.6
+  solver: luna
+  given: '1980'
+  agrees: true
+  note: 'level: medium; Wall is 15×12=180 ft²; 180×$11=$1,980.'
+  ruling: null
+- item: sat-m-pda-01-t2m-034
+  rev: 1
+  hash: e890a4e6c3e2b0967f237b7494acdc4e4d44da68cd081bec6976b36605439457
+  author: sonnet-5.6
+  solver: luna
+  given: '111.6'
+  agrees: true
+  note: 'level: medium; 31 m/s×3,600 s/h÷1,000 m/km=111.6 km/h.'
+  ruling: null
+- item: sat-m-pda-01-t2m-012
+  rev: 1
+  hash: e93af9f1c9fde85b5883b033c48a3fb8552945c9e5f4dc3c450f3e9985a522e5
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: easy; 36 km/h×1,000/3,600=10 m/s.'
+  ruling: null
+- item: sat-m-pda-01-t2m-018
+  rev: 1
+  hash: 72c6ff3a054b32a0cc7176f6bffe7989509ab0658883414995c2b2905aa1ec2f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Convert gallons to cups by ×16 and per day to per hour by ÷24; option D states
+    32·16÷24.'
+  ruling: null

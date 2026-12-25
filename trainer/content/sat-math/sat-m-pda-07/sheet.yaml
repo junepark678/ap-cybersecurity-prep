@@ -1,0 +1,64 @@
+schema_version: 1
+skill: sat-m-pda-07
+rev: 1
+title: Studies and what they show
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Ask two separate questions. How were the people or things chosen? A random selection lets the result describe the group they were drawn from, and no larger one. Who decided which treatment each got? If chance did, a difference can be called an effect. If people chose, it is only a link.'
+  - type: paragraph
+    text: 'Volunteers limit whom a result describes, not what an experiment shows about them. A bigger sample does not fix a bad choice of people or a missing assignment.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A baker picks 50 loaves at random from one day’s batch and weighs them. The mean is 2 grams under the label weight. Which group can this result describe?'
+      - type: paragraph
+        text: '1. Only the 50 loaves weighed'
+      - type: paragraph
+        text: '2. All loaves from that day’s batch'
+      - type: paragraph
+        text: '3. All loaves the bakery ever makes'
+      - type: paragraph
+        text: '4. Loaves from any bakery'
+    steps:
+      - do: [{type: paragraph, text: 'The loaves were picked at random from one day’s batch, so the result speaks for that batch: choice 2.'}]
+        why: 'Every loaf of the batch could have been picked.'
+      - do: [{type: paragraph, text: 'Rule out choice 1.'}]
+        why: 'Random picking is done to say something about the rest of the batch.'
+      - do: [{type: paragraph, text: 'Rule out choices 3 and 4.'}]
+        why: 'Loaves of other days and other bakers had no chance to be picked.'
+    answer: [{type: paragraph, text: 'All loaves from that day’s batch, choice 2.'}]
+  - prompt:
+      - type: paragraph
+        text: 'People who own a dog are found to walk more than people who do not. No one was assigned to own a dog. Which statement is best supported?'
+      - type: paragraph
+        text: '1. Owning a dog causes people to walk more.'
+      - type: paragraph
+        text: '2. Walking more causes people to get dogs.'
+      - type: paragraph
+        text: '3. Owning a dog is linked with walking more.'
+      - type: paragraph
+        text: '4. Owning a dog and walking are not related.'
+    steps:
+      - do: [{type: paragraph, text: 'People chose whether to own a dog, so only a link is shown: choice 3.'}]
+        why: 'Something else, such as liking the outdoors, may lead to both.'
+      - do: [{type: paragraph, text: 'Rule out choices 1 and 2.'}]
+        why: 'Each names a direction of cause that the study cannot tell apart.'
+      - do: [{type: paragraph, text: 'Rule out choice 4.'}]
+        why: 'The two groups walked different amounts.'
+    answer: [{type: paragraph, text: 'A link, choice 3.'}]
+traps:
+  - id: cause-claimed
+    wrong: 'Call a link a cause when people chose their own treatment.'
+    right: 'Cause needs chance to decide who gets what.'
+  - id: overgeneralized
+    wrong: 'Apply a result to a group wider than the one the sample was drawn from.'
+    right: 'Name exactly who could have been picked, and stop there.'
+  - id: randomness-mixed
+    wrong: 'Swap random selection and random assignment, or deny any conclusion when one is missing.'
+    right: 'Selection decides whom the result describes; assignment decides whether it is a cause.'
+  - id: size-fixes
+    wrong: 'Trust a large sample or many measurements to repair the design.'
+    right: 'Size sharpens an estimate. It does not change who was chosen or who was assigned.'
+checks: [sat-m-pda-07-s11, sat-m-pda-07-s12]
+see_also: []
