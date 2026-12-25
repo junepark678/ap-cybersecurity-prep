@@ -1,0 +1,191 @@
+schema_version: 1
+skill: bc-u10-series-operations
+items:
+  - id: bc-u10-series-operations-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'What is the coefficient of \(x^{3}\) in the Maclaurin series for this function?'
+      - type: math-display
+        tex: 'f(x) = \frac{4}{2 - x}'
+    answer:
+      kind: numeric
+      accept: ['0.25']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '4'
+          trap: constant
+          feedback: 'That is the series for \(\frac{4}{1-x}\). Divide the top and bottom by 2 first.'
+        - value: '0.5'
+          trap: constant
+          feedback: 'After rewriting, \(f(x) = 2 \cdot \dfrac{1}{1 - x/2}\). The factor in front is 2 and the ratio is \(x/2\).'
+    explanation:
+      - type: paragraph
+        text: '\(f(x) = \dfrac{2}{1 - x/2}\), so the term with \(x^{3}\) is \(2 \left(\dfrac{x}{2}\right)^{3} = \dfrac{x^{3}}{4}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s01'}
+  - id: bc-u10-series-operations-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: '\(f''(x)\) is given below and \(f(0) = 2\). The first two nonzero terms of the Maclaurin series for \(f\) make a polynomial. What is its value at \(x = \frac{1}{2}\)?'
+      - type: math-display
+        tex: 'f''(x) = \frac{1}{1 + x^{2}}'
+    answer:
+      kind: numeric
+      accept: ['2.5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '11/24'
+          trap: constant
+          feedback: '\(f(0) = 2\) is the constant term of \(f\). Integrating \(f''\) alone leaves it out.'
+    explanation:
+      - type: paragraph
+        text: 'Integrating \(1 - x^{2} + \cdots\) and adding \(f(0)\) gives \(2 + x - \dfrac{x^{3}}{3} + \cdots\). The first two nonzero terms are \(2 + x\), which is 2.5 at \(x = \dfrac{1}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s02'}
+  - id: bc-u10-series-operations-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 140
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Use series to find this limit.'
+      - type: math-display
+        tex: '\lim_{x \to 0} \frac{\sin x - x \cos x}{x^{3}}'
+      - type: paragraph
+        text: 'Give a fraction or a decimal to three places.'
+    answer:
+      kind: numeric
+      accept: ['1/3']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - value: '-1/6'
+          trap: power
+          feedback: '\(x \cos x\) also has a term in \(x^{3}\).'
+        - value: '-2/3'
+          trap: chain
+          feedback: 'Subtract \(x\cos x\): its term \(-\frac{x^{3}}{2}\) changes sign.'
+    explanation:
+      - type: paragraph
+        text: '\(\sin x = x - \dfrac{x^{3}}{6} + \cdots\) and \(x \cos x = x - \dfrac{x^{3}}{2} + \cdots\). The difference is \(\dfrac{x^{3}}{3} + \cdots\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s03'}
+  - id: bc-u10-series-operations-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these is the Maclaurin series for \(\ln(1+x)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \frac{(-1)^{n+1} x^{n}}{n}\)'}]
+          feedback: 'It is the integral of \(1 - x + x^{2} - \cdots\), with no constant.'
+        - id: b
+          correct: false
+          trap: chain
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \frac{x^{n}}{n}\)'}]
+          feedback: 'The signs alternate, since \(\frac{1}{1+x}\) is \(1 - x + x^{2} - \cdots\).'
+        - id: c
+          correct: false
+          trap: power
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \frac{(-1)^{n+1} x^{n}}{n!}\)'}]
+          feedback: 'Integrating \(x^{n-1}\) divides by \(n\), not by \(n!\).'
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \frac{(-1)^{n} x^{n}}{n!}\)'}]
+          feedback: 'That is the series for \(e^{-x}\).'
+    explanation:
+      - type: math-display
+        tex: '\ln(1+x) = \int_0^x \frac{dt}{1+t} = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \cdots'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s04'}
+  - id: bc-u10-series-operations-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 140
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Use the first two nonzero terms of the Maclaurin series of the function under the integral sign to estimate this integral.'
+      - type: math-display
+        tex: '\int_0^{1} \cos\left(\sqrt{x}\right) \, dx'
+    answer:
+      kind: numeric
+      accept: ['0.75']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '5/6'
+          trap: chain
+          feedback: 'That uses \(\cos x\). Putting \(\sqrt{x}\) in place of \(x\) turns \(x^{2}\) into \(x\).'
+        - value: '0.5'
+          trap: power
+          feedback: 'That is the two terms at \(x = 1\), not their integral.'
+    explanation:
+      - type: paragraph
+        text: '\(\cos\sqrt{x} = 1 - \dfrac{x}{2} + \cdots\), and \(\int_0^{1} \left(1 - \dfrac{x}{2}\right) dx = 1 - \dfrac{1}{4} = 0.75\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s05'}
+  - id: bc-u10-series-operations-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: '\(f''(x) = e^{-x^{2}}\) and \(f(0) = 1\). Which of these gives the first three nonzero terms of the Maclaurin series for \(f\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(1 + x - \dfrac{x^{3}}{3}\)'}]
+          feedback: 'Integrate \(1 - x^{2}\) and keep \(f(0) = 1\) as the constant.'
+        - id: b
+          correct: false
+          trap: constant
+          content: [{type: paragraph, text: '\(x - \dfrac{x^{3}}{3} + \dfrac{x^{5}}{10}\)'}]
+          feedback: '\(f(0) = 1\) is the constant term, which this leaves out.'
+        - id: c
+          correct: false
+          trap: power
+          content: [{type: paragraph, text: '\(1 + x - x^{3}\)'}]
+          feedback: 'Integrating \(x^{2}\) also divides by 3.'
+        - id: d
+          correct: false
+          trap: power
+          content: [{type: paragraph, text: '\(1 - x^{2} + \dfrac{x^{4}}{2}\)'}]
+          feedback: 'That is the series of \(f''\), not of \(f\).'
+    explanation:
+      - type: paragraph
+        text: '\(e^{-x^{2}} = 1 - x^{2} + \cdots\). Integrate term by term and add \(f(0) = 1\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s06'}
