@@ -894,21 +894,22 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The record does not cover creating an administrator account
-      feedback: It says the technician is to create the account named audit.
+        text: The record is timed 17:30, after the events it should explain
+      feedback: 17:30 is half an hour before the events at 18:00.
+      trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The record does not cover signing in with the new account
-      feedback: It says to sign in with the account once it is made.
+        text: The record names another account than the one that signed in
+      feedback: Both the record and the events name the account audit.
       trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the record plans each of the three events'
-      feedback: It plans a copy, but to the office file server. The files went to a USB drive.
+        text: 'Nothing: the record names the account, the sign-in and the files'
+      feedback: It names all three, but it sends the files to the office file server. They went to a USB drive.
       trap: half-record
   explanation:
   - type: paragraph
@@ -1062,27 +1063,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The volume here does not call for any new tool
+        text: 'Add no tool: 300 lines a day are being read'
       feedback: A person is already reading each line. The case for AI is volume that people cannot handle.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: An AI model should take over the treasurer’s reading
-      feedback: AI helps where records run to millions a day. Here one person keeps up.
+        text: 'Trial AI on the PC’s lines: they are too many to read'
+      feedback: The treasurer has read them, with the router’s, for a year.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: A second member should read the same lines each day
-      feedback: Nothing shows the treasurer falling behind or missing lines.
+        text: 'Add a second reader: one person has fallen behind'
+      feedback: The treasurer has kept up for a year.
       trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The router should stop logging its routine events
-      feedback: Fewer records would take evidence away, and the volume is not a problem here.
+        text: 'Cut the router’s logging: its lines bury the PC’s'
+      feedback: The two together come to 300 lines, and both are being read. Fewer records would take evidence
+        away.
+      trap: half-record
   explanation:
   - type: paragraph
     text: Ask what the volume is and whether someone keeps up with it. AI earns its place when the records are
@@ -1304,21 +1307,22 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Alerts doubled in step with the records, and nothing else changed
-      feedback: Alerts went up four times, not two, and the threshold changed too.
+        text: Alerts rose with the records; the share flagged stayed at 4 per million
+      feedback: 'The share doubled: 4 alerts per million records became 8.'
+      trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The share of records flagged held steady, so volume explains the rise
-      feedback: 'The share doubled: 4 alerts per million records became 8.'
+        text: The threshold rose to 80%, which adds alerts; found attacks held
+      feedback: The threshold fell from 80% to 70%. A rise would have cut the alerts.
       trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: More records and a lower threshold add alerts, so attacks rose too
-      feedback: The first part fits, but analysts confirmed two attacks in each week.
+        text: Alerts rose fourfold; confirmed attacks likely doubled with the records
+      feedback: Analysts confirmed two attacks in each week, so that count did not move.
   explanation:
   - type: paragraph
     text: An alert count moves with the volume and with the threshold, so it is not a count of attacks. Check
@@ -1371,22 +1375,22 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Add a signature for files with those names and keep 70%
-      feedback: The names are the staff’s own, so it would fire on everyday traffic hundreds of times.
+        text: Add a signature for report.xlsx and keep 70%
+      feedback: Staff send that name hundreds of times a day, so each of those would raise an alert.
       trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Hire a third analyst and lower the threshold to 30%
-      feedback: 30% brings 900 alerts a day and three analysts can check 300.
-      trap: wrong-method
+        text: Set 40% for files named like staff files, 70% for the rest
+      feedback: The theft scored 35%, which is still under 40%.
+      trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Lower the threshold to 50% and keep two analysts
-      feedback: The theft scored 35%, still under 50%, and 300 alerts exceed the 200 they can check.
+        text: Set 50% and hire a third analyst for the 300 alerts
+      feedback: Three analysts could check 300, but the theft scored 35% and stays under 50%.
   explanation:
   - type: paragraph
     text: Test each change against both the theft and the workload. A threshold low enough to catch it buries
@@ -1673,20 +1677,21 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The worm is too new for a signature to exist
-      feedback: The maker added one on April 20, seven weeks before the outbreak.
+        text: The April 2 update came after the signature and lost it
+      feedback: April 2 is before April 20, so that update could not have touched the signature.
+      trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The detector was not running when the worm spread
-      feedback: Its status on June 10 is running.
+        text: A full disk on May 2 stopped the detector running
+      feedback: The full disk stopped an update. The detector’s status on June 10 is running.
       trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The June 2 update removed the worm’s signature
+        text: The June 2 update removed the worm’s signature again
       feedback: That update failed, so it changed nothing on the detector.
       trap: half-record
   explanation:
@@ -1824,22 +1829,23 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: That no known attack crossed the office ports
-      feedback: That would follow if the NIDS had seen the traffic. Since the move it has not.
+        text: No known attack crossed port 1, whose copy still goes to port 8
+      feedback: The copy does still go to port 8, where the NIDS no longer is, so nothing compared it.
+      trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Little, as its list went stale when the cable moved
-      feedback: The list updates weekly, and moving the cable did not change that.
+        text: No known attack got in after March 3, as the list was updated weekly
+      feedback: A current list helps with traffic the NIDS reads. After the move it read no copy.
       trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: That any attacks were too new for signatures
-      feedback: Nothing was compared with the signatures, new or old, because no office traffic arrived.
-      trap: wrong-method
+        text: Little, as the copy now goes to port 7, which has no PCs on it
+      feedback: The setting still sends the copy to port 8. It is the NIDS cable that moved.
+      trap: half-record
   explanation:
   - type: paragraph
     text: Before reading silence as safety, check that the sensor was fed. The copy goes to one port and the NIDS
@@ -2119,21 +2125,22 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Shut the switch port that the card ending 31 uses
-      feedback: That would cut the web server off, and nothing here is unexplained.
+        text: 'Shut its port: .21 belongs on the card ending 52, not on 31'
+      feedback: The table and the inventory put 52 with .40. Nothing gives it .21.
       trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Have the NIPS block the address ending 31
-      feedback: Blocking it would take the web server’s two addresses off the network.
+        text: 'Clear the .21 line: the inventory lists the card ending 31 at .20 alone'
+      feedback: The inventory lists both 10.63.6.20 and 10.63.6.21 for that card.
+      trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Delete the .21 line and watch for its return
-      feedback: It will return, because the server answers at .21. Removing it settles nothing.
+        text: 'Check the gateway: .1 and .20 now share one hardware address'
+      feedback: The gateway’s .1 is at 0a and .20 is at 31. They are not the same.
       trap: half-record
   explanation:
   - type: paragraph
@@ -2344,7 +2351,8 @@ items:
     - n: 4
       text: nids    10:09 ARP claim for .14
   - type: paragraph
-    text: Call the four events, as listed, trouble, join, table and claim.
+    text: A technician later traces the desk’s trouble to a loose cable, not to ARP. Call the four events, as
+      listed, trouble, join, table and claim.
   stem:
   - type: paragraph
     text: In what order did these really happen?
