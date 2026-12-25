@@ -127,6 +127,15 @@ def _s15(q, found):
     return int(mpmath.nint(a * end + b))
 
 
+def _s17(q, found) -> int:
+    """The drawn graph's slope against the slope between its ends, sampled along the polyline."""
+    points = drawn_curve(SKILL, q, "f")
+    (x0, y0), (x1, y1) = points[0], points[-1]
+    secant = (y1 - y0) / (x1 - x0)
+    above = [(b[1] - a[1]) / (b[0] - a[0]) > secant for a, b in zip(points, points[1:])]
+    return sum(first != second for first, second in zip(above, above[1:]))
+
+
 CHECKS = {
     "s01": when_asked(
         (
@@ -192,5 +201,14 @@ CHECKS = {
             r"What is \\\(f\(\3\)\\\)\?",
         ),
         _s15,
+    ),
+    "s17": when_asked(
+        (
+            r"The function \\\(f\\\) is differentiable, and its graph is shown for "
+            r"\\\(0 \\le x \\le 6\\\) with the line through its end points\.",
+            r"For how many values of \\\(c\\\) in \\\(\(0, 6\)\\\) is the tangent line at "
+            r"\\\(x = c\\\) parallel to that line\?",
+        ),
+        _s17,
     ),
 }

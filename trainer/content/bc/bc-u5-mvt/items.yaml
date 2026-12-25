@@ -523,3 +523,79 @@ items:
         text: 'Differentiable at 1 gives \(a = 3\), and continuous at 1 gives \(3 + b = 1\), so \(b = -2\). Then \(f(2) = 4\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u5_mvt:s15'}
+  - id: bc-u5-mvt-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A function \(g\) is continuous on \([1, 9]\). Nothing is known about its derivative.'
+      - type: table
+        columns: ['\(x\)', '\(g(x)\)']
+        rows:
+          - ['1', '7']
+          - ['5', '2']
+          - ['9', '10']
+      - type: paragraph
+        text: 'Which conclusion is guaranteed?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The graph of \(g\) reaches the height 4 somewhere between \(x = 1\) and \(x = 5\).'}]
+          feedback: '\(g\) is continuous and 4 lies between 7 and 2, so the Intermediate Value Theorem applies.'
+        - id: b
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'The slope of \(g\) equals 2 somewhere between \(x = 5\) and \(x = 9\).'}]
+          feedback: '2 is the average rate of change, but \(g\) may have no derivative. The Mean Value Theorem cannot be used.'
+        - id: c
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'The graph of \(g\) has a horizontal tangent somewhere between \(x = 1\) and \(x = 9\).'}]
+          feedback: '\(g\) falls and rises, but it may turn at a corner, where there is no tangent.'
+        - id: d
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'The graph of \(g\) reaches the height 12 somewhere between \(x = 5\) and \(x = 9\).'}]
+          feedback: '12 is not between 2 and 10. The theorem promises only values between those at the ends.'
+    explanation:
+      - type: paragraph
+        text: 'Only continuity is given. That is enough for a value of \(g\) between two known values, and for nothing about a slope.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/secant-wave.svg
+        sha256: 6874d953f0789aa233e77e0087286bdcd47e22719d4a54b7579d9913096fd6d2
+        alt: Graph of f with the straight line through its two end points.
+        long_description: The graph of f rises from (0, 0) to (6, 6) and is drawn with the straight line through those two points. The graph is above the line between x = 0 and x = 2, below it between x = 2 and x = 4, and above it between x = 4 and x = 6, bulging once on each of the three stretches.
+        caption: The graph of f and the secant line through its end points.
+      - type: paragraph
+        text: 'The function \(f\) is differentiable, and its graph is shown for \(0 \le x \le 6\) with the line through its end points.'
+      - type: paragraph
+        text: 'For how many values of \(c\) in \((0, 6)\) is the tangent line at \(x = c\) parallel to that line?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', trap: wrong-theorem, feedback: 'These are the points where the graph crosses the line. A parallel tangent has the same slope, not the same point.'}
+        - {value: '0', trap: wrong-theorem, feedback: 'These would be horizontal tangents. The line has slope 1, not 0.'}
+    explanation:
+      - type: paragraph
+        text: 'Slide the line while keeping its direction: it touches the graph once on each of the three bulges. The Mean Value Theorem promises at least one such point.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s17'}

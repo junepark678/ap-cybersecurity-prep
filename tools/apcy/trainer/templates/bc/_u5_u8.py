@@ -31,15 +31,22 @@ def when_asked(wording: tuple[str, ...], check):
     return checked
 
 
-def drawn_curve(skill: str, question) -> list[tuple[float, float]]:
-    """The points of the one curve in the question's figure, read back from the drawing."""
+def asked(*lines: str, check):
+    """``when_asked`` with the wording written as printed: ``§`` marks what the check reads."""
+    return when_asked(tuple("(.+?)".join(map(re.escape, line.split("§"))) for line in lines), check)
+
+
+def drawn_curve(skill: str, question, curve: str = "") -> list[tuple[float, float]]:
+    """The points of a curve in the question's figure, read back from the drawing: the only one,
+    or the one called ``curve``."""
     (figure,) = [block for block in question.stem if block["type"] == "figure"]
     svg = (CONTENT / skill / figure["src"]).read_text(encoding="utf-8")
     frame = {
         name: float(re.search(rf'data-{name}="([-\d.]+)"', svg)[1])
         for name in ("xmin", "ymax", "left", "top", "scale")
     }
-    (points,) = re.findall(r'<polyline class="curve"[^>]*points="([^"]+)"', svg)
+    named = rf'data-curve="{curve}"[^>]*?' if curve else ""
+    (points,) = re.findall(rf'<polyline class="curve"[^>]*?{named}points="([^"]+)"', svg)
     drawn = []
     for pair in points.split():
         x, y = (float(value) for value in pair.split(","))

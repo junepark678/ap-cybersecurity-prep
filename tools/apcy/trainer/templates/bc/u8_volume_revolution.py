@@ -36,7 +36,7 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import PI, decimal, drawn, match, terminates, typed, work
-from apcy.trainer.templates.bc._u5_u8 import CONTENT, when_asked
+from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, when_asked
 
 SKILL = "bc-u8-volume-revolution"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -92,6 +92,15 @@ def _root(value: int, order: int) -> int:
     if found**order != value:
         raise Reject("an irrational limit")
     return found
+
+
+def _rooted(tex: str, order: int, coefficient: int, over: int = 1) -> Graph:
+    """``x = (coefficient / over * y)^(1/order)``, with terms only where the root of the
+    coefficient is rational; a region without them is not used for a value about the y-axis."""
+    top, bottom = round(coefficient ** (1 / order)), round(over ** (1 / order))
+    if top**order != coefficient or bottom**order != over:
+        return Graph(tex, None)
+    return _graph(tex, (Fraction(1, order), Fraction(top, bottom)))
 
 
 def _at(x: Fraction, power: Fraction) -> Fraction:
@@ -502,7 +511,7 @@ def _cubic_under_line(rng: Random, m: int, p: int) -> Region:
     end = _root(m * p, 2)
     top = _graph(mathwrite.term(m, "x"), (1, m))
     bottom = _graph("x^{3}" if p == 1 else rf"\frac{{x^{{3}}}}{{{p}}}", (3, Fraction(1, p)))
-    right = _graph(r"\sqrt[3]{y}" if p == 1 else rf"\sqrt[3]{{{p}y}}", (Fraction(1, 3), 1))
+    right = _rooted(r"\sqrt[3]{y}" if p == 1 else rf"\sqrt[3]{{{p}y}}", 3, p)
     left = _graph("y" if m == 1 else rf"\frac{{y}}{{{m}}}", (1, Fraction(1, m)))
     words = _enclosed(rng, top, bottom, True)
     return Region(words, top, bottom, 0, end, right, left, 0, m * end, f"cubic {m} {p}")
@@ -513,7 +522,7 @@ def _cubic_under_square(rng: Random, k: int) -> Region:
     top = _graph(mathwrite.term(k, "x^{2}"), (2, k))
     bottom = _graph("x^{3}", (3, 1))
     right = _graph(r"\sqrt[3]{y}", (Fraction(1, 3), 1))
-    left = _graph(r"\sqrt{y}" if k == 1 else rf"\sqrt{{\frac{{y}}{{{k}}}}}", (Fraction(1, 2), 1))
+    left = _rooted(r"\sqrt{y}" if k == 1 else rf"\sqrt{{\frac{{y}}{{{k}}}}}", 2, 1, k)
     words = _enclosed(rng, top, bottom, False)
     return Region(words, top, bottom, 0, k, right, left, 0, k**3, f"square {k}")
 
@@ -523,7 +532,7 @@ def _root_over_square(rng: Random, a: int, b: int) -> Region:
     t = _root(a * b, 3)
     top = _graph(mathwrite.term(b, r"\sqrt{x}"), (Fraction(1, 2), b))
     bottom = _graph("x^{2}" if a == 1 else rf"\frac{{x^{{2}}}}{{{a}}}", (2, Fraction(1, a)))
-    right = _graph(r"\sqrt{y}" if a == 1 else rf"\sqrt{{{a}y}}", (Fraction(1, 2), 1))
+    right = _rooted(r"\sqrt{y}" if a == 1 else rf"\sqrt{{{a}y}}", 2, a)
     left = _graph("y^{2}" if b == 1 else rf"\frac{{y^{{2}}}}{{{b * b}}}", (2, Fraction(1, b * b)))
     words = _enclosed(rng, top, bottom, False)
     return Region(words, top, bottom, 0, t * t, right, left, 0, b * t, f"rootsquare {a} {b}")
@@ -540,6 +549,15 @@ _CUBICS = (
 _ROOT_SQUARES = tuple(
     (_root_over_square, a, b)
     for a, b in ((1, 1), (8, 1), (4, 2), (2, 4), (1, 8), (27, 1), (9, 3), (3, 9), (1, 27))
+)
+
+
+# Those whose x in terms of y has rational coefficients, for a value about the y-axis.
+_CURVES_IN_Y = (
+    *((_cubic_under_line, m, p) for m, p in ((4, 1), (2, 8), (1, 64))),
+    *((_cubic_under_square, k) for k in (1,)),
+    *((_root_over_square, a, b) for a, b in ((1, 1), (4, 2), (9, 3))),
+    (_flat_parabola, 5, 5),
 )
 
 
@@ -581,16 +599,21 @@ def _moved(rng: Random, r: Region) -> Draft:
         asked,
         "Each radius is the distance from this line to a graph, and the cuts are across it.",
         [*work(steps, options[asked][0])],
-        f"moved {name} {at} {r.name}",
+        f"moved {name} {'below' if at < 0 else 'above'} {r.name}",
     )
 
 
+def _named(region: Region) -> bool:
+    """A region for a question that only names an integral: its numbers are not worked with."""
+    return max(region.b, region.d) <= 27
+
+
 def _moved_power(rng: Random) -> Draft:
-    return _moved(rng, _between(rng, _PARABOLA_TALL + _PARABOLA_WIDE, _small))
+    return _moved(rng, _between(rng, _PARABOLA_TALL + _PARABOLA_WIDE, _named))
 
 
 def _moved_root(rng: Random) -> Draft:
-    return _moved(rng, _between(rng, _ROOT_TALL + _ROOT_WIDE, _small))
+    return _moved(rng, _between(rng, _ROOT_TALL + _ROOT_WIDE, _named))
 
 
 # -- t2: the volume ------------------------------------------------------------
@@ -625,6 +648,22 @@ def _valued(
     return replace(draft, answer=replace(draft.answer, accept=decimal(key)))
 
 
+def _lazy(terms: dict) -> dict:
+    """The square as a student writes it who squares the powers and not their coefficients."""
+    square = _times(terms, terms)
+    for power, coefficient in terms.items():
+        if power and abs(coefficient) != 1:
+            square[2 * power] += abs(coefficient) - coefficient**2
+    return square
+
+
+def _unsquared(value: Fraction, key: Fraction) -> list:
+    """The row for that slip, where a graph has a coefficient."""
+    if value == key:
+        return []
+    return [(value, r"A coefficient was not squared: \((2x)^{2} = 4x^{2}\).", SQUARE)]
+
+
 def _value_disk_x(rng: Random) -> Draft:
     kind = rng.choice(("square", "root", "line", "cube"))
     if kind == "square":
@@ -652,11 +691,9 @@ def _value_disk_x(rng: Random) -> Draft:
         )
     square = _times(top.terms, top.terms)
     key = _exact(square, a, b)
-    height = _plain_value(top.terms, b)
     mistakes = [
         (_exact(top.terms, a, b), "The radius was not squared.", SQUARE),
-        (2 * _exact(top.terms, a, b), r"This uses \(2\pi r\), a circumference.", SQUARE),
-        (height**2 * b, "This is a cylinder with the radius at the right end.", None),
+        *_unsquared(_exact(_lazy(top.terms), a, b), key),
         (
             _exact(top.terms, a, b) ** 2,
             r"The integral was squared. Square the radius inside the integral.",
@@ -666,12 +703,6 @@ def _value_disk_x(rng: Random) -> Draft:
     raised = sum((c * _at(b, p + 1) for p, c in square.items()), Fraction(0))
     mistakes += [
         (raised, "The powers were raised without dividing by the new exponent.", None),
-        (4 * key, "The diameter was used where the radius belongs.", SQUARE),
-        (
-            _exact(top.terms, a, b) ** 2 / b,
-            "This is a cylinder whose radius is the average height. Square before integrating.",
-            SQUARE,
-        ),
     ]
     if len(top.terms) > 1:
         separate = {2 * p: c * c for p, c in top.terms.items()}
@@ -731,21 +762,31 @@ def _value_disk_y(rng: Random) -> Draft:
     bound, inverse, h, end, words = _cap(rng)
     square = _times(inverse.terms, inverse.terms)
     key = _exact(square, 0, h)
+    about_x = _safe(_rings(_number(h), bound), 0, end)
+    under_about_x = _safe(_times(bound.terms, bound.terms), 0, end)
     mistakes = [
         (_safe(inverse.terms, 0, h), "The radius was not squared.", SQUARE),
+        *_unsquared(_safe(_lazy(inverse.terms), 0, h), key),
         (
-            _safe(_times(bound.terms, bound.terms), 0, end),
-            r"This turns the area under the graph about the x-axis.",
+            about_x,
+            # under a square root the two solids about the x-axis have the same volume
+            r"This is a volume about the x-axis. \(R\) is revolved about the y-axis."
+            if about_x == under_about_x
+            else r"This turns \(R\) about the x-axis instead.",
             VARIABLE,
         ),
-        (Fraction(end * end * h), "This is the cylinder around the solid.", None),
+        (under_about_x, r"This turns the area under the graph about the x-axis.", VARIABLE),
         (
-            _safe(_rings(_number(h), bound), 0, end),
-            r"This turns \(R\) about the x-axis instead.",
+            _safe(square, 0, end),
+            rf"The limits 0 and {end} are x-values. With \(dy\) the limits are the y-values 0 "
+            rf"and {h}.",
             VARIABLE,
         ),
-        (end * end * h - key, r"This is the part of the cylinder outside the solid.", None),
-        (2 * _safe(inverse.terms, 0, h), r"This uses \(2\pi r\), a circumference.", SQUARE),
+        (
+            end * end * h - key,
+            r"This turns the region under the graph, not \(R\), about the y-axis.",
+            None,
+        ),
     ]
     return _valued(
         _revolved(words, Y_AXIS),
@@ -767,7 +808,10 @@ def _safe(terms: dict, low, high) -> Fraction:
 
 def _washer_slips(outer: Graph, inner: Graph, low: int, high: int, axis_word: str) -> list:
     difference = _plus((outer.terms, 1), (inner.terms, -1))
+    key = _safe(_rings(outer, inner), low, high)
+    lazy = _safe(_plus((_lazy(outer.terms), 1), (_lazy(inner.terms), -1)), low, high)
     return [
+        *_unsquared(lazy, key),
         (
             _safe(_times(difference, difference), low, high),
             "The radii were subtracted before squaring. Square each, then subtract.",
@@ -796,41 +840,25 @@ def _washer_slips(outer: Graph, inner: Graph, low: int, high: int, axis_word: st
     ]
 
 
-def _more_slips(outer: Graph, inner: Graph, low: int, high: int, axis: int = 0) -> list:
-    """Further slips for radii measured from a line at ``axis``."""
-    shift = ({Fraction(0): Fraction(axis)}, -1)
-    far = _plus((outer.terms, 1), shift)
-    near = _plus((inner.terms, 1), shift)
-    difference = _plus((outer.terms, 1), (inner.terms, -1))
-    reach = max(abs(_plain_value(far, low)), abs(_plain_value(far, high)))
-    around = reach**2 * (high - low)
-    key = _exact(_rings(outer, inner, axis), low, high)
-    hole = _safe(_times(near, near), low, high)
-    return [
-        (hole, "This is the hole alone.", HOLE),
-        (around, "This is a cylinder around the whole solid.", None),
-        (around - key, "This is the part of that cylinder outside the solid.", None),
-        (
-            2 * _safe(difference, low, high),
-            r"This uses \(2\pi r\), a circumference. A disk's area is \(\pi r^{2}\).",
-            SQUARE,
-        ),
-    ]
+def _more_slips(inner: Graph, low: int, high: int) -> list:
+    """The hole alone, where the outer disk was forgotten."""
+    return [(_safe(_times(inner.terms, inner.terms), low, high), "This is the hole alone.", HOLE)]
 
 
 def _value_washer_x(rng: Random) -> Draft:
-    r = _between(rng, _BOTH_WAYS + _ABOUT_X, _small)
+    r = _between(rng, _BOTH_WAYS + _ABOUT_X + _ROOT_SQUARES + _CUBICS, _small)
     key = _exact(_rings(r.top, r.bottom), r.a, r.b)
     mistakes = _washer_slips(r.top, r.bottom, r.a, r.b, "x-axis")
-    mistakes += _more_slips(r.top, r.bottom, r.a, r.b)
-    if r.d:
-        mistakes.append(
+    if r.d and r.right.terms is not None and r.left.terms is not None:
+        mistakes.insert(
+            1,
             (
                 _safe(_rings(r.right, r.left), r.c, r.d),
                 "This is the volume about the y-axis.",
                 VARIABLE,
-            )
+            ),
         )
+    mistakes += _more_slips(r.bottom, r.a, r.b)
     return _valued(
         _revolved(r.words, X_AXIS),
         key,
@@ -842,17 +870,18 @@ def _value_washer_x(rng: Random) -> Draft:
 
 
 def _value_washer_y(rng: Random) -> Draft:
-    r = _between(rng, _BOTH_WAYS, _small)
+    r = _between(rng, _BOTH_WAYS + _CURVES_IN_Y, _small)
     key = _exact(_rings(r.right, r.left), r.c, r.d)
     mistakes = _washer_slips(r.right, r.left, r.c, r.d, "y-axis")
-    mistakes += _more_slips(r.right, r.left, r.c, r.d)
-    mistakes.append(
+    mistakes.insert(
+        1,
         (
             _safe(_rings(r.top, r.bottom), r.a, r.b),
             "This is the volume about the x-axis.",
             VARIABLE,
-        )
+        ),
     )
+    mistakes += _more_slips(r.left, r.c, r.d)
     return _valued(
         _revolved(r.words, Y_AXIS),
         key,
@@ -863,11 +892,20 @@ def _value_washer_y(rng: Random) -> Draft:
     )
 
 
+def _from_line(graph: Graph, axis: int) -> dict:
+    """The terms of graph - axis."""
+    return _plus((graph.terms, 1), ({Fraction(0): Fraction(axis)}, -1))
+
+
 def _shift_slips(axis: int, outer: Graph, inner: Graph, low: int, high: int, around: str) -> list:
     """Slips when the line is at ``axis`` and ``outer`` is the graph farther from it."""
     difference = _plus((outer.terms, 1), (inner.terms, -1))
     shifted = _plus((outer.terms, 1), ({Fraction(0): Fraction(axis)}, -1))
+    lazy = _safe(
+        _plus((_lazy(_from_line(outer, axis)), 1), (_lazy(_from_line(inner, axis)), -1)), low, high
+    )
     return [
+        *_unsquared(lazy, _safe(_rings(outer, inner, axis), low, high)),
         (
             abs(_safe(_rings(outer, inner), low, high)),
             rf"This turns \(R\) about the {around}. The radii start at the line.",
@@ -928,7 +966,7 @@ def _value_shift(rng: Random, vertical: bool) -> Draft:
         _revolved(r.words, _line(name, axis)),
         key,
         _shift_slips(axis, outer, inner, low, high, around)
-        + _more_slips(outer, inner, low, high, axis),
+        + _more_slips(Graph(inner.tex, _from_line(inner, axis)), low, high),
         words,
         _integral(low, high, _less(*radii), var),
         f"shift {name} value {r.name} {axis}",
@@ -1084,7 +1122,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_setup,
         solve,
-        est_seconds={"easy": 40, "medium": 70, "hard": 100},
+        est_seconds={"easy": 55, "medium": 70, "hard": 100},
         author=AUTHOR,
     ),
     Template(
@@ -1174,6 +1212,14 @@ def _s06(q, found):
 _X = r"\\\(x\\\)"
 _R = r"\\\(R\\\)"
 
+
+def _s07(q, found) -> int:
+    """Disks out to where the rest is too small to count."""
+    top, start = _function(found[1]), int(found[2])
+    volume = mpmath.quad(lambda x: mpmath.pi * top(x) ** 2, [start, mpmath.inf])
+    return int(mpmath.nint(volume / mpmath.pi))
+
+
 CHECKS = {
     "s01": when_asked(
         (
@@ -1189,8 +1235,8 @@ CHECKS = {
             r"A vase is 12 centimeters tall\. At height \\\(h\\\) centimeters above its base, a "
             r"horizontal cross section of the vase is a disk of radius \\\(r\(h\)\\\) "
             r"centimeters\. The table gives some values of \\\(r\(h\)\\\)\.",
-            r"Which is the right Riemann sum approximation, with the three subintervals in the "
-            r"table, for the volume of the vase in cubic centimeters\?",
+            r"A right Riemann sum with the three subintervals in the table approximates the "
+            r"volume of the vase\. What is that approximation, in cubic centimeters\?",
         ),
         _s02,
     ),
@@ -1222,5 +1268,11 @@ CHECKS = {
             r"What is \\\(k\\\)\?",
         ),
         _s06,
+    ),
+    "s07": asked(
+        r"Let \(R\) be the unbounded region between the graph of \(y = §\) and the \(x\)-axis "
+        r"for \(x \ge §\). \(R\) is revolved about the \(x\)-axis.",
+        r"The volume of the solid is \(k\pi\). What is \(k\)?",
+        check=_s07,
     ),
 }

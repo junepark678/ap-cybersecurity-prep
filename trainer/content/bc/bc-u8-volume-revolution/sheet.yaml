@@ -7,7 +7,7 @@ key_idea:
   - type: paragraph
     text: 'First find the axis of revolution, and cut across it. A horizontal axis means integrating in \(x\), a vertical axis in \(y\), with every graph written as \(x\) in terms of \(y\).'
   - type: paragraph
-    text: 'Each cut is a disk or a washer. A radius is the distance from the axis to a boundary of the region. The volume is \(\pi \int (R^{2} - r^{2})\), where \(R\) reaches the boundary farther from the axis and \(r\) the nearer one, and \(r = 0\) if the region touches the axis.'
+    text: 'Each cut is a disk or a washer. A radius is the distance from the axis to a boundary of the region. The volume is \(\pi \int (R^{2} - r^{2})\), where \(R\) reaches the boundary farther from the axis and \(r\) the nearer one, and \(r = 0\) if the region lies against the axis along its whole length.'
 worked:
   - prompt:
       - type: paragraph

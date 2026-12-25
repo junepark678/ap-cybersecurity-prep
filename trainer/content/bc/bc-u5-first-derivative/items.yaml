@@ -49,7 +49,7 @@ items:
       - type: paragraph
         text: 'A continuous function \(f\) has this derivative for \(0 \le x \le 7\).'
       - type: paragraph
-        text: 'List every interval of this graph''s domain on which \(f\) increases.'
+        text: 'Which gives all the intervals on which \(f\) is increasing?'
     answer:
       kind: choice
       order: shuffle
@@ -257,3 +257,251 @@ items:
         text: 'A relative minimum needs a change from negative to positive. That happens only at \(x = 4\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u5_first_derivative:s07'}
+  - id: bc-u5-first-derivative-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - &id001
+      type: figure
+      src: figures/derivative-bends.svg
+      sha256: 61986c2c186339699729022ea5cef6e493870c8403cf3caf0acaf1b90fade17b
+      alt: Graph of f′, the derivative of f, made of straight segments for x from −3 to 6.
+      long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (0, 0), (1, 2), (2, 2), (4, −2) and (6, −1), with a straight segment between neighboring points.
+      caption: The graph of f′, the derivative of f.
+    - type: paragraph
+      text: The graph shows the derivative of a continuous function \(f\) on \([-3, 6]\).
+    - type: paragraph
+      text: How many relative extrema does \(f\) have on the open interval \((-3, 6)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '3'
+        trap: zero-not-change
+        feedback: At 0 the graph of \(f'\) touches the axis and turns back. \(f'\) keeps its sign there, so \(f\) has no extremum.
+      - value: '4'
+        trap: other-graph
+        feedback: This counts turns of the drawn graph. Extrema of \(f\) are where \(f'\) changes sign.
+    explanation:
+    - type: paragraph
+      text: '\(f''\) changes sign where its graph crosses the axis: once going up and once going down.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s08
+  - id: bc-u5-first-derivative-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/derivative-plateau.svg
+      sha256: 4139441d9345c0b8aaf3580adc2331d7bf5e5a7686b964bf475687d21359a066
+      alt: Graph of f′, the derivative of f, made of straight segments for x from 0 to 7.
+      long_description: The graph of f′ is drawn through the points (0, −1), (2, 3), (4, 3), (6, −1) and (7, 1), with a straight segment between neighboring points.
+      caption: The graph of f′, the derivative of f.
+    - type: paragraph
+      text: A continuous function \(f\) has this derivative for \(0 \le x \le 7\).
+    - type: paragraph
+      text: At what value of \(x\) in \((0, 7)\) does \(f\) have a relative maximum?
+    answer:
+      kind: numeric
+      accept:
+      - '5.5'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '0.5'
+        trap: wrong-side
+        feedback: Here \(f'\) goes from negative to positive, which gives a relative minimum.
+      - value: '4'
+        trap: other-graph
+        feedback: This is where the drawn graph starts to fall. \(f\) is still rising there, since \(f' > 0\).
+      - value: '6'
+        trap: other-graph
+        feedback: This is where the drawn graph is lowest on the right. That says nothing about a maximum of \(f\).
+    explanation:
+    - type: paragraph
+      text: A relative maximum is where \(f'\) goes from positive to negative. The graph crosses the axis downward only at \(x = 5.5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s09
+  - id: bc-u5-first-derivative-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: Here \(f\) is continuous on \([-3, 6]\), and the drawn graph is that of \(f'\).
+    - type: paragraph
+      text: Which gives all the intervals on which \(f\) is decreasing?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \((-3, -2)\) and \((3, 6)\)
+        feedback: There the graph of \(f'\) lies below the axis.
+      - id: b
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: \((-2, 0)\), \((0, 3)\)
+        feedback: Here \(f'\) is positive, so \(f\) is increasing.
+      - id: c
+        correct: false
+        trap: other-graph
+        content:
+        - type: paragraph
+          text: \((2, 4)\)
+        feedback: This is where the drawn graph falls. That says \(f'\) is getting smaller, not that it is negative.
+      - id: d
+        correct: false
+        trap: other-graph
+        content:
+        - type: paragraph
+          text: \((-3, -1)\) and \((2, 6)\)
+        feedback: This reads turns of the drawn graph. Only the sign of \(f'\) matters.
+    explanation:
+    - type: paragraph
+      text: '\(f\) decreases where \(f''\) is negative: left of \(-2\) and right of 3.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s10
+  - id: bc-u5-first-derivative-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The derivative of a function \(f\) is \(f'(x) = \left(x - 4\right)\ln x\) for \(x > 0\).
+    - type: paragraph
+      text: Which gives all the intervals on which \(f\) is decreasing?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \((1, 4)\)
+        feedback: There \(x - 4 < 0\) and \(\ln x > 0\), so \(f' < 0\).
+      - id: b
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: \((0, 4)\)
+        feedback: \(\ln x\) is negative below 1, so both factors are negative there and \(f' > 0\).
+      - id: c
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: \((0, 1)\) and \((4, \infty)\)
+        feedback: Here \(f'\) is positive, so \(f\) is increasing.
+      - id: d
+        correct: false
+        trap: zero-not-change
+        content:
+        - type: paragraph
+          text: \((4, \infty)\)
+        feedback: Both factors are positive past 4, so \(f\) rises.
+    explanation:
+    - type: paragraph
+      text: \(\ln x\) changes sign at 1 and \(x - 4\) at 4. The product is negative only between them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s11
+  - id: bc-u5-first-derivative-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is defined by \(f(x) = x + 2\cos x\) for \(0 \le x \le 2\pi\).
+    - type: paragraph
+      text: At what value of \(x\) does \(f\) have a relative minimum?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{5\pi}{6}\)
+        feedback: \(f'(x) = 1 - 2\sin x\) goes from negative to positive there.
+      - id: b
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: \(\frac{\pi}{6}\)
+        feedback: '\(f''\) goes from positive to negative there: a relative maximum.'
+      - id: c
+        correct: false
+        trap: factor-sign
+        content:
+        - type: paragraph
+          text: \(\frac{7\pi}{6}\)
+        feedback: This solves \(\sin x = -\frac{1}{2}\). The derivative of \(\cos x\) is \(-\sin x\), so \(\sin x = \frac{1}{2}\).
+      - id: d
+        correct: false
+        trap: factor-sign
+        content:
+        - type: paragraph
+          text: \(\frac{11\pi}{6}\)
+        feedback: There \(\sin x = -\frac{1}{2}\), and \(f'(x) = 2\) is not zero.
+    explanation:
+    - type: paragraph
+      text: \(f'(x) = 1 - 2\sin x\) is zero at \(\frac{\pi}{6}\) and \(\frac{5\pi}{6}\). It is negative between them, so the second one is the minimum.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s12

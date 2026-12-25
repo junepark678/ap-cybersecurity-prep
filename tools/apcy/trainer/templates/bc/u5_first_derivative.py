@@ -27,8 +27,10 @@ from apcy.trainer.template import (
     Printed,
     Reject,
     Template,
+    formulas,
     paragraph,
     plain_text,
+    table,
 )
 from apcy.trainer.templates.bc._shared import (
     decimal,
@@ -41,7 +43,7 @@ from apcy.trainer.templates.bc._shared import (
     typed,
     work,
 )
-from apcy.trainer.templates.bc._u5_u8 import crossings, drawn_curve, when_asked
+from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve, when_asked
 
 SKILL = "bc-u5-first-derivative"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -54,7 +56,7 @@ KINDS = {1: "maximum", -1: "minimum"}
 AT = r"At what value of \(x\) does \(f\) have a relative {}?"
 RELATIVE_VALUE = r"What is the relative {} value of \(f\)?"
 COUNT_EXTREMA = r"How many relative extrema does the graph of \(f\) have?"
-ON = r"On which interval or intervals is \(f\) {}?"
+ON = r"Which gives all the intervals on which \(f\) is {}?"
 DERIVATIVE = r"The derivative of a function \(f\) is \(f'(x) = {}\)."
 FUNCTION = r"The function \(f\) is defined by \(f(x) = {}\)."
 
@@ -187,8 +189,8 @@ def _relative_value(rng: Random) -> Draft:
         return p * x**3 + q * x**2 + s * x + t
 
     key = value(where)
-    if abs(key) > 150:
-        raise Reject("a large value")
+    if abs(key) > 150 or key == where:
+        raise Reject("a large value, or the value is also the place")
     mistakes = [
         (where, rf"This is where the relative {KINDS[kind]} is, not its value."),
         (
@@ -220,13 +222,13 @@ def _relative_value(rng: Random) -> Draft:
 
 
 def _how_many(rng: Random) -> Draft:
-    wanted = rng.randint(1, 3)  # the relative extrema
-    even = rng.choice((1, 1, 2)) if wanted < 3 else 1
+    wanted = rng.choice((0, 1, 1, 2, 2, 3))  # the relative extrema
+    even = rng.choice((1, 1, 2)) if 0 < wanted < 3 else 1 if wanted else rng.choice((1, 2))
     if wanted + even > 4:
         even = 4 - wanted
     zeros = rng.sample(range(-5, 6), wanted + even)
     powers = [1] * wanted + [2] * even
-    if rng.random() < 0.4:
+    if wanted and rng.random() < 0.4:
         powers[0] = 3
     rows = list(zip(zeros, powers))
     rng.shuffle(rows)
@@ -248,8 +250,9 @@ def _how_many(rng: Random) -> Draft:
             "This counts each factor as often as its power. An extremum needs one change of sign "
             "at one point.",
         ),
-        (even, "These are the zeros where the sign does not change.", SIDE),
     ]
+    if even != distinct:
+        mistakes.append((even, "These are the zeros where the sign does not change.", SIDE))
     if 3 in powers:
         mistakes.append(
             (
@@ -274,6 +277,8 @@ def _how_many(rng: Random) -> Draft:
 
 
 def _odd_zeros(words: list[str]) -> str:
+    if not words:
+        return "No zero has an odd power, so the count is 0."
     if len(words) == 1:
         return f"Only {words[0]} has an odd power, so the count is 1."
     listed = ", ".join(words[:-1]) + " and " + words[-1]
@@ -409,10 +414,191 @@ def _why_g(kind: int) -> str:
 
 # -- t1 -----------------------------------------------------------------------
 
+
+# -- f' as the corner points of its graph -------------------------------------------------
+
+TABLE = (
+    r"The graph of \(f'\), the derivative of a function \(f\), consists of line segments "
+    r"joining the points in the table, in order, for \(0 \le x \le 8\)."
+)
+TABLE_AT = r"At what value of \(x\) in \((0, 8)\) does \(f\) have a relative {}?"
+TABLE_COUNT = r"How many relative extrema does \(f\) have on \((0, 8)\)?"
+CORNERS = (0, 2, 4, 6, 8)
+
+
+def _corner_values(rng: Random) -> tuple:
+    """f' at the corners, and where it changes sign: (values, [(x, 1 upward or -1 downward)])."""
+    values = [rng.choice((-3, -2, -1, 0, 1, 2, 3)) for _ in CORNERS]
+    if not values[0] or not values[-1]:
+        raise Reject("a zero at an end")
+    if any(not a and not b for a, b in zip(values, values[1:])):
+        raise Reject("a level stretch at zero")
+    crossings_, before = [], 0
+    for i, (x, v) in enumerate(zip(CORNERS, values)):
+        if not v:
+            continue
+        if before and (before > 0) != (v > 0):
+            last = values[i - 1]
+            where = x - 2 if not last else x - 2 + Fraction(2 * last, last - v)
+            if (2 * where).denominator != 1:
+                raise Reject("a crossing that is hard to read")
+            crossings_.append((Fraction(where), 1 if v > 0 else -1))
+        before = v
+    return values, crossings_
+
+
+def _table_stem(values: list, question: str) -> list:
+    rows = [[str(x), str(v)] for x, v in zip(CORNERS, values)]
+    return [TABLE, table((r"\(x\)", r"\(f'(x)\)"), rows), question]
+
+
+def _touches(values: list) -> list[int]:
+    return [
+        CORNERS[i]
+        for i in range(1, len(values) - 1)
+        if not values[i] and values[i - 1] * values[i + 1] > 0
+    ]
+
+
+def _table_extremum(rng: Random) -> Draft:
+    values, found = _corner_values(rng)
+    kind = rng.choice((1, -1))  # 1 asks for the maximum
+    asked = [x for x, way in found if way == -kind]
+    if len(asked) != 1:
+        raise Reject("not one such extremum")
+    (key,) = asked
+    mistakes = [
+        (x, rf"At \(x = {decimal(x)}\) the sign of \(f'\) changes the other way.", SIDE)
+        for x, way in found
+        if way == kind
+    ]
+    mistakes += [
+        (x, rf"\(f'\) is zero at {x} but keeps its sign there.", ZERO) for x in _touches(values)
+    ]
+    end = max(values) if kind == 1 else min(values)
+    peaks = [x for x, v in zip(CORNERS, values) if v == end and 0 < x < 8]
+    mistakes += [
+        (
+            x,
+            rf"This is where \(f'\) is {'greatest' if kind == 1 else 'least'}, not \(f\).",
+            "other-graph",
+        )
+        for x in peaks
+    ]
+    way = "positive to negative" if kind == 1 else "negative to positive"
+    return typed(
+        _table_stem(values, TABLE_AT.format(KINDS[kind])),
+        key,
+        mistakes,
+        [
+            paragraph(
+                rf"A relative {KINDS[kind]} of \(f\) is where \(f'\) goes from {way}. The "
+                rf"segments cross zero that way only at \(x = {decimal(key)}\)."
+            )
+        ],
+        identity=f"table {values} {kind}",
+    )
+
+
+def _table_count(rng: Random) -> Draft:
+    wanted = rng.choice((0, 1, 1, 2, 2, 3))
+    for _ in range(300):
+        try:
+            values, found = _corner_values(rng)
+        except Reject:
+            continue
+        if len(found) == wanted:
+            break
+    else:
+        raise Reject("no graph with that count")
+    key = len(found)
+    zeros = key + len(_touches(values))
+    slopes = [b - a for a, b in zip(values, values[1:])]
+    turns = sum(a * b < 0 for a, b in zip(slopes, slopes[1:]))
+    mistakes = [
+        (
+            zeros,
+            r"This counts every zero of \(f'\). Where \(f'\) touches zero and turns back, "
+            r"\(f\) has no extremum.",
+            ZERO,
+        ),
+        (
+            turns,
+            r"This counts the turns of the graph of \(f'\). Count where it changes sign.",
+            "other-graph",
+        ),
+    ]
+    mistakes += [
+        (
+            sum(way < 0 for _, way in found),
+            r"This counts the relative maxima alone. A relative minimum is an extremum too.",
+            None,
+        ),
+        (key + 2, r"The ends of the interval are not inside \((0, 8)\).", None),
+    ]
+    mistakes = [row for row in mistakes if row[0] != key]
+    return typed(
+        _table_stem(values, TABLE_COUNT),
+        key,
+        mistakes,
+        [
+            paragraph(
+                r"A relative extremum of \(f\) is where \(f'\) changes sign. Sketch the "
+                rf"points and count the crossings of the axis: there are {key}."
+            )
+        ],
+        identity=f"table count {values}",
+    )
+
+
+def _ln_extremum(rng: Random) -> Draft:
+    """f = x^2 - 2(a + b)x + 2ab ln x, so f' = 2(x - a)(x - b)/x for x > 0."""
+    a = rng.randint(1, 6)
+    b = rng.choice([n for n in range(-6, 7) if n and abs(n) != a])
+    if b > 0 and b < a:
+        a, b = b, a
+    kind = 1 if b > 0 and rng.random() < 0.5 else -1
+    key = a if kind == 1 or b < 0 else b
+    printed = tidy(mathwrite.signed_sum([(1, "x^{2}"), (-2 * (a + b), "x"), (2 * a * b, r"\ln x")]))
+    other = b if key == a else a
+    mistakes = [
+        (
+            other,
+            rf"\(x = {other}\) is not in the domain of \(\ln x\)."
+            if other < 0
+            else rf"At \(x = {other}\) the function has a relative {KINDS[-kind]}.",
+            None if other < 0 else SIDE,
+        ),
+        (
+            a + b,
+            r"This is where the polynomial terms alone have zero slope. Differentiate "
+            r"\(\ln x\) too.",
+            None,
+        ),
+    ]
+    mistakes = [row for row in mistakes if row[0] != key]
+    return typed(
+        [
+            rf"The function \(f\) is defined by \(f(x) = {printed}\) for \(x > 0\).",
+            AT.format(KINDS[kind]),
+        ],
+        key,
+        mistakes,
+        [
+            *work(
+                r"Differentiate, put over \(x\) and factor. Only \(x > 0\) counts.",
+                rf"f'(x) = \frac{{2{factor(a)}{factor(b)}}}{{x}}",
+            ),
+            paragraph(rf"At \(x = {key}\), " + _why_sides(kind == -1)),
+        ],
+        identity=f"ln {a} {b} {kind}",
+    )
+
+
 _T1 = {
-    "easy": (_from_factors, _from_quadratic),
-    "medium": (_relative_value, _how_many),
-    "hard": (_unknown_constant, _shifted),
+    "easy": (_from_factors, _from_quadratic, _table_extremum),
+    "medium": (_relative_value, _how_many, _table_count),
+    "hard": (_unknown_constant, _shifted, _ln_extremum),
 }
 
 
@@ -560,6 +746,7 @@ def _e_linear(rng: Random) -> Draft:
                 rf"{sign} exactly when \(x {'>' if good == 'above' else '<'} {a}\)."
             ),
         ],
+        identity=f"linear {a} {reversed_} {wanted}",
     )
 
 
@@ -596,8 +783,8 @@ def _m_cubic(rng: Random) -> Draft:
 
 def _m_power_exp(rng: Random) -> Draft:
     """f = c x^n e^(-x/k), or e^(x/k): f' = c x^(n-1) e^(..) (n - x/k) or (n + x/k)."""
-    n = rng.choice((2, 3, 4, 5))
-    k = rng.choice((1, 2, 3))
+    # each zero n k comes from an even and from an odd n, so its size does not say which
+    n, k = rng.choice(((2, 3), (3, 2), (4, 3), (3, 4), (2, 5), (5, 2), (4, 5), (5, 4)))
     decay = rng.random() < 0.5
     c = rng.choice((1, 1, -1, 3))
     wanted = rng.choice((1, -1))
@@ -809,9 +996,74 @@ def _h_product(rng: Random) -> Draft:
     )
 
 
+# -- sine and cosine on [0, 2 pi] ------------------------------------------------------------
+
+CIRCLE = r"The derivative of a function \(f\) is \(f'(x) = {}\) for \(0 \le x \le 2\pi\)."
+# the constant v, as printed after 2 sin x or 2 cos x, and the first angle where sine is v / 2
+_VALUES = (("1", Fraction(1, 6)), (r"\sqrt{2}", Fraction(1, 4)), (r"\sqrt{3}", Fraction(1, 3)))
+
+
+def _turn(value: Fraction) -> str:
+    """value times pi."""
+    if not value:
+        return "0"
+    top = mathwrite.term(value.numerator, r"\pi")
+    return top if value.denominator == 1 else rf"\frac{{{top}}}{{{value.denominator}}}"
+
+
+def _arcs(name: str, high: bool, sign: int, first: Fraction) -> str:
+    """Where sin x or cos x is above (``high``) or below sign times its value at ``first``."""
+    two = Fraction(2)
+    if name == "sin":
+        a, b = (first, 1 - first) if sign > 0 else (1 + first, 2 - first)
+        inside = sign > 0 if high else sign < 0
+        pieces = [(a, b)] if inside else [(Fraction(0), a), (b, two)]
+    else:
+        angle = Fraction(1, 2) - first if sign > 0 else Fraction(1, 2) + first
+        outside = [(Fraction(0), angle), (two - angle, two)]
+        pieces = outside if high else [(angle, two - angle)]
+    return " and ".join(rf"\(({_turn(x)}, {_turn(y)})\)" for x, y in pieces)
+
+
+def _m_trig(rng: Random) -> Draft:
+    name = rng.choice(("sin", "cos"))
+    shown, first = rng.choice(_VALUES)
+    sign = rng.choice((1, -1))  # f' = 2 trig x - sign * shown
+    wanted = rng.choice((1, -1))
+    printed = rf"2\{name} x {'-' if sign > 0 else '+'} {shown}"
+    word, positive = _falls_or_rises(wanted)
+    other = "negative" if wanted > 0 else "positive"
+    high = wanted > 0
+    flip = rf"This solves \(\{name} x\) equal to the constant with the other sign."
+    rows = [
+        (
+            _arcs(name, high, sign, first),
+            rf"\(f'\) is {positive} on this set, so \(f\) is {word} there.",
+            None,
+        ),
+        (_arcs(name, not high, sign, first), rf"Here \(f'\) is {other}.", SIDE),
+        (_arcs(name, high, -sign, first), flip, READ),
+        (_arcs(name, not high, -sign, first), flip + " The side is wrong too.", READ),
+    ]
+    half = rf"\frac{{{shown}}}{{2}}"
+    return _sides(
+        rng,
+        [CIRCLE.format(printed), ON.format(word)],
+        rows,
+        [
+            paragraph(
+                rf"\(f\) is {word} where \(\{name} x {'>' if high else '<'} "
+                rf"{'' if sign > 0 else '-'}{half}\)."
+            ),
+            paragraph(rf"That is {rows[0][0].replace(' and ', ' and ')}."),
+        ],
+        identity=f"trig {name} {shown} {sign} {wanted}",
+    )
+
+
 _T2 = {
     "easy": (_e_quadratic, _e_linear),
-    "medium": (_m_cubic, _m_power_exp),
+    "medium": (_m_cubic, _m_power_exp, _m_trig),
     "hard": (_h_repeated, _h_product),
 }
 
@@ -823,10 +1075,33 @@ def draw_intervals(rng: Random, level: str) -> Draft:
 # -- solving ------------------------------------------------------------------
 
 _TEX = r"((?:(?!\\\)).)*)"  # a formula: everything up to the first closing \)
+TABLE_READ = (
+    r"The graph of \(f'\), the derivative of a function \(f\), consists of line segments "
+    r"joining the points in the table, in order, for \(0 \le x \le 8\)."
+)
 _SLOPE = r"The derivative of a function \\\(f\\\) is \\\(f'\(x\) = " + _TEX + r"\\\)\."
 _RULE = r"The function \\\(f\\\) is defined by \\\(f\(x\) = " + _TEX + r"\\\)\."
 # Sample points: off every whole and half number, so that no sample is a zero drawn here.
 _GRID = tuple(mpmath.mpf(i) / 4 + mpmath.mpf("0.0917") for i in range(-120, 120))
+
+
+def _by_segments(q: Printed):
+    """f' drawn through the printed points."""
+    (printed,) = [block for block in q.stem if block["type"] == "table"]
+    if printed["columns"] != [r"\(x\)", r"\(f'(x)\)"]:
+        raise ValueError("another table")
+    points = [(Fraction(x), Fraction(y)) for x, y in printed["rows"]]
+    if (points[0][0], points[-1][0]) != (0, 8):
+        raise ValueError("not the whole interval")
+
+    def slope(x):
+        for (x0, y0), (x1, y1) in zip(points, points[1:]):
+            x0, x1, y0, y1 = (mpmath.mpf(v.numerator) / v.denominator for v in (x0, x1, y0, y1))
+            if x0 <= x <= x1:
+                return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+        raise ValueError("outside the table")
+
+    return slope
 
 
 def _slope_of(tex: str, derived: bool):
@@ -837,9 +1112,9 @@ def _slope_of(tex: str, derived: bool):
     return lambda x: mathread.derivative(lambda t: expr(x=t), x)
 
 
-def _turns(slope) -> list[tuple[mpmath.mpf, int]]:
+def _turns(slope, grid: tuple = _GRID) -> list[tuple[mpmath.mpf, int]]:
     """Where the sampled sign changes: (the point, -1 a maximum or 1 a minimum)."""
-    signs = [(x, int(mpmath.sign(slope(x)))) for x in _GRID]
+    signs = [(x, int(mpmath.sign(slope(x)))) for x in grid]
     found = []
     for (low, before), (high, after) in zip(signs, signs[1:]):
         if not before or not after:
@@ -875,8 +1150,29 @@ def _only(found: list):
 
 
 def solve_typed(q: Printed):
-    text = plain_text(q.stem[:-1])
+    text = plain_text([block for block in q.stem[:-1] if block["type"] == "paragraph"])
     question = plain_text([q.stem[-1]])
+    if text == plain_text([paragraph(TABLE_READ)]):
+        slope = _by_segments(q)
+        inside = tuple(x for x in _GRID if 0 < x < 8)
+        if found := re.fullmatch(
+            r"At what value of \\\(x\\\) in \\\(\(0, 8\)\\\) does \\\(f\\\) have a relative "
+            r"(maximum|minimum)\?",
+            question,
+        ):
+            turn = 1 if found[1] == "minimum" else -1
+            return _rounded(_only([x for x, after in _turns(slope, inside) if after == turn]))
+        match(r"How many relative extrema does \\\(f\\\) have on \\\(\(0, 8\)\\\)\?", question)
+        return Fraction(len(_turns(slope, inside)))
+    if found := re.fullmatch(_RULE[:-2] + r" for \\\(x > 0\\\)\.", text):
+        wanted = match(
+            r"At what value of \\\(x\\\) does \\\(f\\\) have a relative (maximum|minimum)\?",
+            question,
+        )[1]
+        slope = _slope_of(found[1], True)
+        turn = 1 if wanted == "minimum" else -1
+        above = tuple(x for x in _GRID if x > 0)
+        return _rounded(_only([x for x, after in _turns(slope, above) if after == turn]))
     named = re.fullmatch(
         r"At what value of \\\(x\\\) does \\\(f\\\) have a relative (maximum|minimum)\?", question
     )
@@ -936,21 +1232,30 @@ def solve_typed(q: Printed):
     return _rounded(_only([x for x, after in _turns(total) if after == turn]))
 
 
-_PIECE = r"\\\(\((-\\infty|-?\d+(?:\.\d+)?), (\\infty|-?\d+(?:\.\d+)?)\)\\\)"
+_PIECE = r"\((-\\infty|[^(),]+), (\\infty|[^(),]+)\)"
+
+
+def _end(tex: str):
+    if tex == r"\infty":
+        return mpmath.inf
+    if tex == r"-\infty":
+        return -mpmath.inf
+    return mathread.read_expr(tex)()
+
+
+def _spans(content) -> list[tuple]:
+    """A union of open intervals as printed, as pairs of ends."""
+    text = plain_text(content)
+    piece = r"\\\(\((?:(?!\\\)).)*\)\\\)"
+    match(rf"{piece}(?: and {piece})?", text)
+    return [tuple(_end(part) for part in match(_PIECE, tex).groups()) for tex in formulas(content)]
 
 
 def _set(text: str):
-    """The test of membership for a union of open intervals as printed."""
-    pieces = re.fullmatch(rf"{_PIECE}(?: and {_PIECE})?", text)
-    if pieces is None:
-        raise ValueError(f"not intervals: {text!r}")
-    ends = [e for e in pieces.groups() if e is not None]
+    """The test of membership for the intervals written in ``text``."""
     spans = [
-        (
-            -mpmath.inf if low == r"-\infty" else mpmath.mpf(low),
-            mpmath.inf if high == r"\infty" else mpmath.mpf(high),
-        )
-        for low, high in zip(ends[::2], ends[1::2])
+        tuple(_end(part) for part in match(_PIECE, tex).groups())
+        for tex in re.findall(r"\\\((.*?)\\\)", text)
     ]
     return lambda x: any(low < x < high for low, high in spans)
 
@@ -958,31 +1263,30 @@ def _set(text: str):
 def solve_intervals(q: Printed) -> list[str]:
     text = plain_text(q.stem[:-1])
     wanted = match(
-        r"On which interval or intervals is \\\(f\\\) (increasing|decreasing)\?",
+        r"Which gives all the intervals on which \\\(f\\\) is (increasing|decreasing)\?",
         plain_text([q.stem[-1]]),
     )[1]
+    grid = _GRID
     if found := re.fullmatch(_SLOPE, text):
         slope = _slope_of(found[1], False)
+    elif found := re.fullmatch(_SLOPE[:-2] + r" for \\\(0 \\le x \\le 2\\pi\\\)\.", text):
+        slope = _slope_of(found[1], False)
+        grid = tuple(2 * mpmath.pi * (i + mpmath.mpf("0.37")) / 180 for i in range(180))
     else:
         slope = _slope_of(match(_RULE, text)[1], True)
     want = 1 if wanted == "increasing" else -1
-    printed = [(identifier, plain_text(content)) for identifier, content in q.options]
+    printed = [(identifier, _spans(content)) for identifier, content in q.options]
     # the grid is coarse, so f' is also read just to each side of every printed end
-    ends = {
-        mpmath.mpf(end)
-        for _, shown in printed
-        for piece in re.findall(_PIECE, shown)
-        for end in piece
-        if "infty" not in end
-    }
+    ends = {end for _, spans in printed for span in spans for end in span if mpmath.isfinite(end)}
     near = [end + side for end in sorted(ends) for side in (-0.002, 0.002)]
-    truth = [(x, mpmath.sign(slope(x)) == want) for x in (*_GRID, *near)]
-    right = []
-    for identifier, shown in printed:
-        inside = _set(shown)
-        if all(inside(x) == holds for x, holds in truth):
-            right.append(identifier)
-    return right
+    if grid is not _GRID:
+        near = [x for x in near if 0 < x < 2 * mpmath.pi]
+    truth = [(x, mpmath.sign(slope(x)) == want) for x in (*grid, *near)]
+    return [
+        identifier
+        for identifier, spans in printed
+        if all(any(low < x < high for low, high in spans) == holds for x, holds in truth)
+    ]
 
 
 TEMPLATES = [
@@ -994,6 +1298,7 @@ TEMPLATES = [
         solve_typed,
         est_seconds={"easy": 45, "medium": 75, "hard": 110},
         author=AUTHOR,
+        count=12,
     ),
     Template(
         "t2",
@@ -1003,6 +1308,7 @@ TEMPLATES = [
         solve_intervals,
         est_seconds={"easy": 40, "medium": 75, "hard": 100},
         author=AUTHOR,
+        count=12,
     ),
 ]
 
@@ -1097,6 +1403,64 @@ def _s07(q, found) -> int:
 
 _SHOWN = r"The function \\\(f\\\) is continuous on \\\(\[-3, 6\]\\\), and the graph of its "
 
+
+def _s08(q, found) -> int:
+    return len(crossings(drawn_curve(SKILL, q)))
+
+
+def _s09(q, found) -> Fraction:
+    wanted = -1 if found[1] == "maximum" else 1
+    (where,) = [x for x, way in crossings(drawn_curve(SKILL, q)) if way == wanted]
+    return Fraction(round(where * 2), 2)
+
+
+def _below(q, found) -> str:
+    """The option that holds exactly where the drawn f' is below the axis."""
+    points = drawn_curve(SKILL, q)
+    samples = []
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        for i in range(1, 8):
+            x, y = x0 + (x1 - x0) * i / 8, y0 + (y1 - y0) * i / 8
+            if abs(y) > 0.05:
+                samples.append((x, y < 0))
+    right = []
+    for identifier, content in q.options.items():
+        spans = [
+            (float(a), float(b))
+            for a, b in re.findall(r"\\\((?:\()(-?\d+), (-?\d+)\)\\\)", plain_text(content))
+        ]
+        if all(any(a < x < b for a, b in spans) == low for x, low in samples):
+            right.append(identifier)
+    (only,) = right
+    return only
+
+
+def _s11(q, found) -> str:
+    slope = mathread.read_expr(found[1])
+    samples = [mpmath.mpf(i) / 7 + mpmath.mpf("0.013") for i in range(1, 70)]
+    (only,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if all(_set(plain_text(content))(x) == (slope(x=x) < 0) for x in samples)
+    ]
+    return only
+
+
+def _s12(q, found) -> str:
+    rule = mathread.read_expr(found[1])
+
+    def rate(x):
+        return mathread.derivative(lambda t: rule(x=t), x)
+
+    low = []
+    for identifier, content in q.options.items():
+        x = mathread.read_expr(formulas(content)[0])()
+        if abs(rate(x)) < 1e-9 and rate(x - 0.01) < 0 < rate(x + 0.01):
+            low.append(identifier)
+    (only,) = low
+    return only
+
+
 CHECKS = {
     "s01": when_asked(
         (
@@ -1109,7 +1473,7 @@ CHECKS = {
     "s02": when_asked(
         (
             r"A continuous function \\\(f\\\) has this derivative for \\\(0 \\le x \\le 7\\\)\.",
-            r"List every interval of this graph's domain on which \\\(f\\\) increases\.",
+            r"Which gives all the intervals on which \\\(f\\\) is increasing\?",
         ),
         _s02,
     ),
@@ -1145,5 +1509,30 @@ CHECKS = {
             r"At what value of \\\(x\\\) does \\\(f\\\) have a relative minimum\?",
         ),
         _s07,
+    ),
+    "s08": asked(
+        r"The graph shows the derivative of a continuous function \(f\) on \([-3, 6]\).",
+        r"How many relative extrema does \(f\) have on the open interval \((-3, 6)\)?",
+        check=_s08,
+    ),
+    "s09": asked(
+        r"A continuous function \(f\) has this derivative for \(0 \le x \le 7\).",
+        r"At what value of \(x\) in \((0, 7)\) does \(f\) have a relative §?",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"Here \(f\) is continuous on \([-3, 6]\), and the drawn graph is that of \(f'\).",
+        r"Which gives all the intervals on which \(f\) is decreasing?",
+        check=_below,
+    ),
+    "s11": asked(
+        r"The derivative of a function \(f\) is \(f'(x) = §\) for \(x > 0\).",
+        r"Which gives all the intervals on which \(f\) is decreasing?",
+        check=_s11,
+    ),
+    "s12": asked(
+        r"The function \(f\) is defined by \(f(x) = §\) for \(0 \le x \le 2\pi\).",
+        r"At what value of \(x\) does \(f\) have a relative minimum?",
+        check=_s12,
     ),
 }

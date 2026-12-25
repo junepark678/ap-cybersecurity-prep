@@ -44,7 +44,7 @@ items:
           - ['8', '4']
           - ['12', '2']
       - type: paragraph
-        text: 'Which is the right Riemann sum approximation, with the three subintervals in the table, for the volume of the vase in cubic centimeters?'
+        text: 'A right Riemann sum with the three subintervals in the table approximates the volume of the vase. What is that approximation, in cubic centimeters?'
     answer:
       kind: choice
       order: shuffle
@@ -203,3 +203,38 @@ items:
         text: 'The graphs meet at 0 and \(k\). The volume is \(\pi \int_{0}^{k} \left(k^{2}x^{2} - x^{4}\right)\,dx = \frac{2\pi k^{5}}{15}\), so \(k^{5} = 32\) and \(k = 2\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u8_volume_revolution:s06'}
+  - id: bc-u8-volume-revolution-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(R\) be the unbounded region between the graph of \(y = \frac{4}{x}\) and the \(x\)-axis for \(x \ge 2\). \(R\) is revolved about the \(x\)-axis.
+    - type: paragraph
+      text: The volume of the solid is \(k\pi\). What is \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        trap: radius-not-squared
+        feedback: 'The coefficient must be squared too: \(\left(\frac{4}{x}\right)^{2} = \frac{16}{x^{2}}\).'
+      - value: '16'
+        feedback: The region starts at \(x = 2\), not at \(x = 1\).
+    explanation:
+    - type: paragraph
+      text: Each cut is a disk of radius \(\frac{4}{x}\). The volume is \(\pi \lim_{b \to \infty} \int_{2}^{b} \frac{16}{x^{2}}\,dx = \pi \lim_{b \to \infty}\left(8 - \frac{16}{b}\right) = 8\pi\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u8_volume_revolution:s07
