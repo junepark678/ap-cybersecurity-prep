@@ -412,14 +412,14 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Password, with addresses outside the office refused
+        text: Password, with non-office addresses refused
       feedback: The intruder is not at the office, so the location check fails although the password is
         right.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Password, then a badge tap
+        text: Password, then a tap of the worker’s badge
       feedback: The intruder holds both the password and a working badge.
       trap: count-prompts
     - id: c

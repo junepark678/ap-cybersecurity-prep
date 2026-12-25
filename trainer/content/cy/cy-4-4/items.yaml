@@ -362,8 +362,8 @@ items:
     kind: blind
 - id: cy-4-4-s07
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.4.B
