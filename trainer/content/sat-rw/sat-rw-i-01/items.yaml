@@ -1801,3 +1801,183 @@ items:
     explanation: [{type: paragraph, text: "A good pitch brings them passing trade, and part of it becomes custom that follows them."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-01-s101
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The four of us dropped our chore rota in October on the theory that adults would simply do what needed doing. For about a week they did. Since then the kitchen has been cleaned almost entirely by Priya, who notices crumbs sooner than anyone else can bring themselves to, and who on Sunday night got out a ruler and began drawing columns."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Adults who share a house will do what needs doing when no rota tells them to."}], feedback: "This was the theory, and it held only for about a week.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Priya notices mess in the kitchen sooner than the other three housemates do."}], feedback: "This explains who ended up cleaning but leaves out the rota.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Without a rota, the cleaning fell to one housemate, who seems set on restoring one."}], feedback: "Priya has done nearly all of it and is now “drawing columns.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A written rota is the one fair way for people who live together to share work."}], feedback: "One household’s trouble cannot show this about all shared living.", trap: too-far}
+    explanation: [{type: paragraph, text: "The experiment failed for one person in particular, and the ruler and columns show a rota on the way back."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s102
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Yusra could reach the station in six minutes by the high street. She takes the route past the allotments, which costs her nearly twenty, and sets her alarm to suit. There is one plot, third from the gate, where her father grew beans. A stranger has it now and grows them badly. She stops just long enough to disapprove, and goes on to her train much cheered."}]
+    stem: [{type: paragraph, text: "Based on the text, why does Yusra take the longer way to the station?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It takes her past the plot where her father once grew his beans"}], feedback: "She stops at that one plot and leaves “much cheered.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It lets her help a stranger who is struggling to raise beans"}], feedback: "She disapproves of the stranger’s beans but offers no help.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is quieter and pleasanter than walking along the high street"}], feedback: "Many would choose a route for this, but the text mentions neither quiet nor scenery.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It gives her time to wake up fully before she catches the train"}], feedback: "Her alarm is set early to allow the walk, not to suit a slow start.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The only thing on the route that the text describes is her father’s old plot, and seeing it lifts her."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s103
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The rim of a tropical pitcher plant is famous as a trap: ants step onto it and slide into the pool below. Yet on a dry afternoon the same rim gives good footing, and ants stroll about on it, drink the nectar and leave. This looks like a wasted chance. But an ant that gets home fed lays a scent trail and returns with many nestmates. When rain or evening damp then makes the rim slick, there is a crowd on it, and they go in together."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "A rim that is harmless when dry may win the plant more ants once it turns slick."}], feedback: "The fed ant brings a crowd, and the crowd falls when the damp comes."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Ants can walk about safely on a pitcher plant’s rim so long as the air is dry."}], feedback: "True, but it stops at the point where the text asks why that is no waste.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A pitcher plant wastes many chances to catch ants whenever its rim is dry."}], feedback: "This is what it “looks like”; the sentences after “But” answer it.", trap: first-view}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A pitcher plant’s rim turns slick when the plant senses a crowd of ants."}], feedback: "Rain and evening damp make the rim slick. The plant senses nothing in this account.", trap: outside-text}
+    explanation: [{type: paragraph, text: "Ants let go in dry hours bring others, who are caught when the rim turns wet."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s104
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "One winter when coin had all but vanished from the district, a small town printed slips worth modest sums and paid its road menders with them. Shops in the town took the slips, since the town would accept them for rates and every shopkeeper owed rates. A merchant in the next county took them at half their face value, if at all. He owed the town nothing and knew no one who did."}]
+    stem: [{type: paragraph, text: "According to the text, why did shopkeepers in the town accept the slips?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "They owed rates, and the town would take the slips in payment of them"}], feedback: "That is the reason given after “since.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The town had ordered them to treat the slips as being as good as coin"}], feedback: "Such an order is not mentioned; the shops had their own reason.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Merchants in the next county were glad to take the slips from them"}], feedback: "A merchant there took them at half value, if at all."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The road menders would buy only from shops that accepted the slips"}], feedback: "The menders were paid in slips, but no such condition is stated.", trap: outside-text}
+    explanation: [{type: paragraph, text: "A slip was worth its face to anyone with a debt to the town, and shopkeepers had one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s105
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Mrs. Adeyemi sorts every letter in the valley and knows who gets lawyers’ envelopes, who gets nothing and who has begun to write to someone in the city. People ask her things at the counter, sidelong. She answers about the weather, at length and with real interest, until they give up. It has not made her popular with the curious. It is, however, to her counter that people bring the parcel they do not want anyone to hear of."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Mrs. Adeyemi knows a great deal about the private lives of her neighbors."}], feedback: "She does, but the text is about what she does with that knowledge.", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Mrs. Adeyemi turns away questions by talking at length about the weather."}], feedback: "This is her method, with no word of what it earns her.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Mrs. Adeyemi’s silence has made her disliked by the people of the valley."}], feedback: "Only the curious are put out; others bring her their secrets.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Mrs. Adeyemi’s refusal to gossip is why people trust her with private matters."}], feedback: "People bring her what they want no one to hear of."}
+    explanation: [{type: paragraph, text: "The curious dislike her silence, but the same silence is why private parcels come to her."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s106
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A clinic’s waiting room used to offer patients nothing but a clock. Since spring a board has shown which doctor is running late and roughly why: an emergency, a long first visit. The waits themselves have not improved; the clinic has checked. Complaints at the desk have dropped by more than half all the same, and the receptionist says that people now ask how long, not whether anyone remembers they are there. A few still leave. But they leave, she says, having decided to."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Explaining delays has calmed patients, though it has not made their waits any shorter."}], feedback: "Complaints fell by half while the waits “have not improved.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The clinic has found that its patients wait as long now as they did before spring."}], feedback: "This is one finding, which the text sets against the fall in complaints.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Patients no longer mind a wait once they are told why their doctor is late."}], feedback: "Complaints are down by more than half, not gone, and a few still leave.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The new board has cut the number of patients who give up and go home."}], feedback: "A few still leave; no fall in their number is reported.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The board changed how patients feel about waiting and left the length of the wait as it was."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s107
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Builders speak of concrete “drying,” and a newly poured path does look like mud waiting to harden in the sun. The hardening is really a chemical reaction between cement and water, which binds the mix as it goes and continues for weeks. Water that evaporates early is water the reaction never gets, and that leaves the surface weak and apt to crumble into dust. So the mason covers the slab with wet cloth or sprinkles it, and in a hot wind works harder to keep it damp than to finish it. A path that looks dry soonest is not the one to envy."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The longer a concrete path is kept wet after it is poured, the stronger all of it grows."}], feedback: "The text warns against early loss of water; it sets out no rule that more time is always better.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Concrete hardens by reacting with water, so losing that water early weakens it."}], feedback: "It gives the cause and the consequence that the mason guards against."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Builders say that concrete dries, but its hardening is a chemical reaction."}], feedback: "This corrects the word and stops before what it means for the path.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A hot, windy day makes it impossible to lay a concrete path that will last."}], feedback: "In a hot wind the mason has to work harder, not give up.", trap: too-far}
+    explanation: [{type: paragraph, text: "Setting is a reaction that uses water, which is why a slab that dries quickly comes out worse."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s108
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The rules of one city’s joiners required a man who had finished his apprenticeship to go away for three years and work in other towns before he could set up as a master. The guild spoke of this as schooling, and it was: men came home with joints and tools their fathers had never seen. It also meant that at any moment a good share of the young men who might have opened rival shops were somewhere else, and that some of them married there and did not return. The masters who voted to keep the rule had all survived it."}]
+    stem: [{type: paragraph, text: "Based on the text, how did the travel rule serve the masters who already had shops?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It raised the skill of the young men whom they then took on in their own shops"}], feedback: "Men came home more skilled, but to set up as masters, not to join older shops.", trap: outside-text}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It let them send away any apprentices whom they had no wish to keep"}], feedback: "Every man who finished had to go; nothing lets masters pick.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It ensured that each new master first worked three years in their service"}], feedback: "The three years were spent in other towns."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It held possible rivals at a distance for years, and some of them for good"}], feedback: "Young men were away, and some married there and stayed."}
+    explanation: [{type: paragraph, text: "Besides teaching the young, the rule removed rivals for a time, which is a gain to the men who voted for it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s109
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "For three hundred nights Bartholomew has played the porter who carries a trunk across the stage in the second act and says, “Careful with the corner.” Younger actors treat such parts as a wait for better ones. He did too, for the first month. Since then the trunk has been heavier or lighter according to the porter’s knees, the corner more or less precious, and once, after the porter had evidently had bad news, barely worth the warning. No one in the audience has remarked on any of it. He arrives an hour early to think about it."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Bartholomew treats his small part as a wait for a better one, as young actors do."}], feedback: "He did “for the first month” only.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Bartholomew varies the porter’s manner in order to make audiences notice him."}], feedback: "No one has remarked on it, and he goes on all the same.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A part that others might treat as trivial has become one Bartholomew gladly works at."}], feedback: "He keeps finding new things in it and comes early to think."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Bartholomew’s porter carries the trunk differently from one night to another."}], feedback: "This is the visible sign, without what the part has come to mean to him.", trap: part-only}
+    explanation: [{type: paragraph, text: "He began by waiting for something better and now studies the small part, though no one notices."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s110
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A water utility wanted more households to use its leak alerts. For years it invited them to sign up, and about one in twelve did. Last year it signed everyone up and let them cancel, and nine in ten remain. The utility’s annual report calls this a tenfold rise in engagement. Its own figures show that the share of alerts opened, which had been high among those who once asked for them, is now very low, and that the number of leaks promptly repaired has grown only a little. Most people, it seems, did not cancel what they had never much noticed."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Signing households up automatically brought a tenfold rise in their use of leak alerts."}], feedback: "This is the report’s reading; the share opened fell to very low.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Households that once asked for leak alerts opened them far more often than most do now."}], feedback: "True, and it is evidence for the main point, but it is not the whole of it.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Automatic sign-up has done nothing to help households find and mend their leaks."}], feedback: "Prompt repairs have grown “a little,” which is more than nothing.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Signing people up by default swelled the list far more than it changed what they did."}], feedback: "Membership rose tenfold while alerts went unopened and repairs barely rose."}
+    explanation: [{type: paragraph, text: "The list grew because staying took no action; opening and repairing, which do, hardly followed."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
