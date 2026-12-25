@@ -1261,3 +1261,183 @@ items:
     explanation: [{type: paragraph, text: "The words fit only the later story, while the paper is that of the first draft, so the story changed before that paper was given up."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-02-s71
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A parish chest had a single lock that would open only when three different keys were turned in it together, one held by the vicar and one by each of two wardens. No copies of the keys had been made. On a Monday the chest was found locked and unforced but missing its silver cup, which had been seen inside on Friday just before the lid was shut. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the vicar and the two wardens had agreed together to take the cup."}], feedback: "All three keys were used, but keys can be lent or borrowed. Nothing gives the step to their holders’ plan.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "all three of the keys had been turned in the lock again after Friday."}], feedback: "The cup could not leave a locked chest without its being opened, and opening needs all three keys."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "someone had had a copy of each key made in order to open the chest."}], feedback: "The passage says no copies had been made.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a thief had found a way to open the lock without using any key."}], feedback: "The lock opens only when the three keys are turned, and nothing was forced.", trap: reverses}
+    explanation: [{type: paragraph, text: "The cup left the chest after Friday, and the chest could not have been opened without all three keys."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s72
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A ringing alarm clock is set on a soft pad inside a glass jar, and a pump slowly draws the air out. The hammer can be seen striking as briskly as before, yet the ringing grows faint and almost dies. When the air is let back in, the sound returns at its old strength. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the hammer strikes more weakly when less air is around it."}], feedback: "The hammer is seen striking “as briskly as before.”", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "glass stops sound unless a pump is working to push it out."}], feedback: "The sound comes back when air is let in, with no pump pushing it through.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "the sound needs air to carry it to the listener."}], feedback: "The bell is struck all along; what comes and goes with the air is what reaches the ear."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a bell struck where there is little air does not shake at all."}], feedback: "The hammer still strikes the bell; the fading does not show that the metal holds still.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Only the air changed, and the sound went and came back with it while the bell kept working."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s73
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A hardware shop wants to know why some people who come in leave without buying anything. Its owner prints a short set of questions on the back of every receipt and asks customers to answer them on the way out. A receipt is printed only when something is paid for. Whatever the answers say, they therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "will show that most visitors are content with what the shop sells."}], feedback: "Buyers may well be content, but nothing gives the step to what they will write.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "are likely to come from fewer than half of the people who paid."}], feedback: "No fact gives any rate of reply.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "show that people who buy nothing have no complaint to make."}], feedback: "Silence from people who were never asked is not a step to their having no complaint.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "cannot tell the owner what those who bought nothing would say."}], feedback: "Those who bought nothing have no receipt and so give no answers."}
+    explanation: [{type: paragraph, text: "The people in question pay for nothing, so they are never handed the questions."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s74
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Theo’s program for the evening lists Marianne as the queen, with no note of any change. At the door, ushers were handing out a printed slip headed “Tonight,” which named an understudy in the part. An usher tells him that a slip is run off only when a change is known before the doors open, and that the programs were printed a month ago. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Marianne was taken ill during the first act and replaced at very short notice."}], feedback: "A slip handed out at the door was printed before the play began.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the theater has planned all month to give Marianne this evening off."}], feedback: "Programs naming her give no step to a plan to replace her, and point the other way.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "the change was learned of after the programs were printed and before the doors opened."}], feedback: "The programs still name Marianne, and a slip means the news came before the audience did."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the understudy has played the queen on most evenings of the run so far."}], feedback: "The slip and program concern tonight only.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The slip fixes the latest time the change was known, and the programs fix a time when it apparently was not."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s75
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A rainbow forms only in the part of the sky directly opposite the sun, when light comes back out of falling drops toward the watcher. A woman writes that on a summer evening, as the sun was going down in the west, she stood on her porch and watched a rainbow over the hills where the sun was setting. If her account of where the sun was is right, then ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the sun’s low light made a rainbow on the same side as itself."}], feedback: "A rainbow forms only opposite the sun, however low the sun is.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "no rain can have been falling anywhere near her house that evening."}], feedback: "The fault is in the direction she gives; nothing shows that there were no drops elsewhere.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the rainbow that she saw was an unusually faint and short one."}], feedback: "Nothing in the facts concerns how bright it was or how long it lasted.", trap: plausible-guess}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the rainbow cannot have stood over the western hills as she says."}], feedback: "The sun was in the west, so a rainbow would have had to be in the east."}
+    explanation: [{type: paragraph, text: "A rainbow cannot stand where the sun is, so one of her two placings must be wrong."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s76
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A painted view of a town square shows the fountain that was set up there in 1660. It does not show the clock tower, which was finished in 1671 and is so tall that, once built, it could not have been hidden from the spot where the painter stood. The other parts of the view are exact down to the shop signs. If the painter put in what was there to be seen, the view records the square ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "in 1660, the very year in which the fountain was set up in the square."}], feedback: "The fountain stays for years. Nothing takes the step from “after” to that one year.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "after 1671, seen from a spot where the tower happened to be hidden."}], feedback: "The tower could not have been hidden from where the painter stood.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "as it had looked for some years before 1660 and the fountain’s arrival."}], feedback: "The fountain is in the picture.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "at some time after the fountain arrived and before the tower was finished."}], feedback: "The square has the one and not yet the other, which places the view between them."}
+    explanation: [{type: paragraph, text: "The fountain gives an earliest date and the missing tower a latest one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s77
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A small college has ten courses. Nine of them have ten students each, and the tenth, a required survey of world history, has a hundred and ten. The college’s brochure reports, correctly, that its average class has twenty students. No student takes more than one of these courses. It therefore follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "most of the ten classes at the college have more students than the average."}], feedback: "Nine of the ten have only ten students, which is below twenty.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the college’s brochure has worked out its average class size wrongly."}], feedback: "Two hundred students in ten classes is twenty a class, and the report is correct.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "students in the small courses learn more than those in the survey does."}], feedback: "The facts are about numbers, with nothing that leads to learning.", trap: plausible-guess}
+        - {id: d, correct: true, content: [{type: paragraph, text: "most of the students sit in a class far larger than the average given."}], feedback: "Of 200 students, 110 are in the survey."}
+    explanation: [{type: paragraph, text: "The average counts each class once, but the big class holds more students than the nine small ones together."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s78
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A dog barks furiously when a recording of a doorbell is played through a speaker in the hall. It is played again every few minutes all afternoon, and by the twentieth time she lies still with her eyes open. One might suppose that she has barked herself hoarse or is simply worn out. But when a neighbor then raps on the door, she is up at once and barking as loudly as at the start. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "she has worked out that the recorded bell never brings a visitor to the door."}], feedback: "That would explain it, but nothing tests what she expects; she may just have grown used to one sound.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "she finds a knock at the door more alarming than any bell could be."}], feedback: "One knock after many rings does not compare a knock with a fresh bell.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "she was too worn out by late afternoon to do more than raise her head."}], feedback: "She was up at once and barking loudly.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "her silence at the recording did not come from being unable to go on barking."}], feedback: "She could bark as loudly as ever the moment something else happened."}
+    explanation: [{type: paragraph, text: "Her full voice at the knock removes tiredness as the reason for her quiet at the recording."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s79
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Until a certain year a kingdom’s silver pennies were nearly pure; after it they held much more copper, and the new coins soon far outnumbered the old in daily use. A pot dug up from under a farmhouse floor holds three hundred pennies, every one of the old pure kind, together with a lead market token of a sort first issued ten years after the change. If the pot was filled at one time, it is reasonable to infer that its owner ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "buried the pot before the change, while pure pennies were still the only kind."}], feedback: "The token in the pot did not exist until ten years after the change.", trap: keeps-old-answer}
+        - {id: b, correct: true, content: [{type: paragraph, text: "picked out the older coins from among the many poorer ones then in use."}], feedback: "Filled ten years or more after the change, yet holding only pure coins: someone chose them."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "lived in a district where the new coins had not yet come into any use."}], feedback: "New coins far outnumbered old ones; nothing marks this district as an exception.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "had melted down the newer pennies in order to get the silver out of them."}], feedback: "The pot holds old coins and a token. Nothing leads to what happened to other coins.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The token dates the filling to a time when poor coins were common, so three hundred pure ones are unlikely to be chance."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s80
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A parcel firm received a fifth more complaints this year than last. Over the same year it delivered twice as many parcels. It also added a button to its tracking page that lets a customer complain in a few seconds, where before it took a letter or a long wait on the telephone, and nothing else about how complaints are counted has changed. These facts suggest that, parcel for parcel, the firm’s service ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "may well have worsened, since complaints are up and easier to make."}], feedback: "The total rose, but per parcel it fell by much.", trap: keeps-old-answer}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cannot be compared across the two years because complaining has changed."}], feedback: "The change makes complaints easier, so it cannot explain a fall per parcel.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has delighted so many customers that few can find anything amiss."}], feedback: "Fewer complaints for each parcel is no step to delight.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "now gives cause for complaint less often than it did the year before."}], feedback: "Complaints grew by a fifth while parcels doubled, and an easier button only strengthens the point."}
+    explanation: [{type: paragraph, text: "Complaints per parcel fell sharply even though complaining became easier, which should have pushed them up."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
