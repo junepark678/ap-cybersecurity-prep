@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
+import re
 from math import gcd
 from random import Random
 
@@ -40,6 +41,7 @@ from apcy.trainer.templates.bc._u6 import (
     solve_antiderivative,
     two_by_two,
     value_typed,
+    when_asked,
 )
 
 SKILL = "bc-u6-algebraic-prep"
@@ -578,4 +580,32 @@ TEMPLATES = [
     ),
 ]
 
-CHECKS: dict = {}
+def _true_equation(q) -> str:
+    """The option whose two sides agree at several positive x."""
+    right = []
+    for name, content in q.options.items():
+        left, other = (mathread.read_expr(side) for side in content[0]["tex"].split("="))
+        if all(abs(left(x=x) - other(x=x)) < mpmath.mpf("1e-12") for x in (1, 2, 5, 9)):
+            right.append(name)
+    (name,) = right
+    return name
+
+
+def _over_a_root(q) -> mpmath.mpf:
+    (tex,) = re.findall(r"\\\((.*)\\\)", plain_text(q.stem[-1:]))
+    return mpmath.nint(mathread.read_integral(tex) * 10**9) / 10**9
+
+
+def _multiple_of_pi(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"It is true that \\\((.*) = k\\pi\\\) for a rational number \\\(k\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    return mpmath.nint(mathread.read_integral(said[1]) / mpmath.pi * 10**9) / 10**9
+
+
+CHECKS = {
+    "s01": when_asked(r"Which of these equations is true for every \(x > 0\)?", _true_equation),
+    "s03": when_asked(r"What is \(\int_{1}^{4} \frac{3x + 1}{\sqrt{x}}\,dx\)?", _over_a_root),
+    "s04": when_asked(r"What is \(k\)?", _multiple_of_pi),
+}
