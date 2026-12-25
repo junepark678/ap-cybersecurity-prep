@@ -1,8 +1,8 @@
 r"""Question templates: ``draw`` makes a question and its key, ``solve`` proves the key.
 
 A template lives in ``templates/<program>/<module>.py`` and is found there; nothing lists it.
-The build draws 64 numbered variants per level, and ``solve`` must reach each key again from
-nothing but what the learner sees. A complete module::
+The build draws ``COUNT`` numbered variants per level, or fewer where the template says so, and
+``solve`` must reach each key again from nothing but what the learner sees. A complete module::
 
     from random import Random
 
@@ -42,16 +42,20 @@ nothing but what the learner sees. A complete module::
         return mathread.derivative(f, at(), order)  # another method: finite differences
 
     TEMPLATES = [Template(key="t1", version=1, levels=("easy", "medium"),
-                          draw=draw, solve=solve, est_seconds=45)]
+                          draw=draw, solve=solve, est_seconds=45,
+                          author="sonnet-5.6")]  # name the model that wrote it
 
 Rules for authors:
 
 * ``solve`` gets a :class:`Printed`: stem, passage, option contents and the format hint. It returns
-  the value (``Fraction``, ``mpf`` or the exact string) or an option id. It must use a different
-  method from ``draw`` and must not import what made the key.
+  the value (``Fraction``, ``mpf`` or the exact string) or, for choices, a list of option ids. It
+  must use a different method from ``draw`` and must not import what made the key.
+* Of options in words (anything but a number, a formula, an equation or plain arithmetic such as
+  ``2^10`` or ``3 × 4``), judge every one and return the list of ids that are right. The engine
+  refuses the variant unless that list holds exactly one, the key's.
 * When several values can satisfy the stem (a root, an antiderivative, a point on a curve),
-  test every option and return the id of the one that fits. Do not compute one value and look
-  for it, and never return the nearest option: when nothing fits, fail.
+  test every option in the same way. Do not compute one value and look for it, and never return
+  the nearest option: when nothing fits, fail.
 * The engine also runs ``solve`` with the options in reverse order, so a solver must not rely on
   their order.
 * A read formula is called by keyword, ``f(x=2, n=3)``. Positional values are taken in the
@@ -62,7 +66,13 @@ Rules for authors:
   from run to run. Templates read no files.
 * A variant whose printed question repeats an earlier one is redrawn. Set ``Draft.identity`` when
   the print has incidental parts, so that two variants cannot ask the same thing.
-* Raise ``version`` whenever the output changes. ``lock_errors`` refuses a silent change.
+* Where the draw holds fewer than ``COUNT`` different questions, set ``Template.count``: a number,
+  or one for each level. Never pad a level with variants that differ only in names.
+* Raise ``version`` whenever the output changes. ``apcy trainer check`` compares it with the
+  skill's lock.json and refuses a silent change, and it asks for new blind solves.
+* Set ``Template.author`` to the model that wrote the template. Another model line solves blind
+  one variant of each level and of each question the level asks: the last paragraph of the stem
+  (or its last formula), numbers aside. So write that paragraph without drawn names.
 
 Comparisons: integers, fractions and strings are exact. An ``mpf`` matches within 1e-12
 (relative above 1), and every wrong option or ``near`` value must lie more than 1e-11 away.
@@ -101,11 +111,17 @@ TEMPLATE_ROOT = Path(__file__).with_name("templates")
 CACHE_DIR = ROOT / "build/trainer-cache"
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
 LEVELS = {"easy": "e", "medium": "m", "hard": "h"}
-COUNT = 64
+COUNT = 40  # variants of a level, unless a template declares fewer
 # Draws allowed for one variant before the template is said to be unable to fill it.
 ATTEMPTS = 1000
 PREFIXES = {"cy": "cy-", "bc": "bc-", "sat_math": "sat-m-"}
 _NUMERIC = re.compile(r"-?(?:\d+(?:\.\d+)?|\d+/[1-9]\d*)")
+# Simple arithmetic inside words: whole numbers, with or without thousands separators, powers and
+# products.
+_WHOLE = r"(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)"
+_POWER = rf"{_WHOLE}(?:\s*\^\s*(?:\{{{_WHOLE}\}}|{_WHOLE}))?"
+_TIMES = r"(?:×|·|\*|\\times|\\cdot)"
+_ARITHMETIC = re.compile(rf"(?<![\w.]){_POWER}(?:\s*{_TIMES}\s*{_POWER})*")
 _OPTION_IDS = ("a", "b", "c", "d")
 # Agreeing points after which two options are taken for the same: a series costs a second a point.
 _AGREEING = 12
@@ -287,7 +303,7 @@ class Printed:
     format_hint: str | None
 
 
-Answer = str | Fraction | mpmath.mpf
+Answer = str | Fraction | mpmath.mpf | list[str]
 
 
 @dataclass(frozen=True)
@@ -303,6 +319,10 @@ class Template:
     # Provenance: the drill a port came from, else the author.
     drill: str | None = None
     author: str = "template"
+    count: int | dict[str, int] = COUNT  # variants of a level; a dict names every level
+
+    def wanted(self, level: str) -> int:
+        return self.count[level] if isinstance(self.count, dict) else self.count
 
 
 @dataclass(frozen=True)
@@ -320,18 +340,12 @@ class Failure:
         return f"{where}: {self.message}"
 
 
-class TemplateError(ValueError):
-    def __init__(self, failures: Sequence[Failure]) -> None:
-        self.failures = list(failures)
-        super().__init__("\n".join(map(str, self.failures)))
-
-
 @dataclass
 class Build:
     variants: dict[str, list[dict]] = field(default_factory=dict)
     failures: list[Failure] = field(default_factory=list)
-    # skill -> template key -> {"version", "count", "digest"}, for the templates that passed.
-    locks: dict[str, dict[str, dict]] = field(default_factory=dict)
+    # skill -> template key -> the author the template names.
+    authors: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 # -- sources -------------------------------------------------------------------
@@ -448,6 +462,12 @@ def _declared(path: Path, root: Path) -> tuple[str, list[Template]]:
             raise ValueError(f"{template.key}: version is a positive integer")
         if not template.levels or set(template.levels) - set(LEVELS):
             raise ValueError(f"{template.key}: levels are among {tuple(LEVELS)}")
+        per_level = isinstance(template.count, dict)
+        counts = template.count.values() if per_level else [template.count]
+        if (per_level and set(template.count) != set(template.levels)) or not all(
+            isinstance(n, int) and 1 <= n <= COUNT for n in counts
+        ):
+            raise ValueError(f"{template.key}: count is 1 to {COUNT}, for every level")
     return skill, list(templates)
 
 
@@ -650,11 +670,45 @@ def _same_equation(first: tuple, second: tuple) -> bool:
     return agreed >= 2
 
 
+def _product(expression: str) -> str:
+    """The number a match of ``_ARITHMETIC`` comes to. A bare number stays as written, since its
+    leading zeros may matter, and so does a power too large to work out."""
+    if not re.search(rf",|\^|{_TIMES}", expression):
+        return expression
+    total = 1
+    for factor in re.split(_TIMES, expression):
+        base, _, exponent = factor.partition("^")
+        base = int(base.replace(",", "").strip())
+        exponent = int(exponent.strip(" {}").replace(",", "") or 1)
+        if base.bit_length() * exponent > 10_000:
+            return expression
+        total *= base**exponent
+    return str(total)
+
+
+def _by_value(content: Sequence[Block] | str) -> str:
+    """The words of an option with its simple arithmetic worked out, so that ``2^10``,
+    ``2 × 2^9`` and ``1,024`` read the same."""
+    text = content if isinstance(content, str) else plain_text(content)
+    return _ARITHMETIC.sub(lambda found: _product(found[0]), text)
+
+
+def _in_words(content: Sequence[Block]) -> bool:
+    """Whether an option is neither a number, a formula, an equation nor plain arithmetic."""
+    return (
+        _option_formula(content) is None
+        and _option_equation(content) is None
+        and not _by_value(content).isdigit()
+    )
+
+
 def _check_distinct(options: list[dict]) -> None:
     """No two options may read the same, or be the same number or formula."""
     contents = [canonical_json(option["content"]) for option in options]
     if len(set(contents)) != len(contents):
         raise _Wrong("two options are the same")
+    if len({_by_value(option["content"]) for option in options}) != len(options):
+        raise _Wrong("two options have the same value")
     formulas_read = [_option_formula(option["content"]) for option in options]
     for i, first in enumerate(formulas_read):
         for second in formulas_read[i + 1 :]:
@@ -670,7 +724,7 @@ def _check_distinct(options: list[dict]) -> None:
 def _matches(content: Sequence[Block], answer) -> bool:
     """Whether an option says what the solver computed."""
     if isinstance(answer, str):
-        return plain_text(content) == answer
+        return _by_value(content) == _by_value(answer)
     formula = _option_formula(content)
     if formula is None or formula.variables:
         raise _Wrong(f"cannot read the option {plain_text(content)!r} as a number")
@@ -708,17 +762,32 @@ def _chosen(options: list[dict], answer) -> dict:
     return found[0]
 
 
+def _solved(options: list[dict], answer) -> dict:
+    """The one option the solver finds right: from its list of ids, or for values from the value."""
+    if isinstance(answer, (list, tuple)):
+        found = [option for option in options if option["id"] in answer]
+        if len(answer) != 1 or len(found) != 1:
+            raise _Wrong(f"the solver finds {len(answer)} options right: {list(answer)}")
+        return found[0]
+    if any(_in_words(option["content"]) for option in options):
+        raise _Wrong(
+            "the options are words, so the solver judges each and returns the list of ids it "
+            "finds right"
+        )
+    return _chosen(options, _solver_value(answer))
+
+
 def _check_choice(item: dict, solve: Callable) -> None:
     options = item["answer"]["options"]
     _check_distinct(options)
-    chosen = _chosen(options, _solver_value(solve(printed_of(item))))
+    chosen = _solved(options, solve(printed_of(item)))
     # A solver that takes the first option that fits, as an id or as its value, ends up
     # elsewhere when the options are reversed.
     reordered = [
         dict(option, id=identifier) for identifier, option in zip(_OPTION_IDS, reversed(options))
     ]
     flipped = dict(item, answer=dict(item["answer"], options=reordered))
-    again = _chosen(reordered, _solver_value(solve(printed_of(flipped))))
+    again = _solved(reordered, solve(printed_of(flipped)))
     if again["content"] != chosen["content"]:
         raise _Wrong("more than one option satisfies the solver")
     if not chosen["correct"]:
@@ -821,7 +890,8 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
     printed: set[str] = set()
     asked: set[str] = set()
     for level in drawing.levels:
-        for number in range(1, COUNT + 1):
+        wanted = drawing.wanted(level)
+        for number in range(1, wanted + 1):
             rng = Random(f"{skill}/{key}{level}/{drawing.version}/{number}")
             try:
                 for _ in range(ATTEMPTS):
@@ -844,7 +914,7 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
                             key,
                             level,
                             number,
-                            f"cannot fill {COUNT} variants: {ATTEMPTS} draws in a row were "
+                            f"cannot fill {wanted} variants: {ATTEMPTS} draws in a row were "
                             "rejected or repeated an earlier question",
                         )
                     )
@@ -878,10 +948,6 @@ def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
 # -- the whole build -----------------------------------------------------------
 
 
-def template_digest(items: Sequence[dict]) -> str:
-    return hashlib.sha256(canonical_json(list(items))).hexdigest()
-
-
 def build(
     skill: str | None = None,
     *,
@@ -909,6 +975,7 @@ def build(
                 result.failures.append(Failure(owner, template.key, "", None, "key used twice"))
                 continue
             keys.add((owner, template.key))
+            result.authors.setdefault(owner, {})[template.key] = template.author
             if skill is None or owner == skill:
                 units.append((path, owner, template.key, cache))
     workers = min(processes or min(8, os.cpu_count() or 1), len(units))
@@ -928,41 +995,4 @@ def build(
                 result.failures.append(
                     Failure(owner, key, item["difficulty"], number, f"repeats {first}")
                 )
-        if items and not failures:
-            result.locks.setdefault(owner, {})[key] = {
-                "version": items[0]["rev"],
-                "count": len(items),
-                "digest": template_digest(items),
-            }
     return result
-
-
-def variants(skill: str, **options) -> list[dict]:
-    """The compiled items of a skill's templates, or TemplateError. [] when it has none."""
-    result = build(skill, **options)
-    if result.failures:
-        raise TemplateError(result.failures)
-    return result.variants.get(skill, [])
-
-
-def verify(skill: str | None = None, **options) -> list[Failure]:
-    """Every failure, each naming skill, template, level and variant number."""
-    return build(skill, **options).failures
-
-
-def lock_errors(locked: dict[str, dict], current: dict[str, dict]) -> list[str]:
-    """Changes to a skill's templates that a new lock file must not paper over.
-
-    Both arguments map a template key to {"version", "count", "digest"}. A new or removed
-    template and a raised version are left to the caller, which rewrites the lock.
-    """
-    errors = []
-    for key in sorted(set(locked) & set(current)):
-        before, after = locked[key], current[key]
-        if after["version"] < before["version"]:
-            errors.append(f"{key}: version went down from {before['version']}")
-        elif after["version"] == before["version"] and (
-            after["digest"] != before["digest"] or after["count"] != before["count"]
-        ):
-            errors.append(f"{key}: the output changed without raising version")
-    return errors

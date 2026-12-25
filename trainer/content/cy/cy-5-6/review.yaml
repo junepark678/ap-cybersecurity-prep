@@ -1,0 +1,48 @@
+schema_version: 1
+skill: cy-5-6
+reviews:
+- item: cy-5-6-t1e-011
+  rev: 1
+  hash: cd4a4b47aa20a6ff07112dfc87374a615dae8c65867ef69759abe309bffcbe52
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-6-t1e-004
+  rev: 1
+  hash: 53798cc61605bd53e7fb5b2f1fee3612411744b993b37444bc6ef627e0407c74
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-6-t1e-025
+  rev: 1
+  hash: 3dca6b6c75d601f9936764b395d83a53cb1b92559b1c68da1a0367dd6a56bbf7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-6-t1h-032
+  rev: 1
+  hash: 1b1f77834eaaa550c0e91b38b7b01455aecc9ffca6262c79152bba271f47d2af
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: cy-5-6-t1m-022
+  rev: 1
+  hash: 4acd994e256bf0efa27256bbed7a8327bdc345078ed5967155a8fabc8bbca1e8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null

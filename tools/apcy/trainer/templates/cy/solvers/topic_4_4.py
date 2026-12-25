@@ -8,10 +8,10 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 
-from apcy.trainer.template import Printed
+from apcy.trainer.template import Printed, plain_text
 
 LINE = re.compile(
-    r"Jun 14 (\d\d:\d\d:\d\d) desk-01 login: (Failed|Accepted) password for (\w+) from ([\d.]+)"
+    r"Jun 14 (\d\d:\d\d:\d\d) \S+ login: (Failed|Accepted) password for (\w+) from ([\d.]+)"
 )
 
 
@@ -56,8 +56,12 @@ def login(q: Printed):
         return Fraction(len(held[found[1]]))
     source = _busiest(held)
     if question.startswith("Which source"):
-        count = len(held[source])
-        return f"{source} with {count} failure{'' if count == 1 else 's'}"
+        truth = (source, str(len(held[source])))
+        return [
+            identifier
+            for identifier, content in q.options
+            if re.fullmatch(r"([\d.]+) with (\d+) failures?", plain_text(content)).groups() == truth
+        ]
     (facts,) = [block["items"] for block in q.stem if block["type"] == "list"]
     notes = dict(re.fullmatch(r"Context for ([\d.]+) — (.+)", item).groups() for item in facts)
     burst = held[source]
@@ -73,5 +77,4 @@ def login(q: Printed):
         and note in ("distinct stolen pairs", "distinct factory pairs"),
         "Insufficient evidence": accounts > 1 and note == "no further evidence",
     }
-    (name,) = [name for name, applies in table.items() if applies]
-    return name
+    return [identifier for identifier, content in q.options if table[plain_text(content)]]

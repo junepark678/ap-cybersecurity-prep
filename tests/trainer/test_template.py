@@ -72,7 +72,13 @@ def module(tmp_path: Path, extra: str = "", body: str = BASE, program: str = "bc
 
 
 def failures(root: Path) -> list[str]:
-    return [str(found) for found in engine.verify(root=root, cache=None, processes=1)]
+    return [str(found) for found in engine.build(root=root, cache=None, processes=1).failures]
+
+
+def variants(skill: str, **options) -> list[dict]:
+    built = engine.build(skill, **options)
+    assert built.failures == []
+    return built.variants[skill]
 
 
 @pytest.fixture(scope="module")
@@ -99,7 +105,7 @@ def test_a_wrong_key_fails_at_every_variant(tmp_path):
         """,
     )
     found = failures(root)
-    assert 0 < len(found) < 64
+    assert 0 < len(found) < engine.COUNT
     assert found[0].startswith("bc-u2-basic-rules t1 easy variant ")
     assert "the solver got" in found[0] and "the key is" in found[0]
 
@@ -129,7 +135,7 @@ FIRST_ID = """for identifier, content in q.options:
 @pytest.mark.parametrize("solve", ["return target", FIRST_ID], ids=["value", "first option id"])
 def test_two_right_options_fail(tmp_path, solve):
     found = failures(module(tmp_path, TWO_RIGHT.replace("SOLVE", solve)))
-    assert len(found) == 64
+    assert len(found) == engine.COUNT
     assert found[0] == "bc-u2-basic-rules t1 easy variant 1: two options have the same value"
 
 
@@ -145,7 +151,7 @@ def test_two_options_that_satisfy_a_lazy_solver_fail(tmp_path):
             return Draft(f"Number {n}.", Choices(options, "fixed"), "Read.")
 
         def solve(q):
-            return next(i for i, content in q.options if "even" in content[0]["text"])
+            return [next(i for i, content in q.options if "even" in content[0]["text"])]
 
         TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
         """,
@@ -164,22 +170,22 @@ def test_a_template_that_repeats_fails(tmp_path):
         """,
     )
     (found,) = failures(root)
-    assert found.startswith("bc-u2-basic-rules t1 easy variant 2: cannot fill 64 variants")
+    assert found.startswith("bc-u2-basic-rules t1 easy variant 2: cannot fill 40 variants")
 
 
-def test_a_template_with_forty_questions_fails_at_the_forty_first(tmp_path):
+def test_a_template_with_24_questions_fails_at_the_25th(tmp_path):
     root = module(
         tmp_path,
         """
         def draw(rng, level):
-            n = rng.randint(1, 40)
+            n = rng.randint(1, 24)
             return Draft([math(f"{n} + 7")], Numeric(n + 7), "Add.")
 
         TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
         """,
     )
     (found,) = failures(root)
-    assert found.startswith("bc-u2-basic-rules t1 easy variant 41: cannot fill 64 variants")
+    assert found.startswith("bc-u2-basic-rules t1 easy variant 25: cannot fill 40 variants")
 
 
 def test_incidental_detail_does_not_make_a_new_question(tmp_path):
@@ -213,7 +219,7 @@ def test_a_solver_cannot_reach_what_the_learner_does_not_see(tmp_path, reach):
         """,
     )
     found = failures(root)
-    assert len(found) == 64 and "AttributeError" in found[0]
+    assert len(found) == engine.COUNT and "AttributeError" in found[0]
 
 
 def test_a_solver_does_not_share_globals_with_draw(tmp_path):
@@ -247,7 +253,7 @@ def test_any_doubt_in_a_solver_is_a_failure(tmp_path, raised):
         TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
         """,
     )
-    assert len(failures(root)) == 64
+    assert len(failures(root)) == engine.COUNT
 
 
 @pytest.mark.parametrize(
@@ -300,7 +306,7 @@ def test_working_is_allowed_in_an_explanation_and_not_in_the_question(tmp_path, 
     if place == "explanation":
         assert found == []
     else:
-        assert len(found) == 64 and "untidy maths" in found[0]
+        assert len(found) == engine.COUNT and "untidy maths" in found[0]
 
 
 def test_an_accepted_answer_is_in_lowest_terms(tmp_path):
@@ -336,9 +342,9 @@ def test_precision_a_template_leaves_behind_changes_nothing(tmp_path):
         TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
         """,
     )
-    first = engine.variants("bc-u2-basic-rules", root=root, cache=None)
+    first = variants("bc-u2-basic-rules", root=root, cache=None)
     with mpmath.workdps(5):
-        again = engine.variants("bc-u2-basic-rules", root=root, cache=None)
+        again = variants("bc-u2-basic-rules", root=root, cache=None)
     assert first == again
     assert all(len(item["stem"][0]["text"]) > 25 for item in first)
 
@@ -381,7 +387,87 @@ def test_formula_options_are_compared_inside_their_domain(tmp_path, options, com
     if complaint is None:
         assert found == []
     else:
-        assert len(found) == 64 and complaint in found[0]
+        assert len(found) == engine.COUNT and complaint in found[0]
+
+
+# The key in one spelling and a second option that says the same number in another.
+TWO_SPELLINGS = """
+def draw(rng, level):
+    n = rng.randint(20, 5000)
+    words = (FIRST, SECOND, "2 × " + str(n), str(n) + "^2")
+    words = [w.format(n=n, less=n - 1, value=2**n) for w in words]
+    options = tuple(Option(word, "Read.", i == 0) for i, word in enumerate(words))
+    return Draft(f"Keys have {n} bits. How many keys?", Choices(options), "Count.")
+
+def solve(q):
+    key = FIRST.format(n=q.stem[0]["text"].split()[2])
+    return [i for i, content in q.options if content[0]["text"] == key]
+
+TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+"""
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("2^{n}", "2 × 2^{less}"),
+        ("2^{n}", "2^{{{n}}}"),
+        ("2^{n}", "{value:,}"),
+        ("A has 2^{n} times as many keys as B", "A has {value:,} times as many keys as B"),
+    ],
+    ids=["product", "braces", "written out", "inside a sentence"],
+)
+def test_simple_arithmetic_in_words_is_compared_by_value(tmp_path, first, second):
+    body = f"FIRST, SECOND = {first!r}, {second!r}\n" + TWO_SPELLINGS
+    found = failures(module(tmp_path, body))
+    assert len(found) == engine.COUNT
+    assert found[0].endswith("variant 1: two options have the same value")
+
+
+IN_WORDS = """
+def draw(rng, level):
+    n = rng.randint(1, 10**6)
+    words = ("an even number", "a multiple of two", "a prime", "neither")
+    options = tuple(Option(word, "Read.", i == 0) for i, word in enumerate(words))
+    return Draft(f"Twice {n} is what?", Choices(options, "fixed"), "Read.")
+
+def solve(q):
+    SOLVE
+
+TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+"""
+
+
+@pytest.mark.parametrize(
+    ("solve", "complaint"),
+    [
+        (
+            'return [i for i, c in q.options if "even" in c[0]["text"] or "two" in c[0]["text"]]',
+            "the solver finds 2 options right",
+        ),
+        (
+            'return next(i for i, c in q.options if "even" in c[0]["text"])',
+            "returns the list of ids it finds right",
+        ),
+    ],
+    ids=["two are right", "stops at one"],
+)
+def test_a_solver_of_options_in_words_judges_every_one(tmp_path, solve, complaint):
+    found = failures(module(tmp_path, IN_WORDS.replace("SOLVE", solve)))
+    assert len(found) == engine.COUNT and complaint in found[0]
+
+
+def test_a_template_may_declare_fewer_variants_and_never_more(tmp_path):
+    declared = '("easy", "medium"), draw, solve, count={"easy": 3, "medium": 5})'
+    root = module(tmp_path, body=BASE.replace('("easy",), draw, solve)', declared))
+    built = variants("bc-u2-basic-rules", root=root, cache=None)
+    assert [item["id"][-5:] for item in built] == [
+        *(f"e-{n:03}" for n in range(1, 4)),
+        *(f"m-{n:03}" for n in range(1, 6)),
+    ]
+    more = f'("easy",), draw, solve, count={engine.COUNT + 1})'
+    found = failures(module(tmp_path, body=BASE.replace('("easy",), draw, solve)', more)))
+    assert found and "count is 1 to 40" in found[0]
 
 
 def test_a_solver_that_stops_at_the_first_root_fails(tmp_path):
@@ -406,7 +492,7 @@ def test_a_solver_that_stops_at_the_first_root_fails(tmp_path):
         """,
     )
     found = failures(root)
-    assert len(found) == 64
+    assert len(found) == engine.COUNT
     assert found[0].endswith("variant 1: more than one option satisfies the solver")
 
 
@@ -426,32 +512,14 @@ def test_a_near_value_too_close_to_the_answer_fails(tmp_path):
         """,
     )
     found = failures(root)
-    assert len(found) == 64 and "is the answer" in found[0]
-
-
-def test_lock_check_refuses_a_change_without_a_new_version(tmp_path):
-    skill = "bc-u2-basic-rules"
-    root, cache = module(tmp_path / "root"), tmp_path / "cache"
-    locked = engine.build(root=root, cache=cache).locks[skill]
-    assert locked["t1"]["version"] == 1 and locked["t1"]["count"] == 64
-    assert engine.lock_errors(locked, engine.build(root=root, cache=cache).locks[skill]) == []
-
-    changed = BASE.replace('"Add."', '"Add them."')
-    module(root, body=changed)
-    now = engine.build(root=root, cache=cache).locks[skill]
-    assert engine.lock_errors(locked, now) == ["t1: the output changed without raising version"]
-
-    module(root, body=changed.replace('Template("t1", 1,', 'Template("t1", 2,'))
-    raised = engine.build(root=root, cache=cache).locks[skill]
-    assert engine.lock_errors(locked, raised) == []
-    assert engine.lock_errors(raised, locked) == ["t1: version went down from 2"]
+    assert len(found) == engine.COUNT and "is the answer" in found[0]
 
 
 def test_the_cache_returns_the_same_items(tmp_path):
     cache = tmp_path / "cache"
-    first = engine.variants("cy-5-4", cache=cache)
+    first = variants("cy-5-4", cache=cache)
     assert list(cache.iterdir())
-    assert canonical_json(engine.variants("cy-5-4", cache=cache)) == canonical_json(first)
+    assert canonical_json(variants("cy-5-4", cache=cache)) == canonical_json(first)
 
 
 BYTES = """
@@ -486,13 +554,83 @@ def grouped(items: list[dict]) -> dict[str, list[dict]]:
     return groups
 
 
-def test_all_ten_drills_give_64_distinct_variants_at_each_level(ports):
+def test_all_ten_drills_give_distinct_variants_at_each_level(ports):
     items = [item for found in ports.variants.values() for item in found]
     origins = {item["id"].rsplit("-", 1)[0][:-1]: item["origin"]["from"] for item in items}
     assert origins == {prefix: kind for kind, prefix in PORTS.items()}
     for prefix, group in grouped(items).items():
-        assert len(group) == 64, prefix
-        assert len({engine._printed_key(item) for item in group}) == 64, prefix
+        # The key exchange holds fewer different questions than the others.
+        fewer = {"cy-5-4-t1e": 10, "cy-5-4-t1m": 16}
+        assert len(group) == fewer.get(prefix, engine.COUNT), prefix
+        assert len({engine._printed_key(item) for item in group}) == len(group), prefix
+
+
+def test_a_file_someone_may_execute_is_a_script(ports):
+    for item in ports.variants["cy-5-2"]:
+        text = engine.plain_text(item["stem"])
+        mode = re.search(r"^-[rwx-]{9}", text, re.MULTILINE)
+        if mode and "x" in mode[0]:
+            assert "nightly-backup.sh" in text and "report.pdf" not in text, item["id"]
+
+
+def test_an_easy_access_question_asks_who_holds_a_permission(ports):
+    # A script with x and no r cannot be run by that class, so the question is about the bits.
+    asks = r"^Which classes have (read|write|execute) permission on this regular file\?"
+    for item in grouped(ports.variants["cy-5-2"])["cy-5-2-t4e"]:
+        assert re.match(asks, engine.plain_text(item["stem"])), item["id"]
+
+
+def test_only_a_record_that_points_to_an_attack_suggests_an_attempt(ports):
+    keys = set()
+    for item in grouped(ports.variants["cy-5-6"])["cy-5-6-t1m"]:
+        (key,) = [o["content"] for o in item["answer"]["options"] if o["correct"]]
+        none = engine.plain_text(key) == "No sign of these attacks"
+        keys.add(none)
+        said = "suggests an attempt" in engine.plain_text(item["explanation"])
+        assert said != none, item["id"]
+    assert keys == {True, False}
+
+
+def test_every_packet_asks_for_a_real_service(ports):
+    real = {"TCP 22", "TCP 53", "TCP 80", "TCP 443", "TCP 993", "TCP 8080", "TCP 8443"}
+    real |= {"UDP 53", "UDP 123", "UDP 443"}
+    for item in ports.variants["cy-3-4"]:
+        found = re.search(r"Packet: \w+ (TCP|UDP) port (\d+)", engine.plain_text(item["stem"]))
+        assert f"{found[1]} {found[2]}" in real, item["id"]
+
+
+def test_the_key_exchange_variants_differ_in_more_than_their_letters(ports):
+    groups = grouped(ports.variants["cy-5-4"])
+    for level, count in (("e", 10), ("m", 16)):
+        stems = [engine.plain_text(item["stem"]) for item in groups[f"cy-5-4-t1{level}"]]
+        assert len(stems) == count
+        assert len({re.sub(r"\b[A-L]\b", "?", stem) for stem in stems}) == count
+
+
+def test_no_one_answer_fills_the_easy_access_questions(ports):
+    keys = collections.Counter(
+        engine.plain_text(option["content"])
+        for item in grouped(ports.variants["cy-5-2"])["cy-5-2-t4e"]
+        for option in item["answer"]["options"]
+        if option["correct"]
+    )
+    assert len(keys) == 6 and max(keys.values()) <= engine.COUNT // 3, keys
+
+
+def test_words_print_large_numbers_with_a_separator(ports):
+    def words(item):
+        answer = item["answer"]
+        rows = [*answer.get("options", []), *answer.get("near", [])]
+        blocks = [*item["stem"], *item["explanation"]]
+        blocks += [block for option in answer.get("options", []) for block in option["content"]]
+        said = [block["text"] for block in blocks if block["type"] == "paragraph"]
+        return said + [row["feedback"] for row in rows]
+
+    for skill in ("cy-5-4", "cy-5-6"):
+        for item in ports.variants[skill]:
+            for text in words(item):
+                # An exponent, as in 2^1024, is part of the notation.
+                assert not re.search(r"(?<![\d,^])\d{4,}", text), (item["id"], text)
 
 
 def test_port_tags_name_real_objectives_and_assessed_codes(ports):
@@ -627,7 +765,6 @@ def _named_number(origin: str, level: str, text: str) -> float | None:
         ("packet-trace", "medium"): r"Rule (\d+)",
         ("packet-trace", "hard"): r"Rule (\d+)",
         ("login-window", "medium"): r".* with (\d+) failure",
-        ("request-class", "easy"): r"([\d,]+) bytes",
         ("keyspace", "hard"): r".* has ([\d,]+) times",
     }.get((origin, level))
     if pattern:
@@ -654,9 +791,12 @@ def test_no_port_key_is_found_by_its_size(ports):
         if origin == "login-window":  # nor may the sources say which one is meant
             named = collections.Counter(engine.plain_text(o["content"]).split()[0] for o in options)
             assert sorted(named.values()) == [2, 2], item["id"]
-    assert len(ranks) == 7
+    assert len(ranks) == 6
     for where, found in ranks.items():
-        assert set(found) == {0, 1, 2, 3} and max(found.values()) <= 26, (where, found)
+        assert set(found) == {0, 1, 2, 3} and max(found.values()) <= engine.COUNT * 2 // 5, (
+            where,
+            found,
+        )
 
 
 # -- what authors copy ---------------------------------------------------------------
@@ -714,9 +854,9 @@ def test_the_sample_templates_pass():
     built = engine.build(root=SAMPLES, cache=None, processes=4)
     assert built.failures == []
     assert {skill: len(items) for skill, items in built.variants.items()} == {
-        "bc-u10-geometric": 128,
-        "bc-u6-accumulation-function": 128,
-        "sat-m-a-01": 128,
+        "bc-u10-geometric": 2 * engine.COUNT,
+        "bc-u6-accumulation-function": 2 * engine.COUNT,
+        "sat-m-a-01": 2 * engine.COUNT,
     }
     for items in built.variants.values():
         assert {item["answer"]["kind"] for item in items} == {"choice"}
@@ -789,5 +929,5 @@ def test_120_templates_in_time(tmp_path):
         took = time.perf_counter() - start
         total = sum(map(len, built.variants.values()))
         print(json.dumps({"run": label, "seconds": round(took, 1), "items": total, "load": load}))
-        assert built.failures == [] and total == 120 * 64 * 5 // 2
+        assert built.failures == [] and total == 120 * engine.COUNT * 5 // 2
         assert took <= limit, f"{label}: {took:.1f}s over {limit}s at load {load}"

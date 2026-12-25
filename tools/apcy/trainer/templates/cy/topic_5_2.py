@@ -7,14 +7,21 @@ from __future__ import annotations
 
 from random import Random
 
-from apcy.drills.files import CLASSES, FILES
+from apcy.drills.files import CLASSES, FILES, USERS
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Reject, Short, Template, code, paragraph
-from apcy.trainer.templates.cy._drill import drawn
+from apcy.trainer.templates.cy._drill import drawn, local
 from apcy.trainer.templates.cy.solvers import topic_5_2 as solvers
 from apcy.verify.helpers import permissions as perm
 
 SKILL = "cy-5-2"
+# Unit 5's accounts and file names, from registry/scenarios.yaml.
+ACCOUNTS = ("vocampo", "tnkosi", "rtanabe", "falbrecht", "srao", "cbrandt", "jreyes", "aeze")
+NAMES = dict(zip(USERS, ACCOUNTS, strict=True))
+DOCUMENT, SCRIPT = "report.pdf", "nightly-backup.sh"
+# The classes a mode can grant one right to, as the drill writes them.
+ANSWERS = ("owner", "group", "other", "owner, group", "owner, other", "group, other")
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 # Modes built from read alone or read with others are the everyday ones.
 EVERYDAY = set("04567")
 
@@ -31,10 +38,16 @@ def _thirds(letters: str) -> list[str]:
     return [letters[:3], letters[3:6], letters[6:]]
 
 
+def _filed(text: str, runs: bool) -> str:
+    """The drill's file under a unit name: a script where someone runs it, else a document."""
+    return text.replace("lessons.bin", SCRIPT if runs else DOCUMENT)
+
+
 def _everyday(digits: str) -> bool:
     return set(digits) <= EVERYDAY
 
 
+@local(NAMES)
 def letters(rng: Random, level: str) -> Draft:
     mode, solution = drawn(
         rng,
@@ -74,6 +87,7 @@ def letters(rng: Random, level: str) -> Draft:
     )
 
 
+@local(NAMES)
 def digits(rng: Random, level: str) -> Draft:
     listing, solution = drawn(
         rng,
@@ -82,6 +96,7 @@ def digits(rng: Random, level: str) -> Draft:
     )
     key = solution.answer
     whole = listing.split()[0]
+    listing = _filed(listing, "x" in whole)
     shifted = "".join(
         str(sum(w for c, w in zip(whole[i : i + 3], (4, 2, 1)) if c != "-")) for i in (0, 3, 6)
     )
@@ -181,6 +196,7 @@ def _op(clause: str) -> int:
     return next(i for i, char in enumerate(clause) if char in "+-=")
 
 
+@local(NAMES)
 def change(rng: Random, level: str) -> Draft:
     text, solution = drawn(rng, FILES["chmod"], lambda found, _: _chmod_level(found) == level)
     listing, command = text.splitlines()
@@ -188,6 +204,7 @@ def change(rng: Random, level: str) -> Draft:
     before = perm.decode(listing.split()[0]).mode
     key = solution.answer.split(" ")[0]
     after = perm.decode(key).mode
+    text = _filed(text, "x" in listing.split()[0] + key)
     how = (
         "A number replaces all nine bits."
         if spec.isdigit()
@@ -234,11 +251,11 @@ def _caller(text: str) -> str:
 
 def _names(classes: tuple[str, ...]) -> str:
     if len(classes) == 1:
-        return f"{classes[0]} only"
+        return f"{classes[0]} alone"
     return f"{', '.join(classes[:-1])} and {classes[-1]}"
 
 
-def _who_can(line: str, action: str, answer: str) -> Draft:
+def _who_holds(line: str, action: str, answer: str) -> Draft:
     mode = perm.decode(line.split()[0]).mode
     triplets = dict(zip(CLASSES, (mode.owner, mode.group, mode.others)))
     key = tuple(answer.split(", "))
@@ -250,12 +267,12 @@ def _who_can(line: str, action: str, answer: str) -> Draft:
 
     def why(chosen: tuple[str, ...]) -> str:
         said = [
-            f"The triplet for {name} is {triplets[name].letters}, with no {action}."
+            f"The triplet for {name} is {triplets[name].letters}, with no {action} permission."
             for name in chosen
             if name not in key
         ]
         said += [
-            f"This misses {name}, whose triplet {triplets[name].letters} has {action}."
+            f"This misses {name}, whose triplet {triplets[name].letters} has {action} permission."
             for name in key
             if name not in chosen
         ]
@@ -267,13 +284,18 @@ def _who_can(line: str, action: str, answer: str) -> Draft:
     others.append(("group", "other"))
     return Draft(
         stem=[
-            paragraph(f"Which classes can {action} this regular file? Use only the mode shown."),
+            paragraph(
+                f"Which classes have {action} permission on this regular file? "
+                "Use only the mode shown."
+            ),
             code(line),
         ],
         answer=distract.choices(
             key,
             [(chosen, why(chosen)) for chosen in (*likely, *others) if chosen],
-            why=f"Exactly these triplets contain the {action} letter.",
+            why=f"The {_names(key).removesuffix(' alone')} "
+            + ("triplet is the one" if len(key) == 1 else "triplets are the ones")
+            + f" with the {action} letter.",
             show=_names,
         ),
         explanation=(
@@ -284,12 +306,22 @@ def _who_can(line: str, action: str, answer: str) -> Draft:
     )
 
 
+@local(NAMES)
 def access(rng: Random, level: str) -> Draft:
     wanted = rng.choice(TRAPS) if level == "hard" else level
-    text, solution = drawn(rng, FILES["file-access"], lambda found, _: _caller(found) == wanted)
+    # Easy: draw which classes are the answer first, or the owner alone would be it half the time.
+    held = rng.choice(ANSWERS) if level == "easy" else None
+    text, solution = drawn(
+        rng,
+        FILES["file-access"],
+        lambda found, result: _caller(found) == wanted and held in (None, result.answer),
+    )
     line, query = text.splitlines()
     if level == "easy":
-        return _who_can(line, query.rstrip("?").split()[-1], solution.answer)
+        action = query.rstrip("?").split()[-1]
+        return _who_holds(_filed(line, "x" in line.split()[0]), action, solution.answer)
+    runs = "x" in line.split()[0]
+    line, text = _filed(line, runs), _filed(text, runs)
     mode = perm.decode(line.split()[0]).mode
     triplets = dict(zip(CLASSES, (mode.owner, mode.group, mode.others)))
     applies = solution.answer.split(" ")[0]
@@ -342,6 +374,7 @@ def _template(key: str, levels: tuple[str, ...], draw, solve, seconds: int, dril
         lo=("5.2.D",),
         code="2.D",
         drill=drill,
+        author=AUTHOR,
     )
 
 

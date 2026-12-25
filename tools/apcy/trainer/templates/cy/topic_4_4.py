@@ -10,14 +10,24 @@ from datetime import time
 from random import Random
 from types import SimpleNamespace
 
+from apcy.drills.files import USERS
 from apcy.drills.records import RECORDS
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Numeric, Template, bullets, log, paragraph
-from apcy.trainer.templates.cy._drill import drawn, ranked
+from apcy.trainer.templates.cy._drill import drawn, local, ranked
 from apcy.trainer.templates.cy.solvers import topic_4_4 as solvers
 from apcy.verify.helpers import logs
 
 SKILL = "cy-4-4"
+# Unit 4's blocks, host and accounts in registry/scenarios.yaml.
+ACCOUNTS = ("abanks", "sbenami", "fmoss", "ohrytsenko", "dpillai", "blohse", "mferrer", "oajayi")
+NAMES = {
+    "10.42.": "10.64.",
+    "172.25.": "172.29.",
+    "desk-01": "helpdesk-ws",
+    **dict(zip(USERS, ACCOUNTS, strict=True)),
+}
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 PATTERNS = ("Online guessing", "Password spraying", "Credential stuffing", "Insufficient evidence")
 RULES = (
@@ -28,11 +38,11 @@ RULES = (
 )
 WHY_NOT = {
     "Online guessing": "Online guessing keeps trying passwords for one account.",
-    "Password spraying": "Spraying tries one common password on many accounts, and the note "
+    "Password spraying": "Spraying tries one common password on many accounts, and the context "
     "for this source must say so.",
-    "Credential stuffing": "Stuffing replays distinct stolen or factory pairs, and the note "
+    "Credential stuffing": "Stuffing replays distinct stolen or factory pairs, and the context "
     "for this source must say so.",
-    "Insufficient evidence": "The accounts and the note for this source are enough to decide.",
+    "Insufficient evidence": "The accounts and the context for this source are enough to decide.",
 }
 
 
@@ -86,6 +96,7 @@ def _miscounts(t: SimpleNamespace) -> list[tuple[int, str]]:
     ]
 
 
+@local(NAMES)
 def login(rng: Random, level: str) -> Draft:
     # Medium: the rank of the key's count among the four offered, drawn before the log.
     rank = rng.randint(1, 4) if level == "medium" else 0
@@ -172,7 +183,7 @@ def login(rng: Random, level: str) -> Draft:
         answer=distract.choices(
             key,
             [(name, WHY_NOT[name]) for name in PATTERNS],
-            why="It fits the accounts tried and the note for that source.",
+            why="It fits the accounts tried and the context for that source.",
             order="shuffle",
         ),
         explanation=f"The busiest source is {busiest}. {solution.reason}",
@@ -187,8 +198,9 @@ TEMPLATES = [
         login,
         solvers.login,
         est_seconds=90,
-        lo=("4.4.D", "4.2.B"),
+        lo=("4.4.D",),
         code="3.D",
         drill="login-window",
+        author=AUTHOR,
     )
 ]
