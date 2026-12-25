@@ -41,7 +41,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A school website lets parents download a newsletter by name. The server starts in its newsletters folder and reads whatever file name the request gives."}
+      - {type: paragraph, text: "A school website lets parents download a newsletter by name. The server starts in its newsletters folder and reads whatever file name the request gives. The office keeps a list of its newsletters."}
     stem:
       - {type: paragraph, text: "Which check on the name stops directory traversal?"}
     answer:
@@ -50,7 +50,7 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "It is one of the listed newsletters"}]
+          content: [{type: paragraph, text: "It is on the list of newsletters"}]
           feedback: "A name that has to match the list cannot point anywhere else, however it is written."
         - id: b
           correct: false
@@ -62,8 +62,8 @@ items:
           feedback: "Those characters matter to databases and pages. A path climbs folders with dots and slashes, which this lets through."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "It uses letters, digits, dots and slashes"}]
-          feedback: "These sound like the characters of a file name, but dots and slashes are just what a climbing path is made of."
+          content: [{type: paragraph, text: "It names a file that exists on the server"}]
+          feedback: "Files outside the folder exist too, so a path that climbs out to one of them passes this check."
     explanation:
       - {type: paragraph, text: "The risk is that a name reaches outside the folder. Matching it against the files meant for download settles where it can point."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -84,7 +84,7 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Owning the security results customers get"}]
+          content: [{type: paragraph, text: "Taking responsibility for customers’ security"}]
           feedback: "Calling the harm the owners’ problem refuses it. A secure-by-design vendor treats what happens to customers as its own job."
         - id: b
           correct: false
@@ -109,30 +109,37 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A script on a web shop’s order page will not send a quantity above 10. A developer wants to know whether the server also refuses larger numbers."}
+      - {type: paragraph, text: "A web shop allows at most 10 of an item. The page’s script checks the quantity, and the server should check it again. A developer sends orders with and without the page:"}
+      - type: table
+        columns: ["Test", "Sent", "Result"]
+        rows:
+          - ["1", "page, 11", "stopped by the page"]
+          - ["2", "no page, 10", "order saved"]
+          - ["3", "no page, 11", "order saved"]
+          - ["4", "no page, “ten”", "refused by server"]
     stem:
-      - {type: paragraph, text: "Which test shows that?"}
+      - {type: paragraph, text: "What does the server’s own check do?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
-          correct: false
-          content: [{type: paragraph, text: "Type 10 in the quantity box and press send"}]
-          feedback: "Both the page and the server should allow 10, so nothing is learned about larger numbers."
+          correct: true
+          content: [{type: paragraph, text: "It wants a number and ignores the limit"}]
+          feedback: "Test 4 shows a word refused, and test 3 shows 11 saved. The limit is kept by the page alone, and a request can skip the page."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Type 11 in the quantity box and press send"}]
-          feedback: "The page’s script stops that order before it leaves, so the server is never asked."
+          content: [{type: paragraph, text: "It accepts words and keeps the limit"}]
+          feedback: "This swaps the two results: 11 was saved in test 3, and the word was refused in test 4."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Send the server 10 without using the page"}]
-          feedback: "This reaches the server’s own check, but 10 is allowed, so an accepted order says nothing about larger ones."
+          content: [{type: paragraph, text: "It wants a number and keeps the limit"}]
+          feedback: "Test 1 looks like proof of the limit, but the page stopped that order before the server saw it. In test 3 the server saved 11."
         - id: d
-          correct: true
-          content: [{type: paragraph, text: "Send the server 11 without using the page"}]
-          feedback: "11 is over the limit and no page script is in the way, so the reply shows what the server’s own check does."
+          correct: false
+          content: [{type: paragraph, text: "It accepts words and ignores the limit"}]
+          feedback: "Test 3 does show the limit ignored, but in test 4 the server refused a word."
     explanation:
-      - {type: paragraph, text: "A check in the browser helps honest users, but a request can arrive without it. The test has to get past the page and carry a value the server should refuse."}
+      - {type: paragraph, text: "Judge the server by the requests that reach it. A check in the browser helps honest users, but the server has to repeat it for requests sent without the page."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

@@ -93,7 +93,7 @@ items:
         items:
           - "High (regulated or highly sensitive data, likely exploit): 7 days"
           - "Moderate (sensitive data, loose access): 30 days"
-          - "Low (less sensitive data): 90 days"
+          - "Low (less sensitive data, loose access): 90 days"
       - {type: paragraph, text: "The assessment on March 1 finds one flaw: any staff account can edit the public page that lists holiday hours. Staff can restore the right hours in a minute. The next assessment is June 1."}
     stem:
       - {type: paragraph, text: "What is the latest date the policy allows for the fix?"}
@@ -109,7 +109,7 @@ items:
         - id: b
           correct: false
           content: [{type: paragraph, text: "March 31"}]
-          feedback: "This is the moderate deadline, meant for sensitive data behind loose access. Holiday hours are not sensitive."
+          feedback: "This is the moderate deadline. The access is loose here too, but moderate needs sensitive data, and holiday hours are public."
           trap: deadline-before-rating
         - id: c
           correct: true
@@ -156,8 +156,8 @@ items:
           trap: wrong-triplet
         - id: c
           correct: false
-          content: [{type: paragraph, text: [{code: "chmod u+r app.config"}]}]
-          feedback: "The owner triplet belongs to cbrandt and already has r. jreyes is not the owner."
+          content: [{type: paragraph, text: [{code: "chmod o+r backup"}]}]
+          feedback: "The script already starts, so its permissions are not the problem. jreyes is in ops, so the triplet for others is not used either."
           trap: wrong-triplet
         - id: d
           correct: false

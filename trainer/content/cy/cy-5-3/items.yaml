@@ -75,7 +75,7 @@ items:
     est_seconds: 70
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A cook encrypted a recipe file, then encrypted the result again. After the second command, recipes and box were deleted."}
+      - {type: paragraph, text: "A restaurant cook encrypts a recipe file. That night the backup encrypts the result again, and a cleanup deletes the files recipes and box. The two commands, in order:"}
       - type: code
         text: |-
           openssl enc -aes-256-cbc -e \
@@ -91,7 +91,7 @@ items:
         - id: a
           correct: true
           content: [{type: paragraph, text: "Undo AES-128 with Oak4Stone, then AES-256 with Tide7Lamp"}]
-          feedback: "The last layer comes off first. That gives back box, which the first cipher and password open."
+          feedback: "The last layer comes off first. That gives back box, which the first cipher and password decrypt."
         - id: b
           correct: false
           content: [{type: paragraph, text: "Undo AES-256 with Tide7Lamp, then AES-128 with Oak4Stone"}]
@@ -99,7 +99,7 @@ items:
         - id: c
           correct: false
           content: [{type: paragraph, text: "Undo AES-256 with Oak4Stone, then AES-128 with Tide7Lamp"}]
-          feedback: "The order is right, but each layer opens with the cipher that made it, and Oak4Stone went with AES-128."
+          feedback: "The order is right, but each layer is undone with the cipher that made it, and Oak4Stone went with AES-128."
         - id: d
           correct: false
           content: [{type: paragraph, text: "Undo AES-128 with Tide7Lamp, then AES-256 with Oak4Stone"}]
@@ -123,7 +123,7 @@ items:
           - ["3", "AES-128", "6 random lowercase letters"]
           - ["4", "AES-256", "8 random digits"]
     stem:
-      - {type: paragraph, text: "Which file is likely to be opened after the fewest guesses?"}
+      - {type: paragraph, text: "Which file is likely to be decrypted after the fewest guesses?"}
     answer:
       kind: choice
       order: fixed
