@@ -274,3 +274,2521 @@ items:
       - {type: paragraph, text: 'Size narrows chance error. Only random assignment can support cause.'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-m-pda-07-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A hockey team picks 150 of its 1,100 season-ticket holders at random and asks them about snack prices.
+    - type: paragraph
+      text: To which group can the results most reasonably be applied?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: All 1,100 of the team's season-ticket holders
+        feedback: Every season-ticket holder could have been picked, and no one else.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Everyone who attends any of the team's games
+        trap: overgeneralized
+        feedback: People who buy single tickets had no chance to be picked.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Only the 150 holders who were asked
+        trap: randomness-mixed
+        feedback: Picking at random is done so that the result speaks for the whole list.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Season-ticket holders of all hockey teams
+        trap: overgeneralized
+        feedback: Holders of other teams were not part of the draw.
+    explanation:
+    - type: paragraph
+      text: A random sample describes the group it was drawn from.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A music school splits 40 violin students into two groups by drawing names. One group practices in two short sessions a day and the other in one long session. After a month, the two-session group makes fewer mistakes.
+    - type: paragraph
+      text: Which conclusion is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: For students like these, two short sessions led to fewer mistakes.
+        feedback: Chance formed the groups, so the difference can be called an effect.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Two short sessions and fewer mistakes are linked, with no cause shown.
+        trap: randomness-mixed
+        feedback: The drawing of names evens out other differences, so cause can be claimed.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: All violinists everywhere would do better with two sessions.
+        trap: overgeneralized
+        feedback: Only students of one school took part.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The long session made the other students forget how to play.
+        feedback: The study compares mistakes; it shows nothing about forgetting.
+    explanation:
+    - type: paragraph
+      text: Random assignment supports a cause for people like those in the study.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A principal wants to learn what the students of a whole high school think about a later start time.
+    - type: paragraph
+      text: Which sample is most likely to represent them?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 200 names drawn at random from the list of all students
+        feedback: Every student has the same chance of being asked.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The first 200 students to arrive on a Monday
+        feedback: Early arrivals may well feel differently about a later start.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Every student in the school's two senior classes
+        feedback: Younger students are left out entirely.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Any students who fill in a form posted by the door
+        feedback: Those with strong views are the likeliest to fill it in.
+    explanation:
+    - type: paragraph
+      text: A random draw from everyone in the group gives the fairest picture of it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An egg farm collects 9,000 eggs between 6 a.m. and 6 p.m. and wants to check the shell thickness of that day's eggs.
+    - type: paragraph
+      text: Which method is most likely to give a representative sample?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Give each egg a number and draw 100 numbers at random.
+        feedback: Eggs from every hour have the same chance of being checked.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Check the first 100 eggs collected in the morning.
+        feedback: Morning eggs may differ from those laid later.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Let a worker pick out 100 eggs that look typical.
+        feedback: A person's choice leans toward what they expect to see.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Test 100 eggs that were found cracked.
+        feedback: Cracked eggs are likely to have thinner shells.
+    explanation:
+    - type: paragraph
+      text: Numbering every egg and drawing at random leaves nothing to habit.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A school sends a survey about homework to all 900 of its families. Only 70 families send it back.
+    - type: paragraph
+      text: What is the most serious reason the answers may not describe the families of the school?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Those who replied may differ from those who did not.
+        feedback: Families with strong feelings are likelier to answer.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: A group of 70 families is always too few to use.
+        feedback: A random 70 can tell something. The trouble is who chose to answer.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: No family was assigned by chance to get homework.
+        trap: randomness-mixed
+        feedback: This is a survey of views, not a test of a treatment.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Every family of the school was sent the same survey.
+        feedback: Sending everyone the same questions is good practice.
+    explanation:
+    - type: paragraph
+      text: When people choose whether to answer, the answers can lean one way.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A researcher finds that adults who meditate report less stress than adults who do not. The adults chose for themselves whether to meditate.
+    - type: paragraph
+      text: Which change would best let the researcher test whether meditating lowers stress?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Let chance decide which of the volunteers meditate.
+        feedback: Random assignment evens out the other differences between the groups.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Pick the adults to survey at random from a city.
+        trap: randomness-mixed
+        feedback: This widens whom the result describes, but people still choose.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Survey the same adults again one year later.
+        feedback: The groups would still be formed by their own choice.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Ask only adults who have meditated for years.
+        feedback: There would be no group to compare with.
+    explanation:
+    - type: paragraph
+      text: To test a cause, the researcher must decide by chance who does what.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Among the children of an elementary school, those with larger shoe sizes tend to read better.
+    - type: paragraph
+      text: Which of these most likely explains the link?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Older children have larger feet and have had more reading lessons.
+        feedback: Age goes with both, so feet and reading rise together.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Larger shoes help a child to sit still and read.
+        trap: cause-claimed
+        feedback: This takes the link for a cause.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Reading more makes a child's feet grow faster.
+        trap: cause-claimed
+        feedback: This turns the cause around, and reading does not grow feet.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Some children with small feet read very well.
+        feedback: Single cases do not explain why the trend exists.
+    explanation:
+    - type: paragraph
+      text: A third thing tied to both quantities can produce a link between them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 'A district has three high schools: Hale with 400 students, Moss with 500 and Reed with 600. A researcher draws a random sample from the students of Hale and Moss only.'
+    - type: paragraph
+      text: To how many students of the district can the results reasonably be applied?
+    answer:
+      kind: numeric
+      accept:
+      - '900'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1500'
+        trap: overgeneralized
+        feedback: This counts Reed, whose students had no chance to be drawn.
+      - value: '400'
+        feedback: This counts Hale alone. Moss students were drawn from too.
+    explanation:
+    - type: paragraph
+      text: 'Only Hale and Moss students could be drawn:'
+    - type: math-display
+      tex: 400 + 500 = 900
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s21
+  - id: sat-m-pda-07-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Joined the climbing club
+      - Members
+      rows:
+      - - Before this year
+        - 1,800
+      - - Spring of this year
+        - '350'
+      - - Fall of this year
+        - '250'
+    - type: paragraph
+      text: The club draws a random sample from the members who joined this year and asks about its new walls.
+    - type: paragraph
+      text: To how many members can the results reasonably be applied?
+    answer:
+      kind: numeric
+      accept:
+      - '600'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2400'
+        trap: overgeneralized
+        feedback: This counts members who had no chance to be drawn.
+      - value: '1800'
+        feedback: This is the group that was left out of the draw.
+      - value: '250'
+        feedback: This counts the fall only. The spring members joined this year too.
+    explanation:
+    - type: paragraph
+      text: 'The sample was drawn from all who joined this year:'
+    - type: math-display
+      tex: 350 + 250 = 600
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s22
+  - id: sat-m-pda-07-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a study of a new way to learn spelling, chance forms two groups of 60 volunteers, one for the new way and one for the old. Later, 30 more people who asked for the new way join its group.
+    - type: paragraph
+      text: For how many of the people in the study was the way of learning decided by chance?
+    answer:
+      kind: numeric
+      accept:
+      - '120'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '150'
+        feedback: This counts the 30 who chose for themselves.
+      - value: '60'
+        feedback: This is one of the two random groups only.
+    explanation:
+    - type: paragraph
+      text: Chance placed the two groups of 60. The other 30 chose.
+    - type: math-display
+      tex: 60 + 60 = 120
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s23
+  - id: sat-m-pda-07-s24
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - People
+      - How they were found
+      - Who decided the program
+      rows:
+      - - K
+        - '80'
+        - Volunteers
+        - Chance
+      - - L
+        - '500'
+        - Random sample
+        - The people
+      - - M
+        - '60'
+        - Volunteers
+        - Chance
+      - - N
+        - '900'
+        - Random sample
+        - The people
+    - type: paragraph
+      text: The table describes four studies of whether a reading program raises scores. In how many of them can a higher score be called an effect of the program?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        feedback: Only studies in which chance decided the program can show an effect.
+      - value: '0'
+        trap: randomness-mixed
+        feedback: Volunteers can still show an effect if chance decided who got the program.
+    explanation:
+    - type: paragraph
+      text: Studies K and M let chance decide, so they can show cause.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s24
+  - id: sat-m-pda-07-s25
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - How people were found
+      - Who decided the hours of sleep
+      rows:
+      - - P
+        - Random sample of a city's adults
+        - The adults
+      - - Q
+        - Adults who answered a poster
+        - Chance
+      - - R
+        - Adults who answered a poster
+        - The adults
+      - - S
+        - Random sample of a city's adults
+        - No one; sleep was not recorded
+    - type: paragraph
+      text: Which study can best support the claim that more sleep causes better memory in people like those studied?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Study Q
+        feedback: Chance decided the hours, so other differences are evened out.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Study P
+        trap: cause-claimed
+        feedback: Its people chose their own sleep, so only a link can be found.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Study R
+        trap: cause-claimed
+        feedback: The people chose their own sleep, so only a link can be found.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Study S
+        feedback: Without any record of sleep, nothing about sleep can be shown.
+    explanation:
+    - type: paragraph
+      text: A claim of cause needs a study in which chance sets the treatment.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s25
+  - id: sat-m-pda-07-s26
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A company picks 300 of its employees at random. A coin toss then decides which of them get a new scheduling tool.
+    - type: paragraph
+      text: What did the coin toss make possible?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Saying that a difference between the groups was caused by the tool
+        feedback: Chance assignment is what allows a claim of cause.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Applying the results to all of the company's employees
+        trap: randomness-mixed
+        feedback: That comes from picking the 300 at random, not from the coin.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Making sure that both groups get exactly the same scores
+        feedback: Chance evens groups out on average but does not make scores equal.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Raising the number of employees who take part
+        feedback: The coin only divides those already picked.
+    explanation:
+    - type: paragraph
+      text: Random selection widens whom a result describes; random assignment supports cause.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A bike shop draws a random sample of the customers on its email list and asks whether they would pay for a repair class.
+    - type: paragraph
+      text: To which group can the results most reasonably be applied?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Customers who are on the shop's email list
+        feedback: The draw was made from that list.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: All of the people who have ever shopped there
+        trap: overgeneralized
+        feedback: Shoppers who never gave an email address could not be drawn.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The adults of the town where the shop is
+        trap: overgeneralized
+        feedback: Most of them were never on the list.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Only those on the list who chose to open the email
+        feedback: The sample was drawn at random from the whole list, so it speaks for the list.
+    explanation:
+    - type: paragraph
+      text: Name the list from which the sample was drawn, and stop there.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a random sample of a county's households, those with a vegetable garden eat more vegetables than those without one. Each household chose for itself whether to garden.
+    - type: paragraph
+      text: Which statement is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Across the county, gardening households tend to eat more vegetables.
+        feedback: A random sample shows a link for the county's households.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Planting a garden makes a county household eat more vegetables.
+        trap: cause-claimed
+        feedback: Households chose to garden, so cause is not shown.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Eating more vegetables leads county households to plant gardens.
+        trap: cause-claimed
+        feedback: The study cannot tell which way a cause runs, if there is one.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Households everywhere with gardens eat more vegetables.
+        trap: overgeneralized
+        feedback: Only the county's households were sampled.
+    explanation:
+    - type: paragraph
+      text: A random sample without assignment shows a link in the sampled population.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Plan
+      - How members are picked
+      - Number asked
+      rows:
+      - - '1'
+        - Random draw from members who visit on weekdays
+        - '500'
+      - - '2'
+        - Random draw from the full member list
+        - '120'
+      - - '3'
+        - Every member who fills in a card at the desk
+        - '800'
+      - - '4'
+        - The members of the swim classes
+        - '200'
+    - type: paragraph
+      text: A gym wants to know what all its members think of new opening hours. Which plan gives results that can best be applied to all members?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Plan 2
+        feedback: Every member has a chance to be drawn, which matters more than the number.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Plan 1
+        trap: overgeneralized
+        feedback: It leaves out members who come only at weekends.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Plan 3
+        trap: size-fixes
+        feedback: The 800 chose themselves and may not be like the rest.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Plan 4
+        trap: overgeneralized
+        feedback: Members of one kind of class are not all the members.
+    explanation:
+    - type: paragraph
+      text: A random draw from the whole list can speak for the whole list.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s29
+  - id: sat-m-pda-07-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A cafeteria worker, in uniform, stands by the lunch line and asks students face to face whether they like the food.
+    - type: paragraph
+      text: What is the most likely problem with the answers?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Students may hide dislike from a person who serves the food.
+        feedback: Who asks can push the answer one way.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The students were not assigned their lunch by chance.
+        trap: randomness-mixed
+        feedback: No treatment is being tested here.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Too many students eat lunch to ask every one of them.
+        feedback: A sample need not include everyone.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Each student is asked the same yes-or-no question.
+        feedback: Asking everyone the same thing is good practice.
+    explanation:
+    - type: paragraph
+      text: Answers can be biased when the person asking has a stake in them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An experiment with volunteers from one rowing gym found that a new warm-up reduced sore muscles. The volunteers were split at random.
+    - type: paragraph
+      text: Which change to the study would best let the result be applied to all adults of the town?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Draw the participants at random from all adults of the town.
+        feedback: A random draw from the town lets the result speak for it.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Split the same gym volunteers into groups with a coin again.
+        trap: randomness-mixed
+        feedback: Assignment was already random. It is the choice of people that limits the result.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Add many more volunteers from the same gym.
+        trap: size-fixes
+        feedback: More gym volunteers are still not like all adults.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Run the warm-up study for twice as many weeks.
+        trap: size-fixes
+        feedback: Time does not change who took part.
+    explanation:
+    - type: paragraph
+      text: To describe a wider group, sample that group at random.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A teacher asks all 30 students in a class to use a new flashcard app. A month later, their mean test score is higher than it was before.
+    - type: paragraph
+      text: Which change would best let the teacher tell whether the app raised the scores?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Let chance give half the class the app and half another method.
+        feedback: A comparison group shows what would have happened anyway.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Test the same 30 students once more a month later.
+        feedback: Without a comparison, other causes of the rise remain.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Give the app to a second whole class as well.
+        feedback: Both classes would have the app, so there is still nothing to compare.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Ask the students whether they feel the app helped.
+        feedback: Feelings about the app do not measure its effect.
+    explanation:
+    - type: paragraph
+      text: An effect is measured against a similar group that did not get the treatment.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a town's high school, students who eat breakfast every day miss fewer classes than students who do not.
+    - type: paragraph
+      text: Which of these, if true, could explain the link without breakfast being the cause?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Homes with a steady morning routine serve breakfast and get students out on time.
+        feedback: The routine would produce both breakfast and good attendance.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Some students who skip breakfast have never missed a class.
+        feedback: Exceptions do not explain the overall pattern.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Breakfast gives students the energy to get through the morning.
+        trap: cause-claimed
+        feedback: This says breakfast is the cause, which the question rules out.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The school counts an absence the same way for everyone.
+        feedback: A fair way of counting explains no difference.
+    explanation:
+    - type: paragraph
+      text: A third factor tied to both can create a link.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/stores.svg
+      sha256: 79d37fee9c7032d1f6d9631a9bb9a7682d883b57e9c4f8e53b6e4e6dac7ef68d
+      alt: Scatterplot of the number of staff on duty and the daily sales of six stores.
+      long_description: 'Horizontal axis: Staff on duty. Vertical axis: Daily sales (hundreds of dollars). The points are (2, 10), (4, 20), (6, 30), (6, 40), (8, 40) and (10, 50).'
+    - type: paragraph
+      text: The points show six stores of one chain. A manager says that adding staff to a small store will raise its sales. What is the best reply?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Busy stores may be given more staff, so the cause could run the other way.
+        feedback: A link does not show which quantity drives the other.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The claim holds, as sales rise in step with staff across the points.
+        trap: cause-claimed
+        feedback: The points show a link, not that staff bring the sales.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: There is no link here, since two stores with six staff sell unlike amounts.
+        trap: randomness-mixed
+        feedback: The points still rise from left to right.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Six stores are enough to show that staff raise sales in every store.
+        trap: size-fixes
+        feedback: No number of observed stores alone shows a cause.
+    explanation:
+    - type: paragraph
+      text: The data show an association. Adding staff was never tried as a treatment.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Area of town
+      - Households
+      rows:
+      - - Ash
+        - '700'
+      - - Birch
+        - '450'
+      - - Cedar
+        - '900'
+      - - Dale
+        - '350'
+    - type: paragraph
+      text: A researcher draws a random sample of households from the Birch and Dale areas together.
+    - type: paragraph
+      text: To how many households can the results reasonably be applied?
+    answer:
+      kind: numeric
+      accept:
+      - '800'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2400'
+        trap: overgeneralized
+        feedback: This counts all four areas. Two of them had no chance to be drawn.
+      - value: '1600'
+        feedback: This adds Ash and Cedar, the areas left out.
+    explanation:
+    - type: paragraph
+      text: 'Only the Birch and Dale households could be drawn:'
+    - type: math-display
+      tex: 450 + 350 = 800
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s35
+  - id: sat-m-pda-07-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Workers
+      - Full time
+      - Part time
+      rows:
+      - - Office
+        - '260'
+        - '40'
+      - - Warehouse
+        - '180'
+        - '120'
+    - type: paragraph
+      text: A company draws a random sample from all of its part-time workers and asks about shift times.
+    - type: paragraph
+      text: To how many workers can the results reasonably be applied?
+    answer:
+      kind: numeric
+      accept:
+      - '160'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '600'
+        trap: overgeneralized
+        feedback: This counts every worker. Full-time workers could not be drawn.
+      - value: '120'
+        feedback: This counts the warehouse alone. Part-time office workers could be drawn too.
+      - value: '300'
+        feedback: This adds across the office row, not down the part-time column.
+    explanation:
+    - type: paragraph
+      text: 'The part-time column holds the group:'
+    - type: math-display
+      tex: 40 + 120 = 160
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s36
+  - id: sat-m-pda-07-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Group
+      - How people were placed
+      - Percent who improved
+      rows:
+      - - Tutoring
+        - By chance
+        - 40%
+      - - No tutoring
+        - By chance
+        - 28%
+      - - Tutoring
+        - Chose it
+        - 61%
+    - type: paragraph
+      text: By how many percentage points did the share who improved rise in a way that the study can call an effect of tutoring?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '33'
+        feedback: This compares students who chose tutoring with students who were placed without it.
+      - value: '21'
+        feedback: This compares the two tutoring groups, which shows nothing about tutoring itself.
+      - value: '40'
+        feedback: This is the share in one group. An effect is a difference from the group without tutoring.
+    explanation:
+    - type: paragraph
+      text: 'Only the two groups formed by chance can be compared for cause:'
+    - type: math-display
+      tex: 40 - 28 = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s37
+  - id: sat-m-pda-07-s38
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/sleepaid.svg
+      sha256: d15f12a8fdcd28ef721962cfc843d357ca632ac56596fb518bcfeea48241e0d1
+      alt: Bar graph of the results of an experiment with two groups formed by chance.
+      long_description: 'Horizontal axis: Group. Vertical axis: Number of people. Fell asleep sooner by group: Routine: 48; Without: 24. Did not by group: Routine: 32; Without: 32.'
+    - type: paragraph
+      text: Chance decided who followed the routine. By how many percentage points is the share who fell asleep sooner greater with the routine than without it, to the nearest whole number?
+    answer:
+      kind: numeric
+      accept:
+      - '17'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '24'
+        feedback: This is the difference of the counts. The groups differ in size.
+      - value: '60'
+        feedback: This is the share in the routine group alone.
+      - value: '18'
+        feedback: This divides the difference of the counts by all 136 people. Find each group's share first.
+    explanation:
+    - type: paragraph
+      text: \(\frac{48}{80} = 60\%\) and \(\frac{24}{56} \approx 43\%\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s38
+  - id: sat-m-pda-07-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Class
+      - How the method was decided
+      - Students
+      rows:
+      - - A
+        - Coin toss for each student
+        - '28'
+      - - B
+        - Students chose
+        - '31'
+      - - C
+        - Coin toss for each student
+        - '26'
+      - - D
+        - Teacher placed the strongest
+        - '22'
+    - type: paragraph
+      text: For how many students was the method decided by chance?
+    answer:
+      kind: numeric
+      accept:
+      - '54'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '76'
+        feedback: This also counts class D. A teacher's choice is not chance.
+      - value: '107'
+        feedback: This counts every student.
+      - value: '85'
+        feedback: This also counts class B, where students chose.
+    explanation:
+    - type: paragraph
+      text: 'Only classes A and C used a coin:'
+    - type: math-display
+      tex: 28 + 26 = 54
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s39
+  - id: sat-m-pda-07-s40
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - People
+      - How they were found
+      - Who decided the program
+      rows:
+      - - K
+        - '85'
+        - Volunteers
+        - Chance
+      - - L
+        - '510'
+        - Random sample
+        - The people
+      - - M
+        - '64'
+        - Random sample
+        - Chance
+      - - N
+        - '920'
+        - Volunteers
+        - The people
+    - type: paragraph
+      text: How many people in all were in studies whose results can be applied to a larger group from which they were drawn?
+    answer:
+      kind: numeric
+      accept:
+      - '574'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '149'
+        trap: randomness-mixed
+        feedback: This adds the studies in which chance decided the program. That is about cause.
+      - value: '64'
+        feedback: This adds only the study with both kinds of chance.
+      - value: '1579'
+        trap: overgeneralized
+        feedback: Volunteers were not drawn from a larger group.
+    explanation:
+    - type: paragraph
+      text: 'Studies L and M drew random samples:'
+    - type: math-display
+      tex: 510 + 64 = 574
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s40
+  - id: sat-m-pda-07-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A study draws 500 of a state's nurses at random and records how much coffee each one drinks and how alert each one feels. No one is told how much to drink.
+    - type: paragraph
+      text: Which statement about this study is true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It can describe the state's nurses but cannot show cause.
+        feedback: Random selection, no assignment.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Its results show cause, and they hold for the state's nurses.
+        trap: cause-claimed
+        feedback: Nurses chose their own coffee, so cause is not shown.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Cause can be shown, but only for the 500 who were asked.
+        trap: randomness-mixed
+        feedback: The sample was random, and nothing was assigned.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Nothing can be learned about nurses who were not asked.
+        trap: randomness-mixed
+        feedback: A random sample speaks for the group it was drawn from.
+    explanation:
+    - type: paragraph
+      text: Selection was random, so the group is described. Assignment was not, so no cause is shown.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 'A trial of a sunscreen: (1) 200 lifeguards of a county are drawn at random. (2) Each is weighed and asked about their skin. (3) A computer''s random draw decides which of them use the new sunscreen. (4) After a summer, burns are counted.'
+    - type: paragraph
+      text: Which step is random assignment?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: It uses chance to decide who gets the treatment.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 1
+        trap: randomness-mixed
+        feedback: 'This is random selection: it decides who takes part.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: Recording facts assigns nothing.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 4
+        feedback: Counting results assigns nothing.
+    explanation:
+    - type: paragraph
+      text: Assignment is the step that decides which treatment each person gets.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s43
+    rev: 1
+    difficulty: medium
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A nursery draws 60 of its young plants at random and finds that 45 have healthy roots.
+    - type: paragraph
+      text: What is the drawing at random meant to do?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Let the share found stand for all the young plants
+        feedback: A random draw lets a sample speak for the group.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Show what makes the roots of some plants healthy
+        trap: randomness-mixed
+        feedback: No treatment was given, so no cause can be shown.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Make certain that exactly 75% of all have healthy roots
+        feedback: A sample gives an estimate, not a certain share.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Put the plants into groups that get unlike care
+        trap: randomness-mixed
+        feedback: Nothing was assigned in this study.
+    explanation:
+    - type: paragraph
+      text: Random selection is for describing a larger group.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s44
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of a city's adults shows that those who volunteer report being happier than those who do not.
+    - type: paragraph
+      text: Which statement is NOT supported by the study?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Volunteering would make an adult of the city happier.
+        feedback: No one was assigned to volunteer, so this cause is not shown.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Happier reports are linked with volunteering among the city's adults.
+        feedback: This is exactly the link that was found.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The adults sampled who volunteer report more happiness.
+        feedback: This simply restates what was seen in the sample.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Some other factor might explain the link that was found.
+        feedback: An observational study leaves this open.
+    explanation:
+    - type: paragraph
+      text: The study shows a link, so any claim of cause goes beyond it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s45
+    rev: 1
+    difficulty: hard
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In January, a researcher draws at random 200 of the people who used a town's ice rink that month and asks how they got there.
+    - type: paragraph
+      text: To which group can the results most reasonably be applied?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Everyone who used the rink during that January
+        feedback: Only they could be drawn.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Skaters who use the rink in any month of the year
+        trap: overgeneralized
+        feedback: Summer skaters may travel in quite other ways.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Residents of the town, whether or not they skate
+        trap: overgeneralized
+        feedback: People who never came could not be drawn.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Just the 200 skaters whom the researcher asked
+        trap: randomness-mixed
+        feedback: A random draw speaks for all of that month's users.
+    explanation:
+    - type: paragraph
+      text: The group is set by both the place and the time of the draw.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s46
+    rev: 1
+    difficulty: hard
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A city wants to estimate how renters feel and how owners feel about a parking rule.
+    - type: paragraph
+      text: Which plan is best?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Sample renters at random from all renters, and owners from all owners.
+        feedback: Each group is sampled from all of its own members.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Ask the first 100 renters and 100 owners who visit city hall.
+        trap: size-fixes
+        feedback: Equal numbers do not help when people come on their own errands.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Have a random sample of owners say what renters think.
+        feedback: Owners cannot report for renters.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Draw a random sample of renters and owners from one street.
+        trap: overgeneralized
+        feedback: One street is not the city.
+    explanation:
+    - type: paragraph
+      text: Each group needs its own random sample from all of its members.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s47
+    rev: 1
+    difficulty: hard
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A building manager wants the view of all residents of a large apartment building.
+    - type: paragraph
+      text: Which plan is most likely to give a representative sample?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Give every resident a number and draw 50 numbers.
+        feedback: Each resident has the same chance to be asked.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Take every third name on the list of residents who rent a parking space.
+        feedback: The method looks orderly, but residents without a space can never be picked.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Knock on every door of the two lowest floors.
+        feedback: Residents of upper floors may see things otherwise.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Ask each resident who passes the lobby from 7 to 8 a.m.
+        feedback: Those at home or away early or late are missed.
+    explanation:
+    - type: paragraph
+      text: 'An orderly method is not enough: the list must hold everyone.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s48
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A call center has 2,000 workers. A manager draws 100 of them at random, then lets chance give half of the 100 a new headset. Those with the new headset make fewer errors.
+    - type: paragraph
+      text: Which conclusion is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: For the center's workers, the new headset reduced errors.
+        feedback: Random selection covers all 2,000, and random assignment supports cause.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The new headset reduced errors for those 100 workers, and no further.
+        trap: randomness-mixed
+        feedback: The 100 were drawn at random, so the result reaches all 2,000.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Among the center's workers, headsets and errors are merely linked.
+        trap: randomness-mixed
+        feedback: Chance assigned the headsets, so cause can be claimed.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Workers in call centers anywhere will err less with the headset.
+        trap: overgeneralized
+        feedback: Only one center was sampled.
+    explanation:
+    - type: paragraph
+      text: Both kinds of chance are present, for the one center.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s49
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: To learn how the adults of a town get to work, a researcher phones a random sample of home landline numbers between 11 a.m. and 1 p.m. on weekdays.
+    - type: paragraph
+      text: What is the most serious problem with this method?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Adults who are away at work then are unlikely to answer.
+        feedback: The people the question is most about are largely missed.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The numbers are not chosen by chance from any list.
+        feedback: The numbers were drawn at random. The trouble is who picks up.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: No adult is assigned by chance to a way of getting to work.
+        trap: randomness-mixed
+        feedback: No treatment is being tested.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Those who answer could give a reply in their own words.
+        feedback: Free replies are not what makes the sample lean.
+    explanation:
+    - type: paragraph
+      text: A random list can still miss part of a population if some rarely answer.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s50
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A teacher gives a new method to the morning class and the old one to the afternoon class. The morning class scores higher.
+    - type: paragraph
+      text: Which change would best let the teacher credit the method?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Let chance place each student in one of the two methods.
+        feedback: Then time of day and ability are mixed evenly between the methods.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Toss a coin to decide which class gets the new method.
+        feedback: The classes would still differ in time of day and in who is in them.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Give the new method to the afternoon class in place of the morning one.
+        feedback: Swapping which class gets it leaves whole classes in place.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Compare the classes on a second, harder test.
+        feedback: Another test does not change how the groups were formed.
+    explanation:
+    - type: paragraph
+      text: Chance must place the students, not just pick which existing group gets the method.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s51
+    rev: 1
+    difficulty: hard
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Adults who take the stairs at work are found to have lower blood pressure than adults who take the elevator.
+    - type: paragraph
+      text: Which of these, if true, gives another explanation for the link?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Adults who exercise more choose stairs and, for that reason, have lower pressure.
+        feedback: Exercise would raise stair use and lower pressure.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: A person's blood pressure changes somewhat from hour to hour.
+        feedback: Hourly changes affect both groups alike and explain no gap.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Some adults who take the stairs have high blood pressure.
+        feedback: Exceptions do not explain the average difference.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Elevators in the buildings were all checked in the same week.
+        feedback: This is tied to neither stair use nor blood pressure.
+    explanation:
+    - type: paragraph
+      text: Another explanation needs a factor tied to both the habit and the outcome.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s52
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Members
+      - Live in town
+      - Live outside town
+      rows:
+      - - Adults
+        - '540'
+        - '210'
+      - - Under 18
+        - '180'
+        - '70'
+    - type: paragraph
+      text: A pool draws a random sample from all of its members who are adults, live in town, or both.
+    - type: paragraph
+      text: To how many members can the results reasonably be applied?
+    answer:
+      kind: numeric
+      accept:
+      - '930'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '540'
+        feedback: This counts only those who are both. A member with either mark could be drawn.
+      - value: '1470'
+        feedback: This adds the adults and the town members, so 540 people are counted twice.
+      - value: '1000'
+        trap: overgeneralized
+        feedback: This counts members under 18 who live outside town. They could not be drawn.
+    explanation:
+    - type: paragraph
+      text: 'Only those under 18 who live outside town could not be drawn:'
+    - type: math-display
+      tex: 540 + 210 + 180 = 930
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s52
+  - id: sat-m-pda-07-s53
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Group
+      - Method
+      - Time of class
+      - Percent who passed
+      rows:
+      - - '1'
+        - New
+        - Morning
+        - 74%
+      - - '2'
+        - Old
+        - Morning
+        - 65%
+      - - '3'
+        - New
+        - Evening
+        - 58%
+      - - '4'
+        - Old
+        - Evening
+        - 55%
+    - type: paragraph
+      text: Students were placed in groups 1 to 4 by chance. In the morning classes, by how many percentage points does the share who passed differ between the methods?
+    answer:
+      kind: numeric
+      accept:
+      - '9'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '19'
+        feedback: This compares group 1 with group 4, which differ in time as well.
+      - value: '3'
+        feedback: This compares the two evening groups.
+      - value: '16'
+        feedback: This compares the new method in the morning and in the evening, which is about time.
+    explanation:
+    - type: paragraph
+      text: 'Compare groups that differ in method only:'
+    - type: math-display
+      tex: 74 - 65 = 9
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s53
+  - id: sat-m-pda-07-s54
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - Who decided
+      - People in each group
+      - 'Percent with fewer colds: vitamin'
+      - 'Percent with fewer colds: none'
+      rows:
+      - - X
+        - The people
+        - 5,000
+        - 62%
+        - 45%
+      - - Y
+        - Chance
+        - '80'
+        - 55%
+        - 50%
+    - type: paragraph
+      text: By how many percentage points does the study that can show cause find that the vitamin helps?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '17'
+        trap: size-fixes
+        feedback: This is from study X, where people chose, so it cannot show cause.
+      - value: '12'
+        feedback: This is the difference between the two studies' gaps.
+      - value: '55'
+        feedback: This is one group's share, not the gap.
+    explanation:
+    - type: paragraph
+      text: 'Only study Y used chance:'
+    - type: math-display
+      tex: 55 - 50 = 5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s54
+  - id: sat-m-pda-07-s55
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - People
+      - How they were found
+      - Who decided the program
+      rows:
+      - - K
+        - '130'
+        - Random sample
+        - The people
+      - - L
+        - '75'
+        - Volunteers
+        - Chance
+      - - M
+        - '240'
+        - Random sample
+        - Chance
+      - - N
+        - '90'
+        - Random sample
+        - Chance
+      - - P
+        - '610'
+        - Volunteers
+        - The people
+    - type: paragraph
+      text: How many people in all were in studies that can show cause and can also apply that to the larger group from which the people were drawn?
+    answer:
+      kind: numeric
+      accept:
+      - '330'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '405'
+        feedback: This adds study L, whose volunteers were not drawn from a larger group.
+      - value: '460'
+        feedback: This adds study K, in which people chose.
+      - value: '240'
+        feedback: This counts only study M. Study N also has both.
+    explanation:
+    - type: paragraph
+      text: 'Studies M and N drew at random and assigned by chance:'
+    - type: math-display
+      tex: 240 + 90 = 330
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s55
+  - id: sat-m-pda-07-s56
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - People
+      - How they were found
+      - Who decided the program
+      rows:
+      - - K
+        - '140'
+        - Volunteers
+        - Chance
+      - - L
+        - '320'
+        - Random sample
+        - The people
+      - - M
+        - '75'
+        - Volunteers
+        - The people
+      - - N
+        - '90'
+        - Random sample
+        - Chance
+    - type: paragraph
+      text: How many more people were in studies that can show only a link than in studies that can show cause?
+    answer:
+      kind: numeric
+      accept:
+      - '165'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '395'
+        feedback: This is the number in studies with only a link. Subtract those in studies that can show cause.
+      - value: '195'
+        feedback: This splits the studies by how people were found, not by who decided.
+      - value: '230'
+        feedback: This is the number in studies that can show cause.
+    explanation:
+    - type: paragraph
+      text: 'Link only: \(320 + 75 = 395\). Cause: \(140 + 90 = 230\).'
+    - type: math-display
+      tex: 395 - 230 = 165
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s56
+  - id: sat-m-pda-07-s57
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - People
+      - How they were found
+      - Who decided the program
+      rows:
+      - - K
+        - '140'
+        - Random sample
+        - The people
+      - - L
+        - '320'
+        - Volunteers
+        - The people
+      - - M
+        - '75'
+        - Random sample
+        - The people
+      - - N
+        - '90'
+        - Random sample
+        - Chance
+    - type: paragraph
+      text: In how many of these studies can the finding be applied to a larger group as a link only, with no cause shown?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        feedback: This counts study L, whose volunteers speak only for themselves.
+      - value: '1'
+        feedback: Both K and M drew at random and let people choose.
+    explanation:
+    - type: paragraph
+      text: Studies K and M drew at random but did not assign.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s57
+  - id: sat-m-pda-07-s58
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - How people were found
+      - Who decided who exercised
+      rows:
+      - - '1'
+        - Random sample of all adults of a county
+        - Chance
+      - - '2'
+        - Adults who answered a flyer
+        - Chance
+      - - '3'
+        - Random sample of all adults of a county
+        - The adults
+      - - '4'
+        - Adults who answered a flyer
+        - The adults
+    - type: paragraph
+      text: Which study supports a claim that exercise caused a change, but only for people like those who took part?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Study 2
+        feedback: Chance assigned the exercise, but the people chose to join.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Study 1
+        trap: overgeneralized
+        feedback: Its random sample would let the claim reach the whole county.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Study 3
+        trap: cause-claimed
+        feedback: The adults chose whether to exercise, so no cause is shown.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Study 4
+        trap: cause-claimed
+        feedback: No cause is shown, since the adults chose for themselves.
+    explanation:
+    - type: paragraph
+      text: Cause needs assignment by chance; without random selection it reaches only people like the participants.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s58
+  - id: sat-m-pda-07-s59
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Study
+      - How people were found
+      - Who decided the diet
+      rows:
+      - - A
+        - Volunteers at a clinic
+        - Chance
+      - - B
+        - Volunteers at a clinic
+        - The volunteers
+      - - C
+        - Random sample of a province's adults
+        - The adults
+      - - D
+        - Members of a cooking club
+        - Chance
+    - type: paragraph
+      text: A health office wants to report a link between a diet and weight for all adults of the province, without claiming a cause. Which study supports that report?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Study C
+        feedback: Its random sample reaches all the province's adults, and a link is what it shows.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Study A
+        trap: overgeneralized
+        feedback: Its volunteers cannot speak for the whole province.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Study B
+        trap: overgeneralized
+        feedback: Neither a random sample nor a province-wide view is here.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Study D
+        trap: overgeneralized
+        feedback: A cooking club is not the province's adults.
+    explanation:
+    - type: paragraph
+      text: Only a random sample of the province's adults can carry a finding to all of them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_07:s59
+  - id: sat-m-pda-07-s60
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Researcher 1 draws a random sample of a city's drivers and records who listens to audio books and how often each one gets tickets. Researcher 2 takes volunteer drivers and lets chance decide who listens to audio books.
+    - type: paragraph
+      text: Which statement is correct?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The first can describe the city's drivers, and the second can show cause.
+        feedback: Selection was random in the first, and assignment was random in the second.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Cause can be shown by the first, and a citywide view by the second.
+        trap: randomness-mixed
+        feedback: This swaps what the two kinds of chance do.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Both can show cause, and only the first describes the city's drivers.
+        trap: cause-claimed
+        feedback: The first assigned nothing, so it cannot show cause.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Neither can show cause, but the second describes the city's drivers.
+        trap: randomness-mixed
+        feedback: The second assigned by chance, and its volunteers were not sampled.
+    explanation:
+    - type: paragraph
+      text: Random selection describes a population; random assignment tests a cause.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-07-s61
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Forty volunteers who already jog are split by chance into two groups. One group drinks beet juice before a run and the other drinks water. The juice group runs a bit faster.
+    - type: paragraph
+      text: Which claim goes beyond what the study shows?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Beet juice makes any adult run faster.
+        feedback: Only volunteers who already jog took part.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: For joggers like these, the juice made them faster.
+        feedback: Chance assigned the drinks, so this is supported.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: In this study, the juice group ran faster than the water group.
+        feedback: This just reports what was seen.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Chance, not the runners, set who drank the juice.
+        feedback: This describes the design that was used.
+    explanation:
+    - type: paragraph
+      text: A result for volunteers who jog does not reach all adults.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

@@ -47,6 +47,131 @@ worked:
       - do: [{type: paragraph, text: 'Rule out choice 4.'}]
         why: 'The two groups walked different amounts.'
     answer: [{type: paragraph, text: 'A link, choice 3.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A science museum draws at random 80 of the people who bought a yearly pass this year and asks them about the gift shop. To which group can the results be applied?
+  - type: paragraph
+    text: 1. Only the 80 people asked
+  - type: paragraph
+    text: 2. The people who bought a yearly pass this year
+  - type: paragraph
+    text: 3. Everyone who visits the museum
+  - type: paragraph
+    text: 4. Pass holders of all museums
+  steps:
+  - do:
+    - type: paragraph
+      text: The draw was from this year's pass buyers, so choice 2.
+    why: A random sample speaks for the list it came from.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. A sample of one is picked to learn about the rest.
+    why: Each of the other pass buyers could have been drawn.
+  - do:
+    - type: paragraph
+      text: Rule out choices 3 and 4. A day visitor and a holder at another museum had no chance to be drawn.
+    why: The result cannot reach beyond the list.
+  answer:
+  - type: paragraph
+    text: This year's pass buyers, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A random sample of a town's adults finds that those with a bird feeder report a better mood than those without one. Which statement is best supported?
+  - type: paragraph
+    text: 1. A feeder raises the mood of an adult in the town
+  - type: paragraph
+    text: 2. A good mood makes town adults put up feeders
+  - type: paragraph
+    text: 3. The same link holds for adults everywhere
+  - type: paragraph
+    text: 4. Among the town's adults, having a feeder goes with a better mood
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The sample is random, so a link can be said of the town''s adults: choice 4.'
+    why: Chance picked the people.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. A retired adult with time for a garden may both fill a feeder and feel good.
+    why: Nothing was assigned.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. The study does not show which came first.
+    why: A link has no direction.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. No adult outside the town could be drawn.
+    why: The sample sets the reach.
+  answer:
+  - type: paragraph
+    text: Choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Members of a choir volunteer for a study, and a coin decides which of them hum for five minutes before singing. Those who hum hold notes longer. Which conclusion is best supported?
+  - type: paragraph
+    text: 1. Humming helped people like these singers to hold notes longer
+  - type: paragraph
+    text: 2. Humming helps every adult to hold a note longer
+  - type: paragraph
+    text: 3. Humming and longer notes are linked, with no cause shown
+  - type: paragraph
+    text: 4. No conclusion can be drawn, since the singers volunteered
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The coin assigned the humming, so for people like these it can be called the cause: choice 1.'
+    why: Assignment by chance evens out the groups.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. An adult who never sings was not in the study.
+    why: Volunteers from one choir are not every adult.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. The coin, not the singer, set who hummed, so habits cannot explain the gap.
+    why: This is what chance assignment is for.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. Volunteering limits who is described, not whether the experiment shows an effect.
+    why: Both ideas must be kept apart.
+  answer:
+  - type: paragraph
+    text: Choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A coach lets the players who ask for it use a new balance drill, and they later fall less often than the others. Which change would best let the coach credit the drill?
+  - type: paragraph
+    text: 1. Time the players for twice as long
+  - type: paragraph
+    text: 2. Give the drill to more players who ask
+  - type: paragraph
+    text: 3. Draw names to decide which players do the drill
+  - type: paragraph
+    text: 4. Ask a random set of players whether the drill helps
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Players who ask may be keener or more agile, so the coach must not let them choose: choice 3.'
+    why: Drawing names evens these out.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. A keen player is still in the drill group.
+    why: Time does not repair how the groups were made.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. More players who ask are all of the keen kind.
+    why: Size does not repair self-choice.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. A player's opinion does not measure falls.
+    why: An opinion is not a comparison.
+  answer:
+  - type: paragraph
+    text: Choice 3.
 traps:
   - id: cause-claimed
     wrong: 'Call a link a cause when people chose their own treatment.'
