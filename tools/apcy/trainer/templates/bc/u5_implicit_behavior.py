@@ -1,14 +1,14 @@
 r"""Variants for Calculus BC, ``bc-u5-implicit-behavior``.
 
-``t1`` mixes typed numbers and choices about a curve given by an equation. Easy: which of four
-points of a circle has a level, an upright, a rising or a falling tangent; the y-coordinate of the
-point in a named quadrant where the tangent is horizontal. Medium: all the points of a tilted
+``t1`` mixes typed numbers and choices about a curve given by an equation. Easy: at which of four
+points a circle has a horizontal or a vertical tangent; the y-coordinate of the point in a named
+quadrant where the tangent is horizontal. Medium: all the points of a tilted
 ellipse with a horizontal or a vertical tangent; how many such points a curve y^2 = f(x) has.
 Hard: the second derivative where the tangent is horizontal; the point of a tilted ellipse whose
 tangent is parallel to a given line.
 
-Each choice form has four options that answer four different questions on one curve, asked
-equally often, so the options alone say nothing.
+In a choice form two wrong options are one slip from the question: the other kind of tangent, and
+a wrong sign in a coordinate.
 
 ``draw`` starts from the points. ``solve`` reads the printed equation and works by numbers: it
 takes the two partial derivatives numerically, and for the second derivative solves the curve for
@@ -37,7 +37,7 @@ SWAP = "dy-dx-flipped"
 CHECK = "point-on-curve"
 
 CURVE = r"A curve has the equation \({}\)."
-CIRCLE_AT = r"At which of these points of the curve is the tangent line {}?"
+CIRCLE_AT = r"At which of these points does the curve have a {} tangent line?"
 LEVEL_Y = (
     r"What is the \(y\)-coordinate of the point in the {} quadrant where the tangent to the curve "
     r"is horizontal?"
@@ -53,8 +53,6 @@ PARALLEL = (
     r"is parallel to the line \(y = {}\)?"
 )
 QUADRANTS = {(1, 1): "first", (-1, 1): "second", (-1, -1): "third", (1, -1): "fourth"}
-# triples for points of a circle with whole coordinates
-TRIPLES = ((3, 4, 5), (6, 8, 10), (5, 12, 13), (9, 12, 15), (8, 15, 17), (7, 24, 25))
 
 
 def _point(x: int, y: int) -> str:
@@ -69,53 +67,46 @@ def _squared_shift(var: str, by: int) -> str:
 
 
 def _e_circle(rng: Random) -> Draft:
-    a, b, r = rng.choice(TRIPLES)
-    if rng.random() < 0.5:
-        a, b = b, a
-    h, k = rng.randint(-6, 6), rng.randint(-6, 6)
-    kinds = ("horizontal", "vertical", "rising", "falling")
-    sign = rng.choice((1, -1))
+    """The two kinds of point, each also with the sign of one coordinate of the center wrong."""
+    r = rng.choice((2, 3, 4, 5, 6, 7, 8, 9, 10))
+    h, k = nonzero(rng, -7, 7), nonzero(rng, -7, 7)
+    if abs(h) == r or abs(k) == r:
+        raise Reject("a wrong sign would still give a point of the curve")
+    up, right = rng.choice((1, -1)), rng.choice((1, -1))
     points = {
-        "horizontal": (h, k + sign * r),
-        "vertical": (h + sign * r, k),
-        # opposite signs of the two offsets give a positive slope
-        "rising": (h + sign * a, k - sign * b),
-        "falling": (h - sign * a, k - sign * b),
+        ("horizontal", True): (h, k + up * r),
+        ("vertical", True): (h + right * r, k),
+        ("horizontal", False): (h, -k + up * r),
+        ("vertical", False): (-h + right * r, k),
     }
-    asked = rng.choice(kinds)
-    if asked in ("horizontal", "vertical"):
-        wanted = asked
-    else:
-        wanted = f"{asked}, that is, of {'positive' if asked == 'rising' else 'negative'} slope"
+    asked = rng.choice(("horizontal", "vertical"))
+    other = "vertical" if asked == "horizontal" else "horizontal"
     slope = rf"-\frac{{{mathwrite.shift('x', h)}}}{{{mathwrite.shift('y', k)}}}"
-    told = {
-        "horizontal": "Here the slope is 0.",
-        "vertical": "Here the slope is not defined: the tangent is vertical.",
-        "rising": "Here the slope is positive.",
-        "falling": "Here the slope is negative.",
-    }
-    order = [asked, *(kind for kind in kinds if kind != asked)]
     rows = [
+        (_point(*points[asked, True]), "On the curve, with the tangent asked for.", None),
+        (_point(*points[other, True]), f"Here the tangent is {other}.", SWAP),
         (
-            _point(*points[kind]),
-            told[kind],
-            None
-            if kind == asked
-            else SWAP
-            if {kind, asked} <= {"horizontal", "vertical"}
-            else None,
-        )
-        for kind in order
+            _point(*points[asked, False]),
+            "Not on the curve: the sign of a coordinate of the center is reversed.",
+            CHECK,
+        ),
+        (
+            _point(*points[other, False]),
+            "Not on the curve, and this is where the other kind of tangent would be.",
+            CHECK,
+        ),
     ]
     equation = f"{_squared_shift('x', h)} + {_squared_shift('y', k)} = {r * r}"
+    at = (
+        rf"The slope is 0 where \(x = {h}\), and there \(y = {k} \pm {r}\)."
+        if asked == "horizontal"
+        else rf"The slope is undefined where \(y = {k}\), and there \(x = {h} \pm {r}\)."
+    )
     return four(
-        [CURVE.format(equation), CIRCLE_AT.format(wanted)],
+        [CURVE.format(equation), CIRCLE_AT.format(asked)],
         rows,
-        work(
-            "Differentiate both sides and solve for the slope, then put each point into it.",
-            rf"\frac{{dy}}{{dx}} = {slope}",
-        ),
-        identity=f"circle {h} {k} {a} {b} {sign} {asked}",
+        [rf"\(\frac{{dy}}{{dx}} = {slope}\)", at],
+        identity=f"circle {h} {k} {r} {up} {right} {asked}",
     )
 
 
@@ -407,23 +398,16 @@ def _sides(x, y) -> tuple:
 def solve(q: Printed):
     last = plain_text([q.stem[-1]])
     if found := re.fullmatch(
-        r"At which of these points of the curve is the tangent line (horizontal|vertical|rising|"
-        r"falling)(?:, that is, of (?:positive|negative) slope)?\?",
+        r"At which of these points does the curve have a (horizontal|vertical) tangent line\?",
         last,
     ):
         curve, chosen = _curve(q), []
         for identifier, content in q.options:
             ((x, y),) = _points_of(content)
             if not _small(curve(x, y)):
-                raise ValueError("a point that is not on the curve")
+                continue
             fx, fy = _partials(curve, x, y)
-            if _small(fx):
-                kind = "horizontal"
-            elif _small(fy):
-                kind = "vertical"
-            else:
-                kind = "rising" if -fx / fy > 0 else "falling"
-            if kind == found[1]:
+            if _small(fx if found[1] == "horizontal" else fy):
                 chosen.append(identifier)
         return chosen
     if found := re.fullmatch(
