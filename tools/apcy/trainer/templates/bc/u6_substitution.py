@@ -95,7 +95,7 @@ def _slope(rng: Random, ks=(2, 3, 4, 5)) -> Fraction:
     return Fraction(1, k) if rng.random() < 0.5 else Fraction(k)
 
 
-ONCE = "Differentiate it: the constant from du divides exactly once."
+ONCE = "The constant from du divides exactly once."
 
 
 def _tops(rng: Random, unit: Fraction, s) -> tuple[int, list]:
@@ -134,7 +134,10 @@ def _three(
         if other != top
     ]
     form, words, trap = rng.choice(shapes)
-    mistakes.append((form(rng.choice(tops) * unit), words, trap))
+    other = rng.choice(tops)
+    if other != top:
+        words = f"{words} {_from_du(Fraction(other, top), s, forgot)}"
+    mistakes.append((form(other * unit), words, trap))
     return top, right(top * unit), mistakes
 
 
@@ -338,7 +341,7 @@ def _inner_power(rng: Random) -> Draft:
     inside = _inside_of(s, m, c)
     part = _term_x(m)
     kept = "The factor beside the inside belongs to du, so it does not stay in the answer."
-    put_back = "u was put back without its constant."
+    put_back = "u came back as a power of x alone. Put back the whole inside."
 
     if n == -1:
         unit = 1 / d

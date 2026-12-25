@@ -104,7 +104,6 @@ def _split(rng: Random) -> Draft:
             (total + one, "Take the first piece away from the whole.", PIECES),
             (one - total, "It is the whole minus the piece, not the other way round.", PIECES),
             (total, "This is the whole interval.", PIECES),
-            (-(total + one), "Take the first piece away from the whole.", PIECES),
         ]
         rule = rf"{_int(b, c)} = {total} - {one if one > 0 else f'({one})'}"
     return _typed(given, asked, key, wrong, work("Integrals over adjoining intervals add.", rule))
@@ -483,7 +482,7 @@ def _find_constant(rng: Random) -> Draft:
         (-result - value, "The constant is integrated over the whole interval.", CONSTANT),
         (-key, "Check the sign after swapping the limits.", PIECES),
         (Fraction(value - result, width), "Swapping the limits turns both signs.", PIECES),
-        (Fraction(-result, width), "The integral of f is still in this.", CONSTANT),
+        (Fraction(-result, width), r"This leaves out the integral of \(f\).", CONSTANT),
     ]
     return value_typed(
         stem,

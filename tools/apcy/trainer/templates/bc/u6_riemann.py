@@ -245,7 +245,7 @@ def _difference(rng: Random) -> Draft:
         (Fraction(width * (end + start), n), "The end heights are subtracted, not added.", SIDE),
         (
             Fraction(width * (end - start), 2 * n),
-            "The difference of the sums is not halved.",
+            "Only a trapezoidal sum halves. R minus L is not divided by 2.",
             HEIGHTS,
         ),
         (Fraction(end - start, n), "The width is the length of the interval over n.", WIDTH),

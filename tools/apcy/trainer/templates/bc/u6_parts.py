@@ -101,7 +101,7 @@ def _three(rng: Random, step: int, over: Fraction, build, off: str = "") -> tupl
     wrong = [
         (
             build(other / over, True),
-            off or "Differentiate it: the integrand comes out too large or too small by a factor.",
+            off or "A factor from one of the antiderivatives came in too often or too seldom.",
             FACTOR,
         )
         for other in numbers
@@ -109,7 +109,10 @@ def _three(rng: Random, step: int, over: Fraction, build, off: str = "") -> tupl
     ]
     beside = number if rng.randrange(4) == 0 else rng.choice([n for n in numbers if n != number])
     slipped = build(beside / over, False)
-    wrong.append((slipped, "Follow the minus of the rule through every term.", SIGN))
+    words = "Follow the minus of the rule through every term."
+    if beside != number:
+        words += " The constant in front is wrong too."
+    wrong.append((slipped, words, SIGN))
     return number, build(number / over, True), wrong
 
 

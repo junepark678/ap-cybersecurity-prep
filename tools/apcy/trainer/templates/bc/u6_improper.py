@@ -339,9 +339,14 @@ def _limit(letter: str, to: str, lower: str, upper: str) -> str:
 
 
 def _means(tex: str, case: int, rows: list) -> Draft:
-    """``rows`` holds the expressions that are right in cases 0, 1 and 2, and one never right."""
+    """``rows`` holds the expressions that are right in cases 0, 1 and 2, and one never right.
+    Each of the three says when it is right, and the last says what is wrong with it."""
     key = rf"\({rows[case][0]}\)."
-    wrong = [(rf"\({text}\).", why, trap) for n, (text, why, trap) in enumerate(rows) if n != case]
+    wrong = [
+        (rf"\({text}\).", f"That fits {says}. {rows[case][1]}" if n < 3 else says, trap)
+        for n, (text, _, says, trap) in enumerate(rows)
+        if n != case
+    ]
     return options(
         [math(tex, display=True), paragraph(DEFINES)],
         key,
@@ -374,16 +379,23 @@ def _bad_point(rng: Random) -> Draft:
     rows = [
         (
             _limit("t", f"{a}^{{+}}", "t", str(b)),
-            rf"The integrand has no value at x = {a}: come to it from inside.",
+            f"The integrand has no value at x = {a}: come to it from inside.",
+            f"an integrand with no value at x = {a}",
             ENDS,
         ),
         (
             _limit("t", f"{b}^{{-}}", str(a), "t"),
-            rf"The integrand has no value at x = {b}: come to it from inside.",
+            f"The integrand has no value at x = {b}: come to it from inside.",
+            f"an integrand with no value at x = {b}",
             ENDS,
         ),
-        (split, rf"Split at x = {m}; each side gets a limit of its own.", ENDS),
-        (once, "One shared letter lets the two sides cancel: each needs its own limit.", LIMIT),
+        (
+            split,
+            f"Split at x = {m}; each side gets a limit of its own.",
+            f"an integrand with no value at x = {m}",
+            ENDS,
+        ),
+        (once, "", "One shared letter lets the two sides cancel: each needs its own limit.", LIMIT),
     ]
     return _means(tex, case, rows)
 
@@ -400,10 +412,25 @@ def _unbounded(rng: Random) -> Draft:
     both = f"{_limit('s', '-' + INF, 's', str(k))} + {_limit('t', INF, str(k), 't')}"
     together = _limit("t", INF, "-t", "t")
     rows = [
-        (right, "The interval starts at a number and runs on to the right.", LIMIT),
-        (left, "The interval runs on to the left and stops at a number.", LIMIT),
-        (both, "Both ends are infinite: split anywhere and take two limits.", LIMIT),
-        (together, "One letter for both ends lets the two sides cancel.", LIMIT),
+        (
+            right,
+            "The interval starts at a number and runs on to the right.",
+            "an interval that runs on to the right only",
+            LIMIT,
+        ),
+        (
+            left,
+            "The interval runs on to the left and stops at a number.",
+            "an interval that runs on to the left only",
+            LIMIT,
+        ),
+        (
+            both,
+            "Both ends are infinite: split anywhere and take two limits.",
+            "an interval with both ends infinite",
+            LIMIT,
+        ),
+        (together, "", "One letter for both ends lets the two sides cancel.", LIMIT),
     ]
     return _means(tex, case, rows)
 

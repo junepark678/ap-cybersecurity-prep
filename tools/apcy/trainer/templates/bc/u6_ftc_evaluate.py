@@ -228,7 +228,11 @@ def _absolute(rng: Random) -> Draft:
         (two - one, "Without the bars the part below the axis takes away.", None),
         (abs(two - one), "The bars act inside the integral, not on the result.", None),
         (2 * key, "Each part is a triangle: half of base times height.", RULE),
-        (Fraction(k * (left + right) ** 2, 2), "The integrand is 0 inside the interval.", PLUG),
+        (
+            Fraction(k * (left + right) ** 2, 2),
+            "This takes one triangle over the whole interval. The bars make two.",
+            PLUG,
+        ),
     ]
     return _typed(
         definite(a, b, body),
@@ -270,14 +274,12 @@ def _find_k(rng: Random) -> Draft:
         inside = p * p + 4 * constant
         if inside > 0 and mpmath.sqrt(inside) == int(mpmath.sqrt(inside)):
             mistakes.append((Fraction(-p + int(mpmath.sqrt(inside)), 2), words, LOWER))
-    mistakes += [
-        (
-            Fraction(total, 1) / (2 * a + p) + a if 2 * a + p else k + 1,
-            "The integrand is not constant, so the integral is not height times width.",
-            PLUG,
-        ),
-        (total - p, "The integrand was set equal to the value, not the integral.", PLUG),
-    ]
+    if 2 * a + p:
+        words = "The integrand is not constant, so the integral is not height times width."
+        mistakes.append((Fraction(total, 2 * a + p) + a, words, PLUG))
+    words = "The integrand was set equal to the value, not the integral."
+    mistakes.append((Fraction(total - p, 2), words, PLUG))
+    mistakes = [row for row in mistakes if Fraction(row[0]).denominator <= 2]
     mistakes = [row for row in mistakes if Fraction(row[0]).denominator <= 2]
     return value_typed(
         stem,
