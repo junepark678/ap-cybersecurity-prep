@@ -208,19 +208,19 @@ async function main() {
   });
 
   await check('trainer.folder-off', async () => {
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null, nested: null });
     await refused('missing', 'trainer_folder_list');
     await refused('missing', 'trainer_folder_append', { path: MONTH, text: 'x', expectedSize: 0 });
   });
 
   await check('trainer.chooser-cancel', async () => {
     assert.deepEqual(await pick([['key', 'Escape']]), { value: 'cancelled' });
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null, nested: null });
   });
 
   await check('trainer.chooser-pick', async () => {
     assert.deepEqual(await pick([['key', 'ctrl+l'], ['type', '--delay', '20', synced], ['key', 'Return']]), { value: 'picked' });
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'ready', label: synced });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'ready', label: synced, nested: null });
   });
 
   await check('trainer.folder', async () => {
@@ -272,7 +272,7 @@ async function main() {
     await launch(updated);
     assert.deepEqual(await sizes('private'), before);
     assert.equal(await text('private', 'trainer/own/2026-12.jsonl'), 'one\n');
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'ready', label: synced });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'ready', label: synced, nested: null });
     assert.equal(await client.execute('return localStorage.getItem("apcy:v1:smoke-trainer")'), 'kept');
   });
 
@@ -283,7 +283,7 @@ async function main() {
 
   await check('trainer.forget', async () => {
     await call('trainer_folder_forget');
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null, nested: null });
     assert.equal(readFileSync(join(synced, MONTH), 'utf8'), 'one\ntwo\n');
     assert.deepEqual(readdirSync(join(profile.dataFolder, 'trainer')).sort(), ['device.json', 'draft.json', 'own']);
   });
@@ -296,12 +296,12 @@ async function main() {
   await check('trainer.journey-no-folder', async () => {
     await openTrainer();
     await click(button('Settings'));
-    await click('//li[@class="SettingsRow"]/button');
+    await click('//li[@class="SettingsRow"]/button[starts-with(normalize-space(), "Sync")]');
     await heading('Sync');
     await click(button('Choose folder'));
     await answerChooser([['key', 'Escape']]);
     await shown(button('Choose folder'));
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null, nested: null });
     await click(button('Start'));
     await heading('Trainer');
   });
@@ -330,7 +330,7 @@ async function main() {
     await click('//button[@aria-label="Continue, 1 done"]');
     await heading('Question 2');
     assert.deepEqual(answersOnDisk(), answered);
-    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+    assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null, nested: null });
   });
 
   await check('trainer.journey-export', async () => {
