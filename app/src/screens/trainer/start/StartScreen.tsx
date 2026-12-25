@@ -55,7 +55,7 @@ export function StartScreen({ state, index, open, now, minutes, notice, onMinute
   // Nothing to tap yet: Continue would come up where Start had just been.
   if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" notice={notice} />;
   return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>
-    {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open)} onClick={onContinue} /></div> : null}
+    {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open, index)} onClick={onContinue} /></div> : null}
     {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
       <SetButton words={start} onClick={onStart} />
       <SetLengths values={SET_MINUTES} minutes={minutes} onMinutes={onMinutes} label={startText.length} />
