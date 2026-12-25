@@ -1,0 +1,30 @@
+{
+ "items": {
+  "bc-u3-chain-s01": {
+   "hash": "78bad81e4dfc9d6351399774737bcedc3e0c9cfa55a33fd781def56193f43bc3",
+   "rev": 1
+  },
+  "bc-u3-chain-s02": {
+   "hash": "5ebe9acfa18dce034c0a488eed7973422f8ac70b6d864973a288a5beb0707305",
+   "rev": 1
+  },
+  "bc-u3-chain-s03": {
+   "hash": "198ce29a0a0499ca9ed8768e7a6434f27bec03069794832c1d9c3c3a78443b18",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u3-chain",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "370a37381c93b180f313d77f46521019681773d3eb2f3d8ef65e6bbad0bdfb27",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "38ea6e3790eb860d144ba1912f5ff69f25544fa7fbe8171b0e60740f0b708725",
+   "version": 1
+  }
+ }
+}

@@ -22,12 +22,12 @@
  "templates": {
   "t1": {
    "count": 26,
-   "digest": "3f921f7ad98bc287ec67e12065ee27d72edc989938a15a1a95dad3055bef0026",
+   "digest": "72392ff476276d2f619e6f6cc56f0d4bdab1388a6aa92fb74bf5fb0d092231f4",
    "version": 1
   },
   "t2": {
    "count": 120,
-   "digest": "b908fe9f662d74ea60bb755d5fc39a601cbb63c630ac90c719f804deab4e3e00",
+   "digest": "3bdb3c6501e101c8e5082c915a26316655000d6599d13dce7919936eb3892152",
    "version": 1
   }
  }
