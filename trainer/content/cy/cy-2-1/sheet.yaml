@@ -1,0 +1,43 @@
+schema_version: 1
+skill: cy-2-1
+rev: 1
+title: Cyber Foundations
+minutes: 5
+key_idea:
+- {type: paragraph, text: Most questions here ask you to label something. Find the one fact that defines the label.}
+- {type: paragraph, text: 'Tactic: which words do the persuading? Urgency needs a deadline, scarcity a short supply, consensus what others are doing.'}
+- {type: paragraph, text: 'Phase: what is the step for? Persistence keeps a way back. Lateral movement gains wider permissions.'}
+- {type: paragraph, text: 'Control: answer two separate questions. Type: physical, technical or managerial. Function: preventative, detective or corrective.'}
+- {type: paragraph, text: 'Adversary: motive and access. Risk: likelihood and severity, rated separately.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'A caller tells a garden club member, “The rest of the committee have sent me their home addresses for the new list. Yours is the one missing.” Which tactic is it: urgency, consensus, familiarity or authority?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Underline what does the pushing: the rest of the committee have already sent theirs.'}
+    why: The reason to comply is what other people are said to have done.
+  - do:
+    - {type: paragraph, text: 'Look for a deadline. There is none, so urgency is out.'}
+    why: Being the one missing can feel rushed, but no time is set.
+  - do:
+    - {type: paragraph, text: Look for a claimed friendship or a person with power over the member. The caller offers neither.}
+    why: Familiarity borrows trust in someone close, and authority borrows the power to give orders.
+  answer:
+  - {type: paragraph, text: Consensus}
+- prompt:
+  - {type: paragraph, text: 'A gate at a kennel no longer latches, and a worker rehangs it so it does. Is the repair physical and preventative, physical and corrective, technical and corrective, or managerial and corrective?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Settle the type first. A gate guards a physical space.}
+    why: That rules out technical, which guards the digital side, and managerial, which is a rule or procedure.
+  - do:
+    - {type: paragraph, text: Now settle the function of the repair. It restores a protection that had failed.}
+    why: A working gate is preventative, but the question is what the repair does, and it corrects.
+  answer:
+  - {type: paragraph, text: Physical and corrective}
+traps:
+- {id: feel-not-words, wrong: 'Naming a tactic by how a message feels, such as calling it urgency because a shortage makes you hurry.', right: 'Point to the words that do the persuading. Urgency needs a time, authority an order, familiarity a claimed tie.'}
+- {id: phase-by-look, wrong: 'Naming a phase by how a step looks, such as calling each sign-in initial access.', right: 'Ask what the step achieves: a first foothold, a way back, wider permissions or the goal itself.'}
+- {id: type-for-function, wrong: 'Letting what a control does, or seems to do, decide both of its labels.', right: 'Answer twice. What is it: physical, technical or managerial? What does it do: prevent, detect or correct?'}
+checks: [cy-2-1-s02, cy-2-1-s03, cy-2-1-s04]
+see_also: []

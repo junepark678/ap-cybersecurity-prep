@@ -1,0 +1,173 @@
+schema_version: 1
+skill: cy-1-2
+items:
+- id: cy-1-2-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A community center’s bookings clerk needs a new password for the room booking site. No password manager is installed, so they have to type it from memory.'}
+  stem:
+  - {type: paragraph, text: 'Which plan gives the strongest password?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'The center’s name and the year they joined, with symbols swapped in'}
+      feedback: Swapping letters for symbols is a common habit, and the center’s name and the year can be looked up.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A child’s name, a birth year and an exclamation mark'}
+      feedback: 'This is the predictable pattern: a name from the owner’s life, a year that matters and a symbol on the end.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A favorite song lyric that they already know by heart}
+      feedback: It is long and easy to recall, but it is a line other people know, chosen for personal reasons.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Four unrelated words picked at random}
+      feedback: Chance does the choosing, so nothing comes from the clerk’s life, and four words make a long passphrase that can still be remembered.
+  explanation:
+  - {type: paragraph, text: 'A strong password is long, random and used in one place. A memorable secret can have all three if its words are chosen by chance.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A bookshop’s sign-in log for one day. Staff work from 09:00 to 18:00 on shop devices, which appear by name.'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:02:11 FAIL user=mosei from=office-ws'}
+    - {n: 2, text: '09:02:24 OK   user=mosei from=office-ws'}
+    - {n: 3, text: '10:00:04 FAIL user=tfarr from=till-61'}
+    - {n: 4, text: '11:00:04 FAIL user=tfarr from=till-61'}
+    - {n: 5, text: '12:00:04 FAIL user=tfarr from=till-61'}
+    - {n: 6, text: '13:00:04 FAIL user=tfarr from=till-61'}
+    - {n: 7, text: '14:00:04 FAIL user=tfarr from=till-61'}
+    - {n: 8, text: '17:50:38 OK   user=nhaddad from=staff-tab'}
+    - {n: 9, text: '23:41:03 FAIL user=karai from=10.61.8.77'}
+    - {n: 10, text: '23:41:07 FAIL user=karai from=10.61.8.77'}
+    - {n: 11, text: '23:41:12 FAIL user=karai from=10.61.8.77'}
+    - {n: 12, text: '23:41:16 FAIL user=karai from=10.61.8.77'}
+  stem:
+  - {type: paragraph, text: 'Which account shows the clearest signs that someone is guessing its password?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: mosei}
+      feedback: One failure, then a success 13 seconds later on a shop computer in working hours, looks like a typing slip.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: tfarr}
+      feedback: This account has the most failures, but they come exactly an hour apart from a shop till. A saved password that is out of date would look like this.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: karai}
+      feedback: 'Four failures in 13 seconds, late at night, from a device that is not one of the shop’s: three warning signs together.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: nhaddad}
+      feedback: A single success on a shop tablet in working hours shows nothing unusual.
+  explanation:
+  - {type: paragraph, text: 'Count is one clue among several. Guessing shows as many failures in a short time, at an odd hour, from a device the owner does not use.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A stranger has read a swim coach’s public posts. They mention a dog called Pickle, a boat called Marigold and a wedding in 2014. The stranger is making a list of likely passwords.'}
+  stem:
+  - {type: paragraph, text: 'Which list makes the best use of what the posts reveal?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pickle, Marigold, Swimming, Coach'}
+      feedback: The words are personal, but people usually add digits and a symbol, so bare words miss much of the habit.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Pickle14!, Marigold2014#, Pickle2014!'}
+      feedback: Each joins a name from the coach’s own life to a year that matters and a symbol on the end, the way many people build passwords.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Swimming2026!, Coaching2026!, Swimcoach1#'}
+      feedback: The shape is right, but the words describe the job. The posts handed over names and a year that are personal.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: '123456, password, qwerty123, letmein1'}
+      feedback: Attackers do try common passwords, but nothing in this list comes from the posts.
+  explanation:
+  - {type: paragraph, text: 'An adversary who has studied a target builds guesses from pet names, other treasured names and important dates, arranged in the usual word, number, symbol pattern.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'Last night someone signed in to a choir treasurer’s email from an unknown device. The log shows one attempt, and it succeeded. The password is 20 random characters. The treasurer also used it on a hobby forum, which has just admitted that it stored passwords unprotected and that the list was stolen.'}
+  stem:
+  - {type: paragraph, text: 'Which change would best have stopped last night’s sign-in?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A password used for the email account and nowhere else}
+      feedback: The stolen forum list would then hold nothing that opens the email.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A lock on the account after five failed attempts}
+      feedback: A lockout counts failures. The first attempt used the right password, so there was nothing to count.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A longer random password, used on both sites'}
+      feedback: A stolen list holds the password whatever its length, and it would still open the email.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: An alert to the owner when failures pile up within a minute}
+      feedback: No attempt failed, so this alert would stay silent. An alert also reports activity without blocking it.
+  explanation:
+  - {type: paragraph, text: 'Succeeding first time means the password was already known, not guessed. Length and failure limits work against guessing. A separate password per account keeps a leak at one site from opening another, and a second factor would add more protection.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

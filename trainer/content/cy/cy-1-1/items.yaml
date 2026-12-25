@@ -1,0 +1,168 @@
+schema_version: 1
+skill: cy-1-1
+items:
+- id: cy-1-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A gym member gets a text from a number they do not know:'}
+  - {type: paragraph, text: '“Your locker renewal form is attached. The list closes at noon today, so open it right away. Members who ignore this will have their lockers emptied. Then reply with your date of birth and home address to confirm.”'}
+  stem:
+  - {type: paragraph, text: 'Which sentence is the sender using to intimidate?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: “Your locker renewal form is attached.”}
+      feedback: An unexpected file is a warning sign of its own, but this sentence threatens nothing.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '“The list closes at noon today, so open it right away.”'}
+      feedback: 'This is urgency: a deadline that leaves little time to check. It names no punishment.'
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: “Members who ignore this will have their lockers emptied.”}
+      feedback: It warns of something bad that happens to someone who does not do as asked, which is what intimidation means.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: “Then reply with your date of birth and home address to confirm.”}
+      feedback: This is the request for private details, the thing the pressure is there to get. It carries no threat.
+  explanation:
+  - {type: paragraph, text: 'Intimidation works through a threatened consequence, and urgency through a shortage of time. One message can use both, so look for the words that say what will be done to you.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A florist’s assistant follows a link in a text saying the shop’s wholesaler account needs attention. The page looks like the wholesaler’s sign-in, so they type their username and password. The page says “Service unavailable”, and they close it. Nothing is downloaded.'}
+  stem:
+  - {type: paragraph, text: 'What should the assistant assume when they report this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Whoever runs the page now has that username and password.}
+      feedback: The details were typed into the page, and whatever a counterfeit page shows afterward, it can already have recorded them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The sign-in failed, so the password did not reach anyone.'}
+      feedback: The error message is whatever the page chooses to show. A fake page can record what was typed and then claim to be broken.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The phone now carries malware that will copy later passwords.}
+      feedback: A harmful link can install malware, so a check of the phone is sensible, but nothing here shows that it happened. What was typed is certain.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Someone can now answer the assistant’s account challenge questions.}
+      feedback: Challenge answers are details such as a pet’s name or a birth town. The assistant typed none of those.
+  explanation:
+  - {type: paragraph, text: 'The page imitated a sign-in in order to collect what was entered. The assistant should report it and change the password from the real site, or anywhere else it was used.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A library volunteer gets a direct message from an account they do not know:'}
+  - {type: paragraph, text: '“Love the new reading corner! We’re making a thank-you card for the desk team. When is your birthday, and what town did you grow up in?”'}
+  stem:
+  - {type: paragraph, text: 'Which response is soundest?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Report it: the card’s deadline leaves the volunteer no time to check.'}
+      feedback: The message sets no deadline at all. It is friendly and unhurried, which is part of why it may work.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Report it: the details asked for could help someone pose as the volunteer.'}
+      feedback: A birth date and home town help identify a person and often answer challenge questions. Getting them through friendly talk is elicitation.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Answer it: with no link or file in it, the message can do no harm.'}
+      feedback: Links and files are two ways in. The third is simply asking a person for information.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Answer it: a birthday and a home town are not secrets like a password.'}
+      feedback: They are not passwords, but services often accept them as proof of who someone is.
+  explanation:
+  - {type: paragraph, text: 'Social engineering does not need a threat, a deadline or anything to click. A pleasant question that draws out identifying details is enough.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-1-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: A caller posing as tech support got something from each of four bakery workers.}
+  - type: table
+    columns: [Worker, Told the caller, To sign in, To reset a password]
+    rows:
+    - [Baker, password, password and phone code, visit the manager]
+    - [Cashier, 'birth date, employer', password and phone code, visit the manager]
+    - [Driver, 'first pet, birth town', password, 'first pet, birth town']
+    - [Cleaner, 'first pet, birth town', password and phone code, 'first pet, birth town, phone code']
+  stem:
+  - {type: paragraph, text: 'Whose account can the caller most readily take over with what they were told?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The baker’s}
+      feedback: A password is the most direct secret to give away, but this sign-in also needs a code from the worker’s phone, which the caller does not have.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The cashier’s}
+      feedback: 'Neither detail opens anything here: signing in needs a password and a code, and a reset needs a visit in person.'
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: The driver’s}
+      feedback: The two answers are all a reset asks for. The caller can set a new password, and sign-in asks for nothing more.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The cleaner’s}
+      feedback: The same two answers were given as by a colleague, but here a reset also asks for a phone code that the caller does not have.
+  explanation:
+  - {type: paragraph, text: What a disclosure is worth depends on what the account accepts. Two personal answers are enough where they alone reset the password and no second factor follows.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

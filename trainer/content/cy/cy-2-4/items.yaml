@@ -1,0 +1,165 @@
+schema_version: 1
+skill: cy-2-4
+items:
+- id: cy-2-4-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A builders’ supply yard stores its timber along a long outer fence, out of sight of the single gate. A guard already stands at that gate all night.'}
+  stem:
+  - {type: paragraph, text: 'Where does a second guard add the most?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Patrolling the length of the fence}
+      feedback: Patrols suit long outdoor boundaries, and an intruder cannot easily tell when the guard will be back.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Standing beside the first guard at the gate}
+      feedback: The gate is already watched. A second pair of eyes there leaves the fence unguarded.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Standing at one corner of the fence through the night}
+      feedback: A fixed post covers the stretch around it and leaves much of a long fence unseen.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Patrolling between the rooms of the yard office}
+      feedback: A patrol suits covering ground, but the timber at risk is outside along the fence.
+  explanation:
+  - {type: paragraph, text: 'Stationary guards suit places where people funnel through, and patrols suit perimeters.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.C]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'Camera software at a picture framer’s raises an alarm: a face it does not know is in the storeroom. A temporary worker started this week and has not yet been added to the software.'}
+  stem:
+  - {type: paragraph, text: 'What should the guard on duty do first?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Treat it as a break-in, since the software knows the staff'}
+      feedback: The software knows the faces it was given, and one authorized worker is missing from them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Close the alarm, since it is likely the new temporary worker'}
+      feedback: That is a likely explanation that nobody has checked. Someone else could be in the room.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Turn off alarms for that room until the worker has been added}
+      feedback: This removes the watch on the storeroom for real intruders too.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Find out who it is and whether they may be in the room}
+      feedback: An unknown face is a reason to check permission, and checking settles which explanation is true.
+  explanation:
+  - {type: paragraph, text: 'Facial recognition turns a camera into an alarm, and its alarm starts a check. It does not decide by itself whether someone belongs.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: A bike shop keeps finding small parts missing. The owner wants footage that shows who carries stock out through the shop’s single public exit.}
+  stem:
+  - {type: paragraph, text: 'Which camera position serves that best?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'High in the far corner, taking in the whole shop floor'}
+      feedback: A wide view shows movement, but people may be too small and too turned away to identify.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Out of reach, facing people as they come toward the exit'}
+      feedback: It sees faces and what people carry at the place where each person leaving passes, and it is hard to tamper with.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Beside the exit at waist height, close enough for sharp pictures'}
+      feedback: A camera within reach can be turned, covered or knocked out of line.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Outside above the exit, facing the path that leads away'}
+      feedback: It sees people from behind as they leave, so faces and much of what they hold are hidden.
+  explanation:
+  - {type: paragraph, text: 'Choose a position by what it can see, from what angle and how easily it can be interfered with. Exits are common camera sites for this reason.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A sports center’s side door has a badge reader and a sensor that times each opening, usually about 5 seconds. Its camera was broken on Tuesday.'}
+  - type: log
+    rows:
+    - {n: 1, text: '19:02:10 badge=radeyemi open=5s'}
+    - {n: 2, text: '19:40:33 badge=sberg open=6s'}
+    - {n: 3, text: '21:15:08 badge=imoreno open=26s'}
+    - {n: 4, text: '22:03:51 badge=lamsel open=4s'}
+  stem:
+  - {type: paragraph, text: 'What does row 3 establish?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A second person came in behind the holder of the imoreno badge}
+      feedback: That can cause a long opening, and so can a worker carrying in a load. The sensor does not count people.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The holder of the imoreno badge held the door open for a visitor}
+      feedback: This adds both a second person and the holder’s intent, and neither is recorded.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: The door stayed open far longer than usual after one badge use}
+      feedback: That is what was measured. It is worth following up, since piggybacking and tailgating can show up this way.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The imoreno badge was a copy, used by someone without permission'}
+      feedback: Nothing in the row casts doubt on the badge. A reader records which badge was shown, not who held it.
+  explanation:
+  - {type: paragraph, text: 'A long opening is a lead, not a finding about people. With no camera, staff would need another source, such as asking the badge holder.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

@@ -1,0 +1,179 @@
+schema_version: 1
+skill: cy-1-5
+items:
+- id: cy-1-5-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: An AI tool examining a college’s timetable app reports a flaw that lets one student change another’s classes. It also writes a code change that it says will close the flaw.}
+  stem:
+  - {type: paragraph, text: 'What should happen before the change is used?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'The tool applies it at once, since the flaw is serious'}
+      feedback: A serious flaw does not make the fix right. It could miss the problem or break something else.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: A programmer reads and tests the proposed code}
+      feedback: A knowledgeable programmer reviews each fix an AI tool suggests for application code before it is applied.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A detection engineer writes a rule to watch for misuse}
+      feedback: A rule may help spot misuse, but it does not tell anyone whether the code change is safe.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The registrar approves it as the person who owns the app}
+      feedback: The registrar can say what the app should do, but judging code takes someone who can read it.
+  explanation:
+  - {type: paragraph, text: 'An AI tool can both find a flaw and draft a repair. The draft still needs a person with the matching skill, and for application code that is a programmer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'An AI tool looked over a youth club’s file server and suggested three firewall changes. Coaches on the sports hall network, 10.61.20.0/24, save training plans to the server daily. The office network is 10.61.10.0/24.'}
+  - type: list
+    style: ordered
+    items: [Block unencrypted remote login (Telnet) from every address, Allow file sharing from 10.61.10.0/24 and block it from elsewhere, 'Turn off unencrypted HTTP on the server’s web page, leaving HTTPS on']
+  stem:
+  - {type: paragraph, text: 'What should the technician decide before applying them?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Change suggestion 2, which would cut coaches off from their plans'}
+      feedback: It admits the office network alone, so the hall network, where the coaches work, would be shut out.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Change suggestion 1, which would stop coaches saving their plans'}
+      feedback: Telnet is for remote login. Coaches save through file sharing, which this suggestion does not touch.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Change suggestion 3, which would take the web page offline'}
+      feedback: The page stays available over HTTPS. What goes away is the unencrypted version.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Apply the three as written, since the tool read the current settings'}
+      feedback: Settings do not say who needs what. That is why a technician checks suggestions before they take effect.
+  explanation:
+  - {type: paragraph, text: A suggestion can tighten security and still stop people doing their work. The technician compares each rule with who needs the service.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: A clinic is deciding when its AI monitoring tool may cut a device off the network by itself instead of just alerting the one member of staff on call.}
+  stem:
+  - {type: paragraph, text: 'Which finding is the strongest case for cutting the device off automatically?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A doctor’s laptop signs in from another town on a weekday afternoon}
+      feedback: Doctors travel. This is worth a question, but cutting off the laptop could stop real work over an innocent trip.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The medicine cabinet’s controller contacts an unknown address once}
+      feedback: It deserves a prompt look, but cutting it off could keep nurses from medicines on the strength of one contact.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A nurse’s computer opens more records than usual in a busy flu week}
+      feedback: A busy week explains more records. Blocking the computer would interrupt care on weak evidence.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'At 03:00 the unused lobby kiosk is sending patient files outside'}
+      feedback: Data is leaving now, nobody is using the device, and losing a lobby kiosk for a while costs little.
+  explanation:
+  - {type: paragraph, text: 'An automatic response fits where the evidence is strong, delay does harm and a wrong block costs little. Doubtful cases go to a person as alerts.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'An AI tool drafts this rule for a courier firm’s sign-ins:'}
+  - {type: code, text: 'ALERT if one account has 5 or more
+
+      failed sign-ins within 60 seconds'}
+  - {type: paragraph, text: A detection engineer runs it against last night’s log.}
+  - type: log
+    rows:
+    - {n: 1, text: '02:14:01 FAIL user=pholt from=10.61.9.40'}
+    - {n: 2, text: '02:14:03 FAIL user=dquince from=10.61.9.40'}
+    - {n: 3, text: '02:14:05 FAIL user=ribarra from=10.61.9.40'}
+    - {n: 4, text: '02:14:07 FAIL user=sflynn from=10.61.9.40'}
+    - {n: 5, text: '02:14:09 FAIL user=broux from=10.61.9.40'}
+    - {n: 6, text: '02:14:11 FAIL user=imarchetti from=10.61.9.40'}
+    - {n: 7, text: '06:50:02 FAIL user=lcardenas from=ticket-02'}
+    - {n: 8, text: '06:50:08 FAIL user=lcardenas from=ticket-02'}
+    - {n: 9, text: '06:50:15 FAIL user=lcardenas from=ticket-02'}
+    - {n: 10, text: '06:50:21 FAIL user=lcardenas from=ticket-02'}
+    - {n: 11, text: '06:50:30 FAIL user=lcardenas from=ticket-02'}
+  stem:
+  - {type: paragraph, text: 'What will the engineer find?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'It alerts on 10.61.9.40, which failed six times in ten seconds'}
+      feedback: Six quick failures from one address deserve attention, but the rule counts failures for one account, not for one source.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'It alerts on lcardenas and stays silent about the 02:14 attempts'}
+      feedback: lcardenas reaches five within 28 seconds. The 02:14 source spreads its guesses, one per account, so no account comes near five.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It raises six alerts, one for each account tried at 02:14'}
+      feedback: The rule needs five failures on a single account. Each of those accounts has one.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It stays silent on lcardenas, whose failures came from a staff device'}
+      feedback: The rule says nothing about which device the attempts come from. It counts five failures in 28 seconds.
+  explanation:
+  - {type: paragraph, text: 'Counting by account misses someone who tries one guess against many accounts, while a worker’s repeated slips set it off. The engineer would add a count by source before putting the rule into use.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

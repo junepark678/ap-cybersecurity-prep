@@ -1,0 +1,176 @@
+schema_version: 1
+skill: cy-2-1
+items:
+- id: cy-2-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A text reaches the staff of a riding stable: “I’m running the first-aid course again. Three places are left at the reduced price. Reply with your staff ID number to hold one.”'}
+  stem:
+  - {type: paragraph, text: 'Which tactic is the sender mainly using?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Urgency}
+      feedback: Few places can make you hurry, but urgency needs a deadline, and this text names no time.
+      trap: feel-not-words
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Scarcity}
+      feedback: “Three places are left” makes the offer seem to be running out.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Familiarity}
+      feedback: “Again” hints at an earlier course, but the sender claims no tie to anyone you know.
+      trap: feel-not-words
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Authority}
+      feedback: Running a course gives the sender no power over staff, and the text gives no order.
+      trap: feel-not-words
+  explanation:
+  - {type: paragraph, text: 'The push comes from limited supply. A deadline would have made it urgency as well, but none is stated.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'Investigators rebuild an attack on a metal foundry:'}
+  - type: list
+    style: ordered
+    items: [A clerk’s stolen password is used to sign in to the clerk’s computer, A hidden remote-control program is installed on that computer, 'From it, the intruder signs in to an administrator account that can open the design server', Designs are copied to an outside site, Records of the visit are deleted from the logs]
+  stem:
+  - {type: paragraph, text: 'Which phase does the third step belong to?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Initial access, because the intruder signs in with a password'}
+      feedback: It is a sign-in like the first step, but the intruder is already inside. Initial access is the first foothold.
+      trap: phase-by-look
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Persistence, because a second account gives another way back'}
+      feedback: The remote-control program in step two is what keeps a way back. Step three is about gaining permissions.
+      trap: phase-by-look
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Lateral movement, as it reaches an account with wider rights'}
+      feedback: The intruder pivots from the clerk to an account that holds more permissions, which is what this phase is for.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Taking action, because the design server is now within reach'}
+      feedback: The server can now be opened, but the goal is carried out in step four, when designs are copied.
+      trap: phase-by-look
+  explanation:
+  - {type: paragraph, text: 'Ask what each step achieves. This one trades a clerk’s limited rights for an administrator’s, so the attacker can reach what the clerk could not.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'An estate agent’s office is writing up its security controls for an insurer. Beside each one, a new hire has written its type and then its function.'}
+  stem:
+  - {type: paragraph, text: 'Which entry is labeled correctly?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'A monthly check of who holds door badges: technical, detective'}
+      feedback: The check may uncover a problem, but a scheduled access review is a procedure, which makes it managerial.
+      trap: type-for-function
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A camera covering the front entrance: physical, preventative'}
+      feedback: It is physical, but the course files cameras as detective. Being seen may put someone off without stopping them.
+      trap: type-for-function
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Encrypting the files on the office laptops: managerial, preventative'}
+      feedback: Encryption does prevent reading, but it is technical. A written rule requiring it would be the managerial control.
+      trap: type-for-function
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Patching a known flaw in the office router: technical, corrective'}
+      feedback: The fix is made to a digital system, and the course counts patching a known weakness as corrective.
+  explanation:
+  - {type: paragraph, text: 'Type says what the control is: a physical thing, a digital measure or a rule or procedure. Function says whether it prevents, detects or corrects.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.D]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: A campaign group has said it wants to embarrass an arts festival. The festival compares two flaws.}
+  - type: table
+    columns: [Flaw in, Skill to exploit, What it exposes]
+    rows:
+    - [public program page, low; steps posted online, event listings]
+    - [payroll server, high; no known method, staff bank details]
+  stem:
+  - {type: paragraph, text: 'Which flaw is this group more likely to exploit, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The program page: the attack is easy and the public would see it'}
+      feedback: A documented, low-skill attack on a page that visitors read gives a motivated group what it wants.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The payroll server: bank details are worth far more than listings'}
+      feedback: Money value bears on how bad a loss would be. This group is after embarrassment, and here it has no known method.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The payroll server: a harder attack draws more capable attackers'}
+      feedback: Needing more skill shrinks the number who can carry it out, which lowers the likelihood.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The program page: losing the listings would disrupt ticket sales'}
+      feedback: That is about how bad the harm would be. Likelihood turns on the ease of the attack and what this group wants.
+  explanation:
+  - {type: paragraph, text: Likelihood rises with what the target is worth to the attacker and falls with the skill needed. How severe a payroll breach would be is rated separately.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

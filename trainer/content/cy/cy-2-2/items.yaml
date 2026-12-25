@@ -1,0 +1,159 @@
+schema_version: 1
+skill: cy-2-2
+items:
+- id: cy-2-2-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A dance studio’s log shows Farah Qureshi’s badge opening the back door at 23:40. Farah was at home, and the badge was on their key ring all evening.'}
+  stem:
+  - {type: paragraph, text: 'Which attack best explains the entry?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Tailgating}
+      feedback: A tailgater slips in behind someone who opens the door. Here the badge itself was read while its owner was away.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Card cloning}
+      feedback: A copied card gets whoever holds it the same access as the original, while the owner still has theirs.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Piggybacking}
+      feedback: That takes an authorized person at the door who lets the intruder in. The badge’s owner was at home.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Shoulder surfing}
+      feedback: Watching someone might reveal a code, but it does not by itself make a reader accept a badge.
+  explanation:
+  - {type: paragraph, text: The reader saw a credential it trusted although the real card never left home. A duplicate of the card explains both facts.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A theater’s security officer reads four notes about the stage door, where crew members use badges. In each, someone who should not be inside got in.'}
+  stem:
+  - {type: paragraph, text: 'Which note describes piggybacking?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A stranger caught the closing door behind a crew member who had walked on without looking}
+      feedback: The crew member did not know anyone came in, which makes this tailgating.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A stranger walked in through a door that someone had left wedged open}
+      feedback: Nobody was talked into letting the stranger in, and nobody was followed. The weakness is the wedged door.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: A crew member held the door for a stranger who said their badge was in the car}
+      feedback: The crew member knowingly let the stranger in, having been deceived.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A crew member’s copied badge opened the door for a stranger at midnight}
+      feedback: 'This is card cloning: the stranger needed no one’s help at the door.'
+  explanation:
+  - {type: paragraph, text: 'In this course the difference lies in what the authorized person knew. Deliberately admitting a deceiver is piggybacking, and being followed unawares is tailgating.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'At a physical therapy practice, a small plug that nobody recognizes is found between the front desk keyboard and its computer. An anti-malware scan of the computer finds nothing.'}
+  stem:
+  - {type: paragraph, text: 'What should the manager conclude?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Passwords typed there since it was fitted may be known to someone else}
+      feedback: A keylogger records keystrokes, passwords included, and they need changing.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing was taken, since the scan of the computer came back clean'}
+      feedback: A device on the cable need not put any software on the computer, so a scan can find nothing.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Unplugging it ends the harm, as the device is now in the manager’s hands'}
+      feedback: Removing it stops further recording, but what it captured may already have been sent or collected.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The main loss is availability, since the keyboard connection was changed'}
+      feedback: The keyboard kept working. What suffered is the secrecy of what was typed.
+  explanation:
+  - {type: paragraph, text: 'Hands on a port are enough to add a keylogger. Assume what passed through it is exposed, and change those passwords from another device.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A cheap tablet showing the drink list sits unwatched in a brewery’s public tasting room. It holds nothing private. It is on the staff network, so someone who took it over could try to reach the office computers, which ask for their own passwords.'}
+  stem:
+  - {type: paragraph, text: 'Which rating fits under the course’s three levels of physical risk?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'High: sensitive systems are sitting in a space that anyone can enter'}
+      feedback: The office computers are not in the public room and keep their own passwords. The tablet is a first step toward them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: the tablet is cheap to replace and holds nothing private'}
+      feedback: Replacement cost and contents cover the tablet alone and leave out what its network connection offers.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: hardly anyone would go to the trouble of attacking a drink list'}
+      feedback: The list is not the prize. Someone interested in the tablet would be after what its network reaches.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Moderate: worth little itself, but it offers a route further in'}
+      feedback: 'This is the moderate case: an item of little value that gives an attacker a foothold toward other resources.'
+  explanation:
+  - {type: paragraph, text: 'Low risk needs both little value and little chance of use. Here the value lies in the way onward, while the sensitive systems are not directly exposed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
