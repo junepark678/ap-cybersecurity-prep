@@ -499,3 +499,395 @@ items:
       - {type: paragraph, text: "Name the state of the data first, then read the line for that state. One key length can pass for a stored file and fail for a message on its way."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-2-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A vet’s office encrypts the drives of its computers. It now sends X-ray images to a specialist across the internet."}
+    stem:
+      - {type: paragraph, text: "What protects the images while they are on the way?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The encryption on the office computers’ drives"}]
+          feedback: "That protects what is stored on those drives. It does not cover what is sent out."
+          trap: model-by-clue
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A permission on the folder the images came from"}]
+          feedback: "A folder permission controls opening on that computer, not interception on the way."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A screen lock on the computer that sends them"}]
+          feedback: "A screen lock guards an unattended screen. It does nothing to the data on the network."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Encrypting the connection used to send them"}]
+          feedback: "Data in transit needs protection that travels with it, so an interception gives unreadable content."
+    explanation:
+      - {type: paragraph, text: "Data at rest, in transit and in use are exposed in different places, and each needs its own safeguard."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A pharmacy stores its records on an encrypted drive and sends them over encrypted links. At the counter, the screen showing a customer’s prescriptions faces the waiting line."}
+    stem:
+      - {type: paragraph, text: "Which safeguard deals with this exposure?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Encrypt the link to the insurer a second time"}]
+          feedback: "The exposure is at the counter, not on the link."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Back up the records to a second locked cabinet"}]
+          feedback: "A backup guards against loss. It does not stop anyone reading the screen."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Turn the screen so that the line cannot read it"}]
+          feedback: "The records are being used, in readable form. The fix has to control who can see them then."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Encrypt the drive with a longer key than before"}]
+          feedback: "The drive’s records are already scrambled. The screen shows them decrypted."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "Data in use has to be readable to someone, so the safeguard limits who that is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A museum keeps encrypted backup tapes in an unlocked garden shed with a leaking roof. The key is stored elsewhere."}
+    stem:
+      - {type: paragraph, text: "What is still at risk?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing, because the tapes and key are apart"}]
+          feedback: "Separating the key protects secrecy. The museum still needs the tapes to exist."
+          trap: gut-over-rule
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The tapes can be ruined or carried off and lost"}]
+          feedback: "Encryption hides the contents. It does not keep water or thieves away from the tapes."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A thief can read the collection records on them"}]
+          feedback: "Without the key, the contents stay unreadable."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A visitor can change single records on a tape"}]
+          feedback: "Changing records on an encrypted tape without the key is not what the shed invites."
+    explanation:
+      - {type: paragraph, text: "Data at rest needs protection from theft and damage as well as from reading."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s16
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.A"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "An accounting firm’s handling rules:"}
+      - type: table
+        columns: ["Label", "Email outside", "Print"]
+        rows:
+          - ["Restricted", "encrypted", "not allowed"]
+          - ["Internal", "encrypted", "allowed"]
+          - ["Public", "plain is fine", "allowed"]
+      - {type: paragraph, text: "Four things happen in one week."}
+    stem:
+      - {type: paragraph, text: "Which of them breaks the rules?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "A Restricted payroll file is printed for a meeting"}]
+          feedback: "Printing is not allowed for Restricted files, whatever the reason."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "An Internal plan is printed for a meeting"}]
+          feedback: "Printing is allowed for Internal files."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A Public flyer is emailed to a printer in plain form"}]
+          feedback: "Public files may be sent plain."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A Restricted file is emailed out encrypted"}]
+          feedback: "Email outside is allowed for Restricted files when encrypted."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "Read across the row for the file’s label, then down the column for what was done with it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A clinic nurse types a patient’s visit note. The tablet then sends it to the clinic’s server, which saves it on disk overnight."}
+    stem:
+      - {type: paragraph, text: "Which states does the note pass through, in order?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "At rest, in transit, in use"}]
+          feedback: "This runs the story backward."
+          trap: model-by-clue
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "In transit, in use, at rest"}]
+          feedback: "It cannot be sent before it has been typed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "In use, at rest, in transit"}]
+          feedback: "The server saves it after it arrives, not before it is sent."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "In use, in transit, at rest"}]
+          feedback: "It is handled as it is typed, then sent, then stored."
+    explanation:
+      - {type: paragraph, text: "Follow the data: a person or program working on it, moving across a network, or sitting in storage."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A clinic sends patient lists to a billing firm over an encrypted link. The firm saves each list, unencrypted, on a laptop its staff take home."}
+    stem:
+      - {type: paragraph, text: "Where is the list left exposed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "At rest on the clinic’s own systems"}]
+          feedback: "Nothing here says the clinic’s stored copy is unprotected."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "In use while the clinic’s staff prepare it"}]
+          feedback: "Preparing the list is ordinary use by people who need it."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "At rest on the billing firm’s laptop"}]
+          feedback: "The link’s protection ends on arrival. The saved copy is readable by whoever gets the laptop."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "In transit between the clinic and the firm"}]
+          feedback: "The link is encrypted, so an interception reads nothing."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "Protection has to follow data from one state to the next and from one holder to the next."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A network cable carrying payroll data runs between two buildings through a basement that other tenants use."}
+    stem:
+      - {type: paragraph, text: "Which pair of safeguards covers the data in transit?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A folder permission on each end and a sensitivity label"}]
+          feedback: "Permissions and labels do not stop anyone tapping a line."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "A locked conduit for the cable and encryption on the link"}]
+          feedback: "One keeps people off the channel and the other keeps intercepted content unreadable."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Disk encryption at each end and a nightly backup copy"}]
+          feedback: "Both act on stored data, not on data crossing the basement."
+          trap: model-by-clue
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A screen lock at each end and a long sign-in password"}]
+          feedback: "These control who uses the computers, not who reaches the cable."
+    explanation:
+      - {type: paragraph, text: "In transit, protect the channel itself where you can, and protect the content in case the channel fails."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s20
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A counseling office encrypts its drives and its network links. Malware on a counselor’s computer copies each record as the counselor reads it."}
+    stem:
+      - {type: paragraph, text: "In which state is the record being taken?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "In use, after it has been decrypted for reading"}]
+          feedback: "The malware takes it at the moment it is readable on the computer."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "At rest, straight from the encrypted drive"}]
+          feedback: "Copied from the drive it would be scrambled. The malware waits for the readable form."
+          trap: gut-over-rule
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "In transit, as it crosses the encrypted link"}]
+          feedback: "On the link it is scrambled, and the malware sits on the computer."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "At rest, from the server’s stored backup"}]
+          feedback: "Nothing says the malware reaches a backup."
+    explanation:
+      - {type: paragraph, text: "Encryption at rest and in transit ends where the data is opened. A compromised computer sees what its user sees."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A community pool keeps four spreadsheets."}
+    stem:
+      - {type: paragraph, text: "Which one holds personally identifiable information (PII)?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Visitor counts for each hour of the day"}]
+          feedback: "A count identifies nobody."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Chlorine readings taken at both pools"}]
+          feedback: "Water readings are about the pool, not about people."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Ticket prices for adults and children"}]
+          feedback: "A price list names no one."
+          trap: gut-over-rule
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Lifeguards’ names and home addresses"}]
+          feedback: "A name with an address identifies a particular person."
+    explanation:
+      - {type: paragraph, text: "PII is data that can identify a person: a name, contact details, a birth date and the like."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A city library has a cryptography policy and a web application security policy. A new manager asks how often the public catalog site should be assessed."}
+    stem:
+      - {type: paragraph, text: "Where should that be written?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "In the cryptography policy’s list of algorithms"}]
+          feedback: "That list says which algorithm serves which use."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "In the file permissions of the catalog server"}]
+          feedback: "Permissions enforce access. They do not set an assessment schedule."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "In the web application security policy"}]
+          feedback: "That policy sets when assessments happen, how they are done and how soon flaws are fixed."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "In the cryptography policy’s section on keys"}]
+          feedback: "Key rules cover how keys are made, sized and stored."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "Each policy has its scope: one governs cryptography, the other how web applications are checked and fixed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A print shop’s cryptography policy says keys come from the key tool’s random generator. A technician made a backup key by typing the shop dog’s name twice."}
+    stem:
+      - {type: paragraph, text: "Which part of the policy does this break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The rule for the maximum key size"}]
+          feedback: "A typed name does not exceed a maximum size."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The rule for how keys are generated"}]
+          feedback: "The key was made by hand from a guessable word, not by the generator."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The rule for where keys are stored"}]
+          feedback: "Nothing is said about where this key was put."
+          trap: model-by-clue
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The rule for which algorithm backups use"}]
+          feedback: "The algorithm was not changed. The key’s origin was."
+    explanation:
+      - {type: paragraph, text: "A crypto policy covers how keys are made as well as which algorithms and sizes are allowed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
