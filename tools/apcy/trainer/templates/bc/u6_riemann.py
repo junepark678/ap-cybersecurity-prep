@@ -497,8 +497,16 @@ def _monotone(rng: Random) -> Draft:
         if ends
         else "Bending decides the trapezoidal and midpoint sums, not the others."
     )
+    other = "less" if way == "greater" else "greater"
+    partner = OVER[prop, other]
+    subject = f"For f {prop}" if ends else f"For a graph that is {prop}"
+    turned = f"{subject}, the {partner} sum is the one {other} than the integral."
     wrong = [
-        (f"The {kind} sum", f"{rule} Sketch one subinterval.", SHAPE)
+        (
+            f"The {kind} sum",
+            turned if kind == partner else f"{rule} Sketch one subinterval.",
+            SHAPE,
+        )
         for kind in SUMS
         if kind != key
     ]

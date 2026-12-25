@@ -89,7 +89,7 @@ items:
     - {id: a, correct: true, content: [{type: paragraph, text: The table does not decide whether \(T\) is greater or less than the integral.}], feedback: Between the listed points \(f\) can bend either way.}
     - {id: b, correct: false, trap: shape-rule, content: [{type: paragraph, text: \(T\) is greater than the integral.}], feedback: This needs \(f\) concave up on the whole interval. A table cannot show that.}
     - {id: c, correct: false, trap: shape-rule, content: [{type: paragraph, text: \(T\) is less than the integral.}], feedback: 'A rising function does not settle this. The bend does, and it is not given.'}
-    - {id: d, correct: false, trap: trapezoid-mid, content: [{type: paragraph, text: \(T\) equals the integral.}], feedback: 'That holds when \(f\) is straight between the points, which is not given.'}
+    - {id: d, correct: false, trap: shape-rule, content: [{type: paragraph, text: The table does not decide whether \(T\) is greater or less than the left sum with 3 subintervals.}], feedback: 'It does. Both sums use only the listed values: \(T = 41\) and the left sum is 32.'}
   explanation:
   - type: paragraph
     text: Over or under for a trapezoidal sum follows from concavity. Four values do not fix the shape between them.
