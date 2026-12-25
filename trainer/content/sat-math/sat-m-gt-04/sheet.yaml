@@ -30,6 +30,171 @@ worked:
       - do: [{type: paragraph, text: 'Rule out choice 4. It takes the constant 7 as the radius squared.'}]
         why: 'The 4 and the 25 were added to the right side too.'
     answer: [{type: paragraph, text: 'Center (−2, 5) and radius 6, choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Six points are equally spaced around a circle of radius 9. What is the length of the arc from one point to the next?
+  - type: paragraph
+    text: 1. 18π
+  - type: paragraph
+    text: 2. 6π
+  - type: paragraph
+    text: 3. 3π
+  - type: paragraph
+    text: 4. 9π
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The circumference is 2π · 9 = 18π, and the six points cut it into six equal arcs: 3π, choice 3.'
+    why: Equal spacing means equal shares of the whole circle.
+  - do:
+    - type: paragraph
+      text: Rule out 18π. It is the whole circumference.
+    why: One arc is only a sixth.
+  - do:
+    - type: paragraph
+      text: Rule out 6π. It divides by 3, as if there were three arcs.
+    why: Six points make six arcs.
+  - do:
+    - type: paragraph
+      text: Rule out 9π. It is half of the circle.
+    why: Half a circle holds three of the arcs.
+  answer:
+  - type: paragraph
+    text: 3π, choice 3.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Two circles have the same center. Their radii are 5 and 13. What is the area of the ring between them?
+  - type: paragraph
+    text: 1. 144π
+  - type: paragraph
+    text: 2. 64π
+  - type: paragraph
+    text: 3. 16π
+  - type: paragraph
+    text: 4. 194π
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Take the small disk from the large one: 169π − 25π = 144π, choice 1.'
+    why: Square each radius before subtracting.
+  - do:
+    - type: paragraph
+      text: Rule out 64π. It squares the difference of the radii, 8.
+    why: 13² − 5² is not (13 − 5)².
+  - do:
+    - type: paragraph
+      text: Rule out 16π. It is 2π times 8, a difference of circumferences.
+    why: The question asks for an area.
+  - do:
+    - type: paragraph
+      text: Rule out 194π. It adds the two areas.
+    why: The ring is what is left of the large disk.
+  answer:
+  - type: paragraph
+    text: 144π, choice 1.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A sector of a circle of radius 6 has a central angle of 60°. What is the distance all the way around the sector?
+  - type: paragraph
+    text: 1. 2π
+  - type: paragraph
+    text: 2. 6π
+  - type: paragraph
+    text: 3. 2π + 6
+  - type: paragraph
+    text: 4. 2π + 12
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The arc is a sixth of 12π, which is 2π. The sector is also closed by two radii: 2π + 12, choice 4.'
+    why: Draw the slice and trace its edge.
+  - do:
+    - type: paragraph
+      text: Rule out 2π. It is the arc alone.
+    why: The two straight sides are part of the edge.
+  - do:
+    - type: paragraph
+      text: Rule out 6π. It is the area of the sector.
+    why: The question asks for a length.
+  - do:
+    - type: paragraph
+      text: Rule out 2π + 6. It counts one radius.
+    why: A sector has two straight sides.
+  answer:
+  - type: paragraph
+    text: 2π + 12, choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: An arc with a central angle of 150° on a circle of radius 6 is as long as an arc on a circle of radius 9. What is the central angle of the second arc?
+  - type: paragraph
+    text: 1. 150°
+  - type: paragraph
+    text: 2. 100°
+  - type: paragraph
+    text: 3. 225°
+  - type: paragraph
+    text: 4. 75°
+  steps:
+  - do:
+    - type: paragraph
+      text: The first arc is 150/360 · 12π = 5π. The second circle is 18π around, and 5π is 5/18 of it, which is 100°, choice 2.
+    why: Equal lengths are not equal angles when the circles differ.
+  - do:
+    - type: paragraph
+      text: Rule out 150°. The same angle on a larger circle cuts a longer arc.
+    why: An arc grows with the radius.
+  - do:
+    - type: paragraph
+      text: Rule out 225°. It multiplies the angle by 9/6.
+    why: A larger circle needs a smaller angle for the same length.
+  - do:
+    - type: paragraph
+      text: Rule out 75°. It halves the angle.
+    why: The radii are in the ratio 2 to 3, so the angles are in the ratio 3 to 2.
+  answer:
+  - type: paragraph
+    text: 100°, choice 2.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The circle x² + y² − 6x − 8y + 16 = 0 lies in the xy-plane. How far is the point (9, 12) from the nearest point of the circle?
+  - type: paragraph
+    text: 1. 13
+  - type: paragraph
+    text: 2. 10
+  - type: paragraph
+    text: 3. 1
+  - type: paragraph
+    text: 4. 7
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Complete the squares: (x − 3)² + (y − 4)² = 9, so the center is (3, 4) and the radius 3.'
+    why: The distance to a circle is measured by way of its center.
+  - do:
+    - type: paragraph
+      text: 'The point is √(6² + 8²) = 10 from the center. The nearest point of the circle is 3 closer: 7, choice 4.'
+    why: It lies on the segment from the center to the point.
+  - do:
+    - type: paragraph
+      text: Rule out 13. It adds the radius and reaches the far side.
+    why: That is the farthest point.
+  - do:
+    - type: paragraph
+      text: Rule out 10. It is the distance to the center.
+    why: The circle is 3 nearer.
+  - do:
+    - type: paragraph
+      text: Rule out 1. It takes 9 as the radius.
+    why: 9 is the radius squared.
+  answer:
+  - type: paragraph
+    text: 7, choice 4.
 traps:
   - id: sign-flipped
     wrong: 'Read a center, or a shift, with its signs or coordinates the wrong way round.'
