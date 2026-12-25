@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
-import { Button, createSheetMemory, FocusScreen, isInSet, isSheetPlace, Notice, Page, SetScreen, SettingsScreen, Sheets, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
+import { Button, createSheetMemory, FocusScreen, isInSet, isSheetPlace, Notice, Page, SetScreen, SettingsScreen, Sheets, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup, useSetClock } from '../screens/trainer';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
@@ -96,8 +96,8 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
       : place === 'start' || place === 'set' || isSheetPlace(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} />
         : place === 'set' ? <Running key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} memory={memory} />
-        : <Sheets index={backend.index} log={backend.log} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
-            begin={(choice, steps) => begin(backend.sets!, nav, choice, steps)} />
+        : <>{isInSet(place) ? <SetClock sets={backend.sets} /> : null}<Sheets index={backend.index} log={backend.log} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
+            begin={(choice, steps) => begin(backend.sets!, nav, choice, steps)} /></>
       : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
@@ -110,6 +110,12 @@ async function begin(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan,
   const begun = await sets.start(choice, steps);
   if (begun) nav.go('set');
   return begun;
+}
+
+/** Reading about the trap of a question is time at its set. */
+function SetClock({ sets }: { sets: SetController }) {
+  useSetClock(sets);
+  return null;
 }
 
 /** The set on screen: a focus session, or any other. */

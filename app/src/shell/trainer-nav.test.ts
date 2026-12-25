@@ -27,6 +27,27 @@ describe('the Trainer history', () => {
     expect(nav.place()).toBe('start');
   });
 
+  it('goes back from a sheet to the page it was opened from, and from a trap to its question', () => {
+    const nav = createTrainerNav();
+    nav.go('skills');
+    nav.go('sheet/bc-u3-chain');
+    nav.go('set');
+    nav.go('trap/bc-u3-chain/outer-only');
+    expect([nav.back(), nav.place()]).toEqual([true, 'set']);
+    expect([nav.back(), nav.place()]).toEqual([true, 'sheet/bc-u3-chain']);
+    expect([nav.back(), nav.place()]).toEqual([true, 'skills']);
+  });
+
+  it('goes back from a focus session to the page before its beginning', () => {
+    const nav = createTrainerNav();
+    nav.go('sheets');
+    nav.go('focus');
+    expect([nav.back(), nav.place()]).toEqual([true, 'sheets']);
+    nav.go('focus');
+    nav.go('set');
+    expect([nav.back(), nav.place()]).toEqual([true, 'sheets']);
+  });
+
   it('leaves for Home once from Start, where there is a Home', () => {
     let left = 0;
     const nav = createTrainerNav(() => { left += 1; });
