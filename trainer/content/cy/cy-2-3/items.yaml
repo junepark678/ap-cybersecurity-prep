@@ -468,7 +468,10 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A brewery worker badges in at the side door. A driver with both arms full walks up, and the worker holds the door for them.'}
+  - type: excerpt
+    title: 'Door report'
+    body:
+    - {type: paragraph, text: '08:05, side door. A driver with both arms full walked up as I badged in, so I held the door for them. Signed, a brewery worker.'}
   stem:
   - {type: paragraph, text: 'Which habit from awareness training did the worker drop?'}
   answer:
@@ -507,7 +510,13 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'An email says a worker’s payroll password runs out today and gives a link to renew it. The worker doubts it.'}
+  - type: message
+    headers:
+    - {name: From, value: 'Payroll desk'}
+    - {name: Subject, value: 'Password runs out today'}
+    body:
+    - {type: paragraph, text: 'Renew it at this link before the day ends.'}
+  - {type: paragraph, text: 'The worker who got it doubts that it is real.'}
   stem:
   - {type: paragraph, text: 'What does good phishing training have the worker do?'}
   answer:
@@ -597,7 +606,7 @@ items:
     - ['Ticket window', 'show times', '1']
     - ['Payroll desk', 'pay stubs', '2']
     - ['Lobby screen', 'a seat map', '1']
-    - ['Costume desk', 'cast phone numbers', '1']
+    - ['Costume desk', 'cast body measurements', '1']
   stem:
   - {type: paragraph, text: 'Which station is in the wrong tier?'}
   answer:
@@ -608,7 +617,7 @@ items:
       correct: true
       content:
       - {type: paragraph, text: 'Costume desk'}
-      feedback: 'Cast members’ phone numbers are personal details, so it belongs in tier 2.'
+      feedback: 'Cast members’ measurements are personal details, so it belongs in tier 2.'
     - id: b
       correct: false
       content:
@@ -1152,7 +1161,10 @@ items:
     lo: [2.3.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'At night people cut across a plant nursery’s open yard, where fuel and stock are kept.'}
+  - type: excerpt
+    title: 'Site notes: plant nursery'
+    body:
+    - {type: paragraph, text: 'Front: shop door on the street. East side: an open yard holding stock and fuel, with a lane beyond. At night people cut across the yard from the lane.'}
   stem:
   - {type: paragraph, text: 'Which control marks the boundary and blocks that shortcut?'}
   answer:
@@ -1413,7 +1425,12 @@ items:
     lo: [2.3.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A clinic’s server closet is locked and five staff hold keys. Drives have twice gone missing from it, and nobody can say who had been inside. There is $200 to spend: a second lock costs $90 and a camera over the door $160.'}
+  - {type: paragraph, text: 'A clinic’s server closet is locked and five staff hold keys. Drives have twice gone missing, and nobody can say who had been inside. There is $200 to spend.'}
+  - type: table
+    columns: ['Proposal', 'Cost']
+    rows:
+    - ['A second lock on the door', '$90']
+    - ['A camera over the door', '$160']
   stem:
   - {type: paragraph, text: 'Which should the clinic buy, and why?'}
   answer:
@@ -1502,7 +1519,12 @@ items:
     lo: [2.3.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A firm’s card reader refuses badges that are not on its list. A worker left last week, kept their badge and is still on the list.'}
+  - {type: paragraph, text: 'A firm’s card reader refuses badges that are not on its list. Badge 14 belongs to a worker who left last week and kept it.'}
+  - type: table
+    columns: ['Badge', 'Doors cleared', 'On list']
+    rows:
+    - ['12', 'front, stock', 'yes']
+    - ['14', 'front, lab', 'yes']
   stem:
   - {type: paragraph, text: 'What can the former worker still do?'}
   answer:
@@ -1584,7 +1606,10 @@ items:
     lo: [2.3.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A colleague wants a UPS for a garden shop’s label printer. In an outage the staff write labels by hand until power returns, and nothing is lost.'}
+  - type: excerpt
+    title: 'Purchase request'
+    body:
+    - {type: paragraph, text: 'Item: UPS for the garden shop’s label printer. In an outage staff write labels by hand until power returns, and nothing is lost.'}
   stem:
   - {type: paragraph, text: 'What is the sound advice?'}
   answer:
@@ -1672,7 +1697,10 @@ items:
     lo: [2.3.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A library’s catalog server sits on a UPS that can run it for 30 minutes. Desk computers reach it through a network switch in another room, plugged into the wall. Outages last about 10 minutes, and the desk computers have batteries.'}
+  - type: excerpt
+    title: 'Library network notes'
+    body:
+    - {type: paragraph, text: 'The catalog server is on a UPS that can run it for 30 minutes. Desk computers have batteries and reach the server through a switch in another room, plugged into the wall. Outages last about 10 minutes.'}
   stem:
   - {type: paragraph, text: 'What happens to the catalog at the desk in an outage?'}
   answer:
@@ -1712,7 +1740,12 @@ items:
     lo: [2.3.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'Two fixes cost $100 each: a loose lock on a cupboard of spare mugs, and a lock for an open cabinet of staff medical files.'}
+  - {type: paragraph, text: 'A firm can fund both fixes, one this week and one next month.'}
+  - type: table
+    columns: ['Fix', 'Cost', 'Holds']
+    rows:
+    - ['Cupboard lock', '$100', 'spare mugs']
+    - ['Cabinet lock', '$100', 'staff medical files']
   stem:
   - {type: paragraph, text: 'Which fix comes first, and why?'}
   answer:
@@ -1879,7 +1912,10 @@ items:
     lo: [2.3.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A lobby PC holding booking records has its USB storage ports disabled and is cabled to the counter. Its side panel lifts off by hand.'}
+  - type: excerpt
+    title: 'Lobby PC check'
+    body:
+    - {type: paragraph, text: 'Holds: booking records. USB storage ports: disabled. Cable: fixed to the counter. Side panel: lifts off by hand.'}
   stem:
   - {type: paragraph, text: 'What can a visitor left alone with it still do?'}
   answer:

@@ -19,10 +19,13 @@ def _rows(printed, pattern):
     return [(row["n"], re.search(pattern, row["text"])) for row in _block(printed, "log")["rows"]]
 
 
-def _longer_than(printed):
-    """The one opening that lasts longer than the printed limit."""
-    limit = int(re.search(r"longer than (\d+) seconds", printed.passage[0]["text"]).group(1))
-    (number,) = [n for n, row in _rows(printed, r"open (\d+)s") if int(row.group(1)) > limit]
+def _no_read(printed):
+    """The one opening with no badge read on a door that needs one."""
+    (number,) = [
+        n
+        for n, row in _rows(printed, r"(no badge read|badge \d+), door")
+        if row.group(1) == "no badge read"
+    ]
     return _option(printed, f"Row {number}")
 
 
@@ -63,4 +66,4 @@ def _long_single(printed):
     return _option(printed, f"Row {number}")
 
 
-CHECKS = {"s33": _longer_than, "s34": _true_order, "s39": _unaccounted, "s44": _long_single}
+CHECKS = {"s33": _no_read, "s34": _true_order, "s39": _unaccounted, "s44": _long_single}
