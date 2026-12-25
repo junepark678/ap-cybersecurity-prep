@@ -17,6 +17,7 @@ from apcy.trainer.templates.cy.solvers import topic_5_4 as solvers
 from apcy.verify.helpers import keys
 
 SKILL = "cy-5-4"
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 
 def _pair(encrypt: str, decrypt: str) -> str:
@@ -296,9 +297,10 @@ TEMPLATES = [
         exchange,
         solvers.exchange,
         est_seconds=45,
-        lo=("5.4.A", "5.3.A"),
+        lo=("5.4.A",),
         code="2.A",
         drill="key-exchange",
+        author=AUTHOR,
     ),
     Template(
         "t2",
@@ -310,5 +312,6 @@ TEMPLATES = [
         lo=("5.4.B",),
         code="2.C",
         drill="keyspace",
+        author=AUTHOR,
     ),
 ]

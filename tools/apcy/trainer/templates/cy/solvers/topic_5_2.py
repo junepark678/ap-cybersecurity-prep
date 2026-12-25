@@ -69,7 +69,7 @@ def digits(q: Printed) -> str:
 def change(q: Printed) -> str:
     line, command = _block(q).splitlines()
     rights, _, _ = _listing(line)
-    match = re.fullmatch(r"chmod (\S+) lessons\.bin", command)
+    match = re.fullmatch(r"chmod (\S+) \S+", command)
     spec = match[1]
     if re.fullmatch(r"[0-7]{3}", spec):
         rights = [_for_digit(digit) for digit in spec]
@@ -98,7 +98,7 @@ def access(q: Printed) -> str:
             name for name, held in zip(CLASSES, rights) if action[:1].replace("e", "x") in held
         ]
         if len(names) == 1:
-            return f"{names[0]} only"
+            return f"{names[0]} alone"
         return f"{', '.join(names[:-1])} and {names[-1]}"
     words = lines[1].split()
     if words[0] != "Caller" or words[2] != "groups":

@@ -11,7 +11,7 @@ from fractions import Fraction
 from apcy.trainer.template import Printed
 
 LINE = re.compile(
-    r"Jun 14 (\d\d:\d\d:\d\d) desk-01 login: (Failed|Accepted) password for (\w+) from ([\d.]+)"
+    r"Jun 14 (\d\d:\d\d:\d\d) \S+ login: (Failed|Accepted) password for (\w+) from ([\d.]+)"
 )
 
 

@@ -17,11 +17,13 @@ from apcy.drills.network import NETWORK, POLICY, SEPARATOR
 from apcy.drills.network import read as drill_read
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Reject, Template, paragraph, table
-from apcy.trainer.templates.cy._drill import drawn
+from apcy.trainer.templates.cy._drill import drawn, local
 from apcy.trainer.templates.cy.solvers import topic_3_4 as solvers
 from apcy.verify.helpers import firewall as fw
 
 SKILL = "cy-3-4"
+NAMES = {"10.42.": "10.63."}  # unit 3's block in registry/scenarios.yaml
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 TOTALS = {"easy": (4,), "medium": (5,), "hard": (7, 8)}  # rows in a trace table
 SWAP_ROWS = {"medium": 5, "hard": 6}
 PORTS = (22, 53, 80, 123, 443, 993, 8080, 8443)  # the drill's
@@ -126,6 +128,7 @@ def _trace_table(rng: Random, total: int, position: int, plain: bool) -> str:
     raise Reject("no table without an unreachable row")
 
 
+@local(NAMES)
 def packet_trace(rng: Random, level: str) -> Draft:
     rank = rng.randint(1, 4)  # of the key's rule number among the four offered
     total = rng.choice(TOTALS[level])
@@ -200,6 +203,7 @@ def _move(rng: Random, level: str, decides: bool):
     raise Reject("no drill draw gives this kind of move")
 
 
+@local(NAMES)
 def rule_order(rng: Random, level: str) -> Draft:
     decides = rng.random() < 0.5
     body, task, packet, rules, moving, target = _move(rng, level, decides)
@@ -290,6 +294,7 @@ def _template(key: str, levels: tuple[str, ...], draw, solve, seconds: int, dril
         lo=("3.4.B",),
         code="2.C",
         drill=drill,
+        author=AUTHOR,
     )
 
 

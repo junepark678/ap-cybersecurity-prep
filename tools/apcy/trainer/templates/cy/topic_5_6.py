@@ -16,6 +16,7 @@ from apcy.trainer.templates.cy.solvers import topic_5_6 as solvers
 from apcy.verify.helpers import indicators, logs
 
 SKILL = "cy-5-6"
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 ATTACKS = {
     "SQL injection": "SQL injection shows a quote character together with a database keyword.",
@@ -217,5 +218,6 @@ TEMPLATES = [
         lo=("5.6.E",),
         code="3.D",
         drill="request-class",
+        author=AUTHOR,
     )
 ]
