@@ -389,7 +389,7 @@ PLACES = (
     "Juniperfold Studios",
 )
 MEMBERS = (*ACCOUNTS, "lsorensen", "dkeane", "ptehrani", "mgreco")
-GROUPS = ("claims", "billing", "audit", "temps", "leads", "interns", "support", "finance")
+GROUPS = ("clerks", "billing", "audit", "temps", "leads", "interns", "support", "finance")
 FOLDERS = ("Claims", "Payroll", "Reports", "Rosters", "Designs")
 POLICY = (
     "gives each account the most that any of its groups allows, and edit includes read. A deny "
@@ -477,9 +477,9 @@ def _who_can_edit(rng: Random, level: str) -> Draft:
         if kind == "denied":
             said, trap = f"{said} A deny row wins over an edit row.", "gut-over-rule"
         elif kind == "other" and any((g, other) in rows and rows[g, other] == "edit" for g in held):
-            said, trap = f"{said} Its edit row is for {other}.", "gut-over-rule"
+            said = f"{said} Its edit row is for {other}."
         elif _access(rows, held, folder) == READ:
-            said, trap = f"{said} Reading is not editing.", "gut-over-rule"
+            said = f"{said} Reading is not editing."
         options.append(Option(name, said, False, trap))
     return Draft(
         stem=[
@@ -553,6 +553,12 @@ def _two_folders(rng: Random, level: str) -> Draft:
             continue
         if [_access(rows, after, f) for f in folders] != truth:
             continue
+        # At the medium level a deny row stands for one of the two folders, for a group of the
+        # account or for another: whose row it is has to be looked up.
+        if level == "medium" and not any(
+            rows.get((g, f)) == "deny" for g, f in rows if f in folders
+        ):
+            continue
         # Joining must matter in one of the two folders.
         if joined and truth == [_access(rows, mine, f) for f in folders]:
             continue
@@ -578,7 +584,8 @@ def _two_folders(rng: Random, level: str) -> Draft:
     for picked in ((0,), (1,), (0, 1)):
         levels = [claimed[i] if i in picked else truth[i] for i in (0, 1)]
         said = " ".join(f"{why[i]} {ACCESS_SLIPS[how[i][0]]}" for i in picked)
-        options.append(Option(words_for(levels), said, False, "gut-over-rule"))
+        against = any(how[i][0] in ("nodeny", "strict") for i in picked)
+        options.append(Option(words_for(levels), said, False, "gut-over-rule" if against else None))
     asked = f"Work out what {who} gets in {folders[0]} and in {folders[1]}"
     if joined:
         tail = [
@@ -662,6 +669,10 @@ def _join(rng: Random) -> Draft:
 
     def told(group: str) -> str:
         said = f"Joining {group}: {_changed(before, after[group])}."
+        if after[group][wanted] == EDIT:
+            return f"{said} Reading was all that was asked for."
+        if after[group] != goal and after[group][wanted] == READ:
+            return f"{said} Only {wanted} was to change."
         if after[group][wanted] != NOTHING:
             return said
         if any(rows.get((g, wanted)) == "deny" for g in held):
@@ -673,7 +684,7 @@ def _join(rng: Random) -> Draft:
     if works:
         key = right[0]
         options = [Option(key, told(key), True)]
-        options += [Option(g, told(g), False, "gut-over-rule") for g in offered if g != key]
+        options += [Option(g, told(g)) for g in offered if g != key]
         options.append(Option(NO_JOIN, f"One does. {told(key)}"))
         explanation = told(key)
     else:
@@ -685,13 +696,14 @@ def _join(rng: Random) -> Draft:
                 "whatever the account joins."
             )
         options = [Option(NO_JOIN, explanation, True)]
-        options += [Option(g, told(g), False, "gut-over-rule") for g in offered]
+        options += [Option(g, told(g)) for g in offered]
     return Draft(
         stem=[
             paragraph(f"{rng.choice(PLACES)} {POLICY}"),
             *_group_tables(rng, members, rows),
             paragraph(
-                f"{who} needs to read {wanted}. Nothing else about the account's access may change."
+                f"{who} needs to read {wanted}, not edit it. Nothing else about the account's "
+                "access may change."
             ),
             paragraph(JOIN_QUESTION),
         ],

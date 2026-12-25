@@ -744,7 +744,7 @@ def imported_modules(path: Path) -> set[str]:
 
 def test_port_solvers_import_nothing_that_made_a_key():
     solvers = [path for path in SOLVERS.glob("*.py") if path.name != "__init__.py"]
-    assert len(solvers) == 5
+    assert len(solvers) == 8
     drawing = {path for path in (engine.TEMPLATE_ROOT / "cy").glob("*.py")}
     drawing = {path.resolve() for path in drawing if path.name != "__init__.py"}
     for path in solvers:

@@ -193,7 +193,9 @@ def groups(q: Printed) -> list[str]:
         raise ValueError(f"unknown question: {question}")
     ((who, held),) = members.items()
     folder = re.fullmatch(
-        rf"{who} needs to read (\w+)\. Nothing else about the account's access may change\.", said
+        rf"{who} needs to read (\w+), not edit it\. Nothing else about the account's "
+        r"access may change\.",
+        said,
     )[1]
     if (folder, "read") in _all(rows, held):
         raise ValueError("the account reads it already")
