@@ -1,0 +1,230 @@
+schema_version: 1
+skill: sat-m-gt-03
+items:
+  - id: sat-m-gt-03-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/triangle.svg
+        sha256: 4f95b631beb24e7832a40fd735a72922d97ddb1d21fc80caee83d699bd8f6ec3
+        alt: 'A right triangle PQR with all three sides labeled.'
+        long_description: 'Triangle PQR has a right angle at Q. Side PQ is labeled 15, side QR is labeled 8, and side RP is labeled 17.'
+      - {type: paragraph, text: 'In the figure, what is the value of \(\sin P\)?'}
+    answer:
+      kind: numeric
+      accept: ['8/17']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '15/17', trap: ratio-mixed, feedback: 'This is the cosine of angle P: side PQ touches the angle.'}
+        - {value: '8/15', trap: ratio-mixed, feedback: 'This is the tangent of angle P. The sine divides by the hypotenuse, 17.'}
+        - {value: '17/8', trap: ratio-mixed, feedback: 'The fraction is upside down. A sine is never more than 1.'}
+    explanation:
+      - {type: paragraph, text: 'Seen from P, the opposite side is QR, 8, and the hypotenuse is RP, 17:'}
+      - {type: math-display, tex: '\sin P = \frac{8}{17}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s01'}
+  - id: sat-m-gt-03-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/altitude.svg
+        sha256: 75fdc6d9d4ddae5295b01f9b55574064d9ab594672dadba8ac6a7a8ae9355b43
+        alt: 'A right triangle ABC with a segment from C to side AB at a right angle.'
+        long_description: 'Triangle ABC has a right angle at C. Point D lies on side AB, and segment CD meets AB at a right angle. Segment AD is labeled 3.6 and segment DB is labeled 6.4.'
+      - {type: paragraph, text: 'In the figure, what is the length of \(AC\)?'}
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '4.8', trap: wrong-quantity, feedback: 'This is the length of CD, the segment inside the triangle. AC is a side.'}
+        - {value: '8', trap: wrong-quantity, feedback: 'This is the length of BC, the side next to the longer part, DB.'}
+        - {value: '3.6', trap: wrong-quantity, feedback: '3.6 is the length of AD, only part of the way along the bottom.'}
+    explanation:
+      - {type: paragraph, text: 'Triangle ADC has the angle A and a right angle, as triangle ACB does, so the two are similar. AB is 3.6 + 6.4 = 10:'}
+      - {type: math-display, tex: '\frac{AC}{10} = \frac{3.6}{AC}'}
+      - {type: math-display, tex: 'AC^2 = 36, \quad AC = 6'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s02'}
+  - id: sat-m-gt-03-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/roof.svg
+        sha256: 2a2b01dc1663c0cb63f8ab5466a8fec8635e5a314d39035c820cce4870cdae58
+        alt: 'A right triangle ABC with side AB along the bottom and an angle marked at A.'
+        long_description: 'Triangle ABC has a right angle at C, the top vertex. Side AB, along the bottom, is labeled 10. The angle at A, between sides AB and AC, is labeled x°.'
+      - {type: paragraph, text: 'Which expression is equal to the length of side \(BC\) in the figure?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '10\sin x^\circ'}], feedback: 'BC faces the angle at A and AB is the hypotenuse, so sine times 10.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '10\cos x^\circ'}], trap: ratio-mixed, feedback: 'This is AC, the side that touches the angle at A.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '\frac{10}{\sin x^\circ}'}], trap: ratio-mixed, feedback: 'This divides 10 by the sine. BC is shorter than 10, and this is longer.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '\frac{10}{\cos x^\circ}'}], trap: ratio-mixed, feedback: 'This would be the hypotenuse if 10 were the side touching the angle. 10 is the hypotenuse.'}
+    explanation:
+      - {type: paragraph, text: 'The sine of the angle at A is BC divided by AB:'}
+      - {type: math-display, tex: '\sin x^\circ = \frac{BC}{10}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s03'}
+  - id: sat-m-gt-03-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A wire runs from the top of a vertical pole 12 meters tall to a point on level ground 9 meters from the foot of the pole. Another 1.5 meters of wire is used to tie the two ends.'}
+      - {type: paragraph, text: 'How many meters of wire are used in all?'}
+    answer:
+      kind: numeric
+      accept: ['16.5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '15', trap: wrong-quantity, feedback: 'This is the length from the top of the pole to the ground point. The ties take 1.5 meters more.'}
+        - {value: '22.5', trap: pythagoras-slip, feedback: 'The height and the distance were added. The wire goes straight across.'}
+        - {value: '13.5', trap: wrong-quantity, feedback: 'This is the pole and the ties. The wire runs out to a point 9 meters away.'}
+    explanation:
+      - {type: paragraph, text: 'The pole and the ground meet at a right angle, so the wire between them is'}
+      - {type: math-display, tex: '\sqrt{12^2 + 9^2} = 15'}
+      - {type: paragraph, text: 'and with the ties 16.5 meters are used.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s04'}
+  - id: sat-m-gt-03-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A box shaped like a rectangular solid is 3 inches wide, 4 inches deep, and 12 inches tall.'}
+      - {type: paragraph, text: 'What is the length, in inches, of the longest straight rod that fits inside the box?'}
+    answer:
+      kind: numeric
+      accept: ['13']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '5', trap: wrong-quantity, feedback: 'This is the diagonal of the bottom. A rod can also lean up to the top corner.'}
+        - {value: '19', trap: pythagoras-slip, feedback: 'The three lengths were added. The rod goes straight across.'}
+        - {value: '12', trap: wrong-quantity, feedback: 'A rod standing straight is not the longest. It can lean.'}
+    explanation:
+      - {type: paragraph, text: 'The diagonal of the bottom is 5. That diagonal and a 12-inch edge meet at a right angle, and the rod runs from corner to opposite corner:'}
+      - {type: math-display, tex: '\sqrt{5^2 + 12^2} = 13'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s05'}
+  - id: sat-m-gt-03-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'An isosceles triangle has two sides of length 13 and a third side of length 10.'}
+      - {type: paragraph, text: 'What is the area of the triangle?'}
+    answer:
+      kind: numeric
+      accept: ['60']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '65', trap: wrong-quantity, feedback: 'A side of 13 was used as the height. The height meets the base at a right angle.'}
+        - {value: '120', trap: wrong-quantity, feedback: 'The one half in the area of a triangle was left out.'}
+        - {value: '12', trap: wrong-quantity, feedback: '12 is the height. The question asks for the area.'}
+    explanation:
+      - {type: paragraph, text: 'The height to the side of 10 cuts it into halves of 5, so the height is'}
+      - {type: math-display, tex: '\sqrt{13^2 - 5^2} = 12'}
+      - {type: paragraph, text: 'and the area is half of 10 times 12, which is 60.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s06'}
+  - id: sat-m-gt-03-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 85
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A straight ramp rises 10 feet. The tangent of the angle it makes with the level ground is \(\frac{5}{12}\).'}
+      - {type: paragraph, text: 'What is the length of the ramp, in feet?'}
+    answer:
+      kind: numeric
+      accept: ['26']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '24', trap: wrong-quantity, feedback: 'This is the level distance under the ramp. The ramp itself is the hypotenuse.'}
+        - {value: '34', trap: pythagoras-slip, feedback: 'The rise and the level distance were added. Their squares add.'}
+        - {value: '25/6', trap: ratio-mixed, feedback: 'This multiplies the rise by the tangent. The level distance is the rise divided by it.'}
+    explanation:
+      - {type: paragraph, text: 'The level distance is 10 divided by 5/12, which is 24, and the ramp is the hypotenuse:'}
+      - {type: math-display, tex: '\sqrt{24^2 + 10^2} = 26'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s07'}
+  - id: sat-m-gt-03-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The two legs of a right triangle have lengths 9 and 40.'}
+      - {type: paragraph, text: 'What is the perimeter of the triangle?'}
+    answer:
+      kind: numeric
+      accept: ['90']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '41', trap: wrong-quantity, feedback: 'This is the third side. The perimeter takes all three.'}
+        - {value: '49', trap: wrong-quantity, feedback: 'Only the two legs were added.'}
+        - {value: '180', trap: wrong-quantity, feedback: 'This is the area, 9 times 40 divided by 2.'}
+    explanation:
+      - {type: paragraph, text: 'The third side is the hypotenuse:'}
+      - {type: math-display, tex: '\sqrt{9^2 + 40^2} = 41'}
+      - {type: math-display, tex: '9 + 40 + 41 = 90'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s08'}
+  - id: sat-m-gt-03-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The acute angles of a right triangle are \(A\) and \(B\), and \(\sin A = k\).'}
+      - {type: paragraph, text: 'Which expression is equal to \(\cos B\)?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'k'}], feedback: 'The side opposite A is the side that touches B, over the same hypotenuse.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '\sqrt{1 - k^2}'}], trap: ratio-mixed, feedback: 'This is the cosine of angle A, or the sine of angle B.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '\frac{1}{k}'}], trap: ratio-mixed, feedback: 'A cosine of an acute angle is less than 1, and this is more than 1.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '\frac{1}{\sqrt{1 - k^2}}'}], trap: ratio-mixed, feedback: 'This is the reciprocal of the cosine of angle A. It is more than 1.'}
+    explanation:
+      - {type: paragraph, text: 'The side that is opposite angle A is the side next to angle B, and both are divided by the hypotenuse.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_03:s09'}

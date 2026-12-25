@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="248" viewBox="0 0 388 248" role="img" font-family="sans-serif" font-size="14">
+<title>Right triangle PQR</title>
+<rect width="388" height="248" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="20" data-xmin="0" data-ymax="8">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle PQR</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="P" data-to="Q" x1="44" y1="208" x2="344" y2="208"/>
+<line class="segment" data-from="Q" data-to="R" x1="344" y1="208" x2="344" y2="48"/>
+<line class="segment" data-from="R" data-to="P" x1="344" y1="48" x2="44" y2="208"/>
+<polyline class="right-angle" data-at="Q" data-from="P" data-to="R" points="333,208 333,197 344,197"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="44" cy="208" r="3"/>
+<circle class="vertex" data-id="Q" cx="344" cy="208" r="3"/>
+<circle class="vertex" data-id="R" cx="344" cy="48" r="3"/>
+<text class="point-label" data-id="P" x="30.47" y="216.61">P</text>
+<text class="point-label" data-id="Q" x="356.35" y="219.59">Q</text>
+<text class="point-label" data-id="R" x="353.58" y="42.79">R</text>
+<text class="segment-label" data-from="P" data-to="Q" x="194" y="226">15</text>
+<text class="segment-label" data-from="Q" data-to="R" x="358" y="132">8</text>
+<text class="segment-label" data-from="R" data-to="P" x="187.41" y="119.65">17</text>
+</g>
+</g>
+</svg>

@@ -28,10 +28,18 @@ def drawn(families: Sequence[Callable], rng: Random) -> Draft:
     family = rng.choice(families)
     for _ in range(500):
         try:
-            return family(rng)
+            draft = family(rng)
         except Reject:
             continue
+        if not (isinstance(draft.answer, Numeric) and _printed(draft.answer.accept, draft.stem)):
+            return draft
     raise Reject(f"{family} gives nothing")
+
+
+def _printed(key, stem) -> bool:
+    """Whether a typed answer is a number the question already shows, so it can be copied."""
+    shown = (number(found) for found in re.findall(NUMBER, plain_text(stem)))
+    return Fraction(key) in shown
 
 
 def typed(key, slips, *, minimum: int = 2, negative: bool = False) -> Numeric:
