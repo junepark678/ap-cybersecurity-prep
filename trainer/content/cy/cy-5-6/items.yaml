@@ -661,7 +661,7 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Security knows, and the file has gone out"}]
+          content: [{type: paragraph, text: "Security knows, but the file has not been held back"}]
           feedback: "The rule reports and then lets the message through."
         - id: b
           correct: false
@@ -1055,7 +1055,7 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Keep the decoy where it is and carry on as before"}]
+          content: [{type: paragraph, text: "Leave the decoy where it is; nothing about it needs fixing"}]
           feedback: "Nobody should be opening a decoy, so a quiet one that still works is doing its job."
         - id: b
           correct: false
@@ -1286,7 +1286,7 @@ items:
           feedback: "It is an outgoing file with full account numbers, and the rule has no exception."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The pay stubs sent to staff are stopped before they arrive"}]
+          content: [{type: paragraph, text: "The pay stubs emailed to staff fail to reach their inboxes"}]
           feedback: "A stub shows four digits, not a full account number, so the rule does not apply to it."
         - id: c
           correct: false
