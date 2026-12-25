@@ -55,6 +55,99 @@ worked:
       - do: [{type: paragraph, text: "Supply “without purpose,” then compare. “Lazy” and “unemployed” describe an idle person, not an idle change, and nothing here is about being “calm.”"}]
         why: "The everyday meanings are offered first because they come to mind first."
     answer: [{type: paragraph, text: "pointless"}]
+more:
+  - level: easy
+    prompt:
+      - type: paragraph
+        text: "Our librarian’s hand is wonderfully ______: children who are only just learning to read can make out every word on her shelf labels."
+      - type: paragraph
+        text: "Which choice best completes the text?"
+      - type: paragraph
+        text: "1. elaborate"
+      - type: paragraph
+        text: "2. legible"
+      - type: paragraph
+        text: "3. hurried"
+      - type: paragraph
+        text: "4. small"
+    steps:
+      - do: [{type: paragraph, text: "Find what the colon explains: beginning readers can make out every word."}]
+        why: "After a colon the writer often says the blank over again in other words."
+      - do: [{type: paragraph, text: "Say your own word before reading the choices: easy to read."}]
+        why: "In an easy item your own word will sit very close to the answer."
+      - do: [{type: paragraph, text: "Test each choice. “Elaborate” lettering, with loops and flourishes, would slow a child down. “Hurried” writing is harder to read, not easier. “Small” suits labels, but nothing says that small words help a beginner."}]
+        why: "A choice can suit the object, here a label, and still do nothing for the clue."
+    answer: [{type: paragraph, text: "legible"}]
+  - level: medium
+    prompt:
+      - type: paragraph
+        text: "By the third rehearsal the director’s notes had grown short. She mentioned the late entrance once and moved on, having no wish to labor a point that the actors had plainly taken."
+      - type: paragraph
+        text: "As used in the text, “labor” most nearly means:"
+      - type: paragraph
+        text: "1. work hard for"
+      - type: paragraph
+        text: "2. give birth to"
+      - type: paragraph
+        text: "3. dwell on"
+      - type: paragraph
+        text: "4. hire workers for"
+    steps:
+      - do: [{type: paragraph, text: "Cover “labor” and read on: she had no wish to ______ a point that the actors had already taken."}]
+        why: "With the word hidden, the sentence has to tell you what it needs."
+      - do: [{type: paragraph, text: "Look at what she did instead: she mentioned it once and moved on."}]
+        why: "What someone does in place of a thing shows what the thing is. Here it is the opposite of saying it once."
+      - do: [{type: paragraph, text: "Supply “go on about,” then compare. “Work hard for” is a real sense, as in laboring for a cause, but she is not trying to win the point. The last two senses, about childbirth and about hiring, have nothing to act on here."}]
+        why: "The familiar senses of a word come to mind first, so each has to be tried in the sentence."
+    answer: [{type: paragraph, text: "dwell on"}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "The inspector wrote that the rope of the playground swing was damaged. It was, but consider what she found. Of its three strands two had parted, and the third was down to a few threads that a child of four could have broken with one good push. Her word was, if anything, ______."
+      - type: paragraph
+        text: "Which choice best completes the text?"
+      - type: paragraph
+        text: "1. charitable"
+      - type: paragraph
+        text: "2. precise"
+      - type: paragraph
+        text: "3. alarmist"
+      - type: paragraph
+        text: "4. technical"
+    steps:
+      - do: [{type: paragraph, text: "Read the last sentence alone. “Precise” and “alarmist” both seem possible."}]
+        why: "In a hard item the sentence with the blank does not settle it. Note what survives and go looking."
+      - do: [{type: paragraph, text: "Weigh the facts: two strands gone and the third nearly gone."}]
+        why: "The distance between the word “damaged” and the state of the rope is what the blank measures."
+      - do: [{type: paragraph, text: "Mark “if anything.” It says the word erred in one direction: it said too little."}]
+        why: "Small phrases of this kind often carry the direction of the whole sentence."
+      - do: [{type: paragraph, text: "Test each choice. “Precise” is tempting because the rope really was damaged, but true is not the same as exact. “Alarmist” says the word went too far. “Technical” is no judgment of how strong the word was. “Charitable” means kinder than the facts deserve."}]
+        why: "A statement can be true and still be too gentle. Here the stronger reading is the one the facts support."
+    answer: [{type: paragraph, text: "charitable"}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "The editor enjoyed the essay at first sight but doubted that it would suffer a second reading. Its best lines surprise a reader once, and the argument that ought to hold them together is thin."
+      - type: paragraph
+        text: "As used in the text, “suffer” most nearly means:"
+      - type: paragraph
+        text: "1. be harmed by"
+      - type: paragraph
+        text: "2. allow"
+      - type: paragraph
+        text: "3. feel pain during"
+      - type: paragraph
+        text: "4. survive"
+    steps:
+      - do: [{type: paragraph, text: "Find the editor’s worry: what pleases once may not please twice."}]
+        why: "The second sentence gives the reasons, and both are reasons to fear a closer look."
+      - do: [{type: paragraph, text: "Put each choice into the sentence and read what the editor would then doubt."}]
+        why: "With a doubt in the sentence, a choice can reverse the meaning without sounding wrong."
+      - do: [{type: paragraph, text: "“Be harmed by” suits the worry, but doubting that the essay would be harmed says the reverse of it."}]
+        why: "This is the trap: the choice has the right mood and the wrong direction."
+      - do: [{type: paragraph, text: "“Allow” is an old sense of “suffer,” but an essay does not give permission. An essay feels no pain. That leaves “survive”: the editor doubts that it would come through a second reading."}]
+        why: "A rare sense is right only if the sentence can use it."
+    answer: [{type: paragraph, text: "survive"}]
 traps:
   - id: usual-meaning
     wrong: "Taking the everyday meaning of a familiar word, such as reading a “sharp” rise as a pointed one."
