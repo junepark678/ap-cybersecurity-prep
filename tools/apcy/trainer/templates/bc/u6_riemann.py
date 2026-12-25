@@ -1077,7 +1077,7 @@ def _bounds(q) -> str:
         parts = [part.strip() for part in _value(content).split("<")]
         low = -mpmath.inf if parts[0] == "I" else mpmath.mpf(parts[0])
         high = mpmath.mpf(parts[-1])
-        if low < least and most < high:
+        if low <= least and most < high:
             right.append(name)
     return _one(right)
 
