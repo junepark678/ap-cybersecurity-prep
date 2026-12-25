@@ -1490,7 +1490,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "around; a"}], feedback: "A semicolon needs a complete sentence after it, and “a lens” is only a name.", trap: false-stop}
         - {id: b, correct: false, content: [{type: paragraph, text: "around. A"}], feedback: "After a period, “a lens” stands alone as a fragment.", trap: false-stop}
-        - {id: c, correct: false, content: [{type: paragraph, text: "around a"}], feedback: "Run together, the sentence says that cameras are built around a lens and never says what the pinhole camera manages without.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "around a"}], feedback: "Run together, the sentence says that cameras are built around a lens and never says what the pinhole camera manages without."}
         - {id: d, correct: true, content: [{type: paragraph, text: "around: a"}], feedback: "The words before the mark are a complete sentence that points to “the part,” and the colon names it."}
     explanation: [{type: paragraph, text: "“The part that most cameras are built around” leaves the reader waiting to hear its name. A colon delivers it."}]
     origin: {kind: authored, author: sonnet-5.6}
