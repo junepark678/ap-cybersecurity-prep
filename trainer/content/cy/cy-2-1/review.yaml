@@ -118,3 +118,13 @@ reviews:
   note: 'level: medium; recording cabinet openings and reviewing them addresses the undetected access
     by an authorized key holder; no unclear wording or missing fact.'
   ruling: null
+- item: cy-2-1-s04
+  rev: 1
+  hash: 0908669b7536da8eecd6cfbce6d036a15610d8333cfcd0c7b0578c02974ac581
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; bank-detail changes offer a direct financial payoff; the page does not say that
+    the changed details would route money to the crew, and it gives no benefit for changing public listings.'
+  ruling: null
