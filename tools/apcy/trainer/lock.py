@@ -85,9 +85,10 @@ def shipped_lock(root: Path, skill: Skill) -> dict[str, Any] | None:
 
 
 def _changes(
-    bank: Bank, skill: Skill, locked: dict[str, Any], report: Report, hint: str = ""
+    bank: Bank, skill: Skill, locked: dict[str, Any], report: Report, hint: str = "", behind=""
 ) -> None:
-    """What may not differ from the lock `locked`."""
+    """What may not differ from the lock `locked`. `behind` is the other reason something of it can
+    be missing."""
     now = current(skill)
     lines = {item.id: item for item in skill.items}
     path = f"{skill.path}/lock.json"
@@ -95,7 +96,8 @@ def _changes(
         new = now["items"].get(item_id)
         if new is None:
             if not any(entry["id"] == item_id for entry in bank.withdrawn):
-                report.add(path, f"removed without a row in trainer/withdrawn.yaml{hint}", item_id)
+                message = f"removed without a row in trainer/withdrawn.yaml{behind}{hint}"
+                report.add(path, message, item_id)
         elif not isinstance(new["rev"], int) or new["rev"] < row["rev"]:
             report.add(path, f"rev is below the locked rev {row['rev']}{hint}", item_id)
         elif new["hash"] != row["hash"] and new["rev"] == row["rev"]:
@@ -112,7 +114,8 @@ def _changes(
         name = f"{skill.id}-{key}"
         if new is None:
             if not any(entry["id"].startswith(name) for entry in bank.withdrawn):
-                report.add(path, f"template is locked but no longer produces variants{hint}", name)
+                message = f"template is locked but no longer produces variants{behind}{hint}"
+                report.add(path, message, name)
         elif new["version"] < row["version"] or (new != row and new["version"] == row["version"]):
             report.add(path, f"output changed; raise VERSION above {row['version']}{hint}", name)
 
@@ -149,7 +152,8 @@ def write_lock(bank: Bank, skill: Skill) -> Report:
             "cannot read lock.json on the main branch, so every locked id counts as shipped"
         )
         shipped = skill.lock or {}
-    _changes(bank, skill, shipped, report)
+    behind = ", or merge main, if it was added there (run `git fetch` first)"
+    _changes(bank, skill, shipped, report, behind=behind)
     path = skill.directory / "lock.json"
     if report.problems or not (skill.items or path.exists()):
         return report

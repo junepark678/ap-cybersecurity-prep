@@ -122,6 +122,7 @@ def test_an_id_on_main_is_held_even_without_the_lock_file(tree: Tree) -> None:
     refused = tree.lock(SKILL)
     assert any(f"{SKILL}-s01: the passage, stem" in line for line in refused)
     assert any(f"{SKILL}-s02: removed without a row" in line for line in refused)
+    assert any("or merge main, if it was added there (run `git fetch`" in line for line in refused)
     assert not (tree.directory(SKILL) / "lock.json").exists()
 
 
