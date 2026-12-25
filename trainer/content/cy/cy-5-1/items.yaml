@@ -463,7 +463,7 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "From the USB stick"}]
+          content: [{type: paragraph, text: "From the copy on the stick"}]
           feedback: "The copy was made as plain files. Anyone who plugs in the stick can open them."
         - id: b
           correct: false
@@ -830,7 +830,7 @@ items:
           feedback: "Reading and sending mail needs no administrator rights."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The dentist’s reading of patient charts"}]
+          content: [{type: paragraph, text: "The dentist’s chart reading"}]
           feedback: "Opening a chart depends on permission to the file, not on being an administrator."
         - id: c
           correct: true
@@ -938,7 +938,7 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The password file on the web server"}]
+          content: [{type: paragraph, text: "The server’s password file"}]
           feedback: "A browser script runs on the reader’s computer, away from the server’s files."
           trap: wrong-route
         - id: b
@@ -985,8 +985,8 @@ items:
           feedback: "By 10:52 the comment was gone, so the page no longer carried it."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The four browsers in the log"}]
-          feedback: "A stored script reaches views made while it is stored, not those before or after."
+          content: [{type: paragraph, text: "aeze’s and srao’s"}]
+          feedback: "aeze came before the comment was posted, and mgreco came while it was still there."
           trap: one-guard
         - id: c
           correct: true
@@ -1092,7 +1092,7 @@ items:
           feedback: "The path goes down and back twice and never climbs above public."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "img/../../notes.txt"}]
+          content: [{type: paragraph, text: "img/../../docs/notes.txt"}]
           feedback: "img climbs back to public, and the second ../ climbs on to /srv/shop."
     explanation:
       - {type: paragraph, text: "Count the net climb, not the number of ../ segments: a path leaves the folder once it goes higher than where it started."}
@@ -1275,7 +1275,7 @@ items:
           trap: whose-rights
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Run a script in other members’ browsers"}]
+          content: [{type: paragraph, text: "Run scripts for other members"}]
           feedback: "SQL changes database instructions. A browser script is a different weakness."
           trap: wrong-route
         - id: c
@@ -1331,5 +1331,360 @@ items:
           trap: whose-rights
     explanation:
       - {type: paragraph, text: "An injection borrows the database account of the page it enters, and no other."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A florist suspects its site puts saved reviews into the page as markup instead of as plain text. It has a test copy of the site."}
+    stem:
+      - {type: paragraph, text: "Which check on the test copy would settle that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Save a review with a bold tag and see whether the word turns bold"}]
+          feedback: "If the word is bold, the browser read the tag as markup, so a script tag would be read too."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Save a review with an apostrophe and see whether the page errors"}]
+          feedback: "That probes how text reaches the database. It says nothing about how the page shows it."
+          trap: wrong-route
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Save a very long review and see whether the site keeps running"}]
+          feedback: "Length tests a buffer. It does not show how tags are treated."
+          trap: wrong-route
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Search the server’s access log for requests that contain ../"}]
+          feedback: "That looks for traversal attempts in paths."
+          trap: wrong-route
+    explanation:
+      - {type: paragraph, text: "To learn how a page treats saved text, give it harmless markup and look at what comes back."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A vendor says that an overlong entry “just crashes the kiosk, so member data is safe.” The kiosk program has an unchecked buffer and may read and change the member file."}
+    stem:
+      - {type: paragraph, text: "What is wrong with the vendor’s statement?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A crash from an overflow wipes the files the program had open"}]
+          feedback: "A crash stops the program. It does not by itself erase its files."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "An overflow makes the database carry out the entry as a query"}]
+          feedback: "That is injection into a database command, a different weakness."
+          trap: wrong-route
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as a program that has crashed can do no further harm"}]
+          feedback: "A crash is one possible outcome. A crafted entry can instead take over what the program does."
+          trap: one-guard
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "An overflow can run an intruder’s code that changes the file"}]
+          feedback: "Code placed through an overflow runs with the program’s rights, which include that file."
+    explanation:
+      - {type: paragraph, text: "Overflow can end in a crash or in code the intruder chose. The second reaches whatever the program may."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s38
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "Four findings come out of a review of a community center’s site."}
+    stem:
+      - {type: paragraph, text: "Which finding puts confidentiality at risk?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "One request can freeze the ticket program for hours"}]
+          feedback: "A program that cannot be used is a loss of availability."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A stored script can swap the printed opening hours"}]
+          feedback: "Altering what the page says harms integrity."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A request can fetch the file of staff home addresses"}]
+          feedback: "Private data would be read by someone who should not see it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A volunteer account can rewrite the raffle results"}]
+          feedback: "Unapproved changes harm integrity."
+    explanation:
+      - {type: paragraph, text: "Ask what would happen to the data: read, changed or made unusable."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "An accounting office rates findings by this rule, and judges misuse by its own staff unlikely."}
+      - type: list
+        style: unordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+      - type: table
+        columns: ["No.", "Data", "State"]
+        rows:
+          - ["1", "card numbers", "public, probed daily"]
+          - ["2", "salaries", "open to all staff"]
+          - ["3", "menu plans", "open to all staff"]
+          - ["4", "event flyers", "short key"]
+    stem:
+      - {type: paragraph, text: "Which finding rates moderate?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Finding 1"}]
+          feedback: "Card numbers are regulated and daily probing makes misuse highly likely, which is high."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Finding 2"}]
+          feedback: "Salaries are sensitive and loosely held, and misuse is unlikely."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Finding 3"}]
+          feedback: "Menu plans are less sensitive, so loose access still rates low."
+          trap: one-guard
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Flyers are less sensitive, so a short key still rates low."
+          trap: one-guard
+    explanation:
+      - {type: paragraph, text: "Moderate needs both a sensitive kind of data and a weak safeguard, without the high likelihood that would raise it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "A clinic fixes findings by rating, highest first, using this rule."}
+      - type: list
+        style: unordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+      - type: list
+        style: ordered
+        items:
+          - "Patient scans, weak encryption, on a disk in a locked safe"
+          - "Public blog drafts, anyone may edit, probed hourly"
+          - "Patient portal open to injection, probed daily"
+          - "Staff birthdays, open to all staff"
+    stem:
+      - {type: paragraph, text: "Which finding is fixed first?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Finding 1"}]
+          feedback: "Scans are regulated, but a disk in a locked safe is unlikely to be misused, so this is moderate."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Finding 2"}]
+          feedback: "Probing is frequent, but draft blog posts are less sensitive, which rates low."
+          trap: one-guard
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Finding 3"}]
+          feedback: "Patient data is regulated and a portal probed daily is highly likely to be misused: high."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Birthdays are personal data with loose access, which rates moderate."
+    explanation:
+      - {type: paragraph, text: "A high rating takes both sensitive data and a high chance of misuse. Either one alone does not reach it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s41
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "A counseling service rates a finding moderate: session notes sit in a folder that each staff member can open. It judges misuse unlikely. It rates by this rule."}
+      - type: list
+        style: unordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+    stem:
+      - {type: paragraph, text: "Which new fact would raise the rating to high?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The folder is found to hold clients’ card numbers as well"}]
+          feedback: "That adds sensitive data but leaves the chance of misuse where it was."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A second copy of the folder is found with the same access"}]
+          feedback: "Two loosely held copies are still held by trusted staff. The likelihood has not risen much."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The folder is found to hold twice as many notes as thought"}]
+          feedback: "More notes raise the damage a leak would do, not the chance of one."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "A link that opens the folder is found on a public forum"}]
+          feedback: "Anyone who reads the forum can now reach the notes, so misuse becomes highly likely."
+    explanation:
+      - {type: paragraph, text: "The data is already sensitive. What separates moderate from high here is how likely misuse is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "A finding about a gardening club’s site is written up like this:"}
+      - type: list
+        style: ordered
+        items:
+          - "Asset: members’ sign-in tokens"
+          - "Weakness: comments shown as page markup"
+          - "Attack it allows: SQL injection"
+          - "Harm: an intruder could use a member’s session"
+    stem:
+      - {type: paragraph, text: "Which line is wrong?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Line 1"}]
+          feedback: "The tokens are what the weakness puts at risk."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Line 2"}]
+          feedback: "Showing comments as markup is a real weakness and fits the harm."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Line 3"}]
+          feedback: "Text shown as markup allows cross-site scripting. SQL injection is aimed at a database command."
+          trap: wrong-route
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Line 4"}]
+          feedback: "A stolen token lets someone act as the member."
+    explanation:
+      - {type: paragraph, text: "A written finding should hang together: the weakness named must be the one the attack uses."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s43
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "A note in a review reads: “A shared folder at the sports club can be opened by each staff member.” No rating has been given."}
+    stem:
+      - {type: paragraph, text: "Which missing fact is needed first to rate it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Whether any staff member has complained"}]
+          feedback: "Complaints are not part of a risk rating."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "What the files in that folder contain"}]
+          feedback: "Whether loose access is a moderate or a low matter turns on how sensitive the data is."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Which staff member first shared it"}]
+          feedback: "Who shared it does not change what is exposed."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "How many files the folder holds now"}]
+          feedback: "A count says nothing about how sensitive they are."
+    explanation:
+      - {type: paragraph, text: "A rating starts from the data: its sensitivity, then how likely misuse is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "A script saved on a climbing gym’s site sends each viewing member’s sign-in token to an intruder. With one of those sessions, the intruder moves the member’s lesson to another day."}
+    stem:
+      - {type: paragraph, text: "Which security properties have been harmed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Confidentiality and integrity"}]
+          feedback: "The token was read by someone outside, and a booking was changed without permission."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality and availability"}]
+          feedback: "The lesson still exists and can be seen. It was changed, not made unusable."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Integrity and availability"}]
+          feedback: "This leaves out the token, which an outsider now holds."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality and nothing more"}]
+          feedback: "A moved lesson is an unapproved change, so integrity is harmed too."
+          trap: one-guard
+    explanation:
+      - {type: paragraph, text: "One attack can harm more than one property. Name each from what happened to the data."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
