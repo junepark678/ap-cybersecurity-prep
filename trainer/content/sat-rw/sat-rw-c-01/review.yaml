@@ -829,3 +829,551 @@ reviews:
   agrees: true
   note: ''
   ruling: null
+- item: sat-rw-c-01-s91
+  rev: 1
+  hash: 972f561af28f4a76eb11793b3895bccc2bb9fd72669784989a24f46d0953de34
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s92
+  rev: 1
+  hash: 6a7bce0811c3c7ded6959e8ffd60f1cc6967da9547a1291f0e4235f9f9e1e163
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s93
+  rev: 1
+  hash: 0a10b71bee86490f4f5cefad342d0a64ce0550af0ee209a12657d0618febd315
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s94
+  rev: 1
+  hash: 53ea7dc04b45627303a66d5b95f7b640d68819abc8b77fdbd2dd53e65ec322cc
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s97
+  rev: 1
+  hash: 8279d9412d93dd51ad4abe28309f1c7285028f734a2e147e1bf6487bd95b585b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s98
+  rev: 1
+  hash: 22fe28494bf95c76fbc4722e59c561ae3121e6ee85aefcf9eba9e9d3a0f4b02a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s99
+  rev: 1
+  hash: 5dbf2e40bbf72ef8f3f49c507dd820e1350558baa18cf90f8991f1f12a408656
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s100
+  rev: 1
+  hash: ce3c6c0baf23a344573919d7b22fdd481f0fa3675e5bffbef8defb7dbe8f4e95
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s101
+  rev: 1
+  hash: 7a5be569cb59b5b9070cc2c1697ad685466b084f6652edd31f06a9beb14f66d2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s108
+  rev: 1
+  hash: 43434007a632ec91bbd602cba9069d097376a8dced473dcfef0ec966ff33c861
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The teacher leaves to luck only which day and which two people. Eight people and seven weekdays
+      mean that some two must share one, so a shared day was certain and no coincidence.
+- item: sat-rw-c-01-s111
+  rev: 1
+  hash: 23fb62b3fcdb12a8b7a32deb053ac62a7aca7570fdddf69ca377f5f62c90a5a2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s113
+  rev: 1
+  hash: 1e92d5278ca241e5bd6e05399e8b25c67b0b53a8dd4d0dc1d9dd47d80eb637d6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s118
+  rev: 1
+  hash: 798506af9a6cf0dc460cfc0140caa7b082201ac6a2b2a1d085a0ec6c9906f100
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s121
+  rev: 1
+  hash: 02524952de4c26c96b672b1c18fe96f9bd423352976727d372713a37c3ec8507
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s122
+  rev: 1
+  hash: 015aac984682291e1bb9a2589bdf810cbe6d51fbff6aa504816a66ecef268a09
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s123
+  rev: 1
+  hash: a3fbdd3ddaa26d05d6fb78a4d04a02993a2c7b124f82fab05e8412a25e624868
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s124
+  rev: 1
+  hash: 15bb2b0e78ca48c43a73feb97018f1b67f8270694c8525cb75f9bbee89716e41
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s131
+  rev: 1
+  hash: 65d6b740a7aa802a952b802e52b68297066f95af239cd7c7b6cc4176131fd820
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s132
+  rev: 1
+  hash: 3d23d43dbd3c1012d1b7d84c3f8d03c06a832dc3870ad06270df37bdf4c6c609
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s133
+  rev: 1
+  hash: aca23c46272d0a6fb4ae0e955e3b660063b73c34db9afb7fff7e4c9821d93735
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s134
+  rev: 1
+  hash: 63519cf26016de042d390618449623c280c2be4dc950daed02b76b663a3ec854
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s135
+  rev: 1
+  hash: 87d91f744d8b189554f8d0ffd800229990152462e5f2c6ac9bcbc5160d552cec
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s140
+  rev: 1
+  hash: 96b257e33b22d31e765844ce77b2b0cc9cdb323a5cd2a46740112e08fd5b9d27
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s141
+  rev: 1
+  hash: 1a2bb513f6d95a5b173c1422402bab89601e3559bc809c9b245c735509dfaa44
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s142
+  rev: 1
+  hash: 2c79474217e6ac88dd24117905e82d97ebfb398d1cd03493334321819e350c68
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s143
+  rev: 1
+  hash: 5bdb0ac6b30b91799c3294f9629379933429e03cabe13f5dae3e7af894c8bc88
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s144
+  rev: 1
+  hash: 1e38316d7a81224f7fa578006a644c6f4d2441b95c47f452941ba69584ce27b9
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The walkers did not stay long enough “to leave any mark,” and the pictures seem to show empty
+      streets. A blur is a mark, so only “erase” fits.
+- item: sat-rw-c-01-s147
+  rev: 1
+  hash: 7c2c720847289d8d17f00da4a0044158f44a95c01ffe94e4f7af8728d27414f6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s95
+  rev: 1
+  hash: 6a9f5cca679613fc6f250b873c97dd12b9246ac77fc64a62480645ea4c0f890a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s96
+  rev: 1
+  hash: c2a1501571ccc82a6a1ced8e8fb04ecf63e0c77f9aec53ca770cdf2059bc0d3f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s102
+  rev: 1
+  hash: dcdc0c84a6b30abb9ecc29b7edf93aa4968127334437f29ab97e72fd79b59de5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s103
+  rev: 1
+  hash: 88d8068892c44ac1fb490d6d105c3d42cfe6e0df0195b79845f3398cf646b2ff
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s104
+  rev: 1
+  hash: e4c5767b9d49c95cf2b4d1fcddc7fdbe80620d229c7582cc0ab056a314cf6de4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s105
+  rev: 1
+  hash: 0cf6f09fa167e28eae646eed8dfd246f3fc9f202dc38c4421477d95d9fd6cb82
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s106
+  rev: 1
+  hash: 75e9cc17f7fe94a8eb3e91897bb24762ed13adc8466cfed7cccd7b7f548532e7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s107
+  rev: 1
+  hash: 36433361503afab429f6d0acf7925568c16cdb6023bf7ba3a251729a843f641d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s109
+  rev: 1
+  hash: 27e6eea28e008d74c5a57a36151478f11739633bf5bd3f5b8a0b560fba6c98a4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s110
+  rev: 1
+  hash: 8d35d3442df60085f2c2dff321cd4042b6ce67f5cf1fb84025b720044ac88922
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s112
+  rev: 1
+  hash: 2f2f63d022e632681aaaeb163d31d5d3a078a94b103360323c7883e20e20d00c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s114
+  rev: 1
+  hash: cf8ae9e19605b4c83ef07e9a96efb0adb7df1fef51d870408c0bd13ae0cd4db8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s115
+  rev: 1
+  hash: 10a124e70da5ceac124a8089d461a95d55eb5cfb551ef25ba85472e805961b75
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s116
+  rev: 1
+  hash: 938f024ce216c69a6485aef0fcc166060a13953c8354b186470ff265aa6c0e19
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s117
+  rev: 1
+  hash: 956e6f6d41ecdb0c71ea34f5645fb60a4b55bc5cbeb3f9b106253086613de0cb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s119
+  rev: 1
+  hash: 0de6a3f598aa3d488f59b07d9afb3ca7386cbc5fb563394dc4b05fb8ba2caa5e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-c-01-s120
+  rev: 1
+  hash: d0c663333848b2ebc0476276e2bb809d10005fd3cbe2da9bcc13b24c7ec2bf8f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s125
+  rev: 1
+  hash: 7cb6cb59509364176f97319175202059a46f6996bfe657b68c05d4766d6a3d9a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s126
+  rev: 1
+  hash: 4718e45868eb1e5d456e70f5cdaa2680046c352d741d17c2e360dcfea86bc03f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s127
+  rev: 1
+  hash: 2dc8bd765dfdbb9ff3d50469eb0a9fa1c190962a7d47af10f6a292b8b6c510de
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s128
+  rev: 1
+  hash: 157228dc8f5ce7925daa093ce989c98a9ccbabc77eba02c0ef4e1f0acbe05a9f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s129
+  rev: 1
+  hash: d3619e7893dff1c64c65ac68fcff96d4ab2d308289c0f70b2d47a4ba11de7f97
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s130
+  rev: 1
+  hash: 7d8990cf25c9bfdfce6588436fc855db8799f312c27b44f3b82ec8ad37f1518f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s136
+  rev: 1
+  hash: 77817a74c8efbe47b0dbba012564762a8fd085e15606fc05d18950a5b4a21c52
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s137
+  rev: 1
+  hash: f62445b24550bd08f81a0c4e89fe2edf1840030826ad15fb80a60b3e09969d88
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s138
+  rev: 1
+  hash: 9b2176a4e01b7abafd8e860504c2f413ea5b355a9a746d595354e926b2e42f10
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s139
+  rev: 1
+  hash: 1ffb981ab22b2896fe5c36c323f3a5bae45335e55bfb20f8a6965698294aa80a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s145
+  rev: 1
+  hash: 66263a72e45ab2e7f935d5a7720ad9a8711bc4b9512c9a09840c1adccaa906fb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-c-01-s146
+  rev: 1
+  hash: 4728ca76b5c48194bc14939165668b314fe5bece10c4d6bab7b8a88221836893
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s148
+  rev: 1
+  hash: 90c109fd863026b32039ebd7ab6ba4c4692e829168a903cbb5734fcb20e56fb1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s149
+  rev: 1
+  hash: a4c9cb31a1f675e00332357a974eb364bcd29403af8b60d41b078f63da6b9419
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s150
+  rev: 1
+  hash: 199c8a33474c3fa15de06bbb23157494b1357e84743d8b48bf4264fd71405117
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
