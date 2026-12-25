@@ -133,6 +133,10 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     const states = [...open.values()];
     return { unsaved: states.includes(true), waiting: states.includes(false) || written > mirrored || skipped };
   };
+  /** The log puts a change of the goals that was lost into the next one, so only that one is left to wait for. */
+  const takenUp = (event: NewEvent): void => {
+    if (event.type === 'prefs') for (const [other, lost] of open) if (lost && other !== event && other.type === 'prefs') open.delete(other);
+  };
   async function append(event: NewEvent): Promise<Line> {
     // A set that did not start, or a mock that is imported again next time, is nothing to lose.
     const matters = event.type !== 'set_start' && event.type !== 'evidence';
@@ -141,12 +145,12 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
       const line = await log.append(event);
       written++;
       if (matters) open.delete(event);
-      // Settings are written whole, so newer ones that are saved stand for the ones that were not.
-      if (event.type === 'prefs') for (const [other, lost] of open) if (lost && other.type === 'prefs') open.delete(other);
+      takenUp(event);
       show({ ...writes(), ...(REPLACES.has(line.type) ? {} : { lastOwn: line.t }) });
       engine.answered();
       return line;
     } catch (error) {
+      takenUp(event);
       if (matters) { open.set(event, true); show(writes()); }
       throw error;
     }

@@ -106,7 +106,6 @@ export function syntheticLog(index: TrainerIndex, { answers, days, seed = 535, n
   for (let q = 1; q <= 40; q++) lines.push(write(DEVICE, { type: 'evidence', t: middle + q, attempt: 'mock', question: `q${q}`, skill: pick(met).id, d: 'm', ok: next() < 0.6 }));
   const seen = lines.filter(({ dev, t }) => dev === DEVICE && t < middle);
   lines.push(write(DEVICE, { type: 'reset', t: middle, scope: met[0].id, upto: { [DEVICE]: Math.max(...seen.map(({ seq }) => seq)) } }));
-  const on = { on: true, exam: null };
-  lines.push(write(DEVICE, { type: 'prefs', t: now - DAY, programs: { cy: on, bc: on, 'sat-rw': on, 'sat-math': on } satisfies Record<Program, typeof on>, minutes: 5, stars: [met[1].id, met[met.length - 1].id] }));
+  lines.push(write(DEVICE, { type: 'prefs', t: now - DAY, stars: { [met[1].id]: true, [met[met.length - 1].id]: true } }));
   return lines.sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
 }

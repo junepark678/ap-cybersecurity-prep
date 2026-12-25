@@ -1337,7 +1337,7 @@ Every record has `v` (1), `id`, `dev` (device id), `seq` (count on that device),
 | `type` | Fields |
 |---|---|
 | `device` | `name`, `platform`, `app` (version), `tz` |
-| `prefs` | `programs` (`cy`, `bc`, `sat-rw`, `sat-math`, each with `on` and `exam`, a date or null), `minutes`, `stars` (skill ids) |
+| `prefs` | What changed of the goals, at least one of `programs` (of `cy`, `bc`, `sat-rw` and `sat-math` those that changed, each with `on`, `exam`, a date or null, or both), `minutes`, `stars` (skill id to true or false) |
 | `set_start` | `set`, `mode`, `minutes`, `program`, `skills` |
 | `answer` | `set`, `n`, `item`, `rev`, `skill`, `d` (difficulty), `kind`, `given`, `ok`, `ms`, `why` |
 | `set_end` | `set`, `reason`, `ms` |

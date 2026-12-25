@@ -3,8 +3,9 @@
 // and adds in the order the ADR states, so that every engine rounds alike. The lint rule for this file keeps it so.
 import type { TrainerEvent } from '../content/generated/trainer-event';
 import type {
-  Band, Difficulty, LearnerState, Line, OpenSet, Prefs, Program, SkillState, TrainerIndex
+  Band, Difficulty, LearnerState, Line, OpenSet, Program, SkillState, TrainerIndex
 } from './types';
+import { applyPrefs, defaultPrefs } from './prefs';
 
 /** A day of the ladder: a fixed length, not a calendar day. */
 export const DAY = 86_400_000;
@@ -88,7 +89,7 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   const resets = new Map<string, Map<string, number>>();
   const ended = new Set<string>();
   const flagged = new Set<string>();
-  let prefs: Prefs | null = null;
+  let prefs = defaultPrefs();
   const ids = new Set<string>();
   for (const line of [...lines].sort(order)) {
     // A record counts once by its id, whatever its type: every line of an id after the first is skipped.
@@ -106,7 +107,7 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     } else if (record.type === 'flag') {
       if (record.on) flagged.add(record.item); else flagged.delete(record.item);
     } else if (record.type === 'prefs') {
-      prefs = { programs: record.programs, minutes: record.minutes, stars: record.stars };
+      prefs = applyPrefs(prefs, record);
     }
   }
 
@@ -168,14 +169,9 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     rates.set(group, groupRate);
   }
 
-  const everyProgram = () => ({ on: true, exam: null });
   return {
     skills, facts, groupRate: rates, seen, flagged, openSets,
     recent: recent.slice(-RECENT),
-    prefs: prefs ?? {
-      programs: { cy: everyProgram(), bc: everyProgram(), 'sat-rw': everyProgram(), 'sat-math': everyProgram() },
-      minutes: 5,
-      stars: []
-    }
+    prefs
   };
 }

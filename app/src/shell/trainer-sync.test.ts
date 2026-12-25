@@ -70,6 +70,29 @@ describe('the sync setup (#536)', () => {
     expect(setup.view()).toMatchObject({ pass: { error: null }, waiting: false });
   });
 
+  it('keeps a change of the goals that was not saved when another one comes after it', async () => {
+    const { store, log, folder } = await device();
+    const setup = openSyncSetup({ log, store, folder, platform: 'linux', clock: () => NOW, createSync });
+    const { append } = store;
+    const goals = () => log.lines().filter(({ type }) => type === 'prefs').map(({ raw }) => { const { minutes, stars } = JSON.parse(raw) as { minutes?: number; stars?: object }; return { minutes, stars }; });
+    store.append = async () => { throw nativeFailure('no-space'); };
+    await expect(setup.log.append({ type: 'prefs', minutes: 10 })).rejects.toThrow();
+    await expect(setup.log.append({ type: 'prefs', stars: { 'cy-3-4': true } })).rejects.toThrow();
+    expect(setup.view().unsaved).toBe(true);
+    store.append = append;
+    await setup.retry();
+    expect(goals()).toEqual([{ minutes: 10, stars: { 'cy-3-4': true } }]);
+    expect(setup.view().unsaved).toBe(false);
+
+    store.append = async () => { throw nativeFailure('no-space'); };
+    await expect(setup.log.append({ type: 'prefs', minutes: 20 })).rejects.toThrow();
+    store.append = append;
+    await setup.log.append({ type: 'prefs', stars: { 'cy-3-4': false } });
+    expect(setup.view().unsaved).toBe(false);
+    await setup.retry();
+    expect(goals().slice(1)).toEqual([{ minutes: 20, stars: { 'cy-3-4': false } }]);
+  });
+
   it('shows nothing of a pass that was shut out while the chooser was open, even if it ends later', async () => {
     const { store, log, folder } = await device();
     folder.setState('ready');

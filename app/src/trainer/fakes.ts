@@ -4,6 +4,7 @@ import {
   FOLDER_READ_PATH, PRIVATE_PATH, folderWritePath,
   type DeviceHost, type DeviceInfo, type Entry, type FolderState, type NativeError, type NativeFailure, type PrivateStore, type SyncFolder
 } from '../native/types';
+import { defaultPrefs } from './prefs';
 import type { DeviceDescription, DeviceLog, LearnerState, Line, NewEvent, NextPick, Pick, SkillState, TrainerIndex } from './types';
 
 export const nativeFailure = (code: NativeError): NativeFailure => Object.assign(new Error(code), { code });
@@ -166,14 +167,13 @@ export function fakeEventLog(clock: () => number = () => 1, dev = '0000000000000
 
 /** The learner of an empty log: every skill of the index new, or as `known` says. */
 export function fakeLearner(index: TrainerIndex, known: Record<string, Partial<SkillState>> = {}): LearnerState {
-  const program = () => ({ on: true, exam: null });
   return {
     skills: new Map(index.skills.map(({ id }) => [id, {
       skill: id, n: 0, strength: 0.5, band: 'new', step: 0, dueAt: null, lastT: null, misses: 0, ...known[id]
     }])),
     groupRate: new Map(index.skills.map(({ group }) => [group, 0.5])),
     seen: new Map(), flagged: new Set(), recent: [],
-    prefs: { programs: { cy: program(), bc: program(), 'sat-rw': program(), 'sat-math': program() }, minutes: 5, stars: [] },
+    prefs: defaultPrefs(),
     openSets: new Map()
   };
 }

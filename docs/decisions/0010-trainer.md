@@ -316,7 +316,7 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 | `type` | Fields | Meaning |
 |---|---|---|
 | `device` | `name, platform: linux\|android\|web, app, tz` | Written by the log itself: on opening, when it holds none for its id or the description changed, after taking a new id [C11], and by `rename` [C31] |
-| `prefs` | `programs: {cy\|bc\|sat-rw\|sat-math: {on, exam: date\|null}}, minutes, stars: [skill]` | Whole record, latest wins. With none, all four programs are on without a date, 5 minutes, no stars. |
+| `prefs` | At least one of `programs: {cy\|bc\|sat-rw\|sat-math: {on, exam: date\|null}}`, `minutes`, `stars: {<skill>: true\|false}` | What one action changed of the goals: only the programs that changed, each with `on`, `exam` or both, and only the skills whose star changed [C34] |
 | `set_start` | `set, mode: quick\|skill\|focus\|placement, minutes, program, skills` | `set` is 32 hex. `program` may be null. |
 | `answer` | `set, n, item, rev, skill, d, kind, given, ok, ms, why` | `n` counts from 1. `d` is `e`, `m` or `h`. `given` is an option id, typed text of 1 to 64 characters, or null for "I don't know", and then `ok` is false. |
 | `set_end` | `set, reason: done\|time\|left, ms` | |
@@ -328,7 +328,8 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 `schemas/trainer-event.schema.json` is exact for version 1 and closed: an unlisted field is an error. A new record type keeps `v` at 1. A change to the fields of an existing type raises `v`.
 
 - **Clock.** `t = max(now, last + 1)`, where `last` is the highest `t` seen that is not more than 5 minutes ahead of `now`. The caller filters, `nextStamp(now, last)` does the arithmetic. A device with a fast clock cannot drag others forward.
-- **Latest wins.** A `prefs` or `flag` record counts the `t` of the record it replaces as seen, however far ahead that is. Otherwise a device with a fast clock would fix the preferences until its date arrives [C2].
+- **Goals, field by field.** The goals start with all four programs on without a date, 5 minutes and no stars. The `prefs` records are applied in `(t, id)` order, and each field a record names replaces that field: `on` and `exam` of each program, `minutes`, and each star by itself. Two devices that change different goals before they meet both keep their change, and the same field goes to the later record. An empty change writes nothing, and one action writes one record. The learner has set goals when any `prefs` record is held. The largest record, with every program and all 128 skills, takes 3327 of the 4096 bytes of a line [C34].
+- **Latest wins.** A `prefs` record counts the `t` of the latest `prefs` record held as seen, and a `flag` record that of the flag it replaces, however far ahead that is. Otherwise a device with a fast clock would fix the goals until its date arrives [C2].
 - **Identity.** `id` alone. `seq` counts a device's records from 1. It shows gaps and bounds a reset, and is never used to merge. A `seq` has arrived when a line with that `dev` and `seq` is held.
 - **Merge.** Union by `id`. If two different lines share an id, keep the one with the smaller `(t, dev, line)`. Order by `(t, id)`. Strings compare byte by byte.
 - **Import.** Every readable line that is not held byte for byte is stored, whatever its id. The merge decides which one counts, so devices that hold the same lines agree [C3].
@@ -337,7 +338,7 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 - **Unknown.** A valid envelope with an unknown `type` or a higher `v` is stored verbatim, ignored by the model, and shown as "made by a newer app version". It counts among `lines` and in `newer`.
 - **Torn or bad lines.** A last line without `\n` is ignored until complete. Any other unreadable line is skipped and counted in `bad`, and the rest of the file is still read. Unreadable means: over 4096 bytes, not ASCII, holds a control character, not a JSON object, an invalid envelope, or a known type of version 1 that does not match the schema. The log checks a record against the schema before writing it, so it never writes such a line itself.
 - **Appending.** The private log is only ever appended to. When the log opens a file that does not end in `\n`, it appends `\n` before anything else [C4]. A fragment then becomes one bad line, and a line that lacked only its newline becomes valid. The next `seq` is one more than the highest `seq` read under this device id.
-- **Failed write.** `append` rejects and the record is not shown as saved. "Try again" continues the same record under the same `id`: the log reads the end of the file, finishes if the line is there, otherwise ends the fragment and writes the line [C4]. After `size-mismatch` it reads what another process added and rebuilds the line with the next `seq`.
+- **Failed write.** `append` rejects and the record is not shown as saved. "Try again" continues the same record under the same `id`: the log reads the end of the file, finishes if the line is there, otherwise ends the fragment and writes the line [C4]. After `size-mismatch` it reads what another process added and rebuilds the line with the next `seq`. A change of the goals that failed is also in the next `prefs` record that is saved, except the fields that one names itself, and trying the older change again then means that record. If its line did reach the file, the next record leaves it out. So no change is lost, written twice, or put over a later one [C34].
 - **Draft.** On start, a draft whose set and item already have an answer in the log is dropped [C10].
 
 Files, inside the app data directory:
@@ -562,7 +563,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, the Sync page added C30 and C31, and the goals (TU0.4) added C34. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -597,6 +598,7 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C30 | `status()` gives `state` and `label`, a free text | `label` ends in the folder's own name, and `nested` names a folder inside that holds `v1/` | `list` shows nothing outside the patterns, so a folder one level too high or too low looked empty, and the device would have started a second log there |
 | C31 | A `device` record is written when what `describe` gives has changed | The name comes from `describe` once, then from the latest record, and `rename(name)` changes it | The learner can name the device, and there was no way to write that. A host that passed the system's name again would have undone it at the next start |
 | C32 | 64 variants for each template and level | 40, and fewer where a template's draw holds fewer different questions | At 64 a Calculus BC unit with about 45 template levels came near the app's 4 MB limit for one pack on a phone |
+| C34 | A `prefs` record holds all the goals, and the latest one wins | It holds what changed, and the goals are all of them applied field by field | Of two devices that changed different goals before they met, one lost its change without a word: a date set on the phone undid the program switched off on the desktop. `v` stays 1, because no log had been written yet |
 
 **Known limits**
 

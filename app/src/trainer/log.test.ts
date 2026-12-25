@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { NATIVE_ERRORS, type NativeError, type PrivateStore } from '../native/types';
 import { fakePrivateStore, nativeFailure } from './fakes';
 import { asciiJson, mergeLines, nextStamp, openEventLog, parseSegment } from './log';
+import { applyPrefs, defaultPrefs, latestPrefs, prefsChange, type NewPrefs } from './prefs';
 import type { DeviceDescription, EventLog, Line, NewEvent } from './types';
 
 const NOW = 1798163441379, DAY = 86_400_000;
@@ -515,10 +516,7 @@ describe('a write', () => {
 describe('stamps', () => {
   const far = NOW + 400 * DAY;
   const line = (fields: object): Line => parseSegment(`${asciiJson({ v: 1, id: 'f'.repeat(32), dev: 'b2b2b2b2b2b2b2b2', seq: 1, t: far, ...fields })}\n`).lines[0];
-  const prefs: NewEvent = {
-    type: 'prefs', minutes: 5, stars: [],
-    programs: { cy: { on: true, exam: null }, bc: { on: true, exam: null }, 'sat-rw': { on: true, exam: null }, 'sat-math': { on: true, exam: null } }
-  };
+  const prefs: NewPrefs = { type: 'prefs', minutes: 5 };
 
   it('keep a record 400 days ahead without following it', async () => {
     const log = await open(fakePrivateStore());
@@ -557,6 +555,70 @@ describe('stamps', () => {
     await expect(log.append(mine)).rejects.toMatchObject({ code: 'io' });
     await log.importLines([line(prefs)]);
     expect((await log.append(mine)).t).toBe(far + 1);
+  });
+});
+
+// ---- Goals that could not be saved --------------------------------------------------------------------------------
+
+describe('a change of the goals that fails', () => {
+  const saved = (log: EventLog) => ofType(log, 'prefs').map(({ raw }) => { const { programs, minutes, stars } = JSON.parse(raw) as NewPrefs; return JSON.parse(JSON.stringify({ programs, minutes, stars })) as object; });
+  const io = { code: 'io' };
+
+  it('is in the next one that is saved, unless that names the same field', async () => {
+    const { store, tear } = faulty(), log = await open(store);
+    for (const change of [{ minutes: 10, programs: { cy: { on: false } } }, { stars: { 'cy-3-4': true } }] as const) {
+      tear(20);
+      await expect(log.append({ type: 'prefs', ...change })).rejects.toMatchObject(io);
+    }
+    await log.append(answer());
+    expect(saved(log)).toEqual([]);
+    await log.append({ type: 'prefs', minutes: 20, programs: { cy: { exam: '2027-05-12' } } });
+    await log.append({ type: 'prefs', programs: { bc: { on: false } } });
+    expect(saved(log)).toEqual([
+      { minutes: 20, programs: { cy: { on: false, exam: '2027-05-12' } }, stars: { 'cy-3-4': true } }, { programs: { bc: { on: false } } }
+    ]);
+    expect(saved(await open(store))).toEqual(saved(log));
+  });
+
+  it('is not written twice when its line did reach the file, or when the later one is tried again', async () => {
+    const { store, tear } = faulty(), log = await open(store);
+    tear(10_000);
+    await expect(log.append({ type: 'prefs', minutes: 10 })).rejects.toMatchObject(io);
+    const star: NewPrefs = { type: 'prefs', stars: { 'cy-3-4': true } }, off: NewPrefs = { type: 'prefs', programs: { cy: { on: false } } };
+    tear(0);
+    await expect(log.append(star)).rejects.toMatchObject(io);
+    tear(0);
+    await expect(log.append(off)).rejects.toMatchObject(io);
+    await log.append(off);
+    expect(saved(log)).toEqual([{ minutes: 10 }, { stars: { 'cy-3-4': true }, programs: { cy: { on: false } } }]);
+  });
+
+  it('leaves the goals as they were chosen, whichever writes fail', async () => {
+    for (let seed = 1; seed <= 150; seed++) {
+      const { below } = seeded(seed), { store, tear } = faulty(), log = await open(store, { seed });
+      let chosen = defaultPrefs(), taps = 0;
+      const waiting: Promise<unknown>[] = [];
+      for (let i = 0; i < 8; i++) {
+        const next = applyPrefs(chosen, [
+          { minutes: [5, 10, 20][below(3)] }, { programs: { [below(2) ? 'cy' : 'bc']: { on: below(2) > 0 } } }, { stars: { [`cy-3-${1 + below(3)}`]: below(2) > 0 } }
+        ][below(3)]);
+        const event = prefsChange(chosen, next);
+        chosen = next;
+        if (!event) continue;
+        taps++;
+        if (below(2)) tear(below(300));
+        // Sometimes the next tap comes before this one is saved, and sometimes this one is tried again.
+        const run = log.append(event).catch(() => below(2) ? log.append(event).catch(() => {}) : undefined);
+        if (below(3)) await run; else waiting.push(run);
+      }
+      await Promise.all(waiting);
+      tear(-1);
+      const last: NewPrefs = { type: 'prefs', minutes: 7 };
+      await log.append(last).catch(() => log.append(last));
+      const { stars, ...rest } = latestPrefs(log.lines());
+      expect({ ...rest, stars: [...stars].sort() }, `seed ${seed}`).toEqual({ ...chosen, minutes: 7, stars: [...chosen.stars].sort() });
+      expect(saved(log).length, `seed ${seed}`).toBeLessThanOrEqual(taps + 1);
+    }
   });
 });
 

@@ -5,6 +5,7 @@ import { TrainerHost } from '../../src/shell/trainer-host';
 import { createTrainerNav } from '../../src/shell/trainer-nav';
 import { DEVICE, LEARNERS, NOW, PHONE, type LearnerName } from '../../src/testing/trainer-learners';
 import { fakeEventLog, fakeLearner, fakePrivateStore } from '../../src/trainer/fakes';
+import { applyPrefs } from '../../src/trainer/prefs';
 import { createSetController } from '../../src/trainer/set';
 import type { FoldLearner, TrainerEvent, TrainerIndex } from '../../src/trainer/types';
 import './trainer-boundary';
@@ -22,14 +23,14 @@ for (const [dev, { plan: { set, mode, minutes, program, skills } }] of learner.o
   void log.importLines(source.stored());
 }
 now = NOW;
-if (params.has('minutes')) void log.append({ type: 'prefs', ...learner.prefs, minutes: Number(params.get('minutes')) });
+if (params.has('minutes')) void log.append({ type: 'prefs', minutes: Number(params.get('minutes')) });
 
 /** Reads the choices and the open sets only. */
 const foldChoices: FoldLearner = (lines, index) => {
-  const state = fakeLearner(index);
+  const state = { ...fakeLearner(index), prefs: learner.prefs };
   for (const { raw, dev, t } of lines) {
     const event = JSON.parse(raw) as TrainerEvent;
-    if (event.type === 'prefs') state.prefs = { programs: event.programs, minutes: event.minutes, stars: event.stars };
+    if (event.type === 'prefs') state.prefs = applyPrefs(state.prefs, event);
     if (event.type === 'set_start') {
       const { set, mode, minutes, program, skills } = event;
       state.openSets.set(dev, { plan: { set, mode, minutes, program, skills }, done: [], lastT: t });
@@ -40,12 +41,11 @@ const foldChoices: FoldLearner = (lines, index) => {
 };
 const fold: FoldLearner = lines => {
   const { prefs, openSets } = foldChoices(lines, index);
-  const written = lines.some(({ type }) => type === 'prefs');
   for (const [dev, open] of openSets) {
     const known = learner.openSets.get(dev);
     if (known?.plan.set === open.plan.set) open.done = known.done;
   }
-  return { ...learner, prefs: written ? prefs : learner.prefs, openSets };
+  return { ...learner, prefs, openSets };
 };
 let made = 0;
 const random = (bytes: number) => (made += 1).toString(16).padStart(2 * bytes, 'a');

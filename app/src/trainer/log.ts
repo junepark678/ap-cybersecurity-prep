@@ -11,6 +11,7 @@ import {
 } from '../content/generated/validators';
 import type { FlagEvent } from '../content/generated/trainer-event';
 import type { PrivateStore } from '../native/types';
+import { joinPrefs, type NewPrefs } from './prefs';
 import type { DeviceDescription, DeviceLog, Line, NewEvent, OpenEventLog, Segment } from './types';
 
 const MAX_LINE = 4096;
@@ -23,6 +24,8 @@ const TYPES = new Map<string, (value: unknown) => boolean>(Object.entries({
   answer: validateTrainerEvent_answer, set_end: validateTrainerEvent_set_end, sheet: validateTrainerEvent_sheet,
   flag: validateTrainerEvent_flag, evidence: validateTrainerEvent_evidence, reset: validateTrainerEvent_reset
 }));
+/** What was submitted and is not saved yet: the body as it was then, its line once built, and the write that took it up. */
+interface Pending { body: NewEvent; line?: Line; into?: Pending }
 const HEX16 = /^[0-9a-f]{16}$/;
 const HEX32 = /^[0-9a-f]{32}$/;
 
@@ -101,10 +104,12 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   const sizes = new Map<string, number>();
   // Files that have to be read again before they are written.
   const dirty = new Set<string>();
-  // Both by the caller's event object, which only says which write is meant: what was submitted and is not yet saved
-  // (the body as it was then, and its line once built), and the append now running.
-  const unsaved = new WeakMap<NewEvent, { body: NewEvent; line?: Line }>();
+  // Both by the caller's event object, which only says which write is meant: what is not saved yet, and the append now
+  // running.
+  const unsaved = new WeakMap<NewEvent, Pending>();
   const running = new Map<NewEvent, Promise<Line>>();
+  /** The changes of the goals that could not be saved, oldest first. The next one that is saved holds them too [C34]. */
+  let lost: Pending[] = [];
   const listeners = new Set<() => void>();
   let merged: Line[] | null = null, all: Line[] | null = null;
   let changed = false, described = false;
@@ -220,11 +225,25 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     return run;
   }
 
-  async function appendNow(event: NewEvent, write: { body: NewEvent; line?: Line }): Promise<Line> {
-    const { body, line: prior } = write;
+  /** Puts what was lost of the goals into one record with `write`, the later change last. */
+  function takeUp(write: Pending): void {
+    // One whose line did reach its file is not lost.
+    const all = (lost.includes(write) ? lost : [...lost, write]).filter(other => other === write || !(other.line && held.has(other.line.raw)));
+    if (all.length > 1) {
+      write.body = all.map(({ body }) => body as NewPrefs).reduce(joinPrefs);
+      write.line = undefined;
+      // From here on, trying one of the others again means this write.
+      for (const other of all) if (other !== write) other.into = write;
+    }
+    lost = [];
+  }
+
+  async function appendNow(event: NewEvent, write: Pending): Promise<Line> {
     // Preferences and flags are stamped after what they replace, which a failed import may have left in its file.
-    await settle(body.type === 'prefs' || body.type === 'flag' ? 'trainer/' : 'trainer/own/');
-    if (prior && held.has(prior.raw)) return best.get(prior.id)!;
+    await settle(event.type === 'prefs' || event.type === 'flag' ? 'trainer/' : 'trainer/own/');
+    if (write.line && held.has(write.line.raw)) return best.get(write.line.id)!;
+    if (event.type === 'prefs') takeUp(write);
+    const { body, line: prior } = write;
     if (body.type === 'evidence') {
       const same = best.get(body.id);
       if (same) return same;
@@ -266,12 +285,21 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     append(event) {
       let run = running.get(event);
       if (!run) {
-        const pending = unsaved.get(event) ?? { body: JSON.parse(JSON.stringify(event)) as NewEvent };
-        unsaved.set(event, pending);
+        const submitted = unsaved.get(event) ?? { body: JSON.parse(JSON.stringify(event)) as NewEvent };
+        unsaved.set(event, submitted);
         run = queue(async () => {
-          const line = await appendNow(event, pending);
-          unsaved.delete(event);
-          return line;
+          let pending: Pending = submitted;
+          while (pending.into) pending = pending.into;
+          try {
+            const line = await appendNow(event, pending);
+            unsaved.delete(event);
+            lost = lost.filter(write => write !== pending);
+            return line;
+          } catch (error) {
+            // A refused record is no longer in `unsaved`.
+            if (event.type === 'prefs' && unsaved.has(event) && !lost.includes(pending)) lost.push(pending);
+            throw error;
+          }
         }).finally(() => running.delete(event));
         running.set(event, run);
       }
