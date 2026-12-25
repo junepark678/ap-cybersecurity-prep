@@ -27,6 +27,7 @@ exponential function is searched for through the printed points.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from fractions import Fraction
 from random import Random
 
@@ -392,25 +393,54 @@ def draw_read(rng: Random, level: str) -> Draft:
 
 # -- t2, easy ----------------------------------------------------------------------
 
-# (the story, the unit of time, what the function gives, whether it grows, the range of the start)
+# (the story, the unit of time, what the function gives, whether it grows, the start in hundreds).
+# Each story fits any percent from 2 to 45.
 GROWTH = (
     (
-        "A colony has {a} bacteria, and the number grows by {p}% each hour.",
+        "A dish holds {a} bacteria, and the number grows by {p}% each hour.",
         "hours",
-        "bacteria",
+        "the number of bacteria",
         True,
+        (3, 90),
     ),
     (
-        "A town has {a} residents, and the number falls by {p}% each year.",
-        "years",
-        "residents",
-        False,
+        "A video has {a} views, and the number grows by {p}% each day.",
+        "days",
+        "the number of views",
+        True,
+        (3, 90),
     ),
-    ("An account holds ${a}, and the amount grows by {p}% each year.", "years", "dollars", True),
-    ("A tractor is worth ${a}, and its value falls by {p}% each year.", "years", "dollars", False),
-    ("A video has {a} views, and the number grows by {p}% each day.", "days", "views", True),
-    ("A tank holds {a} fish, and the number falls by {p}% each month.", "months", "fish", False),
+    (
+        "Weeds cover {a} square meters of a lake, and the area grows by {p}% each week.",
+        "weeks",
+        "the area, in square meters,",
+        True,
+        (3, 30),
+    ),
+    (
+        "A patient has {a} milligrams of a medicine in the body, and the amount falls by {p}% "
+        "each hour.",
+        "hours",
+        "the number of milligrams",
+        False,
+        (2, 9),
+    ),
+    (
+        "A pond holds {a} grams of a dye, and the amount falls by {p}% each day.",
+        "days",
+        "the number of grams",
+        False,
+        (3, 40),
+    ),
+    (
+        "A phone can be sold for ${a}, and this price falls by {p}% each year.",
+        "years",
+        "the price, in dollars,",
+        False,
+        (3, 12),
+    ),
 )
+DEFINES = r"Which equation defines \(f\)?"
 
 
 def _decimal(value: Fraction) -> str:
@@ -421,8 +451,8 @@ def _decimal(value: Fraction) -> str:
 
 
 def _growth_model(rng: Random) -> Draft:
-    story, units, thing, grows = rng.choice(GROWTH)
-    a = rng.randint(3, 90) * 100
+    story, units, quantity, grows, hundreds = rng.choice(GROWTH)
+    a = rng.randint(*hundreds) * 100
     # One digit, a multiple of ten, or two digits, a third each: the right factor then has two
     # decimals, one, or two, and the wrong ones one, two, or three, so that no count of decimals
     # marks the key.
@@ -445,8 +475,11 @@ def _growth_model(rng: Random) -> Draft:
     wrong_place = f"{p}% is {_decimal(rate)} as a decimal, not {_decimal(slipped)}."
     return Draft(
         stem=[
-            paragraph(story.format(a=a, p=p)),
-            paragraph(rf"Which function \(f\) gives the number of {thing} after \(t\) {units}?"),
+            paragraph(
+                story.format(a=a, p=p)
+                + rf" The function \(f\) gives {quantity} \(t\) {units} later."
+            ),
+            paragraph(DEFINES),
         ],
         answer=Choices(
             (
@@ -591,19 +624,19 @@ def _table_rule(rng: Random) -> Draft:
     )
 
 
-# (the story, what is in the air)
+# (the story, what is in the air, the longest rise in seconds, the start in meters)
 THROWS = (
-    ("A ball is thrown upward from a balcony.", "the ball"),
-    ("A water jet leaves the nozzle of a fountain.", "the water"),
-    ("A stone is launched upward from a wall.", "the stone"),
-    ("A beanbag is tossed upward from a ladder.", "the beanbag"),
+    ("A ball is thrown upward from a balcony.", "the ball", 2, (4, 20)),
+    ("A water jet leaves the nozzle of a fountain.", "the water", 3, (2, 5)),
+    ("A stone is launched upward from a wall.", "the stone", 4, (4, 20)),
+    ("A beanbag is tossed upward from a ladder.", "the beanbag", 2, (2, 4)),
 )
 
 
 def _top(rng: Random) -> Draft:
-    story, thing = rng.choice(THROWS)
-    time = rng.randint(1, 4)
-    speed, start = 10 * time, rng.randint(2, 25)
+    story, thing, longest, heights = rng.choice(THROWS)
+    time = rng.randint(1, longest)
+    speed, start = 10 * time, rng.randint(*heights)
     top = start + 5 * time * time
     asked = rng.choice(("height", "time"))
     if asked == "height":
@@ -645,64 +678,115 @@ def _top(rng: Random) -> Draft:
 
 # -- t2, hard ----------------------------------------------------------------------
 
-# (what grows, the factor word, the factor)
-CULTURES = (
-    ("The mass of a yeast sample", "doubles", 2),
-    ("The number of users of an app", "doubles", 2),
-    ("The number of insects in a field", "triples", 3),
-    ("The area covered by a moss patch", "triples", 3),
+# (what the function gives, the unit of t, what doubles, the unit of the answer, the exponent,
+# its numbers): "rate" prints k in the exponent kt, "period" prints m in the exponent t/m.
+SCENES = (
+    (
+        r"The function \(f\) gives the number of bacteria on a sponge \(t\) hours after it is "
+        "washed.",
+        "hour",
+        "the number of bacteria",
+        "minute",
+        "rate",
+        (2, 3, 4, 6),
+    ),
+    (
+        r"The function \(f\) gives the mass, in grams, of a yeast sample \(t\) hours after it is "
+        "set out.",
+        "hour",
+        "the mass",
+        "minute",
+        "period",
+        (2, 3, 4),
+    ),
+    (
+        r"The function \(f\) gives the number of insects in a field \(t\) weeks after they are "
+        "first counted.",
+        "week",
+        "the number of insects",
+        "day",
+        "period",
+        (2, 3, 4, 5),
+    ),
+    (
+        r"The function \(f\) gives the area, in square meters, that water lilies cover on a lake "
+        r"\(t\) days after they are planted.",
+        "day",
+        "the area",
+        "week",
+        "period",
+        (14, 21, 28, 35),
+    ),
+    (
+        r"The function \(f\) gives the value, in dollars, of an investment \(t\) months after it "
+        "is made.",
+        "month",
+        "the value",
+        "year",
+        "period",
+        (96, 108, 120, 144),
+    ),
+    (
+        r"The function \(f\) gives the number of readers of a newsletter \(t\) years after it "
+        "starts.",
+        "year",
+        "the number of readers",
+        "month",
+        "rate",
+        (2, 3, 4),
+    ),
 )
-# (the unit of the period, the unit of t, how many of the second make one of the first)
-UNITS = (("year", "month", 12), ("hour", "minute", 60), ("week", "day", 7))
+# each unit of time in minutes, with months of 30 days and years of 12 months
+MINUTES = {"minute": 1, "hour": 60, "day": 1440, "week": 10080, "month": 43200, "year": 518400}
+PERIOD = r"What is the value of \(n\)?"
 
 
 def _time_unit(rng: Random) -> Draft:
-    what, verb, factor = rng.choice(CULTURES)
+    """The function is printed, and how long one doubling takes is asked in another unit."""
+    story, unit, noun, asked, kind, numbers = rng.choice(SCENES)
+    factor, verb, naming = rng.choice(((2, "doubles", "doubling"), (3, "triples", "tripling")))
+    number = rng.choice(numbers)
     a = rng.randint(2, 40) * 10
-    small_t = rng.random() < 0.5  # t is counted in the smaller unit
-    if small_t:
-        big, small, per = rng.choice(UNITS)
-        n = rng.randint(2, 6)
-        period, unit, time = f"{n} {big}s", small, per * n
-        key, unconverted = (rf"\frac{{t}}{{{time}}}", rf"{time}t"), (rf"\frac{{t}}{{{n}}}", f"{n}t")
-    else:
-        # The period outnumbers the periods in the larger unit, so that over both directions
-        # the converted number is as often the larger one as the smaller.
-        big, small, per = rng.choice(UNITS[:2])
-        n = rng.choice([m for m in range(2, per) if per % m == 0 and m > per // m])
-        period, unit, time = f"{n} {small}s", big, per // n
-        key, unconverted = (f"{time}t", rf"\frac{{t}}{{{time}}}"), (f"{n}t", rf"\frac{{t}}{{{n}}}")
-
-    def option(exponent: str, feedback: str, correct=False, trap=None) -> Option:
-        tex = rf"P(t) = {a} \cdot {factor}^{{{exponent}}}"
-        return Option(c.shown(tex), feedback, correct, trap)
-
-    counted = (
-        f"One period is {time} {small}s, so the number of periods after t {unit}s is t divided "
-        f"by {time}."
-        if small_t
-        else f"One {big} holds {time} periods, so the number after t {unit}s is {time} times t."
+    period = Fraction(1, number) if kind == "rate" else Fraction(number)  # in units of t
+    per = Fraction(MINUTES[unit], MINUTES[asked])  # how many asked units make one unit of t
+    key = period * per
+    exponent = f"{number}t" if kind == "rate" else rf"\frac{{t}}{{{number}}}"
+    one = (
+        rf"one {naming} takes \(\frac{{1}}{{{number}}}\) of a {unit}"
+        if kind == "rate"
+        else f"one {naming} takes {number} {unit}s"
     )
-    upside = f"The exponent counts periods. {counted}"
-    raw = f"The {n} in the period is in {big if small_t else small}s, but t is in {unit}s."
+    slips = [
+        (
+            number,
+            f"{number} is the coefficient of t: that many periods pass in each {unit}."
+            if kind == "rate"
+            else f"This is the period in {unit}s. The question asks for {asked}s.",
+            "period",
+        ),
+        (
+            number * per if kind == "rate" else period / per,
+            "The exponent counts periods, so a period is the change in t that raises it by 1."
+            if kind == "rate"
+            else f"The change from {unit}s to {asked}s goes the other way.",
+            "period",
+        ),
+    ]
     return Draft(
         stem=[
-            paragraph(f"{what} {verb} every {period}. At the start it is {a}."),
-            paragraph(rf"Which function \(P\) models it \(t\) {unit}s after the start?"),
+            paragraph(story),
+            math(rf"f(t) = {a} \cdot {factor}^{{{exponent}}}", display=True),
+            paragraph(rf"According to this model, {noun} {verb} every \(n\) {asked}s."),
+            paragraph(PERIOD),
         ],
-        answer=Choices(
-            (
-                option(key[0], "The exponent is the number of periods that have passed.", True),
-                option(key[1], upside, trap="period"),
-                option(unconverted[0], raw, trap="period"),
-                option(unconverted[1], f"{raw} {upside}", trap="period"),
-            )
-        ),
+        answer=c.typed(key, slips),
         explanation=[
-            paragraph(counted),
-            math(rf"P(t) = {a} \cdot {factor}^{{{key[0]}}}", display=True),
+            paragraph(
+                f"The exponent grows by 1 for each period, so {one}. In {asked}s that is "
+                f"{mathwrite.number(key)}."
+            ),
         ],
-        identity=f"unit {what} {a} {n} {big} {small_t}",
+        identity=f"unit {noun} {a} {factor} {number}",
     )
 
 
@@ -951,13 +1035,13 @@ def _judge_models(q: Printed, start: Fraction, factor: Fraction, period: Fractio
 
 
 def _solve_growth(q: Printed) -> list[str]:
+    stories = _like(*(row[0] for row in GROWTH))
+    given = "|".join(re.escape(rf"{row[2]} \(t\) {row[1]}") for row in GROWTH)
     _expect(
-        q,
-        _like(*(row[0] for row in GROWTH)),
-        r"Which function \\\(f\\\) gives the number of [a-z]+ after \\\(t\\\) [a-z]+\?",
+        q, rf"(?:{stories}) The function \\\(f\\\) gives (?:{given}) later\.", re.escape(DEFINES)
     )
-    start, percent = re.findall(r"\d+", q.stem[0]["text"])[:2]
     words = q.stem[0]["text"]
+    start, percent = re.findall(r"\d+", words)[:2]
     grows = "grows by" in words
     if not grows and "falls by" not in words:
         raise ValueError("no change named")
@@ -965,19 +1049,32 @@ def _solve_growth(q: Printed) -> list[str]:
     return _judge_models(q, Fraction(start), 1 + way * Fraction(int(percent), 100), Fraction(1))
 
 
-def _solve_time_unit(q: Printed) -> list[str]:
-    verb, n, unit, start = re.fullmatch(
-        r"[A-Za-z ]+ (doubles|triples) every (\d+) (year|month|week|day|hour|minute)s\. At the "
-        r"start it is (\d+)\.",
-        q.stem[0]["text"],
+def _solve_time_unit(q: Printed) -> Fraction:
+    """The times are tried until one has doubled or tripled the amount at the start."""
+    stories = "|".join(re.escape(row[0]) for row in SCENES)
+    nouns = "|".join(row[2] for row in SCENES)
+    _expect(
+        q,
+        stories,
+        rf"According to this model, (?:{nouns}) (?:doubles|triples) every \\\(n\\\) [a-z]+s\.",
+        re.escape(PERIOD),
+    )
+    unit = re.search(r"\\\(t\\\) (\w+?)s after", q.stem[0]["text"])[1]
+    verb, asked = re.search(
+        r"(doubles|triples) every \\\(n\\\) (\w+?)s\.", q.stem[2]["text"]
     ).groups()
-    t = re.fullmatch(
-        r"Which function \\\(P\\\) models it \\\(t\\\) (\w+?)s after the start\?",
-        q.stem[-1]["text"],
-    )[1]
-    minutes = {"minute": 1, "hour": 60, "day": 1440, "week": 10080, "month": 43200, "year": 518400}
-    period = Fraction(int(n) * minutes[unit], minutes[t])
-    return _judge_models(q, Fraction(start), Fraction({"doubles": 2, "triples": 3}[verb]), period)
+    expression = _right_side(q.stem[1]["tex"])
+    wanted = {"doubles": 2, "triples": 3}[verb] * c.value(expression, t=0)
+
+    def reaches(t: Fraction) -> bool:
+        try:
+            return c.value(expression, t=t) == wanted
+        except mathread.ReadError:  # a power that is not a fraction
+            return False
+
+    times = {Fraction(n, d) for d in range(1, 7) for n in range(1, 151)}
+    (period,) = [t for t in times if reaches(t)]
+    return period * MINUTES[unit] / MINUTES[asked]
 
 
 def _solve_periods(q: Printed) -> Fraction:
@@ -1010,7 +1107,7 @@ def _solve_table(q: Printed) -> list[str]:
 
 
 def _solve_top(q: Printed) -> Fraction:
-    lead = "|".join(re.escape(story) for story, _ in THROWS)
+    lead = "|".join(re.escape(story) for story, *_ in THROWS)
     _expect(
         q,
         rf"({lead}) "
@@ -1032,9 +1129,9 @@ def solve_models(q: Printed):
     text = q.stem[-1]["text"]
     if text == TABLE:
         return _solve_table(q)
-    if text.startswith("Which function") and "gives the number of" in text:
+    if text == DEFINES:
         return _solve_growth(q)
-    if text.startswith("Which function"):
+    if text == PERIOD:
         return _solve_time_unit(q)
     if text.startswith(("How many will there be", "How many milligrams are left")):
         return _solve_periods(q)
@@ -1122,13 +1219,18 @@ def _least_value(q) -> Fraction:
         q,
         r"The least value of \(y\) on this graph is \(-2\). What is the value of \(c\)?",
     )
-    found = re.findall(r"\\\(\((-?\d+), (-?\d+)\)\\\)", q.stem[0]["text"])
-    points = [(int(x), int(y)) for x, y in found]
+    first, second = map(
+        int,
+        re.search(
+            r"has the same height at \\\(x = (-?\d+)\\\) and at \\\(x = (-?\d+)\\\)\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
     fits = [
         constant
         for b in range(-60, 61)
         for constant in range(-60, 61)
-        if all(x * x + b * x + constant == y for x, y in points)
+        if first * first + b * first == second * second + b * second
         and constant - Fraction(b * b, 4) == -2
     ]
     (answer,) = fits
@@ -1180,6 +1282,43 @@ def _shows_least(q) -> str:
     return found
 
 
+def _parabola_through(points) -> Callable:
+    """The one quadratic through the described points, three fixing it and the rest confirming."""
+    (p, u), (r, v), (s, w) = points[:3]
+    a = (Fraction(w - u, s - p) - Fraction(v - u, r - p)) / (s - r)
+    b = Fraction(v - u, r - p) - a * (p + r)
+    constant = u - a * p * p - b * p
+
+    def rule(x):
+        return a * x * x + b * x + constant
+
+    if not a or any(rule(x) != y for x, y in points):
+        raise ValueError("the described points are not on one parabola")
+    return rule
+
+
+def _drawn_minimum(q) -> Fraction:
+    """s11: the lowest value of the parabola the description names."""
+    _asked(q, "What is the least height, in meters, of the rope above the ground?")
+    rule = _parabola_through(_drawn_points(q))
+    square = (rule(1) + rule(-1)) / 2 - rule(0)
+    if square < 0:
+        raise ValueError("this parabola has no least value")
+    return min(rule(Fraction(n, 2)) for n in range(-40, 41))
+
+
+def _drawn_value(q) -> Fraction:
+    """s12: the drawn parabola, followed to an input off the drawing."""
+    found = re.fullmatch(r"What is the value of \\\(f\((-?\d+)\)\\\)\?", q.stem[-1]["text"])
+    if not found:
+        raise ValueError("another question than the one this check answers")
+    return _parabola_through(_drawn_points(q))(int(found[1]))
+
+
+def _drawn_cubic(q) -> str:
+    return _through(q, r"Which equation could define \(f\)?")
+
+
 CHECKS = {
     "s01": _picture_s01,
     "s03": _picture_s03,
@@ -1188,4 +1327,7 @@ CHECKS = {
     "s08": _yearly_factor,
     "s09": _intercept_constant,
     "s10": _shows_least,
+    "s11": _drawn_minimum,
+    "s12": _drawn_value,
+    "s13": _drawn_cubic,
 }

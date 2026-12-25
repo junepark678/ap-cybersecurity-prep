@@ -1,16 +1,16 @@
 r"""Equivalent expressions.
 
 ``t1`` rewrites polynomials and powers: a sum or difference, a product and a factored trinomial
-(easy); a constant in an identity, a factor and laws of exponents (medium); and the extreme value
-of a constant that factoring allows, or a difference of squares hidden in a bracket (hard). ``t2``
+(easy); a constant in an identity, a factor and laws of exponents (medium); and the values of a
+constant that factoring allows, or a difference of squares hidden in a bracket (hard). ``t2``
 works with quotients and formulas: a quotient of monomials and a common factor (easy); a sum or
 difference of two fractions and a formula solved for one letter (medium); and a remainder, or two
 constants of a split fraction (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
 
-* ``_extreme_constant``: one pair of factors is found at once and is not the extreme one; factor
-  pairs and their sums have to be joined.
+* ``_extreme_constant``: the positive pairs of factors are found at once and are not all of them;
+  the pairs with negative numbers and their sums have to be joined.
 * ``_hidden_squares``: expanding first is the reflex and leads to another factoring; the two
   squares have to be seen as they stand.
 * ``_remainder``: the remainder is not the constant term, and comes from undoing the division.
@@ -321,37 +321,54 @@ def _roots_to_powers(rng: Random) -> Draft:
 # -- t1, hard ----------------------------------------------------------------------
 
 
+LEAST = r"What is the least possible value of \(k\)?"
+COUNTED = r"How many different values can \(k\) have?"
+
+
 def _extreme_constant(rng: Random) -> Draft:
-    n = rng.choice((12, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 50, 54, 56, 60, 63, 64, 72))
-    word = rng.choice(("greatest", "least"))
-    pairs = [(d, n // d) for d in range(1, n + 1) if n % d == 0 and d <= n // d]
-    sums = sorted(a + b for a, b in pairs)
-    key = sums[-1] if word == "greatest" else sums[0]
-    other = sums[0] if word == "greatest" else sums[-1]
-    slips = [
-        (other, f"This pair of factors gives the other extreme, not the {word}.", "asked"),
-        (
-            sums[-2] if word == "greatest" else sums[1],
-            "Another pair of factors gives a more extreme sum.",
-            "distribute",
-        ),
-        (n, "The constants multiply to this number; k is their sum.", "asked"),
-    ]
+    """ab = n and k = a + b over all integers: the pairs with negative numbers count too."""
+    size = rng.choice((12, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 50, 54, 56, 60, 63, 64, 72))
+    n = size * rng.choice((1, -1))
+    line = rng.choice((LEAST, COUNTED))
+    values = sorted({d + n // d for d in range(-size, size + 1) if d and size % d == 0})
+    positive = sorted({d + n // d for d in range(1, size + 1) if size % d == 0})
+    if line == LEAST:
+        key = values[0]
+        slips = [
+            (-key, "Turn both signs of that pair: the sum can be negative.", "sign"),
+            (values[1], "Another pair of factors gives a smaller sum.", "asked"),
+            (n, "The constants multiply to this number; k is their sum.", "asked"),
+        ]
+        if n > 0:
+            slips.insert(1, (positive[0], "a and b can both be negative here.", "sign"))
+    else:
+        key = len(values)
+        slips = [
+            (
+                key // 2,
+                "a and b need not be positive: each pair has a partner with the signs turned.",
+                "sign",
+            ),
+            (2 * key, "The two orders of a pair give the same k.", "asked"),
+        ]
     return Draft(
         stem=[
-            math(rf"x^{{2}} + kx + {n} = (x + a)(x + b)", display=True),
+            math(rf"x^{{2}} + kx {'+' if n > 0 else '-'} {size} = (x + a)(x + b)", display=True),
             paragraph(
-                r"In the equation above, \(a\), \(b\) and \(k\) are positive integers, and the "
+                r"In the equation above, \(a\), \(b\) and \(k\) are integers, and the "
                 r"equation is true for all \(x\)."
             ),
-            paragraph(rf"What is the {word} possible value of \(k\)?"),
+            paragraph(line),
         ],
         answer=c.typed(key, slips),
         explanation=[
-            paragraph(rf"\(ab = {n}\) and \(k = a + b\). The factor pairs of {n} give the sums:"),
-            paragraph(", ".join(str(value) for value in sums) + "."),
+            paragraph(
+                rf"\(ab = {n}\) and \(k = a + b\). Over the integer pairs, negative ones "
+                "included, k takes these values:"
+            ),
+            paragraph(", ".join(str(value) for value in values) + "."),
         ],
-        identity=f"extreme {n} {word}",
+        identity=f"extreme {n} {line}",
     )
 
 
@@ -719,16 +736,17 @@ def _solve_identity(q: Printed) -> Fraction:
 def _solve_extreme(q: Printed) -> Fraction:
     _expect(
         q,
-        r"In the equation above, \\\(a\\\), \\\(b\\\) and \\\(k\\\) are positive integers, and the "
+        r"In the equation above, \\\(a\\\), \\\(b\\\) and \\\(k\\\) are integers, and the "
         r"equation is true for all \\\(x\\\)\.",
-        r"What is the (greatest|least) possible value of \\\(k\\\)\?",
+        rf"{re.escape(LEAST)}|{re.escape(COUNTED)}",
     )
-    found = re.fullmatch(r"x\^\{2\} \+ kx \+ (\d+) = \(x \+ a\)\(x \+ b\)", q.stem[0]["tex"])
-    n = int(found[1])
+    found = re.fullmatch(r"x\^\{2\} \+ kx ([+-]) (\d+) = \(x \+ a\)\(x \+ b\)", q.stem[0]["tex"])
+    size = int(found[2])
+    n = size if found[1] == "+" else -size
     left, right = mathread.read_equation(q.stem[0]["tex"])
-    sums = []
-    for a in range(1, n + 1):
-        for b in range(1, n + 1):
+    sums = set()
+    for a in range(-size, size + 1):
+        for b in range(-size, size + 1):
             if a * b != n:
                 continue
             k = a + b
@@ -737,8 +755,8 @@ def _solve_extreme(q: Printed) -> Fraction:
                 == c.value(right, x=x, a=Fraction(a), b=Fraction(b))
                 for x in POINTS
             ):
-                sums.append(k)
-    return Fraction(max(sums) if "greatest" in q.stem[-1]["text"] else min(sums))
+                sums.add(k)
+    return Fraction(min(sums) if q.stem[-1]["text"] == LEAST else len(sums))
 
 
 def _solve_hidden(q: Printed) -> Fraction:
@@ -764,7 +782,7 @@ def solve_rewrite(q: Printed):
         return _solve_power(q)
     if "of the two constants" in line:
         return _solve_hidden(q)
-    if "possible value" in line:
+    if line in (LEAST, COUNTED):
         return _solve_extreme(q)
     return _solve_identity(q)
 
@@ -975,6 +993,44 @@ def _two_pipes(q) -> str:
     return _one(q, lambda tex: _values(tex) == wanted)
 
 
+def _power_of_x(tex: str) -> Fraction:
+    """The exponent of x that a printed product of powers or a root of a power stands for."""
+    if found := re.fullmatch(r"\\sqrt(?:\[(\d+)\])?\{x(?:\^\{(\d+)\})?\}", tex):
+        return Fraction(int(found[2] or 1), int(found[1] or 2))
+    total = Fraction(0)
+    for factor in tex.split(r" \cdot "):
+        found = re.fullmatch(r"x\^\{\\frac\{(\d+)\}\{(\d+)\}\}", factor)
+        if not found:
+            raise ValueError(f"not a power of x: {factor!r}")
+        total += Fraction(int(found[1]), int(found[2]))
+    return total
+
+
+def _same_power(q) -> str:
+    """s11: the root whose exponent is the sum of the two printed."""
+    if q.stem[-1]["text"] != r"Which expression is equivalent to the one above, where \(x > 0\)?":
+        raise ValueError("another question than the one this check answers")
+    wanted = _power_of_x(q.stem[0]["tex"])
+    (found,) = [
+        ident for ident, content in q.options.items() if _power_of_x(formulas(content)[0]) == wanted
+    ]
+    return found
+
+
+def _same_values(q) -> str:
+    """s12: the option with the value of the printed quadratic at several x."""
+    if q.stem[-1]["text"] != "Which expression is equivalent to the one above?":
+        raise ValueError("another question than the one this check answers")
+    printed = mathread.read_expr(q.stem[0]["tex"])
+
+    def same(content) -> bool:
+        option = mathread.read_expr(formulas(content)[0])
+        return all(c.value(option, x=x) == c.value(printed, x=x) for x in POINTS)
+
+    (found,) = [ident for ident, content in q.options.items() if same(content)]
+    return found
+
+
 CHECKS = {
     "s01": _courtyard,
     "s02": _linear_coefficient,
@@ -986,4 +1042,6 @@ CHECKS = {
     "s08": _quartic,
     "s09": _two_pipes,
     "s10": _taken_away,
+    "s11": _same_power,
+    "s12": _same_values,
 }

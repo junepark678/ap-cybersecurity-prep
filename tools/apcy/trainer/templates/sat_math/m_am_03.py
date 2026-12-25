@@ -3,8 +3,9 @@ r"""Systems of equations in two variables: a line or a level line against a para
 ``t1`` solves printed systems: a solution of a simple system and the ordered pair that fits both
 equations (easy); a sum or one coordinate of a solution and the number of solutions (medium); and
 the constant for which a line or a level line meets the parabola once (hard). ``t2``: how many
-points a level line shares with a parabola and how far apart they are (easy); the other solution
-when one is known and a named combination (medium); all constants that give two solutions, and a
+points a level line shares with a parabola and the y where a parabola meets an upright line
+(easy); the other solution when one is known, a named combination and how far apart two points are
+(medium); all constants that give two solutions, and a
 slope that gives one (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
@@ -24,6 +25,7 @@ solutions by the discriminant of the difference.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from fractions import Fraction
 from functools import partial
 from random import Random
@@ -83,7 +85,7 @@ def _origin(rng: Random) -> Draft:
         stem=[
             *_system(mathwrite.term(a, "x^{2}"), mathwrite.term(a * m, "x")),
             paragraph(r"The system has a solution \((x, y)\) with \(x \ne 0\)."),
-            paragraph(f"What is the value of {asked} in that solution?"),
+            paragraph(rf"What is the value of \({asked}\) in that solution?"),
         ],
         answer=c.typed(key, slips),
         explanation=[
@@ -153,7 +155,7 @@ def _ask_system(rng: Random) -> tuple[int, int, int, int, int, int, int]:
 
 
 XSUM = r"What is the sum of the x-coordinates of the solutions to the system?"
-GREATER = r"What is the greater value of x among the solutions to the system?"
+GREATER = r"What is the greater value of \(x\) among the solutions to the system?"
 
 
 def _sum_or_greater(rng: Random) -> Draft:
@@ -362,6 +364,50 @@ def _level_count(status: str, rng: Random) -> Draft:
     )
 
 
+AT = r"What is the value of \(y\) in the solution to the system?"
+
+
+def _at_value(rng: Random) -> Draft:
+    """A parabola and x = n: putting n for x is all there is to do."""
+    a = rng.choice((1, 1, 2, -1))
+    b, constant = c.nonzero(rng, -9, 9), c.nonzero(rng, -12, 12)
+    n = c.nonzero(rng, -6, 6)
+    key = a * n * n + b * n + constant
+    if not key or abs(key) > 120:
+        raise Reject("plain numbers")
+    slips = [
+        (
+            -a * n * n + b * n + constant if n < 0 else a * n * n - b * n + constant,
+            "The square of a negative number is positive."
+            if n < 0
+            else "Keep the sign of the x term.",
+            "sign",
+        ),
+        (a * n * n + b * n, "The constant term belongs to the value too.", "step"),
+        (n, "This is x. The question asks for y.", "asked"),
+    ]
+    quadratic = _quadratic(a, b, constant)
+    return Draft(
+        stem=[
+            math(f"y = {quadratic}", display=True),
+            math(f"x = {n}", display=True),
+            paragraph(AT),
+        ],
+        answer=c.typed(key, slips),
+        explanation=[
+            paragraph(f"Put {n} in place of x:"),
+            math(
+                rf"y = {mathwrite.term(a, f'({n})^{{2}}')} "
+                rf"{'+' if b > 0 else '-'} {mathwrite.term(abs(b), f'({n})')} "
+                rf"{'+' if constant > 0 else '-'} "
+                rf"{abs(constant)} = {key}",
+                display=True,
+            ),
+        ],
+        identity=f"at {a} {b} {constant} {n}",
+    )
+
+
 def _squared(h: int) -> str:
     return rf"\left({mathwrite.shift('x', h)}\right)^{{2}}"
 
@@ -549,9 +595,9 @@ def draw_points(rng: Random, level: str) -> Draft:
         if rng.random() < 0.5:
             status = c.in_turn(TURNS, "level", ("none", "one", "two"))
             return c.drawn((partial(_level_count, status),), rng)
-        return c.drawn((_apart,), rng)
+        return c.drawn((_at_value,), rng)
     return c.drawn(
-        {"medium": (_other_point, _combined), "hard": (_two_for, _slope_once)}[level], rng
+        {"medium": (_other_point, _combined, _apart), "hard": (_two_for, _slope_once)}[level], rng
     )
 
 
@@ -624,7 +670,7 @@ def solve_solve(q: Printed):
         _expect(q, re.escape(line))
         (low, _), (high, _) = _solutions(q)
         return low + high if line == XSUM else high
-    if found := re.fullmatch(r"What is the value of (x|y) in that solution\?", line):
+    if found := re.fullmatch(r"What is the value of \\\((x|y)\\\) in that solution\?", line):
         _expect(q, re.escape(r"The system has a solution \((x, y)\) with \(x \ne 0\)."), r".+")
         ((x, y),) = [point for point in _solutions(q) if point[0]]
         return x if found[1] == "x" else y
@@ -638,6 +684,12 @@ def solve_solve(q: Printed):
 
 def solve_points(q: Printed):
     line = q.stem[-1]["text"]
+    if line == AT:
+        _expect(q, re.escape(line))
+        parabola, upright = formulas(q.stem[:2])
+        _, right = mathread.read_equation(parabola)
+        x = Fraction(re.fullmatch(r"x = (-?\d+)", upright)[1])
+        return c.value(right, x=x)
     if line == LEVEL_COUNT:
         _expect(q, re.escape(line))
         return _words(q, _count_of(q))
@@ -846,6 +898,50 @@ def _none_for(q) -> str:
     return _one(q, lambda tex: all(c.holds(tex, c=v) == empty(v) for v in values))
 
 
+def _through_points(points) -> Callable:
+    """The line through two points, or the parabola through three."""
+    if len(points) == 2:
+        (p, u), (r, v) = points
+        return lambda x: u + Fraction(v - u, r - p) * (x - p)
+    (p, u), (r, v), (s, w) = points[:3]
+    a = (Fraction(w - u, s - p) - Fraction(v - u, r - p)) / (s - r)
+    b = Fraction(v - u, r - p) - a * (p + r)
+
+    def rule(x):
+        return a * x * x + b * x + u - a * p * p - b * p
+
+    if not a or any(rule(x) != y for x, y in points):
+        raise ValueError("the described points are not on one parabola")
+    return rule
+
+
+def _named(words: str) -> list[tuple[int, int]]:
+    return [(int(x), int(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", words)]
+
+
+def _drawn_crossing(q) -> Fraction:
+    """s11: the two graphs are rebuilt from their described points and tried at whole x."""
+    _asked(q, r"with \(x < 0\). What is the value of \(y\) in that solution?")
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    words = figure["long_description"].replace("−", "-")
+    parabola, line = re.search(r"A parabola (.+?)\. A straight line (.+?)\.", words).groups()
+    first, second = _through_points(_named(parabola)), _through_points(_named(line))
+    (y,) = [first(x) for x in range(-20, 0) if first(x) == second(x)]
+    return y
+
+
+def _drawn_vertex(q) -> Fraction:
+    """s12: the level at which a level line meets the drawn parabola once."""
+    _asked(q, "does the system have exactly one solution?")
+    if r"\(y = f(x)\) and \(y = k\)" not in q.stem[1]["text"]:
+        raise ValueError("another system")
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    rule = _through_points(_named(figure["long_description"].replace("−", "-")))
+    values = [rule(Fraction(n, 2)) for n in range(-40, 41)]
+    downward = rule(1) + rule(-1) < 2 * rule(0)
+    return max(values) if downward else min(values)
+
+
 CHECKS = {
     "s01": _drawn_pair,
     "s02": _negative_x,
@@ -857,4 +953,6 @@ CHECKS = {
     "s08": _none_for,
     "s09": _fitting_pair,
     "s10": _product_of_x,
+    "s11": _drawn_crossing,
+    "s12": _drawn_vertex,
 }

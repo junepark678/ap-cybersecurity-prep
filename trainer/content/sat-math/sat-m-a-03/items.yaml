@@ -163,3 +163,116 @@ items:
         text: 'The line shown rises 6 for 4 across, a slope of \(\frac{3}{2}\). A line perpendicular to it has slope \(-\frac{2}{3}\). The graph of \(4x + ky = 7\) has slope \(-\frac{4}{k}\), so \(\frac{4}{k} = \frac{2}{3}\) and \(k = 6\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_03:s06'}
+  - id: sat-m-a-03-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives three solutions of a linear equation.
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\)
+      rows:
+      - - \(3\)
+        - \(6\)
+      - - \(6\)
+        - \(4\)
+      - - \(9\)
+        - \(2\)
+    - type: paragraph
+      text: Which equation is it?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 2x + 3y = 24
+        feedback: All three rows make it true.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 2x - 3y = 12
+        feedback: Only the row with x = 9 makes this true.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x + 2y = 21
+        feedback: Only the row with x = 3 makes this true.
+        trap: wrong-variable
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x - 2y = 10
+        feedback: Only the row with x = 6 makes this true.
+        trap: wrong-variable
+    explanation:
+    - type: paragraph
+      text: y falls by 2 when x rises by 3, so the slope is -2/3 and 2x + 3y stays the same.
+    - type: math-display
+      tex: 2(3) + 3(6) = 24
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s07
+  - id: sat-m-a-03-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tickets.svg
+      sha256: f2a193d006b791bf1d60c07dc1b0ffa71ff1622e55657a276b881444e19b445b
+      alt: A straight line segment that falls from the vertical axis to the horizontal axis.
+      long_description: The horizontal axis runs from −1 to 10 and the vertical axis from −1 to 8. A straight line segment starts on the vertical axis, falls through (3, 4) and (6, 2), and ends on the horizontal axis.
+      caption: All pairs of child tickets x and adult tickets y that bring in one fixed amount.
+    - type: paragraph
+      text: A theater sells child tickets and adult tickets. The graph shows the numbers of each that together bring in the same total. An adult ticket costs $12.
+    - type: paragraph
+      text: What is the price, in dollars, of a child ticket?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '18'
+        trap: upside-down
+        feedback: 'The prices are the wrong way round: more child tickets than adult tickets make the total, so a child ticket is cheaper.'
+      - value: '72'
+        trap: partial-step
+        feedback: This is the total in dollars. Divide it by the number of child tickets.
+      - value: '9'
+        trap: wrong-variable
+        feedback: This is the number of child tickets when no adult ticket is sold, not a price.
+    explanation:
+    - type: paragraph
+      text: The line meets the axes at 9 child tickets and at 6 adult tickets, and both bring in the same total.
+    - type: math-display
+      tex: 12 \cdot 6 = 72, \quad \frac{72}{9} = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s08

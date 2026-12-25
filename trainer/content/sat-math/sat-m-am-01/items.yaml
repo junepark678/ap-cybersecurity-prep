@@ -12,9 +12,9 @@ items:
   stem:
   - type: figure
     src: figures/parabola.svg
-    sha256: da9ad2672efcff2855ffc568e8abcdd0b70d2360b73d48ad260ca2c5f052c94d
+    sha256: 7e57c6c74411c8d8eabbba641b8ca2292a10b92afa1bbdb3497f9ecd541b93ca
     alt: A parabola in the xy-plane that opens upward.
-    long_description: The horizontal axis runs from −3 to 7 and the vertical axis from −3 to 9. A parabola opens upward through (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3). Its lowest point is (2, −1).
+    long_description: The horizontal axis runs from −2 to 8 and the vertical axis from −4 to 8. A parabola opens upward through (1, 2), (2, −1), (3, −2), (4, −1) and (5, 2). Its lowest point is (3, −2).
     caption: The graph of y = f(x).
   - type: paragraph
     text: Which equation defines \(f\)?
@@ -26,32 +26,32 @@ items:
       correct: true
       content:
       - type: math-inline
-        tex: f(x) = (x - 2)^{2} - 1
-      feedback: The square is zero at x = 2 and the value there is −1.
+        tex: f(x) = (x - 3)^{2} - 2
+      feedback: The square is zero at x = 3 and the value there is −2.
     - id: b
       correct: false
       content:
       - type: math-inline
-        tex: f(x) = (x + 2)^{2} - 1
+        tex: f(x) = (x + 3)^{2} - 2
       trap: sign
-      feedback: This has its lowest point at x = −2. The graph turns at x = 2.
+      feedback: This has its lowest point at x = −3. The graph turns at x = 3.
     - id: c
       correct: false
       content:
       - type: math-inline
-        tex: f(x) = (x - 2)^{2} + 1
+        tex: f(x) = (x - 3)^{2} + 2
       trap: sign
-      feedback: This has its lowest value 1. The graph goes down to −1.
+      feedback: This has its lowest value 2. The graph goes down to −2.
     - id: d
       correct: false
       content:
       - type: math-inline
-        tex: f(x) = (x + 2)^{2} + 1
+        tex: f(x) = (x + 3)^{2} + 2
       trap: sign
-      feedback: 'Both signs are turned: the vertex is at (2, −1), not (−2, 1).'
+      feedback: 'Both signs are turned: the vertex is at (3, −2), not (−3, 2).'
   explanation:
   - type: paragraph
-    text: The vertex is (2, −1), so the square holds x − 2 and the number added is −1.
+    text: The vertex is (3, −2), so the square holds x − 3 and the number added is −2.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -216,7 +216,7 @@ items:
     hook: sat_math.m_am_01:s04
 - id: sat-m-am-01-s05
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 55
   tags:
     lo: []
@@ -326,7 +326,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph of \(y = x^{2} + bx + c\) in the xy-plane passes through \((1, 7)\) and \((7, 7)\), where \(b\) and \(c\) are constants.
+    text: In the xy-plane, the graph of \(y = x^{2} + bx + c\), where \(b\) and \(c\) are constants, has the same height at \(x = 1\) and at \(x = 7\).
   - type: paragraph
     text: The least value of \(y\) on this graph is \(-2\). What is the value of \(c\)?
   answer:
@@ -337,9 +337,6 @@ items:
     entry: sat
     unit: null
     near:
-    - value: '23'
-      trap: asked
-      feedback: This takes 7, the height of the two given points, for the least value. The least value is −2, at x = 4.
     - value: '-50'
       trap: sign
       feedback: With the axis at x = 4, b is −8, not 8.
@@ -348,7 +345,7 @@ items:
       feedback: This is b. The question asks for c.
   explanation:
   - type: paragraph
-    text: The two points have the same height, so the axis is halfway between them, at x = 4.
+    text: The height is the same at x = 1 and x = 7, so the axis is halfway between them, at x = 4.
   - type: math-display
     tex: -\frac{b}{2} = 4, \quad b = -8
   - type: paragraph
@@ -495,3 +492,142 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_01:s10
+- id: sat-m-am-01-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cable.svg
+    sha256: 37ec8ad39d6987c77983457d6e3a984db25c36f9b68c056cb7c2437dec3626a2
+    alt: A U-shaped curve above the horizontal axis.
+    long_description: The horizontal axis runs from −1 to 7 and the vertical axis from −1 to 8. A U-shaped curve, part of a parabola, passes through (1, 6), (2, 3), (4, 3) and (5, 6).
+    caption: The height y, in meters, of a hanging rope x meters from a post.
+  - type: paragraph
+    text: What is the least height, in meters, of the rope above the ground?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: asked
+      feedback: This is the distance from the post where the rope is lowest, not its height.
+    - value: '6'
+      trap: asked
+      feedback: This is the height 1 meter from the post. The rope hangs lower farther on.
+  explanation:
+  - type: paragraph
+    text: The lowest point lies halfway between the two points of height 3, at x = 3, where the height is 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s11
+- id: sat-m-am-01-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/steep.svg
+    sha256: e095b8b8f7945349a490f0e05b778ee4e4b13cdad636354504a3ce7ca5052428
+    alt: A parabola in the xy-plane that opens upward.
+    long_description: The horizontal axis runs from −2 to 6 and the vertical axis from −4 to 8. A parabola opens upward through (0, 6), (1, 0), (3, 0) and (4, 6).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: What is the value of \(f(10)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '126'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '63'
+      trap: asked
+      feedback: This is (10 - 1)(10 - 3). The graph crosses the y-axis at 6, so the product is doubled.
+    - value: '286'
+      trap: sign
+      feedback: A zero at x = 1 gives the factor x - 1, not x + 1.
+  explanation:
+  - type: paragraph
+    text: The zeros are 1 and 3, so f(x) = a(x - 1)(x - 3). At x = 0 this is 3a = 6, so a = 2.
+  - type: math-display
+    tex: f(10) = 2 \cdot 9 \cdot 7 = 126
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s12
+- id: sat-m-am-01-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cubic.svg
+    sha256: d97b5be19dd3f935d940019e918b53405f34167778f7d85bf2ec18ca3d488027
+    alt: A curve in the xy-plane that rises, falls and rises again.
+    long_description: The horizontal axis runs from −4 to 5 and the vertical axis from −6 to 10. A curve rises to a high point, falls to a low point and rises again. It passes through (−2, 0), (0, 6), (1, 0), (2, −4) and (3, 0).
+    caption: The graph of y = f(x).
+  - type: paragraph
+    text: Which equation could define \(f\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: f(x) = (x + 2)(x - 1)(x - 3)
+      feedback: Each zero of the graph makes one factor zero.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = -(x + 2)(x - 1)(x - 3)
+      feedback: This has the right zeros but is -6 at x = 0.
+      trap: sign
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = (x - 2)(x + 1)(x + 3)
+      feedback: A zero at x = -2 gives the factor x + 2, not x - 2.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = -(x - 2)(x + 1)(x + 3)
+      feedback: This is 6 at x = 0, but its zeros are 2, -1 and -3.
+      trap: sign
+  explanation:
+  - type: paragraph
+    text: The graph is zero at -2, 1 and 3, so the factors are x + 2, x - 1 and x - 3. At x = 0 the value is 6.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s13

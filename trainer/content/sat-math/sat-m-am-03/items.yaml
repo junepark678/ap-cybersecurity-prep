@@ -489,3 +489,88 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_03:s10
+- id: sat-m-am-03-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/twice.svg
+    sha256: 4146761c45d064bfd95028ad9aee601377c172869240009c0c3dded0b691478b
+    alt: A parabola and a straight line in the xy-plane that cross twice.
+    long_description: The horizontal axis runs from −4 to 6 and the vertical axis from −4 to 8. A parabola opens upward through (0, −1), (1, −2) and (3, 2). A straight line falls through (0, 1) and (3, −2). The two graphs cross twice.
+    caption: The graphs of the two equations of a system.
+  - type: paragraph
+    text: The system has a solution \((x, y)\) with \(x < 0\). What is the value of \(y\) in that solution?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '-1'
+      trap: asked
+      feedback: This is x, or the y of the other crossing. Read the height of the crossing to the left of the y-axis.
+    - value: '1'
+      trap: asked
+      feedback: This is the height where the line meets the y-axis, not a crossing.
+  explanation:
+  - type: paragraph
+    text: The graphs cross at (-1, 2) and at (2, -1). The crossing with a negative x has y = 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s11
+- id: sat-m-am-03-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/peak.svg
+    sha256: c6171942243b7a9e3627dfeb595f1849d0f357d4a7bbab047db8e9ec8e71ee12
+    alt: A parabola in the xy-plane that opens downward.
+    long_description: The horizontal axis runs from −2 to 6 and the vertical axis from −3 to 7. A parabola opens downward through (0, 1), (1, 4), (3, 4) and (4, 1).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: In the system \(y = f(x)\) and \(y = k\), \(k\) is a constant.
+  - type: paragraph
+    text: For what value of \(k\) does the system have exactly one solution?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '2'
+      trap: asked
+      feedback: This is the x of the highest point. k is a height.
+    - value: '4'
+      trap: check
+      feedback: The line y = 4 crosses the parabola twice.
+    - value: '1'
+      trap: check
+      feedback: The line y = 1 crosses the parabola twice.
+  explanation:
+  - type: paragraph
+    text: A level line meets a parabola once only at its highest or lowest point. The highest point is (2, 5).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s12

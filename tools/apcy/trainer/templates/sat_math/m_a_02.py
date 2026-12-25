@@ -650,47 +650,55 @@ AMOUNTS = (
         "A warehouse has {s} boxes and ships {r} of them each hour.",
         "hours",
         -1,
-        "Later, {v} boxes are left.",
+        "the number of boxes in the warehouse",
+        "{v} boxes are left.",
     ),
     (
         "A channel has {s} followers and gains {r} more each hour.",
         "hours",
         1,
-        "Later, the channel has {v} followers.",
+        "the number of followers",
+        "the channel has {v} followers.",
     ),
     (
         "A machine has made {s} labels and prints {r} more each minute.",
         "minutes",
         1,
-        "Later, it has made {v} labels in all.",
+        "the number of labels made",
+        "the machine has made {v} labels in all.",
     ),
     (
         "A crate holds {s} apples, and a packer takes out {r} of them each minute.",
         "minutes",
         -1,
-        "Later, {v} apples are left.",
+        "the number of apples in the crate",
+        "{v} apples are left in the crate.",
     ),
 )
 
 
 def _amounts(rng: Random) -> tuple:
-    story, unit, way, later = rng.choice(AMOUNTS)
+    story, unit, way, quantity, later = rng.choice(AMOUNTS)
     r, n = rng.randint(4, 18), rng.randint(6, 25)
     s = rng.randint(8, 40) * 10
     v = s + way * r * n
     if v <= 0 or v > 990:
         raise Reject("an amount that is left")
-    return story.format(s=s, r=r), unit, way, later.format(v=v), s, r, n, v
+    return story.format(s=s, r=r), unit, way, quantity, later.format(v=v), s, r, n, v
 
 
-AMOUNT_THEN = "What is the amount at that time?"
-HOW_LONG = "How long does that take, counted in the unit of time used above?"
+# the story names the letters, so that the question line can be read
+AMOUNT_THEN = r"What is the value of \(N\) when \(t = {}\)?"
+HOW_LONG = r"What is the value of \(t\)?"
 
 
 def _story_after(rng: Random) -> Draft:
-    story, unit, way, _, s, r, n, v = _amounts(rng)
+    story, unit, way, quantity, _, s, r, n, v = _amounts(rng)
     return Draft(
-        stem=[paragraph(f"{story} Consider the time {n} {unit} later."), paragraph(AMOUNT_THEN)],
+        stem=[
+            paragraph(rf"{story} Let \(N\) be {quantity} \(t\) {unit} later."),
+            paragraph(AMOUNT_THEN.format(n)),
+        ],
         answer=c.typed(
             v,
             [
@@ -742,11 +750,11 @@ def _zero(rng: Random) -> Draft:
 
 
 def _story_when(rng: Random) -> Draft:
-    story, unit, _, later, s, r, n, v = _amounts(rng)
+    story, unit, _, _, later, s, r, n, v = _amounts(rng)
     return Draft(
         stem=[
             paragraph(story),
-            paragraph(later),
+            paragraph(rf"After \(t\) {unit}, {later}"),
             paragraph(HOW_LONG),
         ],
         answer=c.typed(
@@ -1098,10 +1106,11 @@ def _count(q: Printed) -> Fraction:
     start, rate = map(int, re.findall(r"\d+", opening)[:2])
     way = {"ships": -1, "takes out": -1, "gains": 1, "prints": 1}
     (step,) = [sign * rate for words, sign in way.items() if words in opening]
-    if asked == AMOUNT_THEN:
-        times, unit = re.search(
-            r" Consider the time (\d+) (hours|minutes) later\.$", opening
-        ).groups()
+    if then := re.fullmatch(r"What is the value of \\\(N\\\) when \\\(t = (\d+)\\\)\?", asked):
+        unit = re.search(r" Let \\\(N\\\) be [a-z ]+ \\\(t\\\) (hours|minutes) later\.$", opening)[
+            1
+        ]
+        times = then[1]
         amount = start
         for _ in range(int(times)):
             amount += step
@@ -1154,7 +1163,8 @@ def _judge_step(q: Printed) -> list[str]:
 
 READING_LINES = (
     r"For what value of \(x\) is \(f(x) = g(x)\)?",
-    r"How long does that take, counted in the unit of time used above?",
+    r"What is the value of \(N\) when \(t = #\)?",
+    HOW_LONG,
     r"In the xy-plane, the graph of \(y = f(x)\) crosses the x-axis at \((a, #)\). What is "
     r"the value of \(a\)?",
     r"In the xy-plane, what is the x-intercept of the graph of \(y = f(x)\)?",
@@ -1163,7 +1173,6 @@ READING_LINES = (
     r"In this context, what does \(D(#) = #\) mean?",
     r"In this context, what does \(L(#) = #\) mean?",
     r"In this context, what does \(P(#) = #\) mean?",
-    r"What is the amount at that time?",
     r"What is the best interpretation of the number # in this function?",
     r"What is the y-coordinate of the y-intercept of the graph of \(y = g(x)\)?",
     r"Which equation defines \(f\)?",
@@ -1183,7 +1192,7 @@ def solve_reading(q: Printed):
         return _points(q, _function(spans[1]), found[1])
     if "crosses the x-axis at" in text:
         return c.only([c.root(_function(spans[1]))])
-    if text in (AMOUNT_THEN, HOW_LONG):
+    if text == HOW_LONG or text.startswith(r"What is the value of \(N\)"):
         return _count(q)
     if "intercept of the graph" in text:
         return _solve_shifted(q)
@@ -1291,10 +1300,40 @@ def _shifted_figure(q) -> Fraction:
     return _line_through(first, second)(Fraction(asked) - shift)
 
 
+def _drawn_start(q) -> Fraction:
+    """s07: the drawn line, followed back to no time at all."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    first, second = [
+        (int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", figure["long_description"])
+    ]
+    asked = "How many liters of water were in the tank when it started to drain?"
+    if q.stem[-1]["text"] != asked or "liters of water y" not in figure["caption"]:
+        raise ValueError("the figure or the question is not what the check reads")
+    return _line_through(first, second)(0)
+
+
+def _table_rule(q) -> str:
+    """s08: the one equation true in every row."""
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    if q.stem[-1]["text"] != r"Which equation defines \(f\)?":
+        raise ValueError("another question is asked")
+    points = [tuple(int(cell.strip("\\()")) for cell in row) for row in rows]
+
+    def fits(content) -> bool:
+        (tex,) = formulas(content)
+        rule = _function(tex)
+        return all(rule(x) == y for x, y in points)
+
+    (found,) = [ident for ident, content in q.options.items() if fits(content)]
+    return found
+
+
 CHECKS = {
     "s02": _graph,
     "s03": _stack,
     "s04": _swapped,
     "s05": _sum_of_values,
     "s06": _shifted_figure,
+    "s07": _drawn_start,
+    "s08": _table_rule,
 }

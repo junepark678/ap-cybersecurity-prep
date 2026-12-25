@@ -165,3 +165,111 @@ items:
         text: 'The shown graph is y = f(x + 4). Its value is f(0) where \(x + 4 = 0\), that is at \(x = -4\). From (0, 7) and (2, 4) the slope is \(-\frac{3}{2}\), so the line at \(x = -4\) is at \(7 + 6 = 13\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_02:s06'}
+  - id: sat-m-a-02-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/draining.svg
+      sha256: f174e9f85ca19ca5f654fc703ad8a149370af78beef3c469d89ecea01aa3eb77
+      alt: A straight line segment that falls from the vertical axis to the horizontal axis.
+      long_description: The horizontal axis runs from −1 to 7 and the vertical axis from −2 to 14. A straight line segment starts on the vertical axis, falls through (2, 8) and (4, 4), and ends on the horizontal axis.
+      caption: The liters of water y in a tank x minutes after it starts to drain.
+    - type: paragraph
+      text: How many liters of water were in the tank when it started to drain?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: input-output
+        feedback: 'This is where the line meets the x-axis: the minutes until the tank is empty.'
+      - value: '2'
+        trap: partial-step
+        feedback: This is the number of liters that drain in one minute.
+    explanation:
+    - type: paragraph
+      text: The start is x = 0, where the line meets the vertical axis.
+    - type: paragraph
+      text: The line drops 2 liters each minute, so from \((2, 8)\) it goes back to \((0, 12)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s07
+  - id: sat-m-a-02-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives three values of the linear function \(f\).
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - \(1\)
+        - \(11\)
+      - - \(3\)
+        - \(17\)
+      - - \(5\)
+        - \(23\)
+    - type: paragraph
+      text: Which equation defines \(f\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: f(x) = 3x + 8
+        feedback: The slope is 6 over 2, and f(1) = 3 + 8 = 11.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(x) = 3x + 11
+        feedback: 11 is f(1), not f(0).
+        trap: input-output
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(x) = 6x + 8
+        feedback: 6 is the change from one row to the next, where x goes up by 2.
+        trap: rate-start
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(x) = 6x + 11
+        feedback: x goes up by 2 from row to row, and 11 is f(1), not f(0).
+        trap: rate-start
+    explanation:
+    - type: paragraph
+      text: From one row to the next, x goes up by 2 and f(x) by 6, so the slope is 3.
+    - type: math-display
+      tex: f(1) = 3 + b = 11, \quad b = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s08

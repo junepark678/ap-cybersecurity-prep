@@ -476,3 +476,109 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_04:s10
+- id: sat-m-am-04-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: x^{\frac{2}{3}} \cdot x^{\frac{1}{2}}
+  - type: paragraph
+    text: Which expression is equivalent to the one above, where \(x > 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \sqrt[6]{x^{7}}
+      feedback: The exponents add to 7/6.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \sqrt[7]{x^{6}}
+      feedback: In a root, the index is the denominator of the exponent.
+      trap: power
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \sqrt[3]{x}
+      feedback: The exponents of a product add; they do not multiply.
+      trap: power
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \sqrt[5]{x^{3}}
+      feedback: Add the fractions over a common denominator, not top to top.
+      trap: distribute
+  explanation:
+  - type: math-display
+    tex: \frac{2}{3} + \frac{1}{2} = \frac{7}{6}, \quad x^{\frac{7}{6}} = \sqrt[6]{x^{7}}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s11
+- id: sat-m-am-04-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: x^{2} - 8x + 21
+  - type: paragraph
+    text: Which expression is equivalent to the one above?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (x - 4)^{2} + 5
+      feedback: Expanding gives x squared - 8x + 16 + 5.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x - 4)^{2} + 21
+      feedback: The square already holds 16, which has to be taken from 21.
+      trap: distribute
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x + 4)^{2} + 5
+      feedback: This expands with +8x. The middle term is -8x.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x + 4)^{2} + 21
+      feedback: The sign in the square is turned, and its 16 is not taken from 21.
+      trap: sign
+  explanation:
+  - type: math-display
+    tex: x^{2} - 8x + 21 = (x^{2} - 8x + 16) + 5 = (x - 4)^{2} + 5
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s12

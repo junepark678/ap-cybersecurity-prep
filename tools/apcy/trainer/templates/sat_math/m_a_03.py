@@ -148,8 +148,8 @@ SALES = (
 )
 # What the sum paid holds besides the goods: (the sentence, whether it is taken off)
 EXTRAS = (
-    ("{buyer} paid ${paid} for {first} and {second}, a ${extra} delivery fee included.", False),
-    ("Using a ${extra} coupon, {buyer} then paid ${paid} for {first} and {second}.", True),
+    ("{buyer} paid ${paid} for {first} and {second}, a delivery fee of ${extra} included.", False),
+    ("Using a coupon for ${extra}, {buyer} then paid ${paid} for {first} and {second}.", True),
 )
 
 
@@ -919,6 +919,11 @@ UNITS = (
         (6, 20),
     ),
 )
+# The conversions a test prints with the question; those of time need none.
+CONVERSIONS = {
+    1: "1 foot is 12 inches, and 1 yard is 3 feet.",
+    2: "1 quart is 4 cups, and 1 gallon is 4 quarts.",
+}
 PLURAL = {"inch": "inches", "foot": "feet"}
 MIXED = {
     0: ("second", "minute", "hour"),
@@ -977,6 +982,7 @@ def _units(rng: Random) -> Draft:
         stem=[
             paragraph(sizes.format(p=p, q=q)),
             paragraph(f"{total_said.format(T=total)} There are {n} {things[given]}."),
+            *([paragraph(CONVERSIONS[index])] if index in CONVERSIONS else []),
             paragraph(questions[asked]),
         ],
         answer=c.typed(count, slips),
@@ -1097,10 +1103,10 @@ def _sale_options(q: Printed) -> list[str]:
     p, q_ = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
     story = q.stem[1]["text"]
     if found := re.fullmatch(
-        r".+ paid \$(\d+) for .+ and .+, a \$(\d+) delivery fee included\.", story
+        r".+ paid \$(\d+) for .+ and .+, a delivery fee of \$(\d+) included\.", story
     ):
         goods = int(found[1]) - int(found[2])
-    elif found := re.fullmatch(r"Using a \$(\d+) coupon, .+ then paid \$(\d+) for .+\.", story):
+    elif found := re.fullmatch(r"Using a coupon for \$(\d+), .+ then paid \$(\d+) for .+\.", story):
         goods = int(found[2]) + int(found[1])
     else:
         raise ValueError(f"unexpected text: {story!r}")
@@ -1264,6 +1270,10 @@ def _solve_units(q: Printed) -> Fraction:
     sizes, told = q.stem[0]["text"], q.stem[1]["text"]
     small, large = re.findall(r"(\d+) (seconds|minutes|inches|feet|cups|quarts)", sizes)
     total = re.search(r"exactly (\d+) (hours|yards|gallons)", told)
+    printed = [block["text"] for block in q.stem[2:-1]]
+    wanted = {"hours": [], "yards": [CONVERSIONS[1]], "gallons": [CONVERSIONS[2]]}[total[2]]
+    if printed != wanted:
+        raise ValueError("other conversions are printed")
     given, kind = re.search(r"There are (\d+) ([a-z ]+)\.$", told).groups()
 
     def amount(number: str, unit: str) -> int:
@@ -1448,10 +1458,47 @@ def _turned(q) -> Fraction:
     return c.only([c.root(across)])
 
 
+def _table_equation(q) -> str:
+    """s07: the one equation true in every row."""
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    if q.stem[-1]["text"] != "Which equation is it?":
+        raise ValueError("another question is asked")
+    points = [tuple(int(cell.strip("\\()")) for cell in row) for row in rows]
+
+    def fits(tex: str) -> bool:
+        a, b, k = _coefficients(tex)
+        return all(a * x + b * y + k == 0 for x, y in points)
+
+    return _one_option(q, fits)
+
+
+def _ticket_price(q) -> Fraction:
+    """s08: whole and half prices are tried until both ends of the drawn line bring in one total."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    (x0, y0), (x1, y1) = [
+        (int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", figure["long_description"])
+    ]
+    price = int(re.search(r"An adult ticket costs \$(\d+)\.", q.stem[1]["text"])[1])
+    asked = "What is the price, in dollars, of a child ticket?"
+    if (
+        q.stem[-1]["text"] != asked
+        or "child tickets x and adult tickets y" not in figure["caption"]
+    ):
+        raise ValueError("the figure or the question is not what the check reads")
+    (found,) = [
+        child
+        for child in (Fraction(n, 2) for n in range(1, 200))
+        if child * x0 + price * y0 == child * x1 + price * y1
+    ]
+    return found
+
+
 CHECKS = {
     "s02": _graph,
     "s03": _crossing,
     "s04": _also_on,
     "s05": _nickels,
     "s06": _turned,
+    "s07": _table_equation,
+    "s08": _ticket_price,
 }

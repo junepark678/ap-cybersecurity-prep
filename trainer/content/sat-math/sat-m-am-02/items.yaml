@@ -186,7 +186,7 @@ items:
     hook: sat_math.m_am_02:s04
 - id: sat-m-am-02-s05
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 80
   tags:
     lo: []
@@ -446,3 +446,60 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_02:s10
+- id: sat-m-am-02-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: E = \frac{1}{2}m\left(v^{2} - u^{2}\right)
+  - type: paragraph
+    text: The equation above relates the positive quantities \(E\), \(m\), \(u\) and \(v\).
+  - type: paragraph
+    text: Which equation gives \(v\) in terms of \(E\), \(m\) and \(u\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: v = \sqrt{\frac{2E}{m} + u^{2}}
+      feedback: Multiply by 2, divide by m, add u squared, then take the root.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: v = \sqrt{\frac{2E}{m}} + u
+      feedback: The root of a sum is not the sum of the roots.
+      trap: step
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: v = \sqrt{\frac{E}{2m} + u^{2}}
+      feedback: Undoing one half means multiplying by 2, not dividing.
+      trap: step
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: v = \sqrt{\frac{E}{2m}} + u
+      feedback: Undoing one half means multiplying by 2, and the root is taken of the whole sum.
+      trap: step
+  explanation:
+  - type: math-display
+    tex: \frac{2E}{m} = v^{2} - u^{2}, \quad v^{2} = \frac{2E}{m} + u^{2}
+  - type: paragraph
+    text: v is positive, so it is the positive root of the whole right side.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s11

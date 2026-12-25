@@ -2,15 +2,13 @@ r"""Linear inequalities in one or two variables.
 
 ``t1`` solves: which value satisfies a compound inequality and a plain solution set (easy); a
 negative coefficient, the least or greatest integer, a count of integers and a constant fixed by
-the solution set (medium); a constant in a point, a constant that leaves a system empty, and the
+the solution set (medium); a constant that leaves a system empty, and the
 extreme value of an expression (hard). ``t2`` models: the inequality for a limit and a point of a
 system (easy), the most items that fit and the system for two limits (medium), and two limits
 joined (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
 
-* ``_point_constant``: the coefficient is negative, so the sign turns, and the edge is not an
-  integer the question accepts; turning and rounding the right way are joined.
 * ``_strip``: the two lines are parallel, so the answer is about which lies over which, and the
   equal case depends on both signs. Solving for x and y gets nowhere.
 * ``_extreme_expression``: finding the extreme x and putting it into the expression fails, since
@@ -350,56 +348,6 @@ def _constant_for_set(rng: Random) -> Draft:
     )
 
 
-def _point_constant(rng: Random) -> Draft:
-    """(k, h) solves y rel mx + b with m negative: the constant is in the input and the sign
-    turns."""
-    m, b = -rng.randint(2, 7), c.nonzero(rng, -12, 12)
-    height = c.nonzero(rng, -20, 30)
-    relation = rng.choice(("<", ">", LE, GE))
-    edge = Fraction(height - b, m)
-    # m k + b stands on the other side of the sign from h.
-    shown = TURNED[relation] if m > 0 else relation
-    least = shown in (">", GE)
-    closed = shown in (LE, GE)
-    if height == b or (edge.denominator == 1 and rng.random() < 0.5):
-        raise Reject("an edge worth rounding")
-    if least:
-        key = arithmetic.ceil(edge) if closed else arithmetic.floor(edge) + 1
-    else:
-        key = arithmetic.floor(edge) if closed else arithmetic.ceil(edge) - 1
-    step = 1 if least else -1
-    word = "least" if least else "greatest"
-    other = Fraction(height + b, m)
-    slips = [
-        (key - step, "At this value the point is not a solution. Check the sign.", "boundary"),
-        (edge, "This is the edge. The question asks for an integer that works.", "boundary"),
-        (
-            arithmetic.ceil(other) if least else arithmetic.floor(other),
-            "The constant changed sides without changing its sign.",
-            "partial-step",
-        ),
-    ]
-    return Draft(
-        stem=[
-            math(f"y {relation} {mathwrite.linear(m, b)}", display=True),
-            paragraph(
-                rf"The point \((k, {height})\) is a solution to this inequality, where \(k\) "
-                "is an integer."
-            ),
-            paragraph(rf"What is the {word} possible value of \(k\)?"),
-        ],
-        answer=c.typed(key, slips),
-        explanation=[
-            paragraph(rf"Put in \(y = {height}\):"),
-            math(f"{height} {relation} {mathwrite.linear(m, b, 'k')}", display=True),
-            math(f"{height - b} {relation} {mathwrite.term(m, 'k')}", display=True),
-            *([paragraph(f"Dividing by {m} turns the sign round:")] if m < 0 else []),
-            math(_bound(shown, edge, "k"), display=True),
-            paragraph(f"The {word} integer in this range is {key}."),
-        ],
-    )
-
-
 STRIP = r"Which of these describes all values of \(k\) for which the system has no solution?"
 
 
@@ -531,7 +479,7 @@ def _extreme_expression(rng: Random) -> Draft:
 FAMILIES = {
     "easy": (_value_test, _solve_positive),
     "medium": (_solve_negative, _extreme_integer, _count_integers, _constant_for_set),
-    "hard": (_point_constant, _strip, _extreme_expression),
+    "hard": (_strip, _extreme_expression),
 }
 
 
@@ -548,7 +496,7 @@ LIMITS = (
         "A freight elevator can carry at most {limit} kilograms. It holds a cart that weighs "
         "{fixed} kilograms and crates that weigh {each} kilograms each.",
         "n",
-        "crates it can carry",
+        "crates on the elevator",
         True,
         (15, 60),
         (15, 60),
@@ -557,8 +505,8 @@ LIMITS = (
     (
         "A swim team needs at least ${limit} for a meet. It already has ${fixed} and sells towels "
         "for ${each} each.",
-        "t",
-        "towels it must sell",
+        "n",
+        "towels the team sells",
         False,
         (6, 30),
         (6, 30),
@@ -567,8 +515,8 @@ LIMITS = (
     (
         "Ana may spend no more than ${limit} at a fair. She pays ${fixed} to get in and ${each} "
         "for each ride.",
-        "r",
-        "rides she can take",
+        "n",
+        "rides Ana takes",
         True,
         (3, 12),
         (3, 12),
@@ -577,8 +525,8 @@ LIMITS = (
     (
         "A writer wants a report of at least {limit} words. The writer has {fixed} words and adds "
         "{each} words in each session.",
-        "s",
-        "sessions that are needed",
+        "n",
+        "sessions the writer adds",
         False,
         (100, 400),
         (100, 400),
@@ -694,8 +642,8 @@ def _system_point(rng: Random) -> Draft:
 # -- t2, medium --------------------------------------------------------------------
 
 
-GREATEST = "What is the greatest value that number can have?"
-LEAST = "What is the least value that number can have?"
+GREATEST = r"What is the greatest possible value of \(n\)?"
+LEAST = r"What is the least possible value of \(n\)?"
 
 
 def _most_items(rng: Random) -> Draft:
@@ -711,8 +659,8 @@ def _most_items(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(
-                f"{story.format(fixed=fixed, each=each, limit=limit)} Consider the number of "
-                f"{counted}."
+                f"{story.format(fixed=fixed, each=each, limit=limit)} "
+                rf"Let \({v}\) be the number of {counted}."
             ),
             paragraph(GREATEST if upper else LEAST),
         ],
@@ -887,7 +835,7 @@ def _most_of_two(rng: Random) -> Draft:
         stem=[
             paragraph(
                 f"{story.format(p=p, q=q)}. The total is at most ${budget}, and there are {rule}. "
-                f"Consider the number of {firsts}."
+                rf"Let \(n\) be the number of {firsts} bought."
             ),
             paragraph(GREATEST),
         ],
@@ -1011,11 +959,9 @@ SOLVE_LINES = (
     r"What is the greatest integer value of \(~x + #\) if \(x\) satisfies this inequality?",
     r"What is the greatest integer value of \(~x - #\) if \(x\) satisfies this inequality?",
     r"What is the greatest integer value of \(x\) that satisfies this inequality?",
-    r"What is the greatest possible value of \(k\)?",
     r"What is the least integer value of \(~x + #\) if \(x\) satisfies this inequality?",
     r"What is the least integer value of \(~x - #\) if \(x\) satisfies this inequality?",
     r"What is the least integer value of \(x\) that satisfies this inequality?",
-    r"What is the least possible value of \(k\)?",
     r"What is the value of \(a\)?",
     r"Which of these describes all solutions to this inequality?",
     r"Which of these describes all values of \(k\) for which the system has no solution?",
@@ -1052,10 +998,6 @@ def solve_solve(q: Printed):
         return _solve_expression(tex, found[1], found[2])
     if text == r"What is the value of \(a\)?":
         return _solve_set_constant(q, tex)
-    if found := re.fullmatch(r"What is the (least|greatest) possible value of \\\(k\\\)\?", text):
-        y = int(re.search(r"The point \\\(\(k, (-?\d+)\)\\\)", q.stem[-2]["text"])[1])
-        fits = [k for k in range(-300, 301) if c.holds(tex, x=k, y=y)]
-        return Fraction(min(fits) if found[1] == "least" else max(fits))
     if text == STRIP:
         return _judge_strip(q)
     raise ValueError(f"unknown question: {asked}")
@@ -1197,9 +1139,9 @@ def _solve_mix(q: Printed) -> Fraction:
 
 MODEL_LINES = (
     r"How many integer values of \(k\) are possible?",
-    r"What is the greatest value that number can have?",
+    GREATEST,
     r"What is the least possible value of \(k\)?",
-    r"What is the least value that number can have?",
+    LEAST,
     r"Which inequality represents this situation?",
     r"Which point \((x, y)\) is a solution to this system of inequalities?",
     r"Which system of inequalities represents this situation?",
@@ -1331,9 +1273,43 @@ def _property(q) -> str:
     return _one_option(q, always)
 
 
+def _shaded_point(q) -> str:
+    """s06: the one point on the shaded side of the described line."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    words = figure["long_description"]
+    (x0, y0), (x1, y1) = [(int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", words)]
+    asked = "Which point is a solution of the inequality?"
+    if q.stem[-1]["text"] != asked or "dashed line" not in words or "above" not in words:
+        raise ValueError("the figure or the question is not what the check reads")
+
+    def shaded(tex: str) -> bool:
+        x, y = map(int, re.fullmatch(r"\((-?\d+), (-?\d+)\)", tex).groups())
+        return (y - y0) * (x1 - x0) > (y1 - y0) * (x - x0)
+
+    return _one_option(q, shaded)
+
+
+def _between_lines(q) -> Fraction:
+    """s07: whole k between the two described lines, ends included."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    words = figure["long_description"].replace("−", "-")
+    named = [(int(x), int(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", words)]
+    at = int(re.search(r"The point \\\(\((\d+), k\)\\\)", q.stem[1]["text"])[1])
+    if q.stem[-1]["text"] != r"How many values can \(k\) have?" or words.count("solid line") != 2:
+        raise ValueError("the figure or the question is not what the check reads")
+    if "between the lines, to the right" not in words:
+        raise ValueError("another region is shaded")
+    ends = [
+        y0 + Fraction(y1 - y0, x1 - x0) * (at - x0) for (x0, y0), (x1, y1) in (named[:2], named[2:])
+    ]
+    return Fraction(sum(1 for k in range(-200, 201) if min(ends) <= k <= max(ends)))
+
+
 CHECKS = {
     "s02": _region,
     "s03": _table_count,
     "s04": _constant_range,
     "s05": _property,
+    "s06": _shaded_point,
+    "s07": _between_lines,
 }

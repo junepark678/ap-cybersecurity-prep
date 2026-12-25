@@ -138,3 +138,109 @@ items:
         text: 'Adding or subtracting keeps the sign. Multiplying or dividing by a negative number turns it round, so \(a < b\) becomes \(ac > bc\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_05:s05'}
+  - id: sat-m-a-05-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/above.svg
+      sha256: 5e8026f5700e854167648865956def746e902a003512fc809c6b212acf2e4d4e
+      alt: A dashed line in the xy-plane with the region on one side of it shaded.
+      long_description: The horizontal axis runs from −5 to 6 and the vertical axis from −4 to 7. A dashed line rises from lower left to upper right through (0, 1) and (3, 4). The region above and to the left of the line is shaded.
+      caption: The shaded region shows the solutions of an inequality.
+    - type: paragraph
+      text: Which point is a solution of the inequality?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (-1, 3)
+        feedback: The point lies in the shaded region.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (3, -1)
+        feedback: This point lies on the other side of the line.
+        trap: direction
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (2, 3)
+        feedback: This point is on the dashed line, and such points are not solutions.
+        trap: boundary
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (4, 2)
+        feedback: This point lies below the line, where nothing is shaded.
+        trap: direction
+    explanation:
+    - type: paragraph
+      text: Only (-1, 3) lies in the shaded part. The point (2, 3) is on the dashed line, which is left out.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s06
+  - id: sat-m-a-05-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/wedge.svg
+      sha256: 84cc1e815a65e84c47df35eb6f586311ac3aef906feee3f0fe4728d1d2945c2e
+      alt: Two solid lines that cross, with the region between them on one side shaded.
+      long_description: The horizontal axis runs from −4 to 5 and the vertical axis from −5 to 7. A solid line rises through (0, 2) and (3, 5). A second solid line falls through (0, 0) and (3, −3). The region between the lines, to the right of the point where they cross, is shaded.
+      caption: The shaded region shows the solutions of a system of inequalities.
+    - type: paragraph
+      text: The point \((12, k)\) is a solution of the system, where \(k\) is an integer.
+    - type: paragraph
+      text: How many values can \(k\) have?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '26'
+        trap: boundary
+        feedback: Both lines are solid, so the points on them count at both ends.
+      - value: '25'
+        trap: boundary
+        feedback: 'Both lines are solid: neither end is left out.'
+      - value: '14'
+        trap: direction
+        feedback: This is the greatest value of k. The values start at -12, not at 1.
+    explanation:
+    - type: paragraph
+      text: The lines are y = x + 2 and y = -x, and the region lies between them.
+    - type: math-display
+      tex: -12 \le k \le 14
+    - type: paragraph
+      text: From -12 to 14 there are 14 + 12 + 1 = 27 integers.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s07

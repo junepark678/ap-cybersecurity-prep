@@ -2,15 +2,16 @@ r"""Linear equations in one variable.
 
 ``t1`` solves: a two-step equation, an expression built on one, or the model of a fee (easy);
 brackets, fractions, a repeated bracket, two pieces in words, a constant tied to the solution of
-another equation, or three integers (medium); x in terms of a constant, or a late start (hard).
+another equation, or three integers (medium); the constants that give a solution of one sign, or a
+late start (hard).
 ``t2`` is about constants and the number of solutions: a constant from the solution and plain
 counting (easy), counting after brackets and one constant (medium), and a constant that shows only
 after collecting terms, or a pair of constants (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
 
-* ``_literal``: collecting and factoring join. x is on both sides, one of them times a letter, and
-  dividing by the letter first leaves x on both sides still.
+* ``_sign_of_solution``: nothing can be solved for a number. x is found in terms of the letter,
+  and "positive" or "negative" then has to be turned into a bound on the letter.
 * ``_catch_up``: "both travel for the same time" fails, and the head start is in minutes while the
   speeds are per hour. The delay, the unit and the closing speed are joined.
 * ``_collect_first``: matching k with the x term on the right fails; k is matched only after the
@@ -28,6 +29,7 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 from functools import partial
+from math import ceil, floor
 from random import Random
 
 from apcy.trainer import mathread, mathwrite
@@ -370,17 +372,19 @@ def _repeated_bracket(rng: Random) -> Draft:
 
 # (the opening sentence with the total in it, the unit)
 PIECES = (
-    ("A ribbon {total} inches long is cut into two pieces.", "inches"),
-    ("A board {total} feet long is sawed into two pieces.", "feet"),
-    ("A hose {total} meters long is cut into two pieces.", "meters"),
-    ("A rope {total} yards long is cut into two pieces.", "yards"),
+    ("A ribbon {total} inches long is cut into two pieces.", "inches", 140),
+    ("A board {total} feet long is sawed into two pieces.", "feet", 24),
+    ("A hose {total} meters long is cut into two pieces.", "meters", 60),
+    ("A rope {total} yards long is cut into two pieces.", "yards", 140),
 )
 
 
 def _pieces(rng: Random) -> Draft:
-    opening, unit = rng.choice(PIECES)
-    k, short, extra = rng.randint(2, 4), rng.randint(5, 24), rng.randint(2, 15)
+    opening, unit, longest = rng.choice(PIECES)
+    k, short, extra = rng.randint(2, 4), rng.randint(3, 24), rng.randint(2, 15)
     long = k * short + extra
+    if short + long > longest:
+        raise Reject("a length such a thing has")
     total = short + long
     longer = rng.random() < 0.5
     key, other = (long, short) if longer else (short, long)
@@ -641,61 +645,71 @@ def _catch_up(rng: Random) -> Draft:
     )
 
 
-def _literal(rng: Random) -> Draft:
-    """k(x - a) = bx + d solved for x. Each wrong option turns one sign."""
-    a, b = c.nonzero(rng, -7, 7), c.nonzero(rng, -9, 9)
-    d = rng.randint(2, 30)
-    if abs(a) == 1 or d == abs(a):
-        raise Reject("numbers that stay apart")
+POSITIVE_FOR = (
+    r"What is the greatest integer value of \(a\) for which the solution to this equation is "
+    r"positive?"
+)
+NEGATIVE_FOR = (
+    r"What is the least integer value of \(a\) for which the solution to this equation is "
+    r"negative?"
+)
 
-    def top(sign: int) -> str:
-        coefficient = sign * a
-        return f"{d} {'-' if coefficient < 0 else '+'} {abs(coefficient)}k"
 
-    def bottom(sign: int) -> str:
-        return mathwrite.linear(1, -sign * b, "k")
-
-    def option(numerator: int, denominator: int) -> list:
-        return c.shown(rf"\frac{{{top(numerator)}}}{{{bottom(denominator)}}}")
-
-    right = f"{mathwrite.term(b, 'x')} {'-' if d < 0 else '+'} {abs(d)}"
-    sided = f"When {mathwrite.term(-a, 'k')} changes sides, its sign changes."
-    under = f"When {mathwrite.term(b, 'x')} changes sides, its sign changes."
+def _sign_of_solution(rng: Random) -> Draft:
+    """a(x + p) = mx + q has x = (q - ap)/(a - m). With a > m the sign of x is that of q - ap."""
+    p, m, q = rng.randint(2, 9), rng.randint(2, 9), rng.randint(20, 150)
+    bound = Fraction(q, p)
+    if bound <= m + 2:
+        raise Reject("several values of a on each side")
+    line = rng.choice((POSITIVE_FOR, NEGATIVE_FOR))
+    if line == POSITIVE_FOR:
+        key = ceil(bound) - 1
+        slips = [
+            (
+                key + 1,
+                "For this value the solution is not positive: put it in and see.",
+                "partial-step",
+            ),
+            (key - 1, "A greater integer still gives a positive solution.", "partial-step"),
+            (m, "For this value the x terms cancel, so there is no solution.", "early-match"),
+        ]
+    else:
+        key = floor(bound) + 1
+        slips = [
+            (
+                key - 1,
+                "For this value the solution is not negative: put it in and see.",
+                "partial-step",
+            ),
+            (key + 1, "A smaller integer already gives a negative solution.", "partial-step"),
+            (m, "For this value the x terms cancel, so there is no solution.", "early-match"),
+        ]
+    right = f"{mathwrite.term(m, 'x')} + {q}"
+    top = rf"{q} - {p}a"
     return Draft(
         stem=[
-            c.equation(rf"k{_bracket(-a)}", right),
-            paragraph(rf"In this equation, \(k\) is a constant greater than {abs(b)}."),
-            paragraph(r"Which expression is equal to \(x\)?"),
+            c.equation(rf"a{_bracket(p)}", right),
+            paragraph(rf"In this equation, \(a\) is a constant greater than {m}."),
+            paragraph(line),
         ],
-        answer=Choices(
-            (
-                Option(
-                    option(1, 1),
-                    "Multiply out, gather x on the left and divide by what multiplies it.",
-                    True,
-                ),
-                Option(option(-1, 1), sided, trap="lost-sign"),
-                Option(option(1, -1), under, trap="lost-sign"),
-                Option(option(-1, -1), f"{sided} {under}", trap="lost-sign"),
-            )
-        ),
+        answer=c.typed(key, slips),
         explanation=[
-            paragraph("Multiply out, then gather the x terms on one side:"),
-            math(
-                f"kx {'-' if a > 0 else '+'} {abs(a)}k = {right}",
-                display=True,
+            paragraph("Multiply out, gather x on one side and divide:"),
+            math(rf"x = \frac{{{top}}}{{a - {m}}}", display=True),
+            paragraph(
+                rf"The denominator is positive, so x has the sign of \({top}\), which is positive "
+                rf"for \(a < {mathwrite.number(bound)}\) and negative for "
+                rf"\(a > {mathwrite.number(bound)}\)."
             ),
-            math(rf"\left({bottom(1)}\right)x = {top(1)}", display=True),
-            paragraph(rf"Divide both sides by \({bottom(1)}\), which is positive."),
         ],
-        identity=f"literal {a} {b} {d}",
+        identity=f"sign {p} {m} {q} {line == POSITIVE_FOR}",
     )
 
 
 FAMILIES = {
     "easy": (_two_step, _built, _fee_model),
     "medium": (_brackets, _fraction_pair, _repeated_bracket, _pieces, _shared, _integers),
-    "hard": (_literal, _catch_up),
+    "hard": (_sign_of_solution, _catch_up),
 }
 
 
@@ -1180,17 +1194,16 @@ def _solve_integers(q: Printed) -> Fraction:
     return Fraction(n + (2 if asked == "largest" else 1) * step)
 
 
-def _judge_literal(q: Printed) -> list[str]:
+def _solve_sign(q: Printed) -> Fraction:
+    """Whole values of a are tried in the printed equation."""
     (equation,) = formulas(q.stem[:1])
-    (bound,) = c.words(q, 1, r"In this equation, \\\(k\\\) is a constant greater than (\d+)\.")
-    values = [int(bound) + n for n in (1, 2, 5, 11)]
-
-    def fits(content) -> bool:
-        (tex,) = formulas(content)
-        option = mathread.read_expr(tex)
-        return all(c.value(option, k=k) == c.solve_one(equation, k=k) for k in values)
-
-    return [ident for ident, content in q.options if fits(content)]
+    (above,) = c.words(q, 1, r"In this equation, \\\(a\\\) is a constant greater than (\d+)\.")
+    wanted = q.stem[-1]["text"]
+    values = range(int(above) + 1, 400)
+    solved = {a: c.solve_one(equation, a=a) for a in values}
+    if wanted == POSITIVE_FOR:
+        return Fraction(max(a for a in values if solved[a] > 0))
+    return Fraction(min(a for a in values if solved[a] < 0))
 
 
 SOLVE_LINES = (
@@ -1208,7 +1221,8 @@ SOLVE_LINES = (
     r"What is the value of \(x - #\)?",
     r"What value of \(x\) satisfies this equation?",
     r"Which equation represents this situation?",
-    r"Which expression is equal to \(x\)?",
+    POSITIVE_FOR,
+    NEGATIVE_FOR,
 )
 
 
@@ -1234,8 +1248,8 @@ def solve_solve(q: Printed):
         return _solve_shared(q)
     if asked.endswith("of the three integers?"):
         return _solve_integers(q)
-    if asked == r"Which expression is equal to \(x\)?":
-        return _judge_literal(q)
+    if asked in (POSITIVE_FOR, NEGATIVE_FOR):
+        return _solve_sign(q)
     raise ValueError(f"unknown question: {asked}")
 
 

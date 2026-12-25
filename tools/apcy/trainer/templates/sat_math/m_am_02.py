@@ -1,11 +1,12 @@
 r"""Nonlinear equations in one variable.
 
 ``t1`` solves printed equations: a factored product, a square and equal bases (easy); a quadratic
-by factoring, an absolute value and the number of solutions of a quadratic (medium); a radical and a
-rational equation in which a root found by algebra may not be a solution (hard). ``t2`` writes and
-uses equations: an equation for an area and a plain rational equation (easy); a side of a rectangle,
-the time a thrown object lands and the number under the root of the quadratic formula (medium); and
-a constant that leaves one solution, or the constants that leave none (hard).
+by factoring, an absolute value, a rational equation in which both roots are solutions and the
+number of solutions of a quadratic (medium); a radical and a rational equation in which a root
+found by algebra may not be a solution (hard). ``t2`` writes and uses equations: an equation for an
+area and a plain rational equation (easy); a side of a rectangle, the time a thrown object lands and
+the number under the root of the quadratic formula (medium); and a constant that leaves one
+solution, or the constants that leave none (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
 
@@ -14,8 +15,8 @@ Why the hard forms are hard, each by the first reading that fails or the two ide
 * ``_excluded``: clearing the denominator gives two roots, of which one may make it zero.
 * ``_one_solution``: nothing is to be solved for x; "exactly one solution" has to be read as a
   discriminant of zero, with the constant in a changing place.
-* ``_no_solution``: a condition on the discriminant, turned into all values of the constant, with
-  the direction and the sign depending on where the constant stands.
+* ``_no_solution``: the least or greatest value of one side, turned into all values of the constant,
+  with the direction following the leading coefficient and the sign following the numbers.
 
 ``draw`` starts from the roots. The solvers go the other way: they try rationals in the printed
 equation, so that a root that does not satisfy it cannot be counted, and count the solutions of a
@@ -27,6 +28,7 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 from functools import partial
+from math import isqrt
 from random import Random
 
 from apcy.trainer import mathread, mathwrite
@@ -246,20 +248,35 @@ def _absolute(rng: Random) -> Draft:
 
 
 HOW_MANY = "How many distinct real solutions does this equation have?"
+# per status: how often the end terms are squares, a multiple of squares, or neither
+SHAPES = {"none": (55, 35, 10), "one": (60, 40, 0), "two": (55, 35, 10)}
 
 
 def _count(status: str, rng: Random) -> Draft:
-    a = rng.choice((1, 2, 3, 4, 5))
-    if status == "one":
-        p = c.nonzero(rng, -7, 7)
-        q = rng.choice((1, 2, 3))
-        a, b, constant = q * q, 2 * p * q, p * p
+    # The stem must not tell the status, so each status comes with square end terms, with a
+    # multiple of them and, unless there is one solution, with neither.
+    shape = rng.choices(("square", "multiple", "neither"), SHAPES[status])[0]
+    times = rng.choice((2, 3, 5)) if shape == "multiple" else 1
+    if shape == "neither":
+        a, constant = rng.choice((1, 2, 3, 5)), rng.randint(2, 30)
+        if isqrt(a * constant) ** 2 == a * constant:
+            raise Reject("square end terms")
+        b = c.nonzero(rng, -20, 20)
     else:
-        b, constant = c.nonzero(rng, -12, 12), c.nonzero(rng, -12, 12)
+        first, last = rng.choice((1, 1, 2, 3)), rng.randint(1, 7)
+        a, constant = first * first, last * last
+        if status == "one":
+            b = 2 * first * last * rng.choice((1, -1))
+        else:
+            # mostly even, since the middle term of a perfect square is even
+            b = 2 * c.nonzero(rng, -10, 10) if rng.random() < 0.85 else c.nonzero(rng, -20, 20)
+    if status == "two" and rng.random() < 0.12:
+        constant = -constant
+    a, b, constant = times * a, times * b, times * constant
     under = b * b - 4 * a * constant
     if (under > 0) != (status == "two") or (under == 0) != (status == "one"):
         raise Reject("another number of solutions")
-    if abs(constant) > 60 or abs(under) > 150:
+    if abs(constant) > 80 or abs(b) > 45 or abs(under) > 150 * times * times:
         raise Reject("plain numbers")
     meaning = {"none": "negative", "one": "zero", "two": "positive"}[status]
     said = {
@@ -315,7 +332,12 @@ def _radical(both: bool, rng: Random) -> Draft:
         slips = [
             (max(fits), "Both roots satisfy the equation here; add them.", "check"),
             (min(fits), "Both roots satisfy the equation here; add them.", "check"),
-            (-key, "Watch the sign when the terms are collected.", "sign"),
+            (
+                -key,
+                f"With every term on one side the x term is {mathwrite.term(-(r + s), 'x')}, and "
+                "the solutions add to the opposite of that number.",
+                "sign",
+            ),
         ]
     else:
         other = r + s - key
@@ -326,7 +348,12 @@ def _radical(both: bool, rng: Random) -> Draft:
                 "check",
             ),
             (other, "This root does not satisfy the equation.", "check"),
-            (-key, "Watch the sign when the terms are collected.", "sign"),
+            (
+                -key,
+                f"The factor {mathwrite.shift('x', key)} moves {abs(key)} to the other side of "
+                f"the equals sign, which gives x = {key}.",
+                "sign",
+            ),
         ]
     under = mathwrite.linear(a_under, b_under)
     return Draft(
@@ -346,54 +373,86 @@ def _radical(both: bool, rng: Random) -> Draft:
     )
 
 
-def _excluded(both: bool, rng: Random) -> Draft:
-    """x^2 / (x - p) = (kx + m) / (x - p). One root may be p, which is not allowed."""
-    r, s = c.nonzero(rng, -9, 12), c.nonzero(rng, -9, 12)
-    p = c.nonzero(rng, -9, 9) if both else s
-    if r == s or p == r or (both and p == s):
-        raise Reject("the wanted number of solutions")
-    k, m = r + s, -r * s
-    if not k or abs(k) > 15 or abs(m) > 60 or (k == 1 and m == -p):
-        raise Reject("plain numbers")
-    key = r + s if both else r
-    if not key:
-        raise Reject("a sum that can be told")
+def _over(left: str, right: str, p: int):
     bottom = mathwrite.shift("x", p)
-    if both:
-        slips = [
-            (max(r, s), "Both roots are allowed here; add them.", "check"),
-            (min(r, s), "Both roots are allowed here; add them.", "check"),
-            (-key, "Watch the sign when the terms are collected.", "sign"),
-        ]
-    else:
-        slips = [
-            (r + s, f"x = {s} makes the denominator zero, so it is not a solution.", "check"),
-            (s, f"x = {s} makes the denominator zero.", "check"),
-            (-key, "Watch the sign when the terms are collected.", "sign"),
-        ]
+    return _equation(rf"\frac{{{left}}}{{{bottom}}}", rf"\frac{{{right}}}{{{bottom}}}")
+
+
+def _allowed(rng: Random) -> Draft:
+    """(x^2 + ux) / (x - p) = (vx + m) / (x - p), where neither root is p. The sum of the roots is
+    v - u, which the question does not print."""
+    r, s = c.nonzero(rng, -9, 12), c.nonzero(rng, -9, 12)
+    p, u = c.nonzero(rng, -9, 9), c.nonzero(rng, -9, 9)
+    v, m = u + r + s, -r * s
+    if r == s or p in (r, s, -u) or not v * p + m or not r + s:
+        raise Reject("two solutions")
+    key = r + s
+    if not v or abs(v) > 15 or abs(m) > 60 or abs(key) in (abs(u), abs(v), abs(m), abs(p)):
+        raise Reject("plain numbers")
+    quadratic = _quadratic(1, -key, -m)
+    slips = [
+        (max(r, s), "Both roots are allowed here; add them.", "check"),
+        (min(r, s), "Both roots are allowed here; add them.", "check"),
+        (
+            -key,
+            f"With every term on the left the x term is {mathwrite.term(-key, 'x')}, and the "
+            "solutions add to the opposite of that number.",
+            "sign",
+        ),
+    ]
     return Draft(
         stem=[
-            _equation(
-                rf"\frac{{x^{{2}}}}{{{bottom}}}",
-                rf"\frac{{{mathwrite.linear(k, m)}}}{{{bottom}}}",
-            ),
+            _over(_quadratic(1, u, 0), mathwrite.linear(v, m), p),
             paragraph(ALL_SUM),
         ],
         answer=c.typed(key, slips),
         explanation=[
-            paragraph(f"For x other than {p} the numerators are equal:"),
-            math(rf"{_quadratic(1, -k, -m)} = 0", display=True),
             paragraph(
-                f"The roots are {r} and {s}. "
-                + (
-                    "Neither makes the denominator zero, "
-                    if both
-                    else f"x = {s} makes the denominator zero, "
-                )
-                + f"so the sum of the solutions is {key}."
+                f"For x other than {p} the numerators are equal. Move every term to the left:"
+            ),
+            math(rf"{quadratic} = 0", display=True),
+            paragraph(
+                f"The roots are {r} and {s}. Neither makes the denominator zero, so the sum of the "
+                f"solutions is {key}."
             ),
         ],
-        identity=f"excluded {r} {s} {p}",
+        identity=f"allowed {r} {s} {p} {u}",
+    )
+
+
+def _excluded(rng: Random) -> Draft:
+    """x^2 / (x - s) = (kx + m) / (x - s). The root s makes the denominator zero."""
+    r, s = c.nonzero(rng, -9, 12), c.nonzero(rng, -9, 12)
+    if r == s:
+        raise Reject("the wanted number of solutions")
+    k, m = r + s, -r * s
+    if not k or abs(k) > 15 or abs(m) > 60 or (k == 1 and m == -s):
+        raise Reject("plain numbers")
+    slips = [
+        (r + s, f"x = {s} makes the denominator zero, so it is not a solution.", "check"),
+        (s, f"x = {s} makes the denominator zero.", "check"),
+        (
+            -r,
+            f"The factor {mathwrite.shift('x', r)} moves {abs(r)} to the other side of the equals "
+            f"sign, which gives x = {r}.",
+            "sign",
+        ),
+    ]
+    return Draft(
+        stem=[
+            _over("x^{2}", mathwrite.linear(k, m), s),
+            paragraph(ALL_SUM),
+        ],
+        answer=c.typed(r, slips),
+        explanation=[
+            paragraph(f"For x other than {s} the numerators are equal:"),
+            math(rf"{_quadratic(1, -k, -m)} = 0", display=True),
+            paragraph(
+                f"The roots are {r} and {s}. x = {s} makes the denominator zero, so the sum of the "
+                f"solutions is {r}."
+            ),
+        ],
+        identity=f"excluded {r} {s}",
     )
 
 
@@ -401,24 +460,25 @@ def draw_solve(rng: Random, level: str) -> Draft:
     if level == "easy":
         return c.drawn((_factored, _square, _power), rng)
     if level == "medium":
-        which = rng.randrange(3)
-        if which == 2:
+        which = rng.randrange(4)
+        if which == 3:
             status = c.in_turn(TURNS, "count", ("none", "one", "two"))
             return c.drawn((partial(_count, status),), rng)
-        return c.drawn(((_factor_set, _absolute)[which],), rng)
-    family = rng.choice((_radical, _excluded))
-    both = c.in_turn(TURNS, family.__name__, (True, False))
-    return c.drawn((partial(family, both),), rng)
+        return c.drawn(((_factor_set, _absolute, _allowed)[which],), rng)
+    if rng.random() < 0.5:
+        both = c.in_turn(TURNS, "radical", (True, False))
+        return c.drawn((partial(_radical, both),), rng)
+    return c.drawn((_excluded,), rng)
 
 
 # -- t2, easy ----------------------------------------------------------------------
 
-# (the thing, the unit, the first side, the second side)
+# (the thing, the unit, the first side, the second side, the longest the second side may be)
 RECTANGLES = (
-    ("A rectangular garden", "meters", "width", "length"),
-    ("A rectangular poster", "inches", "width", "height"),
-    ("A rectangular rug", "feet", "width", "length"),
-    ("A rectangular patio", "feet", "width", "length"),
+    ("A rectangular garden", "meters", "width", "length", 60),
+    ("A rectangular poster", "inches", "width", "height", 60),
+    ("A rectangular rug", "feet", "width", "length", 24),
+    ("A rectangular patio", "feet", "width", "length", 40),
 )
 MODEL = r"Which equation can be used to find \(x\)?"
 
@@ -426,12 +486,14 @@ MODEL = r"Which equation can be used to find \(x\)?"
 def _area_model(rng: Random) -> Draft:
     """The second side is a multiple of the first and then shifted, or a shift and then a
     multiple: the sentence decides which, and the sign."""
-    thing, unit, first, second = rng.choice(RECTANGLES)
+    thing, unit, first, second, longest = rng.choice(RECTANGLES)
     d, x, k = rng.randint(2, 12), rng.randint(3, 15), rng.choice((2, 3))
     more, grouped = rng.random() < 0.5, rng.random() < 0.5
     if not more and (x <= d if grouped else k * x <= d):
         raise Reject("a positive side")
     signed = d if more else -d
+    if (k * (x + signed) if grouped else k * x + signed) > longest:
+        raise Reject("a side that can be")
     area = x * k * (x + signed) if grouped else x * (k * x + signed)
     times = {2: "twice", 3: "3 times"}[k]
     if grouped:
@@ -514,22 +576,19 @@ def _simple_rational(rng: Random) -> Draft:
 
 
 def _side(rng: Random) -> Draft:
-    thing, unit, first, second = rng.choice(RECTANGLES)
+    thing, unit, first, second, longest = rng.choice(RECTANGLES)
     d, x = rng.randint(2, 11), rng.randint(3, 14)
+    if x + d > longest:
+        raise Reject("a side that can be")
     area = x * (x + d)
-    asked = rng.choice((first, second))
+    # Where half the difference is not whole, the first side has one near value only.
+    asked = second if (area - d) % 2 else rng.choice((first, second))
     key = x if asked == first else x + d
     other = x + d if asked == first else x
-    slips = [
-        (other, f"This is the {second if asked == first else first}.", "asked"),
-        (
-            x + 2 * d,
-            f"The signs in the factors are turned: the {first} is {x}, not {x + d}."
-            if asked == second
-            else "The number is added to one side only.",
-            "sign" if asked == second else "step",
-        ),
-    ]
+    slips = [(other, f"This is the {second if asked == first else first}.", "asked")]
+    if asked == second:
+        turned = f"The signs in the factors are turned: the {first} is {x}, not {x + d}."
+        slips.append((x + 2 * d, turned, "sign"))
     if (area - d) % 2 == 0:  # a slip that leaves a half is not one a student would enter
         slips.append(
             ((area - d) // 2, "The area is a product of the sides, not their sum.", "step")
@@ -554,20 +613,20 @@ def _side(rng: Random) -> Draft:
     )
 
 
-# (how the object leaves, its name)
+# (how the object leaves, its name). Each leaves from 60 m or less.
 LAUNCHES = (
-    ("A toy rocket is launched upward from a platform.", "the rocket"),
-    ("A diver leaps upward from a high board into a pool.", "the diver"),
-    ("A flare is fired upward from the deck of a ship toward the sea.", "the flare"),
+    ("A toy rocket is launched upward from the top of a tower.", "the rocket"),
+    ("A flare is fired upward from the top of a cliff above the sea.", "the flare"),
     ("A firework shell is shot upward from a rooftop and falls unexploded.", "the shell"),
+    ("A stone is launched upward from the edge of a cliff.", "the stone"),
 )
 
 
 def _lands(rng: Random) -> Draft:
     story, thing = rng.choice(LAUNCHES)
     land, back = rng.randint(2, 8), rng.randint(1, 5)
-    if back >= land:
-        raise Reject("an upward launch")
+    if back >= land or land * back > 12:
+        raise Reject("an upward launch from no higher than 60 m")
     speed, start = 5 * (land - back), 5 * land * back
     slips = [
         (back, "A time before the launch does not count.", "check"),
@@ -704,64 +763,79 @@ def _one_solution(rng: Random) -> Draft:
 NONE = r"Which of these describes all values of \(k\) for which the equation has no real solution?"
 
 
-def _no_solution(rng: Random) -> Draft:
-    half = rng.randint(1, 9)
+def _no_solution(lead: int, side: int, rng: Random) -> Draft:
+    """x^2 + bx + m = k or -x^2 + bx + m = k. The left side has its least or greatest value
+    ``side * size``: ``lead`` decides the direction of the answer and ``side`` its sign."""
+    half, size = rng.randint(2, 9), rng.randint(1, 60)
     b = 2 * half * rng.choice((1, -1))
-    edge = half * half
-    moved = rng.random() < 0.5  # x^2 + bx = k, else x^2 + bx + k = 0
-    left = mathwrite.polynomial({2: 1, 1: b}) + ("" if moved else " + k")
-    relation, value = ("<", -edge) if moved else (">", edge)
+    if size >= half * half:
+        raise Reject("a constant with the sign of the leading coefficient")
+    edge = side * size
+    constant = edge + lead * half * half
+    if abs(constant) > 99:
+        raise Reject("plain numbers")
+    relation = "<" if lead == 1 else ">"
+    left = mathwrite.polynomial({2: lead, 1: b, 0: constant})
 
     def option(sign: str, number: int, feedback: str, correct=False, trap=None) -> Option:
         return Option(c.shown(f"k {sign} {number}"), feedback, correct, trap)
 
     turned = "The direction is the wrong way round: test a large and a small k."
-    signed = "The sign of the number is turned: check which k gives zero under the root."
+    signed = (
+        "The sign of the number is turned: find the value of the left side at its turning point."
+    )
     rows = []
     for sign in (">", "<"):
-        for number in (edge, -edge):
-            right = (sign, number) == (relation, value)
+        for number in (size, -size):
+            right = (sign, number) == (relation, edge)
             notes = []
             if sign != relation:
                 notes.append(turned)
-            if number != value:
+            if number != edge:
                 notes.append(signed)
             rows.append(
                 option(
                     sign,
                     number,
-                    "Then the number under the root is negative." if right else " ".join(notes),
+                    "The left side never takes these values." if right else " ".join(notes),
                     right,
                     None if right else "sign",
                 )
             )
+    turn = -b // (2 * lead)
+    extreme, beyond = ("least", "below") if lead == 1 else ("greatest", "above")
     return Draft(
         stem=[
-            _equation(left, "k" if moved else "0"),
+            _equation(left, "k"),
             paragraph(r"In this equation, \(k\) is a constant."),
             paragraph(NONE),
         ],
         answer=Choices(tuple(rows)),
         explanation=[
-            paragraph("There is no real solution when b² − 4ac is negative:"),
-            math(
-                rf"{c.paren(b)}^{{2}} {'+' if moved else '-'} 4k < 0, \quad k {relation} {value}",
-                display=True,
-            ),
+            paragraph(f"The left side has its {extreme} value at x = {turn}, where it is {edge}."),
+            paragraph(rf"No real x gives a value {beyond} that, so \(k {relation} {edge}\)."),
         ],
-        identity=f"none {b} {moved}",
+        identity=f"none {lead} {b} {constant}",
     )
+
+
+# (the leading coefficient, the sign of the least or greatest value): the four answers
+CELLS = ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
 
 T2 = {
     "easy": (_area_model, _simple_rational),
     "medium": (_side, _lands, _root_form),
-    "hard": (_one_solution, _no_solution),
 }
 
 
 def draw_words(rng: Random, level: str) -> Draft:
-    return c.drawn(T2[level], rng)
+    if level != "hard":
+        return c.drawn(T2[level], rng)
+    if rng.random() < 0.5:
+        return c.drawn((_one_solution,), rng)
+    cell = c.in_turn(TURNS, "none", CELLS)
+    return c.drawn((partial(_no_solution, *cell),), rng)
 
 
 # -- solvers ----------------------------------------------------------------------
@@ -1103,6 +1177,31 @@ def _positive_root(q) -> Fraction:
     return found
 
 
+def _solved_for(q) -> str:
+    """s11: the option whose value for v makes the printed formula true. The other letters are
+    chosen so that v is whole."""
+    _asked(q, r"Which equation gives \(v\) in terms of \(E\), \(m\) and \(u\)?")
+    left, right = mathread.read_equation(_equation_of(q))
+    # (m, u, v) with E worked out from the formula itself
+    cases = [
+        (m, u, v, c.value(right, m=Fraction(m), u=Fraction(u), v=Fraction(v)))
+        for m, u, v in ((2, 3, 5), (4, 6, 10), (8, 5, 13), (2, 15, 17))
+    ]
+
+    def gives(content) -> bool:
+        name, expression = mathread.read_equation(formulas(content)[0])
+        if tuple(name.variables) != ("v",) or tuple(left.variables) != ("E",):
+            raise ValueError("another letter is solved for")
+        try:
+            return all(
+                c.value(expression, E=e, m=Fraction(m), u=Fraction(u)) == v for m, u, v, e in cases
+            )
+        except mathread.ReadError:  # a root that is not exact is not the whole v
+            return False
+
+    return _one(q, gives)
+
+
 CHECKS = {
     "s01": _sets,
     "s02": _none_real,
@@ -1114,4 +1213,5 @@ CHECKS = {
     "s08": _sets,
     "s09": _positive_root,
     "s10": _positive_root,
+    "s11": _solved_for,
 }
