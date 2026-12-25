@@ -1,0 +1,161 @@
+// The next question (ADR 0010 section 3.9). Pure: the same state, plan, answers and time give the same pick in every
+// engine. Only `+ - * /`, comparisons and `Math.imul`, and no clock of its own.
+import { fnv1a } from './hash';
+import { DAY, LADDER_DAYS, dueReason } from './model';
+import { placementTurn } from './placement';
+import type { Difficulty, DoneAnswer, LearnerState, Pick, Program, SetPlan, Skill, SkillState, TrainerIndex } from './types';
+
+const LEVELS: readonly Difficulty[] = ['e', 'm', 'h'];
+const PROGRAMS: readonly Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
+type Bucket = 'weak' | 'due' | 'new' | 'stretch';
+const RHYTHM: readonly Bucket[] = ['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch'];
+const FALLBACK: readonly Bucket[] = ['weak', 'due', 'new', 'stretch'];
+
+export interface PoolItem { item: string; rev: number; d: Difficulty }
+
+/** The items of a skill that are not voided at their current revision, template variants written out. */
+function* poolItems(index: TrainerIndex, skill: string): Generator<PoolItem> {
+  const voids = new Map(index.voids.map(entry => [entry.id, entry.revs]));
+  for (const entry of index.pools[skill] ?? []) {
+    const { rev, d, n } = entry;
+    for (let i = 1; i <= (n ?? 1); i++) {
+      const item = n === undefined ? entry.id : `${entry.id}-${String(i).padStart(3, '0')}`;
+      const revs = voids.get(item);
+      if (revs !== 'all' && !revs?.includes(rev)) yield { item, rev, d };
+    }
+  }
+}
+
+/** The item as the index offers it now, or nothing when it is gone or voided. */
+export function findItem(index: TrainerIndex, skill: string, item: string): PoolItem | undefined {
+  for (const found of poolItems(index, skill)) if (found.item === item) return found;
+  return undefined;
+}
+
+/** The lowest by `rank`, ties broken by the hash of the set id and the candidate's id (rule 7). */
+function best<T>(candidates: readonly T[], id: (candidate: T) => string, set: string, rank: (candidate: T) => number[]): T {
+  let top = candidates[0], topRank = [...rank(top), fnv1a(set + id(top))];
+  for (const candidate of candidates.slice(1)) {
+    const next = [...rank(candidate), fnv1a(set + id(candidate))];
+    const differs = next.findIndex((value, i) => value !== topRank[i]);
+    if (differs >= 0 && next[differs] < topRank[differs]) { top = candidate; topRank = next; }
+  }
+  return top;
+}
+
+/** Rule 5's fallback and rule 6. `items` must not be empty. */
+function chooseItem(items: readonly PoolItem[], level: number, state: LearnerState, set: string, asOf: number): PoolItem {
+  const order = [0, 1, 2].sort((a, b) => Number(a > level) - Number(b > level) || Math.abs(a - level) - Math.abs(b - level));
+  const d = order.map(i => LEVELS[i]).find(wanted => items.some(item => item.d === wanted));
+  return best(items.filter(item => item.d === d), item => item.item, set, ({ item }) => {
+    const seen = state.seen.get(item);
+    if (!seen) return [0, 0];
+    const age = asOf - seen.t;
+    return [age >= 30 * DAY || (!seen.ok && age >= 3 * DAY) ? 1 : 2, seen.t];
+  });
+}
+
+function inBucket(bucket: Bucket, skill: SkillState, asOf: number): boolean {
+  const due = dueReason(skill, asOf) !== null;
+  if (bucket === 'weak') return skill.n >= 3 && skill.band !== 'solid';
+  if (bucket === 'due') return due;
+  if (bucket === 'new') return skill.n < 3 && !due;
+  return skill.band === 'solid' && !due;
+}
+
+function bucketRank(bucket: Bucket, skill: Skill, state: LearnerState, asOf: number): number[] {
+  const known = state.skills.get(skill.id)!;
+  if (bucket === 'weak') return [known.strength];
+  if (bucket === 'due') {
+    // A step stamped ahead by a fast clock ranks last (section 3.8).
+    return dueReason(known, asOf) === 'clock' ? [1, 0] : [0, -(asOf - known.dueAt!) / (Math.max(1, LADDER_DAYS[known.step]) * DAY)];
+  }
+  if (bucket === 'new') return [state.prefs.stars.includes(skill.id) ? 0 : 1, skill.order];
+  return [];
+}
+
+/** Rule 2: the programs, the one furthest below its share of the recent answers first. */
+function rankPrograms(state: LearnerState, programs: readonly Program[], set: string, asOf: number): Program[] {
+  const today = Math.floor(asOf / DAY);
+  const weight = (program: Program): number => {
+    const { exam } = state.prefs.programs[program];
+    if (!exam) return 1;
+    const [year, month, day] = exam.split('-').map(Number);
+    const days = Date.UTC(year, month - 1, day) / DAY - today;
+    return days >= 0 && days <= 21 ? 2 : 1;
+  };
+  const total = programs.reduce((sum, program) => sum + weight(program), 0);
+  const length = state.recent.length;
+  // w / total - count / length, multiplied by total * length so that equal shares tie exactly.
+  const lack = new Map(programs.map(program => [program,
+    length ? weight(program) * length - state.recent.filter(seen => seen === program).length * total : weight(program)]));
+  const left = [...programs], ranked: Program[] = [];
+  while (left.length) {
+    const next = best(left, program => program, set, program => [-lack.get(program)!]);
+    ranked.push(next);
+    left.splice(left.indexOf(next), 1);
+  }
+  return ranked;
+}
+
+export function nextPick(
+  state: LearnerState, index: TrainerIndex, plan: SetPlan, done: readonly DoneAnswer[], asOf: number
+): Pick | null {
+  const used = new Set(done.map(answer => answer.item));
+  const pools = new Map<string, PoolItem[]>();
+  const open = (item: PoolItem) => !used.has(item.item) && !state.flagged.has(item.item);
+  const pickable = (skill: string): PoolItem[] => {
+    let items = pools.get(skill);
+    if (!items) pools.set(skill, items = [...poolItems(index, skill)].filter(open));
+    return items;
+  };
+  // Stops at the first hit, so asking about every skill does not write out every pool.
+  const available = (skill: string): boolean => {
+    for (const item of poolItems(index, skill)) if (open(item)) return true;
+    return false;
+  };
+  const pick = (skill: string, level: number, why: Pick['why']): Pick => {
+    const { item, rev } = chooseItem(pickable(skill), level, state, plan.set, asOf);
+    return { item, rev, skill, why };
+  };
+
+  if (plan.mode === 'placement') {
+    const turn = plan.program && placementTurn(state, index, plan.program, done, available);
+    return turn ? pick(turn.skill, turn.level, 'placement') : null;
+  }
+
+  const chosen = plan.skills.length > 0;
+  const skills = index.skills.filter(skill => chosen ? plan.skills.includes(skill.id)
+    : plan.program ? skill.program === plan.program : state.prefs.programs[skill.program].on);
+
+  // Rule 1. One retry a skill in a set, so a missed retry does not come round again.
+  const missed = done[done.length - 3];
+  if (missed && !missed.ok && !done.some(answer => answer.why === 'retry' && answer.skill === missed.skill)
+    && skills.some(skill => skill.id === missed.skill) && available(missed.skill)) {
+    return pick(missed.skill, Math.max(0, LEVELS.indexOf(missed.d) - 1), 'retry');
+  }
+
+  const candidates = skills.filter(skill => available(skill.id));
+  const programs = PROGRAMS.filter(program => skills.some(skill => skill.program === program));
+  const slot = RHYTHM[done.length % RHYTHM.length];
+  const buckets = [slot, ...FALLBACK.filter(bucket => bucket !== slot)];
+  // Rule 4: without the last two skills, then allowing the older one, then both.
+  const last = done[done.length - 1]?.skill, older = done[done.length - 2]?.skill;
+  const excluded = chosen ? [[]] : [[last, older], [last], []];
+
+  for (const program of rankPrograms(state, programs, plan.set, asOf)) {
+    for (const without of excluded) {
+      for (const bucket of buckets) {
+        const members = candidates.filter(skill => skill.program === program && !without.includes(skill.id)
+          && inBucket(bucket, state.skills.get(skill.id)!, asOf));
+        if (!members.length) continue;
+        const skill = best(members, member => member.id, plan.set, member => bucketRank(bucket, member, state, asOf));
+        const known = state.skills.get(skill.id)!;
+        const misses = done.filter(answer => answer.skill === skill.id && !answer.ok).length;
+        const level = known.strength < 0.5 ? 0 : known.strength < 0.75 ? 1 : 2;
+        return pick(skill.id, Math.max(0, misses >= 2 ? level - 1 : level), chosen ? 'chosen' : bucket);
+      }
+    }
+  }
+  return null;
+}
