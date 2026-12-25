@@ -250,7 +250,8 @@ def test_a_figure_needs_its_file_digest_and_long_description(tree: Tree) -> None
 
 
 def test_a_cyber_figure_needs_alt_text_and_no_long_description(tree: Tree) -> None:
-    block = {"type": "figure", "src": "figures/line.svg", "alt": "A rising line."}
+    block = figure()
+    del block["long_description"]
     item = make_item("cy-1-1", passage=[block])
     tree.items("cy-1-1", [item])
     (tree.directory("cy-1-1") / "figures").mkdir()
@@ -260,6 +261,29 @@ def test_a_cyber_figure_needs_alt_text_and_no_long_description(tree: Tree) -> No
     block["alt"] = ""
     tree.items("cy-1-1", [item])
     assert any("cy-1-1-s01: passage[0].alt" in line for line in tree.problems("cy-1-1"))
+
+
+def test_a_redrawn_cyber_figure_loses_its_lock_and_blind_solve(tree: Tree) -> None:
+    block = figure()
+    del block["long_description"]
+    item = make_item("cy-1-1", passage=[block])
+    tree.items("cy-1-1", [item])
+    (tree.directory("cy-1-1") / "figures").mkdir()
+    drawing = tree.directory("cy-1-1") / "figures/line.svg"
+    drawing.write_bytes(SVG)
+    tree.finish("cy-1-1")
+    redrawn = SVG.replace(b"10", b"11")
+    assert redrawn != SVG
+    drawing.write_bytes(redrawn)
+    assert any("is not the digest of" in line for line in tree.problems("cy-1-1"))
+    block["sha256"] = hashlib.sha256(redrawn).hexdigest()
+    tree.items("cy-1-1", [item])
+    problems = tree.problems("cy-1-1")
+    assert any("no blind solve" in line for line in problems)
+    assert any("explanation changed; raise rev above 1" in line for line in problems)
+    del block["sha256"]
+    tree.items("cy-1-1", [item])
+    assert any("'sha256' is a required property" in line for line in tree.problems("cy-1-1"))
 
 
 @pytest.mark.parametrize(
