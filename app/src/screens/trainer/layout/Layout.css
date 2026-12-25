@@ -63,7 +63,7 @@
   .TrainerNotice .Icon { align-self: flex-start; width: 20px; height: 20px; margin-top: 10px; color: var(--colour-danger); }
   .TrainerNotice .Icon--check { color: var(--trainer-ink-quiet); }
   .TrainerNotice p { flex: 1 1 12rem; padding: 8px 0; }
-  .TrainerNotice__action { min-height: var(--trainer-touch); margin-left: auto; padding: 0 10px; border-radius: var(--focus-radius);
+  .TrainerNotice__action { min-width: var(--trainer-touch); min-height: var(--trainer-touch); margin-left: auto; padding: 0 10px; border-radius: var(--focus-radius);
     color: var(--colour-accent-pressed); font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 3px; }
 
   .TrainerList { padding: 0; list-style: none; }

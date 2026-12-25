@@ -1,6 +1,8 @@
 @layer screens {
   /* Licences (#606). A row is as wide as the list, and its text stands under it. */
   .TrainerLicences .TrainerPage__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--trainer-space-3); }
+  .TrainerLicences section { max-width: var(--trainer-measure); }
+  .TrainerLicences h2 { margin-bottom: var(--trainer-space-1); }
   .TrainerLicences code { font-family: inherit; font-weight: var(--weight-medium); overflow-wrap: anywhere; }
   .TrainerList > .LicenceRow { display: block; padding: 0; }
   .LicenceRow__name { display: flex; align-items: center; gap: var(--trainer-space-1); width: 100%; min-height: var(--trainer-touch); padding: 8px 0; border-radius: var(--focus-radius); text-align: left; }
