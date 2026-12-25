@@ -1776,7 +1776,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "booking"}], feedback: "A table or a seat can be reserved, but nothing is being held for anyone.", trap: usual-meaning}
+      - {id: a, correct: false, content: [{type: paragraph, text: "seat"}], feedback: "A seat can be reserved for someone, but nothing is being held for anyone.", trap: usual-meaning}
       - {id: b, correct: false, content: [{type: paragraph, text: "objection"}], feedback: "“Would have liked” can sound like protest, yet she passes the plans and asks for no change.", trap: half-read}
       - {id: c, correct: true, content: [{type: paragraph, text: "doubt"}], feedback: "She lets everything go ahead but records that something leaves her not wholly sure."}
       - {id: d, correct: false, content: [{type: paragraph, text: "condition"}], feedback: "A condition would have to be met before or during the work. The work goes ahead unchanged, with nothing required.", trap: wrong-shade}
@@ -1939,7 +1939,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "survivor"}], feedback: "The flowers do live through two cuts a year, yet the passage says the cutting is what makes room for them.", trap: topic-match}
-      - {id: b, correct: false, content: [{type: paragraph, text: "remnant"}], feedback: "A remnant is what is left of something larger that has gone, and nothing says an older meadow was here.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "precondition"}], feedback: "A precondition has to be in place before something can happen, and the cutting does not depend on there being flowers.", trap: half-read}
       - {id: c, correct: false, content: [{type: paragraph, text: "purpose"}], feedback: "The crews now look after the seed heads, but the meadow began while the work was only about the wires.", trap: half-read}
       - {id: d, correct: true, content: [{type: paragraph, text: "byproduct"}], feedback: "The cutting was done for the wires, and the flowers came of it without anyone aiming at them."}
   explanation: [{type: paragraph, text: "“Began as” asks about the start. Then the work had one aim, the wires, and the flowers were a side result, whatever the crews do today."}]
@@ -2102,7 +2102,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "prohibitive"}], feedback: "The cost is so high that it keeps them out, as the canal swimming shows."}
       - {id: b, correct: false, content: [{type: paragraph, text: "negotiable"}], feedback: "“Open to all” may suggest some give, but nothing says the price can be bargained.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "modest"}], feedback: "A modest price would not send the children back to the canal.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "unremarkable"}], feedback: "If the price were nothing out of the ordinary, the children would not be swimming in the canal.", trap: wrong-shade}
       - {id: d, correct: false, content: [{type: paragraph, text: "deceptive"}], feedback: "The town’s slogan might mislead, yet the price itself is stated plainly: half a morning’s pay.", trap: topic-match}
   explanation: [{type: paragraph, text: "The doors are open and the price closes them. A price that stops people from buying is prohibitive."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2173,7 +2173,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "comfort"}], feedback: "In January it was a help, but “panting hard” shows that the warm day turns it against the dog.", trap: half-read}
-      - {id: b, correct: false, content: [{type: paragraph, text: "disguise"}], feedback: "A coat can hide an animal’s shape, which has nothing to do with pulling on a warm day.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "decoration"}], feedback: "A coat that did nothing but look well would not leave the dog panting.", trap: wrong-shade}
       - {id: c, correct: true, content: [{type: paragraph, text: "liability"}], feedback: "The coat now works against the dog, which overheats in it."}
       - {id: d, correct: false, content: [{type: paragraph, text: "luxury"}], feedback: "A luxury is a pleasant extra, and this coat is doing the dog harm.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "The sentences set January against spring: the asset turns into its opposite, something that holds the dog back."}]
@@ -2336,7 +2336,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "topic"}], feedback: "The word names what the pictures are of, and she chose stables over battles."}
       - {id: b, correct: false, content: [{type: paragraph, text: "course of study"}], feedback: "A school subject is studied, and these panels are something she paints.", trap: usual-meaning}
-      - {id: c, correct: false, content: [{type: paragraph, text: "vassal"}], feedback: "The court setting invites this, but a painter choosing her own vassal makes no sense of the panels that follow.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "serf"}], feedback: "The court setting invites this, but a painter choosing her own serf makes no sense of the panels that follow.", trap: usual-meaning}
       - {id: d, correct: false, content: [{type: paragraph, text: "test participant"}], feedback: "People studied in an experiment are called subjects, and there is no experiment here.", trap: usual-meaning}
   explanation: [{type: paragraph, text: "The next sentence says what she chose to paint. The subject of a picture is its topic, the plainest sense of the word despite the royal setting."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2372,7 +2372,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "detailed"}], feedback: "A particular account is a detailed one, and a person is not an account.", trap: usual-meaning}
       - {id: b, correct: true, content: [{type: paragraph, text: "fussy"}], feedback: "The list of small rules shows someone who insists on having things just so."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "unusual"}], feedback: "His rules may be odd, yet “particular about” means caring how a thing is done.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "odd"}], feedback: "His rules may be odd, yet “particular about” means caring how a thing is done.", trap: usual-meaning}
       - {id: d, correct: false, content: [{type: paragraph, text: "individual"}], feedback: "“Particular” can single out one thing from others, but here it describes how the man behaves.", trap: usual-meaning}
   explanation: [{type: paragraph, text: "Each rule after the first sentence is something he insists on. Being particular about a thing is being fussy about it."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2426,7 +2426,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "transient"}], feedback: "The pools last a week or two and then are gone."}
       - {id: b, correct: false, content: [{type: paragraph, text: "deep"}], feedback: "Water deep enough to matter would hardly vanish within a week or two.", trap: wrong-shade}
-      - {id: c, correct: false, content: [{type: paragraph, text: "salty"}], feedback: "A salt flat suggests it, but the next sentence is about how soon the water goes.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "treacherous"}], feedback: "Water on a flat may be risky to cross, but the next sentence is about how soon it goes, not about any danger.", trap: topic-match}
       - {id: d, correct: false, content: [{type: paragraph, text: "lifeless"}], feedback: "Shrimp hatch and breed in the pools.", trap: half-read}
   explanation: [{type: paragraph, text: "The second sentence gives the pools a short life and shows what that means for the shrimp."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2622,7 +2622,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "penalty"}], feedback: "Theo was allowed something, and nothing here punishes anyone.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "requirement"}], feedback: "Theo was allowed something, and nothing in her decision requires anything of anyone.", trap: half-read}
       - {id: b, correct: false, content: [{type: paragraph, text: "deadline"}], feedback: "Deadlines are the matter at hand, but she moved one for Theo and set none for stranded pupils.", trap: topic-match}
       - {id: c, correct: true, content: [{type: paragraph, text: "precedent"}], feedback: "Her decision can be cited by later pupils, and the written reason limits who may cite it."}
       - {id: d, correct: false, content: [{type: paragraph, text: "example"}], feedback: "One sets an example by behaving well for others to copy, and pupils are not being asked to be stranded or to be late.", trap: usual-meaning}
@@ -2697,7 +2697,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "penalty"}], feedback: "“On pain of” speaks of punishment, and no one threatens him with any.", trap: usual-meaning}
       - {id: b, correct: false, content: [{type: paragraph, text: "suffering"}], feedback: "His knee no doubt hurt, but “at some pains to look” is about what he took care to do.", trap: usual-meaning}
       - {id: c, correct: true, content: [{type: paragraph, text: "effort"}], feedback: "He went to some trouble to hide how hard the climb had been."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "annoyance"}], feedback: "A nuisance can be called a pain, and nothing shows that he was irritated.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "grief"}], feedback: "Pain can mean sorrow, and nothing suggests that the visit saddened him.", trap: usual-meaning}
   explanation: [{type: paragraph, text: "The words that follow are things he did on purpose to disguise his knee. Being at pains to do something is making an effort to do it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
