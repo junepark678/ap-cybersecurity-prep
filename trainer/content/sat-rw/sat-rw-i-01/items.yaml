@@ -147,8 +147,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s09
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A school district gave every pupil a free city bus pass in the hope of cutting lateness. Lateness hardly changed, since most latecomers lived close enough to walk. What did change came after the last bell. Attendance at clubs rose, chiefly among pupils from the far edge of the district, who until then had had to leave at once to catch the only free school bus home. The district has not yet decided whether to pay for the passes again next year."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
@@ -183,10 +183,10 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s11
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "All that August my cousin Tilde made me practise her whistle, two notes up and one sliding down, while I counted the minutes until she would give up on me. She did not give up. By the last week I was whistling it at the dog, at the kettle and at my own reflection, and on the train home I did it twice for a stranger who had certainly not asked."}]
+    passage: [{type: paragraph, text: "All that August my cousin Tilde made me practice her whistle, two notes up and one sliding down, while I counted the minutes until she would give up on me. She did not give up. By the last week I was whistling it at the dog, at the kettle and at my own reflection, and on the train home I did it twice for a stranger who had certainly not asked."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -194,7 +194,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The narrator’s cousin was a patient teacher who refused to give up on a slow pupil."}], feedback: "The cousin did not give up, but that is one step in the story. It stops before the narrator changes.", trap: part-only}
         - {id: b, correct: true, content: [{type: paragraph, text: "A lesson the narrator found tiresome became a skill the narrator loved to show off."}], feedback: "The narrator starts out waiting for the lessons to end and finishes performing the whistle for anyone at all."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The narrator never warmed to the whistle but practised it to satisfy the cousin."}], feedback: "This holds the early mood to the end. In the last week the narrator whistles with no one asking.", trap: first-view}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The narrator never warmed to the whistle but practiced it to satisfy the cousin."}], feedback: "This holds the early mood to the end. In the last week the narrator whistles with no one asking.", trap: first-view}
         - {id: d, correct: false, content: [{type: paragraph, text: "The narrator missed the cousin badly all through the long train ride home."}], feedback: "Leaving a summer companion often brings sadness, but the text shows the narrator whistling, not missing anyone.", trap: outside-text}
     explanation: [{type: paragraph, text: "The change is never announced. It shows in what the narrator does: from counting minutes to whistling for a stranger."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -237,8 +237,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s14
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In one city, crows have found a way into walnuts, whose shells are too hard for their beaks. A crow drops a nut from a height onto the road, and if the shell holds, the bird leaves it lying where the wheels of passing cars are likely to run over it. Nor does the crow dart in the moment the nut cracks. It waits at the curb, often until a traffic light turns red and the cars stop, and only then walks out to collect the kernel."}]
     stem: [{type: paragraph, text: "According to the text, what does a crow do if a dropped walnut does not break?"}]
@@ -312,7 +312,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Where the valley’s one stream ran thin, the office of water warden passed each spring to a new household, until every household had held it, whether or not its members knew much about water. The warden set the sluices, and no decision could be overturned before the year was out. An experienced keeper, as the town’s elders freely granted, would have shared the stream more skilfully than many of these amateurs did. But they held that someone tempted to shortchange a neighbor this spring ought to reflect that the neighbor’s hand would be on the sluice some spring to come."}]
+    passage: [{type: paragraph, text: "Where the valley’s one stream ran thin, the office of water warden passed each spring to a new household, until every household had held it, whether or not its members knew much about water. The warden set the sluices, and no decision could be overturned before the year was out. An experienced keeper, as the town’s elders freely granted, would have shared the stream more skillfully than many of these amateurs did. But they held that someone tempted to shortchange a neighbor this spring ought to reflect that the neighbor’s hand would be on the sluice some spring to come."}]
     stem: [{type: paragraph, text: "According to the text, why did the town’s elders give the office to each household in turn?"}]
     answer:
       kind: choice
@@ -336,8 +336,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Oona cannot bear to give up control and is still trying to lead from her seat."}], feedback: "The wince and the hand support this for most of the text. It leaves out what happens after the hymn.", trap: part-only}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Though Oona has stopped trying to lead, she cannot bear how the choir sounds."}], feedback: "The lifted hand is nearly an attempt to lead, and the wish to sing again goes against this.", trap: part-only}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Oona cannot bear to give up control and is still trying to lead from her seat."}], feedback: "The wince and the hand support this for most of the text. It leaves out what happens after the hymn.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Though Oona has stopped trying to lead, she cannot bear how the choir sounds."}], feedback: "The lifted hand is nearly an attempt to lead, and the wish to sing again goes against this.", trap: first-view}
         - {id: c, correct: true, content: [{type: paragraph, text: "Though Oona misses leading, singing in the choir may be opening her ears."}], feedback: "The winces and the lifted hand show the loss, and the wish to sing again beside a newly heard voice shows the gain."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Oona may be learning that she led too firmly for her singers to hear one another."}], feedback: "What is newly heard is heard by Oona, from a new seat. Nothing is said about the singers under her old lead.", trap: outside-text}
     explanation: [{type: paragraph, text: "Two feelings run side by side. The last sentence does not cancel the first; it adds something that could only be found by sitting down."}]
@@ -537,7 +537,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Wind drives sand up the gentle slope of a dune and drops it beyond the crest."}], feedback: "This is one turn of the cycle. It does not say how the dune as a whole moves.", trap: part-only}
         - {id: b, correct: false, content: [{type: paragraph, text: "A dune travels as one mass without shifting the grains that lie inside it."}], feedback: "The dune does move as a shape, but each grain is uncovered, carried and buried again."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Grains buried in a dune are likely to stay there for as long as it exists."}], feedback: "They may rest for years, but the windward slope eventually reaches them.", trap: too-far}
-        - {id: d, correct: true, content: [{type: paragraph, text: "A dune advances by steadily shifting sand from its back to its front, in turns."}], feedback: "Sand leaves the windward side, settles on the far face, waits and is taken up again."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "A dune advances as its grains take turns being blown from its back to its front."}], feedback: "Sand leaves the windward side, settles on the far face, waits and is taken up again."}
     explanation: [{type: paragraph, text: "The opening claim sounds like a puzzle. The cycle of carrying, burying and uncovering resolves it: the form moves while each grain only takes short turns."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -597,8 +597,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s34
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Larger fish on a reef will hold still, mouths open, while a small striped wrasse picks the parasites from their skin and gills. It is a favorite example of cooperation, and the client does come away cleaner. The cleaner, however, would rather eat the client’s protective slime than its parasites, and now and then it takes a bite of that instead. The client flinches and may swim off to a rival station. The partnership holds, it seems, less through goodwill than because a cheated customer can leave."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
@@ -615,8 +615,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s35
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Dina finished the cross-country race nearly last, and her teammates were puzzled when the coach praised her in front of them all. Her time was poor even by her own standard. The coach, who had been standing at the second bend, said nothing about the time. She said that a girl from another school had gone down there with a twisted ankle, that a dozen runners had gone by, and that one of them had stopped, waited for help to come and only then run on."}]
     stem: [{type: paragraph, text: "Based on the text, why does the coach single out Dina for praise?"}]
@@ -669,8 +669,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s38
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Water bears, animals barely large enough to see, are famous for surviving conditions that would kill nearly anything else. Dried out, one can sit for years on a shelf, endure cold far below freezing and then, within an hour of being wetted, walk away. The feat belongs not to the active animal but to the shrunken barrel it becomes, and becoming one takes time. A water bear whose moss dries slowly pulls in its legs and builds up protective molecules as it goes. One whipped from water into dry air simply dies."}]
     stem: [{type: paragraph, text: "According to the text, what must happen for a water bear to survive drying?"}]
@@ -681,7 +681,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "The animal must already be in its active state when it meets the cold."}], feedback: "Cold is endured in the dried state, which the text sets apart from the active one."}
         - {id: b, correct: false, content: [{type: paragraph, text: "It must be wetted again within about an hour of losing its water."}], feedback: "An hour is how soon it can walk after wetting, not a limit on the dry spell."}
         - {id: c, correct: true, content: [{type: paragraph, text: "The water must leave gradually enough for the animal to prepare itself."}], feedback: "Slow drying gives the time needed to fold up and make protective molecules."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It may need to be removed quickly from the moss before the moss dries."}], feedback: "Being whipped from water into dry air is exactly what kills it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It must be lifted quickly out of the moss before the moss dries."}], feedback: "Being whipped from water into dry air is exactly what kills it."}
     explanation: [{type: paragraph, text: "The famous toughness has a condition attached. The last two sentences contrast a slow drying that the animal survives with a sudden one that it does not."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -741,8 +741,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s42
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A valley farmer of two hundred years ago would often run two quite different flocks. One breed was large, fattened quickly and fetched a high price, but it suffered badly in wet weather. The other was small, slow to grow and worth little at market, yet it came through the foulest winters. In a run of mild years the small sheep looked like a waste of grass. No farmer could tell in October which sort of winter had begun."}]
     stem: [{type: paragraph, text: "According to the text, why did farmers in the valley keep two breeds of sheep?"}]
@@ -751,7 +751,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The small sheep fetched a higher price once a hard winter had passed."}], feedback: "Scarcity might raise prices, but the text calls the small breed worth little at market.", trap: outside-text}
-        - {id: b, correct: true, content: [{type: paragraph, text: "Each breed failed in some years, and no one knew which was coming."}], feedback: "Each flock covers a risk the other leaves open, and the farmer cannot know which year has begun."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Each breed suited one sort of winter, and no one knew which was coming."}], feedback: "Each flock covers a risk the other leaves open, and the farmer cannot know which year has begun."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The large sheep could keep the small ones warm during the foulest weather."}], feedback: "The large breed is the one that suffers in wet weather."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Each breed probably grazed on plants that the other one would not eat."}], feedback: "Mixed grazing can have this benefit, but nothing about food plants is said.", trap: outside-text}
     explanation: [{type: paragraph, text: "The description sets strength against weakness, and the last sentence supplies the uncertainty that makes keeping both sensible."}]
@@ -831,8 +831,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s47
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "People who miss the post like to say that a letter was better for taking a week to arrive, since the writer, knowing no quick correction was possible, weighed each line. There is something in this where the matter was a grief, a quarrel or a proposal, which a day’s reflection seldom harms. But most letters ever written asked when the cart would come or whether the money had arrived. For these the week was no discipline at all. It was simply a week, during which the sender did not know."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
@@ -849,8 +849,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s48
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Around hot vents on the deep sea floor lives a snail whose shell and the scales on its foot are often coated in iron sulfide, black, metallic and drawn to a magnet. No other animal known wears armor of this sort. Snails of the same kind collected from a vent where the water carries little dissolved iron have pale shells with no such layer. When pale snails were moved to an iron-rich site, rust-colored minerals began to form on them within weeks."}]
     stem: [{type: paragraph, text: "According to the text, why do some of these snails lack the iron coating?"}]
@@ -924,7 +924,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Turn a full bottle upside down and the ink pours; a fountain pen held the same way downward merely writes. Beneath the nib lies the feed, a ridged bar cut with narrow channels. Ink creeps along them as water creeps into a cloth, but it cannot leave the reservoir unless something takes its place. So, as a line is drawn and ink is pulled onto the paper, small bubbles of air slip back up a neighbouring channel. The pen gives ink only as fast as it takes in air, and it takes in air only as ink is used."}]
+    passage: [{type: paragraph, text: "Turn a full bottle upside down and the ink pours; a fountain pen held the same way downward merely writes. Beneath the nib lies the feed, a ridged bar cut with narrow channels. Ink creeps along them as water creeps into a cloth, but it cannot leave the reservoir unless something takes its place. So, as a line is drawn and ink is pulled onto the paper, small bubbles of air slip back up a neighboring channel. The pen gives ink only as fast as it takes in air, and it takes in air only as ink is used."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -939,8 +939,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s53
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In her first season Ottilie made fun of the old stagehands for leaving one bare bulb burning in the empty theater, a light, they said, for whatever performed there after hours. She pointed out that it merely stopped people falling into the orchestra pit. That is still what she tells new apprentices. But on the closing night of her tenth year, when the bulb blew, she drove back across town at one in the morning to replace it, although no one would be in the building for a month."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
@@ -966,8 +966,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The city’s pocket parks have failed wherever their swings are left unused."}], feedback: "Still swings suggest it, but the bench in the same park is being used all afternoon.", trap: part-only}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Some pocket parks turned out to serve grown people rather than children."}], feedback: "Opposite family houses the parks work as planned for children.", trap: too-far}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The city’s pocket parks have failed wherever their swings are left unused."}], feedback: "Still swings suggest it, but the bench in the same park is being used all afternoon.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The city’s pocket parks turned out to serve grown people rather than children."}], feedback: "Opposite family houses the parks work as planned for children.", trap: too-far}
         - {id: c, correct: true, content: [{type: paragraph, text: "Some parks made for children now serve adults who had nowhere to sit."}], feedback: "Where children do not come, the bench serves people the design did not picture."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Lots facing family houses tend to get the use that the city had drawn up."}], feedback: "This is one kind of lot. The weight of the text falls on what happens elsewhere.", trap: part-only}
     explanation: [{type: paragraph, text: "The plan succeeds in some places, and in others succeeds at something nobody planned. A fair summary keeps “some.”"}]

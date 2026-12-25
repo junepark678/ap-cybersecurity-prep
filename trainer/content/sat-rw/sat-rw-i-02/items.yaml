@@ -75,8 +75,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s05
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On the cliffs of one gorge, a small fern grows on every ledge that is both shaded and damp all year, and on no ledge that lacks either condition. One ledge, tucked under an overhang on the north face, never receives any direct sun, yet it carries no fern at all. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -111,8 +111,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s07
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Wind turbines went up along one valley in 2019, and the lapwings that nest in the fields below are now few. Pupils at the village school have counted the nests in those fields every spring for thirty years, walking the same lines in the same week each time. Their records show that the number of nests had already fallen to its present low level by 2015 and has stayed about there ever since. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -123,7 +123,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "the turbines pose no danger to the lapwings that still nest there."}], feedback: "They did not cause the earlier drop, but that says nothing about whether they could harm the birds now."}
         - {id: b, correct: false, content: [{type: paragraph, text: "whatever reduced the lapwings ceased to act after the year 2015."}], feedback: "The number stopped falling, but the cause may still be at work and keeping it low.", trap: one-step-further}
         - {id: c, correct: false, content: [{type: paragraph, text: "people in the valley probably noticed the loss of birds only after 2019."}], feedback: "This would explain blaming the turbines, but the text says nothing about when anyone noticed.", trap: plausible-guess}
-        - {id: d, correct: true, content: [{type: paragraph, text: "the turbines did not cause the drop in the number of nests."}], feedback: "The drop was complete four years before the turbines arrived."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "none of the drop in the number of nests was caused by the turbines."}], feedback: "The drop was complete four years before the turbines arrived."}
     explanation: [{type: paragraph, text: "A cause cannot come after its effect. The nests were already scarce by 2015, so turbines put up in 2019 did not make them scarce."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -168,7 +168,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "In one town, homes with water meters use less water, on average, than homes without them, and the town’s water company offers this difference as proof that meters save water. A meter is fitted only when a household asks for one, and over five years hundreds of households have asked. Yet the total amount of water used in the town’s homes has not fallen at all, and the number of homes is unchanged. Taken together, these facts suggest that ______"}]
+    passage: [{type: paragraph, text: "In one town, homes with water meters use less water, on average, than homes without them, and the town’s water company offers this difference as proof that meters save water. A meter is fitted only when a household asks for one, and over five years hundreds of households have asked. Yet the total amount of water used in the town’s homes has not fallen at all, and the number of homes is unchanged. If all of these figures are right, it must be true that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -222,7 +222,7 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A small zoo wanted to know why visitors lingered so much longer at its otter pool than at the other enclosures along the same path. The staff assumed that the otters themselves were the draw. For a month they left every animal where it was and moved the path’s one long bench from the otter pool to the tortoise yard. Visitors now hurried past the otters and stood or sat for minutes watching the tortoises. This suggests that ______"}]
+    passage: [{type: paragraph, text: "A small zoo wanted to know why visitors lingered so much longer at its otter pool than at the other enclosures along the same path. The staff suspected that the otters were not the whole draw. For a month they left every animal where it was and moved the path’s one long bench from the otter pool to the tortoise yard. Visitors now hurried past the otters and stood or sat for minutes watching the tortoises. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -255,8 +255,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s15
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A view of a mountain valley has long been thought to be the work of a painter whose diaries record a single visit to that valley, in 1802, and who died in 1840. A conservator has now found that the bright green of the trees in the foreground contains a pigment that was not manufactured until 1814, and that this green belongs to the first layer of paint, not to any later repair. If the picture really is this painter’s, it follows, therefore, that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -294,7 +294,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Households north of the river in one town had for years recycled far more of their waste than households south of it. Some officials blamed habit; others pointed out that the north had been given large recycling bins and the south small ones. The town then issued every home on both sides the same large bin and weighed what each street put out. Within a year the southern streets were recycling as large a share as the northern ones, where the share had hardly moved, and they still were a year later. This suggests that ______"}]
+    passage: [{type: paragraph, text: "Households north of the river in one town had for years recycled far more of their waste than households south of it. Some officials pointed out that the north had been given large recycling bins and the south small ones; others blamed habit. The town then issued every home on both sides the same large bin and weighed what each street put out. Within a year the southern streets were recycling as large a share as the northern ones, where the share had hardly moved, and they still were a year later. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -402,13 +402,13 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A city forester walking a newly built district counts dozens of maple seedlings coming up in cracks along the curbs. Maples spread by winged seeds that the wind can carry some distance. The district was open pavement and bare lots until a few years ago, and every maple planted in it since is still too young to bear any seed at all. No one has sown or planted the seedlings. The seed that produced these seedlings therefore ______"}]
+    passage: [{type: paragraph, text: "A city forester walking a newly built district counts dozens of maple seedlings coming up in cracks along the curbs. Maples spread by winged seeds that the wind can carry some distance, and a maple seed that does not sprout dies within a few years. For decades the district was open pavement and bare lots, and every maple planted in it since is still too young to bear any seed at all. No one has sown or planted the seedlings. The seed that produced these seedlings therefore ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "must have lain in the soil for decades before the district was built."}], feedback: "Old seed in the ground is conceivable, but these seedlings are in cracks in new pavement, and wind can bring seed in.", trap: plausible-guess}
+        - {id: a, correct: false, content: [{type: paragraph, text: "must have lain in the soil for decades before the district was built."}], feedback: "Maple seed lasts only a few years in the ground, and no maple old enough to drop any has stood here for decades.", trap: plausible-guess}
         - {id: b, correct: false, content: [{type: paragraph, text: "was produced by the young maples sooner than is usual for the kind."}], feedback: "The trees are described as too young to bear any seed.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "shows that maples will soon crowd out other trees in the district."}], feedback: "A few dozen seedlings in cracks tell nothing about which trees will prevail.", trap: one-step-further}
         - {id: d, correct: true, content: [{type: paragraph, text: "must have come from older maples standing outside the district."}], feedback: "No local tree can make seed, and these seeds can travel on the wind."}
@@ -435,8 +435,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s25
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Most warm-country grasses capture carbon from the air by a different chemical route from the one that trees and shrubs use, and the difference leaves a mark that passes into the teeth of whatever eats them. Paleontologists tested the enamel of horse teeth from two layers of rock in one basin. Teeth from the lower, older layer carry the mark of trees and shrubs. Teeth from the upper layer carry, overwhelmingly, the mark of warm-country grasses. It therefore appears that the horses of the later period ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -471,8 +471,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s27
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A valley glacier grows in any year when more snow is added to it in winter than it loses in the warmer months, and shrinks when the reverse is true. Researchers who have measured one glacier for twenty years report that its winters have been bringing noticeably more snow than they did when the work began. They also report that the glacier has lost ice, on balance, in every one of those years, and faster lately than at first. Taken together, these findings suggest that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -507,8 +507,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s29
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A housing cooperative stopped taking repair requests on paper slips, which residents could drop in a box by the stairs, and began requiring them to be filed through a website after signing in. Monthly requests fell by half, and the board announced that the buildings had never been in better shape. The caretaker’s routine inspections, made as before, turn up about as many broken fittings each month as they used to. The drop in requests, moreover, came all at once, in the first month of the new system. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -561,8 +561,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s32
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A county library saw its e-book loans jump by a third in March, and staff were pleased to credit a poster campaign that began that month. When they broke the figures down by branch, however, they found that loans had risen just as sharply among readers registered at the four branches where the posters never arrived from the printer. Another thing had happened in March: the library lifted its rule that no reader could borrow more than two e-books at a time. Taken together, these facts suggest that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -572,15 +572,15 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "readers at the four branches had likely seen the posters somewhere else."}], feedback: "This would save the campaign, but nothing shows that they saw it.", trap: keeps-old-answer}
         - {id: b, correct: true, content: [{type: paragraph, text: "the end of the two-book limit did more than the posters to raise the loans."}], feedback: "Branches without posters rose as much, and the new allowance reached every branch."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "e-book loans would have risen by a third in March without either change."}], feedback: "The lifted limit is a ready cause, and nothing shows a rise with no change.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "something other than the posters and the new limit lay behind the rise."}], feedback: "The lifted limit is a ready cause, and nothing points to a third.", trap: plausible-guess}
         - {id: d, correct: false, content: [{type: paragraph, text: "readers prefer borrowing e-books to borrowing printed books from a branch."}], feedback: "The figures concern e-books only and compare them with nothing printed.", trap: plausible-guess}
     explanation: [{type: paragraph, text: "Where there were no posters the rise was the same. That leaves the change which applied to everyone."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s33
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Students asked why a steel bench in the school yard feels so much colder on a winter morning than the wooden one beside it. They first held a thermometer against each and found the two at the same temperature, having stood in the same air all night. They then learned that steel carries heat away from whatever touches it many times faster than wood does. A warm hand laid on either bench starts to lose heat. The difference that people notice must therefore come from ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -590,7 +590,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "the steel having grown colder than the wood during the long night."}], feedback: "The thermometers showed the two benches at the same temperature.", trap: reverses}
         - {id: b, correct: false, content: [{type: paragraph, text: "the wood giving off some heat of its own to the hand resting on it."}], feedback: "The wooden bench is as cold as the air, so it has no warmth to give a warm hand.", trap: plausible-guess}
-        - {id: c, correct: false, content: [{type: paragraph, text: "likely the habit of expecting metal to be cold before one has touched it."}], feedback: "Expectation may shape feeling, but a physical difference has been found that explains it.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the habit of expecting metal to be cold before one has touched it."}], feedback: "Expectation may shape feeling, but a physical difference has been found that explains it.", trap: plausible-guess}
         - {id: d, correct: true, content: [{type: paragraph, text: "how quickly each bench draws warmth out of the skin that touches it."}], feedback: "With equal temperatures, the speed at which heat leaves the hand is what differs."}
     explanation: [{type: paragraph, text: "Temperature is ruled even by the first measurement, and the second fact supplies what is left: the rate at which heat is drawn off."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -699,14 +699,14 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "people who answer telephones are more active than people who open mail."}], feedback: "Chance decided who was telephoned and who was written to.", trap: reverses}
         - {id: b, correct: true, content: [{type: paragraph, text: "for at least one of the two groups, the answers miss what its members really do."}], feedback: "Two like groups cannot both report accurately and differ by that much."}
         - {id: c, correct: false, content: [{type: paragraph, text: "the written answers give a true picture of how much adults in the region really move."}], feedback: "Paper may invite less boasting, but it could still be wrong in either direction.", trap: one-step-further}
-        - {id: d, correct: false, content: [{type: paragraph, text: "people often overstate their good habits when a stranger asks about them."}], feedback: "One survey about exercise cannot show what happens with every habit and every asker.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "people often overstate their good habits when a stranger asks about them."}], feedback: "The telephone answers may run high, but the mailed ones may just as well run low. And one survey about exercise says little about good habits in general.", trap: one-step-further}
     explanation: [{type: paragraph, text: "The halves are alike by design, so their habits are alike. The difference lies in the reporting, and at most one report can be right."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s40
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Barn owls can take mice on nights so dark that an observer sees nothing at all, and several senses have been proposed to account for it. In a sealed, lightless room with a floor of dry leaves, researchers recorded owls with a camera sensitive to infrared. The birds struck running mice accurately. They struck just as accurately at a wad of paper, about the size of a mouse, that was drawn rustling through the leaves on a thread. With one ear lightly plugged, the same owls repeatedly missed. The results therefore indicate that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -717,7 +717,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "owls make some use of hearing but must rely chiefly on a mouse’s scent."}], feedback: "The paper wad had no mouse scent and was struck just as well.", trap: keeps-old-answer}
         - {id: b, correct: false, content: [{type: paragraph, text: "an owl’s eyes play little part when it hunts by day or at dusk."}], feedback: "The room had no light. It shows nothing about how owls see at dusk or by day.", trap: one-step-further}
         - {id: c, correct: false, content: [{type: paragraph, text: "owls cannot tell the difference between a mouse and a ball of paper."}], feedback: "Striking at a rustle in the dark does not show what a bird could tell apart by other means.", trap: one-step-further}
-        - {id: d, correct: true, content: [{type: paragraph, text: "hearing by itself is enough for an owl to place a moving target."}], feedback: "The paper offered sound and nothing else that a mouse offers, and the owls hit it."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "hearing alone is enough for an owl to place a moving target."}], feedback: "The paper offered sound and nothing else that a mouse offers, and the owls hit it."}
     explanation: [{type: paragraph, text: "A target with sound but no smell or warmth was struck accurately, and damaged hearing spoiled the aim."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -780,7 +780,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A shrub on one island comes in two forms, one bearing red berries and one yellow, growing side by side and fruiting in the same weeks. Ecologists who netted the fruit-eating birds found red seeds in their droppings several times as often as yellow ones, although both forms set about the same number of berries. In a separate trial, seeds of either colour that had passed through a bird sprouted far more readily than seeds that simply fell to the ground. Together these findings suggest that ______"}]
+    passage: [{type: paragraph, text: "A shrub on one island comes in two forms, one bearing red berries and one yellow, growing side by side and fruiting in the same weeks. Ecologists who netted the fruit-eating birds found red seeds in their droppings several times as often as yellow ones, although both forms set about the same number of berries. In a separate trial, seeds of either color that had passed through a bird sprouted far more readily than seeds that simply fell to the ground. Together these findings suggest that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -822,7 +822,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "travelled to the shore each year to catch these fish for themselves."}], feedback: "Trade through others would bring the bones just as well as their own journeys.", trap: one-step-further}
+        - {id: a, correct: false, content: [{type: paragraph, text: "traveled to the shore each year to catch these fish for themselves."}], feedback: "Trade through others would bring the bones just as well as their own journeys.", trap: one-step-further}
         - {id: b, correct: false, content: [{type: paragraph, text: "ate these fish more often than they ate the meat of animals from the hills."}], feedback: "The number of fish bones is not compared with anything else.", trap: one-step-further}
         - {id: c, correct: true, content: [{type: paragraph, text: "may not have fished, but had a lasting link by which sea fish reached them."}], feedback: "A sea fish so far inland, over centuries, had to be brought there repeatedly."}
         - {id: d, correct: false, content: [{type: paragraph, text: "had once lived beside the sea or along it before moving up into the hills."}], feedback: "A move would not explain centuries of fresh supplies of bones.", trap: plausible-guess}
@@ -861,16 +861,16 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "being paid for the altarpiece did not mean painting its figures himself."}], feedback: "The accounts make the work his commission, and the ears give the figures to others."}
         - {id: b, correct: false, content: [{type: paragraph, text: "the master took no part in the making of the altarpiece."}], feedback: "He may have designed it, directed it or painted parts that have no ears.", trap: one-step-further}
         - {id: c, correct: false, content: [{type: paragraph, text: "the church accounts are wrong about which workshop was paid."}], feedback: "The assistants’ habits fit this workshop, so the record need not be doubted.", trap: keeps-old-answer}
-        - {id: d, correct: false, content: [{type: paragraph, text: "the assistants were by then more skilful painters than the master was."}], feedback: "Who painted the figures says nothing about who painted better.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the ears cannot show whether the master or someone else painted the figures."}], feedback: "Caution looks safe, but these habits tell hands apart, and all thirty ears match two known assistants.", trap: reverses}
     explanation: [{type: paragraph, text: "Put the payment beside the drawing habits: the master took responsibility and others painted the figures."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s49
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "When a frog disappeared from the streams of a mountain range over some fifteen years, two explanations were put forward: a warming climate and a disease carried in water. The two predict different histories. Warming should empty the low, warm streams first and spare the high, cold ones longest. A disease should strike wherever it arrives and travel outward from there. Old survey records show that the losses began in a single valley and spread year by year into neighbouring ones, taking high streams and low streams in the same season. This pattern suggests that ______"}]
+    passage: [{type: paragraph, text: "When a frog disappeared from the streams of a mountain range over some fifteen years, two explanations were put forward: a warming climate and a disease carried in water. The two predict different histories. Warming should empty the low, warm streams first and spare the high, cold ones longest. A disease should strike wherever it arrives and travel outward from there. Old survey records show that the losses began in a single valley and spread year by year into neighboring ones, taking high streams and low streams in the same season. This pattern suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -896,15 +896,15 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "will be lost once the results of such trials become widely known."}], feedback: "Reputations may outlast evidence; the study measures none of that.", trap: plausible-guess}
         - {id: b, correct: false, content: [{type: paragraph, text: "is unearned, because new violins are simply the better instruments."}], feedback: "A preference in one trial for some new violins does not rank every instrument on every count.", trap: one-step-further}
-        - {id: c, correct: true, content: [{type: paragraph, text: "rests on something more than a difference that can be heard in their tone."}], feedback: "When nobody knew which was which, the old ones were not preferred or picked out."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "rests on more than a difference that can be heard in their tone."}], feedback: "When nobody knew which was which, the old ones were not preferred or picked out."}
         - {id: d, correct: false, content: [{type: paragraph, text: "comes from a quality of tone that only the finest players can detect."}], feedback: "Experienced soloists played them and could not tell old from new.", trap: keeps-old-answer}
     explanation: [{type: paragraph, text: "The reputation is said to lie in the sound. Heard without other clues, the sound did not set the old instruments apart, so something else helps hold the reputation up."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s51
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Over six summers, researchers followed the males of a marsh songbird, counting how many different song types each one sang and noting when it won a mate. Males with more song types tended to be paired earlier in the season. The team also found that pairs formed early often had time to raise two broods of young before autumn, while late pairs almost always managed just one. Taken together, these results suggest that males with more song types ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -942,7 +942,7 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A shopkeeper filled her window with umbrellas one Monday and sold twice as many that week as in the week before. She was ready to give the display the credit. Then she compared notes with two other shops on the same street, neither of which had changed its window at all, and found that their umbrella sales had also doubled. It had rained on every day of the second week, after a fortnight without a drop. This suggests that ______"}]
+    passage: [{type: paragraph, text: "A shopkeeper filled her window with umbrellas one Monday and sold twice as many that week as in the week before. Her assistant gave the display the credit, but she was not so sure. She compared notes with two other shops on the same street, neither of which had changed its window at all, and found that their umbrella sales had also doubled. It had rained on every day of the second week, after a fortnight without a drop. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -993,8 +993,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-02-s56
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A regional health office wants to know how common a certain winter cough is, but it has no way of counting coughs. What it has are the records of clinics, which show that visits for this cough were twice as frequent last winter as they were five winters earlier. An official concludes that about twice as many people are now catching it. The records count visits, however, and it is illness that the official wants to count. The conclusion therefore depends on supposing that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
@@ -1023,7 +1023,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "officials are crediting the fine with a drop that was coming anyway."}], feedback: "The same fall was already happening each year, so this one would likely have come without the fine."}
         - {id: b, correct: false, content: [{type: paragraph, text: "the higher fine may have led people to paint more walls than before."}], feedback: "Graffiti fell after the fine, as it had before.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "officials had arranged the earlier counts so as to make the fine look good."}], feedback: "The earlier counts make the fine look less effective, and nothing suggests tampering.", trap: plausible-guess}
-        - {id: d, correct: false, content: [{type: paragraph, text: "fines probably do little to change how many walls people paint over."}], feedback: "No added effect shows here; that does not cover every fine in every city.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "fines do little, in this city or any other, to stop people from painting walls."}], feedback: "No added effect shows here; that does not cover every fine in every city.", trap: one-step-further}
     explanation: [{type: paragraph, text: "A policy gets credit for a change in the trend. There was no change: the same fall had been happening for years."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1039,7 +1039,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "come from the new seed, though its full worth may take some years to show."}], feedback: "Waiting might change things, but the adopters’ old wheat already matches the figures.", trap: keeps-old-answer}
-        - {id: b, correct: false, content: [{type: paragraph, text: "show that the new variety does worse than the old one in this district."}], feedback: "The two yielded about equally.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "show that the new variety does worse than the old one in this district."}], feedback: "The two yielded about equally.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "are the result of richer soil, which the adopters have and others lack."}], feedback: "Soil is one possibility among several, along with water, labor and timing.", trap: one-step-further}
         - {id: d, correct: true, content: [{type: paragraph, text: "are probably owed to something about the farms and how they are worked."}], feedback: "Their old wheat did as well as their new, so what sets them apart lies elsewhere."}
     explanation: [{type: paragraph, text: "The gap between farms survives when the seed is held the same. It therefore belongs to the farms, though the trial does not say to which feature."}]
@@ -1057,7 +1057,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "follow the smell of the seed, though they may at times mistake where it comes from."}], feedback: "A bird following smell would be drawn to the new spot, where the seed is.", trap: keeps-old-answer}
-        - {id: b, correct: false, content: [{type: paragraph, text: "can tell that another animal has disturbed the sand in which a seed was hidden."}], feedback: "They went on digging at the old spots, as if nothing had been moved.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "use both memory and smell, in shares that this test cannot separate."}], feedback: "The test does separate them. The seed lay in one place and the remembered spot was another, and the birds dug at the spot.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "remember each of the thousands of places that they use through a whole winter."}], feedback: "The trays held far fewer seeds and the test was short.", trap: one-step-further}
         - {id: d, correct: true, content: [{type: paragraph, text: "go by their memory of the spot more than by any sign the seed itself gives off."}], feedback: "They searched where they remembered the seed, even though it was no longer there."}
     explanation: [{type: paragraph, text: "Moving the seed separates the two guides. The birds followed the place they knew and not the seed."}]

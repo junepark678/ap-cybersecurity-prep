@@ -20,8 +20,8 @@ worked:
         why: "One is too small, one too big and one not there at all."
     answer: [{type: paragraph, text: "Moving books into classrooms helped some pupils borrow and put others off."}]
   - prompt:
-      - {type: paragraph, text: "Wyn does not plough his field after harvest, although a ploughed field looks tidier and his neighbor turns hers in October. His land is steep, and the roots of the old stubble hold the soil in place when winter rain runs down it."}
-      - {type: paragraph, text: "According to the text, why does Wyn leave the stubble? To stop rain from carrying soil down the slope. / To keep his field looking tidy through the winter. / Because ploughing in October costs more than in spring. / Because his neighbor’s field loses soil each winter."}
+      - {type: paragraph, text: "Wyn does not plow his field after harvest, although a plowed field looks tidier and his neighbor turns hers in October. His land is steep, and the roots of the old stubble hold the soil in place when winter rain runs down it."}
+      - {type: paragraph, text: "According to the text, why does Wyn leave the stubble? To stop rain from carrying soil down the slope. / To keep his field looking tidy through the winter. / Because plowing in October costs more than in spring. / Because his neighbor’s field loses soil each winter."}
     steps:
       - do: [{type: paragraph, text: "Find the reason: the last sentence, about steep land and roots."}]
         why: "“Why” is answered by the sentence that gives a cause."

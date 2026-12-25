@@ -6,7 +6,7 @@ minutes: 5
 key_idea:
   - {type: paragraph, text: "The blank asks what the facts force you to conclude. The answer is not written in the text, but every step to it is."}
   - {type: paragraph, text: "Name what was tested or compared: what changed, what stayed the same, what happened. Then say the conclusion in your own words before you read the choices."}
-  - {type: paragraph, text: "Test a choice by supposing it false. If all the facts could still hold, it is only a guess. Do not prefer the mildest choice by habit: sometimes the evidence earns a firm one."}
+  - {type: paragraph, text: "Test a choice by supposing it false. If the facts are then just as easy to explain, it is only a guess. Do not prefer the mildest choice by habit: sometimes the evidence earns a firm one."}
 worked:
   - prompt:
       - {type: paragraph, text: "Every spring the side of a pond under the willows loses its ice about a week after the open side. The two sides are equally deep, and no stream or pipe enters at either end. This suggests that ______"}
@@ -20,8 +20,8 @@ worked:
         why: "One goes too far, one is ruled out and one is a guess."
     answer: [{type: paragraph, text: "shade from the willows slows the thawing of that side."}]
   - prompt:
-      - {type: paragraph, text: "An app’s makers noticed that users who had switched on a daily reminder practised more than users who had not. They then switched the reminder on for a randomly chosen half of new users. That half practised no more than the other half. This suggests that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text? the users who chose reminders were already keener to practise. / reminders will raise practice once users have had more time. / reminders put people off practising with the app. / keen users find daily reminders annoying."}
+      - {type: paragraph, text: "An app’s makers noticed that users who had switched on a daily reminder practiced more than users who had not. They then switched the reminder on for a randomly chosen half of new users. That half practiced no more than the other half. This suggests that ______"}
+      - {type: paragraph, text: "Which choice most logically completes the text? the users who chose reminders were already keener to practice. / reminders will raise practice once users have had more time. / reminders put people off practicing with the app. / keen users find daily reminders annoying."}
     steps:
       - do: [{type: paragraph, text: "Ask what the second step changed: the makers, not the users, decided who got the reminder."}]
         why: "Random halves are alike in keenness, so only the reminder differs."
@@ -29,7 +29,7 @@ worked:
         why: "The reminder itself did not add practice, so something else explains the first gap."
       - do: [{type: paragraph, text: "Test each choice. Waiting for more time holds on to the idea just tested. “Put people off” would mean less practice, not equal. Nothing shows what keen users find annoying."}]
         why: "A surprising result has to change the conclusion, and only so far as it reaches."
-    answer: [{type: paragraph, text: "the users who chose reminders were already keener to practise."}]
+    answer: [{type: paragraph, text: "the users who chose reminders were already keener to practice."}]
 traps:
   - id: one-step-further
     wrong: "Stretching a finding to a cause, amount or general rule that the facts do not reach."
@@ -42,6 +42,6 @@ traps:
     right: "When a result surprises, your conclusion has to account for the surprise."
   - id: plausible-guess
     wrong: "Choosing something that could well be true but that nothing in the text requires."
-    right: "Suppose it is false. If the facts still stand, it was not inferred from them."
+    right: "Suppose it is false. If the facts are just as easy to explain, it was not inferred from them."
 checks: [sat-rw-i-02-s05, sat-rw-i-02-s28, sat-rw-i-02-s60]
 see_also: []
