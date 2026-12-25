@@ -1092,7 +1092,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "It gives the solution that the two sentences after it then go on to support."}], feedback: "A question gives no solution. The solution is the cooling, which comes next.", trap: wrong-part}
+      - {id: a, correct: false, content: [{type: paragraph, text: "It gives the solution and leaves the two sentences after it to support it."}], feedback: "A question gives no solution. The solution is the cooling, which comes next.", trap: wrong-part}
       - {id: b, correct: false, content: [{type: paragraph, text: "It reports what happens to the bird’s body and heart during a cold night."}], feedback: "That is the work of the sentence after this one.", trap: wrong-part}
       - {id: c, correct: true, content: [{type: paragraph, text: "It raises a puzzle that the first fact creates and that the rest of the text solves."}], feedback: "A bird that must feed so often should not last the night, and the next sentences say how it does."}
       - {id: d, correct: false, content: [{type: paragraph, text: "It questions whether the bird really needs to feed as often as the text has said."}], feedback: "The question takes the frequent feeding as true and asks what follows from it.", trap: topic-echo}
@@ -1401,7 +1401,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It introduces the conclusion that a town ought to charge for every space it has"}], feedback: "The text asks for spaces that turn over and sets no price on any of them.", trap: overreach}
       - {id: b, correct: false, content: [{type: paragraph, text: "It casts doubt on whether a passing driver would really stop for a loaf of bread"}], feedback: "The sentence about the loaf comes after and supports the favor.", trap: wrong-part}
       - {id: c, correct: true, content: [{type: paragraph, text: "It leaves the claimed favor undecided before showing what that favor rests on"}], feedback: "The author neither accepts nor denies it yet, and then gives the case for and the condition."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It accepts that free parking helps shopkeepers and so closes that part of the question"}], feedback: "The text goes on to show a way in which free spaces drive buyers off.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It accepts that free parking helps and leaves no question about the favor"}], feedback: "The text goes on to show a way in which free spaces drive buyers off.", trap: overreach}
   explanation: [{type: paragraph, text: "“It may be” holds the claim open. The loaf shows when it is true and “But” shows when it is not."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1598,7 +1598,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "To suggest that a curator may be passing off a guess about a stone as a fact"}], feedback: "Her reason is reported without attack, and the guess “may well” be right.", trap: overreach}
       - {id: b, correct: true, content: [{type: paragraph, text: "To explain why a firm label is kept although it leaves something unsettled"}], feedback: "Other uses would leave the same wear, and the curator has a reason for the plain wording."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To explain which kinds of work can leave a deep hollow in a hard stone"}], feedback: "The list of other uses serves to show the doubt.", trap: wrong-part}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To explain why a hard stone shows the marks of several kinds of use"}], feedback: "The list of other uses serves to show the doubt.", trap: wrong-part}
       - {id: d, correct: false, content: [{type: paragraph, text: "To defend the label as correct by pointing to the wear inside the stone"}], feedback: "The wear fits grain and several other things, so it cannot show the label to be correct.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The text grants the label, opens the doubt and closes with the curator’s defense. All three belong to the purpose."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1671,7 +1671,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It reports the terms on which the quarrel between the two sides was settled"}], feedback: "The settlement comes in the last sentence, and its terms are not given.", trap: wrong-part}
       - {id: b, correct: false, content: [{type: paragraph, text: "It explains why the women had not managed to put any money by for a dispute"}], feedback: "Their lack of savings is stated in the sentence before and is not explained.", trap: wrong-part}
       - {id: c, correct: false, content: [{type: paragraph, text: "It bears out the clergy’s belief that the women would soon have to give in"}], feedback: "The sentence undermines that belief, and the clergy are the ones who yield.", trap: wrong-step}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It shows that the side expected to outlast the other had a weak point of its own"}], feedback: "The clergy counted on the women’s empty purses and overlooked their own empty cupboards."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It turns up a weakness on the side that had been counting on the other’s"}], feedback: "The clergy counted on the women’s empty purses and overlooked their own empty cupboards."}
   explanation: [{type: paragraph, text: "“Neither” turns the point about savings back on the people who were relying on it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1977,7 +1977,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It raises a doubt about whether the words on the menu caused the rise in orders"}], feedback: "The rise is taken as following the words. The doubt in “if there is one” concerns fault.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "It explains why a stranger reading a menu has so little on which to base a choice"}], feedback: "That is the business of the sentence before, which gives no such explanation either.", trap: wrong-part}
       - {id: c, correct: false, content: [{type: paragraph, text: "It takes back the defense of the diners that the sentence before it had offered"}], feedback: "It keeps the defense and looks elsewhere for a culprit.", trap: wrong-step}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It moves any blame from the diners, whom the text has defended, to someone else"}], feedback: "The diners reasoned sensibly from what they were told, so the trouble is in what they were told."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It directs what blame there is away from diners and toward a label’s author"}], feedback: "The diners reasoned sensibly from what they were told, so the trouble is in what they were told."}
   explanation: [{type: paragraph, text: "The text first excuses the diners, then asks where the fault lies if not with them."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
