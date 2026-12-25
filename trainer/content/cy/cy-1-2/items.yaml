@@ -1028,3 +1028,559 @@ items:
       and reuse first, then whether a second step stands behind the password.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_2:s22'}
+- id: cy-1-2-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'An adversary who wants into a brewer’s account notes the brewer’s dog, their
+      partner’s first name and the year they married. A program joins these in many ways and submits each
+      one.'}
+  stem:
+  - {type: paragraph, text: 'What is the program working through?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A dictionary tailored to this one person}
+      feedback: Each entry is built from facts about the brewer.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A list of the most widely used passwords}
+      feedback: That list is the same whoever the target is. These entries are built from one life.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A list of passwords stolen from another site}
+      feedback: Nothing was taken from a site. The pieces came from research on the brewer.
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Strings of characters up to a set length, in turn'}
+      feedback: The program joins chosen facts. It does not run through characters.
+  explanation:
+  - {type: paragraph, text: 'A tailored dictionary is a list of likely passwords assembled from research
+      on one person. Other lists hold what many people choose, or what was taken from a site.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A guesser’s rule: take each name of the owner’s own pet or child, follow
+      it with each year of their own wedding or of their child’s birth, and end with “!”. Research turns
+      up:'}
+  - type: table
+    columns: [Found, What it is]
+    rows:
+    - [Pickle, the owner’s dog]
+    - [Theo, the owner’s child]
+    - [Marlow, a coworker’s cat]
+    - ['2014', the year the owner married]
+    - ['2018', the year Theo was born]
+    - ['1987', the year the shop opened]
+  stem:
+  - {type: paragraph, text: 'How many guesses does the rule produce from these finds?'}
+  answer:
+    kind: numeric
+    accept: ['4']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '9', feedback: 'That uses Marlow and 1987, which belong to a coworker and to the shop.'}
+    - {value: '6', feedback: That counts one name or year that is not the owner’s own.}
+    - {value: '2', feedback: Each of the two names goes with each of the two years.}
+    - {value: '8', feedback: 'Each pair is followed by one ending, “!”.'}
+  explanation:
+  - {type: paragraph, text: 'A tailored dictionary is small because it keeps to what matters to the owner.
+      A handful of names and years makes a handful of guesses, which a tool submits in moments.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s24'}
+- id: cy-1-2-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A coach’s password is Nutmeg2016!, and Nutmeg is their dog. These are their
+      public posts, all made in 2026:'}
+  - type: list
+    style: ordered
+    items: [“Nutmeg is 4 today!”, “Still sorting photos from our 2019 trip.”, “Ten years married today.”,
+      “Nutmeg chewed up my second whistle.”]
+  stem:
+  - {type: paragraph, text: 'Which post hands a guesser the number in the password?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Post 1}
+      feedback: A fourth birthday in 2026 points to 2022.
+      trap: surface-match
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Post 2}
+      feedback: This gives 2019, the year of a trip.
+      trap: surface-match
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Post 3}
+      feedback: Ten years married in 2026 means a wedding in 2016.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Post 4}
+      feedback: This repeats the dog’s name and gives no year.
+  explanation:
+  - {type: paragraph, text: A year need not be written out to be public. An anniversary or a birthday
+      with an age gives it away just as well.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A print shop worker’s password is MargaretTheo14062009!. Their public profile
+      names a spouse, Margaret, and a child, Theo, born on 14 June 2009. A colleague says “It has 21 characters,
+      so guessing it is hopeless.”'}
+  stem:
+  - {type: paragraph, text: 'Which reply to the colleague is sound?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Its pieces are on the profile, so a short list of joins could hold it'}
+      feedback: Two names and a date from one page can be joined in only so many ways.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Its shape is a usual one, so a list of common passwords would hold it'}
+      feedback: A common list holds what many people choose, not this family’s names and date.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Its words are names, so a list of leaked passwords would hold it'}
+      feedback: Nothing says that it has leaked. Being made of names does not put it on such a list.
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The colleague is right, provided that it is used on this account and
+          no other'}
+      feedback: Using it once helps against leaks. It does not hide the pieces from a guesser.
+      trap: long-or-complex
+  explanation:
+  - {type: paragraph, text: 'Length protects a password when a guesser has to search through the characters.
+      Where the pieces are known, the guesser only has to try a few ways of joining them.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'All week a tool has been trying a climbing instructor’s account with their
+      cats’ names and their birth year, gathered from their profile. On Friday evening the instructor
+      deletes the cat photos and hides their birthday. The password does not change.'}
+  stem:
+  - {type: paragraph, text: 'What can the adversary still do with the facts in the list?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Try the names and the year, both copied before they came down'}
+      feedback: A list that exists does not depend on the profile staying up.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Try the names but not the year, which the profile now hides'}
+      feedback: The year was gathered earlier in the week and is in the list already.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Try the year but not the names, since the cat photos are gone'}
+      feedback: The names were gathered too. Deleting the photos does not empty the list.
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Try neither until a friend posts the cats or the birthday again}
+      feedback: That would fit an adversary who started after Friday.
+  explanation:
+  - {type: paragraph, text: 'Removing a post limits what someone can learn later. It does not take back
+      what has already been copied, so the password that was built on those facts has to change.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s28
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A dental receptionist writes down a plan for a new passphrase:'}
+  - type: list
+    style: ordered
+    items: ['Start with your child’s name, so that the passphrase stays with you.', Add a word picked
+        by rolling dice against a word list., Add three more words picked the same way., Use the result
+        for the booking system and nowhere else.]
+  stem:
+  - {type: paragraph, text: 'Which step gives a researched guesser a head start?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: The name is a fact about the receptionist that others can learn.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: A word picked by dice says nothing about its owner.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: More random words make guessing harder.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: Using it in one place limits what a leak can open.
+  explanation:
+  - {type: paragraph, text: A passphrase is strong when chance picks its words and it is used in one place.
+      A name from your own life is a piece that research can supply.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A theater rates passwords. High: a stranger could find the pieces online.
+      Medium: only people who know the owner could know them. Low: nothing in it comes from the owner’s
+      life.'}
+  - {type: paragraph, text: 'An usher’s password is Pip2003!. Pip is a nickname that only the family uses,
+      and 2003 is the year the usher left school, shown on a public work profile. Last spring a cousin
+      posted a public photo captioned “Pip finally passed the driving test”.'}
+  stem:
+  - {type: paragraph, text: 'Which rating fits, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'High: a stranger can find both the nickname and the year'}
+      feedback: The cousin’s public photo gives Pip and the work profile gives 2003.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Medium: the nickname is one that stays inside the family'}
+      feedback: The family uses it, but a public caption has put it online.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Medium: the year is public but the nickname is private'}
+      feedback: 'Read the cousin’s caption: the nickname is public too.'
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: a stranger would not know the usher by that name'}
+      feedback: Low is for passwords with nothing from the owner’s life.
+  explanation:
+  - {type: paragraph, text: 'What counts is whether a fact can be found, not whether the owner meant it
+      to be private. Relatives and friends publish things too.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A swim club’s public staff page shows this:'}
+  - type: table
+    columns: [Staff, Pet shown, Year joined]
+    rows:
+    - [pholt, dog Nutmeg, '2019']
+    - [mosei, none, '2021']
+    - [karai, dog Biscuit, '2022']
+    - [tfarr, cat Miso, '2016']
+  - {type: paragraph, text: 'Their passwords are these:'}
+  - type: table
+    columns: [Staff, Password]
+    rows:
+    - [pholt, Nutmeg2011!]
+    - [mosei, Miso2021!]
+    - [karai, Waffle2022!]
+    - [tfarr, Miso2016!]
+  stem:
+  - {type: paragraph, text: 'Whose password could be built from that person’s own line of the staff page?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: pholt}
+      feedback: Nutmeg is shown, but the year on the page is 2019, not 2011.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: mosei}
+      feedback: 2021 is shown, but the page gives mosei no pet, and Miso is tfarr’s.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: karai}
+      feedback: 2022 is shown, but the dog on the page is Biscuit, not Waffle.
+      trap: surface-match
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: tfarr}
+      feedback: Miso and 2016 are both on tfarr’s line.
+  explanation:
+  - {type: paragraph, text: A guesser researching one person joins what is published about that person.
+      A password is exposed this way when each of its pieces is on show.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s30'}
+- id: cy-1-2-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A tool works through four stages in turn: the most common passwords; passwords
+      leaked from a pet forum; the vet’s pet names, each with a birth year; and then every string of up
+      to five characters. Four accounts of one vet have these passwords:'}
+  - type: table
+    columns: [Account, Password]
+    rows:
+    - [A, 'Rosie2015! (dog, born 2015)']
+    - [B, qz7Rm (random)]
+    - [C, the one used on the pet forum]
+    - [D, football (a very common one)]
+  stem:
+  - {type: paragraph, text: 'In which order does the tool get into the accounts?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'D, C, A, B'}
+      feedback: Common, then leaked, then pet and year, and the five characters last.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'B, D, C, A'}
+      feedback: B is the shortest, but this tool tries short strings in its last stage.
+      trap: long-or-complex
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'D, A, C, B'}
+      feedback: The forum’s leaked passwords are tried before the pet names.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'C, D, A, B'}
+      feedback: The common passwords make up the first stage, ahead of the leak.
+  explanation:
+  - {type: paragraph, text: 'A password falls at the first stage whose list holds it. A short random one
+      can outlast a longer one that is common, leaked or built from the owner’s life.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s31'}
+- id: cy-1-2-s32
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: A food bank reviews four logins. None of them asks for a sign-in code.}
+  - type: table
+    columns: [Login for, Password, What it opens]
+    rows:
+    - [lunch orders, a very common word, a lunch order form]
+    - [donor records, three random words, donors’ bank details]
+    - [shift list, 'dog’s name and year, both posted', volunteers’ home addresses]
+    - [yard camera, 'street name, known to neighbors', a view of the yard]
+  stem:
+  - {type: paragraph, text: 'Which login should be fixed first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Shift list: public posts give the password, and addresses are behind
+          it'}
+      feedback: A tailored guess is well within reach, and what it opens could harm people.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Donor records: bank details make it the login an adversary wants most'}
+      feedback: It is the richest, but three random words are far harder to guess.
+      trap: count-alone
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lunch orders: a very common word is the likeliest one to be guessed'}
+      feedback: It may well fall first, but it opens a lunch form. Little is lost.
+      trap: count-alone
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Yard camera: neighbors know the street, so strangers will too'}
+      feedback: A street name is a weak choice, but what it opens is a view of the yard.
+      trap: surface-match
+  explanation:
+  - {type: paragraph, text: Weigh how likely a password is to fall together with what falls with it. The
+      easiest one to guess may open very little.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A florist’s password is 20 random characters made by a password manager and
+      used nowhere else. The shop’s public page has just announced the florist’s birthday, and a friend
+      says “Change your password today.”'}
+  stem:
+  - {type: paragraph, text: 'What should the florist do about the password?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Keep it, since the birthday is no part of it'}
+      feedback: Nothing about the florist went into these characters.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Change it for one that leaves out the birth year}
+      feedback: The characters were picked at random. The birth year was not put in.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Change it now and again on each birthday}
+      feedback: Changing a random password on a birthday adds no protection against guessing.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Add the birth date to the end to make it longer}
+      feedback: That would put a public fact into a password that has none.
+      trap: long-or-complex
+  explanation:
+  - {type: paragraph, text: 'Public facts matter when a password is built from them. A random password
+      holds none, so learning a birthday brings a guesser no closer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'Warned about guessing, a laundromat owner changes Nutmeg2016! (their dog
+      and the year they married) to Theo2018! (their child and the year Theo was born). Their public posts
+      show all four facts. “New word, new number,” the owner says. “A guesser must start again.”'}
+  stem:
+  - {type: paragraph, text: 'Why is the owner mistaken?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A list made from the same posts would hold the new password too}
+      feedback: The child’s name and birth year are as public as the dog and the wedding.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A tool that knows Nutmeg2016! can count on two years to reach it}
+      feedback: Counting on gives Nutmeg2018!. It does not turn a dog’s name into a child’s.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A shorter name than Nutmeg takes a tool far less time to spell out}
+      feedback: A tool submits whole entries from its list. It does not spell out known names.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The old password goes on working until the new one has been used}
+      feedback: Nothing suggests this. A change takes the old password out of use.
+  explanation:
+  - {type: paragraph, text: 'A tailored dictionary holds the joins of everything that was found, so swapping
+      one personal fact for another stays inside it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

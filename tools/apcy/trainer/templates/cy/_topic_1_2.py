@@ -130,4 +130,73 @@ def _s22(q) -> str:
     raise ValueError("no rating fits")
 
 
-CHECKS = {"s14": _s14, "s17": _s17, "s21": _s21, "s22": _s22}
+def _tables(q) -> list[list[list[str]]]:
+    return [block["rows"] for block in q.passage if block["type"] == "table"]
+
+
+def _s24(q) -> str:
+    """Count the names the printed rule takes, times the years it takes."""
+    rule = _text(q).split("Research turns up")[0]
+    kinds = [rows for rows in _tables(q)][0]
+    names = [
+        found
+        for found, what in kinds
+        if what.startswith("the owner’s ")
+        and re.search(rf"\b{what.split()[-1].replace('dog', 'pet').replace('cat', 'pet')}\b", rule)
+    ]
+    years = []
+    for found, what in kinds:
+        if "owner married" in what and "wedding" in rule:
+            years.append(found)
+        if re.search(r"Theo was born", what) and "child’s birth" in rule:
+            years.append(found)
+    return str(len(names) * len(years))
+
+
+def _s30(q) -> str:
+    """The person whose own line of the page holds both pieces of their password."""
+    page, passwords = _tables(q)
+    shown = {who: (pet.split()[-1], year) for who, pet, year in page}
+    found = [who for who, password in passwords if password.rstrip("!") == "".join(shown[who])]
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} passwords are on show")
+    return _label(q, found[0])
+
+
+def _s31(q) -> str:
+    """The accounts in the order of the first stage that holds each password."""
+    plan = re.search(r"stages in turn: (.*?)\.(?:\s|$)", _text(q))[1].split("; ")
+    stages = []
+    for stage in plan:
+        if "common" in stage:
+            stages.append(lambda password: "very common" in password)
+        elif "leaked" in stage:
+            stages.append(lambda password: "forum" in password)
+        elif "pet names" in stage:
+            stages.append(lambda password: "dog, born" in password)
+        else:
+            longest = _COUNTS[re.search(r"up to (\w+) characters", stage)[1]]
+            stages.append(lambda password, longest=longest: len(password.split()[0]) <= longest
+                          and "random" in password)
+    (rows,) = _tables(q)
+    falls = {}
+    for account, password in rows:
+        holding = [n for n, holds in enumerate(stages) if holds(password)]
+        if holding:
+            falls[account] = holding[0]
+    order = ", ".join(sorted(falls, key=falls.get))
+    found = [i for i, c in q.options.items() if plain_text(c) == order]
+    if len(found) != 1:
+        raise ValueError(f"no option reads {order!r}")
+    return found[0]
+
+
+CHECKS = {
+    "s14": _s14,
+    "s17": _s17,
+    "s21": _s21,
+    "s22": _s22,
+    "s24": _s24,
+    "s30": _s30,
+    "s31": _s31,
+}
