@@ -532,3 +532,39 @@ reviews:
   agrees: true
   note: 'level: easy'
   ruling: null
+- item: sat-rw-i-01-s04
+  rev: 1
+  hash: 8d41528be48411aa8d58331bdea49bddfd6d2878055d5c9b743798b59fc2731e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-01-s11
+  rev: 1
+  hash: af64221a918cae7af8924d91623d73758041699a7a84ae6f0dab9321ff0c9248
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-01-s26
+  rev: 1
+  hash: 9186a0c09fac07bd8e406557ec7681f9844dc5e0d9416176bb5ae19fb15b38aa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-01-s31
+  rev: 1
+  hash: dc0ba1b94a4c2813f113bbfb21bef2dfb99499e688067c1c7cdf38d34f0363b8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null

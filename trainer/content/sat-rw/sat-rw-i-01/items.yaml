@@ -957,8 +957,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s54
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The city laid out its pocket parks on empty lots with children in mind: a patch of rubber matting, two swings and a bench for a parent. Where a lot faced a row of family houses, things went much as drawn. Elsewhere the swings hang still from morning to night. An observer who sits there through an afternoon sees the bench taken in turns by a night nurse eating, two old men with a chessboard and a courier charging a telephone, none of whom had anywhere nearby to sit before."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]

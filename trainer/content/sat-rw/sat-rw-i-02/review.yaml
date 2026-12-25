@@ -533,3 +533,21 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: sat-rw-i-02-s16
+  rev: 1
+  hash: 8a84a9361ef47671d454a5a7dd0317546fdd38c5e6853c5e23c37b2f530297b5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s33
+  rev: 1
+  hash: 916c39d1776bbb2170b7a924b2e8c139a6f8868a7121bc5fb18a78961ef0f4fb
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
