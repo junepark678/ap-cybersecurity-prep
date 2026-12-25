@@ -1251,3 +1251,622 @@ items:
   check:
     kind: machine
     hook: cy.topic_3_4:s22
+- id: cy-3-4-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'Traffic that fits no rule is denied. A packet arrives: outbound TCP port 22 from 10.63.12.8.'
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 22 from ALL;
+    - Allow outbound TCP port 443 from 10.63.12.0/24;
+  stem:
+  - type: paragraph
+    text: What does the firewall do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Allows it under rule 1
+      feedback: Rule 1 is for inbound traffic.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Allows it under rule 2
+      feedback: Rule 2 is for port 443.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Denies it by the default
+      feedback: Neither rule fits, so the stated default applies.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Allows it, as no rule denies it
+      feedback: The default denies what no rule fits.
+  explanation:
+  - type: paragraph
+    text: When the list runs out, the default decides.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s23
+- id: cy-3-4-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A firewall stops at the first rule that fits. An office computer, 10.63.14.6, opens a connection out
+      on TCP port 443.
+  - type: list
+    style: ordered
+    items:
+    - Deny inbound TCP port 443 from ALL;
+    - Allow outbound TCP port 443 from 10.63.14.0/24;
+    - Deny outbound ALL ALL from ALL;
+  stem:
+  - type: paragraph
+    text: What happens to it?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1 denies it
+      feedback: Rule 1 covers inbound traffic, and this is outbound.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 2 allows it
+      feedback: Direction, protocol, port and source all fit.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3 denies it
+      feedback: Rule 2 fits first, so rule 3 is not read.
+      trap: order-ignored
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: No rule covers it
+      feedback: Rule 2 covers it.
+  explanation:
+  - type: paragraph
+    text: 'Check direction first: a rule for the other direction is passed over.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s24
+- id: cy-3-4-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A firewall stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 443 from 10.63.15.9;
+    - Deny inbound TCP ALL from 10.63.15.0/24;
+    - Allow inbound TCP port 80 from 10.63.15.20;
+    - Allow inbound UDP port 53 from 10.63.15.20;
+  stem:
+  - type: paragraph
+    text: Which rule can never be the one that decides a packet?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: It stands first, so a packet that fits it is decided there.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: A TCP packet from the block, other than rule 1’s, is decided here.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: Rule 2 already fits each TCP packet from 10.63.15.20.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: It is UDP, which rule 2 does not cover.
+  explanation:
+  - type: paragraph
+    text: A rule is dead when an earlier one fits everything it would fit.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s25
+- id: cy-3-4-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A museum has a ticket kiosk segment and a donor records segment, each with its own firewall. A technician
+      copies the kiosk firewall’s rules onto the records firewall.
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The records segment needs rules set to its own data
+      feedback: Each segment’s data and services decide how strict its firewall should be.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Two firewalls cannot run the same list of rules
+      feedback: They can. The question is whether the list suits the segment.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The two segments need to share one firewall instead
+      feedback: Each segment is meant to have its own.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The records segment needs no rules, being private
+      feedback: Private data is a reason for strict rules.
+  explanation:
+  - type: paragraph
+    text: Separate firewalls exist so that each can be set differently.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.C
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: Segments join at one router, and each segment’s firewall stands between it and the router. Traffic must
+      be permitted by each firewall it passes.
+  - type: list
+    style: unordered
+    items:
+    - 'FW1: on the internet link'
+    - 'FW2: guest segment'
+    - 'FW3: office segment'
+    - 'FW4: records segment'
+  stem:
+  - type: paragraph
+    text: Which firewalls must each permit a request from a guest phone to the records server?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: FW2 and FW4
+      feedback: It leaves the guest segment and enters the records segment.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: FW4 alone
+      feedback: It first has to get out of the guest segment, past FW2.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: FW1 and FW3
+      feedback: Neither the internet link nor the office segment is on its path.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: FW2, FW3 and FW4
+      feedback: It does not pass through the office segment.
+  explanation:
+  - type: paragraph
+    text: Trace the path and count the boundaries it crosses.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s27
+- id: cy-3-4-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A new firewall is put on a warehouse’s camera segment. It denies whatever no rule allows, and no rules
+      have been written yet.
+  stem:
+  - type: paragraph
+    text: What stops working?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The office PC that views the cameras
+      feedback: Its connection has to enter the camera segment.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The office PC that prints in the office
+      feedback: That traffic never reaches the camera segment.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The cameras’ links to one another
+      feedback: Devices in one segment do not cross its firewall.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The office PC that browses the web
+      feedback: That traffic never reaches the camera segment.
+  explanation:
+  - type: paragraph
+    text: A new boundary stops the wanted crossings too, until rules permit them.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A rule’s source is written 10.63.41.0/24.
+  stem:
+  - type: paragraph
+    text: Which address does that source leave out?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 10.63.41.0
+      feedback: The block starts at .0.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 10.63.41.128
+      feedback: 128 is within 0 to 255.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 10.63.41.255
+      feedback: The block ends at .255.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 10.63.42.1
+      feedback: The third number is 42, and a /24 keeps it at 41.
+  explanation:
+  - type: paragraph
+    text: A /24 is the 256 addresses that share the first three numbers.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s29
+- id: cy-3-4-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: To stop a worm, a technician puts “Deny inbound ALL ALL from 10.63.28.0/24;” above rule 1 of this list.
+      The firewall stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 22 from 10.63.28.5;
+    - Allow inbound TCP port 443 from ALL;
+  stem:
+  - type: paragraph
+    text: What else does the change do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It takes SSH away from 10.63.28.5
+      feedback: The new rule fits that address before rule 1 is read.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It takes the web page from those outside the block
+      feedback: Sources outside 10.63.28.0/24 miss the new rule.
+      trap: too-broad
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It leaves 10.63.28.5 its SSH through rule 1
+      feedback: Rule 1 is no longer first, and the packet stops at the new rule.
+      trap: order-ignored
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It leaves the block its web page through rule 2
+      feedback: The block’s packets stop at the new rule.
+      trap: order-ignored
+  explanation:
+  - type: paragraph
+    text: A broad rule at the top also catches the exceptions below it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s30
+- id: cy-3-4-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: Office computers on 10.63.16.0/24 send their name lookups by UDP to port 53. The lookups fail. The firewall
+      stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 53 from 10.63.16.0/24;
+    - Allow inbound TCP port 443 from 10.63.16.0/24;
+    - Deny inbound ALL ALL from ALL;
+  stem:
+  - type: paragraph
+    text: Why do they fail?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 1 names TCP, so UDP lookups fall to rule 3
+      feedback: The protocol does not fit rule 1 or rule 2, and rule 3 denies.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1 names port 53, so lookups stop at rule 1
+      feedback: A packet stops at a rule only when each field fits, and the protocol does not.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1’s block leaves out the office computers
+      feedback: The office computers are on 10.63.16.0/24, the block named.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3 stands first, so it is read before rule 1
+      feedback: Rules are read from the top, and rule 3 is at the bottom.
+  explanation:
+  - type: paragraph
+    text: Protocol is one of the fields that must fit.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s31
+- id: cy-3-4-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A guard’s PC, 10.63.17.4, is to view a recorder on TCP port 443. The rule written for the recorder’s
+      inbound list does not work:'
+  - type: code
+    variant: code
+    text: 'Allow inbound TCP port 443 from
+
+      10.63.17.40;'
+  stem:
+  - type: paragraph
+    text: Which part is wrong?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The action
+      feedback: Allow is what the requirement asks.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The direction
+      feedback: The PC connects to the recorder, so it is inbound.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The port
+      feedback: 443 is the port the requirement names.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The source
+      feedback: 10.63.17.40 is not the guard’s address, 10.63.17.4.
+  explanation:
+  - type: paragraph
+    text: Compare the rule with the requirement field by field.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s32
+- id: cy-3-4-s33
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A server is to refuse Telnet, TCP port 23. The firewall stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 443 from ALL;
+    - Allow inbound TCP port 22 from 10.63.18.4;
+    - Deny inbound ALL ALL from ALL;
+  stem:
+  - type: paragraph
+    text: What needs to be added?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: rule 3 already refuses port 23'
+      feedback: No rule above it allows port 23.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A deny for port 23, placed below rule 3
+      feedback: It would never be read, and it is not needed.
+      trap: order-ignored
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A deny for port 23 from 10.63.18.4 alone
+      feedback: That address is refused port 23 by rule 3 already.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A deny for port 22 from any source, placed first
+      feedback: Port 22 is not Telnet, and this would cut off SSH.
+      trap: too-broad
+  explanation:
+  - type: paragraph
+    text: Trace the traffic to be refused before adding anything.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s33
