@@ -278,6 +278,15 @@ mod android {
             }
         }
 
+        /// Gives back every grant but the one for `keep`.
+        fn release(&self, keep: Option<&str>) -> Result<()> {
+            #[derive(Serialize)]
+            struct Args<'a> {
+                keep: Option<&'a str>,
+            }
+            self.call::<IgnoredAny>("release", Args { keep }).map(drop)
+        }
+
         /// The picked tree. With none, every file call is `missing`.
         fn tree(&self) -> Result<Documents<'_>> {
             let (uri, _) = self
@@ -380,6 +389,8 @@ mod android {
         };
         let remembered = format!("{uri}\n{}", picked.label.unwrap_or_default());
         store::replace(&folder.data, REMEMBERED, remembered.as_bytes(), None)?;
+        // Only now that this folder is remembered may the old grant go. One left over does no harm.
+        let _ = folder.release(Some(&uri));
         Ok(true)
     }
 
@@ -410,7 +421,7 @@ mod android {
             Err(error) if error.kind() == io::ErrorKind::NotFound => {}
             Err(error) => return Err(error.into()),
         }
-        folder.call::<IgnoredAny>("release", ()).map(drop)
+        folder.release(None)
     }
 
     pub fn list(folder: &Folder) -> Result<Vec<Entry>> {

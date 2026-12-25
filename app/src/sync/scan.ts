@@ -29,7 +29,8 @@ export const codeOf = (error: unknown): unknown => (error as { code?: unknown })
 export async function scan(folder: SyncFolder, known: ReadonlyMap<string, FolderFile>, fail: (error: unknown) => void) {
   const files = new Map<string, FolderFile>();
   const fresh: [string, FolderFile][] = [];
-  for (const { path, size, mtime } of (await folder.list()).sort((a, b) => (a.path < b.path ? -1 : 1))) {
+  const entries = await folder.list();
+  for (const { path, size, mtime } of [...entries].sort((a, b) => (a.path < b.path ? -1 : 1))) {
     if (!path.startsWith('v1/')) continue;
     const old = known.get(path);
     if (old && old.size === size && old.mtime === mtime) {
@@ -48,7 +49,7 @@ export async function scan(folder: SyncFolder, known: ReadonlyMap<string, Folder
       fail(error);
     }
   }
-  return { files, fresh };
+  return { files, fresh, entries };
 }
 
 /** What need not be read again: a whole file whose text is as long as it was listed. Call once its lines are stored. */

@@ -29,8 +29,8 @@ export function Page({ title, trailing, notice, action, class: extra, children }
 }
 
 /** The Trainer's button at thumb size. `primary` is for a page's one main action. A `busy` one keeps its place and focus and does nothing. */
-export function Button({ variant = 'quiet', busy, onClick, children }: { variant?: 'primary' | 'quiet'; busy?: boolean; onClick: () => void; children: ComponentChildren }) {
-  return <button type="button" class={`TrainerButton TrainerButton--${variant}`} aria-disabled={busy || undefined} onClick={busy ? undefined : onClick}>{children}</button>;
+export function Button({ variant = 'quiet', busy, focusFirst, onClick, children }: { variant?: 'primary' | 'quiet'; busy?: boolean; focusFirst?: boolean; onClick: () => void; children: ComponentChildren }) {
+  return <button type="button" class={`TrainerButton TrainerButton--${variant}`} aria-disabled={busy || undefined} data-focus-first={focusFirst || undefined} onClick={busy ? undefined : onClick}>{children}</button>;
 }
 
 /** One sentence that needs attention, with at most one action. */

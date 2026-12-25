@@ -36,8 +36,9 @@ from apcy.guard import APP_MARKS
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import format_path, validator
 from apcy.trainer import distract, lock, review
-from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml
+from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml, select
 from apcy.versioned import MATH_DELIMITER, enterable_numeric_key
+from apcy.yamlio import LoadError
 
 ID_FORMS = {
     "authored": r"s\d{2,3}",
@@ -329,6 +330,38 @@ def _figures(skill: Skill, lists: Iterator[tuple[str, Any]]) -> Iterator[tuple[s
                 svg_safe.check_svg(data, src)
             except svg_safe.FigureProblem as problem:
                 yield f"{here}.src", str(problem)
+            for name, message in _curves_by_id(path, data, block):
+                yield f"{here}.{name}", message
+
+
+def _curves_by_id(path: Path, svg: bytes, block: dict) -> Iterator[tuple[str, str]]:
+    """Descriptions that call a curve of a function graph by its id in the spec, as `bc_figures`
+    writes for a curve without a label. An id of one letter (`f`, `g`) reads as the curve's name."""
+    drawn = re.findall(r'data-curve="([^"]*)"', svg.decode("utf-8", "replace"))
+    ids = [ident for ident in dict.fromkeys(drawn) if len(ident) > 1]
+    if not ids:
+        return
+    try:  # the spec says which curves have a label; without it none is known to
+        curves = read_yaml(path.with_suffix(".yaml"))["curves"]
+        ids = [i for i in ids if not any(c["id"] == i and "label" in c for c in curves)]
+    except (LoadError, KeyError, TypeError):
+        pass
+    # the alt text lists the ids bare: "Graph of the curves left and right on the interval ..."
+    listed = re.match(
+        r"Graph of (?:the curves? )?(.+?) (?:on the interval|with the region)",
+        str(block.get("alt", "")),
+    )
+    bare = {"alt": re.split(", | and ", listed[1]) if listed else []}
+    for name in ("alt", "long_description"):
+        for ident in ids:
+            called = rf"\bcurve {re.escape(ident)}(?![\w-])"
+            if ident in bare.get(name, []) or re.search(called, str(block.get(name, ""))):
+                message = (
+                    f"calls a curve {ident!r}, its id in the spec, which the figure does not show: "
+                    "give the curve a label and draw the figure again, or write this text "
+                    "yourself, telling the curves apart by what is drawn"
+                )
+                yield name, message
 
 
 def _tex(lists: Iterator[tuple[str, Any]], strings: Iterator[tuple[str, str]]) -> Iterator:
@@ -527,10 +560,14 @@ def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
 
 
 def _item_rules(
-    rules: Rules, skill: Skill, item: Item, traps: set[str]
+    rules: Rules, skill: Skill, item: Item, traps: set[str], pack: str | None = None
 ) -> Iterator[tuple[str, str]]:
+    """`pack` names a dropped pack the item is for, whose ids are its own (ADR 0010 section 3.5)."""
     data = item.data
-    if not re.fullmatch(rf"{re.escape(skill.id)}-{ID_FORMS[item.origin]}", item.id):
+    if pack:
+        if not re.fullmatch(rf"x-{re.escape(pack)}-\d{{3}}", item.id):
+            yield "id", f"an id in the pack {pack} looks like x-{pack}-001"
+    elif not re.fullmatch(rf"{re.escape(skill.id)}-{ID_FORMS[item.origin]}", item.id):
         form = {"authored": "s01", "drill": "d01", "template": "t1m-001"}[item.origin]
         yield "id", f"an id in {skill.id} looks like {skill.id}-{form}"
     tags = data.get("tags") if isinstance(data.get("tags"), dict) else {}
@@ -874,29 +911,8 @@ def _duplicates(bank: Bank, skills: list[Skill], report: Report) -> None:
             )
 
 
-def select(bank: Bank, targets: list[str], report: Report) -> list[Skill]:
-    """Skills named by id or by a directory at or above their own; all of them without targets."""
-    if not targets:
-        return list(bank.skills.values())
-    chosen: dict[str, Skill] = {}
-    for target in targets:
-        if target in bank.skills:
-            chosen[target] = bank.skills[target]
-            continue
-        directory = Path(target).resolve()
-        found = [
-            skill
-            for skill in bank.skills.values()
-            if skill.directory.resolve().is_relative_to(directory) and skill.directory.is_dir()
-        ]
-        if not found:
-            report.add(target, "not a skill id or a directory with skill content")
-        chosen.update((skill.id, skill) for skill in found)
-    return list(chosen.values())
-
-
 def check(root: Path, targets: list[str] | None = None) -> tuple[Bank, Report]:
-    bank, report = load(root)
+    bank, report = load(root, targets=targets)
     skills = select(bank, targets or [], report)
     rules = Rules(root)
     report.problems.extend(rules.errors)

@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u4-rectilinear-motion
+rev: 1
+title: Position, velocity and acceleration on a line
+minutes: 7
+key_idea:
+  - type: paragraph
+    text: 'Look first at which of the three you are given. Velocity is \(x''(t)\) and acceleration is \(v''(t) = x''''(t)\). The sign of \(v\) is the direction; \(|v|\) is the speed.'
+  - type: paragraph
+    text: 'The particle speeds up when \(v\) and \(a\) have the same sign, and slows down when their signs differ. Turns happen where \(v\) changes sign.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For \(x(t) = t^{2} - 6t + 5\), describe the motion at \(t = 1\).'
+    steps:
+      - do: [{type: paragraph, text: '\(v(t) = 2t - 6\), so \(v(1) = -4\): moving left at speed 4.'}]
+        why: 'The sign gives direction and the size gives speed.'
+      - do: [{type: paragraph, text: '\(a(t) = 2\), which is positive.'}]
+        why: 'Differentiate the velocity.'
+      - do: [{type: paragraph, text: 'The signs differ, so the particle is slowing down.'}]
+        why: 'Compare the signs of v and a.'
+    answer: [{type: paragraph, text: 'Moving left and slowing down.'}]
+  - prompt:
+      - type: paragraph
+        text: 'How far does the particle with \(x(t) = t^{2} - 6t + 5\) travel for \(0 \le t \le 4\)?'
+    steps:
+      - do: [{type: paragraph, text: '\(v = 0\) at \(t = 3\), where it changes sign.'}]
+        why: 'Find the turns first.'
+      - do: [{type: paragraph, text: '\(x(0) = 5\), \(x(3) = -4\), \(x(4) = -3\).'}]
+        why: 'Positions at the ends and the turn.'
+      - do: [{type: paragraph, text: '\(9 + 1 = 10\).'}]
+        why: 'Add the size of each change.'
+    answer: [{type: paragraph, text: '10'}]
+traps:
+  - id: wrong-derivative
+    wrong: 'Use position for velocity, velocity for acceleration, or an average for an instant.'
+    right: 'Count the derivatives: position, then velocity, then acceleration.'
+  - id: speed-and-velocity
+    wrong: 'Treat speed as signed, or think negative acceleration always means slowing down.'
+    right: 'Speed is \(|v|\). Compare the signs of \(v\) and \(a\).'
+  - id: sign-reading
+    wrong: 'Read the direction from the position or from whether the graph falls.'
+    right: 'The sign of the velocity alone gives the direction.'
+  - id: turns-missed
+    wrong: 'Take the distance from the start and the end only.'
+    right: 'Split at every time the velocity changes sign.'
+checks: [bc-u4-rectilinear-motion-s04, bc-u4-rectilinear-motion-s06]
+see_also: []

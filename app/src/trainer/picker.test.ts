@@ -286,7 +286,7 @@ describe('placement', () => {
     let n = 0;
     for (const skill of skills) {
       for (const ok of [true, skill.group !== 'sat-rw-e']) {
-        await log.append({ type: 'evidence', id: (++n).toString(16).padStart(32, '0'), attempt: 'x', question: `q${n}`, skill: skill.id, d: 'm', ok });
+        await log.append({ type: 'evidence', id: (++n).toString(16).padStart(32, '0'), attempt: 'x', form: 'mock', question: `q${n}`, skill: skill.id, d: 'm', ok, taken: null });
       }
     }
     const picks = play(foldLearner(log.lines(), full), full, 5, placement('sat-rw'));
@@ -323,3 +323,25 @@ it('picks in under 20 ms with the full index and 100,000 answers folded', () => 
   console.info(`nextPick over ${lines.length} answers: median ${times[50].toFixed(2)} ms, slowest ${times[99].toFixed(2)} ms`);
   expect(times[50]).toBeLessThan(20);
 }, 60_000);
+
+describe('the questions of a dropped pack', () => {
+  // A template skill: 64 variants of one level, and so never short of unseen ones.
+  const template = supply({ [A]: { templates: 1, levels: ['e'] } });
+  const packed = (...ids: string[]): TrainerIndex =>
+    ({ ...template, pools: { [A]: [...template.pools[A], ...ids.map(id => ({ id, rev: 1, d: 'e' as const, s: 30 }))] } });
+  const items = (index: TrainerIndex, state = fakeLearner(index)) => play(state, index, 4, { skills: [A] }).map(pick => pick.item);
+
+  it('come before the built-in ones while unseen, so a new pack is met in the next set on its skill', () => {
+    const index = packed('x-new-001', 'x-new-002');
+    // Under any set id, so that it is the rule and not the hash that puts them first.
+    for (let offset = 0; offset < 10; offset++)
+      expect(play(fakeLearner(index), index, 2, { set: setAt(offset), skills: [A] }).map(pick => pick.item).sort()).toEqual(['x-new-001', 'x-new-002']);
+    // Once seen they are spaced like any other.
+    const state = fakeLearner(index);
+    for (const item of ['x-new-001', 'x-new-002']) state.seen.set(item, { t: NOW - DAY, ok: true });
+    expect(items(index, state).filter(item => item.startsWith('x-'))).toEqual([]);
+  });
+  it('change nothing where there is no pack', () => {
+    expect(items(template)).toEqual(['sat-rw-i-01-t1e-011', 'sat-rw-i-01-t1e-010', 'sat-rw-i-01-t1e-013', 'sat-rw-i-01-t1e-012']);
+  });
+});

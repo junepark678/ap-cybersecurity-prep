@@ -1,0 +1,68 @@
+schema_version: 1
+skill: sat-m-pda-04
+rev: 1
+title: Two-variable data and models
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'First see how the amount changes per step. The same amount added each time is linear: start plus rate times x. The same factor each time, or the same percent, is exponential: start times factor to the number of steps. A line of best fit gives a predicted value; a data point gives an actual one.'
+  - type: paragraph
+    text: 'The slope is the change for one unit of x, and the intercept is the value at 0. Check the units of both axes, and how many units one step of an exponent covers.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A value is 500 now and grows by 20% every 4 years. Which expression gives the value after t years?'
+      - type: paragraph
+        text: '1. 500 + 25t'
+      - type: paragraph
+        text: '2. 500 times 1.2 to the power 4t'
+      - type: paragraph
+        text: '3. 500 times 1.2 to the power t/4'
+      - type: paragraph
+        text: '4. 500 times 0.2 to the power t/4'
+    steps:
+      - do: [{type: paragraph, text: 'A percent means a factor, 1.2, applied once every 4 years, and t years hold t/4 such periods. Choice 3.'}]
+        why: 'After 4 years the exponent is 1, as it should be.'
+      - do: [{type: paragraph, text: 'Rule out choice 1. It adds the same 100 every 4 years.'}]
+        why: 'A percent of a growing value is not the same amount each time.'
+      - do: [{type: paragraph, text: 'Rule out choice 2. Its exponent is 4 after one year.'}]
+        why: 'That applies the factor 4 times a year.'
+      - do: [{type: paragraph, text: 'Rule out choice 4. A factor of 0.2 leaves only a fifth.'}]
+        why: 'Growth by 20% keeps the value and adds to it.'
+    answer: [{type: paragraph, text: 'Choice 3.'}]
+  - prompt:
+      - type: paragraph
+        text: 'A line of best fit is y = 60 − 4x, where x is the age of a phone in years and y its price in tens of dollars. By how much does the predicted price drop each year?'
+      - type: paragraph
+        text: '1. 4 dollars'
+      - type: paragraph
+        text: '2. 60 dollars'
+      - type: paragraph
+        text: '3. 40 dollars'
+      - type: paragraph
+        text: '4. 560 dollars'
+    steps:
+      - do: [{type: paragraph, text: 'The slope is −4 per year, in tens of dollars, which is 40 dollars. Choice 3.'}]
+        why: 'One unit of y is ten dollars.'
+      - do: [{type: paragraph, text: 'Rule out 4 dollars. It reads y in dollars.'}]
+        why: 'The unit of y is part of the rate.'
+      - do: [{type: paragraph, text: 'Rule out 60 dollars. 60 is the intercept, and in tens of dollars.'}]
+        why: 'The intercept is the price when new.'
+      - do: [{type: paragraph, text: 'Rule out 560 dollars. It is the predicted price after 1 year.'}]
+        why: 'The question asks for the drop.'
+    answer: [{type: paragraph, text: '40 dollars, choice 3.'}]
+traps:
+  - id: kind-mixed
+    wrong: 'Add where the change multiplies, or multiply where the same amount is added.'
+    right: 'Compare neighboring values: equal differences are linear, equal ratios exponential.'
+  - id: start-and-rate
+    wrong: 'Swap the starting value and the rate, or leave the starting value out.'
+    right: 'Put x = 0 in: it must give the start. One more unit of x must add the rate.'
+  - id: per-step
+    wrong: 'Take the change over several units, or over a unit of the table, as the change for one.'
+    right: 'Check how many units one step covers, and what one unit of each quantity is.'
+  - id: direction
+    wrong: 'Choose growth for a fall, a factor below 1 for a rise, or subtract in the wrong order.'
+    right: 'Test one value: does the result move the way the story says?'
+checks: [sat-m-pda-04-s07, sat-m-pda-04-s08]
+see_also: []

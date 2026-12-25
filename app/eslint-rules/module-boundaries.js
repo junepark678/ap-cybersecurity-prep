@@ -62,6 +62,8 @@ function permits(from, to, typeOnly) {
   if (source === 'annotations' && target === 'render') return to === 'render/dom-contract';
   // The loader reports validation failures through the text catalogue.
   if (to === 'text/catalogue' && ['content/loader', 'content/semantic', 'content/exam-catalogue'].includes(from)) return true;
+  // So does the check of a dropped pack, whose refusals are read under the Trainer's Settings.
+  if (from === 'content/dropped-pack' && ['text/trainer', 'text/trainer-packs'].includes(to)) return true;
   if (['main', 'main-trainer', 'gallery', 'shell', 'testing'].includes(source)) return true;
   return Object.hasOwn(allowed, source) && allowed[source].includes(target);
 }

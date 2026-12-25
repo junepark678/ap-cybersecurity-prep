@@ -1,0 +1,43 @@
+schema_version: 1
+skill: cy-1-1
+items:
+- id: x-sample-001
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags: {lo: [1.1.A], code: 1.A}
+  passage: null
+  stem:
+  - {type: paragraph, text: 'A made-up voicemail: “This is the help desk. Read me the six digits that just reached your phone, or your account closes at noon.” What is the caller after?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'A one-time code that completes a sign-in the caller began'}], feedback: 'Six digits that arrive unasked are the second step of a sign-in, so reading them out finishes it for the caller.'}
+    - {id: b, correct: false, content: [{type: paragraph, text: 'The serial number of the phone that received the message'}], feedback: A serial number does not arrive by text just as somebody calls.}
+    - {id: c, correct: false, content: [{type: paragraph, text: 'The amount of storage space that the phone has left over'}], feedback: Nothing in the message concerns how full the phone is.}
+    - {id: d, correct: false, content: [{type: paragraph, text: 'A list of the apps the owner has installed on the phone'}], feedback: The caller asks for digits from one message and nothing about apps.}
+  explanation:
+  - {type: paragraph, text: 'The deadline is there to hurry the listener past the question of why a help desk would need a code that was sent to them.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: x-sample-002
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [1.1.A], code: 1.A}
+  passage: null
+  stem:
+  - {type: paragraph, text: 'A made-up text message says a parcel is held, and that it goes back to the sender in one hour unless a fee is paid through the link. Which pressure is at work?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'Urgency, because the hour leaves little time to check'}], feedback: A short limit is there so that the reader acts before looking the parcel up.}
+    - {id: b, correct: false, content: [{type: paragraph, text: 'Friendliness, because the message offers to be of help'}], feedback: 'The message warns of a loss, and offers no help or warmth.', trap: pressure-mixed}
+    - {id: c, correct: false, content: [{type: paragraph, text: 'Authority, because a manager of yours signed the message'}], feedback: No person of rank is named anywhere in the message.}
+    - {id: d, correct: false, content: [{type: paragraph, text: 'Curiosity, because the parcel holds a prize left unnamed'}], feedback: The message promises nothing new and speaks of a fee for a parcel.}
+  explanation:
+  - {type: paragraph, text: 'A limit of one hour takes away the time in which the reader could ask the carrier about the parcel.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

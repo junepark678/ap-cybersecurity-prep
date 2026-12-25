@@ -340,7 +340,7 @@ items:
         rows:
           - ['\(f''(x)\)', '-2', '5', '3', '8']
       - type: paragraph
-        text: 'Which reasoning shows that \(f''(c) = 0\) for some \(c\) in \((1, 4)\)?'
+        text: 'Which reasoning shows, by the Intermediate Value Theorem, that \(f''(c) = 0\) for some \(c\) in \((1, 4)\)?'
     answer:
       kind: choice
       order: shuffle

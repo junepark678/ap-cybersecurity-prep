@@ -29,7 +29,7 @@ _RAISED = re.compile(r"\^\s*\{")
 
 def _visible(content: Sequence[dict]) -> int:
     """About how many characters an option takes up, TeX's own markup left out."""
-    text = _MARKUP.sub("", plain_text(content)).replace(r"\sqrt", "√")
+    text = _MARKUP.sub("", plain_text(content)).replace(r"\sqrt", "√").replace(r"\infty", "∞")
     return len(re.sub(r"\\(?=[a-zA-Z])", "", text))
 
 

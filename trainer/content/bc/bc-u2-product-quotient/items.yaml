@@ -1,0 +1,117 @@
+schema_version: 1
+skill: bc-u2-product-quotient
+items:
+  - id: bc-u2-product-quotient-s01
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/lines.svg
+        sha256: 773bae0969ca1b023b11676f6c5d0803024c41684dca0e06a7effaf9f81c2986
+        alt: 'Graphs of f and g, each made of two straight segments, for x from 0 to 4.'
+        long_description: 'The graph of f is made of straight segments: from (0, 4) to (2, 0), closed at its left end; from (2, 0) to (4, 2), closed at its right end. The graph of g is made of straight segments: from (0, 2) to (3, 5), closed at its left end; from (3, 5) to (4, 3), closed at its right end.'
+        caption: 'The graphs of f and g.'
+      - type: paragraph
+        text: 'Let \(h(x) = \frac{f(x)}{g(x)}\). What is \(h''(1)\)?'
+    answer:
+      kind: numeric
+      accept: ['-8/9']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - {value: '-2', feedback: 'That is \(\frac{f''(1)}{g''(1)}\). A quotient needs the quotient rule.', trap: derivative-of-each}
+        - {value: '-8/3', feedback: 'The bottom of the quotient rule is \(g(1)^{2} = 9\).', trap: bottom-not-squared}
+        - {value: '-4/9', feedback: 'The two terms of the top add up here: \(f''(1) g(1) = -6\) and \(f(1) g''(1) = 2\), and the rule subtracts the second.', trap: quotient-order}
+        - {value: '8/9', feedback: 'The top begins with \(f''g\), not with \(fg''\).', trap: quotient-order}
+    explanation:
+      - type: paragraph
+        text: 'From the graphs, \(f(1) = 2\), \(f''(1) = -2\), \(g(1) = 3\) and \(g''(1) = 1\).'
+      - type: math-display
+        tex: 'h''(1) = \frac{(-2)(3) - (2)(1)}{9} = -\frac{8}{9}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_product_quotient:s01'}
+  - id: bc-u2-product-quotient-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The functions \(f\) and \(g\) are differentiable at \(x = 2\).'
+      - type: paragraph
+        text: 'Which set of facts makes \((fg)''(2)\) certainly negative?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f(2) > 0\), \(f''(2) < 0\), \(g(2) > 0\), \(g''(2) < 0\)'}], feedback: 'Both terms, \(f''g\) and \(fg''\), are a negative number times a positive one.'}
+        - {id: b, correct: false, trap: derivative-of-each, content: [{type: paragraph, text: '\(f(2) > 0\), \(f''(2) < 0\), \(g(2) > 0\), \(g''(2) > 0\)'}], feedback: 'The slopes have opposite signs, but the rule is not \(f''g''\): here \(f''g\) is negative and \(fg''\) positive.'}
+        - {id: c, correct: false, trap: factor-derivative, content: [{type: paragraph, text: '\(f(2) < 0\), \(f''(2) < 0\), \(g(2) < 0\), \(g''(2) < 0\)'}], feedback: 'Each term is a negative number times a negative number, so the derivative is positive.'}
+        - {id: d, correct: false, trap: factor-derivative, content: [{type: paragraph, text: '\(f(2) > 0\), \(f''(2) < 0\), \(g(2) < 0\), \(g''(2) < 0\)'}], feedback: 'Here \(f''g\) is positive and \(fg''\) negative, so the sizes would decide.'}
+    explanation:
+      - type: paragraph
+        text: '\((fg)'' = f''g + fg''\). The sum is certainly negative when both terms are negative. That needs positive values and negative slopes, or negative values and positive slopes.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u2-product-quotient-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The line tangent to the graph of \(f\) at \(x = 2\) is \(y = 3x - 1\).'
+      - type: paragraph
+        text: 'Let \(h(x) = \frac{f(x)}{x}\). What is \(h''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['1/4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3', feedback: 'That divides the slope of \(f\) by the slope of \(x\). Use the quotient rule.', trap: derivative-of-each}
+        - {value: '11/4', feedback: 'The quotient rule subtracts \(f(2)\) times the derivative of \(x\).', trap: quotient-order}
+        - {value: '1/2', feedback: 'The bottom is \(x^{2} = 4\).', trap: bottom-not-squared}
+        - {value: '7/4', feedback: 'The tangent line gives \(f(2) = 5\), not \(-1\).', trap: factor-derivative}
+    explanation:
+      - type: paragraph
+        text: 'The tangent line gives \(f(2) = 5\) and \(f''(2) = 3\).'
+      - type: math-display
+        tex: 'h''(2) = \frac{(3)(2) - 5}{4} = \frac{1}{4}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_product_quotient:s03'}
+  - id: bc-u2-product-quotient-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(g\) is differentiable, \(g(3) = 8\), and \(f(x) = (2x - 6) g(x)\).'
+      - type: paragraph
+        text: 'What is \(f''(3)\)?'
+    answer:
+      kind: numeric
+      accept: ['16']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '0', feedback: 'That is \(f(3)\). Differentiate first: \(f'' = 2g + (2x - 6) g''\).', trap: factor-derivative}
+        - {value: '2', feedback: 'That is the derivative of \(2x - 6\) alone. It is multiplied by \(g(3)\).', trap: derivative-of-each}
+        - {value: '8', feedback: 'The factor \(2x - 6\) has derivative 2, not 1.', trap: factor-derivative}
+    explanation:
+      - type: math-display
+        tex: 'f''(x) = 2 g(x) + (2x - 6) g''(x)'
+      - type: paragraph
+        text: 'At \(x = 3\) the second term is 0, whatever \(g''(3)\) is, so \(f''(3) = 2 g(3) = 16\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_product_quotient:s04'}

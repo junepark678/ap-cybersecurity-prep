@@ -6,7 +6,7 @@
   .SummaryPage__about { display: grid; align-content: start; gap: var(--trainer-space-3); }
   .SummaryPage h2 { margin-bottom: var(--trainer-space-1); }
   .Trainer .SummaryPage__new { max-width: var(--trainer-measure); color: var(--trainer-ink-quiet); font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
-  .SummaryRow { display: flex; align-items: center; gap: 12px; min-height: var(--trainer-touch); padding: 8px 0; }
+  .SummaryRow, .Progress .TrainerList > .SummaryRow { display: flex; align-items: center; gap: 12px; min-height: var(--trainer-touch); padding: 8px 0; }
   .SummaryRow__title { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
   .SummaryRow .TrainerList__state { display: inline-flex; align-items: center; gap: 4px; }
   .SummaryRow .TrainerList__state .Icon { width: 16px; height: 16px; }

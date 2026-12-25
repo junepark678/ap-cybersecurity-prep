@@ -1,0 +1,11 @@
+schema_version: 1
+id: pump-line
+kind: line-graph
+scale: 1
+title: Water moved by a pump
+x_label: Time (minutes)
+y_label: Water moved (liters)
+y: {min: 0, max: 160, step: 40}
+categories: [0, 1, 2, 3, 4]
+series:
+  - {id: water, label: Water moved, values: [0, 40, 80, 120, 160]}

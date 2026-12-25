@@ -5,7 +5,7 @@
       "name": "an empty folder is ready and holds nothing",
       "steps": [
         { "status": { "state": "ready", "nested": null } },
-        { "call": "folder_list", "paths": [] },
+        { "call": "folder_list", "sizes": {} },
         { "call": "folder_read", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "offset": 0, "max": 100 }, "error": "missing" },
         { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 4 }, "error": "size-mismatch" },
         { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 4 }, "error": "size-mismatch" },
@@ -22,7 +22,8 @@
         { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "", "expectedSize": 8 }, "returns": 8 },
         { "file": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "content": "one\ntwo\n" },
         { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2027-01.jsonl", "text": "", "expectedSize": 0 }, "returns": 0 },
-        { "file": "v1/a1a1a1a1a1a1a1a1/2027-01.jsonl", "content": "" }
+        { "file": "v1/a1a1a1a1a1a1a1a1/2027-01.jsonl", "content": "" },
+        { "call": "folder_list", "sizes": { "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": 8, "v1/a1a1a1a1a1a1a1a1/2027-01.jsonl": 0 } }
       ]
     },
     {
@@ -42,26 +43,26 @@
       "name": "list shows logs, conflict copies, packs and reports, and no other name",
       "files": {
         "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": "b\n",
-        "v1/b2b2b2b2b2b2b2b2/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl": "b\n",
+        "v1/b2b2b2b2b2b2b2b2/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl": "copy\n",
         "v1/a1a1a1a1a1a1a1a1/2026-12 (1).jsonl": "kept\n",
         "v1/a1a1a1a1a1a1a1a1/.syncthing.2026-12.jsonl.tmp": "x",
         "v1/a1a1a1a1a1a1a1a1/~syncthing~2026-12.jsonl.tmp": "x",
         "v1/a1a1a1a1a1a1a1a1/notes.txt": "x",
-        "packs/own.json": "{}",
+        "packs/own.json": "{\"p\":1}",
         "packs/own.sync-conflict-20261225-013015-K7PQ2MX.json": "{}",
-        "reports/b2b2b2b2b2b2b2b2.json": "{}",
+        "reports/b2b2b2b2b2b2b2b2.json": "{ }",
         "app/trainer-1.apk": "x",
         ".stversions/v1/b2b2b2b2b2b2b2b2/2026-11.jsonl": "old\n"
       },
       "steps": [
         {
           "call": "folder_list",
-          "paths": [
-            "packs/own.json",
-            "reports/b2b2b2b2b2b2b2b2.json",
-            "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl",
-            "v1/b2b2b2b2b2b2b2b2/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl"
-          ]
+          "sizes": {
+            "packs/own.json": 7,
+            "reports/b2b2b2b2b2b2b2b2.json": 3,
+            "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": 2,
+            "v1/b2b2b2b2b2b2b2b2/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl": 5
+          }
         },
         { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 0 }, "returns": 4 },
         { "file": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "content": "one\n" },
@@ -97,7 +98,7 @@
       "dirs": [".stversions/v1", "aaa"],
       "steps": [
         { "status": { "state": "ready", "nested": "apcy-sync" } },
-        { "call": "folder_list", "paths": [] }
+        { "call": "folder_list", "sizes": {} }
       ]
     },
     {
@@ -119,7 +120,7 @@
         { "call": "private_read", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "offset": 0, "max": 100 }, "read": { "text": "one\ntwo\n", "eof": true } },
         { "call": "private_replace", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "text": "new\n", "expectedSize": 8 } },
         { "call": "private_read", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "offset": 0, "max": 100 }, "read": { "text": "new\n", "eof": true } },
-        { "call": "private_list", "paths": ["trainer/device.json", "trainer/seen/c3c3c3c3c3c3c3c3.jsonl"] },
+        { "call": "private_list", "sizes": { "trainer/device.json": 32, "trainer/seen/c3c3c3c3c3c3c3c3.jsonl": 4 } },
         { "call": "private_read", "args": { "path": "sync-folder", "offset": 0, "max": 100 }, "error": "bad-path" }
       ]
     },

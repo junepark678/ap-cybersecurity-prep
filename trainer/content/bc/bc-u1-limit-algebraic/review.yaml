@@ -1,0 +1,81 @@
+schema_version: 1
+skill: bc-u1-limit-algebraic
+reviews:
+- item: bc-u1-limit-algebraic-s01
+  rev: 1
+  hash: f876c4595fbcb5665c12fd638dc50ed8796b9d27728791d4fce2d9561a842702
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Cancel x-3 for x not equal to 3; the limit is 6, though f(3) is undefined. Question
+    values: (x^2-9)/(x-3), x=3.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t1e-004
+  rev: 1
+  hash: 40768cb88f197e8cee6010af132eedf0a268c7f4c5e2ca52e96888b5cc0cb57f
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: easy; Cancel x-6 and evaluate x-1 at 6. Question values: x=6.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t1h-025
+  rev: 1
+  hash: 5f6a0c6e11111b51b2243f0920c02050b9641b982635d6145b18070ee5ea652b
+  author: sonnet-5.6
+  solver: luna
+  given: '-6'
+  agrees: true
+  note: 'level: medium; Finite limit requires numerator zero at -2, so k=-8; derivative or factoring gives
+    -6. Question values: x=-2 and numerator x^2-2x+k.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t1h-013
+  rev: 1
+  hash: 8b3775c3b78a4a4517f8f281e99a6b38ba898c42062cb39a22b56aa296d88a39
+  author: sonnet-5.6
+  solver: luna
+  given: -1/36
+  agrees: true
+  note: 'level: hard; Rationalize then cancel x+3; substitute -3 into 1/((sqrt(x+12)+3)(x-3)). Question
+    values: x=-3.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t1m-016
+  rev: 1
+  hash: a44fb145b0b26c8c41717a364b531f4ce2bc67e46e6b4ad5df72fd9c1bb5de15
+  author: sonnet-5.6
+  solver: luna
+  given: 1/6
+  agrees: true
+  note: 'level: easy; Rationalize; the expression becomes 1/(sqrt(x+6)+3). Question values: x=3.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t2e-022
+  rev: 1
+  hash: 9530610b30da1f2882e6741545dc9e6b504a722a88718b19c1c9a744ff35d78d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Both one-sided limits are -6; f(2) is irrelevant; reread A. Question values: x=2,
+    one-sided values -6.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t2h-014
+  rev: 1
+  hash: 85f9a0042186d04f6384b6898f7bdd0f73821be9fe9928dc2779d6cff3f66183
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; The quotient simplifies to |x+1|, which tends to zero; reread A. Question values:
+    x=-1.'
+  ruling: null
+- item: bc-u1-limit-algebraic-t2m-009
+  rev: 1
+  hash: f66bb14587b0c4393eb4447cecef94c9fcaca6cfe0396ed125adb3493e5831cd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; The sign quotient approaches -1 from left and 1 from right; reread B. Question values:
+    x=-6.'
+  ruling: null

@@ -1,0 +1,55 @@
+{
+ "items": {
+  "bc-u2-differentiability-s01": {
+   "hash": "7fa731104b2698a2573ec7892da803baa036812326a92411f93f4bcb10d92b50",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s02": {
+   "hash": "ac04d84c3618a18277bae724364ecac9f580ce8dc92bc5f2cb4959e32d7b8cd2",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s03": {
+   "hash": "41b57430d71bdf3f9604d48b6780f3f5ea001c0ef27636edd6d44123b92cc73c",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s04": {
+   "hash": "04c23f2fc952ec3e65e1577dd0701630efab6bc53d6965d87ad33675715496ca",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s05": {
+   "hash": "7a5f921f8ad85cd7f3159e6c11097f44d771647af691e110162a1a633638d832",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s06": {
+   "hash": "5bbd0e9d07822a9e4138ee1d8c5fe102ace0c9857ef4a37b987a860dc1fe3761",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s07": {
+   "hash": "b2a4c8d62e2a2c3912451113e360369dd2663caea7aacaeaa58842bcaa143c7f",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s08": {
+   "hash": "c38e5b3de25a2f0d2be8ae177f1daad100fc500aa3f97a5225f3d322df9e71fd",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s09": {
+   "hash": "ffb9f715a7a09c89711ec7dcb1c05d1158bb2657beb51887a6975c26380f24be",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s10": {
+   "hash": "4c62d2067d29da060f1164940a1a10c29710c4a90c056c4a5beb99548bafc016",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s11": {
+   "hash": "3bd9dfd40a83d8563de7124772b33a57a940558faf7842c7cdccea8fa234b39e",
+   "rev": 1
+  },
+  "bc-u2-differentiability-s12": {
+   "hash": "26637b353069ea8f992e101e1dd3a67d59173ce0c604cb61f069e87fc5a20a34",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u2-differentiability",
+ "templates": {}
+}

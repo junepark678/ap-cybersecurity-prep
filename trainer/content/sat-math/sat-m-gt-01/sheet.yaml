@@ -1,0 +1,47 @@
+schema_version: 1
+skill: sat-m-gt-01
+rev: 1
+title: Area and volume
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked: a distance around (perimeter), a flat cover (area, square units), or the space inside (volume, cubic units). Then list the lengths that measure needs, and find any that are missing before you multiply.'
+  - type: paragraph
+    text: 'Split a composite shape into pieces that do not overlap, and on a solid count only faces that are outside. In similar figures where each length is k times as long, areas are k^2 times and volumes k^3 times as great.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A pool is 8 meters by 5 meters. A walk 1 meter wide goes all the way around it. What is the area of the walk, in square meters?'
+      - type: paragraph
+        text: '1. 14'
+      - type: paragraph
+        text: '2. 26'
+      - type: paragraph
+        text: '3. 30'
+      - type: paragraph
+        text: '4. 70'
+    steps:
+      - do: [{type: paragraph, text: 'The pool and walk together measure 10 by 7. Their area less the pool is 70 - 40 = 30, choice 3.'}]
+        why: 'The walk adds 1 meter at both ends of each length.'
+      - do: [{type: paragraph, text: 'Rule out 14. It comes from a 9 by 6 outside rectangle.'}]
+        why: 'That adds the walk on one side only.'
+      - do: [{type: paragraph, text: 'Rule out 26. It is four strips, 8, 8, 5 and 5 meters long.'}]
+        why: 'The four corner squares are missing.'
+      - do: [{type: paragraph, text: 'Rule out 70. It is the pool and walk together.'}]
+        why: 'The pool is not part of the walk.'
+    answer: [{type: paragraph, text: '30, choice 3.'}]
+traps:
+  - id: wrong-measure
+    wrong: 'Give an area for a distance around, a volume for a surface, or the length found on the way.'
+    right: 'Reread the last sentence and name the measure and its units before you answer.'
+  - id: radius-diameter
+    wrong: 'Put the diameter where a formula takes the radius.'
+    right: 'Halve the diameter and write r before you use the formula.'
+  - id: missing-part
+    wrong: 'Leave out a side, a face, a corner or a factor such as one half or one third, or count one twice.'
+    right: 'Count the pieces on a sketch and check every factor of the formula.'
+  - id: wrong-scaling
+    wrong: 'Scale an area or a volume like a length, or turn the ratio upside down.'
+    right: 'Find the factor between lengths first, then use it once, twice or three times.'
+checks: [sat-m-gt-01-s05, sat-m-gt-01-s06]
+see_also: []

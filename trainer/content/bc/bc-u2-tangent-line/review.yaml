@@ -1,0 +1,255 @@
+schema_version: 1
+skill: bc-u2-tangent-line
+reviews:
+- item: bc-u2-tangent-line-t2m-012
+  rev: 1
+  hash: 153b472034bab6950417e475a5665c1123a72a27a67696f3c22f16172ddb7138
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: easy; set f′=4x-6 equal to the target slope -22.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-023
+  rev: 1
+  hash: 53124b5ed0be74e185bdfb5449bc9a3b7a20a8e709b008d56f02d168082642a5
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: easy; set f′=-6x+1 equal to 43.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-026
+  rev: 1
+  hash: 108194147fe62915980a613e62c028ef2c7f09bd436f6d24295eca85a350e3d1
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: easy; set f′=4x+3 equal to 47.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-036
+  rev: 1
+  hash: b4d82f56b40b29fe46d2cbcb282feaf16bf051c5d4d187ba46af6f04c7bae090
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; solve 6x²-11=85 and take the stipulated positive root.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-034
+  rev: 1
+  hash: 1e7344b03a34d72b3b897e490f3c5b6ce8fe312cb2833c1e994eb6cef31798ca
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; solve 6x²-9=87 and take the stipulated positive root.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-033
+  rev: 1
+  hash: ab13cbf7cb5fad56d3d561cc98c2de4347fe25a7e150829a448afdc588f70033
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; set f′=-4x+8 equal to -28.'
+  ruling: null
+- item: bc-u2-tangent-line-s02
+  rev: 1
+  hash: 70d37d436ea908b8b914fa99572762d37e11500d2db3a52bf3f5567e591826da
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a horizontal line through (2,5) has equation y=5 (B).'
+  ruling: null
+- item: bc-u2-tangent-line-s05
+  rev: 1
+  hash: 6294255d7402af132575cfc503426e5492ab2b8aa5117f12d698737a7a03366d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the tangent through (0,0) and (3,2) has slope (2-0)/(3-0)=2/3 (D).'
+  ruling: null
+- item: bc-u2-tangent-line-s06
+  rev: 1
+  hash: d5624d3d9c2d55538a5cc9b798807beff2816130a2ecbc6950aad1bcf0cbe1e7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; at x=2 the tangent line y=4x-3 has y=5, so f(2)=5 (A).'
+  ruling: null
+- item: bc-u2-tangent-line-t1e-020
+  rev: 1
+  hash: 060d440d722e4aaf0bc9900afa22def13d040ed3ed57918d837ebd79987e9103
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; at (2,4) with slope 3, y-4=3(x-2) (C).'
+  ruling: null
+- item: bc-u2-tangent-line-t1e-036
+  rev: 1
+  hash: 4dfb24f72d614bb2b745333a012e0ed066509f609a7b4b5d4d186fac28feb993
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; at (-2,-6) with slope -8, y+6=-8(x+2) (D).'
+  ruling: null
+- item: bc-u2-tangent-line-t1h-029
+  rev: 1
+  hash: 506c6a2ad08b5a7fade910f433d96cc40b73d234a9890545fd5a8e453e9904f3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; y=21 gives x=25; y''=2/√25=2/5, so y-21=(2/5)(x-25) (D).'
+  ruling: null
+- item: bc-u2-tangent-line-t1h-012
+  rev: 1
+  hash: 7ac41439f2577a1b3b392886a3cf601df3cf89de0e92c89e8d6da38a13839913
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; y=-13 gives x=16; y''=-2/√16=-1/2, so y+13=-(x-16)/2 (D).'
+  ruling: null
+- item: bc-u2-tangent-line-t1h-013
+  rev: 1
+  hash: 8ca89f0f8314df174e57512cbfc8041a716b90a2a89ddafd36b028543faf3a8c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f(2)=6 and f''(2)=(-9·3-18)/9=-5, giving y-6=-5(x-2) (A).'
+  ruling: null
+- item: bc-u2-tangent-line-t1h-038
+  rev: 1
+  hash: 2d9a1a8c6770a4f7a071e7ee0f261bba888a9b1f1510dfd49cc8aa98c4d66a7d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f(-2)=-4 and f''(-2)=(10+8)/4=9/2, so use point (-2,-4) (A).'
+  ruling: null
+- item: bc-u2-tangent-line-t1m-027
+  rev: 1
+  hash: f294bbaf0d69ca34fa89425ad36825dc790953b5cf2bcb1f16ca52dad34966aa
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; at x=4, f=12 and f''=2(4)-1=7, so the perpendicular slope is -1/7 (A).'
+  ruling: null
+- item: bc-u2-tangent-line-t1m-030
+  rev: 1
+  hash: 4dfe0bd352359af233466d2881a8dd30b78b25f2d7b1aea8c9a4c10afb4ba16b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; at x=-4, f=68 and f''=4(-4)-9=-25, so the perpendicular slope is 1/25 (D).'
+  ruling: null
+- item: bc-u2-tangent-line-t1m-008
+  rev: 1
+  hash: d078a809723726884845a2987a4b195974c919f0c26cb7f077b3808a60e970be
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; f(1)=-7 and f''(1)=-1-14=-15, giving y+7=-15(x-1) (B).'
+  ruling: null
+- item: bc-u2-tangent-line-t2e-020
+  rev: 1
+  hash: 4c777a7e9b16920aecc5f9345264e96f686e3453f481c1499100b4d3158f2a0e
+  author: sonnet-5.6
+  solver: luna
+  given: '23'
+  agrees: true
+  note: 'level: medium; at x=3, f=2 and f''=-7; the tangent y=-7x+23 has intercept 23.'
+  ruling: null
+- item: bc-u2-tangent-line-t2e-030
+  rev: 1
+  hash: 8646e2f95d66170db2999c41adb37faa56075e9e4f7bb388ab8056a03cc0fc1e
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: medium; at x=-2, f=0 and f''=-2; the tangent y=-2x-4 has intercept -4.'
+  ruling: null
+- item: bc-u2-tangent-line-t2e-038
+  rev: 1
+  hash: a7326ca2d9684b78b6d12d7e777de785e41df394139c3295cc4eb369b2c03849
+  author: sonnet-5.6
+  solver: luna
+  given: '-27'
+  agrees: true
+  note: 'level: easy; the tangent gives f(1)=-19 and f''(1)=-8, whose sum is -27.'
+  ruling: null
+- item: bc-u2-tangent-line-t2e-021
+  rev: 1
+  hash: 8596076bc7a8b9d239147fe187f9a9858ed5e1eb0cccccd1b46b95b27849f7e3
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: easy; the tangent gives f(-4)=12 and f''(-4)=-2, whose sum is 10.'
+  ruling: null
+- item: bc-u2-tangent-line-t2h-037
+  rev: 1
+  hash: 8dcad0347a94d9e46f27c557eba1d263bee438162370ccbb8e3661f1887337b6
+  author: sonnet-5.6
+  solver: luna
+  given: '20'
+  agrees: true
+  note: 'level: medium; f''=-4x-3=9 at x=-3; f(-3)=-7, so k=f(-3)-9(-3)=20.'
+  ruling: null
+- item: bc-u2-tangent-line-t2h-019
+  rev: 1
+  hash: e981693ac92deaa8650a9733229e6f489876d82e5a7a66b9acf0bc604fb362f3
+  author: sonnet-5.6
+  solver: luna
+  given: '26'
+  agrees: true
+  note: 'level: medium; f''=-4x-6=-18 at x=3; f(3)=-28, so k=-28+54=26.'
+  ruling: null
+- item: bc-u2-tangent-line-t2h-018
+  rev: 1
+  hash: 693c0fe203fbc043f7a12ac2ceef3c94342343b7a2b035dca84ee4b3208daa2b
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; at x=1 the intercept is f(1)-f''(1)=9-k; setting it to 3 gives k=6.'
+  ruling: null
+- item: bc-u2-tangent-line-t2h-029
+  rev: 1
+  hash: dd059d3a2e4375ccad3df12cd21c5fa201bf2f464a5554de148d48861c1789af
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; at x=3 the tangent intercept is (9k-4)-3(6k-1)=-9k-1; set equal -37 to get k=4.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-016
+  rev: 1
+  hash: 8d5990e7c731b1c0d09740fef37b6a99d5cdb284ce79ee9c20f00eab88d92202
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; at x=4 with slope -4, -11=f(4)-4(-4), so f(4)=5.'
+  ruling: null
+- item: bc-u2-tangent-line-t2m-030
+  rev: 1
+  hash: a30edcad34f0c59b107531dfaffdd90542b4602018aa4ee2980647998aede76d
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; at x=-5 with slope 2, 4=f(-5)+2(-3), so f(-5)=10.'
+  ruling: null

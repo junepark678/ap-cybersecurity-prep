@@ -1,0 +1,30 @@
+{
+ "items": {
+  "bc-u1-limit-algebraic-s01": {
+   "hash": "57c2475ae9b10db3579cc7726d4e391593871ada9c491776c9425f9b619ecf8e",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s02": {
+   "hash": "231b6ced5b94bfba80710ccd527b90a385d3234602546c0b31c45c7488def920",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s03": {
+   "hash": "00cf693d4ad92e780d09388bd0009638a315ac06bf6b909e19b76bfb64b78bf3",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u1-limit-algebraic",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "426c4a0a7fe5d2a5b0a47e897e69aac60034ebfc536fce524cbe04b3f37eab07",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "717cefa0797c59ac79d217eab15633046306266e31890b981560890065c773c8",
+   "version": 1
+  }
+ }
+}

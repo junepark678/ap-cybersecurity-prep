@@ -33,7 +33,7 @@ export interface Items {
   load(pick: Pick): Promise<void>;
 }
 
-/** Keeps the loaded packs at hand, so that the next question of a loaded pack is there at once. */
+/** Keeps the loaded packs at hand, so that the next question of a loaded pack is there at once. Make a new one for a new index. */
 export function createItems(index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>): Items {
   const loaded = new Map<string, TrainerPack>();
   return {

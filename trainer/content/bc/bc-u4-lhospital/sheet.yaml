@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u4-lhospital
+rev: 1
+title: L'Hospital's rule
+minutes: 7
+key_idea:
+  - type: paragraph
+    text: 'Look first at what the top and the bottom each approach. Only for 0/0 or infinity over infinity: \(\lim \frac{f}{g} = \lim \frac{f''}{g''}\), when the right side exists or is infinite.'
+  - type: paragraph
+    text: 'Differentiate the top and the bottom separately; this is not the quotient rule. Check the form again before each new use.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find \(\lim_{x \to 1} \frac{\ln x}{x^{2} - 1}\).'
+    steps:
+      - do: [{type: paragraph, text: '\(\ln 1 = 0\) and \(1 - 1 = 0\): the form is 0/0.'}]
+        why: 'The rule needs this check.'
+      - do: [{type: paragraph, text: 'The rule gives \(\lim_{x \to 1} \frac{1/x}{2x}\).'}]
+        why: 'Each part is differentiated on its own.'
+      - do: [{type: paragraph, text: 'At 1 this is \(\frac{1}{2}\).'}]
+        why: 'It is no longer 0/0, so stop.'
+    answer: [{type: paragraph, text: '\(\frac{1}{2}\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find \(\lim_{x \to \infty} \frac{x^{2}}{e^{x}}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Both grow without bound, so the rule gives \(\frac{2x}{e^{x}}\).'}]
+        why: 'The form is infinity over infinity.'
+      - do: [{type: paragraph, text: 'Still infinity over infinity: use it again to get \(\frac{2}{e^{x}}\).'}]
+        why: 'Check before each use.'
+      - do: [{type: paragraph, text: 'The bottom grows and the top is 2, so the limit is 0.'}]
+        why: 'Now the value can be read.'
+    answer: [{type: paragraph, text: '0'}]
+traps:
+  - id: form-not-checked
+    wrong: 'Use the rule on any quotient, or read 0/0 as a value.'
+    right: 'Find what the top and bottom approach first. Use the rule only for 0/0 or infinity over infinity.'
+  - id: inner-derivative
+    wrong: 'Lose an inside factor, or the sign of a derivative.'
+    right: 'Use the chain rule each time: \(\sin(kx)\) gives \(k \cos(kx)\).'
+  - id: steps-miscounted
+    wrong: 'Stop while the quotient is still 0/0, or go on after it is not.'
+    right: 'Check the form after every use. Stop as soon as it can be evaluated.'
+  - id: not-top-and-bottom
+    wrong: 'Differentiate only one part, turn the quotient over, or read the wrong slopes.'
+    right: 'The new top is the derivative of the old top; the new bottom, of the old bottom.'
+checks: [bc-u4-lhospital-s02, bc-u4-lhospital-s03]
+see_also: []
