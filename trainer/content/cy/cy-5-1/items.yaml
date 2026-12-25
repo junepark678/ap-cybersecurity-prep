@@ -885,3 +885,451 @@ items:
       - {type: paragraph, text: "Overflow is decided by the entry compared with its own buffer, not by how long the entry is."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-1-s24
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A bakery’s site saves each cake review and places it in the product page as part of the page. One saved review holds a script."}
+    stem:
+      - {type: paragraph, text: "Where does that script run?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "In the browser of each person who views it"}]
+          feedback: "The page carries the script to the visitor, and the visitor’s browser runs it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "On the bakery’s web server as it sends"}]
+          feedback: "The server passes the text along. JavaScript placed in a page runs where the page is shown."
+          trap: wrong-route
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "In the database that holds the reviews"}]
+          feedback: "The database stores the text. It does not run page scripts."
+          trap: wrong-route
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "In the browser of the review’s writer alone"}]
+          feedback: "The review is saved and served to later readers too."
+          trap: one-guard
+    explanation:
+      - {type: paragraph, text: "Cross-site scripting runs in the visitor’s browser, whatever server delivered it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A school portal keeps each user’s sign-in token in the browser, where page scripts can read it. A script saved in a forum post runs while a teacher reads the post."}
+    stem:
+      - {type: paragraph, text: "What can that script reach directly?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The password file on the web server"}]
+          feedback: "A browser script runs on the reader’s computer, away from the server’s files."
+          trap: wrong-route
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The tokens of pupils who are signed out"}]
+          feedback: "It runs in the teacher’s browser. Other people’s browsers hold their own data."
+          trap: whose-rights
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The files in the teacher’s documents folder"}]
+          feedback: "A page script works inside the browser. It is not handed the computer’s folders."
+          trap: whose-rights
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The teacher’s sign-in token"}]
+          feedback: "The script runs inside the teacher’s browser, which holds that token."
+    explanation:
+      - {type: paragraph, text: "A script gets what the browser running it holds for that page, including sign-in data it can read."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A comment holding a script was saved on a recipe page at 10:05 and deleted at 10:40. The page views:"}
+      - type: log
+        rows:
+          - {n: 1, text: "10:02 aeze /recipe/8"}
+          - {n: 2, text: "10:17 srao /recipe/8"}
+          - {n: 3, text: "10:31 mgreco /recipe/8"}
+          - {n: 4, text: "10:52 tnkosi /recipe/8"}
+    stem:
+      - {type: paragraph, text: "Whose browsers were served the script?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "srao’s, mgreco’s and tnkosi’s"}]
+          feedback: "By 10:52 the comment was gone, so the page no longer carried it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The four browsers in the log"}]
+          feedback: "A stored script reaches views made while it is stored, not those before or after."
+          trap: one-guard
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "srao’s and mgreco’s"}]
+          feedback: "Both opened the page while the comment was saved on it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "aeze’s, srao’s and mgreco’s"}]
+          feedback: "At 10:02 the comment had not been posted yet."
+    explanation:
+      - {type: paragraph, text: "Stored script affects everyone who loads the page between the saving and the removal."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A link that carries a script in its address is mailed to falbrecht, dkeane and ptehrani. The site echoes the address into the page and saves nothing. falbrecht clicks it. dkeane deletes the mail. ptehrani forwards it to cbrandt, who clicks, and never opens it."}
+    stem:
+      - {type: paragraph, text: "In whose browsers does the script run?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "falbrecht’s alone, as the one first target"}]
+          feedback: "The link works for anyone who follows it, whoever it was first sent to."
+          trap: one-guard
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "falbrecht’s and cbrandt’s"}]
+          feedback: "A reflected script runs for whoever sends the request by following the link, and these two did."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "falbrecht’s and ptehrani’s"}]
+          feedback: "ptehrani passed the link on without opening it. cbrandt is the one who followed it."
+          trap: wrong-route
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "falbrecht’s, dkeane’s and ptehrani’s"}]
+          feedback: "Receiving a link runs nothing. Someone has to follow it."
+          trap: wrong-route
+    explanation:
+      - {type: paragraph, text: "Reflected XSS travels with the link. It reaches the people who click, not the people who were addressed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A site serves its files from the folder /srv/help/docs/public."}
+    stem:
+      - {type: paragraph, text: "How many ../ steps does a path need to climb from that folder to the root directory?"}
+    answer:
+      kind: numeric
+      accept: ["4"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "3"
+          feedback: "This stops at /srv, one level below the root."
+        - value: "5"
+          feedback: "The fifth step has nowhere higher to go; four already reach the root."
+        - value: "2"
+          feedback: "This stops at /srv/help."
+    explanation:
+      - {type: paragraph, text: "Each ../ climbs one level: from public to docs, to help, to srv, and then to the root."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A server serves the folder /srv/shop/public and takes each path as written, starting there."}
+    stem:
+      - {type: paragraph, text: "Which of these paths reaches a file outside that folder?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "img/icons/../../logo.png"}]
+          feedback: "Two steps down and two back up end inside public."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "a/../b/../c/price.txt"}]
+          feedback: "Each ../ undoes the folder before it, so the path stays in public."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "img/../css/../map.png"}]
+          feedback: "The path goes down and back twice and never climbs above public."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "img/../../notes.txt"}]
+          feedback: "img climbs back to public, and the second ../ climbs on to /srv/shop."
+    explanation:
+      - {type: paragraph, text: "Count the net climb, not the number of ../ segments: a path leaves the folder once it goes higher than where it started."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A ticket program has two faults in its search box. Fault 1: a search of 900 plain letters crashes it. Fault 2: the short search a’b brings up a database error."}
+    stem:
+      - {type: paragraph, text: "Which weakness does each fault point to?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "1: buffer overflow. 2: stored XSS."}]
+          feedback: "A database error comes from the database. Stored script would act in a browser."
+          trap: wrong-route
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "1: directory traversal. 2: SQL injection."}]
+          feedback: "Traversal works through ../ in a path. Plain letters name no other folder."
+          trap: wrong-route
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "1: buffer overflow. 2: SQL injection."}]
+          feedback: "Sheer length breaks the first, and a quote reaching the database command breaks the second."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "1: SQL injection. 2: buffer overflow."}]
+          feedback: "These are swapped. Three characters are too few to fill a buffer meant for searches."
+          trap: wrong-route
+    explanation:
+      - {type: paragraph, text: "Read what triggered each fault: the amount of input points to memory, a special character to a command."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A photo editor installed on a studio’s computers copies the camera name stored in each picture into a 32-byte buffer without checking it. A colleague says, “It isn’t a web app, so nobody outside can attack it.”"}
+    stem:
+      - {type: paragraph, text: "What is wrong with the colleague’s claim?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as installed programs get input from their owner"}]
+          feedback: "Pictures often come from clients and downloads, so the input is not the owner’s own."
+          trap: one-guard
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "A crafted picture from outside can overflow the buffer"}]
+          feedback: "The program takes in whatever the file holds. An outsider only has to get the picture opened."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Desktop programs are web apps once the computer is online"}]
+          feedback: "An installed program stays an installed program. The flaw is that it trusts its input."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The buffer can be filled from a browser visit to the studio"}]
+          feedback: "Nothing described serves the editor over the web."
+    explanation:
+      - {type: paragraph, text: "Any application that accepts input can be attacked through it, whether it runs on a server or on a desk."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A stored script attack on a club’s forum has four steps:"}
+      - type: list
+        style: ordered
+        items:
+          - "The manager’s browser runs the script"
+          - "The forum saves the post"
+          - "The script sends the manager’s token away"
+          - "An intruder submits a post holding a script"
+    stem:
+      - {type: paragraph, text: "In which order do they happen?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "4, 2, 1, 3"}]
+          feedback: "The post is sent and saved, then runs when the manager views it, and only then can it send the token."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "4, 1, 2, 3"}]
+          feedback: "The manager is served the post from what the forum saved, so saving comes before running."
+          trap: wrong-route
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "4, 2, 3, 1"}]
+          feedback: "A script has to be running before it can send anything."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "1, 4, 2, 3"}]
+          feedback: "The manager’s browser cannot run a script nobody has submitted."
+    explanation:
+      - {type: paragraph, text: "A stored script goes in, waits on the site, runs in a later visitor’s browser and then does its work."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A library’s search page handles its fields this way:"}
+      - type: table
+        columns: ["Field", "How it is used"]
+        rows:
+          - ["author", "sent apart, as a value"]
+          - ["year", "checked to be 4 digits"]
+          - ["subject", "pasted into the query"]
+          - ["nickname", "shown as plain text"]
+    stem:
+      - {type: paragraph, text: "Which field is open to SQL injection?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "author"}]
+          feedback: "The database receives it as a value, so it is not read as part of the command."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "year"}]
+          feedback: "Four digits leave no room for command text."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "subject"}]
+          feedback: "Text pasted into the query becomes part of the command."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "nickname"}]
+          feedback: "This value goes to a page, and it is shown as text there."
+          trap: wrong-route
+    explanation:
+      - {type: paragraph, text: "Injection needs typed text to become part of the instruction the database carries out."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A gym’s class search builds its query from the typed text. The database account it uses may read and delete the class bookings. A colleague says, “It is a search box, so the worst an injection can do is show data.”"}
+    stem:
+      - {type: paragraph, text: "What can injected text in that box do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Change any file kept on the web server"}]
+          feedback: "Injected SQL reaches what the database account may do, not the server’s files."
+          trap: whose-rights
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Run a script in other members’ browsers"}]
+          feedback: "SQL changes database instructions. A browser script is a different weakness."
+          trap: wrong-route
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Delete bookings as well as read them"}]
+          feedback: "The text can turn the query into another command, limited by the account’s rights, which include deleting."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Read bookings, and nothing that changes them"}]
+          feedback: "A search box can carry a delete command when the query is built from its text."
+          trap: one-guard
+    explanation:
+      - {type: paragraph, text: "The purpose of a box does not limit an injected command. The rights of the database account do."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A hotel’s site uses two database accounts. The room search page is open to injection. The booking page is not."}
+      - type: table
+        columns: ["Account", "Used by", "May"]
+        rows:
+          - ["finder", "room search", "read rooms, rates"]
+          - ["booker", "booking page", "change guests"]
+    stem:
+      - {type: paragraph, text: "What can injection on the search page reach?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The room and rate records, to change"}]
+          feedback: "finder may read them. It has no right to change them."
+          trap: whose-rights
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The room and rate records, to read"}]
+          feedback: "Injected commands run as finder, which may read those and nothing more."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The guest records, to change them"}]
+          feedback: "Changing guests is booker’s right, and the injectable page does not use that account."
+          trap: whose-rights
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The guest records, to read them"}]
+          feedback: "finder has no access to guest records."
+          trap: whose-rights
+    explanation:
+      - {type: paragraph, text: "An injection borrows the database account of the page it enters, and no other."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
