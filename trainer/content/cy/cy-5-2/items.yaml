@@ -932,7 +932,7 @@ items:
     explanation:
       - {type: paragraph, text: "A policy’s limits run both ways. A key longer than the maximum is outside it, however strong it sounds."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_2:s24"}
 
   - id: cy-5-2-s25
     rev: 1
@@ -1016,7 +1016,7 @@ items:
     explanation:
       - {type: paragraph, text: "Check both triggers. The oldest date is not the answer when a newer one has a change after it."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_2:s26"}
 
   - id: cy-5-2-s27
     rev: 1
@@ -1093,7 +1093,7 @@ items:
     explanation:
       - {type: paragraph, text: "Lateness is measured against the time the rating allows, not by which fix took longest."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_2:s28"}
 
   - id: cy-5-2-s29
     rev: 1
@@ -1308,7 +1308,7 @@ items:
     explanation:
       - {type: paragraph, text: "No reading up and no writing down together leave both actions to a subject at the object’s own level."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_2:s34"}
 
   - id: cy-5-2-s35
     rev: 1
@@ -1342,5 +1342,345 @@ items:
           feedback: "Entering invoices does not require reading the whole of finance."
     explanation:
       - {type: paragraph, text: "Least privilege limits both what a subject may do and how long they need it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A defense supplier requires that documents and staff carry levels set by its security office, and that no author can loosen them."}
+    stem:
+      - {type: paragraph, text: "Which access control model fits?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Mandatory access control"}]
+          feedback: "Levels are assigned from outside and owners cannot change what they allow."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Discretionary access control"}]
+          feedback: "Under it the owner decides, which the requirement rules out."
+          trap: model-by-clue
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Role-based access control"}]
+          feedback: "It grants by job. The requirement is about assigned levels."
+          trap: model-by-clue
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Rule-based access control"}]
+          feedback: "A rule checked on each request is not a system of levels on people and documents."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "Find what the requirement makes decisive: here, levels that subjects cannot change."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A museum wants curators to edit the catalog and guides to read it, and wants no editing by anyone signed in from outside the building."}
+    stem:
+      - {type: paragraph, text: "Which design meets both wishes?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Roles for each job, with no further check"}]
+          feedback: "A curator at home would still be able to edit."
+          trap: model-by-clue
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A rule about location, with no roles"}]
+          feedback: "A guide inside the building would be able to edit."
+          trap: model-by-clue
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Owners choosing who may edit each entry"}]
+          feedback: "Owners could let guides edit, and nothing checks the location."
+          trap: model-by-clue
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Roles for each job, with a rule about location"}]
+          feedback: "The role grants by job and the rule refuses requests from outside."
+    explanation:
+      - {type: paragraph, text: "Rule-based control is usually layered on another model: one grants, the other can refuse."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s38
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A studio moves its project files from discretionary access control to mandatory access control. An editor used to let colleagues into any file the editor owned."}
+    stem:
+      - {type: paragraph, text: "What can the editor no longer do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Write to files at the editor’s own level"}]
+          feedback: "Writing at one’s own level is allowed."
+          trap: gut-over-rule
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Create a new file for the current project"}]
+          feedback: "The change concerns who may grant access, not whether files can be made."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Give a colleague access on their own say"}]
+          feedback: "Levels assigned by an administrator now decide, so ownership no longer lets the editor grant."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Open files at the editor’s own level"}]
+          feedback: "Reading at one’s own level is allowed."
+    explanation:
+      - {type: paragraph, text: "Mandatory control removes the owner’s discretion. That is its purpose and also its cost."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s39
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A program file at a radio station is listed below. Members of the group engineers report that they can open and copy it, and cannot run it."}
+      - type: code
+        text: |-
+          -rwxr----- 1 aeze engineers mixer
+    stem:
+      - {type: paragraph, text: "Which change lets them run it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "chmod u+x mixer"}]
+          feedback: "The owner already has execute."
+          trap: wrong-triplet
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "chmod g+x mixer"}]
+          feedback: "Running a binary needs execute. This adds it for the group and nothing else."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "chmod g+w mixer"}]
+          feedback: "Write lets the group change the program. It does not let them run it."
+          trap: wrong-triplet
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "chmod o+x mixer"}]
+          feedback: "That is the others class. The engineers are matched by the group triplet."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "Read, write and execute are separate. A binary needs x for the class that is to run it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s40
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A listing shows the mode below. A user who is not the owner and not in the group read the file yesterday, with an ordinary account."}
+      - type: code
+        text: |-
+          -rw-r-----+ 1 rtanabe audit ledger
+    stem:
+      - {type: paragraph, text: "What should be checked next?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The file’s access control list, with getfacl"}]
+          feedback: "The trailing plus says there are added entries that the nine characters do not show."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The others triplet again, with ls -l"}]
+          feedback: "Others have no permission here, and another listing shows the same."
+          trap: wrong-triplet
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Whether the owner’s password has been shared"}]
+          feedback: "The listing already points to an entry that could explain it."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Whether chmod was run with a symbolic mode"}]
+          feedback: "The way a mode was written does not change what it allows."
+    explanation:
+      - {type: paragraph, text: "A plus after the mode means the standard bits are not the whole story."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.D"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "The editors group reads report.pdf each morning. To stop others changing it, a technician plans to run chmod 600 on it. Now it is:"}
+      - type: code
+        text: |-
+          -rw-r--rw- 1 jreyes editors report.pdf
+    stem:
+      - {type: paragraph, text: "What would the plan break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The owner’s saving of changes to the report"}]
+          feedback: "600 keeps read and write for the owner."
+          trap: wrong-triplet
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The outsiders’ changes, which would carry on"}]
+          feedback: "600 gives others nothing, so that part of the plan works."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as the group’s read bit is kept"}]
+          feedback: "600 sets the group digit to 0, which removes its read."
+          trap: gut-over-rule
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The editors’ morning reading of the report"}]
+          feedback: "600 leaves the owner with read and write and takes every permission from the group."
+    explanation:
+      - {type: paragraph, text: "A numeric mode sets all three classes at once. Check each class against what people need to do."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.D"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A volunteer could not open a shared price list. Someone ran chmod 777 on it, and now the volunteer can."}
+    stem:
+      - {type: paragraph, text: "What did the fix also do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Let others read it while keeping edits to the owner"}]
+          feedback: "The last 7 includes write for others."
+          trap: wrong-triplet
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Nothing more than the volunteer needed to open it"}]
+          feedback: "Opening needs read. This also gave write and execute to all three classes."
+          trap: gut-over-rule
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Let any account on the system change the list"}]
+          feedback: "777 gives read, write and execute to the owner, the group and others."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Let the group read it, and no other class change"}]
+          feedback: "The command set all three classes, not the group alone."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "Fix the one missing permission for the one class that needs it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s43
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A technician runs chmod a+x on a file whose mode was -rw-r-----. A colleague says it added execute for others, and nothing for the owner or group."}
+    stem:
+      - {type: paragraph, text: "What did the command add?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Execute for the classes that could read"}]
+          feedback: "a+x does not look at who has read. Others could not read and still gain x."
+          trap: gut-over-rule
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Execute for the owner, the group and others"}]
+          feedback: "The letter a stands for all three classes."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Execute for others, as the colleague says"}]
+          feedback: "Others are o. The a means u, g and o together."
+          trap: wrong-triplet
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Execute for the administrator alone"}]
+          feedback: "a does not stand for the administrator."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "u, g, o and a name the classes: owner, group, others and all of them."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "An auditor finds that srao read the file below yesterday. srao is not its owner and not in the payroll group, and the file was not copied or changed before that."}
+      - type: code
+        text: |-
+          -rw-r----- 1 jreyes payroll rates
+    stem:
+      - {type: paragraph, text: "Which fact would explain it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "srao signed in with an administrator account"}]
+          feedback: "An administrator can override the settings, and nothing else in the listing lets srao read."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The others class is allowed to read the file"}]
+          feedback: "The last three characters are dashes, so others have no permission."
+          trap: wrong-triplet
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "An access control list entry names srao"}]
+          feedback: "Added entries show as a plus after the mode, and there is none."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The group’s read bit covers each signed-in user"}]
+          feedback: "It covers members of payroll, and srao is not one."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "Rule out what the listing denies. What is left is an account that the settings do not bind."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

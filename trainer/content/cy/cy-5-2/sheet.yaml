@@ -34,6 +34,77 @@ worked:
         why: "Each differs from the requirement in one class."
     answer:
       - {type: paragraph, text: [{code: "chmod 750"}]}
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "A nightly job, running as the account backer, copies the file grades.db to a second disk. In access control terms, which is the subject?"}
+      - {type: paragraph, text: "1. The file grades.db."}
+      - {type: paragraph, text: "2. The job running as backer."}
+      - {type: paragraph, text: "3. The second disk."}
+      - {type: paragraph, text: "4. The act of copying."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Find who is asking to do something."}
+        why: "The subject is the one that requests an operation: here, the running job."
+      - do:
+          - {type: paragraph, text: "Name the rest."}
+        why: "The file is the object, and copying is the operation."
+    answer:
+      - {type: paragraph, text: "The second. The job is the subject, even though it is a program and not a person."}
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A surveyor carries a switched-off laptop holding client maps from one office to another in a backpack. In which state is the data?"}
+      - {type: paragraph, text: "1. In transit, as it is moving."}
+      - {type: paragraph, text: "2. In use, as a person has it."}
+      - {type: paragraph, text: "3. At rest, stored on the drive."}
+      - {type: paragraph, text: "4. In no state until it is opened."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Ask what is happening to the data, not to the laptop."}
+        why: "The data is not being sent or worked on. It sits on the drive."
+      - do:
+          - {type: paragraph, text: "Choose the safeguard that follows."}
+        why: "Drive encryption protects it if the bag is taken."
+    answer:
+      - {type: paragraph, text: "The third. Carrying storage around does not put its data in transit."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A clinic’s billing file sits on a server, is sent each night to an insurer, and is opened by two clerks. Which set of safeguards covers all three states?"}
+      - {type: paragraph, text: "1. Drive encryption, encrypted transfer, and a permission naming the two clerks."}
+      - {type: paragraph, text: "2. Drive encryption, encrypted transfer, and a nightly backup of the file."}
+      - {type: paragraph, text: "3. Drive encryption, a longer drive key, and a permission naming the two clerks."}
+      - {type: paragraph, text: "4. Encrypted transfer, a locked server room, and a label on the file."}
+    steps:
+      - do:
+          - {type: paragraph, text: "List the states: stored, sent and worked on."}
+        why: "Each needs something that acts on it."
+      - do:
+          - {type: paragraph, text: "Match each safeguard to a state."}
+        why: "Drive encryption covers storage, encrypted transfer the sending, the permission who may open it."
+      - do:
+          - {type: paragraph, text: "Find the gap in the others."}
+        why: "Set 2 leaves use open, set 3 leaves sending open and set 4 leaves use open."
+    answer:
+      - {type: paragraph, text: "The first set has one safeguard for each state."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "The file totals has mode -rw-r----- with group pay. A program running as payrun, a member of pay and not the owner, must now write to it. Which command grants that and no more?"}
+      - {type: paragraph, text: "1. chmod g+w totals"}
+      - {type: paragraph, text: "2. chmod 666 totals"}
+      - {type: paragraph, text: "3. chmod o+w totals"}
+      - {type: paragraph, text: "4. chmod g+rwx totals"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Find the triplet that applies to payrun."}
+        why: "It is in the group and is not the owner, so the group triplet counts."
+      - do:
+          - {type: paragraph, text: "Ask what is missing from it."}
+        why: "The group can read. It needs write."
+      - do:
+          - {type: paragraph, text: "Check the others for extras."}
+        why: "666 and o+w give others rights; g+rwx adds execute."
+    answer:
+      - {type: paragraph, text: "The first: chmod g+w totals."}
 traps:
   - id: wrong-triplet
     wrong: "Judging a file by a triplet that is not the deciding one, or stopping before checking them all."
