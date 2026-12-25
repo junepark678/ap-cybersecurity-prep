@@ -1,12 +1,12 @@
 // The Trainer's app-side contracts (ADR 0010 sections 3.6, 3.8 and 3.9). No behaviour lives here: the log, the learner
 // model and the picker implement these, and `fakes.ts` stands in for them until they exist.
 import type { PrivateStore } from '../native/types';
-import type { PoolEntry, Skill, TrainerIndex, TrainerItem, TrainerPack } from '../content/generated/trainer';
+import type { PoolEntry, Skill, TrainerIndex, TrainerItem, TrainerPack, TrainerSheet } from '../content/generated/trainer';
 import type {
   AnswerEvent, DeviceEvent, Difficulty, PickReason, PrefsEvent, Program, SetMode, TrainerEvent
 } from '../content/generated/trainer-event';
 
-export type { AnswerEvent, Difficulty, PickReason, PoolEntry, Program, SetMode, Skill, TrainerEvent, TrainerIndex, TrainerItem, TrainerPack };
+export type { AnswerEvent, Difficulty, PickReason, PoolEntry, Program, SetMode, Skill, TrainerEvent, TrainerIndex, TrainerItem, TrainerPack, TrainerSheet };
 
 // ---- Event log (section 3.6) --------------------------------------------------------------------------------------
 

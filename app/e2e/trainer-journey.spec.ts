@@ -10,6 +10,7 @@ import type {} from './support/trainer-native.ts';
 import type { AnswerEvent, TrainerItem } from '../src/trainer/types.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
+import { sheetText } from '../src/text/trainer-sheets.ts';
 import { bandNames, skillsText } from '../src/text/trainer-skills.ts';
 import { startText } from '../src/text/trainer-start.ts';
 import { syncStates, syncText } from '../src/text/trainer-sync.ts';
@@ -183,20 +184,57 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(heading(page, missed)).toBeFocused();
     await page.goBack();
     await expect(row(page, missed)).toBeFocused();
+
+    // Its focus sheet, read to the end, with its quick checks.
+    await row(page, missed).click();
+    await button(page, skillsText.sheet).click();
+    await expect(heading(page, missed)).toBeFocused();
+    await expect(page.locator('.Sheet')).toBeVisible();
+    await expect.poll(async () => native && await page.evaluate(() => window.native!.awake())).toBe(native);
+    await keep('09-sheet');
+    while (await button(page, sheetText.allSteps).count()) await button(page, sheetText.allSteps).first().click();
+    await page.locator('.Sheet__checks').scrollIntoViewIfNeeded();
+    await expect.poll(() => ownFile(page, 'own/')).toContain('"type":"sheet"');
+    await keep('10-sheet-end');
+    await page.locator('.Sheet__checks').getByRole('button').click();
+    for (let n = 1; ; n += 1) {
+      const { right } = await question(page, n);
+      await option(page, right).click();
+      await button(page, setText.check).click();
+      await expect(page.locator('.TrainerChoiceRow--right')).toContainText(setText.right);
+      await page.waitForTimeout(SETTLED);
+      const last = await button(page, setText.finish).count() > 0;
+      await button(page, last ? setText.finish : setText.next).click();
+      if (!last) continue;
+      await expect(heading(page, fill(skillsText.result, { right: n, count: n }))).toBeFocused();
+      expect((await answers(page)).slice(2).map(({ ok, why }) => [ok, why])).toEqual(Array(n).fill([true, 'chosen']));
+      break;
+    }
+    // Back: the sheet as it was left, the skill, the list, Start.
     await page.goBack();
-    await expect(start(page)).toHaveAccessibleName('Start 5 minutes: 1 due');
-    await keep('09-start-after');
+    await expect(heading(page, missed)).toBeFocused();
+    await expect(page.locator('.SheetExample__answer').first()).toBeAttached();
+    await expect(button(page, sheetText.allSteps)).toHaveCount(0);
+    await page.goBack();
+    await expect(button(page, skillsText.sheet)).toBeVisible();
+    await page.goBack();
+    await expect(row(page, missed)).toBeFocused();
+    await page.goBack();
+    await expect(start(page)).toBeVisible();
+    await expect(start(page), 'the skill that was missed has been dealt with').not.toHaveAccessibleName(/due/);
+    await keep('11-start-after');
 
     await way(page, trainerText.settings).click();
     await expect(page.getByRole('switch')).toHaveCount(RELEASE_PROGRAMS.length);
     for (const program of RELEASE_PROGRAMS) await expect(page.getByRole('switch', { name: programNames[program as keyof typeof programNames] })).toBeChecked();
-    await keep('10-settings');
+    await keep('12-settings');
     await page.getByRole('button', { name: new RegExp(`^${syncText.title}`) }).click();
     await expect(page.getByText(native ? syncText.lastPass : syncText.inBrowser)).toBeVisible();
 
     // It all counts after another start, and a set that is over is not offered again.
     await open(page, appUrl, host);
-    await expect(start(page)).toHaveAccessibleName('Start 5 minutes: 1 due');
+    await expect(start(page)).toBeVisible();
+    await expect(start(page)).not.toHaveAccessibleName(/due/);
     await expect(page.getByRole('button', { name: new RegExp(`^${startText.resume}`) })).toHaveCount(0);
     const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('trainer/')).length);
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
