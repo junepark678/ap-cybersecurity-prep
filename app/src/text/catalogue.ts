@@ -807,6 +807,7 @@ export const text = {
   helpNoticesSummary: 'Read the full licence notices',
   helpNoticesText: typeof __LICENCE_NOTICES__ === 'undefined' ? '' : __LICENCE_NOTICES__,
   licencePreact: 'Preact, MIT License',
+  licenceTauriApi: '@tauri-apps/api, MIT License',
   licenceAjv: 'Ajv, MIT License',
   licenceFastDeepEqual: 'fast-deep-equal, MIT License',
   licenceFastUri: 'fast-uri, BSD 3-Clause License',

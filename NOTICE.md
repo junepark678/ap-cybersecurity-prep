@@ -18,6 +18,7 @@ lists the same packages.
 
 | Package | Version | Licence | Copyright holders | Notice file |
 | --- | --- | --- | --- | --- |
+| `@tauri-apps/api` | 2.13.0 | MIT, elected from Apache-2.0 OR MIT | 2017–present Tauri Apps Contributors | `LICENSE-MIT` |
 | `ajv` | 8.20.0 | MIT | 2015–2021 Evgeny Poberezkin | `LICENSE` |
 | `fast-deep-equal` | 3.1.3 | MIT | 2017 Evgeny Poberezkin | `LICENSE` |
 | `fast-uri` | 3.1.9 | BSD-3-Clause | 2011–2021 Gary Court, 2021–present The Fastify team | `LICENSE` |

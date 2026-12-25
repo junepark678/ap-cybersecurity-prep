@@ -2,3 +2,5 @@
 /target/
 /gen/
 /icons/
+# Written by build.rs for each command it declares.
+/permissions/

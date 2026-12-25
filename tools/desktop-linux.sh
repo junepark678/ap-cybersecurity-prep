@@ -239,14 +239,21 @@ step_test() {
     gcc -std=c11 -Wall -Wextra -Werror -o /tmp/test-relocate /spike/tests/relocate.c
     /tmp/test-relocate
   '
-  alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release "$BUILD_IMAGE" sh -ec '
+  # The Trainer's store tests want a full disk (a tmpfs of a few pages) and a read-only mount.
+  local ro=$CACHE/read-only
+  mkdir -p "$ro/v1/a1a1a1a1a1a1a1a1"
+  printf 'one\n' > "$ro/v1/a1a1a1a1a1a1a1a1/2026-12.jsonl"
+  alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release --tmpfs /apcy-tiny:size=64k,mode=1777 \
+    -v "$ro:/apcy-ro:ro" -e APCY_TINY_DIR=/apcy-tiny -e APCY_RO_DIR=/apcy-ro "$BUILD_IMAGE" sh -ec '
     cargo test --release --locked --offline
     # Root writes into a read-only directory anyway, so the publish-failure tests
     # run once more as nobody, where they must not skip.
     bin=$(cargo test --release --locked --offline --no-run 2>&1 | sed -n "s/^ *Executable .*(\(.*\))\$/\1/p")
     su -s /bin/sh nobody -c "APCY_UNPRIVILEGED=1 exec \"\$0\" --exact \
       print::tests::a_failed_publish_keeps_the_staged_pdf \
-      export::tests::a_finished_export_that_cannot_be_published_is_kept" "$bin"
+      export::tests::a_finished_export_that_cannot_be_published_is_kept \
+      trainer::store::tests::withdrawn_permission_is_reported \
+      trainer::folder::tests::status_tells_read_only_from_no_permission" "$bin"
   '
 }
 

@@ -6,19 +6,22 @@ mod guard;
 mod marking_status;
 mod platform;
 mod print;
+mod trainer;
 
 use tauri::{webview::NewWindowResponse, Manager, WebviewWindowBuilder};
 
 fn main() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         // Must be registered first: a second launch hands over and exits.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.unminimize();
                 let _ = window.set_focus();
             }
-        }))
+        }));
+    trainer::install(builder)
         .setup(|app| {
+            trainer::clean_up(app.handle());
             // `create: false` in tauri.conf.json: the hooks attach only at build time.
             let config = app
                 .config()

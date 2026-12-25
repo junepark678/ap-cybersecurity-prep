@@ -6,6 +6,7 @@ import type { text } from '../../text/catalogue';
  * tree and font manifest as the build and fails if this list and the notice file drift apart.
  */
 export const PACKAGE_NOTICES: Readonly<Record<string, keyof typeof text>> = {
+  '@tauri-apps/api': 'licenceTauriApi',
   ajv: 'licenceAjv',
   'fast-deep-equal': 'licenceFastDeepEqual',
   'fast-uri': 'licenceFastUri',
