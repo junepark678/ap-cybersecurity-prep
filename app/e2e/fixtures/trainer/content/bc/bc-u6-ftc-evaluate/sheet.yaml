@@ -1,0 +1,37 @@
+schema_version: 1
+skill: bc-u6-ftc-evaluate
+rev: 1
+title: Evaluating an integral
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Find an antiderivative, then subtract its value at the lower limit from its value at the upper limit.
+worked:
+- prompt:
+  - type: paragraph
+    text: Evaluate this.
+  - type: math-display
+    tex: \int_0^1 2x\,dx
+  steps:
+  - do:
+    - type: paragraph
+      text: Write an antiderivative.
+    why: Its derivative is the integrand.
+  - do:
+    - type: paragraph
+      text: Subtract the two values.
+    why: This gives the net change.
+  answer:
+  - type: paragraph
+    text: The integral equals 1.
+traps:
+- id: no-division
+  wrong: Raise the power and stop.
+  right: Divide by the new power.
+- id: differentiated
+  wrong: Differentiate the integrand.
+  right: Integration reverses differentiation.
+checks:
+- x-fxtrainer-031
+- x-fxtrainer-032
+see_also: []

@@ -1,0 +1,36 @@
+schema_version: 1
+skill: cy-1-2
+rev: 1
+title: Reading sign-in attempts
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Count who tried, against which account, and what happened. Many accounts with one password is spraying.
+worked:
+- prompt:
+  - type: paragraph
+    text: Five failures from one address are followed by a success. What stands out?
+  steps:
+  - do:
+    - type: paragraph
+      text: Group the rows by source.
+    why: One source repeating is the signal.
+  - do:
+    - type: paragraph
+      text: Look at what follows the failures.
+    why: A success may mean a guess worked.
+  answer:
+  - type: paragraph
+    text: One source guessed until it got in.
+traps:
+- id: every-row
+  wrong: Count every failed row.
+  right: Count only the rows the question names.
+- id: one-account
+  wrong: Every guessing attack targets one account.
+  right: Spraying targets many.
+checks:
+- x-fxtrainer-007
+- x-fxtrainer-008
+see_also:
+- cy-1-1

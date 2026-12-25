@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/trainer-item.schema.json",
+  "title": "TrainerItemFile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skill", "items"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "skill": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/authored_item"}, "minItems": 1}
+  },
+  "if": {"type": "object", "properties": {"skill": {"type": "string", "pattern": "^cy-"}}, "required": ["skill"]},
+  "then": {
+    "type": "object",
+    "properties": {
+      "items": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cy_content"}, {"$ref": "#/$defs/authored_src"}]}}
+    }
+  },
+  "else": {
+    "type": "object",
+    "properties": {
+      "items": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/other_content"}, {"$ref": "#/$defs/authored_src"}]}}
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?:(?:cy|bc|sat)(?:-[a-z0-9]+)+-(?:s[0-9]{2,3}|d[0-9]{2}|t[0-9]{1,2}[emh]-[0-9]{3})|x-[a-z0-9]{1,24}-[0-9]{3})(?![\\s\\S])"
+    },
+    "template_id": {"type": "string", "pattern": "^(?:cy|bc|sat)(?:-[a-z0-9]+)+-t[0-9]{1,2}[emh](?![\\s\\S])"},
+    "check_id": {
+      "type": "string",
+      "pattern": "^(?:(?:cy|bc|sat)(?:-[a-z0-9]+)+-s[0-9]{2,3}|x-[a-z0-9]{1,24}-[0-9]{3})(?![\\s\\S])"
+    },
+    "trap_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"},
+    "cy_figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "src", "alt"],
+      "properties": {
+        "type": {"const": "figure"},
+        "src": {"type": "string"},
+        "alt": {"$ref": "blocks.schema.json#/$defs/figure/properties/alt"},
+        "caption": {"$ref": "blocks.schema.json#/$defs/inline"}
+      }
+    },
+    "other_figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "src", "sha256", "alt", "long_description"],
+      "properties": {
+        "type": {"const": "figure"},
+        "src": {"type": "string"},
+        "sha256": {"$ref": "versioned-plan.schema.json#/$defs/sha256"},
+        "alt": {"$ref": "versioned-plan.schema.json#/$defs/blocks/items/oneOf/3/properties/alt"},
+        "long_description": {"$ref": "versioned-plan.schema.json#/$defs/blocks/items/oneOf/3/properties/long_description"},
+        "caption": {"$ref": "versioned-plan.schema.json#/$defs/blocks/items/oneOf/3/properties/caption"}
+      }
+    },
+    "cy_blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "if": {"type": "object", "properties": {"type": {"const": "figure"}}, "required": ["type"]},
+        "then": {"$ref": "#/$defs/cy_figure"},
+        "else": {"$ref": "blocks.schema.json#/$defs/block"}
+      },
+      "minItems": 1
+    },
+    "other_blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "if": {"type": "object", "properties": {"type": {"const": "figure"}}, "required": ["type"]},
+        "then": {"$ref": "#/$defs/other_figure"},
+        "else": {"$ref": "versioned-plan.schema.json#/$defs/blocks/items"}
+      },
+      "minItems": 1
+    },
+    "blocks": {"anyOf": [{"$ref": "#/$defs/cy_blocks"}, {"$ref": "#/$defs/other_blocks"}]},
+    "feedback": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "(?:^|[^A-Za-z])(?:[Oo][Pp][Tt][Ii][Oo][Nn]|[Cc][Hh][Oo][Ii][Cc][Ee]|[Aa][Nn][Ss][Ww][Ee][Rr])[Ss]? [A-D](?![A-Za-z])|(?:^|\\s)\\([A-D]\\)"
+      }
+    },
+    "numeric_value": {"type": "string", "pattern": "^-?(?:[0-9]+(?:\\.[0-9]+)?|[0-9]+/[1-9][0-9]*)(?![\\s\\S])"},
+    "answer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "order", "options"],
+          "properties": {
+            "kind": {"const": "choice"},
+            "order": {"enum": ["shuffle", "fixed"]},
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "correct", "content", "feedback"],
+                "properties": {
+                  "id": {"enum": ["a", "b", "c", "d"]},
+                  "correct": {"type": "boolean"},
+                  "content": {"$ref": "#/$defs/blocks"},
+                  "feedback": {"$ref": "#/$defs/feedback"},
+                  "trap": {"$ref": "#/$defs/trap_id"}
+                }
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "contains": {"type": "object", "properties": {"correct": {"const": true}}, "required": ["correct"]},
+              "minContains": 1,
+              "maxContains": 1,
+              "if": {"type": "array"},
+              "then": {
+                "allOf": [
+                  {"contains": {"type": "object", "properties": {"id": {"const": "a"}}, "required": ["id"]}},
+                  {"contains": {"type": "object", "properties": {"id": {"const": "b"}}, "required": ["id"]}},
+                  {"contains": {"type": "object", "properties": {"id": {"const": "c"}}, "required": ["id"]}},
+                  {"contains": {"type": "object", "properties": {"id": {"const": "d"}}, "required": ["id"]}}
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "accept", "tolerance", "entry", "unit", "near"],
+          "properties": {
+            "kind": {"const": "numeric"},
+            "accept": {"type": "array", "items": {"$ref": "#/$defs/numeric_value"}, "minItems": 1, "uniqueItems": true},
+            "tolerance": {"type": ["string", "null"], "pattern": "^[0-9]+(?:\\.[0-9]+)?(?![\\s\\S])"},
+            "entry": {"enum": ["plain", "sat"]},
+            "unit": {"type": ["string", "null"]},
+            "near": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["value", "feedback"],
+                "properties": {
+                  "value": {"$ref": "#/$defs/numeric_value"},
+                  "feedback": {"$ref": "#/$defs/feedback"},
+                  "trap": {"type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"}
+                }
+              }
+            }
+          },
+          "if": {"type": "object", "properties": {"entry": {"const": "plain"}}},
+          "then": {
+            "type": "object",
+            "properties": {"accept": {"type": "array", "items": {"type": "string", "maxLength": 16}}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "accept", "normalize", "format", "keyboard", "near"],
+          "properties": {
+            "kind": {"const": "short"},
+            "accept": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+            "normalize": {"enum": ["exact", "case", "space"]},
+            "format": {"type": "string", "minLength": 1},
+            "keyboard": {"enum": ["text", "decimal"]},
+            "near": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["value", "feedback"],
+                "properties": {
+                  "value": {"type": "string", "minLength": 1},
+                  "feedback": {"$ref": "#/$defs/feedback"},
+                  "trap": {"type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authored_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rev",
+        "difficulty",
+        "est_seconds",
+        "tags",
+        "passage",
+        "stem",
+        "answer",
+        "explanation",
+        "origin",
+        "check"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "rev": {"type": "integer", "minimum": 1},
+        "difficulty": {"enum": ["easy", "medium", "hard"]},
+        "est_seconds": {"type": "integer", "minimum": 10, "maximum": 300},
+        "tags": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lo", "code"],
+          "properties": {"lo": {"type": "array", "items": {"type": "string"}}, "code": {"type": ["string", "null"]}}
+        },
+        "passage": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/blocks"}]},
+        "stem": {"$ref": "#/$defs/blocks"},
+        "answer": {"$ref": "#/$defs/answer"},
+        "explanation": {"$ref": "#/$defs/blocks"},
+        "origin": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "author"],
+              "properties": {"kind": {"const": "authored"}, "author": {"type": "string", "minLength": 1}}
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "from"],
+              "properties": {"kind": {"const": "drill"}, "from": {"type": "string", "minLength": 1}}
+            }
+          ]
+        },
+        "check": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind"],
+              "properties": {"kind": {"const": "blind"}}
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "hook"],
+              "properties": {"kind": {"const": "machine"}, "hook": {"type": "string", "minLength": 1}}
+            }
+          ]
+        }
+      },
+      "title": "AuthoredTrainerItem"
+    },
+    "cy_content": {
+      "type": "object",
+      "properties": {
+        "passage": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cy_blocks"}]},
+        "stem": {"$ref": "#/$defs/cy_blocks"},
+        "explanation": {"$ref": "#/$defs/cy_blocks"},
+        "answer": {
+          "type": "object",
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"content": {"allOf": [{"$ref": "#/$defs/cy_blocks"}, {"$ref": "#/$defs/no_above"}]}}
+              }
+            }
+          }
+        },
+        "tags": {
+          "type": "object",
+          "properties": {
+            "lo": {
+              "type": "array",
+              "items": {"type": "string", "pattern": "^[1-5]\\.[1-9][0-9]*\\.[A-Z](?![\\s\\S])"},
+              "minItems": 1
+            },
+            "code": {"type": "string", "pattern": "^[1-4]\\.[A-D](?![\\s\\S])"}
+          }
+        }
+      }
+    },
+    "other_content": {
+      "type": "object",
+      "properties": {
+        "passage": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/other_blocks"}]},
+        "stem": {"$ref": "#/$defs/other_blocks"},
+        "explanation": {"$ref": "#/$defs/other_blocks"},
+        "answer": {
+          "type": "object",
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"content": {"allOf": [{"$ref": "#/$defs/other_blocks"}, {"$ref": "#/$defs/no_above"}]}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "authored_src": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {"src": {"type": "string", "pattern": "^figures/[a-z0-9][a-z0-9._-]*\\.svg(?![\\s\\S])"}},
+          "additionalProperties": {"$ref": "#/$defs/authored_src"}
+        },
+        {"type": "array", "items": {"$ref": "#/$defs/authored_src"}},
+        {"type": "string"},
+        {"type": "number"},
+        {"type": "boolean"},
+        {"type": "null"}
+      ]
+    },
+    "compiled_src": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string",
+              "pattern": "^figures/(?:cy|bc|sat)(?:-[a-z0-9]+)+/[a-z0-9][a-z0-9._-]*\\.svg(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": {"$ref": "#/$defs/compiled_src"}
+        },
+        {"type": "array", "items": {"$ref": "#/$defs/compiled_src"}},
+        {"type": "string"},
+        {"type": "number"},
+        {"type": "boolean"},
+        {"type": "null"}
+      ]
+    },
+    "no_above": {
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "pattern": "(?:^|[^A-Za-z])(?:[Aa][Ll][Ll]|[Nn][Oo][Nn][Ee]) [Oo][Ff] (?:[Tt][Hh][Ee] )?[Aa][Bb][Oo][Vv][Ee](?![A-Za-z-])"
+          }
+        },
+        {"type": "array", "items": {"$ref": "#/$defs/no_above"}},
+        {"type": "object", "additionalProperties": {"$ref": "#/$defs/no_above"}},
+        {"type": "number"},
+        {"type": "boolean"},
+        {"type": "null"}
+      ]
+    }
+  }
+}

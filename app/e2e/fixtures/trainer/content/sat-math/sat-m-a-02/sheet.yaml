@@ -1,0 +1,36 @@
+schema_version: 1
+skill: sat-m-a-02
+rev: 1
+title: Linear functions
+minutes: 6
+key_idea:
+- type: paragraph
+  text: A linear function is its value at zero plus the rate times the input.
+worked:
+- prompt:
+  - type: paragraph
+    text: f(0) = 2 and each step adds 3. Find f(4).
+  steps:
+  - do:
+    - type: paragraph
+      text: Multiply rate by input.
+    why: Four steps add 12.
+  - do:
+    - type: paragraph
+      text: Add the start.
+    why: The count began at 2.
+  answer:
+  - type: paragraph
+    text: '14.'
+traps:
+- id: no-start
+  wrong: The rate times the input is the whole value.
+  right: Add the value at zero.
+- id: swapped
+  wrong: The start and rate are interchangeable.
+  right: The rate multiplies the input.
+checks:
+- x-fxtrainer-052
+- x-fxtrainer-053
+see_also:
+- sat-m-a-01

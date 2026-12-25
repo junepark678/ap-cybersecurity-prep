@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -40,6 +40,26 @@ test('release requires an entry point and excludes development content at any de
   }
   await mkdir(path.join(root, 'assets', 'fixtures'));
   assert.match(run().stderr, /development/);
+});
+
+test('refuses every file of the Trainer fixture, under the path a release would give it', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'release trainer-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, 'index.html'), '<!doctype html>');
+  const fixture = fileURLToPath(new URL('../e2e/fixtures/trainer/', import.meta.url));
+  const names = (await readdir(fixture, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile())
+    .map(entry => path.relative(fixture, path.join(entry.parentPath, entry.name)));
+  assert.ok(names.includes(path.join('compiled', 'index.js')));
+  for (const name of names) {
+    // compiled/ is what would be copied to dist/trainer/.
+    const release = path.join(root, 'trainer', name.replace(/^compiled[\\/]/, ''));
+    await mkdir(path.dirname(release), { recursive: true });
+    await copyFile(path.join(fixture, name), release);
+    const result = spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
+    assert.equal(result.status, 1, name);
+    assert.match(result.stderr, /development|forbidden path/, name);
+    await rm(path.join(root, 'trainer'), { recursive: true });
+  }
 });
 
 test('rejects a release bundle that imports the development-only AB profile definition', async t => {

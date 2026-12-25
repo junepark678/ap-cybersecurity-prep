@@ -18,6 +18,8 @@ from apcy.guard import main as guard_main
 from apcy.pdf import default_output, render
 from apcy.sat_study import main as sat_study_main
 from apcy.study import main as study_main
+from apcy.trainer.skills import check as trainer_skills_check
+from apcy.trainer.skills import generate as trainer_skills_generate
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
 from apcy.versioned import compile_plan_command
@@ -67,6 +69,9 @@ def main() -> None:
     draft.add_argument("action", choices=["gate"])
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    trainer = subparsers.add_parser("trainer", help="Trainer content tools")
+    trainer.add_argument("area", choices=["skills"])
+    trainer.add_argument("action", choices=["check", "generate"])
     registry = subparsers.add_parser("registry", help="check fictional scenario registry")
     registry.add_argument("action", choices=["check"])
     lint = subparsers.add_parser("lint", help="lint content safety and style")
@@ -132,6 +137,13 @@ def main() -> None:
         raise SystemExit(verify_main(arguments.paths, partial=arguments.partial))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
+    if arguments.command == "trainer":
+        if arguments.action == "generate":
+            trainer_skills_generate()
+        else:
+            trainer_skills_check()
+        print(f"Trainer skills {arguments.action} passed")
+        return
     if arguments.command == "registry":
         raise SystemExit(check_registry())
     if arguments.command == "lint":
