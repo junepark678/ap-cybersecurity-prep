@@ -1,0 +1,93 @@
+schema_version: 1
+skill: cy-5-2
+reviews:
+- item: cy-5-2-t1e-027
+  rev: 1
+  hash: 74f6baaa96d53a4c0b5758ea3a1eee38c481aa6b5c1f31fe53b02baa0d871068
+  author: sonnet-5.6
+  solver: luna
+  given: r-----rw-
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-2-t1m-009
+  rev: 1
+  hash: 2d1c1eac063595115a7a458275930a2ce16663e535328fd3ee9e4f2b91d59876
+  author: sonnet-5.6
+  solver: luna
+  given: -w-rw-rw-
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-2-t2e-007
+  rev: 1
+  hash: 7d1e469218cad6a46c140a3bf45846b57999e87038282b5ddba9110b7656f239
+  author: sonnet-5.6
+  solver: luna
+  given: '440'
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-2-t2m-030
+  rev: 1
+  hash: e9335952b04c8d90c731424050e4dab39dec0234e0d98ef88f6080e34d91f35f
+  author: sonnet-5.6
+  solver: luna
+  given: '673'
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-2-t3e-028
+  rev: 1
+  hash: 3e27e5022a9dd22e334e8ce509af29bebfb1846d738e3279a54a200632e7ddab
+  author: sonnet-5.6
+  solver: luna
+  given: '-------rwx'
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: cy-5-2-t3h-040
+  rev: 1
+  hash: a7889662265f1644b69d370c2e28908b02f869a4975dc2a6ca997cd6f9ec51f2
+  author: sonnet-5.6
+  solver: luna
+  given: -rw-r-xr-x
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: 'a+w turns -r-xr--r-- into -rwxrw-rw-; ug-rx then leaves -w- for owner and group and does not
+      touch other: --w--w-rw-. The solver''s -rw-r-xr-x keeps rights for the group that the second change
+      removes.'
+- item: cy-5-2-t3m-009
+  rev: 1
+  hash: a9e9a4944af510a2cb190d482351d1af23155c81abb023c4241966b057227bc8
+  author: sonnet-5.6
+  solver: luna
+  given: -rwxr-xr-x
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: cy-5-2-t4h-001
+  rev: 1
+  hash: f982029a94becb5ea8fcec7b0695bff6822c9ada5f539c12e1ae971ba58f0668
+  author: sonnet-5.6
+  solver: luna
+  given: --x
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: cy-5-2-t4m-024
+  rev: 1
+  hash: b5e2d54834aa09a5e961a964c54b4a031bd8dcc1b87bb093faa421bce7dcfedc
+  author: sonnet-5.6
+  solver: luna
+  given: --w
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: 'jreyes is not srao and not in archive, so the last triplet of -rw-r---w- applies: -w-. The solver''s
+      --w puts w in the place of x.'
