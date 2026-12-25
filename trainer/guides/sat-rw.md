@@ -4,7 +4,7 @@ Read [the README](../README.md) first. The learner aims for a high score and pra
 
 ## The set
 
-Each skill gets 60 hand-written items (Words in Context 90), no templates and one sheet. From 20 items `check` requires each level to be at least 25% and the key to be the single longest option in at most 35%.
+Each skill's target is 60 hand-written items, no templates and one sheet. From 60 items `check` requires at least 15 of each level; from 20 it lets the key be the single longest option in at most 35%.
 
 Passages run 25 to 150 words and give a careful reader everything needed. Long passages are the learner's biggest gap: in reading skills, at least 14 of every 60 run 80 to 150 words, most of them science or social science. Blocks are paragraphs, tables, figures and inline or display maths; there are no lists. Underlining does not exist: point at a sentence by quoting its first words.
 
@@ -73,7 +73,7 @@ The key must follow from the text and must not be stated in it. If you can under
 - tamer. Tempts: a nervous pet settling. Fails: nothing about people.
 
 **Levels:** easy, a restatement or plain contrast; medium, a turn or a second sense; hard, two words point the right way and strength or scope decides.  
-**Cover:** restatement, example, contrast, result, ruled-out extreme, irony, second sense. The pilot's 60 are done; its last 30 need at least 4 easy to keep the share.
+**Cover:** restatement, example, contrast, result, ruled-out extreme, irony, second sense. The pilot filled this skill's 60; a later batch adds 30.
 
 ## `c-02` Text structure and purpose
 

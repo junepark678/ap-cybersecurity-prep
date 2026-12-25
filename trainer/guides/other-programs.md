@@ -8,7 +8,7 @@ Read [the README](../README.md) first.
 |---|---:|---|---|---|
 | Cybersecurity | 24 | 14 (the 3 or 4 topic drills count) | only where procedural | 1 |
 | Calculus BC | 74 | 3, concept or graph | 1 with 2+ levels, else 11 hand-written in all | 1 |
-| SAT Math | 20 | 5 | 2, else 15 hand-written in all | 1 |
+| SAT Math | 20 | 5 | 2, else 10 hand-written in all | 1 |
 
 ## Difficulty
 
@@ -22,7 +22,7 @@ Read [the README](../README.md) first.
 
 BC and SAT strings write inline formulas as `\( ... \)` in single-quoted YAML, using the repository's limited TeX (`check` names what is outside it).
 
-Typed answers replace `options` with `accept` and `near: [{value, feedback}]`. `kind: numeric` adds `tolerance: null`, `entry: plain` or `sat`, and `unit: null`; `kind: short` adds `normalize: exact|case|space`, `format` and `keyboard: text|decimal`. Answers involving π, e or a root are choices. Every question must be workable without a calculator app. Where a hand-written numeric answer can be computed another way, set `check: {kind: machine, hook: "<program>.<module>:s01"}`, a `CHECKS` function in the skill's template module.
+Typed answers replace `options` with `accept` and `near: [{value, feedback}]`. `kind: numeric` adds `tolerance: null`, `entry: plain` or `sat`, and `unit: null`; `kind: short` adds `normalize: exact|case|space`, `format` and `keyboard: text|decimal`. A `plain` key with no exact decimal form needs a tolerance; `sat` takes none. Answers involving π, e or a root are choices. Every question must be workable without a calculator app. Where a hand-written numeric answer can be computed another way, set `check: {kind: machine, hook: "<program>.<module>:s01"}`, a `CHECKS` function in the skill's template module.
 
 ## By program
 

@@ -31,15 +31,15 @@ uv run apcy lint safety && uv run apcy lint style && uv run apcy registry check 
 
 `check` also prints `note: highest against ...`, the closest texts elsewhere in the repository. That is information, not a finding.
 
-Once an item is locked, a change to its passage, stem, answer or explanation needs a higher `rev`. An item that has never been merged may stay at `rev` 1: delete `lock.json` and lock again. A change of `difficulty` alone needs no new solve.
+An id is shipped once it is in `lock.json` on main; changing its passage, stem, answer or explanation then needs a higher `rev`. Before that, edit at `rev` 1 and run `lock` again. Only a change to the question or the key needs a new blind solve.
 
 ## 2. Rules for every item
 
 - Work only from this repository and general knowledge. Do not open `exams/`, `items/`, `reviews/` or `blueprints/*/` slot files. Never open or imitate an exam provider's material.
 - Passages, studies, quotations and data are invented. No real organizations, exam providers’ names or their marks.
 - Invented studies must not contradict known science, use a real place, or credit a real theory to an invented person. Real science stays true and unattributed.
-- Most passages need no named person. Where one does, use a plain name, and search `registry/scenarios.yaml` first: a name listed for another namespace fails the check.
-- No real learner data. No option letters in feedback, no "all of the above".
+- Most passages need no named person. Where one does, use a plain name, and search `registry/scenarios.yaml` first: a full name or organization listed for another namespace fails the check.
+- No real learner data. Feedback and explanations name no option by letter or position. No "all of the above".
 - Quote every YAML string that contains a colon followed by a space. Quoting all text is simplest.
 
 One item, complete. Ids are `<skill>-s01`, `-s02`, and so on.
@@ -101,16 +101,16 @@ The explanation shows the clue and how it decides the answer, in other words tha
 
 Write in passes of 10. Before writing a pass, fill a plan for it: subject, register, length, question angle, clue type, and where the blank or the sentence in question sits. The plan stays out of the repository. After the pass, compare the ten for repeated moves.
 
-A batch of fewer than 12 is one pass, planned at once. `check` enforces the level and longest-key shares only once a skill has 20 items; still mix levels in a smaller batch.
+A batch of fewer than 12 is one pass, planned at once; still mix its levels. In Reading and Writing, `check` limits the longest key from 20 items and requires 15 of each level from 60.
 
 ## 7. Blind solve, rulings and review
 
-The solver's model line (`sonnet`, `opus`, `luna`, ...) differs from the author's; the ruler's differs from both.
+Every author, solver and ruler name holds exactly one model line: `sonnet`, `opus`, `haiku`, `fable`, `astra`, `sol` or `luna`. The solver's differs from the author's; the ruler's differs from both.
 
 1. Give the solver only the solve file and the brief. It must not see the repository.
 2. `record-solve`. A dispute is a wrong answer, a null, any `also`, a level two steps from the author's (easy against hard), or a hard item with one survivor. The tool flags the first three; compare levels and survivors yourself.
 3. The ruler adds `ruling: {by: <model>, verdict: keep|fix|drop, why: "..."}` to that row of `review.yaml`.
-4. `keep` stands. `fix`: edit the item and solve it again. `drop`: replace it with a new id.
+4. `keep` stands, also when only the level, feedback or explanation needs editing. `fix`: change the question or key and solve again. `drop`: replace it with a new id. A review row is never replaced.
 5. With the keys now visible, give the solver the second brief.
 6. A reviewer reads every hard item in full and a third of the rest.
 
@@ -145,9 +145,10 @@ item / option / problem / suggested wording. Do not edit files.
 A solver disagreed with the author. For each disputed item you get the text, stem, options,
 keyed answer, level, feedback and the solver's note. Decide on the text alone; neither side has
 priority. keep: the key is clearly best and the other reading needs something the text does
-not say. fix: a careful student could defend another answer, the wording misleads or the level
-is wrong; say what to change. drop: it cannot be repaired without becoming a different
-question. Reply per item: verdict and a one-sentence why.
+not say; use it too when only the level, feedback or explanation needs work. fix: a careful
+student could defend another answer or the wording misleads; say what to change. drop: it
+cannot be repaired without becoming a different question. Reply per item: verdict and a
+one-sentence why.
 ```
 
 ## 8. Cost of a batch
