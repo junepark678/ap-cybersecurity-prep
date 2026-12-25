@@ -916,14 +916,9 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: 'A surgery’s records clerk, nkarimi, starts work at desk-4 at about nine each morning. An account
-      locks after five failed sign-ins. Today’s entries for nkarimi:'
-  - type: log
-    rows:
-    - n: 1
-      text: 08:58 nkarimi failed desk-4
-    - n: 2
-      text: 08:58 nkarimi ok desk-4
+    text: A surgery’s records clerk, nkarimi, starts work at desk-4 at about nine each morning. An account
+      locks after five failed sign-ins. Today nkarimi’s account shows one failure from desk-4 at 08:58
+      and then a success there seconds later.
   stem:
   - type: paragraph
     text: What should the help desk do about these entries?
@@ -1048,14 +1043,9 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: A school’s front office computer logged this. Some nights the patch server installs updates,
-      and an update may stop a service for a while.
-  - type: log
-    rows:
-    - n: 1
-      text: Tue 01:12 firewall service stopped
-    - n: 2
-      text: Tue 01:19 firewall service started
+    text: A theater’s box office computer shows that its firewall service stopped at 01:12 and started
+      again at 01:19. Some nights the patch server installs updates, and an update may stop a service
+      for a while.
   stem:
   - type: paragraph
     text: Which check best settles whether an update caused the stop?
@@ -1068,7 +1058,7 @@ items:
       content:
       - type: paragraph
         text: Whether the firewall service is running on the computer now
-      feedback: The log shows it started again at 01:19, whatever stopped it.
+      feedback: It started again at 01:19, whatever stopped it.
     - id: b
       correct: false
       content:
@@ -1107,7 +1097,7 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: A surgery’s security tool records failed sign-ins and leaves successful ones out. The sign-in
+    text: A charity’s security tool records failed sign-ins and leaves successful ones out. The sign-in
       service sets no limit on tries. The tool shows 300 failures on the director’s account from 1 a.m.,
       ending at 2 a.m. A colleague says the guesser gave up.
   stem:
@@ -1723,16 +1713,14 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: A bakery’s office computer is set to fetch new malware signatures every hour, on the hour. A
-      manager reads tonight’s log and asks why a program went online at 2 a.m.
-  - type: log
-    rows:
-    - n: 1
-      text: 02:00 anti-malware connects out
-    - n: 2
-      text: 02:00 signature list updated
-    - n: 3
-      text: 02:01 connection closed
+    text: 'A program on a bakery’s office computer went online at 2 a.m., and a manager asks why. It was
+      the anti-malware, whose settings screen reads:'
+  - type: code
+    text: 'signature updates: on
+
+      interval: hourly, on the hour
+
+      last run: 02:00, completed'
   stem:
   - type: paragraph
     text: What should the technician do?
@@ -1752,14 +1740,14 @@ items:
       content:
       - type: paragraph
         text: Run a full scan in case the connection was malware
-      feedback: The log shows the anti-malware doing what it is set to do.
+      feedback: The settings show the anti-malware doing what it is set to do.
       trap: stands-out
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: it closed within a minute, so it was harmless'
-      feedback: A short connection can still do harm. What clears this one is the setting.
+        text: 'Nothing: the run completed, so the connection was harmless'
+      feedback: A run can complete and still do harm. What clears this one is the setting.
       trap: more-than-shown
     - id: d
       correct: true
@@ -1956,62 +1944,54 @@ items:
   est_seconds: 40
   tags:
     lo:
-    - 4.4.D
-    code: 3.D
+    - 4.4.C
+    code: 3.C
   passage:
   - type: paragraph
-    text: A night’s entries from a shop’s devices. Factory means the password a device was sold with.
-  - type: log
-    rows:
-    - n: 1
-      text: 02:11 router admin failed (factory)
-    - n: 2
-      text: 02:11 camera admin accepted (factory)
-    - n: 3
-      text: 02:12 printer admin failed (factory)
-    - n: 4
-      text: 02:12 nas-64 admin failed (factory)
+    text: A law office’s scanner quarantined a spyware file on Monday. On Tuesday the sender posts the same
+      program again with a few bytes changed, and the scanner lets it run without a word.
   stem:
   - type: paragraph
-    text: Which line shows a factory password that is still in use?
+    text: What has the sender achieved?
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
       correct: false
       content:
       - type: paragraph
-        text: Line 1
-      feedback: The router refused it, so its password has been changed.
+        text: A false positive on the scanner’s part
+      feedback: A false positive flags something harmless. Here something harmful was not flagged.
+      trap: more-than-shown
     - id: b
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Line 2
-      feedback: The camera accepted the password it was sold with.
+        text: A fileless attack that stays out of storage
+      feedback: The sender posted a program as a file, and that file is what ran.
+      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Line 3
-      feedback: The printer refused it. A refused try shows no working password.
+        text: A logic bomb waiting inside the program
+      feedback: A logic bomb waits for a condition such as a date. None is described.
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Line 4
-      feedback: The storage server refused it, though it may hold the most.
-      trap: stands-out
+        text: Evasion of the scanner’s signature
+      feedback: The changed file no longer matches the pattern, so it escapes detection.
   explanation:
   - type: paragraph
-    text: A refused factory password has been replaced or never fitted. An accepted one still works.
+    text: A signature describes what was seen before. A small change can be enough to stop the match,
+      and escaping detection this way is evasion.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: cy.topic_4_4:s34
+    kind: blind
 - id: cy-4-4-s35
   rev: 1
   difficulty: hard
@@ -2144,7 +2124,7 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: 'A surgery’s rule: take first the report where someone may be inside an account now.'
+    text: 'A hotel’s rule: take first the report where someone may be inside an account now.'
   - type: list
     style: unordered
     items:
@@ -2403,8 +2383,8 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: A school’s sign-in viewer lists the newest entry first. The address 203.0.113.73, shown as .73,
-      is not one the school or mzhang uses.
+    text: A radio station’s sign-in viewer lists the newest entry first. The address 203.0.113.73, shown as .73,
+      is not one the station or mzhang uses.
   - type: log
     rows:
     - n: 1

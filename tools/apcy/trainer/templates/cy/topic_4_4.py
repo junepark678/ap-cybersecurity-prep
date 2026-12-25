@@ -286,15 +286,6 @@ def _s29(q) -> int:
     return tries * len(range(first, 60 * hour + minute, gap))
 
 
-def _s34(q) -> str:
-    """The number of the one line in which a factory password was accepted."""
-    (record,) = _blocks(q, "log")
-    (number,) = [
-        row["n"] for row in record["rows"] if re.search(r"accepted \(factory\)", row["text"])
-    ]
-    return _option(q, rf"^Line {number}$")
-
-
 def _minutes(text: str) -> float:
     """``5 s``, ``4 min`` and ``never`` in minutes."""
     if text == "never":
@@ -366,7 +357,6 @@ CHECKS = {
     "s25": _s25,
     "s26": _s26,
     "s29": _s29,
-    "s34": _s34,
     "s35": _s35,
     "s38": _s38,
     "s43": _s43,
