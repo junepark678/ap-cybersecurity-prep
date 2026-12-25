@@ -1621,3 +1621,183 @@ items:
     explanation: [{type: paragraph, text: "The verbs “refuses” and “sets aside” belong to the clause that describes the stones. The stones’ own verb is “are,” and nothing comes between."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-01-s91
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A large whale has no way to clean its ears. Its earwax, which collects in a long plug over the whole of the animal’s ______ is laid down in light and dark bands that can be counted much like the rings of a tree."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "life is"}], feedback: "The first comma is never matched, so the description runs into the main verb.", trap: broken-pair}
+        - {id: b, correct: false, content: [{type: paragraph, text: "life; is"}], feedback: "A semicolon leaves “Its earwax” without a verb and what follows without a subject.", trap: false-stop}
+        - {id: c, correct: false, content: [{type: paragraph, text: "life—is"}], feedback: "An aside opened with a comma cannot be closed with a dash.", trap: broken-pair}
+        - {id: d, correct: true, content: [{type: paragraph, text: "life, is"}], feedback: "The description opened by the comma after “earwax” closes here, and the verb follows."}
+    explanation: [{type: paragraph, text: "“Its earwax ... is laid down” is the main sentence. The part beginning “which” is extra and sits between a pair of commas."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s92
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Saffron is the dried heart of a crocus, and three things about it keep its price high. Growers cannot hurry or ______ brief autumn flowering, the picking of each bloom by hand, and the careful drying of the red threads afterward."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "replace: the"}], feedback: "A list follows, but the words before it are not a complete sentence: they still need something to hurry or replace.", trap: stray-mark}
+        - {id: b, correct: true, content: [{type: paragraph, text: "replace the"}], feedback: "The verbs “cannot hurry or replace” go straight on to their objects, the three things listed."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "replace, the"}], feedback: "A comma separates the verb from its objects.", trap: stray-mark}
+        - {id: d, correct: false, content: [{type: paragraph, text: "replace; the"}], feedback: "A semicolon needs a complete sentence before it, and this one has no object yet.", trap: false-stop}
+    explanation: [{type: paragraph, text: "A list can follow a verb directly. A colon belongs only after words that could already stand as a sentence, and “Growers cannot hurry or replace” cannot."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s93
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Honey hunters in some dry woodlands do not have to find wild nests on their own. A small brown bird comes chattering to them and then leads the way, flitting from tree to tree until it settles near a hive. The partnership lasts because each side brings what the other, left to search or to dig by itself, badly ______ the bird knows where the bees are, and the people have the smoke and the axes to open the tree."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "lacks, the"}], feedback: "The explanation follows closely, but a comma cannot hold two complete sentences together.", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "lacks the"}], feedback: "Run together, the words seem to say that the other side “badly lacks the bird.”", trap: weak-join}
+        - {id: c, correct: true, content: [{type: paragraph, text: "lacks: the"}], feedback: "A complete sentence promises two things, one from each side, and the colon goes on to name them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "lacks, which the"}], feedback: "“Which” turns what follows into a description of the thing lacked, and then nothing fits together."}
+    explanation: [{type: paragraph, text: "Up to “lacks” the sentence is complete. What follows explains it by saying what each side brings, so a colon can introduce it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s94
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The mud of a mangrove swamp holds hardly any oxygen. Some of the trees manage by sending up thin roots that stick out of the ______ at low tide these roots take in air through tiny pores."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "mud, at"}], feedback: "A comma alone cannot join the sentence about the roots sticking out to the one about their taking in air.", trap: weak-join}
+        - {id: b, correct: true, content: [{type: paragraph, text: "mud; at"}], feedback: "Two complete sentences meet here, and a semicolon separates them."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "mud at"}], feedback: "Run together, the roots seem to stick out of “the mud at low tide,” and then the sentence starts again.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "mud, thus at"}], feedback: "“Thus” shows a result but is not a word that can join sentences after a comma.", trap: weak-join}
+    explanation: [{type: paragraph, text: "Each side of the blank can stand alone, so the break needs a semicolon or a period."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s95
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An archerfish knocks insects off overhanging leaves with a jet of water spat from below. The shot is harder than it looks, because light bends as it passes from water to air, and an insect seen from under the surface is not quite where it appears to be (the error vanishes only when the fish is directly beneath its ______ practiced fish learns to allow for the bend, or swims underneath before it fires."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "target), a"}], feedback: "Closing the parenthesis does not end the sentence, and a comma cannot join the two complete statements.", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "target) a"}], feedback: "With only the parenthesis between them, the two sentences run together.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "target. A"}], feedback: "The period arrives while the parenthesis opened before “the error” is still open.", trap: broken-pair}
+        - {id: d, correct: true, content: [{type: paragraph, text: "target). A"}], feedback: "The parenthesis closes, and a period ends the long sentence before the new one about the practiced fish."}
+    explanation: [{type: paragraph, text: "The aside must be closed, and the sentence around it, which is already complete, must be ended. A closing parenthesis alone does only the first."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s96
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On a knitting chart, every square stands for one stitch, and the chart is read row by row from the bottom. A square ______ tells the knitter to purl, and a blank one means knit."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "with a dot in it"}], feedback: "These words say which square is meant, so they take no commas."}
+        - {id: b, correct: false, content: [{type: paragraph, text: ", with a dot in it,"}], feedback: "Commas would make the dot an extra detail, as if every square told the knitter to purl.", trap: stray-mark}
+        - {id: c, correct: false, content: [{type: paragraph, text: ", with a dot in it"}], feedback: "A comma opens an aside that never closes.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "with a dot in it,"}], feedback: "A lone comma separates the subject from its verb, “tells.”", trap: stray-mark}
+    explanation: [{type: paragraph, text: "There are dotted squares and blank ones. “With a dot in it” picks out which kind, so it is not set off."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s97
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A gecko’s toes are covered in hairs so fine that they cling to glass, and together they can hold many times the animal’s weight. That sounds like a handicap for a creature that has to run. A straight pull would indeed have to defeat all the hairs at once. Rolling a toe back from its tip, however, breaks the contact a few hairs at a ______ the animal can dash up a window, sticking and unsticking many times a second."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "time, as a result;"}], feedback: "This makes the gentle release a result of how hard a straight pull would be, instead of the cause of the easy running.", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "time, as a result,"}], feedback: "Commas around “as a result” cannot join two complete sentences.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "time as a result,"}], feedback: "With only one comma, after “result,” the two sentences are joined by a comma alone.", trap: weak-join}
+        - {id: d, correct: true, content: [{type: paragraph, text: "time; as a result,"}], feedback: "Running freely is what follows from breaking the contact a little at a time, so “as a result” opens the second clause."}
+    explanation: [{type: paragraph, text: "Ask which statement is the result. Releasing a few hairs at a time causes the quick running, so the phrase goes after the semicolon."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s98
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On the coldest parts of a great ice sheet, snow does not melt but is slowly pressed into ice by the snow above it. Air caught between the flakes is sealed into bubbles as this ______ is why a long core drilled from the sheet holds samples of air from many thousands of years ago."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "happens, which"}], feedback: "A comma sets off the clause beginning “which,” which comments on the whole statement before it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "happens which"}], feedback: "Without a comma, “which” seems to say which thing happens, but nothing there needs picking out."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "happens; which"}], feedback: "A clause beginning “which is why” cannot stand alone after a semicolon.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "happens. Which"}], feedback: "As a separate sentence, the “which” clause is a fragment.", trap: false-stop}
+    explanation: [{type: paragraph, text: "“Which” here refers to the whole fact that air is sealed in. Such a clause is added with a comma."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s99
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In one old craft, a broken bowl is mended with lacquer and the seams are dusted with powdered gold. A mender could try to match the glaze and hide the ______ the gold does the opposite and leads the eye along every one of them."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "damage,"}], feedback: "A comma alone cannot join “A mender could try” to “the gold does.”", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "damage but,"}], feedback: "The comma belongs before “but,” not after it."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "damage, but"}], feedback: "A comma with “but” joins the two sentences and marks the change of direction."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "damage, instead"}], feedback: "“Instead” fits the meaning but cannot join two sentences after a comma.", trap: weak-join}
+    explanation: [{type: paragraph, text: "Two complete sentences pull against each other. “But” after a comma joins them; “instead” cannot."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s100
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A cuttlefish can repaint itself in less than a second. Tiny sacs of color—thousands upon thousands, each ringed by muscles that can stretch it wide or let it shrink to a ______ lie just under the skin, where nerves from the brain control them."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "speck, lie"}], feedback: "The aside opened with a dash, so a comma cannot close it.", trap: broken-pair}
+        - {id: b, correct: true, content: [{type: paragraph, text: "speck—lie"}], feedback: "A second dash closes the description, and the subject, “Tiny sacs of color,” reaches its verb."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "speck lie"}], feedback: "Without a closing dash, the “speck” seems to be what lies under the skin.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "speck), lie"}], feedback: "A parenthesis cannot close what a dash opened.", trap: broken-pair}
+    explanation: [{type: paragraph, text: "The main sentence is “Tiny sacs of color lie just under the skin.” The description of them is set off at both ends by dashes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
