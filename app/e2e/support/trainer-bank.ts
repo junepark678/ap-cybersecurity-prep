@@ -6,12 +6,12 @@ import { RELEASE_PROGRAMS } from '../../scripts/trainer-packs.mjs';
 import type { TrainerItem, TrainerPack } from '../../src/trainer/types';
 import { outDir, repoRoot, runId } from './paths.ts';
 
-/** The question bank that a release holds, compiled from `trainer/content` once for a run of the tests. */
-export function releaseBank(): string {
-  const bank = join(outDir(), `trainer-bank-${runId()}`);
+/** The question bank that a release holds, or its part for `programs`, compiled from `trainer/content` once for a run of the tests. */
+export function releaseBank(programs: readonly string[] = RELEASE_PROGRAMS): string {
+  const bank = join(outDir(), `trainer-bank-${programs.join('-')}-${runId()}`);
   if (existsSync(bank)) return bank;
   const mine = `${bank}-${process.pid}`;
-  execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', 'apcy', 'trainer', 'compile', ...RELEASE_PROGRAMS.flatMap(program => ['--program', program]), '-o', mine], { cwd: repoRoot, stdio: 'pipe' });
+  execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', 'apcy', 'trainer', 'compile', ...programs.flatMap(program => ['--program', program]), '-o', mine], { cwd: repoRoot, stdio: 'pipe' });
   // Another worker may have been first.
   try { renameSync(mine, bank); } catch { rmSync(mine, { recursive: true, force: true }); }
   return bank;

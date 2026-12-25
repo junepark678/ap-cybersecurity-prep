@@ -1,0 +1,20 @@
+schema_version: 1
+id: study
+kind: scatterplot
+scale: 5
+title: Hours studied and test score
+x_label: Time studied (hours)
+y_label: Test score
+x: {min: 0, max: 10, step: 1}
+y: {min: 40, max: 100, step: 5}
+points:
+  - {x: 1, y: 55}
+  - {x: 2, y: 50}
+  - {x: 3, y: 65}
+  - {x: 4, y: 60}
+  - {x: 5, y: 75}
+  - {x: 6, y: 70}
+  - {x: 7, y: 70}
+  - {x: 8, y: 90}
+  - {x: 9, y: 85}
+line: {slope: 5, intercept: 45}

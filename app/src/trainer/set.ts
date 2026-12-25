@@ -271,8 +271,10 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     view: () => view,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
 
-    // A set on screen is not one to close, however long it has been open.
+    // A set on screen is not one to close, however long it has been open. One out of sight is, also in an app that kept running.
     resumable: () => queued(async () => {
+      const seen = running();
+      if (seen && hidden && clock() - hiddenAt > RESUME_MS && !unsaved()) await finish(seen.plan, 'left');
       const now = running();
       const found = now ? { open: ownOpen(), left: steps } : await openSet().then(kept => ({ open: kept?.open, left: kept?.draft?.steps ?? null }));
       return found.open ? { ...found.open, own: stepsOnly(found.open.plan, found.left) } : null;

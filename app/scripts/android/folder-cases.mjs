@@ -6,8 +6,9 @@
 // FOLDER is the folder's path on the emulator, such as
 // /sdcard/Documents/apcy-cases. Install the app with `tools/android.sh dev`,
 // open it and pick FOLDER first (trainer_folder_pick). Everything in FOLDER
-// and the app's own trainer directory is deleted for each case. Exit 0 when
-// every case passes.
+// and the app's own trainer directory is deleted for each case, so FOLDER must
+// lie in another folder and be named apcy-cases or apcy-test, with or without
+// more after it. Exit 0 when every case passes.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -17,6 +18,8 @@ import { isDeepStrictEqual } from 'node:util';
 
 export const PACKAGE = 'dev.apcyprep.practice';
 const quote = text => `'${text.replaceAll("'", "'\\''")}'`;
+/** A folder the run may empty: below another one, and named as a test's. */
+const TEST_FOLDER = /^\/sdcard\/(?:[^/]+\/)+apcy-(?:cases|test)(?:-[a-z0-9-]+)?$/;
 
 /** The emulator `ANDROID_SERIAL` names, and the running app's page. */
 export async function connect(serial = process.env.ANDROID_SERIAL) {
@@ -69,9 +72,12 @@ async function run(folder) {
   const name = posix.basename(folder);
   const inside = path => quote(posix.join(folder, path));
   const failures = [];
+  const now = () => Number(sh('date +%s').trim()) * 1000;
 
   for (const test of table.cases) {
     let at = 'setup';
+    // Every file a case lists was written after this, by the emulator's clock.
+    const started = now() - 2000;
     const expect = (got, want) => {
       if (!isDeepStrictEqual(got, want)) failures.push(`${test.name}, ${at}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
     };
@@ -99,7 +105,11 @@ async function run(folder) {
         } else {
           const { value, error } = await invoke(`trainer_${step.call}`, step.args);
           if (error || step.error) expect(error?.code ?? error, step.error);
-          else if (step.paths) expect(value.map(entry => entry.path).sort(), step.paths);
+          else if (step.sizes) {
+            const latest = now() + 2000;
+            expect(Object.fromEntries(value.map(entry => [entry.path, entry.size])), step.sizes);
+            expect(value.filter(entry => !(entry.mtime >= started && entry.mtime <= latest)), []);
+          }
           else if (step.read) expect(value, step.read);
           else expect(value, step.returns ?? null);
         }
@@ -120,6 +130,9 @@ async function run(folder) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!process.argv[2]?.startsWith('/sdcard/')) throw new Error('usage: node scripts/android/folder-cases.mjs /sdcard/FOLDER');
-  process.exit(await run(process.argv[2].replace(/\/+$/, '')));
+  const folder = process.argv[2]?.replace(/\/+$/, '') ?? '';
+  if (!TEST_FOLDER.test(folder) || posix.normalize(folder) !== folder) {
+    throw new Error('usage: node scripts/android/folder-cases.mjs /sdcard/Documents/apcy-cases (a test folder: it is emptied)');
+  }
+  process.exit(await run(folder));
 }

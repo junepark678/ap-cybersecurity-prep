@@ -1,0 +1,219 @@
+schema_version: 1
+skill: sat-m-gt-02
+reviews:
+- item: sat-m-gt-02-t1h-035
+  rev: 1
+  hash: c4e8322e881370d977099cc6ca75586d3449cd8330a64fbf556edd197f627dd5
+  author: sonnet-5.6
+  solver: luna
+  given: '38'
+  agrees: true
+  note: 'level: medium; ∠A=180−31−80=69°, and AD=BD makes ∠DAB=∠ABD=31°, so ∠DAC=69−31=38°.'
+  ruling: null
+- item: sat-m-gt-02-t2m-036
+  rev: 1
+  hash: e942a8abe4e6b6d04708341481d1afb61b76c78d1d434ff0f3650d6210e57b04
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; similarity gives 37/x=30/43, equivalently x/37=43/30, which is choice D.'
+  ruling: null
+- item: sat-m-gt-02-t2m-038
+  rev: 1
+  hash: d43866cb82107f6e9b8422e09f8e2b18fa07c4821c7ab75ecfa1b4e233a812c9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; AB=AD+DB=19+15=34, so DE/BC=19/34 and x/62=19/34, choice A.'
+  ruling: null
+- item: sat-m-gt-02-s03
+  rev: 1
+  hash: 7b56e731c1415ab40f17a60d2189acbd16a6403c4d1fd9e934e2707909fff221
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; SAS: AC and DF are the second sides around the equal included angles.'
+  ruling: null
+- item: sat-m-gt-02-t1e-017
+  rev: 1
+  hash: d48ca5b617e57daf62f935c450b1d2c9e41e9e4097b40736c6c33ee4d215920c
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: easy; Equal sides make Q and R equal, so P=180−72−72.'
+  ruling: null
+- item: sat-m-gt-02-t1e-034
+  rev: 1
+  hash: d8576a474f2d13a00f3c1ea7dbdf513e5f59a9e9125d1a7ac132f46581f328ca
+  author: sonnet-5.6
+  solver: luna
+  given: '66'
+  agrees: true
+  note: 'level: easy; Equal sides make Q=R=(180−48)/2.'
+  ruling: null
+- item: sat-m-gt-02-t1e-009
+  rev: 1
+  hash: 19e2be6064e3263ed4cc2ddd9a68c84688f91604284d2258600486f9bce713cf
+  author: sonnet-5.6
+  solver: luna
+  given: '31'
+  agrees: true
+  note: 'level: easy; Triangle angles sum to 180°.'
+  ruling: null
+- item: sat-m-gt-02-t1e-007
+  rev: 1
+  hash: 009dc4ee2757774b8caed0269f98f498a819be8214b37b6c9c81b169d0fca018
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: easy; A linear pair sums to 180°, so 4x+28=128.'
+  ruling: null
+- item: sat-m-gt-02-t1h-030
+  rev: 1
+  hash: 5a1cb781418a77f298923927201c512b34789cf966d7ed5102b33b4f30a90ad9
+  author: sonnet-5.6
+  solver: luna
+  given: '57'
+  agrees: true
+  note: 'level: hard; Base angles ABC and ACB are 79°; triangle BDC gives DBC=22°, so ABD=57°.'
+  ruling: null
+- item: sat-m-gt-02-t1h-021
+  rev: 1
+  hash: 0ec0b1a2f376d96de8ef3b22b0c04a54eb3c0d1ac273d7c2b9162ee76e6c150e
+  author: sonnet-5.6
+  solver: luna
+  given: '116'
+  agrees: true
+  note: 'level: hard; BDC is isosceles with base angles 64°; ADB is supplementary to BDC.'
+  ruling: null
+- item: sat-m-gt-02-t1h-010
+  rev: 1
+  hash: 5da4886742e1dbadcd092099d61abe32b9e49ec3639b31f212ec1efa7af7e011
+  author: sonnet-5.6
+  solver: luna
+  given: '71'
+  agrees: true
+  note: 'level: medium; AD=BD gives BAD=ABD=22°; A=22+65=87°, leaving C=71°.'
+  ruling: null
+- item: sat-m-gt-02-t1m-026
+  rev: 1
+  hash: 859b19faeea260577a0aa0da5e6c4c6a9a182ef5a888f9d1f6ca840039314c87
+  author: sonnet-5.6
+  solver: luna
+  given: '114'
+  agrees: true
+  note: 'level: medium; Solve x+3x+(x+70)=180; A=66°, so its exterior angle is 114°.'
+  ruling: null
+- item: sat-m-gt-02-t1m-007
+  rev: 1
+  hash: d86bd2328a475f4ba2f8f2d69d93a3b2455cdee137ac09b55860331dc73a953d
+  author: sonnet-5.6
+  solver: luna
+  given: '115'
+  agrees: true
+  note: 'level: medium; Solve 4x+x+(x+42)=180; C=65°, so its exterior angle is 115°.'
+  ruling: null
+- item: sat-m-gt-02-t1m-037
+  rev: 1
+  hash: bad94263fa8b9fae16fb331cc654a0ff5d453dc5888171fbd50089e1beefbd66
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; Acute and obtuse angles are supplementary: (3x−7)+(6x+43)=180.'
+  ruling: null
+- item: sat-m-gt-02-t2e-005
+  rev: 1
+  hash: 6ee14a4e648a71f097677cf83ad485195176b225c41acc2a61e77c566f32a8d8
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; Corresponding side scale DE/AB=4/8=1/2, so EF=6/2.'
+  ruling: null
+- item: sat-m-gt-02-t2e-012
+  rev: 1
+  hash: 9bc7350916f29ffa30e02cb8f509b6e508a27cf1f47527d5364000ee311940a0
+  author: sonnet-5.6
+  solver: luna
+  given: '44'
+  agrees: true
+  note: 'level: easy; C=180−61−75, and corresponding angle F=C.'
+  ruling: null
+- item: sat-m-gt-02-t2h-022
+  rev: 1
+  hash: b6c9795ca533d48b99564137dfc1bbbd0469a7c6b3e4494e84522a9c0b150934
+  author: sonnet-5.6
+  solver: luna
+  given: '245'
+  agrees: true
+  note: 'level: medium; Area scale is (21/9)²=49/9; multiply 45 by it.'
+  ruling: null
+- item: sat-m-gt-02-t2h-023
+  rev: 1
+  hash: a3863cf63ec5f59d02f08245b595bdf80fb1e553db7a195a6bd188ece95afce6
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; Similarity gives 20/28=15/AB, hence AB=21 and DB=6.'
+  ruling: null
+- item: sat-m-gt-02-t2h-003
+  rev: 1
+  hash: 1e655915be6c3d0e55576641034050784d26381af3b221c7ba3a44c49a53f32d
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; Area scale 112/63=16/9 gives length scale 4/3; DE=12×4/3.'
+  ruling: null
+- item: sat-m-gt-02-t2m-001
+  rev: 1
+  hash: b7e7eb5fa6d6dccb419122219705b727cf9d2773267afb45559a4240a3f9731c
+  author: sonnet-5.6
+  solver: luna
+  given: '26'
+  agrees: true
+  note: 'level: medium; AD/AB=3/13=DE/BC=6/BC.'
+  ruling: null
+- item: sat-m-gt-02-t2m-031
+  rev: 1
+  hash: 8f548741850023c52c828a92ed82a63f9484aaade89946fae919bf199693110e
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; AD/AB=4/11=DE/22.'
+  ruling: null
+- item: sat-m-gt-02-t2m-019
+  rev: 1
+  hash: 3aad8cfc04be2420c53c685eb876435572106d02fc3261262b1ec943855099b1
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; AE/AC=AD/AB=6/15=2/5, so EC is 3/5 of 30.'
+  ruling: null
+- item: sat-m-gt-02-t2m-014
+  rev: 1
+  hash: 363222b6d9d397026a6b102fd7283392e6938bed7cc542500667f31360a49b14
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: medium; Perimeter scale is 130/(7+9+10)=5, so longest side is 10×5.'
+  ruling: null
+- item: sat-m-gt-02-t2m-032
+  rev: 1
+  hash: 054de35ef3a20637431bd2c1ae736cdac27822527457743ebc4bd590751e0a3a
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; Perimeter scale is 92/23=4, so shortest side is 3×4.'
+  ruling: null

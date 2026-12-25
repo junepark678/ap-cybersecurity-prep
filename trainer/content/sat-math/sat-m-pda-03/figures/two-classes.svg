@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="364" viewBox="0 0 366 364" role="img" font-family="sans-serif" font-size="12">
+<title>Quiz scores in two groups</title>
+<rect width="366" height="364" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="10" data-left="62" data-top="62" data-scale="24" data-count="5" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Quiz scores in two groups</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="302" x2="342" y2="302"/>
+<line x1="62" y1="278" x2="342" y2="278"/>
+<line x1="62" y1="254" x2="342" y2="254"/>
+<line x1="62" y1="230" x2="342" y2="230"/>
+<line x1="62" y1="206" x2="342" y2="206"/>
+<line x1="62" y1="182" x2="342" y2="182"/>
+<line x1="62" y1="158" x2="342" y2="158"/>
+<line x1="62" y1="134" x2="342" y2="134"/>
+<line x1="62" y1="110" x2="342" y2="110"/>
+<line x1="62" y1="86" x2="342" y2="86"/>
+<line x1="62" y1="62" x2="342" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="302" x2="342" y2="302"/>
+<line x1="62" y1="62" x2="62" y2="302"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="306">0</text>
+<text x="54" y="282">1</text>
+<text x="54" y="258">2</text>
+<text x="54" y="234">3</text>
+<text x="54" y="210">4</text>
+<text x="54" y="186">5</text>
+<text x="54" y="162">6</text>
+<text x="54" y="138">7</text>
+<text x="54" y="114">8</text>
+<text x="54" y="90">9</text>
+<text x="54" y="66">10</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="320">1</text>
+<text x="146" y="320">2</text>
+<text x="202" y="320">3</text>
+<text x="258" y="320">4</text>
+<text x="314" y="320">5</text>
+</g>
+<rect class="bar" data-series="red" data-category="1" data-value="1" x="72.64" y="278" width="17.36" height="24" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="red" data-category="2" data-value="3" x="128.64" y="230" width="17.36" height="72" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="red" data-category="3" data-value="8" x="184.64" y="110" width="17.36" height="192" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="red" data-category="4" data-value="3" x="240.64" y="230" width="17.36" height="72" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="red" data-category="5" data-value="1" x="296.64" y="278" width="17.36" height="24" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="blue" data-category="1" data-value="6" x="90" y="158" width="17.36" height="144" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="blue" data-category="2" data-value="1" x="146" y="278" width="17.36" height="24" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="blue" data-category="3" data-value="2" x="202" y="254" width="17.36" height="48" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="blue" data-category="4" data-value="1" x="258" y="278" width="17.36" height="24" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="blue" data-category="5" data-value="6" x="314" y="158" width="17.36" height="144" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="x-title" x="202" y="346" text-anchor="middle" fill="#111111">Score</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Number of students</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Red group</text>
+<rect class="swatch" x="159" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="177" y="40" fill="#111111">Blue group</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+schema_version: 1
+skill: sat-m-pda-05
+rev: 1
+title: Probability and conditional probability
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'First find whom the choice is made from: everyone, or only one group. “Of the”, “given that” and “one of the … who” name that group, and its size is the bottom of the fraction. The top is how many in it fit the question.'
+  - type: paragraph
+    text: '“And” takes those with both properties. “Or” takes those with at least one, counting each once. “Not” takes everyone else. When a table has blanks, fill them from the totals first.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A group has 30 adults, 12 of whom swim, and 20 children, 15 of whom swim. A swimmer is chosen at random. What is the probability that the swimmer is a child?'
+      - type: paragraph
+        text: '1. 3/4'
+      - type: paragraph
+        text: '2. 3/10'
+      - type: paragraph
+        text: '3. 2/5'
+      - type: paragraph
+        text: '4. 5/9'
+    steps:
+      - do: [{type: paragraph, text: 'The choice is among swimmers: 12 + 15 = 27, and 15 are children. 15/27 = 5/9, choice 4.'}]
+        why: '“A swimmer is chosen” sets the group.'
+      - do: [{type: paragraph, text: 'Rule out 3/4. It is the share of children who swim.'}]
+        why: 'That starts from the children.'
+      - do: [{type: paragraph, text: 'Rule out 3/10. It is 15 out of all 50.'}]
+        why: 'Adults who do not swim cannot be chosen.'
+      - do: [{type: paragraph, text: 'Rule out 2/5. It is the chance of a child among everyone.'}]
+        why: 'It ignores that a swimmer was chosen.'
+    answer: [{type: paragraph, text: '5/9, choice 4.'}]
+traps:
+  - id: wrong-base
+    wrong: 'Divide by everyone when the choice is made within a group, or compare counts of groups of unequal size.'
+    right: 'Underline whom the choice is made from and divide by that number.'
+  - id: reversed
+    wrong: 'Take “the probability of A given B” as that of B given A.'
+    right: 'The words after “given” or “of the” are the group; the other property is what you count.'
+  - id: wrong-part
+    wrong: 'Count the wrong people: both for either, twice for “or”, or the ones who do have it for “not”.'
+    right: 'Say in words who fits before counting them.'
+checks: [sat-m-pda-05-s05, sat-m-pda-05-s06]
+see_also: []

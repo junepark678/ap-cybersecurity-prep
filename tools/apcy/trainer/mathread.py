@@ -979,6 +979,21 @@ def read_expr(tex: str) -> Expr:
     return Expr(tex, node)
 
 
+def infinity(tex: str) -> int:
+    """1 or -1 where ``tex`` is nothing but an infinity, however it is signed or bracketed
+    (``\\infty``, ``+\\infty``, ``-(-\\infty)``); else 0."""
+    parser = _Parser(tex)
+    try:
+        node = parser.expr()
+        parser.finish()
+    except ReadError:
+        return 0
+    sign = 1
+    while node.op == "neg":
+        sign, node = -sign, node.args[0]
+    return sign if node.op == "const" and node.args[0] == "inf" else 0
+
+
 def read_relation(tex: str) -> tuple[Expr, str, Expr]:
     """``lhs = rhs`` or an inequality, as (left, operator, right). One relation only."""
     parser = _Parser(tex)
