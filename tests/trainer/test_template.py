@@ -83,8 +83,14 @@ def variants(skill: str, **options) -> list[dict]:
 
 @pytest.fixture(scope="module")
 def ports() -> engine.Build:
+    """The drills' ports alone, out of a build of every template."""
     built = engine.build(cache=None, processes=4)
     assert built.failures == []
+    ported = {
+        skill: [item for item in items if item["origin"]["kind"] == "drill"]
+        for skill, items in built.variants.items()
+    }
+    built.variants = {skill: items for skill, items in ported.items() if items}
     return built
 
 
