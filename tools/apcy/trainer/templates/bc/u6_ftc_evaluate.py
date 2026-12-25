@@ -900,7 +900,9 @@ def _written_as_g(q) -> str:
         value = body(x=x) if match[1] else mpmath.quad(lambda t: body(x=t), [0, x])
         return rf"\left({mpmath.nstr(value, 30)}\right)"
 
-    truth = mpmath.quad(lambda t: body(x=t), [1, 2])
+    wanted = re.search(r"\\int_\{1\}\^\{2\} (.*)\\,dx", plain_text(q.stem[1:]))
+    target = mathread.read_expr(wanted[1])
+    truth = mpmath.quad(lambda t: target(x=t), [1, 2])
     right = []
     for name, content in q.options.items():
         value = mathread.read_expr(re.sub(r"g(')?\((\d+)\)", at, content[0]["tex"]))()

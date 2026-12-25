@@ -59,25 +59,25 @@ items:
     long_description: The horizontal axis x runs from 0 to 7 and the vertical axis from −3 to 3. The graph of the derivative of f is made of straight segments through the points (0, 2), (3, 2), (5, −2) and (7, 0).
     caption: The graph of the derivative of f.
   - type: paragraph
-    text: The graph shows \(f'\), and \(f(0) = 3\).
+    text: The graph shows \(f'\), and \(f(0) = 5\).
   - type: paragraph
     text: What is \(f(7)\)?
   answer:
     kind: numeric
     accept:
-    - '7'
+    - '9'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '4', trap: lower-value, feedback: This is the change in \(f\). Add \(f(0) = 3\).}
-    - {value: '13', feedback: Area below the axis was counted as positive.}
-    - {value: '3', trap: no-antiderivative, feedback: 'This adds the height of \(f''\) at 7, which is 0, to \(f(0)\). Add the area under \(f''\).'}
+    - {value: '4', trap: lower-value, feedback: This is the change in \(f\). Add \(f(0) = 5\).}
+    - {value: '15', feedback: Area below the axis was counted as positive.}
+    - {value: '5', trap: no-antiderivative, feedback: 'This adds the height of \(f''\) at 7, which is 0, to \(f(0)\). Add the area under \(f''\).'}
   explanation:
   - type: paragraph
     text: \(f(7)\) is \(f(0)\) plus the signed area under \(f'\).
   - type: math-display
-    tex: f(7) = 3 + (6 + 1 - 1 - 2) = 7
+    tex: f(7) = 5 + (6 + 1 - 1 - 2) = 9
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u6_ftc_evaluate:s02'}
 - id: bc-u6-ftc-evaluate-s03
