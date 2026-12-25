@@ -17,6 +17,8 @@ export interface StartScreenProps {
   /** The set length to offer, in minutes: the remembered one. */
   minutes: number;
   notice?: ComponentChildren;
+  /** Continue has been tapped and its set is not on screen yet. */
+  resuming?: boolean;
   onMinutes(minutes: number): void;
   onStart(): void;
   onContinue(): void;
@@ -46,7 +48,7 @@ export function SetLengths({ values, minutes, onMinutes, label }: { values: read
 }
 
 /** Start: one tap begins a set of the remembered length, or goes on with the interrupted one. */
-export function StartScreen({ state, index, open, now, minutes, notice, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
+export function StartScreen({ state, index, open, now, minutes, notice, resuming, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
   const view = outlook(state, index, now);
   const start = startWords(view, minutes);
   const lead = start ? leadWords(view, now) : emptyWords(state, index);
@@ -55,7 +57,9 @@ export function StartScreen({ state, index, open, now, minutes, notice, onMinute
   // Nothing to tap yet: Continue would come up where Start had just been.
   if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" notice={notice} />;
   return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>
-    {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open, index)} onClick={onContinue} /></div> : null}
+    {open ? <div class="SetBlock SetBlock--main" aria-busy={resuming}>
+      <SetButton words={resuming ? { ...resumeWords(open, index), action: startText.resuming } : resumeWords(open, index)} onClick={onContinue} />
+    </div> : null}
     {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
       <SetButton words={start} onClick={onStart} />
       <SetLengths values={SET_MINUTES} minutes={minutes} onMinutes={onMinutes} label={startText.length} />

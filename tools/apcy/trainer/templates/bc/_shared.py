@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib
 import itertools
+import operator
 import re
 import sys
 from collections.abc import Callable, Sequence
@@ -17,6 +18,7 @@ from random import Random
 
 import mpmath
 
+from apcy.package import canonical_json
 from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
@@ -50,6 +52,23 @@ def drawn(families: Sequence[Callable], rng: Random, level: str) -> Draft:
         except Reject:
             continue
     raise Reject(f"{level}: {family.__name__} gives nothing")
+
+
+def unprinted(family: Callable) -> Callable:
+    """The family, redrawn where its typed key is a whole number that the question prints, since a
+    student could then copy it."""
+
+    def draw(rng: Random) -> Draft:
+        draft = family(rng)
+        if isinstance(draft.answer, Numeric):
+            value = Fraction(draft.answer.accept)
+            text = re.sub(r"\^\{?-?\d+\}?", "", canonical_json(list(draft.stem)).decode())
+            if value.denominator == 1 and str(abs(value.numerator)) in re.findall(r"\d+", text):
+                raise Reject("the key is printed in the question")
+        return draft
+
+    draw.__name__ = family.__name__
+    return draw
 
 
 def nonzero(rng: Random, low: int, high: int) -> int:
@@ -204,10 +223,16 @@ def _ties(values: list) -> list[int]:
     ]
 
 
-def ranked(rng: Random, key: str, mistakes: Sequence[tuple]) -> list:
+def ranked(
+    rng: Random, key: str, mistakes: Sequence[tuple], prefer: Callable | None = None
+) -> list:
     """Three of the slips ``(tex, feedback, trap)``, picked so that no rule of guessing finds the
     key: its places by size, length, shared parts, nearness to the average and ties are drawn
-    first. For options that are numbers."""
+    first. For options that are numbers.
+
+    ``prefer`` takes the place of the draw by size: it gets the four values and the four
+    formulas, the key's first, and gives a rank, or None to refuse the set. Only the sets of the
+    lowest rank are then compared."""
     size = mathread.read_expr(key)()
     seen, below, above = [size], [], []
     for row in mistakes:
@@ -215,15 +240,31 @@ def ranked(rng: Random, key: str, mistakes: Sequence[tuple]) -> list:
         if not any(mathread.close(value, other) for other in seen):
             seen.append(value)
             (below if value < size else above).append((value, row))
+
+    def around(place: int) -> list:
+        """The threes with ``place`` wrong values below the key."""
+        return [
+            [*low, *high]
+            for low in itertools.combinations(below, place)
+            for high in itertools.combinations(above, 3 - place)
+        ]
+
+    def rank(triple: list):
+        values = [float(size), *(float(value) for value, _ in triple)]
+        return prefer(values, [key, *(row[0] for _, row in triple)])
+
     places = [n for n in range(4) if n <= len(below) and 3 - n <= len(above)]
     if not places:
         raise Reject("fewer than three different wrong options")
-    place = rng.choice(places)
-    triples = [
-        [*low, *high]
-        for low in itertools.combinations(below, place)
-        for high in itertools.combinations(above, 3 - place)
-    ]
+    if prefer is None:
+        triples = around(rng.choice(places))
+    else:
+        found = [(rank(triple), triple) for place in places for triple in around(place)]
+        found = [(at, triple) for at, triple in found if at is not None]
+        if not found:
+            raise Reject("no three slips are wanted")
+        best = min(at for at, _ in found)
+        triples = [triple for at, triple in found if at == best]
     rng.shuffle(triples)
     wanted = [rng.randrange(4) for _ in range(4)]
 
@@ -254,12 +295,13 @@ def chosen(
     why: str,
     explanation: list,
     identity: str | None = None,
+    prefer: Callable | None = None,
 ) -> Draft:
     """A choice among numbers in TeX: the key and three slips picked by ``ranked``."""
     stem = [paragraph(block) if isinstance(block, str) else block for block in stem]
     return Draft(
         stem=stem,
-        answer=distract.choices(key, ranked(rng, key, mistakes), why=why, show=math),
+        answer=distract.choices(key, ranked(rng, key, mistakes, prefer), why=why, show=math),
         explanation=explanation,
         identity=identity or plain_text(stem),
     )
@@ -475,6 +517,164 @@ def solve_statement(q: Printed) -> list[str]:
     return right
 
 
+# -- formulas as options ----------------------------------------------------
+
+SAMPLE_POINTS = (0.37, 0.81, 1.23, 1.9, 2.6, 3.4, 4.7, -0.55, -1.3, -2.9)
+
+
+def values_at(function: Callable, points: Sequence = SAMPLE_POINTS) -> list:
+    """The function at each point, with None where it is not defined there."""
+    found = []
+    for x in points:
+        try:
+            found.append(function(mpmath.mpf(str(x))))
+        except (ValueError, ZeroDivisionError):
+            found.append(None)
+    return found
+
+
+def agree(first: Callable, second: Callable, points: Sequence = SAMPLE_POINTS) -> bool:
+    """Whether two functions take the same values where the first is defined."""
+    pairs = [
+        (a, b) for a, b in zip(values_at(first, points), values_at(second, points)) if a is not None
+    ]
+    if len(pairs) < 3:
+        raise ValueError("too few points to compare")
+    return all(b is not None and mathread.close(a, b) for a, b in pairs)
+
+
+def formula_choice(
+    rng: Random,
+    stem: list,
+    key: str,
+    mistakes: Sequence[tuple],
+    why: str,
+    explanation: list,
+    identity: str | None = None,
+) -> Draft:
+    """A choice among formulas in x: the key and three slips ``(tex, feedback, trap)`` that differ
+    from it and from each other as functions."""
+    seen = [function_of_x(key)]
+    kept = []
+    for row in mistakes:
+        function = function_of_x(row[0])
+        if not any(agree(other, function) for other in seen):
+            seen.append(function)
+            kept.append(row)
+    stem = [paragraph(block) if isinstance(block, str) else block for block in stem]
+    return Draft(
+        stem=stem,
+        answer=distract.choices(tidy(key), kept, why=why, show=math, rng=rng),
+        explanation=explanation,
+        identity=identity or plain_text(stem),
+    )
+
+
+def formula_options(q: Printed, truth: Callable, points: Sequence = SAMPLE_POINTS) -> list[str]:
+    """The options whose formula in x equals ``truth``: the solver of a ``formula_choice``."""
+    right = []
+    for identifier, content in q.options:
+        (block,) = content
+        if agree(truth, function_of_x(block["tex"]), points):
+            right.append(identifier)
+    return right
+
+
+# -- functions defined by cases ---------------------------------------------
+
+
+def cases(rows: Sequence[tuple[str, str]], name: str = "f") -> str:
+    """A definition by cases from rows ``(formula, condition)``."""
+    body = r" \\ ".join(f"{formula} & {condition}" for formula, condition in rows)
+    return rf"{name}(x) = \begin{{cases}} {body} \end{{cases}}"
+
+
+def read_cases(tex: str) -> tuple[str, list[tuple[str, str]]]:
+    """A printed definition by cases as its name and rows ``(formula, condition)``."""
+    found = match(r"(\w)\(x\) = \\begin\{cases\} (.*) \\end\{cases\}", tex)
+    rows = [tuple(part.strip() for part in row.split("&")) for row in found[2].split(r"\\")]
+    if any(len(row) != 2 for row in rows):
+        raise ValueError("a row that is not a formula and a condition")
+    return found[1], rows
+
+
+def holds(condition: str, x) -> bool:
+    """Whether x meets a printed condition such as ``x < 2``, ``x \\ne 2`` or ``0 \\le x < 3``."""
+    signs = {"<": "lt", r"\le": "le", ">": "gt", r"\ge": "ge", "=": "eq", r"\ne": "ne"}
+    parts = condition.split()
+    if len(parts) not in (3, 5):
+        raise ValueError(f"a condition this does not know: {condition!r}")
+    for i in range(0, len(parts) - 2, 2):
+        left, sign, right = parts[i : i + 3]
+        a, b = (x if term == "x" else mpmath.mpf(term) for term in (left, right))
+        if not getattr(operator, signs[sign])(a, b):
+            return False
+    return True
+
+
+def by_cases(rows: Sequence[tuple[str, str]], **constants) -> Callable:
+    """The function that rows of cases define; a value of x in no row is outside its domain, and
+    so is one in two rows."""
+    pieces = [(mathread.read_expr(formula), condition) for formula, condition in rows]
+
+    def function(x):
+        found = [expr for expr, condition in pieces if holds(condition, x)]
+        if len(found) != 1:
+            raise ValueError(f"{len(found)} rows hold here")
+        return found[0](x=x, **constants)
+
+    return function
+
+
+# -- graphs of straight segments, read from their long description -----------
+
+
+def segments(description: str) -> list[tuple]:
+    """The pieces a figure's long description states, as ``(x1, y1, x2, y2, left, right)`` where
+    ``left`` and ``right`` say whether that end belongs to the graph."""
+    text = description.replace("−", "-")
+    end = r"\((-?\d+), (-?\d+)\)"
+    said = r"(?:(closed|open) at its {} end)"
+    found = []
+    for part in text.split(": ", 1)[1].rstrip(".").split("; "):
+        if single := re.fullmatch(rf"a single closed point at {end}", part):
+            x, y = (Fraction(v) for v in single.groups())
+            found.append((x, y, x, y, True, True))
+            continue
+        row = match(
+            rf"from {end} to {end}(?:, {said.format('left')}(?: and {said.format('right')})?)?"
+            rf"(?:, {said.format('right')})?",
+            part,
+        )
+        ends = [Fraction(v) for v in row.groups()[:4]]
+        left, right, alone = row.groups()[4:]
+        found.append((*ends, left != "open", (right or alone) != "open"))
+    return found
+
+
+def graph_value(pieces: list, x) -> Fraction | None:
+    """The value of the graph at x, or None where it has none."""
+    found = set()
+    for x1, y1, x2, y2, left, right in pieces:
+        if x1 < x < x2:
+            found.add(y1 + (y2 - y1) * (x - x1) / (x2 - x1))
+        else:
+            found |= {
+                y for at_, y, drawn_ in ((x1, y1, left), (x2, y2, right)) if at_ == x and drawn_
+            }
+    if len(found) > 1:
+        raise ValueError("two values at one point")
+    return found.pop() if found else None
+
+
+def graph_side(pieces: list, x, side: int) -> Fraction | None:
+    """The limit of the graph at x from one side (-1 left, 1 right), or None off the graph."""
+    for x1, y1, x2, y2, _, _ in pieces:
+        if x1 < x2 and (x1 < x <= x2 if side < 0 else x1 <= x < x2):
+            return y1 + (y2 - y1) * (x - x1) / (x2 - x1)
+    return None
+
+
 # -- guessing ---------------------------------------------------------------
 
 PLACES = ("smallest", "second smallest", "second largest", "largest")
@@ -489,7 +689,8 @@ def _number(content) -> float | None:
     if tex is None or "infty" in tex:
         return None
     try:
-        return float(mathread.read_expr(tex)())
+        expr = mathread.read_expr(tex)
+        return None if expr.variables else float(expr())
     except ValueError:
         return None
 
@@ -537,7 +738,11 @@ def _guesses(options: list) -> dict[str, list[int]]:
 
 
 def measure(family: Callable, draws: int = 800) -> dict[str, float]:
-    """The percent of one choice family's draws that each rule of guessing wins."""
+    """The percent of one choice family's draws that each rule of guessing wins.
+
+    An option that holds a variable, such as a derivative in x, has no value. The rules about
+    values pick nothing in such a draw, which counts as a blind guess, and the rules about length
+    and shared parts still measure it."""
     wins, made = {}, 0
     for seed in range(20 * draws):
         try:

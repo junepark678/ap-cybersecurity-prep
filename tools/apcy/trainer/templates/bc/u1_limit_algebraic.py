@@ -9,6 +9,9 @@ of ``_shared`` read only the printed formula and approach the point numerically,
 up to 200 digits. A numeric approach proves no limit: it relies on what these formulas are,
 quotients of polynomials, roots and absolute values. Limits at infinity belong to
 ``bc-u1-asymptotes``.
+
+``_cancel_under_bars`` is marked hard, and a blind solver found it easy: count it as medium. The
+other family of its level is the hard one.
 """
 
 from __future__ import annotations

@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u2-product-quotient
+rev: 1
+title: Product and quotient rules
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'Look at how the function is built: is the last step a multiplication or a division? A product needs \((uv)'' = u''v + uv''\). A quotient needs \(\left(\frac{u}{v}\right)'' = \frac{u''v - uv''}{v^{2}}\).'
+  - type: paragraph
+    text: 'For trigonometric factors: \(\tan'' = \sec^{2}\), \(\sec'' = \sec \tan\), \(\cot'' = -\csc^{2}\), \(\csc'' = -\csc \cot\).'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Differentiate \(f(x) = x^{2} \tan x\).'
+    steps:
+      - do: [{type: paragraph, text: 'It is a product with \(u = x^{2}\) and \(v = \tan x\).'}]
+        why: 'The last step is a multiplication.'
+      - do: [{type: paragraph, text: '\(u'' = 2x\) and \(v'' = \sec^{2} x\).'}]
+        why: 'Each factor is differentiated on its own.'
+      - do: [{type: paragraph, text: 'Add: \(f''(x) = 2x \tan x + x^{2} \sec^{2} x\).'}]
+        why: 'The product \(u''v''\) does not appear.'
+    answer: [{type: paragraph, text: '\(2x \tan x + x^{2} \sec^{2} x\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find the slope of \(g(x) = \frac{x + 1}{x^{2} + 3}\) at \(x = 1\).'
+    steps:
+      - do: [{type: paragraph, text: 'With \(u = x + 1\) and \(v = x^{2} + 3\): \(u'' = 1\), \(v'' = 2x\).'}]
+        why: 'Write the four pieces before you put them together.'
+      - do: [{type: paragraph, text: '\(g''(x) = \frac{(x^{2} + 3) - (x + 1)(2x)}{(x^{2} + 3)^{2}}\).'}]
+        why: 'The order matters, and the bottom is squared.'
+      - do: [{type: paragraph, text: 'At 1: \(\frac{4 - 4}{16} = 0\).'}]
+        why: 'Put the number in after differentiating.'
+    answer: [{type: paragraph, text: '0'}]
+traps:
+  - id: derivative-of-each
+    wrong: 'Differentiate the factors or the top and bottom separately and combine those.'
+    right: 'Use \(u''v + uv''\) for a product and \(\frac{u''v - uv''}{v^{2}}\) for a quotient.'
+  - id: quotient-order
+    wrong: 'Swap the order in the top of the quotient rule, or add its two terms.'
+    right: 'Start with the derivative of the top, and subtract.'
+  - id: bottom-not-squared
+    wrong: 'Leave the bottom as it is, or square each of its terms.'
+    right: 'The bottom is the whole old bottom, squared.'
+  - id: factor-derivative
+    wrong: 'Get one of the derivatives wrong: a sign, the exponent, or a term left out.'
+    right: 'Write \(u''\) and \(v''\) down first, then check each.'
+checks: [bc-u2-product-quotient-s01, bc-u2-product-quotient-s03]
+see_also: []
