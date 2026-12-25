@@ -1017,3 +1017,23 @@ def test_120_templates_in_time(tmp_path):
         print(json.dumps({"run": label, "seconds": round(took, 1), "items": total, "load": load}))
         assert built.failures == [] and total == 120 * engine.COUNT * 5 // 2
         assert took <= limit, f"{label}: {took:.1f}s over {limit}s at load {load}"
+
+
+def test_a_printed_decimal_is_exact():
+    """A value with more than six significant digits is printed in full."""
+    from fractions import Fraction
+
+    from apcy.trainer.templates.bc._shared import decimal
+
+    cases = {
+        Fraction(1234567, 2): "617283.5",
+        Fraction(-4000001, 8): "-500000.125",
+        Fraction(1, 2**10): "0.0009765625",
+        Fraction(-3, 4): "-0.75",
+        Fraction(12345678): "12345678",
+    }
+    for value, printed in cases.items():
+        assert decimal(value) == printed
+        assert Fraction(decimal(value)) == value
+    with pytest.raises(engine.Reject):
+        decimal(Fraction(1, 3))

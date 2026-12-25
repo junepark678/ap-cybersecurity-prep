@@ -28,7 +28,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import drawn, terminates, typed
+from apcy.trainer.templates.bc._shared import decimal, drawn, terminates, typed
 
 INTEGRAL_IS = "Which of these is this integral?"
 EQUAL_TO = "Which integral is equal to this one?"
@@ -266,8 +266,7 @@ def value_typed(
         raise Reject("an awkward value")
     unread(key, printed, mistakes)
     draft = typed(stem, key, mistakes, steps, identity=identity)
-    decimal = f"{key.numerator / key.denominator:g}"
-    return replace(draft, answer=replace(draft.answer, accept=decimal))
+    return replace(draft, answer=replace(draft.answer, accept=decimal(key)))
 
 
 # -- solving ----------------------------------------------------------------

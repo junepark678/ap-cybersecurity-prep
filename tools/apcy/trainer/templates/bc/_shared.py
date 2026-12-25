@@ -95,7 +95,10 @@ def decimal(value) -> str:
         return str(value.numerator)
     if not terminates(value):
         raise Reject("no decimal")
-    return f"{float(value):g}"
+    places = next(n for n in itertools.count(1) if (value * 10**n).denominator == 1)
+    digits = str(int(abs(value) * 10**places)).rjust(places + 1, "0")
+    sign = "-" if value < 0 else ""
+    return f"{sign}{digits[:-places]}.{digits[-places:]}"
 
 
 def bracket(tex: str) -> str:
