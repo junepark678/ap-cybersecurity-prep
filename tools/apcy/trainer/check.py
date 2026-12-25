@@ -119,7 +119,7 @@ PLACES = Fraction(1, 1000)  # how near three decimal places come
 FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
-# Hand-written questions for a Reading and Writing skill; Words in Context has its own (ADR 0010, C37)
+# Hand-written questions for a Reading and Writing skill, and for Words in Context (ADR 0010, C37)
 RW_TARGET = 120
 RW_TARGETS = {"sat-rw-c-01": 150}
 LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
