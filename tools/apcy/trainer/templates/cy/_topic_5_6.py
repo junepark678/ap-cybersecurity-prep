@@ -191,6 +191,14 @@ def _s41(q) -> str:
     return _option(q, rf"^Row {_only(found)}$")
 
 
+def _s43(q) -> str:
+    """The written file that the script's list does not name."""
+    text = plain_text(q.passage)
+    listed = re.findall(r"\w+\.\w{3}", re.search(r"The list names (.+?)\.(?:\n|$)", text)[1])
+    written = re.findall(r"\w+\.\w{3}", text.split("writes to")[1])
+    return _option(q, rf"^{_only([name for name in written if name not in listed])}$")
+
+
 CHECKS = {
     "s13": _s13,
     "s16": _s16,
@@ -204,4 +212,5 @@ CHECKS = {
     "s38": _s38,
     "s39": _s39,
     "s41": _s41,
+    "s43": _s43,
 }

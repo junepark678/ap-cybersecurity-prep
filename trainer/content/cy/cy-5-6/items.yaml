@@ -424,7 +424,7 @@ items:
     est_seconds: 85
     tags: {lo: ["5.6.A"], code: "3.D"}
     passage:
-      - {type: paragraph, text: "A bike shop added one invented customer to its customer list. The entry’s email address is a string of random letters on the shop’s own server, written down nowhere else. This week that address received an advertisement from a tire seller the shop has never dealt with."}
+      - {type: paragraph, text: "A bike shop added one invented customer to its customer list. The entry’s email address is a string of random letters that the shop has written down in that list and nowhere else. This week that address received an advertisement from a tire seller the shop has never dealt with."}
     stem:
       - {type: paragraph, text: "What is the best reading of this?"}
     answer:
@@ -433,19 +433,19 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "At least one customer entry has reached someone outside"}]
+          content: [{type: paragraph, text: "Somebody outside the shop now has an entry from the list"}]
           feedback: "The address is in one place, so a message to it means that entry got out of the list."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The customer list was copied at some time in the past week"}]
+          content: [{type: paragraph, text: "Somebody copied the list at some time in the past week"}]
           feedback: "The date of an advertisement is the date it was sent. The entry may have left long before."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A member of the shop’s staff passed the list to the seller"}]
+          content: [{type: paragraph, text: "Somebody on the shop’s staff sold the list to the seller"}]
           feedback: "Who took it is not shown. An intruder, a lost laptop or a former worker would leave the same trace."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "One advertisement is too little to tell anything about it"}]
+          content: [{type: paragraph, text: "Nobody can tell anything yet from one advertisement"}]
           feedback: "One message is enough here: advertisers can guess common addresses, but not random letters written down nowhere else."
     explanation:
       - {type: paragraph, text: "An invented entry that nobody uses works as a decoy inside the data. Mail to it shows that the entry left the shop, though not who took it or when."}
@@ -675,8 +675,8 @@ items:
           trap: detector-blind-spot
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Security will find it at the next review of the logs"}]
-          feedback: "The alert has already reached them, so they do not have to wait for a review."
+          content: [{type: paragraph, text: "Security has yet to hear of it"}]
+          feedback: "The alert reached them within seconds."
     explanation:
       - {type: paragraph, text: "Detecting a transfer and preventing it are separate actions. This rule gives early warning, so people can respond, but the copy has already left."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -906,7 +906,7 @@ items:
           feedback: "Ordinary marking would still change the digest each day, so the report would say the same thing."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Run the comparison after each lesson instead of each night"}]
+          content: [{type: paragraph, text: "Compare the digests after each lesson instead"}]
           feedback: "Each lesson adds marks, so each run would report a change."
           trap: detector-blind-spot
         - id: d
@@ -989,12 +989,12 @@ items:
           feedback: "A baseline stays good while the file is meant to stay the same. Age does not change a digest."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A shorter value means that the file has lost some contents"}]
-          feedback: "A hash has the same length whatever the size of the file. The length here comes from the algorithm."
+          content: [{type: paragraph, text: "A Mac works out digests in its own way, so they differ"}]
+          feedback: "SHA-256 gives the same value on any computer. The difference here is the algorithm."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The command encrypted the file before working out its value"}]
-          feedback: "shasum reads the file and prints a digest. It encrypts nothing."
+          content: [{type: paragraph, text: "A new value should be checked against a backup first"}]
+          feedback: "A backup can show what changed, but values from two algorithms have not shown that anything did."
     explanation:
       - {type: paragraph, text: "Two digests can be compared when both come from one algorithm. A 64-character value and a 40-character value do not."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1055,23 +1055,22 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Keep the decoy and the weekly log reading as they are"}]
+          content: [{type: paragraph, text: "Keep the decoy where it is and carry on as before"}]
           feedback: "Nobody should be opening a decoy, so a quiet one that still works is doing its job."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Keep the decoy, and drop the log reading while it is quiet"}]
-          feedback: "A quiet decoy says nothing about the real files, which the log reading still covers."
-          trap: detector-blind-spot
+          content: [{type: paragraph, text: "Move the decoy into the folder that staff open each day"}]
+          feedback: "Staff would set it off in ordinary work, and its alerts would soon be ignored."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Drop the decoy, and give its time to the weekly log reading"}]
+          content: [{type: paragraph, text: "Drop the decoy and give the time to the weekly log reading"}]
           feedback: "A decoy that nobody has touched is not a useless one. It costs little and would report the first visit."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Put real card numbers in the decoy so that it draws a visitor"}]
-          feedback: "Real numbers would give an intruder something to steal. A decoy holds invented data."
+          content: [{type: paragraph, text: "Replace it with a new decoy under a more tempting name"}]
+          feedback: "Quiet is no sign that the name has failed. Nothing shows that anyone has seen it and passed it by."
     explanation:
-      - {type: paragraph, text: "Silence is the ordinary state of a decoy. It tells nothing about other files, so the log reading stays too."}
+      - {type: paragraph, text: "Silence is the ordinary state of a decoy that nobody has a reason to open. It was tested, so there is nothing to mend."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1330,7 +1329,7 @@ items:
           feedback: "The extra entries would be deleted after 7 days like the others."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Compare the records’ digests on the first"}]
+          content: [{type: paragraph, text: "Compare digests on the first"}]
           feedback: "A digest comparison does not show who opened a record."
           trap: detector-blind-spot
     explanation:
@@ -1628,42 +1627,34 @@ items:
     est_seconds: 45
     tags: {lo: ["5.6.C"], code: "3.C"}
     passage:
-      - {type: paragraph, text: "A copy of a moving company’s payroll files starts at 10 p.m. and runs for an hour. The company’s detectors:"}
-      - type: list
-        style: unordered
-        items:
-          - "Automated log analysis: runs at midnight."
-          - "Server copy rule: emails within a minute of a payroll file being copied."
-          - "Digest check: runs at 6 a.m."
-          - "Audit log: a clerk reads it at noon."
+      - {type: paragraph, text: "A gallery’s nightly script takes a digest of each file named on its list and compares it with the value saved there. The list names home.htm, hours.htm, map.png and logo.png."}
+      - {type: paragraph, text: "One evening an intruder writes to four files in the web folder: logo.png, offer.htm, hours.htm and map.png."}
     stem:
-      - {type: paragraph, text: "Which of them reports the copy while it is still running?"}
+      - {type: paragraph, text: "Which of them will the night’s report leave out?"}
     answer:
       kind: choice
       order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Automated log analysis"}]
-          feedback: "It is automated, but a run at midnight comes an hour after the copy has ended."
-          trap: detector-blind-spot
+          content: [{type: paragraph, text: "logo.png"}]
+          feedback: "logo.png is on the list, so its new digest will not match."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "The server copy rule"}]
-          feedback: "It reports within a minute, while most of the hour remains."
+          content: [{type: paragraph, text: "offer.htm"}]
+          feedback: "offer.htm is not on the list, so no digest of it is taken or compared."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The digest check"}]
-          feedback: "Copying changes no file, and the check runs hours later."
-          trap: detector-blind-spot
+          content: [{type: paragraph, text: "hours.htm"}]
+          feedback: "hours.htm is on the list, so the change shows as a mismatch."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The audit log"}]
-          feedback: "A reading at noon comes long after the copy has ended."
+          content: [{type: paragraph, text: "map.png"}]
+          feedback: "map.png is on the list. A picture has a digest like any other file."
     explanation:
-      - {type: paragraph, text: "An early warning depends on when a detector speaks. Being automated does not make it speak during the event."}
+      - {type: paragraph, text: "The script looks where its list sends it. A file outside the list is not compared, so a report can be silent about it."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_6:s43"}
 
   - id: cy-5-6-s44
     rev: 1
