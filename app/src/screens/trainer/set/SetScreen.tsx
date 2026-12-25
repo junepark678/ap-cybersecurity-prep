@@ -176,7 +176,7 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
       <div class="TrainerSet__buttons">
         {shown || failed ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
         <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-disabled={unsaved || saving || (!item && !failed) || undefined}
-          data-idle={!locked && !failed && !answered ? '' : undefined}
+          data-idle={item && !locked && !answered ? '' : undefined}
           onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
           {failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : finish ? setText.finish : setText.next}
         </button>

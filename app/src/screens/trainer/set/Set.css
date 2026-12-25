@@ -24,7 +24,8 @@
   .TrainerPassage { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--trainer-rule);
     --type-reading: var(--trainer-reading); --line-stem: var(--trainer-reading-line); }
   .TrainerSet .TrainerPassage .Blocks { font-family: var(--font-reading); }
-  .TrainerQuestion { min-width: 0; }
+  /* Holds the announcer, which would else reach out of the page that scrolls. */
+  .TrainerQuestion { position: relative; min-width: 0; }
 
   .TrainerChoices { display: grid; gap: 12px; margin-top: 20px; }
   .TrainerChoiceRow { --outline: var(--trainer-edge-ink); --line: 1px; position: relative; min-width: 0; border-radius: var(--trainer-radius-small);

@@ -70,6 +70,7 @@ async function expectFits(page: Page) {
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
   expect(problems).toEqual({ wide: [], small: [] });
+  expect(await page.locator('.Trainer').evaluate(frame => [frame.scrollTop, frame.scrollHeight - frame.clientHeight]), 'only the page scrolls, not its frame').toEqual([0, 0]);
 }
 
 /** How much of the element shows in the page above its buttons, from 0 to 1. */
@@ -352,7 +353,7 @@ test('options keep their order and the entry comes back after a reload, and the 
 
 test('the answer is stored before the verdict, and a double tap or a held Enter records one answer', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE, LONG, SHORT, FORMULA]);
-  await page.evaluate(() => { window.trainerSet!.delay = 900; });
+  await page.evaluate(() => { window.trainerSet!.delay = 2500; });
   await option(page, 'b').click();
   await check(page).dblclick();
   await expect(next(page), 'a slow save is named').toHaveText(setText.saving);
