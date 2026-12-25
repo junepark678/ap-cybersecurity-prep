@@ -1,17 +1,18 @@
 r"""Variants for Calculus BC, ``bc-u3-rule-selection``: which rule comes first, and rules combined.
 
-``t1`` shows a formula and asks which rule is applied first, and why. The answer is the last step
-in computing the formula: easy formulas nest one thing at most, medium ones nest a second rule,
-hard ones three. Half the formulas use named functions and half unnamed ``f`` and ``g``.
-``t2`` needs
-two rules together: a value from a table, typed, or the expression for h'(x) with unnamed ``f``
-and ``g``. ``chain`` alone is ``bc-u3-chain`` and ``product and quotient`` alone are
+``t1`` shows a formula and asks which rule is applied first, and why, or from medium on which rules
+are needed in order from the outside in. The answer to the first is the last step in computing the
+formula; the second shows one of four ways to nest the same parts. Half the formulas use named
+functions and half unnamed ``f`` and ``g``. ``t2`` needs two rules together: a value from a table,
+typed, or h'(x) with unnamed ``f`` and ``g``, or from medium on f'(x) with named functions. An
+expression question holds the derivatives of four related functions, one of which is asked.
+``chain`` alone is ``bc-u3-chain`` and ``product and quotient`` alone are
 ``bc-u2-product-quotient``, so every ``t2`` question joins two of them or adds a sum.
 
-The solvers read only the print. ``t1`` parses the formula and looks at its outermost operation,
-with unnamed functions read as opaque ones. ``t2`` differentiates numerically: a table is turned
-into the polynomials that pass through its values with its slopes, and an expression in f and g is
-tried with two fixed functions at three points.
+The solvers read only the print. ``t1`` parses the formula and finds its outermost operation, or
+walks all of them, with unnamed functions read as opaque ones. ``t2`` differentiates numerically: a
+table is turned into the polynomials that pass through its values with its slopes, an expression in
+f and g is tried with two fixed functions at three points, and a named function at three points.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from random import Random
 
 import mpmath
 
-from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -37,7 +38,9 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._shared import bracket, tidy, typed, work
+from apcy.trainer.templates.bc._b549_draw import Asked, asked, group, over, shown
+from apcy.trainer.templates.bc._b549_read import when_asked
+from apcy.trainer.templates.bc._shared import bracket, tidy, typed
 
 SKILL = "bc-u3-rule-selection"
 AUTHOR = "sonnet-5.6"
@@ -546,7 +549,147 @@ def _check_print(draft: Draft) -> None:
         raise Reject("unclear print") from None
 
 
+# -- t1 from medium on: which rules, in which order ----------------------------
+
+# Four ways to nest the same parts. Every option is the order of one of them, and one is printed,
+# drawn evenly. Each formula keeps to the one order it stands for.
+
+ORDER = "Which rules are needed to differentiate it, in order from the outside in?"
+ORDERS = {
+    "medium": (
+        "Product rule, then the chain rule for one factor.",
+        "Chain rule, then the product rule for the inside.",
+        "Quotient rule, then the chain rule for the top.",
+        "Chain rule, then the quotient rule for the inside.",
+    ),
+    "hard": (
+        "Product rule, then the chain rule twice for one factor.",
+        "Chain rule, then the product rule, then the chain rule.",
+        "Quotient rule, then the chain rule twice for the top.",
+        "Chain rule, then the quotient rule, then the chain rule.",
+    ),
+}
+ORDER_SAID = (
+    "That order is for a formula whose last step multiplies two expressions.",
+    r"That order is for one function applied to a product in \(x\).",
+    "That order is for a formula whose last step divides one expression by another.",
+    r"That order is for one function applied to a quotient in \(x\).",
+)
+
+
+def _named_order(rng: Random, level: str) -> list:
+    """Four formulas of named functions, one for each order."""
+    outer, inner = rng.sample(("sin", "cos", "exp", "ln", "sqrt"), 2)
+    n, m, k = rng.randint(2, 6), rng.randint(2, 4), rng.randint(2, 7)
+    if level == "medium":
+        if {outer, inner} == {"exp", "ln"}:
+            raise Reject("the two undo each other")
+        if inner == "sqrt":
+            raise Reject("a root inside can be written as a power")
+        one = Of(outer, Lin(k))
+        return [
+            Mul(P(n), one),
+            Of(outer, Mul(P(n), F(inner))),
+            Div(one, P(n)),
+            Of(outer, Div(F(inner), P(n))),
+        ]
+    inner = rng.choice(("sin", "cos"))
+    if outer == inner:
+        raise Reject("alike")
+    if rng.random() < 0.5:
+        core = rng.choice((P(m), Lin(k)))
+        return [
+            Mul(P(n), Of(outer, Of(inner, core))),
+            Of(outer, Mul(P(n), Of(inner, core))),
+            Div(Of(outer, Of(inner, core)), P(n)),
+            Of(outer, Div(Of(inner, core), P(n))),
+        ]
+    if outer == "exp":
+        raise Reject("a power of e to the kx is one exponential")
+    one = Of(outer, Lin(k))
+    return [
+        Mul(P(n), Up(one, m)),
+        Up(Mul(P(n), one), m),
+        Div(Up(one, m), P(n)),
+        Up(Div(one, P(n)), m),
+    ]
+
+
+def _abstract_order(rng: Random, level: str) -> list:
+    f, g = rng.sample(("f", "g"), 2)
+    n, m, k = rng.randint(2, 6), rng.randint(2, 5), rng.randint(2, 7)
+    if level == "medium":
+        core = rng.choice((P(m), Lin(k)))
+        front = rng.choice((P(n), F(g)))
+        return [
+            Mul(front, Of(f, core)),
+            Of(f, Mul(front, F(g) if front[0] == "pow" else P(n))),
+            Div(Of(f, core), front),
+            Of(f, Div(front, F(g) if front[0] == "pow" else P(n))),
+        ]
+    core = rng.choice((P(m), Lin(k)))
+    if rng.random() < 0.5:
+        return [
+            Mul(P(n), Of(f, Of(g, core))),
+            Of(f, Mul(P(n), Of(g, core))),
+            Div(Of(f, Of(g, core)), P(n)),
+            Of(f, Div(Of(g, core), P(n))),
+        ]
+    one = Of(f, core)
+    return [
+        Mul(P(n), Up(one, m)),
+        Up(Mul(P(n), one), m),
+        Div(Up(one, m), P(n)),
+        Up(Div(one, P(n)), m),
+    ]
+
+
+def _order_form(level: str, rng: Random) -> Draft:
+    named = rng.random() < 0.5
+    trees = (_named_order if named else _abstract_order)(rng, level)
+    head, intro = ("f(x)", INTRO_NAMED) if named else ("h(x)", INTRO_ABSTRACT)
+    which = rng.randrange(4)
+    formula = tidy(f"{head} = {show(trees[which])}")
+    if named:
+        try:
+            mathread.read_expr(formula.split(" = ", 1)[1])
+        except mathread.ReadError:
+            raise Reject("unclear print") from None
+    sentences = ORDERS[level]
+    why = f"The last step {step(trees[which])}, and the rest follows from the inside of it."
+    options = []
+    for place, text in enumerate(sentences):
+        if place == which:
+            options.append(Option(paragraph(text), why, True))
+            continue
+        # A quotient taken for a product is a slip of shape; a product taken for a composite is
+        # the mix-up the sheet names.
+        composite = (place % 2) != (which % 2)
+        options.append(
+            Option(
+                paragraph(text),
+                f"{ORDER_SAID[place]} Here the last step {step(trees[which])}.",
+                False,
+                "composite-or-product" if composite else "rule-shape",
+            )
+        )
+    return Draft(
+        stem=[paragraph(intro), math(formula, display=True), paragraph(ORDER)],
+        answer=Choices(tuple(options)),
+        explanation=[
+            paragraph(
+                "Work from the outside in: find the last step, apply its rule, then look inside "
+                "the parts it leaves."
+            ),
+            paragraph(f"{why} {sentences[which]}"),
+        ],
+        identity=formula,
+    )
+
+
 def _first_rule(rng: Random, level: str) -> Draft:
+    if level != "easy" and rng.random() < 0.5:
+        return _order_form(level, rng)
     families = (partial(_named_form, level), partial(_abstract_form, level))
     return rng.choice(families)(rng)
 
@@ -880,8 +1023,8 @@ def _times(first: list, second: list) -> list:
     return [(c1 * c2, (*f1, *f2))]
 
 
-def symbolic(node, slips: frozenset) -> list:
-    """The derivative of a tree, as printed terms, with the slips named."""
+def symbolic(node) -> list:
+    """The derivative of a tree, as printed terms."""
     kind = node[0]
     if kind == "x":
         return [(1, ())]
@@ -889,52 +1032,28 @@ def symbolic(node, slips: frozenset) -> list:
         return []
     if kind == "pow":
         n = node[1]
-        lowered = n if "pow-kept" in slips else n - 1
-        return [(n, (mathwrite.power("x", lowered),) if lowered else ())]
+        return [(n, (mathwrite.power("x", n - 1),) if n > 1 else ())]
     if kind == "lin":
         return [(node[1], ())]
     if kind == "of":
         name, inner = node[1], node[2]
-        at = "x" if "at-x" in slips else text_of(inner)
-        if "into" in slips and inner[0] not in ("x", "lin"):
-            at = _sum_text(symbolic(inner, slips - {"into"}))
-        head = [(1, (f"{name}'" + bracket(at),))]
-        if inner == ("x",) or "inner" in slips:
+        head = [(1, (f"{name}'" + bracket(text_of(inner)),))]
+        if inner == ("x",):
             return head
-        return _times(head, _inside(inner, slips))
+        return _times(head, symbolic(inner))
     if kind == "up":
         inner, n = node[1], node[2]
-        base = text_of(inner)
-        if "into" in slips:
-            base = _sum_text(symbolic(inner, slips - {"into"}))
-        lowered = n if "lower" in slips else n - 1
-        head = [(n, (mathwrite.power(bracket(base), lowered),))]
-        return head if "inner" in slips else _times(head, _inside(inner, slips))
+        head = [(n, (mathwrite.power(bracket(text_of(inner)), n - 1),))]
+        return _times(head, symbolic(inner))
     a, b = node[1], node[2]
-    da, db = symbolic(a, slips), symbolic(b, slips)
+    da, db = symbolic(a), symbolic(b)
     if kind in ("add", "sub"):
         sign = -1 if kind == "sub" else 1
-        if "join" in slips:
-            sign = -sign
         return da + [(sign * c, f) for c, f in db]
     own_a, own_b = [(1, (_shown(a),))], [(1, (_shown(b),))]
     if kind == "mul":
-        if "places" in slips:
-            return _times(da, db) + _times(own_a, own_b)
-        second = _times(own_a, db)
-        if "sign" in slips:
-            second = [(-c, f) for c, f in second]
-        return _times(da, own_b) + second
-    return [(1, (derivative_text(node, slips),))]
-
-
-def _inside(inner, slips: frozenset) -> list:
-    """The factor a chain rule takes from its inside: its derivative, or, slipping, itself."""
-    if "by-inside" not in slips:
-        return symbolic(inner, slips - {"into"})
-    if inner[0] == "lin":
-        return [(inner[1], ("x",))]
-    return [(1, (_shown(inner),))]
+        return _times(da, own_b) + _times(own_a, db)
+    return [(1, (derivative_text(node),))]
 
 
 def _shown(node) -> str:
@@ -942,23 +1061,20 @@ def _shown(node) -> str:
     return bracket(text) if node[0] in ("add", "sub") else text
 
 
-def derivative_text(node, slips: frozenset = frozenset()) -> str:
+def derivative_text(node) -> str:
     """h'(x) as it prints; a quotient at the top stays one fraction."""
     if node[0] == "div":
         a, b = node[1], node[2]
-        da, db = symbolic(a, slips), symbolic(b, slips)
-        first = _times(da, [(1, (_shown(b),))])
-        second = _times([(1, (_shown(a),))], db)
-        if "order" in slips:
-            first, second = second, first
-        top = _sum_text(first + [(c if "sign" in slips else -c, f) for c, f in second])
+        first = _times(symbolic(a), [(1, (_shown(b),))])
+        second = _times([(1, (_shown(a),))], symbolic(b))
+        top = _sum_text(first + [(-c, f) for c, f in second])
         square = (
             mathwrite.power(bracket(text_of(b)), 2)
             if b[0] != "pow"
             else mathwrite.power("x", 2 * b[1])
         )
         return rf"\frac{{{top}}}{{{square}}}"
-    return _sum_text(symbolic(node, slips))
+    return _sum_text(symbolic(node))
 
 
 def _with_numbers(tex: str, a: int, values: dict) -> str:
@@ -972,86 +1088,6 @@ def _with_numbers(tex: str, a: int, values: dict) -> str:
 
     tex = put(_replaced(tex, read))
     return re.sub(r"\\left\(\\left\((-?\d+)\\right\)\\right\)", r"\\left(\1\\right)", tex)
-
-
-# The symbolic options are a 2 by 2: a slip at the chain rule, or not, and a slip in the other
-# rule, or not. The first one lengthens the expression about as often as it shortens it.
-SYMBOL_WORDS = {
-    "inner": ("The derivative of the inside is missing.", "skipped-second-rule"),
-    "at-x": (
-        r"A derivative of \(f\) or \(g\) was read at \(x\), not at what goes into the function.",
-        "rule-shape",
-    ),
-    "by-inside": (
-        "The chain rule multiplies by the derivative of the inside, not by the inside itself.",
-        "rule-shape",
-    ),
-    "lower": ("The outer power was brought down but not lowered by 1.", "rule-shape"),
-    "into": (
-        "The derivative of the inside also went into the outer derivative. The inside stays as "
-        "it was there.",
-        "inner-rule-first",
-    ),
-    "join": ("The sign between the two terms of the function was changed.", None),
-    "pow-kept": ("The power of x was brought down but not lowered by 1.", None),
-    "sign": ("The sign between the two terms of the rule is wrong.", "rule-shape"),
-    "places": (
-        "Each term of the product rule has one derivative and one factor as it was. Here one "
-        "term has two derivatives.",
-        "rule-shape",
-    ),
-    "order": ("The two terms on top of the quotient rule are in the wrong order.", "rule-shape"),
-}
-
-
-def _forks(node, level: str) -> tuple:
-    """(chain slips that shorten, chain slips that lengthen, slips in the other rule)."""
-    if level == "easy":
-        other = ["join"]
-        if any(part[0] == "pow" for part in node[1:]):
-            other.append("pow-kept")
-        return ["inner", "at-x"], ["by-inside"], other
-    if level == "medium":
-        other = ["sign", "order"] if node[0] == "div" else ["sign", "places"]
-        inside = (node[1] if node[0] == "div" else node[2])[2]
-        if inside[0] == "lin":
-            return ["inner", "at-x"], ["by-inside"], other
-        # For a power inside, the inside is no longer than its derivative.
-        return ["inner", "at-x", "by-inside"], ["into"], other
-    inside = node[1] if node[0] == "up" else node[2]
-    short = ["lower"] if node[0] == "up" else ["at-x"]
-    if inside[0] == "add":
-        inside = inside[1]
-    other = ["sign", "places"] if inside[0] == "mul" else ["sign", "order"]
-    return short, ["into"], other
-
-
-def _symbol_shape(rng: Random, level: str):
-    u, v = rng.sample(("f", "g"), 2)
-    k, n = rng.randint(2, 7), rng.randint(2, 5)
-    if level == "easy":
-        first = Fun(u, rng.choice((("lin", k), ("pow", n))))
-        second = rng.choice((("pow", rng.randint(2, 5)), Fun(v)))
-        join = rng.choice(("add", "sub"))
-        return (join, first, second) if rng.random() < 0.5 else (join, second, first)
-    if level == "medium":
-        inner = rng.choice((("lin", k), ("pow", n)))
-        kind = rng.choice(("mul", "mul", "div"))
-        if kind == "mul":
-            front = rng.choice((("pow", rng.randint(2, 4)), Fun(v)))
-            return ("mul", front, Fun(u, inner))
-        bottom = rng.choice((("pow", rng.randint(2, 3)), Fun(v)))
-        return ("div", Fun(u, inner), bottom)
-    kind = rng.choice(("(xf)^n", "(fg)^n", "f(xg)", "f(x^n g)", "f(f+x)"))
-    if kind == "(xf)^n":
-        return ("up", ("mul", ("pow", rng.randint(2, 3)), Fun(u, ("lin", k))), n)
-    if kind == "(fg)^n":
-        return ("up", ("mul", Fun(u), Fun(v, ("lin", k))), n)
-    if kind == "f(xg)":
-        return Fun(u, ("mul", ("x",), Fun(v, ("lin", k))))
-    if kind == "f(x^n g)":
-        return Fun(u, ("mul", ("pow", n), Fun(v)))
-    return Fun(u, ("add", ("mul", ("x",), Fun(v)), ("pow", n)))
 
 
 def _group_end(tex: str, start: int) -> int:
@@ -1131,52 +1167,257 @@ def _tried(tex: str) -> tuple:
     return tuple(mpmath.nstr(expr(x=mpmath.mpf(x)), 15) for x in TRIAL_POINTS)
 
 
-def _symbol_form(level: str, rng: Random) -> Draft:
-    for _ in range(200):
-        tree = _symbol_shape(rng, level)
-        if tree[0] == "mul" and tree[1] == ("pow", 2) and tree[2][2] == ("lin", 3):
-            continue  # the sheet's worked example
-        short, long, other = _forks(tree, level)
-        chain, rule = rng.choice(rng.choice((short, long))), rng.choice(other)
-        sets = [frozenset(), frozenset({chain}), frozenset({rule}), frozenset({chain, rule})]
-        try:
-            texts = [tidy(derivative_text(tree, chosen)) for chosen in sets]
-            values = [_tried(t) for t in texts]
-        except (Reject, ValueError):
-            continue
-        if len(set(values)) != 4:
-            continue
-        key = texts[0]
-        (chain_words, chain_trap), (rule_words, rule_trap) = SYMBOL_WORDS[chain], SYMBOL_WORDS[rule]
-        pool = [
-            (texts[1], chain_words, chain_trap),
-            (texts[2], rule_words, rule_trap),
-            (texts[3], f"{chain_words} {rule_words}", chain_trap or rule_trap),
+# -- t2: the expression for h'(x), one of four related functions --------------
+
+ASKED_H = r"Which of these is \(h'(x)\)?"
+
+
+def _symbol_sets(rng: Random, level: str) -> list:
+    """Four functions built from the same parts, as trees."""
+    u, v = rng.sample(("f", "g"), 2)
+    n, k = rng.randint(2, 5), rng.randint(2, 7)
+    power, U, V = ("pow", n), Fun(u), Fun(v)
+    at_power = Fun(u, power)
+    if level == "easy":
+        join = rng.choice(("add", "sub"))
+        return [
+            (join, at_power, V),
+            Fun(u, (join, power, V)),
+            (join, ("up", U, n), V),
+            ("up", (join, U, V), n),
         ]
+    if level == "medium":
+        kind = rng.choice(("nest", "mul", "div"))
+        if kind == "nest":
+            return [
+                ("mul", power, Fun(u, V)),
+                Fun(u, ("mul", power, V)),
+                ("mul", power, Fun(v, U)),
+                Fun(v, ("mul", power, U)),
+            ]
+        return [
+            (kind, at_power, V),
+            Fun(u, (kind, power, V)),
+            (kind, ("up", U, n), V),
+            ("up", (kind, U, V), n),
+        ]
+    scaled = Fun(v, ("lin", k))
+    if rng.random() < 0.5:
+        return [
+            ("up", ("mul", U, scaled), n),
+            ("mul", U, ("up", scaled, n)),
+            ("up", Fun(u, scaled), n),
+            Fun(u, ("up", scaled, n)),
+        ]
+    return [
+        Fun(u, ("div", power, scaled)),
+        ("div", power, Fun(u, scaled)),
+        Fun(u, ("div", scaled, power)),
+        ("div", Fun(u, scaled), power),
+    ]
+
+
+RULES_USED = {
+    "mul": "the product rule",
+    "div": "the quotient rule",
+    "add": "the sum rule",
+    "sub": "the sum rule",
+    "up": "the chain rule for the power",
+    "of": "the chain rule",
+}
+
+
+def _symbol_form(level: str, rng: Random) -> Draft:
+    trees = _symbol_sets(rng, level)
+    rows = []
+    for tree in trees:
         h = text_of(tree)
-        return Draft(
-            stem=[
-                paragraph(SYMBOL_INTRO),
-                math(f"h(x) = {h}", display=True),
-                paragraph(r"Which of these is \(h'(x)\)?"),
-            ],
-            answer=distract.choices(
-                key,
-                pool,
-                why="Each rule was used where it belongs, from the outside in.",
-                show=math,
-            ),
-            explanation=work(
-                "Start with the rule for the outermost step, then go inward.",
-                f"h'(x) = {key}",
-            ),
-            identity=f"symbols {h}",
+        option = derivative_text(tree)
+        if len(option) > 190:
+            raise Reject("too long for a phone")
+        tidy(option)
+        rows.append(
+            Asked(
+                [SYMBOL_INTRO, shown(f"h(x) = {h}"), ASKED_H],
+                option,
+                rf"This is \(h'(x)\) for \(h(x) = {h}\).",
+                "composite-or-product",
+                [
+                    f"The outermost step calls for {RULES_USED[tree[0]]}. Then differentiate each "
+                    "part by its own rule.",
+                    shown(f"h'(x) = {option}"),
+                ],
+            )
         )
-    raise Reject("no expression")
+    if len({_tried(row.option) for row in rows}) != 4:
+        raise Reject("two options take the same values")
+    return asked(rng, rows, "Each part was differentiated by its own rule.")
+
+
+# -- t2 from medium on: named functions where two rules meet ------------------
+
+NAMED_DEFINED = r"Let \(f\) be the function below."
+ASKED_F = r"Which of these is \(f'(x)\)?"
+
+
+def _applied(kind: str, u: str) -> str:
+    """F(u) as it prints."""
+    if kind == "exp":
+        return f"e^{{{u}}}"
+    if kind == "sqrt":
+        return rf"\sqrt{{{u}}}"
+    return rf"\{kind}{bracket(u)}"
+
+
+def _slope_term(c: int, p: int, kind: str, u: str) -> str:
+    """c x^p F'(u)."""
+    front = mathwrite.power("x", p) if p else ""
+    if kind == "sin":
+        return mathwrite.term(c, front + _applied("cos", u))
+    if kind == "cos":
+        return mathwrite.term(-c, front + _applied("sin", u))
+    if kind == "exp":
+        return mathwrite.term(c, front + _applied("exp", u))
+    half = Fraction(c, 2)
+    top = mathwrite.term(abs(half.numerator), front) if front else str(abs(half.numerator))
+    below = _applied("sqrt", u)
+    if half.denominator != 1:
+        below = f"{half.denominator}{below}"
+    return ("-" if c < 0 else "") + rf"\frac{{{top}}}{{{below}}}"
+
+
+def _plus(*parts: str) -> str:
+    text = parts[0]
+    for part in parts[1:]:
+        text += f" - {part[1:]}" if part.startswith("-") else f" + {part}"
+    return text
+
+
+def _times_x(c: int, p: int, rest: str) -> str:
+    return mathwrite.term(c, (mathwrite.power("x", p) if p else "") + rest)
+
+
+def _named_sets(rng: Random, level: str) -> list:
+    """Four functions of named parts, each as (f, f')."""
+    n, k = rng.randint(2, 5), rng.randint(2, 6)
+    x = lambda p: mathwrite.power("x", p)  # noqa: E731
+    kx = mathwrite.term(k, "x")
+    if level == "medium":
+        if rng.random() < 0.5:
+            kind = rng.choice(("sin", "cos", "exp", "sqrt"))
+            a = _applied(kind, kx)
+            b = _applied(kind, x(k))
+            high = mathwrite.term(k, x(n + 1))
+            return [
+                (x(n) + a, _plus(_times_x(n, n - 1, a), _slope_term(k, n, kind, kx))),
+                (_applied(kind, high), _slope_term(k * (n + 1), n, kind, high)),
+                (x(n) + b, _plus(_times_x(n, n - 1, b), _slope_term(k, n + k - 1, kind, x(k)))),
+                (_applied(kind, x(n + k)), _slope_term(n + k, n + k - 1, kind, x(n + k))),
+            ]
+        kind = rng.choice(("sin", "cos", "exp"))
+        rows = []
+        for inside, scale, raised in ((kx, k, 0), (x(k), k, k - 1)):
+            a = _applied(kind, inside)
+            fall = _times_x(n, n - 1, a)
+            rise = _slope_term(scale, n + raised, kind, inside)
+            less = rise[1:] if rise.startswith("-") else f"-{rise}"
+            rows.append(
+                (
+                    over(a, x(n)),
+                    over(_plus(rise, f"-{fall}"), x(2 * n)),
+                )
+            )
+            rows.append(
+                (
+                    over(x(n), a),
+                    over(_plus(fall, less), rf"\left({a}\right)^{{2}}"),
+                )
+            )
+        return rows
+    if rng.random() < 0.5:
+        kind = rng.choice(("sin", "cos", "exp"))
+        m = rng.randint(3, 6)
+        a = _applied(kind, kx)
+        inner = _plus(_times_x(n, n - 1, a), _slope_term(k, n, kind, kx))
+        root = _applied("sqrt", x(n) + a)
+        under = _applied("sqrt", a)
+        raised = rf"\left({a}\right)^{{{m}}}"
+        lower = rf"\left({a}\right)^{{{m - 1}}}"
+        sign, other = (-1, "sin") if kind == "cos" else (1, "cos" if kind == "sin" else "exp")
+        return [
+            (root, over(inner, f"2{root}")),
+            (
+                x(n) + under,
+                _plus(
+                    _times_x(n, n - 1, under),
+                    over(_slope_term(k, n, kind, kx), f"2{under}"),
+                ),
+            ),
+            (
+                rf"\left({x(n)}{a}\right)^{{{m}}}",
+                rf"{m}\left({x(n)}{a}\right)^{{{m - 1}}}\left({inner}\right)",
+            ),
+            (
+                x(n) + raised,
+                _plus(
+                    _times_x(n, n - 1, raised),
+                    _times_x(sign * m * k, n, lower + _applied(other, kx)),
+                ),
+            ),
+        ]
+    kind = rng.choice(("sin", "cos"))
+    sign, other = (-1, "sin") if kind == "cos" else (1, "cos")
+    a = _applied(kind, kx)
+    both = x(n) + a
+    inner = _plus(_times_x(n, n - 1, a), _slope_term(k, n, kind, kx))
+    grown = _applied("exp", kx)
+    made = x(n) + grown
+    inside = _plus(_times_x(n, n - 1, grown), _times_x(k, n, grown))
+    front = "-" if sign < 0 else ""
+    return [
+        (_applied("exp", both), _applied("exp", both) + group(inner)),
+        (
+            x(n) + _applied("exp", a),
+            _plus(
+                _times_x(n, n - 1, _applied("exp", a)),
+                _slope_term(k, n, kind, kx) + _applied("exp", a),
+            ),
+        ),
+        (_applied(kind, made), front + group(inside) + _applied(other, made)),
+        (
+            x(n) + _applied(kind, grown),
+            _plus(
+                _times_x(n, n - 1, _applied(kind, grown)),
+                _times_x(sign * k, n, grown + _applied(other, grown)),
+            ),
+        ),
+    ]
+
+
+def _named_two(level: str, rng: Random) -> Draft:
+    rows = []
+    for function, derivative in _named_sets(rng, level):
+        tidy(function)
+        tidy(derivative)
+        rows.append(
+            Asked(
+                [NAMED_DEFINED, shown(f"f(x) = {function}"), ASKED_F],
+                derivative,
+                rf"This is \(f'(x)\) for \(f(x) = {function}\).",
+                "composite-or-product",
+                [
+                    "Apply the rule for the outermost step first, then the rule each part needs.",
+                    shown(f"f'(x) = {derivative}"),
+                ],
+            )
+        )
+    return asked(rng, rows, "Each part was differentiated by its own rule.")
 
 
 def _combined(rng: Random, level: str) -> Draft:
-    families = (partial(_table_form, level), partial(_symbol_form, level))
+    families = [partial(_table_form, level), partial(_symbol_form, level)]
+    if level != "easy":
+        families.append(partial(_named_two, level))
     return rng.choice(families)(rng)
 
 
@@ -1236,12 +1477,17 @@ OTHER_F = [3, 5, 1]
 OTHER_G = [11, 1, 0, 2]
 
 
-def _outermost(tex: str) -> str:
-    """The rule the outermost operation of a printed formula calls for."""
-    # f and g stand as two functions whose rule the reader knows, whole inside their brackets.
+def _opaque(tex: str):
+    """The tree of a printed formula, with f and g standing as two functions whose rule the
+    reader knows, whole inside their brackets."""
     stand_ins = {"f": "sin", "g": "cos"}
     opaque = _read_calls(tex, lambda name, at: rf"\left(\{stand_ins[name]}\left({at}\right)\right)")
-    node = mathread.read_expr(opaque).node
+    return mathread.read_expr(opaque).node
+
+
+def _outermost(tex: str) -> str:
+    """The rule the outermost operation of a printed formula calls for."""
+    node = _opaque(tex)
 
     def holds_x(part) -> bool:
         return part.op == "var" or any(
@@ -1265,8 +1511,59 @@ def _outermost(tex: str) -> str:
     raise ValueError(f"no single rule for the outermost step of {tex!r}")
 
 
+def _holds_x(node) -> bool:
+    if node.op == "var":
+        return True
+    return any(isinstance(a, mathread.Node) and _holds_x(a) for a in node.args)
+
+
+def _needed(node) -> list[str]:
+    """The rules a printed formula calls for, from the outside in."""
+    if node.op == "var" or not _holds_x(node):
+        return []
+    if node.op in ("mul", "div"):
+        held = [a for a in node.args if _holds_x(a)]
+        if len(held) == 1:
+            if node.op == "div" and held[0] is node.args[1]:
+                raise ValueError("a constant over a function of x")
+            return _needed(held[0])
+        rest = max((_needed(a) for a in held), key=len)
+        return ["product" if node.op == "mul" else "quotient", *rest]
+    if node.op == "pow":
+        base, exponent = node.args
+        part = base if _holds_x(base) else exponent
+        return [] if part.op == "var" else ["chain", *_needed(part)]
+    if node.op == "neg":
+        return _needed(node.args[0])
+    if node.op in ("sin", "cos", "ln", "sqrt", "f", "g"):
+        (inside,) = [a for a in node.args if isinstance(a, mathread.Node)]
+        return [] if inside.op == "var" else ["chain", *_needed(inside)]
+    raise ValueError(f"an operation this does not know: {node.op}")
+
+
+def _order_said(sentence: str) -> list[str]:
+    """``Product rule, then the chain rule twice ...`` as a list of rules."""
+    found = []
+    for match in re.finditer(r"(product|quotient|chain) rule( twice)?", sentence.lower()):
+        found += [match[1]] * (2 if match[2] else 1)
+    return found
+
+
+def _solve_order(q: Printed) -> list[str]:
+    head, _, formula = q.stem[1]["tex"].partition(" = ")
+    if head not in ("f(x)", "h(x)"):
+        raise ValueError("a definition this does not know")
+    node = _opaque(formula)
+    wanted = _needed(node)
+    return [i for i, content in q.options if _order_said(plain_text(content)) == wanted]
+
+
 def _solve_first(q: Printed) -> list[str]:
     intro, middle, last = q.stem
+    if plain_text([last]) == ORDER:
+        if plain_text([intro]) not in (INTRO_NAMED, INTRO_ABSTRACT):
+            raise ValueError("an introduction this does not know")
+        return _solve_order(q)
     if plain_text([last]) != FIRST or plain_text([intro]) not in (INTRO_NAMED, INTRO_ABSTRACT):
         raise ValueError("a question this does not know")
     head, _, formula = middle["tex"].partition(" = ")
@@ -1287,7 +1584,7 @@ def _solve_first(q: Printed) -> list[str]:
 
 def _solve_symbols(q: Printed) -> list[str]:
     intro, middle, last = q.stem
-    if plain_text([intro]) != SYMBOL_INTRO or plain_text([last]) != r"Which of these is \(h'(x)\)?":
+    if plain_text([intro]) != SYMBOL_INTRO or plain_text([last]) != ASKED_H:
         raise ValueError("a question this does not know")
     head, _, h = middle["tex"].partition(" = ")
     if head != "h(x)":
@@ -1350,7 +1647,29 @@ def _solve_table(q: Printed) -> Fraction:
     return exact
 
 
+def _solve_named(q: Printed) -> list[str]:
+    _, middle, last = q.stem
+    head, _, f = middle["tex"].partition(" = ")
+    if head != "f(x)" or plain_text([last]) != ASKED_F:
+        raise ValueError("a question this does not know")
+    function = mathread.read_expr(f)
+    right = []
+    with mpmath.workdps(40):
+        # Small x keeps a root of a cosine real, and there high powers are small numbers, so the
+        # two are compared by their ratio alone.
+        points = [mpmath.mpf(x) for x in ("0.11", "0.17", "0.23")]
+        slopes = [mpmath.diff(lambda t: function(x=t), x) for x in points]
+        for identifier, content in q.options:
+            option = mathread.read_expr(content[0]["tex"])
+            values = [option(x=x) for x in points]
+            if all(abs(v - s) <= abs(s) * mpmath.mpf("1e-12") for v, s in zip(values, slopes)):
+                right.append(identifier)
+    return right
+
+
 def _solve_combined(q: Printed):
+    if plain_text(q.stem[:1]) == NAMED_DEFINED:
+        return _solve_named(q)
     if any(block["type"] == "table" for block in q.stem):
         return _solve_table(q)
     return _solve_symbols(q)
@@ -1436,7 +1755,43 @@ def _s04(q) -> Fraction:
     return Fraction(mpmath.nstr(k, 20)).limit_denominator(1000)
 
 
-CHECKS = {"s01": _s01, "s02": _s02, "s03": _s03, "s04": _s04}
+CHECKS = {
+    "s01": when_asked(
+        [
+            r"Each function is differentiated as it is written, without rewriting it first\.",
+            r"For which of these functions is the (?:product|quotient|chain|sum) rule applied "
+            r"first\?",
+        ],
+        _s01,
+    ),
+    "s02": when_asked(
+        [
+            r"The function below is defined for \\\(x > 0\\\)\.",
+            r"[^\n]*",
+            r"Which of these is a correct way to write it before differentiating\?",
+        ],
+        _s02,
+    ),
+    "s03": when_asked(
+        [
+            r"Two functions that can be differentiated, \\\(f\\\) and \\\(g\\\), take the "
+            r"values shown below\. Two new functions are built from them\.",
+            r"(?:-?\d+ \| )*-?\d+",
+            r"The new functions are \\\(h\(x\) = [^=]*?\\\) and \\\(k\(x\) = [^=]*?\\\)\.",
+            r"What is \\\(h'\((\d)\) - k'\(\1\)\\\)\?",
+        ],
+        _s03,
+    ),
+    "s04": when_asked(
+        [
+            r"The function \\\(f\\\) is differentiable, with \\\(f\(2\) = -?\d+\\\)\. Let "
+            r"\\\(h\(x\) = \\left\(x f\\left\(x\\right\)\\right\)\^\{2\}\\\), and suppose that "
+            r"\\\(h'\(2\) = -?\d+\\\)\.",
+            r"What is \\\(f'\(2\)\\\)\?",
+        ],
+        _s04,
+    ),
+}
 
 TEMPLATES = [
     Template(
