@@ -75,7 +75,7 @@ async function app(kept = device()) {
     restart: () => app(kept),
     drop(name: string, value: unknown) { shared.set(`packs/${name}.json`, typeof value === 'string' ? value : JSON.stringify(value)); },
     remove(name: string) { shared.delete(`packs/${name}.json`); },
-    listed: () => shelf.list.map(({ name, pack, refused }) => [name, pack ? pack.items.length : refused]),
+    listed: () => shelf.list.map(({ name, pack, refused, arriving }) => [name, pack ? pack.items.length : arriving ? 'arriving' : refused]),
     report: () => JSON.parse(shared.get(`reports/${log.dev}.json`)!) as ReportDocument,
   };
 }
@@ -134,12 +134,16 @@ describe('a pack dropped into the folder', () => {
     expect(on.listed()).toEqual([['tonight', 1]]);
   });
 
-  it('is left alone while it does not parse and is young, keeps its earlier version meanwhile, and is listed when old', async () => {
+  it('is listed as arriving while it does not parse and is young, keeps its earlier version meanwhile, and is refused when old', async () => {
     const on = await app();
     const whole = JSON.stringify(PACK);
     on.drop('mine', whole.slice(0, 200));
     await on.pass();
-    expect(on.listed()).toEqual([]);
+    expect(on.listed()).toEqual([['mine', 'arriving']]);
+    expect(on.bank.index()).toEqual(BASE);
+    on.wait(UNFINISHED);
+    await on.pass();
+    expect(on.listed()).toEqual([['mine', 'unfinished']]);
     on.drop('mine', whole);
     await on.pass();
     expect(on.listed()).toEqual([['mine', 3]]);

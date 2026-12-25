@@ -1,0 +1,8 @@
+schema_version: 1
+id: cable
+kind: function-graph
+title: Height of a cable
+window: {x: [-1, 7], y: [-1, 8]}
+grid: {step: 1}
+curves:
+- {id: curve, expr: '(x-3)^2+2', domain: [0.6, 5.4]}

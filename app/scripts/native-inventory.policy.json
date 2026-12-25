@@ -221,6 +221,66 @@
       }
     },
     {
+      "name": "ndk",
+      "version": "0.9.0",
+      "applied": [
+        "MIT"
+      ],
+      "basis": "ADR 0001 section 7: MIT OR Apache-2.0, used under MIT; the crate publishes no licence file, so the notice is the upstream LICENSE-MIT at the commit the crate records. Linked into the Android app only",
+      "unmodified": true,
+      "notice": {
+        "path": "native-inventory-notices/ndk-0.9.0-MIT.txt",
+        "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+        "upstream": {
+          "repository": "https://github.com/rust-mobile/ndk",
+          "repositoryDeclared": true,
+          "commit": "49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25",
+          "crateDir": "ndk",
+          "file": "LICENSE-MIT"
+        }
+      }
+    },
+    {
+      "name": "ndk-context",
+      "version": "0.1.1",
+      "applied": [
+        "MIT"
+      ],
+      "basis": "ADR 0001 section 7: MIT OR Apache-2.0, used under MIT; the crate publishes no licence file, so the notice is the upstream LICENSE-MIT at the commit the crate records. Linked into the Android app only",
+      "unmodified": true,
+      "notice": {
+        "path": "native-inventory-notices/ndk-context-0.1.1-MIT.txt",
+        "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+        "upstream": {
+          "repository": "https://github.com/rust-windowing/android-ndk-rs",
+          "repositoryDeclared": true,
+          "commit": "10f2ba388fca20f7349996ebae26ccda7a6fda5c",
+          "crateDir": "ndk-context",
+          "file": "LICENSE-MIT"
+        }
+      }
+    },
+    {
+      "name": "ndk-sys",
+      "version": "0.6.0+11769913",
+      "applied": [
+        "MIT"
+      ],
+      "basis": "ADR 0001 section 7: MIT OR Apache-2.0, used under MIT; the crate publishes no licence file, so the notice is the upstream LICENSE-MIT at the commit the crate records. Linked into the Android app only",
+      "unmodified": true,
+      "notice": {
+        "path": "native-inventory-notices/ndk-sys-0.6.0-MIT.txt",
+        "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+        "upstream": {
+          "repository": "https://github.com/rust-mobile/ndk",
+          "repositoryDeclared": true,
+          "commit": "49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25",
+          "crateDir": "ndk-sys",
+          "file": "LICENSE-MIT"
+        }
+      }
+    },
+    {
       "name": "option-ext",
       "version": "0.2.0",
       "applied": [

@@ -1,0 +1,44 @@
+schema_version: 1
+skill: sat-m-am-01
+rev: 1
+title: Nonlinear functions
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Read the form first. a(x − h)² + k shows the vertex (h, k); (x − p)(x − q) shows the zeros, and the vertex lies halfway between them; ax² + bx + c shows the value at 0, with the axis at x = −b/(2a).'
+  - type: paragraph
+    text: 'In a times b to the power t, a is the start and b is what one step multiplies by: 1 plus or minus the rate. The exponent counts steps, so divide the time by the length of one step, in the same unit.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A culture of 80 cells triples every 4 hours. How many cells are there after 12 hours?'
+    steps:
+      - do: [{type: paragraph, text: 'Count the periods: \(12 \div 4 = 3\).'}]
+        why: 'The factor 3 applies once each 4 hours, not once each hour.'
+      - do: [{type: paragraph, text: 'Multiply three times: \(80 \cdot 3^{3} = 2160\).'}]
+        why: 'Only the factor is raised to the power.'
+    answer: [{type: paragraph, text: '2,160 cells'}]
+  - prompt:
+      - type: paragraph
+        text: 'What is the least value of \(f(x) = (x - 1)(x - 7)\)?'
+    steps:
+      - do: [{type: paragraph, text: 'The zeros are 1 and 7, so the axis is \(x = 4\).'}]
+        why: 'A parabola is the same on both sides of its axis.'
+      - do: [{type: paragraph, text: 'Put in 4: \(f(4) = 3 \cdot (-3) = -9\).'}]
+        why: 'The question asks for the value, not for the place.'
+    answer: [{type: paragraph, text: '−9'}]
+traps:
+  - id: sign
+    wrong: 'Read x − h as a vertex at −h, or drop the sign of a negative input.'
+    right: 'Ask which x makes the bracket zero, and put negative numbers in brackets.'
+  - id: asked
+    wrong: 'Give the place of the vertex for its value, or a constant for the value asked.'
+    right: 'Reread the last line of the question before answering.'
+  - id: model
+    wrong: 'Add where the model multiplies, take the rate for the factor, or multiply before raising to the power.'
+    right: 'Each step multiplies by 1 plus or minus the rate. Power first, then the number in front.'
+  - id: period
+    wrong: 'Put the time straight into the exponent when a period is longer or in another unit.'
+    right: 'Exponent = time divided by one period, both in the same unit.'
+checks: [sat-m-am-01-s07, sat-m-am-01-s08]
+see_also: []

@@ -13,7 +13,7 @@ import { readBank, RELEASE_PROGRAMS } from './trainer-packs.mjs';
 
 const FORMS = ['bc-1','bc-2','bc-3','bc-4','bc-5','sat-1','sat-2','sat-3','sat-4','sat-5'];
 const LEGACY = ['exam-1','exam-2','exam-3','exam-4','exam-5'];
-const TOP = ['THIRD-PARTY-LICENSES.txt','app.css','app.js','exams','fonts','index.html'];
+const TOP = ['THIRD-PARTY-LICENSES.txt','app.css','app.js','exams','fonts','index.html','licences'];
 
 function same(actual, expected, where) {
   if (actual.length !== expected.length || [...actual].sort().join('\n') !== [...expected].sort().join('\n'))

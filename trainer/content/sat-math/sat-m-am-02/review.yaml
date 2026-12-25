@@ -1,0 +1,210 @@
+schema_version: 1
+skill: sat-m-am-02
+reviews:
+- item: sat-m-am-02-t2m-011
+  rev: 1
+  hash: 19eceab861a63986a4a65152b14e838d850eea216b4c4d79fc7e291f21d946d5
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: medium; h(h-7)=44 has roots 11 and -4; only positive height is 11 inches'
+  ruling: null
+- item: sat-m-am-02-t2h-019
+  rev: 1
+  hash: f53b6f3f82883858ebd69e2b393f3b44bfa97977565ad8e3e433e3a8862c14d0
+  author: sonnet-5.6
+  solver: luna
+  given: '-25'
+  agrees: true
+  note: 'level: medium; discriminant 20^2+16k=0 gives k=-25'
+  ruling: null
+- item: sat-m-am-02-t1h-032
+  rev: 1
+  hash: fb370160abe7b736020d2d97d97a9388b6ad8036601d27271788f1b4ae03daa1
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: hard; squaring gives roots 12 and -2, but sqrt(...)=-x requires x<=0, leaving -2'
+  ruling: null
+- item: sat-m-am-02-t1m-001
+  rev: 1
+  hash: 8e55fa484a56cad2a6e767b7df48ffbd4e2cc7b7b07e5c89177aae7862c89601
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; after excluding x=-6, roots are 5 and -1, whose sum is 4'
+  ruling: null
+- item: sat-m-am-02-t1m-005
+  rev: 1
+  hash: 512a1ee5a7065e63140bec2cc35e99978c130b57f03c821b1dccf554c324f053
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: easy; absolute value gives 9 and 13, summing to 22'
+  ruling: null
+- item: sat-m-am-02-t2h-013
+  rev: 1
+  hash: fbafd8bd09c2229fd53634b04daab576964aaff8ddd09c44cdc9a42fc018bb85
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; one root requires discriminant k^2-256=0; positive k is 16'
+  ruling: null
+- item: sat-m-am-02-t2m-025
+  rev: 1
+  hash: 3a6a37b3b985e71d2cfe9e2da657e044a6859830a626fcfad89acdc8cd11dd75
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; height factors to -5(t-3)(t+1), and elapsed time is 3 seconds'
+  ruling: null
+- item: sat-m-am-02-t1m-032
+  rev: 1
+  hash: 4bb6b0153fbe8d240391c1655f82e554e95859234f284f6bd1860db991a0745c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; 18(x-1)^2=0 has one distinct real root; B reads Exactly one'
+  ruling: null
+- item: sat-m-am-02-t2h-026
+  rev: 1
+  hash: d66b54ff50bdd5456ccca26364a23a4d97ca7aa7140a2a1741a9dc0d4675da55
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; x^2-16x+51 has minimum -13, so no intersection when k<-13; D reads k<-13'
+  ruling: null
+- item: sat-m-am-02-t2m-018
+  rev: 1
+  hash: 9ce888ea117a47cd495492a60b675da0a34278124efafb6568cb2c9eaa1519c3
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; height factors to -5(t-6)(t+1), and elapsed time is 6 seconds'
+  ruling: null
+- item: sat-m-am-02-t1m-018
+  rev: 1
+  hash: 0769c4307c7f28dd0586860e3122bc154617f14a608ae2a56cacbee88d14c1da
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; factor roots are -7 and 5; C reads {-7, 5}'
+  ruling: null
+- item: sat-m-am-02-t2m-038
+  rev: 1
+  hash: b55f097b5967a08f97cea04d3ea01c3f018e824748b3687f62b87a5503905a22
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; height factors to -5(t-4)(t+3), and elapsed time is 4 seconds'
+  ruling: null
+- item: sat-m-am-02-t2m-036
+  rev: 1
+  hash: 0752c662058d2371d245858c8bd6c56d439f13b36154b16b409071421b2b3041
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; height factors to -5(t-3)(t+2), and elapsed time is 3 seconds'
+  ruling: null
+- item: sat-m-am-02-t1m-004
+  rev: 1
+  hash: ef07324d31de3c7d15535cc55847786d5fc0a8c67383f42c26417c713edea645
+  author: sonnet-5.6
+  solver: luna
+  given: 17/3
+  agrees: true
+  note: 'level: easy; 3x-7=10 gives the greater solution x=17/3'
+  ruling: null
+- item: sat-m-am-02-t1e-010
+  rev: 1
+  hash: f3695700db902f9ccdd997cc46f91a6dc5e7b826cae260906639638154affd2e
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: easy; x-5=9 or -9, and the positive solution is 14.'
+  ruling: null
+- item: sat-m-am-02-t1e-034
+  rev: 1
+  hash: 09434ea8c40cab813ed8846df026e5555daa161c4fe5fde6af8f4b009d354f04
+  author: sonnet-5.6
+  solver: luna
+  given: '13'
+  agrees: true
+  note: 'level: easy; the roots are 4 and 9, whose sum is 13.'
+  ruling: null
+- item: sat-m-am-02-t1e-038
+  rev: 1
+  hash: 27d009f09a3210969515a961100cc827c3be47e395fb54ae7f02e4f2331ae2f4
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: easy; 243=3^5, so x+3=5.'
+  ruling: null
+- item: sat-m-am-02-t2e-008
+  rev: 1
+  hash: 58020bc909941192619b89e352385c3ca729fc44789259ef6dc128adf920c586
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: easy; 24=6(x+5), hence x=-1.'
+  ruling: null
+- item: sat-m-am-02-t2e-025
+  rev: 1
+  hash: 925cf2c8725aeb72c4d5a88e25adbc79ffa93a07af6ed75c616e26ec66523c52
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; length is 3x-10 and area is width times length, x(3x-10)=200.'
+  ruling: null
+- item: sat-m-am-02-t2m-005
+  rev: 1
+  hash: 299441ac8e068340f6dc265b8347eee04ada8fc3ff67c645cbf1819986a3e769
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; width times width+7=30 gives positive width 3, hence length 10 feet.'
+  ruling: null
+- item: sat-m-am-02-t2m-002
+  rev: 1
+  hash: 529658a7ef0741df45116a89232db0ac79622784925f8df3e13626d4a05f4eb6
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: medium; width times width+6=55 gives positive width 5, hence length 11 meters.'
+  ruling: null
+- item: sat-m-am-02-t2m-006
+  rev: 1
+  hash: b8afe9c75998a154aefff39c676c09780fbf0e1f1593990a298f882a1f0d0971
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; width times width+8=84 gives positive width 6 feet.'
+  ruling: null
+- item: sat-m-am-02-t2m-037
+  rev: 1
+  hash: c712451359a6899ef01b2065ff650e6721b52780656c9f3086bc01e4f74cceeb
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: medium; the quadratic formula radicand is b squared minus 4ac=36-12=24.'
+  ruling: null

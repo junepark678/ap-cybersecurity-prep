@@ -1,0 +1,38 @@
+{
+ "items": {
+  "sat-m-a-01-s01": {
+   "hash": "b47a3a6f482c4cdbbffc4d6cd62f86c9787fd794cd6d5f442f78778e7bc469fe",
+   "rev": 1
+  },
+  "sat-m-a-01-s02": {
+   "hash": "f05d1842e9a798b3507c127808dc4ff908f155a75ad2b1ef6d1257ff8a27be9e",
+   "rev": 1
+  },
+  "sat-m-a-01-s03": {
+   "hash": "95621a122a46fe0cb3d209ce3b88fdb9062e6d5c40cc3872b69f263abcd391c5",
+   "rev": 1
+  },
+  "sat-m-a-01-s04": {
+   "hash": "d9d1338bfe0368e4412986dba7b214b4e9b421a432704a199ec340e27d52429d",
+   "rev": 1
+  },
+  "sat-m-a-01-s05": {
+   "hash": "89dc8629682a67278d3c1a208c4d7654db1d5c7c98d575f123177c8018cf039f",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "sat-m-a-01",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "cce68e0391f24631cb4a702127f5e4fea8ae652f691dce931b1a2ee584cfb0f1",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "077494b73cbdbd3ffb872d06a7baa6ba91b4d737a672ee89e48a83faa2c3ff0b",
+   "version": 1
+  }
+ }
+}

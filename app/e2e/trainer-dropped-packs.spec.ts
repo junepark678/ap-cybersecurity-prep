@@ -121,12 +121,12 @@ test('a pack is loaded and another refused, its questions are marked, and it can
   await expect(body(page).getByRole('listitem')).toHaveText([
     `broken.json${packsText.cutShort}`, 'mine.json2 questions']);
 
-  // A file that is still arriving is not listed, and is loaded once it is whole.
+  // A file that is still arriving is listed as such, and is loaded once it is whole.
   const late = json(droppedPack('late'));
   await drop(page, 'late', late.slice(0, late.length / 2));
   await drop(page, 'other', json(droppedPack('other')));
   await expect(body(page)).toContainText('other.json');
-  await expect(body(page)).not.toContainText('late.json');
+  await expect(page.getByRole('region', { name: packsText.arriving })).toContainText('late.json');
   await drop(page, 'late', late);
   await expect(body(page)).toContainText('late.json1 question');
 

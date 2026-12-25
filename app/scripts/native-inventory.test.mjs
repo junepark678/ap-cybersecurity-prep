@@ -459,7 +459,7 @@ test('every shipped notice file matches its pinned hash and names where it came 
   const policy = await loadPolicy(defaultPolicy);
   const withNotice = policy.crates.filter(item => item.notice);
   assert.deepEqual(withNotice.map(item => item.name).sort(),
-    ['alloc-stdlib', 'dlopen2', 'libappindicator-sys', 'selectors']);
+    ['alloc-stdlib', 'dlopen2', 'libappindicator-sys', 'ndk', 'ndk-context', 'ndk-sys', 'selectors']);
   for (const item of withNotice) {
     const bytes = await readFile(path.join(path.dirname(defaultPolicy), item.notice.path));
     assert.equal(hash(bytes), item.notice.sha256, item.name);

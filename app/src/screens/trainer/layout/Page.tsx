@@ -33,10 +33,10 @@ export function Button({ variant = 'quiet', busy, focusFirst, onClick, children 
   return <button type="button" class={`TrainerButton TrainerButton--${variant}`} aria-disabled={busy || undefined} data-focus-first={focusFirst || undefined} onClick={busy ? undefined : onClick}>{children}</button>;
 }
 
-/** One sentence that needs attention, with at most one action. */
-export function Notice({ action, onAction, children }: { action?: string; onAction?: () => void; children: ComponentChildren }) {
+/** One sentence that needs attention, with at most one action. `check` is for good news. */
+export function Notice({ icon = 'warning', action, onAction, children }: { icon?: 'warning' | 'check'; action?: string; onAction?: () => void; children: ComponentChildren }) {
   return <div class="TrainerNotice">
-    <Icon icon="warning" />
+    <Icon icon={icon} />
     <p>{children}</p>
     {action && onAction ? <button type="button" class="TrainerNotice__action" onClick={onAction}>{action}</button> : null}
   </div>;

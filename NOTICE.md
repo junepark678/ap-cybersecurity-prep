@@ -1,12 +1,14 @@
 # Third-party notices
 
-This inventory covers the web app’s runtime libraries and the fonts vendored
-for the app and printed materials. It excludes development and build tools.
+This inventory covers what ships in the two apps, the Linux AppImage and the
+Android APK, and the fonts of the printed materials. It excludes development and
+build tools.
 
-For the full library and app font notices, open **More → Help → Licences →
-Read the full licence notices** in the app. The [web build](app/scripts/build.mjs)
-writes the same text to `app/dist/THIRD-PARTY-LICENSES.txt`. The print fonts
-have a [separate notice](tools/apcy/pdf/fonts/OFL.txt).
+For the full library and app font notices, in the desktop app open **More →
+Help → Licences → Read the full licence notices**. The
+[web build](app/scripts/build.mjs) writes the same text to
+`app/dist/THIRD-PARTY-LICENSES.txt`. The print fonts have a
+[separate notice](tools/apcy/pdf/fonts/OFL.txt).
 
 ## Web app libraries
 
@@ -68,8 +70,9 @@ musl, WebKitGTK, GTK, GLib, Mesa, LLVM and their runtime dependencies. The AppIm
 contains the package versions, source recipe commits and licence declarations in
 `usr/share/doc/practice-exam/ALPINE-PACKAGES.tsv`, with the standard SPDX texts
 and package-supplied notices alongside it. The web and locked Rust crate notices
-are in `THIRD-PARTY-LICENSES.txt`. The native review and release checks are
-recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
+are in `THIRD-PARTY-LICENSES.txt`. The program also links the Rust standard
+library 1.100.1 (MIT OR Apache-2.0, The Rust Project contributors), whose texts
+are in the same file. The native review and release checks are recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
 
 WebKitGTK links to Flite, the Carnegie Mellon speech synthesis library,
 distributed under BSD-4-Clause.
@@ -94,3 +97,88 @@ repository. Inside the AppImage, the notices are in
 | `libzstd` | 1.5.6 | BSD-3-Clause |
 | `zlib` | 1.3.2 | Zlib |
 | `mimalloc` | 2.1.7 | MIT |
+
+## Android app
+
+The APK holds the Trainer only. It ships the web app libraries and app fonts
+listed above, the Rust crates built for its two targets, and the Java and
+Kotlin libraries below. It takes no Google Play services, Firebase or Play
+library.
+
+In the app, **Settings**, **Licences** names each of them and shows its licence
+text, without a network. The texts are part of the Trainer's files. The build
+takes those of the Rust crates from the sources that Cargo fetched, and those of
+the Java and Kotlin libraries from
+[the files they bring along](app/scripts/android/apk-library-licences.json) and
+the Apache License below. A package without a text stops the build.
+
+The APK's Rust code links the Rust standard library 1.100.1
+(MIT OR Apache-2.0, The Rust Project contributors), with the crates built into
+that library.
+
+[The crate list](app/scripts/android/apk-crates.txt) names every Rust crate in
+the APK, its version and the licence used. To write their licence texts, run in
+`app/`:
+
+```sh
+node scripts/native-inventory-rust-notices.mjs --manifest src-tauri/Cargo.toml \
+  --target aarch64-linux-android --target x86_64-linux-android --output FILE
+```
+
+The libraries below are under the
+[Apache License 2.0](app/scripts/android/Apache-2.0.txt).
+`jackson-core` also carries parts of FastDoubleParser
+([MIT](app/scripts/android/FastDoubleParser-MIT.txt), 2023 Werner
+Randelshofer), of fast_float and fast_double_parser (Apache-2.0, Daniel Lemire
+and the fast_float authors) and of a big-integer multiplication
+(BSD-2-Clause, Tim Buktu). The Kotlin code that the `tauri` and `wry` crates add to
+the app is covered by those crates' rows. [The library
+list](app/scripts/android/apk-libraries.txt) holds the same names.
+[The script](app/scripts/android/apk-dependencies.mjs) writes both lists.
+
+| Group | Libraries and versions | Licence | Copyright holders |
+| --- | --- | --- | --- |
+| `androidx.activity` | `activity-ktx` 1.10.1, `activity` 1.10.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.annotation` | `annotation-experimental` 1.4.1, `annotation-jvm` 1.9.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.appcompat` | `appcompat-resources` 1.7.1, `appcompat` 1.7.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.arch.core` | `core-common` 2.2.0, `core-runtime` 2.2.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.cardview` | `cardview` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.collection` | `collection` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.concurrent` | `concurrent-futures` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.constraintlayout` | `constraintlayout-solver` 2.0.1, `constraintlayout` 2.0.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.coordinatorlayout` | `coordinatorlayout` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.core` | `core-ktx` 1.13.1, `core-viewtree` 1.0.0, `core` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.cursoradapter` | `cursoradapter` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.customview` | `customview` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.documentfile` | `documentfile` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.drawerlayout` | `drawerlayout` 1.1.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.dynamicanimation` | `dynamicanimation` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.emoji2` | `emoji2-views-helper` 1.3.0, `emoji2` 1.3.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.fragment` | `fragment` 1.5.4 | Apache-2.0 | The Android Open Source Project |
+| `androidx.interpolator` | `interpolator` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.legacy` | `legacy-support-core-utils` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.lifecycle` | `lifecycle-common-jvm` 2.10.0, `lifecycle-livedata-core-ktx` 2.10.0, `lifecycle-livedata-core` 2.10.0, `lifecycle-livedata` 2.10.0, `lifecycle-process` 2.10.0, `lifecycle-runtime-android` 2.10.0, `lifecycle-runtime-ktx-android` 2.10.0, `lifecycle-viewmodel-android` 2.10.0, `lifecycle-viewmodel-ktx` 2.10.0, `lifecycle-viewmodel-savedstate-android` 2.10.0, `lifecycle-viewmodel` 2.10.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.loader` | `loader` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.localbroadcastmanager` | `localbroadcastmanager` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.print` | `print` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.profileinstaller` | `profileinstaller` 1.4.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.recyclerview` | `recyclerview` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.resourceinspection` | `resourceinspection-annotation` 1.0.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.savedstate` | `savedstate-android` 1.4.0, `savedstate-ktx` 1.4.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.startup` | `startup-runtime` 1.1.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.tracing` | `tracing` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.transition` | `transition` 1.5.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.vectordrawable` | `vectordrawable-animated` 1.1.0, `vectordrawable` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.versionedparcelable` | `versionedparcelable` 1.1.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.viewpager2` | `viewpager2` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.viewpager` | `viewpager` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.webkit` | `webkit` 1.14.0 | Apache-2.0 | The Android Open Source Project |
+| `com.fasterxml.jackson.core` | `jackson-annotations` 2.15.3, `jackson-core` 2.15.3, `jackson-databind` 2.15.3 | Apache-2.0 | 2007 onwards Tatu Saloranta and the Jackson contributors |
+| `com.fasterxml.jackson.datatype` | `jackson-datatype-json-org` 2.15.3 | Apache-2.0 | 2007 onwards Tatu Saloranta and the Jackson contributors |
+| `com.google.android.material` | `material` 1.12.0 | Apache-2.0 | The Android Open Source Project |
+| `com.google.errorprone` | `error_prone_annotations` 2.15.0 | Apache-2.0 | The Error Prone Authors |
+| `com.google.guava` | `listenablefuture` 1.0 | Apache-2.0 | The Guava Authors |
+| `org.jetbrains.kotlin` | `kotlin-stdlib` 2.2.10 | Apache-2.0 | JetBrains s.r.o. and Kotlin contributors |
+| `org.jetbrains.kotlinx` | `kotlinx-coroutines-android` 1.9.0, `kotlinx-coroutines-core-jvm` 1.9.0, `kotlinx-serialization-core-jvm` 1.7.3 | Apache-2.0 | JetBrains s.r.o. and contributors |
+| `org.jetbrains` | `annotations` 23.0.0 | Apache-2.0 | JetBrains s.r.o. |
+| `org.jspecify` | `jspecify` 1.0.0 | Apache-2.0 | The JSpecify Authors |

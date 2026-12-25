@@ -28,9 +28,10 @@ reviews:
   agrees: false
   note: 'level: easy; A′=2πr·dr/dt=2π·6·2=24π.'
   ruling:
-    by: opus-5.6
+    by: fable-5.2
     verdict: keep
-    why: The solver's note works out 24 pi, which is the key. Its letter does not fit its note.
+    why: The question has exactly one correct answer, 24 pi. The solver's own working gives 24 pi, so
+      entering 144 pi was a slip in picking the letter, not a flaw in the question.
 - item: bc-u4-related-rates-t2h-029
   rev: 1
   hash: 5bafbde03b6f7b0b0e4749b99bed70523c194f8def1a54f77939b975cd5df3db

@@ -25,7 +25,7 @@ cd app
 # Keep dependencies inside the archive. The bundler records relative module paths.
 npm exec --offline --yes --package=pnpm@12.29.0 -- pnpm install --offline --frozen-lockfile
 node scripts/gen.mjs
-APCY_BUILD_OUT="$base/dist" node scripts/build.mjs --release
+APCY_COMMIT=$(git -C "$repo" log -1 --format='%ct %H' "$revision") APCY_BUILD_OUT="$base/dist" node scripts/build.mjs --release
 node scripts/check-no-python.mjs "$base/dist"
 node scripts/candidate-manifest.mjs "$base/dist" "$base/plans" >"$base/candidate.tmp"
 mv "$base/candidate.tmp" "$base/candidate.json"
