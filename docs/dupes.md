@@ -136,3 +136,40 @@ patterns cover delimited TeX, simple unmarked equalities and a fixed unit vocabu
 algebraic equivalence, unit conversions, semantic clue assessment, internal clues and item
 independence remain editorial work under the SAT screening contract.
 [SAT blueprint rules](drafting/sat-blueprint-rules.md#evidence-and-screening-reviewssat)
+
+## Trainer items
+
+`uv run apcy trainer check` (and so `apcy trainer compile`) runs its own comparison, `tools/apcy/dupes/trainer.py`. No Trainer item may be a mock question, a re-numbered or re-worded-in-places copy of one, or a near copy of another Trainer item.
+
+Every item being checked is scored against the three mock sources (`exams/`, `items/calculus-bc/`, `items/sat/`) and against every other hand-written item and drill. Drills are not compared with each other, which `apcy dupes` already does. A template is compared through the first variant of each level, and with the mocks only, because its variants are copies of one another by design. A failure names the Trainer file and item, the mock or item id and the score. It never prints mock text. Each run also lists the highest-scoring pair for each mock source, failing or not.
+
+Normalization, masking and 5-token shingles are those of `apcy dupes`, with the same Jaccard score. Three views are scored: the passage, the prompt (passage and stem) and the full text (passage, stem and sorted options). A view is **long** when both sides have at least 20 normalized tokens.
+
+| View | When | Numbers and names | Fails at |
+|---|---|---|---|
+| Full text | long | masked | 0.50 |
+| Prompt | long | masked | 0.70 |
+| Passage | long | as written | 0.50 |
+| Full text | either side short | as written | 0.70 |
+
+Short text is treated differently because a short question is mostly its own generic form. Masking turns `What is <n>x + <n> = <n>?` into the same words as every question of that shape, so only a copy that keeps its numbers counts. Passages keep their numbers because two data tables of one shape mask alike.
+
+### Measured scores
+
+Measured on 2026-12-25 over the mock sources. "Different questions" leaves out pairs that share a stimulus. Highest masked score:
+
+| Source | Items | Re-numbered copy fails | Full, long | Prompt, long | Full, short | Prompt, short |
+|---|---|---|---|---|---|---|
+| `exams/` | 370 | 370 | 0.140 | 0.176 | none | none |
+| `items/calculus-bc/` | 322 | 321 | 0.492 | 0.517 | 0.188 | 0.304 |
+| `items/sat/` | 735 | 724 | 0.486 | 0.541 | 0.391 | 1.000 (10 tokens) |
+
+Ten made-up, generic calculus stems ("Evaluate this integral", "Find dy/dx") were also scored against all three sources. The highest full-text score was 0.438 (19 tokens against 16, so the short rule applies) and the highest prompt score 0.231. None fails.
+
+Limits of the rule:
+
+- One calculus and 11 SAT mock items are under 20 tokens in every view. A copy of one is caught only if it keeps the numbers.
+- Two different calculus mock questions already reach 0.492 on full text, so the margin under 0.50 is small. A new item of the same stock form can fail; re-word its stem.
+- The measure is lexical. A thorough paraphrase of a mock question passes. Writers do not read the mocks while writing, and review is the other guard.
+
+The mock shingle hashes (no text) are cached in `build/trainer-mocks.json` and rebuilt when a mock file, the registry or the comparison code changes.

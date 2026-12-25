@@ -1,0 +1,19 @@
+{
+ "items": {
+  "cy-2-3-d01": {
+   "hash": "d808e383e73493c7265c8d08e8a3de256fdf606465104773959ac8868d4b8ad1",
+   "rev": 1
+  },
+  "cy-2-3-d02": {
+   "hash": "b114495e8d172ebbeefd0e890dcc8ae9997a85b19e2440e667f1844c3f04c10d",
+   "rev": 1
+  },
+  "cy-2-3-d03": {
+   "hash": "8630c8521e4df0253dd7c799ad02eeca02fb23be42f6de2d72221d56eb3f8f49",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "cy-2-3",
+ "templates": {}
+}

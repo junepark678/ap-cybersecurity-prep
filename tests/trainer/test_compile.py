@@ -1,0 +1,151 @@
+"""Packs: the drills, the ADR shape, stable bytes and withdrawn questions."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+from apcy.trainer import templates
+from apcy.trainer.compile import compile_packs, payload, pool
+from conftest import ROOT, Tree, make_item
+
+SKILL = "sat-m-a-01"
+
+
+def digests(directory: Path) -> dict[str, str]:
+    return {
+        path.relative_to(directory).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) -> None:
+    before = digests(ROOT / "study/drills")
+    for name in ("first", "second"):
+        assert compile_packs(ROOT, tmp_path / name).problems == []
+    assert digests(ROOT / "study/drills") == before
+    assert digests(tmp_path / "first") == digests(tmp_path / "second")
+
+    items = {
+        item["id"]: item
+        for path in (tmp_path / "first/packs").glob("cy-*.js")
+        for item in payload(path.read_bytes())["items"]
+        if item["origin"]["kind"] == "drill"
+    }
+    drills = sorted((ROOT / "study/drills").glob("unit-*/topic-*/items/q*.yaml"))
+    assert len(items) == len(drills) == 85
+    expected = {
+        f"cy-{path.parts[-3].removeprefix('topic-').replace('.', '-')}-d{int(path.stem[1:]):02d}"
+        for path in drills
+    }
+    assert set(items) == expected
+    first = items["cy-1-1-d01"]
+    assert first["skill"] == "cy-1-1" and first["origin"]["from"] == "drill-1-1-q01"
+    assert [option["id"] for option in first["answer"]["options"]] == list("abcd")
+    assert all(option["feedback"] for option in first["answer"]["options"])
+
+
+def test_packs_pools_voids_and_withdrawals(tree: Tree) -> None:
+    tree.items(SKILL, [make_item(SKILL, number) for number in (1, 2, 3)])
+    tree.finish(SKILL)
+    (tree.root / "trainer/withdrawn.yaml").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "withdrawn": [
+                    {"id": f"{SKILL}-s08", "revs": "all", "reason": "unclear", "void": False},
+                    {"id": f"{SKILL}-s09", "revs": [1], "reason": "wrong-key", "void": True},
+                ],
+            }
+        )
+    )
+    output = tree.root / "dist"
+    (output / "packs").mkdir(parents=True)
+    (output / "packs/stale.js").write_text("old")
+    assert compile_packs(tree.root, output).problems == []
+    assert sorted(digests(output)) == ["index.js", "packs/sat-m-a.js"]
+    index = payload((output / "index.js").read_bytes())
+    data = (output / "packs/sat-m-a.js").read_bytes()
+    assert index["packs"] == [
+        {
+            "id": "sat-m-a",
+            "program": "sat-math",
+            "file": "packs/sat-m-a.js",
+            "hash": hashlib.sha256(data).hexdigest(),
+            "skills": [SKILL],
+        }
+    ]
+    assert index["content_version"] == hashlib.sha256(
+        index["packs"][0]["hash"].encode()
+    ).hexdigest()[:16]
+    assert index["pools"][SKILL][0] == {"id": f"{SKILL}-s01", "rev": 1, "d": "m", "s": 60}
+    assert index["voids"] == [{"id": f"{SKILL}-s09", "revs": [1]}]
+    assert len(index["skills"]) == 128
+    assert [item["skill"] for item in payload(data)["items"]] == [SKILL] * 3
+    assert data.startswith(b'(function(r){r["trainer/pack/sat-m-a"]=')
+
+
+def test_nothing_is_written_when_the_check_fails(tree: Tree) -> None:
+    tree.items(SKILL, [make_item(SKILL)])
+    assert compile_packs(tree.root, tree.root / "dist").problems
+    assert not (tree.root / "dist").exists()
+
+
+def variant(number: int, level: str = "medium") -> dict:
+    return {
+        "id": f"{SKILL}-t1{level[0]}-{number:03d}",
+        "rev": 1,
+        "difficulty": level,
+        "est_seconds": 60,
+    }
+
+
+def test_template_variants_share_a_pool_entry_unless_one_is_missing() -> None:
+    whole = pool([variant(n) for n in (1, 2, 3)])
+    assert whole == [{"id": f"{SKILL}-t1m", "rev": 1, "d": "m", "s": 60, "n": 3}]
+    holed = pool([variant(n) for n in (1, 3)])
+    assert [entry["id"] for entry in holed] == [f"{SKILL}-t1m-001", f"{SKILL}-t1m-003"]
+
+
+def test_variants_reach_the_pack_and_are_locked(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def variants(skill: str) -> list[dict]:
+        if skill != SKILL:
+            return []
+        base = make_item(SKILL, check={"kind": "machine", "hook": "templates.proved"})
+        return [{**base, **variant(number)} for number in (1, 2)]
+
+    monkeypatch.setattr(templates, "variants", variants)
+    assert any("out of date" in problem for problem in tree.problems(SKILL))
+    assert tree.lock(SKILL) == []
+    assert compile_packs(tree.root, tree.root / "dist").problems == []
+    index = payload((tree.root / "dist/index.js").read_bytes())
+    assert index["pools"][SKILL] == [{"id": f"{SKILL}-t1m", "rev": 1, "d": "m", "s": 60, "n": 2}]
+    changed = variants(SKILL)
+    changed[0]["stem"] = [{"type": "paragraph", "text": "Another wording of the question."}]
+    monkeypatch.setattr(templates, "variants", lambda skill: changed if skill == SKILL else [])
+    assert any("output changed; raise VERSION above 1" in p for p in tree.problems(SKILL))
+
+
+def test_another_source_tree_compiles_on_the_schemas_alone(tree: Tree, tmp_path: Path) -> None:
+    source = tmp_path / "fixture"
+    directory = source / "content/sat-math" / SKILL
+    directory.mkdir(parents=True)
+    item = {**make_item(SKILL), "id": "x-sample-001"}
+    document = {"schema_version": 1, "skill": SKILL, "items": [item]}
+    (directory / "items.yaml").write_text(json.dumps(document), encoding="utf-8")
+    assert compile_packs(tree.root, tmp_path / "dist", source).problems == []
+
+    item["passage"] = [{"type": "figure", "src": "figures/none.svg", "alt": "A line."}]
+    (directory / "items.yaml").write_text(json.dumps(document), encoding="utf-8")
+    problems = compile_packs(tree.root, tmp_path / "bad", source).problems
+    assert any("'long_description' is a required property" in line for line in problems)
+    item["passage"][0] |= {"sha256": "0" * 64, "long_description": "A line rises."}
+    (directory / "items.yaml").write_text(json.dumps(document), encoding="utf-8")
+    problems = compile_packs(tree.root, tmp_path / "bad", source).problems
+    assert any("none.svg: cannot read this figure" in line for line in problems)
+    assert not (tmp_path / "bad").exists()
