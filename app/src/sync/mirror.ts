@@ -13,6 +13,8 @@ export interface Pass {
   /** What the next pass need not read. */
   known: Map<string, FolderFile>;
   fail(error: unknown): void;
+  /** A month of this device found another size, so what the folder was to get is not there yet. */
+  behind(): void;
   /** "Write everything I have": a write that does not go through fails the pass. */
   forced: boolean;
   /** The paths whose last write found another size than the pass had seen. Kept from pass to pass. */
@@ -26,25 +28,26 @@ export const unwritten = (pass: Pass, path: string): void =>
 /**
  * Makes one write to a file of this device, which then holds `text`. On `size-mismatch` the file is left for the next
  * pass, which reads it first. That passes without a word once: not when it happens again, nor in a forced write. Any
- * other failure is reported and keeps the other files from nothing.
+ * other failure is reported and keeps the other files from nothing. True when the size was another.
  */
 export async function publish(
   pass: Pass, path: string, text: string, write: () => Promise<unknown>, forced = pass.forced
-): Promise<void> {
+): Promise<boolean> {
   pass.known.delete(path);
   try {
     await write();
   } catch (error) {
     if (codeOf(error) !== 'size-mismatch') {
       pass.fail(error);
-    } else {
-      if (forced || pass.mismatched.has(path)) unwritten(pass, path);
-      pass.mismatched.add(path);
+      return false;
     }
-    return;
+    if (forced || pass.mismatched.has(path)) unwritten(pass, path);
+    pass.mismatched.add(path);
+    return true;
   }
   pass.mismatched.delete(path);
   pass.files.set(path, { size: text.length, mtime: 0, text, lines: parseSegment(text).lines, whole: true });
+  return false;
 }
 
 const OWN = /^trainer\/own\/(\d{4}-\d{2}\.jsonl)$/;
@@ -75,10 +78,11 @@ export async function mirror(pass: Pass): Promise<void> {
     if (mine === theirs) {
       pass.mismatched.delete(target);
       if (file) file.mirrors = stamp;
-    } else if (mine.startsWith(theirs)) {
-      await publish(pass, target, mine, () => folder.append(target, mine.slice(theirs.length), theirs.length));
     } else if (mine) {
-      await publish(pass, target, mine, () => folder.replace(target, mine, theirs.length));
+      const write = mine.startsWith(theirs)
+        ? () => folder.append(target, mine.slice(theirs.length), theirs.length)
+        : () => folder.replace(target, mine, theirs.length);
+      if (await publish(pass, target, mine, write)) pass.behind();
     }
   }
 }

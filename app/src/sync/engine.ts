@@ -5,7 +5,7 @@
 // this device's directory. Step 7, the report, comes with #539.
 import { NATIVE_ERRORS, type NativeError, type PrivateStore, type SyncFolder } from '../native/types';
 import type { EventLog, Line } from '../trainer/types';
-import { WAIT, absentDevices, ask, carry, noteMissing, settleCarries } from './carry';
+import { WAIT, absentDevices, ask, carry, noteMissing } from './carry';
 import { mirror, type Pass } from './mirror';
 import { codeOf, remember, scan, type FolderFile } from './scan';
 import { readMissing, summarise, writeMissing, type SyncState } from './state';
@@ -25,8 +25,8 @@ export interface Sync {
   /** Runs a pass now, or joins the one that waits for the running one: passes never overlap. Failures are in `state`. */
   run(): Promise<void>;
   /**
-   * The app was started or came to the foreground (true), or left it (false). On leaving with an answer that no pass has
-   * begun after, one runs at once.
+   * The app was started or came to the foreground (true), or left it (false). On leaving with an answer that no
+   * successful pass has taken up, or after a failed pass, one runs at once.
    */
   visible(on: boolean): void;
   /** A question was answered. */
@@ -74,7 +74,6 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
       noted = press;
     }
     if (unsaved) await writeMissing(store, missing).then(() => { unsaved = false; }, pass.fail);
-    settleCarries(mismatched, presence.absent);
     const due = [...presence.absent].filter(dev => now - missing!.get(dev)! >= WAIT);
     await carry(pass, stored, due.sort(), missing);
   }
@@ -106,7 +105,8 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     clearTimeout(period);
     clearTimeout(soon);
     soon = undefined;
-    unsent = false;
+    const answers = answered;
+    let behind = false;
     const failures: unknown[] = [];
     const press = pressed, forced = press > noted;
     if (reread || forced) known = new Map();
@@ -116,7 +116,7 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
       ({ state: found, label } = await folder.status());
       if (found === 'ready') {
         const fail = (error: unknown): void => { failures.push(error); };
-        await sync({ log, store, folder, files: new Map(), known, fail, forced, mismatched }, press);
+        await sync({ log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched }, press);
       } else {
         known = new Map();
       }
@@ -129,15 +129,18 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     const stored = log.stored();
     const summary = stored === summarised ? null : summarise(stored, log.dev);
     summarised = stored;
-    state = {
-      ...state, ...summary, folder: found, label, error,
-      passedAt: found === 'ready' && !error ? clock() : state.passedAt
-    };
+    const done = found === 'ready' && !error && !behind;
+    if (done) sent = answers;
+    state = { ...state, ...summary, folder: found, label, error, passedAt: done ? clock() : state.passedAt };
     plan();
+    // The file is read again and written at once. A second mismatch is an error, which starts nothing.
+    if (behind && !error) void run();
     for (const listener of listeners) listener();
   }
 
-  let shown = false, unsent = false, failed = 0;
+  let shown = false, failed = 0;
+  // Answers so far, and how many of them a successful pass has taken up.
+  let answered = 0, sent = 0;
   let period: ReturnType<typeof setTimeout> | undefined, soon: ReturnType<typeof setTimeout> | undefined;
   let tail = Promise.resolve();
   let waiting: Promise<void> | null = null;
@@ -167,18 +170,19 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     },
     run,
     visible(on) {
+      const leaving = shown && !on;
       shown = on;
       if (on) {
         void run();
         return;
       }
       clearTimeout(period);
-      // A phone freezes a hidden app within seconds, so the last answer goes out now, also after failed passes. No retry
-      // follows while hidden.
-      if (unsent) void run();
+      // A phone freezes a hidden app within seconds, so what has not gone out is tried once more now. No retry follows
+      // while hidden.
+      if (leaving && (answered > sent || failed)) void run();
     },
     answered() {
-      unsent = true;
+      answered++;
       // While passes fail, the retry that is planned stands.
       if (failed || soon !== undefined) return;
       soon = setTimeout(() => {

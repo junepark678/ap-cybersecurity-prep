@@ -445,6 +445,54 @@ describe('a write that finds another size', () => {
   });
 });
 
+describe('a first size mismatch on a month of its own', () => {
+  async function refusing() {
+    vi.useFakeTimers();
+    const left = { refusals: 0 };
+    const a = await device({
+      gate: (op, effect, tear) => {
+        if (!left.refusals || op.call !== 'append' || !op.path.startsWith('folder/')) return direct(op, effect, tear);
+        left.refusals--;
+        return Promise.reject(failure('size-mismatch'));
+      }
+    });
+    const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+    a.sync.visible(true);
+    await wait(0);
+    const { passedAt } = a.sync.state;
+    const shown: [string | null, number | null][] = [];
+    a.sync.subscribe(() => shown.push([a.sync.state.error, a.sync.state.passedAt]));
+    now += 1000;
+    const id = await a.answer();
+    a.sync.answered();
+    return { a, id, left, wait, passedAt, shown };
+  }
+
+  it.each(['visible', 'hidden'])('is quiet, is no successful pass and is followed by one more at once, %s', async where => {
+    const { a, id, left, wait, passedAt, shown } = await refusing();
+    left.refusals = 1;
+    if (where === 'hidden') a.sync.visible(false);
+    await wait(where === 'hidden' ? 0 : 5_000);
+    expect(shown).toEqual([[null, passedAt], [null, now]]);
+    expect(a.replica.get(month(a))!.text).toContain(id);
+    await wait(30_000);
+    expect(shown).toHaveLength(2);
+  });
+
+  it.each(['visible', 'hidden'])('shows io when the one more finds another size too, %s', async where => {
+    const { a, left, wait, passedAt, shown } = await refusing();
+    left.refusals = 2;
+    if (where === 'hidden') a.sync.visible(false);
+    await wait(where === 'hidden' ? 0 : 5_000);
+    expect(shown).toEqual([[null, passedAt], ['io', passedAt]]);
+    // Hidden, nothing follows; visible, the retry comes after its delay.
+    await wait(4_999);
+    expect(shown).toHaveLength(2);
+    await wait(600_000);
+    expect(shown.length > 2).toBe(where === 'visible');
+  });
+});
+
 describe('a change that shows in neither size nor time', () => {
   it.each(['a day has passed', 'the clock is set back'])('is found once %s', async when => {
     const a = await device(), b = await device({ listed: () => 0 });
@@ -609,12 +657,87 @@ describe('when passes run', () => {
     a.sync.visible(false);
     await wait(0);
     expect(passes(a)).toBe(2);
-    // Hidden with no answer since the last pass began: nothing runs.
+    // After a failed pass, hiding tries once more, also with no new answer.
     a.sync.visible(true);
     await wait(0);
     a.sync.visible(false);
     await wait(600_000);
+    expect(passes(a)).toBe(4);
+  });
+
+  it('tries once more on hiding when the pass after an answer failed, and not when one succeeded', async () => {
+    vi.useFakeTimers();
+    let broken = false;
+    const a = await device({
+      gate: (op, effect, tear) => broken && op.path.startsWith('folder/') && op.call === 'append'
+        ? Promise.reject(failure('io')) : direct(op, effect, tear)
+    });
+    const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+    a.sync.visible(true);
+    await wait(0);
+    const id = await a.answer();
+    a.sync.answered();
+    broken = true;
+    await wait(5_000);
+    expect(a.sync.state.error).toBe('io');
+    await wait(2_000);
+    broken = false;
+    a.sync.visible(false);
+    await wait(0);
     expect(passes(a)).toBe(3);
+    expect(a.replica.get(month(a))!.text).toContain(id);
+    await wait(600_000);
+    a.sync.visible(true);
+    await wait(0);
+    a.sync.visible(false);
+    await wait(600_000);
+    expect(passes(a)).toBe(4);
+  });
+
+  it('tries once more on hiding after a failed pass that had no answer to send', async () => {
+    vi.useFakeTimers();
+    let broken = false;
+    const a = await device({
+      gate: (op, effect, tear) => broken && op.call === 'status' ? Promise.reject(failure('io')) : direct(op, effect, tear)
+    });
+    const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+    a.sync.visible(true);
+    await wait(0);
+    broken = true;
+    await wait(60_000);
+    a.sync.visible(false);
+    await wait(600_000);
+    expect(passes(a)).toBe(3);
+  });
+
+  it('tries once more when hidden during a pass that then fails', async () => {
+    vi.useFakeTimers();
+    let broken = false, hold: Promise<void> | null = null, release = (): void => {};
+    const a = await device({
+      gate: async (op, effect, tear) => {
+        if (op.call === 'append' && op.path.startsWith('folder/')) {
+          const fails = broken;
+          broken = false;
+          await hold;
+          if (fails) throw failure('io');
+        }
+        return direct(op, effect, tear);
+      }
+    });
+    const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+    a.sync.visible(true);
+    await wait(0);
+    const id = await a.answer();
+    a.sync.answered();
+    broken = true;
+    hold = new Promise(resolve => { release = resolve; });
+    await wait(5_000);
+    a.sync.visible(false);
+    hold = null;
+    release();
+    await wait(600_000);
+    expect(passes(a)).toBe(3);
+    expect(a.replica.get(month(a))!.text).toContain(id);
   });
 
   it('retries a failed write with a delay that doubles, and goes back to a minute after success', async () => {

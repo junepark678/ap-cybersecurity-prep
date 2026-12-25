@@ -47,7 +47,7 @@ export async function carry(
 ): Promise<void> {
   for (const dev of devs) {
     const path = `v1/${pass.log.dev}/carry-${dev}.jsonl`;
-    const forced = pass.forced || missing.get(dev) === ASKED;
+    const forced = missing.get(dev) === ASKED;
     const file = pass.files.get(path);
     if (file && !file.whole) {
       if (forced) unwritten(pass, path);
@@ -57,13 +57,5 @@ export async function carry(
       .sort((a, b) => a.seq - b.seq || (a.raw < b.raw ? -1 : 1))
       .map(line => `${line.raw}\n`).join('');
     await publish(pass, path, text, () => pass.folder.replace(path, text, file?.text.length ?? 0), forced);
-  }
-}
-
-/** A carry file that is no longer wanted is as it should be, however its last write went. */
-export function settleCarries(mismatched: Set<string>, absent: ReadonlySet<string>): void {
-  for (const path of mismatched) {
-    const dev = /\/carry-([0-9a-f]{16})\.jsonl$/.exec(path)?.[1];
-    if (dev && !absent.has(dev)) mismatched.delete(path);
   }
 }
