@@ -24,6 +24,8 @@ const SIZES = [[320, 640], [360, 800], [412, 915], [960, 540], [1440, 900]] as c
 const heading = (page: Page, name: string = trainerText.area) => page.getByRole('heading', { level: 1, name, exact: true });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const tab = (page: Page, name: string) => page.getByRole('navigation', { name: trainerText.sections }).getByRole('button', { name, exact: true });
+/** A destination's button: a tab, or Settings and Home in the heading's row of a narrow window. */
+const way = (page: Page, name: string) => page.locator('.Trainer').getByRole('button', { name, exact: true });
 const length = (page: Page, minutes: number) => page.getByRole('radio', { name: fill(startText.minutes, { minutes }), exact: true });
 const FIVE_MINUTE_SET = fill(trainerText.setTitle, { minutes: 5 });
 
@@ -39,7 +41,7 @@ async function openTrainer(page: Page, appUrl: string, learner: LearnerName, opt
   await page.addInitScript(INDEX);
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
   await page.goto(`${appUrl}?learner=${learner}${options}`);
-  await expect(heading(page)).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
 const openFromHome = async (page: Page, appUrl: string) => {
@@ -61,7 +63,7 @@ async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.Trainer button, .Trainer label')].filter(element => {
       const box = element.getBoundingClientRect();
-      return box.width < 44 || box.height < 44;
+      return element.checkVisibility() && (box.width < 44 || box.height < 44);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
@@ -71,7 +73,7 @@ async function expectFits(page: Page) {
 const STATES: [LearnerName, string][] = [
   ['brand-new', 'Start 5 minutes: new skills'], ['three-due-two-weak', 'Start 5 minutes: 3 due, 2 weak'], ['nothing-due', 'Start 5 minutes: 2 weak'],
   ['one-program', 'Start 5 minutes: 1 due, 1 weak'], ['interrupted', 'Continue, 4 done'], ['open-on-phone', 'Start 5 minutes: 3 due, 2 weak'],
-  ['many-due', 'Start 5 minutes: from 8 due, 3 weak'],
+  ['many-due', 'Start 5 minutes: 8 due, 3 weak'],
 ];
 for (const [width, height] of SIZES) {
   test(`every Start state fits ${width}x${height}`, async ({ page, appUrl, shot }) => {
@@ -83,15 +85,18 @@ for (const [width, height] of SIZES) {
       await expectFits(page);
       await shot(`start-${learner}-${width}x${height}`, 'viewport');
     }
-    await openTrainer(page, appUrl, 'no-program');
-    await expect(page.getByText(startText.nothingToAsk)).toBeVisible();
-    await expectFits(page);
-    await shot(`start-no-program-${width}x${height}`, 'viewport');
+    for (const [learner, words] of [['all-flagged', startText.nothingToAsk], ['no-program', startText.noProgram]] as const) {
+      await openTrainer(page, appUrl, learner);
+      await expect(page.getByText(words)).toBeVisible();
+      await expectFits(page);
+      await shot(`start-${learner}-${width}x${height}`, 'viewport');
+    }
     for (const place of ['skills', 'sheets', 'settings'] as const) {
-      await tab(page, trainerText[place]).click();
+      await expect(way(page, trainerText[place])).toHaveCount(1);
+      await way(page, trainerText[place]).click();
       await expect(heading(page, trainerText[place])).toBeFocused();
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-      await expect(tab(page, trainerText[place])).toHaveAttribute('aria-current', 'page');
+      await expect(way(page, trainerText[place])).toHaveAttribute('aria-current', 'page');
       await expectFits(page);
       await shot(`${place}-${width}x${height}`, 'viewport');
     }
@@ -203,6 +208,7 @@ test('safe areas on all four sides keep every control and word clear', async ({ 
       const outside = await page.evaluate(sides => [...document.querySelectorAll('.Trainer button, .Trainer label, .Trainer h1, .Trainer h2, .Trainer li')].filter(element => {
         const box = element.getBoundingClientRect();
         // The rows of a page may run on under the bottom edge, since the page scrolls. The tabs may not.
+        if (!element.checkVisibility()) return false;
         return box.left < sides.left || box.right > innerWidth - sides.right || box.top < sides.top || (!!element.closest('nav') && box.bottom > innerHeight - sides.bottom);
       }).map(element => element.textContent), inset);
       expect(outside).toEqual([]);
@@ -227,7 +233,7 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
     await expect(button(page, 'Continue, 4 done')).toBeInViewport({ ratio: 1 });
     await expectFits(page);
     await shot(`zoom-200-${name}`, 'viewport');
-    for (const target of [button(page, 'Start 5 minutes: 3 due, 2 weak'), tab(page, trainerText.settings)]) {
+    for (const target of [button(page, 'Start 5 minutes: 3 due, 2 weak'), way(page, trainerText.settings)]) {
       await target.focus();
       await target.scrollIntoViewIfNeeded();
       await expect(target).toBeInViewport({ ratio: 1 });
@@ -241,9 +247,64 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
     await page.setViewportSize({ width, height });
     await openTrainer(page, appUrl, 'interrupted');
     await expectFits(page);
+    expect(await page.locator('.TrainerPage__action').evaluate(element => getComputedStyle(element, '::before').display), 'no fade').toBe('none');
     await shot(`forced-colours-${width}x${height}`, 'viewport');
   }
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('a long page fades out above its action, and its heading row holds a count, a label and a button', async ({ page, appUrl, shot }) => {
+  for (const [width, height] of [[320, 640], [360, 800], [412, 915], [960, 540], [1440, 900]] as const) {
+    await page.setViewportSize({ width, height });
+    await openTrainer(page, appUrl, 'brand-new', '&sample=1');
+    await expect(button(page, 'Leave')).toBeInViewport({ ratio: 1 });
+    await expectFits(page);
+    const action = page.locator('.TrainerPage__action');
+    const fade = await action.evaluate(element => { const { content, height: tall, pointerEvents } = getComputedStyle(element, '::before'); return { shown: content !== 'none', tall, pointerEvents }; });
+    if (width < 720) {
+      expect(fade).toEqual({ shown: true, tall: '16px', pointerEvents: 'none' });
+      // What is under the fade is the passage, so a click there reaches it.
+      const box = await measure(action);
+      expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [box.x + 20, box.y - 8])).toBe('Passage');
+    } else expect(fade.shown).toBe(false);
+    await shot(`sample-long-${width}x${height}`, 'viewport');
+  }
+});
+
+test('Escape at the moment the Trainer appears leads back Home', async ({ page, appUrl }) => {
+  await page.addInitScript(INDEX);
+  await page.goto(appUrl);
+  await button(page, trainerText.homeOpen).evaluate(element => new Promise<void>(done => {
+    // Runs right after the Trainer is in the page, before the browser draws it.
+    new MutationObserver((_, watch) => {
+      if (!document.querySelector('.Trainer')) return;
+      watch.disconnect();
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+      done();
+    }).observe(document.body, { childList: true, subtree: true });
+    (element as HTMLElement).click();
+  }));
+  await expect(button(page, trainerText.homeOpen)).toBeFocused();
+  await expect(page.locator('.Trainer')).toHaveCount(0);
+});
+
+test('a Trainer opened again before the browser has stepped back stays open, and Back still leaves it once', async ({ page, appUrl }) => {
+  await page.addInitScript(() => {
+    const back = History.prototype.back;
+    History.prototype.back = function (this: History) { setTimeout(() => back.call(this), 300); };
+    addEventListener('popstate', () => { document.documentElement.dataset.pops = String(Number(document.documentElement.dataset.pops ?? 0) + 1); });
+  });
+  await openFromHome(page, appUrl);
+  await page.keyboard.press('Escape');
+  await expect(button(page, trainerText.homeOpen)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(heading(page)).toBeFocused();
+  await expect(page.locator('html')).toHaveAttribute('data-pops', '1');
+  await expect.poll(() => page.evaluate(() => (history.state as { trainer?: boolean } | null)?.trainer ?? false)).toBe(true);
+  await expect(heading(page)).toBeFocused();
+  await page.goBack();
+  await expect(button(page, trainerText.homeOpen)).toBeFocused();
+  await expect(page).toHaveTitle('Practice Exam');
 });
 
 test('from Home two activations begin a set, and coming back puts focus on the button that opened it', async ({ page, appUrl, shot }) => {
