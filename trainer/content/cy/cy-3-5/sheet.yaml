@@ -5,23 +5,22 @@ title: Detecting Network Attacks
 minutes: 6
 key_idea:
 - type: paragraph
-  text: 'Tools: a NIDS alerts, a NIPS can also block, a SIEM links records and an analyst decides whether
-    to escalate. AI scores how likely harm is. A lower alert threshold means more false positives, a higher
-    one more false negatives (missed attacks).'
+  text: Set each record against what was expected, then look for a change that explains it. Loud can be
+    ordinary; a quiet mismatch can be the attack.
+- type: paragraph
+  text: 'Tools: a NIDS alerts, a NIPS also blocks, a SIEM links records, an analyst closes or escalates.
+    AI scores how likely harm is. Lower alert thresholds mean more false alarms, higher ones more misses.'
 - type: paragraph
   text: 'Methods: signature (known patterns; fast, cheap), anomaly (departs from a clean baseline; catches
     new attacks), hybrid (both; costliest).'
 - type: paragraph
-  text: 'Signs: evil twin, a copied network name; jamming, wireless fails across one area; ARP poisoning,
-    a swapped hardware address; MAC flooding, a burst of new ones; DNS poisoning, visits drop; smurf,
-    pings to the broadcast address.'
-- type: paragraph
-  text: 'Indicators of compromise in traffic: a known bad address, an unapproved scan, a spike, or a program
-    on the wrong port.'
+  text: 'Signs: evil twin, a copied name; jamming, wireless dead in one area; ARP poisoning, one MAC for
+    two IPs; MAC flooding, a burst of new MACs; DNS poisoning, visits drop; smurf, pings to the broadcast
+    address; a program on the wrong port.'
 worked:
 - prompt:
   - type: paragraph
-    text: An observatory’s gateway table lists 10.63.6.1 at MAC ending 1a, and 10.63.6.20 at MAC ending
+    text: An observatory’s gateway table lists 10.63.6.31 at MAC ending 1a, and 10.63.6.20 at MAC ending
       7c. Which later ARP message is a sign of ARP poisoning?
   - type: list
     style: ordered
@@ -29,11 +28,11 @@ worked:
     - 10.63.6.20 is at 7c
     - 10.63.6.35 is at e4 (a laptop added today)
     - 10.63.6.20 is at 1a
-    - 10.63.6.1 is at 1a
+    - 10.63.6.31 is at 1a
   steps:
   - do:
     - type: paragraph
-      text: 'Write down who owns which hardware address: .1 has 1a, .20 has 7c.'
+      text: 'Write down who owns which hardware address: .31 has 1a, .20 has 7c.'
     why: A claim can be judged only against what was true before.
   - do:
     - type: paragraph
@@ -45,7 +44,7 @@ worked:
     why: New is not the same as false.
   - do:
     - type: paragraph
-      text: Message 3 gives .20 the address that belongs to .1.
+      text: Message 3 gives .20 the address that belongs to .31.
     why: One hardware address now stands for two IP addresses, so traffic for .20 would go to the other
       device.
   answer:

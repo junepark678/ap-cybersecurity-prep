@@ -63,8 +63,8 @@ items:
     kind: blind
 - id: cy-3-3-s02
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.3.B
@@ -203,7 +203,9 @@ items:
     - 'Tablet: 10.63.40.8, in 10.63.40.0/24'
     - 'Till: 10.63.30.5, in 10.63.30.0/24'
   - type: paragraph
-    text: An intruder took over the tablet, gave it the address 10.63.30.250 and connected to the till.
+    text: Addresses in one range on one VLAN reach each other through the switch. Traffic between ranges
+      goes to the router. An intruder took over the tablet, gave it the address 10.63.30.250 and connected
+      to the till.
   stem:
   - type: paragraph
     text: Why did the router’s rule not stop the connection?
@@ -229,9 +231,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The router does not filter for devices outside a screened subnet
-      feedback: A router can filter between any ranges. A screened subnet is a place for public-facing
-        servers.
+        text: The router let the traffic pass as a reply to the till
+      feedback: The intruder opened this connection from the tablet, so it was no reply. The router did
+        not see it at all.
     - id: d
       correct: true
       content:
@@ -241,8 +243,9 @@ items:
         the shared VLAN, and the router is never asked.
   explanation:
   - type: paragraph
-    text: Separate address ranges put the router between devices only while each keeps its own address.
-      A VLAN boundary would have kept the tablet apart whatever address it claimed.
+    text: A subnet limits a breach while the router stands between its devices and the rest. On a shared
+      VLAN the tablet could change sides by changing its address. A VLAN of its own would have kept it
+      apart.
   origin:
     kind: authored
     author: sonnet-5.6

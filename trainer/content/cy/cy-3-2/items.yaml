@@ -64,45 +64,61 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: A dental office’s access point has a directional antenna and sits in the front window. Its network
-      is strong in the parking lot outside and weak at the back desk, where staff need it.
+    text: 'A flower shop’s access point hangs in the middle of the shop. Its antenna sends equally in
+      each direction. A survey of the staff network:'
+  - type: table
+    columns:
+    - Place
+    - Signal
+    rows:
+    - - Sales floor
+      - strong
+    - - Stockroom
+      - strong
+    - - Sidewalk in front
+      - usable
+    - - Alley behind stockroom
+      - usable
   stem:
   - type: paragraph
-    text: Which single change helps with both problems?
+    text: Which change trims the signal outside and leaves staff a working one?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Aim the antenna from the window toward the back desk
-      feedback: Direction moves the signal from where nobody should use it to where staff do.
+        text: Fit an antenna that points at the stockroom
+      feedback: This cuts the signal on the sidewalk but sends more of it toward the alley behind the
+        stockroom.
+      trap: one-setting
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Raise the access point’s transmit power to its maximum
-      feedback: More power helps the back desk, but it also carries the network farther into the parking
-        lot.
+        text: Move the access point to the front window
+      feedback: That weakens the signal in the alley but strengthens the one on the sidewalk.
+      trap: one-setting
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Lower the access point’s transmit power by half
-      feedback: Less power trims the spill outside, but the back desk already has too little.
+        text: Turn off the access point’s beacon frames
+      feedback: The network becomes harder to discover. Its signal still reaches the same places.
+      trap: one-setting
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Turn off the access point’s beacon frame broadcasts
-      feedback: This makes the network harder to discover. The signal reaches the same places at the same
-        strength.
+        text: Lower the access point’s transmit power
+      feedback: The signal shrinks on each side at once. Staff have strength to spare, and the sidewalk
+        and alley do not.
   explanation:
   - type: paragraph
-    text: The two complaints are about where the signal goes. Strength raises or lowers it everywhere,
-      while aim shifts it from one side to the other.
+    text: Power changes how far the signal goes on each side, and aim changes which side gets it. Here
+      it spills out on two sides and is stronger than needed inside.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -195,9 +211,9 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A sports arena’s staff reach its network from home over a VPN, each with their own account,
-      or on site over staff Wi-Fi, with one password they share. The arena disables a leaver’s accounts
-      on their last day. A technician (account rpym) left on Friday; RP-LAPTOP is their own laptop.
+    text: New staff at a sports arena get their own VPN account and are told the staff Wi-Fi password,
+      last changed in March. On a person’s last day, IT disables the account. A technician (account rpym)
+      left on Friday, June 12; RP-LAPTOP is their own laptop.
   - type: log
     rows:
     - n: 1

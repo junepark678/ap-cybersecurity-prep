@@ -11,8 +11,8 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: One staff PIN after another went into a bakery’s till until one worked. The till let the person
-      keep trying.
+    text: At a bakery’s till, someone picked the manager’s name and typed one PIN after another until
+      one worked. The till let them keep trying.
   stem:
   - type: paragraph
     text: Which setting would have cut the guessing off after a few tries?
@@ -208,8 +208,8 @@ items:
       feedback: Each guess may cost somewhat more, but the gain is tiny beside eight extra characters.
   explanation:
   - type: paragraph
-    text: Brute force has to cover the whole space of possible passwords. Length grows that space far
-      faster than any change to how one guess is computed.
+    text: Brute force has to cover the whole space of possible passwords. Eight more characters enlarge
+      that space far more than a move from one fast hash to another slows each guess.
   origin:
     kind: authored
     author: sonnet-5.6

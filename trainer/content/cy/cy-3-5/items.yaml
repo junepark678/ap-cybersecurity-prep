@@ -11,54 +11,44 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: 'A school runs two networks, Kestrelmoor-Staff and Kestrelmoor-Guest, on access points it installed.
-      A technician’s survey finds:'
-  - type: list
-    style: ordered
-    items:
-    - Kestrelmoor-Guest, from a school access point, front hall
-    - Kestrelmoor-Staff, from a school access point, library
-    - Kestrelmoor-Guest, from a device not in the inventory, gym
-    - Cafe-Hopper, from the café across the road, parking lot
+    text: A school finds a device it does not own using the name of its guest Wi-Fi. A technician carries
+      a laptop through the building and notes how strong that device’s signal is in nine rooms.
   stem:
   - type: paragraph
-    text: Which finding points to a likely evil twin?
+    text: What can these readings show?
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
       correct: false
       content:
       - type: paragraph
-        text: Finding 1
-      feedback: The name is the school’s, and so is the access point. This is the guest network itself.
-      trap: half-record
+        text: Which phones have joined the device so far
+      feedback: Signal strength tells how near the device is. Which phones joined it is a separate record.
     - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: Finding 2
-      feedback: An approved name from an approved access point is what should be there.
-      trap: half-record
-    - id: c
       correct: true
       content:
       - type: paragraph
-        text: Finding 3
-      feedback: It copies the school’s network name from a device the school did not install.
+        text: Where in the building the device is
+      feedback: The signal grows stronger nearer the device, so readings from several places narrow down
+        where it is.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Who brought the device into the building
+      feedback: A reading says nothing about the person who left the device there.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Finding 4
-      feedback: A neighbor’s network under its own name imitates nobody, even where its signal reaches
-        school ground.
-      trap: half-record
+        text: What people typed while joined to the device
+      feedback: The readings measure a signal. They do not capture what passed through the device.
   explanation:
   - type: paragraph
-    text: An evil twin takes a trusted name without being part of the trusted network, so both the name
-      and the owner of the device have to be read.
+    text: 'This is signal triangulation: comparing one transmitter’s strength from several places. Once
+      the evil twin is found, it can be switched off.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -200,13 +190,15 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: 'A winery’s analyst reviews one morning’s traffic. Expected:'
+    text: 'A winery’s analyst reviews one morning’s traffic. Each log line gives the time, then what the
+      monitor recognized. Expected:'
   - type: list
     style: unordered
     items:
-    - '01:00: syslog-63 copies itself to the backup server'
+    - '01:00: syslog-63 copies itself to the backup server, 10.63.8.5'
     - '09:00 to 10:00: a vulnerability scan from lab-pc-14'
     - cellar-sensor sends readings to its maker, 203.0.113.70, over HTTPS
+    - 'any device: name lookups on int-dns'
   - type: log
     rows:
     - n: 1
@@ -229,8 +221,7 @@ items:
       content:
       - type: paragraph
         text: syslog-63
-      feedback: 38 GB is large, but it is the expected backup, at its time and to a server inside the
-        winery.
+      feedback: 38 GB is large, but it is the expected backup, at its time and to the backup server.
       trap: loud-not-odd
     - id: b
       correct: false
@@ -252,7 +243,7 @@ items:
       content:
       - type: paragraph
         text: lobby-kiosk
-      feedback: A lookup sent to the internal DNS server over port 53 is what any computer does.
+      feedback: A lookup sent to int-dns is expected from any device.
       trap: half-record
   explanation:
   - type: paragraph

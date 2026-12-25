@@ -149,8 +149,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: No account until the log shows one being misused
-      feedback: The first misuse may look like a normal sign-in, and by then the password has been used.
+        text: The accounts that can approve payments
+      feedback: Misuse of those would hurt most, so reset them early. The other hashes can be guessed
+        too, so the reset cannot stop there.
   explanation:
   - type: paragraph
     text: A clean log cannot speak for guessing done on the thief’s own computer. Treat every password
@@ -186,8 +187,8 @@ items:
     items:
     - sbenami works nights at the depot
     - fmoss is on call and works from home, 203.0.113.72
-    - The office is entered by badge; abanks has not badged in since Friday
-    - ohrytsenko is at a trade fair, using the hotel’s network
+    - The office gate admits one person per badge; abanks last badged in on Friday
+    - ohrytsenko is at a trade fair, on the hotel’s network, 203.0.113.73
   stem:
   - type: paragraph
     text: Which sign-in most suggests a stolen password?

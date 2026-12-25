@@ -45,7 +45,7 @@ items:
       content:
       - type: paragraph
         text: 'Forbidden: it adds unapproved software to the computer'
-      feedback: Nothing was installed, so the policy on added programs does not come into it.
+      feedback: It worked with nothing to install, so no program was added.
   explanation:
   - type: paragraph
     text: Ask what the thing does. The policy draws its line between input devices and storage.
@@ -56,8 +56,8 @@ items:
     kind: blind
 - id: cy-4-3-s02
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.3.B

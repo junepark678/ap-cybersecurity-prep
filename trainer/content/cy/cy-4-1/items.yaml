@@ -109,8 +109,8 @@ items:
     kind: blind
 - id: cy-4-1-s03
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.1.B
@@ -178,8 +178,9 @@ items:
   - type: list
     style: unordered
     items:
-    - 'High: could expose sensitive data or disrupt essential work'
-    - 'Low: little harm would result even if it were exploited'
+    - 'High: an attack is likely and could expose private data or stop essential work'
+    - 'Moderate: the same harm, but an attack is unlikely'
+    - 'Low: little harm would follow, even from a successful attack'
   stem:
   - type: paragraph
     text: Which pair of changes would justify rating it Low?
@@ -198,21 +199,22 @@ items:
       content:
       - type: paragraph
         text: The addresses move elsewhere, and using the flaw now takes rare skill
-      feedback: The belt still depends on this computer, so an attack could still stop essential work.
+      feedback: The belt still depends on this computer, so the harm could still be serious. A less likely
+        attack makes this Moderate.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The belt gets its own controller, and public Wi-Fi is cut off from the computer
-      feedback: The addresses are still there to be exposed. Making an attack less likely does not make
-        it harmless.
+      feedback: The addresses are still there to be exposed. A less likely attack makes this Moderate,
+        not Low.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Public Wi-Fi is cut off from the computer, and using the flaw now takes rare skill
-      feedback: Both changes make an attack less likely. Low in this rule is about how little harm would
-        result.
+      feedback: Both changes make an attack less likely, which is Moderate. The harm from a successful
+        one is as serious as before.
   explanation:
   - type: paragraph
     text: Low asks what would be lost if the attack succeeded. The data and the belt each keep that loss

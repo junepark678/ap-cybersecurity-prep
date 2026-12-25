@@ -124,8 +124,8 @@ items:
     code: 1.A
   passage:
   - type: paragraph
-    text: On a wired office computer, the supplier’s correct web address opens a copy of its sign-in page.
-      The office’s DNS server has 203.0.113.71 on record for that name.
+    text: On a wired office computer, the supplier’s correct web address opens an imitation of its sign-in
+      page. The office’s DNS server has 203.0.113.71 on record for that name.
   - type: table
     columns:
     - Who looked up the name
@@ -155,7 +155,7 @@ items:
       - type: paragraph
         text: DNS poisoning
       feedback: The office’s DNS server gives a different address for the right name, so browsers that
-        trust it are sent to the copy.
+        trust it are sent to the imitation.
     - id: c
       correct: false
       content:
@@ -173,7 +173,7 @@ items:
   explanation:
   - type: paragraph
     text: The same name leads to two addresses, and the wrong one is on file at the office’s DNS server.
-      Anything typed into the copy page can be collected, which is the course’s example of credential
+      Anything typed into the imitation page can be collected, which is the course’s example of credential
       harvesting.
   origin:
     kind: authored
@@ -190,60 +190,46 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: 'A hotel rates network weaknesses like this:'
-  - type: list
-    style: unordered
-    items:
-    - 'High: easy to exploit, with serious harm'
-    - 'Moderate: mainly lets someone learn about systems'
-    - 'Low: hard to exploit, with little harm'
-  - type: paragraph
-    text: 'Its three findings:'
-  - type: list
-    style: ordered
-    items:
-    - 'Card terminal cable: needs expert skill and a key to the locked office; could delay one receipt'
-    - 'Lobby screen socket: anyone can plug in; it joins the network that carries bookings unencrypted'
-    - 'Guest Wi-Fi: any guest can list the hotel’s devices and their software versions'
+    text: 'A hotel rates a weakness High while it is both easy to exploit and able to do serious harm.
+      A lobby socket is rated High: anyone can plug in, and guests’ bookings cross that network unencrypted.
+      Nothing else of value does.'
   stem:
   - type: paragraph
-    text: Which order runs from the highest rating to the lowest?
+    text: Which change would leave the rating at High?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Finding 1, then 2, then 3
-      feedback: This puts the card terminal first for its name. Its flaw needs skill and a key, and could
-        only delay a receipt, which is Low.
+        text: A camera is aimed at the socket and its video is kept
+      feedback: A visitor could still plug in and read bookings. The video may show who did it, after
+        the harm is done.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Finding 2, then 1, then 3
-      feedback: The lobby socket is rightly first. A list of devices and versions still outranks a flaw
-        that is hard to use and does little harm.
+        text: Bookings are encrypted before they cross the network
+      feedback: Someone could still plug in, but could not read what they captured. The serious harm is
+        gone.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Finding 3, then 2, then 1
-      feedback: A device list helps someone prepare, which is Moderate. An open socket onto unencrypted
-        bookings does serious harm now, which is High.
+        text: The switch port behind the socket is shut down
+      feedback: The socket now leads nowhere, so the weakness is no longer easy to exploit.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Finding 2, then 3, then 1
-      feedback: The lobby socket is easy to use and exposes bookings, the device list only informs, and
-        the cable is hard to reach for little gain.
+        text: The socket is moved to a network without the bookings
+      feedback: Plugging in stays easy, but the bookings no longer pass that way, so little harm can follow.
   explanation:
   - type: paragraph
-    text: Rate each by the rule, not by what it is attached to. The lobby socket is High, the guests’
-      device list Moderate and the card terminal cable Low.
+    text: High needs both halves. Three of the changes take one half away, while recording a visitor takes
+      away neither.
   origin:
     kind: authored
     author: sonnet-5.6
