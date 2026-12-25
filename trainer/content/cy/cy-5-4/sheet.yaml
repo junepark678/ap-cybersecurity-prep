@@ -22,6 +22,87 @@ worked:
         why: "The public key cannot undo its own encryption, so the figures stay unread."
     answer:
       - {type: paragraph, text: "One pair, made by the treasurer. Both managers hold the public key; the private key stays with the treasurer."}
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "Keys are 6 bits long and every pattern is a possible key. What is the greatest number of keys a brute force search could need to try?"}
+      - {type: paragraph, text: "1. 6"}
+      - {type: paragraph, text: "2. 32"}
+      - {type: paragraph, text: "3. 64"}
+      - {type: paragraph, text: "4. 128"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Count the keyspace: 2 to the power 6."}
+        why: "Each bit has two values, so the count doubles six times."
+      - do:
+          - {type: paragraph, text: "Read the question: greatest, not average."}
+        why: "The worst case tries the whole list; the average would be half of it."
+    answer:
+      - {type: paragraph, text: "The third: 64."}
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "Ana is to receive a file privately with the course’s RSA commands. Which list is what Ana runs, in order?"}
+      - {type: paragraph, text: "1. Make the pair, export the public key, decrypt."}
+      - {type: paragraph, text: "2. Make the pair, export the public key, encrypt."}
+      - {type: paragraph, text: "3. Export the public key, make the pair, decrypt."}
+      - {type: paragraph, text: "4. Make the pair, encrypt, export the public key."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Put the pair first: there is nothing to export before it exists."}
+        why: "That rules out the third list."
+      - do:
+          - {type: paragraph, text: "Ask which step the sender does."}
+        why: "Encrypting with Ana’s public key is the sender’s job, after Ana sends that key."
+    answer:
+      - {type: paragraph, text: "The first: pair, export, and later decrypt what arrives."}
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A sender types this line: openssl pkeyutl -encrypt -pubin -inkey private.pem -in note -out sealed. The sender has public.pem from the recipient. What is wrong?"}
+      - {type: paragraph, text: "1. -pubin should be left out for a public key."}
+      - {type: paragraph, text: "2. The line should name public.pem after -inkey."}
+      - {type: paragraph, text: "3. -encrypt should be -decrypt for a sender."}
+      - {type: paragraph, text: "4. -out should name the same file as -in."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Ask which key a sender uses."}
+        why: "The recipient’s public key."
+      - do:
+          - {type: paragraph, text: "Match the flag and the file."}
+        why: "-pubin says a public key follows, so the file named should be public.pem."
+    answer:
+      - {type: paragraph, text: "The second."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A manager sends each week’s totals to a treasurer under the treasurer’s public key, and later needs to reread what was sent. No readable copy is kept. What makes that possible?"}
+      - {type: paragraph, text: "1. Keep the treasurer’s public key and decrypt with it."}
+      - {type: paragraph, text: "2. Also encrypt a copy under the manager’s own public key."}
+      - {type: paragraph, text: "3. Also encrypt a copy under the treasurer’s public key."}
+      - {type: paragraph, text: "4. Encrypt the totals with a longer treasurer key."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Ask who can open the copy that was sent."}
+        why: "The holder of the treasurer’s private key, and not the manager."
+      - do:
+          - {type: paragraph, text: "Ask what the manager holds."}
+        why: "A copy opens for the manager if it was made with the manager’s public key."
+    answer:
+      - {type: paragraph, text: "The second. The manager needs a pair for this, and keeps its private key."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A thief copied a shop’s private key on Monday. On Tuesday the shop made a new pair and published it. On Wednesday a client encrypted an order with the old public key saved in the client’s folder. Who can read it?"}
+      - {type: paragraph, text: "1. The shop with its new private key, and no one else."}
+      - {type: paragraph, text: "2. No one, as the old pair was retired."}
+      - {type: paragraph, text: "3. The thief, and the shop if it kept the old key."}
+      - {type: paragraph, text: "4. The client, who made the ciphertext."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Find which pair the ciphertext belongs to: the old one."}
+        why: "Retiring a pair changes nothing about what its public key produces."
+      - do:
+          - {type: paragraph, text: "Find who holds the old private key."}
+        why: "The thief has a copy. The shop has it if it was not deleted."
+    answer:
+      - {type: paragraph, text: "The third. Senders need to switch to the new public key for a new pair to help."}
 traps:
   - id: wrong-half
     wrong: "Reaching for a key or a step that belongs to the other person."
