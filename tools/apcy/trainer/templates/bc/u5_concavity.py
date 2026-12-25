@@ -35,6 +35,7 @@ from apcy.trainer.templates.bc._shared import (
     nonzero,
     poly,
     tidy,
+    unprinted,
     work,
 )
 from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve
@@ -141,7 +142,7 @@ def _e_cubic(rng: Random) -> Draft:
             r"Set \(f''(x) = 0\) and check that \(f''\) changes sign.",
             rf"f''(x) = {mathwrite.linear(6 * a, 2 * b)} = 0 \text{{ at }} x = {p}",
         ),
-        identity=f"cubic {a} {b} {c}",
+        identity=f"cubic {a} {b}",
     )
 
 
@@ -304,7 +305,8 @@ def _m_table_inflection(rng: Random) -> Draft:
             paragraph(
                 rf"The graph of \(f\) is concave {first} where \(f'\) "
                 rf"{'increases' if way > 0 else 'decreases'} and concave {second} where it "
-                rf"{'decreases' if way > 0 else 'increases'}. That change is at \(x = {key}\)."
+                rf"{'decreases' if way > 0 else 'increases'}. The values of \(f'\) at 0, 2, 4, "
+                rf"6 and 8 are {', '.join(map(str, values))}, so that change is at \(x = {key}\)."
             )
         ],
         identity=f"inflection table {values} {way}",
@@ -507,7 +509,10 @@ _T1 = {
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    # the key of these is a place or a count read from what is printed
+    read = (_m_table_inflection, _m_count)
+    forms = [f if f in read else unprinted(f) for f in _T1[level]]
+    return drawn(forms, rng, level)
 
 
 # -- solving ------------------------------------------------------------------
@@ -572,6 +577,8 @@ def solve(q: Printed):
         last,
     ):
         match(re.escape(plain_text([paragraph(TABLE)])), plain_text(q.stem[:1]))
+        if found[1] == found[2]:
+            raise ValueError("no change of concavity")
         want = -1 if found[1] == "up" else 1
         (x,) = [x for x, way in sign_changes(_slopes(q), grid(0, 8, 160)) if way == want]
         return settled(x)

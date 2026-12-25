@@ -25,7 +25,7 @@ from random import Random
 import mpmath
 
 from apcy.trainer.template import Draft, Printed, Reject, Template, paragraph, plain_text
-from apcy.trainer.templates.bc._shared import decimal, drawn, match
+from apcy.trainer.templates.bc._shared import decimal, drawn, match, unprinted
 from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import CORNERS, TABLE, four, number, table_stem, union
 from apcy.trainer.templates.bc._u5_u8_read import corner_table, exactly, grid, sign_changes
@@ -278,7 +278,10 @@ def _g_count(rng: Random) -> Draft:
         [
             rf"Points of inflection are where \(f'\) turns. \(f\) is {MOVES[wanted]} where "
             rf"\(f'\) is {'positive' if wanted > 0 else 'negative'}.",
-            f"Both happen at {listed}." if here else "No turn of the values of \\(f'\\) does both.",
+            r"\(f'\) turns at "
+            + ", ".join(rf"\(x = {x}\) (\(f' = {values[x // 2]}\))" for x, _ in turns)
+            + ". "
+            + (f"Count {listed}." if here else "None of these counts."),
         ],
         identity=f"count {values} {wanted}",
     )
@@ -361,12 +364,15 @@ def _g_shifted_extremum(rng: Random) -> Draft:
 _T1 = {
     "easy": (_g_point, _g_second),
     "medium": (_g_intervals, _g_count),
-    "hard": (_g_shifted_intervals, _g_shifted_extremum),
+    "hard": (_g_shifted_intervals, _g_shifted_intervals, _g_shifted_extremum),
 }
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    # the key of these is a place or a count read from what is printed
+    read = (_g_count, _g_shifted_extremum)
+    forms = [f if f in read else unprinted(f) for f in _T1[level]]
+    return drawn(forms, rng, level)
 
 
 # -- solving ------------------------------------------------------------------
@@ -465,7 +471,7 @@ TEMPLATES = [
         solve,
         est_seconds={"easy": 60, "medium": 90, "hard": 120},
         author=AUTHOR,
-        count=12,
+        count={"easy": 10, "medium": 12, "hard": 12},
     ),
 ]
 

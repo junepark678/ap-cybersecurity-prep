@@ -23,7 +23,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, work
+from apcy.trainer.templates.bc._shared import drawn, match, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
@@ -123,7 +123,7 @@ def _e_corner(rng: Random) -> Draft:
             rf"\int_{{0}}^{{{c}}} \left({top} - \left({shown}\right)\right)\,dx = "
             rf"{mathwrite.number(key)}",
         ),
-        identity=f"corner {b} {c}",
+        identity=f"corner {Fraction(b, c)}",
         places=True,
     )
 
@@ -236,7 +236,7 @@ def _h_split(rng: Random) -> Draft:
             rf"The graphs cross at \(x = {k}\): integrate the upper less the lower on each side.",
             rf"{mathwrite.number(first)} + {mathwrite.number(second)} = {mathwrite.number(key)}",
         ),
-        identity=f"split {k} {b}",
+        identity=f"split {Fraction(b, k)}",
         places=True,
     )
 
@@ -261,7 +261,7 @@ def _h_odd(rng: Random) -> Draft:
             rf"The graphs meet at \(x = -{k}\), \(0\) and \({k}\), and they change places at 0.",
             rf"\text{{area}} = 2 \cdot {mathwrite.number(key / 2)} = {mathwrite.number(key)}",
         ),
-        identity=f"odd {k}",
+        identity="odd",
     )
 
 
@@ -316,19 +316,19 @@ def _h_four(rng: Random) -> Draft:
         [PAIR.format(v="x", f=curve, g=line), questions[asked]],
         rows,
         work(told[asked], integrals[asked]),
-        identity=f"crossed {m} {q} {h} {asked}",
+        identity=f"crossed {m} {h} {asked}",
     )
 
 
 _T1 = {
-    "easy": (_e_line, _e_corner),
+    "easy": (_e_line, _e_corner, _e_corner),
     "medium": (_m_two, _m_dy),
-    "hard": (_h_split, _h_odd, _h_four),
+    "hard": (_h_split, _h_split, _h_odd, _h_four),
 }
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    return drawn([unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------

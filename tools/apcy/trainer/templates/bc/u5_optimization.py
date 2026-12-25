@@ -26,7 +26,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, work
+from apcy.trainer.templates.bc._shared import drawn, match, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import settled
@@ -46,8 +46,8 @@ WALL = (
 WALL_AREA = "What is the greatest possible area of the pen, in square meters?"
 WALL_SIDE = "What length of the side parallel to the wall, in meters, gives the greatest area?"
 NUMBERS = r"Two positive numbers \(x\) and \(y\) have a sum of {}."
-PRODUCT = r"What is the greatest possible value of \(x^{2}y\)?"
-WHICH_X = r"What value of \(x\) makes \(x^{2}y\) greatest?"
+PRODUCT = r"What is the greatest possible value of \({}\)?"
+WHICH_X = r"What value of \(x\) makes \({}\) greatest?"
 # (against a wall, number of dividers)
 PENS = {
     (False, 1): (
@@ -145,46 +145,52 @@ def _e_wall(rng: Random) -> Draft:
             rf"\(x({fence} - 2x)\).",
             rf"A'(x) = {fence} - 4x = 0 \text{{ at }} x = {side}",
         ),
-        identity=f"wall {fence} {ask_area}",
+        identity=f"wall {ask_area}",
     )
 
 
 def _e_numbers(rng: Random) -> Draft:
-    third = rng.randint(2, 30)
-    total = 3 * third
+    a, b = rng.choice(((2, 1), (3, 1), (1, 2), (1, 3), (2, 2), (3, 2), (2, 3)))
+    part = rng.randint(2, 9)
+    total = (a + b) * part
+    x, y = a * part, b * part
+    greatest = x**a * y**b
+    if greatest > 40000:
+        raise Reject("too large to work by hand")
     ask_value = rng.random() < 0.5
+    product = mathwrite.power("x", a) + mathwrite.power("y", b)
     if ask_value:
-        key, question = 4 * third**3, PRODUCT
+        key, question = greatest, PRODUCT.format(product)
         slips = [
-            (2 * third, r"This is \(x\). The question asks for \(x^{2}y\).", VALUE),
-            (third**3, r"This makes \(x = y\). The square counts \(x\) twice.", CONSTRAINT),
+            (x, r"This is \(x\). The question asks for the value of the product.", VALUE),
             (
-                Fraction(total**3, 8),
+                Fraction(total, 2) ** (a + b),
                 r"This takes \(x\) and \(y\) as half of the sum each.",
                 CONSTRAINT,
             ),
-            (2 * third**3, r"This is \(xy \cdot x\) with the two numbers exchanged.", None),
+            (x**b * y**a, "This gives each number the other one's power.", CONSTRAINT),
         ]
     else:
-        key, question = 2 * third, WHICH_X
+        key, question = x, WHICH_X.format(product)
         slips = [
-            (third, r"This is \(y\). The question asks for \(x\).", VALUE),
+            (y, r"This is \(y\). The question asks for \(x\).", VALUE),
             (
                 Fraction(total, 2),
-                r"The half of the sum makes \(xy\) greatest, not \(x^{2}y\).",
+                r"Half of the sum makes \(xy\) greatest, not this product.",
                 CONSTRAINT,
             ),
-            (4 * third**3, r"This is the greatest value of \(x^{2}y\), not \(x\).", VALUE),
+            (greatest, "This is the greatest value of the product, not \\(x\\).", VALUE),
         ]
     return number(
         [NUMBERS.format(total), question],
         key,
         slips,
         work(
-            rf"Write \(y = {total} - x\) and differentiate \(x^{{2}}({total} - x)\).",
-            rf"2x \cdot {total} - 3x^{{2}} = 0 \text{{ at }} x = {2 * third}",
+            rf"Write \(y = {total} - x\). The derivative of the product is 0 inside the interval "
+            "where the two powers balance.",
+            rf"\frac{{{a}}}{{x}} = \frac{{{b}}}{{{total} - x}} \text{{ gives }} x = {x}",
         ),
-        identity=f"numbers {total} {ask_value}",
+        identity=f"numbers {a} {b} {ask_value}",
     )
 
 
@@ -271,7 +277,7 @@ def _m_box(rng: Random) -> Draft:
             rf"\(x = {mathwrite.number(cut)}\).",
             rf"V({mathwrite.number(cut)}) = {mathwrite.number(volume)}",
         ),
-        identity=f"box {width} {height} {ask_volume}",
+        identity=f"box {Fraction(width, height)} {ask_volume}",
     )
 
 
@@ -295,7 +301,7 @@ def _m_under(rng: Random) -> Draft:
             rf"With the right corner at \(x\), the area is \(2x\left({printed}\right)\).",
             rf"A'(x) = {2 * c} - {6 * a}x^{{2}} = 0 \text{{ at }} x = {t}",
         ),
-        identity=f"under {c} {a}",
+        identity="under",
     )
 
 
@@ -346,7 +352,7 @@ def _m_material(rng: Random) -> Draft:
             rf"{mathwrite.term(base, 'x^{2}')} + {prices[1 - first]} \cdot "
             rf"\frac{{{4 * volume}}}{{x}}",
         ),
-        identity=f"material {volume} {prices} {top} {first}",
+        identity=f"material {prices} {top} {first}",
     )
 
 
@@ -389,7 +395,7 @@ def _m_revenue(rng: Random) -> Draft:
         work(
             "Money taken in is the price times the number sold.", revenue(raise_, per_dollar)[2:-2]
         ),
-        identity=f"revenue {sold} {price} {step} {raise_} {per_dollar}",
+        identity=f"revenue {step} {raise_} {per_dollar}",
     )
 
 
@@ -435,7 +441,7 @@ def _h_cheap(rng: Random) -> Draft:
             rf"C'(x) = {2 * base}x - \frac{{{4 * wall * volume}}}{{x^{{2}}}} = 0 "
             rf"\text{{ at }} x = {side}",
         ),
-        identity=f"cheap {volume} {base} {wall} {ask_cost}",
+        identity=f"cheap {base} {wall} {ask_cost}",
     )
 
 
@@ -494,7 +500,7 @@ _T1 = {
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    return drawn([unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------
@@ -557,10 +563,14 @@ def solve(q: Printed):
 
     if asked(WALL_AREA) or asked(WALL_SIDE):
         return _wall(q, stem, last)
-    if asked(PRODUCT) or asked(WHICH_X):
+    product = r"(x(?:\^\{\d\})?y(?:\^\{\d\})?)"
+    if found := re.fullmatch(_scene(PRODUCT, product), last) or re.fullmatch(
+        _scene(WHICH_X, product), last
+    ):
         total = int(match(_scene(NUMBERS, _N), stem)[1])
-        x, value = _best(lambda x: x * x * (total - x), 0, total)
-        return _rounded(value if asked(PRODUCT) else x)
+        a, b = (int(n or 1) for n in match(r"x(?:\^\{(\d)\})?y(?:\^\{(\d)\})?", found[1]).groups())
+        x, value = _best(lambda x: x**a * (total - x) ** b, 0, total)
+        return _rounded(value if last.startswith("What is the greatest") else x)
     if asked(AREA_OF):
         for (wall, dividers), wording in PENS.items():
             found = re.fullmatch(_scene(wording, _N), stem)
@@ -630,6 +640,8 @@ TEMPLATES = [
         draw,
         solve,
         est_seconds={"easy": 60, "medium": 90, "hard": 120},
+        # scenes that differ only in scale are one question
+        count={"easy": 15, "medium": 32, "hard": 40},
         author=AUTHOR,
     ),
 ]

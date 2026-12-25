@@ -23,7 +23,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, nonzero, work
+from apcy.trainer.templates.bc._shared import drawn, match, nonzero, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, settled, sign_changes
@@ -138,7 +138,7 @@ def _e_amount(rng: Random) -> Draft:
             rf"{start} + {_integral(0, end, rf'\left({_shown(rate)}\right)')} = "
             rf"{mathwrite.number(key)}",
         ),
-        identity=f"amount {rate} {end} {start}",
+        identity=f"amount {rate} {end}",
         places=True,
     )
 
@@ -230,7 +230,7 @@ def _m_two_rates(rng: Random) -> Draft:
             rf"{start} + \int_{{0}}^{{{end}}} \left(r(t) - s(t)\right)\,dt"
             rf" = {mathwrite.number(key)}",
         ),
-        identity=f"two {into} {out} {end} {start}",
+        identity=f"two {into} {out} {end}",
         places=True,
     )
 
@@ -266,7 +266,7 @@ def _m_pieces(rng: Random) -> Draft:
             rf"{start} + \int_{{0}}^{{{h}}} {mathwrite.term(k, 't')}\,dt"
             rf" + {after} \cdot {end - h} = {mathwrite.number(key)}",
         ),
-        identity=f"pieces {k} {h} {after} {end} {start}",
+        identity=f"pieces {k} {h} {after} {end}",
         places=True,
     )
 
@@ -423,7 +423,7 @@ _T1 = {
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    return drawn([unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------

@@ -35,7 +35,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import PI, drawn, match, terminates, typed, work
+from apcy.trainer.templates.bc._shared import PI, drawn, match, terminates, typed, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, when_asked
 from apcy.trainer.templates.bc._u5_u8_draw import exact_decimal
 from apcy.trainer.templates.bc._u5_u8_read import settled
@@ -1000,7 +1000,7 @@ def draw_setup(rng: Random, level: str) -> Draft:
 
 
 def draw_volume(rng: Random, level: str) -> Draft:
-    return drawn(_T2[level], rng, level)
+    return drawn([unprinted(f) for f in _T2[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------

@@ -24,7 +24,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, nonzero, poly, work
+from apcy.trainer.templates.bc._shared import drawn, match, nonzero, poly, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, settled, sign_changes
@@ -118,7 +118,7 @@ def _e_poly(rng: Random) -> Draft:
             "The average value is the integral divided by the length of the interval.",
             rf"{_average_of(a, b, rf'({shown})')} = {mathwrite.number(mean)}",
         ),
-        identity=f"poly {terms} {a} {b}",
+        identity=f"poly {terms[2]} {terms[1]} {a} {b}",
     )
 
 
@@ -222,6 +222,7 @@ def _m_end(rng: Random) -> Draft:
             (Fraction(2 * (average + q), m), "The constant has the wrong sign here.", None),
         ]
         line = mathwrite.signed_sum([(1, mathwrite.term(Fraction(m, 2), "b")), (q, "")])
+        tag = f"line {m}"
     else:
         q = rng.randint(-20, 20)
         shown = mathwrite.polynomial({2: 3, 0: q})
@@ -237,6 +238,7 @@ def _m_end(rng: Random) -> Draft:
             ),
         ]
         line = mathwrite.signed_sum([(1, "b^{2}"), (q, "")])
+        tag = "square"
     return number(
         [FUNCTION.format(shown), END.format(mathwrite.number(average))],
         b,
@@ -245,7 +247,7 @@ def _m_end(rng: Random) -> Draft:
             "Write the average value in terms of b and set it equal to the given number.",
             rf"{line} = {mathwrite.number(average)} \text{{ gives }} b = {b}",
         ),
-        identity=f"end {shown} {b}",
+        identity=f"end {tag} {b}",
     )
 
 
@@ -295,7 +297,7 @@ def _m_four(rng: Random) -> Draft:
 
 
 def _h_where(rng: Random) -> Draft:
-    if rng.random() < 0.4:
+    if rng.random() < 0.15:
         k = rng.randint(1, 7)
         b, c = 9 * k, 4 * k
         a = 0
@@ -339,7 +341,7 @@ def _h_where(rng: Random) -> Draft:
             "Find the average value and solve f(c) equal to it.",
             rf"f(c) = {average} \text{{ gives }} c = {c}",
         ),
-        identity=f"where {shown} {b}",
+        identity="where root" if shown == r"\sqrt{x}" else f"where {shown} {b}",
     )
 
 
@@ -414,12 +416,12 @@ def _h_prime(rng: Random) -> Draft:
 _T1 = {
     "easy": (_e_poly, _e_four),
     "medium": (_m_end, _m_given, _m_four),
-    "hard": (_h_where, _h_prime),
+    "hard": (_h_where, _h_where, _h_prime),
 }
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    return drawn([unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------
@@ -516,6 +518,8 @@ TEMPLATES = [
         draw,
         solve,
         est_seconds={"easy": 60, "medium": 80, "hard": 100},
+        # few functions reach their average at a whole number
+        count={"easy": 40, "medium": 40, "hard": 25},
         author=AUTHOR,
     ),
 ]

@@ -41,6 +41,7 @@ from apcy.trainer.templates.bc._shared import (
     poly,
     tidy,
     typed,
+    unprinted,
     work,
 )
 from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve, when_asked
@@ -493,7 +494,8 @@ def _table_extremum(rng: Random) -> Draft:
         [
             paragraph(
                 rf"A relative {KINDS[kind]} of \(f\) is where \(f'\) goes from {way}. The "
-                rf"segments cross zero that way only at \(x = {decimal(key)}\)."
+                rf"values of \(f'\) at 0, 2, 4, 6 and 8 are {', '.join(map(str, values))}, and "
+                rf"they cross zero that way only at \(x = {decimal(key)}\)."
             )
         ],
         identity=f"table {values} {kind}",
@@ -543,8 +545,9 @@ def _table_count(rng: Random) -> Draft:
         mistakes,
         [
             paragraph(
-                r"A relative extremum of \(f\) is where \(f'\) changes sign. Sketch the "
-                rf"points and count the crossings of the axis: there are {key}."
+                r"A relative extremum of \(f\) is where \(f'\) changes sign. The values of "
+                rf"\(f'\) at 0, 2, 4, 6 and 8 are {', '.join(map(str, values))}: they cross the "
+                rf"axis {key} time{'' if key == 1 else 's'}."
             )
         ],
         identity=f"table count {values}",
@@ -603,7 +606,10 @@ _T1 = {
 
 
 def draw_typed(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    # the key of these is a place or a count read from what is printed
+    read = (_from_factors, _table_extremum, _table_count, _how_many)
+    forms = [f if f in read else unprinted(f) for f in _T1[level]]
+    return drawn(forms, rng, level)
 
 
 # -- t2: intervals --------------------------------------------------------------
@@ -1308,7 +1314,7 @@ TEMPLATES = [
         solve_intervals,
         est_seconds={"easy": 40, "medium": 75, "hard": 100},
         author=AUTHOR,
-        count=12,
+        count=10,
     ),
 ]
 

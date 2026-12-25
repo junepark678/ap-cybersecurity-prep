@@ -25,7 +25,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, factor, match, nonzero, poly, work
+from apcy.trainer.templates.bc._shared import drawn, factor, match, nonzero, poly, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
@@ -188,7 +188,7 @@ def _e_quadratic(rng: Random) -> Draft:
     h = rng.randint(-4, 4)
     k = rng.randint(-9, 9)
     coefficients = (a, -2 * a * h, a * h * h + k)
-    return _extreme_draft(rng, coefficients, (h,), poly(*coefficients), f"quadratic {a} {h} {k}")
+    return _extreme_draft(rng, coefficients, (h,), poly(*coefficients), f"quadratic {a} {h}")
 
 
 # -- medium -----------------------------------------------------------------
@@ -266,7 +266,9 @@ def _m_points(rng: Random) -> Draft:
 
 def _m_cubic(rng: Random) -> Draft:
     coefficients, points = _cubic(rng)
-    return _extreme_draft(rng, coefficients, points, poly(*coefficients), f"cubic {coefficients}")
+    return _extreme_draft(
+        rng, coefficients, points, poly(*coefficients), f"cubic {coefficients[:3]}"
+    )
 
 
 # -- hard -------------------------------------------------------------------
@@ -309,7 +311,7 @@ def _h_constant(rng: Random) -> Draft:
             rf"Compare the candidates: \({listed}\).",
             rf"The {word} is \({extreme} + k = {target}\), so \(k = {k}\).",
         ],
-        identity=f"constant {base} {low} {high} {word} {k}",
+        identity=f"constant {base} {low} {high} {word}",
     )
 
 
@@ -352,7 +354,7 @@ def _h_range(rng: Random) -> Draft:
             "Compare the values at the critical points inside the interval and at the two ends.",
             rf"\({listed}\), so \(M - m = {top} - {_taken(bottom)} = {key}\).",
         ],
-        identity=f"range {coefficients} {low} {high}",
+        identity=f"range {coefficients[:3]} {low} {high}",
     )
 
 
@@ -364,7 +366,7 @@ _T1 = {
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    return drawn([unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------

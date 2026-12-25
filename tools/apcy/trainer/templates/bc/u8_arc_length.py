@@ -25,7 +25,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, work
+from apcy.trainer.templates.bc._shared import drawn, match, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, settled
@@ -150,7 +150,7 @@ def _e_line(rng: Random) -> Draft:
             rf"\sqrt{{1 + \left({mathwrite.number(Fraction(sign * rise, run))}\right)^{{2}}}}"
             rf" \cdot {wide} = {slant * times}",
         ),
-        identity=f"line {rise} {run} {times}",
+        identity=f"line {rise} {run}",
     )
 
 
@@ -308,7 +308,7 @@ _T1 = {
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    return drawn([unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------
@@ -377,6 +377,8 @@ TEMPLATES = [
         draw,
         solve,
         est_seconds={"easy": 60, "medium": 100, "hard": 120},
+        # seven slopes make seven segments
+        count={"easy": 17, "medium": 40, "hard": 40},
         author=AUTHOR,
     ),
 ]

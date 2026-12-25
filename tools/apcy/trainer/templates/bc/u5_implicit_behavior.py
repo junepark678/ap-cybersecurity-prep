@@ -25,7 +25,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, nonzero, work
+from apcy.trainer.templates.bc._shared import drawn, match, nonzero, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
@@ -154,7 +154,7 @@ def _e_level(rng: Random) -> Draft:
             rf"On the curve that means \(y^{{2}} = {t * t}\), and in the {quadrant} quadrant "
             rf"\(y = {y}\).",
         ],
-        identity=f"level {m} {n} {t} {y > 0}",
+        identity=f"level {m} {n} {y > 0}",
     )
 
 
@@ -199,7 +199,7 @@ def _m_all(rng: Random) -> Draft:
             "vertical where the denominator is 0; put the relation back into the equation.",
             rf"\frac{{dy}}{{dx}} = \frac{{{top}}}{{{bottom}}}",
         ),
-        identity=f"all {m} {n} {t} {asked}",
+        identity=f"all {m} {n} {asked}",
     )
 
 
@@ -256,7 +256,7 @@ def _m_count(rng: Random) -> Draft:
         key,
         slips,
         why,
-        identity=f"count {a} {k} {asked}",
+        identity=f"count {a} {level} {asked}",
     )
 
 
@@ -288,7 +288,7 @@ def _h_second(rng: Random) -> Draft:
             rf"Differentiating the quotient there leaves \(\frac{{1}}{{{bottom}}}\), which is "
             rf"\({mathwrite.number(key)}\).",
         ],
-        identity=f"second {m} {n} {t} {y > 0}",
+        identity=f"second {m} {n} {y > 0}",
     )
 
 
@@ -330,19 +330,22 @@ def _h_parallel(rng: Random) -> Draft:
             rf"\({mathwrite.number(slope)}\) gives a line through the origin.",
             rf"It meets the curve in the {quadrant} quadrant at \(({x}, {y})\).",
         ],
-        identity=f"parallel {m} {n} {x} {y}",
+        identity=f"parallel {m} {n} {slope} {y > 0}",
     )
 
 
 _T1 = {
     "easy": (_e_circle, _e_level),
     "medium": (_m_all, _m_count),
-    "hard": (_h_second, _h_parallel),
+    "hard": (_h_second, _h_second, _h_parallel),
 }
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn(_T1[level], rng, level)
+    # the key of these is a place or a count read from what is printed
+    read = (_m_count,)
+    forms = [f if f in read else unprinted(f) for f in _T1[level]]
+    return drawn(forms, rng, level)
 
 
 # -- solving ------------------------------------------------------------------
