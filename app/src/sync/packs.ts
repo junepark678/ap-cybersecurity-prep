@@ -8,7 +8,7 @@ import { codeOf } from './scan';
 
 export const PACK_BYTES = 1_000_000;
 export const MOST_PACKS = 20;
-/** How long a file may stay unfinished before it is listed: a copy that was broken off never finishes. */
+/** How old a file that does not parse must be to be listed. A younger one is taken to be still arriving. */
 export const UNFINISHED = 10 * 60_000;
 
 export type PackReading = { pack: TrainerPack } | { refused: string } | 'unfinished';
@@ -19,6 +19,8 @@ export type ShelfPack = { name: string; pack: TrainerPack; refused?: undefined }
 export interface Shelf {
   /** By name. A file that is still arriving is not here, unless an earlier version of it is. */
   readonly list: readonly ShelfPack[];
+  /** Resolves once the folder's packs have been taken up, or there is known to be no folder. */
+  readonly looked: Promise<void>;
   subscribe(listener: () => void): () => void;
   /** Takes the folder as it was listed. `reread` reads also what looks unchanged. It never throws for a file. */
   update(folder: SyncFolder, entries: readonly Entry[], reread: boolean): Promise<void>;
@@ -33,8 +35,6 @@ const GROWTH = 1 << 16;
 interface Seen {
   size: number;
   mtime: number;
-  /** When this size and time were first seen. */
-  since: number;
   reading: PackReading | 'unreadable';
   /** Tells a file that was read again from one that changed. */
   text: string;
@@ -46,6 +46,8 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
   let seen = new Map<string, Seen>();
   let list: readonly ShelfPack[] = [];
   const listeners = new Set<() => void>();
+  let done = (): void => {};
+  const looked = new Promise<void>(resolve => { done = resolve; });
 
   const same = (a: ShelfPack, b: ShelfPack): boolean =>
     a.name === b.name && a.pack === b.pack && JSON.stringify(a.refused) === JSON.stringify(b.refused);
@@ -60,22 +62,22 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
     const old = seen.get(name);
     const unchanged = old && old.size === size && old.mtime === mtime;
     if (unchanged && !reread && typeof old.reading === 'object') return old;
-    const since = unchanged ? old.since : clock();
     const last = !old || typeof old.reading !== 'object' ? old?.last : 'pack' in old.reading ? old.reading.pack : undefined;
     try {
       const { text, eof } = await folder.read(path, 0, size + GROWTH);
       const mark = `${text.length} ${fnv1a(text)} ${eof}`;
-      if (old?.text === mark) return { ...old, size, mtime, since };
-      return { size, mtime, since, text: mark, last, reading: eof ? check(name, text) : 'unfinished' };
+      if (old?.text === mark) return { ...old, size, mtime };
+      return { size, mtime, text: mark, last, reading: eof ? check(name, text) : 'unfinished' };
     } catch (error) {
       // Gone since it was listed: the synchroniser was at work.
       if (codeOf(error) === 'missing') return null;
-      return { size, mtime, since, text: '', last, reading: 'unreadable' };
+      return { size, mtime, text: '', last, reading: 'unreadable' };
     }
   }
 
   return {
     get list() { return list; },
+    looked,
     subscribe(listener) {
       listeners.add(listener);
       return () => { listeners.delete(listener); };
@@ -98,7 +100,7 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
         let pack: TrainerPack | undefined;
         if (reading === 'unreadable') found.push({ name, refused: 'unreadable' });
         else if (reading === 'unfinished') {
-          if (clock() - now.since >= UNFINISHED) found.push({ name, refused: 'unfinished' });
+          if (clock() - entry.mtime >= UNFINISHED) found.push({ name, refused: 'unfinished' });
           else pack = now.last;
         } else if ('refused' in reading) found.push({ name, refused: { reason: reading.refused } });
         else pack = reading.pack;
@@ -109,10 +111,12 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
       }
       seen = next;
       show(found);
+      done();
     },
     clear() {
       seen = new Map();
       show([]);
+      done();
     },
   };
 }

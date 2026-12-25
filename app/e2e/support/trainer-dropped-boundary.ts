@@ -7,8 +7,10 @@ export interface DroppedControl {
   files: Map<string, string>;
   /** The app comes to the foreground, which starts a pass. */
   pass(): void;
-  /** Stops syncing with the folder. */
-  forget(): void;
+  /** Puts a file into the folder that was last written an hour ago. */
+  old(path: string, text: string): Promise<void>;
+  /** Closes the app and opens it again, over what it has stored. */
+  restart(): Promise<void>;
   /** Starts a set that asks these questions, and opens it. */
   ask(steps: Step[]): Promise<boolean>;
   view(): SetView;

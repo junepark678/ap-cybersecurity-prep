@@ -10,6 +10,8 @@ import { droppedItem, droppedPack } from '../src/testing/dropped-pack.ts';
 import { trainerText } from '../src/text/trainer.ts';
 import { packsText } from '../src/text/trainer-packs.ts';
 import { setText } from '../src/text/trainer-set.ts';
+import { startText } from '../src/text/trainer-start.ts';
+import { syncStates, syncText } from '../src/text/trainer-sync.ts';
 
 /**
  * Dropped packs (#539). The harness opens the Trainer as the app does, over the built bank, the real log and the real
@@ -117,7 +119,7 @@ test('a pack is loaded and another refused, its questions are marked, and it can
   await row(page).click();
   await expect(heading(page, packsText.title)).toBeFocused();
   await expect(body(page).getByRole('listitem')).toHaveText([
-    'broken.jsonIt is not valid JSON. The first mistake is on line 1.', 'mine.json2 questions']);
+    `broken.json${packsText.cutShort}`, 'mine.json2 questions']);
 
   // A file that is still arriving is not listed, and is loaded once it is whole.
   const late = json(droppedPack('late'));
@@ -239,9 +241,9 @@ test('markup and script in every string of a pack are shown as text', async ({ p
 
 test('Settings lists the packs when there are none, some, refused ones and more than twenty', async ({ page, appUrl, shot }) => {
   const long = 'x-'.repeat(40);
-  await start(page, appUrl, {}, '?off');
+  await start(page, appUrl, {}, '?state=off');
   await goTo(page, 'packs');
-  await expect(body(page)).toContainText(packsText.noFolder);
+  await expect(body(page)).toContainText(syncStates.off.words);
   await shots(page, shot, 'packs-no-folder');
 
   await start(page, appUrl, {});
@@ -254,7 +256,9 @@ test('Settings lists the packs when there are none, some, refused ones and more 
   await expect(body(page).getByRole('listitem')).toHaveCount(2);
   await shots(page, shot, 'packs-loaded');
 
-  await drop(page, 'broken', '{\n  "format": 1,\n  oops\n}');
+  // Written long enough ago that it is not taken to be still arriving.
+  await page.evaluate(() => window.dropped!.old('packs/broken.json', '{\n  "format": 1,\n  oops\n}'));
+  await pass(page);
   await drop(page, 'picture', json(droppedPack('picture', [droppedItem('picture', 1, 'cy-1-1', { stem: [{ type: 'figure', src: 'figures/a.svg', alt: 'a' }] })])));
   await drop(page, 'stranger', json(droppedPack('stranger', [droppedItem('stranger', 1, `cy-${long}`)])));
   await drop(page, 'huge', ' '.repeat(1_000_001));
@@ -269,4 +273,47 @@ test('Settings lists the packs when there are none, some, refused ones and more 
   for (let n = 1; n <= 21; n++) await drop(page, `set${String(n).padStart(2, '0')}`, json(droppedPack(`set${String(n).padStart(2, '0')}`)));
   await expect(body(page).locator('.TrainerPacks__refused', { hasText: packsText.overCount })).toHaveCount(4);
   await shots(page, shot, 'packs-many');
+});
+
+/** The two sizes at which the states of the review of #539 are looked at. The app is light only. */
+async function pictures(page: Page, shot: (name: string, target?: 'viewport') => Promise<string>, name: string) {
+  for (const [width, height] of [[412, 915], [960, 540]] as const) {
+    await page.setViewportSize({ width, height });
+    await expectFits(page);
+    await shot(`${name}-${width}x${height}`, 'viewport');
+  }
+}
+
+test('a folder that cannot be read is said to be so, not to hold no packs', async ({ page, appUrl, shot }) => {
+  await start(page, appUrl, {}, '?state=missing');
+  await goTo(page, 'settings');
+  await expect(row(page)).toContainText(syncStates.missing.short);
+  await row(page).click();
+  await expect(body(page)).toContainText(syncStates.missing.words);
+  await expect(body(page)).not.toContainText(packsText.none);
+  await pictures(page, shot, 'packs-folder-missing');
+  await button(page, syncStates.review.action).click();
+  await expect(heading(page, syncText.title)).toBeFocused();
+  await expect(page.locator('.Trainer')).toContainText(syncStates.missing.words);
+});
+
+test('Continue says that the pack of the question has not loaded, and puts the question back once it has', async ({ page, appUrl, shot }) => {
+  const mine = json(MINE);
+  await start(page, appUrl, { 'packs/mine.json': mine });
+  await expect.poll(() => page.evaluate(() => window.dropped!.files.size)).toBeGreaterThan(1);
+  await ask(page, ['x-mine-001', 'cy-1-1']);
+  await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
+  await page.evaluate(() => { window.dropped!.files.delete('packs/mine.json'); return window.dropped!.restart(); });
+  const resume = page.getByRole('button', { name: new RegExp(`^${startText.resume}`) });
+  await resume.click();
+  await expect(page.getByText(startText.packMissing)).toBeVisible();
+  await expect(resume).toBeVisible();
+  await pictures(page, shot, 'start-pack-missing');
+
+  await page.evaluate(text => { window.dropped!.files.set('packs/mine.json', text); }, mine);
+  await pass(page);
+  await expect(page.getByText(startText.packMissing)).toHaveCount(0);
+  await resume.click();
+  await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
+  expect(await page.evaluate(() => window.dropped!.lines('set_end'))).toEqual([]);
 });

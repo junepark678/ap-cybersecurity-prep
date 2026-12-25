@@ -2,8 +2,10 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { fill } from '../../../text/trainer';
 import { packsText } from '../../../text/trainer-packs';
+import { syncStates } from '../../../text/trainer-sync';
 import { Button } from '../layout';
 import { SubPage } from '../skills/SubPage';
+import { folderTrouble } from './messages';
 import type { SyncSetup } from './setup';
 import { useSync } from './SyncNotice';
 import { Words } from './SyncScreen';
@@ -34,17 +36,18 @@ export function packsState(list: readonly ListedPack[]): string {
   return refused ? fill(packsText.rowRefused, { count: refused }) : list.length ? fill(packsText.rowLoaded, { count: list.length }) : packsText.rowNone;
 }
 
-export function PacksScreen({ packs, sync, onBack, onSync }: {
-  packs: PackList | null; sync: SyncSetup | null; onBack: () => void; onSync: () => void;
+export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
+  packs: PackList | null; sync: SyncSetup | null; clock: () => number; onBack: () => void; onSync: () => void;
 }) {
   const list = usePacks(packs);
   const view = useSync(sync);
-  const off = !view || !!view.review || view.pass?.folder === 'off';
+  const trouble = sync && view ? folderTrouble(view, sync.platform, clock()) : undefined;
   const refused = list.filter(pack => pack.refused !== undefined);
   const loaded = list.filter(pack => pack.pack !== undefined);
   return <SubPage title={packsText.title} class="TrainerSync TrainerPacks" onBack={onBack}>
     <p><Words>{packsText.lead}</Words></p>
-    {off ? <div class="TrainerPacks__off"><p class="TrainerSync__quiet">{packsText.noFolder}</p><Button onClick={onSync}>{packsText.chooseFolder}</Button></div>
+    {trouble ? <div class="TrainerPacks__off"><p class="TrainerSync__quiet">{trouble.words}</p>
+      <Button onClick={onSync}>{trouble.state === 'off' ? packsText.setUp : syncStates.review.action}</Button></div>
       : !list.length ? <p class="TrainerSync__quiet">{packsText.none}</p> : null}
     {refused.length ? <section aria-labelledby="packs-refused">
       <h2 id="packs-refused">{packsText.refused}</h2>

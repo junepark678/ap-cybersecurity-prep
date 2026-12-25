@@ -27,9 +27,9 @@ describe('a dropped pack', () => {
     for (const cut of ['{"a": tr', '{"a": -', '{"a": 1.', '{"a": 1e+', '{"a": "\\u00', '{"a": "\\', '[fals', '{"a":[{"b":nu']) expect(read(cut), cut).toBe('unfinished');
   });
 
-  it('says on which line it is not JSON', () => {
-    expect(reason('{\n "format": 1,\n}')).toBe('It is not valid JSON. The first mistake is on line 3.');
-    for (const bad of ['{]', '{"a" 1}', '{"a":1 "b":2}', 'format: 1', '{"a":1}}', "{'a':1}", '{"a":01}', '// note']) expect(reason(bad), bad).toContain('not valid JSON');
+  // The folder cannot tell a broken file from a half-copied one. Its age does, which is the shelf's to read.
+  it('is taken to be still arriving whenever it does not parse', () => {
+    for (const bad of ['{\n "format": 1,\n}', '{]', '{"a":1}}', 'format: 1', '// note', '']) expect(read(bad), bad).toBe('unfinished');
   });
 
   it.each<[string, unknown, string]>([
@@ -78,14 +78,5 @@ describe('a dropped pack', () => {
     for (const odd of ['null', '1', '"x"', '{"format":1,"id":"mine","items":[null,1,"x",[]],"sheets":[]}', '{"format":1,"id":"mine","items":{},"sheets":[]}']) {
       expect(reason(odd), odd).toBeTruthy();
     }
-  });
-});
-
-describe('a large pack', () => {
-  it('is told from a half-copied one however long its strings are', () => {
-    const text = JSON.stringify(droppedPack('mine', [droppedItem('mine', 1, 'cy-1-1', { stem: [{ type: 'paragraph', text: 'long '.repeat(180_000) }] })]));
-    expect(read(text.slice(0, -40))).toBe('unfinished');
-    expect(read(text.slice(0, text.length >> 1))).toBe('unfinished');
-    expect(reason(`${text}}`)).toContain('not valid JSON');
   });
 });

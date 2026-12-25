@@ -6,7 +6,6 @@ import { goalsText } from '../../../text/trainer-goals';
 import { packsText } from '../../../text/trainer-packs';
 import { reasonText, setText } from '../../../text/trainer-set';
 import { gradeAnswer } from '../../../trainer/grade';
-import { isExtra } from '../../../trainer/packs';
 import type { SetController, SetView } from '../../../trainer/set';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
@@ -58,7 +57,6 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   const skill = index.skills.find(({ id }) => id === view.pick.skill)?.title ?? '';
   return <>
     <Question key={`${view.plan.set} ${view.n}`} view={view} title={titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
-      extra={isExtra(index, view.pick.item)}
       // A dropped question may name a trap for a skill that has no sheet to show it on.
       onFlag={onFlag} onLeave={onLeave} onTrap={index.sheets.some(sheet => sheet.skill === view.pick.skill) ? onTrap : undefined} corner={corner} />
     {guard.asking ? <Dialog class="TrainerAsk" title={setText.leaveUnsaved} closeLabel={setText.stay} onClose={guard.stay}
@@ -94,18 +92,14 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, title, sets, items, skill, extra, keys, onFlag, onLeave, onTrap, corner }: {
+function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap, corner }: {
   view: Running; title: string; sets: SetController; items: Items; skill: string;
-  /** The question came in a dropped pack. */
-  extra: boolean;
   /** False while a dialog takes the keys. */
   keys: boolean;
   onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap']; corner: ComponentChildren;
 }) {
   const { plan, pick, n } = view;
   const { item, failed, missing, retry } = useItem(items, pick);
-  // As it was when the question appeared: its pack may be gone before it is answered.
-  const [marked] = useState(extra);
   const body = useRef<HTMLDivElement>(null);
   const passage = useRef<HTMLElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -227,7 +221,7 @@ function Question({ view, title, sets, items, skill, extra, keys, onFlag, onLeav
       <p class="TrainerSet__announcer" role="status">{verdict ? verdictWord(verdict.given, verdict.ok) : loading ? setText.loading : ''}</p>
       {missing ? <p>{setText.missing}</p> : failed ? <p>{setText.loadFailed}</p> : loading ? <p aria-hidden="true">{setText.loading}</p> : null}
       {item ? <>
-        {marked ? <p class="TrainerSet__extra">{packsText.extra}</p> : null}
+        {pick.item.startsWith('x-') ? <p class="TrainerSet__extra">{packsText.extra}</p> : null}
         <Content item={item} id="stem" blocks={item.stem} />
         {item.answer.kind === 'choice'
           ? <Choices item={item} order={order} selected={selected} locked={locked} verdict={verdict} onChoose={choose} />

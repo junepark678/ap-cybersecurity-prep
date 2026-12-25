@@ -61,9 +61,9 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
     if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
   }
   const clock = Date.now;
-  const over = (store: PrivateStore, log: EventLog, bank?: Bank): TrainerBackend => ({
+  const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<void>): TrainerBackend => ({
     index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock,
-    sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, fold: foldLearner, clock, random: randomHex }),
+    sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }),
   });
   if (!native) {
     const store = webPrivateStore(storage);
@@ -79,8 +79,13 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   packs?.subscribe(() => bank!.drop(packs.list.flatMap(found => found.pack ?? [])));
   const report = bank && createReport({ log, index: bank.index, pack: bank.pack });
   const sync = openSyncSetup({ log, store, folder, platform, clock, createSync: options => createSync({ ...options, packs, report }) });
-  return { ...over(store, sync.log, bank), packs, sync, device };
+  // A folder that does not answer is not waited for long.
+  const packsArrive = packs && (() => Promise.race([packs.looked, new Promise<void>(done => { setTimeout(done, PACK_WAIT_MS); })]));
+  return { ...over(store, sync.log, bank, packsArrive), packs, sync, device };
 }
+
+/** The longest that Continue waits for the pack of the question it is to put back. */
+const PACK_WAIT_MS = 5000;
 
 let opened: Promise<TrainerBackend> | undefined;
 /**
@@ -151,12 +156,17 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
           </>}
         </>
       : place === 'settings' ? <SettingsScreen programs={index ? programsWithQuestions(index) : []} log={backend.log} sync={backend.sync ?? null} packs={backend.packs ?? null} clock={backend.clock} mocks={!!mocks && !!index && programsWithQuestions(index).some(program => MOCK_PROGRAMS.includes(program))} onOpen={nav.go} />
-      : place === 'packs' ? <PacksScreen packs={backend.packs ?? null} sync={backend.sync ?? null} onBack={nav.back} onSync={() => nav.go('sync')} />
+      : place === 'packs' ? <PacksScreen packs={backend.packs ?? null} sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : place === 'join' ? <JoinScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isGoals(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
         : <Goals key={place} place={place} index={index} log={backend.log} clock={backend.clock} mocks={mocks} go={nav.go} back={nav.back} resumable={backend.sets.resumable}
-          startPlacement={async program => { if (!await openPlacement(backend, program)) throw new Error('no set was started'); nav.go('set'); }} />
+          startPlacement={async program => {
+            if (await openPlacement(backend, program)) nav.go('set');
+            // Start says why the open placement was not gone on with.
+            else if (backend.sets!.lacksPack()) nav.go('start');
+            else throw new Error('no set was started');
+          }} />
       : isProgress(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
           pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={saveFile} openSheet={skill => nav.go(`sheet/${skill}`)} />
@@ -170,19 +180,6 @@ function useBank(backend: TrainerBackend | null): TrainerIndex | null {
   useLayoutEffect(() => backend?.bank?.subscribe(() => redraw(value => value + 1)), [backend]);
   return backend?.bank?.index() ?? backend?.index ?? null;
 }
-
-/**
- * Resolves once the sync folder has been looked into, which is when its packs arrive: the question that was on screen
- * may be one of theirs. A folder that does not answer is not waited for long.
- */
-const firstLook = (sync: SyncSetup): Promise<void> => new Promise(done => {
-  let stop = (): void => {};
-  const finish = () => { clearTimeout(limit); stop(); done(); };
-  const limit = setTimeout(finish, 5000);
-  const look = () => { const { pass, review } = sync.view(); if (pass || review) finish(); };
-  stop = sync.subscribe(look);
-  look();
-});
 
 /** Where the learner reads or thinks for longer than a screen waits: a question, a focus session and a sheet. */
 const staysOn = (place: Place): boolean => place === 'set' || isInSet(place) || place.startsWith('sheet/');
@@ -271,7 +268,10 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     setFailed(null);
     const begun = await opening().catch(() => false);
     starting.current = false;
-    if (begun) nav.go(place); else setFailed('startFailed');
+    if (begun) nav.go(place);
+    // The set was left for want of its pack, which the line below says. Nothing else changed, so draw it again.
+    else if (sets.lacksPack()) setVersion(value => value + 1);
+    else setFailed('startFailed');
   }
   // An answer that could not be saved is tried once more first: no set starts over it.
   const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
@@ -285,6 +285,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   const again = useRef<() => unknown>(start);
   const go = (way: () => unknown) => { again.current = way; void way(); };
   const notice = failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={() => again.current()}>{startText[failed]}</Notice>
+    : sets.lacksPack() ? <Notice>{startText.packMissing}</Notice>
     : <SyncNotice sync={backend.sync ?? null} clock={clock} onOpen={() => fresh && (backend.sync?.view().pass?.folder ?? 'off') === 'off' ? join() : nav.go('sync')} />;
   const join = () => { asked.held = true; nav.go('join'); };
   if (fresh) {
@@ -310,7 +311,6 @@ export function mountTrainer(element: HTMLElement): void {
     const backend = await openForWindow();
     // The system closed the app during a set, which the learner never left. It is on screen again, question and entry.
     // One with nothing left to ask has ended with that, and the set screen leads to its end, as from Continue.
-    if (again && backend.sync) await firstLook(backend.sync);
     if (again && (await backend.sets?.resume() || backend.sets?.view().phase === 'ended')) nav.go('set');
     again = false;
     // Start asks for the set to continue, too, and is drawn after that.

@@ -10,7 +10,7 @@ import { validateTrainerPackShape } from './generated/validators';
 import { checkMathText, checkTex, type MathProblem } from './math';
 import { findDuplicateKey } from './strict-json';
 
-/** `unfinished`: the text stops part way through, as a file that is still being copied does. */
+/** `unfinished`: the text does not parse, as that of a file that is still being copied does not. */
 export type PackReading = { pack: TrainerPack } | { refused: string } | 'unfinished';
 
 const MOST_QUESTIONS = 500;
@@ -21,51 +21,6 @@ const isObject = (value: unknown): value is Json => typeof value === 'object' &&
 const list = (value: unknown): any[] => Array.isArray(value) ? value : [];
 /** A string of the pack's, short enough to quote. The page takes a backtick for the mark around a name, so it has none. */
 const quoted = (value: string): string => (value.length > 60 ? `${value.slice(0, 60)}…` : value).replace(/`/g, "'");
-
-// The loop is unrolled: a string of a whole megabyte must neither run out of stack nor backtrack.
-const STRING = String.raw`"[^"\\\x00-\x1f]*(?:\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4})[^"\\\x00-\x1f]*)*`;
-const TOKEN = new RegExp(String.raw`[{}[\]:,]|${STRING}"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null`, 'y');
-/** What may be left of a string, a number or a word that was cut off. */
-const CUT_TOKEN = new RegExp(String.raw`^(?:${STRING}(?:\\(?:u[0-9a-fA-F]{0,3})?)?|-|-?(?:0|[1-9]\d*)(?:\.\d*)?(?:[eE][+-]?\d*)?|t(?:ru?)?|f(?:a(?:ls?)?)?|n(?:ul?)?)$`);
-
-/** Where `text`, which is not JSON, first goes wrong: null when it does not, and only ends too soon. */
-function mistakeAt(text: string): number | null {
-  /** The brackets that are open, and what may come next. */
-  const open: string[] = [];
-  let want: 'value' | 'first-value' | 'key' | 'first-key' | 'colon' | 'more' = 'value';
-  let at = 0;
-  for (;;) {
-    while (' \t\n\r'.includes(text[at] ?? 'x')) at++;
-    if (at >= text.length) return null;
-    // A number that was cut after its point or its `e` begins like a whole one.
-    if ('-0123456789'.includes(text[at]) && CUT_TOKEN.test(text.slice(at, at + 400))) return at + 400 >= text.length ? null : at;
-    TOKEN.lastIndex = at;
-    const token = TOKEN.exec(text)?.[0];
-    if (token === undefined) return CUT_TOKEN.test(text.slice(at)) ? null : at;
-    const inside = open[open.length - 1];
-    if ((token === '}' && inside === '{' && (want === 'more' || want === 'first-key'))
-      || (token === ']' && inside === '[' && (want === 'more' || want === 'first-value'))) {
-      open.pop();
-      want = 'more';
-    } else if (want === 'more') {
-      if (token !== ',' || !inside) return at;
-      want = inside === '{' ? 'key' : 'value';
-    } else if (want === 'colon') {
-      if (token !== ':') return at;
-      want = 'value';
-    } else if (want === 'key' || want === 'first-key') {
-      if (token[0] !== '"') return at;
-      want = 'colon';
-    } else if (token === '{' || token === '[') {
-      open.push(token);
-      want = token === '{' ? 'first-key' : 'first-value';
-    } else {
-      if ('}]:,'.includes(token)) return at;
-      want = 'more';
-    }
-    at += token.length;
-  }
-}
 
 /** Every list of blocks a question shows. */
 function blockLists(item: Json): Json[][] {
@@ -179,13 +134,10 @@ function judge(name: string, value: unknown, skills: ReadonlySet<string>): PackR
 /** Reads the text of `packs/<name>.json`. `skills` are those this copy of the app has. It never throws. */
 export function readDroppedPack(name: string, text: string, skills: ReadonlySet<string>): PackReading {
   try {
-    let value: unknown, broken = false;
-    try { value = JSON.parse(text); } catch { broken = true; }
-    const mistake = broken ? mistakeAt(text) : null;
-    if (broken && mistake === null) return 'unfinished';
+    let value: unknown;
+    try { value = JSON.parse(text); } catch { return 'unfinished'; }
     // The bridge gives U+FFFD for each byte that is not ASCII, so what the file meant by it is gone.
-    if (text.includes('�')) return { refused: refusalText.notAscii };
-    if (broken) return { refused: fill(refusalText.notJson, { line: text.slice(0, mistake!).split('\n').length }) };
+    if (text.includes('\uFFFD')) return { refused: refusalText.notAscii };
     const twice = findDuplicateKey(text);
     if (twice) return { refused: fill(refusalText.duplicateKey, { key: quoted(twice.key) }) };
     return judge(name, value, skills);

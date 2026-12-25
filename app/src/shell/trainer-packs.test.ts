@@ -12,7 +12,7 @@ import { droppedItem, droppedPack } from '../testing/dropped-pack';
 import { fakePrivateStore, fakeSyncFolder, nativeFailure } from '../trainer/fakes';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
-import { createBank, isExtra } from '../trainer/packs';
+import { createBank } from '../trainer/packs';
 import { createSetController, type Step } from '../trainer/set';
 
 const schema = (name: string): object => JSON.parse(readFileSync(new URL(`../../../schemas/${name}.schema.json`, import.meta.url), 'utf8'));
@@ -38,16 +38,23 @@ const PACK = droppedPack('mine', [droppedItem('mine', 1, 'cy-1-1'), droppedItem(
 let serial = 0;
 const hex = (bytes: number): string => (++serial).toString(16).padStart(2 * bytes, '0');
 
-/** The app as the host wires it, with a clock of its own. */
-async function app() {
+/** What outlives a run of the app: its private store, the sync folder and the time. */
+function device() {
   let now = 1_800_000_000_000;
-  const clock = () => now;
-  const store = fakePrivateStore(clock);
   let dev = '';
+  const clock = () => now;
   const shared = new Map<string, string>();
-  const folder = fakeSyncFolder(() => dev, shared, clock);
+  return {
+    clock, shared, store: fakePrivateStore(clock), folder: fakeSyncFolder(() => dev, shared, clock),
+    own: (id: string) => { dev = id; }, wait: (ms: number) => { now += ms; },
+  };
+}
+
+/** The app as the host wires it, with a clock of its own. */
+async function app(kept = device()) {
+  const { clock, store, folder, shared } = kept;
   const log = await openEventLog(store, clock, hex, async () => ({ name: 'Test', platform: 'android', app: '1', tz: 'UTC' }));
-  dev = log.dev;
+  kept.own(log.dev);
   const loads: string[] = [];
   const bank = createBank(BASE, async group => {
     loads.push(group);
@@ -59,11 +66,13 @@ async function app() {
   shelf.subscribe(() => bank.drop(shelf.list.flatMap(found => found.pack ?? [])));
   const report = createReport({ log, index: bank.index, pack: bank.pack });
   const sync = createSync({ log, store, folder, clock, packs: shelf, report });
-  const sets = () => createSetController({ log, store, get index() { return bank.index(); }, fold: foldLearner, clock, random: hex });
+  const sets = (packsArrive?: () => Promise<void>) =>
+    createSetController({ log, store, get index() { return bank.index(); }, packsArrive, fold: foldLearner, clock, random: hex });
   return {
     log, store, folder, shared, shelf, bank, sync, sets, loads,
-    pass: () => { now += 1000; return sync.run(); },
-    wait: (ms: number) => { now += ms; },
+    pass: () => { kept.wait(1000); return sync.run(); },
+    wait: kept.wait,
+    restart: () => app(kept),
     drop(name: string, value: unknown) { shared.set(`packs/${name}.json`, typeof value === 'string' ? value : JSON.stringify(value)); },
     remove(name: string) { shared.delete(`packs/${name}.json`); },
     listed: () => shelf.list.map(({ name, pack, refused }) => [name, pack ? pack.items.length : refused]),
@@ -101,7 +110,6 @@ describe('a pack dropped into the folder', () => {
     expect(index.pools['cy-1-1'].map(({ id }) => id)).toEqual(['cy-1-1-s01', 'x-mine-001']);
     expect(index.pools['cy-1-2'].map(({ id }) => id)).toEqual(['x-mine-002', 'x-mine-003']);
     expect(index.packs.map(({ id, skills }) => [id, skills])).toEqual([['cy-u1', ['cy-1-1', 'cy-1-2']], ['cy-u2', ['cy-2-1']]]);
-    expect([isExtra(index, 'x-mine-001'), isExtra(index, 'cy-1-1-s01')]).toEqual([true, false]);
     expect((await on.bank.pack('cy-u1')).items.map(({ id }) => id)).toEqual(['cy-1-1-s01', 'x-mine-001', 'x-mine-002', 'x-mine-003']);
     expect((await on.bank.pack('cy-u2')).items.map(({ id }) => id)).toEqual(['x-other-001']);
     // The built-in bank is as it was.
@@ -126,7 +134,7 @@ describe('a pack dropped into the folder', () => {
     expect(on.listed()).toEqual([['tonight', 1]]);
   });
 
-  it('is left alone while it arrives, keeps its earlier version while a new one does, and is listed if it never ends', async () => {
+  it('is left alone while it does not parse and is young, keeps its earlier version meanwhile, and is listed when old', async () => {
     const on = await app();
     const whole = JSON.stringify(PACK);
     on.drop('mine', whole.slice(0, 200));
@@ -141,6 +149,10 @@ describe('a pack dropped into the folder', () => {
     on.wait(UNFINISHED);
     await on.pass();
     expect(on.listed()).toEqual([['mine', 'unfinished']]);
+    // By the file's own time, so a run of the app that has only just begun lists it too.
+    const again = await on.restart();
+    await again.pass();
+    expect(again.listed()).toEqual([['mine', 'unfinished']]);
     on.drop('mine', droppedPack());
     await on.pass();
     expect(on.listed()).toEqual([['mine', 1]]);
@@ -148,11 +160,11 @@ describe('a pack dropped into the folder', () => {
 
   it('is refused alone, with the reason, and the others and the sync go on', async () => {
     const on = await app();
-    on.drop('bad', '{"format": 1,,}');
+    on.drop('bad', '{"format": 2}');
     on.drop('big', `{"format":1,"id":"big","items":[],"sheets":[],"pad":"${'x'.repeat(1_000_001)}"}`);
     on.drop('mine', PACK);
     await on.pass();
-    expect(on.listed()).toEqual([['bad', { reason: 'It is not valid JSON. The first mistake is on line 1.' }], ['big', 'size'], ['mine', 3]]);
+    expect(on.listed()).toEqual([['bad', { reason: 'It is not a question pack that this version of the app reads.' }], ['big', 'size'], ['mine', 3]]);
     expect(on.sync.state.error).toBeNull();
     on.drop('mine', { ...PACK, items: [droppedItem('mine', 1, 'cy-9-9')] });
     await on.pass();
@@ -206,18 +218,6 @@ describe('removing or replacing a pack', () => {
     expect(foldLearner(on.log.lines(), on.bank.index()).skills.get('cy-1-2')).toMatchObject({ n: 1 });
   });
 
-  it('continues an open set after a restart with another question', async () => {
-    const on = await app();
-    on.drop('mine', PACK);
-    await on.pass();
-    await on.sets().start(FOCUS, asks(...MINE));
-    on.remove('mine');
-    await on.pass();
-    const again = on.sets();
-    expect(await again.resume()).toBe(true);
-    expect(again.view()).toMatchObject({ phase: 'question', pick: { item: 'cy-1-1-s01' } });
-  });
-
   it('keeps what was answered counting for its skill, and named in the report', async () => {
     const on = await app();
     on.drop('mine', PACK);
@@ -231,8 +231,25 @@ describe('removing or replacing a pack', () => {
     on.remove('mine');
     await on.pass();
     expect(foldLearner(on.log.lines(), on.bank.index()).skills.get('cy-1-2')).toEqual(before);
-    // The questions that were missed are still named; which trap each was is no longer to be had.
-    expect(on.report().missed.map(({ item, trap }) => [item, trap])).toEqual([['x-mine-003', null], ['x-mine-002', null]]);
+    // The misses are still named, each with the trap the last report gave it.
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    await on.pass();
+    expect(on.report().missed.map(({ item, trap }) => [item, trap])).toEqual([['x-mine-003', 'router-for-firewall'], ['x-mine-002', 'second-for-first']]);
+  });
+
+  it('loads a pack only for a miss the last report did not list, also after a restart', async () => {
+    const first = await app();
+    await first.sets().start(FOCUS, asks(['cy-1-1-s01', 'cy-1-1']));
+    const sets = first.sets();
+    await sets.resume();
+    await sets.check({ kind: 'choice', given: 'b', ok: false });
+    await first.pass();
+    expect([first.loads, first.report().missed.map(({ trap }) => trap)]).toEqual([['cy-u1'], ['second-for-first']]);
+    const on = await first.restart();
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    await on.pass();
+    expect([on.loads, on.report().goals.minutes]).toEqual([[], 10]);
+    expect(on.report().missed.map(({ trap }) => trap)).toEqual(['second-for-first']);
   });
 
   it('names no trap for an answer to an earlier revision', async () => {
@@ -243,6 +260,72 @@ describe('removing or replacing a pack', () => {
     on.drop('mine', { ...PACK, items: PACK.items.map((item: TrainerItem) => ({ ...item, rev: 2 })) });
     await on.pass();
     expect(on.report().missed.map(({ trap }) => trap)).toEqual([null, null]);
+  });
+});
+
+describe('continuing a set whose question is from a pack, in a new run of the app', () => {
+  const ON_PACK_SKILL = { mode: 'quick' as const, minutes: 15, program: null, skills: ['cy-1-2'] };
+  /** A set on a skill only the pack covers, left with 'fire' typed into its second question. */
+  async function leftTyping() {
+    const on = await app();
+    on.drop('mine', PACK);
+    await on.pass();
+    const sets = on.sets();
+    expect(await sets.start(ON_PACK_SKILL)).toBe(true);
+    const first = sets.view();
+    if (first.phase !== 'question') throw new Error(first.phase);
+    await sets.dontKnow(first.pick.item === 'x-mine-002' ? 'choice' : 'short');
+    await sets.next();
+    await sets.type('fire');
+    const view = sets.view();
+    if (view.phase !== 'question') throw new Error(view.phase);
+    return { on: await on.restart(), pick: view.pick };
+  }
+  const ends = (on: App) => on.log.lines().filter(line => line.type === 'set_end');
+
+  it('waits for the pack, and no longer than it takes to arrive', async () => {
+    const { on, pick } = await leftTyping();
+    // The first look into the folder is what ends the wait, whatever the rest of the pass goes on to do.
+    on.folder.replace = () => new Promise<never>(() => {});
+    const sets = on.sets(() => on.shelf.looked);
+    const resumed = sets.resume();
+    void on.pass();
+    expect(await resumed).toBe(true);
+    expect(sets.view()).toMatchObject({ phase: 'question', pick, text: 'fire' });
+    expect(sets.lacksPack()).toBe(false);
+  });
+
+  it('leaves the set and what was typed as they are while the pack does not come, for the next Continue', async () => {
+    const { on, pick } = await leftTyping();
+    const sets = on.sets(async () => {});
+    expect(await sets.resume()).toBe(false);
+    expect([sets.lacksPack(), sets.view().phase, ends(on)]).toEqual([true, 'idle', []]);
+    expect(await sets.resumable()).not.toBeNull();
+    expect(await sets.resume()).toBe(false);
+    await on.pass();
+    expect(sets.lacksPack()).toBe(false);
+    expect(await sets.resume()).toBe(true);
+    expect(sets.view()).toMatchObject({ phase: 'question', pick, text: 'fire' });
+  });
+
+  it('is given up for a new set, also when the pack has been taken away for good', async () => {
+    const { on } = await leftTyping();
+    on.remove('mine');
+    await on.pass();
+    const sets = on.sets(() => on.shelf.looked);
+    expect(await sets.resume()).toBe(false);
+    expect([sets.lacksPack(), ends(on)]).toEqual([true, []]);
+    expect(await sets.start(QUICK)).toBe(true);
+    expect(sets.lacksPack()).toBe(false);
+    expect(ends(on)).toHaveLength(1);
+  });
+
+  it('does not wait at all for a built-in question', async () => {
+    const on = await app();
+    await on.sets().start(FOCUS, asks(['cy-1-1-s01', 'cy-1-1']));
+    const sets = (await on.restart()).sets(() => new Promise<void>(() => {}));
+    expect(await sets.resume()).toBe(true);
+    expect(sets.view()).toMatchObject({ phase: 'question', pick: { item: 'cy-1-1-s01' } });
   });
 });
 

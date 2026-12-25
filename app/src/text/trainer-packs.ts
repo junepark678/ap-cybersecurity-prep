@@ -1,10 +1,9 @@
 /**
  * The words about dropped content packs (#539): why `content/dropped-pack.ts` refused one, and the list under Settings.
- * Text between backticks is drawn as a name to look for. `{where}` is a question, as `question` or `thePack` words it.
+ * Text between backticks is drawn as a name to look for. `{where}` is a question, as `question` words it.
  */
 export const refusalText = {
   notAscii: 'It holds letters or symbols that are not plain ASCII. Build it with `apcy trainer pack`, or write them as `\\u` escapes.',
-  notJson: 'It is not valid JSON. The first mistake is on line {line}.',
   duplicateKey: 'The name “{key}” appears twice in one place.',
   notPack: 'It is not a question pack that this version of the app reads.',
   wrongName: 'The pack calls itself “{id}” and the file is named “{name}”. The two must match.',
@@ -27,14 +26,13 @@ export const refusalText = {
   unreadable: 'The app could not read it.',
   question: 'Question {n}',
   questionWithId: 'Question {n} ({id})',
-  thePack: 'The pack',
 } as const;
 
 export const packsText = {
   title: 'Question packs',
-  lead: 'A pack adds questions written for you. Put its file in `packs` inside your sync folder.',
-  noFolder: 'Packs arrive through your sync folder, and none is chosen yet.',
-  chooseFolder: 'Set up sync',
+  lead: 'A pack adds questions written for you. Put its file in the folder named `packs`, inside your sync folder.',
+  /** To the Sync page, while the folder is off. */
+  setUp: 'Set up sync',
   none: 'No packs yet.',
   loaded: 'Loaded',
   refused: 'Not loaded',
@@ -46,7 +44,7 @@ export const packsText = {
   rowRefused: '{count} not loaded',
   tooBig: 'It is larger than 1 MB.',
   overCount: 'Only 20 packs load at once. Remove one to make room.',
-  cutShort: 'The file stops part way through. Copy it again.',
+  cutShort: 'It is cut short or not valid JSON. Copy it again.',
   cannotRead: 'The file could not be read from the folder.',
   /** Above a question from a pack. */
   extra: 'Extra question',

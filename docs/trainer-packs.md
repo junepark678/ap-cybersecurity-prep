@@ -1,7 +1,8 @@
 # Writing a question pack
 
 A pack is one JSON file in `packs/` of the sync folder. At its next sync the Trainer adds the
-questions to its sets, marked **Extra question**, and lists the file under **Settings → Question
+questions to its sets, marked **Extra question**. A skill asks its unseen pack questions of the
+level it wants before its built-in ones. The Trainer lists the file under **Settings → Question
 packs**. Nothing is installed or updated. A file the app will not take is listed there with the
 reason, and everything else goes on as before.
 
@@ -51,9 +52,9 @@ What must hold:
 - **The name.** 1 to 24 small letters and digits, then `.json`. A file with any other name (capitals,
   spaces, hyphens) is not seen at all. `id` is the name without `.json`.
 - **Ids.** `x-<id>-001`, `x-<id>-002` and so on, each used once.
-- **Plain ASCII.** Write anything else as an escape: `’` for a curly apostrophe.
-- **`skill`.** An id from [`trainer/skills.json`](../trainer/skills.json) that the app has questions
-  for. Its prefix decides the rest:
+- **Plain ASCII.** Write anything else as an escape: `\u2019` for a curly apostrophe.
+- **`skill`.** The id of any skill the app lists; they are all in
+  [`trainer/skills.json`](../trainer/skills.json). Its prefix decides the rest:
 
   | prefix | `tags` | blocks in `stem`, `passage`, `explanation`, `content` | formulas |
   |---|---|---|---|
@@ -158,7 +159,8 @@ A pack is taken whole or not at all.
 | larger than 1 MB | split it |
 | only 20 packs load at once | the first 20 by name are loaded |
 | not plain ASCII | write other characters as `\u` escapes |
-| not valid JSON, or a name appears twice | the line is given for the first mistake |
+| cut short or not valid JSON | the file does not parse, ten minutes after it was last written |
+| a name appears twice | one object has the same name in it twice |
 | not a question pack of this version | `format` is not 1 |
 | calls itself something else | `id` and the file name differ |
 | holds more than 500 questions, none, or focus sheets | `sheets` must be `[]` |
@@ -168,9 +170,10 @@ A pack is taken whole or not at all.
 | a field is missing, extra or not as expected | see the schema |
 | a table row, line numbers or a diagram step | rows as wide as the columns, numbers rising, edges between nodes that exist |
 | a formula the app cannot draw | only the [supported TeX](decisions/0005-offline-math-notation.md) |
-| the file stops part way through | a copy that was broken off; copy it again |
 
-A file that is still being copied is not listed at all, and is read when it is whole.
+A file that does not parse is not listed for the first ten minutes, since it may still be arriving.
+If your pack does not show up at all, check that it parses (`python3 -m json.tool tonight.json`)
+and that its name is one the app reads. It is loaded as soon as it is whole.
 
 ## Changing and removing
 

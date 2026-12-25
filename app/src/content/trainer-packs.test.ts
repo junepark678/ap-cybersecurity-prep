@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { TrainerIndex } from './generated/trainer';
-import { createTrainerPackLoader, TrainerPackError, trainerPackProblems } from './trainer-packs';
+import { validateTrainerPackShape } from './generated/validators';
+import { createTrainerPackLoader, TrainerPackError } from './trainer-packs';
 import { trainerScript } from './trainer-script';
 
 const bank = new URL('../../e2e/fixtures/trainer/compiled/', import.meta.url);
@@ -65,7 +66,7 @@ it('trusts the build for a pack with the listed hash, and still checks a value f
   const taken = await loader.pack('bc-u3');
   expect(taken.items).toEqual([]);
   // The schema wants at least one item, so this would be refused if the loader validated it.
-  expect(trainerPackProblems(taken)).not.toEqual([]);
+  expect(validateTrainerPackShape(taken)).toBe(false);
 });
 
 it('refuses an index that is not its schema', async () => {

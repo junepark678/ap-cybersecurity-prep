@@ -1,15 +1,10 @@
 // The bank with the dropped packs in it (ADR 0010 section 3.5). A dropped pack has no index, so its pool entries are
-// built from its items. Nothing else of the bank changes, and the picker treats these questions as any others.
+// built from its items. Nothing else of the bank changes. Their ids, which begin with `x-`, are what tells them apart.
 import type { PoolEntry, TrainerIndex, TrainerPack } from '../content/generated/trainer';
-
-/** `extra` holds the ids of the questions that came in dropped packs. */
-export type BankIndex = TrainerIndex & { extra?: ReadonlySet<string> };
-
-export const isExtra = (index: BankIndex, item: string): boolean => !!index.extra?.has(item);
 
 const LEVEL: Record<string, PoolEntry['d']> = { easy: 'e', medium: 'm', hard: 'h' };
 
-export function withPacks(base: TrainerIndex, dropped: readonly TrainerPack[]): BankIndex {
+export function withPacks(base: TrainerIndex, dropped: readonly TrainerPack[]): TrainerIndex {
   const items = dropped.flatMap(pack => pack.items);
   if (!items.length) return base;
   const pools = { ...base.pools };
@@ -23,11 +18,11 @@ export function withPacks(base: TrainerIndex, dropped: readonly TrainerPack[]): 
     if (entry) entry.skills.push(skill);
     else packs.push({ id: group, program, file: '', hash: '', skills: [skill] });
   }
-  return { ...base, pools, packs, extra: new Set(items.map(item => item.id)) };
+  return { ...base, pools, packs };
 }
 
 export interface Bank {
-  index(): BankIndex;
+  index(): TrainerIndex;
   /** The questions of a group: the built-in ones, and the dropped ones of its skills. */
   pack(group: string): Promise<TrainerPack>;
   /** Called after the dropped packs changed, and so the index. */
@@ -38,7 +33,7 @@ export interface Bank {
 /** `load` reads a built-in group pack. */
 export function createBank(base: TrainerIndex, load: (group: string) => Promise<TrainerPack>): Bank {
   let dropped: readonly TrainerPack[] = [];
-  let index: BankIndex = base;
+  let index: TrainerIndex = base;
   const listeners = new Set<() => void>();
   return {
     index: () => index,

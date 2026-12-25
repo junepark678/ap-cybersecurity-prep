@@ -8,7 +8,7 @@ import type { GoalsPlace } from '../goals/places';
 import { usePrefs } from '../goals/prefs';
 import { Programs } from '../goals/Programs';
 import { Notice, Page } from '../layout';
-import { messages } from './messages';
+import { folderTrouble, messages } from './messages';
 import { packsState, usePacks, type PackList } from './packs';
 import type { SyncSetup } from './setup';
 import { useSync } from './SyncNotice';
@@ -29,6 +29,7 @@ export function SettingsScreen({ log, sync, packs, clock, programs, mocks, onOpe
   const list = usePacks(packs);
   const { prefs, change, retry } = usePrefs(log);
   const now = clock();
+  const trouble = sync && view ? folderTrouble(view, sync.platform, now) : undefined;
   const row = (place: GoalsPlace | 'sync' | 'packs', name: string, state: string | number | null = null) => <li class="SettingsRow"><button type="button" onClick={() => onOpen(place)}>
     <span>{name}</span>
     <span class="TrainerList__state">{state}</span>
@@ -44,7 +45,7 @@ export function SettingsScreen({ log, sync, packs, clock, programs, mocks, onOpe
         {mocks ? row('mocks', goalsText.mocks) : null}
       </> : null}
       {row('sync', syncText.title, sync && view ? messages(view, sync.platform, now)[0].short : null)}
-      {packs ? row('packs', packsText.title, packsState(list)) : null}
+      {packs ? row('packs', packsText.title, trouble && !list.length ? trouble.short : packsState(list)) : null}
       {programs.length ? row('reset', goalsText.reset) : null}
     </ul>
   </Page>;

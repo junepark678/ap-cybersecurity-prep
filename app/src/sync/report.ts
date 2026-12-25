@@ -45,7 +45,10 @@ function missedAnswers(lines: readonly Line[], index: TrainerIndex, flagged: Rea
     .slice(0, MOST_MISSED);
 }
 
-export async function buildReport(lines: readonly Line[], index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>): Promise<ReportDocument> {
+/** `before` is what the report of this device last listed: a trap named there is not looked up again. */
+export async function buildReport(
+  lines: readonly Line[], index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>, before: ReportDocument['missed'] = []
+): Promise<ReportDocument> {
   const state = foldLearner(lines, index);
   const packs = new Map<string, Promise<TrainerPack | null>>();
   /** The trap the wrong answer fell into. Null when the question is no longer here as it was answered. */
@@ -62,10 +65,14 @@ export async function buildReport(lines: readonly Line[], index: TrainerIndex, p
       return null;
     }
   }
+  // A miss is the same miss by its question, revision and time, and so is its trap. Looking it up loads a whole pack.
+  const key = (item: string, rev: number, t: number): string => `${item} ${rev} ${t}`;
+  const named = new Map(before.map(row => [key(row.item, row.rev, row.t), row.trap]));
   const missed: ReportDocument['missed'] = [];
   for (const { t, answer } of missedAnswers(lines, index, state.flagged)) {
     const { item, rev, skill } = answer;
-    missed.push({ item, rev, skill, t, trap: await trapOf(answer) });
+    const known = named.get(key(item, rev, t));
+    missed.push({ item, rev, skill, t, trap: known !== undefined ? known : await trapOf(answer) });
   }
   return {
     format: 1,
@@ -77,6 +84,16 @@ export async function buildReport(lines: readonly Line[], index: TrainerIndex, p
   };
 }
 
+/** The missed questions of a report's text, or none when it is not one. */
+function missedIn(text: string | null): ReportDocument['missed'] {
+  try {
+    const { missed } = JSON.parse(text ?? '') as ReportDocument;
+    return missed.filter(({ trap }) => trap === null || typeof trap === 'string');
+  } catch {
+    return [];
+  }
+}
+
 export interface Report {
   /** Takes the folder as it was listed, and writes this device's report if the folder does not hold it already. */
   write(folder: SyncFolder, entries: readonly Entry[], reread: boolean): Promise<void>;
@@ -85,23 +102,23 @@ export interface Report {
 export function createReport({ log, index, pack }: {
   log: EventLog; index: () => TrainerIndex; pack: (group: string) => Promise<TrainerPack>;
 }): Report {
-  let made: { lines: readonly Line[]; index: TrainerIndex; text: string } | null = null;
+  let made: { lines: readonly Line[]; index: TrainerIndex; missed: ReportDocument['missed']; text: string } | null = null;
   /** What the folder's file was last seen to hold. */
   let held: string | null = null;
   return {
     async write(folder, entries, reread) {
-      const lines = log.lines(), bank = index();
-      if (made?.lines !== lines || made.index !== bank) {
-        made = { lines, index: bank, text: `${asciiJson(await buildReport(lines, bank, pack))}\n` };
-      }
-      const { text } = made;
       const path = `reports/${log.dev}.json`;
       const listed = entries.find(entry => entry.path === path);
-      if (reread) held = null;
-      if (listed?.size === text.length) {
-        if (held === null) held = (await folder.read(path, 0, text.length + 1)).text;
-        if (held === text) return;
+      if (reread || !listed) held = null;
+      // A file that cannot be read is written again, like one that holds something else.
+      if (listed && held === null) held = await folder.read(path, 0, listed.size + 1).then(file => file.text, () => null);
+      const lines = log.lines(), bank = index();
+      if (made?.lines !== lines || made.index !== bank) {
+        const document = await buildReport(lines, bank, pack, made?.missed ?? missedIn(held));
+        made = { lines, index: bank, missed: document.missed, text: `${asciiJson(document)}\n` };
       }
+      const { text } = made;
+      if (listed?.size === text.length && held === text) return;
       await folder.replace(path, text);
       held = text;
     },

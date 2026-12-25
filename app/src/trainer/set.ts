@@ -20,6 +20,11 @@ export interface SetDeps {
   log: EventLog; store: PrivateStore; fold: FoldLearner;
   /** Read at each use: dropped packs change it while the app runs. */
   index: TrainerIndex;
+  /**
+   * Resolves once the sync folder has been looked into for dropped packs, or when that has been waited for long enough.
+   * None where there is no such folder.
+   */
+  packsArrive?: () => Promise<void>;
   /** Epoch milliseconds, whole. */
   clock: () => number;
   /** That many random bytes as lower-case hex. */
@@ -54,8 +59,13 @@ export interface SetController {
    * them. After the last one a focus session goes on with what the picker finds, and any other set is done.
    */
   start(choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]): Promise<boolean>;
-  /** Puts the interrupted question back with what was typed. False when there is nothing to continue. */
+  /**
+   * Puts the interrupted question back with what was typed. False when there is nothing to continue, and, with nothing
+   * changed, when the question is from a dropped pack that is not here: `lacksPack` then says so.
+   */
   resume(): Promise<boolean>;
+  /** Whether `resume` left the set as it was for want of a pack, which still has not come. */
+  lacksPack(): boolean;
   type(text: string): Promise<void>;
   check(answer: Answer): Promise<void>;
   dontKnow(kind: AnswerEvent['kind']): Promise<void>;
@@ -96,6 +106,9 @@ export function createSetController(deps: SetDeps): SetController {
   let known: LearnerState;
   /** The level of the question on screen, kept so that it can be answered after its pack is gone. */
   let level: Difficulty | undefined;
+  /** The dropped question that `resume` could not find. */
+  let lacking: { skill: string; item: string } | null = null;
+  const lacksPack = (): boolean => !!lacking && !findItem(deps.index, lacking.skill, lacking.item);
   /** Whether the time was up when the answer on screen was checked. */
   let over = false;
   /** The time the set is to take, which `extend` moves. */
@@ -292,6 +305,7 @@ export function createSetController(deps: SetDeps): SetController {
       known = fold(log.lines(), deps.index);
       const { next: first, left: rest } = following(plan, [], own ? [...own] : null);
       if (!first) return false;
+      lacking = null;
       const state = known;
       // This device's open set, whether it is on screen or was left behind, ends here.
       tick();
@@ -320,6 +334,14 @@ export function createSetController(deps: SetDeps): SetController {
       const found = await openSet();
       if (!found) return false;
       const { open: { plan, done: answered }, draft } = found;
+      // A dropped pack arrives with the first look into the sync folder, which may not have been taken yet. Going on
+      // without it would replace the question and the typed text, or end a set that only packs have questions for.
+      if (draft?.item?.startsWith('x-')) {
+        const { skill, item } = draft;
+        if (!findItem(deps.index, skill, item)) await deps.packsArrive?.();
+        lacking = findItem(deps.index, skill, item) ? null : { skill, item };
+        if (lacking) return false;
+      }
       pending = null;
       done = [...answered];
       // `openSet` has judged the time before now. It does not count a second time when the screen comes.
@@ -346,6 +368,8 @@ export function createSetController(deps: SetDeps): SetController {
       else await advance(plan);
       return running() !== null;
     }),
+
+    lacksPack,
 
     // The text is on screen at once. Its draft is written in turn, unless a newer one has replaced it by then.
     type(text) {
