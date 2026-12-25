@@ -1,0 +1,149 @@
+schema_version: 1
+skill: bc-u10-interval
+items:
+  - id: bc-u10-interval-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For which values of \(x\) does this series converge?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} n! (x-2)^{n}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'Only \(x = 2\)'}]
+          feedback: 'At 2 every term is 0. Anywhere else the ratio grows without bound.'
+        - id: b
+          correct: false
+          trap: not-solved
+          content: [{type: paragraph, text: 'All real numbers'}]
+          feedback: 'This is the case where the ratio goes to 0. Here it is \((n+1)\left|x-2\right|\), which grows.'
+        - id: c
+          correct: false
+          trap: not-solved
+          content: [{type: paragraph, text: 'All \(x\) with \(1 < x < 3\)'}]
+          feedback: 'The factorials do not cancel to 1. They leave a factor of \(n + 1\), which no distance below 1 can hold down.'
+        - id: d
+          correct: false
+          trap: wrong-center
+          content: [{type: paragraph, text: 'Only \(x = -2\)'}]
+          feedback: 'The center is where \(x - 2\) is 0, so it is 2.'
+    explanation:
+      - type: paragraph
+        text: 'The ratio of the sizes of consecutive terms is'
+      - type: math-display
+        tex: '(n+1)\left|x-2\right|'
+      - type: paragraph
+        text: 'For any \(x\) other than 2 this grows without bound, so the series diverges. The radius of convergence is 0.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u10-interval-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The coefficients of the power series \(\sum_{n=1}^{\infty} c_{n} (x-3)^{n}\) are not 0, and \(\lim_{n \to \infty} \left|\dfrac{c_{n+1}}{c_{n}}\right| = \dfrac{2}{5}\).'
+      - type: paragraph
+        text: 'What is the radius of convergence of the series?'
+    answer:
+      kind: numeric
+      accept: ['5/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2/5', trap: not-solved, feedback: 'This is the limit for the coefficients. The distance from 3 times this limit must be below 1.'}
+        - {value: '3', trap: wrong-center, feedback: 'The number 3 places the center. It does not measure the radius.'}
+        - {value: '5', feedback: 'That is the length of the interval. The radius is half of it.'}
+    explanation:
+      - type: paragraph
+        text: 'The ratio of the next term to this one is the ratio of the coefficients times the distance from the center.'
+      - type: math-display
+        tex: '\frac{2}{5}\left|x-3\right| < 1'
+      - type: paragraph
+        text: 'So the distance from 3 must be less than \(\dfrac{5}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_interval:s02'}
+  - id: bc-u10-interval-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A power series centered at \(x = -1\) converges at \(x = 4\), but it does not converge absolutely there.'
+      - type: paragraph
+        text: 'What is the radius of convergence of the series?'
+    answer:
+      kind: numeric
+      accept: ['5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: wrong-center, feedback: 'The distance is measured from the center, which is \(-1\), not from 0.'}
+        - {value: '3', trap: wrong-center, feedback: 'This is the distance from 1. The center is \(-1\).'}
+        - {value: '10', feedback: 'That is the length of the interval. The radius is half of it.'}
+    explanation:
+      - type: paragraph
+        text: 'Inside its radius a power series converges absolutely, and outside it diverges. At \(x = 4\) the series does neither.'
+      - type: paragraph
+        text: 'So 4 is an end of the interval. Its distance from the center \(-1\) is the radius.'
+      - type: math-display
+        tex: 'R = 4 - (-1) = 5'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u10-interval-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which statement about this series at \(x = -1\) is true and gives a correct reason?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(x-2)^{n}}{n \cdot 3^{n}}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It converges, by the alternating series test.'}]
+          feedback: 'At \(-1\) the terms are \(\dfrac{(-1)^{n}}{n}\): the signs alternate and the sizes fall to 0.'
+        - id: b
+          correct: false
+          trap: end-not-tested
+          content: [{type: paragraph, text: 'It converges, because the ratio test gives a limit below 1.'}]
+          feedback: 'At an end of the interval the limit of the ratio is exactly 1, not below it.'
+        - id: c
+          correct: false
+          trap: mirror
+          content: [{type: paragraph, text: 'It diverges, because its terms are those of the harmonic series.'}]
+          feedback: 'That happens at the other end, \(x = 5\). At \(-1\) the signs alternate.'
+        - id: d
+          correct: false
+          trap: end-not-tested
+          content: [{type: paragraph, text: 'It diverges, because the ratio test gives a limit of 1.'}]
+          feedback: 'A limit of 1 decides nothing. The terms at this end need a test of their own.'
+    explanation:
+      - type: paragraph
+        text: 'Put \(x = -1\) into the term.'
+      - type: math-display
+        tex: '\frac{(-3)^{n}}{n \cdot 3^{n}} = \frac{(-1)^{n}}{n}'
+      - type: paragraph
+        text: 'The signs alternate and \(\dfrac{1}{n}\) falls to 0, so the series converges by the alternating series test. It does not converge absolutely.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_interval:s04'}

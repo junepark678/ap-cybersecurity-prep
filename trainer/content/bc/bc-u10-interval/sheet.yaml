@@ -1,0 +1,54 @@
+schema_version: 1
+skill: bc-u10-interval
+rev: 1
+title: Radius and interval of convergence
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Start with the ratio of the next term to this one, in absolute value, with \(x\) kept in it. Set its limit below 1 and solve for the distance from the center \(c\):'
+  - type: math-display
+    tex: '\left|x - c\right| < R'
+  - type: paragraph
+    text: 'Then put each end into the series and test it on its own, because the ratio test gives 1 there. A limit of 0 for every \(x\) means the series converges everywhere. A ratio that grows without bound means it converges only at \(c\).'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the interval of convergence of \(\sum_{n=1}^{\infty} \dfrac{(x+1)^{n}}{n^{2} \cdot 4^{n}}\).'
+    steps:
+      - do: [{type: paragraph, text: 'The ratio of consecutive terms has limit \(\dfrac{\left|x+1\right|}{4}\).'}]
+        why: 'The powers of \(n\) give a factor that goes to 1.'
+      - do: [{type: paragraph, text: 'Solve \(\dfrac{\left|x+1\right|}{4} < 1\): the open interval is \(-5 < x < 3\).'}]
+        why: 'The center is \(-1\), where \(x + 1\) is 0, and the radius is 4.'
+      - do: [{type: paragraph, text: 'At \(x = 3\) the terms are \(\dfrac{1}{n^{2}}\). The series converges.'}]
+        why: 'A p-series with \(p = 2\).'
+      - do: [{type: paragraph, text: 'At \(x = -5\) the terms are \(\dfrac{(-1)^{n}}{n^{2}}\). The series converges.'}]
+        why: 'Their sizes are those of a convergent p-series, so it converges absolutely.'
+    answer: [{type: math-display, tex: '-5 \le x \le 3'}]
+  - prompt:
+      - type: paragraph
+        text: 'A power series centered at \(x = 2\) converges at \(x = 6\) and diverges at \(x = -3\). What is known about its radius, and about \(x = 5\) and \(x = -2\)?'
+    steps:
+      - do: [{type: paragraph, text: 'Measure from the center: 6 is 4 away and \(-3\) is 5 away.'}]
+        why: 'Only the distance from the center matters inside and outside the interval.'
+      - do: [{type: paragraph, text: 'So the radius is at least 4 and at most 5.'}]
+        why: 'A point where it converges is not outside, and a point where it diverges is not inside.'
+      - do: [{type: paragraph, text: '\(x = 5\) is 3 away, so the series converges there.'}]
+        why: '3 is less than every possible radius.'
+      - do: [{type: paragraph, text: '\(x = -2\) is 4 away, so nothing is known there.'}]
+        why: 'If the radius is 4, then \(-2\) is the other end, and the two ends may differ.'
+    answer: [{type: paragraph, text: 'The radius is from 4 to 5. It converges at 5, and \(-2\) is undecided.'}]
+traps:
+  - id: end-not-tested
+    wrong: 'Keep or drop an end without testing it.'
+    right: 'Put each end into the series and test it separately.'
+  - id: wrong-center
+    wrong: 'Measure from 0, or from the center with its sign changed.'
+    right: 'The center is the \(x\) that makes the power 0.'
+  - id: not-solved
+    wrong: 'Read the limit, or a number in the term, as the radius.'
+    right: 'Set the limit below 1 and solve for the distance from the center.'
+  - id: mirror
+    wrong: 'Assume two points at the same distance from the center behave alike.'
+    right: 'Inside they do. At the ends one may converge and the other not.'
+checks: [bc-u10-interval-s03, bc-u10-interval-s02]
+see_also: []
