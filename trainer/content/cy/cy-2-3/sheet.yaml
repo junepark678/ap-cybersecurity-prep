@@ -34,6 +34,77 @@ worked:
     why: Health records are reachable from this desk.
   answer:
   - {type: paragraph, text: The health records tier}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'A hotel lets guests use two computers in an open lounge. One was carried off last week. Which change answers that loss?'}
+  - {type: paragraph, text: 1. Fasten each computer to its desk with a cable lock}
+  - {type: paragraph, text: 2. Lock each screen after a few idle minutes}
+  - {type: paragraph, text: 3. Plug each computer into a surge protector}
+  - {type: paragraph, text: 4. Disable the computers’ USB storage ports}
+  steps:
+  - do:
+    - {type: paragraph, text: Name the harm that happened.}
+    why: A whole machine left the building. The control has to hold the machine.
+  - do:
+    - {type: paragraph, text: Ask what each other change acts on.}
+    why: A screen lock guards the session, a surge protector the power and disabled ports the data route. None holds the computer.
+  answer:
+  - {type: paragraph, text: 1. Fasten each computer to its desk with a cable lock}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A hotel’s night desk handles guests’ passport numbers. Its policy asks such a desk to lock the screen, put papers in a drawer, use a privacy filter and plug into a surge protector. The clerk locks the screen, the forms are in the drawer and the plugs are in a protected strip. What is left to do?'}
+  - {type: paragraph, text: 1. Fit the privacy filter to the screen}
+  - {type: paragraph, text: 2. Move the desk’s computer to a battery unit}
+  - {type: paragraph, text: 3. Disable the computer’s USB storage ports}
+  - {type: paragraph, text: 4. Nothing more is asked of this desk}
+  steps:
+  - do:
+    - {type: paragraph, text: Tick off the rules that are met.}
+    why: The screen, the papers and the power are covered. The filter has not been mentioned.
+  - do:
+    - {type: paragraph, text: Set aside changes that the policy does not ask for.}
+    why: A battery unit and port settings may be useful elsewhere, but the question is what this policy still needs.
+  answer:
+  - {type: paragraph, text: 1. Fit the privacy filter to the screen}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A records office wants to stop a second person slipping in behind a badge holder, to keep a list of who entered and to let a wheeled file cart through. Which plan does all three?'}
+  - {type: paragraph, text: 1. A card reader on the single door that is there now}
+  - {type: paragraph, text: 2. A waist-high turnstile with a card reader}
+  - {type: paragraph, text: '3. A vestibule sized for the cart, with card readers'}
+  - {type: paragraph, text: 4. A camera over the door and a sign about badges}
+  steps:
+  - do:
+    - {type: paragraph, text: Test each plan against the second person.}
+    why: A single reader releases the door for whoever follows. A camera and a sign stop nobody.
+  - do:
+    - {type: paragraph, text: Test what is left against the cart.}
+    why: A turnstile passes people one at a time and leaves no room for a cart. A vestibule can be built to take one.
+  - do:
+    - {type: paragraph, text: Check for the list.}
+    why: Card readers log each badge, so the remaining plan does all three.
+  answer:
+  - {type: paragraph, text: '3. A vestibule sized for the cart, with card readers'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A gym fits a card reader to its staff door, and only staff badges open it. A week later a stranger is found inside, and the log shows nothing but staff badges. Which explanation fits both facts?'}
+  - {type: paragraph, text: 1. The stranger came through behind someone who badged in}
+  - {type: paragraph, text: 2. The reader accepted a badge that was not on its list}
+  - {type: paragraph, text: 3. The stranger could not have used the staff door}
+  - {type: paragraph, text: 4. The reader was switched off for the whole week}
+  steps:
+  - do:
+    - {type: paragraph, text: Say what the reader does and does not do.}
+    why: It checks the badge presented and records it. It does not count the people who pass while the door is open.
+  - do:
+    - {type: paragraph, text: Drop the explanations that the log rules out.}
+    why: A reader that was off would have logged no staff badges, and an unlisted badge would have been refused.
+  - do:
+    - {type: paragraph, text: Keep what still fits.}
+    why: A stranger can follow a badge holder through. That calls for staff training or a vestibule, not a second reader.
+  answer:
+  - {type: paragraph, text: 1. The stranger came through behind someone who badged in}
 traps:
 - {id: misses-the-fault, wrong: Choosing a good habit that does not touch the problem seen., right: 'Name what went wrong, such as onlookers, papers or theft, then pick the measure that acts on it.'}
 - {id: power-kit, wrong: Mixing up what power equipment does., right: A surge protector limits spikes and stores nothing. A UPS supplies stored power at once. A generator runs long but takes time to start.}
