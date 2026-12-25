@@ -819,3 +819,406 @@ items:
       - {type: paragraph, text: "Secure by design takes the pattern behind reports and removes it in the product."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-5-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A vendor’s notice reads: “A flaw in version 4 let outsiders read saved notes. It is fixed in version 5. We will post more on Friday.”"}
+    stem:
+      - {type: paragraph, text: "What does a customer most need that is missing?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A promise that the product has no other flaws"}]
+          feedback: "No vendor can make that promise."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "What to do now if they still run version 4"}]
+          feedback: "A transparent notice tells people the action open to them, not just that a flaw existed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The names of the engineers who fixed the flaw"}]
+          feedback: "Who fixed it does not change what a customer should do."
+          trap: design-or-default
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The full source code of the part that failed"}]
+          feedback: "Publishing code is not what customers need to protect themselves."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "A useful notice says what happened, who is affected, what to do now and when to expect more."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A maker changes its thermostat so remote access is off until an owner turns it on. Installers used to set up new units from the office."}
+    stem:
+      - {type: paragraph, text: "What will the change break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Installers reaching a new unit before someone on site turns it on"}]
+          feedback: "With the safe default, the first setup needs a step at the unit."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Owners changing the temperature on the unit’s own panel"}]
+          feedback: "The panel does not use remote access."
+          trap: design-or-default
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The thermostat’s schedule running at night"}]
+          feedback: "The schedule runs on the unit itself."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The maker’s ability to publish security news"}]
+          feedback: "Telling customers is unrelated to the setting."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "A secure default can cost some convenience. Plan the replacement route before the change."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "In a shop’s new inventory product, each account created for staff starts with administrator rights unless someone lowers them."}
+    stem:
+      - {type: paragraph, text: "What would the secure default be?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Start accounts as administrators and log their actions"}]
+          feedback: "Logging records harm. It does not stop the account from doing it."
+          trap: design-or-default
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Start accounts as administrators and warn the owner"}]
+          feedback: "A warning that is ignored leaves the rights in place."
+          trap: design-or-default
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Let each new user choose their own access level"}]
+          feedback: "A user can choose the widest level."
+          trap: design-or-default
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Start each account with the least access its work needs"}]
+          feedback: "A new account that nobody adjusts then has little power to abuse."
+    explanation:
+      - {type: paragraph, text: "A default is what happens when nobody acts, so it should be the safe case."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A release goes to customers with a test account that the developers used, still enabled and with a password in the manual."}
+    stem:
+      - {type: paragraph, text: "Which principle did the process fail?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Input validation, which covers what users type"}]
+          feedback: "No input check would remove an account."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Accountability, which covers naming a release leader"}]
+          feedback: "Naming a leader is separate from removing the account."
+          trap: design-or-default
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Secure by design, which covers review before release"}]
+          feedback: "Test leftovers should be found and removed as part of building the product."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Radical transparency, which covers sharing security news"}]
+          feedback: "Nothing has been hidden from customers here."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Building securely includes checking what ships."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A service offers multifactor sign-in and login records to customers who buy its higher plan."}
+    stem:
+      - {type: paragraph, text: "What does this mean for secure by default?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The service meets it, since buyers may turn them on"}]
+          feedback: "Then it depends on the buyer acting and paying."
+          trap: design-or-default
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Customers on the basic plan start without those protections"}]
+          feedback: "A protection that must be bought is not active at first use for those customers."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Customers on the basic plan are safer, as fewer features run"}]
+          feedback: "Fewer features do not mean the sign-in is protected."
+          trap: design-or-default
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The service meets it, since the protections exist to buy"}]
+          feedback: "Availability for a price is not an active setting."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Secure by default is about what every customer gets without doing or paying more."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A blog shows comments on its page. A developer doubles each single quote in a comment so that the database stores it safely."}
+    stem:
+      - {type: paragraph, text: "Which risk is left untouched?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "A script in a comment running on the page"}]
+          feedback: "Quote handling is for the database. The page still reads tags in a comment as markup."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A quote in a comment changing the database command"}]
+          feedback: "That is what the doubling addresses."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A comment longer than the database field"}]
+          feedback: "Quote doubling is not the question of length, and nothing says the field is short."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A path in a comment reaching other folders"}]
+          feedback: "Comments are stored and shown, not used as paths."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Protect each place a value is used in the way that place needs."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A page puts a visitor’s nickname inside a quoted attribute, like this:"}
+      - type: code
+        text: |-
+          <input value="NICKNAME">
+    stem:
+      - {type: paragraph, text: "Which character in a nickname could end the value early?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A hyphen"}]
+          feedback: "A hyphen has no role at this boundary."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A digit"}]
+          feedback: "Digits are data."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A capital letter"}]
+          feedback: "Capitals are data."
+          trap: wrong-characters
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "A double quote"}]
+          feedback: "It closes the quoted value, and what follows would be read as part of the tag."
+    explanation:
+      - {type: paragraph, text: "A control character is one that has a special job in the language receiving the value."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A sign-up form refuses a bad entry and shows it back in the error message as part of the page."}
+    stem:
+      - {type: paragraph, text: "What risk does this add?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The form would stop checking the next entry"}]
+          feedback: "Showing a message does not switch checks off."
+          trap: check-in-wrong-place
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The server’s files would become readable"}]
+          feedback: "Echoing text on a page does not open files."
+          trap: wrong-characters
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Markup in the refused entry would run in the browser"}]
+          feedback: "Rejecting a value and then echoing it as markup still hands the browser the attacker’s text."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The refused entry would reach the database anyway"}]
+          feedback: "A refused value is not saved."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "A refused value is still untrusted. Show a plain message, or show the value as text."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A desk trims spaces at both ends of a code, then accepts it if exactly six digits remain. Spaces inside and other characters are not allowed."}
+      - type: log
+        rows:
+          - {n: 1, text: "\" 104552\""}
+          - {n: 2, text: "\"10 4552\""}
+          - {n: 3, text: "\"104552 \""}
+          - {n: 4, text: "\"10455\""}
+          - {n: 5, text: "\"104-552\""}
+    stem:
+      - {type: paragraph, text: "How many of the five entries are accepted?"}
+    answer:
+      kind: numeric
+      accept: ["2"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "3"
+          feedback: "An inner space is not at an end, so trimming leaves it."
+          trap: check-in-wrong-place
+        - value: "4"
+          feedback: "A dash is not a space, and trimming does not remove it."
+        - value: "1"
+          feedback: "Both entries with spaces at an end are trimmed."
+    explanation:
+      - {type: paragraph, text: "Entries 1 and 3 become six digits after trimming. Entry 2 keeps an inner space, entry 4 has five digits and entry 5 has a dash."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A new membership form limits names to 10 characters to keep input short."}
+    stem:
+      - {type: paragraph, text: "What will the limit break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Members with longer names cannot register"}]
+          feedback: "A check that is tighter than what belongs in the field turns away real values."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Members with apostrophes cannot register"}]
+          feedback: "The limit is about length, not which characters are used."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Long names will overflow and crash the program"}]
+          feedback: "A refused name is not copied anywhere."
+          trap: check-in-wrong-place
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Short names will be rejected as too brief"}]
+          feedback: "No minimum is mentioned."
+    explanation:
+      - {type: paragraph, text: "Set limits from what real values look like."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A shirt order takes the size from a fixed list of S, M and L. The server refuses any other value before saving it."}
+    stem:
+      - {type: paragraph, text: "What further input check does the size need?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A check in the browser that replaces the server’s"}]
+          feedback: "A browser check can be skipped, so it cannot replace the server’s."
+          trap: check-in-wrong-place
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Removing quote marks from the size before saving"}]
+          feedback: "A value on the list holds no quote marks."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A limit of 20 characters on the size field"}]
+          feedback: "The listed values are already short."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "No more, as the server already checks the listed values"}]
+          feedback: "The server’s check decides what may be saved, whatever the browser sends."
+    explanation:
+      - {type: paragraph, text: "An allow list checked on the server is as tight as a check can be."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
