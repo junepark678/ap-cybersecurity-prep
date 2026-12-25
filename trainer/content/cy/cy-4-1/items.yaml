@@ -1363,3 +1363,672 @@ items:
   check:
     kind: machine
     hook: cy._topic_4_1:s22
+- id: cy-4-1-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A charity paid a ransom, used the key and got its files back. Then it found this in the log
+      from before the attack:'
+  - type: log
+    rows:
+    - n: 1
+      text: Mar 3 blohse opens parcel-form.exe
+    - n: 2
+      text: 'Mar 3 new service: remote-tool'
+    - n: 3
+      text: Mar 3 remote-tool calls .73
+    - n: 4
+      text: Mar 9 files on nas-64 encrypted
+  - type: paragraph
+    text: Nothing has been removed or blocked since.
+  stem:
+  - type: paragraph
+    text: What can the attacker still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as the ransom was paid and the files are back
+      feedback: Paying returned the files. The tool installed on March 3 is still in place.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Reach the computer once blohse next opens the form
+      feedback: The service is already installed and connecting. It needs no one to open the form again.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Take control of that computer again with remote-tool
+      feedback: The service added on March 3 is still there and its way out is not blocked.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Encrypt nas-64 again but take no control of a computer
+      feedback: remote-tool gives control of the computer it runs on, and it is still installed.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: Restoring files undoes one effect. The remote access that was set up six days earlier is a separate
+      problem that the key does not touch.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A bakery’s PC sent data to an unknown address last night. A full scan of its saved files found
+      nothing, and no file on it has been added or changed this month. The firewall record shows that
+      the sender was the computer’s own scripting tool.
+  stem:
+  - type: paragraph
+    text: Which check is most likely to show what was run?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A second scan of the saved files with newer signatures
+      feedback: No file has been added or changed, so there is nothing new on disk for it to match.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The install log for programs added during this month
+      feedback: No file has been added this month. The sender is a tool the computer already had.
+      trap: half-route
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A comparison of the scripting tool’s file with the maker’s
+      feedback: No file has changed, and that includes the tool’s own.
+      trap: half-route
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The record of the commands the scripting tool was given
+      feedback: A built-in tool acting on commands leaves its trace in what it was told to do.
+  explanation:
+  - type: paragraph
+    text: Fileless activity uses tools already present and runs in memory. Process and command records
+      can still show it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A program is copying itself between a marina’s computers through a flaw in their file sharing
+      service. No one has to open or click anything. A colleague proposes this plan:'
+  - type: list
+    style: ordered
+    items:
+    - Unplug the computers already showing it
+    - Block file sharing between the computers not yet fixed
+    - Patch the file sharing service on each of those
+    - Tell staff to open no email attachments
+  stem:
+  - type: paragraph
+    text: Which step does nothing to stop this spread?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Unplugged computers can no longer send copies.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: This closes the route the copies are using.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: This removes the flaw that lets the copies in.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: The copies arrive through file sharing, with no one opening anything.
+  explanation:
+  - type: paragraph
+    text: A worm that uses a service flaw needs no person. Controls aimed at what people open do not touch
+      its route.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A farm’s rule is to deal first with malware that can reach another computer now without anyone’s
+      help. It has four findings:'
+  - type: list
+    style: ordered
+    items:
+    - A ransom note on a PC that is unplugged from the network
+    - A worm on a desk PC that is running and connected
+    - A virus in a price sheet that staff open each day
+    - A worm on a laptop that is shut down in a drawer
+  stem:
+  - type: paragraph
+    text: Which is dealt with first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: It is cut off, so nothing can travel from it now.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: It spreads by itself and it has a path at this moment.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: A virus moves when a person opens or runs its host.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: It could spread by itself, but a computer that is off sends nothing.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: 'Two conditions must hold together: it spreads without help, and it can do so now.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s27
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A locksmith finds a hidden program on the shop PC. It has been sending an outsider a list of
+      the sites visited and the files opened. Tests show that it records nothing typed on the keyboard.
+  stem:
+  - type: paragraph
+    text: Which name fits what it does?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A keylogger, since it reports on what staff do
+      feedback: A keylogger records keystrokes, and the tests show that this program records none.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A logic bomb, since it sits waiting out of sight
+      feedback: It is not waiting. It has been sending lists.
+      trap: one-clue
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Spyware, though not a kind that records keys
+      feedback: It reports the user’s activity to someone else, without capturing typing.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A worm, since it sends things out from the PC
+      feedback: A worm sends copies of itself. This sends a record of activity.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: Spyware reports activity. A keylogger is the narrower kind that records keys.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A visitor with a bootable USB stick is left alone with a college lab PC. The PC’s startup settings
+      read:'
+  - type: code
+    text: 'boot order:     1 USB, 2 disk
+
+      settings lock:  password set
+
+      sign-in:        16 characters'
+  stem:
+  - type: paragraph
+    text: What stands between the visitor and starting the PC from the stick?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The settings password, which locks the boot order
+      feedback: It stops changes to the order. No change is needed, as USB is already first.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The 16-character sign-in password of the PC
+      feedback: Sign-in belongs to the system on the disk, which starts after the boot choice.
+      trap: half-route
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The disk, which the PC starts from before a stick
+      feedback: The order lists USB first and the disk second.
+      trap: half-route
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: the PC already tries the USB port first'
+      feedback: The stick is the first thing the PC looks for, so no password comes into it.
+  explanation:
+  - type: paragraph
+    text: Locking the settings keeps them as they are. Here what they say already lets a stick start the
+      computer.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: After stray drives turned up in its lobby, a dental practice turned autorun off on the front
+      desk PC and locked its startup settings so that it starts from disk. Drives can still be plugged
+      in.
+  stem:
+  - type: paragraph
+    text: How could a program on a planted drive still run?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The drive starts it as soon as it is plugged in
+      feedback: That is automatic execution, which has been turned off.
+      trap: half-route
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A member of staff opens the program on the drive
+      feedback: Turning off autorun leaves the choice to a person, who can still choose to run it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The PC starts up from the drive after a restart
+      feedback: The startup settings are locked to the disk.
+      trap: half-route
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A visitor changes the startup order and reboots
+      feedback: The startup settings are locked, so a visitor cannot change the order.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Each setting closes one route. With autorun off, the remaining route is a person running what
+      is on the drive.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A caller posing as support talks a car wash clerk into reading out their password. It is long,
+      random and used nowhere else. The caller signs in from outside on the first try.
+  stem:
+  - type: paragraph
+    text: Which control would most likely have stopped that sign-in?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A longer password drawing on more kinds of character
+      feedback: The clerk read it out. Its length made no difference.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An account lockout after three wrong tries in a row
+      feedback: The first try was right, so no wrong tries were counted.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: A second check on a device the clerk has with them
+      feedback: Knowing the password would no longer be enough on its own.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A rule against using the same password on other sites
+      feedback: It was used nowhere else. The clerk gave it away directly.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Social engineering obtains the secret itself. What helps is asking for something the secret
+      does not give.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'An aquarium lets anyone reach its public ticket page. Remote help and file copy are for the
+      office, 10.64.5.0/24. The rest of 10.64.0.0/16 is visitor Wi-Fi. The server’s firewall:'
+  - type: table
+    columns:
+    - Rule
+    - From
+    - Allows port
+    rows:
+    - - '1'
+      - any
+      - 443 ticket page
+    - - '2'
+      - 10.64.0.0/16
+      - 3389 remote help
+    - - '3'
+      - 10.64.5.0/24
+      - 22 file copy
+    - - '4'
+      - any
+      - 'blocked: the rest'
+  stem:
+  - type: paragraph
+    text: Which rule lets in traffic that should be kept out?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: Anyone is meant to reach the ticket page.
+      trap: half-route
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: Its range takes in the visitor Wi-Fi as well as the office.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: Its source is the office range alone.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: It blocks what the rules above did not allow.
+  explanation:
+  - type: paragraph
+    text: A rule that says any can be right and a rule that names a range can be too broad. Compare each
+      source with who should reach that service.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s31
+- id: cy-4-1-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: The same known trojan reached four of a ski hill’s computers as an email attachment.
+  - type: table
+    columns:
+    - Computer
+    - Scanner
+    - Attachment
+    rows:
+    - - pos-07
+      - 'on'
+      - opened
+    - - helpdesk-ws
+      - 'off'
+      - saved
+    - - print-srv
+      - 'on'
+      - saved
+    - - depot-laptop
+      - 'off'
+      - opened
+  stem:
+  - type: paragraph
+    text: On which computer is the trojan most likely to be running now?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07
+      feedback: It was opened there, but a running scanner knows this trojan.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: helpdesk-ws
+      feedback: No scanner runs there, but the file was saved and not opened.
+      trap: half-route
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: It was not opened, and a scanner is running.
+      trap: half-route
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: depot-laptop
+      feedback: The file was opened and no scanner was there to recognize it.
+  explanation:
+  - type: paragraph
+    text: Without anti-malware, a known threat that someone opens can run with nothing to detect or hold
+      it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s32
+- id: cy-4-1-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: An orchard runs its greenhouse vents and watering from one PC in the shed. A flaw in the PC’s
+      unpatched remote software lets someone on the internet take it over. It holds no personal data.
+  stem:
+  - type: paragraph
+    text: What harm can an outsider now do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing that matters, since the PC holds no personal data
+      feedback: It runs the vents and the watering, and those can be damaged.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the staff records that are kept on the shed PC
+      feedback: The passage says it holds no personal data.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Open or shut the vents and set the watering running
+      feedback: Whoever controls the PC controls the equipment that it runs.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing until a worker in the shed opens a sent file
+      feedback: The flaw lets someone take over from the internet with no action in the shed.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: An unpatched flaw can give control of attached hardware, which matters even where there is no
+      data to steal.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
