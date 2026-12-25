@@ -1521,3 +1521,193 @@ items:
   explanation: [{type: paragraph, text: "A rule about spent money is stated and explained, and then behavior that ignores the rule is described."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-e-02-s81
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The keepers of the old granary fought damp in several simple ways. ______ they raised the wooden floor on short stone posts, so that air could move freely beneath the sacks."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Otherwise,"}], feedback: "Raising the floor is how they fought damp, not what would happen if they had not."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To illustrate,"}], feedback: "The raised floor is one of the several ways."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "No earlier method has been described for this one to resemble.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In short,"}], feedback: "One method does not sum up several.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A sentence announcing several ways is followed by the first case of them."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s82
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The compound that makes chili peppers burn causes pain to mice, which would grind the seeds to bits if they ate them. Birds, ______ do not feel the burn, and they carry the seeds away unharmed."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "however,"}], feedback: "Birds are set against mice."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "therefore,"}], feedback: "The pain felt by mice does not cause birds to feel none.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "in addition,"}], feedback: "The second sentence does not add another creature that is hurt.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "for instance,"}], feedback: "Birds that feel nothing are no example of animals that feel pain.", trap: same-topic}
+  explanation: [{type: paragraph, text: "Two kinds of animal meet the same compound with opposite results."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s83
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The actors spent the whole afternoon on stage running through the second act. ______ in a cramped workroom behind the theater, two dressers were still sewing buttons onto the costumes for the first."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "In short,"}], feedback: "The dressers’ work does not sum up the rehearsal."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The sentences report two different jobs going on at once, not two alike ones.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The sewing goes on during the same afternoon in another place."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "Rehearsing the second act is not why buttons needed sewing.", trap: looks-cause}
+  explanation: [{type: paragraph, text: "“In a cramped workroom” shifts the scene while the time stays the same."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s84
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Sleep researchers have found that light in the late evening can delay the body’s signal that it is time to rest, and that not every kind of light does this to the same degree. Color matters as well as strength. ______ the bluish light given off by many screens and cool white bulbs holds the signal back more than the warm glow of an old lamp or a candle, even when the two seem about equally bright to the person sitting under them."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The fact that lights differ does not cause blue light to be worse.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "Blue light is not offered in place of the earlier claim; it spells out part of it.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "The finding agrees that lights differ, so nothing runs against it.", trap: looks-contrast}
+      - {id: d, correct: true, content: [{type: paragraph, text: "In particular,"}], feedback: "After the general point that lights differ, one difference is singled out."}
+  explanation: [{type: paragraph, text: "“Not every kind” raises the question of which kind, and the next sentence answers it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s85
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The new biography does not present the composer as a lonely genius who wrote in spite of everyone around him. ______ it shows him borrowing tunes from street sellers and leaning on a patient copyist."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "Refusing one portrait does not cause the other.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Furthermore,"}], feedback: "The sentence does not add a second thing that the book leaves out.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Rather,"}], feedback: "One picture is turned down and another put in its place."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The second picture does not survive despite the first sentence; it fills the space the first leaves.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "After a “not,” the passage says what the book does."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s86
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The charter that a medieval town obtained for its weekly market could be remarkably exact. ______ it might name the day of trading, forbid any rival market within a certain distance and fix the toll that each loaded cart had to pay at the gate."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "Being exact is not a cause that then produces the terms.", trap: looks-cause}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Specifically,"}], feedback: "The terms listed are what “exact” refers to."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "Detailed terms are what an exact charter would have.", trap: looks-contrast}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The listed terms belong to the charter just mentioned, not to a second one.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A general description is followed by the details that justify it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s87
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "It may seem a strange habit that many spiders that spin round webs take down the old one and eat it before they build the next, often in the hour before dawn, although the threads were good enough to catch flies only the night before. The habit is far from wasteful. ______ silk is made largely of protein, which costs a small animal a great deal to produce, and by swallowing the old threads the spider recovers much of what it spent on them."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "After all,"}], feedback: "The nature of silk is the reason the habit is not wasteful."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The cost of silk is not one case of a thrifty habit but the ground for calling it thrifty.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "No second habit is being compared.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The facts about protein support the claim before them; they do not run against it.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "A claim that might surprise is followed by the fact that makes it reasonable."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s88
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "For much of their early history, spectacles were sold by traveling peddlers from shallow trays, and a buyer tried on pair after pair until one seemed to make the letters sharper. The lenses came in only a few strengths, and both eyes received the same one. A fussy customer might stand over the tray for an hour, holding a printed page at arm’s length while the peddler waited. ______ an optician tests each eye separately and orders a lens ground to suit it alone."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Testing each eye does not restate anything about the peddler’s tray.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In the end,"}], feedback: "The hour at the tray seems to lead to a conclusion, but “an optician tests” belongs to the present, not to that customer’s afternoon.", trap: far-sentence}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "A customer’s fussing is not why opticians test eyes one at a time.", trap: looks-cause}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Today,"}], feedback: "The sentence leaves the old way of buying for the present one."}
+  explanation: [{type: paragraph, text: "The passage opens on “much of their early history” and stays there, then turns to what is done now."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s89
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Museum writers have two good reasons to keep the card beside an object short. Visitors tend to stand in front of any one piece for well under a minute, and many of them will not read past the third line, however carefully the fourth and the fifth have been written. Watch a crowded gallery for a while and this soon becomes plain. ______ a long card takes up wall space that could have held another drawing or a second shelf of pots."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Lost wall space is no example of what can be seen by watching a crowd.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Visitors reading little does not make a long card take up wall.", trap: far-sentence}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Besides,"}], feedback: "This is the second of the two reasons announced at the start."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "The point about space supports keeping cards short, as the lines before it do.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "“Two good reasons” prepares the reader to find a second one once the first has been explained and illustrated."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s90
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Sharks can sense the faint electric fields that all living animals give off, and popular accounts sometimes describe this gift as though it let a shark locate a fish from across a bay. Experiments do show how good the sense is. A shark will dig a flatfish out from under sand it cannot see through, and it will snap just as eagerly at a buried pair of wires that imitates one. ______ such fields weaken so sharply with distance that the sense is of use only within about an arm’s length."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "A shark’s success with buried wires does not cause fields to fade.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "The short range does not strengthen the report of how well sharks dig up fish.", trap: far-sentence}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Weak fields at a distance are not a second experiment like the buried wires.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "That said,"}], feedback: "The praise of the sense is accepted and then held within a short range, against the popular picture."}
+  explanation: [{type: paragraph, text: "The experiments confirm that the sense is real, while the last sentence limits the claim made in the first about how far it reaches."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

@@ -1951,3 +1951,250 @@ items:
   explanation: [{type: paragraph, text: "The end of a paid service is explained by what removed the need for it, here the fall in the price of alarm clocks."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-e-01-s81
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A line of poetry often ends at a natural pause."}
+  - {type: paragraph, text: "• In enjambment, a sentence runs on past the end of a line without pausing."}
+  - {type: paragraph, text: "• Enjambment can hurry a reader forward."}
+  - {type: paragraph, text: "• It can also make the first word of the next line come as a surprise."}
+  - {type: paragraph, text: "• The term comes from the French verb enjamber, “to stride over.”"}
+  stem: [{type: paragraph, text: "The student wants to tell a reader who has never heard the word what enjambment is. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Enjambment is what happens when a sentence in a poem runs past the end of a line without pausing."}], feedback: "It defines the word in plain terms."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Enjambment can hurry readers onward and can also make the first word of a new line a surprise."}], feedback: "These are things it can do to a reader, but they do not say what it is.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Lines of poetry often end at a natural pause, but poets may choose to use enjambment instead."}], feedback: "“Instead” hints at a difference without ever saying what the other choice is.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The term “enjambment” comes from the French verb enjamber, which has the meaning “to stride over.”"}], feedback: "The history of the word is not the same as its meaning in poetry.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "Someone meeting the word for the first time needs to know what it names: a sentence carrying over a line’s end."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s82
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Many people think that summer comes when Earth is nearest the sun."}
+  - {type: paragraph, text: "• Earth is in fact nearest the sun in early January."}
+  - {type: paragraph, text: "• The seasons come mainly from the tilt of Earth’s axis."}
+  - {type: paragraph, text: "• The half of the planet tilted toward the sun gets more direct light and longer days."}
+  - {type: paragraph, text: "• When it is summer north of the equator, it is winter south of it."}
+  - {type: paragraph, text: "• The distance to the sun changes by only a few percent over a year."}
+  stem: [{type: paragraph, text: "The student wants to correct the idea that distance from the sun causes the seasons. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Earth’s tilt gives whichever half of the planet leans toward the sun more direct light and longer days."}], feedback: "The true cause is described, but someone who believes in distance is never told that the belief is wrong.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The distance between Earth and the sun changes over the year, though only by a few percent."}], feedback: "A small change is mentioned, but nothing is said about seasons or their cause.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Many people think that summer arrives when Earth, on its yearly path, comes nearest to the sun."}], feedback: "This states the mistaken idea and leaves it standing.", trap: kind-mixup}
+      - {id: d, correct: true, content: [{type: paragraph, text: "The seasons come mainly from Earth’s tilt, not its distance: we are closest to the sun in early January."}], feedback: "It rejects the distance idea, supplies the real cause and shows why distance cannot be it."}
+  explanation: [{type: paragraph, text: "To correct a belief, a sentence has to deny it and put something better in its place."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s83
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Weather radar sends out pulses that bounce off raindrops and snowflakes."}
+  - {type: paragraph, text: "• The returning signal shows where precipitation is and how heavy it is."}
+  - {type: paragraph, text: "• The beam leaves the antenna at a slight upward angle."}
+  - {type: paragraph, text: "• Earth’s surface curves away beneath the beam."}
+  - {type: paragraph, text: "• Far from the antenna, the beam may pass entirely above low clouds."}
+  - {type: paragraph, text: "• Hills that stand in its path can block the beam."}
+  - {type: paragraph, text: "• Radar pictures are renewed every few minutes."}
+  stem: [{type: paragraph, text: "The student wants to state a limit of weather radar that grows with distance from the antenna. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The beam of a weather radar leaves the antenna at an upward angle while Earth curves away beneath it."}], feedback: "These are the reasons behind a limit, but the sentence never says what the radar fails to see.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Radar pulses that bounce off rain or snow can show where it is falling and how heavy it is."}], feedback: "This describes what radar does well.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Far from the antenna, the climbing beam may pass over low clouds, so that their rain goes unseen."}], feedback: "It says what the radar fails to catch and ties the failure to being far away."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A weather radar’s beam can be blocked by hills that happen to stand anywhere in its path."}], feedback: "This is a limit, but hills can be near or far, so it does not grow with distance.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The beam gets higher above the ground the farther it travels, so the trouble with low clouds worsens with distance."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s84
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A local nursery sells lavender, astilbe and epimedium."}
+  - {type: paragraph, text: "• Lavender needs full sun and well-drained, dry soil."}
+  - {type: paragraph, text: "• Astilbe grows in shade but needs soil that stays moist."}
+  - {type: paragraph, text: "• Epimedium grows in shade and, once established, puts up with dry soil."}
+  - {type: paragraph, text: "• Lavender is popular for its scent."}
+  - {type: paragraph, text: "• Epimedium has small flowers in spring."}
+  stem: [{type: paragraph, text: "The student wants to recommend a plant to a gardener whose flower bed is both shaded and dry. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Lavender does well in dry soil, and many gardeners are fond of it because of its pleasant scent."}], feedback: "It suits the dryness and not the shade, since lavender needs full sun.", trap: half-goal}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Try epimedium, which grows in shade and, once it has settled in, can put up with dry soil."}], feedback: "It meets both conditions of the bed."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Astilbe is a good choice for a shady bed, provided the soil there can be kept moist all season."}], feedback: "Shade is covered, but the gardener’s bed is dry.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Epimedium, which bears small flowers in spring, is one of the plants that the local nursery sells."}], feedback: "The right plant is named with no word on why it suits this bed.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "A recommendation for this gardener has to answer both problems at once, shade and dryness."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s85
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A city’s water pipes leak about 30 million liters a day."}
+  - {type: paragraph, text: "• An Olympic swimming pool holds about 2.5 million liters."}
+  - {type: paragraph, text: "• Many of the pipes are more than 80 years old."}
+  - {type: paragraph, text: "• The network is 900 kilometers long."}
+  - {type: paragraph, text: "• Crews replace about 5 kilometers of pipe each year."}
+  stem: [{type: paragraph, text: "The student wants to help residents picture how much water is being lost. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "An Olympic pool holds about 2.5 million liters, and the city’s pipe network runs for 900 kilometers."}], feedback: "A pool appears, but it is never set against the water that leaks.", trap: half-goal}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Every day, leaks waste enough water to fill about a dozen Olympic swimming pools."}], feedback: "A dozen full pools is something a resident can see in the mind."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Every day, about 30 million liters of water leak out of the city’s pipes, many of them old."}], feedback: "The figure is given, but a number this large is hard to picture.", trap: kind-mixup}
+      - {id: d, correct: false, content: [{type: paragraph, text: "At 5 kilometers a year, replacing all 900 kilometers of the city’s pipe would take 180 years."}], feedback: "This makes the slowness of repair vivid, not the amount of water lost.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "Turning liters into a count of pools gives the loss a shape."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s86
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Many leaves contain yellow pigments as well as green chlorophyll."}
+  - {type: paragraph, text: "• In summer the chlorophyll hides the yellow."}
+  - {type: paragraph, text: "• In autumn, many trees stop replacing chlorophyll as it breaks down."}
+  - {type: paragraph, text: "• The yellow pigments then show."}
+  - {type: paragraph, text: "• The red of some autumn leaves comes from pigments made at that time."}
+  stem: [{type: paragraph, text: "The student wants to explain why many leaves turn yellow in autumn. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "In summer, the yellow pigments that many leaves contain are hidden by their green chlorophyll."}], feedback: "This explains why leaves look green in summer, not what changes in autumn.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The red color that certain leaves take on in the autumn comes from pigments made during that season."}], feedback: "It explains a different color.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Many leaves that look entirely green all summer contain yellow pigments along with chlorophyll."}], feedback: "The yellow is shown to be there, but not why it appears in autumn.", trap: half-goal}
+      - {id: d, correct: true, content: [{type: paragraph, text: "As green chlorophyll breaks down and is not replaced, yellow already in the leaf comes into view."}], feedback: "It gives the change that uncovers the yellow."}
+  explanation: [{type: paragraph, text: "The yellow is present all along. What is new in autumn is that the green covering it disappears."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s87
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Teenagers’ body clocks tend to run later than adults’ do."}
+  - {type: paragraph, text: "• A district’s high school starts at 7:30 in the morning."}
+  - {type: paragraph, text: "• A nearby school that moved its start to 8:30 found that students slept 40 minutes more, on average, on school nights."}
+  - {type: paragraph, text: "• That school also recorded fewer late arrivals."}
+  - {type: paragraph, text: "• A later start would require new bus schedules."}
+  - {type: paragraph, text: "• Some parents worry about after-school jobs and sports."}
+  stem: [{type: paragraph, text: "The student wants to persuade a school board that doubts students would use a later start to get more sleep. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A later start would mean new bus schedules, but it would suit the later body clocks of teenagers."}], feedback: "It concedes a cost and offers theory, with nothing on how much students would sleep.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A nearby school that moved its start to 8:30 went on to record fewer students arriving late."}], feedback: "A good result from the same trial, but punctuality is not the thing the board doubts.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "When a nearby school moved its start to 8:30, its students slept 40 minutes longer on school nights."}], feedback: "It is direct evidence that students given a later start did sleep more."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Teenagers’ body clocks tend to run later than adults’ do, so a 7:30 start comes uncomfortably early for many of them."}], feedback: "This explains why students might need the change, not whether they would use it to sleep.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The board’s doubt is about what students would actually do, so observed sleep answers it where a fact about body clocks cannot."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s88
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A cat purrs by rapidly tensing muscles in its voice box."}
+  - {type: paragraph, text: "• Cats often purr when they are content."}
+  - {type: paragraph, text: "• They may also purr when injured or frightened."}
+  - {type: paragraph, text: "• Researchers have not settled why cats purr in such different situations."}
+  - {type: paragraph, text: "• One proposal is that purring helps to calm the cat."}
+  stem: [{type: paragraph, text: "The student wants to identify a question about purring that is still open. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Why does a cat purr both when it is content and when it is hurt? Researchers have not yet settled that."}], feedback: "It puts the unanswered question and says that it is unanswered."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "One proposal about why cats make this sound is that purring helps to calm the animal that does it."}], feedback: "A suggested answer is offered without saying what remains undecided.", trap: kind-mixup}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A cat makes its purring sound by very rapidly tensing the muscles that lie in its voice box."}], feedback: "How the sound is made is reported as known.", trap: kind-mixup}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Cats often purr when they are content, but they may also purr when they are injured or frightened."}], feedback: "These are observations; the sentence raises no question about them.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "An open question is something people want to know and do not yet. The notes mark only the reason for purring in that way."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s89
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A green roof is covered with a layer of soil and plants."}
+  - {type: paragraph, text: "• It costs more to install than an ordinary flat roof."}
+  - {type: paragraph, text: "• Its soil shields the waterproof layer beneath from sun, so that the layer can last much longer."}
+  - {type: paragraph, text: "• It soaks up rain, so less water runs into storm drains."}
+  - {type: paragraph, text: "• It can keep the rooms below cooler in summer."}
+  - {type: paragraph, text: "• It needs weeding and inspection a few times a year."}
+  stem: [{type: paragraph, text: "The student wants to admit the higher price of a green roof and then suggest that some of it may be recovered. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A green roof costs more at first, but its longer-lived waterproof layer may need replacing less often."}], feedback: "It grants the price and points to a later saving."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A green roof costs more to install than a flat roof, and it must also be weeded and inspected."}], feedback: "It adds further costs to the first one and suggests no recovery.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Because its soil blocks the sun, a green roof can greatly lengthen the life of the layer beneath."}], feedback: "A possible saving is there, but the higher price is never admitted.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A green roof costs more to install, but it soaks up rain and can also keep the rooms underneath it cooler in summer."}], feedback: "These are benefits, yet the sentence does not say that any money comes back.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "Recovering a cost means spending less later. A waterproof layer that lasts longer does that; rain and cool rooms are not tied to money in the sentence."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s90
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• In the lost-wax method, an artist first models a figure in wax."}
+  - {type: paragraph, text: "• The wax model is then coated in layers of a clay-like material, which hardens into a mold."}
+  - {type: paragraph, text: "• The mold is heated, and the wax melts and drains out."}
+  - {type: paragraph, text: "• Molten bronze is poured into the empty mold."}
+  - {type: paragraph, text: "• After the metal cools, the mold is broken away."}
+  - {type: paragraph, text: "• Each mold can therefore be used only once."}
+  stem: [{type: paragraph, text: "The student wants to describe what happens between the making of the wax model and the pouring of the bronze. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The mold is heated so that the wax drains out, and molten bronze is then poured into the empty space."}], feedback: "The coating that makes the mold is missing, and the sentence runs on to the pouring.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "After the bronze has cooled, the mold around the figure is broken away and cannot be used again."}], feedback: "This happens after the pouring, outside the stretch asked about.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "The wax model is coated with a material that hardens, and heat then drives the wax out of this mold."}], feedback: "It covers both steps that lie between the two points: coating and heating."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "An artist models a figure in wax, and molten bronze is later poured into a mold that has its shape."}], feedback: "It names the two end points and skips what lies between them.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The stretch in question holds two actions, building the mold around the wax and then melting the wax out."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
