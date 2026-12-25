@@ -149,16 +149,21 @@ def _middle(rng: Random) -> Draft:
 # -- t1, medium: write the equation --------------------------------------------------
 
 
+# the numbers under the root or squared: the same for both, so the right sides of the options do
+# not tell which was given
+ROOTS = (2, 3, 5, 6, 7, 10, 11, 13)
+
+
 def _write_radius(rng: Random) -> Draft:
     """Signs right or turned, and the radius squared or not. A radius under a root makes the
     squared number the smaller one, so neither is the larger in every draw."""
     h, k = _center(rng)
     if rng.random() < 0.5:
-        r = rng.randint(2, 12)
+        r = rng.choice(ROOTS)
         shown, right, other = str(r), r * r, r
         missed = "The right side is the radius squared, not the radius."
     else:
-        n = rng.choice((2, 3, 5, 6, 7, 10, 11, 13))
+        n = rng.choice(ROOTS)
         shown, right, other = rf"\sqrt{{{n}}}", n, n * n
         missed = "Squaring the root gives the number under it. This squares it once more."
     story = rf"In the \(xy\)-plane, a circle has center \({_point(h, k)}\) and radius \({shown}\)."
@@ -194,7 +199,8 @@ def _write_point(rng: Random) -> Draft:
         other = r
         missed = "This is the radius. The right side is the radius squared."
     else:
-        dx, dy = rng.randint(1, 6), rng.randint(1, 6)
+        # sums of squares 5, 10, 13 and 17, the radii of the triples above
+        dx, dy = rng.choice(((1, 2), (1, 3), (2, 3), (1, 4)))
         other = (dx * dx + dy * dy) ** 2
         missed = "The sum of the squares is already the radius squared. This squares it again."
     if rng.random() < 0.5:

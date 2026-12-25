@@ -871,8 +871,8 @@ def _lower(rng: Random, by_sides: bool) -> Draft:
 
 
 def _proportion(rng: Random) -> Draft:
-    """The equation for a side, not its length: the whole side or the part below the segment,
-    either way up."""
+    """The equation for a side, not its length: the whole side against the part above the segment
+    or the part below it, either way up. Both pairs hold AB, so neither can be picked by sight."""
     # Whether DB over AD is less than AD over AB decides which option is the smallest or the
     # largest, so each case is drawn as often as the other.
     short = rng.random() < 0.5
@@ -899,12 +899,13 @@ def _proportion(rng: Random) -> Draft:
         return rf"\frac{{x}}{{{other}}} = \frac{{{top}}}{{{bottom}}}"
 
     right = (ab, ad) if find_bc else (ad, ab)
-    part = (db, ad) if find_bc else (ad, db)
+    part = (ab, db) if find_bc else (db, ab)
     compare = "more" if find_bc else "less"
     wrong = [
         (
             equation(*part),
-            "DB is only the part of side AB below D. The side that matches AD is all of AB.",
+            "This compares AB with DB. DB is not a side of either triangle: the side that matches "
+            "AB is AD.",
             "wrong-pair",
         ),
         (
@@ -915,7 +916,7 @@ def _proportion(rng: Random) -> Draft:
         ),
         (
             equation(*part[::-1]),
-            "This uses DB in place of the whole side AB, and turns the ratio upside down.",
+            "This compares DB with AB, and the side that matches AB is AD.",
             "wrong-pair",
         ),
     ]
