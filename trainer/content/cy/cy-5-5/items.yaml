@@ -380,3 +380,442 @@ items:
       - {type: paragraph, text: "A check tells you about the value it looked at. If the value changes afterward, what is saved may no longer pass."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-5-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A home router is sold with remote administration switched off. An owner who wants it has to turn it on."}
+    stem:
+      - {type: paragraph, text: "Which principle does this show?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Input sanitization"}]
+          feedback: "That is cleaning what users type."
+          trap: wrong-characters
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "The protective setting is active before the owner does anything."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Secure by design alone"}]
+          feedback: "Design concerns how protection is built in. This is about the starting setting."
+          trap: design-or-default
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "That is about telling customers security news."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "A default is what the product does when nobody has changed anything."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A camera maker is choosing how new cameras come out of the box."}
+    stem:
+      - {type: paragraph, text: "Which choice is secure by default?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Each camera has its own random password"}]
+          feedback: "An owner who changes nothing is not open to a password that others know."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Cameras share a password that is printed online"}]
+          feedback: "Anyone can look it up, and owners who change nothing are exposed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The password is blank until the owner sets one"}]
+          feedback: "A camera that is left as it came is open to anyone."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A guide explains how to set a strong password"}]
+          feedback: "Advice does not protect the owner who never reads it."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Judge a default by what happens to the customer who never changes it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A clinic buys software that keeps no record of sign-ins until an administrator finds the setting and turns it on."}
+    stem:
+      - {type: paragraph, text: "What would a secure default do instead?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Add a page that explains how to turn it on"}]
+          feedback: "The record stays off for customers who do not act."
+          trap: design-or-default
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Charge a fee for keeping sign-in records"}]
+          feedback: "That puts a protection further out of reach."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Ask users to report strange sign-ins to staff"}]
+          feedback: "People cannot report what they do not see."
+          trap: design-or-default
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Record sign-ins from the first start"}]
+          feedback: "The evidence exists from day one, without anyone having to find the switch."
+    explanation:
+      - {type: paragraph, text: "Protective settings belong on at first use."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A booking form passes this note into a database command:"}
+      - type: code
+        text: |-
+          window seat; please
+    stem:
+      - {type: paragraph, text: "Which character in it could be read as ending a command?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The letter w"}]
+          feedback: "Ordinary letters are data."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The letter p"}]
+          feedback: "Ordinary letters are data."
+          trap: wrong-characters
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The semicolon"}]
+          feedback: "In many database commands a semicolon separates one statement from the next."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The space after seat"}]
+          feedback: "A space separates words and does not end a statement."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "A semicolon is one of the control characters the course names, along with quote marks."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A forum strips the characters < and > from each post and then saves the rest."}
+    stem:
+      - {type: paragraph, text: "What is this called?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "That concerns telling customers security news."
+          trap: design-or-default
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Input sanitization"}]
+          feedback: "The unwanted characters are removed and the cleaned value is used."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Input rejection"}]
+          feedback: "Rejection refuses the whole post and asks for another."
+          trap: wrong-characters
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "That concerns starting settings."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Sanitizing changes the value and keeps going; rejecting sends it back."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A form for booking a visit asks for a date. A visitor types 2026-02-30."}
+    stem:
+      - {type: paragraph, text: "What should the program do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Refuse it and ask for a real date"}]
+          feedback: "The text has the right shape, but that day does not exist, so it does not fit what the field expects."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Accept it, as it has the right shape"}]
+          feedback: "Shape alone does not make a value valid."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Change it to 2026-02-28 and accept it"}]
+          feedback: "The program would be guessing which day the visitor meant."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Remove the dashes and then accept it"}]
+          feedback: "Removing punctuation does not make the day exist."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Validation checks that the value makes sense for the field, not merely its shape."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A locker form takes a code of 4 digits and nothing else."}
+    stem:
+      - {type: paragraph, text: "Which entry should it accept?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "71"}]
+          feedback: "Two digits are too few."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "7a41"}]
+          feedback: "A letter is not a digit."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "4171;"}]
+          feedback: "The semicolon is a fifth character and not a digit."
+          trap: wrong-characters
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "0071"}]
+          feedback: "Four digits, with leading zeros, fit the rule."
+    explanation:
+      - {type: paragraph, text: "Test the value against the whole rule: type and length."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A site rejects posts that contain script tags, to keep other visitors’ browsers from running them."}
+    stem:
+      - {type: paragraph, text: "Which attack does this address?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Directory traversal"}]
+          feedback: "That uses ../ in a file path."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Buffer overflow"}]
+          feedback: "That comes from input longer than its memory space."
+          trap: wrong-characters
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Cross-site scripting"}]
+          feedback: "A script tag in saved text is the way stored XSS reaches other visitors."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "SQL injection"}]
+          feedback: "That aims at a database command."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Match the check to what would go wrong where the value is used."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A company releases a smart lock and announces that no security updates will be made after sale."}
+    stem:
+      - {type: paragraph, text: "Which principle does this break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Least privilege, which limits what users do"}]
+          feedback: "The problem is the missing upkeep, not anyone’s rights."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Secure by design, which includes upkeep"}]
+          feedback: "Protection has to be built in and maintained through the life of the product."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Secure by default, which sets the start state"}]
+          feedback: "Updates after sale are not a starting setting."
+          trap: design-or-default
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Input validation, which checks what is typed"}]
+          feedback: "No input is involved."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Secure by design covers planning, building and continuing maintenance."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A team choosing a programming language picks one that stops a program writing past the end of its buffers."}
+    stem:
+      - {type: paragraph, text: "Which principle does this choice serve?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Secure by design"}]
+          feedback: "It removes a whole class of flaw from how the product is built."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "This is about how the program is made, not its starting settings."
+          trap: design-or-default
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Prompt disclosure"}]
+          feedback: "Nothing is being told to customers."
+          trap: design-or-default
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Input sanitization"}]
+          feedback: "Nothing typed is being cleaned."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Choices made while building can rule out a kind of weakness."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A backup app asks at first start, “Encrypt your backups?” with “No” already selected."}
+    stem:
+      - {type: paragraph, text: "What is the fair judgment?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Secure by default, as encryption is offered at first start"}]
+          feedback: "An offer is not the active setting."
+          trap: design-or-default
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Secure by default, as the user can choose Yes"}]
+          feedback: "A choice the user must make to be safe is not a safe start."
+          trap: design-or-default
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Not secure by default, as it asks a question"}]
+          feedback: "Asking is fine if the protective answer is the preselected one."
+          trap: design-or-default
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Not secure by default, as a click-through stores plain copies"}]
+          feedback: "Most people accept what is preselected, so the start state is unprotected."
+    explanation:
+      - {type: paragraph, text: "Look at what happens if the person just presses Next."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s22
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A vendor has fixed six SQL injection flaws in one product over a year, each when a customer reported it."}
+    stem:
+      - {type: paragraph, text: "Which next step is closest to secure by design?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Offer customers a filter that blocks known attack words"}]
+          feedback: "A list of bad words misses new forms and leaves the queries as they are."
+          trap: wrong-characters
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Publish a list of the six fixed flaws on the site"}]
+          feedback: "That informs customers. It does not prevent the seventh."
+          trap: design-or-default
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Change how the product builds its queries, so input stays data"}]
+          feedback: "That removes the class of flaw, not one instance at a time."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Answer each new report within a day of getting it"}]
+          feedback: "Speed helps customers, and the next flaw is still waiting."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Secure by design takes the pattern behind reports and removes it in the product."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
