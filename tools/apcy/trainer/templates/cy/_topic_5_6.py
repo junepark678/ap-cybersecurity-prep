@@ -2,15 +2,16 @@
 
 The topic's template is topic_5_6.py; this file's name starts with ``_`` so that the engine does
 not read it as another one. Each check reads the printed question and works the answer out from
-it: entry numbers in a log, a rule about usual and current counts, digests in a table or a list,
-times from two clocks, the reach and timing of monitoring tools, and a rule list read from the
-top.
+it: entry numbers and paths in a log, rules about counts and data sets, digests in tables and
+listings, times from two clocks and a leave note, the reach and timing of monitoring tools, and a
+rule list read from the top.
 """
 
 from __future__ import annotations
 
 import ipaddress
 import re
+from urllib.parse import unquote
 
 from apcy.trainer.template import plain_text
 
@@ -127,6 +128,69 @@ def _s31(q) -> str:
     return _option(q, rf"^Rule {number}\b")
 
 
+def _s36(q) -> str:
+    """The one path that, decoded, has a part that is ``..`` alone."""
+    rows = _block(q, "log")["rows"]
+    found = [r["n"] for r in rows if ".." in unquote(r["text"].split()[1]).split("/")]
+    return _option(q, rf"^Entry {_only(found)}$")
+
+
+def _s37(q) -> str:
+    """The opening made by an account whose owner was on leave at that time."""
+    text = plain_text(q.passage)
+    away = [
+        (user, day[:3], 0) for user, day in re.findall(r"(\w+) was on leave all of (\w+)", text)
+    ]
+    off = re.findall(r"(\w+) was off on (\w+) until noon", text)
+    away += [(user, day[:3], 12 * 60) for user, day in off]
+    found = []
+    for opened, account in _block(q, "table")["rows"]:
+        day, clock = opened.split()
+        for user, gone, until in away:
+            if (account, day) == (user, gone) and (not until or _minutes(clock) < until):
+                found.append((day, clock))
+    day, clock = _only(found)
+    return _option(q, rf"^{day}\w* at {clock}$")
+
+
+def _s38(q) -> str:
+    """The newest backup whose digest is the one recorded for the edit in force that day."""
+    records = [
+        (int(day), digest)
+        for day, digest in re.findall(r"June (\d+), giving (\w+)", plain_text(q.passage))
+    ]
+    good = []
+    for taken, digest in _block(q, "table")["rows"]:
+        day = int(taken.split()[1])
+        if digest == max(record for record in records if record[0] <= day)[1]:
+            good.append(day)
+    return _option(q, rf"^June {max(good)}$")
+
+
+def _s39(q) -> str:
+    """Law-covered sets first, then the one that stops work soonest."""
+    hours = {"hour": 1, "hours": 1, "weeks": 24 * 7, "month": 24 * 30}
+    ranked = []
+    for name, law, stops in _block(q, "table")["rows"]:
+        count, unit = stops.split()
+        wait = (1 if count == "a" else int(count)) * hours[unit]
+        ranked.append((law != "yes", wait, name))
+    return _option(q, rf"^{min(ranked)[2]}$")
+
+
+def _s41(q) -> str:
+    """The answered request that holds injection text and returns far more than a search."""
+    top = re.search(r"to ([\d,]+) bytes", plain_text(q.passage))[1]
+    most = int(top.replace(",", ""))
+    found = []
+    for row in _block(q, "log")["rows"]:
+        *_, status, size = row["text"].split()
+        injected = "OR 1=1" in row["text"]
+        if injected and status == "200" and int(size.replace(",", "")) > most:
+            found.append(row["n"])
+    return _option(q, rf"^Row {_only(found)}$")
+
+
 CHECKS = {
     "s13": _s13,
     "s16": _s16,
@@ -135,4 +199,9 @@ CHECKS = {
     "s23": _s23,
     "s30": _s30,
     "s31": _s31,
+    "s36": _s36,
+    "s37": _s37,
+    "s38": _s38,
+    "s39": _s39,
+    "s41": _s41,
 }
