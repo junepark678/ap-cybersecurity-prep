@@ -1,0 +1,328 @@
+schema_version: 1
+skill: bc-u1-ivt
+items:
+  - id: bc-u1-ivt-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A function \(f\) has \(f(1) < 0 < f(2)\). Which further fact is enough to guarantee that \(f(c) = 0\) for some \(c\) in \((1, 2)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f\) is continuous on \([1, 2]\).'}], feedback: 'With continuity on the closed interval, \(f\) cannot get from a negative value to a positive one without being 0 on the way.'}
+        - {id: b, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f\) is continuous on \((1, 2)\).'}], feedback: 'The ends are left out. The function could be positive all through \((1, 2)\) and jump to a negative value at 1.'}
+        - {id: c, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f\) is defined at each point of \([1, 2]\).'}], feedback: 'A function can be defined everywhere and still jump over 0.'}
+        - {id: d, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f\) is increasing on \([1, 2]\).'}], feedback: 'An increasing function can jump over 0. Increasing does not give continuity.'}
+    explanation:
+      - type: paragraph
+        text: 'The Intermediate Value Theorem needs \(f\) continuous on the closed interval \([1, 2]\). Then every value between \(f(1)\) and \(f(2)\), here 0, is taken somewhere in \((1, 2)\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-ivt-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous on \([2, 7]\), with \(f(2) = -3\) and \(f(7) = 4\). Which statement must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f(c) = 0\) for at least one \(c\) in \((2, 7)\).'}], feedback: '0 lies between \(-3\) and 4 and \(f\) is continuous, so the theorem gives such a \(c\).'}
+        - {id: b, correct: false, trap: more-than-promised, content: [{type: paragraph, text: '\(f(c) = 0\) for exactly one \(c\) in \((2, 7)\).'}], feedback: 'The theorem promises at least one. The graph may cross 0 three times.'}
+        - {id: c, correct: false, trap: outside-range, content: [{type: paragraph, text: '\(f(c) = 5\) for at least one \(c\) in \((2, 7)\).'}], feedback: '5 is not between \(-3\) and 4, so nothing promises it.'}
+        - {id: d, correct: false, trap: more-than-promised, content: [{type: paragraph, text: '\(-3 < f(c) < 4\) for every \(c\) in \((2, 7)\).'}], feedback: 'The theorem says which values are reached. It does not keep \(f\) between them.'}
+    explanation:
+      - type: paragraph
+        text: 'Since \(f\) is continuous on \([2, 7]\) and \(f(2) < 0 < f(7)\), the Intermediate Value Theorem gives a \(c\) in \((2, 7)\) with \(f(c) = 0\). It gives nothing about how many there are or how high \(f\) goes.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-ivt-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The table gives values of a continuous function \(f\).'
+      - type: table
+        columns: ['\(x\)', '0', '2', '4', '6', '8']
+        rows:
+          - ['\(f(x)\)', '-3', '1', '4', '9', '7']
+      - type: paragraph
+        text: 'On which interval does the Intermediate Value Theorem guarantee a solution of \(f(x) = 5\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\((4, 6)\)'}], feedback: '\(f\) goes from 4 to 9 here, and 5 lies between them.'}
+        - {id: b, correct: false, trap: wrong-level, content: [{type: paragraph, text: '\((0, 2)\)'}], feedback: 'The sign of \(f\) changes here, which gives a solution of \(f(x) = 0\), not of \(f(x) = 5\).'}
+        - {id: c, correct: false, trap: outside-range, content: [{type: paragraph, text: '\((2, 4)\)'}], feedback: 'Both values, 1 and 4, are below 5.'}
+        - {id: d, correct: false, trap: outside-range, content: [{type: paragraph, text: '\((6, 8)\)'}], feedback: 'Both values, 9 and 7, are above 5.'}
+    explanation:
+      - type: paragraph
+        text: '\(f\) is continuous and \(f(4) = 4 < 5 < 9 = f(6)\), so some \(c\) in \((4, 6)\) has \(f(c) = 5\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s03'}
+  - id: bc-u1-ivt-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous on \([0, 6]\), with \(f(0) = -2\) and \(f(6) = 3\).'
+      - type: paragraph
+        text: 'For how many integers \(k\) does the Intermediate Value Theorem guarantee a number \(c\) in \((0, 6)\) with \(f(c) = k\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '6', trap: outside-range, feedback: 'This counts \(-2\) and 3 too. They are reached at the ends, and nothing promises them inside \((0, 6)\).'}
+        - {value: '5', feedback: 'This is \(3 - (-2)\), the distance between the end values. Count the integers strictly between them.'}
+        - {value: '1', trap: wrong-level, feedback: 'The theorem is not only about 0. Every value between \(f(0)\) and \(f(6)\) is reached.'}
+    explanation:
+      - type: paragraph
+        text: 'The theorem covers every value strictly between \(-2\) and 3. The integers there are \(-1\), 0, 1 and 2.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s04'}
+  - id: bc-u1-ivt-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous on \([1, 6]\). The table gives some of its values.'
+      - type: table
+        columns: ['\(x\)', '1', '2', '3', '4', '5', '6']
+        rows:
+          - ['\(f(x)\)', '6', '2', '4', '7', '1', '3']
+      - type: paragraph
+        text: 'What is the least number of solutions that \(f(x) = 4\) can have on \([1, 6]\)?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', feedback: 'These are the two places where \(f\) passes 4 between entries. The entry \(f(3) = 4\) is a solution as well.'}
+        - {value: '4', trap: more-than-promised, feedback: 'The solution at \(x = 3\) was counted once for each interval beside it. It is one solution.'}
+        - {value: '0', trap: wrong-level, feedback: '\(f\) never changes sign, but the question is about the value 4. Compare each entry with 4.'}
+    explanation:
+      - type: paragraph
+        text: 'Compare each value with 4. It is above at 1 and below at 2, so there is a solution in \((1, 2)\). The table shows one at \(x = 3\). It is above at 4 and below at 5, so there is one in \((4, 5)\). No other pair of neighbors forces one.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s05'}
+  - id: bc-u1-ivt-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 55
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(g(x) = \frac{1}{x - 2}\). Then \(g(1) = -1\) and \(g(3) = 1\). Does the Intermediate Value Theorem guarantee a \(c\) in \((1, 3)\) with \(g(c) = 0\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'No, because \(g\) is not continuous on \([1, 3]\).'}], feedback: '\(g\) is undefined at 2 and jumps from large negative to large positive values there.'}
+        - {id: b, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: 'Yes, because 0 is between \(g(1)\) and \(g(3)\).'}], feedback: 'A value in between is not enough. The function must be continuous on all of \([1, 3]\).'}
+        - {id: c, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: 'Yes, because \(g\) is continuous at 1 and at 3.'}], feedback: 'The ends are not enough. The condition is continuity at every point from 1 to 3, and 2 is in between.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'No, because \(g(1)\) and \(g(3)\) are not equal.'}], feedback: 'The theorem does not ask for equal end values. It asks for continuity.'}
+    explanation:
+      - type: paragraph
+        text: '\(g\) is not defined at \(x = 2\), so it is not continuous on \([1, 3]\) and the theorem does not apply. In fact \(\frac{1}{x - 2}\) is never 0.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-ivt-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The Intermediate Value Theorem shows that \(x^{3} + 2x = 40\) has a solution in the interval \((n, n + 1)\), where \(n\) is an integer.'
+      - type: paragraph
+        text: 'What is \(n\)?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: outside-range, feedback: 'At 4 the left side is already 72, above 40. The interval starts one step earlier.'}
+        - {value: '2', trap: outside-range, feedback: 'At 2 and 3 the left side is 12 and 33, both below 40.'}
+        - {value: '13', feedback: 'This treats \(x^{3}\) as \(3x\). Put whole numbers into \(x^{3} + 2x\) and compare each result with 40.'}
+    explanation:
+      - type: paragraph
+        text: 'Let \(p(x) = x^{3} + 2x\), a polynomial, so it is continuous everywhere. \(p(3) = 33 < 40\) and \(p(4) = 72 > 40\), so \(p(c) = 40\) for some \(c\) in \((3, 4)\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s07'}
+  - id: bc-u1-ivt-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Water in a kettle is heated. Its temperature \(T(t)\), in degrees Celsius, is a differentiable function of the time \(t\), in minutes, with \(T(0) = 20\) and \(T(5) = 95\). Which is a complete justification that \(T(c) = 60\) for some \(c\) in \((0, 5)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(T\) is differentiable, so continuous on \([0, 5]\), and \(T(0) < 60 < T(5)\). Use the IVT.'}], feedback: 'Both conditions of the theorem are shown: continuity on the closed interval and a value between the ends.'}
+        - {id: b, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '60 lies between \(T(0) = 20\) and \(T(5) = 95\), so by the IVT there is such a \(c\).'}], feedback: 'Continuity is never mentioned, and the theorem depends on it.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: '\(T\) is differentiable on \((0, 5)\), so by the Mean Value Theorem \(T(c) = 60\) somewhere.'}], feedback: 'The Mean Value Theorem is about \(T''(c)\), the rate of change, not about a value of \(T\).'}
+        - {id: d, correct: false, trap: more-than-promised, content: [{type: paragraph, text: 'The water warms from \(T(0) = 20\) to \(T(5) = 95\), so it is at 60 exactly once, by the IVT.'}], feedback: 'Nothing says the temperature only rises, and the theorem never says how often a value is taken.'}
+    explanation:
+      - type: paragraph
+        text: 'A full justification names the conditions: \(T\) is continuous on \([0, 5]\), which follows from being differentiable there, and 60 is between \(T(0)\) and \(T(5)\). Then the Intermediate Value Theorem (IVT) applies.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-ivt-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is defined on \([0, 4]\) by the formula below.'
+      - type: math-display
+        tex: 'f(x) = \begin{cases} x + 1 & 0 \le x < 4 \\ -3 & x = 4 \end{cases}'
+      - type: paragraph
+        text: 'So \(f(0) > 0\) and \(f(4) < 0\). Which statement is correct?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f\) has no zero; the IVT is not contradicted, as \(f\) is not continuous at 4.'}], feedback: 'On \([0, 4)\) the values run from 1 up toward 5, and \(f(4) = -3\). The sign changes by a jump.'}
+        - {id: b, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f\) has a zero, since it is continuous on \((0, 4)\) and changes sign.'}], feedback: 'The change of sign happens at 4 itself, where \(f\) is not continuous. Continuity inside the interval is not enough.'}
+        - {id: c, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f\) has a zero, since it is defined on \([0, 4]\) and takes both signs.'}], feedback: 'Being defined everywhere is not being continuous. This function jumps over 0.'}
+        - {id: d, correct: false, trap: more-than-promised, content: [{type: paragraph, text: 'The IVT shows that \(f\) has no zero, because one of its conditions fails.'}], feedback: 'A theorem whose condition fails shows nothing. Other discontinuous functions do have zeros.'}
+    explanation:
+      - type: paragraph
+        text: 'There is no zero: \(x + 1\) is at least 1 on \([0, 4)\) and \(f(4) = -3\). The Intermediate Value Theorem is not broken, because it assumes continuity on \([0, 4]\), and \(f(x)\) approaches 5, not \(-3\), as \(x\) approaches 4.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-ivt-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The functions \(f\) and \(g\) are continuous on \([0, 5]\). The table gives some of their values.'
+      - type: table
+        columns: ['\(x\)', '0', '1', '2', '3', '4', '5']
+        rows:
+          - ['\(f(x)\)', '7', '2', '5', '3', '1', '8']
+          - ['\(g(x)\)', '3', '4', '4', '6', '5', '2']
+      - type: paragraph
+        text: 'What is the least number of solutions that \(f(x) = g(x)\) can have on \([0, 5]\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '0', trap: wrong-level, feedback: 'No entry of \(f\) equals the entry of \(g\) below it, and neither changes sign. Compare which of the two is larger.'}
+        - {value: '5', trap: more-than-promised, feedback: 'This counts every interval. From 3 to 4 the function \(f\) stays below \(g\), so nothing forces a solution there.'}
+        - {value: '3', feedback: 'One change was missed. Write \(f - g\) under each column and count the sign changes.'}
+    explanation:
+      - type: paragraph
+        text: 'Let \(h = f - g\), which is continuous. At \(x = 0, 1, \ldots, 5\) its values are 4, \(-2\), 1, \(-3\), \(-4\) and 6. The sign changes four times, and each change forces a zero of \(h\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s10'}
+  - id: bc-u1-ivt-s11
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(g\) is continuous on \([0, 3]\), with \(g(0) = k - 2\) and \(g(3) = k + 4\), where \(k\) is an integer.'
+      - type: paragraph
+        text: 'For how many values of \(k\) does the Intermediate Value Theorem guarantee a zero of \(g\) in \((0, 3)\)?'
+    answer:
+      kind: numeric
+      accept: ['5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '7', trap: outside-range, feedback: 'This includes \(k = -4\) and \(k = 2\). Then \(g\) is 0 at an end, and nothing promises a zero inside.'}
+        - {value: '6', trap: outside-range, feedback: 'This is \(2 - (-4)\). Count the integers strictly between \(-4\) and 2.'}
+        - {value: '1', feedback: 'Only \(k = 0\) was counted, or only one case. Any \(k\) that gives the end values opposite signs will do.'}
+    explanation:
+      - type: paragraph
+        text: '0 must lie strictly between \(g(0)\) and \(g(3)\). Since \(g(0) < g(3)\), that means \(k - 2 < 0 < k + 4\), or \(-4 < k < 2\). The integers are \(-3\), \(-2\), \(-1\), 0 and 1.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s11'}
+  - id: bc-u1-ivt-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The graph of a continuous function \(f\) starts at the point \((1, 2)\) and ends at \((5, 8)\). Which of these is impossible for this graph?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f(x) = 5\) has no solution in \((1, 5)\).'}], feedback: '5 lies between 2 and 8, so the theorem guarantees at least one solution.'}
+        - {id: b, correct: false, trap: more-than-promised, content: [{type: paragraph, text: '\(f(x) = 5\) has three solutions in \((1, 5)\).'}], feedback: 'This can happen. The theorem promises at least one, and a graph may cross 5 three times.'}
+        - {id: c, correct: false, trap: outside-range, content: [{type: paragraph, text: '\(f(x) = 10\) has a solution in \((1, 5)\).'}], feedback: 'This can happen: \(f\) may rise above 8 and come back down.'}
+        - {id: d, correct: false, trap: outside-range, content: [{type: paragraph, text: '\(f(x) = 2\) has a solution in \((1, 5)\).'}], feedback: 'This can happen: \(f\) may dip and return to 2 before it climbs.'}
+    explanation:
+      - type: paragraph
+        text: 'Only a value between the end values is forced. A function with no solution of \(f(x) = 5\) would contradict the theorem. The other three describe graphs that can be drawn without lifting the pen.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-ivt-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous on \([1, 6]\), with \(f(1) = 4\) and \(f(6) = 3\). Which equation must have a solution in \((1, 6)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'f(x) = x^{2}'}], feedback: '\(f(x) - x^{2}\) is 3 at 1 and \(-33\) at 6, so it is 0 somewhere between.'}
+        - {id: b, correct: false, trap: outside-range, content: [{type: math-inline, tex: 'f(x) = 5'}], feedback: 'Both end values of \(f\) are below 5, so nothing forces \(f\) up to 5.'}
+        - {id: c, correct: false, trap: wrong-level, content: [{type: math-inline, tex: 'f(x) = -x'}], feedback: '\(f(x) + x\) is 5 at 1 and 9 at 6. It never has to be 0.'}
+        - {id: d, correct: false, trap: wrong-level, content: [{type: math-inline, tex: 'f(x) = x + 4'}], feedback: '\(f(x) - x - 4\) is \(-1\) at 1 and \(-7\) at 6. It never has to be 0.'}
+    explanation:
+      - type: paragraph
+        text: 'Move everything to one side and test the ends. For \(h(x) = f(x) - x^{2}\), which is continuous, \(h(1) = 3 > 0\) and \(h(6) = -33 < 0\). The other three differences keep one sign at both ends.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u1_ivt:s13'}
