@@ -1,0 +1,23 @@
+{
+ "items": {
+  "cy-3-5-d01": {
+   "hash": "c4f3d1aa193068581b7f8e25c0a10daf84f0959eafbf1a0084bd8dc3b63ab80c",
+   "rev": 1
+  },
+  "cy-3-5-d02": {
+   "hash": "ac1cbc34a7d59ecf4dbb1955d02be5bfd6ab71056e033bce336964843e55ba2f",
+   "rev": 1
+  },
+  "cy-3-5-d03": {
+   "hash": "ae970dc9fdce28932724b5ea908fbaaea814ec877c43db5f83aa3dc274beca39",
+   "rev": 1
+  },
+  "cy-3-5-d04": {
+   "hash": "62433e3be842b2e3c4d8760054b903158ab13da8f363eb874f958861b0a3d0e6",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "cy-3-5",
+ "templates": {}
+}

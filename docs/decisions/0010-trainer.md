@@ -238,7 +238,7 @@ answer:
   near: [{value: "rwxrwx---", feedback: "..."}]
 ```
 
-Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`;
+Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`, and a figure in them also carries the drawing's `sha256`;
 BC and SAT use the block set of `versioned-plan.schema.json` with the closed TeX subset. Answers in terms of pi, e or a root are choices, never typed. Every question can be worked
 without the app's calculator, because the phone does not have it in this release.
 
@@ -250,6 +250,8 @@ Variant ids are `<skill>-t<k><e|m|h>-<001..064>`, for example `bc-u3-chain-t1m-0
 
 `review.yaml` rows: `{item, rev, hash, author, solver, given, agrees, note, ruling: null | {by, verdict: keep|fix|drop, why}}`. The gate needs a row at the current hash for each `blind` item, with a solver
 model line different from the author's, and a ruling wherever `agrees` is false.
+
+The `hash` in a review row covers what the solver is asked and the key (the passage, the stem, the options with which one is correct, or the accepted answers with their tolerance, entry rule, unit, normalization and format) and leaves out feedback, explanation, traps and near answers, so correcting those costs no new solve, while `lock.json` keeps its own hash of everything the learner reads.
 
 `withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope, void: true | false}`. A template variant can be withdrawn alone.
 
