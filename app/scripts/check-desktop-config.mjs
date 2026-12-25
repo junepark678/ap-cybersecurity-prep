@@ -12,29 +12,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ANDROID_COMMANDS } from './check-android-config.mjs';
+import { ANDROID_COMMANDS, permission, TRAINER_COMMANDS } from './check-android-config.mjs';
+
+export { TRAINER_COMMANDS };
 
 export const IDENTIFIER = 'dev.apcyprep.practice';
 export const DEV_IDENTIFIER = 'dev.apcyprep.practice.dev';
 export const PRODUCT_NAME = 'Practice Exam';
 export const ZOOM_PERMISSION = 'core:webview:allow-set-webview-zoom';
-/** The desktop shell's own commands (ADR 0010 section 3.7). Android's are pinned in check-android-config.mjs. */
-export const TRAINER_COMMANDS = [
-  'trainer_private_list',
-  'trainer_private_read',
-  'trainer_private_append',
-  'trainer_private_replace',
-  'trainer_folder_status',
-  'trainer_folder_pick',
-  'trainer_folder_forget',
-  'trainer_folder_list',
-  'trainer_folder_read',
-  'trainer_folder_append',
-  'trainer_folder_replace',
-  'trainer_device_info',
-  'trainer_keep_awake',
-];
-export const PERMISSIONS = [ZOOM_PERMISSION, ...TRAINER_COMMANDS.map((name) => `allow-${name.replaceAll('_', '-')}`)];
+export const PERMISSIONS = [ZOOM_PERMISSION, ...TRAINER_COMMANDS.map(permission)];
 /** Key of the window title in the text catalogue under `src/text/`. */
 export const CATALOGUE_TITLE_ID = 'windowTitle';
 /** Keys that would move the webview data folder, and so strand stored attempts. */
@@ -220,7 +206,8 @@ function checkCommands(tauriDir, errors) {
   const attribute = /#\[(?:tauri::)?command\b[^\]]*\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)/g;
   const found = {
     'declared in build.rs': declared,
-    'defined under src/': [...rust.matchAll(attribute)].map((m) => m[1]),
+    // A command may be defined once for each platform.
+    'defined under src/': [...new Set([...rust.matchAll(attribute)].map((m) => m[1]))],
     'registered with generate_handler!': [...rust.matchAll(/generate_handler!\s*\[([^\]]*)\]/g)]
       .flatMap((m) => m[1].split(',').map((item) => item.trim().split('::').pop()).filter(Boolean)),
   };
