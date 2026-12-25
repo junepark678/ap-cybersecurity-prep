@@ -16,7 +16,6 @@ export const trainerText = {
   openFailed: 'Your progress could not be opened. Nothing was deleted.',
   noQuestions: 'This copy of the app has no Trainer questions.',
 
-  skillsEmpty: 'Your skills will be listed here, weakest first, with the day each one is due.',
   sheetsEmpty: 'Focus sheets will be listed here. Each one explains a single skill, with an example and the usual traps.',
   settingsEmpty: 'Programs, exam dates and the sync folder will be set here.',
 
