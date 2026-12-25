@@ -11,9 +11,10 @@
 // It also turns our own icons (src/assets/own/*.svg) into src/assets/generated/icons.ts and our own screen artwork
 // (src/assets/own/artwork/*.svg) into src/assets/generated/artwork.ts, and the reference sheet's figures
 // (src/assets/own/reference/*.svg, #377) into src/assets/generated/reference-figures.ts (git-ignored too; see
-// scripts/icons.mjs for the checks applied to each drawing), and rewrites two committed style sheets from their
-// sources: src/styles/tokens.css from src/styles/tokens.ts and src/styles/fonts.css from src/assets/fonts/fonts.json.
-// Both are deterministic, so a clean checkout regenerates them byte for byte (tests check that they are in sync).
+// scripts/icons.mjs for the checks applied to each drawing), and rewrites three committed style sheets from their
+// sources: src/styles/tokens.css from src/styles/tokens.ts, src/styles/trainer-tokens.css from
+// src/styles/trainer-tokens.ts and src/styles/fonts.css from src/assets/fonts/fonts.json.
+// All are deterministic, so a clean checkout regenerates them byte for byte (tests check that they are in sync).
 //
 // Why standalone code: the shipped policy (ADR 0001 section 1, ADR 0002 section 4) forbids eval, and
 // `ajv.compile()` builds its validator with `new Function`, which that policy refuses. Standalone
@@ -274,6 +275,8 @@ export async function generate() {
   await writeFile(resolve(iconDir, 'reference-figures.ts'), referenceModule(readReferenceFigures()));
   const { tokensCss } = await import('../src/styles/tokens.ts');
   await writeFile(resolve(appRoot, 'src/styles/tokens.css'), tokensCss());
+  const { trainerTokensCss } = await import('../src/styles/trainer-tokens.ts');
+  await writeFile(resolve(appRoot, 'src/styles/trainer-tokens.css'), trainerTokensCss());
   await writeFile(fontsCssPath, fontFaceCss(readManifest().manifest));
 }
 
