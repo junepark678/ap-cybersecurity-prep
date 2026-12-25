@@ -1,7 +1,9 @@
 import type { ComponentChildren } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { fill, programNames } from '../../../text/trainer';
 import { sheetText } from '../../../text/trainer-sheets';
 import { skillsText } from '../../../text/trainer-skills';
+import type { ChecksNow } from '../../../trainer/focus';
 import type { TrainerIndex, TrainerSheet } from '../../../trainer/types';
 import { Button } from '../layout';
 import { NoSheet, SheetBody } from './SheetBody';
@@ -20,12 +22,13 @@ export interface SheetPageProps {
   notice?: ComponentChildren;
   onBack: () => void;
   onRead: (sheet: TrainerSheet, ms: number) => Promise<unknown>;
+  checks: (sheet: TrainerSheet, asOf: number) => ChecksNow;
   onChecks: (sheet: TrainerSheet) => void;
   onPractise: () => void;
 }
 
 /** One focus sheet, on a page of its own. */
-export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBack, onRead, onChecks, onPractise }: SheetPageProps) {
+export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBack, onRead, checks, onChecks, onPractise }: SheetPageProps) {
   const loaded = useSheet(index, pack, skill), { sheet } = loaded;
   const about = index.skills.find(({ id }) => id === skill);
   const listed = index.sheets.find(sheet => sheet.skill === skill);
@@ -34,11 +37,29 @@ export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBac
       : <Button variant="primary" onClick={onBack}>{sheetText.toQuestion}</Button>}>
     {about && listed ? <p class="SheetPage__about">{fill(sheetText.about, { group: about.group_title, program: programNames[about.program], minutes: listed.minutes })}</p> : null}
     {sheet ? <SheetBody sheet={sheet} kept={kept} clock={clock} trap={trap} onRead={trap === undefined ? ms => onRead(sheet, ms) : undefined}>
-      {trap === undefined ? <section class="Sheet__checks" aria-labelledby="sheet-checks">
-        <h2 id="sheet-checks">{sheetText.checks}</h2>
-        <p>{sheetText.checksAbout}</p>
-        <Button onClick={() => onChecks(sheet)}>{fill(sheetText.answerChecks, { count: sheet.checks.length })}</Button>
-      </section> : null}
+      {trap === undefined ? <Checks now={asOf => checks(sheet, asOf)} clock={clock} onChecks={() => onChecks(sheet)} /> : null}
     </SheetBody> : <NoSheet {...loaded} />}
   </SubPage>;
+}
+
+const timeOnly = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' });
+const MINUTE = 60_000;
+
+/** The quick checks that can be asked now. Once all are answered it says when they are back, and there they are. */
+function Checks({ now, clock, onChecks }: { now: (asOf: number) => ChecksNow; clock: () => number; onChecks: () => void }) {
+  const [asOf, setAsOf] = useState(clock);
+  const { steps: { length: count }, backAt } = now(asOf);
+  useEffect(() => {
+    if (backAt === null) return undefined;
+    const timer = setTimeout(() => setAsOf(clock()), Math.max(0, backAt - clock()));
+    return () => clearTimeout(timer);
+  }, [backAt, asOf]);
+  if (!count && backAt === null) return null;
+  return <section class="Sheet__checks" aria-labelledby="sheet-checks">
+    <h2 id="sheet-checks">{sheetText.checks}</h2>
+    {count ? <>
+      <p>{sheetText.checksAbout}</p>
+      <Button onClick={onChecks}>{count > 1 ? fill(sheetText.answerChecks, { count }) : sheetText.answerCheck}</Button>
+    </> : <p>{fill(sheetText.checksDone, { time: timeOnly.format(Math.ceil(backAt! / MINUTE) * MINUTE) })}</p>}
+  </section>;
 }

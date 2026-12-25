@@ -34,6 +34,10 @@ const skill = (page: Page, name: string) => page.getByRole('checkbox', { name: n
 const choose = (page: Page, name: string) => page.locator('.FocusSkill').filter({ hasText: name }).click();
 const resume = (page: Page) => button(page, /^Continue/).click();
 const toChecks = (page: Page) => button(page, fill(sheetText.goToChecks, { count: 2 }));
+/** A tap in the first moment of a page was meant for the one before, and does nothing. */
+const goToChecks = async (page: Page) => { await settle(page); await toChecks(page).click(); };
+const stop = async (page: Page) => { await settle(page); await button(page, sheetText.stop).click(); };
+const addMinutes = async (page: Page) => { await settle(page); await button(page, fill(sheetText.addMinutes, { minutes: 5 })).click(); };
 
 async function setup(page: Page) {
   await button(page, 'Sheets').click();
@@ -103,7 +107,7 @@ for (const [width, height] of SIZES) {
     await picture('06-sheet');
     await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
     await picture('07-end-of-sheet');
-    await toChecks(page).click();
+    await goToChecks(page);
     await expect(page.locator('[data-option]').first()).toBeVisible();
     await picture('08-quick-check');
     await button(page, sheetText.hideClock).click();
@@ -139,7 +143,7 @@ for (const [width, height] of SIZES) {
     await expect(title(page, sheetText.timeUp)).toBeFocused();
     await picture('15-time-up');
     await breakStore(page, 'no-space');
-    await button(page, sheetText.stop).click();
+    await stop(page);
     await expect(page.getByText(setText.unsavedEnd)).toBeVisible();
     await expect(ending(page, 0, 3)).toBeFocused();
     await picture('16-end-not-saved');
@@ -165,11 +169,11 @@ test('a session goes from sheet to quick checks for each skill, then to question
   await expect(title(page, SHEET)).toBeFocused();
   await expect(clock(page)).toHaveText(/^(25:00|24:5\d)$/);
   await expectAlone(page);
-  await toChecks(page).click();
+  await goToChecks(page);
   for (const n of [1, 2]) { await expect(question(page, n)).toBeFocused(); await expectAlone(page); await answer(page); await expectAlone(page); await goOn(page); }
   await expect(title(page, SECOND_SHEET)).toBeFocused();
   await expectAlone(page);
-  await toChecks(page).click();
+  await goToChecks(page);
   for (const n of [3, 4]) { await expect(question(page, n)).toBeFocused(); await answer(page); await goOn(page); }
   await expect(question(page, 5)).toBeFocused();
   await settle(page);
@@ -193,7 +197,7 @@ test('a session goes from sheet to quick checks for each skill, then to question
 test('nothing but “not saved” interrupts a session, and it cannot be paused away', async ({ page, appUrl }) => {
   await openTrainer(page, appUrl, harness, ASK);
   await begin(page);
-  await toChecks(page).click();
+  await goToChecks(page);
   await settle(page);
   await breakStore(page, 'no-space');
   await button(page, setText.dontKnow).click();
@@ -237,7 +241,7 @@ test('the clock stands while the app is hidden or the session is paused, and the
   await expect.poll(async () => before - await seconds(page), 'and it goes on').toBeGreaterThanOrEqual(30);
 
   // On a question, paused, and hidden while paused.
-  await toChecks(page).click();
+  await goToChecks(page);
   await expect(question(page, 1)).toBeFocused();
   const asked = await now(page), awayBefore = away;
   await page.clock.fastForward(40_000);
@@ -274,7 +278,7 @@ test('the clock stands while the app is hidden or the session is paused, and the
   await expect(title(page, sheetText.timeUp)).toBeFocused();
   const stopped = await now(page);
   await page.clock.fastForward(4 * MINUTE);
-  await button(page, sheetText.stop).click();
+  await stop(page);
   await expect(ending(page, 0, 4)).toBeFocused();
   const [end] = await records(page, 'set_end');
   test.info().annotations.push({ type: 'active time', description: `recorded ${end.ms} ms, active ${stopped - started - away} ms` });
@@ -287,7 +291,7 @@ test('the last question can be finished after the time ran out, and then the lea
   await page.clock.install();
   await openTrainer(page, appUrl, harness, ASK);
   await begin(page);
-  await toChecks(page).click();
+  await goToChecks(page);
   for (const n of [1, 2]) { await expect(question(page, n)).toBeFocused(); await answer(page); await goOn(page); }
   await expect(question(page, 3)).toBeFocused();
   await pass(page, 16);
@@ -302,7 +306,7 @@ test('the last question can be finished after the time ran out, and then the lea
 
   await expect(title(page, sheetText.timeUp)).toBeFocused();
   await expectAlone(page);
-  await button(page, fill(sheetText.addMinutes, { minutes: 5 })).click();
+  await addMinutes(page);
   await expect(question(page, 4)).toBeFocused();
   await expect(clock(page)).toHaveText(/^(5:00|4:5\d)$/);
   await pass(page, 3);
@@ -313,10 +317,92 @@ test('the last question can be finished after the time ran out, and then the lea
   await answer(page);
   await goOn(page);
   await expect(title(page, sheetText.timeUp), 'it asks again').toBeFocused();
-  await button(page, sheetText.stop).click();
+  await stop(page);
   await expect(title(page, /^\d of 5 right$/)).toBeFocused();
   expect(await records(page, 'answer')).toHaveLength(5);
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
+});
+
+test('a second tap on Next does not choose for the learner, when the time is up or a sheet follows', async ({ page, appUrl }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.clock.install();
+  /** Two taps on the same spot, faster than anyone reads. */
+  const tapTwice = async () => {
+    await settle(page);
+    const { x, y, width, height } = (await primary(page).boundingBox())!;
+    await page.mouse.dblclick(x + width / 2, y + height / 2, { delay: 40 });
+    await settle(page);
+  };
+  await openTrainer(page, appUrl, harness, ASK);
+  await setup(page);
+  await choose(page, SECOND_TITLE);
+  await button(page, /^Start 15 minutes/).click();
+  await expect(title(page, SHEET)).toBeFocused();
+  await goToChecks(page);
+  await answer(page);
+  await goOn(page);
+  await answer(page);
+  await tapTwice();
+  await expect(title(page, SECOND_SHEET), 'the sheet is not skipped').toBeVisible();
+  await goToChecks(page);
+  await pass(page, 16);
+  await answer(page);
+  await tapTwice();
+  await expect(title(page, sheetText.timeUp), 'the question stays').toBeVisible();
+  expect(await records(page, 'set_end')).toEqual([]);
+  await addMinutes(page);
+  await expect(question(page, 4)).toBeFocused();
+});
+
+test('on a sheet the clock and the pause stay in view where there is room, and it opens at its top', async ({ page, appUrl }) => {
+  test.setTimeout(90_000);
+  for (const [width, height, size, stays] of [[360, 640, '100%', true], [412, 915, '100%', true], [915, 412, '100%', true], [1440, 900, '100%', true], [412, 915, '130%', true],
+    [320, 640, '200%', false], [640, 300, '100%', false]] as const) {
+    await test.step(`${width}x${height} at ${size}`, async () => {
+      await page.setViewportSize({ width, height });
+      await openTrainer(page, appUrl, harness, ASK);
+      await page.evaluate(value => { document.documentElement.style.fontSize = value; localStorage.clear(); }, size);
+      // Read before, on its own and to the end.
+      await button(page, 'Sheets').click();
+      await page.locator('.SheetRow').filter({ hasText: SKILL_TITLE }).click();
+      await button(page, sheetText.allSteps).click();
+      const toEnd = () => page.locator('.TrainerPage').evaluate(element => { element.scrollTo({ top: element.scrollHeight, behavior: 'instant' }); return element.scrollTop; });
+      await toEnd();
+      await still(page);
+      await button(page, skillsText.back).click();
+      await button(page, sheetText.session).click();
+      await button(page, /^Start 15 minutes/).click();
+      await expect(title(page, SHEET)).toBeFocused();
+      await expect(page.locator('.Sheet')).toBeVisible();
+      await still(page);
+      const scrolled = () => page.locator('.TrainerPage').evaluate(element => element.scrollTop);
+      expect(await scrolled(), 'a session opens its sheet at the top').toBe(0);
+
+      const end = await toEnd(), header = page.locator('.TrainerPage__header');
+      await still(page);
+      if (stays) {
+        await expect(clock(page)).toBeInViewport({ ratio: 1 });
+        await expect(pause(page)).toBeInViewport({ ratio: 1 });
+        expect((await measure(header)).height, 'a fifth of the height at most').toBeLessThanOrEqual(height / 5);
+        // What takes focus is not under it.
+        for (const step of (await page.locator('.SheetSteps > li').all()).reverse()) {
+          await step.evaluate(element => element.focus());
+          await still(page);
+          const { y, height: tall } = await measure(header);
+          expect((await measure(step)).y).toBeGreaterThanOrEqual(y + tall - 1);
+        }
+        await toEnd();
+        await still(page);
+      } else if (end > 0) await expect(header).not.toBeInViewport({ ratio: 0.5 });
+      // Pausing keeps the place.
+      await pause(page).click();
+      await button(page, sheetText.goOn).click();
+      await expect(title(page, SHEET)).toBeFocused();
+      await still(page);
+      if (stays) expect(Math.abs(await scrolled() - end)).toBeLessThanOrEqual(1);
+    });
+  }
 });
 
 test('a session interrupted by closing the app goes on at the same stage, with its time', async ({ page, appUrl }) => {
@@ -330,7 +416,7 @@ test('a session interrupted by closing the app goes on at the same stage, with i
   const reopen = async () => {
     const left = await clock(page).count() ? await seconds(page) : null;
     // What the app does on its own every ten seconds of counted time.
-      await page.reload();
+    await page.reload();
     await page.clock.fastForward(60 * MINUTE);
     await resume(page);
     return left;
@@ -341,7 +427,7 @@ test('a session interrupted by closing the app goes on at the same stage, with i
   await expectAlone(page);
   expect(Math.abs(await seconds(page) - left!)).toBeLessThanOrEqual(12);
 
-  await toChecks(page).click();
+  await goToChecks(page);
   await expect(question(page, 1)).toBeFocused();
   await page.locator('[data-option="b"]').click();
   await expect(page.locator('[data-option="b"]')).toHaveAttribute('aria-checked', 'true');
@@ -371,12 +457,26 @@ test('a session interrupted by closing the app goes on at the same stage, with i
   await expect(title(page, sheetText.timeUp)).toBeFocused();
   await reopen();
   await expect(title(page, sheetText.timeUp), 'at the choice').toBeFocused();
-  await button(page, fill(sheetText.addMinutes, { minutes: 5 })).click();
+  await addMinutes(page);
   await expect(question(page, 4)).toBeFocused();
+  await button(page, sheetText.hideClock).click();
+  await expect(clock(page)).toHaveCount(0);
   await reopen();
   await expect(question(page, 4), 'and in the added minutes').toBeFocused();
+  await expect(clock(page), 'a clock that was put away stays away').toHaveCount(0);
+  await button(page, sheetText.showClock).click();
   expect(await seconds(page)).toBeGreaterThan(4 * 60 + 30);
   expect(await records(page, 'set_start')).toHaveLength(1);
+
+  // Stopping after a restart at the choice is an end on time.
+  await pass(page, 6);
+  await answer(page);
+  await goOn(page);
+  await expect(title(page, sheetText.timeUp)).toBeFocused();
+  await reopen();
+  await expect(title(page, sheetText.timeUp)).toBeFocused();
+  await stop(page);
+  await expect.poll(() => records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
 });
 
 test('the sheet keeps its steps through the session, and a trap leads there and back', async ({ page, appUrl }) => {
@@ -385,7 +485,7 @@ test('the sheet keeps its steps through the session, and a trap leads there and 
   await begin(page);
   await button(page, sheetText.allSteps).click();
   const shown = await page.locator('.SheetSteps > li').count();
-  await toChecks(page).click();
+  await goToChecks(page);
   await settle(page);
   await page.locator('[data-option="d"]').click();
   await button(page, setText.check).click();
@@ -417,6 +517,7 @@ test('the clock can be put away for the whole session, and everything works by k
   await page.keyboard.press('Enter');
   await expect(clock(page)).toHaveCount(0);
   await expect(button(page, sheetText.showClock)).toBeFocused();
+  await settle(page);
   await toChecks(page).focus();
   await page.keyboard.press('Enter');
   await expect(question(page, 1)).toBeFocused();
@@ -453,7 +554,7 @@ test('a session fits 320 px with text at 200%, and a phone on its side', async (
     await expect(page.locator('.Sheet')).toBeVisible();
     await picture('narrow-sheet');
     expect((await measure(page.locator('.TrainerPage__header'))).height, 'the heading leaves room to read').toBeLessThan(height / 2);
-    await toChecks(page).click();
+    await goToChecks(page);
     await expect(page.locator('[data-option]').first()).toBeVisible();
     await picture('narrow-question');
     await pause(page).click();

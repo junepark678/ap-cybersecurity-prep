@@ -4,10 +4,10 @@ import { Icon } from '../../../components';
 import { fill } from '../../../text/trainer';
 import { sheetText } from '../../../text/trainer-sheets';
 import { MORE_MINUTES, timeLeft } from '../../../trainer/focus';
-import type { SetController } from '../../../trainer/set';
+import type { SetController, SetView } from '../../../trainer/set';
 import type { TrainerIndex, TrainerSheet } from '../../../trainer/types';
 import { Button, Page } from '../layout';
-import { useSetClock, useSetView } from '../set/hooks';
+import { useEarly, useSetClock, useSetView } from '../set/hooks';
 import { SetScreen, type SetScreenProps } from '../set/SetScreen';
 import { openSheet, type SheetMemory } from '../sheets/memory';
 import { NoSheet, SheetBody } from '../sheets/SheetBody';
@@ -41,10 +41,12 @@ export function FocusScreen({ memory, clock, onRead, ...questions }: FocusScreen
     first.current = false;
   }, [stage]);
 
+  const early = useEarly(stage);
+
   // The clock stops with the page, and an answer that is not saved has to stay in sight.
   const unsaved = view.phase === 'checked' && view.saved !== 'saved';
   const corner = <>
-    <Clock sets={sets} memory={memory} />
+    <Clock sets={sets} />
     <button type="button" class="TrainerCorner TrainerCorner--here" aria-label={sheetText.pause} aria-disabled={unsaved || undefined}
       onClick={() => { if (!unsaved) setPaused(true); }}><Icon icon="pause" /></button>
   </>;
@@ -55,19 +57,19 @@ export function FocusScreen({ memory, clock, onRead, ...questions }: FocusScreen
       <Button onClick={onLeave}>{sheetText.leave}</Button>
     </>}><p>{sheetText.pausedAbout}</p></Page>;
     if (view.phase === 'timeup') return <Page title={sheetText.timeUp} class="FocusStop" action={<>
-      <Button variant="primary" onClick={() => { void sets.end(); }}>{sheetText.stop}</Button>
-      <Button onClick={() => { void sets.extend(MORE_MINUTES); }}>{fill(sheetText.addMinutes, { minutes: MORE_MINUTES })}</Button>
+      <Button variant="primary" onClick={() => { if (!early()) void sets.end(); }}>{sheetText.stop}</Button>
+      <Button onClick={() => { if (!early()) void sets.extend(MORE_MINUTES); }}>{fill(sheetText.addMinutes, { minutes: MORE_MINUTES })}</Button>
     </>}><p>{fill(sheetText.soFar, { right: view.answers.filter(({ ok }) => ok).length, count: view.answers.length })}</p></Page>;
-    if (view.phase === 'reading') return <Reading key={view.skill} skill={view.skill} index={index} pack={pack} memory={memory} clock={clock} corner={corner}
-      onRead={onRead} onNext={() => { void sets.next(); }} />;
+    if (view.phase === 'reading') return <Reading key={view.skill} view={view} index={index} pack={pack} memory={memory} clock={clock} corner={corner}
+      onRead={onRead} onNext={() => { if (!early()) void sets.next(); }} />;
     return <SetScreen {...questions} corner={corner} />;
   }
   return <><span ref={root} hidden />{page()}</>;
 }
 
 /** The time left. It can be put away; the set goes on counting. */
-function Clock({ sets, memory }: { sets: SetController; memory: SheetMemory }) {
-  const [shown, setShown] = useState(memory.clock);
+function Clock({ sets }: { sets: SetController }) {
+  const [shown, setShown] = useState(sets.clockShown);
   const [time, setTime] = useState(sets.time);
   useEffect(() => {
     // Also read while it is put away: each reading counts the time up to it.
@@ -77,17 +79,22 @@ function Clock({ sets, memory }: { sets: SetController; memory: SheetMemory }) {
   return <div class="FocusClock">
     {shown ? <><span class="FocusClock__time" role="timer" aria-label={sheetText.timeLeft}>{timeLeft(time)}</span><Icon icon="eye-off" /></> : <Icon icon="clock" />}
     <button type="button" aria-label={shown ? sheetText.hideClock : sheetText.showClock}
-      onClick={() => { memory.clock = !shown; setTime(sets.time()); setShown(!shown); }} />
+      onClick={() => { void sets.showClock(!shown); setTime(sets.time()); setShown(!shown); }} />
   </div>;
 }
 
-function Reading({ skill, index, pack, memory, clock, corner, onRead, onNext }: {
-  skill: string; index: TrainerIndex; pack: SetScreenProps['pack']; memory: SheetMemory; clock: () => number; corner: ComponentChildren;
+function Reading({ view: { plan, skill, checks, more }, index, pack, memory, clock, corner, onRead, onNext }: {
+  view: Extract<SetView, { phase: 'reading' }>; index: TrainerIndex; pack: SetScreenProps['pack']; memory: SheetMemory; clock: () => number; corner: ComponentChildren;
   onRead: FocusScreenProps['onRead']; onNext: () => void;
 }) {
   const loaded = useSheet(index, pack, skill), { sheet } = loaded;
+  const [kept] = useState(() => {
+    const sheet = openSheet(memory, skill);
+    return sheet.session === plan.set ? sheet : Object.assign(sheet, { session: plan.set, scroll: 0 });
+  });
+  const next = checks > 1 ? fill(sheetText.goToChecks, { count: checks }) : checks ? sheetText.goToCheck : more ? sheetText.goToSheet : sheetText.goToQuestions;
   return <Page title={index.sheets.find(sheet => sheet.skill === skill)?.title ?? ''} class="SheetPage SheetPage--middle SheetPage--session" trailing={corner}
-    action={<Button variant="primary" onClick={onNext}>{sheet ? fill(sheetText.goToChecks, { count: sheet.checks.length }) : sheetText.goToQuestions}</Button>}>
-    {sheet ? <SheetBody sheet={sheet} kept={openSheet(memory, skill)} clock={clock} onRead={ms => onRead(sheet, ms)} /> : <NoSheet {...loaded} />}
+    action={<Button variant="primary" onClick={onNext}>{next}</Button>}>
+    {sheet ? <SheetBody sheet={sheet} kept={kept} clock={clock} onRead={ms => onRead(sheet, ms)} /> : <NoSheet {...loaded} />}
   </Page>;
 }

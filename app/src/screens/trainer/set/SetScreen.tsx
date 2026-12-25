@@ -10,7 +10,7 @@ import { Button, Notice, Page } from '../layout';
 import { Choices, Entry, Verdict, verdictWord } from './Answer';
 import { Content } from './Content';
 import { Flag, type FlagRecord } from './Flag';
-import { reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
+import { useEarly, reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
 import { createItems, numberProblem, optionOrder, shortcut, type Items } from './question';
 import './Set.css';
 
@@ -73,9 +73,6 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
   return { item: item ?? null, failed, missing: item === null, retry: () => setAttempt(count => count + 1) };
 }
 
-/** A second tap or key press so soon after the page changed was meant for the page before. */
-const SETTLE_MS = 350;
-
 function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, corner }: {
   view: Running; sets: SetController; items: Items; skill: string;
   /** False while a dialog takes the keys. */
@@ -92,7 +89,6 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, cor
   /** What to correct. A new object each time, so that a second Check shows the same words again. */
   const [problem, setProblem] = useState<{ words: string } | null>(null);
   const [flagging, setFlagging] = useState(false);
-  const changed = useRef(performance.now());
 
   const locked = view.phase === 'checked';
   // The answer is stored first. The verdict then stays, also while a failed save is tried again.
@@ -113,7 +109,6 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, cor
   useLayoutEffect(() => { body.current?.closest('main')?.querySelector('h1')?.focus({ preventScroll: true }); }, []);
   useLayoutEffect(() => {
     if (!shown || !item) return;
-    changed.current = performance.now();
     const verdict = verdictBox.current;
     if (verdict) reveal([verdict.closest('.TrainerChoiceRow') ?? body.current?.querySelector('.TrainerChoiceRow--right, .TrainerEntry') ?? verdict], verdict);
   }, [shown, item]);
@@ -126,7 +121,7 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, cor
   }, [shown, unsaved]);
   useLayoutEffect(() => { if (problem && field.current) revealEntry(field.current); }, [problem]);
 
-  const early = () => performance.now() - changed.current < SETTLE_MS;
+  const early = useEarly(shown && !!item);
   function choose(option: string) {
     if (locked) return;
     setProblem(null);

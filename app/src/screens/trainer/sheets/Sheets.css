@@ -85,6 +85,14 @@
     .FocusSetup .SetLengths { flex-direction: column; }
   }
 
+  /* One reads for minutes, so in a session the clock and the pause stay in view: not where a low window or large text would give them more than a fifth of it. */
+  .SheetPage--session { container-type: size; }
+  @container ((min-width: 17rem) and (min-height: 30rem)) or ((min-width: 30rem) and (min-height: 20rem)) {
+    .SheetPage--session .TrainerPage__header { position: sticky; top: 0; z-index: 1; }
+    /* What takes focus comes out from under it. */
+    .SheetPage--session .TrainerPage__body :is(button, [tabindex]) { scroll-margin-top: 5.5rem; }
+  }
+
   @media (hover: hover) {
     .SheetRow:hover:not(:active) { background: var(--trainer-quiet); }
   }
@@ -109,6 +117,7 @@
   }
   @media (min-width: 1200px) and (min-height: 840px) {
     .Sheet .Sheet__traps { position: sticky; top: var(--trainer-space-3); }
+    .SheetPage--session .Sheet__traps { top: 5.5rem; }
   }
   @media (forced-colors: active) {
     .SheetTrap--yours { border: 2px solid Highlight; }

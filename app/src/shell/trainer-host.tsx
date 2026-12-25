@@ -128,7 +128,7 @@ export function TrainerHost({ onHome, saveFile, open = openForWindow, nav: given
           {backend.device && staysOn(place) ? <Awake device={backend.device} /> : null}
           {place === 'set' ? <Running key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} memory={memory} /> : <>
             {isInSet(place) ? <SetClock sets={backend.sets} /> : null}
-            <Sheets index={backend.index} log={backend.log} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
+            <Sheets index={backend.index} log={backend.log} sets={backend.sets} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
               startSet={(choice, steps) => startSet(backend.sets!, nav, choice, steps)} />
           </>}
         </>

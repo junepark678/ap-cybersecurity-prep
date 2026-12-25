@@ -300,6 +300,68 @@ test('quick checks are ordinary answers that move the strength of the skill, and
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ set: start.set, reason: 'done' })]);
 });
 
+/** Opens the quick checks from the sheet. */
+const checks = (page: Page, count: 1 | 2) => button(page, count === 1 ? sheetText.answerCheck : fill(sheetText.answerChecks, { count }));
+
+test('quick checks begun again go on where they were, and wait an hour once they are answered', async ({ page, appUrl }) => {
+  test.setTimeout(60_000);
+  await page.clock.install({ time: new Date('2026-12-25T10:00:00Z') });
+  await openTrainer(page, appUrl, harness, `ask=${PASSAGE}`);
+  await openSheet(page);
+  const begin = page.locator('.Sheet__checks button');
+  await begin.click();
+  await settle(page);
+  await page.getByLabel(setText.answer, { exact: true }).fill('3/2');
+  await button(page, setText.check).click();
+  await expect(page.locator('.TrainerVerdict')).toContainText(setText.right);
+  const once = await strength(page, CHAIN_SKILL);
+  await page.keyboard.press('Escape');
+  await expect(title(page, CHAIN)).toBeFocused();
+  await expect(checks(page, 1), 'the one just answered is not offered again').toBeVisible();
+  await begin.click();
+  await expect(title(page, fill(setText.question, { n: 2 })), 'it goes on with the other one').toBeFocused();
+  await page.keyboard.press('Escape');
+
+  // Also when the app was closed in between.
+  await page.reload();
+  await openSheet(page);
+  await begin.click();
+  await expect(title(page, fill(setText.question, { n: 2 }))).toBeFocused();
+  expect(await strength(page, CHAIN_SKILL), 'strength moved by one answer').toBe(once);
+  await settle(page);
+  await button(page, setText.dontKnow).click();
+  await expect(page.locator('.TrainerVerdict')).toBeVisible();
+  await settle(page);
+  await primary(page).click();
+  await button(page, skillsText.done).click();
+  await expect(title(page, trainerText.area), 'a set continued after a restart was opened from the sheet').toHaveCount(0);
+  await expect(title(page, CHAIN)).toBeFocused();
+  expect((await records(page, 'answer')).map(({ item }) => item)).toEqual([NUMERIC, SINE]);
+  expect(await records(page, 'set_start')).toHaveLength(1);
+
+  // Answered: nothing to begin, and the way on is the questions of the skill.
+  await expect(begin).toHaveCount(0);
+  await expect(page.locator('.Sheet__checks')).toContainText(/They come back at 11:0\d\sAM\. Until then/);
+  await expect(button(page, skillsText.practise)).toBeVisible();
+  await page.clock.fastForward(61 * 60_000);
+  await expect(checks(page, 2), 'an hour later they are back, with the sheet still open').toBeVisible();
+  await begin.click();
+  await expect(title(page, fill(setText.question, { n: 1 }))).toBeFocused();
+  expect(await records(page, 'set_start')).toHaveLength(2);
+});
+
+test('a quick check that is hidden is not counted, and with none left there is no button for them', async ({ page, appUrl }) => {
+  await openTrainer(page, appUrl, harness, `ask=${PASSAGE}`);
+  await openSheet(page);
+  await expect(checks(page, 2)).toBeVisible();
+  const hide = (item: string) => page.evaluate(id => window.trainerRun!.log.append({ type: 'flag', item: id, rev: 1, reason: 'hide', on: true }), item);
+  await hide(NUMERIC);
+  await expect(checks(page, 1)).toBeVisible();
+  await hide(SINE);
+  await expect(page.locator('.Sheet__checks')).toHaveCount(0);
+  await expect(button(page, skillsText.practise)).toBeVisible();
+});
+
 test('reading a sheet to its end is recorded once, with the time it was on screen', async ({ page, appUrl }) => {
   await page.clock.install();
   await openTrainer(page, appUrl, harness, `ask=${NUMERIC}`);

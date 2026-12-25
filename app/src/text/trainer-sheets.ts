@@ -28,6 +28,8 @@ export const sheetText = {
   checks: 'Quick checks',
   checksAbout: 'They count like any other answer.',
   answerChecks: 'Answer {count} quick checks',
+  answerCheck: 'Answer 1 quick check',
+  checksDone: 'You have answered them. They come back at {time}. Until then, try other questions on this skill.',
   toQuestion: 'Back to the question',
   startFailed: 'The questions did not start.',
 
@@ -45,6 +47,8 @@ export const sheetText = {
 
   // During one.
   goToChecks: 'Go on to {count} quick checks',
+  goToCheck: 'Go on to 1 quick check',
+  goToSheet: 'Go on to the next sheet',
   goToQuestions: 'Go on to the questions',
   timeLeft: 'Time left',
   hideClock: 'Hide the clock',

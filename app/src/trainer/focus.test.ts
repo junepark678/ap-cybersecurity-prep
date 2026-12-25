@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { validateTrainerEventShape } from '../content/generated/validators';
 import { fakeEventLog, fakeLearner, fakePrivateStore } from './fakes';
-import { checkSteps, needOf, proposals, sessionSteps, timeLeft } from './focus';
+import { checksNow, checkSteps, IN_MIND_MS, needOf, proposals, sessionSteps, timeLeft } from './focus';
 import { DAY, foldLearner } from './model';
 import { createSetController, type SetController, type SetView } from './set';
 import { syntheticIndex } from './simulate/content';
@@ -17,7 +17,7 @@ const checksOf = (skill: string): string[] => bank.pools[skill].flatMap(({ id, n
 const sheet = (skill: string) => ({ skill, checks: checksOf(skill) }) as TrainerSheet;
 const index: TrainerIndex = { ...bank, sheets: bank.skills.map(({ id, title }) => ({ skill: id, rev: 1, title, minutes: 5 })) };
 const session = { mode: 'focus', minutes: 15, program: null, skills: [ONE.id, TWO.id] } as const;
-const start = (set: SetController) => set.start({ ...session, skills: [...session.skills] }, sessionSteps([sheet(ONE.id), sheet(TWO.id)]));
+const start = (set: SetController) => set.start({ ...session, skills: [...session.skills] }, sessionSteps([sheet(ONE.id), sheet(TWO.id)], foldLearner([], index), index, 0));
 
 function device() {
   let now = Date.UTC(2027, 1, 1), ids = 0;
@@ -28,7 +28,7 @@ function device() {
   });
   const records = () => log.lines().map(line => JSON.parse(line.raw) as TrainerEvent);
   const of = <T extends TrainerEvent['type']>(type: T) => records().filter((r): r is Extract<TrainerEvent, { type: T }> => r.type === type);
-  return { log, store, open, records, of, wait: (ms: number) => { now += ms; } };
+  return { log, store, open, records, of, clock, wait: (ms: number) => { now += ms; } };
 }
 const answer = { kind: 'choice', given: 'a', ok: true } as const;
 function at<P extends SetView['phase']>(controller: SetController, phase: P): Extract<SetView, { phase: P }> {
@@ -143,6 +143,53 @@ describe('a focus session', () => {
     expect(set.time().limit - set.time().ms, 'the added minutes are kept').toBe(5 * MINUTE);
   });
 
+  it('ends on time also when the app was closed at the choice', async () => {
+    const { open, of, wait } = device();
+    let set = open();
+    await start(set);
+    await set.next();
+    await answerThrough(set, 1);
+    for (let n = 0; n < 4; n++) { wait(4 * MINUTE); set.time(); }
+    await answerThrough(set, 1);
+    at(set, 'timeup');
+    set = open();
+    await set.resume();
+    at(set, 'timeup');
+    await set.end();
+    expect(of('set_end')).toMatchObject([{ reason: 'time' }]);
+  });
+
+  it('keeps a clock that was put away, over a kill and at any stage', async () => {
+    const { open } = device();
+    let set = open();
+    await start(set);
+    expect(set.clockShown()).toBe(true);
+    await set.showClock(false);
+    set = open();
+    await set.resume();
+    expect(set.clockShown()).toBe(false);
+    await set.next();
+    await set.showClock(true);
+    set = open();
+    await set.resume();
+    at(set, 'question');
+    expect(set.clockShown()).toBe(true);
+  });
+
+  it('says at a sheet what follows it, and passes over quick checks answered just now', async () => {
+    const { open, log, clock, wait } = device(), set = open();
+    await set.start({ mode: 'skill', minutes: 5, program: null, skills: [ONE.id] }, checkSteps(sheet(ONE.id)));
+    await answerThrough(set, 3);
+    wait(10 * MINUTE);
+    await set.start({ ...session, skills: [...session.skills] }, sessionSteps([sheet(ONE.id), sheet(TWO.id)], foldLearner(log.lines(), index), index, clock()));
+    expect(at(set, 'reading')).toMatchObject({ skill: ONE.id, checks: 0, more: true });
+    await set.next();
+    expect(at(set, 'reading')).toMatchObject({ skill: TWO.id, checks: 3, more: false });
+    const again = open();
+    await again.resume();
+    expect(at(again, 'reading')).toMatchObject({ skill: TWO.id, checks: 3, more: false });
+  });
+
   it('keeps the time of a long read although the app is killed without a warning', async () => {
     const { open, wait } = device();
     let set = open();
@@ -188,6 +235,47 @@ it('quick checks alone are a set that ends after them, however long they take', 
   await set.next();
   expect(at(set, 'ended').reason).toBe('done');
   expect(of('answer').map(({ item }) => item)).toEqual(checksOf(ONE.id));
+});
+
+describe('the quick checks of a sheet', () => {
+  const choice = { mode: 'skill', minutes: 5, program: null, skills: [ONE.id] } as const;
+  const begin = (set: SetController) => set.start({ ...choice, skills: [ONE.id] }, checkSteps(sheet(ONE.id)));
+  const items = (steps: ReturnType<typeof checksNow>['steps']) => steps.map(step => 'ask' in step ? step.ask : null);
+
+  it('are what is left of them while their set is open, also after a kill', async () => {
+    const { open, log, clock, wait } = device();
+    let set = open();
+    const now = async () => checksNow(sheet(ONE.id), foldLearner(log.lines(), index), index, clock(), await set.resumable());
+    expect(items((await now()).steps)).toEqual(checksOf(ONE.id));
+    await begin(set);
+    await answerThrough(set, 1);
+    for (const kill of [false, true]) {
+      if (kill) { wait(2 * HOUR); set = open(); }
+      expect(await now(), String(kill)).toMatchObject({ open: true, backAt: null });
+      expect(items((await now()).steps)).toEqual(checksOf(ONE.id).slice(1));
+    }
+    // A set of the picker's questions on the same skill is not theirs.
+    await set.start({ ...choice, skills: [ONE.id] });
+    expect((await now()).open).toBe(false);
+  });
+
+  it('wait an hour once answered, and leave out what is flagged', async () => {
+    const { open, of, log, clock, wait } = device(), set = open();
+    const now = async () => checksNow(sheet(ONE.id), foldLearner(log.lines(), index), index, clock(), await set.resumable());
+    await begin(set);
+    await set.check(answer);
+    wait(MINUTE);
+    await set.next();
+    await answerThrough(set, 2);
+    at(set, 'ended');
+    expect(await now()).toEqual({ steps: [], open: false, backAt: of('answer')[0].t + IN_MIND_MS });
+    wait(IN_MIND_MS - MINUTE + 10);
+    expect(items((await now()).steps)).toEqual(checksOf(ONE.id).slice(0, 1));
+    wait(MINUTE);
+    await log.append({ type: 'flag', item: checksOf(ONE.id)[1], rev: 1, reason: 'hide', on: true });
+    expect(await now()).toMatchObject({ backAt: null });
+    expect(items((await now()).steps)).toEqual([checksOf(ONE.id)[0], checksOf(ONE.id)[2]]);
+  });
 });
 
 describe('the proposals', () => {

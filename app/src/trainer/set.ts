@@ -30,8 +30,8 @@ export type EndReason = 'done' | 'time' | 'left';
 export type Step = { read: string } | { ask: string; skill: string };
 export type SetView =
   | { phase: 'idle' }
-  /** The focus sheet of `skill` is open. `next` goes on. */
-  | { phase: 'reading'; plan: SetPlan; skill: string }
+  /** The focus sheet of `skill` is open. `next` goes on: to that many quick checks, and `more` is whether another sheet follows them. */
+  | { phase: 'reading'; plan: SetPlan; skill: string; checks: number; more: boolean }
   | { phase: 'question'; plan: SetPlan; pick: Pick; n: number; text: string }
   /** `last`: `next` will end the set, because the time is up or nothing is left to ask. */
   | { phase: 'checked'; plan: SetPlan; pick: Pick; n: number; given: string | null; ok: boolean; saved: Saved; last: boolean }
@@ -39,11 +39,14 @@ export type SetView =
   | { phase: 'timeup'; plan: SetPlan; answers: readonly DoneAnswer[] }
   | { phase: 'ended'; plan: SetPlan; reason: EndReason; answers: readonly DoneAnswer[]; ms: number; saved: Saved };
 
+/** `own`: it asks only the questions it was begun with, as the quick checks of a sheet do. */
+export type Resumable = OpenSet & { own: boolean };
+
 export interface SetController {
   view(): SetView;
   subscribe(listener: () => void): () => void;
   /** The set this device can continue. One left alone for over 12 hours is closed as `left` instead. */
-  resumable(): Promise<OpenSet | null>;
+  resumable(): Promise<Resumable | null>;
   /**
    * False, changing nothing, when there is nothing to ask or an answer is still unsaved. A set with `steps` begins with
    * them. After the last one a focus session goes on with what the picker finds, and any other set is done.
@@ -60,6 +63,9 @@ export interface SetController {
   extend(minutes: number): Promise<void>;
   /** Active time so far, and the time the set is to take, in milliseconds. Whoever shows a clock calls it every second. */
   time(): { ms: number; limit: number };
+  /** Whether the learner wants to see the clock. It is kept with the set, and holds for the next one of the same visit. */
+  clockShown(): boolean;
+  showClock(shown: boolean): Promise<void>;
   /** "Try again" for whatever could not be saved. */
   retry(): Promise<void>;
   setHidden(hidden: boolean): Promise<void>;
@@ -69,7 +75,7 @@ export interface SetController {
 type SetDraft = Draft & {
   elapsed: number; spent: number; at: number;
   /** Not in the drafts of an older version. */
-  limit?: number; steps?: Step[] | null;
+  limit?: number; steps?: Step[] | null; clock?: boolean;
   /** With no question on screen: the skill whose sheet is, or null when the set asks whether to go on. */
   reading?: string | null;
 };
@@ -89,6 +95,7 @@ export function createSetController({ log, store, index, fold, clock, random }: 
   let over = false;
   /** The time the set is to take, which `extend` moves. */
   let limit = 0;
+  let clockOn = true;
   /** What is left of the steps the set began with, without the one on screen. Null for a set that has none. */
   let steps: Step[] | null = null;
   /** `elapsed` as the draft last had it. */
@@ -128,7 +135,7 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     if (!now) return;
     tick();
     kept = elapsed;
-    const rest = { set: now.plan.set, elapsed, spent, at: clock(), limit, steps };
+    const rest = { set: now.plan.set, elapsed, spent, at: clock(), limit, steps, clock: clockOn };
     const text = given ?? (now.phase === 'question' ? now.text : now.phase === 'checked' ? now.given : null);
     const draft: SetDraft = now.phase === 'question' || now.phase === 'checked' ? { ...rest, ...now.pick, given: text || null }
       : { ...rest, item: null, given: null, reading: now.phase === 'reading' ? now.skill : null };
@@ -198,21 +205,26 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     await saveDraft();
   }
 
+  /** The question a step asks, or undefined when it was answered, is flagged or is gone from the bank. */
+  const stepItem = ({ ask: id, skill }: { ask: string; skill: string }, answered: readonly DoneAnswer[]) =>
+    known.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(index, skill, id);
+
   /** What follows `answered`, and the steps left after it: first the set's own steps, then the picker. */
   function following(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): { next: Pick | { read: string } | null; left: Step[] | null } {
     const left = [...own ?? []];
     for (let step = left.shift(); step; step = left.shift()) {
       if ('read' in step) return { next: step, left };
-      const { ask: id, skill } = step;
-      const item = known.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(index, skill, id);
-      if (item) return { next: { item: item.item, rev: item.rev, skill, why: 'chosen' }, left };
+      const item = stepItem(step, answered);
+      if (item) return { next: { item: item.item, rev: item.rev, skill: step.skill, why: 'chosen' }, left };
     }
     return { next: stepsOnly(plan, own) ? null : nextPick(known, index, plan, answered, clock()), left: own && left };
   }
 
   async function read(plan: SetPlan, skill: string): Promise<void> {
     tick();
-    show({ phase: 'reading', plan, skill });
+    const own = steps ?? [], sheet = own.findIndex(step => 'read' in step);
+    const checks = (sheet < 0 ? own : own.slice(0, sheet)).filter(step => 'ask' in step && stepItem(step, done)).length;
+    show({ phase: 'reading', plan, skill, checks, more: sheet >= 0 });
     await saveDraft();
   }
 
@@ -227,6 +239,8 @@ export function createSetController({ log, store, index, fold, clock, random }: 
 
   /** The time is up. Only a focus session leaves it to the learner whether to stop. */
   async function halt(plan: SetPlan): Promise<void> {
+    // Also when it is reached from a draft: whatever ends the set now, its time was up.
+    over = true;
     if (plan.mode !== 'focus') return finish(plan, 'time');
     tick();
     show({ phase: 'timeup', plan, answers: done });
@@ -258,7 +272,11 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
 
     // A set on screen is not one to close, however long it has been open.
-    resumable: () => queued(async () => (running() ? ownOpen() : (await openSet())?.open) ?? null),
+    resumable: () => queued(async () => {
+      const now = running();
+      const found = now ? { open: ownOpen(), left: steps } : await openSet().then(kept => ({ open: kept?.open, left: kept?.draft?.steps ?? null }));
+      return found.open ? { ...found.open, own: stepsOnly(found.open.plan, found.left) } : null;
+    }),
 
     start: (choice, own) => queued(async () => {
       if (unsaved()) return false;
@@ -301,13 +319,14 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       elapsed = storedMs(plan.set, draft);
       limit = draft?.limit ?? plan.minutes * 60_000;
       steps = draft?.steps ?? null;
+      clockOn = draft?.clock ?? clockOn;
+      known = fold(log.lines(), index);
       if (draft?.item === null && draft.reading) {
         await read(plan, draft.reading);
         return true;
       }
       // A draft whose question already has an answer is dropped (section 3.6); only its time was wanted.
       if (draft && draft.item !== null && !done.some(a => a.item === draft.item)) {
-        known = fold(log.lines(), index);
         const item = known.flagged.has(draft.item) ? undefined : findItem(index, draft.skill, draft.item);
         if (item) {
           const pick = { item: item.item, rev: item.rev, skill: draft.skill, why: draft.why };
@@ -373,6 +392,12 @@ export function createSetController({ log, store, index, fold, clock, random }: 
         void queued(() => saveDraft());
       }
       return { ms: elapsed, limit };
+    },
+
+    clockShown: () => clockOn,
+    showClock(shown) {
+      clockOn = shown;
+      return queued(() => saveDraft());
     },
 
     retry: () => queued(async () => {

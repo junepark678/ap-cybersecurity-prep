@@ -4,6 +4,7 @@ import { Icon } from '../../../components';
 import { classes } from '../../../components/state';
 import { fill, trainerText } from '../../../text/trainer';
 import { sheetText } from '../../../text/trainer-sheets';
+import { IN_MIND_MS } from '../../../trainer/focus';
 import type { TrainerSheet } from '../../../trainer/types';
 import { Button } from '../layout';
 import { Content, Sentence, type Owner } from '../set/Content';
@@ -119,9 +120,6 @@ function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, tr
   }, []);
 }
 
-/** A sheet seen again within this time, as after its quick checks, was not read a second time. */
-const SAME_READING_MS = 60 * 60 * 1000;
-
 /** Counts the time the sheet is on screen, and says once that it was read: every step shown and the end seen. */
 function useReading(end: RefObject<HTMLElement | null>, kept: OpenSheet, clock: () => number, open: boolean, onRead: SheetBodyProps['onRead']) {
   const [seen, setSeen] = useState(false);
@@ -139,7 +137,7 @@ function useReading(end: RefObject<HTMLElement | null>, kept: OpenSheet, clock: 
     return () => { count(); since.current = null; document.removeEventListener('visibilitychange', count); watch.disconnect(); };
   }, []);
   useEffect(() => {
-    if (!seen || !open || !onRead || (kept.readAt !== null && clock() - kept.readAt < SAME_READING_MS)) return;
+    if (!seen || !open || !onRead || (kept.readAt !== null && clock() - kept.readAt < IN_MIND_MS)) return;
     count();
     const { ms, readAt } = kept;
     kept.ms = 0;

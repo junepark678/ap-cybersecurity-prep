@@ -24,6 +24,15 @@ export function useLate(active: boolean, after = 400): boolean {
   return active && late;
 }
 
+/** A second tap or key press so soon after the page changed was meant for the page before. */
+const SETTLE_MS = 350;
+/** Says whether `page` became what it is only a moment ago. */
+export function useEarly(page: unknown): () => boolean {
+  const changed = useRef(0);
+  useLayoutEffect(() => { changed.current = performance.now(); }, [page]);
+  return () => performance.now() - changed.current < SETTLE_MS;
+}
+
 /** The set's clock runs only while the set is on screen and `runs` is true. With null, someone else keeps it. */
 export function useSetClock(sets: SetController, runs: boolean | null = true): void {
   useEffect(() => {
@@ -91,13 +100,14 @@ export function reveal(starts: readonly Element[], last: Element, smooth = true)
   if (!page) return;
   const action = page.querySelector('.TrainerPage__action');
   const view = page.getBoundingClientRect();
-  // The buttons stay at the bottom, over what scrolls by.
-  const floor = action && getComputedStyle(action).position === 'sticky' ? action.getBoundingClientRect().height : 0;
+  const header = page.querySelector('.TrainerPage__header');
+  // The buttons stay at the bottom, over what scrolls by, and on some pages the heading at the top.
+  const [roof, floor] = [header, action].map(bar => bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height : 0);
   const end = last.getBoundingClientRect().bottom + MARGIN;
-  const room = view.height - floor;
+  const room = view.height - roof - floor;
   const tops = [...starts, last].map(element => element.getBoundingClientRect().top - MARGIN);
   const top = tops.find(start => end - start <= room) ?? tops[tops.length - 1];
-  const shift = revealShift(top, end - top, view.top, view.top + room);
+  const shift = revealShift(top, end - top, view.top + roof, view.top + roof + room);
   if (!shift) return;
   const still = !smooth || matchMedia('(prefers-reduced-motion: reduce)').matches;
   page.scrollBy({ top: shift, behavior: still ? 'instant' : 'smooth' });
