@@ -42,7 +42,6 @@ items:
       feedback: This stops the program, and the web pages with it.
     - id: d
       correct: false
-      trap: remembers
       content:
       - type: paragraph
         text: Track connection state on a next-generation firewall
@@ -141,7 +140,7 @@ items:
     options:
     - id: a
       correct: false
-      trap: intent-over-order
+      trap: order-ignored
       content:
       - type: paragraph
         text: The deny rule moved to the top, to be read first
@@ -220,7 +219,7 @@ items:
       content:
       - type: paragraph
         text: Allow TCP port 22 from 10.63.30.0/24, above rule 2
-      feedback: The copy works, but 255 other addresses may now try SSH.
+      feedback: The copy works, but 253 other computers may now try SSH.
     - id: d
       correct: false
       trap: order-ignored
@@ -346,9 +345,9 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Between rules 1 and 2
-      feedback: Rule 1 still takes the infected computer first, and the new rule is read before the last
-        one.
+        text: Anywhere below rule 1 and above rule 3
+      feedback: Below rule 1 the infected computer is stopped first, and above rule 3 the new rule is still
+        reached.
     - id: d
       correct: false
       trap: order-ignored
@@ -359,7 +358,7 @@ items:
   explanation:
   - type: paragraph
     text: The new source range holds the infected address, so the rule that shuts that address out has
-      to be read earlier.
+      to be read earlier. Rule 2 names another port, so the new rule may stand on either side of it.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -560,8 +559,8 @@ items:
     kind: blind
 - id: cy-3-4-s10
   rev: 1
-  difficulty: hard
-  est_seconds: 100
+  difficulty: medium
+  est_seconds: 80
   tags:
     lo:
     - 3.4.D
@@ -589,7 +588,7 @@ items:
     options:
     - id: a
       correct: false
-      trap: intent-over-order
+      trap: order-ignored
       content:
       - type: paragraph
         text: Delete rule 2 and rely on rule 4 to deny
