@@ -9,6 +9,7 @@ solvers/topic_3_5.py opens a window at each log line and reads forward, and judg
 from __future__ import annotations
 
 import re
+from fractions import Fraction
 from random import Random
 from typing import NamedTuple
 
@@ -667,4 +668,49 @@ def _rating(printed):
     return _option(printed, level)
 
 
-CHECKS = {"s19": _sites, "s20": _by_system, "s21": _rating}
+def _off_usual(printed):
+    """The hours whose reading is further from their own usual figure than the rule allows."""
+    limit = int(re.search(r"more than (\d+)% above or below", _text(printed, "paragraph")).group(1))
+    (table_,) = [b for b in printed.passage if b["type"] == "table"]
+    hours = [
+        hour
+        for hour, usual, today in table_["rows"]
+        if abs(int(today) - int(usual)) * 100 > limit * int(usual)
+    ]
+    words = "Each of the three" if len(hours) == len(table_["rows"]) else " and ".join(hours)
+    return _option(printed, words)
+
+
+def _checking_hours(printed):
+    text = _text(printed, "paragraph")
+    alerts = int(re.search(r"about (\d+) alerts a day", text).group(1))
+    minutes = int(re.search(r"spends (\d+) minutes", text).group(1))
+    return Fraction(alerts * minutes, 60)
+
+
+def _fewest_missed(printed):
+    """The detector that misses fewest among those inside both limits."""
+    alerts, delay = re.search(
+        r"at most (\d+) alerts a day and a delay under (\d+) seconds", _text(printed, "paragraph")
+    ).groups()
+    inside = []
+    for line in _items(printed):
+        name, count, missed, seconds = re.fullmatch(
+            r"(\w): (\d+) alerts a day, misses (\d+), delay ([\d.]+) s", line
+        ).groups()
+        if int(count) <= int(alerts) and float(seconds) < int(delay):
+            inside.append((int(missed), name))
+    inside.sort()
+    if len(inside) > 1 and inside[0][0] == inside[1][0]:
+        raise ValueError("two detectors tie")
+    return _option(printed, f"Detector {inside[0][1]}")
+
+
+CHECKS = {
+    "s19": _sites,
+    "s20": _by_system,
+    "s21": _rating,
+    "s27": _off_usual,
+    "s30": _checking_hours,
+    "s33": _fewest_missed,
+}
