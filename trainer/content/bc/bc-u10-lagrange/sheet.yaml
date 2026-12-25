@@ -1,0 +1,51 @@
+schema_version: 1
+skill: bc-u10-lagrange
+rev: 1
+title: Lagrange error bound
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Find the degree \(n\). Everything in the bound then belongs to \(n + 1\): the derivative, the power of the distance and the factorial. \(M\) is the greatest size of \(f^{(n+1)}\) on the whole interval from the center to the point, not its value at one end unless that is where it is largest. The bound says how large the error can be, not which way it goes.'
+  - type: math-display
+    tex: '\left|f(x) - P_{n}(x)\right| \le \frac{M \left|x - a\right|^{n+1}}{(n+1)!}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For \(x\) from 0 to 0.2, \(\left|f^{(3)}(x)\right| \le 9\). \(P_{2}\) about \(x = 0\) is used at \(x = 0.2\). Bound the error.'
+    steps:
+      - do: [{type: paragraph, text: 'The degree is 2, so use the third derivative: \(M = 9\).'}]
+        why: 'Everything belongs to the degree plus 1.'
+      - do: [{type: paragraph, text: 'Put in the distance 0.2 and divide by \(3!\).'}]
+        why: 'The next power of the distance over the next factorial.'
+    answer: [{type: math-display, tex: '\frac{9 \cdot (0.2)^{3}}{3!} = 0.012'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which is the Lagrange bound for \(P_{2}\) of \(e^{x}\) about \(x = 0\), used at \(x = 0.5\), with the least \(M\)?'
+      - type: paragraph
+        text: '1. \(\dfrac{(0.5)^{3}}{3!}\)'
+      - type: paragraph
+        text: '2. \(\dfrac{e^{0.5} (0.5)^{3}}{3!}\)'
+      - type: paragraph
+        text: '3. \(\dfrac{e^{0.5} (0.5)^{2}}{2!}\)'
+      - type: paragraph
+        text: '4. \(\dfrac{(0.5)^{2}}{2!}\)'
+    steps:
+      - do: [{type: paragraph, text: 'Choice 1: its \(M\) is \(e^{0}\), the value at the center.'}]
+        why: 'The derivative is larger to the right.'
+      - do: [{type: paragraph, text: 'Choice 2: \(M = e^{0.5}\), with the third power and \(3!\). This is the bound.'}]
+        why: 'The derivative grows, so it is largest at 0.5.'
+      - do: [{type: paragraph, text: 'Choices 3 and 4 use the second power and \(2!\).'}]
+        why: 'Those belong to the degree of the polynomial, not the next one.'
+    answer: [{type: paragraph, text: 'Choice 2'}]
+traps:
+  - id: factorial
+    wrong: 'Divide by the wrong factorial, or by none.'
+    right: 'Divide by \((n+1)!\).'
+  - id: max-m
+    wrong: 'Take \(M\) from one point, or from a wider interval than is used.'
+    right: 'The greatest size of \(f^{(n+1)}\) between the center and the point.'
+  - id: degree
+    wrong: 'Use the degree \(n\) where \(n + 1\) belongs.'
+    right: 'The derivative, power and factorial all take \(n + 1\).'
+checks: [bc-u10-lagrange-s06, bc-u10-lagrange-s02]
+see_also: []
