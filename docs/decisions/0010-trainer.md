@@ -238,7 +238,7 @@ answer:
   near: [{value: "rwxrwx---", feedback: "..."}]
 ```
 
-Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`;
+Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`, and a figure in them also carries the drawing's `sha256`;
 BC and SAT use the block set of `versioned-plan.schema.json` with the closed TeX subset. Answers in terms of pi, e or a root are choices, never typed. Every question can be worked
 without the app's calculator, because the phone does not have it in this release.
 
