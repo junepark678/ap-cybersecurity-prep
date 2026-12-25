@@ -99,11 +99,22 @@ The explanation shows the clue and how it decides the answer, in other words tha
 
 `sheet.yaml` is read alone on a phone. It has `schema_version`, `skill`, `rev`, `title`, `minutes`, `key_idea` (at most 120 words), 1 or 2 `worked` examples that are not items (`prompt`, `steps` of `do` and `why`, `answer`), 2 to 4 `traps` (`id`, `wrong`, `right`), and `checks`: 2 or 3 of the skill's hand-written item ids, one of them truly hard. Link each trap (`trap:`) from at least three wrong options you wrote. Worked examples deal with every option and do not repeat the argument of one of the skill's questions. A worked example puts the question in its own paragraph, then each choice in a paragraph of its own numbered `1.` to `4.`, with no quotation marks around a whole choice and a period only after a choice that is a whole sentence. `check` refuses a paragraph there that holds choices run together with ` / `. `see_also` may be `[]`. Copy the pilot's shape.
 
+`more` holds the worked examples a learner opens for more practice, below the quick checks: at least one easy, one medium and two hard, and six on the sheet with those in `worked`. Each has a `level` and the fields of a `worked` example, and keeps to the same rules. The learner tries it before its steps show, so the `prompt` holds all that is needed. `minutes` leaves them out, and adding them needs no higher `rev`. `coverage` counts them.
+
+```yaml
+more:
+  - level: hard                 # easy | medium | hard
+    prompt: [{type: paragraph, text: "..."}]
+    steps:
+      - {do: [{type: paragraph, text: "..."}], why: "..."}
+    answer: [{type: paragraph, text: "..."}]
+```
+
 ## 6. Writing a batch
 
 Write in passes of 10. Before writing a pass, fill a plan for it: subject, register, length, question angle, clue type, and where the blank or the sentence in question sits. The plan stays out of the repository. After the pass, compare the ten for repeated moves.
 
-A batch under 12 is one pass; still mix its levels. In Reading and Writing, `check` limits the longest key from 20 items and requires 15 of each level from 60.
+A batch under 12 is one pass; still mix its levels. In Reading and Writing, `check` limits the longest key from 20 items, and from 120 items (150 in Words in Context) requires a quarter of that number at each level.
 
 **Before handing in a skill, cover the questions and read only the options.** If you can pick the key in most, a student learns to guess. Patterns found so far: a wording that is always or never the key ("while ...", naming Text 1, "most people say that ..."); absolute options that are never right; wrong options made by changing one part of the key, so the key has most in common with the rest; three options opening with one word and the key with another; only the key being a clean comparison, or naming both halves. Give that shape to some wrong options too, or to some keys.
 

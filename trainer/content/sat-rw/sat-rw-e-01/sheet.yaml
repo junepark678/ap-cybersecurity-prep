@@ -57,6 +57,79 @@ worked:
       - do: [{type: paragraph, text: "Sentence 4 states the open question, with “whether.”"}]
         why: "It is the plainest of the four and the only aim the notes support."
     answer: [{type: paragraph, text: "Sentence 4."}]
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "Notes: A snow fence is a light, open barrier set some way upwind of a road. It slows the wind, which then drops much of its snow behind the fence, short of the road. Road crews put the fences up in autumn and take them down in spring."}
+      - {type: paragraph, text: "The student wants to explain what a snow fence is to someone who has never heard of one. Which choice does this?"}
+      - {type: paragraph, text: "1. Road crews put snow fences up in the autumn and then take them down in the spring."}
+      - {type: paragraph, text: "2. A snow fence is a light barrier set upwind of a road to make drifting snow fall short of it."}
+      - {type: paragraph, text: "3. A barrier that slows the wind can make it drop much of the snow that it is carrying."}
+      - {type: paragraph, text: "4. Because of snow fences, less of the snow carried by the wind ends up on some roads."}
+    steps:
+      - do: [{type: paragraph, text: "Say what the answer must contain: the name, what kind of thing it names and what the thing does."}]
+        why: "A newcomer needs to know what is being talked about before anything about it."
+      - do: [{type: paragraph, text: "Sentence 2 has all three: a snow fence, a light barrier, keeping drifts off the road."}]
+        why: "It reads as an answer to “What is that?”"
+      - do: [{type: paragraph, text: "Sentence 1 tells when the fences are put up, and sentence 4 gives a benefit."}]
+        why: "Both take for granted that the reader knows what a snow fence is."
+      - do: [{type: paragraph, text: "Sentence 3 describes how a barrier works and never gives the name."}]
+        why: "A description without the name cannot explain the name."
+    answer: [{type: paragraph, text: "Sentence 2."}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "Notes: A sign on School Road shows drivers their speed. It runs on a battery charged by a small solar panel. In summer the battery stays full. In December the days are short and snow often covers the panel. The sign then goes dark on some afternoons. Average speeds on the road have fallen since it was put up."}
+      - {type: paragraph, text: "The student wants to point out when the sign cannot be relied on. Which choice does this?"}
+      - {type: paragraph, text: "1. Average speeds on School Road have fallen since the solar-powered sign was put up."}
+      - {type: paragraph, text: "2. The battery of the School Road sign, charged by a small solar panel, stays full all summer."}
+      - {type: paragraph, text: "3. In December, when days are short and snow covers its panel, the sign can go dark."}
+      - {type: paragraph, text: "4. The small solar panel that charges the sign’s battery is often covered by snow in December."}
+    steps:
+      - do: [{type: paragraph, text: "Turn the goal into a question: at what time does the sign fail?"}]
+        why: "The answer needs both a time and a failure."
+      - do: [{type: paragraph, text: "Sentences 1 and 2 report that the sign works."}]
+        why: "Good news about it cannot show when it is unreliable."
+      - do: [{type: paragraph, text: "Compare sentences 3 and 4. Both mention December and snow."}]
+        why: "Two choices survive a first reading, so look for what one lacks."
+      - do: [{type: paragraph, text: "Sentence 4 stops at the panel. Sentence 3 says that the sign goes dark."}]
+        why: "A covered panel is a cause; the goal is about the sign failing."
+    answer: [{type: paragraph, text: "Sentence 3."}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "Notes: A city pool offers two beginner swimming classes for adults. The Monday class is held in the shallow pool, where everyone can stand. The Saturday class moves into deep water in its third week. Both classes last eight weeks, cost the same and have eight places."}
+      - {type: paragraph, text: "The student wants to recommend a class to an adult who is afraid of being out of their depth. Which choice does this?"}
+      - {type: paragraph, text: "1. The Saturday class for adult beginners moves into deep water in only its third week."}
+      - {type: paragraph, text: "2. Both classes for adult beginners last eight weeks, cost the same and have eight places."}
+      - {type: paragraph, text: "3. Choose the Monday class, which stays in the shallow pool, where everyone can stand."}
+      - {type: paragraph, text: "4. Choose the Saturday class, which has eight places, lasts eight weeks and costs the same as the other."}
+    steps:
+      - do: [{type: paragraph, text: "Mark the two demands: a class must be recommended, and the reason must concern depth."}]
+        why: "A sentence that only informs does not recommend."
+      - do: [{type: paragraph, text: "Sentence 2 gives length, cost and places, and sentence 4 recommends a class for those reasons alone."}]
+        why: "True details that would matter to someone else, and Saturday is the class that goes deep."
+      - do: [{type: paragraph, text: "Sentence 1 is about depth and would put the reader off Saturday."}]
+        why: "It tempts because it speaks to the fear, but it leaves the reader without a class to join."
+      - do: [{type: paragraph, text: "Sentence 3 names a class and says why it suits."}]
+        why: "It meets both demands."
+    answer: [{type: paragraph, text: "Sentence 3."}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "Notes: A café began lending metal cups to its customers. The owner hoped to throw away fewer paper cups. In the first month, the café’s use of paper cups fell by a fifth. About one metal cup in three was never brought back. A metal cup costs as much to make as many paper ones."}
+      - {type: paragraph, text: "The student wants to show that the scheme served the owner’s aim while noting a problem with it. Which choice does this?"}
+      - {type: paragraph, text: "1. In its first month of lending metal cups, the café cut its use of paper cups by a full fifth."}
+      - {type: paragraph, text: "2. Although a metal cup costs as much to make as many paper ones, about a third never came back."}
+      - {type: paragraph, text: "3. The owner lent out metal cups in the hope of throwing away fewer paper ones, but many never came back."}
+      - {type: paragraph, text: "4. The café used a fifth fewer paper cups, though about a third of its metal ones went missing."}
+    steps:
+      - do: [{type: paragraph, text: "Write the two halves down: evidence that the aim was served, and a problem."}]
+        why: "Each choice can now be checked for both."
+      - do: [{type: paragraph, text: "Sentence 1 has the success only, and sentence 2 the problem only."}]
+        why: "Each is half of the goal."
+      - do: [{type: paragraph, text: "Sentence 3 states the hope and a problem, but no result."}]
+        why: "Hoping for less waste does not show that there was less."
+      - do: [{type: paragraph, text: "Sentence 4 gives the fall in paper cups and then the lost metal cups."}]
+        why: "It is the only one with both halves."
+    answer: [{type: paragraph, text: "Sentence 4."}]
 traps:
   - id: half-goal
     wrong: "Choosing a sentence that handles one thing the goal names and drops the other, such as only one mower when the goal compares two."
