@@ -563,7 +563,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, the Sync page added C30 and C31, and the goals (TU0.4) added C34. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, the Sync page added C30 and C31, and the goals (TU0.4) added C34. There is no C23 and no C33. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
