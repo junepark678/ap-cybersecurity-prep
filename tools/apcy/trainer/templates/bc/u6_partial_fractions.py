@@ -12,6 +12,7 @@ differentiates options and integrates the printed integrand numerically.
 from __future__ import annotations
 
 import re
+import re
 from fractions import Fraction
 from math import log
 from random import Random
@@ -40,6 +41,7 @@ from apcy.trainer.templates.bc._u6 import (
     solve_antiderivative,
     two_by_two,
     value_typed,
+    when_asked,
 )
 
 SKILL = "bc-u6-partial-fractions"
@@ -499,4 +501,33 @@ TEMPLATES = [
     ),
 ]
 
-CHECKS: dict = {}
+def _constant_over(q) -> mpmath.mpf:
+    """The constant over x - 1, from the fraction itself close to 1."""
+    said = re.fullmatch(
+        r"It is true that \\\((.*) = c \+ \\frac\{A\}\{x - 1\} \+ \\frac\{B\}\{x \+ 1\}\\\) for "
+        r"constants \\\(c\\\), \\\(A\\\) and \\\(B\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    whole = mathread.read_expr(said[1])
+    with mpmath.workdps(40):
+        step = mpmath.mpf(10) ** -12
+        value = step * whole(x=1 + step)
+    return mpmath.nint(value * 10**6) / 10**6
+
+
+def _log_of_k(q) -> mpmath.mpf:
+    said = re.fullmatch(r"It is true that \\\((.*) = \\ln k\\\)\.", plain_text(q.stem[:1]))
+    return mpmath.nint(mpmath.exp(mathread.read_integral(said[1])) * 10**9) / 10**9
+
+
+def _chosen(q) -> str:
+    """The one option whose derivative is the integrand."""
+    (name,) = solve_antiderivative(Printed(q.stem, None, list(q.options.items()), None))
+    return name
+
+
+CHECKS = {
+    "s02": when_asked(r"What is \(A\)?", _constant_over),
+    "s03": _chosen,
+    "s04": when_asked(r"What is \(k\)?", _log_of_k),
+}
