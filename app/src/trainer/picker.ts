@@ -7,6 +7,8 @@ import type { Difficulty, DoneAnswer, LearnerState, Pick, Program, SetPlan, Skil
 
 const LEVELS: readonly Difficulty[] = ['e', 'm', 'h'];
 const PROGRAMS: readonly Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
+/** How far ahead of its own clock the log may stamp a record, after one from a faster device (ADR 0010 section 3.6). */
+const AHEAD = 5 * 60_000;
 type Bucket = 'weak' | 'due' | 'new' | 'stretch';
 const RHYTHM: readonly Bucket[] = ['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch'];
 const FALLBACK: readonly Bucket[] = ['weak', 'due', 'new', 'stretch'];
@@ -54,8 +56,11 @@ function best<T>(candidates: readonly T[], id: (candidate: T) => string, set: st
 const sourceOf = (item: string): string | null =>
   item.startsWith('x-') ? null : /-(t\d+)[emh]-\d+$/.exec(item)?.[1] ?? 'written';
 
-/** How many questions of each source `pool`, those of one skill, has had, and where the latest of them came from. */
-function sourcesMet(pool: readonly PoolItem[], seen: LearnerState['seen']) {
+/**
+ * How many questions of each source `pool`, those of one skill, has had, and where the latest of them came from. A stamp
+ * further ahead of `asOf` than the log stamps is a fast clock's and would stay the latest until then, so it is not taken.
+ */
+function sourcesMet(pool: readonly PoolItem[], seen: LearnerState['seen'], asOf: number) {
   const met = new Map<string | null, number>();
   let latest: string | null = null, t = -Infinity;
   for (const { item } of pool) {
@@ -63,7 +68,7 @@ function sourcesMet(pool: readonly PoolItem[], seen: LearnerState['seen']) {
     if (!answer) continue;
     const source = sourceOf(item);
     met.set(source, (met.get(source) ?? 0) + 1);
-    if (answer.t > t) { t = answer.t; latest = source; }
+    if (answer.t > t && answer.t <= asOf + AHEAD) { t = answer.t; latest = source; }
   }
   return { met, latest };
 }
@@ -82,7 +87,7 @@ function chooseItem(
     .map(i => LEVELS[i]);
   const first = (list: readonly PoolItem[]) => order.find(wanted => list.some(item => item.d === wanted));
   const d = first(items.filter(fresh)) ?? first(items);
-  const { met, latest } = sourcesMet(pool, state.seen);
+  const { met, latest } = sourcesMet(pool, state.seen, asOf);
   return best(items.filter(item => item.d === d), item => item.item, set, entry => {
     const seen = state.seen.get(entry.item);
     if (seen) return [fresh(entry) ? 1 : 2, seen.t];

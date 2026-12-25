@@ -241,7 +241,7 @@ describe('written and template questions', () => {
     return Array.from({ length }, (_, i) => {
       const pick = ask(state, index, { set, mode: 'skill', skills: [A] }, answered)!;
       answered.push(done(pick));
-      state.seen.set(pick.item, { t: NOW + i, ok: true });
+      state.seen.set(pick.item, { t: NOW - length + i, ok: true });
       return source(pick.item);
     });
   };
@@ -276,11 +276,31 @@ describe('written and template questions', () => {
     const state = learner(...written, ...Array.from({ length: 40 }, (_, i) => `${A}-t2m-${String(i + 1).padStart(3, '0')}`));
     expect(sources(state, 3)).toEqual(['t1', 't1', 't1']);
   });
-  it('chooses the same from the same history, in whatever order it is held', () => {
-    const history = [...ids('t1m-', 5), ...written.slice(0, 3), ...ids('t2m-', 4)];
-    const state = learner(...history), other = learner(...history);
-    other.seen = new Map([...other.seen].reverse());
-    expect(sources(other, 8)).toEqual(sources(state, 8));
+  it('does not keep taking an answer stamped an hour ahead for the latest', () => {
+    const state = learner(...written);
+    state.seen.set(`${A}-t1m-001`, { t: NOW + 60 * 60_000, ok: true });
+    const list = sources(state, 8);
+    expect(twice(list)).toEqual([]);
+    expect(new Set(list)).toEqual(new Set(['t1', 't2']));
+  });
+  it('takes an answer the log stamped a few minutes ahead, after a faster device, for the latest', () => {
+    for (let offset = 0; offset < 10; offset++) {
+      // The other device runs 4 minutes fast. This one stamps its own answer after that one's (ADR 0010 section 3.6).
+      const state = learner(...written);
+      state.seen.set(`${A}-t1m-001`, { t: NOW + 4 * 60_000, ok: true });
+      state.seen.set(`${A}-t2m-001`, { t: NOW + 4 * 60_000 + 1, ok: true });
+      expect(sources(state, 1, setAt(offset))).toEqual(['t1']);
+    }
+  });
+  it('chooses the same on two devices that hold the same records in another order', () => {
+    const answers = [...ids('t1m-', 5), ...written.slice(0, 3), ...ids('t2m-', 4)];
+    const log = fakeEventLog(() => NOW - DAY);
+    answers.forEach((item, i) => void log.append({
+      type: 'answer', set: 'a'.repeat(32), n: i + 1, item, rev: 1, skill: A, d: 'm', kind: 'choice', given: 'a', ok: true, ms: 1000, why: 'chosen'
+    }));
+    const lines = log.lines();
+    const [one, other] = [lines, [...lines].reverse()].map(held => sources(foldLearner(held, index), 8));
+    expect(other).toEqual(one);
   });
 });
 
