@@ -1,0 +1,20 @@
+schema_version: 1
+id: clubs
+kind: bar-graph
+title: Club members by class
+x_label: Class
+y_label: Percent who joined
+y:
+  min: 0
+  max: 80
+  step: 10
+categories:
+- First
+- Second
+series:
+- id: s0
+  label: Percent
+  values:
+  - 70
+  - 40
+scale: 5

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="522" viewBox="0 0 310 522" role="img" font-family="sans-serif" font-size="12">
+<title>Library levy</title>
+<rect width="310" height="522" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="30" data-ymax="60" data-left="62" data-top="40" data-scale="14" data-count="4" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Library levy</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="460" x2="286" y2="460"/>
+<line x1="62" y1="432" x2="286" y2="432"/>
+<line x1="62" y1="404" x2="286" y2="404"/>
+<line x1="62" y1="376" x2="286" y2="376"/>
+<line x1="62" y1="348" x2="286" y2="348"/>
+<line x1="62" y1="320" x2="286" y2="320"/>
+<line x1="62" y1="292" x2="286" y2="292"/>
+<line x1="62" y1="264" x2="286" y2="264"/>
+<line x1="62" y1="236" x2="286" y2="236"/>
+<line x1="62" y1="208" x2="286" y2="208"/>
+<line x1="62" y1="180" x2="286" y2="180"/>
+<line x1="62" y1="152" x2="286" y2="152"/>
+<line x1="62" y1="124" x2="286" y2="124"/>
+<line x1="62" y1="96" x2="286" y2="96"/>
+<line x1="62" y1="68" x2="286" y2="68"/>
+<line x1="62" y1="40" x2="286" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="460" x2="286" y2="460"/>
+<line x1="62" y1="40" x2="62" y2="460"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="464">30</text>
+<text x="54" y="436">32</text>
+<text x="54" y="408">34</text>
+<text x="54" y="380">36</text>
+<text x="54" y="352">38</text>
+<text x="54" y="324">40</text>
+<text x="54" y="296">42</text>
+<text x="54" y="268">44</text>
+<text x="54" y="240">46</text>
+<text x="54" y="212">48</text>
+<text x="54" y="184">50</text>
+<text x="54" y="156">52</text>
+<text x="54" y="128">54</text>
+<text x="54" y="100">56</text>
+<text x="54" y="72">58</text>
+<text x="54" y="44">60</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="478">2022</text>
+<text x="146" y="478">2023</text>
+<text x="202" y="478">2024</text>
+<text x="258" y="478">2025</text>
+</g>
+<polyline class="series" data-series="s0" fill="none" stroke="#111111" stroke-width="2.2" points="90,320 146,264 202,236 258,124"/>
+<circle class="mark" data-series="s0" data-category="2022" data-value="40" cx="90" cy="320" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="2023" data-value="44" cx="146" cy="264" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="2024" data-value="46" cx="202" cy="236" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="2025" data-value="54" cx="258" cy="124" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="x-title" x="174" y="504" text-anchor="middle" fill="#111111">Year</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Percent in favor</text>
+</g>
+</svg>

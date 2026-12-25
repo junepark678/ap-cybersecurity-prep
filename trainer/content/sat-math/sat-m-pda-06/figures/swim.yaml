@@ -1,0 +1,34 @@
+schema_version: 1
+id: swim
+kind: bar-graph
+title: Hours at the pool in two random samples
+x_label: Hours in a week
+y_label: Number of campers
+y:
+  min: 0
+  max: 32
+  step: 2
+categories:
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+series:
+- id: s0
+  label: Camp A
+  values:
+  - 2
+  - 8
+  - 30
+  - 8
+  - 2
+- id: s1
+  label: Camp B
+  values:
+  - 10
+  - 10
+  - 10
+  - 10
+  - 10
+scale: 10

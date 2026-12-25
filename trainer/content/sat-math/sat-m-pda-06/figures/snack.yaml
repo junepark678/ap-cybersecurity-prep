@@ -1,0 +1,22 @@
+schema_version: 1
+id: snack
+kind: bar-graph
+title: Favorite snack in a sample
+x_label: Snack
+y_label: Number of students
+y:
+  min: 0
+  max: 30
+  step: 3
+categories:
+- Fruit
+- Nuts
+- Crackers
+series:
+- id: s0
+  label: Students
+  values:
+  - 27
+  - 12
+  - 21
+scale: 10

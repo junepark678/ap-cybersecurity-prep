@@ -30,6 +30,167 @@ worked:
       - do: [{type: paragraph, text: 'Rule out choice 4. South’s range stops at 50%.'}]
         why: 'No value above 50% is plausible for South.'
     answer: [{type: paragraph, text: 'Choice 2.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A random sample of 60 of the 1,200 workers at a plant found that 9 of them bring an umbrella to work. About how many of all the workers do?
+  - type: paragraph
+    text: 1. 9
+  - type: paragraph
+    text: 2. 180
+  - type: paragraph
+    text: 3. 15
+  - type: paragraph
+    text: 4. 1,020
+  steps:
+  - do:
+    - type: paragraph
+      text: 9 of 60 is 15%.
+    why: First find the share in the sample.
+  - do:
+    - type: paragraph
+      text: 15% of 1,200 is 180, choice 2.
+    why: The same share is expected among all the workers.
+  - do:
+    - type: paragraph
+      text: Rule out 9 and 15. One is the count in the sample, and the other is a percent.
+    why: Neither is a number of all the workers.
+  - do:
+    - type: paragraph
+      text: Rule out 1,020. It estimates those who do not.
+    why: Read which group is asked for.
+  answer:
+  - type: paragraph
+    text: About 180 workers, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A random sample of the bags of flour from one mill has a mean mass of 1,004 grams, with a margin of error of 3 grams. The label says 1,000 grams. Which statement is best supported?
+  - type: paragraph
+    text: 1. Every bag from the mill weighs at least 1,000 grams
+  - type: paragraph
+    text: 2. All the mill's bags average exactly 1,004 grams
+  - type: paragraph
+    text: 3. The mill's mean is plausibly above the label mass
+  - type: paragraph
+    text: 4. For the sampled bags, the mean is plausibly 1,001 to 1,007 grams
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The plausible range for the mill''s mean is 1,001 to 1,007 grams, all above 1,000: choice 3.'
+    why: Compare the whole range with the label.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. A mean above 1,000 allows single bags below it.
+    why: The range is about the mean.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. 1,004 is an estimate.
+    why: A sample does not give the exact mean of all bags.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. The mean of the sampled bags is known to be 1,004.
+    why: The range is for the bags that were not all weighed.
+  answer:
+  - type: paragraph
+    text: Choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: In a random sample of the 4,000 homes of a district, 70% have a smoke alarm on every floor, with a margin of error of 3 percentage points. What is the greatest plausible number of homes that do not?
+  - type: paragraph
+    text: 1. 1,200
+  - type: paragraph
+    text: 2. 1,080
+  - type: paragraph
+    text: 3. 1,203
+  - type: paragraph
+    text: 4. 1,320
+  steps:
+  - do:
+    - type: paragraph
+      text: The share without is plausibly 30% plus or minus 3 points, so at most 33%.
+    why: The two shares add to 100%, so the margin carries over.
+  - do:
+    - type: paragraph
+      text: 33% of 4,000 is 1,320, choice 4.
+    why: Apply the margin to the percent, then count.
+  - do:
+    - type: paragraph
+      text: Rule out 1,200 and 1,080. One is the estimate, and the other the lower end.
+    why: The greatest plausible number is asked.
+  - do:
+    - type: paragraph
+      text: Rule out 1,203. It adds 3 homes.
+    why: The margin is 3 points of percent.
+  answer:
+  - type: paragraph
+    text: 1,320 homes, choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'Random samples give these estimates of the mean daily water use per home: 410 liters in Alder village, with a margin of error of 15, and 436 liters in Birch village, with a margin of error of 20. Which statement is best supported?'
+  - type: paragraph
+    text: 1. The data do not settle which village has the greater mean
+  - type: paragraph
+    text: 2. Birch has the greater mean, since 26 is more than either margin
+  - type: paragraph
+    text: 3. Both villages have the same mean use per home
+  - type: paragraph
+    text: 4. Exactly 26 liters separate the two villages' means
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Alder''s range is 395 to 425 and Birch''s is 416 to 456. They overlap, so the data do not settle it: choice 1.'
+    why: Write both ranges before comparing.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. The gap of 26 is less than 15 + 20.
+    why: Ranges part only when the gap passes both margins together.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. Overlap does not show that two means are equal.
+    why: Many unequal pairs fit the two ranges.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. 26 is a difference of two estimates.
+    why: Nothing exact is known about either mean.
+  answer:
+  - type: paragraph
+    text: Choice 1.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A poll of 100 randomly chosen voters and a poll of 900 randomly chosen voters in the same town both found 48% in favor. Which statement is most likely true?
+  - type: paragraph
+    text: 1. A smaller margin of error goes with the poll of 100
+  - type: paragraph
+    text: 2. Both polls have the same margin of error
+  - type: paragraph
+    text: 3. Exactly 48% of the town's voters are in favor
+  - type: paragraph
+    text: 4. The poll of 900 has the smaller margin of error
+  steps:
+  - do:
+    - type: paragraph
+      text: A larger random sample tends to sit closer to the value for the whole town.
+    why: Chance differences even out over more people.
+  - do:
+    - type: paragraph
+      text: 'So the poll of 900 has the smaller margin: choice 4.'
+    why: Sample size sets the margin, not the percent found.
+  - do:
+    - type: paragraph
+      text: Rule out choices 1 and 2. They get the effect of size backward or leave it out.
+    why: Size matters.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. Two estimates that agree are still estimates.
+    why: Only asking everyone gives the exact figure.
+  answer:
+  - type: paragraph
+    text: Choice 4.
 traps:
   - id: exact-value
     wrong: 'Treat the estimate or the ends of the range as certain.'

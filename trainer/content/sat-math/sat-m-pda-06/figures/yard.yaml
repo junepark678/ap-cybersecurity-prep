@@ -1,0 +1,20 @@
+schema_version: 1
+id: yard
+kind: bar-graph
+title: Garden answers
+x_label: Answer
+y_label: Number of adults
+y:
+  min: 0
+  max: 240
+  step: 20
+categories:
+- 'Yes'
+- 'No'
+series:
+- id: s0
+  label: Adults
+  values:
+  - 220
+  - 180
+scale: 1

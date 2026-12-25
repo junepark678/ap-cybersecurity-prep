@@ -1,0 +1,24 @@
+schema_version: 1
+id: voters
+kind: line-graph
+title: Library levy
+x_label: Year
+y_label: Percent in favor
+y:
+  min: 30
+  max: 60
+  step: 2
+categories:
+- '2022'
+- '2023'
+- '2024'
+- '2025'
+series:
+- id: s0
+  label: Percent
+  values:
+  - 40
+  - 44
+  - 46
+  - 54
+scale: 14
