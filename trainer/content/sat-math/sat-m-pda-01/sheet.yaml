@@ -53,6 +53,143 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 324 and 972, which are 108 · 3 and 108 · 9.'}]
         why: 'Both grow the number when it should shrink.'
     answer: [{type: paragraph, text: '12 square yards, choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A sprinkler system uses 18 gallons of water in 4 minutes at a constant rate. How many gallons does it use in 10 minutes?
+  - type: paragraph
+    text: 1. 24
+  - type: paragraph
+    text: 2. 45
+  - type: paragraph
+    text: 3. 72
+  - type: paragraph
+    text: 4. 180
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Find the amount for one minute: 18 ÷ 4 = 4.5 gallons.'
+    why: A constant rate gives the same amount every minute.
+  - do:
+    - type: paragraph
+      text: In 10 minutes it uses 10 · 4.5 = 45 gallons, choice 2.
+    why: Ten minutes is ten times one minute.
+  - do:
+    - type: paragraph
+      text: Rule out 24. It adds the 6 extra minutes to 18.
+    why: Minutes are not gallons.
+  - do:
+    - type: paragraph
+      text: Rule out 72 and 180. They multiply 18 by 4 and by 10.
+    why: 18 gallons is the amount for 4 minutes, not for one.
+  answer:
+  - type: paragraph
+    text: 45 gallons, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A swimmer covers 50 meters in 40 seconds. What is this speed in kilometers per hour? (1 kilometer = 1,000 meters; 1 hour = 3,600 seconds)
+  - type: paragraph
+    text: 1. 1.25
+  - type: paragraph
+    text: 2. 2.88
+  - type: paragraph
+    text: 3. 4.5
+  - type: paragraph
+    text: 4. 4,500
+  steps:
+  - do:
+    - type: paragraph
+      text: In one second the swimmer covers 50 ÷ 40 = 1.25 meters.
+    why: Start from the amount for one.
+  - do:
+    - type: paragraph
+      text: 'In an hour that is 1.25 · 3600 = 4500 meters, or 4.5 kilometers: choice 3.'
+    why: Change the time unit first, then the length unit.
+  - do:
+    - type: paragraph
+      text: Rule out 1.25. It is in meters per second.
+    why: Neither unit has been changed.
+  - do:
+    - type: paragraph
+      text: Rule out 2.88. It divides 40 by 50 and then multiplies by 3.6.
+    why: Seconds per meter is the rate upside down.
+  - do:
+    - type: paragraph
+      text: Rule out 4,500. It is in meters per hour.
+    why: 1,000 meters make a kilometer.
+  answer:
+  - type: paragraph
+    text: 4.5 kilometers per hour, choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Gold paint is mixed from yellow and brown in the ratio 3 to 1. Bronze paint is mixed from the same yellow and brown in the ratio 1 to 1. Equal volumes of the two paints are poured together. What is the ratio of yellow to brown in the new paint?
+  - type: paragraph
+    text: 1. 4 to 2
+  - type: paragraph
+    text: 2. 5 to 3
+  - type: paragraph
+    text: 3. 2 to 1
+  - type: paragraph
+    text: 4. 3 to 5
+  steps:
+  - do:
+    - type: paragraph
+      text: Take 4 liters of each. Gold gives 3 yellow and 1 brown; bronze gives 2 and 2.
+    why: Equal volumes have to be split by their own numbers of parts.
+  - do:
+    - type: paragraph
+      text: 'Together there are 5 liters of yellow and 3 of brown: 5 to 3, choice 2.'
+    why: Add like to like.
+  - do:
+    - type: paragraph
+      text: Rule out 4 to 2 and 2 to 1. They add the ratio numbers, 3 + 1 and 1 + 1.
+    why: That treats 4 parts of one paint as if they were as much as 2 parts of the other.
+  - do:
+    - type: paragraph
+      text: Rule out 3 to 5. It gives brown to yellow.
+    why: The order of the words sets the order of the numbers.
+  answer:
+  - type: paragraph
+    text: 5 to 3, choice 2.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A square tile with sides of 20 centimeters has a mass of 600 grams. A square tile of the same material and thickness has sides of 50 centimeters. What is its mass, in kilograms?
+  - type: paragraph
+    text: 1. 1.5
+  - type: paragraph
+    text: 2. 9.375
+  - type: paragraph
+    text: 3. 1.9
+  - type: paragraph
+    text: 4. 3.75
+  steps:
+  - do:
+    - type: paragraph
+      text: The sides are 50 ÷ 20 = 2.5 times as long, so the face is 2.5 · 2.5 = 6.25 times as large.
+    why: The thickness stays, so only the two directions of the face grow.
+  - do:
+    - type: paragraph
+      text: 'The mass is 6.25 · 600 = 3750 grams, or 3.75 kilograms: choice 4.'
+    why: Mass follows the volume.
+  - do:
+    - type: paragraph
+      text: Rule out 1.5. It multiplies by 2.5 once.
+    why: Both sides of the square grow.
+  - do:
+    - type: paragraph
+      text: Rule out 9.375. It multiplies by 2.5 three times.
+    why: The thickness does not change.
+  - do:
+    - type: paragraph
+      text: Rule out 1.9. It adds 30 centimeters' worth of mass in a straight line.
+    why: Mass is not a fixed amount per centimeter of side.
+  answer:
+  - type: paragraph
+    text: 3.75 kilograms, choice 4.
 traps:
   - id: wrong-way
     wrong: 'Multiply where you should divide, or turn a rate or a ratio upside down.'

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="514" viewBox="0 0 366 514" role="img" font-family="sans-serif" font-size="12">
+<title>Filament used by two 3-D printers</title>
+<rect width="366" height="514" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="130" data-left="62" data-top="62" data-scale="3" data-count="5" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Filament used by two 3-D printers</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="452" x2="342" y2="452"/>
+<line x1="62" y1="422" x2="342" y2="422"/>
+<line x1="62" y1="392" x2="342" y2="392"/>
+<line x1="62" y1="362" x2="342" y2="362"/>
+<line x1="62" y1="332" x2="342" y2="332"/>
+<line x1="62" y1="302" x2="342" y2="302"/>
+<line x1="62" y1="272" x2="342" y2="272"/>
+<line x1="62" y1="242" x2="342" y2="242"/>
+<line x1="62" y1="212" x2="342" y2="212"/>
+<line x1="62" y1="182" x2="342" y2="182"/>
+<line x1="62" y1="152" x2="342" y2="152"/>
+<line x1="62" y1="122" x2="342" y2="122"/>
+<line x1="62" y1="92" x2="342" y2="92"/>
+<line x1="62" y1="62" x2="342" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="452" x2="342" y2="452"/>
+<line x1="62" y1="62" x2="62" y2="452"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="456">0</text>
+<text x="54" y="426">10</text>
+<text x="54" y="396">20</text>
+<text x="54" y="366">30</text>
+<text x="54" y="336">40</text>
+<text x="54" y="306">50</text>
+<text x="54" y="276">60</text>
+<text x="54" y="246">70</text>
+<text x="54" y="216">80</text>
+<text x="54" y="186">90</text>
+<text x="54" y="156">100</text>
+<text x="54" y="126">110</text>
+<text x="54" y="96">120</text>
+<text x="54" y="66">130</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="470">0</text>
+<text x="146" y="470">1</text>
+<text x="202" y="470">2</text>
+<text x="258" y="470">3</text>
+<text x="314" y="470">4</text>
+</g>
+<polyline class="series" data-series="s0" fill="none" stroke="#111111" stroke-width="2.2" points="90,452 146,362 202,272 258,182 314,92"/>
+<circle class="mark" data-series="s0" data-category="0" data-value="0" cx="90" cy="452" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="1" data-value="30" cx="146" cy="362" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="2" data-value="60" cx="202" cy="272" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="3" data-value="90" cx="258" cy="182" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="4" data-value="120" cx="314" cy="92" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<polyline class="series" data-series="s1" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,452 146,392 202,332 258,272 314,212"/>
+<circle class="mark" data-series="s1" data-category="0" data-value="0" cx="90" cy="452" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="s1" data-category="1" data-value="20" cx="146" cy="392" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s1" data-category="2" data-value="40" cx="202" cy="332" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s1" data-category="3" data-value="60" cx="258" cy="272" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s1" data-category="4" data-value="80" cx="314" cy="212" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="x-title" x="202" y="496" text-anchor="middle" fill="#111111">Time (hours)</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Filament used (grams)</text>
+<line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
+<circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="84" y="40" fill="#111111">Printer A</text>
+<line class="swatch" x1="163" y1="36" x2="179" y2="36" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
+<circle class="swatch-marker" cx="171" cy="36" r="3.5" fill="none" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="185" y="40" fill="#111111">Printer B</text>
+</g>
+</svg>

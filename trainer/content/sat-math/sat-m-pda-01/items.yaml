@@ -200,3 +200,1195 @@ items:
       - {type: math-display, tex: '1 - 0.4 = 0.6'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_01:s07'}
+  - id: sat-m-pda-01-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/filament.svg
+      sha256: 0e7b3dddc85914d943219f2e5f6f64cbb684ea3beda3f7c0a29d9dda22bcf2aa
+      alt: Line graph of the filament two 3-D printers have used over four hours.
+      long_description: 'Horizontal axis: Time (hours). Vertical axis: Filament used (grams). Printer A by time (hours): 0: 0; 1: 30; 2: 60; 3: 90; 4: 120. Printer B by time (hours): 0: 0; 1: 20; 2: 40; 3: 60; 4: 80.'
+    - type: paragraph
+      text: Each printer works at a constant rate. How many more grams of filament does printer A use each hour than printer B?
+    answer:
+      kind: numeric
+      accept:
+      - '10'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        feedback: This is the gap after 4 hours. The question asks for the gap in one hour.
+      - value: '30'
+        feedback: This is what printer A uses in an hour. Take printer B's 20 from it.
+      - value: '50'
+        trap: added-difference
+        feedback: This adds the two rates. The question asks how many more.
+    explanation:
+    - type: paragraph
+      text: Printer A uses 120 grams in 4 hours, 30 an hour. Printer B uses 80, 20 an hour.
+    - type: math-display
+      tex: 30 - 20 = 10
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s08
+  - id: sat-m-pda-01-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Bottle
+      - Size (fluid ounces)
+      - Price (dollars)
+      rows:
+      - - A
+        - '8'
+        - '3.20'
+      - - B
+        - '12'
+        - '4.20'
+      - - C
+        - '20'
+        - '7.60'
+      - - D
+        - '6'
+        - '2.22'
+    - type: paragraph
+      text: Which bottle of shampoo costs the least for each fluid ounce?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Bottle B
+        feedback: B costs 0.35 dollar for each fluid ounce; A, C and D cost 0.40, 0.38 and 0.37.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Bottle D
+        feedback: D has the lowest price, but it also holds the least. Divide each price by its size.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Bottle C
+        feedback: 'C is the largest, which does not make it the cheapest per ounce: 7.60 ÷ 20 is 0.38.'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Bottle A
+        trap: wrong-way
+        feedback: A costs 3.20 ÷ 8 = 0.40 dollar an ounce, the most of the four.
+    explanation:
+    - type: paragraph
+      text: 'Divide each price by its size:'
+    - type: math-display
+      tex: \frac{4.20}{12} = 0.35
+    - type: paragraph
+      text: That is less than 0.40, 0.38 and 0.37.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s09
+  - id: sat-m-pda-01-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A piece of granite has a mass of 135 grams. Granite has a density of 2.7 grams per cubic centimeter. (Density is mass divided by volume.)
+    - type: paragraph
+      text: What is the volume of the piece, in cubic centimeters?
+    answer:
+      kind: numeric
+      accept:
+      - '50'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '364.5'
+        trap: wrong-way
+        feedback: This multiplies the mass by the density. Each cubic centimeter has a mass of 2.7 grams, so divide.
+      - value: '0.02'
+        trap: wrong-way
+        feedback: This divides the density by the mass. Divide the mass by the density.
+      - value: '132.3'
+        trap: added-difference
+        feedback: This takes the density away from the mass. Count how many times 2.7 grams fit into 135.
+    explanation:
+    - type: paragraph
+      text: 'The volume is the number of times 2.7 grams fit into 135 grams:'
+    - type: math-display
+      tex: \frac{135}{2.7} = 50
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s10
+  - id: sat-m-pda-01-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The number of liters of maple sap needed to make syrup is proportional to the number of liters of syrup made. Making 4 liters of syrup takes 160 liters of sap.
+    - type: paragraph
+      text: Which equation gives the number of liters of sap, \(s\), needed to make \(m\) liters of syrup?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: s = 40m
+        feedback: One liter of syrup takes 160 ÷ 4 = 40 liters of sap.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: s = \frac{m}{40}
+        trap: wrong-way
+        feedback: 'This divides where it should multiply: the sap is 40 times the syrup.'
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: s = m + 156
+        trap: added-difference
+        feedback: 160 is 156 more than 4, but the amounts are multiplied, not a fixed number apart.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: s = 160m
+        feedback: 160 liters of sap make 4 liters of syrup, not 1.
+    explanation:
+    - type: paragraph
+      text: For each liter of syrup there are \(160 \div 4 = 40\) liters of sap, so \(s = 40m\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s11
+  - id: sat-m-pda-01-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/floorplan.svg
+      sha256: b4e783dc9ebee5002032a139b4320a8f9003f2f6c225aacbf2c5a8be3a737867
+      alt: A rectangle that is the plan of a room, with two of its sides labeled.
+      long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD. Segment AB is labelled 6. Segment BC is labelled 3.5. Segment CD has no label. Segment DA has no label.
+    - type: paragraph
+      text: The lengths on the plan are in centimeters, and 1 centimeter stands for 1.5 meters. What is the perimeter of the room itself, in meters?
+    answer:
+      kind: numeric
+      accept:
+      - '28.5'
+      - 57/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '19'
+        trap: one-unit
+        feedback: This is the distance around the drawing, in centimeters. Each centimeter stands for 1.5 meters.
+      - value: '14.25'
+        feedback: This adds only one length and one width. A rectangle has two of each.
+      - value: '47.25'
+        feedback: This is the area of the room. The perimeter is the distance around it.
+    explanation:
+    - type: paragraph
+      text: The room is \(6 \cdot 1.5 = 9\) meters by \(3.5 \cdot 1.5 = 5.25\) meters.
+    - type: math-display
+      tex: 2(9 + 5.25) = 28.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s12
+  - id: sat-m-pda-01-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: (1 kilometer = 1,000 meters; 1 hour = 60 minutes; 1 minute = 60 seconds)
+    - type: paragraph
+      text: Which of these speeds is the greatest?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 9 meters per second
+        feedback: 9 meters per second is 32.4 kilometers per hour.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 31 kilometers per hour
+        trap: one-unit
+        feedback: '31 is a larger number than 9, but the units differ: 9 meters per second is 32.4 kilometers per hour.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 480 meters per minute
+        feedback: 480 meters per minute is 8 meters per second.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 0.52 kilometers per minute
+        feedback: 0.52 kilometers per minute is 31.2 kilometers per hour.
+    explanation:
+    - type: paragraph
+      text: 'Put all four in kilometers per hour: 32.4, 31, 28.8 and 31.2.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s13
+  - id: sat-m-pda-01-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Hours
+      - Rink A
+      - Rink B
+      - Rink C
+      - Rink D
+      rows:
+      - - '2'
+        - '9'
+        - '10'
+        - '12'
+        - '8'
+      - - '3'
+        - '13'
+        - '15'
+        - '17'
+        - '11'
+      - - '5'
+        - '21'
+        - '25'
+        - '27'
+        - '17'
+    - type: paragraph
+      text: The table gives the cost, in dollars, of skating at four rinks. At which rink is the cost proportional to the number of hours?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Rink B
+        feedback: Every cost is 5 times the number of hours.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Rink A
+        trap: added-difference
+        feedback: 'The cost rises 4 dollars an hour, but 9 is not 2 times 4: there is a 1 dollar fee as well.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Rink C
+        trap: added-difference
+        feedback: The cost rises 5 dollars an hour from a 2 dollar fee. 12 ÷ 2 and 17 ÷ 3 differ.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Rink D
+        trap: added-difference
+        feedback: The cost rises 3 dollars an hour from a 2 dollar fee. 8 ÷ 2 and 11 ÷ 3 differ.
+    explanation:
+    - type: paragraph
+      text: Proportional means cost divided by hours is always the same. Only Rink B gives 5 each time.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s14
+  - id: sat-m-pda-01-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/samples.svg
+      sha256: 6c766b567f18a6d9e0ad399a4cf714447ff3ddbea3739920b042cba2ae97ebfe
+      alt: Bar graph of the masses of four samples.
+      long_description: 'Horizontal axis: Sample. Vertical axis: Mass (grams). Mass by sample: P: 240; Q: 360; R: 150; S: 300.'
+    - type: table
+      columns:
+      - Sample
+      - Volume (cubic centimeters)
+      rows:
+      - - P
+        - '80'
+      - - Q
+        - '150'
+      - - R
+        - '30'
+      - - S
+        - '75'
+    - type: paragraph
+      text: Density is mass divided by volume. Which sample has the greatest density?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Sample R
+        feedback: R has 150 ÷ 30 = 5 grams in each cubic centimeter.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Sample Q
+        feedback: 'Q has the most mass, but it also fills the most space: 2.4 grams per cubic centimeter.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Sample S
+        feedback: S has 300 ÷ 75 = 4 grams per cubic centimeter, less than R.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Sample P
+        feedback: P has 240 ÷ 80 = 3 grams per cubic centimeter.
+    explanation:
+    - type: paragraph
+      text: The densities of P, Q, R and S are 3, 2.4, 5 and 4 grams per cubic centimeter.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s15
+  - id: sat-m-pda-01-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A van uses 6.5 liters of fuel for each 100 kilometers it drives. Fuel costs $1.60 per liter.
+    - type: paragraph
+      text: What is the cost, in dollars, of the fuel for a trip of 350 kilometers?
+    answer:
+      kind: numeric
+      accept:
+      - '36.4'
+      - 182/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '22.75'
+        feedback: This is the number of liters. Each liter costs 1.60 dollars.
+      - value: '3640'
+        trap: one-unit
+        feedback: This uses 6.5 liters for every kilometer. It is 6.5 liters for every 100.
+      - value: '10.4'
+        feedback: This is the cost for 100 kilometers. The trip is 3.5 times as long.
+    explanation:
+    - type: paragraph
+      text: The trip is \(3.5\) times 100 kilometers, so it takes \(3.5 \cdot 6.5 = 22.75\) liters.
+    - type: math-display
+      tex: 22.75 \cdot 1.60 = 36.40
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s16
+  - id: sat-m-pda-01-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A veterinarian gives a dog 8 milligrams of a medicine each day for each kilogram of its body mass, split into 2 equal doses. The dog weighs 66 pounds. (1 kilogram = 2.2 pounds)
+    - type: paragraph
+      text: How many milligrams are in one dose?
+    answer:
+      kind: numeric
+      accept:
+      - '120'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '264'
+        trap: one-unit
+        feedback: This uses 66 as if it were kilograms. The dog's mass is 66 ÷ 2.2 = 30 kilograms.
+      - value: '240'
+        feedback: This is the medicine for a whole day. It is split into 2 doses.
+      - value: '580.8'
+        trap: wrong-way
+        feedback: This multiplies by 2.2. A kilogram is larger than a pound, so the number of kilograms is smaller.
+    explanation:
+    - type: paragraph
+      text: The dog is \(66 \div 2.2 = 30\) kilograms, so it gets \(30 \cdot 8 = 240\) milligrams a day.
+    - type: math-display
+      tex: 240 \div 2 = 120
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s17
+  - id: sat-m-pda-01-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Two gears turn each other. In the same time, the same number of teeth of each gear passes the point where they meet.
+    - type: table
+      columns:
+      - Gear
+      - Number of teeth
+      rows:
+      - - P
+        - '24'
+      - - Q
+        - '40'
+    - type: paragraph
+      text: How many full turns does gear Q make while gear P makes 30 full turns?
+    answer:
+      kind: numeric
+      accept:
+      - '18'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        trap: wrong-way
+        feedback: This makes the larger gear turn more. It has more teeth, so it needs fewer turns.
+      - value: '46'
+        trap: added-difference
+        feedback: This adds the difference in teeth to the turns. The number of teeth that pass is what is equal.
+      - value: '720'
+        feedback: 720 is the number of teeth that pass. Each turn of Q takes 40 of them.
+    explanation:
+    - type: paragraph
+      text: Gear P passes \(24 \cdot 30 = 720\) teeth.
+    - type: math-display
+      tex: 720 \div 40 = 18
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s18
+  - id: sat-m-pda-01-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a band, the ratio of clarinet players to trumpet players is 5 to 2, and the ratio of trumpet players to drummers is 3 to 1.
+    - type: paragraph
+      text: The number of clarinet players is how many times the number of drummers?
+    answer:
+      kind: numeric
+      accept:
+      - 15/2
+      - '7.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        trap: part-not-whole
+        feedback: This compares 5 with 1. The two ratios count trumpet players as 2 parts and as 3 parts, so match them first.
+      - value: 5/6
+        trap: wrong-way
+        feedback: 'This divides one ratio by the other. Multiply them: clarinets per trumpet times trumpets per drum.'
+      - value: 5/3
+        trap: part-not-whole
+        feedback: This compares clarinet players with the 3 trumpet parts of the second ratio.
+    explanation:
+    - type: paragraph
+      text: There are \(\frac{5}{2}\) clarinet players for each trumpet player and 3 trumpet players for each drummer.
+    - type: math-display
+      tex: \frac{5}{2} \cdot 3 = \frac{15}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s19
+  - id: sat-m-pda-01-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/courier.svg
+      sha256: 5aa78e925564cb72847412f654bf09b9caee188085efb562bc7c8f63a5ab549c
+      alt: Line graph of the distance a courier has traveled over fifty minutes.
+      long_description: 'Horizontal axis: Time (minutes). Vertical axis: Distance traveled (km). Distance by time (minutes): 0: 0; 10: 3; 20: 6; 30: 6; 40: 6; 50: 12.'
+    - type: paragraph
+      text: The courier stopped for a while during the trip. What was the courier's average speed, in kilometers per hour, over the time the courier was moving?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '14.4'
+        feedback: This counts the 20 minutes of the stop as well. Only 30 minutes were spent moving.
+      - value: '18'
+        feedback: This is the speed of the first part only. The last part was faster.
+      - value: '0.4'
+        trap: one-unit
+        feedback: This is in kilometers per minute. An hour has 60 minutes.
+    explanation:
+    - type: paragraph
+      text: The line is flat from 20 to 40 minutes. In the other 30 minutes the courier went 12 kilometers, or half an hour for 12 kilometers.
+    - type: math-display
+      tex: \frac{12}{0.5} = 24
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s20
+  - id: sat-m-pda-01-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At a constant speed of 72 kilometers per hour, a drive takes \(t\) minutes.
+    - type: paragraph
+      text: Which expression gives the number of minutes the same drive takes at a constant speed of 96 kilometers per hour?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{3}{4}t
+        feedback: The speed is 4/3 as great, so the time is 3/4 as long.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{4}{3}t
+        trap: wrong-way
+        feedback: This makes the faster drive take longer. Time goes down as speed goes up.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: t - 24
+        trap: added-difference
+        feedback: The speeds differ by 24 kilometers per hour, which is not a number of minutes.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{t}{24}
+        trap: added-difference
+        feedback: '24 is the difference of the speeds. Compare them by division: 96 ÷ 72.'
+    explanation:
+    - type: paragraph
+      text: 'The distance is the same, so speed times time is the same: \(72t = 96x\), and \(x = \frac{3}{4}t\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s21
+  - id: sat-m-pda-01-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Amount
+      - Is worth
+      rows:
+      - - 1 US dollar
+        - 0.9 Swiss franc
+      - - 1 Swiss franc
+        - 170 Japanese yen
+    - type: paragraph
+      text: At these rates, how many US dollars are 7,650 Japanese yen worth?
+    answer:
+      kind: numeric
+      accept:
+      - '50'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40.5'
+        trap: wrong-way
+        feedback: This reaches 45 francs and then multiplies by 0.9. A franc is worth more than a dollar here.
+      - value: '45'
+        trap: one-unit
+        feedback: This is the amount in Swiss francs. Change the francs into dollars.
+      - value: '8500'
+        trap: one-unit
+        feedback: This divides 7,650 by 0.9 and stops. The yen have to be changed into francs first.
+    explanation:
+    - type: paragraph
+      text: 'In francs, \(7650 \div 170 = 45\). In dollars:'
+    - type: math-display
+      tex: 45 \div 0.9 = 50
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s22
+  - id: sat-m-pda-01-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In solution A the ratio of salt to water by mass is 1 to 9, and in solution B it is 1 to 4. A cook mixes 200 grams of solution A with 300 grams of solution B.
+    - type: paragraph
+      text: In the mixture, the mass of water is how many times the mass of salt?
+    answer:
+      kind: numeric
+      accept:
+      - 21/4
+      - '5.25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 13/2
+        trap: part-not-whole
+        feedback: 'This averages 9 and 4. Ratios cannot be averaged like that: find the grams of salt and water in each.'
+      - value: '6'
+        feedback: This averages 9 and 4 by the masses mixed. Count the salt and the water themselves.
+      - value: 25/4
+        trap: part-not-whole
+        feedback: 25/4 is the whole mixture for each gram of salt. The water is that less the salt.
+    explanation:
+    - type: paragraph
+      text: A has 10 parts, so it holds 20 grams of salt. B has 5 parts, so it holds 60 grams.
+    - type: paragraph
+      text: 'The mixture has 80 grams of salt in 500 grams, so 420 grams of water:'
+    - type: math-display
+      tex: \frac{420}{80} = \frac{21}{4}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s23
+  - id: sat-m-pda-01-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A town covers 4 square miles and has 3,000 residents per square mile. It takes in a neighboring area of 16 square miles with 500 residents per square mile.
+    - type: paragraph
+      text: How many residents per square mile does the town have after that?
+    answer:
+      kind: numeric
+      accept:
+      - '1000'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1750'
+        trap: part-not-whole
+        feedback: This averages the two densities. The second area is four times as large as the first, so it counts four times as much.
+      - value: '3500'
+        trap: added-difference
+        feedback: This adds the two densities. Add the residents and add the areas, then divide.
+      - value: '20000'
+        feedback: This is the number of residents. Divide it by the whole area.
+    explanation:
+    - type: paragraph
+      text: There are \(4 \cdot 3000 + 16 \cdot 500 = 20000\) residents on \(20\) square miles.
+    - type: math-display
+      tex: \frac{20000}{20} = 1000
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s24
+  - id: sat-m-pda-01-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A solid model of a statue is 30 centimeters tall and has a mass of 1.2 kilograms. The statue itself is 6 meters tall, has the same shape, and is solid and made of the same material. (1 meter = 100 centimeters; 1 metric ton = 1,000 kilograms)
+    - type: paragraph
+      text: What is the mass of the statue, in metric tons?
+    answer:
+      kind: numeric
+      accept:
+      - '9.6'
+      - 48/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.024'
+        trap: one-unit
+        feedback: This multiplies the mass by 20, the ratio of the heights. Width and depth grow 20 times too.
+      - value: '0.48'
+        trap: one-unit
+        feedback: This uses the factor twice, as for an area. Mass goes with volume, which uses it three times.
+      - value: '9600'
+        trap: one-unit
+        feedback: This is the mass in kilograms. The question asks for metric tons.
+    explanation:
+    - type: paragraph
+      text: Every length of the statue is \(600 \div 30 = 20\) times as great, so its volume and mass are \(20^3 = 8000\) times as great.
+    - type: math-display
+      tex: 1.2 \cdot 8000 = 9600 \text{ kg} = 9.6 \text{ t}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s25
+  - id: sat-m-pda-01-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Six identical machines fill 900 bottles in 5 minutes.
+    - type: paragraph
+      text: At the same rate, how many minutes do 4 of these machines need to fill 2,400 bottles?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: $20
+        feedback: 'One machine fills 30 bottles a minute, so 4 fill 120 a minute: 2,400 ÷ 120 = 20.'
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{40}{3}
+        feedback: This scales the time for the bottles only. There are also fewer machines.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{80}{9}
+        trap: wrong-way
+        feedback: This scales the time down for the fewer machines. Fewer machines need more time.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{10}{3}
+        feedback: This scales the 5 minutes by 4 over 6 and leaves out the bottles.
+    explanation:
+    - type: paragraph
+      text: One machine fills \(900 \div 6 \div 5 = 30\) bottles a minute. Four fill 120 a minute.
+    - type: math-display
+      tex: 2400 \div 120 = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s26
+  - id: sat-m-pda-01-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Water runs into a trough from hose A. Ten minutes later hose B is opened as well. Both run at constant rates.
+    - type: table
+      columns:
+      - Time (minutes)
+      - Water in the trough (liters)
+      rows:
+      - - '0'
+        - '0'
+      - - '5'
+        - '75'
+      - - '10'
+        - '150'
+      - - '15'
+        - '375'
+      - - '20'
+        - '600'
+    - type: paragraph
+      text: How many minutes would hose B alone take to put 900 liters into the trough?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '20'
+        trap: part-not-whole
+        feedback: This divides 900 by 45 liters a minute, the rate of both hoses together.
+      - value: '60'
+        trap: part-not-whole
+        feedback: This is the time hose A alone would take.
+      - value: '40'
+        feedback: This takes the rate of B from the total at 20 minutes, 600 ÷ 20. A was running for all of it.
+    explanation:
+    - type: paragraph
+      text: A alone adds 15 liters a minute. After minute 10 the water rises 45 liters a minute, so B adds \(45 - 15 = 30\).
+    - type: math-display
+      tex: 900 \div 30 = 30
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s27
+  - id: sat-m-pda-01-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A stable has enough hay to feed 30 horses for 12 days. After 4 days, 10 more horses arrive. Every horse eats the same amount each day.
+    - type: paragraph
+      text: For how many more days will the hay that is left feed all the horses?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: $6
+        feedback: 8 days of hay for 30 horses are left, 240 horse-days. 40 horses use it in 6 days.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: $9
+        feedback: This shares all the hay among 40 horses. Four days of it are already eaten.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: $5
+        feedback: This finds 9 days for 40 horses with all the hay and takes off 4. Those 4 days were eaten by 30 horses.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: $24
+        trap: part-not-whole
+        feedback: This shares what is left among the 10 new horses only.
+    explanation:
+    - type: paragraph
+      text: After 4 days there is hay for 30 horses for 8 more days, which is \(30 \cdot 8 = 240\) days of feed for one horse.
+    - type: math-display
+      tex: 240 \div 40 = 6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s28
+  - id: sat-m-pda-01-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: On a bicycle, each full turn of the pedals turns the rear wheel 3 times. The rear wheel travels 2 meters in each of its turns. (1 kilometer = 1,000 meters)
+    - type: paragraph
+      text: A rider turns the pedals 75 times each minute. What is the speed of the bicycle, in kilometers per hour?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: $27
+        feedback: The wheel turns 225 times a minute and goes 450 meters, which is 27 kilometers in 60 minutes.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: $9
+        trap: one-unit
+        feedback: This lets the wheel turn once for each turn of the pedals.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: $3
+        trap: wrong-way
+        feedback: This divides the pedal turns by 3. The wheel turns more often than the pedals.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: $450
+        trap: one-unit
+        feedback: This is the speed in meters per minute.
+    explanation:
+    - type: paragraph
+      text: In one minute the wheel turns \(3 \cdot 75 = 225\) times and goes \(450\) meters.
+    - type: math-display
+      tex: 450 \cdot 60 \div 1000 = 27
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s29
+  - id: sat-m-pda-01-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A batch of 24 rolls takes 1.5 cups of flour, and 1 cup of this flour weighs 4.5 ounces. A baker has a 5-pound bag of the flour. (1 pound = 16 ounces)
+    - type: paragraph
+      text: What is the greatest number of trays of 60 rolls each that the baker can make from the bag?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: $4
+        feedback: 'The bag holds about 17.8 cups and a tray takes 3.75 cups: about 4.7 trays, so 4 full ones.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: $5
+        feedback: This rounds 4.7 up. The flour for a fifth full tray is not there.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: $11
+        trap: one-unit
+        feedback: This is the number of batches of 24 rolls. A tray holds 60.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: $21
+        trap: one-unit
+        feedback: This takes 4.5 ounces for the flour of one batch of 24. It is the weight of one cup, and a batch takes 1.5.
+    explanation:
+    - type: paragraph
+      text: The bag holds \(5 \cdot 16 \div 4.5\), about 17.8 cups. A tray of 60 rolls takes \(1.5 \cdot 2.5 = 3.75\) cups.
+    - type: math-display
+      tex: 17.8 \div 3.75 \approx 4.7
+    - type: paragraph
+      text: Only 4 trays can be filled.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s30
+  - id: sat-m-pda-01-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A watch loses 4 seconds every 3 hours.
+    - type: paragraph
+      text: After how many days will it be 4 minutes behind?
+    answer:
+      kind: numeric
+      accept:
+      - 15/2
+      - '7.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '180'
+        trap: one-unit
+        feedback: This is the number of hours. A day has 24.
+      - value: 1/8
+        trap: one-unit
+        feedback: This takes the watch to be 4 seconds behind, not 4 minutes.
+      - value: '20'
+        feedback: This divides 180 hours by 9 instead of 24. A day has 24 hours.
+    explanation:
+    - type: paragraph
+      text: 4 minutes is 240 seconds, which is 60 times 4 seconds, so it takes \(60 \cdot 3 = 180\) hours.
+    - type: math-display
+      tex: 180 \div 24 = 7.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_01:s31
