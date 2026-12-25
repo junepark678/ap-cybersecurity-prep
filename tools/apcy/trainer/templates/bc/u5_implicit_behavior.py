@@ -177,6 +177,8 @@ def _m_all(rng: Random) -> Draft:
     level, upright = (m * t, t), (s * s * u, m * u)
 
     def pair(x: int, y: int) -> str:
+        # left point first, so that the order of the two says nothing
+        x, y = (x, y) if x < 0 else (-x, -y)
         return rf"{_point(x, y)} and {_point(-x, -y)}"
 
     asked = rng.choice(("horizontal", "vertical"))
