@@ -20,10 +20,11 @@ The row's `hash` covers what the solver saw and the key (`solve_hash`): correcti
 explanation or a trap costs no new solve. A row is never replaced. A row that disagrees needs
 `ruling: {by, verdict: keep|fix|drop, why}`, written by a third model.
 
-Hand-written items with a blind check are each solved. Of a template, one variant of each level is:
-the one whose `[id, rev]` has the smallest SHA-256, so the choice is the same on every machine and
-moves when `VERSION` rises. Its row holds the variant's id and the template version as `rev`, and
-counts only for that version. The author is the template's `author`.
+Hand-written items with a blind check are each solved. Of a template, one variant is solved for
+each level and each question the level asks (`_question`): of those, the one whose `[id, rev]` has
+the smallest SHA-256, so the choice is the same on every machine and moves when `VERSION` rises.
+Its row holds the variant's id and the template version as `rev`, and counts only for that
+version. The author is the template's `author`.
 
 A solver, an author and a ruler are told apart by model line: the one of `MODEL_LINES` in the name.
 """
@@ -67,18 +68,28 @@ def needs_solve(item: Item) -> bool:
     return item.origin == "authored" and isinstance(check, dict) and check.get("kind") == "blind"
 
 
+def _question(data: dict[str, Any]) -> str:
+    """What a variant asks: the last paragraph of its stem, or else its last formula, with the
+    numbers blanked."""
+    stem = data.get("stem") or []
+    asked = [block["text"] for block in stem if block["type"] == "paragraph"]
+    asked = asked or [block["tex"] for block in stem if "tex" in block]
+    return re.sub(r"\d+(?:[.,:]\d+)*", "#", str(asked[-1])) if asked else ""
+
+
 def chosen_variants(skill: Skill) -> list[Item]:
-    """The variant of each level of each template that a blind solver is asked."""
+    """The variants a blind solver is asked: one for each level of each template and each question
+    that level asks."""
 
     def rank(item: Item) -> str:
         return digest([item.id, item.data.get("rev")])
 
-    chosen: dict[str, Item] = {}
+    chosen: dict[tuple[str, str], Item] = {}
     for item in skill.of("template"):
-        level = item.id.rsplit("-", 1)[0]
-        if level not in chosen or rank(item) < rank(chosen[level]):
-            chosen[level] = item
-    return [chosen[level] for level in sorted(chosen)]
+        asked = (item.id.rsplit("-", 1)[0], _question(item.data))
+        if asked not in chosen or rank(item) < rank(chosen[asked]):
+            chosen[asked] = item
+    return [chosen[asked] for asked in sorted(chosen)]
 
 
 def blind_items(skill: Skill) -> list[Item]:

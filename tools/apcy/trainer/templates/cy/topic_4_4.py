@@ -38,11 +38,11 @@ RULES = (
 )
 WHY_NOT = {
     "Online guessing": "Online guessing keeps trying passwords for one account.",
-    "Password spraying": "Spraying tries one common password on many accounts, and the note "
+    "Password spraying": "Spraying tries one common password on many accounts, and the context "
     "for this source must say so.",
-    "Credential stuffing": "Stuffing replays distinct stolen or factory pairs, and the note "
+    "Credential stuffing": "Stuffing replays distinct stolen or factory pairs, and the context "
     "for this source must say so.",
-    "Insufficient evidence": "The accounts and the note for this source are enough to decide.",
+    "Insufficient evidence": "The accounts and the context for this source are enough to decide.",
 }
 
 
@@ -183,7 +183,7 @@ def login(rng: Random, level: str) -> Draft:
         answer=distract.choices(
             key,
             [(name, WHY_NOT[name]) for name in PATTERNS],
-            why="It fits the accounts tried and the note for that source.",
+            why="It fits the accounts tried and the context for that source.",
             order="shuffle",
         ),
         explanation=f"The busiest source is {busiest}. {solution.reason}",

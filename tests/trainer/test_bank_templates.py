@@ -31,8 +31,9 @@ def draw(rng, level):
         Option(str(n + k), f"That adds {{k}} to the number.", k == 7) for k in (6, 7, 8, 9)
     )
     note = {odd!r} if n % 2 else ""
+    question = f"What do {{n}} and 7 add up to?" if {two} and n % 3 else f"What is {{n}} plus 7?"
     return Draft(
-        [paragraph(f"What is {{n}} plus 7?")],
+        [paragraph(question)],
         Choices(options),
         [paragraph(f"Adding gives the sum. {{note}}")],
     )
@@ -59,10 +60,13 @@ def source(
     odd: str = "",  # added to the explanation of the variants that draw an odd number
     version: int = 1,
     wrong: bool = False,  # the solver disagrees with some variants
+    two: bool = False,  # each level asks its question in two forms
     lo: tuple[str, ...] = (),
     code: str | None = None,
 ) -> str:
-    return SOURCE.format(skill=skill, odd=odd, version=version, wrong=wrong, lo=lo, code=code)
+    return SOURCE.format(
+        skill=skill, odd=odd, version=version, wrong=wrong, two=two, lo=lo, code=code
+    )
 
 
 def chosen(tree: Tree, skill: str = SKILL) -> list[str]:
@@ -92,9 +96,24 @@ def test_a_failing_template_is_a_named_problem_and_the_rest_is_checked(
     assert compile_packs(tree.root, tree.root / "dist").problems
     assert builds == [1]
 
+
+def test_lock_leaves_the_file_of_a_skill_whose_template_fails(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tree.items(SKILL, [make_item(SKILL)])
+    tree.template(MODULE, source())
     monkeypatch.chdir(tree.root)
+    assert cli.main(["lock", SKILL]) == 0
+    path = tree.directory(SKILL) / "lock.json"
+    locked = path.read_bytes()
+    assert set(json.loads(locked)["templates"]) == {"t1"}
+
+    tree.template(MODULE, source(wrong=True))
+    capsys.readouterr()
     assert cli.main(["lock", SKILL]) == 1
-    assert not (tree.directory(SKILL) / "lock.json").exists()
+    printed = capsys.readouterr()
+    assert "not locked: fix the failing templates first" in printed.out + printed.err
+    assert path.read_bytes() == locked
 
 
 def test_a_template_is_locked_and_a_change_needs_a_new_version(tree: Tree) -> None:
@@ -103,7 +122,7 @@ def test_a_template_is_locked_and_a_change_needs_a_new_version(tree: Tree) -> No
     assert tree.lock(SKILL) == []
     path = tree.directory(SKILL) / "lock.json"
     row = json.loads(path.read_text())["templates"]["t1"]
-    assert (row["version"], row["count"], len(row["digest"])) == (1, 128, 64)
+    assert (row["version"], row["count"], len(row["digest"])) == (1, 2 * engine.COUNT, 64)
 
     tree.template(MODULE, source(odd="Check the sum."))
     refused = f"{SKILL}-t1: output changed; raise VERSION above 1"
@@ -149,6 +168,18 @@ def test_one_variant_of_each_level_needs_an_independent_solve(tree: Tree) -> Non
     assert tree.problems(SKILL) == []
 
 
+def test_each_question_a_level_asks_gets_its_own_solve(tree: Tree) -> None:
+    tree.template(MODULE, source(two=True))
+    assert tree.lock(SKILL) == []
+    built = {item["id"]: item["stem"][0]["text"] for item in templates.variants(SKILL)}
+    asked = [(ident.rsplit("-", 1)[0], built[ident].split()[1]) for ident in chosen(tree)]
+    assert sorted(asked) == [
+        (f"{SKILL}-t1{level}", word) for level in "em" for word in ("do", "is")
+    ]
+    assert tree.solve(SKILL) == []
+    assert tree.problems(SKILL) == []
+
+
 def test_variants_compile_into_the_group_pack_the_same_way_twice(tree: Tree) -> None:
     tree.template(MODULE, source())
     tree.finish(SKILL)
@@ -160,15 +191,15 @@ def test_variants_compile_into_the_group_pack_the_same_way_twice(tree: Tree) -> 
 
     (pack,) = (name for name in outputs[0] if name != "index.js")
     items = payload(outputs[0][pack])["items"]
-    assert len(items) == 128
+    assert len(items) == 2 * engine.COUNT
     assert {json.dumps(item["check"], sort_keys=True) for item in items} == {
         '{"hook": "sat_math.seeded:t1", "kind": "machine"}'
     }
     assert items[0]["origin"] == {"kind": "authored", "author": "sonnet-5.6"}
     pools = payload(outputs[0]["index.js"])["pools"][SKILL]
     assert [(entry["id"], entry["n"]) for entry in pools] == [
-        (f"{SKILL}-t1e", 64),
-        (f"{SKILL}-t1m", 64),
+        (f"{SKILL}-t1e", engine.COUNT),
+        (f"{SKILL}-t1m", engine.COUNT),
     ]
 
 

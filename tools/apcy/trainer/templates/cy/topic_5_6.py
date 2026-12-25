@@ -11,7 +11,7 @@ from random import Random
 from apcy.drills.records import EVIDENCE, RECORDS, SIZE_TASK
 from apcy.trainer import distract
 from apcy.trainer.template import Draft, Template, code, paragraph
-from apcy.trainer.templates.cy._drill import drawn, ranked
+from apcy.trainer.templates.cy._drill import drawn
 from apcy.trainer.templates.cy.solvers import topic_5_6 as solvers
 from apcy.verify.helpers import indicators, logs
 
@@ -25,6 +25,12 @@ ATTACKS = {
     "buffer overflow": "A buffer overflow attempt shows as a request at or above the "
     "oversized cutoff.",
     "no indicator": "One part of this record does point to an attack.",
+}
+# The drill's three clues, in words a student knows.
+CLUES = {
+    "quote and database keyword": "a quote and a database keyword",
+    "script tag": "a script tag",
+    "parent step in a GET request": "a step up to the parent folder (..) in a GET request",
 }
 RECORD_NOTE = (
     "The first line shows the method, redacted path, response status and response bytes. The "
@@ -44,83 +50,116 @@ def _record(text: str):
     return body, line, info, task
 
 
-def _misdistances(size: int, response: int) -> tuple[list, list]:
-    """Wrong distances from the oversized cutoff as (bytes, feedback): misreadings, then slips
-    in the subtraction for when those are all on one side."""
-    cutoff, normal = indicators.OVERSIZED, indicators.NORMAL_LIMIT
-    amount = abs(cutoff - size)
-    misread = [
-        (abs(cutoff - response), "This uses the response size, not request_bytes."),
-        (abs(size - normal), f"{normal:,} is the ordinary limit, not the oversized cutoff."),
-        (size, "That is the size of the request itself, not its distance from the cutoff."),
-        (cutoff + size, "This adds the two sizes. A distance is their difference."),
-    ]
-    slips = [
-        (amount + slip, f"Check the subtraction of {size:,} and {cutoff:,}.")
-        for slip in (-1000, -100, 100, 1000)
-        if amount + slip > 0
-    ]
-    return misread, slips
+def _rule_and(ask: str) -> str:
+    return (
+        f"Ordinary requests here stay below {indicators.NORMAL_LIMIT:,} bytes, and a request of "
+        f"{indicators.OVERSIZED:,} bytes or more is oversized. {ask}"
+    )
 
 
-def _size(rng: Random) -> Draft:
-    rank = rng.randint(1, 4)  # of the key's distance among the four offered
-    cutoff = indicators.OVERSIZED
-
-    def sizes(text: str) -> tuple[int, int]:
-        _, line, info, _ = _record(text)
-        return int(info.rsplit("=", 1)[1]), int(line.rsplit(" ", 1)[1])
+def _sized(rng: Random, oversized: bool) -> tuple[str, str, int, int, str]:
+    """A record with no other sign: its two lines, request size, response size and status."""
 
     def fits(text: str, _) -> bool:
-        if not text.endswith(SIZE_TASK):
-            return False
-        size, response = sizes(text)
-        return ranked(rng, rank, abs(cutoff - size), *_misdistances(size, response)) is not None
+        _, _, info, task = _record(text)
+        size = int(info.rsplit("=", 1)[1])
+        return task == SIZE_TASK and (size >= indicators.OVERSIZED) == oversized
 
-    # The drill's solver reports the task in its answer, so filter on the text.
-    text, solution = drawn(rng, RECORDS["request-class"], fits)
-    body = _record(text)[0]
-    size, response = sizes(text)
-    amount, relation = re.fullmatch(
-        r"([\d,]+) bytes — (below|at|above) the cutoff", solution.answer
-    ).groups()
-    amount = int(amount.replace(",", ""))
+    text, _ = drawn(rng, RECORDS["request-class"], fits)
+    body, line, info, _ = _record(text)
+    status, response = line.rsplit(" ", 2)[1:]
+    return body, info, int(info.rsplit("=", 1)[1]), int(response), status
 
-    def claim(gap: int, way: str) -> str:
-        return f"{gap:,} bytes {way} the cutoff"
 
-    # With the key, two options say above and two below, so neither has a majority.
-    same = "below" if relation == "below" else "above"
-    other = "above" if same == "below" else "below"
-    ways = rng.sample((same, other, other), 3)
-    wrong = ranked(rng, rank, amount, *_misdistances(size, response))
+def _oversized(rng: Random) -> Draft:
+    """Easy: is the request oversized, and which number says so."""
+    body, _, size, response, _ = _sized(rng, rng.random() < 0.5)
+
+    def claim(verdict: bool, number: str) -> str:
+        return f"{'Yes' if verdict else 'No'}: {number}"
+
+    asked = f"request_bytes is {size:,}"
+    sent_back = f"the response is {response:,} bytes"
+    truth = size >= indicators.OVERSIZED
+    relation = "at least" if truth else "below"
     mistakes = [
-        (
-            claim(gap, way),
-            feedback
-            if way == same
-            else f"{feedback} Check which is larger, the request size or {cutoff:,}.",
-        )
-        for (gap, feedback), way in zip(wrong, ways)
+        (claim(not truth, asked), f"{size:,} is {relation} {indicators.OVERSIZED:,}."),
+        (claim(truth, sent_back), "The response size is what came back, not what was asked."),
+        (claim(not truth, sent_back), "The limit is on the request, not on the response."),
     ]
     return Draft(
         stem=[
             paragraph(RECORD_NOTE),
             code(body),
-            paragraph(
-                f"Ordinary requests here stay below {indicators.NORMAL_LIMIT:,} bytes, and a "
-                f"request of {cutoff:,} bytes or more is oversized. How far is this request from "
-                "the oversized cutoff?"
-            ),
+            paragraph(_rule_and("Is this request oversized, and which number settles it?")),
         ],
         answer=distract.choices(
-            claim(amount, relation),
+            claim(truth, asked),
             mistakes,
-            why=f"request_bytes is {size:,}, which is {amount:,} from {cutoff:,}.",
+            why=f"{size:,} is {relation} {indicators.OVERSIZED:,}.",
         ),
-        explanation=f"request_bytes is {size:,} and the cutoff is {cutoff:,}: "
-        f"{claim(amount, relation)}.",
-        identity=f"size {size} {response}",
+        explanation=f"request_bytes is the size of the request: {size:,}, which is {relation} "
+        f"{indicators.OVERSIZED:,}.",
+        identity=f"oversized {size} {response}",
+    )
+
+
+def _shows(rng: Random) -> Draft:
+    """Easy: what in the record shows that the request is oversized."""
+    body, info, size, response, status = _sized(rng, True)
+    field = re.match(r"field=(\w+)", info)[1]
+    words = len(info.split("[")[1].split("]")[0].split(", "))
+    return Draft(
+        stem=[
+            paragraph(RECORD_NOTE),
+            code(body),
+            paragraph(_rule_and("This request is oversized. What in the record shows that?")),
+        ],
+        answer=distract.choices(
+            f"request_bytes, {size:,}",
+            [
+                (
+                    f"The response size, {response:,}",
+                    "That is what came back, not the request.",
+                ),
+                (f"The status code, {status}", "A status code reports the result, not a size."),
+                (
+                    f"The number of words in the {field} value, {words}",
+                    "The limit counts bytes of the whole request, not words in one field.",
+                ),
+            ],
+            why="request_bytes is the size of the request.",
+        ),
+        explanation=f"request_bytes is {size:,}, at least {indicators.OVERSIZED:,}.",
+        identity=f"shows {size} {response}",
+    )
+
+
+def _which(rng: Random) -> Draft:
+    """Easy: which of two requests breaks the limit."""
+    over = rng.choice(((True, False), (False, True), (True, True), (False, False)))
+    records = [_sized(rng, big) for big in over]
+    names = {
+        (True, False): "Request 1",
+        (False, True): "Request 2",
+        (True, True): "Both requests",
+        (False, False): "Neither request",
+    }
+    sizes = " and ".join(f"{size:,}" for _, _, size, _, _ in records)
+    why = f"The request_bytes values are {sizes}; the cutoff is {indicators.OVERSIZED:,}."
+    return Draft(
+        stem=[
+            paragraph(RECORD_NOTE),
+            code("\n".join(f"Request {n}\n{row[0]}" for n, row in enumerate(records, 1))),
+            paragraph(_rule_and("Which of these requests is oversized?")),
+        ],
+        answer=distract.choices(
+            names[over],
+            [(name, why) for shape, name in names.items() if shape != over],
+            why=why,
+        ),
+        explanation=why,
+        identity=f"which {sizes}",
     )
 
 
@@ -145,6 +184,8 @@ def _attack(rng: Random) -> Draft:
     text, solution = drawn(rng, RECORDS["request-class"], keep)
     body = _record(text)[0]
     label, reason = _indicated(body)
+    size = body.rsplit("=", 1)[1]
+    reason = reason.replace(f" {size} bytes", f" {int(size):,} bytes")
     others = [name for name in ATTACKS if name != label and name != "no indicator"]
     rng.shuffle(others)
     if label != "no indicator" and len(others) == 3:
@@ -176,18 +217,19 @@ def _evidence(rng: Random) -> Draft:
     text, solution = drawn(rng, RECORDS["request-class"], keep)
     body, _, info, _ = _record(text)
     field = re.match(r"field=(\w+)", info)[1]
-    location, clue = solution.answer.split(" — ")
+    location, found = solution.answer.split(" — ")
+    clue = CLUES[found]
     elsewhere = "request path" if location != "request path" else f"{field} value"
 
     def claim(where: str, what: str) -> str:
         return f"The {where}: {what}"
 
-    clues = [other for _, other in EVIDENCE.values() if other != clue]
+    clues = [CLUES[other] for _, other in EVIDENCE.values() if other != found]
     mistakes = [
         (claim(elsewhere, clue), f"Look again: that clue is in the {location}."),
-        (claim(location, clues[0]), f"The record has no {clues[0]}."),
-        (claim(location, clues[1]), f"The record has no {clues[1]}."),
-        (claim(elsewhere, clues[0]), f"The record has no {clues[0]}."),
+        (claim(location, clues[0]), f"The record does not have {clues[0]}."),
+        (claim(location, clues[1]), f"The record does not have {clues[1]}."),
+        (claim(elsewhere, clues[0]), f"The record does not have {clues[0]}."),
     ]
     return Draft(
         stem=[
@@ -204,7 +246,9 @@ def _evidence(rng: Random) -> Draft:
 
 
 def request(rng: Random, level: str) -> Draft:
-    return {"easy": _size, "medium": _attack, "hard": _evidence}[level](rng)
+    if level == "easy":
+        return rng.choice((_oversized, _shows, _which))(rng)
+    return (_attack if level == "medium" else _evidence)(rng)
 
 
 TEMPLATES = [

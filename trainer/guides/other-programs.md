@@ -32,4 +32,4 @@ Typed answers replace `options` with `accept` and `near: [{value, feedback}]`. `
 
 **SAT Math.** Use `entry: sat` for typed answers. Distractors come from real slips: sign, order of operations, answering for the wrong variable.
 
-**A template is unnatural** when the point is a judgement, there are fewer than 64 honestly different versions, variants would differ only in names, or the checker could only repeat the generator's method. Then write by hand to the larger total. Templates: ADR section 3.4; TE0.8 extends this guide.
+**A template is unnatural** when the point is a judgement, there are fewer than 40 honestly different versions, variants would differ only in names, or the checker could only repeat the generator's method. Then write by hand to the larger total. Templates: ADR section 3.4; TE0.8 extends this guide.

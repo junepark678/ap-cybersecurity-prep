@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from itertools import combinations
 
-from apcy.trainer.template import Printed
+from apcy.trainer.template import Printed, plain_text
 
 WEIGHTS = (("r", 4), ("w", 2), ("x", 1))
 CLASSES = ("owner", "group", "other")
@@ -88,18 +88,24 @@ def change(q: Printed) -> str:
     return "-" + "".join(map(_triplet, rights))
 
 
-def access(q: Printed) -> str:
+def _classes(words: str) -> set[str]:
+    """The classes an option names: "group alone", or "owner, group and other"."""
+    one = r"(?:owner|group|other)"
+    if not re.fullmatch(rf"{one} alone|{one}(?:, {one})* and {one}", words):
+        raise ValueError(f"not a list of classes: {words}")
+    return set(re.findall(one, words))
+
+
+def access(q: Printed):
     lines = _block(q).splitlines()
     rights, owner, group = _listing(lines[0])
     if len(lines) == 1:
         question = q.stem[0]["text"]
         action = re.match(r"Which classes can (read|write|execute) ", question)[1]
-        names = [
+        names = {
             name for name, held in zip(CLASSES, rights) if action[:1].replace("e", "x") in held
-        ]
-        if len(names) == 1:
-            return f"{names[0]} alone"
-        return f"{', '.join(names[:-1])} and {names[-1]}"
+        }
+        return [i for i, content in q.options if _classes(plain_text(content)) == names]
     words = lines[1].split()
     if words[0] != "Caller" or words[2] != "groups":
         raise ValueError("expected a caller and their groups")

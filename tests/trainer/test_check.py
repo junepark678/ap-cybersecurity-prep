@@ -15,7 +15,7 @@ from typing import Any
 import pytest
 from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
-from apcy.trainer import templates
+from apcy.trainer import template, templates
 from apcy.trainer.check import check
 from apcy.yamlio import load_yaml
 from conftest import ROOT, Tree, make_item, paragraph, words
@@ -581,7 +581,7 @@ def draw(rng, level):
 
 
 def solve(q):
-    return next(ident for ident, content in q.options if list(content) == OPTIONS[0])
+    return [ident for ident, content in q.options if list(content) == OPTIONS[0]]
 
 
 TEMPLATES = [
@@ -609,7 +609,7 @@ def test_variants_are_compared_with_the_mocks_and_not_each_other(mocked: Tree) -
         (mocked.root / "templates/cy/copied.py").unlink()
     near = [line for line in report.problems if "near-duplicate" in line]
     assert all(f"of mock exams {mock_id}" in line for line in near), near
-    assert len({re.search(rf"{skill}-t1e-\d{{3}}", line)[0] for line in near}) == 64
+    assert len({re.search(rf"{skill}-t1e-\d{{3}}", line)[0] for line in near}) == template.COUNT
 
 
 GENERIC = [

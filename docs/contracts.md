@@ -1219,11 +1219,13 @@ An id is shipped once it is in `lock.json` on the main branch. The solve sheet p
 
 ### Template variants
 
-The variants of the templates in `tools/apcy/trainer/templates/` join their skill as items `<skill>-t<k><e|m|h>-<001..064>`, with `rev` the template's `VERSION`. `check` reads the safety, registry, broken-text, answer, option-letter and style rules over every variant, and compares every variant with the mocks but with no other Trainer item. A template with a failing variant gives none: `check` names the fault, and `lock` refuses the skill.
+The variants of the templates in `tools/apcy/trainer/templates/` join their skill as items `<skill>-t<k><e|m|h>-<001..040>`, with `rev` the template's `VERSION`. A level has 40 variants, or as many as the template declares, never more. `check` reads the safety, registry, broken-text, answer, option-letter and style rules over every variant, and compares every variant with the mocks but with no other Trainer item. A template with a failing variant gives none: `check` names the fault, and `lock` refuses the skill.
+
+A template's solver returns the value of the answer or, for choices, a list of option ids. Options in words, which are those that are not a number, a formula, an equation or plain arithmetic, are each judged by the solver, which returns the ids it finds right; the engine refuses the variant unless exactly one comes back and it is the key. No two options may come to the same value once simple arithmetic is worked out (`2^10`, `2 × 2^9`, `1,024`).
 
 `lock.json` holds `version`, `count` and `digest` of each template under `templates`. Output that changes needs a higher `VERSION`.
 
-`solve-sheet` asks one variant of each level of each template: the one whose `[id, rev]` has the smallest SHA-256. Its `review.yaml` row has the shape above, with the variant in `item` and the version in `rev`. A row counts only for that version, so raising `VERSION` asks for new solves. The template names its author in `Template.author`, and the solver must be of another model line.
+`solve-sheet` asks one variant for each level of each template and each question the level asks, told apart by the last paragraph of the stem (or, without one, its last formula) with the numbers blanked. Of those that ask it, the one whose `[id, rev]` has the smallest SHA-256 is taken. Its `review.yaml` row has the shape above, with the variant in `item` and the version in `rev`. A row counts only for that version, so raising `VERSION` asks for new solves. The template names its author in `Template.author`, and the solver must be of another model line.
 
 ## Review ledger
 

@@ -1,6 +1,6 @@
 """`apcy trainer`: check, lock, solve, measure and compile Trainer content.
 
-Adding a command (the template engine adds `templates` this way): write a module with
+Adding a command: write a module with
 
     def configure(commands):
         parser = commands.add_parser("templates", help="...")

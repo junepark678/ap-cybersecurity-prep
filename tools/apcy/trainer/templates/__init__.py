@@ -2,7 +2,7 @@
 
 `variants(skill)` returns every variant of every template of one skill, in id order, each a mapping
 in the item shape of `schemas/trainer-item.schema.json` (without the top-level `skill`): `id` is
-`<skill>-t<k><e|m|h>-<001..064>` and `rev` is the template's `VERSION`. The same template version
+`<skill>-t<k><e|m|h>-<001..040>` and `rev` is the template's `VERSION`. The same template version
 gives the same mappings on every run. A skill without templates gives an empty list.
 
 A template with a variant that fails gives no variants at all; `failures()` names each fault, and
