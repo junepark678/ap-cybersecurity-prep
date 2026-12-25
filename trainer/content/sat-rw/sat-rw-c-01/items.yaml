@@ -1770,7 +1770,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The engineer has passed the plans for the new boathouse with one reservation. The drawings go to the builder on Monday exactly as they stand. Her covering note says only that no digging is to begin on the river side until the soil there has been tested. She adds that she has no worry about that ground herself, having built on it twice, but that the county requires the test."}]
+  passage: [{type: paragraph, text: "The engineer has passed the plans for the boathouse with one reservation. The drawings stand as they are, but no digging is to begin until the soil by the river has been tested. She has no worry about that ground herself, having built on it twice; the county requires the test."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “reservation” most nearly mean?"}]
   answer:
     kind: choice
@@ -2022,7 +2022,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "For a week after the barge sank at its mooring, volunteers waded out at low water to ______ what they could. They came back with two anchors, a chest of tools and most of the brass fittings. The hull stayed in the mud."}]
+  passage: [{type: paragraph, text: "For a week after the old barge sank at its mooring below the mill, volunteers waded out whenever the river was low to ______ what they could. They had barely an hour each time, the water was bitterly cold and the mud pulled at their boots. Still, they came back with two anchors, a chest of tools, a tin box of account books and most of the brass fittings. The hull, far too heavy to move, stayed in the mud."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2400,7 +2400,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "For one evening, at their father’s seventieth birthday, the two sisters managed a ______. They passed each other dishes, laughed at the same old story about the goat and spoke of nothing that needed a surveyor, a roofer or a bank. An aunt, much moved, told them on the doorstep how good it was to see all that behind them. The first message about the sale of the house reached the younger sister’s telephone before seven the next morning."}]
+  passage: [{type: paragraph, text: "For one evening, at their father’s birthday, the two sisters managed a ______. They laughed at the old story about the goat and kept off everything to do with the house, and an aunt said how good it was to see all that behind them. The first message about selling it arrived before seven next morning."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice

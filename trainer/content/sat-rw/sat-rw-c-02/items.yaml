@@ -1464,7 +1464,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "At six in the morning our harbor wall belongs to two old men with fishing rods. By noon they have gone, and people from the offices sit along it with their lunches, their feet over the water. After school the far end is taken by boys daring one another to jump. When the lamps come on, it passes to couples, who notice nobody."}]
+  passage: [{type: paragraph, text: "At six in the morning our harbor wall belongs to two old men with fishing rods, who say little to each other and less to anyone else. By noon they have gone, and people from the offices along the quay sit there with their lunches, their feet over the water. After school the far end is taken by boys daring one another to jump in. When the lamps come on, the whole length of it passes to couples, who notice nobody at all."}]
   stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
   answer:
     kind: choice
@@ -1968,7 +1968,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A bookshop set a card reading “our best seller” beside a travel guide that had until then sold only middling well, and its sales rose by a third. It is easy to smile at buyers who follow a crowd that was never there. But a stranger to a shelf has little to go on, and what other people choose is usually worth knowing. The fault, if there is one, lies with whoever wrote the card."}]
+  passage: [{type: paragraph, text: "A bookshop put a card reading “our best seller” beside a slow travel guide, and its sales rose by a third. It is easy to smile at buyers who follow a crowd that was never there. But a stranger to a shelf has little to go on. The fault, if there is one, lies with whoever wrote the card."}]
   stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The fault, if there” in the text as a whole?"}]
   answer:
     kind: choice
