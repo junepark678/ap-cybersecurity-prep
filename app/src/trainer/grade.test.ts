@@ -45,6 +45,11 @@ describe('plain numbers', () => {
     for (const given of ['1.23299', '1.23501', '-1.234']) expect(status(answer, given), given).toBe('wrong');
     expect(status(numeric({ accept: ['-2/3'], tolerance: '0.001' }), '-0.667')).toBe('right');
   });
+  it('reads U+2212 as a minus sign', () => {
+    const answer = numeric({ accept: ['-3/2'] });
+    for (const given of ['\u22123/2', '\u22121.5', ' \u22121.5 ']) expect(gradeAnswer(answer, given), given).toEqual(right);
+    expect(status(numeric(), '\u22121.5')).toBe('wrong');
+  });
   it('takes any of several accepted values', () => {
     expect(status(numeric({ accept: ['2', '-2'] }), '-2')).toBe('right');
   });
@@ -82,6 +87,10 @@ describe('short answers', () => {
     ['space', '  deny   in tcp 23 ', 'right'], ['space', 'Deny in tcp 23', 'wrong'], ['space', 'denyintcp23', 'wrong']
   ] as const)('normalize %s: %j is %s', (normalize, given, expected) => {
     expect(status(short({ normalize }), given)).toBe(expected);
+  });
+  it.each(['exact', 'case', 'space'] as const)('normalize %s: trims the ends, and records nothing for a blank', normalize => {
+    expect(gradeAnswer(short({ normalize }), ' deny in tcp 23 \n')).toEqual(right);
+    for (const given of ['', '   ', '\t\n']) expect(gradeAnswer(short({ normalize }), given)).toEqual({ status: 'not-a-number' });
   });
   it('returns the feedback of a near value, matched the same way', () => {
     const answer = short({ normalize: 'space', near: [{ value: 'allow in tcp 23', feedback: 'That rule permits the traffic.', trap: 'wrong-action' }] });

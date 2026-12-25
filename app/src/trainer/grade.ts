@@ -8,7 +8,8 @@ export const PLAIN_LIMIT = 16;
 
 /**
  * `feedback` and `trap` are those of the chosen option, or of the `near` value a typed response matched.
- * `not-a-number`: the text cannot be read, so it is neither right nor wrong and nothing is recorded.
+ * `not-a-number`: the text cannot be read as a number, or a short answer is blank. It is neither right nor wrong and
+ * nothing is recorded.
  */
 export type Grade =
   | { status: 'right' | 'wrong'; feedback: string | null; trap: string | null }
@@ -35,7 +36,7 @@ function judge(answer: Typed, matches: (value: string) => boolean): Grade {
 const NORMALIZE = {
   exact: (text: string) => text,
   case: (text: string) => text.toLowerCase(),
-  space: (text: string) => text.trim().replace(/\s+/g, ' ')
+  space: (text: string) => text.replace(/\s+/g, ' ')
 };
 
 /** `given` is an option id, the typed text, or null for "I don't know", which is wrong. */
@@ -47,8 +48,10 @@ export function gradeAnswer(answer: Answer, given: string | null): Grade {
     return { status: option.correct ? 'right' : 'wrong', feedback: option.feedback, trap: option.trap ?? null };
   }
   if (answer.kind === 'short') {
-    const normalize = NORMALIZE[answer.normalize];
+    // A phone keyboard adds a space after a word, so the ends are trimmed in every mode.
+    const normalize = (text: string) => NORMALIZE[answer.normalize](text.trim());
     const response = normalize(given);
+    if (!response) return NOT_A_NUMBER;
     return judge(answer, value => normalize(value) === response);
   }
   if (answer.entry === 'sat') {
@@ -56,8 +59,8 @@ export function gradeAnswer(answer: Answer, given: string | null): Grade {
     if (entry === 'blank' || entry === 'invalid') return NOT_A_NUMBER;
     return judge(answer, value => gradeEntry(given, value) === 'correct');
   }
-  // Spaces around a number are a keyboard's habit, not part of it.
-  const text = given.trim();
+  // Spaces around a number are a keyboard's habit, not part of it, and U+2212 is the minus sign some keyboards type.
+  const text = given.trim().replace(/\u2212/g, '-');
   const response = text.length <= PLAIN_LIMIT ? keyValue(text) : null;
   if (!response) return NOT_A_NUMBER;
   const [tolerance] = keyValues(answer.tolerance ?? '0');

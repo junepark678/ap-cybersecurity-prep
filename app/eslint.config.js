@@ -52,9 +52,9 @@ export default [{
   // sections 2.4 and 3.8): no rounding that may differ, no locale and no clock of their own.
   files: ['src/trainer/{model,grade,explain}.ts'],
   rules: {
-    'no-restricted-globals': ['error', 'Date', 'Intl', 'performance', 'globalThis', 'window', 'self'],
+    'no-restricted-globals': ['error', 'Date', 'Intl', 'performance', 'crypto', 'globalThis', 'window', 'self'],
     'no-restricted-properties': ['error',
-      ...['exp', 'expm1', 'log', 'log2', 'log10', 'log1p', 'pow', 'random'].map(property => ({ object: 'Math', property })),
+      { object: 'Math', allowProperties: ['max', 'min', 'abs', 'floor', 'round', 'trunc'] },
       ...['localeCompare', 'toLocaleString', 'toLocaleDateString', 'toLocaleTimeString', 'toLocaleLowerCase',
         'toLocaleUpperCase'].map(property => ({ property }))
     ],

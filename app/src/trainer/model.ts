@@ -70,7 +70,8 @@ function count(tally: Tally, t: number, d: Difficulty, ok: boolean, mock: boolea
 }
 
 const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
-// `(t, id)`, and for two lines of one id the order of the merge, `(t, dev, line)`, so that the first one is the record.
+// `(t, id)`, then `dev` and the line, so that of two lines with one id the one the merge keeps, the smallest
+// `(t, dev, line)`, comes first.
 const order = (a: Line, b: Line): number => a.t - b.t || compare(a.id, b.id) || compare(a.dev, b.dev) || compare(a.raw, b.raw);
 
 const band = (n: number, strength: number): Band =>
@@ -88,7 +89,11 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   const ended = new Set<string>();
   const flagged = new Set<string>();
   let prefs: Prefs | null = null;
+  const ids = new Set<string>();
   for (const line of [...lines].sort(order)) {
+    // A record counts once by its id, whatever its type: every line of an id after the first is skipped.
+    if (ids.has(line.id)) continue;
+    ids.add(line.id);
     if (line.v !== 1 || !READ.has(line.type)) continue;
     const record = JSON.parse(line.raw) as TrainerEvent;
     records.push({ line, record });
@@ -119,7 +124,6 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   const recent: Program[] = [];
   /** The items each set has an answer to: one answer per showing. */
   const shown = new Map<string, Set<string>>();
-  const evidence = new Set<string>();
   for (const { line, record } of records) {
     if (record.type === 'answer') {
       const { set, item, rev, skill, d, ok, why } = record;
@@ -138,9 +142,6 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
       if (!tally || again || covered(skill, line) || voided.has(item) || voided.has(`${item}@${rev}`)) continue;
       count(tally, line.t, d, ok, false);
     } else if (record.type === 'evidence') {
-      // One question of one mock counts once, however often it was imported.
-      if (evidence.has(line.id)) continue;
-      evidence.add(line.id);
       const tally = tallies.get(record.skill);
       if (tally && !covered(record.skill, line)) count(tally, line.t, record.d, record.ok, true);
     }
