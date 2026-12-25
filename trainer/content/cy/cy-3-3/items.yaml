@@ -1,0 +1,250 @@
+schema_version: 1
+skill: cy-3-3
+items:
+- id: cy-3-3-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A museum is splitting its network into four segments, each behind its own firewall rules:'
+  - type: list
+    style: unordered
+    items:
+    - 'Amber: visitor Wi-Fi in the galleries'
+    - 'Birch: the public website that sells tickets'
+    - 'Cedar: donor records and card payments'
+    - 'Dune: screens that show the day’s events'
+  stem:
+  - type: paragraph
+    text: Which segment should be the hardest to get into?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Amber
+      feedback: Visitors are meant to join it. Its rules should keep them from other segments more than
+        keep them out.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Birch
+      feedback: The public has to reach it to buy tickets, so it cannot be the most closed.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Cedar
+      feedback: This segment holds the data whose loss or change would hurt people most, so its rules
+        should admit the least.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Dune
+      feedback: It shows information meant to be seen, so there is less to protect.
+  explanation:
+  - type: paragraph
+    text: 'Segments can have different rules. Set each by what its data and services need: the records
+      about people and money call for the tightest.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A sports club moves its card terminals into their own segment, with no traffic allowed between
+      it and the members’ Wi-Fi. Devices on that Wi-Fi can still reach one another. Later a member’s laptop
+      on it is infected with a worm.
+  stem:
+  - type: paragraph
+    text: Over the network, what can the worm still reach from that laptop?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The card terminals, but not other members’ laptops
+      feedback: This is backward. The terminals are behind the new boundary, and the other laptops are
+        beside the infected one.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Other members’ laptops, but not the card terminals
+      feedback: The boundary stands between the two segments. Devices on the same side of it are as reachable
+        as before.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Other members’ laptops and the card terminals too
+      feedback: No traffic is allowed between the two segments, so the terminals are cut off from the
+        laptop.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither other members’ laptops nor the card terminals
+      feedback: Segmentation does not isolate each device. It limits the worm to the segment it is in.
+  explanation:
+  - type: paragraph
+    text: A segment contains an attack to itself. It protects what is outside, and does nothing between
+      the devices inside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A garden center hosts its own shop website, which reads orders from a database that the public
+      does not connect to. Staff open shared files from a server while in the office. A technician drafts
+      this layout:'
+  - type: table
+    columns:
+    - Device
+    - Segment
+    rows:
+    - - Shop website server
+      - screened subnet
+    - - Order database
+      - internal network
+    - - Staff file server
+      - screened subnet
+    - - Customer Wi-Fi
+      - guest segment
+  stem:
+  - type: paragraph
+    text: Which placement should change?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The shop website server
+      feedback: It serves the public, which is what a screened subnet is for. Moving it inside would bring
+        outside visitors inside.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The order database
+      feedback: The website reads from it, but that does not make it public-facing. A firewall rule can
+        let the website ask.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The staff file server
+      feedback: It serves staff inside the building, so nothing about it needs the more exposed zone.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The customer Wi-Fi
+      feedback: A segment of its own keeps customers’ devices away from the center’s systems.
+  explanation:
+  - type: paragraph
+    text: A screened subnet (DMZ) is for what the public must reach. Staff files are not, so they belong
+      on the internal network.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A café’s self-order tablet and its tills have separate address ranges, but both are on one VLAN.
+      The router denies traffic from the tablet range to the till range.
+  - type: list
+    style: unordered
+    items:
+    - 'Tablet: 10.63.40.8, in 10.63.40.0/24'
+    - 'Till: 10.63.30.5, in 10.63.30.0/24'
+  - type: paragraph
+    text: An intruder took over the tablet, gave it the address 10.63.30.250 and connected to the till.
+  stem:
+  - type: paragraph
+    text: Why did the router’s rule not stop the connection?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The router saw a source outside the tablet range and allowed it
+      feedback: Traffic between two addresses in one range is not sent to the router, so the router saw
+        nothing to judge.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The switch took a new IP address because port security was off
+      feedback: Port security limits hardware (MAC) addresses on a port. It does not control which IP
+        address a device gives itself.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The router does not filter for devices outside a screened subnet
+      feedback: A router can filter between any ranges. A screened subnet is a place for public-facing
+        servers.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The traffic stayed on the VLAN and skipped the router
+      feedback: With an address in the till’s own range, the tablet sends straight to the till across
+        the shared VLAN, and the router is never asked.
+  explanation:
+  - type: paragraph
+    text: Separate address ranges put the router between devices only while each keeps its own address.
+      A VLAN boundary would have kept the tablet apart whatever address it claimed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

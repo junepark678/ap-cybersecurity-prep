@@ -1,0 +1,252 @@
+schema_version: 1
+skill: cy-3-2
+items:
+- id: cy-3-2-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A visitor to a freight depot plugged a laptop into a spare wall socket in the loading bay and
+      reached the dispatch server.
+  stem:
+  - type: paragraph
+    text: Which policy requirement, had it been enforced, would have blocked this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep visitor Wi-Fi apart from staff devices
+      feedback: The visitor used a cable. A rule about the wireless networks does not touch a wall socket.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Shut down switch ports that are not in use
+      feedback: A spare socket leads to a switch port. With that port off, the laptop gets no link at
+        all.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Accept router changes from the management network
+      feedback: This guards who may reconfigure the router. The visitor changed nothing on it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Remove a leaver’s VPN access on their last day
+      feedback: This covers former staff who connect from elsewhere. The visitor was inside the building.
+  explanation:
+  - type: paragraph
+    text: The way in was a live, unused socket. A switch security policy closes that by shutting ports
+      that nothing should be connected to.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A dental office’s access point sits in the front window. Its network is strong in the parking
+      lot outside and weak at the back desk, where staff need it.
+  stem:
+  - type: paragraph
+    text: Which single change helps with both problems?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Aim the antenna from the window toward the back desk
+      feedback: Direction moves the signal from where nobody should use it to where staff do.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Raise the access point’s transmit power to its maximum
+      feedback: More power helps the back desk, but it also carries the network farther into the parking
+        lot.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Lower the access point’s transmit power by half
+      feedback: Less power trims the spill outside, but the back desk already has too little.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn off the access point’s beacon frame broadcasts
+      feedback: This makes the network harder to discover. The signal reaches the same places at the same
+        strength.
+  explanation:
+  - type: paragraph
+    text: The two complaints are about where the signal goes. Strength raises or lowers it everywhere,
+      while aim shifts it from one side to the other.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'Router security policy at a college:'
+  - type: list
+    style: unordered
+    items:
+    - Changes are accepted from the management network, 10.63.9.0/24
+    - Each change is recorded in the central log, on syslog-63
+    - Firmware is a release the vendor still supports
+    - Telnet is turned off
+  - type: table
+    columns:
+    - Audit item
+    - Found
+    rows:
+    - - Last change made from
+      - 10.63.9.214
+    - - Change recorded on
+      - router, syslog-63
+    - - Firmware release
+      - '7.4 (newest: 8.1)'
+    - - Vendor still supports
+      - 7.x and 8.x
+    - - Telnet
+      - 'off'
+  stem:
+  - type: paragraph
+    text: Which requirement does the audit show the router failing?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The one on where changes come from
+      feedback: 10.63.9.214 shares the first three numbers of 10.63.9.0/24, so it is on the management
+        network.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The one on recording changes
+      feedback: A copy on the router does no harm. The policy asks for the central log to have it, and
+        syslog-63 does.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The one on firmware
+      feedback: The policy asks for a supported release, not the newest, and the vendor still supports
+        7.x.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: It fails no requirement
+      feedback: The source is inside the /24, the central log has the change, release 7.4 is supported
+        and Telnet is off.
+  explanation:
+  - type: paragraph
+    text: Check each line as written. A high last number, a second copy of a log and a release behind
+      the newest can look wrong, yet none of them breaks the wording.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A sports arena’s staff reach its network from home over a VPN, each with their own account,
+      or on site over staff Wi-Fi, with one password they share. The arena disables a leaver’s accounts
+      on their last day. A technician (account rpym) left on Friday; RP-LAPTOP is their own laptop.
+  - type: log
+    rows:
+    - n: 1
+      text: 'Fri 17:00 vpn-gw: account rpym disabled'
+    - n: 2
+      text: 'Mon 09:12 arena-ap: RP-LAPTOP joined staff Wi-Fi'
+    - n: 3
+      text: 'Mon 09:13 dhcp-63: 10.63.4.77 leased to RP-LAPTOP'
+    - n: 4
+      text: 'Mon 09:20 vpn-gw: 0 sessions open'
+  stem:
+  - type: paragraph
+    text: Which requirement would have kept that laptop off the network?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: An end to VPN sessions left idle for 15 minutes
+      feedback: The log shows no VPN session. The laptop came in over the Wi-Fi.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An end to broadcasting the staff network’s name
+      feedback: The technician already knew the name, and their laptop could join a hidden network just
+        as well.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: An individual Wi-Fi sign-in for each staff member
+      feedback: Each person’s Wi-Fi access would then end with their account. The shared password outlived
+        the technician’s job.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Removal of VPN access on a person’s last working day
+      feedback: That was done on Friday, and it did not change the Wi-Fi password the technician knew.
+  explanation:
+  - type: paragraph
+    text: Disabling the account closed the road from home. The laptop used the other road, where a password
+      known to everyone on staff is still good after one of them leaves.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

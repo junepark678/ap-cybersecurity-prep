@@ -1,0 +1,224 @@
+schema_version: 1
+skill: cy-4-1
+items:
+- id: cy-4-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A theater’s box office files were erased at 09:00 on opening night. The code that did it had
+      sat on the computer since spring, doing nothing until that date.
+  stem:
+  - type: paragraph
+    text: What kind of malware is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A worm
+      feedback: A worm spreads from machine to machine on its own. Nothing here says the code spread.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A logic bomb
+      feedback: It waited for a set condition, here a date, and then did its damage.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A rootkit
+      feedback: A rootkit controls much of the operating system while hiding. Sitting unnoticed is not
+        enough to make code one.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Ransomware
+      feedback: Ransomware locks files and asks for payment. These were erased, and nothing was demanded.
+  explanation:
+  - type: paragraph
+    text: 'What names this code is its trigger: it stayed idle until the chosen day.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: Left alone at a law office’s reception, a visitor restarted the computer from their own USB
+      stick and read its files without knowing any password.
+  stem:
+  - type: paragraph
+    text: Which weakness made this possible?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Autorun left on for removable drives
+      feedback: Autorun starts a program when a drive is put into a running computer. Here the computer
+        was restarted from the stick.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Local account passwords that are too short
+      feedback: No password was guessed. A longer one would not have been asked for.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Unprotected BIOS or UEFI startup settings
+      feedback: The settings let the machine start from outside media, so the installed system and its
+        sign-in were never in charge.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A host firewall that lacks inbound rules
+      feedback: A firewall filters network traffic. The visitor sat at the machine and used a stick.
+  explanation:
+  - type: paragraph
+    text: Sign-in protection belongs to the installed operating system. Startup firmware runs before it,
+      so who may change the boot choice matters.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A full scan of the files on a veterinary clinic’s computer finds nothing. Yet the computer’s
+      own scripting tool is running commands, held in memory, that arrived from a web page and are contacting
+      an outside address.
+  stem:
+  - type: paragraph
+    text: What kind of malware is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rootkit
+      feedback: A rootkit takes control of the operating system and hides itself. Here an ordinary tool
+        is being misused in plain sight.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Trojan
+      feedback: A trojan is a program that poses as something useful. Nobody installed a disguised program
+        here.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Virus
+      feedback: A virus rides in a file that someone opens or runs. No infected file is involved here.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Fileless malware
+      feedback: It runs in memory and borrows a tool already on the machine, so a scan of saved files
+        has little to find.
+  explanation:
+  - type: paragraph
+    text: 'The two clues go together: nothing saved for the scanner to match, and a built-in tool doing
+      the work from memory.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A parcel depot rates a flaw on its sorting computer High. It can be exploited from the public
+      Wi-Fi, and the computer holds recipients’ addresses and runs the sorting belt. The depot’s rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: could expose sensitive data or disrupt essential work'
+    - 'Low: little harm would result even if it were exploited'
+  stem:
+  - type: paragraph
+    text: Which pair of changes would justify rating it Low?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The addresses move elsewhere, and the belt gets its own controller
+      feedback: Both sources of harm are gone, so little would follow even from a successful attack.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The addresses move elsewhere, and using the flaw now takes rare skill
+      feedback: The belt still depends on this computer, so an attack could still stop essential work.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The belt gets its own controller, and public Wi-Fi is cut off from the computer
+      feedback: The addresses are still there to be exposed. Making an attack less likely does not make
+        it harmless.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Public Wi-Fi is cut off from the computer, and using the flaw now takes rare skill
+      feedback: Both changes make an attack less likely. Low in this rule is about how little harm would
+        result.
+  explanation:
+  - type: paragraph
+    text: Low asks what would be lost if the attack succeeded. The data and the belt each keep that loss
+      serious, so both have to leave.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

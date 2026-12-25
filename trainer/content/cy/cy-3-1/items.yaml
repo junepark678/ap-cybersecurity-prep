@@ -1,0 +1,251 @@
+schema_version: 1
+skill: cy-3-1
+items:
+- id: cy-3-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: Thousands of ping replies a second are reaching a town library’s web server from computers inside
+      the library. The server sent no pings. Patrons cannot load the online catalog.
+  stem:
+  - type: paragraph
+    text: Which attack fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: MAC flooding
+      feedback: MAC flooding fills a switch’s address table with made-up addresses so that it sends frames
+        everywhere. It does not bury one server in ping replies.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: ARP poisoning
+      feedback: ARP poisoning changes which hardware address an IP address points to, to put someone in
+        the middle. It does not set off a flood of replies.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Smurf attack
+      feedback: Replies that the server never asked for, from many devices at once, are what forged pings
+        to a broadcast address produce.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: DNS poisoning
+      feedback: DNS poisoning sends people who look up a name to the wrong place. Here the real server
+        is being swamped.
+  explanation:
+  - type: paragraph
+    text: In a smurf attack, pings go to a broadcast address with the victim’s address forged as the sender.
+      Each device that answers adds to the pile, and the victim can no longer serve its users.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: At closing, staff switched off a winery’s own access points. Its firewall refuses connections
+      that start on the internet. Yet at 22:00, someone in the parking lot was on the staff network over
+      Wi-Fi.
+  stem:
+  - type: paragraph
+    text: What most likely gave them the way in?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A rogue access point plugged into an open network port
+      feedback: A radio link on an internal port puts its user straight onto the staff network, and the
+        traffic never meets the internet firewall.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An evil twin that broadcasts the winery’s network name
+      feedback: An evil twin lures people onto a network that is not the winery’s. It does not put its
+        owner on the staff network.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A cracked password on one of the winery’s access points
+      feedback: The winery’s access points were switched off, so no password could open a connection through
+        them.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A firewall rule that lets staff browse the internet
+      feedback: Letting staff connect out does not give a person in the parking lot a Wi-Fi link into
+        the building.
+  explanation:
+  - type: paragraph
+    text: The connection is by radio, yet the winery’s own radios are off. Something else on the inside
+      is transmitting, and an access point on a live, unguarded wall port also goes around the firewall.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: On a wired office computer, the supplier’s correct web address opens a copy of its sign-in page.
+      The office’s DNS server has 203.0.113.71 on record for that name.
+  - type: table
+    columns:
+    - Who looked up the name
+    - Address given
+    rows:
+    - - Phone on mobile data
+      - 203.0.113.70
+    - - Office computer
+      - 203.0.113.71
+  stem:
+  - type: paragraph
+    text: Which attack explains this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: ARP poisoning
+      feedback: ARP poisoning redirects local traffic by changing which hardware address goes with an
+        IP address. Here the stored name record is what differs.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: DNS poisoning
+      feedback: The office’s DNS server gives a different address for the right name, so browsers that
+        trust it are sent to the copy.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: An evil twin
+      feedback: An evil twin is a false wireless network. This computer is wired, and the wrong answer
+        comes from the office’s own DNS server.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: MAC spoofing
+      feedback: MAC spoofing means posing as another device’s hardware address. It does not change what
+        a name resolves to.
+  explanation:
+  - type: paragraph
+    text: The same name leads to two addresses, and the wrong one is on file at the office’s DNS server.
+      Anything typed into the copy page can be collected, which is the course’s example of credential
+      harvesting.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A hotel rates network weaknesses like this:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: easy to exploit, with serious harm'
+    - 'Moderate: mainly lets someone learn about systems'
+    - 'Low: hard to exploit, with little harm'
+  - type: paragraph
+    text: 'Its three findings:'
+  - type: list
+    style: ordered
+    items:
+    - 'Card terminal cable: needs expert skill and a key to the locked office; could delay one receipt'
+    - 'Lobby screen socket: anyone can plug in; it joins the network that carries bookings unencrypted'
+    - 'Guest Wi-Fi: any guest can list the hotel’s devices and their software versions'
+  stem:
+  - type: paragraph
+    text: Which order runs from the highest rating to the lowest?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 1, then 2, then 3
+      feedback: This puts the card terminal first for its name. Its flaw needs skill and a key, and could
+        only delay a receipt, which is Low.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2, then 1, then 3
+      feedback: The lobby socket is rightly first. A list of devices and versions still outranks a flaw
+        that is hard to use and does little harm.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3, then 2, then 1
+      feedback: A device list helps someone prepare, which is Moderate. An open socket onto unencrypted
+        bookings does serious harm now, which is High.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 2, then 3, then 1
+      feedback: The lobby socket is easy to use and exposes bookings, the device list only informs, and
+        the cable is hard to reach for little gain.
+  explanation:
+  - type: paragraph
+    text: Rate each by the rule, not by what it is attached to. The lobby socket is High, the guests’
+      device list Moderate and the card terminal cable Low.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

@@ -1,0 +1,243 @@
+schema_version: 1
+skill: cy-4-3
+items:
+- id: cy-4-3-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A library’s acceptable use policy permits personal mice and keyboards and forbids personal storage
+      drives. A volunteer plugs the small wireless receiver for their own mouse into a desk computer.
+      It works at once, with nothing to install.
+  stem:
+  - type: paragraph
+    text: How does the policy apply?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Allowed: the volunteer owns it and takes it home'
+      feedback: Owning it is not the test. The same policy forbids drives that volunteers own.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Allowed: it is part of a mouse, not storage'
+      feedback: The receiver does the job of a mouse, which the policy permits, and holds no files to
+        bring in or take away.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Forbidden: it is a personal drive in a USB port'
+      feedback: Sharing a port shape with a drive does not make it one. It stores no files for the user.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Forbidden: it adds unapproved software to the computer'
+      feedback: Nothing was installed, so the policy on added programs does not come into it.
+  explanation:
+  - type: paragraph
+    text: Ask what the thing does. The policy draws its line between input devices and storage.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: The last anti-malware result on a teacher’s laptop is six weeks old. A full scan is set for
+      02:00 each Sunday. The laptop is on through the school day and shut down at other times, and this
+      product does not run a missed scan later.
+  stem:
+  - type: paragraph
+    text: Which change gets the files checked again?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Run the scan nightly at 02:00, not weekly
+      feedback: More scheduled times do not help while the laptop is off at each of them.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the Sunday scan to 23:00
+      feedback: The laptop is on during the school day. Late on a Sunday it is still shut down.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Move the scan to midday on a school day
+      feedback: The scan then falls at a time when the laptop is running.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Update the signature database each hour
+      feedback: Fresh signatures help a scan that runs. This one is not running.
+  explanation:
+  - type: paragraph
+    text: A recurring scan protects only if it happens, so its hour has to be one when the computer is
+      on.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A vendor’s notice about its booking software: “The flaw is fixed in 5.2 and later 5.x releases,
+      and in 6.1 and later 6.x releases.”'
+  - type: table
+    columns:
+    - Computer
+    - Version running
+    rows:
+    - - pos-07
+      - '5.2'
+    - - print-srv
+      - '5.4'
+    - - helpdesk-ws
+      - '6.0'
+    - - vault-ws
+      - '6.3'
+  stem:
+  - type: paragraph
+    text: Which computer still has the flaw?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07
+      feedback: The notice says 5.2 and later, which includes 5.2 itself.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: 5.4 is a later 5.x release than 5.2, so it has the fix.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: vault-ws
+      feedback: 6.3 comes after 6.1 in the 6.x releases.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: helpdesk-ws
+      feedback: It runs a 6.x release from before 6.1, so the fix is not in it.
+  explanation:
+  - type: paragraph
+    text: Each series got its fix at its own release. A version number higher than 5.2 is not enough for
+      a computer on the 6 series.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'Host firewall rules on a veterinary clinic’s server, vet-db:'
+  - type: list
+    style: ordered
+    items:
+    - Allow in, TCP 22, from 10.64.5.10
+    - Allow in, TCP 443, from 10.64.0.0/16
+    - Allow out, TCP 1-1023, to ALL
+    - Deny out, TCP 21, to ALL
+  - type: paragraph
+    text: 'The first matching rule decides each new connection, and a connection that matches no rule
+      is denied. The clinic requires:'
+  - type: list
+    style: unordered
+    items:
+    - Let the help desk, 10.64.5.10, use SSH (TCP 22)
+    - Let staff, 10.64.0.0/16, use HTTPS (TCP 443)
+    - Let no one else open a connection to it
+    - Keep it from sending files by FTP (TCP 21)
+  stem:
+  - type: paragraph
+    text: Which requirement does the list fail to meet?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Keeping it from sending files by FTP
+      feedback: Port 21 lies inside 1-1023, so rule 3 allows the connection and rule 4 is never reached.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Letting the help desk use SSH
+      feedback: Rule 1 matches that source and port and allows it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Letting staff use HTTPS
+      feedback: Rule 2 allows port 443 from the whole staff range.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Letting no one else open a connection
+      feedback: 'No rule is needed to refuse the rest: an incoming connection that matches no rule is
+        denied.'
+  explanation:
+  - type: paragraph
+    text: Rule 4 reads as a block on FTP, but it sits below a broader allow that takes the same traffic
+      first. Moving it above rule 3 would fix the list.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

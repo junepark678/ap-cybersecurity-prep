@@ -1,0 +1,217 @@
+schema_version: 1
+skill: cy-4-2
+items:
+- id: cy-4-2-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: One staff PIN after another went into a bakery’s till until one worked. The till let the person
+      keep trying.
+  stem:
+  - type: paragraph
+    text: Which setting would have cut the guessing off after a few tries?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Minimum length
+      feedback: A longer PIN takes more guesses to find, but the till would still accept try after try.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Maximum age
+      feedback: This makes people change the PIN after some months. It does nothing during an afternoon
+        of guessing.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Password history
+      feedback: This stops people from reusing old secrets. It does not count failed attempts.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Account lockout
+      feedback: It suspends sign-in after a set number of failures, however many guesses the person has
+        left to try.
+  explanation:
+  - type: paragraph
+    text: The weakness was that failures cost nothing. A lockout puts a limit on them.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A thief has a ready-made table that lists millions of common passwords beside the SHA-256 hash
+      of each one.
+  stem:
+  - type: paragraph
+    text: Against which stolen database can the thief use the table directly?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Salted SHA-256 hashes
+      feedback: The salt went into each hash, so a hash of the password alone does not match what is stored.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Unsalted SHA-256 hashes
+      feedback: The stored values are exactly what the table holds, so a match is a simple lookup.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Unsalted SHA-512 hashes
+      feedback: The table was built with SHA-256. SHA-512 gives different, longer digests.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Salted SHA-512 hashes
+      feedback: Both the function and the salt differ from what the table was built with.
+  explanation:
+  - type: paragraph
+    text: 'A precomputed table works when the database was hashed the way the table was: same function,
+      nothing added to the password.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A supplier sends an accounts office two different invoices, one for $900 and one for $9,000,
+      crafted so that both have the same SHA-1 digest.
+  stem:
+  - type: paragraph
+    text: Which property of a secure hash function has failed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Collision resistance
+      feedback: Two different inputs with one digest is a collision, and a sound function makes such a
+        pair impractical to build.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Pre-image resistance
+      feedback: That protects against finding an input for a digest someone else gives you. The supplier
+        chose both inputs.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Fixed output length
+      feedback: Both digests have SHA-1’s usual length. That is how two of them can be equal.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Repeatability
+      feedback: Repeatable means the same input gives the same digest. These are different inputs.
+  explanation:
+  - type: paragraph
+    text: The supplier was free to shape both files until their digests met. That this can be done is
+      why SHA-1 is deprecated.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A thief copied a radio station’s password database and, on their own computer, is brute-forcing
+      one administrator’s salted SHA-256 hash. The password has 8 characters, the minimum when it was
+      set.
+  stem:
+  - type: paragraph
+    text: Which change, made before the theft, would have raised the thief’s work the most?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A lockout after 3 failed sign-ins
+      feedback: Lockout works at the station’s sign-in. Guesses on the thief’s computer never reach it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A longer random salt on each hash
+      feedback: Salts stop shared work and ready-made tables. Against one hash, the thief includes the
+        salt and guesses as before.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: A minimum of 16 characters, not 8
+      feedback: Each added character multiplies the number of candidates, and this adds at least eight
+        of them.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: SHA-512 hashes in place of SHA-256
+      feedback: Each guess may cost somewhat more, but the gain is tiny beside eight extra characters.
+  explanation:
+  - type: paragraph
+    text: Brute force has to cover the whole space of possible passwords. Length grows that space far
+      faster than any change to how one guess is computed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

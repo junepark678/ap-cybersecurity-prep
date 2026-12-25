@@ -1,0 +1,265 @@
+schema_version: 1
+skill: cy-3-5
+items:
+- id: cy-3-5-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A school runs two networks, Kestrelmoor-Staff and Kestrelmoor-Guest, on access points it installed.
+      A technician’s survey finds:'
+  - type: list
+    style: ordered
+    items:
+    - Kestrelmoor-Guest, from a school access point, front hall
+    - Kestrelmoor-Staff, from a school access point, library
+    - Kestrelmoor-Guest, from a device not in the inventory, gym
+    - Cafe-Hopper, from the café across the road, parking lot
+  stem:
+  - type: paragraph
+    text: Which finding points to a likely evil twin?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: The name is the school’s, and so is the access point. This is the guest network itself.
+      trap: half-record
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: An approved name from an approved access point is what should be there.
+      trap: half-record
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: It copies the school’s network name from a device the school did not install.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: A neighbor’s network under its own name imitates nobody, even where its signal reaches
+        school ground.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: An evil twin takes a trusted name without being part of the trusted network, so both the name
+      and the owner of the device have to be read.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: log
+    rows:
+    - n: 1
+      text: 19:02 6 failures, report-job, 10.63.5.20
+    - n: 2
+      text: 19:17 6 failures, report-job, 10.63.5.20
+    - n: 3
+      text: 19:21 success, report-job, 10.63.5.20
+  - type: paragraph
+    text: 'A SIEM raised an alert on these sign-ins to a freight firm’s database. The reporting program
+      runs on 10.63.5.20 and signs in as report-job. Change record: at 19:00 an administrator changed
+      that password; at 19:20 the program was given the new one.'
+  - type: paragraph
+    text: 'Procedure: close an alert when a recorded change explains what it shows, and otherwise escalate
+      it.'
+  stem:
+  - type: paragraph
+    text: What should the analyst do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Close it: the password change explains what it shows'
+      feedback: The program failed while it still had the old password and succeeded a minute after it
+        got the new one.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Close it: failed sign-ins by a program are ordinary'
+      feedback: Repeated failures can be guessing, whoever the account belongs to. The change record is
+        what clears these.
+      trap: half-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Escalate it: success after repeated failures is a break-in'
+      feedback: It can be one. Here a recorded change accounts for both the failures and the success.
+      trap: loud-not-odd
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Escalate it: the change record leaves the success unexplained'
+      feedback: 'Read the whole change record: the program got the new password at 19:20, a minute before
+        the success.'
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: The SIEM links events and raises the alert, but it does not decide. The analyst lines the source
+      and times up with what was changed and follows the procedure.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: Two weeks of a clinic’s traffic became the baseline for its new anomaly-based detection. A ward
+      computer, it now turns out, was secretly sending files out during those weeks, and still is.
+  stem:
+  - type: paragraph
+    text: What will the detector most likely do with that sending?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Pass it, until its list of signatures is next updated
+      feedback: Anomaly detection does not work from a list of signatures. It compares traffic with its
+        baseline.
+      trap: wrong-method
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Pass it, because it is part of the recorded baseline
+      feedback: The detector was taught that this traffic is normal, so it sees no departure.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Flag it, because it matches a known attack signature
+      feedback: Matching known patterns is signature-based detection, which this is not.
+      trap: wrong-method
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Flag it, because it departs from the baseline of normal traffic
+      feedback: 'It does not depart: the sending was going on while the baseline was recorded.'
+      trap: wrong-method
+  explanation:
+  - type: paragraph
+    text: A baseline has to be recorded while systems are known to be clean. One taken during a compromise
+      teaches the detector to accept the harm.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A winery’s analyst reviews one morning’s traffic. Expected:'
+  - type: list
+    style: unordered
+    items:
+    - '01:00: syslog-63 copies itself to the backup server'
+    - '09:00 to 10:00: a vulnerability scan from lab-pc-14'
+    - cellar-sensor sends readings to its maker, 203.0.113.70, over HTTPS
+  - type: log
+    rows:
+    - n: 1
+      text: 01:02 syslog-63 > 10.63.8.5 TCP 22 SSH 38 GB
+    - n: 2
+      text: 09:14 lab-pc-14 > 240 hosts, many ports
+    - n: 3
+      text: 11:40 cellar-sensor > 203.0.113.70 TCP 443 SSH
+    - n: 4
+      text: 11:52 lobby-kiosk > int-dns UDP 53 DNS
+  stem:
+  - type: paragraph
+    text: Which source should the analyst investigate?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: syslog-63
+      feedback: 38 GB is large, but it is the expected backup, at its time and to a server inside the
+        winery.
+      trap: loud-not-odd
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: lab-pc-14
+      feedback: Probing 240 hosts would be alarming at another time. This is the approved scan, inside
+        its hours.
+      trap: loud-not-odd
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: cellar-sensor
+      feedback: The address and port are the usual ones, but the program is SSH, not HTTPS. An application
+        on a port that does not match it is an indicator of compromise.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: lobby-kiosk
+      feedback: A lookup sent to the internal DNS server over port 53 is what any computer does.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: Set each line against what was expected. The loudest two are approved work. The quiet one matches
+      on destination and port and differs in the program using them.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
