@@ -1,0 +1,54 @@
+{
+ "items": {
+  "bc-u10-absolute-conditional-s01": {
+   "hash": "2d44312a21d0bab323878522c55ac4f0b2b687639298dc8f8152932140593c06",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s02": {
+   "hash": "5c1048959fbeb82b65aaf8c5089e40408ea7f6342067fec1be6a7f5b9bc16c96",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s03": {
+   "hash": "e6dc227b8f97a6b6bb719da4e2d21ce62e35b2783fdc5f16d9a8d811cb9ed534",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s04": {
+   "hash": "4ac830ce9e27f700547eead9c721a4280b05c18687ef23b4815f64483d620bc9",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s05": {
+   "hash": "1e48120f0d69333e77434be3c657df5b4ee11666a3b168767f0a592fe3e2657d",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s06": {
+   "hash": "ce1d21d45b373c2ed9aec90ab39a771e38d527ebcbefe4a922f5aeb946389538",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s07": {
+   "hash": "f61aac75146a195f7430af3de49034ea9753cd76c42a9e9ddb13cc846857f4d5",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s08": {
+   "hash": "5fb83668510e4ce915c1c2d0b25f5ad85c1bfa870dc68aacdf129422e06a637e",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s09": {
+   "hash": "069ba7c8588c6fa33b9f59800438d9d6b7d558c40d8dc4bf1ffce70ab199149f",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-absolute-conditional",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "e59366a2a4c1aefa578f52e604a1a3b2050009411500c83f77a4fab6bc309f5e",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "320720e1067dbc6613163b98da19981e7b8305e8dbebad83d516429261fa4768",
+   "version": 1
+  }
+ }
+}

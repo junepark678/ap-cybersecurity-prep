@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u10-alt-error-s01": {
+   "hash": "5ab618c2ac3cc3461f600e2bd939e5eaf169abbfa66e338ff8e31f8526d2c1ed",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s02": {
+   "hash": "94271a38e61e277bb5f92dda6636ad064492d1fef179404063a6fcdb6babce3a",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s03": {
+   "hash": "89c785fdbc8d61d489883b58b586b155608afaa6ddc41384fb9f08dab4eeb33e",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s04": {
+   "hash": "76d4c74fe6994284352f787cd415c131c21eac25795fca8871c32ff664421e07",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s05": {
+   "hash": "c87b85f079e2bd9607ac383e46cfe4bc6428a41abe4815e6209a0fcf317b5a9e",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-alt-error",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "625e019e752335a1529d66dfab53d989ecf3072b7337800c2caa75e8c7978166",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "b0832a6edbd9e229a975ab60d2fb78f299b1b462910139184d7b91f356065350",
+   "version": 1
+  }
+ }
+}
