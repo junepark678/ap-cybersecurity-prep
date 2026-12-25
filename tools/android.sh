@@ -16,6 +16,9 @@
 # so it goes on no phone. After its first run a change to Kotlin alone compiles
 # no Rust.
 # The source is exported from the files git tracks, as they are in the checkout.
+# The page is built on this machine first, which has uv for the question bank and
+# app/node_modules. A release carries the finished programs. `dev` carries the
+# fixture bank, or the compiled one that $APCY_TRAINER_BANK names.
 # Release signing is separate (#544); no key enters the container.
 # After changing a Gradle dependency, refresh the committed checksums with these
 # two commands, run from the repository root (test dependencies are included):
@@ -46,6 +49,11 @@ step_image() {
   podman image exists "$TAG" || podman build -v "$CACHE/downloads:/dl:ro" -t "$TAG" -f "$HERE/Containerfile" "$HERE"
 }
 
+# build_page FOLDER [--release]
+build_page() {
+  (cd "$ROOT/app" && APCY_BUILD_OUT=$1 node scripts/build.mjs --trainer-only "${@:2}")
+}
+
 # run_build OFFLINE(0|1) PODMAN_ARGS...
 run_build() {
   local offline=$1
@@ -55,6 +63,7 @@ run_build() {
   rm -rf "$CACHE/src" "$CACHE/out"
   mkdir -p "$CACHE/src" "$CACHE/out"
   git -C "$ROOT" ls-files -z -- app | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
+  build_page "$CACHE/src/app/dist-trainer" --release
   podman run --rm --pull=never "$@" -v "$CACHE/src:/work" -v "$CACHE/deps:/cache" -v "$CACHE/out:/out" \
     -e OFFLINE="$offline" -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
 }
@@ -97,6 +106,9 @@ step_dev() {
   fi
   mv "$dev/files.new" "$dev/files"
   tar -C "$ROOT" --null -T "$dev/files" -cf - | tar -C "$dev/src" --overwrite -xf -
+  # The page is part of the Rust library: files that did not change keep their times.
+  build_page "$dev/page"
+  rsync -rc --delete "$dev/page/" "$dev/src/app/dist-trainer/"
   rm -f "$dev/out"/*.apk
   podman run --rm --pull=never --network=none -v "$dev/src:/work" -v "$CACHE/deps:/cache" -v "$dev/out:/out" \
     -e CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" "$TAG" sh /work/app/scripts/android/dev.sh
@@ -128,7 +140,7 @@ wait_for() {
 
 start_app() {
   adb shell am start -W -n "$PACKAGE/.MainActivity"
-  wait_for "Native shell: android"
+  wait_for "Start 5 minutes"
 }
 
 step_smoke() {
