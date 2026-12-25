@@ -60,6 +60,138 @@ worked:
   answer:
   - type: paragraph
     text: High
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A school’s files are suddenly unreadable. A message says to pay before Friday, or the key that
+      opens them will be destroyed.
+  - type: paragraph
+    text: What kind of malware is this?
+  - type: paragraph
+    text: 1. A logic bomb, since the message names a day.
+  - type: paragraph
+    text: 2. Spyware, since someone has been at the files.
+  - type: paragraph
+    text: 3. Ransomware.
+  - type: paragraph
+    text: 4. A keylogger, since a key is mentioned.
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask what the program did. It made files unreadable and wants payment to restore them.
+    why: Loss of access used as pressure is what marks ransomware.
+  - do:
+    - type: paragraph
+      text: Look at what Friday is for. It is the last day to pay.
+    why: A logic bomb waits for a condition before it acts. This program has acted already.
+  - do:
+    - type: paragraph
+      text: Set aside the other names. No activity is reported to anyone, and the key in the message is
+        a decryption key.
+    why: A shared word does not make a keylogger.
+  answer:
+  - type: paragraph
+    text: 3. Ransomware.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A library’s catalog PC has a file transfer service listening, which nobody uses any more. The
+      host firewall keeps the public out, but the staff network can reach it.
+  - type: paragraph
+    text: What is the best change?
+  - type: paragraph
+    text: 1. Leave it, since the firewall keeps the public out.
+  - type: paragraph
+    text: 2. Stop the service, since nothing needs it.
+  - type: paragraph
+    text: 3. Add a second anti-malware program to the PC.
+  - type: paragraph
+    text: 4. Lengthen the passwords of the staff who browse the catalog.
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask who can reach the service. Anyone on the staff network can, including a computer there
+        that has been taken over.
+    why: A firewall that blocks one side does not remove the exposure on the other.
+  - do:
+    - type: paragraph
+      text: Ask what would be lost by stopping it. Nobody uses it.
+    why: A service with no use is exposure with no benefit.
+  - do:
+    - type: paragraph
+      text: Set aside the scanner and the passwords. Neither stops the service listening.
+    why: The change should act on the exposure that was found.
+  answer:
+  - type: paragraph
+    text: 2. Stop the service, since nothing needs it.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'A community hall’s heating controller takes a four-digit code, with no limit on tries, from
+      the staff network. A wrong setting leaves the hall cold for an evening. The hall is used twice a
+      week. Rule: High if an attack is likely and could stop essential work or expose private data. Moderate
+      if the sign-in is weak and the harm is real but limited. Low if little harm would follow.'
+  - type: paragraph
+    text: How does the finding rate?
+  - type: paragraph
+    text: 1. Moderate, as the sign-in is weak and the harm is limited.
+  - type: paragraph
+    text: 2. High, as a four-digit code with no limit can be guessed.
+  - type: paragraph
+    text: 3. Low, as the controller takes codes from the staff network alone.
+  - type: paragraph
+    text: 4. High, as heating is essential work that would stop.
+  steps:
+  - do:
+    - type: paragraph
+      text: Test High first. It needs a likely attack and essential work or private data. A cold hall
+        on some evenings is neither.
+    why: Ease of guessing speaks to likelihood alone.
+  - do:
+    - type: paragraph
+      text: Test Low. A hall left cold for an evening it is in use is more than little harm.
+    why: Where the code can be typed from limits who tries. It does not shrink the harm.
+  - do:
+    - type: paragraph
+      text: What remains is a weak sign-in with real but limited harm.
+    why: That is the printed case for Moderate.
+  answer:
+  - type: paragraph
+    text: 1. Moderate, as the sign-in is weak and the harm is limited.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A theater’s lighting PC lets any address reach its remote help service, which still has the
+      factory password. The theater’s technician connects to it from home.
+  - type: paragraph
+    text: Which single change keeps strangers out and leaves the technician able to help?
+  - type: paragraph
+    text: 1. Block remote help from every address outside the theater.
+  - type: paragraph
+    text: 2. Turn autorun off on the lighting PC.
+  - type: paragraph
+    text: 3. Install anti-malware on the lighting PC.
+  - type: paragraph
+    text: 4. Replace the factory password with a long one of its own.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Trace the route: any address reaches the service, and a password that is widely known lets
+        it in.'
+    why: Breaking either link stops a stranger.
+  - do:
+    - type: paragraph
+      text: Test each link against the need. The technician connects from outside, so blocking outside
+        addresses shuts them out too.
+    why: A control that breaks the job does not meet the question.
+  - do:
+    - type: paragraph
+      text: Set aside autorun and anti-malware.
+    why: Neither stands between a stranger and the sign-in.
+  answer:
+  - type: paragraph
+    text: 4. Replace the factory password with a long one of its own.
 traps:
 - id: one-clue
   wrong: Naming a computer or program from one striking clue.

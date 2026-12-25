@@ -13,7 +13,15 @@ from types import SimpleNamespace
 from apcy.drills.files import USERS
 from apcy.drills.records import RECORDS
 from apcy.trainer import distract
-from apcy.trainer.template import Draft, Numeric, Template, bullets, log, paragraph
+from apcy.trainer.template import (
+    Draft,
+    Numeric,
+    Template,
+    bullets,
+    log,
+    paragraph,
+    plain_text,
+)
 from apcy.trainer.templates.cy._drill import drawn, local, ranked
 from apcy.trainer.templates.cy.solvers import topic_4_4 as solvers
 from apcy.verify.helpers import logs
@@ -204,3 +212,153 @@ TEMPLATES = [
         author=AUTHOR,
     )
 ]
+
+
+# Machine checks of the hand-written questions whose answer follows a printed rule. Each reads the
+# printed question and works the rule through by itself.
+
+
+def _blocks(q, kind: str) -> list[dict]:
+    return [block for block in q.passage if block["type"] == kind]
+
+
+def _option(q, pattern: str) -> str:
+    """The one option whose text matches."""
+    found = [i for i, content in q.options.items() if re.search(pattern, plain_text(content))]
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} options match {pattern!r}")
+    return found[0]
+
+
+def _s17(q) -> str:
+    """The one computer that does a job asked for, has room and lacks anomaly analysis."""
+    wanted = re.search(r"running (\w+) or keeping (\w+ \w+)", plain_text(q.passage)).groups()
+    (table,) = _blocks(q, "table")
+    (name,) = [
+        computer
+        for computer, job, now in table["rows"]
+        if any(word in job for word in wanted) and now == "signature"
+    ]
+    return _option(q, rf"(?i)^The {re.escape(name)}$")
+
+
+def _s25(q) -> int:
+    """Whole computers that fit what the servers leave of the budget."""
+    text = plain_text(q.passage)
+    budget = int(re.search(r"has \$(\d+) a month", text)[1])
+    servers = int(re.search(r"its (\d+) servers", text)[1])
+    hybrid = int(re.search(r"hybrid detection at \$(\d+)", text)[1])
+    each = int(re.search(r"costs \$(\d+) a month for each other", text)[1])
+    return (budget - servers * hybrid) // each
+
+
+def _s26(q) -> str:
+    """The action of the first rule that fits the sign-in; the rules are read from the top."""
+    (rules,) = [block["items"] for block in _blocks(q, "list")]
+    story = plain_text(q.passage).rsplit("\n", 1)[1]
+    words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+    failures = words[re.search(r"(\w+) times and then gets in", story)[1]]
+    outside = "at home" in story
+    for rule in rules:
+        condition, _, action = rule.partition(": ")
+        if found := re.search(r"after (\d+) or more failures", condition):
+            fits = failures >= int(found[1])
+        elif "outside the office" in condition:
+            fits = outside
+        else:
+            fits = True
+        if fits:
+            wanted = {"page": "paged", "email": "emailed", "write": "written to the log"}
+            return _option(q, wanted[action.split()[0]])
+    raise ValueError("no rule fits")
+
+
+def _s29(q) -> int:
+    """Count the bursts that start before the time asked about, at the spacing the log shows."""
+    (record,) = _blocks(q, "log")
+    starts = []
+    for row in record["rows"]:
+        hour, minute, tries = re.match(r"(\d\d):(\d\d) (\d+) failures", row["text"]).groups()
+        starts.append((60 * int(hour) + int(minute), int(tries)))
+    (gap,) = {b[0] - a[0] for a, b in zip(starts, starts[1:])}
+    hour, minute = map(int, re.search(r"by (\d\d):(\d\d)", plain_text(q.stem)).groups())
+    first, tries = starts[0]
+    return tries * len(range(first, 60 * hour + minute, gap))
+
+
+def _minutes(text: str) -> float:
+    """``5 s``, ``4 min`` and ``never`` in minutes."""
+    if text == "never":
+        return float("inf")
+    amount, unit = text.split()
+    return int(amount) / 60 if unit == "s" else int(amount)
+
+
+def _s35(q) -> str:
+    """Which of signature, anomaly, both or neither flags every strain before its files are gone."""
+    (table,) = _blocks(q, "table")
+    flags = [
+        (_minutes(gone), *map(_minutes, flagged.split(" / "))) for _, gone, flagged in table["rows"]
+    ]
+    setups = {
+        "Signature matching on its own": lambda sig, anom: sig,
+        "Anomaly analysis on its own": lambda sig, anom: anom,
+        "The two run together": min,
+    }
+    good = [
+        name
+        for name, first in setups.items()
+        if all(first(sig, anom) < gone for gone, sig, anom in flags)
+    ]
+    return _option(q, f"^{good[0] if good else 'Not one of these three'}$")
+
+
+def _s38(q) -> str:
+    """The one computer with a no in both of the rule's columns."""
+    (table,) = _blocks(q, "table")
+    (name,) = [computer for computer, holds, needs in table["rows"] if holds == needs == "no"]
+    return _option(q, rf"(?i)^The {re.escape(name)}$")
+
+
+def _s43(q) -> str:
+    """The first rule that fits tries of one per account, all failed, from a new address."""
+    (rules,) = [block["items"] for block in _blocks(q, "list")]
+    story = plain_text(q.passage)
+    each = 1 if "once each" in story else None
+    failed = "Every try fails" in story
+    leaver = "former" in story.split("\n")[0]
+    for number, rule in enumerate(rules, 1):
+        if "former staff" in rule:
+            fits = leaver
+        elif found := re.match(r"(\d+) failures on one account", rule):
+            fits = each >= int(found[1])
+        elif rule.startswith("Success"):
+            fits = not failed
+        else:
+            fits = True
+        if fits:
+            return _option(q, rf"^Rule {number}$")
+    raise ValueError("no rule fits")
+
+
+def _s44(q) -> str:
+    """The device whose page is reachable from anywhere and keeps its factory password."""
+    (devices,) = [block["items"] for block in _blocks(q, "list")]
+    (name,) = [
+        item.split(":")[0]
+        for item in devices
+        if "factory password" in item and "from anywhere" in item
+    ]
+    return _option(q, rf"(?i)^The {name.split()[-1]}’s admin page$")
+
+
+CHECKS = {
+    "s17": _s17,
+    "s25": _s25,
+    "s26": _s26,
+    "s29": _s29,
+    "s35": _s35,
+    "s38": _s38,
+    "s43": _s43,
+    "s44": _s44,
+}
