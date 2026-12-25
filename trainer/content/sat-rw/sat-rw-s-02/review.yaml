@@ -208,7 +208,10 @@ reviews:
   given: a
   agrees: true
   note: 'level: easy'
-  ruling: null
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Two clauses and five nouns stand between the subject and its verb.
 - item: sat-rw-s-02-s24
   rev: 1
   hash: 9a526fc0cb2464eda740c769cc5bb2883a3e3d0bd5ac409df178625f6c47fee3

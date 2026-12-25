@@ -165,8 +165,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-01-s10
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The discovery that certain ground-nesting bees can find their burrows again by memorizing the positions of landmarks as small as a ______ researchers to ask how much information a brain smaller than a grain of rice can store."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
