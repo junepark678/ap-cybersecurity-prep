@@ -78,6 +78,30 @@ function sound(files: Map<string, string>, bad: number): void {
   expect(new Set(segment.lines.map(line => line.id)).size).toBe(segment.lines.length);
 }
 
+// ---- A new device id ----------------------------------------------------------------------------------------------
+
+it('takes a new id whose file is in place although the replace failed, and not one whose file is not', async () => {
+  const base = fakePrivateStore();
+  let fault: 'after' | 'before' | null = null;
+  const store: PrivateStore = {
+    ...base,
+    async replace(path, text, expectedSize) {
+      if (fault !== 'before') await base.replace(path, text, expectedSize);
+      if (fault) throw nativeFailure('io');
+    }
+  };
+  const log = await open(store);
+  const first = log.dev;
+  fault = 'after';
+  const second = await log.rotateDevice();
+  expect(second).not.toBe(first);
+  expect(base.files.get('trainer/device.json')).toContain(second);
+  expect(ofType(log, 'device').some(line => line.dev === second)).toBe(true);
+  fault = 'before';
+  await expect(log.rotateDevice()).rejects.toMatchObject({ code: 'io' });
+  expect(log.dev).toBe(second);
+});
+
 // ---- The fixtures of section 3.6 ----------------------------------------------------------------------------------
 
 interface Expected {
@@ -547,6 +571,30 @@ describe('the device', () => {
     expect(ofType(moved, 'device').map(line => line.seq)).toEqual([1, 2]);
     // A clock set back does not make an older description the latest one.
     expect(ofType(await open(store, { clock: () => NOW - DAY, describe: async () => ({ ...DEVICE, tz: 'Asia/Seoul' }) }), 'device')).toHaveLength(2);
+  });
+
+  it('takes another name in a new record, keeps it when it opens again, and carries it over to a new id', async () => {
+    const store = fakePrivateStore();
+    const names = (log: EventLog) => ofType(log, 'device').map(line => [line.dev === log.dev, line.seq, (JSON.parse(line.raw) as DeviceDescription).name]);
+    const log = await open(store);
+    await log.rename('Study laptop');
+    await log.rename('Study laptop');
+    expect(names(log)).toEqual([[true, 1, 'Test laptop'], [true, 2, 'Study laptop']]);
+    // What the system calls the device does not matter any more.
+    const again = await open(store, { describe: async () => ({ ...DEVICE, name: 'localhost' }), seed: 2 });
+    expect(names(again)).toHaveLength(2);
+    await again.rotateDevice();
+    expect(names(again).filter(([own]) => own)).toEqual([[true, 1, 'Study laptop']]);
+  });
+
+  it('says so when another name could not be written, and writes it on the next try', async () => {
+    const { store, tear } = faulty();
+    const log = await open(store);
+    tear(0, 'no-space');
+    await expect(log.rename('Study laptop')).rejects.toMatchObject({ code: 'no-space' });
+    expect(ofType(log, 'device')).toHaveLength(1);
+    await log.rename('Study laptop');
+    expect(ofType(log, 'device').map(line => line.seq)).toEqual([1, 2]);
   });
 
   it.each(['', '{"v":1,"dev":"a1', '{"v":2,"dev":"a1a1a1a1a1a1a1a1"}', 'null'])('takes a new id when device.json reads %j', async text => {

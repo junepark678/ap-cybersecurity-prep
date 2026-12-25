@@ -1,11 +1,11 @@
 import type { Destination } from '../screens/trainer';
 
-/** Where the Trainer is: one of its destinations, or the running set. */
-export type Place = Destination | 'set';
+/** Where the Trainer is: one of its destinations, the Sync page under Settings, or the running set. */
+export type Place = Destination | 'sync' | 'set';
 
 /**
  * The Trainer's own history. `back` is the one way back for the browser, Android's Back (#543) and Escape: from the
- * set to where it was opened, from a destination to Start, and from Start out to Home where there is one.
+ * set and from Sync to where it was opened, from a destination to Start, and from Start out to Home where there is one.
  */
 export interface TrainerNav {
   place(): Place;
@@ -28,7 +28,7 @@ export function createTrainerNav(leave?: () => void): TrainerNav {
     place: () => trail[trail.length - 1] ?? 'start',
     go(place) {
       if (place === nav.place()) return;
-      move(place === 'start' ? [] : place === 'set' ? [...trail, place] : [place]);
+      move(place === 'start' ? [] : place === 'set' || place === 'sync' ? [...trail, place] : [place]);
     },
     back() {
       if (guard?.()) return true;

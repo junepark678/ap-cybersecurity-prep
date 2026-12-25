@@ -1,43 +1,60 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { createTrainerPackLoader, TrainerPackError } from '../content/trainer-packs';
-import { Button, Notice, Page, SetScreen, StartScreen, TrainerLayout } from '../screens/trainer';
+import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
+import { Button, Notice, Page, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createSetController, type SetController } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, Prefs, TrainerIndex, TrainerPack } from '../trainer/types';
+import type { EventLog, FoldLearner, Prefs, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
-/** The questions, and the set that runs over them. */
-export interface TrainerBank { index: TrainerIndex; pack: (group: string) => Promise<TrainerPack>; sets: SetController }
-/** What the Trainer runs on. `bank` is null when the build carries no questions. */
-export interface TrainerBackend { bank: TrainerBank | null; log: EventLog; fold: FoldLearner; clock(): number }
+/** What the Trainer runs on. `pack` reads one group's questions. */
+export interface TrainerBackend {
+  /** The questions, and the set that runs over them. Both are null when the build carries no questions. */
+  index: TrainerIndex | null;
+  sets: SetController | null;
+  pack: TrainerPackLoader['pack'];
+  log: EventLog;
+  /** From `openSyncSetup`, whose `log` is then the one above. None in a browser, which has no sync folder. */
+  sync?: SyncSetup;
+  fold: FoldLearner;
+  clock(): number;
+}
 
 const NOW_TICK_MS = 60_000;
 
 const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
+/**
+ * Opens the bank, the log and the set over them. The browser keeps the log in its own storage; the app's store comes
+ * with #537. A fault in the index other than there being none rejects.
+ */
+export async function openBackend(loader: TrainerPackLoader, storage: Storage): Promise<TrainerBackend> {
+  let index: TrainerIndex | null = null;
+  try {
+    const read = await loader.index();
+    if (read.packs.length) index = read;
+  } catch (error) {
+    // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
+    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
+  }
+  const store = webPrivateStore(storage);
+  const log = await openEventLog(store, Date.now, randomHex, async () =>
+    ({ name: 'Browser', platform: 'web', app: '0.1.0', tz: Intl.DateTimeFormat().resolvedOptions().timeZone }));
+  const sets = index && createSetController({ log, store, index, fold: foldLearner, clock: Date.now, random: randomHex });
+  return { index, sets, pack: loader.pack, log, fold: foldLearner, clock: Date.now };
+}
+
 let opened: Promise<TrainerBackend> | undefined;
 /**
  * One log and one running set for the window, however often the Trainer is opened, so that an answer that could not be
- * saved yet outlives a visit to Home. The browser keeps the log in its own storage; the app's store comes with #537.
+ * saved yet outlives a visit to Home. What failed to open is opened anew when asked again.
  */
-function openBackend(): Promise<TrainerBackend> {
-  opened ??= (async () => {
-    const store = webPrivateStore(localStorage);
-    const log = await openEventLog(store, Date.now, randomHex, async () =>
-      ({ name: 'Browser', platform: 'web', app: '0.1.0', tz: Intl.DateTimeFormat().resolvedOptions().timeZone }));
-    const loader = createTrainerPackLoader();
-    const index = await loader.index().catch((error: unknown) => {
-      if (error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken')) return null;
-      throw error;
-    });
-    const sets = index && createSetController({ log, store, index, fold: foldLearner, clock: Date.now, random: randomHex });
-    return { bank: index && sets && { index, pack: loader.pack, sets }, log, fold: foldLearner, clock: Date.now };
-  })();
+function openForWindow(): Promise<TrainerBackend> {
+  opened ??= openBackend(createTrainerPackLoader(), localStorage);
   opened.catch(() => { opened = undefined; });
   return opened;
 }
@@ -46,7 +63,7 @@ function openBackend(): Promise<TrainerBackend> {
  * The Trainer: its history, its learner's state and the screen for the place it is at. `onHome` is given where the
  * exam app surrounds it; the phone app has none, and there it does not take focus as it opens.
  */
-export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome?: () => void; open?: () => Promise<TrainerBackend>; nav?: TrainerNav }) {
+export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHome?: () => void; open?: () => Promise<TrainerBackend>; nav?: TrainerNav }) {
   const [nav] = useState(() => given ?? createTrainerNav(onHome));
   const [place, setPlace] = useState(nav.place);
   const [backend, setBackend] = useState<TrainerBackend | 'opening' | 'failed'>('opening');
@@ -69,18 +86,21 @@ export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome
   useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  return <TrainerLayout rootRef={root} at={place === 'set' ? null : place} onGo={nav.go} onHome={onHome}>
+  const at = place === 'set' ? null : place === 'sync' ? 'settings' : place;
+  return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
-      : (place === 'start' || place === 'set') && !backend.bank ? message(trainerText.noQuestions)
-      : place === 'start' ? <Start key={place} backend={backend} bank={backend.bank!} nav={nav} />
-      : place === 'set' ? <SetScreen key={place} {...backend.bank!} onFlag={record => backend.log.append(record)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+      : place === 'start' || place === 'set' ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+        : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} />
+        : <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+      : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
+      : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
 }
 
 /** Start, over the learner's state as the log gives it. */
-function Start({ backend, bank: { index, sets }, nav }: { backend: TrainerBackend; bank: TrainerBank; nav: TrainerNav }) {
+function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav }) {
   const { log, fold, clock } = backend;
   const [version, setVersion] = useState(0);
   const [now, setNow] = useState(clock);
@@ -115,7 +135,7 @@ function Start({ backend, bank: { index, sets }, nav }: { backend: TrainerBacken
   const resume = () => open(async () => await sets.resume() || sets.view().phase === 'ended');
 
   return <StartScreen state={state} index={index} device={log.dev} now={now} minutes={minutes}
-    notice={failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={start}>{startText[failed]}</Notice> : null}
+    notice={failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={start}>{startText[failed]}</Notice> : <SyncNotice sync={backend.sync ?? null} clock={clock} onOpen={() => nav.go('sync')} />}
     onMinutes={choose} onStart={() => { void start(); }} onContinue={() => { void resume(); }} onSettings={() => nav.go('settings')} />;
 }
 

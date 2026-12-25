@@ -18,7 +18,6 @@ export const trainerText = {
 
   skillsEmpty: 'Your skills will be listed here, weakest first, with the day each one is due.',
   sheetsEmpty: 'Focus sheets will be listed here. Each one explains a single skill, with an example and the usual traps.',
-  settingsEmpty: 'Programs, exam dates and the sync folder will be set here.',
 
   // On the exam Home.
   homeOpen: 'Open the Trainer',

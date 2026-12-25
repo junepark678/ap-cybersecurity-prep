@@ -238,7 +238,7 @@ answer:
   near: [{value: "rwxrwx---", feedback: "..."}]
 ```
 
-Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`;
+Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`, and a figure in them also carries the drawing's `sha256`;
 BC and SAT use the block set of `versioned-plan.schema.json` with the closed TeX subset. Answers in terms of pi, e or a root are choices, never typed. Every question can be worked
 without the app's calculator, because the phone does not have it in this release.
 
@@ -250,6 +250,8 @@ Variant ids are `<skill>-t<k><e|m|h>-<001..064>`, for example `bc-u3-chain-t1m-0
 
 `review.yaml` rows: `{item, rev, hash, author, solver, given, agrees, note, ruling: null | {by, verdict: keep|fix|drop, why}}`. The gate needs a row at the current hash for each `blind` item, with a solver
 model line different from the author's, and a ruling wherever `agrees` is false.
+
+The `hash` in a review row covers what the solver is asked and the key (the passage, the stem, the options with which one is correct, or the accepted answers with their tolerance, entry rule, unit, normalization and format) and leaves out feedback, explanation, traps and near answers, so correcting those costs no new solve, while `lock.json` keeps its own hash of everything the learner reads.
 
 `withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope, void: true | false}`. A template variant can be withdrawn alone.
 
@@ -313,7 +315,7 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `device` | `name, platform: linux\|android\|web, app, tz` | Written by the log itself: on opening, when it holds none for its id or the description changed, and after taking a new id [C11] |
+| `device` | `name, platform: linux\|android\|web, app, tz` | Written by the log itself: on opening, when it holds none for its id or the description changed, after taking a new id [C11], and by `rename` [C31] |
 | `prefs` | `programs: {cy\|bc\|sat-rw\|sat-math: {on, exam: date\|null}}, minutes, stars: [skill]` | Whole record, latest wins. With none, all four programs are on without a date, 5 minutes, no stars. |
 | `set_start` | `set, mode: quick\|skill\|focus\|placement, minutes, program, skills` | `set` is 32 hex. `program` may be null. |
 | `answer` | `set, n, item, rev, skill, d, kind, given, ok, ms, why` | `n` counts from 1. `d` is `e`, `m` or `h`. `given` is an option id, typed text of 1 to 64 characters, or null for "I don't know", and then `ok` is false. |
@@ -344,8 +346,8 @@ Files, inside the app data directory:
 |---|---|
 | `trainer/own/<yyyy-mm>.jsonl` | Records made here, by the UTC month of `t`. After a change of device id the older lines stay, under the old id. |
 | `trainer/seen/<dev>.jsonl` | Imported lines, verbatim, by the `dev` in the line |
-| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. |
-| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7. Written by the sync pass only. If it cannot be read, it starts empty. |
+| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. When replacing it fails although the file holds the new id, that id is taken. |
+| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7, where 0 marks a device the learner asked to have written. Written by the sync pass only. If it cannot be read, it starts empty. |
 | `trainer/draft.json` | The open question and what was typed. Never synced. |
 
 ```ts
@@ -363,10 +365,11 @@ export interface EventLog {
   subscribe(listener: () => void): () => void;
 }
 export function openEventLog(store: PrivateStore, clock: () => number, random: (bytes: number) => string,
-  describe: () => Promise<DeviceDescription>): Promise<EventLog>;
+  describe: () => Promise<DeviceDescription>): Promise<DeviceLog>;
+export interface DeviceLog extends EventLog { rename(name: string): Promise<void> }
 ```
 
-`random(bytes)` returns that many random bytes as lower-case hex. `describe` gives `name`, `platform`, `app` and `tz`. `NewEvent` is a record without its envelope, and never a `device` record. Only `evidence` brings its own `id`; appending one that is held writes nothing and returns the line that counts.
+`random(bytes)` returns that many random bytes as lower-case hex. `describe` gives `name`, `platform`, `app` and `tz`. Its `name` is used for the installation's first `device` record only. Later records, also those after a new id, keep the name of the latest one, and `rename` writes a record with another name, or nothing when that is the name already [C31]. `NewEvent` is a record without its envelope, and never a `device` record. Only `evidence` brings its own `id`; appending one that is held writes nothing and returns the line that counts.
 
 `app/src/trainer/fixtures/log/<case>/` holds a folder tree and an `expected.json`: per file the number of lines, `torn`, `bad` and `newer`, then the number of distinct lines a device stores and the merged order as `path:line`. Cases: every record type, a torn last line, a bad middle line, the other bad lines, an unknown type, a higher version, duplicate ids, a clock 400 days ahead (with expected stamps), a `.sync-conflict-` copy, and two copies of one installation that imported the same mock.
 
@@ -384,7 +387,7 @@ export interface PrivateStore {
   replace(path: string, text: string, expectedSize?: number): Promise<void>;   // temp, fsync, rename
 }
 export interface SyncFolder extends PrivateStore {
-  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null }>;
+  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }
@@ -395,6 +398,7 @@ export interface DeviceHost { info(): Promise<DeviceInfo>; keepAwake(on: boolean
 Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,pick,forget,list,read,append,replace}`, `trainer_device_info`, `trainer_keep_awake(on)`.
 
 - **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
+- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Either is explained, and nothing is written there [C30].
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
 - **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text. When fsync fails, `append` truncates the file back to its old size before it returns the error, so a retry writes fresh bytes.
 - **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
@@ -402,17 +406,17 @@ Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,
 
 Folder layout: `v1/<dev>/<yyyy-mm>.jsonl`, `v1/<dev>/carry-<other dev>.jsonl`, `packs/<pack>.json`, `reports/<dev>.json`, `app/trainer-<version>.apk`. The files are plain text. Anyone who can open the folder can read the answers, and the setup page says so.
 
-One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. Passes never overlap:
+One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. When the app leaves the foreground with an answer that no successful pass has taken up, or after a failed pass, one runs at once, and no retry follows while it is hidden. A failed pass is tried again after 5 seconds, and the wait doubles with each further failure up to 5 minutes; while passes fail, an answer does not start one 5 seconds later [C29]. Passes never overlap:
 
 1. `status()`. If not `ready`, stop and show the state.
-2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12].
+2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12], and so does the pass of "Write everything I have" [C26]. So does a pass 24 hours or more after the last one that did, or one whose clock shows a time before it [C27].
 3. If a readable line in my own directory, or a readable line with my device id anywhere in the folder, is not held byte for byte (in `own/` or `seen/`), call `rotateDevice()`. This comes before the import, after which the line would be held [C6].
 4. `importLines` everything that was read. The private write finishes before anything is shown.
-5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first.
-6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id.
+5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first. The first time for a path says nothing; when it happens to that path again before a write to it has gone through, or before a month was found right, the pass reports `io`. A pass that left one of my months so is not a successful one, and after a first time one more runs at once [C28]. After `importLines([])` the private month is read again, and nothing is written unless it still begins with what was read before [C25].
+6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id. "Write everything I have" notes 0 for every absent device before it writes a carry file, so that the device stays due until its lines are seen in the folder; a pass in which such a write, or any write of the pressed pass, does not go through reports `io` and is not a successful one [C26].
 7. Write my report if it changed.
 
-Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
+A folder file that cannot be read or written is left out: it is not written after a failed read, the pass goes on with the others and shows the failure [C24]. Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
 
 **What happens when things go wrong**
 
@@ -558,7 +562,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -584,6 +588,14 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C20 | Stretch skills in the order of their hash | Least recent `lastT` first | The hash order stays the same through a set, so a learner with every skill solid was given three skills in turn |
 | C21 | `LearnerState` without the group rates | It holds `groupRate` | Placement compares `P` by group, which cannot be recovered from the strengths once every skill of a group has records |
 | C22 | Weak skills by lowest strength alone | By `max(0, q - 1)` first, `q` being the questions the set has asked on the skill, then by strength | A set went round the same three weakest skills. With SAT Reading and Writing only, a struggling learner met one skill three times or more in 89% of ten-minute sets, and three skills made up 80% or more of 47% of them; with C22, 37% and 7%. The first week's share on the weak skills of learners weak in 4 of 30, at 10 minutes a day, goes from 38.8% to 37.7% after placement and from 54.4% to 51.5% after three earlier answers a skill |
+| C24 | "Any other failure ends the pass" | A folder file that fails is left out, and the pass goes on | One file that always failed to read would have kept this device's answers out of the folder for good |
+| C25 | `importLines([])`, then compare | The private month is also read a second time before it is written to the folder | A line read before its fsync failed and was taken back would have gone out, and the device would later have taken it for another's |
+| C26 | "Write everything I have" skips the wait in one pass | It notes the absent devices as due until their lines are seen, and a write that does not go through is a failure | A refused write would have shown as success and then waited 24 hours, while the learner reinstalled the other device |
+| C27 | A file is read again only when its size or time changes | Every file is also read again once a day, or after the clock was set back | A provider that gives no file times would have hidden a change for as long as the app ran |
+| C28 | `size-mismatch` leaves the file for the next pass | A month left so makes the pass an unsuccessful one and is taken up at once, and the same path failing again is reported | "Up to date" would have shown while the last answer was not in the folder, and a write that never went through would have said nothing |
+| C29 | A pass 5 seconds after an answer | Also one at once when the app is hidden with something that has not gone out; failed passes are retried after 5 seconds, doubling to 5 minutes | A phone freezes a hidden app within seconds, so the last answer would have stayed on it |
+| C30 | `status()` gives `state` and `label`, a free text | `label` ends in the folder's own name, and `nested` names a folder inside that holds `v1/` | `list` shows nothing outside the patterns, so a folder one level too high or too low looked empty, and the device would have started a second log there |
+| C31 | A `device` record is written when what `describe` gives has changed | The name comes from `describe` once, then from the latest record, and `rename(name)` changes it | The learner can name the device, and there was no way to write that. A host that passed the system's name again would have undone it at the next start |
 
 **Known limits**
 

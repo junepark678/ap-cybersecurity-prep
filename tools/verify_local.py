@@ -1,12 +1,16 @@
 """Run Core CI locally for a trusted commit. See docs/local-verification.md."""
 
 import argparse
+import contextlib
+import fcntl
 import hashlib
 import os
 import re
 import shlex
 import subprocess
 import tempfile
+import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 
@@ -95,18 +99,73 @@ def materialize(sha, root):
             raise subprocess.CalledProcessError(status, cmd)
 
 
-def check(sha, commands):
+def locked(path, flags=fcntl.LOCK_EX):
+    """Open ``path`` and lock it until it is closed."""
+    lock = path.open("a")
+    try:
+        fcntl.flock(lock, flags)
+    except BaseException:
+        lock.close()
+        raise
+    return lock
+
+
+@contextlib.contextmanager
+def slot(count):
+    """Start once fewer than ``count`` other verifications of this user are running."""
+    directory = Path.home() / ".cache" / "apcy-verify"
+    directory.mkdir(parents=True, exist_ok=True)
+    waiting = False
+    while True:
+        # One run at a time counts the others and adds itself.
+        with locked(directory / "admission.lock"):
+            running = 0
+            for path in directory.glob("run-*.lock"):
+                try:
+                    with locked(path, fcntl.LOCK_EX | fcntl.LOCK_NB):
+                        path.unlink(missing_ok=True)
+                except BlockingIOError:
+                    running += 1
+            if running < count:
+                handle, name = tempfile.mkstemp(prefix="run-", suffix=".lock", dir=directory)
+                fcntl.flock(handle, fcntl.LOCK_EX)
+                break
+        if not waiting:
+            print("Waiting for a free verification slot", flush=True)
+            waiting = True
+        time.sleep(1)
+    try:
+        yield
+    finally:
+        os.close(handle)
+
+
+def check(sha, commands, shared=None, timings=None):
+    """Run ``commands`` in a fresh tree of ``sha``; jobs given ``shared`` use one environment."""
     with tempfile.TemporaryDirectory() as directory:
         home = Path(directory)
         root = home / "repo"
         materialize(sha, root)
 
         env = {"PATH": os.environ["PATH"], "HOME": directory, "TMPDIR": directory}
+        if "PYTEST_WORKERS" in os.environ:
+            env["PYTEST_WORKERS"] = os.environ["PYTEST_WORKERS"]
+        if shared:
+            env["UV_PROJECT_ENVIRONMENT"] = str(shared / "venv")
+            env["UV_CACHE_DIR"] = str(shared / "uv-cache")
         for command in commands:
             if command == "make -k check":
                 env["PYTEST_ADDOPTS"] = "--junitxml=junit.xml"
                 print("export PYTEST_ADDOPTS=--junitxml=junit.xml", flush=True)
-            if run(*command.split(), cwd=root, env=env, stdin=subprocess.DEVNULL).returncode:
+            started = time.monotonic()
+            result = run(*command.split(), cwd=root, env=env, stdin=subprocess.DEVNULL)
+            if timings is not None:
+                timings.append((time.monotonic() - started, command))
+                report = root / "junit.xml"
+                if command == "make -k check" and report.is_file():
+                    suite = ET.parse(report).find("testsuite")
+                    timings.append((float(suite.get("time")), "pytest, part of make -k check"))
+            if result.returncode:
                 return False
         return True
 
@@ -137,9 +196,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("commit", nargs="?", default="HEAD")
     parser.add_argument("--job", choices=JOBS, help="verify only this job (default: both)")
+    parser.add_argument(
+        "--slots",
+        type=int,
+        default=2,
+        help="start once fewer than this many others are running (default: 2)",
+    )
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--branch", help="current GitHub branch name, required for publication")
     args = parser.parse_args()
+    if args.slots < 1:
+        parser.error("--slots must be at least 1")
     if args.publish:
         if not args.branch:
             parser.error("--publish requires --branch")
@@ -158,10 +225,15 @@ def main():
     print(f"Verifying {sha}", flush=True)
     passed = True
     jobs = (args.job,) if args.job else tuple(JOBS)
-    for job in jobs:
-        ok = check(sha, JOBS[job])
-        print(f"{sha} verified-{job}: {'success' if ok else 'failure'}", flush=True)
-        passed &= ok
+    with slot(args.slots), tempfile.TemporaryDirectory() as shared:
+        for job in jobs:
+            timings = []
+            ok = check(sha, JOBS[job], Path(shared), timings)
+            print(f"Seconds for {job}:")
+            for seconds, step in timings:
+                print(f"{seconds:8.1f}  {step}")
+            print(f"{sha} verified-{job}: {'success' if ok else 'failure'}", flush=True)
+            passed &= ok
     if not passed:
         raise SystemExit("Verification failed, no statuses published")
     if args.publish:

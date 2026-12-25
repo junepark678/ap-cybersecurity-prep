@@ -17,6 +17,7 @@ worked:
     - allow in tcp 443
   - type: figure
     src: figures/fxtrainer-network.svg
+    sha256: 0cb50138dcfe835eb307e09970fceea9a29b99be26fa09f5a9e29fd11146d5c4
     alt: A firewall between an outside network and an office network
   steps:
   - do:

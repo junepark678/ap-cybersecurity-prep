@@ -67,5 +67,5 @@ render(params.has('sample') ? sample : <TrainerHost nav={nav} open={async () => 
   if (control.refuseToOpen) throw new Error('refused');
   const clock = () => now;
   const sets = createSetController({ log, store: fakePrivateStore(clock), index, fold, clock, random });
-  return { bank: { index, pack: createTrainerPackLoader().pack, sets }, log, fold, clock };
+  return { index, pack: createTrainerPackLoader().pack, sets, log, fold, clock };
 }} />, document.getElementById('app')!);

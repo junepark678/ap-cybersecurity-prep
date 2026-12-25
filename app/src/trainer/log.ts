@@ -11,7 +11,7 @@ import {
 } from '../content/generated/validators';
 import type { FlagEvent } from '../content/generated/trainer-event';
 import type { PrivateStore } from '../native/types';
-import type { DeviceDescription, EventLog, Line, NewEvent, OpenEventLog, Segment } from './types';
+import type { DeviceDescription, DeviceLog, Line, NewEvent, OpenEventLog, Segment } from './types';
 
 const MAX_LINE = 4096;
 const AHEAD = 5 * 60_000;
@@ -31,7 +31,7 @@ export const asciiJson = (value: unknown): string =>
   JSON.stringify(value).replace(/[\u007f-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
 const counts = (n: unknown): boolean => Number.isInteger(n) && (n as number) >= 1;
-const isNewer = (line: Line): boolean => line.v > 1 || !TYPES.has(line.type);
+export const isNewer = (line: Line): boolean => line.v > 1 || !TYPES.has(line.type);
 
 /** The line without its `\n`, or null when it cannot be read. */
 function readLine(raw: string): Line | null {
@@ -108,6 +108,8 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   const listeners = new Set<() => void>();
   let merged: Line[] | null = null, all: Line[] | null = null;
   let changed = false, described = false;
+  /** The latest description of this installation, also from before it took a new id. */
+  let known: DeviceDescription | null = null;
   let dev = '';
 
   function hold(line: Line): void {
@@ -175,20 +177,30 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   }
 
   /** Writes a `device` record when none is held for this id, or the latest one says something else. */
-  async function announce(): Promise<void> {
-    const { name, platform, app, tz } = await describe();
+  async function announce(renamed?: string): Promise<void> {
     let latest: Line | undefined;
     for (const line of held.values())
       if (line.dev === dev && line.v === 1 && line.type === 'device' && (!latest || line.seq > latest.seq)) latest = line;
     const was = latest && JSON.parse(latest.raw) as DeviceDescription;
+    known = was ?? known;
+    const { platform, app, tz, ...rest } = await describe();
+    // What the learner chose outlives what the system calls the device.
+    const name = renamed ?? known?.name ?? rest.name;
     if (!was || was.name !== name || was.platform !== platform || was.app !== app || was.tz !== tz)
       await put(build({ type: 'device', name, platform, app, tz }));
+    known = { name, platform, app, tz };
     described = true;
   }
 
   async function takeNewId(): Promise<void> {
     const next = random(8);
-    await store.replace(DEVICE_PATH, `${asciiJson({ v: 1, dev: next })}\n`);
+    const text = `${asciiJson({ v: 1, dev: next })}\n`;
+    try {
+      await store.replace(DEVICE_PATH, text);
+    } catch (error) {
+      // The new file may be in place all the same, and the native side goes by what it says.
+      if (await readPrivate(store, DEVICE_PATH).catch(() => '') !== text) throw error;
+    }
     dev = next;
     described = false;
   }
@@ -247,7 +259,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   await announce();
   changed = false;
 
-  const log: EventLog = {
+  const log: DeviceLog = {
     get dev() { return dev; },
     lines: () => (merged ??= [...best.values()].sort(byTime)),
     stored: () => (all ??= [...held.values()]),
@@ -292,6 +304,10 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
       changed = true;
       await announce();
       return dev;
+    }),
+    rename: name => queue(async () => {
+      await settle('trainer/own/');
+      await announce(name);
     }),
     subscribe(listener) {
       listeners.add(listener);

@@ -1,0 +1,1083 @@
+schema_version: 1
+skill: sat-rw-c-02
+items:
+- id: sat-rw-c-02-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Birds often fly into large windows, because the glass reflects open sky and trees. A pattern of closely spaced dots on the outer surface helps a great deal. A bird approaching the pane now sees that something is in its way and turns aside before it strikes."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A pattern of closely spaced dots” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It explains why birds mistake a window for a stretch of open sky."}], feedback: "The sky is in the passage, but the reflection that fools birds is explained in the first sentence. This one is about dots added to the glass.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It describes a drawback of a remedy that the text has already introduced."}], feedback: "No remedy comes before this sentence, only a danger, and “helps a great deal” reports a benefit, not a drawback.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It offers a remedy for the trouble described in the sentence before it."}], feedback: "Birds hit the glass, and the dots are something that can be done about it."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It states a problem that the sentence after it goes on to solve."}], feedback: "The order is reversed: the problem comes first, and the sentence after the dots shows how they work.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The opening sentence sets out a danger and its cause. “Helps a great deal” signals that what follows is an answer to it, and the last sentence shows the answer working."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The town’s first streetlamps burned oil, and a lamplighter climbed a ladder to light each one at dusk. When gas arrived, he traded the ladder for a long pole that let him light the flame from the sidewalk. Today electric lamps switch themselves on when the sky grows dim, and no one walks the route at all."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It starts with the lamps of today and works back to the earlier ways of lighting them."}], feedback: "All three periods are here, but the order runs the other way: oil comes first and today comes last.", trap: wrong-step}
+      - {id: b, correct: true, content: [{type: paragraph, text: "It traces how one evening task changed in stages until no one was needed to do it."}], feedback: "Ladder, then pole, then lamps that switch themselves on."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It follows the lamps through three periods and then argues that the first way was best."}], feedback: "The closing line can sound wistful, but it only states what happens today. No method is praised or recommended.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It describes an evening chore that, step by step, came to need more and more people."}], feedback: "Each step runs toward less labor, ending with “no one walks the route at all.”", trap: wrong-step}
+  explanation: [{type: paragraph, text: "“First,” “when gas arrived” and “today” mark three periods in order. In the last one the job that the first two describe has disappeared."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The head cook at my first job never called a dish good. A bad one she described at once and at length. A good one drew no remark at all, but a few minutes later, when she thought no one was watching, she would slip back to the pot with a clean spoon and help herself to a little more. I took to washing pans very slowly, at the sink with the best view of the stove."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To complain that a demanding cook handed out plenty of blame and no credit"}], feedback: "The first sentences can sound like a grievance, but the second helping is credit, and the narrator eagerly watches for it.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To explain how the narrator learned to make the dishes the cook enjoyed"}], feedback: "The narrator learned where to stand to watch. Nothing is said about the narrator cooking anything.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To describe how a kitchen tasted each of its dishes before serving them"}], feedback: "The clean spoon suggests tasting, but it comes out only for good dishes, and the text is about what that reveals of one cook.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To show how a cook who never praised a dish still let her approval slip out"}], feedback: "She says nothing about a good dish, then goes back for more when she thinks no one can see."}
+  explanation: [{type: paragraph, text: "The cook’s words cover only failures. Her liking for a dish shows in what she does afterward, and the narrator’s choice of sink confirms that this was the sign worth catching."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The map that travelers carry in their heads can steer them more than the streets do. On one city’s subway map, two stations sit at opposite ends of a long U-shaped line, six stops apart. On the ground they are a five-minute walk from each other. A large sign at the first station’s entrance says exactly that, yet people bound for the second often stop, read it, and head down the stairs to the train anyway. A picture they have trusted for years seems to outweigh a plain statement of fact."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A large sign” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It shows that riders are told of the short way, which makes their taking the long one revealing."}], feedback: "They read the sign and ride anyway, so something stronger than the facts is guiding them."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that riders take the train only because they have no idea how close the stations are."}], feedback: "Ignorance would explain the choice, but these riders “stop, read it” and then take the train.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It accounts for the map’s placing of the two stations at opposite ends of a long line."}], feedback: "The passage says how the map shows the stations, never why it was drawn that way. The sign concerns walking.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It casts doubt on the opening claim, since riders are perfectly free to walk if they wish."}], feedback: "Riders are free to walk, but they usually do what the map suggests, which supports the opening claim.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The claim is that a remembered map can beat the real layout. For the example to prove it, riders must have the true distance in front of them, and this sentence puts it there."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Pine cones that stand open on a dry day are often shut after rain. Is the tree doing this, or can a cone manage it alone? To find out, a student gathered cones that had fallen long before and dried through, so that nothing in them was still alive, and stood them in a dish of water. Within hours their scales had drawn together. Set on a sunny shelf, the same cones opened again. Whatever moves the scales is built into the cone itself and needs no help from a living tree."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It asks a question about something observed, reports a test, and finds that the matter is still open."}], feedback: "The last sentence settles the question: the cone needs no help from the tree.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It gives an explanation of something observed, reports a test, and finds that the test bears it out."}], feedback: "The test comes after a question with two possible answers. Neither is put forward before the result.", trap: wrong-step}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It raises a question about something observed, reports a test, and answers it from the result."}], feedback: "Tree or cone is asked, dead cones are wetted and dried, and the cone is the answer."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It asks a question about something observed, weighs two earlier studies, and answers from them."}], feedback: "Two possibilities are named, but they are settled by the student’s own test, not by earlier studies.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The second sentence is a question, the next three describe what was done and what happened, and the last draws the conclusion."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "All afternoon the waiting room at the bus depot had been silent. People sat with their bags between their feet and their eyes on the clock, each careful not to notice the others. Then a paper sack split, and a dozen oranges went rolling under the benches. A man in a suit dropped to his knees. Two schoolgirls cut off the runaways at the door. By the time the last orange was back, the woman who owned them was getting advice about marmalade from three directions."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To portray the mounting anger of travelers whose bus has been too long in coming"}], feedback: "People watch the clock, but no one complains, and the trouble that follows is met with help.", trap: topic-echo}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To show how a small mishap breaks down the reserve among a roomful of strangers"}], feedback: "Silent strangers end up crawling, chasing and talking because of some spilled oranges."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To suggest that the strangers had been longing all afternoon for someone to talk to"}], feedback: "They are friendly at the end, but earlier each was “careful not to notice the others,” with no sign of wishing otherwise.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how one careless traveler inconveniences everyone else in the room"}], feedback: "The sack splits, yet nobody seems put out. They join in and then offer advice.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The text first stresses how apart everyone keeps, then lets an accident happen, and ends with talk coming from all sides. The change is the point."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Farmers in one valley once left a band of tall grass along every ditch, because a scythe swung right at the edge could easily pull the mower into the water. Tractors with long cutting arms ended that risk years ago. The bands are still there. Growers have found that the roots hold the banks together through the spring floods, and some who have never swung a scythe guard the grass more strictly than their grandparents did."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The first reason for a custom, the end of that reason, and the slow loss of the custom itself"}], feedback: "The reason does end, but “the bands are still there” and some growers guard them more strictly than before.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The first reason for a custom, proof that it was never sound, and a better one found later"}], feedback: "The danger of the scythe was real until tractors removed it. The text never calls the old reason mistaken.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A dispute over how a custom began, the end of the old reason, and the slow loss of the custom itself"}], feedback: "The origin is stated as fact after “because.” No one in the text argues about it.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "The first reason for a custom, the end of that reason, and a new one that keeps the custom going"}], feedback: "Safety with a scythe, then tractors, then banks that survive the floods."}
+  explanation: [{type: paragraph, text: "The grass began as a margin of safety. Machinery made that need disappear, but the roots turned out to protect the banks, so the practice goes on for a different purpose."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Gardeners who grow marigolds beside their tomatoes often report seeing fewer whiteflies, and many credit the strong smell of the flowers with driving the insects off. The reports are probably accurate. But a person who takes the trouble to plant a second crop as a guard may well be one who also checks the leaves often and rinses off pests early. Either the flowers or the attention could leave a gardener with cleaner plants. To tell them apart, one gardener would need to give equal care to tomatoes grown with marigolds and to tomatoes grown without them."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The reports” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It accepts what gardeners have observed while leaving its cause open to question."}], feedback: "Fewer whiteflies is granted. Whether the smell is the reason is what the rest of the text questions."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It endorses the gardeners’ explanation before a possible weakness in it is raised."}], feedback: "What gardeners “report” is fewer whiteflies. The smell is what they “credit,” and the text never agrees to that.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It hints that gardeners may have overstated how few whiteflies they have seen."}], feedback: "“Probably” leaves a little room, but the sentence leans toward trusting the reports, and no later line questions the count.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It announces the conclusion that the rest of the text sets out to defend."}], feedback: "The text goes on to ask what causes the result and how to find out. It offers no defense of the reports.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The argument separates two things: whether gardeners see a difference and why. This sentence concedes the first so that everything after it can concern the second."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Members of a neighborhood tool shed had taken to keeping drills and saws for months. The committee began charging for each late day. Tools a week or two overdue soon started coming back, but members who had run up large sums stopped visiting altogether, and whatever they had borrowed stayed with them. So the committee wiped out the debts and adopted a single rule: nothing new goes out until the last item comes back. A forgotten sander now costs its borrower the next loan, and no one has a bill to hide from."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A problem, a fix that wholly backfires, and a second that still costs latecomers"}], feedback: "The fee did some good: tools a week or two overdue “soon started coming back.”", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A problem, a fix that partly backfires, and a second that still costs latecomers"}], feedback: "The fee recovers the slightly late and loses the deeply indebted. The new rule still costs something, with no bill to dodge."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A problem, a fix that partly backfires, and a second that costs latecomers nothing"}], feedback: "Wiping out debts sounds like letting go, but a late borrower still loses “the next loan.”", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A problem, two fixes tried side by side, and a choice of the one that backfires less"}], feedback: "The rule came after the fee had shown its flaw. “So the committee” makes it an answer to that flaw, not a rival trial.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The fee has a mixed result, and both halves matter. The rule that follows removes what kept debtors away while still giving every borrower a reason to return things."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When I was twelve I took my mother’s lists for a kind of fear. She wrote down what to pack and whom to telephone, numbered the lines, and struck each one through against a ruler. I make such lists now. I should like to report that I have found them to be a form of calm, and on most mornings that is what they are. But some days I catch myself ruling a line through “water the fern” with a hand that is not quite steady, and I think that twelve-year-old was on to something."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To explain how the narrator came to see that a parent’s habit was really a source of calm"}], feedback: "Calm is what the narrator “should like to report,” and it holds on most mornings, but the last sentence takes back part of it.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To admit that the narrator has picked up a parent’s fears despite trying hard not to"}], feedback: "The unsteady hand may echo a parent’s worry, but nothing shows the narrator ever resisted the habit.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To revisit a childhood judgment and allow that there was some truth in it"}], feedback: "The child saw fear. The adult mostly finds calm, yet grants that the child had noticed something real."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe the careful method by which a parent kept a household running"}], feedback: "The mother’s method takes one sentence. The text then moves to the narrator’s own lists and what they show.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "An early verdict is set against adult experience. “Most mornings” keeps it from being confirmed outright, and “on to something” keeps it from being dismissed."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A beaver dam looks as though it should leave the stream below with less water. Over a dry summer, the opposite can happen. The pond behind the dam holds back the spring flood and spreads it across the valley floor, where much of it soaks into the soil instead of racing downstream. Through the hottest months this stored water seeps slowly back into the channel. A stream with a chain of such ponds may therefore go on flowing after its neighbors have shrunk to rows of puddles. The effect depends on the ground, however. Where the valley is bare rock, there is little soil to fill, and a dam stores hardly more than the pond itself holds."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "An expectation is overturned, a mechanism explains why, and the effect is then denied"}], feedback: "The bare rock can sound like a retraction, but it names one kind of ground. On soil the effect stands.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "An expectation is overturned, two streams are compared, and the effect is then denied"}], feedback: "The neighboring streams show what the ponds achieve; no two streams are studied side by side, and nothing is denied.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "An expectation is confirmed, a mechanism explains why, and the effect is then denied"}], feedback: "A dam does look like a way to lose water, but the second sentence says “the opposite can happen.”", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "An expectation is overturned, a mechanism explains why, and the effect is then limited"}], feedback: "First the surprise, then water stored in the soil and returned, then the ground on which that fails."}
+  explanation: [{type: paragraph, text: "“The opposite can happen” upsets the first impression. The pond, the soil and the slow seepage account for it, and “however” brings in the case where the account does not apply."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In several old building trades, a newly trained worker was expected to spend some years on the road before settling down. One rule of the journey was strict: until those years were over, the traveler was not to come near home. The rule had a purpose. A young carpenter who could slip back to familiar masters and familiar habits would have had little reason to learn anyone else’s methods."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that builders today should spend years working far from home"}], feedback: "The custom is described in the past tense and nothing is recommended to anyone now.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To describe the methods that young carpenters picked up on the road"}], feedback: "Other methods are mentioned, but not one of them is described.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To complain that an old custom unfairly kept workers from their families"}], feedback: "Being kept from home is given a reason, not protested.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To explain what a strict rule of an old custom was meant to achieve"}], feedback: "The rule is stated, and then the text says what staying away made a young worker do."}
+  explanation: [{type: paragraph, text: "Everything leads to the reason for staying away: a worker who could not retreat to old habits had to take up new ones."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Visitors to the sculptor’s studio soon notice that her figures are finished on one side only. The faces are smooth down to the eyelids, while the backs still carry every bite of the chisel. She is often asked whether she simply ran out of time. She did not. A figure that rises out of rough stone, she holds, lets the viewer watch it in the act of arriving."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “She is often asked” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It states the sculptor’s own reason for leaving one side of each figure rough"}], feedback: "Her reason comes in the last sentence. This one reports a question put to her.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It adds a detail about the backs so that the faces seem finer by contrast"}], feedback: "Faces and backs are contrasted a sentence earlier. This one asks why the backs are rough.", trap: wrong-part}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It raises a likely guess about the rough backs so that the text can set it aside"}], feedback: "Lack of time is the obvious explanation. “She did not” removes it and clears the way for hers."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It shows that visitors feel let down once they walk round behind a figure"}], feedback: "Asking whether she ran out of time shows puzzlement. No one is said to be disappointed.", trap: overreach}
+  explanation: [{type: paragraph, text: "The sentence voices an explanation only to have it denied at once, which leaves room for the sculptor’s account."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A store with five tills can have shoppers form five short lines or one long line that feeds whichever till comes free. Where people are able to switch lines as they please, both arrangements get through about the same number of customers in an hour, since a till seldom stands idle in either. The difference lies in how the waiting is shared. With separate lines, one troublesome payment can hold up everyone behind it while people who arrived later stroll past on either side. The single line, discouraging as it looks from the door, serves people in very nearly the order in which they came. What it chiefly removes is the chance of waiting far longer than someone who walked in beside you."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that a single line gets far more shoppers through the tills in an hour"}], feedback: "The second sentence says both arrangements serve “about the same number.”", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To compare two layouts that match in speed but not in how waiting is shared"}], feedback: "The text grants that the hourly total is about equal, then turns to who waits how long."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To explain why shoppers so often pick the slowest of the several lines on offer"}], feedback: "A slow payment is mentioned, but nothing is said about how people choose a line.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how one troublesome payment can hold up a whole line of shoppers"}], feedback: "That is one sentence’s illustration of the unevenness, not the point of all six.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The comparison first sets speed aside as roughly equal and then finds the real contrast: one layout can leave a few people waiting much longer than the rest."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Oil and water do not mix, which is why plain water tends to slide off a mechanic’s greasy hands. A soap molecule has two unlike ends: one is drawn to oil and the other to water. With enough soap, the molecules crowd around each droplet of grease, oily ends inward. The droplet now presents a surface that water can take hold of and rinse away."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A soap molecule has” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It gives the feature of soap that the process described next depends on"}], feedback: "Without the two different ends there would be no way for molecules to coat a droplet and still meet the water."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It states the difficulty that soap is later shown to overcome"}], feedback: "The difficulty, that oil and water do not mix, is in the sentence before.", trap: wrong-part}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It reports the final result of washing a greasy surface with soap"}], feedback: "The result, grease rinsed away, comes in the last sentence.", trap: wrong-part}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It compares soap with water to show which of them removes grease better"}], feedback: "Water is named as what one end is drawn to. No contest between the two is set up.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The first sentence sets the problem, and the two-ended molecule is the fact from which the coating and rinsing follow."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A paved road found under a field might have been laid when the nearby fort was built, or a century earlier by traders carrying salt. Coins lying on its surface are no guide, since people go on dropping coins on a road long after it is built. Coins sealed beneath paving are another matter. They reached the ground before the stones covered them, so a road can be no older than what lies under it. The diggers therefore lifted the stones at three widely spaced points that showed no sign of repair. At each they found a coin struck after work on the fort had begun. Salt traders may well have come this way."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “Salt traders may well have come this way” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It allows for the earlier travelers while conceding nothing about the paving’s date"}], feedback: "People may have passed a century before, but coins from the fort’s time lie under the stones, so the stones came later."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It acknowledges that the earlier of the two dates for the paving may yet be right"}], feedback: "The sentence speaks of people passing, not of stones being laid. Coins beneath the paving show it is not a century older than the fort.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It grants the traders their journey while reopening what the coins settled"}], feedback: "Nothing is reopened, since a route can be traveled long before anyone paves it.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It suggests that the salt traders were the ones who left the coins the diggers found"}], feedback: "Those coins were struck after the fort was begun, a century or more after the date suggested for the salt traders.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The coins settle when the stones were laid: not before the fort. A closing remark about who traveled the route can therefore grant them their journeys and nothing more."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For three summers the old climber had meant to reach the north ridge, and three times the weather had turned her back within sight of it. This year her knees began to protest on the walk in. She stopped at the last hut, borrowed the keeper’s field glasses and spent the afternoon following the ridge rock by rock, naming each hold aloud as her eyes came to it."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To warn that older climbers run into danger when they ignore painful knees"}], feedback: "She does stop when her knees protest, but no danger follows and no warning is given.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To describe the route that a climber followed to the top of a difficult ridge"}], feedback: "Only her eyes follow the ridge. She goes no farther than the last hut.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To portray a climber’s bitterness at the weather that has so often beaten her"}], feedback: "The three failures are reported calmly, and the afternoon she spends is absorbed, not sour.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To portray a climber finding another way to take in a goal she may not reach"}], feedback: "Stopped short of the ridge, she goes over it with the glasses, hold by hold."}
+  explanation: [{type: paragraph, text: "The goal is set out, two obstacles stand in the way, and the last sentence shows what she does with the ridge instead of climbing it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Some contractors now give their crews a paid lunch at one long table instead of letting them scatter to their trucks. Their reason is safety: people who know one another, they argue, are quicker to speak up when a ladder looks badly set. Skeptics answer that friendship can work the other way, since it is awkward to correct someone you like. That happens. Still, the awkwardness of correcting a friend is a familiar thing that a crew can be trained to get past. Warning a stranger means first guessing how the stranger will take it, and on a busy site that guess is often what keeps a person silent. A shared lunch will not make speaking up easy, but it takes away one reason for not doing it."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “That happens” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It grants the skeptics’ point while leaving the two sides evenly matched"}], feedback: "Stopping here would give a draw, but the next sentences rank the two obstacles and find a stranger’s silence worse.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It reports that contractors have seen friends on their own crews stay silent"}], feedback: "The voice here is the author’s, speaking generally. No contractor reports anything of the kind.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It grants that the skeptics’ worry is real before arguing that it weighs less"}], feedback: "The author accepts that friends may hold back, and “Still” opens the case that this is the smaller obstacle."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It restates the contractors’ reason before the author turns against it"}], feedback: "The sentence accepts the skeptics’ objection, and the author goes on to defend the lunches.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The short sentence yields one point so that the rest can dispute how much it matters, setting a friend’s awkwardness against the doubt about how a stranger will react."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Why does a metal bench feel so much colder than a wooden one on the same winter morning? Leave a thermometer against each and the two will read alike. What differs is how fast each one draws heat from you. Metal carries it away from your body quickly and wood only slowly, and what you feel is that loss, not the temperature of the bench."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A question is posed, an obvious cause is ruled out, and the matter is left open"}], feedback: "The last two sentences give a definite answer: metal draws heat faster.", trap: wrong-step}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A question is posed, an obvious cause is ruled out, and the actual cause is given"}], feedback: "Asked why, the text shows the temperatures match and then names the rate at which heat leaves you."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A common belief is stated, an obvious cause is ruled out, and the matter is left open"}], feedback: "The text opens by asking, not by asserting anything that people believe.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A question is posed, an obvious cause is confirmed, and an example of it is added"}], feedback: "The thermometers “read alike,” so a colder bench is ruled out rather than confirmed.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "A puzzle opens the text, a simple check disposes of the first explanation one might try, and the difference in how fast heat flows solves it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In one river town, the public clock was once moved from local sun time to the time kept in the capital. A plaque beneath it says the railway was the reason, since trains could hardly run to a different clock at every station, and railways did press many towns into that change. This town’s station, however, opened six years after the clock was reset, and at the time of the reset no line to it had even been surveyed. Its telegraph office had opened that very spring. The operators there were already quoting capital time to grain merchants, who could lose a sale by mistaking the hour at which an offer closed. No one in town had more to gain from the new time than they did."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A stated cause is reported, checked against dates, and given a share with another"}], feedback: "Railways pressing “many towns” invites a compromise, but no line here had even been surveyed when the clock moved.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A stated cause is reported, checked against dates, and replaced by another"}], feedback: "The railway is named, shown to be years too late, and passed over for the telegraph office."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A stated cause is reported, checked against dates, and ruled out with no successor"}], feedback: "The last sentences supply another cause: the telegraph office and its merchants.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Two rival plaques are reported, checked against dates, and each is given a share"}], feedback: "There is a single plaque. The telegraph explanation is the author’s own.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The plaque’s reason is sound for many places, which is why it needs testing here. The timing defeats it, and the telegraph office fits the spring in which the change was made."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Fish shed scraps of skin and slime all the time, and the DNA in them drifts in the water for some days before it breaks down. A bottle of lake water can therefore show which species live there without a single fish being caught. Saying how many there are is harder. A sample rich in one species’ DNA might come from many small fish or from a few large ones, and some of it might come from a fish that died the week before. Some survey teams deal with this by netting a handful of sites each season and using those catches to interpret the water samples from all the rest."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A method’s strength, then its limit, then a remedy that still relies on the old tool"}], feedback: "Water shows which fish are there, cannot count them, and is read with the help of some netting."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A method’s strength, then its limit, then a remedy that does away with the old tool"}], feedback: "The teams still net “a handful of sites,” and those catches are what make the other samples readable.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A method’s strength, then its limit, then a promise that the limit will soon vanish"}], feedback: "The last sentence reports what some teams do now. Nothing is forecast about the method.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A method’s strength, then a second strength, then a plan to give up the old tool"}], feedback: "“Harder” introduces a weakness, not a second advantage, and no one plans to stop netting.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The text praises what a water sample can reveal, turns on “harder” to what it cannot, and ends with a working arrangement that joins the sample to the net."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The committee that looked after one village’s shared pump used to meet only when the pump broke. Those meetings were loud, full of blame and soon abandoned. Then a member proposed a short meeting on the first of each month, whether or not anything was wrong. Little of note happened at most of them. When the handle cracked the following winter, however, the members agreed on a repair in a single evening and without the old quarrel."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To explain how a committee found a way to keep its pump from breaking"}], feedback: "The handle cracked after the change. What improved was how the members handled it.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To argue that meetings waste time unless there is a problem to be solved"}], feedback: "“Little of note happened” can sound like a complaint, but the ending shows those meetings paid off.", trap: wrong-part}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To recount how one member took control of a committee that had been failing"}], feedback: "A member suggests a meeting time. Nothing says that member ran anything.", trap: overreach}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To suggest that regular meetings can ready a group to deal with trouble"}], feedback: "The dull monthly meetings are followed by a calm, quick decision when something does break."}
+  explanation: [{type: paragraph, text: "Loud meetings before are set against a settled one after, and the only change between them is the habit of meeting when nothing was wrong."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In the courtroom the interpreter added nothing. She gave a witness’s stammers back as stammers and a lawyer’s scorn as scorn, and if a sentence made no sense she let it make none. Out in the corridor at the recess she could not stop adding. She told the witness where to find water, which bench was out of the draft and what the clerk had most likely meant by that raised hand. A colleague once asked how both could be the same woman. She said that without the second she could not have borne to be the first."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To criticize an interpreter for failing to stay neutral outside the courtroom"}], feedback: "Her help about water and benches is not interpreting, and the text never faults it.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To explain the rules that govern how an interpreter must treat a witness"}], feedback: "Her conduct is described, but no rule is stated or explained.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To describe how strict restraint in one setting goes with eager help in another"}], feedback: "Nothing is added in court and a great deal outside it, and her answer ties the two together."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To suggest that an interpreter longs to be free of the limits of her job"}], feedback: "She says the corridor makes the courtroom bearable, not that she wishes to leave it.", trap: overreach}
+  explanation: [{type: paragraph, text: "Two scenes show opposite habits in one person, and the closing answer explains that each depends on the other."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Between two censuses, the number of households in one town rose by a third, and it is tempting to picture a wave of newcomers and a rush of building. The later count, however, was drawn up for officials who had to judge how much grain the town would need, and its clerks took a household to mean everyone who ate from one pot. The earlier clerks had simply counted front doors. A widowed grandmother who cooked on her own small stove in her son’s house was therefore part of his household in the first count and a household by herself in the second. The tax rolls list about as many names in the second year as in the first."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A widowed grandmother” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It shows that the later clerks went wrong in parting members of one family"}], feedback: "Parting a grandmother from her son can look like a mistake. She cooked on her own stove, so under a rule meant to judge the need for grain she was counted correctly.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It explains why the officials came to prefer the later way of counting to the earlier"}], feedback: "The officials’ concern with grain is given before this sentence, which shows what their rule did to the total.", trap: wrong-part}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It shows how the total could climb although the town had hardly grown"}], feedback: "Nobody in her case arrives or builds anything, yet one household is counted as two, and the tax rolls show little change in numbers."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It establishes that the whole rise came from the change in what was counted"}], feedback: "The tax rolls make this tempting. But one case shows how the rule can add households, not how many it added, and the rolls list only “about as many” names.", trap: overreach}
+  explanation: [{type: paragraph, text: "A rise in households suggests a growing town, but the names on the tax rolls barely change. The grandmother shows what fills the gap: a new rule can turn one household into two with nobody moving."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Some wild crows shape twigs into hooks and use them to draw grubs out of holes. Do young birds learn this by watching their elders? Crows reared by hand, with no grown crow to copy, also began to pick up twigs and poke them into cracks. Watching others may well sharpen the skill. Its beginnings, though, seem not to depend on a model."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that young crows learn nothing at all from the adults around them"}], feedback: "The text allows that watching “may well sharpen the skill.”", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To argue that a habit can begin without being copied from others"}], feedback: "Birds with nothing to copy started probing anyway."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To describe the steps a crow follows in shaping a twig into a hook"}], feedback: "Hooks are mentioned, but how one is made is never described.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To show that crows reared by hand make better hooks than wild crows do"}], feedback: "The two groups are not compared for quality. Hand-reared birds matter because they had no teacher.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "A question about where the habit comes from is met with birds that could not have copied it, and the answer is limited to how the skill starts."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A town laying out a new park might do well to leave the paths until last. Sow the whole ground with grass, open the gates, and after a season pave wherever the turf has worn through. Walkers are better than planners at finding the routes they want, and each bare strip records thousands of their choices. The record has a gap, however. Someone in a wheelchair may never try to cross rough grass at all, so the routes such a person would take leave no mark. Those have to be learned by asking, since the ground will not show them."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Advice is given and supported, then a blind spot in it is noted and covered"}], feedback: "Wait and pave the worn lines, because walkers choose well. But ask those the grass shuts out."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Advice is given and supported, then a blind spot is used to withdraw the advice"}], feedback: "The gap leads to an added step, asking, and the plan to wait is never taken back.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Advice is given and supported, then a rival method is described and preferred"}], feedback: "Asking is meant to fill one gap in the worn paths, not to replace them.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Advice is given without support, then a blind spot is used to withdraw the advice"}], feedback: "A reason is given, that walkers find their routes better than planners, and nothing is withdrawn.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The suggestion and its grounds come first. The word “however” opens a shortcoming, and the last sentence repairs it while leaving the suggestion standing."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Passengers who ask the ferry pilot how she reads the river often suggest the answer themselves: like a map. A map, she replies, shows what was there on the day someone drew it. The channel is closer to the face of a person you know well. You do not go over it feature by feature. You sense that something is off, a smoothness where the current usually wrinkles, before you can say what has changed, and only then do you look hard for the cause. All the same, her chart lies open beside the wheel. It shows where the rocks are, which on a day of high water no amount of watching would tell her."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “All the same” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It takes back the likeness to a face, since a chart proves the better guide"}], feedback: "The chart is better for one thing, hidden rocks. Sensing a change in the water is still left to the eye.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It shows that she trusts the chart over her own sense when the two disagree"}], feedback: "No clash between them is described. The chart and the water each tell her something different.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It gives an instance of a change that she notices before she can say what it is"}], feedback: "The instance, a smoothness in the current, comes in the sentence before.", trap: wrong-part}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It keeps the likeness to a face from suggesting that she can do without a chart"}], feedback: "The face explains how she notices change. The open chart shows that this is not all she goes by."}
+  explanation: [{type: paragraph, text: "“All the same” sets a limit on how far the comparison reaches. What follows gives the chart its own job, the rocks, without unsaying anything about the water."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s28
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "One village began as a single inn at a ford, where carriers of salt waited for the river to drop. A smith set up beside it, and later a baker. Much the same happened wherever a trade route met an obstacle. At a river crossing or the foot of a high pass, travelers were forced to wait, and people who wait need things that others can sell them."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "One place’s growth is described and then set apart as an exception to a rule"}], feedback: "The later sentences say other places grew in the same way, so the village is typical.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "One place’s growth is described and then followed by the story of its decline"}], feedback: "Nothing says the village shrank. The text moves outward to other places.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A single obstacle is described and then shown to have ruined the trade nearby"}], feedback: "Waiting at the ford brought business to the village instead of destroying it.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "One place’s growth is described and then shown to follow a wider pattern"}], feedback: "The village comes first, and “much the same happened” widens it."}
+  explanation: [{type: paragraph, text: "A single case leads to the general claim, and the closing sentence gives the reason that makes the cases alike."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I was sent to empty the lockers at the old print works before the builders came. Most held what such lockers usually hold, chiefly odd gloves and empty tins. At the rear of the last one lay a proof of a wedding notice, corrected and then corrected again, in two colors of ink, down to the spacing between the names. Somebody had stayed late over that one. I swept the rest into boxes and set the proof aside where it would not be creased."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Somebody had stayed late” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It reports a fact found on the proof before the narrator interprets it"}], feedback: "The marks on the sheet are corrections. That someone stayed late is the narrator’s own reading of them.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It complains that time was wasted at the works on a job of little worth"}], feedback: "The narrator then protects the sheet, which is not how one treats wasted effort.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It draws from the corrections a judgment about the care one job was given"}], feedback: "No one saw the late night. The narrator reads it from the two inks and the fussing over spacing."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It explains why the proof had been left behind when the works closed down"}], feedback: "Nothing is said about why anything was left in the lockers.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The sentence steps from what is on the paper to what kind of work produced it, and the narrator’s handling of the sheet shows that the judgment is one of respect."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A company has ten people taste two recipes without knowing which is which, and all ten prefer the new one. A colleague objects that ten is far too few to show anything. Suppose, though, that the two recipes tasted exactly alike. Each taster would then be choosing as if by tossing a coin, and ten coins all land the same way up, whether heads or tails, about once in five hundred tries. Closer votes do call for larger panels."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Suppose, though” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It sets up a case showing that the panel’s vote could easily be nothing but luck"}], feedback: "Tossing coins suggests luck, but the next sentence puts this result at about once in five hundred.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "It sets up the case against which the panel’s vote can be shown to be telling"}], feedback: "If no difference existed, a clean sweep would be very rare. So the sweep is evidence of a difference."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It states the author’s view that the two recipes cannot in fact be told apart"}], feedback: "“Suppose” introduces an assumption to be tested, not a belief the author holds.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It proposes the larger trial that would be needed to answer the colleague’s doubt"}], feedback: "No new trial is described. Larger panels are mentioned at the end, and only for closer votes.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The imagined case fixes what chance alone would do. Because chance would rarely give ten out of ten, the colleague’s objection does not fit this result."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s31
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A student preparing a classroom demonstration left a dish of salty gel uncovered over a long weekend. She returned to find the salt laid out in neat rings, one inside the next, where she had expected a dull crust. Her first attempts to make the rings again gave only the crust. Over the next month she changed one thing at a time, such as the warmth of the room and the depth of the dish, until rings appeared every time she wanted them."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "An accident yields a surprise, which patient work then learns to produce at will"}], feedback: "Forgotten dish, unexpected rings, and a month of adjustments until they come reliably."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "An accident yields a surprise, which patient work then fails to produce again"}], feedback: "Only the first attempts failed. In the end the rings appear “every time she wanted them.”", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A planned test yields a surprise, which patient work then fails to produce again"}], feedback: "The dish was left uncovered over a weekend. The rings were not something she set out to test.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "An accident yields a surprise, which an older published finding then explains"}], feedback: "She works it out by changing conditions. No earlier work is mentioned.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "Three stages follow one another: something unplanned, its odd result, and the trials that turn the odd result into a reliable one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Botanists often sort plants by what carries their seeds away from the parent. The test is what actually does the moving, whatever the seed may look built for. A maple seed has a papery blade that sets it spinning on the air, and the maple is duly counted among the plants that use the wind. An acorn has no wing and no hook, nothing that seems made for travel. Yet when a jay buries one a long way off and never returns, the oak has used an animal as surely as a cherry does."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The test is what” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It states the rule by which the examples that follow are then sorted"}], feedback: "Maple and oak are each placed by what moves the seed, which is the rule laid down here."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It raises a difficulty that the usual way of sorting plants cannot handle"}], feedback: "The sentence supplies the rule of the sorting. The acorn is later handled by it without trouble.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It sets the acorn aside as a case that the sorting is not meant to cover"}], feedback: "The acorn is sorted by this same rule two sentences later, so nothing is set aside.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It gives the first example of a seed that is carried off by the wind"}], feedback: "The first example, the maple seed, comes in the next sentence.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "A criterion is announced before any case is judged. The two cases then show it applying both where the seed’s shape suggests an answer and where it does not."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s33
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Hill farmers who build terrace walls and road crews who build concrete barriers seldom consult one another. The farmer stacks stones with no mortar between them. The crew lays a slotted pipe behind the concrete before filling in the earth. Both are answering one threat. Soil that fills with rain grows heavier and pushes outward far harder than dry soil, and a wall built to hold back all of that pressure would be ruinously thick. So each builder gives the water a way out, one through every gap between the stones, the other through the pipe. Walls of both sorts depend on the water still being able to get out."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To describe the different ways in which two groups of builders drain a wall"}], feedback: "The two drains are described, but to show what they share. The last sentences join the builders rather than separate them.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To argue that walls of loose stone stand up to wet soil better than concrete ones"}], feedback: "Neither sort of wall is ranked. The last sentence puts the same condition on both.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To explain why soil full of rainwater pushes harder on a wall than dry soil"}], feedback: "The pressure of wet soil is stated as the shared threat, and why it rises is not explored.", trap: wrong-part}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To bring out a principle shared by two ways of building that look unlike"}], feedback: "Stacked stone and piped concrete look nothing alike, yet each lets water escape, and each depends on it."}
+  explanation: [{type: paragraph, text: "The differences are laid out first so that the likeness stands out: both designs are ways of letting water go, and the final sentence makes that the thing that matters for each."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s34
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Glacier, when I was small you were the one thing I was sure would stay. Houses were sold and friends moved off, but you filled the head of the valley as before. Now I climb to you past posts that mark where your edge once stood, and the oldest is an hour’s walk below the ice. I find that I speak more softly here than I used to, as one does at a bedside."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A speaker recalls trusting that a thing would last, finds it so, and is comforted"}], feedback: "The oldest post now stands “an hour’s walk below the ice”: the glacier has not held.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A speaker recalls trusting that a thing would last, sees its loss, and is unmoved"}], feedback: "Speaking softly, as at a sickbed, shows that the loss has reached the speaker.", trap: wrong-step}
+      - {id: c, correct: true, content: [{type: paragraph, text: "A speaker recalls trusting that a thing would last, sees its loss, and is changed"}], feedback: "Childhood certainty, then the posts showing retreat, then a quieter voice."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A speaker recalls doubting that a thing would last, sees its loss, and is unmoved"}], feedback: "The child was “sure” the glacier would stay. There was no doubt then.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The address moves from past to present: what the speaker once believed, what the markers show now, and how that has altered the way the speaker stands before the ice."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s35
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A food pantry that once filled its shifts by telephone now lets volunteers claim them on their phones. Gaps are filled in minutes where they used to take days, and the coordinator has her evenings back. The same freedom lets people take Saturday mornings and leave the Monday unloading, which is heavy and dull, to whoever is slowest to look. Under the old system the coordinator, who knew who owed a turn, quietly saw that it went round. Nothing in the app stops her from still doing that. At pantries where someone does, the Monday lifting is shared as before. Where the screen has been left to manage alone, it has settled on the same few backs."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To warn that handing shifts to an app leaves the hard work on a few volunteers"}], feedback: "That happens only where the app is left to manage alone. Where someone watches, the lifting is shared.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To argue that what such a tool does to fairness depends on what people go on doing"}], feedback: "The same app goes with shared lifting or lopsided lifting according to whether someone keeps watch."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To urge pantries to give up the app and go back to filling shifts by telephone"}], feedback: "The gains in speed are granted, and the old watchfulness is said to be possible with the app.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To explain how the app lets volunteers choose which shifts they would prefer"}], feedback: "Choosing shifts is the feature that creates the difficulty, not what the text is for.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The benefit and the risk are both set out, and the closing contrast between pantries shows that a person’s attention, not the app itself, decides which one follows."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Two members of our survey party still disagree about why we turned back below the pass. Orla holds that the guide lost his nerve. Benedikt says that the guide read the snow, and that the rest of us, who wanted to go on, did not know what we were looking at. I kept the day’s log, and I went back to it hoping to decide between them. It gives the hour, the temperature and the words “turned back on guide’s advice.” The temperature was high for that height, which is just what would trouble a man who understood snow. It is also just what a frightened man might seize upon."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A dispute is reported, a log is consulted, and the log proves to favor one side"}], feedback: "The warm reading seems to help the guide’s defender until the last sentence hands it to the other side too.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A dispute is reported, a log is consulted, and the log proves to fit both sides"}], feedback: "The one telling fact, a high temperature, suits a knowing guide and a fearful one alike."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A dispute is reported, a log is consulted, and the log changes what is in dispute"}], feedback: "The question at the end is still why the party turned back, nerve or judgment.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A dispute is reported, a memory is consulted, and it proves to favor one side"}], feedback: "The narrator goes to a written log, not to memory, and it does not settle the matter.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The narrator looks to a record for a verdict. The record’s one useful detail can be read to support either account, so the quarrel stands."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "To give teenagers more sleep, a school district moved their first lessons an hour later. Arrivals on time improved, and students reported longer nights. The buses, however, are shared with the primary schools, and they now make the primary run first, so some of the youngest children are collected before it is light."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The buses, however” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It notes a cost that the change brought to a group it was not meant to help"}], feedback: "Older students gained, and the price fell on younger children who share the buses."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It adds a second gain before the text turns to what the change has cost"}], feedback: "“However” shows that the turn to costs happens here, not after another gain.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It explains why the district decided to move the first lessons later"}], feedback: "The reason, more sleep for teenagers, is in the first sentence.", trap: wrong-part}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It casts doubt on whether the teenagers are really getting any more sleep"}], feedback: "Nothing about the buses bears on how long the older students sleep.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "Two gains are reported first. The last sentence then shows the side effect of a shared resource: what helped one age group moved a burden to another."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The founders of a hill town set aside a south slope for an apple orchard, meaning to sell fruit in the valley below. Late frosts took the blossom three springs in four, and the crop never paid for the cart. The trees themselves, hardy stock chosen with the cold in mind, did well enough. Growers in other high places began asking for cuttings, and within a generation the slope was supplying young trees to orchards all across the uplands, a trade that supported several families."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A plan is stated, it fails in its aim, and a second plan is drawn to meet that aim"}], feedback: "No one finds another way to sell apples. The cuttings serve a different end, brought by outside requests.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A plan is stated, it meets its aim in time, and others then copy the planners"}], feedback: "The fruit never paid. Others wanted the trees, not the founders’ method of selling apples.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A hope is stated, it is met at once, and an unplanned use for the work appears"}], feedback: "Frost took the blossom in most springs, so the hope was not met at all.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "A plan is stated, it fails in its aim, and an unplanned use for the work appears"}], feedback: "Fruit for the valley fails, and the hardy trees become a source of cuttings."}
+  explanation: [{type: paragraph, text: "The original purpose and its failure are followed by a success that no one had aimed for, built on the one thing that did go well."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s39
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "As snow piles up on an ice sheet, the lower layers are slowly squeezed into ice, sealing off small pockets of air. Each bubble holds a sample of the atmosphere from around the time it closed. By drilling deep and drawing out that air, researchers can measure what the atmosphere contained many thousands of years ago."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To describe the slow process by which fallen snow turns into solid ice"}], feedback: "That process is the first step toward the point about the trapped air.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To argue that the air today differs sharply from the air of long ago"}], feedback: "The text says the old air can be measured, not what the measurements show.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To explain how ice preserves a record of the air of the distant past"}], feedback: "Snow traps air, the air stays sealed, and drilling lets it be measured."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how researchers drill down to the oldest layers of an ice sheet"}], feedback: "Drilling is only how the air is reached. The text spends more on how the ice came to hold it.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "Each sentence adds a link from snow to sample to measurement, so the whole text accounts for how ancient air can be studied."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "After a council added benches along two shopping streets, counters recorded a fifth more people walking there than a year before. The council’s report puts the rise down to the benches. Yet both streets had also been repaved that spring, and their narrow, broken sidewalks widened. Two other streets nearby had their sidewalks rebuilt in the same way at the same time and received no benches. Older residents, it is true, say that they now go farther for having somewhere to sit along the way. On the two streets without benches, the counts rose by a tenth."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Older residents” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It reports what residents say in order to question how the counts were taken"}], feedback: "The counts are never doubted. The text compares them across streets.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It grants the benches a real use while denying them any part in the counted rise"}], feedback: "The repaving looks like a full explanation, but repaved streets without benches rose by only a tenth, not a fifth.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It grants the benches a real use and so a part in the rise that was counted"}], feedback: "People who can sit walk farther, and the streets with benches gained twice as much as those without."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It introduces a cause of the rise that the council’s report had left out"}], feedback: "The cause the report left out is the repaving, raised two sentences earlier. This sentence returns to the benches, the report’s own explanation.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "Repaving alone went with a rise of a tenth. The streets that also had benches rose by a fifth, and what the residents say fits that difference. The benches earn part of the credit, though not all of it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "At sea the ship’s bell did not strike the hour of the day. A watch lasted four hours, and the bell was struck once after the first half hour, twice after the second, and so on up to eight. A sailor who heard five strokes knew that the watch was two and a half hours old."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To explain why a sailor’s watch at sea was made to last four hours"}], feedback: "The length of a watch is stated, but no reason for it is given.", trap: topic-echo}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To explain what the strokes of a ship’s bell told those who heard them"}], feedback: "The text sets aside clock time, gives the system of strokes and reads one signal from it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To compare the way time was kept at sea with the way it was kept on land"}], feedback: "Only the ship’s bell is described. Time on land never appears.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe the duties that sailors carried out in the course of a watch"}], feedback: "A sailor hears the bell, but no task of any kind is mentioned.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "Every sentence serves the signal: what it did not show, how it was built up and what a given count meant."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In some river forests, thousands of fireflies on a single tree come to flash at the same instant. No insect leads them. Each one flashes to a rhythm of its own, and when it sees a neighbor light up, it nudges that rhythm a little toward the neighbor’s. One nudge changes almost nothing. Repeated across a crowd, however, small corrections pull the stragglers into line until the whole tree blinks together. A set of simple electronic flashers, each built to respond only to the flashes it detects, falls into step in the same way, which suggests that no insect needs to grasp the pattern it helps to make."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A striking pattern is described, a rule behind it is given, and a model supports it"}], feedback: "Unison flashing, then the small nudges that produce it, then flashers that do the same."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A striking pattern is described, a rule behind it is given, and a model casts doubt on it"}], feedback: "The electronic flashers fall into step “in the same way,” which backs the account.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A striking pattern is described, a leader for it is found, and a model casts doubt on it"}], feedback: "“No insect leads them,” and the flashers agree with that.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A striking pattern is described, a rule behind it is given, and an exception is added"}], feedback: "The last sentence tests the rule in another setting. No tree or insect is said to break it.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The text first presents something that looks organized from above, explains it from below, and finds the same result in devices that can only copy their neighbors."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s43
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I went to the town race to cheer for my brother and no one else. He came in early, red and pleased, and I meant to leave with him at once. But the runners kept arriving, an old man walking the last stretch, a woman pushing a chair with a child in it, and somewhere along the way I had begun to shout for each of them. We stayed until the street was being swept."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To describe how a narrator’s brother performed in a race held in town"}], feedback: "The brother finishes early in one sentence, and the text stays on after him.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To suggest that the slowest runners deserve more praise than the fastest"}], feedback: "The late runners move the narrator, but no one’s praise is weighed against another’s.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To recall a narrator’s impatience at having to stay until a race was over"}], feedback: "The narrator meant to leave but ends up shouting. Nothing shows impatience.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To describe how a narrator came to care how complete strangers fared"}], feedback: "A plan to cheer for one person gives way to cheering for everyone who comes in."}
+  explanation: [{type: paragraph, text: "The first sentence limits whom the narrator came for, and the rest shows that limit giving way runner by runner."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Of the forty-three names marked with a small cross in a village’s old rent book, forty-one belong to tenants who settled in grain or cheese and not in coin. The marks were once taken to flag late payers. If that were so, crosses should cluster beside entries dated after the autumn rent day, yet punctual tenants carry them as often as tardy ones. It seems the cross told the steward that something still had to be sold before there was any money. Two crosses stand beside payments in silver."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Two crosses stand beside” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It leaves the new reading and the old one on an equal footing once again"}], feedback: "Two exceptions cannot undo forty-one matches, and they give the late-payer idea nothing back.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It sets the two entries aside as slips without letting them touch the new reading"}], feedback: "The sentence reports the two silver payments and calls neither one a mistake.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It points to a second purpose that the cross served in the steward’s records"}], feedback: "The sentence says where two crosses are. It proposes no further use for them.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It notes the entries the new reading does not fit, without retreating from it"}], feedback: "Two marks in forty-three fall outside the pattern, and the text reports them without changing its view."}
+  explanation: [{type: paragraph, text: "Most crossed entries share a form of payment, and the old reading fails its own test. A closing report of two misfits is candor about the fit, not a change of mind."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s45
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For most of thirty years the night guard at a small museum wrote the same two words in the log: “Nothing unusual.” In his last year the entries grew. A moth had spent the night on the case of medals; rain came through the skylight in one place and then stopped. He saw no more than he had before. What had changed was that a new day guard now read the log each morning and asked him about what he had written."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To suggest that age had sharpened a guard’s eye for small things around him"}], feedback: "The text rules out sharper sight: he “saw no more than he had before.”", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To show that a museum grew harder to look after in a guard’s last year"}], feedback: "A moth and a little rain are noted, but they are no new burden.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To show how having a reader changed what a guard found worth writing down"}], feedback: "The nights are as they were. The entries lengthen once someone reads and asks."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe the routine by which one guard handed duties on to another"}], feedback: "The day guard matters as a reader of the log. No handover is described.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "Longer entries invite the guess that more was happening or being noticed. The last two sentences reject that and supply an audience instead."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s46
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A town with money for only so many bus hours has to decide where to spend them. It can run frequent buses along a few main streets, so that riders there need no timetable, at the price of leaving some households a long walk from any stop. Or it can send a bus down nearly every street, so that few people are stranded and almost everyone waits a long while. Planners who favor the first plan speak of efficiency, and counted in riders carried they are right. A town whose chief aim is that no one be left out would be right to choose the second."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Two plans and their costs are set out, and the choice is settled for the first"}], feedback: "The first is right “counted in riders carried.” A town with another aim would be right to differ.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Two plans and their costs are set out, and the choice is tied to the town’s aims"}], feedback: "Each plan wins by one measure, so which is right depends on what the town wants."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Two plans and their costs are set out, and the choice is shown not to matter"}], feedback: "The plans serve different people very differently, so the choice matters a good deal.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Two plans are set out with benefits only, and the choice is settled for the first"}], feedback: "Each plan comes with a cost, long walks or long waits, and no single winner is named.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The comparison lists what each plan gives up. The closing sentences award each one the case where its own yardstick applies."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s47
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Bats that hunt by echo are usually pictured chasing insects through the air, but the method can serve for other prey. Some bats catch fish. Their calls cannot reach down through the water, yet they do pick up the small ripples that a fish makes just beneath the surface, and the bat drags its long claws through that very spot."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Their calls cannot reach” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It explains how hunting by sound can work on prey that stays under water"}], feedback: "Sound does not need to enter the water if the fish gives itself away on top of it."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It states a broad claim that the rest of the text then goes on to illustrate"}], feedback: "The broad claim, that the method serves for other prey, is in the first sentence.", trap: wrong-part}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It raises a doubt about whether any bats are really able to catch fish"}], feedback: "“Cannot reach” names an obstacle that the same sentence then gets past.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It compares the claws of fishing bats with those of bats that eat insects"}], feedback: "Only the fishing bat’s claws are mentioned.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "Having said that some bats take fish, the text has to say how an echo can find them, and ripples are the answer."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s48
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "At a weekly market the egg sellers are often placed side by side at the manager’s choosing. A customer there can compare one price with the next in a few steps. A seller who charges well above the neighbors soon sees buyers drift along the row, and so is slow to try it. Prices therefore settle close together, and shoppers can buy from whichever stall is nearest without much fear of being overcharged. In time the market as a whole gains a name for dealing fairly, which brings more custom to every stall, including those that would rather have stood alone."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A seller who charges” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It gives the step that links the ease of comparing to the closeness of prices"}], feedback: "Buyers who can compare walk away from a high price, so sellers keep near one another."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It reports a complaint that sellers have made about where they are placed"}], feedback: "The sentence describes what happens to an overcharging seller. Nobody voices anything.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It states the final benefit that the arrangement brings to the whole market"}], feedback: "That benefit, a name for fair dealing, comes in the last sentence.", trap: wrong-part}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It raises a doubt about whether customers really compare one price with another"}], feedback: "Buyers who “drift along the row” are doing exactly that.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The chain runs from placement to comparison to restraint to similar prices, and this sentence supplies the restraint."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s49
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "To lift a boat through a canal lock, the keeper first lets it into the chamber and shuts the lower gates behind it. Small shutters in the upper gates are then opened, and water pours in until the level inside matches the level above. Only then will the upper gates move. While the water stands even a little higher on one side, it presses the gates shut with a force no keeper can overcome."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Steps are given in order, and then a way of skipping the slowest one is offered"}], feedback: "The last sentence says why waiting cannot be avoided.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Steps are given in order, and then an accident caused by haste is recounted"}], feedback: "No mishap is told. The text states what the water always does.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Steps are given from the last to the first, and then a reason for them is given"}], feedback: "The order runs forward: the boat enters first and the upper gates move last.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Steps are given in order, and then the reason the last one must wait is explained"}], feedback: "Shut, fill, and only then open, followed by why the gates will not move sooner."}
+  explanation: [{type: paragraph, text: "A procedure is narrated, and “only then” singles out its final step for explanation."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s50
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When I point to the penalty spot, I do it without the least hesitation. I have refereed amateur matches for sixteen seasons, and I have doubted most of the close calls. The arm goes out firmly all the same. Twenty-two people cannot play on while I think aloud, and a decision offered as a guess invites each of them to make a better one. So the firmness is something I supply to the match, much as I supply the whistle. What I actually saw, which was often a blur of shins, I keep for the drive home, where I am free to wonder about it."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To confess that a referee’s decisions on close calls are wrong more often than not"}], feedback: "Doubting a call is not the same as getting it wrong, and no error is ever reported.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To urge referees to admit their doubts so that the players can weigh them"}], feedback: "A decision offered as a guess is said to invite argument, which is why doubt is withheld.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To distinguish the certainty a role calls for from what its holder in fact feels"}], feedback: "The arm is firm for the players’ sake, and the doubt is real and kept for later."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To show how long practice gives a referee confidence in judging close calls"}], feedback: "After sixteen seasons the narrator still doubts most of them. Only the gesture is sure.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "A sure manner and an unsure mind are placed side by side, and the reasons given for the manner show that it serves the game and reports nothing about the doubt."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s51
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A tree in a dry country adds a wide ring in a wet year and a thin one in a dry year, so its trunk holds a record of the rain. The record begins where the tree’s life began, perhaps only two or three centuries ago. Older wood survives, however, in roof beams and in logs buried in river gravel. A run of thin and thick rings works rather like a signature. Where the inner rings of a living tree repeat the pattern of the outer rings of a beam, the two were growing at the same time. Matched in this way, one piece after another, the record can be carried back far past the age of any single tree."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A run of thin and thick” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It admits a limit on living trees before turning to what older wood can add"}], feedback: "That limit, the tree’s own age, is stated two sentences earlier.", trap: wrong-part}
+      - {id: b, correct: true, content: [{type: paragraph, text: "It gives the idea that lets separate pieces of wood be joined into one record"}], feedback: "Because a sequence of rings is distinctive, two pieces that share it can be lined up in time."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It explains why trees in dry country grow thin rings in some of their years"}], feedback: "Why rings are thin is covered by the first sentence, which ties them to dry years.", trap: wrong-part}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It questions whether old beams can be trusted to hold a record of the rain"}], feedback: "The sentence offers the means of using old wood, and no doubt about it is raised.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The comparison to a signature is what makes matching possible, and matching is what carries the record past a single lifetime."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s52
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Drivers crossing one bridge used to pay a toll in each direction, and at busy hours the lines at the booths stretched back into both towns. The bridge now charges twice as much going east and nothing going west. Almost everyone who crosses one way comes back the other, so the takings have barely changed, while half the stops are gone."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A problem is described, a change is reported, and why it then failed is explained"}], feedback: "The last sentence reports success: the takings hold and half the stops are gone.", trap: wrong-step}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A problem is described, a change is reported, and why it costs little is explained"}], feedback: "Long lines, a one-way toll, and return trips that keep the income level."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A problem is described, two changes are compared, and the better one is chosen"}], feedback: "Only one change is described, the toll charged in one direction.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A benefit is described, a change is reported, and why it then failed is explained"}], feedback: "The text opens with lines backing into two towns, a difficulty rather than a benefit.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The first sentence gives the trouble, the second the new rule, and the third shows why the bridge gives up almost no money by it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s53
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "On the first morning the child took the two lines of weed on the beach for the same thing. Both were brown, both were strewn with bits of shell, and both ran the length of the cove. Her uncle had her sit by the lower one until the water came up to touch it, as it would twice that day. The upper line stayed dry all that week. It had been left, he said, by one great storm in the winter, and the sea had not been back to it since."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Two marks that look alike are described, then shown to tell of different things"}], feedback: "Same color, shells and length; one records today’s tide and the other a storm months ago."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Two marks that look alike are described, then shown to come from a single cause"}], feedback: "The lower line is reached by the daily tide, the upper one was left by a storm.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Two marks that differ in look are described, then shown to come from a single cause"}], feedback: "The second sentence lists what the lines share, and their causes turn out to differ.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Two marks that look alike are described, then shown to be impossible to tell apart"}], feedback: "Waiting by the water does tell them apart: only one is reached.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "A first impression of sameness is built from three shared features and then undone by watching what the sea does to each line."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s54
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In old market towns a street name often records what was once done there, and Tanner Row can be taken more or less at its word. A Glover Street, though, may owe nothing to gloves. Glover is also a family name, and the street may simply honor someone who bore it."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that street names tell us nothing about the old trades of a town"}], feedback: "The text grants that they often do, and takes Tanner Row nearly at its word.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To explain how the making of gloves gave Glover Street in a town its name"}], feedback: "Gloves are exactly what the name may have nothing to do with.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To show that streets in market towns were usually named for local families"}], feedback: "A family name is one possible source, offered for a single street, not the usual one.", trap: overreach}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To argue that one way of reading street names does not hold in every case"}], feedback: "Names often record a trade, but one that looks like a trade may record a person."}
+  explanation: [{type: paragraph, text: "A general rule is allowed to stand, then limited by a case where the same kind of name could have a different origin."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s55
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "People who practice a run of notes in the evening are often a little quicker at it next morning, without having touched an instrument. Sleep might be the reason, or the mere passage of hours. To tell which, volunteers learned a finger sequence and were tested twelve hours later. Those who learned it at night and slept in between improved. Those who learned it in the morning and stayed awake all day did not. People may simply learn or perform differently at different times of day, however. A third group therefore learned in the morning and was tested a full day later, after a night’s sleep. At the same hour of the morning as before, they too had improved."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To show that sleep and the passing of hours each appear to play a part in a gain"}], feedback: "Those who waited twelve waking hours did not improve, so hours alone are given no part.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To show that a skill of this kind is better learned at night than in the morning"}], feedback: "The third group learned in the morning and still improved once it had slept.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To describe how a test set out to isolate sleep as the source of a gain in skill"}], feedback: "Each group is chosen to remove another explanation, first mere hours and then time of day."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To raise a doubt about a test that compared people at different times of day"}], feedback: "The doubt is raised in one sentence and then met by the third group.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The text moves from two possible causes to a comparison, spots a gap in that comparison and closes it, with sleep the factor common to every gain."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s56
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Should every member of a rowing club pay the same dues? It sounds only fair. Yet one member rows four mornings a week and wears out oars accordingly, while another comes on summer Sundays and mostly for the company. A flat fee asks the second to pay for the first. Charging by the outing would end that, but it would also make people count the cost of each visit, and some might then come less often than the club needs them to."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that a club should charge its members for each outing that they make"}], feedback: "That plan removes one unfairness and then brings a cost of its own.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To defend a flat fee as the only fair way for a club to raise the money it needs"}], feedback: "It only “sounds” fair: the text says it loads one member’s use onto another.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To argue that each of two ways of charging members has a drawback of its own"}], feedback: "The flat fee makes light users pay for heavy ones, and a fee per outing may keep people away."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To explain why some members of a club row far more often than others do"}], feedback: "The two members show unequal use, but their reasons are not the subject.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The question is answered first one way and then the other, and each answer is shown to cost something."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s57
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The teacher who first put a violin under my chin died before I had written anything worth showing him. I had always meant to dedicate something to him. A name on a title page would reach no one who knew him, for he taught in a town I have not seen since. Instead I have taken one habit of his, that of having a child sing each note before playing it, and I ask it of every pupil I have."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A name on a title” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It describes the tribute that the narrator finally decides to pay the teacher"}], feedback: "That tribute, carrying on his habit, is in the last sentence.", trap: wrong-part}
+      - {id: b, correct: true, content: [{type: paragraph, text: "It gives the reason the narrator turns from a dedication to another tribute"}], feedback: "A printed name would be read by no one who knew him, so the narrator looks for something else."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It shows that the narrator no longer feels any debt to the first teacher"}], feedback: "The narrator goes on to honor him daily in another way.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It explains why the narrator left the town where the teacher had taught"}], feedback: "The town is said not to have been seen since. No reason for leaving is given.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The wish comes first, then why its obvious form would be empty, then the living form that replaces it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s58
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Geese on long journeys often fly in a slanting line or a V. The beating of each bird’s wings leaves a swirl of air that rises just beyond the wingtips. A goose placed in that rising air needs less effort to stay aloft. The leader has no such help, and in many flocks the birds change places, so the hardest spot is shared."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "To explain how flying in formation can save geese some of their effort"}], feedback: "Rising air lightens the work of those behind, and changing places spreads the one hard job."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To describe how a flock of geese chooses which of its birds will lead the way"}], feedback: "Birds are said to change places at the front, but not how any leader is picked.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To argue that geese cooperate more than other birds that travel long distances"}], feedback: "No other kind of bird is mentioned.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how the beating of a goose’s wings stirs the air around the bird"}], feedback: "The stirred air is one step. The text uses it to show why the birds behind save effort.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "A familiar shape is traced to the air each bird leaves behind, and the last sentence deals with the one bird that gets no benefit."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s59
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Managers like to compare the change of shift on a hospital ward to a relay race, and the picture has sold many wards on rehearsed handovers in which a fixed list is recited in a fixed order. A baton is a single solid object, and it is plainly either held or not. What an outgoing nurse most needs to pass on is nothing of the kind: a half-formed suspicion about a patient, a worry that answers to no item on any list. A ward that drills its staff until the handover runs without a pause has removed the very moment at which such a thing might have come out."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A comparison is reported, its influence is noted, and it is upheld within limits"}], feedback: "“Most needs” may suggest that the picture holds for the rest, but the text never upholds it. The drill it inspired is said to remove the moment when a worry might come out.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A comparison is reported, its influence is noted, and a better one is offered"}], feedback: "No second picture takes the relay’s place.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A comparison is reported, it is tried out on a ward, and it is upheld within limits"}], feedback: "No trial is narrated, and the text ends against the drill without upholding any part of the likeness.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "A comparison is reported, its influence is noted, and it is shown to mislead"}], feedback: "The relay picture has shaped practice, and what nurses most need to carry is “nothing of the kind.”"}
+  explanation: [{type: paragraph, text: "A baton is simple and what a nurse knows is not, so the practice copied from the race can squeeze out what matters most."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s60
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I have told a generation of students that a rest is part of the music. The advice does good, since a player who treats silence as time off tends to come back late. Lately, though, I hear some of them hold every rest like a caught breath, and the line that follows arrives stiff, as if it had been kept waiting outside. A pause in speech belongs to its sentence too. When a friend tells me about her day, she stops now and then to find a word or draw air, and I do not lean forward each time."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “A pause in speech belongs to its sentence too” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It offers a parallel to show that each rest deserves the attention the students give it"}], feedback: "On its own the sentence sounds like support for them. The friend’s pauses belong, yet the author does “not lean forward each time.”", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It opens a comparison that keeps the students’ habit but gives up the advice behind it"}], feedback: "This turns the point around. The stiff playing is the complaint, and “too” carries the advice over to speech.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It offers a parallel to show why a player who ignores a rest tends to come back late"}], feedback: "Late entries are explained in the second sentence. By now the author has moved to the opposite fault.", trap: wrong-part}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It opens a comparison that keeps the advice but asks less drama of each rest"}], feedback: "The friend’s pauses are part of her talk, which is the advice, and they are heard without any strain."}
+  explanation: [{type: paragraph, text: "The author still holds that a rest is part of the music and objects to how heavily some students play it. Ordinary talk supplies a pause that belongs where it is and asks for no special weight."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

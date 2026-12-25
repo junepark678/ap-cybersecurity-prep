@@ -1,0 +1,1083 @@
+schema_version: 1
+skill: sat-rw-s-02
+items:
+  - id: sat-rw-s-02-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In 1923 a schoolteacher in a mining town began keeping a record of the weather. Every morning for the next thirty years, the teacher ______ the temperature in a green ledger before class began."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "enters"}], feedback: "The first sentence is set in the past, and the daily habit belongs to the years after 1923, not to today.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "entered"}], feedback: "The simple past fits a habit that ran for thirty years starting in 1923."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "will enter"}], feedback: "Looking forward from 1923 suggests the future. The sentence reports what did happen.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "has entered"}], feedback: "The thirty years that began in 1923 are over, so nothing here reaches up to the present.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "The first sentence puts the story in 1923, and the thirty years that followed are over. The verb belongs in the simple past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two neighboring bakeries buy their flour from one small mill that a single family has run for generations. When the ______ old waterwheel cracked last spring, neither bakery could fill its shelves."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "family’s"}], feedback: "One family owns the waterwheel, and an apostrophe followed by s shows it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "families"}], feedback: "A bare plural shows no ownership, and the text speaks of a single family."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "families’"}], feedback: "Ownership by several families might bring the two bakeries to mind. Only one family runs the mill."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "family"}], feedback: "The word sounds almost right before “old waterwheel,” but without an apostrophe it cannot show that the wheel belongs to the family."}
+    explanation: [{type: paragraph, text: "“A single family” gives one owner. An apostrophe and then s turns “family” into the word for what belongs to it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Before a rebound book leaves the workshop, its binder still has several jobs to do: to trim the pages, to press the covers flat, and ______ the title onto the spine."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "stamping"}], feedback: "An -ing word suits an activity, and here it breaks the pattern set by “to trim” and “to press.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "stamps"}], feedback: "Every job in the list is written with “to,” so a verb describing what the binder does cannot join it."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "to stamp"}], feedback: "It repeats the “to” form of the two jobs before it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will stamp"}], feedback: "A full verb cannot sit in a list of “to” phrases, even for a job that is still to be done."}
+    explanation: [{type: paragraph, text: "Items in a series take the same grammatical form. The first two are “to” plus a verb, so the third is too."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Far below the reach of sunlight, some female anglerfish, hanging almost motionless in the dark, ______ prey with glowing lures that dangle just above their mouths."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "attracting"}], feedback: "It seems to match “hanging,” but then the sentence has two descriptions and no main verb.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "to attract"}], feedback: "“To attract” states a purpose, leaving “some female anglerfish” with no verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "having attracted"}], feedback: "This points to a step before some later action, and no later action ever arrives to be the main verb.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "attract"}], feedback: "This gives the subject, “some female anglerfish,” the main verb that the sentence still lacks."}
+    explanation: [{type: paragraph, text: "Every sentence needs a main verb. “Hanging” only describes the fish, and an -ing or “to” form cannot be the main verb on its own."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The wire in some dental braces, unlike the steel in paper clips and coat hangers, can be bent sharply and will still spring back to ______ original curve once it is released."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The curve belongs to one thing, the wire, and “its” is the possessive for a single thing."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "Paper clips and coat hangers are close and plural. The curve that returns is the wire’s, as “once it is released” confirms.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "Apostrophes often mark ownership, which is the pull here. “It’s” means “it is” or “it has.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its’"}], feedback: "An apostrophe at the end resembles a mark of ownership. The possessive “its” takes none, and “its’” is not a word."}
+    explanation: [{type: paragraph, text: "Ask what has the curve: the wire, one thing. Its possessive is written without an apostrophe."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Spoonbills and herons both hunt by wading in shallow water, but they catch food in different ways, partly because the bill of a spoonbill is far wider at the tip than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a heron"}], feedback: "In casual talk the shortcut passes, yet it compares the width of a spoonbill’s bill with a whole bird."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a heron is"}], feedback: "A verb turns the ending into a full clause that still sets a bill against a bird."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "that of a heron"}], feedback: "“That” stands for “the bill,” so one bill is compared with another."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "those of a heron"}], feedback: "Bills are rightly compared with a bill here, in the wrong number: “those” cannot stand for “the bill.”"}
+    explanation: [{type: paragraph, text: "What is compared is width of bill. “That of a heron” means the bill of a heron, so both sides of “than” name the same kind of thing."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Kofi Boateng, a marine biologist, ______ the same stretch of reef every month since 2015, and the pictures now show which corals recover fastest after a heat wave."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "photographs"}], feedback: "“Since 2015” looks back over years of work, which the simple present of a monthly habit cannot do.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "has photographed"}], feedback: "The work began in 2015 and reaches the present, which is what “has” plus the past participle expresses."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had photographed"}], feedback: "Placing the work before some past moment clashes with pictures that show their results “now.”", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have photographed"}], feedback: "Speaking from some future date is not what the sentence does: its “now” is the present.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "“Since 2015” gives the start of the work and “now” shows it is still going. The present perfect covers that whole span."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The sequence of moves that an orb-weaving spider makes while building its web, from the first bridge line between two twigs to the tight spirals that will trap its meals, ______ to be largely inherited rather than learned."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "appear"}], feedback: "None of “moves,” “twigs,” “spirals” or “meals” is the subject, however many plurals reach the ear before the blank.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "appearing"}], feedback: "After a long aside an -ing form can slip by, leaving the sentence with no main verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have appeared"}], feedback: "Behavior watched over many webs invites “have appeared,” which needs a plural subject. “Sequence” is singular.", trap: nearest-noun}
+        - {id: d, correct: true, content: [{type: paragraph, text: "appears"}], feedback: "The subject is “sequence,” a singular noun, however many plural things come between it and the verb."}
+    explanation: [{type: paragraph, text: "Set the long description aside and what remains is “The sequence of moves appears to be largely inherited.” The verb answers to “sequence.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When the archaeologists finally cleared away the fallen beams, they found that against the north wall of the kitchen, under a crust of ash, ______, half buried in rubble from a collapsed chimney and still sealed with a thick layer of wax, three clay storage jars."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "was"}], feedback: "Each singular noun before the blank, such as “crust” or “wall,” belongs to a phrase saying where. The jars are the subject.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "were"}], feedback: "The subject, “three clay storage jars,” comes after the verb and is plural."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has been"}], feedback: "Besides being singular, it reaches up to the present, while the finding is told in the past.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "being"}], feedback: "An -ing form may seem to fit a description of a scene, but the clause after “that” needs a full verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "When the subject follows the verb, the verb still agrees with it. Read the clause in the usual order: three clay storage jars were against the north wall."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Noura Rahman wrote a handbook of home remedies that few people outside one farming valley have ever heard of. Begun as a private list of which plants had eased which complaints, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Rahman’s handbook was later copied by neighbors for their own use."}], feedback: "What was begun as a list is the handbook, and the handbook is the subject that follows the comma."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Rahman’s neighbors later copied the handbook for their own use."}], feedback: "Rahman’s name opens the clause, yet the subject is “neighbors,” who were never begun as a list.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Rahman later allowed neighbors to copy the handbook for their own use."}], feedback: "Rahman wrote the list, which is why a sentence led by the author tempts. A person cannot be “begun as a private list.”", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon copies of the handbook in many nearby houses."}], feedback: "With “there” in the subject’s place, the opening phrase has nothing to describe, though the handbook is mentioned later.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Whatever was begun as a list must be named right after the comma. Of the things in play, only the handbook could have started that way."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "At the autumn festival, each of the many paper lanterns now hanging above the old square ______ a wish that its maker has written on one side."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "carry"}], feedback: "The plural “lanterns” is prominent. The verb still answers to “each.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was carrying"}], feedback: "The number is right. The time is not, since the lanterns are hanging now.", trap: wrong-time}
+        - {id: c, correct: true, content: [{type: paragraph, text: "carries"}], feedback: "“Each” takes the lanterns one at a time, and “now” places the action in the present."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were carrying"}], feedback: "Both the number and the time miss: one “each,” and lanterns that are up now.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "“Each” is singular even when a plural phrase follows it. Think of it as “each one carries.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The overnight express that left the capital at nine last evening, carrying mail, a few dozen sleeping passengers, and a crate of seedlings for a botanical garden, is not due at the far end of the line until eight. It is now a few minutes after five, which means that the driver who took over at midnight, when the first crew stepped down at a junction town, ______ the train for five hours."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "drives"}], feedback: "The driver is at the controls now, and the simple present still cannot measure time that began at midnight.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "had been driving"}], feedback: "The five hours would then end at some past moment, while the sentence counts them up to now.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was driving"}], feedback: "“Left,” “took over” and “stepped down” draw the eye to a past form. The driver has not stopped.", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "has been driving"}], feedback: "The driving began at midnight and is still going on, which “has been” with an -ing verb shows."}
+    explanation: [{type: paragraph, text: "The clues are “It is now,” the start at midnight and “for five hours”: the action began earlier and is still under way, which takes the present perfect progressive."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "All through last summer, before the library closed for repairs, the box of fossil shells, ferns, and fish teeth that a retired teacher had left to the school ______ on display beside the front door."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "was"}], feedback: "One box was on show, and “last summer” puts that in the past."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Shells, ferns and teeth are only what one box contains.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The box may be on show again some day, yet this sentence reports last summer.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are"}], feedback: "The fossils supply the wrong number, and “last summer” rules out the present.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Find the noun that the verb belongs to: one box. The fossils are only its contents, so the verb is singular, and it is past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s14
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The new software in a hospital laundry both ______ each load by its weight and chooses a wash cycle to suit it, so attendants no longer have to guess how much soap to add."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "sorting"}], feedback: "An -ing word names an activity and gives “chooses” no matching partner.", trap: missing-verb}
+        - {id: b, correct: true, content: [{type: paragraph, text: "sorts"}], feedback: "It matches “chooses,” the other verb that “both” pairs it with."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to sort"}], feedback: "This reads as the purpose of the software, while its partner states what the software does.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "sorted"}], feedback: "A past verb beside “chooses” would put two jobs done on every load at different times.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Words joined by “both ... and” take the same form. The second is a present-tense verb, so the first is too."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Young tortoises hatch with shells that are still soft enough for a crow to pierce, and for the first several years ______ best defense is simply to stay hidden."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The defense belongs to the young tortoises, which are plural."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "The one singular animal nearby is the crow, whose defense is not at issue.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "there"}], feedback: "It sounds the same as the right word while pointing to a place."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This means “they are,” which leaves the sentence with no sensible way to reach “best defense.”"}
+    explanation: [{type: paragraph, text: "Ask whose defense it is: the young tortoises’. The possessive for a plural noun is “their.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Casting a large bell was a job that could not be paused halfway or cheaply repeated. In one medieval town, the workers dug a deep pit beside the church, built the mold inside it, lined up the furnaces above, and ______ molten bronze down a clay channel while half the neighborhood looked on. Metal that cooled too soon would have left them with a bell that cracked at its first ringing."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "pour"}], feedback: "Number is no problem, since the workers are plural. The two verbs before it are already in the past.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will pour"}], feedback: "At that point in the story the bell is not yet cast, yet the whole story is told as finished.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have poured"}], feedback: "This ties the pouring to the present, long after these workers were gone.", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "poured"}], feedback: "It joins “dug” and “built” as the third past action of the same workers."}
+    explanation: [{type: paragraph, text: "Verbs in a series that share a subject and a time keep one tense, and “dug” and “built” have set it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On bare rock left behind by a shrinking glacier, long before any grass or shrub can take hold, crusts of orange and gray lichen ______ the slow work of turning stone into soil."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "begins"}], feedback: "“Lichen” sits just before the blank. The subject, though, is the plural “crusts.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "beginning"}], feedback: "With only an -ing form, the sentence describes the lichen and never says that it does anything.", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "begin"}], feedback: "“Crusts” is plural, and this gives it the only verb the sentence has."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to begin"}], feedback: "Read this way, the crusts never do anything, and the sentence stops at an intention.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Nothing else in the sentence can serve as its verb. With the plural “crusts” as subject, that verb is “begin.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s18
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The ride from the last station into the city takes just under an hour, stops at a dozen platforms, most of them poorly lit, and is seldom steady enough for a straight line. For a whole winter one art student used it for practice. Sketching the other passengers as the train swayed, braked, and filled up with shoppers and schoolchildren, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the student’s subjects seldom sat still long enough for a finished face."}], feedback: "Although the words start with the student, the subject is “subjects,” the people being drawn.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the student learned to finish a face before its owner got off."}], feedback: "The student did the sketching and is the subject that follows the comma."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "each face had to be finished before its owner stepped off the train."}], feedback: "A face cannot sketch anyone, so the person doing the work has vanished from the sentence.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it took quick work to finish a face before its owner got off."}], feedback: "“It” stands for no one, which leaves the opening phrase with nothing to describe.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Test the opening against the word after the comma: who was sketching the passengers? Only the student can answer."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The two sisters who run the corner print studio share one heavy press but never their carving tools. The ______ initials, burned into the wooden handles, make a borrowed blade easy to trace."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "sister’s"}], feedback: "The apostrophe is placed for one owner. Which sister? Two have just been introduced, and each has initials."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "sisters"}], feedback: "The plural is right for two sisters, but with no apostrophe nothing shows that the initials are theirs."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "sisters’s"}], feedback: "A plural that already ends in s takes an apostrophe alone, with no second s."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "sisters’"}], feedback: "Two sisters have initials, so the apostrophe follows the plural s."}
+    explanation: [{type: paragraph, text: "To show that something belongs to more than one person, put the apostrophe after the plural ending."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s20
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Forecasting rents is hard because the forces that move them act at different speeds: a new bus line can raise them within months, while a change in who lives on a street may take ten years to matter. Since its release three years ago, the model that two economists built for one growing city from its building permits, its bus timetables, and the ages of the people on every block ______ closer to the real figures than the official estimates."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "has been"}], feedback: "One model is the subject, and a record running from its release until now takes “has been.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "have been"}], feedback: "Economists, permits, timetables, ages, people: the plurals pile up, yet all of them sit inside the clause about how the model was built.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "A comparison that has held ever since the release needs more than the simple past.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The plural nouns nearest the blank supply the number here, and “built” supplies the time. Neither should.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Jump from “the model” straight to the blank: everything between tells how it was made. What remains is “the model has been closer.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s21
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When a team from the town council asks commuters these days why they take the bus, there ______, behind the usual talk of fuel costs, parking fees, and the trouble of finding a space near the clinic on market days, one answer that surprises the planners: they enjoy half an hour in which nothing has to be done."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“There” points ahead to “one answer,” not to the fuel costs and parking fees sitting close by.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The number is right, yet the question is being asked these days.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The costs and fees lend their number, and nothing lends the past tense.", trap: nearest-noun}
+        - {id: d, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject, “one answer,” comes later and is singular, and “these days” calls for the present."}
+    explanation: [{type: paragraph, text: "After “there,” look ahead for the subject. It is “one answer,” so the verb is singular, and the time is the present."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The observatory on the side of the volcano runs on batteries that are nearly worn out. Next year, when the new solar panels arrive, the engineers ______ them with a system that can last through a week of falling ash."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "replaced"}], feedback: "The batteries have a long past. The change described has not happened yet.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "will replace"}], feedback: "“Next year” places the change in the future."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have replaced"}], feedback: "The old batteries are still running the place, so the job cannot be reported as done.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "had replaced"}], feedback: "This puts the change before some past moment, and the sentence looks ahead.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Time words decide the tense. “Next year” points forward, so the verb is in the future."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The organ in the old chapel, a modest instrument of some four hundred pipes that had been silent since a spring flood warped its wooden parts, and that two builders restored last winter while working only from a box of faded photographs and a repair bill, ______ once again on Sunday mornings for people who had grown used to a borrowed keyboard."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "plays"}], feedback: "“The organ” has been waiting for its verb, and it is singular."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "play"}], feedback: "Pipes, parts, builders and photographs crowd the gap between “organ” and its verb without changing its number.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "playing"}], feedback: "After “working,” another -ing word fits the rhythm and leaves the organ with no main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to play"}], feedback: "“To play” states what the restoring was for, so the sentence never says what the organ does.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Two clauses describe the instrument, each with verbs of its own. Set them aside and “The organ” is still waiting for a singular verb: “plays.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Frogs in a shallow marsh do not all begin calling at once, and the order in which they start can say a good deal about how the water is changing from year to year. Mariam Haddad, who teaches science at a school beside the marsh, has been listening for that order for years. Captured on a small recorder during eleven wet springs, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Haddad’s students can now tell which frogs will sing first after rain."}], feedback: "Haddad’s name opens this one too, with “students” as the subject, and no recorder captured them.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Haddad has worked out which kinds of frog sing first after a rain."}], feedback: "Haddad did the recording and is not what was recorded.", trap: lost-subject}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Haddad’s collection of calls shows which frogs sing first after rain."}], feedback: "The calls are what was captured, and the collection of them follows the comma."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there is now a clear record of which frogs sing first after a rain."}], feedback: "“There” stands where the thing recorded should be, so the opening phrase describes nothing.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "The opening phrase must be followed at once by what was captured on the recorder. Of the four openings, only the collection of calls could have been."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Several ant colonies under one city park have been mapped by pouring thin plaster into their entrances and digging out the casts. The casts show that the ______ tunnels, although dug by thousands of workers with no plan that any single ant could hold, and through soils as different as loose sand and heavy clay, fall into a few repeating shapes."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "colony’s"}], feedback: "Several colonies were mapped, so the tunnels cannot all belong to one."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "colonies"}], feedback: "Nothing in the plain plural shows that the tunnels belong to anyone."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "colonys’"}], feedback: "The plural of “colony” is formed by changing y to ies before any apostrophe is added."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "colonies’"}], feedback: "More than one colony dug the tunnels, so the apostrophe follows the plural ending."}
+    explanation: [{type: paragraph, text: "For a plural noun ending in s, show ownership with an apostrophe after the s. “Several” tells you the noun is plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s26
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The quilting circle at the library has kept a ledger since 1987. Every entry describes one quilt: the date it was finished, the name of the pattern, and ______ present whereabouts, so far as these can be traced."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "Expanded, it reads “it is present whereabouts,” which makes no sense."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The whereabouts in question are the quilt’s, and this possessive has no apostrophe."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "their"}], feedback: "Each entry is about a single quilt, so a plural owner has nothing to point back to."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there"}], feedback: "This names a place and cannot show whose whereabouts are meant."}
+    explanation: [{type: paragraph, text: "The pronoun stands for “one quilt,” so it is singular. Its possessive form is “its,” without an apostrophe."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "For years the province checked on its rarest plants too seldom to notice when one vanished. Today the list of species in need of protection that its botanists keep, several of which grow nowhere but on one dry ridge above the old quarry, where goats are still allowed to graze from May until the first frost, ______ revised every spring."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“Species,” “several” and “goats” are plural, but each sits inside a description of the list.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "“List” is singular, so the number fits. “Today” rules out the past.", trap: wrong-time}
+        - {id: c, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject is “the list,” and “Today” sets the present."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Both the number and the time come from somewhere other than the subject and “Today.”", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Lift out the two long descriptions and the sentence reads “Today the list is revised every spring.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The finished play runs for ninety minutes, has only two characters, and feels as if it could not have gone any other way. By the time Obinna Reyes sat down to write it, though, Reyes ______ the same story twice for small local audiences, once as a broad comedy with seven parts and once as a single long speech for one actor."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "had told"}], feedback: "Both earlier tellings were over before the writing described by “sat down” began."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "tells"}], feedback: "The play is discussed in the present, but the earlier attempts belong to a time before it was written.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has told"}], feedback: "The count here runs up to the present. The sentence counts up to the day the writing began.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have told"}], feedback: "This looks back from a time still to come, and every event here is past.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "When one past action was finished before another, the earlier one takes the past perfect: “had” plus the past participle."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s29
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Twice a month, a van fitted with shelves climbs to the villages at the top of the valley ______ large-print novels, picture books, and a librarian who remembers what everyone likes."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "brings"}], feedback: "It agrees with “a van,” which makes it tempting. “Climbs” is already the main verb, and nothing joins a second one to it.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "bring"}], feedback: "“Villages” and “shelves” are plural and close. Neither is the subject, and the sentence has its verb already.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "brought"}], feedback: "A past form turns a visit that still happens twice a month into a finished one, and it would still be a second verb with no “and.”", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "to bring"}], feedback: "“Climbs” is already the main verb. The “to” form gives the purpose of the trip without adding a second one."}
+    explanation: [{type: paragraph, text: "Find the main verb first: “a van … climbs.” The blank cannot hold another full verb, so it takes the form that states the purpose."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The cheese made on one hill farm owes much of its flavor to the place where it waits. Kept at a steady temperature in the damp rock under the farmhouse, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the farmer lets each wheel of cheese grow a thick gray rind."}], feedback: "This makes the farmer the one kept in the damp rock.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the wheels of cheese slowly grow a thick gray rind."}], feedback: "The cheese is what is kept in the rock, and it follows the comma."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it takes each wheel of cheese a year to grow a thick gray rind."}], feedback: "“It” refers to nothing that could be stored anywhere.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a year is needed for each wheel to grow a thick gray rind."}], feedback: "The sentence opens on a length of time, which cannot be kept in a cellar.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Whatever is “kept” has to be named right after the comma. Only the cheese is stored in the rock."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When the little theater opened in 1911, behind the painted backdrop, well out of sight of the audience, ______ the dozen hemp ropes that raised and lowered the scenery."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "was hanging"}], feedback: "Three singular nouns come first, “backdrop,” “theater” and “audience,” and none of them is doing the hanging.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "hangs"}], feedback: "The backdrop lends its number and today lends its time, and neither is wanted.", trap: nearest-noun}
+        - {id: c, correct: true, content: [{type: paragraph, text: "were hanging"}], feedback: "The ropes are the subject and come after the verb, and the opening night is past."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "hang"}], feedback: "The number suits the ropes, but the sentence is about 1911.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "When a sentence opens with a place and the verb comes before the subject, find what is in that place. It is the ropes, plural, back in 1911."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two scientists first photographed the glacier from a fixed rock in August 2010 and have returned every August since. If they keep to their plan, by the end of 2040 they ______ thirty-one pictures from the same spot, enough to follow the retreat of the ice year by year."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "have taken"}], feedback: "Some pictures exist already, while the figure of thirty-one belongs to the future.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "will have taken"}], feedback: "The count will be complete at a date still to come."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had taken"}], feedback: "This places the total before a past event, while 2040 lies ahead.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "took"}], feedback: "The series began in the past, yet the sentence is about where it will stand in 2040.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "For an action that will be finished by a future time, use “will have” with the past participle. “By the end of 2040” is the signal."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Seven laboratories around the world agreed to pool their measurements of ocean acidity, something that none of them had done before. Each sent its files to a shared server, and within a year a graduate student, working alone through the combined records during a winter when the rest of the group was at sea, noticed a pattern that had been invisible in any of the ______ own results."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "laboratory’s"}], feedback: "The student is one and “Each” has just appeared, but the results in question come from all seven."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "laboratories"}], feedback: "The plural is correct and carries no sign that the results belong to it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "laboratorys’"}], feedback: "The plural changes y to ies before an apostrophe is added."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "laboratories’"}], feedback: "The results belong to several laboratories, so the apostrophe follows the plural ending."}
+    explanation: [{type: paragraph, text: "“Any of the” points to the results of more than one laboratory. A plural possessive ending in s takes the apostrophe last."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s34
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A barn owl and a red-tailed hawk may hunt the same field at different hours, relying on different senses. The ears of the owl are far better at placing a rustle in the grass than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "that of the hawk"}], feedback: "“That” is singular and “the ears” are not, though the right things are being compared."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "those of the hawk"}], feedback: "“Those” stands for “the ears,” so ears are compared with ears."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the hawk"}], feedback: "This sets the owl’s ears against an entire bird."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the hawk is"}], feedback: "The added verb still leaves ears measured against a hawk."}
+    explanation: [{type: paragraph, text: "Compare like with like and keep the number: “ears” are plural, so the word that replaces them is “those.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A robot built to pick strawberries has sensors in each fingertip, and they send their readings to a controller. This controller, a chip no larger than a coin that sits between the sensors in the soft fingers and the main computer on the tractor, does not wait for instructions from the grower or the computer but makes ______ own decision about how hard to squeeze each berry."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Sensors” and “readings” are plural and nearby, yet the single chip is what decides.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This stands for “it is,” which cannot come before “own decision.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The decision is the controller’s, and the possessive takes no apostrophe."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "whose"}], feedback: "The sentence only needs an owner for the decision, and “whose” would start a new clause."}
+    explanation: [{type: paragraph, text: "Trace the verb “makes” back to its subject, “This controller.” A pronoun for it is singular: “its.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s36
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Last summer the stall at the end of the row, which sells only honey and beeswax candles, ______ always the last one to close on market days."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "was"}], feedback: "The subject is “the stall,” and “Last summer” calls for the past."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Matching “candles,” the nearest noun, reaches into the description of the stall.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The present tense of “sells” belongs to the description. The main statement is about last summer.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are"}], feedback: "This is plural and present, and the main clause is neither.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "The clause beginning “which sells” only describes the stall. Without it the sentence reads “Last summer the stall was the last one to close.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "For twenty years, until satellites made the work unnecessary, an observer at a lonely station on the high plain sent up a balloon every morning with a small box of instruments hanging beneath it. As the balloon rose, a second observer, lying on a blanket so that the telescope would stay steady against the wind, ______ it through the glass and called out its position once a minute."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "tracks"}], feedback: "A repeated action often takes the present, but this routine ended long ago.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will track"}], feedback: "Within each morning the tracking came after the launch, yet the whole story is past.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has tracked"}], feedback: "Carrying the work up to now contradicts the first line: satellites made it unnecessary.", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "tracked"}], feedback: "The morning routine belongs to the past, matching “sent” and “called.”"}
+    explanation: [{type: paragraph, text: "The routine is over: satellites have replaced it. The verbs “made,” “sent” and “called” put the whole account in the past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s38
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A seed bank has a goal that is easy to state and hard to meet. Its workers ______ living samples of as many crop varieties as they can, so that no disease or drought can erase one for good."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "collect"}], feedback: "“Its workers” needs a verb, and this one is plural like its subject."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "to collect"}], feedback: "A goal has just been mentioned, so a phrase of purpose is tempting. It leaves the workers doing nothing.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "collecting"}], feedback: "This needs a helping verb such as “are” before it can be the action of the workers.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "collects"}], feedback: "A seed bank is what collects in everyday speech. The subject written here is “Its workers.”", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Find the subject, “Its workers,” and give it a verb that can stand on its own. The subject is plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s39
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Nothing much happens in the first chapter, and that is its point. The hour is three, the house is silent, and the reader is left to work out why one woman, who seems to have every reason to be content, cannot rest. Unable to sleep, too proud to wake her sister, and too stubborn to admit that the quarrel at dinner is still on her mind, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "every shelf in the kitchen is reorganized by the woman."}], feedback: "The woman appears at the end, so the opening describes the shelf, which cannot be sleepless.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the woman reorganizes every shelf in the kitchen."}], feedback: "The person who cannot sleep is named right after the long opening."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the woman’s kitchen shelves get a thorough reorganizing."}], feedback: "“The woman’s” leads the clause, but what it names is the shelves.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a long reorganization of the kitchen shelves begins."}], feedback: "No person is left in the clause for the opening to describe.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "“Unable to sleep” and “too stubborn” describe whoever is named next. That has to be a person, so the clause must start with the woman herself."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s40
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A choir director can ask for a single blended sound, but the singers who have to make it do not arrive as blank pages. After years in other ensembles, under conductors with other tastes and in halls that rewarded other habits, most of them, from the youngest soprano to the oldest bass, bring ______ own ways of breathing and of shaping a vowel."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "its"}], feedback: "A choir or a sound could be called “it,” but neither one is bringing habits.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This means “they are” and cannot show ownership."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The habits belong to “most of them,” the singers."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This means “it is” and fits neither the number nor the job."}
+    explanation: [{type: paragraph, text: "The pronoun refers back to “them,” meaning the singers, so it is the plural possessive."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s41
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The school’s storeroom is where instruments go when no one can decide whether to repair them. Most are beyond saving, but behind a tangle of bent music stands, a rolled banner from a forgotten parade, and a drum with no skin, there still ______, under a sheet gray with dust, two cellos that need nothing more than new strings."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "are"}], feedback: "The two cellos are the subject, arriving after a long delay."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is"}], feedback: "“Tangle,” “drum” and “sheet” are singular, but they only say where the cellos are.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The singular drum is only part of the scenery, and the cellos still “need” strings, so the past does not fit.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The number is right, yet “still” and “need” put the sentence in the present.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "“There” is not the subject. Read past the places to find what exists: two cellos, plural and present."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The first room of the clock museum makes its point with two objects. A tall pendulum clock that once kept time for a railway station and a pocket watch small enough to hide under a thumb now ______ side by side in a single case."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "stands"}], feedback: "Matching the nearer object, the watch, leaves the clock out of the count.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was standing"}], feedback: "This counts only one object and puts it in the past.", trap: nearest-noun}
+        - {id: c, correct: true, content: [{type: paragraph, text: "stand"}], feedback: "Two things joined by “and” make a plural subject, and the time is now."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were standing"}], feedback: "The count is right, but “now” rules out the past.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Join two singular nouns with “and” and the verb is plural. Here they are the clock and the watch, far apart as they sit."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s43
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Gardeners often guess at what their soil lacks and spend money correcting the wrong thing. A proper test takes only three steps: digging small samples from several spots, mixing them thoroughly in a clean bucket so that no single patch decides the result, and ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "to send a cupful of the blend to a lab."}], feedback: "A step is something to do, which suggests “to,” but the list has been built from -ing words."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a cupful of the blend is sent to a lab."}], feedback: "A whole sentence cannot be squeezed into a list of actions."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "you should send a cupful of it to a lab."}], feedback: "Turning to advice breaks the list just as its last item arrives."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "sending a cupful of the blend to a lab."}], feedback: "It matches “digging” and “mixing,” the two steps before it."}
+    explanation: [{type: paragraph, text: "Long items can make you lose the pattern. Look at the first word of each step: “digging,” “mixing,” and so the third ends in -ing as well."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The clay tablets from one storeroom are mostly receipts, and they survive because the fire that destroyed the building baked them hard. The fire evidently came at harvest time. The last entries, scratched in that very morning by a writer who was clearly in a hurry, list sacks of barley that the clerks ______ from the outlying farms but had not yet measured."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "receive"}], feedback: "The tablets are read today, but the clerks’ work ended with the fire.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "had received"}], feedback: "The sacks arrived before the entries were written, which was already in the past."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have received"}], feedback: "This ties the arrival of the barley to the present day.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will receive"}], feedback: "The fire cut off the clerks’ future, and the entries record what was already on hand.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "The matching verb later in the sentence, “had not yet measured,” shows the tense: something finished before another moment in the past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s45
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Cordgrass thrives where most plants would die, in mud that the tide floods twice a day. Small glands on ______ leaves push out the extra salt, which dries there as tiny white crystals."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The leaves belong to cordgrass, a singular noun."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "The only “plants” mentioned are those that would die in this mud.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This means “it is” and cannot stand before a noun as its owner."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "“They are leaves” is what the sentence would be saying."}
+    explanation: [{type: paragraph, text: "“Cordgrass” is one kind of plant and takes “its.” The apostrophe form is only for “it is.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s46
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Listen to the talk at a dinner table in many cities and you may hear two languages in one sentence. Children who grow up with one language at home and another at school, and who move between them many times a day without apparent effort or any sense that they are doing something unusual, ______ a skill that researchers are still working to describe."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "practices"}], feedback: "The nearby singular nouns, “effort” and “school,” sit inside clauses that describe the children.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "practicing"}], feedback: "After so much description, this leaves the children with nothing they actually do.", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "practice"}], feedback: "“Children” has been waiting through two “who” clauses for this verb."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to practice"}], feedback: "A purpose cannot complete the subject “Children.”", trap: missing-verb}
+    explanation: [{type: paragraph, text: "The verbs “grow” and “move” are used up inside the “who” clauses. The main subject needs one of its own, in the plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s47
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A potter who sells at the weekend market keeps a notebook of glaze ______ so that a blue that pleased one customer can be mixed again a year later."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "recipe’s"}], feedback: "An apostrophe would make the recipe the owner of something, and nothing follows for it to own."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "recipes’"}], feedback: "Several recipes would have to possess something for this form, and nothing follows."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "recipes’s"}], feedback: "No English plural is formed this way."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "recipes"}], feedback: "Nothing belongs to anything here, so the plain plural is all that is needed."}
+    explanation: [{type: paragraph, text: "Use an apostrophe to show ownership, not to make a noun plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s48
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The clinic had information sheets in only one language, and many patients could not read them. Working in pairs, with one partner reading each page aloud while the other typed, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "every sheet was put into a second language by the volunteers in one weekend."}], feedback: "The sheets come first, as though paper could work in pairs.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the volunteers put every sheet into a second language in one weekend."}], feedback: "The people working in pairs are named right after the comma."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the translation of every sheet into a second language took only one weekend."}], feedback: "A translation is the product of the work and cannot be doing it.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon sheets in a second language on every table in the clinic."}], feedback: "“There” fills the subject’s place and leaves the pairs unidentified.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Who worked in pairs? The answer must be the subject of the clause that follows."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s49
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Much of what is known about the early Moon was learned on Earth. The study of the rocks and soils that astronauts carried home in sealed boxes ______ still producing new results, decades after the first of those boxes was opened."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "is"}], feedback: "“The study” is the subject, and “still” places the work in the present."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "are"}], feedback: "Both “rocks and soils” and “astronauts” are plural, and both follow words that tuck them inside the subject.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The work began long ago, yet it has not stopped.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Rocks supply the number and the voyages supply the date, though the verb belongs to “study.”", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Cut from “of” to the blank and the sentence reads “The study is still producing new results.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s50
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Last summer the city began licensing street musicians. In the first month alone, more than two hundred people ______ for a permit, far more than the office had expected."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "apply"}], feedback: "A general habit would take this form, but the sentence counts one particular month.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will apply"}], feedback: "The first month after last summer is no longer ahead.", trap: wrong-time}
+        - {id: c, correct: true, content: [{type: paragraph, text: "applied"}], feedback: "The month in question is over, so the simple past fits."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are applying"}], feedback: "This describes something happening now.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "“Last summer” and “In the first month” fix a finished time, which calls for the past tense."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s51
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The panels on the library roof were a gamble, since the town’s spring storms had ruined skylights before and the installer could offer no promise. As it happened, the panels, bolted to frames that a local welder had built from scrap steel, ______ power for only eleven months when hailstones the size of walnuts tested them, and not one cracked."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "have been producing"}], feedback: "The eleven months ended when the hail fell and do not stretch to today.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "had been producing"}], feedback: "The eleven months of work ran up to a moment that is itself past, the hailstorm."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "are producing"}], feedback: "The panels may well still work, yet the sentence measures their age at the time of the storm.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have been producing"}], feedback: "Nothing here counts forward to a future date: the storm is over.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "For an action that had been going on up to a past event, use “had been” with the -ing form. The event here is introduced by “when.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s52
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A set of songs that a librarian uncovered last spring, ______ for a century among old account books, turned out to be the work of a composer few people had heard of."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "were hidden"}], feedback: "This starts a second main verb in a sentence that already has “turned out,” with nothing to join them.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "had been hidden"}], feedback: "The songs had indeed been concealed, yet a full verb cannot sit inside the commas.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to hide"}], feedback: "A purpose makes no sense for songs that had long been lying there.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "hidden"}], feedback: "It describes the songs and leaves “turned out” as the main verb."}
+    explanation: [{type: paragraph, text: "The sentence already has its main verb, so the words between the commas must be a description and not another verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s53
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Elephants say more to one another than a visitor to the reserve will ever notice. Many of their calls are pitched so low that human ears miss them, and sounds of that kind carry unusually well over open ground. Too deep for people to hear but strong enough to reach a herd some miles away across dry grass and scattered thorn trees, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "these rumbles keep separated families in touch with one another."}], feedback: "The rumbles are what is too deep to hear, and they open the clause."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "elephants use such rumbles to keep in touch with separated families."}], feedback: "The elephants make the calls, and an elephant is hardly too deep for people to hear.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "separated families can keep in touch by means of such rumbles."}], feedback: "The families hear the calls and cannot be the thing that is too deep to hear.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there is a way for separated families to keep in touch."}], feedback: "Nothing after the comma names the sound that the opening describes.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "“Too deep” and “strong enough” describe a sound, so the sound has to be the subject."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s54
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Members of the neighborhood tool library agree to clean whatever they borrow before they bring it back, and nearly all of them keep ______ word."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "there"}], feedback: "It sounds the same as the right word but names a place."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This is short for “they are.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The word given belongs to the members, so the plural possessive is needed."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "The library is singular, but the promise was made by the members.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Three words sound alike here. Only “their” shows ownership."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s55
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Visitors to last Saturday’s open day at the printing museum could work a press two centuries old. Each sheet of paper that they fed through it ______ slightly damp, because a volunteer had misted the whole stack at dawn."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The plurals “visitors” and “they” belong to other verbs. This one goes with “Each sheet.”", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "was"}], feedback: "“Each sheet” is singular, and the open day is over."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The press still exists, yet these sheets were fed through it last Saturday.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are"}], feedback: "One sheet and a finished day both rule it out.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "“Each” points to the sheets one by one, which makes the subject singular. “Last Saturday” makes it past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s56
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A new antenna for small satellites borrows its folds from the paper cranes and boxes of origami. Before a launch, when every spare inch inside the rocket is fought over by the teams whose cameras, batteries, and radios must also fit, a technician can crease ______ into a packet no bigger than a paperback."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Cameras, batteries, and radios” are the nearest plurals and “folds” is not far back, but none of these is creased into a packet. The antenna is.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and nothing follows for it to own."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is the form for whoever does an action, while this word receives it."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The thing creased into a packet is the antenna, named as the subject of the sentence before."}
+    explanation: [{type: paragraph, text: "Go back to the previous sentence and ask what is being packed: one antenna. The verb acts on it, so the pronoun is “it.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s57
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On a topographic map, each thin brown line joins points that lie at the same height. Wherever the lines crowd together, the ground ______ steeply, and a hiker who notices this can choose a gentler way up."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "rises"}], feedback: "This is how such maps always work, so the present tense is right."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "rose"}], feedback: "Telling how to read a map calls for the present, however long ago the land was shaped.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had risen"}], feedback: "No past story is being told, so there is no earlier past to look back from.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have risen"}], feedback: "The ground is not due to change by some later date.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "The sentence tells how every such map works. Facts that always hold take the simple present, like “joins” and “crowd” nearby."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s58
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The Moretti sisters make wooden puppets as their grandfather taught them at his bench, ______ each head from a single block of lime wood so that no seam shows under the stage lights."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "carves"}], feedback: "“Grandfather” and “bench” are singular and close, but he is not carving here, and a second full verb would still need “and.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "carve"}], feedback: "It matches “sisters,” which is its pull. With no “and” before it, a second full verb has nothing to join it to “make.”", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "carving"}], feedback: "The sentence already has its main verb, “make.” The -ing form adds how the sisters work without starting a second statement."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "carved"}], feedback: "The grandfather’s teaching is past, which suggests a past form. The sisters work this way now, and a second full verb would need “and.”", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Count the main verbs: “make” already serves “The Moretti sisters.” What follows the comma only describes how they work, so it takes the -ing form."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s59
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Far below the surface, where no plant can grow and the water stays close to freezing all year, there is little to eat, and most of what arrives is a thin drift of scraps from above. Now and then something much larger comes down. Settling on the muddy floor after a long, slow fall, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "animals can feed on a dead whale for many years."}], feedback: "The animals were on the floor to meet it; they did not fall there.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "a dead whale can feed animals for many years."}], feedback: "The whale is what falls and settles, and it follows the comma."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "there is food in a dead whale for many years."}], feedback: "“There” cannot settle anywhere.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "scientists have watched a dead whale feed animals."}], feedback: "Read literally, the scientists are the ones sinking through the sea.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "The opening phrase describes a falling object, and that object must be named first in the main clause."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s60
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A grafted tree can bear several kinds of apple at once. To keep track of them, the grower ties a tag to each branch showing the ______ name and the year it was joined to the trunk."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "varieties"}], feedback: "A plain plural gives the name nothing to belong to."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "varietys"}], feedback: "A possessive needs an apostrophe."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "varieties’"}], feedback: "Although the tree has many kinds, a single branch and its tag concern just one."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "variety’s"}], feedback: "Each branch carries one variety, and the name is that variety’s."}
+    explanation: [{type: paragraph, text: "Ask how many own the name. Each tag is about one branch, so the owner is singular and takes an apostrophe and then s."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

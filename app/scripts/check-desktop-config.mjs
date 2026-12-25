@@ -2,8 +2,8 @@
 //
 // Fails when the committed shell configuration drifts from what the record
 // rules: the identifier and storage-scoping settings that decide where
-// attempts live, the policy string, the one capability, the window and the
-// title. Reads files only; needs no build, no cargo and no network.
+// attempts live, the policy string, the one capability, the commands the page
+// may call, the window and the title. Reads files only; needs no build, no cargo and no network.
 //
 // Usage: node scripts/check-desktop-config.mjs [appDir]
 // Exit 0 when clean, 1 with one line per finding otherwise.
@@ -12,15 +12,35 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { ANDROID_COMMANDS } from './check-android-config.mjs';
+
 export const IDENTIFIER = 'dev.apcyprep.practice';
 export const DEV_IDENTIFIER = 'dev.apcyprep.practice.dev';
 export const PRODUCT_NAME = 'Practice Exam';
 export const ZOOM_PERMISSION = 'core:webview:allow-set-webview-zoom';
+/** The desktop shell's own commands (ADR 0010 section 3.7). Android's are pinned in check-android-config.mjs. */
+export const TRAINER_COMMANDS = [
+  'trainer_private_list',
+  'trainer_private_read',
+  'trainer_private_append',
+  'trainer_private_replace',
+  'trainer_folder_status',
+  'trainer_folder_pick',
+  'trainer_folder_forget',
+  'trainer_folder_list',
+  'trainer_folder_read',
+  'trainer_folder_append',
+  'trainer_folder_replace',
+  'trainer_device_info',
+  'trainer_keep_awake',
+];
+export const PERMISSIONS = [ZOOM_PERMISSION, ...TRAINER_COMMANDS.map((name) => `allow-${name.replaceAll('_', '-')}`)];
 /** Key of the window title in the text catalogue under `src/text/`. */
 export const CATALOGUE_TITLE_ID = 'windowTitle';
 /** Keys that would move the webview data folder, and so strand stored attempts. */
 const STORAGE_KEYS = ['dataDirectory', 'profileIdentifier', 'dataStoreIdentifier'];
 const SHELL_PINS = {
+  serde: '=1.0.230',
   tauri: '=2.13.1',
   'tauri-plugin-single-instance': '=2.5.5',
   'tauri-build': '=2.8.1',
@@ -166,7 +186,9 @@ function checkCapabilities(dir, errors) {
     return;
   }
   const names = readdirSync(dir).sort();
-  if (names.length !== 1 || names[0] !== 'main.json') {
+  // android.json applies to Android only; check-android-config.mjs pins all of it.
+  const desktop = names.filter((name) => name !== 'android.json');
+  if (desktop.length !== 1 || desktop[0] !== 'main.json') {
     errors.push(`capabilities/ must hold exactly main.json, found [${names.join(', ')}]`);
     if (!names.includes('main.json')) return;
   }
@@ -177,8 +199,36 @@ function checkCapabilities(dir, errors) {
     if (!allowed.has(key)) errors.push(`capabilities/main.json: unexpected key ${key}`);
   }
   if (JSON.stringify(capability.windows) !== '["main"]') errors.push('capabilities/main.json: windows must be exactly ["main"]');
-  if (JSON.stringify(capability.permissions) !== JSON.stringify([ZOOM_PERMISSION])) {
-    errors.push(`capabilities/main.json: permissions must be exactly [${ZOOM_PERMISSION}]`);
+  if (JSON.stringify(capability.permissions) !== JSON.stringify(PERMISSIONS)) {
+    errors.push(`capabilities/main.json: permissions must be exactly [${PERMISSIONS.join(', ')}]`);
+  }
+}
+
+/**
+ * The commands are named in three places in the crate: declared in build.rs (so that each needs a permission),
+ * defined with `#[tauri::command]` and registered with `generate_handler!`. All three must be the pinned list.
+ */
+function checkCommands(tauriDir, errors) {
+  const source = join(tauriDir, 'src');
+  const files = existsSync(source) ? readdirSync(source, { recursive: true }).filter((name) => name.endsWith('.rs')) : [];
+  const code = (path) => readText(path).replace(/\/\/.*$/gm, '');
+  const rust = files.map((name) => code(join(source, name))).join('\n');
+  const build = join(tauriDir, 'build.rs');
+  const declared = existsSync(build)
+    ? [...code(build).matchAll(/const COMMANDS[^=]*=\s*&\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]*)"/g)].map((s) => s[1]))
+    : [];
+  const attribute = /#\[(?:tauri::)?command\b[^\]]*\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)/g;
+  const found = {
+    'declared in build.rs': declared,
+    'defined under src/': [...rust.matchAll(attribute)].map((m) => m[1]),
+    'registered with generate_handler!': [...rust.matchAll(/generate_handler!\s*\[([^\]]*)\]/g)]
+      .flatMap((m) => m[1].split(',').map((item) => item.trim().split('::').pop()).filter(Boolean)),
+  };
+  const pinned = JSON.stringify([...TRAINER_COMMANDS, ...ANDROID_COMMANDS].sort());
+  for (const [where, names] of Object.entries(found)) {
+    if (JSON.stringify([...names].sort()) !== pinned) {
+      errors.push(`commands ${where} must be exactly the pinned list, found [${names.join(', ')}]`);
+    }
   }
 }
 
@@ -197,7 +247,7 @@ function checkCargo(tauriDir, errors) {
   }
   const linuxSection = `target.'cfg(target_os = "linux")'.dependencies`;
   const dependencySections = [
-    ['dependencies', ['tauri', 'tauri-plugin-single-instance']],
+    ['dependencies', ['serde', 'tauri', 'tauri-plugin-single-instance']],
     ['build-dependencies', ['tauri-build']],
     [linuxSection, ['gtk', 'webkit2gtk']],
   ];
@@ -236,7 +286,8 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
   for (const file of existsSync(tauriDir) ? readdirSync(tauriDir) : []) {
-    if (['tauri.conf.json', 'tauri.dev.conf.json'].includes(file)) continue;
+    // The Android overlay is checked by check-android-config.mjs.
+    if (['tauri.conf.json', 'tauri.dev.conf.json', 'tauri.android.conf.json'].includes(file)) continue;
     if (/^tauri(?:\..+)?\.conf\.json5?$/i.test(file) || /^tauri(?:\..+)?\.toml$/i.test(file)) {
       errors.push(`${file}: unexpected Tauri configuration override`);
     }
@@ -296,6 +347,7 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   }
 
   checkCapabilities(join(tauriDir, 'capabilities'), errors);
+  checkCommands(tauriDir, errors);
   checkCargo(tauriDir, errors);
   return { ok: errors.length === 0, errors };
 }

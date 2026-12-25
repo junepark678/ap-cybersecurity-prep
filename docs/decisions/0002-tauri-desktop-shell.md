@@ -318,10 +318,15 @@ app/
 │   ├── Cargo.toml, Cargo.lock, rust-toolchain.toml, build.rs
 │   ├── tauri.conf.json          frontendDist "../dist"; no devUrl; no before* commands
 │   ├── tauri.dev.conf.json      overlay: identifier "dev.apcyprep.practice.dev", product name suffix
+│   ├── tauri.android.conf.json  overlay for the Android shell (#541): label and placeholder page
 │   ├── capabilities/main.json   the one permission
-│   ├── src/main.rs              window, two hooks, single instance
+│   ├── capabilities/android.json  the Android shell's own command, on Android only
+│   ├── src/lib.rs               window, two hooks, single instance; Android loads it as a library
+│   ├── src/main.rs              calls the library
 │   ├── icons/                   generated; git-ignored
-│   ├── gen/                     generated; git-ignored
+│   ├── permissions/             written by build.rs; git-ignored
+│   ├── gen/android/             the Android project, committed; its build output is git-ignored
+│   ├── gen/schemas/             generated; git-ignored
 │   └── target/                  git-ignored
 ├── desktop-smoke/               WebDriver smoke script and its helper
 └── scripts/                     adds check-no-python.mjs, check-desktop-config.mjs
@@ -333,10 +338,10 @@ app/
   - `pnpm desktop:build` = `tools/desktop-linux.sh release`, with a frozen web stage and a direct offline Cargo build
 - `dist/` is cleaned between modes. The release-content check makes it impossible to package a development `dist/`.
 - The app icon is our own SVG at `app/src/assets/own/app-icon.svg`. `tauri icon` generates the Linux icons at build time (spike: SVG input accepted). Starter icons, demo commands and starter permissions are never committed.
-- `apcy guard` skips `app/src-tauri/target`, `app/src-tauri/gen` and `app/src-tauri/icons`: it walks git-ignored folders, rejects PNG files outside two paths and reads every file under `app/` as text, so `.gitignore` alone does not exempt generated files. The change is a small A0 issue (section 13).
+- `apcy guard` skips `app/src-tauri/target`, `app/src-tauri/gen/schemas`, `app/src-tauri/icons` and the build output under `app/src-tauri/gen/android`, and scans the committed Android files: it walks git-ignored folders, rejects PNG files outside two paths and reads every file under `app/` as text, so `.gitignore` alone does not exempt generated files. The change is a small A0 issue (section 13).
 - `CARGO_TARGET_DIR`, Playwright output and screenshots may live outside the repository.
 - The Linux title comes from the text catalogue (section 5).
-- `check-desktop-config.mjs` is the config-freeze test: identifier, scheme, no `dataDirectory`, no `profileIdentifier`, the CSP string against the meta tag, `capabilities/` holding exactly one file with one permission, and `withGlobalTauri: false`.
+- `check-desktop-config.mjs` is the config-freeze test: identifier, scheme, no `dataDirectory`, no `profileIdentifier`, the CSP string against the meta tag, `capabilities/` holding `main.json` with one permission (and `android.json`, which `check-android-config.mjs` pins), and `withGlobalTauri: false`.
 
 **What changes in B0.2 (#71).** Its scope stays the browser build, with these edits:
 

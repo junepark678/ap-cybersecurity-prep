@@ -25,18 +25,35 @@ Without `--publish` the runner never calls the GitHub API. Content runs
 `make setup` and `make -k check` with pytest JUnit output. Guard runs
 `uv sync --locked` and `uv run apcy guard`.
 
+`make check` runs the tests in 8 processes. Set `PYTEST_WORKERS` to change the
+count, or to `1` for a serial run; the runner passes it on. A worker that is
+killed, for instance when memory runs out, fails its test and the job. The
+gates in `registry/gates.txt` run side by side. Their output is printed in file
+order, every gate runs even after one fails, and a `wait` line there lets the
+gates above it finish before a gate that writes what they read.
+
+Each job ends with the seconds its commands and pytest took, and the gates print
+their own times.
+
+Two verifications may run at once for one user. A run starts once fewer than
+`--slots` others are running (2 by default), counting all of them whatever
+number each was started with. Each run has its own trees and temporary files,
+and publishes to the commit it tested. The lock files are in
+`~/.cache/apcy-verify`.
+
 Each job starts in a fresh directory built directly from the resolved commit's
-Git objects. Uncommitted changes, replacement objects, archive attributes
+Git objects. The two jobs of one run share a synced Python environment and uv
+cache. Uncommitted changes, replacement objects, archive attributes
 (`export-ignore` and `export-subst`) and checkout filters cannot change its
 inputs. The runner checks object IDs and types, directory entries, file bytes
 and modes before starting the job. Only directories and regular files with Git
 mode `100644` or `100755` are supported. Symlinks, submodules, unsafe paths and
 any mismatch stop verification before publication.
 
-The temporary homes, source trees, environments and JUnit file are removed on
+The temporary homes, source trees, environment and JUnit file are removed on
 exit. Redirect stdout and stderr to retain the commit, commands, output and
-exit codes. Tests inherit only PATH plus a temporary HOME and TMPDIR and the
-indicated pytest option. This keeps publisher environment credentials out of
+exit codes. Tests inherit only PATH and, when set, PYTEST_WORKERS, plus a
+temporary HOME and TMPDIR, the shared uv paths and the indicated pytest option. This keeps publisher environment credentials out of
 the jobs. Code can still read files or processes under your account.
 
 Publication requires every selected job to pass. The default publishes both

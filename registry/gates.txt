@@ -11,6 +11,8 @@ uv run apcy study index --check
 uv run apcy drills generate --check
 uv run apcy frq gate
 uv run apcy framework check
+# The drill check above reads build/*/package.json, which the compile gate writes.
+wait
 uv run apcy compile exams/fixtures/fx-mini -o build/fx-mini
 uv run apcy registry check
 uv run apcy lint safety

@@ -1,0 +1,565 @@
+schema_version: 1
+skill: sat-rw-e-02
+reviews:
+- item: sat-rw-e-02-s01
+  rev: 1
+  hash: 9b46c67b2410b2f35eac41ab3b058ceec38c8bc0b5e3ec89676419f929bda36e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s02
+  rev: 1
+  hash: d50553c51330c3393b53b730c6a745f4d5d8aaada132e49b2c01a449db85e998
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s03
+  rev: 1
+  hash: 02c88e2bbb31f3bfaea69d96a520b5f0a7bf7717b315ed5efa7072cb36961cb8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s04
+  rev: 1
+  hash: d6c9ec7603de85433817f33c92e4e9cbdae8a25cb3f923a7416562faa8419971
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s05
+  rev: 1
+  hash: 4e53618a59ff45caee3a62e47751ae4d222c63d8d9278124e7772c7e658ec1b9
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s06
+  rev: 1
+  hash: 998d8fed21dd1074f0dfbb65b0db25bdd953c11b842c096bf8f5a65bb752e1d8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s08
+  rev: 1
+  hash: 83188d094ec75f488203ac297031a2509f080854543cd50c6f237ecd0ed58cf8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s09
+  rev: 1
+  hash: 703bd98ea217cfb01df3d3088536aa60ed2819ece831693e40bad02e910d9c5d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s10
+  rev: 1
+  hash: 4e3bec20a21caf16f80bc12b9cdcdf99613aa0664d715caf54200b98af499d06
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The figure supports the first sentence, which tempts to “Moreover”; the contrast is with the sentence
+      just before.
+- item: sat-rw-e-02-s11
+  rev: 1
+  hash: 1bb0c673a65fa1d097ddba3c295c55edba93a29e24fad8dd154876183e4679ba
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s12
+  rev: 1
+  hash: 87fa8c4b8ae35421202506591e2598bd9e11e0cb64605ab620d8b93dc37395a4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s13
+  rev: 1
+  hash: 181bf479123983945bcd0ba87e0d6c9692ed4ee7fd76b0a22a6e66c94793231f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s14
+  rev: 1
+  hash: 4b47b6f461e722bccefc1e2f4b5d9f417417358a69d5778eda6789e82ddeb401
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s15
+  rev: 1
+  hash: 02dc24434c931a1794825c94deb95efd64fcc19388df9378318eb0c942087d7f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s16
+  rev: 1
+  hash: e5a207b1bf7edad7ac6aac36c864838dccf78c361e08665412b88d69bd366ddc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s17
+  rev: 1
+  hash: c6107b727ede7a06267bbfe7478d4fed7de13fae2b7ae4f55981e97831e0c4f0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s18
+  rev: 1
+  hash: 481ebb02d04470467f5989d86685e27f587831df365dac99722ed67587b12dfd
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s19
+  rev: 1
+  hash: da16c64468d3eb5153a4477bd335d9a6a4688591b889f35bf929850e9ed533b9
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s20
+  rev: 1
+  hash: 3a456cbe9f51cdf433a0c1fa8c7b4fcddea25634b9af08f85656c99e4a509ad1
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s21
+  rev: 1
+  hash: e29a17f72e98943df38ba730ad3fa542a7f50afc58beb86ef2fe26d209723e91
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s22
+  rev: 1
+  hash: 289c74b4f2ee3c249e428d38d2dad2c8b6cc3fcabecb27f404794092599662c8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s23
+  rev: 1
+  hash: 09a5eaf07f2caba46d9e13b1bcb29e89da9e1d7f300f1c76576d06203725eb29
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s25
+  rev: 1
+  hash: 505cee1477218574d24f0f2b852349cdc8f06aa55eb5feffcea4a964ea219d95
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s26
+  rev: 1
+  hash: 1669aad19b554c443b31be4801256a83469162a7f17bc1276022b10123871c35
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s27
+  rev: 1
+  hash: 723db512dbe3f994c51441198374db7e62a970be34c104776f080f4b2411cf67
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s28
+  rev: 1
+  hash: 3950ae87fef6720316930aa9c54e80ace7c49e6037178de263492bc11bbb496d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s29
+  rev: 1
+  hash: f15189e83d4963879e615afe53d795143d50c7be9f5cd6bdbe824685d5aa5ccf
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s30
+  rev: 1
+  hash: bcffea3aeeff4e382c937a6152d1c91af8e37458deaa1bbf229948684eb90f39
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s33
+  rev: 1
+  hash: fb9f9fcfb5df30e9fa5e4d6fd2a03e06d4e18ca1d61b35de16dde04707929ce6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s34
+  rev: 1
+  hash: 42007ab843cd7883867ef835fd7268c7ef925c38f7491d82b870d302449f2100
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s35
+  rev: 1
+  hash: 2e851d7659d88e097b97d050c067c7080399bbcc29e189b1e2e869849b2454ac
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s36
+  rev: 1
+  hash: d8b2faf95a349c02f5378c0af3c1da0e9ecb87301957528443d83c320b313394
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s37
+  rev: 1
+  hash: c1bb54c9e26557bca1063a34693fd0ab9018a28a87ee65c1abedc62263bb126c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s38
+  rev: 1
+  hash: b92ac943b6a021cfaaebe7a65ce6d9d8c855bd2b3ba9d813776da1467d8b6e37
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s39
+  rev: 1
+  hash: 59af24d7db0ea8e72223acee724b179bd79a33d24e29b455adba3ea386ebe299
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s40
+  rev: 1
+  hash: 29875eab403a5fc23476fa55a4915c69ea35bace5439230a2574500e49a3271c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'also defensible: a. level: medium; D can be defended because the stated gutter blockage and risk
+    of rot directly explain why thick moss should be removed.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The sentence before is about a thin film, and gives no reason for removing thick moss.
+- item: sat-rw-e-02-s41
+  rev: 1
+  hash: 5916ea57e486486ba08ffe7bae1b3d3c2f706b42846a778332421ed686e7c660
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s42
+  rev: 1
+  hash: 8ac392fd49f57d0380805ba864d25a1f024d6a4ab56b9d3b0fd8ff9673c0f7f1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s43
+  rev: 1
+  hash: c6b6755e8f755b2fe873e6f861d245049450614cb7f468e1bdbd9ca874119322
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s44
+  rev: 1
+  hash: d488e45a08a329074c2eb16eee0ea91627c99bb94b1630fc06de44295e51cb65
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s45
+  rev: 1
+  hash: 6d95209abd375f18c46f0d9ba050828d83188e20a501c96699db5d93b3251a21
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s46
+  rev: 1
+  hash: d5c8f6d8b6b8909e8598247ee3a00958275b27a64813855de4dd9e29426a55fe
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s50
+  rev: 1
+  hash: 580f6ec64a846a6adbde1112133828c6df0686bc5e3be9e752ec9b7eec6d8f28
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s51
+  rev: 1
+  hash: bd424b624ecee1497b81f175e88b9e66e2acb3278c692af6897afaa674b8a3b2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s52
+  rev: 1
+  hash: 0e3e483819073f95fafc54ea7b937cb81145160eb03871bc8f8d6ba49de03615
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s53
+  rev: 1
+  hash: d417fa9946a528e54b6d25a6dce8709de39fb37ad4d3ee18de1e1e9e1cc1cf71
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s54
+  rev: 1
+  hash: 290cac55436e1a050c0db393c6582bf747b586280fd4eb8a332d6fa2810bb3b3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s55
+  rev: 1
+  hash: 0e472f83946ffaa9bb3fa0c7f57dcc923672107a3e0a72d440bee1b039848325
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s56
+  rev: 1
+  hash: ccf199fa09318ca0ce9396dcc0830fe0f89a6743e64e8907042f00137d2c3fdc
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s57
+  rev: 1
+  hash: 80e2bc7b7d5825629d733c1e4e1186a0ceaa6cb2a0c183fdb37425a318ca2d9a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s58
+  rev: 1
+  hash: 404ac217d1986e80751afcd87685ae102d2adc77427249d585c80372f4c685ba
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The turn earlier in the passage tempts to “However”; “before anything else” and “to the very end”
+      have to be read together.
+- item: sat-rw-e-02-s59
+  rev: 1
+  hash: 2eb89ba115cee375e9a24a8d4ae20497d73a560ac51b1b9e9cdf8cad83257840
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s07
+  rev: 1
+  hash: 9851745713704bca57fe4e2bad52a67045cb00ea659130db3daf463f9b5eb347
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s24
+  rev: 1
+  hash: ece9b9ef09d14b32695a591de420160b9cf8ffb51cbfe58d46d38e14817f7654
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s31
+  rev: 1
+  hash: dad3e9b1035fea0c2271b1f242c8522780b92bb368d4f2a338e6ae3f811fadb7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s32
+  rev: 1
+  hash: bfbf4cb7cd1907763568a49ab4bb2b0a615516244e411f320c8b3b35cca40926
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-e-02-s47
+  rev: 1
+  hash: fcbc88fee2c7209a1a2eb671ca17a76da0e450f1893c0aba27fb0ab49495c609
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: b. level: medium; ''Furthermore'' can add the lead-strip problem as another
+    detail about the roof, but ''In particular'' more clearly introduces an instance of the preceding
+    statement that trouble occurs where the roof meets something else.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The chimney strip is one of the places just named, not a further one.
+- item: sat-rw-e-02-s48
+  rev: 1
+  hash: a3edb1a97122a14cedfcfa47d2170092aeb270e484a37a3c5adc55985a00af03
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s49
+  rev: 1
+  hash: 9a8161ed48a9622de12e25a1d0b336d95194a9d85ce463687a8a534371f25b11
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-e-02-s60
+  rev: 1
+  hash: b8a5cfa170b6f0bff919df4d35ce9dcc2a63b12bb8104e02b5c78664ae38ecea
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: hard; ''Instead'' can mark the contrast between the night-blooming
+    flower and a hypothetical flower that waits for daylight, though ''Indeed'' more directly introduces
+    evidence for why night blooming suits its visitors.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The daytime blossom is only imagined; the flower does not open then in place of opening at night.

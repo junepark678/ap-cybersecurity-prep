@@ -1,0 +1,54 @@
+schema_version: 1
+skill: sat-rw-e-02
+rev: 1
+title: Transitions
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: "Before you look at the choices, say in your own words how the sentence with the blank relates to the one just before it: so, because, but still, the other way round, for instance, that is, what is more, in the same way, at the same time, more than that, to be exact."
+  - type: paragraph
+    text: "Then pick the choice that means what you said. If you read the choices first, almost any of them can be made to sound right."
+  - type: paragraph
+    text: "The sentence just before the blank matters most. Read the earlier ones to learn what it is doing, but do not link the blank to them."
+worked:
+  - prompt:
+      - type: paragraph
+        text: "The shop’s first sign was lettered in pale yellow on a cream wall, and people walked past without seeing it. ______ the owner had it repainted in dark green."
+      - type: paragraph
+        text: "Choose: As a result, / For example, / Still, / In other words,"
+    steps:
+      - do: [{type: paragraph, text: "Cover the choices and say the link: that is why."}]
+        why: "An unseen sign is a reason to repaint it."
+      - do: [{type: paragraph, text: "“As a result” says that."}]
+        why: "The choice matches the words you supplied."
+      - do: [{type: paragraph, text: "Test the rest. Repainting is not an example of being unseen, does not happen in spite of it and does not reword it."}]
+        why: "“For example,” “Still” and “In other words” each claim a different link."
+    answer: [{type: paragraph, text: "As a result,"}]
+  - prompt:
+      - type: paragraph
+        text: "Night trains are slower than flights, and the tickets are not always cheaper. Some travelers choose them anyway, and not from habit. ______ a night spent on the move is a night that costs no hotel room and no working day."
+      - type: paragraph
+        text: "Choose: However, / After all, / Previously, / Similarly,"
+    steps:
+      - do: [{type: paragraph, text: "Say the link to the sentence just before: here is why."}]
+        why: "The last sentence explains a choice that is not mere habit."
+      - do: [{type: paragraph, text: "“After all” introduces a reason."}]
+        why: "It means that the point before it makes sense because of what follows."
+      - do: [{type: paragraph, text: "“However” would suit the step from slow trains to travelers choosing them, one sentence too early. No earlier time and no second case appear."}]
+        why: "A word can fit the passage and still not fit the blank."
+    answer: [{type: paragraph, text: "After all,"}]
+traps:
+  - id: looks-contrast
+    wrong: "Seeing a “not,” a problem or a change and reaching for a contrast word."
+    right: "Ask whether the two sentences pull against each other. A problem and its remedy do not."
+  - id: looks-cause
+    wrong: "Reading two facts or events in a row as cause and effect."
+    right: "Say “and that is why” between them. If it is false, the link is something else."
+  - id: same-topic
+    wrong: "Picking a word that adds, illustrates or restates only because the sentences share a subject."
+    right: "Ask what the second sentence does: a new point, one case, the same point again or something else."
+  - id: far-sentence
+    wrong: "Choosing a word that would link the blank’s sentence to one further back."
+    right: "Link it to the sentence just before the blank, after working out what that sentence says."
+checks: [sat-rw-e-02-s09, sat-rw-e-02-s38, sat-rw-e-02-s58]
+see_also: []

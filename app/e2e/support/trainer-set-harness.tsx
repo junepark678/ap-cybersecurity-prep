@@ -40,5 +40,5 @@ render(<TrainerHost nav={nav} open={async () => {
     if (set.packFails) throw new Error('refused');
     return packWithTestItems(index, await loader.pack(group));
   };
-  return { bank: { index, sets, pack }, log, fold: foldLearner, clock: Date.now };
+  return { index, sets, pack, log, fold: foldLearner, clock: Date.now };
 }} />, document.getElementById('app')!);

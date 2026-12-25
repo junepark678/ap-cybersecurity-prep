@@ -14,8 +14,8 @@ import { startText } from '../src/text/trainer-start.ts';
 
 /**
  * The Trainer's layout, Start screen and history (#531). The states of the learner are drawn by the harness, which
- * mounts the real host over synthetic learners and needs the fixture index at once; the way in from Home runs in the
- * built app, which loads its own.
+ * mounts the real host over synthetic learners, with the fixture index registered the way its script does it; the way
+ * in from Home runs in the built app, which reads its own.
  */
 test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 
@@ -349,6 +349,8 @@ test('Home shows the way in at every size, and a build without questions says so
     await shot(`home-${width}x${height}`, 'viewport');
   }
   await page.setViewportSize({ width: 360, height: 800 });
+  // The development build has the fixture's bank: without its index it is a build without questions.
+  await page.route('**/trainer/index.js', route => route.fulfill({ status: 404, body: '' }));
   await button(page, trainerText.homeOpen).click();
   await expect(page.getByText(trainerText.noQuestions)).toBeVisible();
   await expectFits(page);
