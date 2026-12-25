@@ -104,11 +104,12 @@ listed above, the Rust crates built for its two targets, and the Java and
 Kotlin libraries below. It takes no Google Play services, Firebase or Play
 library.
 
-Inside the APK, the web library and font notices are part of the Trainer's
-files, as `THIRD-PARTY-LICENSES.txt`, though the app has no screen that shows
-them. The APK does not carry the licence texts of the Rust crates or of the
-Java and Kotlin libraries, apart from the notice files that `jackson-core`
-brings with it.
+In the app, **Settings**, **Licences** names each of them and shows its licence
+text, without a network. The texts are part of the Trainer's files. The build
+takes those of the Rust crates from the sources that Cargo fetched, and those of
+the Java and Kotlin libraries from
+[the files they bring along](app/scripts/android/apk-library-licences.json) and
+the Apache License below. A package without a text stops the build.
 
 [The crate list](app/scripts/android/apk-crates.txt) names every Rust crate in
 the APK, its version and the licence used. To write their licence texts, run in

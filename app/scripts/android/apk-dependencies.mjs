@@ -1,14 +1,19 @@
 #!/usr/bin/env node
-// Writes the two lists of what ships in the APK. NOTICE.md and tests/test_project_notices.py are checked against them.
+// Writes the two lists of what ships in the APK, and the licences of the second. NOTICE.md and
+// tests/test_project_notices.py are checked against the lists, and the app's Licences page holds both.
 //
 // apk-crates.txt: the runtime crates of both Android targets, from the locked Cargo graph and the reviewed notice
 //   policy, which fails on a crate with an unreviewed licence or without a licence text.
 // apk-libraries.txt: the Java and Kotlin libraries of the release APK, from the dependency model that the Android
 //   Gradle plugin wrote during the last `tools/android.sh build`.
+// apk-library-licences.json: for each of those libraries the licence and notice files inside it, from the artifacts that
+//   Gradle fetched, without the ones that only repeat Apache-2.0.txt. A library whose POM, or its parent's, names another
+//   licence than Apache 2.0 stops the script.
 //
 // Each list names the hash of the lock file it was made from, so that the test fails when the lock file changes.
 // Usage, from anywhere: node app/scripts/android/apk-dependencies.mjs
 
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -42,4 +47,29 @@ const libraries = [...new Set(/<package\s+roots="([^"]*)"/.exec(model)[1].split(
   .filter(name => !name.startsWith(':')).map(name => name.split('@')[0]).sort();
 await writeFile(join(app, 'scripts/android/apk-libraries.txt'),
   await header(metadata, 'Java and Kotlin libraries in the APK: group:artifact:version.') + libraries.join('\n') + '\n');
+
+const artifacts = join(cache, 'deps/gradle/caches/modules-2/files-2.1');
+async function filesOf(coordinates) {
+  const folder = join(artifacts, ...coordinates.split(':'));
+  return (await readdir(folder, { recursive: true, withFileTypes: true })).filter(file => file.isFile()).map(file => join(file.parentPath, file.name)).sort();
+}
+async function licencesOf(coordinates) {
+  const pom = await readFile((await filesOf(coordinates)).find(file => file.endsWith('.pom')), 'utf8');
+  const named = [...pom.matchAll(/<license>([\s\S]*?)<\/license>/g)].map(match => match[1]);
+  const parent = /<parent>([\s\S]*?)<\/parent>/.exec(pom)?.[1];
+  if (named.length || !parent) return named;
+  return licencesOf(['groupId', 'artifactId', 'version'].map(tag => new RegExp(`<${tag}>\\s*([^<\\s]+)`).exec(parent)[1]).join(':'));
+}
+const unzip = (...args) => execFileSync('unzip', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
+const terms = text => text.replace(/\s+/g, ' ').split('END OF TERMS AND CONDITIONS')[0].trim();
+const apache = terms(await readFile(join(app, 'scripts/android/Apache-2.0.txt'), 'utf8'));
+const kept = {};
+for (const library of libraries) {
+  const licences = await licencesOf(library);
+  if (!licences.length || !licences.every(licence => /apache\.org\/licenses\/LICENSE-2\.0/i.test(licence))) throw new Error(`${library} is not under Apache 2.0 alone: ${licences.join(' ')}`);
+  const texts = (await filesOf(library)).filter(file => /\.[ja]ar$/.test(file) && !file.endsWith('-sources.jar')).flatMap(file =>
+    unzip('-Z1', file).split('\n').filter(name => /(?:licen[cs]e|notice|copying)[^/]*$/i.test(name) && !name.endsWith('.class')).map(name => unzip('-p', file, name)));
+  kept[library] = [...new Set(texts)].filter(text => terms(text) !== apache);
+}
+await writeFile(join(app, 'scripts/android/apk-library-licences.json'), JSON.stringify(kept, null, 1) + '\n');
 console.log(`apk-dependencies: ${crates.length} crates, ${libraries.length} libraries`);

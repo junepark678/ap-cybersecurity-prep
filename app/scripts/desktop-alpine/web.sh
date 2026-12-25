@@ -32,7 +32,7 @@ cp -a dist /out/dist-dev
 cp -a src-tauri/icons /out/icons
 rm -rf dist
 pnpm gen
-node scripts/desktop-alpine/build-release.mjs
+APCY_COMMIT=$(cat /src/COMMIT) node scripts/desktop-alpine/build-release.mjs
 node scripts/check-release-content.mjs
 node scripts/check-no-python.mjs
 fresh release-data.json

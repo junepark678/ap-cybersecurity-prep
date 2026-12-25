@@ -1,0 +1,85 @@
+// The data of the Licences page (#606): `licences/index.js`, the packages by group with the numbers of their texts, and
+// `licences/texts.js`, each different text once. Two classic scripts, as the question packs are, so that the list opens
+// without the texts. Node only: the Android build image runs this file too, before it has any package installed.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { trainerScript } from '../src/content/trainer-script.ts';
+
+/** The Apache License 2.0 as the repository keeps it, and what else the Java and Kotlin libraries bring along. */
+const APACHE = resolve(import.meta.dirname, 'android/Apache-2.0.txt');
+const LIBRARIES = resolve(import.meta.dirname, 'android/apk-library-licences.json');
+
+const tidy = text => text.replace(/\r\n?/g, '\n').replace(/^\s*\n/, '').trimEnd();
+/** The names in one of the lists beside `android/apk-dependencies.mjs`. */
+const listed = async file => (await readFile(resolve(import.meta.dirname, 'android', file), 'utf8')).split('\n').filter(line => line && !line.startsWith('#'));
+
+/**
+ * Writes the page's data. `groups` is `[{ id, packages: [{ name, version, licence, source?, texts }] }]`, where `source`
+ * is the address of the unmodified source, for a licence that asks for it.
+ */
+export async function writeLicences(dist, groups) {
+  const texts = [];
+  const lacking = [];
+  const numberOf = text => {
+    const at = texts.indexOf(text);
+    return at < 0 ? texts.push(text) - 1 : at;
+  };
+  const index = groups.map(({ id, packages }) => ({ id, packages: packages.map(({ texts: own, ...found }) => {
+    const tidied = [...new Set(own.map(tidy))].filter(Boolean);
+    if (!tidied.length) lacking.push(`${found.name} ${found.version}`);
+    return { ...found, texts: tidied.map(numberOf) };
+  }) }));
+  if (lacking.length) throw new Error(`no licence text for ${lacking.join(', ')}`);
+  await mkdir(join(dist, 'licences'), { recursive: true });
+  await writeFile(join(dist, 'licences/index.js'), trainerScript('licences/index', index));
+  await writeFile(join(dist, 'licences/texts.js'), trainerScript('licences/texts', texts));
+}
+
+/** The Java and Kotlin libraries of the APK, each under the Apache licence, with what else it brings along. */
+export function libraryLicences(libraries, kept, apache) {
+  const lacking = libraries.filter(name => !Object.hasOwn(kept, name));
+  if (lacking.length) throw new Error(`no licence is recorded for ${lacking.join(', ')}: run scripts/android/apk-dependencies.mjs`);
+  return libraries.map(library => {
+    const [group, artifact, version] = library.split(':');
+    return { name: `${group}:${artifact}`, version, licence: 'Apache-2.0', texts: [apache, ...kept[library]] };
+  });
+}
+
+/** The Rust crates of the APK. `evaluated` comes from `resolveCrates` and must be what the committed list names. */
+export function crateLicences(crates, evaluated, copyleft) {
+  const found = evaluated.map(({ record, texts }) => ({
+    name: record.name, version: record.version, licence: record.applied.join(' AND '),
+    ...(record.applied.some(id => copyleft.includes(id)) ? { source: record.source.archive ?? record.source.registry } : {}),
+    texts: texts.map(({ text }) => text),
+  }));
+  const names = found.map(({ name, version, licence }) => `${name} ${version} ${licence}`);
+  const differ = [...crates.filter(name => !names.includes(name)), ...names.filter(name => !crates.includes(name))];
+  if (differ.length) throw new Error(`apk-crates.txt and the locked crates differ in ${differ.join(', ')}: run scripts/android/apk-dependencies.mjs`);
+  return found;
+}
+
+/** What the APK holds beside the page: for `android/apk-licences.mjs`. */
+export async function apkLicences(evaluated, copyleft) {
+  return [
+    { id: 'rust', packages: crateLicences(await listed('apk-crates.txt'), evaluated, copyleft) },
+    { id: 'java', packages: libraryLicences(await listed('apk-libraries.txt'), JSON.parse(await readFile(LIBRARIES, 'utf8')), await readFile(APACHE, 'utf8')) },
+  ];
+}
+
+/** Reads a built page's data back, as the page does. */
+export async function readLicences(dist) {
+  const self = {};
+  for (const name of ['index', 'texts']) runInNewContext(await readFile(join(dist, `licences/${name}.js`), 'utf8'), { self });
+  return { groups: self.APCY_DATA['licences/index'], texts: self.APCY_DATA['licences/texts'] };
+}
+
+/** Holds the page of an APK to the two lists: each crate and library is on it, with a text. Returns the counts, for the log. */
+export async function checkApkLicences(dist) {
+  const { groups, texts } = await readLicences(dist);
+  const named = groups.flatMap(({ packages }) => packages.filter(({ texts: own }) => own.length && own.every(n => texts[n]?.trim())));
+  const names = new Set(named.flatMap(({ name, version, licence }) => [`${name} ${version} ${licence}`, `${name}:${version}`]));
+  const lacking = [...await listed('apk-crates.txt'), ...await listed('apk-libraries.txt')].filter(name => !names.has(name));
+  if (lacking.length) throw new Error(`the Licences page has no text for ${lacking.join(', ')}`);
+  return `licences: ${groups.map(({ id, packages }) => `${packages.length} ${id}`).join(', ')}, ${texts.length} texts`;
+}
