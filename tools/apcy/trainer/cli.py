@@ -48,7 +48,7 @@ def _check(arguments: argparse.Namespace) -> int:
 
 
 def _compile(arguments: argparse.Namespace) -> int:
-    report = compile_packs(Path("."), arguments.output, arguments.source)
+    report = compile_packs(Path("."), arguments.output, arguments.source, arguments.programs)
     return _finish(report, f"Trainer packs written to {arguments.output}")
 
 
@@ -123,6 +123,14 @@ def configure(parser: argparse.ArgumentParser) -> None:
     sub = commands.add_parser("compile", help="check, then write the packs the app loads")
     sub.add_argument("-o", "--output", type=Path, required=True)
     sub.add_argument("--source", type=Path, help="another content tree (a fixture); schemas only")
+    sub.add_argument(
+        "--program",
+        action="append",
+        default=[],
+        dest="programs",
+        choices=["cy", "bc", "sat-rw", "sat-math"],
+        help="only this program; repeatable (default: all)",
+    )
     sub.set_defaults(run=_compile)
     sub = commands.add_parser("lock", help="pin the revisions of a skill in lock.json")
     sub.add_argument("paths", nargs="+", metavar="SKILL|DIR")

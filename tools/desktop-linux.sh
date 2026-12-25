@@ -78,7 +78,7 @@ prepare_cargo() {
 
 export_source() {
   rm -rf "$CACHE/src"; mkdir -p "$CACHE/src"
-  git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml NOTICE.md exams/released.yaml exams/fixtures \
+  git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml trainer/skills.json NOTICE.md exams/released.yaml exams/fixtures \
     | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
   git -C "$ROOT" rev-parse HEAD > "$CACHE/src/REVISION"
   git -C "$ROOT" status --porcelain=v1 --untracked-files=all > "$CACHE/src/CHANGED"
@@ -105,6 +105,19 @@ step_web() {
     (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$COMPILED_RELEASE")
   fi
   (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.stage_plans --output "$COMPILED_RELEASE/plans")
+  # The Trainer's bank for the finished programs, if any (app/scripts/trainer-packs.mjs).
+  local programs=()
+  read -r -a programs < "$CACHE/web/trainer-programs"
+  if [ "${#programs[@]}" -gt 0 ]; then
+    local program only=() content=()
+    for program in "${programs[@]}"; do
+      only+=(--program "$program")
+      content+=("trainer/content/$program")
+    done
+    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline apcy trainer compile "${only[@]}" -o "$COMPILED_RELEASE/trainer" &&
+      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-full "${content[@]}") ||
+      { echo "the desktop release carries the Trainer and needs a complete question bank" >&2; exit 1; }
+  fi
   run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
   cleanup_compiled_release
   COMPILED_RELEASE=

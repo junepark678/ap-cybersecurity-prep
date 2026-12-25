@@ -7,6 +7,8 @@
 Nothing is written unless the whole bank passes `apcy trainer check`. The same content gives the
 same bytes. Withdrawn revisions are left out.
 
+`--program NAME`, which repeats, checks and packs those programs alone.
+
 `--source DIR` compiles another tree laid out like trainer/, such as the app's synthetic fixture.
 It has no locks or solves and uses `x-` ids, so only the schemas are applied to it.
 """
@@ -17,13 +19,15 @@ import copy
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
 from apcy import blocks
 from apcy.schemas import format_path
 from apcy.trainer.check import block_lists, check, schema_problems
-from apcy.trainer.load import Bank, Report, Skill, load
+from apcy.trainer.load import SKILLS, Bank, Report, Skill, load
+from apcy.yamlio import load_json
 
 VARIANT = re.compile(r"(.+-t[0-9]{1,2}[emh])-([0-9]{3})")
 
@@ -165,11 +169,18 @@ def _source_problems(bank: Bank, report: Report) -> None:
                 ]
 
 
-def compile_packs(root: Path, output: Path, source: Path | None = None) -> Report:
+def compile_packs(
+    root: Path, output: Path, source: Path | None = None, programs: Sequence[str] = ()
+) -> Report:
+    """`programs` limits the check and the output to those programs' skills; empty means all."""
     if source is None:
-        bank, report = check(root)
+        rows = load_json(root / SKILLS)["skills"] if programs else []
+        bank, report = check(root, [row["id"] for row in rows if row["program"] in programs])
     else:
         bank, report = load(root, source)
+    if programs:
+        bank.skills = {k: v for k, v in bank.skills.items() if v.program in programs}
+    if source is not None:
         _source_problems(bank, report)
         if not any(skill.items for skill in bank.skills.values()):
             report.add(source.as_posix(), "no content/<program>/<skill>/items.yaml to compile")

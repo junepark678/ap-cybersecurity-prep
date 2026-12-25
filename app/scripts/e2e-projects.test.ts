@@ -42,12 +42,13 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
     expect(titles.map(title => Number(/^Unit (\d+) worksheet\b/.exec(title)?.[1])).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
-  it('registers the four opt-in BC replays and no other file tests', () => {
+  it('registers the four opt-in BC replays, the Trainer bank load and no other file tests', () => {
     const titles = plain.tests.get('chromium-file') ?? [];
     expect(titles.filter(title => title.startsWith('replays '))).toEqual(
       [2, 3, 4, 5].map(n => `replays bc-${n} through the standalone graphing calculator`),
     );
-    expect(titles).toHaveLength(8 + 10 + 4);
+    expect(titles).toContain('loads and checks every group pack under the policy');
+    expect(titles).toHaveLength(8 + 10 + 4 + 1);
   });
 
   it('runs the whole suite, eight checks included, in both HTTP projects', () => {
