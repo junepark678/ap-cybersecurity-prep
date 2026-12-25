@@ -1,0 +1,58 @@
+schema_version: 1
+skill: bc-u3-higher-order
+rev: 1
+title: Higher-order derivatives
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at what the derivative is written in. If \(\frac{dy}{dx}\) holds \(y\), then differentiating it again brings a factor \(\frac{dy}{dx}\) from every \(y\), and that factor is then replaced by the first derivative.'
+  - type: paragraph
+    text: 'With numbers, find \(y''\) at the point first, then put \(x\), \(y\) and \(y''\) into the formula for \(y''''\). For a high derivative of \(e^{kx}\), sine or cosine, find the pattern.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For the circle \(x^{2} + y^{2} = 4\), find \(\frac{d^{2}y}{dx^{2}}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Differentiate once: \(2x + 2yy'' = 0\), so \(y'' = -\frac{x}{y}\).'}]
+        why: 'The first derivative comes from implicit differentiation.'
+      - do: [{type: paragraph, text: 'Differentiate the quotient: \(y'''' = -\frac{y - xy''}{y^{2}}\).'}]
+        why: 'The bottom \(y\) is a function of \(x\), so it brings \(y''\).'
+      - do: [{type: paragraph, text: 'Put \(y'' = -\frac{x}{y}\) in: \(y'''' = -\frac{y^{2} + x^{2}}{y^{3}} = -\frac{4}{y^{3}}\).'}]
+        why: 'The answer is wanted in \(x\) and \(y\), and the equation of the circle shortens it.'
+    answer: [{type: math-display, tex: '\frac{d^{2}y}{dx^{2}} = -\frac{4}{y^{3}}'}]
+  - prompt:
+      - type: paragraph
+        text: 'If \(\frac{dy}{dx} = \frac{3x}{y}\), which of these is \(\frac{d^{2}y}{dx^{2}}\)?'
+      - type: paragraph
+        text: '1. \(\frac{3y^{2} - 9x^{2}}{y^{3}}\)'
+      - type: paragraph
+        text: '2. \(\frac{3}{y}\)'
+      - type: paragraph
+        text: '3. \(\frac{3y - 3x}{y^{2}}\)'
+      - type: paragraph
+        text: '4. \(\frac{3y^{2} + 9x^{2}}{y^{3}}\)'
+    steps:
+      - do: [{type: paragraph, text: 'By the quotient rule \(y'''' = \frac{3y - 3xy''}{y^{2}}\). With \(y'' = \frac{3x}{y}\) this is \(\frac{3y^{2} - 9x^{2}}{y^{3}}\): choice 1.'}]
+        why: 'The derivative of the bottom is \(y''\), which is then replaced.'
+      - do: [{type: paragraph, text: 'Choice 2 treats \(y\) as a constant.'}]
+        why: 'Both parts of the quotient change with \(x\).'
+      - do: [{type: paragraph, text: 'Choice 3 writes 1 for \(y''\).'}]
+        why: 'The derivative of \(y\) with respect to \(x\) is \(y''\), not 1.'
+      - do: [{type: paragraph, text: 'Choice 4 adds the two terms of the quotient rule.'}]
+        why: 'The quotient rule subtracts.'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: too-few
+    wrong: 'Stop one derivative early.'
+    right: 'Count the primes, and write each derivative on its own line.'
+  - id: chain-factor
+    wrong: 'Differentiate a term in \(y\) with no factor \(\frac{dy}{dx}\).'
+    right: 'Every \(y\) is a function of \(x\), at the second derivative too.'
+  - id: rule-twice
+    wrong: 'Apply the product or quotient rule to only part of a derivative.'
+    right: 'A derivative such as \(2yy''\) is a product, and takes the whole rule again.'
+  - id: wrong-cycle
+    wrong: 'Lose a sign or a term in the pattern of repeated derivatives.'
+    right: 'Write the first few derivatives until the pattern shows.'
+checks: [bc-u3-higher-order-s03, bc-u3-higher-order-s04]
+see_also: []

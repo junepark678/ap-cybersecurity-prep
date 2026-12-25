@@ -67,7 +67,7 @@ def _from_rows(rng: Random, lead: str, rows: list, note: str) -> Draft:
                 [lead, shown(definition), WHICH],
                 answer,
                 rf"This is \(g'(x)\) when \({definition}\).",
-                "wrong-point",
+                None,
                 [note, shown(rf"g'(x) = {answer}")],
             )
         )

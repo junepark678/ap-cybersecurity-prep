@@ -1,0 +1,161 @@
+schema_version: 1
+skill: bc-u3-higher-order
+items:
+  - id: bc-u3-higher-order-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these functions satisfies \(y'''' = -4y\) for every \(x\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\sin 2x'}]
+          feedback: 'Two derivatives bring out 2 twice, and sine returns with a minus sign.'
+        - id: b
+          correct: false
+          trap: wrong-cycle
+          content: [{type: math-inline, tex: 'e^{2x}'}]
+          feedback: 'This gives \(y'''' = 4y\). An exponential never changes sign.'
+        - id: c
+          correct: false
+          trap: chain-factor
+          content: [{type: math-inline, tex: '\sin 4x'}]
+          feedback: 'This gives \(y'''' = -16y\). The inside brings its factor once for each derivative.'
+        - id: d
+          correct: false
+          trap: wrong-cycle
+          content: [{type: math-inline, tex: 'e^{-2x}'}]
+          feedback: 'The two factors of \(-2\) multiply to 4, so this gives \(y'''' = 4y\).'
+    explanation:
+      - type: math-display
+        tex: 'y = \sin 2x, \quad y'' = 2\cos 2x, \quad y'''' = -4\sin 2x'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_higher_order:s01'}
+  - id: bc-u3-higher-order-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = \ln x\).'
+      - type: paragraph
+        text: 'What is \(f''''''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['1/4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-1/4', trap: too-few, feedback: 'This is \(f''''(2)\). One more derivative is needed.'}
+        - {value: '1/8', feedback: 'The power \(-2\) brings down a factor of 2 on the third derivative.'}
+        - {value: '1/2', trap: too-few, feedback: 'This is \(f''(2)\).'}
+    explanation:
+      - type: math-display
+        tex: 'f''(x) = x^{-1}, \quad f''''(x) = -x^{-2}, \quad f''''''(x) = 2x^{-3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_higher_order:s02'}
+  - id: bc-u3-higher-order-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(y\) is differentiable and satisfies the equation below, with \(y \ne 0\).'
+      - type: math-display
+        tex: 'x^{2} + y^{2} = 25'
+      - type: paragraph
+        text: 'Which of these is \(\frac{d^{2}y}{dx^{2}}\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '-\frac{25}{y^{3}}'}]
+          feedback: 'The quotient gives \(-\frac{x^{2} + y^{2}}{y^{3}}\), and the equation turns the top into 25.'
+        - id: b
+          correct: false
+          trap: too-few
+          content: [{type: math-inline, tex: '-\frac{x}{y}'}]
+          feedback: 'This is the first derivative.'
+        - id: c
+          correct: false
+          trap: chain-factor
+          content: [{type: math-inline, tex: '-\frac{1}{y}'}]
+          feedback: 'This differentiates \(-\frac{x}{y}\) as if \(y\) were a constant.'
+        - id: d
+          correct: false
+          trap: rule-twice
+          content: [{type: math-inline, tex: '\frac{x^{2} - y^{2}}{y^{3}}'}]
+          feedback: 'The sign inside the quotient rule went wrong: both terms on top are negative.'
+    explanation:
+      - type: math-display
+        tex: '\frac{dy}{dx} = -\frac{x}{y}, \quad \frac{d^{2}y}{dx^{2}} = -\frac{y - x\frac{dy}{dx}}{y^{2}} = -\frac{y^{2} + x^{2}}{y^{3}}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_higher_order:s03'}
+  - id: bc-u3-higher-order-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 140
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(y\) satisfies the equation below, and \(y = 2\) when \(x = 1\).'
+      - type: math-display
+        tex: '\frac{dy}{dx} = y^{2} - x'
+      - type: paragraph
+        text: 'What is \(\frac{d^{3}y}{dx^{3}}\) when \(x = 1\)?'
+    answer:
+      kind: numeric
+      accept: ['62']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '11', trap: too-few, feedback: 'This is the second derivative.'}
+        - {value: '44', trap: rule-twice, feedback: 'The derivative of \(2y\frac{dy}{dx}\) is a product: it also has \(2\left(\frac{dy}{dx}\right)^{2}\).'}
+        - {value: '18', trap: rule-twice, feedback: 'The term \(2y\frac{d^{2}y}{dx^{2}}\) is missing.'}
+    explanation:
+      - type: math-display
+        tex: 'y'' = 3, \quad y'''' = 2yy'' - 1 = 11, \quad y'''''' = 2\left(y''\right)^{2} + 2yy'''' = 62'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_higher_order:s04'}
+  - id: bc-u3-higher-order-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = xe^{x}\).'
+      - type: paragraph
+        text: 'What is \(f^{(10)}(0)\)?'
+    answer:
+      kind: numeric
+      accept: ['10']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1', trap: rule-twice, feedback: 'Each product rule adds one more \(e^{x}\). They do not stay at one.'}
+        - {value: '0', trap: wrong-cycle, feedback: 'The factor \(x\) does not vanish for good: each product rule leaves an \(e^{x}\) without it.'}
+        - {value: '11', trap: too-few, feedback: 'This is one derivative too many.'}
+    explanation:
+      - type: paragraph
+        text: 'By the product rule \(f''(x) = (x + 1)e^{x}\) and \(f''''(x) = (x + 2)e^{x}\). Each step adds 1, so \(f^{(10)}(x) = (x + 10)e^{x}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_higher_order:s05'}
