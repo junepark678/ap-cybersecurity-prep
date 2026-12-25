@@ -1,6 +1,6 @@
 use super::*;
 use crate::trainer::paths;
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, Write};
 use std::os::unix::fs::{symlink, PermissionsExt};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -411,7 +411,10 @@ fn a_read_only_mount_is_read_only() {
     assert_eq!(code(replace(root, REPORT, b"x", Some(0))), Code::ReadOnly);
 }
 
-const CHUNK: usize = 256 * 1024;
+/// One append of the kill test, long enough for a kill to land inside it.
+const CHUNK: usize = 8 << 20;
+/// The writer stops after this many, so that it never fills the tmpfs.
+const CHUNKS: usize = 12;
 
 fn chunk(number: usize) -> Vec<u8> {
     let mut bytes = format!("{number:08} ").into_bytes();
@@ -424,7 +427,7 @@ fn version(number: usize) -> Vec<u8> {
     format!("{number:07}\n").into_bytes().repeat(8192)
 }
 
-/// Appends and replaces for ever, naming each round that both calls finished. Only the test below runs it.
+/// Appends and replaces in turn, naming each round that both calls finished. Only the test below runs it.
 #[test]
 #[ignore]
 fn writes_until_killed() {
@@ -432,17 +435,29 @@ fn writes_until_killed() {
         return;
     };
     let root = Path::new(&root);
-    for number in 0..400 {
+    for number in 0..CHUNKS {
         append(root, LOG, &chunk(number), (number * CHUNK) as u64).unwrap();
         replace(root, REPORT, &version(number), None).unwrap();
         println!("ACK:{number}");
     }
 }
 
+/// Needs `APCY_TMPFS_DIR`, a directory on a tmpfs of about 128 MB. On a copy-on-write disk a kill seldom lands
+/// inside a write.
 #[test]
 fn a_kill_leaves_the_old_content_and_at_most_part_of_the_new() {
-    for round in 0..40u64 {
-        let scratch = Scratch::new();
+    let Some(base) = std::env::var_os("APCY_TMPFS_DIR") else {
+        // Past libtest's capture, so that a run without the tmpfs says so.
+        let _ = writeln!(
+            std::io::stderr(),
+            "skipped the kill test: APCY_TMPFS_DIR is not set"
+        );
+        return;
+    };
+    const KILLS: u64 = 40;
+    let mut inside = 0;
+    for round in 0..KILLS {
+        let scratch = Scratch::under(Path::new(&base));
         let root = &scratch.0;
         let mut child = Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "trainer::store::tests::writes_until_killed"])
@@ -460,8 +475,15 @@ fn a_kill_leaves_the_old_content_and_at_most_part_of_the_new() {
             .by_ref()
             .find_map(|line| acked(line.unwrap()))
             .expect("the writer finished a round");
-        // Spread the kills over about one round and more, so they land in every step of both calls.
-        std::thread::sleep(Duration::from_micros(round * 997 % 20_000));
+        if round % 2 == 0 {
+            // Kill as soon as an append is under way.
+            while fs::metadata(root.join(LOG)).unwrap().len() % CHUNK as u64 == 0
+                && child.try_wait().unwrap().is_none()
+            {}
+        } else {
+            // Spread the other kills over time, so that they land in the steps of replace too.
+            std::thread::sleep(Duration::from_micros(round * 997 % 20_000));
+        }
         child.kill().unwrap();
         child.wait().unwrap();
         last = lines
@@ -470,6 +492,7 @@ fn a_kill_leaves_the_old_content_and_at_most_part_of_the_new() {
             .unwrap_or(last);
 
         let log = fs::read(root.join(LOG)).unwrap();
+        inside += usize::from(log.len() % CHUNK != 0);
         assert!(
             log.len() >= (last + 1) * CHUNK,
             "nothing acknowledged is lost"
@@ -489,4 +512,9 @@ fn a_kill_leaves_the_old_content_and_at_most_part_of_the_new() {
         clean(root, paths::folder_dir).unwrap();
         assert_eq!(names(root).len(), 5, "{:?}", names(root));
     }
+    let _ = writeln!(
+        std::io::stderr(),
+        "kill test: {inside} of {KILLS} kills ended inside a write"
+    );
+    assert!(inside > 0, "no kill landed inside a write");
 }

@@ -239,12 +239,14 @@ step_test() {
     gcc -std=c11 -Wall -Wextra -Werror -o /tmp/test-relocate /spike/tests/relocate.c
     /tmp/test-relocate
   '
-  # The Trainer's store tests want a full disk (a tmpfs of a few pages) and a read-only mount.
+  # The Trainer's store tests want a full disk (a tmpfs of a few pages), a read-only mount, and a tmpfs to
+  # kill a writer on.
   local ro=$CACHE/read-only
   mkdir -p "$ro/v1/a1a1a1a1a1a1a1a1"
   printf 'one\n' > "$ro/v1/a1a1a1a1a1a1a1a1/2026-12.jsonl"
   alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release --tmpfs /apcy-tiny:size=64k,mode=1777 \
-    -v "$ro:/apcy-ro:ro" -e APCY_TINY_DIR=/apcy-tiny -e APCY_RO_DIR=/apcy-ro "$BUILD_IMAGE" sh -ec '
+    -v "$ro:/apcy-ro:ro" -e APCY_TINY_DIR=/apcy-tiny -e APCY_RO_DIR=/apcy-ro \
+    --tmpfs /apcy-tmpfs:size=128m,mode=1777 -e APCY_TMPFS_DIR=/apcy-tmpfs "$BUILD_IMAGE" sh -ec '
     cargo test --release --locked --offline
     # Root writes into a read-only directory anyway, so the publish-failure tests
     # run once more as nobody, where they must not skip.
