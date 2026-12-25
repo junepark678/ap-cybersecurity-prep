@@ -1122,7 +1122,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Before there were refrigerators, ice was a winter crop. Crews sawed it from frozen ponds, floated the pieces to a chute, and hauled them into a windowless shed with double walls. Stacked in tiers with a blanket of sawdust between them and hardly ever touched by warm air, ______"}]
+    passage: [{type: paragraph, text: "Before there were refrigerators, ice was a winter crop. Crews sawed it from frozen ponds, floated the pieces to a chute, and hauled them into a windowless shed with double walls. A large mass of ice helps to keep itself cold, so far less melted than one might expect. After a mild winter, when there had been little to cut, summer prices climbed. Stacked in tiers with a blanket of sawdust between them and hardly ever touched by warm air, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1140,7 +1140,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "An octopus does much of its thinking outside its head. Most of its nerve cells, far more than are packed into the brain between its eyes, ______ in the eight arms, and an arm that has been cut off can still respond to a touch."}]
+    passage: [{type: paragraph, text: "An octopus does much of its thinking outside its head. Most of its nerve cells, far more than are packed into the brain between its eyes, ______ in the eight arms, and an arm that has been cut off can still respond to a touch. Every sucker can taste as well as grip, so an arm feeling its way into a crevice learns a good deal on the spot. The animal can search several hiding places at once while its eyes keep watch for danger."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1158,7 +1158,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Some cicadas spend almost their whole lives underground, sucking sap from tree roots, and then climb out all at once in their millions. Birds and other hunters gorge for a few weeks but cannot eat them all. The insects’ cycles, ______ thirteen or seventeen years in the best-known groups, both of them prime numbers, may also make it hard for a predator with a shorter cycle to fall into step with them."}]
+    passage: [{type: paragraph, text: "Some cicadas spend almost their whole lives underground, sucking sap from tree roots, and then climb out all at once in their millions. Birds and other hunters gorge for a few weeks but cannot eat them all. The insects’ cycles, ______ thirteen or seventeen years in the best-known groups, both of them prime numbers, may also make it hard for a predator with a shorter cycle to fall into step with them. A child who sees one of the longer broods come out may be nearly grown before its offspring appear."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1212,7 +1212,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A painter in true fresco works against the clock, because the color must go onto plaster that is still damp; as the wall dries, it locks the pigment into its own surface. Each morning, therefore, only as much fresh plaster as the day’s faces, folds of drapery, and patches of sky will cover ______ spread on the wall, and whatever is still bare at night is cut away."}]
+    passage: [{type: paragraph, text: "A painter in true fresco works against the clock, because the color must go onto plaster that is still damp; as the wall dries, it locks the pigment into its own surface. Each morning, therefore, only as much fresh plaster as the day’s faces, folds of drapery, and patches of sky will cover ______ spread on the wall, and whatever is still bare at night is cut away. The method forgives little, for a mistake noticed after the wall has dried can only be painted over, and paint added to dry plaster tends to flake."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1248,7 +1248,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A pressed plant is only as useful as the card glued beside it. A label that does its job tells a botanist a century later not only where, on what kind of soil, at what height up the slope, and in which month the collector came upon the specimen but also ______. That last detail may be the one that matters most, since a plant’s companions reveal what sort of place it was before anyone built there."}]
+    passage: [{type: paragraph, text: "A pressed plant is only as useful as the card glued beside it. A label that does its job tells a botanist a century later not only where, on what kind of soil, at what height up the slope, and in which month the collector came upon the specimen but also ______. That last detail may be the one that matters most, since a plant’s companions reveal what sort of place it was before anyone built there. Some of the meadows recorded on old sheets are now parking lots."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1266,7 +1266,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A grower on a steep hillside has spent thirty years collecting old apple trees as cuttings from abandoned farms. Among the forty kinds now standing in her rows, several of which survive nowhere else and two of which her neighbors remember from childhood, ______ a small, rough-skinned russet that no one has yet managed to name."}]
+    passage: [{type: paragraph, text: "A grower on a steep hillside has spent thirty years collecting old apple trees as cuttings from abandoned farms. She labels each with the name the farm family used, even where no book lists it, and she gives cuttings to anyone who promises to plant them. Among the forty kinds now standing in her rows, several of which survive nowhere else and two of which her neighbors remember from childhood, ______ a small, rough-skinned russet that no one has yet managed to name."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1338,7 +1338,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Before film, a dance lived on mostly in the bodies of the people who had learned it. A system of written signs that records, bar by bar, which limb moves, in what direction, and at what height while a line of music runs alongside ______ a way to keep what would otherwise be lost. A choreographer who uses one can send a new work to a company that has never seen it danced."}]
+    passage: [{type: paragraph, text: "Before film, a dance lived on mostly in the bodies of the people who had learned it. A system of written signs that records, bar by bar, which limb moves, in what direction, and at what height while a line of music runs alongside ______ a way to keep what would otherwise be lost. A choreographer who uses one can send a new work to a company that has never seen it danced. Reading such a page takes long training, as reading music does, and relatively few dancers ever acquire it."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1410,7 +1410,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "In some hot, dry towns, old houses are cooled by a tall shaft that rises above the roof, catches the wind, and turns it downward. The temperature of the air that such a tower delivers to a cellar room, after passing over damp walls on the way, can be many degrees lower than ______."}]
+    passage: [{type: paragraph, text: "Long before electric fans, builders had found ways to make the weather work for them. In some hot, dry towns, old houses are cooled by a tall shaft that rises above the roof, catches the wind, and turns it downward. The temperature of the air that such a tower delivers to a cellar room, after passing over damp walls on the way, can be many degrees lower than ______. Some households set jars of water at the foot of the shaft, so that the moving air is chilled further as it passes their damp sides."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1446,7 +1446,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A young songbird does not hatch knowing the finished song of its kind. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against its memory of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom."}]
+    passage: [{type: paragraph, text: "A young songbird does not hatch knowing the finished song of its kind. Birds raised where they can hear no adult still sing, but what they produce is thin and odd. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against its memory of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1500,7 +1500,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The most useful person in an orchestra may be one the audience never sees: the librarian ______ penciled bowings, breath marks, and warnings of an awkward page turn, copied by hand into dozens of parts before the first rehearsal, spare ninety players from stopping to argue."}]
+    passage: [{type: paragraph, text: "Conductors get the applause and soloists get the flowers. The most useful person in an orchestra, however, may be one the audience never sees: the librarian ______ penciled bowings, breath marks, and warnings of an awkward page turn, copied by hand into dozens of parts before the first rehearsal, spare ninety players from stopping to argue. The work begins weeks ahead, when the music arrives from the publisher almost bare of such advice."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1536,7 +1536,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Much neon signage is still bent by hand. The bender softens a stretch of glass tube over a ribbon of flame, lays it at once on a full-size drawing, and coaxes it round the curve of a letter, all the while puffing gently into a rubber hose, ______ the walls of the hot tube from sagging shut at the bend."}]
+    passage: [{type: paragraph, text: "Much neon signage is still bent by hand, and the work cannot be hurried: glass that is too cool will not bend, while glass that is too hot slumps under its own weight. The bender softens a stretch of glass tube over a ribbon of flame, lays it at once on a full-size drawing, and coaxes it round the curve of a letter, all the while puffing gently into a rubber hose, ______ the walls of the hot tube from sagging shut at the bend. Cheaper strips of tiny lamps now imitate the look, but many shop owners still ask for the real thing."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1572,7 +1572,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Two kinds of finch feed along the same stony shore of a small island, one with a thin bill and one with a thick, blunt one. When a drought leaves little but large, hard seeds, the thick-billed ______ weapon against hunger is that it can crack what its neighbor cannot."}]
+    passage: [{type: paragraph, text: "Two kinds of finch feed along the same stony shore of a small island, one with a thin bill and one with a thick, blunt one. In a wet year, when soft seeds and insects are everywhere, the two eat much the same food, and the difference seems to matter little. When a drought leaves little but large, hard seeds, the thick-billed ______ weapon against hunger is that it can crack what its neighbor cannot. Over many dry years, such an edge may decide which birds live to breed."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1644,7 +1644,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Writing subtitles is a craft of leaving things out, because an actor can say three sentences in the time a viewer needs to read one. Forced to drop perhaps a third of what is said without losing the point of any of it, ______"}]
+    passage: [{type: paragraph, text: "A feature film may need more than a thousand captions, each on the screen for only a few seconds. Writing them is a craft of leaving things out, because an actor can say three sentences in the time a viewer needs to read one. Jokes that turn on the sound of a word are the hardest to keep. Forced to drop perhaps a third of what is said without losing the point of any of it, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1662,7 +1662,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "In a few old churches a strip of brass runs north and south across the floor, and far overhead, among painted saints, carved angels, and windows paid for by the town’s guilds, ______ a small round hole that lets a single spot of sunlight fall on it at noon."}]
+    passage: [{type: paragraph, text: "Before clocks could be trusted, astronomers sometimes turned a great building into an instrument. In a few old churches a strip of brass runs north and south across the floor, and far overhead, among painted saints, carved angels, and windows paid for by the town’s guilds, ______ a small round hole that lets a single spot of sunlight fall on it at noon. Where the spot crosses the strip changes from day to day, and from its position a patient observer could work out the date."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1770,7 +1770,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A crossword’s clues are written only after its grid is full, and a good constructor treats them as a second craft. Sharp clues can rescue a grid crowded with dull words, but the reverse does not hold: a solver gets little pleasure from lively words if the path to every one of ______ runs through a flat definition."}]
+    passage: [{type: paragraph, text: "A crossword’s clues are written only after its grid is full, and a good constructor treats them as a second craft. Beginners often fill a grid with whatever will fit and hope to make up for it afterward. Sharp clues can rescue a grid crowded with dull words, but the reverse does not hold: a solver gets little pleasure from lively words if the path to every one of ______ runs through a flat definition. An editor is likely to send such a puzzle back, asking for hints that make the solver think twice and then smile."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1806,7 +1806,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "An opera audience seldom understands every word, even when the singing is in its own language. Scrolling across a narrow screen above the top of the stage, and sent one at a time by an operator who follows the score in a booth at the back of the hall, ______ the short translated lines that let listeners keep up with the plot."}]
+    passage: [{type: paragraph, text: "An opera audience seldom understands every word, even when the singing is in its own language. Scrolling across a narrow screen above the top of the stage, and sent one at a time by an operator who follows the score in a booth at the back of the hall, ______ the short translated lines that let listeners keep up with the plot. Timing them is an art of its own, since a joke that appears too early gets its laugh before the singer has delivered it."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1842,7 +1842,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Some plants do not wait for wind or animals to carry off their seeds. In one common garden weed, the walls of each seed pod dry unevenly, so that strain builds along the seams like the force in a bent bow. Brushed by a passing insect, or simply grown too taut to hold together any longer, ______"}]
+    passage: [{type: paragraph, text: "Some plants do not wait for wind or animals to carry off their seeds, and a walker who brushes past one late in summer may hear a faint crackle and feel a spray of grains. In one common garden weed, the walls of each seed pod dry unevenly, so that strain builds along the seams like the force in a bent bow. A single plant may fire off hundreds of seeds in a season. Brushed by a passing insect, or simply grown too taut to hold together any longer, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1860,7 +1860,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Many desert rocks wear a thin, dark, glossy skin, ______ growth is so slow that a line scratched through it may still look fresh after a hundred years. People who pecked pictures into such rocks long ago were cutting through that skin to the paler stone beneath."}]
+    passage: [{type: paragraph, text: "Many desert rocks wear a thin, dark, glossy skin, ______ growth is so slow that a line scratched through it may still look fresh after a hundred years. People who pecked pictures into such rocks long ago were cutting through that skin to the paler stone beneath. Wind-blown clay and metals that gather over centuries both seem to play a part in healing such cuts, though not every step is understood. A visitor can sometimes tell which of two neighboring figures is older simply by how dark its lines have become."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1875,10 +1875,10 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s105
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A calligrapher does not so much draw letters as perform them. The pressure of the hand, the angle at which the nib meets the paper, and the speed of each pull, all of which a pupil has to practice separately before they can be combined, ______ the shape of every stroke, and none can be touched up afterward without showing."}]
+    passage: [{type: paragraph, text: "A printed letter is the same each time it appears, but a written one never quite is, because a calligrapher does not so much draw letters as perform them. The pressure of the hand, the angle at which the nib meets the paper, and the speed of each pull, all of which a pupil has to practice separately before they can be combined, ______ the shape of every stroke, and none can be touched up afterward without showing. This is why a page of good lettering has a liveliness that type seldom matches."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1932,7 +1932,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Certain wild crows make hooked tools from twigs, and a young bird does not learn the craft in a day. The number of spoiled twigs that one of these beginners leaves lying beneath its perch during months of trial, along with the ragged stems it splits and abandons, ______ how hard the skill is to master."}]
+    passage: [{type: paragraph, text: "Certain wild crows make hooked tools from twigs, and a young bird does not learn the craft in a day. It follows its parents for months, picking up the tools they drop and trying them, at first with no success at all. The number of spoiled twigs that one of these beginners leaves lying beneath its perch during months of trial, along with the ragged stems it splits and abandons, ______ how hard the skill is to master."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -2058,7 +2058,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "On some warm nights, each stroke of a swimmer’s arm in a sheltered bay leaves a trail of blue sparks. The tiny drifting organisms responsible, which flash whenever the water around them is suddenly stirred, whether by a paddle, a darting fish, or a breaking wave, ______ by day as nothing worse than a faint rusty tinge, if they can be seen at all."}]
+    passage: [{type: paragraph, text: "On some warm nights, each stroke of a swimmer’s arm in a sheltered bay leaves a trail of blue sparks. The tiny drifting organisms responsible, which flash whenever the water around them is suddenly stirred, whether by a paddle, a darting fish, or a breaking wave, ______ by day as nothing worse than a faint rusty tinge, if they can be seen at all. After dark the same water glows along the wake of every boat, and some researchers think the sudden light startles animals that would otherwise eat its makers."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -2076,7 +2076,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A rain garden is a shallow hollow planted to catch what runs off a roof or a street. Instead of rushing into a drain, the water pools there and soaks away over a day or two, the soil and the matted roots ______ out much of the grit and oil that it picked up on the way."}]
+    passage: [{type: paragraph, text: "City ground is largely roofs and pavement, which shed rain almost as fast as it falls. A rain garden is a shallow hollow planted to catch what runs off a roof or a street. Instead of rushing into a drain, the water pools there and soaks away over a day or two, the soil and the matted roots ______ out much of the grit and oil that it picked up on the way. One such garden cannot stop a flood, but dozens along a street can spare the pipes below in an ordinary storm."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -2094,7 +2094,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A heap of grass cuttings and kitchen scraps can grow hot enough inside to steam on a cold morning. The heat is the work of bacteria, and it is also their undoing: as the temperature climbs, the first kinds to arrive are killed off by the warmth that ______ themselves produced."}]
+    passage: [{type: paragraph, text: "A heap of grass cuttings and kitchen scraps can grow hot enough inside to steam on a cold morning. The heat is the work of bacteria, and it is also their undoing: as the temperature climbs, the first kinds to arrive are killed off by the warmth that ______ themselves produced. Hardier kinds then take over. A gardener who turns the pile lets in air and moves fresh scraps to the middle, which often sets the heap steaming again."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -2112,7 +2112,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A bicycle left under a lime tree in early summer may be sticky by evening, and no one need have spilled anything. Hidden on the undersides of leaves far overhead, where a person standing below would never think to look, ______ the source of the mess: aphids by the thousand, each letting fall tiny drops of sap it cannot use."}]
+    passage: [{type: paragraph, text: "Gardeners have a name for the sweet rain that falls from a clear sky: honeydew. A bicycle left under a lime tree in early summer may be sticky by evening, and no one need have spilled anything. Hidden on the undersides of leaves far overhead, where a person standing below would never think to look, ______ the source of the mess: aphids by the thousand, each letting fall tiny drops of sap it cannot use. Ants, which prize the sweet liquid, often stand guard over the herds that make it."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
