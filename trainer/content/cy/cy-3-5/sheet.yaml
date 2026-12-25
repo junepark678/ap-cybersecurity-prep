@@ -135,36 +135,32 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A warehouse wants attacks on its order server stopped automatically. On the office PCs it wants warnings
-      and nothing blocked, since a wrong block would halt packing. Which setup fits?
+    text: A dairy buys a NIPS to stop attacks on its order server and plugs it into the switch port that sends
+      out a copy of the traffic. Alerts appear, and the attacks still arrive. Why?
   - type: paragraph
-    text: 1. A NIDS on a copy of both, with a SIEM to link the alerts.
+    text: 1. No signature it holds matches any attack
   - type: paragraph
-    text: 2. A NIDS in front of the order server, and a NIPS in front of the office PCs.
+    text: 2. Its threshold is too high to notice attacks
   - type: paragraph
-    text: 3. A NIPS in front of both.
+    text: 3. A NIPS can report traffic and no more
   - type: paragraph
-    text: 4. A NIPS in front of the order server, and a NIDS on a copy of the office traffic.
+    text: 4. Its copy of the traffic cannot be stopped there
   steps:
   - do:
     - type: paragraph
-      text: 'Write one wish for each place: the server needs blocking, the office needs warning.'
-    why: The two places want different things, so one choice for both is suspect.
+      text: 'Note what works: alerts appear.'
+    why: It sees the attacks and recognizes them, so choices 1 and 2 do not fit.
   - do:
     - type: paragraph
-      text: 'Match the tool: a NIPS can act against traffic, a NIDS reports it.'
-    why: Choice 2 puts each tool in the wrong place.
+      text: 'Note where it sits: on a port that sends out a copy.'
+    why: The real traffic goes to the server without passing through the NIPS.
   - do:
     - type: paragraph
-      text: 'Test choice 3 on the office: a NIPS there could block packing work.'
-    why: It meets the first wish and breaks the second.
-  - do:
-    - type: paragraph
-      text: 'Test choice 1 on the server: neither a NIDS nor a SIEM stops the attack.'
-    why: Linking alerts helps the analyst and blocks nothing.
+      text: A NIPS acts on traffic that goes through it.
+    why: Blocking a copy leaves the original on its way, so it belongs in the path.
   answer:
   - type: paragraph
-    text: 4. A NIPS in front of the order server, and a NIDS on a copy of the office traffic.
+    text: 4. Its copy of the traffic cannot be stopped there
 - level: hard
   prompt:
   - type: paragraph

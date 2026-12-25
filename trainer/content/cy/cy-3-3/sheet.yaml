@@ -67,7 +67,7 @@ more:
   - type: paragraph
     text: '3. Yes: give their ports on both switches that VLAN'
   - type: paragraph
-    text: '4. Yes: give their PCs the same wallpaper and names'
+    text: '4. Yes: give their PCs addresses from one range'
   steps:
   - do:
     - type: paragraph
@@ -108,30 +108,30 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A shop wants guests on the internet alone, office PCs on the internet and the file server, and card
-      readers on the bank alone. What is the smallest number of segments for those three kinds of device that
-      keeps each rule enforceable at a boundary?
+    text: A shop wants guests’ phones on the internet alone, office PCs and the office printer on the internet
+      and the file server, and card readers on the bank alone. What is the smallest number of segments for those
+      four kinds of device that keeps each rule enforceable at a boundary?
   - type: paragraph
     text: 1. Two
   - type: paragraph
     text: 2. Three
   - type: paragraph
-    text: 3. One
+    text: 3. Four
   - type: paragraph
-    text: 4. Six
+    text: 4. One
   steps:
   - do:
     - type: paragraph
-      text: List what each kind may reach. The three lists differ.
-    why: A boundary can only treat two kinds differently if they are apart.
+      text: List what each kind may reach. Count the lists that differ, not the kinds.
+    why: A boundary can only treat devices differently if they are apart.
   - do:
     - type: paragraph
-      text: Put any two kinds together and they reach each other through the switch.
-    why: Guests beside office PCs, or readers beside either, breaks an aim.
+      text: Guests beside office PCs, or readers beside either, breaks an aim.
+    why: Those three lists differ, so they need three segments.
   - do:
     - type: paragraph
-      text: Three groups are enough.
-    why: No kind needs splitting further.
+      text: The PCs and the printer may reach the same things, so they can share.
+    why: A fourth segment would separate nothing that the rules ask for.
   answer:
   - type: paragraph
     text: 2. Three

@@ -389,24 +389,28 @@ def _packet(text):
     return way, protocol, port, source
 
 
-def _deciding(printed):
-    number, _ = _first(_list(printed), *_packet(_page(printed)))
-    return _option(printed, f"Rule {number}")
-
-
 def _default(printed):
+    """The first rule that fits, or else the default the page states."""
     hit = _first(_list(printed), *_packet(_page(printed)))
     if hit is None:
-        return _option(printed, "Denies it by the default")
-    return _option(printed, f"Allows it under rule {hit[0]}")
+        default = re.search(r"fits no rule is (allowed|denied)", _page(printed)).group(1)
+        verb = {"allowed": "Allows", "denied": "Denies"}[default]
+        return _option(printed, f"{verb} it by the default")
+    return _option(printed, f"{'Allows' if hit[1] == 'Allow' else 'Denies'} it under rule {hit[0]}")
 
 
 def _outward(printed):
-    text = _page(printed)
-    source = re.search(r"computer, ([\d.]+\d),", text).group(1)
-    port = re.search(r"out on TCP port (\d+)", text).group(1)
-    number, action = _first(_list(printed), "outbound", "TCP", port, source)
-    return _option(printed, f"Rule {number} {'allows' if action == 'Allow' else 'denies'} it")
+    """A request leaves only if an outbound rule lets its port out."""
+    port = re.search(r"page on TCP port (\d+)", _page(printed)).group(1)
+    (block,) = _blocks_of(printed, "list")
+    allowed = [
+        found.group(1)
+        for item in block["items"]
+        if (found := re.fullmatch(r"Outbound: Allow TCP port (\d+) from the office", item))
+    ]
+    if port in allowed:
+        raise ValueError("the request is let out")
+    return _option(printed, f"The request is dropped, as no rule lets port {port} out")
 
 
 def _dead_rule(printed):
@@ -456,32 +460,49 @@ def _carries(printed):
 
 
 def _new_first(printed):
-    """What a deny added at the top takes from the one address allowed SSH."""
-    added = _RULE.fullmatch(_page(printed).split("“")[1].split("”")[0])
-    rules = [added.groups(), *_list(printed)]
-    admin = re.fullmatch(r"[\d.]+", _list(printed)[0][4]).group()
-    if _first(rules, "inbound", "TCP", 22, admin)[1] == "Deny":
-        return _option(printed, f"It takes SSH away from {admin}")
-    return _option(printed, f"It leaves {admin} its SSH through rule 1")
+    """The one offered claim that holds once the deny stands at the top."""
+    added = _RULE.fullmatch(_page(printed).split("“")[1].split("”")[0]).groups()
+    old = _list(printed)
+    rules = [added, *old]
+    admin = re.fullmatch(r"[\d.]+", old[0][4]).group()
+    inside = str(ipaddress.ip_network(added[4])[200])
+    outside = "192.0.2.1"
+
+    def hit(port, source):
+        number, action = _first(rules, "inbound", "TCP", port, source)
+        return action == "Allow", number
+
+    claims = {
+        f"It takes SSH away from {admin}": not hit(22, admin)[0],
+        "It takes the web page from those outside the block": not hit(443, outside)[0],
+        f"It leaves {admin} its SSH through rule 1": hit(22, admin) == (True, 2),
+        "It leaves the block its web page through rule 2": hit(443, inside) == (True, 3),
+    }
+    (found,) = [words for words, holds in claims.items() if holds]
+    return _option(printed, found)
 
 
 def _lookups(printed):
+    """Which field of rule 1 the lookups miss."""
     rules = _list(printed)
     block = re.search(r"computers on ([\d./]+) send", _page(printed)).group(1)
     protocol, port = re.search(r"by (\w+) to port (\d+)", _page(printed)).groups()
     host = str(ipaddress.ip_network(block)[9])
-    number, action = _first(rules, "inbound", protocol, port, host)
-    if action != "Deny":
+    if _first(rules, "inbound", protocol, port, host)[1] != "Deny":
         raise ValueError("the lookups are not refused")
-    return _option(
-        printed, f"Rule 1 names {rules[0][2]}, so {protocol} lookups fall to rule {number}"
-    )
+    _, _, carried, at, held = rules[0]
+    if carried not in (protocol, "ALL"):
+        words = f"Rule 1 names {carried}, so {protocol} lookups fall to rule {len(rules)}"
+        return _option(printed, words)
+    if at in (port, "ALL") and not _within(host, held):
+        return _option(printed, "Rule 1’s block leaves out the office computers")
+    raise ValueError("rule 1 fails on a field no option names")
 
 
 def _wrong_field(printed):
     action, way, _, port, source = _code(printed).groups()
     wanted_source, wanted_port = re.search(
-        r"PC, ([\d.]+\d), is to view a recorder on TCP port (\d+)", _page(printed)
+        r"station, ([\d.]+\d), is to open .+? on TCP port (\d+)", _page(printed)
     ).groups()
     fields = {
         "The action": action != "Allow",
@@ -491,15 +512,6 @@ def _wrong_field(printed):
     }
     (found,) = [words for words, wrong in fields.items() if wrong]
     return _option(printed, found)
-
-
-def _already(printed):
-    port = re.search(r"refuse Telnet, TCP port (\d+)", _page(printed)).group(1)
-    rules = _list(printed)
-    number, action = _first(rules, "inbound", "TCP", port, "192.0.2.1")
-    if action != "Deny":
-        raise ValueError("the port is not refused yet")
-    return _option(printed, f"Nothing: rule {number} already refuses port {port}")
 
 
 def _reply(printed):
@@ -630,7 +642,6 @@ def _still_in(printed):
 
 CHECKS = {
     "s19": _rule_option,
-    "s22": _deciding,
     "s23": _default,
     "s24": _outward,
     "s25": _dead_rule,
@@ -639,7 +650,6 @@ CHECKS = {
     "s30": _new_first,
     "s31": _lookups,
     "s32": _wrong_field,
-    "s33": _already,
     "s34": _reply,
     "s36": _denied,
     "s37": _unexplained,

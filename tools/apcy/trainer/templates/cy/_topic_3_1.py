@@ -76,13 +76,17 @@ def _open_jack(printed):
 
 
 def _reachable_network(printed):
-    """The network heard outside, joined without a sign-in and holding the registers."""
-    fits = []
+    """The network that lets the person asked about reach the thing with the least effort."""
+    asked = r"lets someone in the (\w+) reach its (\w+) with the least effort"
+    who, thing = re.search(asked, _text(printed, "paragraph")).groups()
+    networks = {}
     for line in _items(printed):
         name, facts = line.split(": ", 1)
-        if facts.split("; ") == ["no sign-in", "registers on it", "heard in street"]:
-            fits.append(name)
-    (found,) = fits
+        sign_in, held, heard = facts.split("; ")
+        if held == f"{thing} on it" and heard == f"heard in {who}":
+            networks[name] = ("no sign-in", "sign-in needed").index(sign_in)
+    least = min(networks.values())
+    (found,) = [name for name, effort in networks.items() if effort == least]
     return _option(printed, found)
 
 
@@ -100,14 +104,16 @@ def _outside_signal(printed):
 
 
 def _first_fix(printed):
-    """Highest severity among the devices a guest can reach."""
-    one, other = re.search(
-        r"Guests can reach the (.+?) and the (.+?), and nothing else", _text(printed, "paragraph")
-    ).groups()
-    (listed,) = _lines(printed)
-    severity = dict(re.fullmatch(r"(.+?)\s+(\w+)", line).groups() for line in listed[1:])
+    """Highest severity on the guest Wi-Fi, counting the device the site note joins to it."""
+    joined = re.search(r"Site note: the (.+?) also has its own Wi-Fi", _text(printed, "paragraph"))
+    (table,) = [b for b in printed.passage if b["type"] == "table"]
+    reached = {
+        device: severity
+        for device, network, severity in table["rows"]
+        if network == "guest Wi-Fi" or device == joined.group(1)
+    }
     ranks = ("Low", "Medium", "High", "Critical")
-    first = max((one, other), key=lambda device: ranks.index(severity[device]))
+    first = max(reached, key=lambda device: ranks.index(reached[device]))
     return _option(printed, f"The {first}’s")
 
 

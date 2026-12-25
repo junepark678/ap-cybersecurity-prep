@@ -146,33 +146,32 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: 'An intruder holds a theater’s web server and its backup server. The web server is now unplugged. Rules:
-      web may open connections to backup; backup may open them to the files server; files may open them to the
-      ticket server. What can the intruder attack next, directly?'
+    text: An office has no firewall on its internet link. Someone outside sends its printer a request that names
+      the file server, 10.63.6.20, as the sender. Where does the printer send its reply?
   - type: paragraph
-    text: 1. The ticket server
+    text: 1. To the person outside, who sent the request
   - type: paragraph
-    text: 2. The files server
+    text: 2. To the file server, which did not ask
   - type: paragraph
-    text: 3. Nothing, with the web server gone
+    text: 3. To the gateway, which holds on to it
   - type: paragraph
-    text: 4. The web server again
+    text: 4. Nowhere, as an outside sender gets no reply
   steps:
   - do:
     - type: paragraph
-      text: 'List what the intruder still holds: the backup server.'
-    why: Unplugging web removes that machine, not the hold on the others.
+      text: 'Ask what the printer has to go on: the sender’s address in the request.'
+    why: It replies to the address it is given, not to where the request truly started.
   - do:
     - type: paragraph
-      text: 'Read the line that starts at backup: it opens connections to files.'
-    why: An intruder attacks from where they are.
+      text: The address given is the file server’s.
+    why: So the server receives a reply to something it never asked.
   - do:
     - type: paragraph
-      text: The ticket server is reached from files, which the intruder does not yet hold.
-    why: So it is a later step, not a direct one.
+      text: Ask what would have stopped it first.
+    why: A firewall can drop a packet from outside that claims an inside address. There is none.
   answer:
   - type: paragraph
-    text: 2. The files server
+    text: 2. To the file server, which did not ask
 traps:
 - id: wrong-table
   wrong: Naming an attack by its effect and not by what it changes.

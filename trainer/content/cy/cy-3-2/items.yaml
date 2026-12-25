@@ -804,15 +804,16 @@ items:
     kind: blind
 - id: cy-3-2-s14
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.2.A
     code: 2.D
   passage:
   - type: paragraph
-    text: 'A clinic’s switch policy says ports with nothing plugged in are to be shut down. The switch reports:'
+    text: 'A clinic’s switch policy says a port with nothing plugged in is to be shut down, unless it is booked
+      for use today. Today is Monday. Port 15 is booked for Friday and port 16 for today. The switch reports:'
   - type: table
     columns:
     - Port
@@ -843,20 +844,20 @@ items:
   answer:
     kind: numeric
     accept:
-    - '3'
+    - '2'
     tolerance: null
     entry: plain
     unit: null
     near:
+    - value: '3'
+      feedback: That counts port 16, which is booked for today.
     - value: '4'
-      feedback: That counts port 14, which is shut already.
-    - value: '2'
-      feedback: Ports 12, 15 and 16 are each empty and up.
-    - value: '5'
-      feedback: That counts the ports that are up. Two of them have devices on them.
+      feedback: Port 14 is shut already, and port 16 is booked for today.
+    - value: '1'
+      feedback: Port 15 is booked for Friday. Today is Monday, so the booking does not cover it.
   explanation:
   - type: paragraph
-    text: 'A port needs shutting when nothing is plugged in and it is still up: ports 12, 15 and 16.'
+    text: Ports 12 and 15 are empty, up and not booked for today.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -870,55 +871,54 @@ items:
   tags:
     lo:
     - 3.2.A
-    code: 2.A
+    code: 2.D
   passage:
   - type: paragraph
-    text: 'A college’s router policy accepts changes from the management network, 10.63.9.0/24, and records each
-      on syslog-63. Four changes:'
+    text: 'A firm’s VPN policy ends a session once it has been idle for 15 minutes. Four sessions from its log:'
   - type: log
     rows:
     - n: 1
-      text: from 10.63.9.20, sent to syslog-63
+      text: last use 23:52, ended 00:31
     - n: 2
-      text: from 10.63.90.14, sent to syslog-63
+      text: last use 18:40, ended 18:55
     - n: 3
-      text: from 10.63.9.214, sent to syslog-63
+      text: last use 20:05, user quit 20:07
     - n: 4
-      text: from 10.63.9.9, sent to syslog-63
+      text: last use 08:10, ended 08:22
   stem:
   - type: paragraph
-    text: Which change breaks the policy?
+    text: Which session shows the rule not carried out?
   answer:
     kind: choice
     order: fixed
     options:
     - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: Change 1
-      feedback: 10.63.9.20 is in 10.63.9.0/24, and the change was recorded.
-    - id: b
       correct: true
       content:
       - type: paragraph
-        text: Change 2
-      feedback: 10.63.90.14 is in 10.63.90.0/24, which is not the management network.
+        text: Session 1
+      feedback: It stayed open for 39 idle minutes, across midnight.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Session 2
+      feedback: It was ended at 15 minutes, which is the limit.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Change 3
-      feedback: 214 is the last part of the address, and any value there is inside the /24.
+        text: Session 3
+      feedback: Its user closed it after 2 minutes.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Change 4
-      feedback: 10.63.9.9 is in the management network, and the change was recorded.
+        text: Session 4
+      feedback: Ending at 12 minutes is sooner than the policy asks.
   explanation:
   - type: paragraph
-    text: A /24 keeps the first three numbers fixed. Compare those, then check where the record went.
+    text: Count the idle minutes from the last use to the end, also where the clock passes midnight.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -991,12 +991,12 @@ items:
     hook: cy._topic_3_2:s16
 - id: cy-3-2-s17
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.2.A
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
     text: A freight firm’s VPN policy asks for multifactor authentication.
@@ -1011,29 +1011,29 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A password, then a memorized PIN
-      feedback: 'Both are things the person knows: one kind of evidence twice.'
+        text: A password, then a second password for the VPN
+      feedback: Two passwords are the same kind of evidence twice.
     - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: A key file on the laptop, then a key on a USB stick
-      feedback: 'Both are things the person has: two items, one kind of evidence.'
-    - id: c
-      correct: true
-      content:
-      - type: paragraph
-        text: A key file on the laptop, then a memorized password
-      feedback: Something the person has and something the person knows are two kinds.
-    - id: d
       correct: false
       content:
       - type: paragraph
         text: A password, then the answer to a secret question
       feedback: A password and an answer are both things the person knows.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A code from the worker’s phone, then a key on a USB stick
+      feedback: 'Both are things the person has: two items, one kind of evidence.'
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A key on a USB stick, then a memorized PIN
+      feedback: Something the person has and something the person knows are two kinds.
   explanation:
   - type: paragraph
-    text: Count kinds of evidence, not the number of steps.
+    text: Multifactor needs two different kinds of evidence. Two of one kind do not count.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1097,45 +1097,52 @@ items:
   tags:
     lo:
     - 3.2.A
-    code: 2.A
+    code: 2.D
   passage:
   - type: paragraph
-    text: A dentist installs one box that routes traffic to the internet, has four wired ports and runs the office
-      Wi-Fi. No one connects in from outside.
+    text: 'A technician in another building manages a school’s switch over Telnet, the one way in that is switched
+      on. The switch policy now asks for encrypted management. The plan, in this order:'
+  - type: list
+    style: ordered
+    items:
+    - Turn Telnet off
+    - Turn SSH on, which encrypts
+    - Sign in over SSH as a test
+    - Record the change in the central log
   stem:
   - type: paragraph
-    text: Which policies apply to how the box is set up?
+    text: After which step can the technician no longer carry on?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: true
       content:
       - type: paragraph
-        text: 'Router, switch and wireless: it does those three jobs'
-      feedback: Each policy follows a job the box does, and it routes, switches and provides radio access.
+        text: Step 1
+      feedback: With Telnet off and SSH not yet on, nothing is left to reach the switch by.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: 'Router, switch and VPN: it has wired ports and faces out'
-      feedback: No one connects in from outside, and the Wi-Fi is left without a policy.
+        text: Step 2
+      feedback: By then the technician is already cut off and cannot carry this step out.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Wireless: its antennas make the whole box an access point'
-      feedback: Its routing and its wired ports need their own minimums.
+        text: Step 3
+      feedback: A test sign-in changes nothing on the switch.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Router: it is one box, so one policy covers it'
-      feedback: One box can do several jobs, and more than one policy may apply.
+        text: Step 4
+      feedback: Recording the change closes the plan. It cuts nobody off.
   explanation:
   - type: paragraph
-    text: Ask what each part of the box does, then take the policy for each job.
+    text: Open the new way in and test it before closing the only old one.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1252,8 +1259,8 @@ items:
     kind: blind
 - id: cy-3-2-s22
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.2.B
@@ -1325,28 +1332,22 @@ items:
     hook: cy._topic_3_2:s22
 - id: cy-3-2-s23
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.2.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: 'A shoe shop plans to set its one access point to WPA3 and nothing older. Its devices:'
-  - type: table
-    columns:
-    - Device
-    - Supports
-    rows:
-    - - card reader
-      - WPA3, WPA
-    - - label printer
-      - WPA only
-    - - stock tablet
-      - WPA3, WPA
-    - - register
-      - WPA3, WPA
+    text: 'A shoe shop plans to set its one access point to WPA3 and nothing older. What its devices support:'
+  - type: list
+    style: unordered
+    items:
+    - 'card reader: WPA3, WPA'
+    - 'label printer: WPA'
+    - 'stock tablet: WPA3, WPA'
+    - 'register: WPA3, WPA'
   stem:
   - type: paragraph
     text: What will the change break?
@@ -1380,7 +1381,7 @@ items:
       feedback: The register supports WPA3, and a protocol change gives no new address.
   explanation:
   - type: paragraph
-    text: A stronger setting costs something where a device cannot follow it.
+    text: A device that cannot speak the new protocol can no longer join.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1454,13 +1455,14 @@ items:
   tags:
     lo:
     - 3.2.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: A clinic turns off the beacons on its staff network. Devices that have joined before carry on working.
+    text: An access point on a cafe’s street wall moves to the middle of the building. Its power stays the same.
+      The bus stop is outside that wall, and the back desk is at the far side of the building.
   stem:
   - type: paragraph
-    text: What is different for a new member of staff?
+    text: What is the likely effect?
   answer:
     kind: choice
     order: shuffle
@@ -1469,29 +1471,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Their phone will not list the network by name
-      feedback: Without beacons the name is not announced, so it has to be entered by hand.
+        text: Weaker at the bus stop, stronger at the back desk
+      feedback: It is now farther from the street and nearer to the desk.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Their phone will need a longer passphrase
-      feedback: Beacons do not set the passphrase.
+        text: Stronger at the bus stop, weaker at the back desk
+      feedback: The move takes it away from the street, not toward it.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Their phone will send its traffic unencrypted
-      feedback: Beacons do not set the encryption.
+        text: Weaker at both, with the power unchanged
+      feedback: The back desk is now nearer to it than before.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Their phone will get a weaker signal indoors
-      feedback: Beacons do not set the radio’s power.
+        text: The same at both, with the power unchanged
+      feedback: Power is one thing that shapes coverage. Where the access point stands is another.
   explanation:
   - type: paragraph
-    text: Turning beacons off changes what a device can discover.
+    text: 'Placement shapes coverage as power does: toward the middle keeps more of the signal indoors.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1499,15 +1501,15 @@ items:
     kind: blind
 - id: cy-3-2-s26
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.2.B
     code: 2.C
   passage:
   - type: paragraph
-    text: 'A charity shop lowers its access point’s power. Surveys before and after:'
+    text: 'A thrift store lowers its access point’s power. Surveys before and after:'
   - type: table
     columns:
     - Place
@@ -1573,32 +1575,22 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: A salon keeps a power setting only if each staff place has at least a usable signal and the sidewalk
-      has none. Among those, it takes the lowest.
-  - type: table
-    columns:
-    - Power
-    - Back room
-    - Sidewalk
-    rows:
-    - - 100%
-      - strong
-      - usable
-    - - 75%
-      - strong
-      - none
-    - - 50%
-      - usable
-      - none
-    - - 25%
-      - none
-      - none
+    text: A salon keeps a power setting only if the front desk and the treatment room each have at least a usable
+      signal and the sidewalk has none. Among those, it takes the lowest. The storeroom holds stock, and no one
+      works there.
+  - type: list
+    style: unordered
+    items:
+    - '100%: desk strong, room strong, storeroom usable, sidewalk usable'
+    - '75%: desk strong, room usable, storeroom usable, sidewalk none'
+    - '50%: desk usable, room usable, storeroom none, sidewalk none'
+    - '25%: desk usable, room none, storeroom none, sidewalk none'
   stem:
   - type: paragraph
     text: Which setting should it use?
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
       correct: false
@@ -1617,16 +1609,16 @@ items:
       content:
       - type: paragraph
         text: 50%
-      feedback: The back room is usable, the sidewalk has none, and it is the lowest that does both.
+      feedback: Both work places are usable, the sidewalk has none, and it is the lowest that does so.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: 25%
-      feedback: The back room has no signal.
+      feedback: The treatment room has no signal.
   explanation:
   - type: paragraph
-    text: Apply the conditions first, then choose the lowest of those that pass.
+    text: The storeroom is no work place, so its reading does not count. Then take the lowest setting that passes.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1643,7 +1635,7 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A nursery’s Wi-Fi admits listed addresses. A tablet on the list is lost in the park next door, where
+    text: A daycare’s Wi-Fi admits listed addresses. A tablet on the list is lost in the park next door, where
       the signal reaches. It still has the passphrase saved.
   stem:
   - type: paragraph
@@ -1686,15 +1678,16 @@ items:
     kind: blind
 - id: cy-3-2-s29
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.2.B
     code: 2.A
   passage:
   - type: paragraph
-    text: A rule counts a network as weak if it uses WEP or the original WPA, or has WPS on.
+    text: A rule counts a network on the air as weak if it uses WEP or the original WPA, or has WPS on. The access
+      point for the Yard network has been unplugged since May.
   - type: table
     columns:
     - Network
@@ -1719,9 +1712,12 @@ items:
     - - Yard
       - WPA
       - 'off'
+    - - Cellar
+      - WEP
+      - 'off'
   stem:
   - type: paragraph
-    text: How many of the networks are weak?
+    text: How many of the networks are weak under the rule?
   answer:
     kind: numeric
     accept:
@@ -1730,15 +1726,15 @@ items:
     entry: plain
     unit: null
     near:
-    - value: '3'
-      feedback: That counts WEP and WPA. The Bar network has WPS on.
-    - value: '1'
-      feedback: WEP, the original WPA and WPS on each make a network weak.
     - value: '5'
-      feedback: Two networks use WPA3 with WPS off.
+      feedback: That counts the Yard network. Its access point is unplugged, so it is not on the air.
+    - value: '3'
+      feedback: That leaves out the Bar network, which has WPS on.
+    - value: '2'
+      feedback: That counts WEP alone. The original WPA, and WPS on, also make a network weak.
   explanation:
   - type: paragraph
-    text: Bar for WPS, Office for WEP and Store and Yard for the original WPA.
+    text: Count Bar for WPS, Office and Cellar for WEP and Store for the original WPA. Yard is not on the air.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1747,31 +1743,19 @@ items:
     hook: cy._topic_3_2:s29
 - id: cy-3-2-s30
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.2.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: A garden center cuts its Wi-Fi power. A manager says, “Now nobody outside can pick us up.”
-  - type: table
-    columns:
-    - Place
-    - Survey
-    rows:
-    - - greenhouse
-      - strong
-    - - register
-      - strong
-    - - staff room
-      - usable
-    - - parking lot
-      - usable
+    text: 'A garden center cuts its Wi-Fi power and surveys again: greenhouse strong, register strong, staff room
+      usable, parking lot usable. A manager says, “People in the parking lot can still pick us up.”'
   stem:
   - type: paragraph
-    text: What is wrong with that?
+    text: Which reading bears the manager out?
   answer:
     kind: choice
     order: shuffle
@@ -1780,29 +1764,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The survey still finds a usable signal in the parking lot
-      feedback: The parking lot is outdoors and the signal reaches it.
+        text: The parking lot’s, which is usable
+      feedback: It is the outdoor place read, and a signal reaches it.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The survey finds no usable signal in the staff room
-      feedback: The staff room reads usable.
+        text: The staff room’s, which is usable
+      feedback: The staff room is indoors.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The survey finds a strong signal in the parking lot
-      feedback: Strong is shown indoors. The parking lot reads usable.
+        text: The register’s, which is strong
+      feedback: The register is inside the building.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The survey finds no signal at the register
-      feedback: The register reads strong.
+        text: The greenhouse’s, which is strong
+      feedback: The greenhouse is a place the signal is meant to reach.
   explanation:
   - type: paragraph
-    text: Test a claim about outdoors against the outdoor reading.
+    text: A claim about people outside rests on a reading taken outside.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1810,8 +1794,8 @@ items:
     kind: blind
 - id: cy-3-2-s31
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.2.B
@@ -1869,8 +1853,8 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A printer’s office moves administrator sign-ins for its switches to a central server and removes the
-      local accounts. One morning the server is down.
+    text: A print shop’s office moves administrator sign-ins for its switches to a central server and removes
+      the local accounts. One morning the server is down.
   stem:
   - type: paragraph
     text: What does the office lose that morning?
@@ -2092,8 +2076,8 @@ items:
     kind: blind
 - id: cy-3-2-s36
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.2.A
@@ -2156,43 +2140,43 @@ items:
     style: ordered
     items:
     - Firmware one release old, still supported
-    - Changes accepted from any address
-    - Central log kept 80 days, policy asks 90
-    - Telnet on, reachable from management only
+    - Changes from any address, after a key and a phone code
+    - Central log kept 80 days, though policy asks 90
+    - Telnet open to guest Wi-Fi heard in the street, with the maker’s password
   stem:
   - type: paragraph
     text: Which finding comes first?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
       content:
       - type: paragraph
-        text: 'Finding 4: Telnet sends passwords as plain text'
-      feedback: True, but it is reachable from the management network alone.
+        text: Finding 1
+      feedback: The release is still supported, and nothing shows it lets anyone in.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: 'Finding 1: an old release lets outsiders in'
-      feedback: The release is still supported, and nothing shows it lets anyone in.
+        text: Finding 2
+      feedback: An outsider would also need the key and the phone.
     - id: c
-      correct: true
-      content:
-      - type: paragraph
-        text: 'Finding 2: anyone, from anywhere, may try changes'
-      feedback: It opens the router’s settings to the internet.
-    - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Finding 3: with a short log, changes go unrecorded'
-      feedback: Changes are recorded. They are kept for 80 days and not 90.
+        text: Finding 3
+      feedback: A short log loses records. It lets nobody change anything.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: Someone in the street can join and sign in with a published password.
   explanation:
   - type: paragraph
-    text: 'Apply the club’s test: who outside can change the router? A weakness that stays inside comes later.'
+    text: Ask what an outsider could use as things stand, not which line sounds widest.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2200,33 +2184,33 @@ items:
     kind: blind
 - id: cy-3-2-s38
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
-    - 3.2.A
+    - 3.2.B
     code: 2.D
   passage:
   - type: paragraph
-    text: A library’s wireless policy asks for WPA3, AES keys of at least 128 bits, and WPS off.
+    text: A library’s wireless policy asks for WPA3, AES keys of at least 128 bits, and power of at most 50%.
   - type: table
     columns:
     - Access point
     - Protocol, key
-    - WPS
+    - Power
     rows:
     - - '1'
       - WPA3, 256-bit
-      - 'on'
+      - 75%
     - - '2'
-      - WPA3, 128-bit
-      - 'off'
-    - - '3'
       - WPA, 256-bit
-      - 'off'
+      - 25%
+    - - '3'
+      - WPA3, 192-bit
+      - 50%
     - - '4'
-      - WEP, 152-bit
-      - 'off'
+      - WEP, 128-bit
+      - 50%
   stem:
   - type: paragraph
     text: Which access point meets the policy?
@@ -2239,28 +2223,28 @@ items:
       content:
       - type: paragraph
         text: Access point 1
-      feedback: Its key is longer than asked, but WPS is on.
+      feedback: Its protocol and key pass, but 75% is over the limit.
     - id: b
-      correct: true
-      content:
-      - type: paragraph
-        text: Access point 2
-      feedback: WPA3, a key on the minimum, and WPS off.
-    - id: c
       correct: false
       content:
       - type: paragraph
+        text: Access point 2
+      feedback: Low power and a long key do not make the original WPA into WPA3.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
         text: Access point 3
-      feedback: A 256-bit key does not make the original WPA into WPA3.
+      feedback: WPA3, a key over the minimum, and power on the limit.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Access point 4
-      feedback: WEP is weak whatever its key length.
+      feedback: WEP is weak whatever its key length and power.
   explanation:
   - type: paragraph
-    text: Each part of the policy is its own test. A longer key does not make up for failing another.
+    text: Each line of the policy has to hold. A strong value in one does not make up for another.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2423,8 +2407,8 @@ items:
     kind: blind
 - id: cy-3-2-s42
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.2.A
@@ -2432,8 +2416,8 @@ items:
   passage:
   - type: paragraph
     text: 'A charity’s VPN policy ends sessions idle for 15 minutes, requires a second factor and removes leavers’
-      access on their last day. The audit found: idle limit set to 10 minutes; second factor on; no leaver still
-      active.'
+      access on their last day. Today is Wednesday. The audit found: idle limit set to 10 minutes; second factor
+      on; one account still active for a worker who leaves on Friday.'
   stem:
   - type: paragraph
     text: What should be done?
@@ -2446,29 +2430,28 @@ items:
       content:
       - type: paragraph
         text: 'Nothing: each rule is met or bettered'
-      feedback: A 10 minute limit ends idle sessions sooner than the policy asks.
+      feedback: A 10 minute limit is stricter than asked, and the worker’s last day has not come.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Raise the idle limit to 15 minutes to match
       feedback: A policy sets a minimum. Ending sooner meets it.
-      trap: looks-wrong
     - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Close the worker’s account today
+      feedback: The policy removes access on the last day, which is Friday.
+    - id: d
       correct: false
       content:
       - type: paragraph
         text: 'Nothing: idle sessions are no part of the policy'
       feedback: The policy ends sessions idle for 15 minutes.
-    - id: d
-      correct: false
-      content:
-      - type: paragraph
-        text: Close each account idle for 10 minutes
-      feedback: The rule ends sessions. It does not close accounts.
   explanation:
   - type: paragraph
-    text: A stricter setting than the minimum is not a finding.
+    text: Compare each finding with what the rule asks, and by when.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2534,7 +2517,7 @@ items:
   tags:
     lo:
     - 3.2.B
-    code: 2.B
+    code: 2.D
   passage:
   - type: paragraph
     text: 'A vet wants two things at once: an unlisted device cannot join, and someone recording outside cannot
@@ -2547,33 +2530,32 @@ items:
     order: shuffle
     options:
     - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: An address list, and beacons turned off
-      feedback: The list refuses the device, but the traffic is still readable.
-      trap: one-setting
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: WPA3, and a personal sign-in for each user
-      feedback: Traffic is unreadable, but a user with a sign-in can join with any device.
-    - id: c
       correct: true
       content:
       - type: paragraph
         text: An address list, and WPA3 encryption
       feedback: The list checks the device and WPA3 protects the traffic.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An address list, and WEP encryption
+      feedback: WEP is weak, so a recording made outside can be read.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A sign-in for each user, and WPA3 encryption
+      feedback: Traffic is unreadable, but a user with a sign-in can join with any device.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: WPA3, and a lower signal strength
-      feedback: Traffic is unreadable, but nothing refuses an unlisted device indoors.
+        text: Beacons turned off, and WEP encryption
+      feedback: Nothing refuses an unlisted device, and WEP is weak.
   explanation:
   - type: paragraph
-    text: Name the job of each setting, then check that both aims have one.
+    text: Each aim needs a setting that does that job, and a weak one does not do it.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2589,9 +2571,9 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A law office must stop passers-by learning its network’s name. Its access point cannot stop sending
-      beacons, and the report says its “hide name” setting still leaves them on the air. The signal is usable
-      in the street.
+    text: A law office wants passers-by not to learn its network’s name. Its access point cannot stop sending
+      beacons, and with “hide name” on, a survey from the street still read the name. The signal is usable in
+      the street.
   stem:
   - type: paragraph
     text: Which change serves the aim?
@@ -2604,7 +2586,7 @@ items:
       content:
       - type: paragraph
         text: Turn on “hide name”, then test a staff phone
-      feedback: The report says beacons stay on the air, and a staff phone tests the wrong place.
+      feedback: The survey read the name with that setting on, and a staff phone tests the wrong place.
     - id: b
       correct: true
       content:

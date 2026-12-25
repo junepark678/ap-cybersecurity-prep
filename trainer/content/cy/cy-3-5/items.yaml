@@ -647,11 +647,11 @@ items:
   - type: log
     rows:
     - n: 1
-      text: '09:41 sensor-1: flood from 10.63.6.44'
+      text: '09:41 sensor-1: flood, 10.63.6.44'
     - n: 2
       text: '09:41 sensor-1: alert sent'
     - n: 3
-      text: '09:41 sensor-2: flood from 10.63.6.44'
+      text: '09:41 sensor-2: flood, 10.63.6.44'
     - n: 4
       text: '09:41 sensor-2: alert sent'
     - n: 5
@@ -706,7 +706,7 @@ items:
   passage:
   - type: paragraph
     text: 'A museum’s director sends a ticket: “A laptop we do not own, hardware address ending 4e, was on our
-      network yesterday. Which wall socket was it plugged into?”'
+      network yesterday. Which wall jack was it plugged into?”'
   stem:
   - type: paragraph
     text: Which log can answer that question?
@@ -731,7 +731,7 @@ items:
       content:
       - type: paragraph
         text: The web server’s log
-      feedback: A web server records requests made to it. It does not know about wall sockets.
+      feedback: A web server records requests made to it. It does not know about wall jacks.
     - id: d
       correct: false
       content:
@@ -740,7 +740,7 @@ items:
       feedback: A PC records its own activity, not where another device is plugged in.
   explanation:
   - type: paragraph
-    text: Pick the record kept by the device that saw the fact. Wall sockets lead to switch ports.
+    text: Pick the record kept by the device that saw the fact. Wall jacks lead to switch ports.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -927,7 +927,7 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: 'A physiotherapy practice’s rule: “Take first what is still going on. If two things are, client files
+    text: 'A physical therapy practice’s rule: “Take first what is still going on. If two things are, client files
       come first.” The morning’s alerts:'
   - type: list
     style: unordered
@@ -979,8 +979,8 @@ items:
     kind: blind
 - id: cy-3-5-s17
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.5.A
@@ -1011,7 +1011,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Check record, call owner, cut off, write ticket
+        text: Check record, call owner, write ticket, cut off
       feedback: The ticket has to be written before the call, so that the owner can read it.
     - id: c
       correct: false
@@ -1099,7 +1099,7 @@ items:
   passage:
   - type: paragraph
     text: A town’s library and its pool use the same AI model. The library alerts at a score of 80% or higher,
-      the pool at 50% or higher. Tonight the model gives the same kind of event a score of 65% at both sites.
+      the pool at 50% or higher. Tonight the model gives the same kind of event a score of 45% at both sites.
   stem:
   - type: paragraph
     text: Whose staff get an alert?
@@ -1112,25 +1112,25 @@ items:
       content:
       - type: paragraph
         text: The library’s, not the pool’s
-      feedback: 65% is below the library’s 80% and above the pool’s 50%.
+      feedback: 45% is below the library’s 80% and below the pool’s 50%.
     - id: b
-      correct: true
+      correct: false
       content:
       - type: paragraph
         text: The pool’s, not the library’s
-      feedback: 65% reaches the pool’s 50% and falls short of the library’s 80%.
+      feedback: 45% falls short of the pool’s 50%.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Both sites’ staff
-      feedback: The model is shared, but each site sets its own threshold.
+      feedback: The score reaches neither site’s threshold.
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
         text: Neither site’s staff
-      feedback: 65% is above the pool’s threshold of 50%.
+      feedback: 45% is under 50%, the lower of the two thresholds.
   explanation:
   - type: paragraph
     text: Compare the score with each organization’s own threshold. The same score can alert at one site and not
@@ -1279,10 +1279,11 @@ items:
       - 20 million
       - '160'
   - type: paragraph
-    text: Analysts confirmed two attacks in each week. A colleague says, “Attacks have quadrupled.”
+    text: Analysts confirmed two attacks in each week. A colleague says, “These alerts cannot tell us that attacks
+      went up.”
   stem:
   - type: paragraph
-    text: What is wrong with the colleague’s reading?
+    text: What bears the colleague out?
   answer:
     kind: choice
     order: shuffle
@@ -1505,7 +1506,8 @@ items:
   passage:
   - type: paragraph
     text: A garden center plans anomaly-based detection. April brings about ten times January’s traffic, and alerts
-      are wanted from April to June.
+      are wanted from April to June. A sister shop, whose record was taken in season, runs well with a margin
+      of 30%.
   - type: list
     style: ordered
     items:
@@ -1543,7 +1545,7 @@ items:
       content:
       - type: paragraph
         text: Step 4
-      feedback: 30% is a usual kind of margin. No margin that size rescues a baseline ten times too low.
+      feedback: That margin works at the sister shop. What goes wrong here is the month that was recorded.
   explanation:
   - type: paragraph
     text: A baseline stands for normal only if it was recorded during traffic like what it will judge.
@@ -1623,8 +1625,8 @@ items:
     hook: cy.topic_3_5:s27
 - id: cy-3-5-s28
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.5.C
@@ -1639,9 +1641,9 @@ items:
     - n: 2
       text: Apr 20 maker adds worm’s signature
     - n: 3
-      text: 'May 02 list update: failed, disk full'
+      text: 'May 02 update: failed, disk full'
     - n: 4
-      text: 'Jun 02 list update: failed, disk full'
+      text: 'Jun 02 update: failed, disk full'
     - n: 5
       text: Jun 10 worm on two PCs, no alert
     - n: 6
@@ -1889,8 +1891,8 @@ items:
     kind: blind
 - id: cy-3-5-s33
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.5.D
@@ -2487,7 +2489,7 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: Behind a brewery’s bar a technician finds a small wireless box cabled into a wall socket. It broadcasts
+    text: Behind a brewery’s bar a technician finds a small wireless box cabled into a wall jack. It broadcasts
       “BarTV”, a name the brewery does not use, and whoever joins it lands on the office network.
   stem:
   - type: paragraph

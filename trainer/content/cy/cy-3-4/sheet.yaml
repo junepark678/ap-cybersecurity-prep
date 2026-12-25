@@ -93,31 +93,35 @@ more:
   answer:
   - type: paragraph
     text: 1. Rule 1 denies it
-- level: medium
+- level: hard
   prompt:
   - type: paragraph
-    text: A shop’s one firewall is on its internet link. A guard’s PC and a door camera are both on the shop’s
-      one segment. Does the firewall filter the guard’s viewing of the camera?
+    text: A stateless firewall’s inbound list reads “Allow inbound TCP port 443 from ALL; Deny inbound ALL ALL
+      from ALL;”. The office’s own web server works, yet an office PC’s browsing fails. Why?
   - type: paragraph
-    text: '1. Yes: it filters the traffic of the whole shop'
+    text: 1. The PC’s request is inbound, so the deny rule takes it
   - type: paragraph
-    text: '2. Yes: the camera’s picture counts as inbound'
+    text: 2. Port 443 is kept for the office’s own web server
   - type: paragraph
-    text: '3. No: a firewall cannot filter video traffic'
+    text: 3. The list holds no rule for the PC’s browser program
   - type: paragraph
-    text: '4. No: that traffic does not cross the internet link'
+    text: 4. The reply comes to the PC’s own port, not to 443
   steps:
   - do:
     - type: paragraph
-      text: Trace the path from the camera to the PC.
-    why: It stays inside, on one segment.
+      text: Follow the two halves. The request goes out, and the reply comes in.
+    why: Only the reply is judged by the inbound list.
   - do:
     - type: paragraph
-      text: A firewall filters what passes through it.
-    why: The video never reaches the internet link.
+      text: A reply is addressed to the port the PC sent from, which is not 443.
+    why: Rule 1 does not fit it, so rule 2 denies it.
+  - do:
+    - type: paragraph
+      text: A stateless firewall keeps no note of the request.
+    why: Nothing tells it that this packet was asked for.
   answer:
   - type: paragraph
-    text: '4. No: that traffic does not cross the internet link'
+    text: 4. The reply comes to the PC’s own port, not to 443
 - level: hard
   prompt:
   - type: paragraph
@@ -151,32 +155,32 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: 'An inbound list reads: rule 1, allow TCP port 443 from 10.63.60.0/24; rule 2, deny TCP ALL from 10.63.60.7;
-      rule 3, deny ALL from ALL. A technician swaps rules 1 and 2. Which packets are treated differently?'
+    text: A firewall allows what fits no rule. Its inbound list ends “Deny inbound TCP ALL from ALL;”, and its
+      writer meant that rule to stop everything not allowed above it. Which packet still gets in?
   - type: paragraph
-    text: 1. SSH packets from 10.63.60.7
+    text: 1. A TCP packet to port 22 from outside
   - type: paragraph
-    text: 2. Web packets from the rest of the block
+    text: 2. A TCP packet to port 80 from outside
   - type: paragraph
-    text: 3. Web packets from 10.63.60.7
+    text: 3. A UDP packet to port 53 from outside
   - type: paragraph
-    text: 4. No packets, as both lists end in a deny
+    text: 4. A TCP packet to port 3389 from inside
   steps:
   - do:
     - type: paragraph
-      text: 'Find the packets that fit both swapped rules: port 443 from .7.'
-    why: Only an overlap can be decided differently.
+      text: 'Read the last rule’s protocol: it names TCP.'
+    why: A rule fits only when each field fits.
   - do:
     - type: paragraph
-      text: Before the swap rule 1 allows them. After it, the deny for .7 is read first.
-    why: Their result changes from allowed to denied.
+      text: A UDP packet fits no TCP rule.
+    why: So the default decides, and this default allows.
   - do:
     - type: paragraph
-      text: .7’s SSH and the rest of the block fit one of the two rules at most.
-    why: Their results stay the same.
+      text: Name ALL as the protocol, or set the default to deny.
+    why: Either one does what the writer meant.
   answer:
   - type: paragraph
-    text: 3. Web packets from 10.63.60.7
+    text: 3. A UDP packet to port 53 from outside
 traps:
 - id: order-ignored
   wrong: Judge a rule without asking what stands above it.

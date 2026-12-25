@@ -6,7 +6,6 @@ or the value of a number question.
 
 from __future__ import annotations
 
-import ipaddress
 import re
 
 
@@ -29,22 +28,33 @@ def _option(printed, words):
 
 
 def _open_ports(printed):
-    """Ports with nothing plugged in that are still up."""
-    return str(sum(plugged == "nothing" and state == "up" for _, plugged, state in _rows(printed)))
-
-
-def _outside_change(printed):
-    """The change from outside the management network, or not sent to the central log."""
+    """Ports with nothing plugged in that are still up and not booked for today."""
     text = _text(printed)
-    network = ipaddress.ip_network(re.search(r"network, ([\d./]+),", text).group(1))
-    server = re.search(r"records each on (\S+?)\.", text).group(1)
+    today = re.search(r"Today is (\w+)", text).group(1)
+    booked = {
+        port
+        for port, day in re.findall(r"[Pp]ort (\d+) (?:is booked )?for (\w+)", text)
+        if day in ("today", today)
+    }
+    return str(
+        sum(
+            plugged == "nothing" and state == "up" and port not in booked
+            for port, plugged, state in _rows(printed)
+        )
+    )
+
+
+def _left_open(printed):
+    """The session still open after more idle minutes than the rule allows."""
+    limit = int(re.search(r"idle for (\d+) minutes", _text(printed)).group(1))
     fits = []
     for number, line in enumerate(_log(printed), 1):
-        source, sent = re.fullmatch(r"from ([\d.]+), sent to (\S+)", line).groups()
-        if ipaddress.ip_address(source) not in network or sent != server:
+        used, ended = re.fullmatch(r"last use (\d\d:\d\d), [a-z ]+ (\d\d:\d\d)", line).groups()
+        minutes = [int(at[:2]) * 60 + int(at[3:]) for at in (used, ended)]
+        if (minutes[1] - minutes[0]) % (24 * 60) > limit:
             fits.append(number)
     (found,) = fits
-    return _option(printed, f"Change {found}")
+    return _option(printed, f"Session {found}")
 
 
 def _stale_laptop(printed):
@@ -67,15 +77,15 @@ def _join_refused(printed):
 
 
 def _left_behind(printed):
-    """The device that has no WPA3."""
-    (found,) = [device for device, has in _rows(printed) if "WPA3" not in has.split(", ")]
-    words = {
-        "card reader": "The card reader, which uses WPA as well",
-        "label printer": "The label printer, which has no WPA3",
-        "stock tablet": "The stock tablet, which is not wired in",
-        "till": "The till, which would need a new address",
-    }
-    return _option(printed, words[found])
+    """The device that has no WPA3, by the option that names it."""
+    supports = dict(item.split(": ", 1) for item in _list(printed))
+    (found,) = [device for device, has in supports.items() if "WPA3" not in has.split(", ")]
+    (option,) = [
+        key
+        for key, content in printed.options.items()
+        if content[0]["text"].startswith(f"The {found},")
+    ]
+    return option
 
 
 def _lost_place(printed):
@@ -87,12 +97,28 @@ def _lost_place(printed):
 
 
 def _power(printed):
-    passing = [power for power, room, walk in _rows(printed) if room != "none" and walk == "none"]
+    """The lowest setting that serves each work place and leaves the sidewalk nothing."""
+    places = re.search(r"only if the (.+?) and the (.+?) each", _text(printed)).groups()
+    passing = []
+    for line in _list(printed):
+        power, readings = line.split(": ", 1)
+        heard = dict(reading.split() for reading in readings.split(", "))
+        if heard["sidewalk"] == "none" and all(
+            heard[place.split()[-1]] != "none" for place in places
+        ):
+            passing.append(power)
     return _option(printed, min(passing, key=lambda power: int(power.rstrip("%"))))
 
 
 def _weak(printed):
-    return str(sum(kind in ("WEP", "WPA") or wps == "on" for _, kind, wps in _rows(printed)))
+    """Networks on the air with old encryption or with WPS on."""
+    off = re.search(r"access point for the (\w+) network has been unplugged", _text(printed))
+    return str(
+        sum(
+            (kind in ("WEP", "WPA") or wps == "on") and name != off.group(1)
+            for name, kind, wps in _rows(printed)
+        )
+    )
 
 
 def _misplaced(printed):
@@ -127,10 +153,11 @@ def _meets(printed):
     text = _text(printed)
     protocol = re.search(r"asks for (\w+),", text).group(1)
     bits = int(re.search(r"at least (\d+) bits", text).group(1))
+    power = int(re.search(r"at most (\d+)%", text).group(1))
     fits = []
-    for point, offered, wps in _rows(printed):
+    for point, offered, level in _rows(printed):
         kind, size = re.fullmatch(r"(\w+), (\d+)-bit", offered).groups()
-        if kind == protocol and int(size) >= bits and wps == "off":
+        if kind == protocol and int(size) >= bits and int(level.rstrip("%")) <= power:
             fits.append(point)
     (found,) = fits
     return _option(printed, f"Access point {found}")
@@ -138,7 +165,7 @@ def _meets(printed):
 
 CHECKS = {
     "s14": _open_ports,
-    "s15": _outside_change,
+    "s15": _left_open,
     "s16": _stale_laptop,
     "s22": _join_refused,
     "s23": _left_behind,

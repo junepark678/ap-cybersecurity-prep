@@ -760,7 +760,8 @@ items:
   passage:
   - type: paragraph
     text: A laptop has poisoned the gateway’s table so that traffic for the office printer comes to the laptop
-      instead. It keeps the print jobs and passes nothing on.
+      instead. Staff in the next building print through the gateway. The laptop keeps the print jobs and passes
+      nothing on.
   stem:
   - type: paragraph
     text: What do staff find?
@@ -875,16 +876,17 @@ items:
     hook: cy._topic_3_1:s14
 - id: cy-3-1-s15
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.1.A
-    code: 1.A
+    code: 1.B
   passage:
   - type: paragraph
     text: Last week an office’s DNS server held a false address for the payroll site, and a clerk signed in on
-      the page it led to. Since yesterday the server has had the true address again.
+      the page it led to. The clerk uses that password for the office email too. Since yesterday the server has
+      had the true address, and the payroll password has been changed.
   stem:
   - type: paragraph
     text: What can the attacker still do?
@@ -896,31 +898,30 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Sign in as the clerk with the password the page collected
-      feedback: The password was typed into the imitation, and correcting the record does not take it back.
+        text: Sign in to the clerk’s email with the password the page collected
+      feedback: The email still takes that password. Only the payroll one was changed.
     - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Sign in to the payroll site with the password the page collected
+      feedback: The payroll password has been changed since.
+    - id: c
       correct: false
       content:
       - type: paragraph
         text: Send the clerk’s next visit to the imitation page again
       feedback: The server now gives the true address.
-    - id: c
+    - id: d
       correct: false
       content:
       - type: paragraph
         text: Read the pay records as they cross the office network
       feedback: Nothing places the attacker on the path. The false record sent one visit elsewhere.
       trap: more-than-shown
-    - id: d
-      correct: false
-      content:
-      - type: paragraph
-        text: Nothing more, since the name now leads to the real site
-      feedback: Fixing the record stops new visits going astray. It does not recover what was typed.
   explanation:
   - type: paragraph
-    text: The poisoned record was the way to get the password. Once collected, the password works until it is
-      changed.
+    text: Correcting the record and changing one password leave the other place where the same password works.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -955,8 +956,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Set the gateway to drop requests sent by the web server
-      feedback: The server sent none. The requests merely carry its address as sender.
+        text: Set the web server to drop echo requests sent to it
+      feedback: The server is buried under replies, not requests. The visitor devices would still be asked, and
+        would still answer.
     - id: c
       correct: false
       content:
@@ -985,15 +987,20 @@ items:
   tags:
     lo:
     - 3.1.A
-    code: 1.A
+    code: 1.B
   passage:
   - type: paragraph
-    text: On a college’s wired PCs, the library system’s own address opens an imitation sign-in page. Each PC
-      gets 10.63.6.20 for its name, which is correct. Traffic to the system goes through the gateway, whose table
-      gives 10.63.6.20 the card of a laptop in a study room.
+    text: 'A switch’s table was full from 14:01 to 14:05. In those minutes it sent each frame out of every port,
+      and a laptop on port 7 recorded what it was sent. Three files crossed the switch as plain text:'
+  - type: list
+    style: unordered
+    items:
+    - payroll, 13:58
+    - roster, 14:03
+    - menu, 14:09
   stem:
   - type: paragraph
-    text: Which attack explains this?
+    text: Which of them can be in the laptop’s recording?
   answer:
     kind: choice
     order: shuffle
@@ -1002,32 +1009,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: ARP poisoning
-      feedback: The gateway pairs the server’s address with the laptop’s card, so it delivers there.
+        text: The roster and no other
+      feedback: It crossed while the switch was sending frames everywhere.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: DNS poisoning
-      feedback: The name gives the right address. The traffic goes astray when that address is delivered.
-      trap: wrong-table
+        text: The payroll and the roster
+      feedback: At 13:58 the table was not yet full, so the payroll went to its own port.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: MAC flooding
-      feedback: That fills a switch with made-up addresses. One entry was changed here.
-      trap: wrong-table
+        text: The roster and the menu
+      feedback: By 14:09 the switch was placing frames again.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A smurf attack
-      feedback: That buries a victim in ping replies. Nothing here is flooded.
+        text: Each of the three
+      feedback: The flood lasted four minutes, and one file crossed in them.
   explanation:
   - type: paragraph
-    text: An imitation page does not prove a false name record. The name is answered correctly, so look one step
-      later, at where the address is delivered.
+    text: A flooded switch copies what crosses it while it is flooded, and nothing before or after.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1035,19 +1039,26 @@ items:
     kind: blind
 - id: cy-3-1-s18
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.1.A
-    code: 1.A
+    code: 1.B
   passage:
   - type: paragraph
-    text: A flooded switch is sending a theater’s traffic out of every port, and someone at a desk is recording
-      it. Ticket sales cross the network encrypted. Lighting cues cross it as plain text.
+    text: A theater’s first switch is flooded and sends what it gets out of every port. Someone at a desk on that
+      switch is recording it.
+  - type: list
+    style: unordered
+    items:
+    - 'ticket sales: plain text, through the first switch'
+    - 'door codes: encrypted, through the first switch'
+    - 'payroll file: plain text, through the second switch only'
+    - 'lighting cues: encrypted, through the second switch only'
   stem:
   - type: paragraph
-    text: What can that person read?
+    text: Which of these can that person read?
   answer:
     kind: choice
     order: shuffle
@@ -1056,29 +1067,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The cues; the sales are copied too but stay unreadable
-      feedback: Both kinds of frame reach the desk. Only the unencrypted cues can be read.
+        text: The ticket sales
+      feedback: They reach the desk and are not encrypted.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The sales; the cues are copied too but stay unreadable
-      feedback: The sales are the encrypted traffic. The cues cross as plain text.
+        text: The door codes
+      feedback: They reach the desk, but as encrypted data.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Both, since a flooded switch strips the encryption off
-      feedback: A switch passes frames on as they are. It does not decrypt them.
+        text: The payroll file
+      feedback: It is plain text, but it never crosses the flooded switch.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Neither: a switch sends each frame to one port'
-      feedback: That is normal switching. This switch is flooded and sends out of every port.
+        text: The lighting cues
+      feedback: They are encrypted and do not cross that switch.
   explanation:
   - type: paragraph
-    text: Flooding changes who receives frames, not what protects their contents.
+    text: To be read, the frames have to reach the desk and their contents have to be unencrypted.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1139,8 +1150,8 @@ items:
     kind: blind
 - id: cy-3-1-s20
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.1.A
@@ -1182,9 +1193,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Those of each of the four
-      feedback: Being led to the page is not the same as typing into it.
-      trap: more-than-shown
+        text: sdahl’s and miyer’s
+      feedback: Those two opened the page, and no form from either is recorded.
     - id: d
       correct: false
       content:
@@ -1222,26 +1232,26 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Claim the printer’s IP address, using its own hardware address
+        text: Tell the gateway the printer’s IP address is at its own hardware address
       feedback: That is ARP poisoning. It needs no second hardware address, so the limit does not touch it.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Claim the printer’s hardware address while keeping its own in use
+        text: Send frames under the printer’s hardware address as well as its own
       feedback: That puts two hardware addresses on port 7, and the second is dropped.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Claim 500 hardware addresses, using the printer’s IP address
+        text: Fill the switch’s table with 500 made-up hardware addresses
       feedback: The port accepts one. The other 499 are dropped.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Claim the printer’s IP address, using 500 hardware addresses
-      feedback: The claim itself is possible, but the port drops the extra hardware addresses.
+        text: Share port 7 with a second laptop of the intruder’s
+      feedback: A second laptop brings a second hardware address, and the port drops it.
   explanation:
   - type: paragraph
     text: A limit on hardware addresses stops flooding. It does not check which IP address a device says it has.
@@ -1286,8 +1296,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Web, files, backup
-      feedback: The file server was signed in to from the backup server, so it came after it.
+        text: Files, backup, web
+      feedback: 'That reads each line backwards: the machine named after “from” was held first.'
     - id: c
       correct: false
       content:
@@ -1340,13 +1350,13 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the jack takes the printer’s address alone'
+        text: 'Nothing: the jack takes the printer’s address and no other'
       feedback: The setting says any address. It limits how many, not which.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: A small hub, so that the printer and laptop share the jack
+        text: A small hub, with the printer left on and sending
       feedback: That puts two addresses on the port at once, and the second is dropped.
     - id: d
       correct: false
@@ -1402,8 +1412,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Unplug it: the list has a guest wireless box on port 15'
-      feedback: The list shows port 15 as not used and the box on port 14.
+        text: 'Unplug it: the list puts the front desk PC on port 14'
+      feedback: The front desk PC is on port 12. Port 14 is the guest wireless box.
     - id: d
       correct: false
       content:
@@ -1484,8 +1494,8 @@ items:
     hook: cy._topic_3_1:s25
 - id: cy-3-1-s26
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.1.B
@@ -1550,55 +1560,55 @@ items:
   tags:
     lo:
     - 3.1.B
-    code: 1.B
+    code: 2.D
   passage:
   - type: paragraph
-    text: An office has no firewall. Its router records these packets arriving from the internet. 10.63.6.20 is
-      the office’s own file server.
+    text: An office has no firewall. Its router records these packets. 10.63.6.20 is the office’s own file server,
+      and 203.0.113.70 is an outside address.
   - type: log
     rows:
     - n: 1
-      text: 22:01 in from internet, src 10.63.6.20
+      text: from internet  src 203.0.113.70
     - n: 2
-      text: 22:01 in from internet, src 10.63.6.20
+      text: to internet    src 10.63.6.20
     - n: 3
-      text: 22:02 in from internet, src 10.63.6.20
+      text: from internet  src 10.63.6.20
+    - n: 4
+      text: from office    src 10.63.6.44
   stem:
   - type: paragraph
-    text: What do these lines show?
+    text: Which row shows a packet sent under a false address?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Someone outside is sending packets under the server’s address
-      feedback: The packets come in from the internet and claim to be from a machine that is inside.
+        text: Row 1
+      feedback: An outside address arriving from the internet is ordinary.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The file server is sending data out to someone on the internet
-      feedback: These lines are packets arriving, not leaving.
+        text: Row 2
+      feedback: The server sending out under its own address is ordinary.
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Someone outside is pinging each machine in turn to map the office
-      feedback: One address is named, as the sender. No machine after machine is being tried.
-      trap: more-than-shown
+        text: Row 3
+      feedback: It came in from the internet, yet names a sender that is inside the office.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Someone inside has changed the gateway’s table for the server
-      feedback: No table is shown, and the packets come from the internet side.
+        text: Row 4
+      feedback: An office address arriving from the office side is ordinary.
   explanation:
   - type: paragraph
-    text: A firewall would refuse packets from outside that claim an inside address. Without one, an outsider
-      can pose as a trusted machine.
+    text: A packet that arrives from outside and claims an inside address is spoofed. A firewall would drop it.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1611,14 +1621,15 @@ items:
   tags:
     lo:
     - 3.1.B
-    code: 1.B
+    code: 2.D
   passage:
   - type: paragraph
-    text: A cafe’s card orders cross its Wi-Fi with no protection but the Wi-Fi’s own encryption. A neighbor in
-      range of the signal has defeated that encryption.
+    text: A cafe’s order tablets use its Wi-Fi with no protection but the Wi-Fi’s own encryption. Its card reader
+      uses the same Wi-Fi and encrypts its own data too. The register and the door camera are cabled to the switch.
+      A neighbor has defeated the Wi-Fi encryption.
   stem:
   - type: paragraph
-    text: What is now at risk for the orders?
+    text: Which of these can the neighbor now read and change?
   answer:
     kind: choice
     order: shuffle
@@ -1627,29 +1638,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The neighbor can read them and change them on the way
-      feedback: With the only protection gone, the data can be intercepted, taken or altered.
+        text: The tablets’ orders
+      feedback: Their one protection is gone, so they can be read and altered.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The neighbor can read them but has no way to change them
-      feedback: Defeating wireless encryption opens the traffic to tampering too.
+        text: The card reader’s payments
+      feedback: The reader’s own encryption still covers its data.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Nothing, with the cafe’s firewall still facing the internet
-      feedback: The neighbor comes in by radio and does not cross the internet firewall.
+        text: The register’s daily totals
+      feedback: The register is cabled, so its traffic is not on the air.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Nothing, since the neighbor is not inside the cafe
-      feedback: The signal reaches the neighbor, which is all a radio attack needs.
+        text: The door camera’s video
+      feedback: The camera is cabled, so a neighbor’s radio does not hear it.
   explanation:
   - type: paragraph
-    text: Wireless encryption was the only thing between the orders and anyone in range.
+    text: Traffic on the air is open where the Wi-Fi’s encryption was its one protection.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1657,8 +1668,8 @@ items:
     kind: blind
 - id: cy-3-1-s29
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.1.B
@@ -1666,7 +1677,7 @@ items:
   passage:
   - type: paragraph
     text: A theater’s secured space is its offices, stage, dressing rooms, lobby and locked scenery yard. A public
-      footpath crosses the courtyard.
+      path crosses the courtyard.
   - type: list
     style: unordered
     items:
@@ -1723,14 +1734,15 @@ items:
   tags:
     lo:
     - 3.1.B
-    code: 1.B
+    code: 2.D
   passage:
   - type: paragraph
-    text: A garden center’s firewall refuses connections from the internet. A worker’s laptop picked up malware
-      at home that spreads by itself. It is now plugged in at a staff desk.
+    text: A garden center’s one firewall stands between two of its own networks and also refuses connections from
+      the internet. Network 1 holds the staff desk and the camera recorder. Network 2 holds the payroll PC and
+      the label printer. A laptop that picked up self-spreading malware at home is plugged in at the staff desk.
   stem:
   - type: paragraph
-    text: What can the malware reach from there?
+    text: Which of these can the malware reach without crossing the firewall?
   answer:
     kind: choice
     order: shuffle
@@ -1739,29 +1751,30 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Its neighbors on the LAN, since no firewall is between them
-      feedback: The laptop is already inside, so its traffic to nearby machines does not cross the firewall.
+        text: The camera recorder
+      feedback: It shares the laptop’s network, so nothing filters the way to it.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Nothing, since the firewall refuses connections from outside
-      feedback: The malware did not come through the firewall and does not start outside.
+        text: The payroll PC
+      feedback: It is on the other network, behind the firewall.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the laptop was infected at home and not at work'
-      feedback: Where it was infected does not matter once it is on the network.
+        text: The label printer
+      feedback: It is on the other network, behind the firewall.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The machines that the firewall leaves open to the internet
-      feedback: The firewall refuses connections from the internet, and the laptop sits beside the staff machines.
+        text: The seed supplier’s website
+      feedback: It is out on the internet, past the firewall.
   explanation:
   - type: paragraph
-    text: A firewall at the edge guards the crossing. A compromised device inside is a stepping stone to the rest.
+    text: The laptop is already inside. The firewall sees what crosses it, and a neighbor on one network does
+      not.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1777,7 +1790,7 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: A visitor plugs a laptop into a jack in a nursery’s meeting room. It gets an address and lists the shared
+    text: A visitor plugs a laptop into a jack in a daycare’s meeting room. It gets an address and lists the shared
       files at once.
   stem:
   - type: paragraph
@@ -1928,8 +1941,8 @@ items:
     kind: blind
 - id: cy-3-1-s34
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.1.C
@@ -1945,7 +1958,7 @@ items:
     - 'Low: hard to exploit, with little harm'
   - type: paragraph
     text: 'Scanner: “Door panel uses the maker’s password. Severity: Low.” Site note: the panel is on the guest
-      Wi-Fi and unlocks the bedrooms.'
+      Wi-Fi, unlocks the bedrooms, and has its maker’s password printed in the public manual.'
   stem:
   - type: paragraph
     text: How should the hotel rate it?
@@ -1988,50 +2001,56 @@ items:
     kind: blind
 - id: cy-3-1-s35
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
-    text: Two flaws at a marina would each open the boat store. Using the first takes an expert with special radio
-      gear and a night at the door. A free phone app uses the second from the cafe.
+    text: 'Four flaws at a marina would each open the boat storeroom:'
+  - type: list
+    style: unordered
+    items:
+    - 'J: needs special radio gear and a night’s work at the door'
+    - 'K: one tap in a free phone app, from inside the locked office'
+    - 'L: one tap in a free phone app, from the cafe next door'
+    - 'M: needs a soldering iron and the maker’s spare parts, at the door'
   stem:
   - type: paragraph
-    text: Which is more likely to be used, and why?
+    text: Which is the most likely to be used?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: 'The second: it takes little skill or effort'
-      feedback: Anyone with a phone can do it from a comfortable seat.
+        text: J
+      feedback: It takes special gear and long work in the open.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: 'The first: it is used at night, when the marina is quiet'
-      feedback: The hour does not make up for needing an expert and special gear.
+        text: K
+      feedback: The app is as simple, but its user first has to get into the locked office.
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: 'The second: it gives away more than the first'
-      feedback: Both open the same store, so the harm is alike.
+        text: L
+      feedback: It takes no skill and no access, and can be done from a public seat.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Neither: both open the same store'
-      feedback: Equal harm does not make equal likelihood. The work needed differs greatly.
+        text: M
+      feedback: It takes parts and skill, at the door.
   explanation:
   - type: paragraph
-    text: Likelihood rises as the skill and effort an attack needs fall.
+    text: Likelihood rises as the work gets easier and the place gets easier to reach.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2104,11 +2123,11 @@ items:
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
-    text: A laptop between a school and its bank keeps a copy of each fee invoice, holds the invoice until the
-      next day, and then passes it on unchanged.
+    text: A laptop sits between a school and its bank. Fee invoices cross it encrypted, and it cannot read them.
+      It throws some away and garbles the rest before passing them on.
   stem:
   - type: paragraph
     text: Which security goals suffer?
@@ -2120,29 +2139,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Confidentiality and availability
-      feedback: Someone unapproved has a copy, and the bank cannot get it in time.
+        text: Integrity and availability
+      feedback: Invoices are altered, and some never arrive.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Confidentiality and integrity
-      feedback: The invoice arrives unchanged, so integrity holds.
+      feedback: The laptop cannot read what it carries, and invoices also go missing.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Integrity and availability
-      feedback: Nothing is altered, and a copy was taken.
+        text: Confidentiality and availability
+      feedback: Nothing is read, and the invoices that arrive are spoiled.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Integrity, not confidentiality
-      feedback: The invoice is unchanged, and the laptop kept a copy of it.
+        text: Integrity and nothing else
+      feedback: Invoices that are thrown away never reach the bank.
   explanation:
   - type: paragraph
-    text: 'Take each thing the laptop does: copying, delaying, and not changing.'
+    text: Changing data harms integrity, and dropping it harms availability. Encryption kept it confidential.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2155,7 +2174,7 @@ items:
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
     text: 'A gym rates findings by this rule, using local facts:'
@@ -2172,14 +2191,14 @@ items:
     - Takes and gives
     rows:
     - - J
-      - Low
-      - 'easy: lists devices'
+      - Critical
+      - 'hard: alters payments'
     - - K
-      - Medium
+      - Low
       - 'easy: alters payments'
     - - L
-      - Critical
-      - 'hard: blanks a clock'
+      - Medium
+      - 'hard: restarts a screen'
   stem:
   - type: paragraph
     text: Which order runs from highest local rating to lowest?
@@ -2192,29 +2211,28 @@ items:
       content:
       - type: paragraph
         text: K, J, L
-      feedback: K is easy and serious, J gives information, and L is hard and slight.
+      feedback: K is easy and serious, J is serious but hard, and L is hard and slight.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: L, K, J
+        text: J, L, K
       feedback: That follows the scanner’s labels and leaves the local rule aside.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: K, L, J
-      feedback: L is hard to use and does little, which puts it below J.
+        text: J, K, L
+      feedback: That counts serious harm as High whatever the work it takes.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: J, K, L
-      feedback: Altering payments is serious and easy, so K is above J.
+        text: K, L, J
+      feedback: That counts a hard attack as Low whatever harm it does.
   explanation:
   - type: paragraph
-    text: Rate each finding by the rule before ordering. The scanner’s Critical belongs to the least of the three
-      here.
+    text: J and K do the same harm and differ in ease. J and L are as hard as each other and differ in harm.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2230,19 +2248,28 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: 'A bookshop’s rule: fix first what a guest can reach, and among those the highest severity. Guests can
-      reach the booking screen and the printer, and nothing else.'
-  - type: code
-    variant: terminal
-    text: 'device          severity
-
-      stock server    Critical
-
-      register        High
-
-      booking screen  Medium
-
-      printer         Low'
+    text: 'A bookstore’s rule: fix first what a guest can reach, and among those the highest severity. Guests
+      can reach what is on the guest Wi-Fi, and nothing else.'
+  - type: table
+    columns:
+    - Device
+    - Network
+    - Severity
+    rows:
+    - - register
+      - staff cable
+      - High
+    - - stock server
+      - staff cable
+      - Critical
+    - - booking screen
+      - guest Wi-Fi
+      - Medium
+    - - printer
+      - guest Wi-Fi
+      - Low
+  - type: paragraph
+    text: 'Site note: the register also has its own Wi-Fi switched on, joined to the guest network.'
   stem:
   - type: paragraph
     text: Which device’s finding comes first?
@@ -2251,32 +2278,33 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: The stock server’s
-      feedback: It is the most severe, but a guest cannot reach it.
+        text: The register’s
+      feedback: The site note puts it on the guest Wi-Fi, and High ranks above what else is there.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The register’s
-      feedback: It is High, but a guest cannot reach it.
+        text: The stock server’s
+      feedback: It is the most severe, but nothing puts it on the guest Wi-Fi.
     - id: c
-      correct: true
+      correct: false
       content:
       - type: paragraph
         text: The booking screen’s
-      feedback: Guests reach it, and Medium is the higher of the two they reach.
+      feedback: The table shows it there, but the register is there too and ranks higher.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: The printer’s
-      feedback: Guests reach it, but its Low ranks under the booking screen’s Medium.
+      feedback: Guests reach it, but its Low is the lowest rank.
   explanation:
   - type: paragraph
-    text: 'Apply the rule in its order: who can reach the device first, severity second.'
+    text: Find each device a guest can reach before ranking them. The table’s network column leaves out the register’s
+      second link.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2285,19 +2313,20 @@ items:
     hook: cy._topic_3_1:s39
 - id: cy-3-1-s40
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
-    text: A youth hostel’s scanner report is empty. The scan ran on Tuesday from the office, against the office
-      PCs. The guest network is separate and was not included. The manager says, “So our Wi-Fi is sound.”
+    text: A youth hostel’s scanner report is empty. The scan ran on Tuesday against the office PCs, the guest
+      Wi-Fi boxes and the office printer. The front desk tablet had gone home with a worker that day. The manager
+      says, “So each of our devices is sound.”
   stem:
   - type: paragraph
-    text: What is wrong with that?
+    text: Which device does the report leave unchecked?
   answer:
     kind: choice
     order: shuffle
@@ -2306,29 +2335,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The scan covered the office PCs and not the guest network
-      feedback: A scanner reports on what it was pointed at. Nothing on the guest side was examined.
+        text: The front desk tablet
+      feedback: It was away when the scan ran.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The scan ran on a Sunday, when the office PCs were off
-      feedback: It ran on Tuesday.
+        text: The office PCs
+      feedback: They were among the things scanned.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The scan covered the guest network and not the office PCs
-      feedback: 'That is the wrong way round: the office PCs were scanned.'
+        text: The guest Wi-Fi boxes
+      feedback: They were among the things scanned.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The scan found flaws in the Wi-Fi boxes and left them out
-      feedback: The boxes were not included, so nothing was found on them.
+        text: The office printer
+      feedback: It was among the things scanned.
   explanation:
   - type: paragraph
-    text: Read what a scan covered before reading what it found.
+    text: A scanner reports on what it could reach on the day. An empty report says nothing about the rest.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2336,12 +2365,12 @@ items:
     kind: blind
 - id: cy-3-1-s41
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
     text: 'A winery rates findings by this rule:'
@@ -2352,8 +2381,8 @@ items:
     - 'Moderate: one of those two, or it mainly lets someone learn about systems'
     - 'Low: hard to exploit, with little harm'
   - type: paragraph
-    text: Changing its tank temperatures needs the cellar key, a cable into the controller and knowledge of the
-      maker’s system. Done, it would spoil a year’s wine.
+    text: Changing the clock on a tank controller needs the cellar key, a cable into the controller and knowledge
+      of the maker’s system. Done, it would show the wrong time on one screen until staff reset it.
   stem:
   - type: paragraph
     text: How is it rated under this rule?
@@ -2362,32 +2391,32 @@ items:
     order: shuffle
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: 'Moderate: the harm is serious, but the work is hard'
-      feedback: One of the rule’s two conditions for High is met and the other is not.
+        text: 'High: the controller runs the tanks that hold a year’s wine'
+      feedback: The tanks matter, but this flaw reaches a clock display.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: 'High: a whole year’s wine would be lost'
-      feedback: The harm is serious, but High also needs the weakness to be easy to use.
+        text: 'Moderate: the harm is serious, but the work is hard'
+      feedback: A wrong time on a screen is not serious harm.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Low: the work is hard, and the harm stays in one cellar'
-      feedback: It is hard, but Low also needs little harm, and a year’s wine is not little.
+        text: 'Moderate: anyone in the cellar could do it in a minute'
+      feedback: It needs a key, a cable and knowledge of the maker’s system.
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: 'High: the controller has a port that takes a cable'
-      feedback: The port is behind a locked door and using it takes knowledge, so it is not easy.
+        text: 'Low: the work is hard, and the harm is slight'
+      feedback: Hard to exploit with little harm is the rule’s Low.
   explanation:
   - type: paragraph
-    text: Check ease and harm separately. Here they point different ways, which the rule puts in the middle.
+    text: Rate what this weakness does and what it takes, not how much the machine matters in general.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2451,11 +2480,12 @@ items:
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
-    text: A cinema’s scanner report says to update the ticket server. The update restarts the server and takes
-      half an hour. Tickets are sold from 6 to 10 each evening.
+    text: A cinema’s scanner report says to update the ticket server. The update restarts that server and takes
+      half an hour. The server checks tickets at the screen doors. Sales run on a provider’s service. Showings
+      start from 6 to 10 each evening.
   stem:
   - type: paragraph
     text: What would running the update at 7 this evening break?
@@ -2467,14 +2497,14 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Ticket sales, while the server restarts
-      feedback: The server is down for half an hour during selling time.
+        text: Ticket checks at the screen doors
+      feedback: The doors depend on the server that restarts.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Ticket sales from tomorrow, once it is updated
-      feedback: The outage lasts half an hour, not from then on.
+        text: Ticket sales while the server restarts
+      feedback: Sales run on the provider’s service, not this server.
     - id: c
       correct: false
       content:
@@ -2485,11 +2515,11 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The scanner’s report on the ticket server
+        text: The scanner’s report on the server
       feedback: The report is already written.
   explanation:
   - type: paragraph
-    text: A recommended fix can have a price, and the time it is applied sets how high.
+    text: Before changing a system, find out what depends on it, whatever its name suggests.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2502,14 +2532,20 @@ items:
   tags:
     lo:
     - 3.1.C
-    code: 1.C
+    code: 2.C
   passage:
   - type: paragraph
-    text: A scanner reports that a post office’s own counter camera may still accept the maker’s password. The
-      report says the scanner did not try to sign in.
+    text: 'A scanner reports on a post office’s cameras that may still accept the maker’s password:'
+  - type: list
+    style: unordered
+    items:
+    - 'counter camera: sign-in not tried'
+    - 'door camera: sign-in tried and refused'
+    - 'yard camera: sign-in tried and accepted'
+    - 'safe camera: not tried, and taken down last week'
   stem:
   - type: paragraph
-    text: The manager approves a test. Which would settle the doubt?
+    text: For which camera would a sign-in test settle an open doubt?
   answer:
     kind: choice
     order: shuffle
@@ -2518,29 +2554,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Trying the maker’s password on that camera
-      feedback: Only an attempt to sign in shows whether the password is accepted.
+        text: The counter camera
+      feedback: It is in use and nobody has tried the password.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Running the same scan on the camera again
-      feedback: The same scan would again stop short of signing in.
+        text: The door camera
+      feedback: The password was tried there and refused.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Checking that the camera’s picture still arrives
-      feedback: A working picture says nothing about which password it takes.
+        text: The yard camera
+      feedback: The password was accepted, so no doubt is left.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Reading the maker’s password off the label on that camera
-      feedback: The label shows the password it had when new, not whether it still takes it.
+        text: The safe camera
+      feedback: It is gone, so there is nothing to test.
   explanation:
   - type: paragraph
-    text: A scanner report can flag what it has not confirmed. Choose the check that tests the very thing in doubt.
+    text: A further check is worth making where the question is still open and the device still there.
   origin:
     kind: authored
     author: sonnet-5.6

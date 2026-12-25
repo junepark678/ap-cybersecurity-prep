@@ -785,21 +785,25 @@ def _exposure(printed):
 
 
 def _unlisted(printed):
-    """The log entry that no rule allows."""
+    """How many log entries no rule allows. Direction counts."""
     text = _words(printed)
-    rules = re.findall(r"(any host|dmz-web|staff) to (dmz-web|the database) on (\d+)", text)
+    hosts = r"(any host|council-web|freight-db|staff)"
+    rules = re.findall(hosts + r" to (council-web|freight-db) on (\d+)", text)
     (record,) = [b for b in printed.passage if b["type"] == "log"]
-    fits = []
-    for number, row in enumerate(record["rows"], 1):
+    unlisted = 0
+    for row in record["rows"]:
         source, target, port = re.fullmatch(r"(.+?) > (\S+) (\d+)", row["text"]).groups()
         source = "staff" if source == "staff PC" else source
-        target = "the database" if target == "database" else target
-        if not any(
-            rule in (source, "any host") and to == target and at == port for rule, to, at in rules
-        ):
-            fits.append(number)
-    (found,) = fits
-    return _option(printed, f"Entry {found}")
+        unlisted += not any(
+            held in (source, "any host") and to == target and at == port for held, to, at in rules
+        )
+    return str(unlisted)
+
+
+def _smallest_range(printed):
+    """The plan whose range for the kiosk holds the fewest devices."""
+    plan, _, _ = min(_cells(printed), key=lambda row: int(row[2]))
+    return _option(printed, f"Plan {plan}")
 
 
 CHECKS = {
@@ -808,5 +812,6 @@ CHECKS = {
     "s21": _neighbors,
     "s23": _overlap,
     "s26": _exposure,
+    "s31": _smallest_range,
     "s42": _unlisted,
 }

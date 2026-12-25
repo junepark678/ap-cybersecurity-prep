@@ -148,8 +148,8 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: 'A printer lowers its access point’s power. The report reads: front counter usable, sidewalk none. Its
-      staff also work in a back bindery. What does the report leave unshown?'
+    text: 'A print shop lowers its access point’s power. The report reads: front counter usable, sidewalk none.
+      Its staff also work in a back bindery. What does the report leave unshown?'
   - type: paragraph
     text: 1. Whether the sidewalk can still receive with a phone
   - type: paragraph

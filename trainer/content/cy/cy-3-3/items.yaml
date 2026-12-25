@@ -749,45 +749,52 @@ items:
   est_seconds: 40
   tags:
     lo:
-    - 3.3.A
+    - 3.3.B
     code: 2.A
   passage:
   - type: paragraph
-    text: A council’s design note says, “The public web server goes in the DMZ.”
+    text: 'A county office’s network plan lists four ranges:'
+  - type: list
+    style: unordered
+    items:
+    - '10.63.30.0/24: staff PCs'
+    - '10.63.31.0/24: payroll database'
+    - '10.63.32.0/24: permit web page for residents'
+    - '10.63.33.0/24: intranet web page for staff'
   stem:
   - type: paragraph
-    text: Which is another name for that DMZ?
+    text: Which range is the DMZ?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: A screened subnet
-      feedback: The two names describe the same zone between the public and the inside.
+        text: 10.63.30.0/24
+      feedback: Staff PCs take no connections from the public.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: A private internal network
-      feedback: The internal network is what the DMZ is kept apart from.
+        text: 10.63.31.0/24
+      feedback: A payroll database is kept well inside.
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: A staff VLAN
-      feedback: A staff VLAN groups workers’ ports. It is not where outsiders connect.
+        text: 10.63.32.0/24
+      feedback: Residents connect to it from outside, which is what a DMZ is for.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A port security zone
-      feedback: Port security is a limit on a switch port, not a zone.
+        text: 10.63.33.0/24
+      feedback: It is a web page, but staff alone use it, so it need not face the public.
   explanation:
   - type: paragraph
-    text: 'DMZ and screened subnet name one pattern: a filtered zone for services outsiders need.'
+    text: A DMZ, also called a screened subnet, holds what outsiders connect to.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -904,29 +911,26 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: In a public-facing segment, since strangers handle it
-      feedback: Anyone may tamper with it, so it should sit apart from what it has no need to reach.
+        text: In a segment of its own for public devices, since strangers handle it
+      feedback: Anyone may tamper with it, so it sits apart from what it has no need to reach.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: In the staff VLAN, because the theater owns it
-      feedback: Ownership does not make it safe. Passers-by handle it.
-      trap: public-need
+        text: In the staff VLAN, since staff restock and restart it
+      feedback: Looking after it does not make it safe. Passers-by handle it all day.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: In the payments segment, since it sells tickets
-      feedback: It needs the public ticket page, not the payment systems themselves.
-      trap: public-need
+        text: In the screened subnet beside the ticket page’s server, since the public uses both
+      feedback: That zone holds servers the public connects to. The kiosk is a device that connects out.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: In the records segment, where rules are strictest
-      feedback: That would put a machine anyone can touch next to the most sensitive data.
-      trap: public-need
+        text: In a segment of its own with no way out, since strangers handle it
+      feedback: It needs the public ticket page, so it has to be able to reach it.
   explanation:
   - type: paragraph
     text: Place a device by who can get at it and what it has to reach.
@@ -937,8 +941,8 @@ items:
     kind: blind
 - id: cy-3-3-s17
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.3.B
@@ -954,13 +958,13 @@ items:
     rows:
     - - '1'
       - '1'
-      - '1'
+      - '4'
     - - '2'
       - '2'
       - '2'
     - - '3'
       - '1'
-      - '4'
+      - '1'
     - - '4'
       - '3'
       - '2'
@@ -972,11 +976,11 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
         text: Port 1
-      feedback: One address against a limit of one is within it.
+      feedback: Four addresses have been seen and the limit is one.
     - id: b
       correct: false
       content:
@@ -984,11 +988,11 @@ items:
         text: Port 2
       feedback: Two addresses against a limit of two is within it.
     - id: c
-      correct: true
+      correct: false
       content:
       - type: paragraph
         text: Port 3
-      feedback: Four addresses have been seen and the limit is one.
+      feedback: One address against a limit of one is within it.
     - id: d
       correct: false
       content:
@@ -997,7 +1001,7 @@ items:
       feedback: Two addresses against a limit of three leaves room for one more.
   explanation:
   - type: paragraph
-    text: Compare the addresses seen with the limit on the same port.
+    text: Compare each port’s count with its own limit.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1006,19 +1010,20 @@ items:
     hook: cy.topic_3_3:s17
 - id: cy-3-3-s18
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.3.B
-    code: 2.A
+    code: 2.D
   passage:
   - type: paragraph
-    text: A print shop divides its network into segments with filtering between them. A worm lands on one design
-      PC.
+    text: A print shop puts its design PCs and the payroll PC in one segment, and the print server and office
+      PCs in another. A guest kiosk has a third. Filtering between segments lets the first one reach the print
+      server and nothing else outside it. A worm lands on a design PC.
   stem:
   - type: paragraph
-    text: How does the division help?
+    text: Which two can it reach over the network?
   answer:
     kind: choice
     order: shuffle
@@ -1027,30 +1032,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: It keeps the worm from reaching the other segments
-      feedback: Traffic that would carry the worm across is stopped at the boundary.
+        text: The payroll PC and the print server
+      feedback: The payroll PC shares its segment, and the filter lets it through to the print server.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: It removes the worm from the design PC that has it
-      feedback: A boundary does not clean an infected machine.
+        text: The payroll PC and the office PCs
+      feedback: The filter does not let the first segment reach the office PCs.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: It encrypts the files that the worm tries to read
-      feedback: Segmentation controls where traffic goes. It encrypts nothing.
+        text: The print server and the guest kiosk
+      feedback: Nothing lets the first segment reach the kiosk.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It keeps the worm from reaching the PC’s neighbors
-      feedback: Machines in one segment reach each other without crossing a boundary.
-      trap: wrong-crossing
+        text: The office PCs and the guest kiosk
+      feedback: Both sit across boundaries that do not let it through.
   explanation:
   - type: paragraph
-    text: A segment limits how far a breach spreads.
+    text: Count what shares the segment, whatever its job, and then what the filter lets through.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1066,41 +1070,50 @@ items:
     code: 2.A
   passage:
   - type: paragraph
-    text: A technician is asked what network segmentation means.
+    text: 'A firm splits its block into four subnets:'
+  - type: list
+    style: unordered
+    items:
+    - 'design: 10.63.20.0 to .31'
+    - 'office: 10.63.20.32 to .63'
+    - 'labs: 10.63.20.64 to .95'
+    - 'cameras: 10.63.20.96 to .127'
+  - type: paragraph
+    text: The front desk PC has the address 10.63.20.70.
   stem:
   - type: paragraph
-    text: Which is an example of it?
+    text: In which group’s subnet is it?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Splitting one network into parts with filtering between
-      feedback: Segmentation divides a larger network into smaller isolated portions.
+        text: design
+      feedback: That subnet ends at .31.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Adding a second password to each account
-      feedback: That changes how people sign in, not how the network is divided.
+        text: office
+      feedback: That subnet ends at .63.
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Encrypting the traffic on one shared network
-      feedback: Encrypted traffic still shares one network.
+        text: labs
+      feedback: 70 falls between 64 and 95.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Copying the files of each PC to a backup server
-      feedback: A backup copies data. It divides nothing.
+        text: cameras
+      feedback: That subnet starts at .96.
   explanation:
   - type: paragraph
-    text: To segment is to split.
+    text: A device’s subnet follows from its address, not from its name.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1113,44 +1126,65 @@ items:
   tags:
     lo:
     - 3.3.A
-    code: 2.C
+    code: 2.A
   passage:
   - type: paragraph
-    text: A clinic has a screened subnet and an internal network.
+    text: 'One switch’s ports:'
+  - type: table
+    columns:
+    - Port
+    - Device
+    - VLAN
+    rows:
+    - - '1'
+      - desk PC
+      - '10'
+    - - '2'
+      - card reader
+      - '20'
+    - - '3'
+      - camera
+      - '30'
+    - - '4'
+      - label printer
+      - '10'
+    - - '5'
+      - door panel
+      - '20'
   stem:
   - type: paragraph
-    text: How does the protection of the two usually compare?
+    text: Which device can the desk PC reach without passing a router?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: The screened subnet is the more exposed of the two
-      feedback: It accepts connections from the public, so it is kept apart from the inside.
+        text: The card reader
+      feedback: It is in VLAN 20, and the desk PC is in VLAN 10.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The internal network is the more exposed of the two
-      feedback: The public does not connect to it directly.
+        text: The camera
+      feedback: It is in VLAN 30.
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Both are equally exposed, as each sits behind a firewall
-      feedback: A firewall can apply very different rules to each.
+        text: The label printer
+      feedback: Both are in VLAN 10.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Neither is exposed, as each has its own address range
-      feedback: An address range protects nothing without rules, and the public reaches the screened subnet.
+        text: The door panel
+      feedback: It is in VLAN 20.
   explanation:
   - type: paragraph
-    text: Zones get different rules. The one that serves outsiders ranks lower in protection.
+    text: Devices in one VLAN reach each other on the switch. Traffic to another VLAN needs a router.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1163,11 +1197,11 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: A library’s flat network is split into two segments with nothing passing between them. A worm then takes
-      over the returns PC.
+    text: A library’s flat network is split into three segments with nothing passing between them. A worm then
+      takes over the returns PC.
   - type: table
     columns:
     - Device
@@ -1184,7 +1218,7 @@ items:
     - - study PC
       - public
     - - visitor access point
-      - public
+      - guest
   stem:
   - type: paragraph
     text: How many of the other listed devices can the worm still reach?
@@ -1199,12 +1233,12 @@ items:
     - value: '5'
       feedback: That is the count on the flat network, before the split.
     - value: '3'
-      feedback: That counts the returns PC itself, or the public devices, which it cannot reach.
+      feedback: That counts the returns PC itself.
     - value: '0'
       feedback: Devices in one segment still reach each other.
   explanation:
   - type: paragraph
-    text: Only the devices sharing the desk segment are still within reach.
+    text: 'It reaches the other devices of its own segment: the loans server and the label printer.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1218,14 +1252,22 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: A faulty card in a lab PC floods the lab subnet with traffic meant for that subnet. A router separates
-      the lab from the office subnet.
+    text: 'A faulty card in lab-pc-14 floods its own subnet. The block has two subnets with a router between:
+      10.63.20.0 to .127, and .128 to .255.'
+  - type: list
+    style: unordered
+    items:
+    - 'lab-pc-14: .14'
+    - 'lab-pc-15: .142'
+    - 'office-2: .90'
+    - 'studio-1: .200'
+    - 'office-3: .180'
   stem:
   - type: paragraph
-    text: What do the office PCs find?
+    text: Which of these PCs also receives the flood?
   answer:
     kind: choice
     order: shuffle
@@ -1234,29 +1276,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Their subnet carries on, as the flood stays in the lab
-      feedback: Local traffic is kept within its subnet.
+        text: office-2
+      feedback: Its address is in the same subnet as the faulty PC’s.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Their subnet is flooded too, as the router copies it on
-      feedback: Traffic meant for the lab subnet is not sent into the office subnet.
+        text: lab-pc-15
+      feedback: Its name says lab, but .142 is in the other subnet.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Their addresses change, as the lab’s are in use
-      feedback: A flood does not hand out new addresses.
+        text: studio-1
+      feedback: .200 is in the other subnet.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Their link to the router is cut by the lab’s VLAN
-      feedback: Nothing cuts the office’s link.
+        text: office-3
+      feedback: Its name is like office-2’s, but .180 is in the other subnet.
   explanation:
   - type: paragraph
-    text: Dividing a network keeps trouble in one part from spreading to the others.
+    text: A flood stays in its subnet, and the address says which subnet that is.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1338,45 +1380,46 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: To save a firewall zone, an archery club proposes to move its public website server onto the internal
-      network with the members’ database.
+    text: An archery club moves its public website server from the screened subnet onto the internal segment where
+      the score PC is. The members’ database, the door panel and the card terminals each have their own segment,
+      which the score PC’s segment may not reach.
   stem:
   - type: paragraph
-    text: What would the move put at risk?
+    text: Which can a break-in on the website now reach directly?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
-      content:
-      - type: paragraph
-        text: An intruder on the website would sit beside the database
-      feedback: Nothing would filter traffic between a server the public reaches and the records.
-    - id: b
       correct: false
       content:
       - type: paragraph
-        text: The website would become unreachable to the public
-      feedback: It can still be published from the inside. The harm is to what is next to it.
+        text: The members’ database
+      feedback: It is in its own segment, which this one may not reach.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The score PC
+      feedback: It now shares a segment with the public web server.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The database would start to answer requests from the public
-      feedback: The move places the two together. It does not publish the database.
+        text: The door panel
+      feedback: It is in its own segment, which this one may not reach.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The database’s addresses would change to public ones
-      feedback: Moving a server into the network does not give its neighbors new addresses.
+        text: The card terminals
+      feedback: They are in their own segment, which this one may not reach.
   explanation:
   - type: paragraph
-    text: A public service is the likeliest to be attacked, so what it can reach matters.
+    text: A server the public reaches exposes whatever shares its segment.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1396,13 +1439,17 @@ items:
   - type: log
     rows:
     - n: 1
-      text: 'port 7: port security, limit 1'
+      text: 'port 7: port security, limit 2'
     - n: 2
       text: 'port 7: learned ..:3c'
     - n: 3
       text: 'port 7: second address ..:9a'
     - n: 4
-      text: 'port 7: frame from ..:9a dropped'
+      text: 'port 7: learned ..:9a'
+    - n: 5
+      text: 'port 7: third address ..:1f'
+    - n: 6
+      text: 'port 7: frame from ..:1f dropped'
   stem:
   - type: paragraph
     text: What do these lines show?
@@ -1411,32 +1458,32 @@ items:
     order: shuffle
     options:
     - id: a
-      correct: true
-      content:
-      - type: paragraph
-        text: A second address turned up on port 7 and was refused
-      feedback: The limit is one, a second source appeared and its frame was dropped.
-    - id: b
       correct: false
       content:
       - type: paragraph
-        text: A second address turned up on port 7 and was learned
-      feedback: The last line shows the frame dropped.
+        text: The second address on port 7 was refused
+      feedback: 'The second was learned: the limit is two.'
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The third address on port 7 was refused
+      feedback: Two were learned, and the next one went past the limit.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: An intruder on port 7 read the frames of other ports
-      feedback: Nothing shows other ports’ traffic reaching port 7.
+        text: Port 7 was moved into another VLAN
+      feedback: No line concerns a VLAN.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Someone moved port 7 into a different VLAN
-      feedback: No line concerns a VLAN.
+        text: Port 7 was switched off altogether
+      feedback: One frame was dropped, and no line shuts the port.
   explanation:
   - type: paragraph
-    text: The log records an address count, not who was there or why.
+    text: Read the limit first, then count the addresses against it.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1458,11 +1505,11 @@ items:
     - Zone
     - Who may connect
     rows:
-    - - notice board
+    - - bulletin board
       - 3 managers
     - - ticket site
       - anyone on the internet
-    - - camera store
+    - - camera server
       - 40 staff
     - - schedule and pay
       - 40 staff, 12 agency
@@ -1477,26 +1524,26 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Ticket site, schedule and pay, camera store, notice board
+        text: Ticket site, schedule and pay, camera server, bulletin board
       feedback: The public, then 52 people, then 40, then 3.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Ticket site, notice board, camera store, schedule and pay
-      feedback: The notice board takes 3 people, the fewest of all.
+        text: Ticket site, camera server, schedule and pay, bulletin board
+      feedback: Schedule and pay takes 52 people, more than the camera server’s 40.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Schedule and pay, ticket site, camera store, notice board
-      feedback: Anyone on the internet is a wider set than 52 named people.
+        text: Bulletin board, camera server, schedule and pay, ticket site
+      feedback: That runs from least exposed to most.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Ticket site, camera store, schedule and pay, notice board
-      feedback: Schedule and pay takes 52 people, more than the camera store’s 40.
+        text: Schedule and pay, camera server, ticket site, bulletin board
+      feedback: That ranks by how much the name seems to matter. Anyone on the internet is the widest set.
   explanation:
   - type: paragraph
     text: Count who may connect to each zone, and ignore how important its name sounds.
@@ -1513,11 +1560,11 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.A
+    code: 2.D
   passage:
   - type: paragraph
-    text: A review flags that a charity’s donation page server sits in a zone with looser rules than the office.
-      The server is in the screened subnet. It may open no new connection inward.
+    text: A review flags a charity’s donation page server. It is in the screened subnet, and its rules let it
+      open connections to any internal address.
   stem:
   - type: paragraph
     text: What should the charity do about the flag?
@@ -1529,20 +1576,20 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: 'Nothing: a screened subnet is meant to be more exposed'
-      feedback: The public has to reach the page, and the server cannot open a way inward.
+        text: Stop the server from opening connections to the inside
+      feedback: A taken-over public server would otherwise have a way in.
     - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: a screened subnet is meant to be more exposed'
+      feedback: Exposed to the public, yes. It is not meant to open every way inward.
+    - id: c
       correct: false
       content:
       - type: paragraph
         text: Move the server to the office network for its rules
       feedback: That would put a public service beside the office machines.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: 'Nothing: the office’s stricter rules cover the server too'
-      feedback: The server is in the screened subnet, under that zone’s rules.
     - id: d
       correct: false
       content:
@@ -1551,7 +1598,7 @@ items:
       feedback: The public is who the page is for.
   explanation:
   - type: paragraph
-    text: A less protected zone for public services is the design working.
+    text: A screened subnet takes connections from outside and is held back from the inside.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1616,46 +1663,46 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: A gym splits its network into a member segment and a register segment. The router passes any traffic
-      between them, and each gets the same switch settings. The manager calls the register segment “the secure
-      zone”.
+    text: A gym’s register segment has its own address range, and the router passes it payment traffic alone.
+      Its switch ports take any device, and two of its jacks are in the lobby. The manager calls it the secure
+      zone.
   stem:
   - type: paragraph
-    text: What is wrong with that name?
+    text: Which change would it most need to earn that name?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
-      content:
-      - type: paragraph
-        text: It has no stricter rules or controls than the member side
-      feedback: Zones of higher security come from different policies and controls.
-    - id: b
       correct: false
       content:
       - type: paragraph
-        text: It has no address range that is separate from the members’
-      feedback: Separate ranges alone would not make it stricter.
+        text: Have the router pass payment traffic alone into it
+      feedback: The router does that already.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Have its switch ports accept the listed registers alone
+      feedback: Anyone at a lobby jack is otherwise inside the zone, past the router’s filter.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: It has no web server that the public can connect to
-      feedback: A public server would be a reason for a less protected zone.
+        text: Give it an address range that no other segment uses
+      feedback: It has a range of its own already.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It has no port that is free for a further register
-      feedback: Spare ports have no bearing on how strongly a zone is protected.
+        text: Move the gym’s public web page into it
+      feedback: That would bring the public into the zone.
   explanation:
   - type: paragraph
-    text: A segment becomes a higher security zone by being treated more strictly.
+    text: A zone is as strict as the weakest way into it, and a jack is a way in.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1668,11 +1715,11 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.C
+    code: 2.D
   passage:
   - type: paragraph
-    text: A garage moves its door cameras to their own VLAN. The router passes nothing between that VLAN and the
-      office. The front desk PC used to show the live picture.
+    text: A school moves its printers to their own VLAN. The router passes print jobs between the VLANs. Until
+      now each PC found the printers by a broadcast, and a broadcast stays inside its VLAN.
   stem:
   - type: paragraph
     text: What does the change break?
@@ -1684,30 +1731,30 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The desk PC’s view of the cameras
-      feedback: The picture has to cross from one VLAN to the other, and nothing passes.
+        text: The PCs’ finding of the printers by themselves
+      feedback: The broadcast no longer reaches the printers’ VLAN, so each printer has to be set by its address.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The cameras’ link to one another
-      feedback: The cameras share a VLAN, so they still reach each other.
-      trap: wrong-crossing
+        text: The PCs’ sending of print jobs
+      feedback: The router passes print jobs across.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The desk PC’s link to the office
-      feedback: The desk PC stays in the office VLAN.
+        text: The printers’ link to one another
+      feedback: The printers share a VLAN and still reach each other.
+      trap: wrong-crossing
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The cameras’ supply of power
-      feedback: A VLAN is a logical group. It does not change wiring or power.
+        text: The PCs’ link to the internet
+      feedback: Nothing about the printers’ VLAN lies on that path.
   explanation:
   - type: paragraph
-    text: Isolation stops wanted crossings too, until each one needed is permitted.
+    text: What travels by broadcast stops at the VLAN’s edge, even where other traffic is routed across.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1720,70 +1767,86 @@ items:
   tags:
     lo:
     - 3.3.A
-    code: 2.B
+    code: 2.A
   passage:
   - type: paragraph
-    text: A dance school’s lobby jacks and office jacks are on one switch. Lobby visitors must not exchange traffic
-      directly with office PCs, and no new cable or switch can be added.
+    text: 'A hotel lobby’s kiosk may be taken over. Four address plans for the same 120 devices:'
+  - type: table
+    columns:
+    - Plan
+    - Ranges
+    - In kiosk’s range
+    rows:
+    - - J
+      - '1'
+      - '120'
+    - - K
+      - '2'
+      - '60'
+    - - L
+      - '2'
+      - '10'
+    - - M
+      - '6'
+      - '20'
   stem:
   - type: paragraph
-    text: Which change does this?
+    text: Which plan leaves the fewest other devices in the kiosk’s range?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Put the lobby ports and office ports in separate VLANs
-      feedback: A VLAN separates devices that share one switch.
+        text: Plan J
+      feedback: The kiosk would share one range with 119 others.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Give the lobby devices addresses from a separate range
-      feedback: On one VLAN a device can change its address and be a neighbor again.
-      trap: mixed-tools
+        text: Plan K
+      feedback: That leaves 59 others beside the kiosk.
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Limit each lobby port to one hardware address
-      feedback: A visitor’s one device would still reach the office PCs.
-      trap: mixed-tools
+        text: Plan L
+      feedback: That leaves 9 others beside the kiosk.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Move the office PCs into a screened subnet
-      feedback: That zone is for public services, and it would expose the office.
+        text: Plan M
+      feedback: It has the most ranges, but the kiosk’s own holds 20.
   explanation:
   - type: paragraph
-    text: Pick the tool that separates devices on a shared switch.
+    text: What counts is the size of the range the kiosk is in, not the number of ranges.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: cy.topic_3_3:s31
 - id: cy-3-3-s32
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 3.3.B
-    code: 2.B
+    code: 2.D
   passage:
   - type: paragraph
-    text: A sports hall fixes first whichever gap lets the public’s devices reach payment systems.
+    text: A gym fixes first whichever gap lets the public’s devices reach payment systems.
   - type: list
     style: ordered
     items:
     - Office PCs and printers share a VLAN
-    - Guest Wi-Fi can reach the card terminals
-    - A desk port allows 10 addresses for one PC
     - Cameras can reach the office printers
+    - A desk port allows 10 addresses for one PC
+    - Guest Wi-Fi can reach the card terminals
   stem:
   - type: paragraph
     text: Which gap comes first?
@@ -1798,11 +1861,11 @@ items:
         text: Gap 1
       feedback: Neither side of that pair is the public or a payment system.
     - id: b
-      correct: true
+      correct: false
       content:
       - type: paragraph
         text: Gap 2
-      feedback: It joins the public’s devices to the payment systems.
+      feedback: Cameras are not the public’s devices, and printers take no payments.
     - id: c
       correct: false
       content:
@@ -1810,14 +1873,14 @@ items:
         text: Gap 3
       feedback: It weakens flood protection on one desk, away from the public.
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
         text: Gap 4
-      feedback: Cameras are not the public’s devices and printers take no payments.
+      feedback: It joins the public’s devices to the payment systems.
   explanation:
   - type: paragraph
-    text: Read the rule of priority and find the gap that matches both of its ends.
+    text: 'Apply the rule: the public on one side, payments on the other.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1887,14 +1950,14 @@ items:
   tags:
     lo:
     - 3.3.B
-    code: 2.A
+    code: 2.D
   passage:
   - type: paragraph
-    text: A bakery’s oven sensors run old software that gets no updates. The bakery puts them in their own segment,
-      apart from the office, with filtering between.
+    text: A bakery’s oven sensors send readings to one server and do nothing else. The office browses, mails and
+      prints. Each gets its own segment and its own rules.
   stem:
   - type: paragraph
-    text: What is the main gain?
+    text: Which rule can the sensors’ segment have that the office could not work under?
   answer:
     kind: choice
     order: shuffle
@@ -1903,30 +1966,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: A break-in on a sensor is held away from the office
-      feedback: The weak devices are contained, so their flaws are less of a way to the rest.
+        text: Allow new connections out to the readings server and no other
+      feedback: The sensors need that one path. The office would lose mail, browsing and printing.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: A break-in on a sensor is ruled out
-      feedback: The sensors keep their old software and can still be attacked.
+        text: Refuse each new connection coming in from the internet
+      feedback: The office can work under that too.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The sensors’ old software gets updated
-      feedback: A boundary changes no software.
+        text: Allow new connections out to web and mail servers and no other
+      feedback: That suits an office better than sensors, which need their readings server.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A break-in on one sensor is held away from the other sensors
-      feedback: The sensors share the segment, so it does not part them.
-      trap: wrong-crossing
+        text: Record each connection that the firewall refuses
+      feedback: Recording stops no one from working.
   explanation:
   - type: paragraph
-    text: 'Segmentation is for containment: it limits what a weak device can lead to.'
+    text: Different zones can have different rules because their devices need different things.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1942,8 +2004,8 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A council moves its forms website into a screened subnet that may open no connection inward. The site
-      has a flaw in its upload form.
+    text: A county office moves its forms website into a screened subnet that may open no connection inward. The
+      site has a flaw in its upload form.
   stem:
   - type: paragraph
     text: What can an attacker on the internet still do?
@@ -2040,15 +2102,16 @@ items:
   est_seconds: 90
   tags:
     lo:
-    - 3.3.A
-    code: 2.B
+    - 3.3.B
+    code: 2.D
   passage:
   - type: paragraph
-    text: 'A garden club’s shop: the public orders on a web page, the page reads stock levels from a database,
-      and two staff edit that database from the office.'
+    text: A garden club’s public web page sits in a screened subnet, which may open no connection inward. The
+      page shows stock levels from a database that also holds members’ addresses and has to stay on the internal
+      network.
   stem:
   - type: paragraph
-    text: Which layout fits?
+    text: Which design gets the levels to the page and breaks neither condition?
   answer:
     kind: choice
     order: shuffle
@@ -2057,29 +2120,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Web page in the screened subnet, database inside
-      feedback: Outsiders reach the page alone, and the database stays where the public does not connect.
+        text: The database sends the levels out to the web server each hour
+      feedback: The connection is opened from inside, which the rule allows, and the database stays where it is.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Web page and database both in the screened subnet
-      feedback: The public does not connect to the database, so it need not be exposed.
+        text: The web server asks the database for the levels each hour
+      feedback: That is a connection opened inward from the screened subnet.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Database in the screened subnet, web page inside
-      feedback: That exposes the database and hides the service the public needs.
+        text: The database moves into the screened subnet beside the page
+      feedback: No inward connection is needed then, but the members’ addresses would sit where the public reaches.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Web page and database both in the office VLAN
-      feedback: It places a public service among the staff machines.
+        text: The web page moves to the internal network beside the database
+      feedback: The public would then connect into the internal network.
   explanation:
   - type: paragraph
-    text: Place each system by who has to reach it, even when two of them work together.
+    text: Which side opens a connection decides what a one-way rule allows.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2087,15 +2150,15 @@ items:
     kind: blind
 - id: cy-3-3-s38
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.3.A
     code: 2.C
   passage:
   - type: paragraph
-    text: A café’s guest Wi-Fi is VLAN 40 with 10.63.40.0/24. Its registers are VLAN 30 with 10.63.30.0/24. A
+    text: A cafe’s guest Wi-Fi is VLAN 40 with 10.63.40.0/24. Its registers are VLAN 30 with 10.63.30.0/24. A
       guest gives their phone the address 10.63.30.250. The port and VLAN stay as they were.
   stem:
   - type: paragraph
@@ -2145,16 +2208,17 @@ items:
   tags:
     lo:
     - 3.3.A
-    code: 2.B
+    code: 2.A
   passage:
   - type: paragraph
-    text: A museum’s gallery PCs, guides’ tablets and registers sit on two floors. The registers handle cards.
-      Guides’ tablets and gallery PCs need the exhibit server. One switch serves both floors.
+    text: A museum’s gallery PCs, guides’ tablets and registers sit on two floors. The tablets take the card payments,
+      and the registers take cash. The gallery PCs and registers need the exhibit server. One switch serves both
+      floors.
   - type: list
     style: unordered
     items:
-    - 'Ground floor: 2 gallery PCs, 1 register'
-    - 'First floor: 2 gallery PCs, 1 register, 4 tablets'
+    - 'First floor: 2 gallery PCs, 1 register'
+    - 'Second floor: 2 gallery PCs, 1 register, 4 tablets'
   stem:
   - type: paragraph
     text: Which grouping into VLANs fits?
@@ -2166,29 +2230,29 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Registers in one, gallery PCs and tablets in another
-      feedback: Devices that need the same things and carry the same risk go together.
+        text: Tablets in one, gallery PCs and registers in another
+      feedback: The tablets carry the card data, and the rest need the same server.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Ground floor in one, first floor in another
-      feedback: Each floor would sregister put a register beside the gallery PCs.
+        text: Registers in one, gallery PCs and tablets in another
+      feedback: The registers hold no card data here. The tablets would sit beside the gallery PCs.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Registers and gallery PCs in one, tablets in another
-      feedback: The registers would share a segment with machines that have no need of them.
+        text: First floor in one, second floor in another
+      feedback: The second floor would put the tablets beside the gallery PCs.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: PCs in one, tablets in a second, one register with each
-      feedback: That splits the registers and leaves card data beside other devices.
+        text: Registers and tablets in one, gallery PCs in another
+      feedback: The registers need the server that the gallery PCs use, and they take no cards.
   explanation:
   - type: paragraph
-    text: Group by what devices need to reach and what would follow if one were taken, not by where they sit.
+    text: Group by what a device handles and needs, not by its name or its floor.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2204,7 +2268,7 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: 'A community hall will move one group a night to its own segment. Its rule: what the public can touch
+    text: 'A community center will move one group a night to its own segment. Its rule: what the public can touch
       goes first, then what handles cards, then the rest.'
   - type: list
     style: unordered
@@ -2254,8 +2318,8 @@ items:
     kind: blind
 - id: cy-3-3-s41
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.3.B
@@ -2263,10 +2327,10 @@ items:
   passage:
   - type: paragraph
     text: A clinic’s DMZ sits behind a firewall that lets the internet reach its appointment page. A colleague
-      says, “It is behind a firewall, so it is as safe as the internal network.”
+      says, “It is behind a firewall, but it is not as safe as the internal network.”
   stem:
   - type: paragraph
-    text: What is wrong with that?
+    text: Which fact bears the colleague out?
   answer:
     kind: choice
     order: shuffle
@@ -2313,52 +2377,42 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: 'A shop’s rules allow these new connections and deny others: any host to dmz-web on 443; dmz-web to
-      the database on 5432; staff to the database on 443. A log of accepted connections:'
+    text: 'A shop’s rules allow these new connections and deny others: any host to council-web on 443; council-web
+      to freight-db on 1433; staff to freight-db on 443. A log of accepted connections:'
   - type: log
     rows:
     - n: 1
-      text: guest PC > dmz-web 443
+      text: guest PC > council-web 443
     - n: 2
-      text: dmz-web > database 5432
+      text: council-web > freight-db 1433
     - n: 3
-      text: staff PC > database 443
+      text: freight-db > council-web 1433
     - n: 4
-      text: dmz-web > database 22
+      text: staff PC > freight-db 443
+    - n: 5
+      text: guest PC > freight-db 443
+    - n: 6
+      text: staff PC > council-web 443
   stem:
   - type: paragraph
-    text: Which entry shows the segmentation not working as written?
+    text: How many of these entries does no rule allow?
   answer:
-    kind: choice
-    order: fixed
-    options:
-    - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: Entry 1
-      feedback: Any host may reach dmz-web on 443, guests included.
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: Entry 2
-      feedback: The website’s own database connection is allowed.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Entry 3
-      feedback: Staff may reach the database on 443.
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: Entry 4
-      feedback: No rule lets dmz-web reach the database on 22.
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      feedback: The third row has the right hosts and port in the wrong direction.
+    - value: '3'
+      feedback: 'Staff may reach council-web on 443: the first rule says any host.'
+    - value: '0'
+      feedback: The guest PC has no rule to freight-db, and freight-db has none to open.
   explanation:
   - type: paragraph
-    text: 'Check each entry against the rules in full: source, target and port.'
+    text: The third row turns an allowed pair round, and the fifth is a guest reaching the database.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2426,8 +2480,8 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A surveying firm has guest, office and server segments. Guests reach the internet alone. Office PCs
-      reach the internet and the file server.
+    text: A surveying firm has guest, office and server segments. Guests reach the internet and nothing else.
+      Office PCs reach the internet and the file server, and no other segment.
   stem:
   - type: paragraph
     text: Which incident would this division do least to stop?
@@ -2458,7 +2512,7 @@ items:
       content:
       - type: paragraph
         text: An office PC’s worm scans for the guests’ phones
-      feedback: Office PCs reach the internet and the file server, so the scan does not cross to guests.
+      feedback: Office PCs reach no other segment, so the scan does not cross to the guests.
   explanation:
   - type: paragraph
     text: A boundary stops traffic that has to cross it. It does little against harm along a path the rules allow.
