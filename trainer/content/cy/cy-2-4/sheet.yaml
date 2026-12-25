@@ -31,6 +31,71 @@ worked:
     why: If it is that worker, they have no permission to enter.
   answer:
   - {type: paragraph, text: Someone checks who is at the door and acts on what they find}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'A school wants staff to be told the moment anyone moves in its chemical store after hours. Nobody is on site then. Which method does that?'}
+  - {type: paragraph, text: 1. A motion sensor that sends an alert}
+  - {type: paragraph, text: 2. A camera that records for later viewing}
+  - {type: paragraph, text: 3. A teacher who works beside the store by day}
+  - {type: paragraph, text: 4. A guard posted at the school gate by day}
+  steps:
+  - do:
+    - {type: paragraph, text: Note when the notice is wanted and who is there.}
+    why: After hours, with nobody on site. A teacher or a day guard has gone home.
+  - do:
+    - {type: paragraph, text: Ask who learns of the movement at the time.}
+    why: A recording waits to be watched. A sensor alert reaches staff as the movement happens.
+  answer:
+  - {type: paragraph, text: 1. A motion sensor that sends an alert}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A rare book room has one door and a barred window. The library wants to see who takes a volume out. Where should its one camera go?'}
+  - {type: paragraph, text: '1. High inside the room, facing the door and the hands of people leaving'}
+  - {type: paragraph, text: '2. On the window wall, facing out at the street below'}
+  - {type: paragraph, text: '3. In the busy lobby, facing the front desk'}
+  - {type: paragraph, text: '4. Low beside the door, within reach, facing the shelves'}
+  steps:
+  - do:
+    - {type: paragraph, text: Find the way a volume leaves.}
+    why: The window is barred, so it goes out through the door.
+  - do:
+    - {type: paragraph, text: Check what each view would show and who can reach the camera.}
+    why: The view has to catch the person and what they carry, from a place that is hard to disturb.
+  answer:
+  - {type: paragraph, text: '1. High inside the room, facing the door and the hands of people leaving'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A lab logs each badge in and out. At 18:00 the log shows badge 9 still inside. The camera shows that at 17:10 the holders of badges 7 and 9 left together while only badge 7 was read. Which statement do these records support?'}
+  - {type: paragraph, text: 1. The holder of badge 9 left at 17:10 without a read}
+  - {type: paragraph, text: 2. The holder of badge 9 is still in the lab}
+  - {type: paragraph, text: 3. Badge 7 was used by the holder of badge 9}
+  - {type: paragraph, text: 4. The reader failed to record anyone leaving}
+  steps:
+  - do:
+    - {type: paragraph, text: Say what the log counts.}
+    why: It counts badge reads, not people. A person who leaves behind another adds no line.
+  - do:
+    - {type: paragraph, text: Put the camera beside it.}
+    why: It shows both people going out on one read, so the log is out of date about one of them.
+  answer:
+  - {type: paragraph, text: 1. The holder of badge 9 left at 17:10 without a read}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A music shop’s cameras record day and night, and nobody watches them. A break-in was found the next morning, with clear footage of it. Which addition would let someone act during the next one?'}
+  - {type: paragraph, text: 1. A motion sensor that alerts an on-call worker after closing}
+  - {type: paragraph, text: 2. A second camera that records the same floor}
+  - {type: paragraph, text: 3. A recorder that keeps the footage for a month}
+  - {type: paragraph, text: 4. A brighter light over the shop’s front camera}
+  steps:
+  - do:
+    - {type: paragraph, text: Name what the present setup already does well.}
+    why: It recorded the break-in clearly. Investigating afterward is covered.
+  - do:
+    - {type: paragraph, text: Name what is missing.}
+    why: Nobody learned of it in time. Only something that tells a person at the time changes that.
+  answer:
+  - {type: paragraph, text: 1. A motion sensor that alerts an on-call worker after closing}
 traps:
 - {id: recorded-not-seen, wrong: Treating a recording or a later report as a warning., right: 'Ask who learns of it, and when.'}
 - {id: more-than-shown, wrong: Reading more into an alarm or a log row than it records., right: 'Say what was detected, then check what caused it and whether it fits the rest of the facts.'}

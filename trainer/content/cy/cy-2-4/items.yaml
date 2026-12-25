@@ -482,3 +482,1407 @@ items:
   - {type: paragraph, text: 'Line up route and time together. A fitting badge read is a lead to follow, not proof of who carried the bag.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-2-4-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A gallery wants someone at its side door who can question a stranger and turn them back on the spot.'}
+  stem:
+  - {type: paragraph, text: 'Which detection method does that?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A security guard posted at the door'}
+      feedback: 'A guard can notice and also step in.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A recording camera above the door'}
+      feedback: 'A camera keeps images. It cannot question anyone.'
+      trap: recorded-not-seen
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A motion sensor inside the door'}
+      feedback: 'A sensor signals movement and cannot turn anyone back.'
+      trap: recorded-not-seen
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A sensor that times how long the door is open'}
+      feedback: 'A timer records the opening after the person is through.'
+      trap: recorded-not-seen
+  explanation:
+  - {type: paragraph, text: 'A guard responds to something suspicious in the area being watched.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A brewer sees a stranger in coveralls trying the server closet and phones security. No alarm has sounded and nobody was watching a screen.'}
+  stem:
+  - {type: paragraph, text: 'Which detection method noticed the stranger?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'An employee who works there'}
+      feedback: 'Staff who know a space are often the first to notice someone out of place.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A security guard on patrol'}
+      feedback: 'Security learned of it from the brewer’s call.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A camera watched live'}
+      feedback: 'Nobody was watching a screen.'
+      trap: recorded-not-seen
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A motion sensor'}
+      feedback: 'No alarm sounded.'
+  explanation:
+  - {type: paragraph, text: 'Employees, guards, cameras and motion sensors are the four detection methods.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A camera records a shop’s stockroom at night. Nobody watches the feed, and no alert is set. Stock goes missing on Tuesday night.'}
+  stem:
+  - {type: paragraph, text: 'What does the camera give the owner?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Footage to search once the loss is found'}
+      feedback: 'A recording serves the investigation after the event.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A warning while the thief was still inside'}
+      feedback: 'No person or software was watching.'
+      trap: recorded-not-seen
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A barrier that stopped part of the theft'}
+      feedback: 'A camera does not stop anyone.'
+      trap: recorded-not-seen
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The thief’s name from the badge used'}
+      feedback: 'A camera records images, not badge reads.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'Recording saves images for later. Monitoring is what lets someone act during the event.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.A]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'One guard watches sixteen screens at a museum. A visitor slipped into the archive at the busiest hour. The recording shows it, and nobody saw it happen. A trustee says, “The camera failed.”'}
+  stem:
+  - {type: paragraph, text: 'What is the best answer to the trustee?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The camera did its part: one person cannot follow sixteen screens'}
+      feedback: 'The recording shows the visit. The gap was in the watching.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The camera did its part: a guard is not there to watch the feed'}
+      feedback: 'Watching is how a feed gives a warning at the time.'
+      trap: recorded-not-seen
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The camera failed: its view did not take in the archive'}
+      feedback: 'The recording shows the visit, so the view took it in.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The camera failed: its images were lost before review'}
+      feedback: 'The recording is there to be seen.'
+  explanation:
+  - {type: paragraph, text: 'A camera is most useful when its feed is both recorded and watched.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A firm wants an alarm when someone who is not on its staff list walks into the records room, including someone who carries a staff badge.'}
+  stem:
+  - {type: paragraph, text: 'Which setup gives that alarm?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A camera with face recognition matched to the staff list'}
+      feedback: 'It compares the face of the person entering, whatever badge they carry.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A card reader that refuses badges that are not on the list'}
+      feedback: 'A staff badge in a stranger’s hand is on the list.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A recording camera that staff review at the end of the week'}
+      feedback: 'It gives no alarm at the time.'
+      trap: recorded-not-seen
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A motion sensor in the records room that alerts on movement'}
+      feedback: 'It signals movement and does not say whose.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'Face recognition can turn a camera view into an alarm about who has entered.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.A]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'An employee reports a stranger in the server closet. The front desk replies, “That is the vending contractor, signed in at noon for the machines in the lobby.”'}
+  stem:
+  - {type: paragraph, text: 'What should security do now?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Go to them: the sign-in was for a different area'}
+      feedback: 'The visit is genuine, but it does not cover the server closet.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Leave them be: they signed in at the front desk'}
+      feedback: 'A sign-in for the lobby does not permit the server closet.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Leave them be: machine contractors work indoors'}
+      feedback: 'Their work is at the lobby machines.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Go to the employee: reporting visitors wastes time'}
+      feedback: 'Reporting a stranger is the right habit, and here it found a problem.'
+  explanation:
+  - {type: paragraph, text: 'An unfamiliar face is a reason to check permission, including where that permission applies.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A tool store has tall racks. A camera sees the aisle at the front, and a few mechanics work behind the racks all day.'}
+  stem:
+  - {type: paragraph, text: 'Who or what is most likely to notice a stranger behind the racks?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The mechanics who work back there'}
+      feedback: 'They are present where the camera cannot see and know who belongs.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The camera that faces the front aisle'}
+      feedback: 'The racks block its view.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The guard at the building’s front door'}
+      feedback: 'The guard’s post does not look behind the racks.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A motion sensor in the front aisle'}
+      feedback: 'It would not sense movement hidden behind the racks.'
+  explanation:
+  - {type: paragraph, text: 'The people who work in an area can be its detection method where other methods cannot see.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A guard watches the feed outside a payroll office. Cleaners work from 18:00 to 20:00, a clerk stays until 21:00 on Fridays, and a guard walks by at 22:00 each night.'}
+  stem:
+  - {type: paragraph, text: 'Which sight most calls for the watching guard to act?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A cleaner trying the office door on Monday at 21:30'}
+      feedback: 'Cleaning ended at 20:00, so nothing explains this visit.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A cleaner trying the office door on Friday at 19:30'}
+      feedback: 'That is within the cleaners’ hours.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A clerk trying the office door on Friday at 20:30'}
+      feedback: 'The clerk stays until 21:00 on Fridays.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A guard trying the office door on Monday at 22:00'}
+      feedback: 'That is the nightly walk.'
+  explanation:
+  - {type: paragraph, text: 'Something suspicious in the watched area is what prompts a guard to respond.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.A]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'A bakery’s cameras record continuously and keep the footage for 24 hours, then record over it. The bakery closes Saturday noon. On Monday at 08:00 a broken office drawer is found.'}
+  stem:
+  - {type: paragraph, text: 'What is the weakness in this setup?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Footage from most of the closed weekend is already gone'}
+      feedback: 'Only the past day survives, and the drawer may have been broken on Saturday.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The cameras cannot record while the building is closed'}
+      feedback: 'They record continuously.'
+      trap: recorded-not-seen
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Recorded footage is no help once a theft has happened'}
+      feedback: 'Investigating afterward is exactly what a recording serves.'
+      trap: recorded-not-seen
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Footage from Sunday morning onward has been erased'}
+      feedback: 'Sunday morning is within the past 24 hours on Monday at 08:00.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'A recording helps an investigation only if it still exists when the loss is found.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s21
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A stockroom has one door. A manager wants to see who leaves carrying boxes.'}
+  stem:
+  - {type: paragraph, text: 'Where should the one camera point?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'At the stockroom door, from where hands show'}
+      feedback: 'Everyone leaving passes there, and the view shows what is carried.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'At the far shelves, from above the door'}
+      feedback: 'It would see the stock and miss people going out.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'At the street, from the front of the shop'}
+      feedback: 'The street view does not show the stockroom.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'At the ceiling light, to give a wide glow'}
+      feedback: 'That shows nobody.'
+  explanation:
+  - {type: paragraph, text: 'Entry and exit points are common camera sites because activity funnels through them.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'A camera over a shop’s till faces the back door, where goods go out to a lane. The front door is behind the camera.'}
+  stem:
+  - {type: paragraph, text: 'What would the recording miss?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A person leaving with goods by the front door'}
+      feedback: 'The front door is behind the camera and outside its view.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A person leaving with goods by the back door'}
+      feedback: 'The camera faces that door.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A worker taking goods out to the lane'}
+      feedback: 'The way to the lane is the back door, which is in view.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A worker opening the back door at night'}
+      feedback: 'That door is what the camera faces.'
+  explanation:
+  - {type: paragraph, text: 'Coverage is what a camera can see. Check the exits that fall outside it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A truck depot’s long outer fence has been cut twice, at different spots, both times at night.'}
+  stem:
+  - {type: paragraph, text: 'Where should the guard be?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Walking rounds along the fence'}
+      feedback: 'A patrol covers a long perimeter.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Posted at the depot’s front gate'}
+      feedback: 'A post at the gate cannot see the far fence.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Seated in the office watching the door'}
+      feedback: 'The office door is not where the cuts are.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Posted at the site of the first cut'}
+      feedback: 'The second cut was elsewhere.'
+  explanation:
+  - {type: paragraph, text: 'Patrolling guards suit perimeters and exterior areas.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A guard at a plant nursery starts rounds at times picked by dice, and the route turns back before the far corner behind the sheds. Twice, plants have been taken from that corner.'}
+  stem:
+  - {type: paragraph, text: 'What change answers the thefts?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Take the route round the far corner'}
+      feedback: 'The round never reaches the place the plants are taken from.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Vary the times at which rounds start'}
+      feedback: 'The times are picked by dice already.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Ask the guard to walk each round slowly'}
+      feedback: 'A slower walk on the same route still misses the corner.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Post the guard at the front gate instead'}
+      feedback: 'A fixed post at the gate cannot see the far corner.'
+  explanation:
+  - {type: paragraph, text: 'A patrol has to cover the places at risk as well as being hard to predict.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s25
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A motion sensor in a law firm’s file room is armed around the clock. Clerks work there from 9 to 5. Staff now switch it off when it sounds, without looking.'}
+  stem:
+  - {type: paragraph, text: 'Which change keeps the sensor useful?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Arm it outside the clerks’ working hours'}
+      feedback: 'Movement is expected by day, so alerts then are false alarms. At night movement is not expected.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Move it to the lobby where more people pass'}
+      feedback: 'A busier place gives more false alarms.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Ask the clerks to switch it off faster'}
+      feedback: 'That keeps the flood of false alarms and hides real ones.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Point it at the file room’s window instead'}
+      feedback: 'Daytime movement would still set it off.'
+  explanation:
+  - {type: paragraph, text: 'A sensor belongs where, and when, movement is not expected.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A camera faces a shop’s glass front door from the back wall. In the afternoon sun, people coming in show up as dark shapes.'}
+  stem:
+  - {type: paragraph, text: 'What should the owner change?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Place it beside the door, facing inward'}
+      feedback: 'With the daylight behind the camera, faces are lit rather than outlined against the glass.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keep it there and record for more days'}
+      feedback: 'Longer storage keeps more dark shapes.'
+      trap: recorded-not-seen
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Raise it to the ceiling above the same wall'}
+      feedback: 'It would still face into the glare.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Add a second camera next to the first one'}
+      feedback: 'A second camera in that spot sees the same glare.'
+  explanation:
+  - {type: paragraph, text: 'A camera’s angle decides whether its footage can be used.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A clinic has one camera to place. Its rule: put it first where sensitive items are kept behind a door that few people use.'}
+  - type: table
+    columns: ['Room', 'Kept there', 'Visits a day']
+    rows:
+    - ['Front office', 'patient forms', '90']
+    - ['Drug store', 'medicines', '80']
+    - ['Old files room', 'patient files', '4']
+    - ['Staff room', 'coats', '6']
+  stem:
+  - {type: paragraph, text: 'Which room gets the camera first?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Old files room'}
+      feedback: 'It holds sensitive items and few people use its door.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Drug store'}
+      feedback: 'Medicines are sensitive, but the door is used all day.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Front office'}
+      feedback: 'Its forms are sensitive, but its door is used all day.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Staff room'}
+      feedback: 'Few people use it, but coats are not sensitive items under the rule.'
+  explanation:
+  - {type: paragraph, text: 'Read both parts of the rule: what is kept and how busy the room is.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A plan for a camera over a clinic’s records door:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Mount the camera above reach, facing the door'
+    - 'Run its cable down the public hall at waist height'
+    - 'Keep the recording unit in a locked closet'
+    - 'Show the live feed at the staffed desk'
+  stem:
+  - {type: paragraph, text: 'Which step invites tampering?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 1'}
+      feedback: 'Out of reach makes the camera hard to move.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Step 2'}
+      feedback: 'Anyone passing can pull or cut a cable at waist height.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 3'}
+      feedback: 'The locked closet protects the recording.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 4'}
+      feedback: 'Showing the feed to staff does not expose the equipment.'
+  explanation:
+  - {type: paragraph, text: 'Tamper resistance matters for the camera’s cabling and recorder, not just for the lens.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s29
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'An intruder has followed a worker unnoticed into a data room. Each entry is through one door with a card reader.'}
+  stem:
+  - {type: paragraph, text: 'Which addition at that door counters this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'An access control vestibule'}
+      feedback: 'Its controlled doors separate admission steps, so a follower is held back.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A longer-lasting badge battery'}
+      feedback: 'A badge’s battery has no bearing on who follows.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A second card reader on the far side'}
+      feedback: 'A reader by itself does not stop a person who follows through the open door.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A sign asking people to close the door'}
+      feedback: 'A sign does not hold back a follower.'
+  explanation:
+  - {type: paragraph, text: 'A vestibule counters piggybacking and tailgating at the most sensitive boundaries.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'A warehouse has one guard, posted at the gate that trucks and walkers use to get in. The manager now asks that guard to walk the yard all evening.'}
+  stem:
+  - {type: paragraph, text: 'What does this change cost?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The gate, where people funnel in, is left unwatched'}
+      feedback: 'A guard on patrol cannot also give continuous cover at the chokepoint.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The guard becomes easier to predict while walking'}
+      feedback: 'Walking rounds can be varied and are harder to predict.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The yard is seen less than it was from the gate'}
+      feedback: 'Walking the yard sees more of it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The trucks can no longer get in during the evening'}
+      feedback: 'A guard’s position does not close the gate.'
+  explanation:
+  - {type: paragraph, text: 'A stationary guard gives continuous cover at a chokepoint. Moving the guard trades that away.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A lobby camera sits high on the far wall and covers the whole floor. Parcels keep going missing from the desk, and the footage shows people only as small figures.'}
+  stem:
+  - {type: paragraph, text: 'Which change answers this need?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Add a camera near the desk that shows faces and hands'}
+      feedback: 'Identifying who takes a parcel needs detail that a wide view does not give.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Zoom the lobby camera out to take in the street'}
+      feedback: 'A wider view makes the figures smaller still.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keep the wide view and save its footage for longer'}
+      feedback: 'More days of small figures do not show who took what.'
+      trap: recorded-not-seen
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Point the wide camera at the ceiling above the desk'}
+      feedback: 'The ceiling shows no hands or faces.'
+  explanation:
+  - {type: paragraph, text: 'A wide image is useful only if the details needed for the decision stay visible.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'Cameras cover a pharmacy’s front door and its counter. The delivery door at the back has no camera and is left unlocked at lunch.'}
+  stem:
+  - {type: paragraph, text: 'What can an intruder still do without being recorded?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Come in by the delivery door at lunch'}
+      feedback: 'Neither camera sees that door, and it is open then.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Come in by the front door at lunch'}
+      feedback: 'The front camera sees that entry.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Reach over the counter during a sale'}
+      feedback: 'The counter camera sees that area.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Carry goods out by the front door'}
+      feedback: 'The front camera would record it.'
+  explanation:
+  - {type: paragraph, text: 'List each entrance and ask which camera sees it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A staff door’s openings longer than 10 seconds are reviewed.'}
+  - type: log
+    rows:
+    - {n: 1, text: '07:58 badge 31 door open 6s'}
+    - {n: 2, text: '08:14 badge 45 door open 10s'}
+    - {n: 3, text: '08:40 badge 31 door open 14s'}
+    - {n: 4, text: '09:05 badge 52 door open 9s'}
+  stem:
+  - {type: paragraph, text: 'Which row goes to review?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: '6 seconds is under the limit.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: '10 seconds is not longer than 10.'
+      trap: more-than-shown
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: '14 seconds is longer than the limit.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: '9 seconds is under the limit.'
+  explanation:
+  - {type: paragraph, text: 'Read the rule’s wording: longer than 10 seconds leaves 10 itself out.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_4:s33'}
+- id: cy-2-4-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'The yard camera’s clock runs 4 minutes fast. The gate and stockroom cameras are correct. Footage of one person shows:'}
+  - type: table
+    columns: ['Camera', 'Clock reads']
+    rows:
+    - ['Yard', '22:06']
+    - ['Gate', '22:04']
+    - ['Stockroom door', '22:08']
+  stem:
+  - {type: paragraph, text: 'In which order was the person at these places?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Yard, gate, stockroom door'}
+      feedback: 'The yard time corrects to 22:02, before the gate at 22:04.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Gate, yard, stockroom door'}
+      feedback: 'That reads the yard clock as correct.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Gate, stockroom door, yard'}
+      feedback: 'Adding 4 minutes to the yard clock goes the wrong way.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Stockroom door, yard, gate'}
+      feedback: 'The stockroom time of 22:08 is the latest of the three.'
+  explanation:
+  - {type: paragraph, text: 'Put footage on one clock before tracing a route. A fast clock reads later than the true time.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_4:s34'}
+- id: cy-2-4-s35
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A lobby camera shows a woman leaving at 17:20 with a closed box. A projector was in use upstairs until 17:30 and was found missing at 17:45.'}
+  stem:
+  - {type: paragraph, text: 'Which statement do these facts support?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Her box did not hold that projector, which was still in use'}
+      feedback: 'The projector was upstairs ten minutes after she left.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Her box held that projector, which she carried outside'}
+      feedback: 'It was still in use after she had gone.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing can be said about what her box did not hold'}
+      feedback: 'The times rule the projector out.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The projector left through the lobby before 17:20'}
+      feedback: 'It was in use until 17:30.'
+  explanation:
+  - {type: paragraph, text: 'Set the footage beside the other times. Sometimes it rules a thing out.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s36
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A motion sensor alerts in a closed archive at 21:00. The camera there shows Ayumi Sato filing folders. The night schedule lists Sato in the archive until 22:00.'}
+  stem:
+  - {type: paragraph, text: 'What should security do with the alert?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Close it: the camera shows the scheduled worker'}
+      feedback: 'The view and the schedule explain the movement.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Close it: motion sensors often alert by mistake'}
+      feedback: 'This alert was right. Someone is moving there.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Send a guard: the person seen is not on schedule'}
+      feedback: 'The schedule lists Sato until 22:00.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Send a guard: the camera shows an empty room'}
+      feedback: 'The camera shows Sato filing.'
+  explanation:
+  - {type: paragraph, text: 'A camera lets staff check an alert against who is allowed to be there.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A lab door flags openings over 8 seconds. One morning a worker badges in, the door is open 5 seconds, and the camera shows the worker and a second person pass side by side.'}
+  stem:
+  - {type: paragraph, text: 'How did the 8-second rule do here?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It missed a second person, whose entry was quick'}
+      feedback: 'Two people passed within the limit, so no flag was raised.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It caught a second person, whose entry was slow'}
+      feedback: 'The door was open 5 seconds, under the limit.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It missed nothing: the second person badged too'}
+      feedback: 'Nothing shows a second badge read.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It caught a second person, seen on the camera'}
+      feedback: 'The camera saw them. The duration rule did not flag anything.'
+  explanation:
+  - {type: paragraph, text: 'A duration limit flags some extra passages and misses quick ones. Footage and reads fill the gap.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A shared studio keeps each room’s door log. A tablet vanishes from Room B between 14:00 and 15:00. Room B’s only exit leads to a hall that ends at the lift, and cameras are in Room A, the hall and the lift.'}
+  stem:
+  - {type: paragraph, text: 'Which footage should be checked first for the tablet leaving?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The hall camera, from 14:00 to 15:00'}
+      feedback: 'Anything leaving Room B passes through the hall.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The Room A camera, from 14:00 to 15:00'}
+      feedback: 'Room A is not on the way out of Room B.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The lift camera, from 15:00 to 16:00'}
+      feedback: 'The loss falls before 15:00.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The hall camera, from 09:00 to 10:00'}
+      feedback: 'The tablet was present then.'
+  explanation:
+  - {type: paragraph, text: 'Start where the route must pass, in the time window of the loss.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A visitor signed in at 11:00 is being escorted by badge 15. Each row shows a room’s reader and camera.'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:10 badge 12 in, camera 1 person'}
+    - {n: 2, text: '10:02 badge 15 in, camera 2 people'}
+    - {n: 3, text: '11:05 badge 15 in, camera 2 people'}
+    - {n: 4, text: '11:40 badge 12 out, camera 1 person'}
+  stem:
+  - {type: paragraph, text: 'Which row shows someone who is not accounted for?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'One badge and one person match.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Two people entered on one badge before any visitor had signed in.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'The escorted visitor explains the second person.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'One badge and one person match.'
+  explanation:
+  - {type: paragraph, text: 'Compare people with badges, then check what else explains a difference.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_4:s39'}
+- id: cy-2-4-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A store’s door log looks normal all night: one badge read at closing. In the morning the side window is found open and cash is gone. A manager says, “The log proves nobody got in.”'}
+  stem:
+  - {type: paragraph, text: 'What is wrong with that reading?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The log covers that door and says nothing of the window'}
+      feedback: 'An entry that skips the door leaves no line in its log.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The log is wrong, since a break-in would change its times'}
+      feedback: 'A door log records its own door.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The log proves the closing badge holder took the cash'}
+      feedback: 'Nothing ties that badge to the loss.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: a quiet door log rules out an entry that night'}
+      feedback: 'A window is not logged.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'Each record speaks only for what its sensor watches.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An archive’s motion sensor alerts at 23:00. No badge entry is logged. The camera inside the archive was turned to face the wall at 22:40.'}
+  stem:
+  - {type: paragraph, text: 'What should security do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Send a guard, and check the hall footage before 22:40'}
+      feedback: 'Someone may be inside, and the hall view may show who came.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Send a guard, and check the archive footage after 22:40'}
+      feedback: 'After 22:40 that camera shows only the wall.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Send a guard, and check the hall footage after 23:00'}
+      feedback: 'Whoever turned the camera came before 22:40.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Close the alert, and check the badge log next morning'}
+      feedback: 'A missing badge read does not show that nobody entered.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'Tampering is itself a sign. Use another view and respond in person.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s42
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A company wants to know how long a restricted door stayed open after a badge was read.'}
+  stem:
+  - {type: paragraph, text: 'Which record tells it that?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'An entry log fed by a door sensor'}
+      feedback: 'The sensor times the opening and the log ties it to the badge read.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The badge’s own expiry date'}
+      feedback: 'An expiry date says when a badge stops working.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A camera set to take one image an hour'}
+      feedback: 'Hourly images miss the opening.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The list of badges the reader allows'}
+      feedback: 'A permission list records no openings.'
+  explanation:
+  - {type: paragraph, text: 'A door sensor supplies the open duration that the entry log records.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Footage shows a man with a clipboard tell a worker he is from IT. The worker nods, badges and holds the door for him. Here piggybacking means someone was let in on purpose, and tailgating that nobody noticed them.'}
+  stem:
+  - {type: paragraph, text: 'Which does the footage show?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Piggybacking: the worker was talked into admitting him'}
+      feedback: 'The worker saw him and chose to hold the door after his story.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tailgating: the man slipped through with nobody noticing'}
+      feedback: 'The worker nodded and held the door.'
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Neither: the man badged in using the worker’s own card'}
+      feedback: 'The worker used the card and held the door for him.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tailgating: the worker knew him and did not object'}
+      feedback: 'Nothing says the worker knew him, and a noticed entry is not tailgating.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'The difference is whether the person inside knew and let the other through.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-4-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A review rule: flag an opening longer than 8 seconds that has one badge read. Two reads mean two people each badged.'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:00 door open 12s, 2 reads'}
+    - {n: 2, text: '09:25 door open 7s, 1 read'}
+    - {n: 3, text: '09:50 door open 8s, 1 read'}
+    - {n: 4, text: '10:15 door open 11s, 1 read'}
+  stem:
+  - {type: paragraph, text: 'Which row does the rule flag?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'Two people each badged, so the rule passes it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: '7 seconds is not longer than 8.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: '8 seconds is not longer than 8.'
+      trap: more-than-shown
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'It is longer than 8 seconds with a single read.'
+  explanation:
+  - {type: paragraph, text: 'Apply both conditions of the rule to each row.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_4:s44'}
+- id: cy-2-4-s45
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.4.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Work is booked in a server room from 22:00 to 23:00. At 23:40 a door sensor shows its door has been open for three minutes.'}
+  stem:
+  - {type: paragraph, text: 'What should security do, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Check the room: the booked work ended at 23:00'}
+      feedback: 'The booking does not explain an opening at 23:40.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Check the room: no work was booked there that night'}
+      feedback: 'Work was booked until 23:00.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Leave it: a technician is booked to be in there'}
+      feedback: 'The booking ran out 40 minutes earlier.'
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Leave it: a door sensor cannot show who is inside'}
+      feedback: 'That is a reason to look, not to leave it.'
+      trap: more-than-shown
+  explanation:
+  - {type: paragraph, text: 'Check a signal against independent evidence before deciding what it means.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
