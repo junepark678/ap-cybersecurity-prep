@@ -2,10 +2,22 @@ r"""Linear equations in two variables.
 
 ``t1`` works with the equation and its graph: one value from the other, the equation for a
 purchase, a point on a line (easy); the slope, a constant from a point, the line through two
-points (medium); a parallel or perpendicular line, a moved line, a table with a gap (hard).
-``t2`` is about what the equation says: an intercept and the meaning of a part (easy), a
-trade between the two amounts and a charge worked out from two bills (medium), a change of units
-and a constant fixed by the two intercepts (hard).
+points (medium); a parallel or perpendicular line, a moved line, a table with a gap, a constant in
+both points of a slope (hard). ``t2`` is about what the equation says: an intercept and the meaning
+of a part (easy), a trade between the two amounts and one count from a total (medium), three units
+in one equation and a constant fixed by the two intercepts (hard).
+
+Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
+
+* ``_related_line``: the slope is read from standard form and turned, then carried to a point.
+* ``_moved_line``: moving the x-intercept by the shift fails; a line moved up crosses elsewhere.
+* ``_gap_table``: carrying on the last difference fails, because x does not rise evenly.
+* ``_unknown_point``: the unknown stands in both the change in y and the change in x, so the slope
+  formula and an equation with it on both sides are joined, and the two differences must be taken
+  in one order.
+* ``_units``: the two rates and the total are in three units. Converting the total alone fails,
+  and so does one factor for all of it.
+* ``_intercept_times``: each intercept is a quotient, and "n times" sets them against each other.
 
 ``draw`` starts from a point or from the value asked for. The solvers read the print: the two
 sides are evaluated at chosen points to get the coefficients back, options are put into the
@@ -107,79 +119,88 @@ def _other_value(rng: Random) -> Draft:
     )
 
 
-# (the opening, the first item, the second item)
+# (the sellers and their two prices, the buyer, the item of x, the item of y)
 SALES = (
     (
-        "A theater sells adult tickets for ${p} each and child tickets for ${q} each. One group "
-        "paid ${total} for {first} and {second}.",
-        r"\(x\) adult tickets",
-        r"\(y\) child tickets",
-    ),
-    (
-        "A farm stand sells baskets of peaches for ${p} each and baskets of plums for ${q} each. "
-        "One customer paid ${total} for {first} and {second}.",
+        "A farm stand sells baskets of peaches for ${p} each and baskets of plums for ${q} each.",
+        "One customer",
         r"\(x\) baskets of peaches",
         r"\(y\) baskets of plums",
     ),
     (
-        "A studio charges ${p} for each pottery class and ${q} for each drawing class. Dana paid "
-        "${total} for {first} and {second}.",
+        "A studio charges ${p} for each pottery class and ${q} for each drawing class.",
+        "Dana",
         r"\(x\) pottery classes",
         r"\(y\) drawing classes",
     ),
     (
-        "A nursery sells rose bushes for ${p} each and herb plants for ${q} each. A gardener paid "
-        "${total} for {first} and {second}.",
-        r"\(x\) rose bushes",
-        r"\(y\) herb plants",
+        "A hardware store sells cans of paint for ${p} each and brushes for ${q} each.",
+        "A painter",
+        r"\(x\) cans of paint",
+        r"\(y\) brushes",
     ),
+    (
+        "A rink charges ${p} for each skating lesson and ${q} for each hockey lesson.",
+        "Noor",
+        r"\(x\) skating lessons",
+        r"\(y\) hockey lessons",
+    ),
+)
+# What the sum paid holds besides the goods: (the sentence, whether it is taken off)
+EXTRAS = (
+    ("{buyer} paid ${paid} for {first} and {second}, a ${extra} delivery fee included.", False),
+    ("Using a ${extra} coupon, {buyer} then paid ${paid} for {first} and {second}.", True),
 )
 
 
-def _sale(rng: Random) -> tuple[str, int, int, int]:
-    opening, first, second = rng.choice(SALES)
-    p, q = rng.sample(range(3, 19), 2)
-    total = p * rng.randint(3, 12) + q * rng.randint(3, 12)
-    return opening.format(p=p, q=q, total=total, first=first, second=second), p, q, total
-
-
 def _which_equation(rng: Random) -> Draft:
-    opening, p, q, total = _sale(rng)
+    prices, buyer, first, second = rng.choice(SALES)
+    said, coupon = rng.choice(EXTRAS)
+    p, q = rng.sample(range(3, 19), 2)
+    goods = p * rng.randint(3, 12) + q * rng.randint(3, 12)
+    extra = rng.randint(4, 15)
+    paid = goods - extra if coupon else goods + extra
+    wrong = paid - extra if coupon else paid + extra
+    if paid <= extra or wrong <= 0 or extra in (p, q):
+        raise Reject("a sum that can be paid")
+    # y's item is named first as often as x's.
+    named = (second, first) if rng.random() < 0.5 else (first, second)
+    lead = buyer[0].lower() + buyer[1:] if coupon and buyer.startswith(("A ", "One ")) else buyer
+    story = said.format(buyer=lead, paid=paid, extra=extra, first=named[0], second=named[1])
+    exchanged = "The two prices are exchanged: each goes with its own item."
+    turned = (
+        f"A coupon lowers what is paid, so before it the goods cost ${goods}."
+        if coupon
+        else f"The fee is part of the ${paid}, so the goods alone cost ${goods}."
+    )
 
-    def option(tex: str, feedback: str, correct=False, trap=None) -> Option:
-        return Option(c.shown(tex), feedback, correct, trap)
+    def option(a: int, b: int, right: int, feedback: str, correct=False, trap=None) -> Option:
+        return Option(c.shown(_standard(a, b, right)), feedback, correct, trap)
 
     return Draft(
-        stem=[paragraph(opening), paragraph("Which equation represents this situation?")],
+        stem=[
+            paragraph(prices.format(p=p, q=q)),
+            paragraph(story),
+            paragraph("Which equation represents this situation?"),
+        ],
         answer=Choices(
             (
                 option(
-                    _standard(p, q, total),
-                    "Each price is multiplied by the number bought at that price.",
-                    True,
+                    p, q, goods, "Each price goes with its item, on the price of the goods.", True
                 ),
-                option(
-                    _standard(q, p, total),
-                    "The two prices are exchanged: each goes with its own item.",
-                    trap="wrong-variable",
-                ),
-                option(
-                    rf"{p + q}\left(x + y\right) = {total}",
-                    "This charges both prices for every single thing bought.",
-                    trap="partial-step",
-                ),
-                option(
-                    f"x + y = {total}",
-                    "This adds the numbers of things bought, not the money paid for them.",
-                    trap="partial-step",
-                ),
+                option(q, p, goods, exchanged, trap="wrong-variable"),
+                option(p, q, wrong, turned, trap="lost-sign"),
+                option(q, p, wrong, f"{exchanged} {turned}", trap="wrong-variable"),
             )
         ),
         explanation=[
-            paragraph("Money paid is price times number, added over the two kinds:"),
-            math(_standard(p, q, total), display=True),
+            paragraph(
+                f"The goods cost ${paid} {'+' if coupon else '-'} ${extra} = ${goods}. That is "
+                "price times number, added over the two kinds:"
+            ),
+            math(_standard(p, q, goods), display=True),
         ],
-        identity=f"sale {opening}",
+        identity=f"sale {prices[:12]} {p} {q} {goods} {coupon}",
     )
 
 
@@ -293,25 +314,38 @@ def _constant(rng: Random) -> Draft:
     )
 
 
+def _two_point_numbers(rng: Random) -> tuple:
+    """Both orders are tossed first, so that neither the smaller constant nor the smaller slope
+    is a sign of the key."""
+    smaller_first, across = rng.random() < 0.5, rng.random() < 0.3
+    for _ in range(500):
+        m, b = c.nonzero(rng, -8, 8), c.nonzero(rng, -12, 12)
+        p, q = sorted(rng.sample([n for n in range(-5, 8) if n], 2))
+        first, second = m * p + b, m * q + b
+        if abs(m) == 1 or abs(first) == abs(b) or not first or not second:
+            continue
+        if (abs(first) < abs(b)) != smaller_first:
+            continue
+        if not across:
+            return (
+                m,
+                b,
+                p,
+                q,
+                first,
+                second,
+                -m,
+                "The sign of the slope is turned round.",
+                "lost-sign",
+            )
+        if 1 < q - p < abs(m):
+            told = f"{q - p} is the change in x. The slope is the change in y divided by it."
+            return m, b, p, q, first, second, q - p, told, "partial-step"
+    raise Reject("the drawn order")
+
+
 def _two_points(rng: Random) -> Draft:
-    # Both are tossed first, so that neither the smaller constant nor the smaller slope is a
-    # sign of the key.
-    smaller_first = rng.random() < 0.5
-    across = rng.random() < 0.5
-    m, b = c.nonzero(rng, -8, 8), c.nonzero(rng, -12, 12)
-    p, q = sorted(rng.sample([n for n in range(-5, 8) if n], 2))
-    first, second = m * p + b, m * q + b
-    if (abs(first) < abs(b)) != smaller_first:
-        raise Reject("a constant of either size")
-    if abs(m) == 1 or first == b or not first or not second:
-        raise Reject("a first point that differs")
-    if across:
-        if not 1 < q - p < abs(m):
-            raise Reject("a change in x below the slope")
-        wrong, trap = q - p, "partial-step"
-        told = f"{q - p} is the change in x. The slope is the change in y divided by it."
-    else:
-        wrong, told, trap = -m, "The sign of the slope is turned round.", "lost-sign"
+    m, b, p, q, first, second, wrong, told, trap = _two_point_numbers(rng)
     start = f"{first} is the value of y at x = {p}, not at x = 0."
 
     def option(slope: int, constant: int, feedback: str, correct=False, why=None) -> Option:
@@ -500,10 +534,56 @@ def _gap_table(rng: Random) -> Draft:
     )
 
 
+def _unknown_point(rng: Random) -> Draft:
+    """(k, b) and (a, k): the unknown is in both differences."""
+    m = c.nonzero(rng, -6, 6)
+    a, b = c.nonzero(rng, -9, 12), c.nonzero(rng, -9, 12)
+    if m == -1 or abs(m) == 1 or a == b:
+        raise Reject("a slope that shows")
+    k = Fraction(m * a + b, m + 1)
+    if not _typed_fits(k) or not k or k in (a, b):
+        raise Reject("a value that can be typed")
+    mixed = Fraction(b - m * a, 1 - m)  # one difference taken the other way round
+    upside = Fraction(a + m * b, 1 + m)  # change in x over change in y
+    return Draft(
+        stem=[
+            paragraph(
+                rf"In the xy-plane, the line through the points \((k, {b})\) and \(({a}, k)\) has "
+                rf"slope \({m}\), where \(k\) is a constant."
+            ),
+            paragraph(r"What is the value of \(k\)?"),
+        ],
+        answer=c.typed(
+            k,
+            [
+                (
+                    mixed,
+                    "The two differences were taken in opposite orders.",
+                    "lost-sign",
+                ),
+                (
+                    upside,
+                    "The slope is the change in y over the change in x, not upside down.",
+                    "upside-down",
+                ),
+                (m * a + b, f"Divide by {m + 1}: k is on both sides.", "partial-step"),
+                (m * (a - b) + b, "The unknown is in the change in x too.", "partial-step"),
+            ],
+        ),
+        explanation=[
+            paragraph("Take both differences from the first point to the second:"),
+            math(rf"\frac{{k - {c.paren(b)}}}{{{a} - k}} = {m}", display=True),
+            math(f"k {_signed(-b)} = {mathwrite.linear(-m, m * a, 'k')}", display=True),
+            math(f"k = {mathwrite.number(k)}", display=True),
+        ],
+        identity=f"unknown {m} {a} {b}",
+    )
+
+
 FAMILIES = {
     "easy": (_other_value, _which_equation, _point_on),
     "medium": (_slope, _constant, _two_points),
-    "hard": (_related_line, _moved_line, _gap_table),
+    "hard": (_related_line, _moved_line, _gap_table, _unknown_point),
 }
 
 
@@ -554,9 +634,9 @@ def _intercept(rng: Random) -> Draft:
 # (the opening, the items: (the letter, one of them, several of them))
 MEANINGS = (
     (
-        "A theater sold {x} adult tickets and {y} child tickets for ${total} in all.",
-        ("adult ticket", "adult tickets"),
-        ("child ticket", "child tickets"),
+        "A bookstore sold {x} hardcovers and {y} paperbacks for ${total} in all.",
+        ("hardcover", "hardcovers"),
+        ("paperback", "paperbacks"),
     ),
     (
         "A shop sold {x} large candles and {y} small candles for ${total} in all.",
@@ -721,156 +801,194 @@ def _common_divisor(a: int, b: int) -> int:
     return a
 
 
-# (the opening, the question, what is counted)
-BILLS = (
+# (the two prices, what is paid, what the second count is, what is asked, the first things)
+PURSES = (
     (
-        "A moving company charges a fixed fee plus the same amount for each hour. A job of {p} "
-        "hours costs ${y} and a job of {q} hours costs ${z}.",
-        "What does a job of {n} hours cost, in dollars?",
-        "hours",
+        "Kofi buys melons for ${a} each and mangoes for ${b} each.",
+        "Kofi pays with ${paid} and gets ${left} back.",
+        "Kofi buys {n} mangoes.",
+        "How many melons does Kofi buy?",
     ),
     (
-        "A print shop charges a setup fee plus the same amount for each shirt. An order of {p} "
-        "shirts costs ${y} and an order of {q} shirts costs ${z}.",
-        "What does an order of {n} shirts cost, in dollars?",
-        "shirts",
+        "A club orders large banners at ${a} each and small flags at ${b} each.",
+        "It has ${paid} for them and has ${left} left over afterward.",
+        "It orders {n} small flags.",
+        "How many large banners does it order?",
     ),
     (
-        "A hall charges a booking fee plus the same amount for each guest. A dinner for {p} "
-        "guests costs ${y} and a dinner for {q} guests costs ${z}.",
-        "What does a dinner for {n} guests cost, in dollars?",
-        "guests",
+        "A baker buys sacks of flour at ${a} each and tubs of butter at ${b} each.",
+        "The baker pays with ${paid} and gets ${left} back.",
+        "The baker buys {n} tubs of butter.",
+        "How many sacks of flour does the baker buy?",
     ),
 )
 
 
-def _bills(rng: Random) -> Draft:
-    opening, asked, counted = rng.choice(BILLS)
-    fee, rate = rng.randint(4, 20) * 5, rng.randint(6, 30)
-    p, q, n = sorted(rng.sample(range(2, 25), 3))
-    y, z = fee + rate * p, fee + rate * q
-    key = fee + rate * n
-    if q - p < 2 or n - q < 2:
-        raise Reject("steps that differ")
+def _one_count(rng: Random) -> Draft:
+    prices, paying, second, asked = rng.choice(PURSES)
+    a, b = rng.sample(range(3, 19), 2)
+    count, n = rng.randint(3, 15), rng.randint(3, 15)
+    left = rng.randint(2, 19)
+    paid = a * count + b * n + left
+    paid_up = -(-paid // 10) * 10
+    left += paid_up - paid
+    paid = paid_up
+    if count == n or left > 40 or a == left or b == left:
+        raise Reject("plain numbers")
+    spent = paid - left
     return Draft(
         stem=[
-            paragraph(opening.format(p=p, q=q, y=y, z=z)),
-            paragraph(asked.format(n=n)),
+            paragraph(prices.format(a=a, b=b)),
+            paragraph(f"{paying.format(paid=paid, left=left)} {second.format(n=n)}"),
+            paragraph(asked),
         ],
         answer=c.typed(
-            key,
+            count,
             [
                 (
-                    rate * n,
-                    "The fixed fee was left out. It is part of every bill, once.",
+                    Fraction(paid - b * n, a),
+                    f"The ${left} that came back was not spent.",
                     "partial-step",
                 ),
-                (z + rate * n, f"${z} already pays for {q} of them.", "partial-step"),
                 (
-                    Fraction(z * n, q),
-                    "The charge is not proportional: part of each bill is a fixed fee.",
-                    "partial-step",
+                    Fraction(spent - a * n, b),
+                    f"The two prices are exchanged: {n} goes with the ${b} price.",
+                    "wrong-variable",
                 ),
+                (Fraction(spent, a), "The other purchase was not taken off first.", "partial-step"),
+                (spent - b * n, f"This is the money for them. Divide by {a}.", "partial-step"),
             ],
         ),
         explanation=[
             paragraph(
-                f"{q - p} more {counted} cost ${z - y} more, so each costs ${rate}. Then {n} "
-                f"{counted} are {n - q} more than {q}:"
+                f"What was spent is {paid} - {left} = {spent}. Write x for the number asked:"
             ),
-            math(f"{z} + {n - q} \\cdot {rate} = {key}", display=True),
+            math(f"{a}x + {b} \\cdot {n} = {spent}", display=True),
+            math(f"{a}x = {spent - b * n}", display=True),
+            math(f"x = {count}", display=True),
         ],
+        identity=f"purse {prices[:8]} {a} {b} {count} {n} {left}",
     )
 
 
 # -- t2, hard ----------------------------------------------------------------------
 
-# (the opening, the unit of each, the unit of the total, how many small make one large, whether
-# the total is given in the larger unit, the two sizes)
+# Each unit in its smallest of its kind.
+SIZES = {
+    "second": 1,
+    "minute": 60,
+    "hour": 3600,
+    "inch": 1,
+    "foot": 12,
+    "yard": 36,
+    "cup": 1,
+    "quart": 4,
+    "gallon": 16,
+}
+# (the two sizes, the total, what each count is, the question for each, then the units and ranges
+# of the small one, the large one and the total)
 UNITS = (
     (
-        "A printer takes {p} seconds for each color page and {q} seconds for each gray page. It "
-        r"prints \(x\) color pages and \(y\) gray pages in exactly {T} minutes.",
-        60,
-        True,
-        (20, 50),
-        (5, 18),
+        "A printer takes {p} seconds for each page and {q} minutes for each poster.",
+        "It prints pages and posters for exactly {T} hours.",
+        ("pages", "posters"),
+        ("How many pages does it print?", "How many posters does it print?"),
+        (15, 50),
+        (2, 6),
+        (2, 4),
     ),
     (
-        "A tutor spends {p} minutes on each essay and {q} minutes on each quiz. The tutor checks "
-        r"\(x\) essays and \(y\) quizzes in exactly {T} hours.",
-        60,
-        True,
-        (20, 45),
-        (5, 18),
+        "Each short peg rail is {p} inches long and each long one is {q} feet long.",
+        "A carpenter cuts short and long rails from exactly {T} yards of wood, with none left.",
+        ("short rails", "long rails"),
+        ("How many short rails are cut?", "How many long rails are cut?"),
+        (8, 30),
+        (3, 6),
+        (6, 20),
     ),
     (
-        "Each long shelf is {p} inches long and each short shelf is {q} inches long. A carpenter "
-        r"cuts \(x\) long shelves and \(y\) short ones from exactly {T} feet of board.",
-        12,
-        True,
-        (28, 46),
-        (13, 26),
-    ),
-    (
-        "A large bag holds {p} pounds of soil and a small bag holds {q} pounds. A gardener uses "
-        r"\(x\) large bags and \(y\) small bags, exactly {T} ounces of soil.",
-        16,
-        False,
-        (20, 40),
-        (5, 15),
-    ),
-    (
-        "A long video lasts {p} minutes and a short one lasts {q} minutes. A student watches "
-        r"\(x\) long videos and \(y\) short videos, exactly {T} seconds in all.",
-        60,
-        False,
-        (12, 30),
-        (3, 9),
+        "A small jug holds {p} cups and a large jug holds {q} quarts.",
+        "A caterer fills small and large jugs with exactly {T} gallons of lemonade.",
+        ("small jugs", "large jugs"),
+        ("How many small jugs are filled?", "How many large jugs are filled?"),
+        (3, 7),
+        (3, 6),
+        (6, 20),
     ),
 )
+PLURAL = {"inch": "inches", "foot": "feet"}
+MIXED = {
+    0: ("second", "minute", "hour"),
+    1: ("inch", "foot", "yard"),
+    2: ("cup", "quart", "gallon"),
+}
 
 
 def _units(rng: Random) -> Draft:
-    opening, factor, larger, firsts, seconds = rng.choice(UNITS)
-    p, q = rng.randint(*firsts), rng.randint(*seconds)
-    if larger:
-        given = rng.randint(3, 30)
-        right = given * factor
-    else:
-        right = rng.randint(4, 20) * 10
-        given = right * factor
-
-    def option(first: int, second: int, total: int, feedback: str, correct=False, trap=None):
-        return Option(c.shown(f"{first}x + {second}y = {total}"), feedback, correct, trap)
-
-    unit = f"The total is {given} in another unit from the {p} and {q}, so convert it first."
-    swapped = "The two sizes are exchanged: each goes with its own count."
+    index = rng.randrange(len(UNITS))
+    sizes, total_said, things, questions, smalls, larges, totals = UNITS[index]
+    units = MIXED[index]
+    p, q, total = rng.randint(*smalls), rng.randint(*larges), rng.randint(*totals)
+    first, second = SIZES[units[0]], SIZES[units[1]]
+    each = (p * first, q * second)  # in the smallest unit
+    whole = total * SIZES[units[2]]
+    which = rng.randrange(2)
+    given, asked = 1 - which, which
+    top = (whole - each[asked]) // each[given]
+    if top < 3:
+        raise Reject("room for the other kind")
+    n = rng.randint(2, min(top, 40))
+    rest = whole - n * each[given]
+    if rest % each[asked] or not rest:
+        raise Reject("a whole number of them")
+    count = rest // each[asked]
+    said = (p, q)
+    unconverted = list(each)
+    unconverted[1] = q  # the larger unit left as written
+    named = [PLURAL.get(unit, f"{unit}s") for unit in units]
+    slips = [
+        (
+            Fraction(whole - n * unconverted[given], unconverted[asked]),
+            f"The {q} is in {named[1]}, so it has to be changed to {named[0]} too.",
+            "partial-step",
+        ),
+        (
+            Fraction(whole, each[asked]),
+            f"The {n} {things[given]} were not taken off the total.",
+            "partial-step",
+        ),
+        (
+            Fraction(whole - n * each[asked], each[given]),
+            f"The two sizes are exchanged: the {n} go with the size of {things[given]}.",
+            "wrong-variable",
+        ),
+        (
+            Fraction(total * second - n * each[given], each[asked]),
+            f"The total is in {named[2]}: change it all the way to {named[0]}.",
+            "partial-step",
+        ),
+    ]
+    # A student who reaches a negative number or a long fraction knows something went wrong.
+    slips = [row for row in slips if row[0] > 0 and len(str(row[0])) <= 6]
     return Draft(
         stem=[
-            paragraph(opening.format(p=p, q=q, T=given)),
-            paragraph("Which equation represents this situation?"),
+            paragraph(sizes.format(p=p, q=q)),
+            paragraph(f"{total_said.format(T=total)} There are {n} {things[given]}."),
+            paragraph(questions[asked]),
         ],
-        answer=Choices(
-            (
-                option(p, q, right, "All three numbers are in one unit.", True),
-                option(q, p, right, swapped, trap="wrong-variable"),
-                option(p, q, given, unit, trap="partial-step"),
-                option(q, p, given, f"{swapped} {unit}", trap="partial-step"),
-            )
-        ),
+        answer=c.typed(count, slips),
         explanation=[
-            paragraph(
-                f"Put the total in the same unit as {p} and {q}: "
-                + (
-                    f"{given} times {factor} is {right}."
-                    if larger
-                    else f"{given} divided by {factor} is {right}."
-                )
+            paragraph(f"Put all three in {named[0]}:"),
+            math(rf"{said[0]} \cdot {first} = {each[0]}", display=True),
+            math(rf"{said[1]} \cdot {second} = {each[1]}", display=True),
+            math(rf"{total} \cdot {SIZES[units[2]]} = {whole}", display=True),
+            paragraph(f"Take off the {n} {things[given]}, then divide by the size of the other:"),
+            math(
+                rf"\frac{{{whole} - {n} \cdot {each[given]}}}{{{each[asked]}}} = {count}",
+                display=True,
             ),
-            math(f"{p}x + {q}y = {right}", display=True),
         ],
-        identity=f"units {factor} {larger} {p} {q} {given}",
+        identity=f"units {index} {p} {q} {total} {n} {which}",
     )
 
 
@@ -924,7 +1042,7 @@ def _intercept_times(rng: Random) -> Draft:
 
 MEANING = {
     "easy": (_intercept, _meaning),
-    "medium": (_trade, _bills),
+    "medium": (_trade, _one_count),
     "hard": (_units, _intercept_times),
 }
 
@@ -973,19 +1091,35 @@ def _through(q: Printed) -> list[str]:
 
 
 def _sale_options(q: Printed) -> list[str]:
-    p, q_, total = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
-    # Two purchases that must, and must only, satisfy the equation.
-    pairs = [
-        (x, y) for x in range(0, 700) for y in [(total - p * x) // q_] if p * x + q_ * y == total
-    ]
+    p, q_ = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
+    story = q.stem[1]["text"]
+    if found := re.fullmatch(
+        r".+ paid \$(\d+) for .+ and .+, a \$(\d+) delivery fee included\.", story
+    ):
+        goods = int(found[1]) - int(found[2])
+    elif found := re.fullmatch(r"Using a \$(\d+) coupon, .+ then paid \$(\d+) for .+\.", story):
+        goods = int(found[2]) + int(found[1])
+    else:
+        raise ValueError(f"unexpected text: {story!r}")
+    # Purchases that must, and must only, satisfy the equation.
+    pairs = [(x, (goods - p * x) // q_) for x in range(goods + 1) if not (goods - p * x) % q_]
     right = []
     for ident, content in q.options:
         (tex,) = formulas(content)
         left, side = mathread.read_equation(tex)
         a, b, k = c.linear_form(left, side, ("x", "y"))
-        if all(a * x + b * y + k == 0 for x, y in pairs) and a * q_ == b * p:
+        if pairs and all(a * x + b * y + k == 0 for x, y in pairs) and a * q_ == b * p:
             right.append(ident)
     return right
+
+
+def _solve_unknown(q: Printed) -> Fraction:
+    first, second, slope = formulas(q.stem[:1])[:3]
+    m = int(slope)
+    b = int(re.fullmatch(r"\(k, (-?\d+)\)", first)[1])
+    a = int(re.fullmatch(r"\((-?\d+), k\)", second)[1])
+    # The point (a, k) must stand m times the run above (k, b): a linear equation in k.
+    return c.only([c.root(lambda k: (k - b) - m * (a - k))])
 
 
 def solve_graph(q: Printed):
@@ -1011,6 +1145,8 @@ def solve_graph(q: Printed):
     if text == "Which equation defines this line?":
         return _through(q)
     if text == r"What is the value of \(k\)?":
+        if "the line through the points" in q.stem[0]["text"]:
+            return _solve_unknown(q)
         if any(block["type"] == "table" for block in q.stem):
             (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
             (x0, y0), (x1, y1), (x2, last) = [[cell[2:-2] for cell in row] for row in rows]
@@ -1095,37 +1231,36 @@ def _solve_trade(q: Printed) -> Fraction:
     return seconds(1) - seconds(1 + more)
 
 
-def _solve_bills(q: Printed) -> Fraction:
-    p, y, last, z = map(int, re.findall(r"\d+", q.stem[0]["text"]))
-    (n,) = map(int, re.findall(r"\d+", q.stem[-1]["text"]))
-    (rate,) = [r for r in range(1, 200) if (last - p) * r == z - y]
-    cost = Fraction(y)
-    for _ in range(n - p):
-        cost += rate
-    return cost
+def _solve_count(q: Printed) -> Fraction:
+    a, b = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
+    paid, left = map(int, re.findall(r"\$(\d+)", q.stem[1]["text"]))
+    (n,) = map(int, re.findall(r"(?<![$\d])\b(\d+)\b", q.stem[1]["text"]))
+    (count,) = [x for x in range(paid + 1) if a * x + b * n + left == paid]
+    return Fraction(count)
 
 
-def _judge_units(q: Printed) -> list[str]:
-    opening = q.stem[0]["text"]
-    p, q_, total = [int(n) for n in re.findall(r"\d+", opening)]
-    words = {
-        ("seconds", "minutes"): 60,
-        ("minutes", "hours"): 60,
-        ("inches", "feet"): 12,
-        ("pounds", "ounces"): Fraction(1, 16),
-        ("minutes", "seconds"): Fraction(1, 60),
-    }
-    small = re.search(rf"\b{p} (seconds|minutes|inches|pounds)", opening)[1]
-    big = re.search(rf"exactly {total} (minutes|hours|feet|ounces|seconds)", opening)[1]
-    in_unit = total * Fraction(words[small, big])
-    right = []
-    for ident, content in q.options:
-        (tex,) = formulas(content)
-        left, side = mathread.read_equation(tex)
-        a, b, k = c.linear_form(left, side, ("x", "y"))
-        if (a, b, -k) == (p, q_, in_unit):
-            right.append(ident)
-    return right
+# The two kinds of each story, the one with the smaller unit first.
+KINDS = (("pages", "posters"), ("short rails", "long rails"), ("small jugs", "large jugs"))
+
+
+def _solve_units(q: Printed) -> Fraction:
+    sizes, told = q.stem[0]["text"], q.stem[1]["text"]
+    small, large = re.findall(r"(\d+) (seconds|minutes|inches|feet|cups|quarts)", sizes)
+    total = re.search(r"exactly (\d+) (hours|yards|gallons)", told)
+    given, kind = re.search(r"There are (\d+) ([a-z ]+)\.$", told).groups()
+
+    def amount(number: str, unit: str) -> int:
+        return int(number) * SIZES[{"inches": "inch", "feet": "foot"}.get(unit, unit.rstrip("s"))]
+
+    each = (amount(*small), amount(*large))
+    whole = amount(*total.groups())
+    (pair,) = [pair for pair in KINDS if kind in pair]
+    known = pair.index(kind)
+    asked = 1 - known
+    if not re.search(rf"\b{pair[asked]}\b", c.question(q)):
+        raise ValueError("another quantity is asked")
+    (count,) = [n for n in range(whole + 1) if n * each[asked] + int(given) * each[known] == whole]
+    return Fraction(count)
 
 
 def _solve_times(q: Printed) -> Fraction:
@@ -1163,10 +1298,10 @@ def solve_story(q: Printed):
         return _judge_meaning(q)
     if text.startswith("If the number of "):
         return _solve_trade(q)
-    if text.startswith("What does a") or text.startswith("What does an"):
-        return _solve_bills(q)
-    if text == "Which equation represents this situation?":
-        return _judge_units(q)
+    if q.stem[1]["type"] == "paragraph" and "There are " in q.stem[1]["text"]:
+        return _solve_units(q)
+    if len(q.stem) == 3 and re.search(r"gets \$\d+ back|left over", q.stem[1]["text"]):
+        return _solve_count(q)
     if text == r"What is the value of \(k\)?":
         return _solve_times(q)
     raise ValueError(f"unknown question: {text}")
@@ -1254,4 +1389,33 @@ def _nickels(q) -> Fraction:
     return Fraction(nickels)
 
 
-CHECKS = {"s02": _graph, "s03": _crossing, "s04": _also_on, "s05": _nickels}
+def _turned(q) -> Fraction:
+    """The k for which the printed line stands at a right angle to the drawn one."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    described = figure["long_description"].replace("\u2212", "-")
+    (x0, y0), (x1, y1) = [
+        (int(x), int(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", described)
+    ]
+    found = re.fullmatch(
+        r"The graph of \\\((.+)\\\), where \\\(k\\\) is a constant, is perpendicular to the "
+        r"line shown\. What is the value of \\\(k\\\)\?",
+        q.stem[-1]["text"],
+    )
+    # A direction of each line: their products must add to zero.
+    u, v = x1 - x0, y1 - y0
+    left, right = mathread.read_equation(found[1])
+
+    def across(k: Fraction) -> Fraction:
+        a, b, _ = c.linear_form(left, right, ("x", "y"), k=k)
+        return u * -b + v * a
+
+    return c.only([c.root(across)])
+
+
+CHECKS = {
+    "s02": _graph,
+    "s03": _crossing,
+    "s04": _also_on,
+    "s05": _nickels,
+    "s06": _turned,
+}

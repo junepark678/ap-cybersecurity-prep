@@ -133,3 +133,33 @@ items:
       - {type: math-display, tex: 'n = 18'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_03:s05'}
+  - id: sat-m-a-03-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/turned-line.svg
+        sha256: 7341345bfa97f333e869d8e3072c1c25cc4828ebe0cb603b8388fcee7f626d1e
+        alt: 'A straight line in the xy-plane that rises from left to right.'
+        long_description: 'The horizontal axis runs from −4 to 8 and the vertical axis from −6 to 8. A straight line rises from lower left to upper right through (0, −3) and (4, 3).'
+        caption: 'A line in the xy-plane.'
+      - type: paragraph
+        text: 'The graph of \(4x + ky = 7\), where \(k\) is a constant, is perpendicular to the line shown. What is the value of \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '-8/3', trap: upside-down, feedback: 'This makes the two lines parallel. A perpendicular line has the slope turned over, with the other sign.'}
+        - {value: '-6', trap: lost-sign, feedback: 'The slope of the graph is -4/k, and it has to be negative here, so k is positive.'}
+        - {value: '3/2', trap: partial-step, feedback: 'This is the slope of the line shown. k belongs to the equation of the other line.'}
+    explanation:
+      - type: paragraph
+        text: 'The line shown rises 6 for 4 across, a slope of \(\frac{3}{2}\). A line perpendicular to it has slope \(-\frac{2}{3}\). The graph of \(4x + ky = 7\) has slope \(-\frac{4}{k}\), so \(\frac{4}{k} = \frac{2}{3}\) and \(k = 6\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s06'}

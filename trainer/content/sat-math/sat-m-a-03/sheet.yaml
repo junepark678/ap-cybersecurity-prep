@@ -22,7 +22,7 @@ worked:
     answer: [{type: paragraph, text: '\(y = -\frac{5}{2}x + 16\)'}]
   - prompt:
       - type: paragraph
-        text: 'A runner covers 6 meters each second and a walker 2 meters each second. Together their times cover 3 kilometers: \(x\) seconds running and \(y\) walking. Write the equation.'
+        text: 'A runner covers 6 meters each second and a walker 2 meters each second. A relay of \(x\) seconds of running and then \(y\) seconds of walking covers 3 kilometers. Write the equation.'
     steps:
       - do: [{type: paragraph, text: 'Change the total to meters: 3 kilometers is 3000 meters.'}]
         why: 'The rates are in meters, so the total has to be too.'
