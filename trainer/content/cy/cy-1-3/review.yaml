@@ -109,3 +109,248 @@ reviews:
   note: 'level: medium; the work file must use the company VPN, while the personal booking should use
     the trusted personal VPN to avoid company site logging; no unclear wording or missing fact.'
   ruling: null
+- item: cy-1-3-s12
+  rev: 1
+  hash: 02771eeaacd92b74dcc1c84644a2d81a9d95e2f16a4a0dcf40f26c74f51377b4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the note links the defacement to the river pollution cause and promises continued
+    action until the fish return.'
+  ruling: null
+- item: cy-1-3-s38
+  rev: 1
+  hash: 8845a1e7bf5f6489a567b6e578ad21e3e00ac576dcb9be7cce96aae7a34a27d3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the VPN provider can see destination lookups, while HTTPS protects page text;
+    the library''s traffic goes through the VPN tunnel.'
+  ruling: null
+- item: cy-1-3-s42
+  rev: 1
+  hash: afdb3899ea5b729c7bdc62573ecd81f292cc946c163faf9844ad2fbe62b35602
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the sign-in page is used before the VPN connects, so the copied network can observe
+    what is entered there; HTTPS status of that page is not specified.'
+  ruling: null
+- item: cy-1-3-s43
+  rev: 1
+  hash: 6545eadef6325ac4ab53bda909cfcf505ae5606da6ab8c81e5cf1169d6436fb7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a lookup shows a requested domain, not the visitor''s reason for requesting it,
+    so the claim about seeking debt help exceeds the record.'
+  ruling: null
+- item: cy-1-3-s20
+  rev: 1
+  hash: fe4218ded6c27d66229dd50518861401358d59c3009dc88db3bbd2e52d425a1d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the neighbor knows the printed Wi-Fi password, and the network lets password holders
+    read others'' traffic.'
+  ruling: null
+- item: cy-1-3-s14
+  rev: 1
+  hash: 5d9d5f0a5876094101a35c5727161012aec58e2b60b8a1b20e0ce4d09058e722
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; editing the tool to evade a block shows more skill than buying or using it unchanged.'
+  ruling: null
+- item: cy-1-3-s16
+  rev: 1
+  hash: a869c03bd0828b696d95b53d2d3ed2f2946a43686924d0c85741a7d15279118f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; writing a program for an unrecorded flaw shows skill beyond starting with a common
+    scanner.'
+  ruling: null
+- item: cy-1-3-s19
+  rev: 1
+  hash: 200b2f0d0adbc8cf2302f50c0452cd1378ed98c7a50c4cd18423c4220205e5c1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; published fixes do not cover flaws nobody has recorded.'
+  ruling: null
+- item: cy-1-3-s23
+  rev: 1
+  hash: 1842044eb2bf3192156ee79c85ad60bf712e6ffb36584bcdb7afe5e112cda260
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the message directly threatens the manager over the ban.'
+  ruling: null
+- item: cy-1-3-s25
+  rev: 1
+  hash: 689a79dfa7498c749ace4ffb52d6d680d8e30dde01af26df7abcbbe29e937706
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the installer intentionally added the second access point, so the shared network
+    name alone is not evidence of an evil twin.'
+  ruling: null
+- item: cy-1-3-s26
+  rev: 1
+  hash: 14432c57d6eebbd3a16b04c6cff6e1c3171401a452a724997944f360fd6a8a01
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; radio interference knocks devices off Wi-Fi, then a rogue matching network attracts
+    them.'
+  ruling: null
+- item: cy-1-3-s28
+  rev: 1
+  hash: 880aa1ea54875295952d8cb85afcd26df4fb2d3a8f516401e529190a078fd70d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the tablets are losing service now, while the copy network has not appeared since
+    morning.'
+  ruling: null
+- item: cy-1-3-s33
+  rev: 1
+  hash: d50b9353760d082d2e714ca6d29287b412935f1879da30806b9a6ea9b5174c16
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; Scanner needs no password and can be heard from the street, so a passer-by can join
+    it there.'
+  ruling: null
+- item: cy-1-3-s35
+  rev: 1
+  hash: 128e095f376a684eab36bccf64eb965ad0cfcfc334397b9e1f44169d674cd9bc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; matching names do not establish that either network is the aquarium''s, so staff
+    should verify.'
+  ruling: null
+- item: cy-1-3-s40
+  rev: 1
+  hash: 62995b144dc8ffe061b4e966e78341cd8b4fd303c6112eebdc597e13600bef7a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; all lookups and traffic go through the trusted VPN, and the true site uses HTTPS.'
+  ruling: null
+- item: cy-1-3-s41
+  rev: 1
+  hash: 7ec41faeab99113449c341402c9b76eaac95227cd96aac0da741b8fa13a2e9fd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a public HTTPS page reveals little sensitive content, though the site may be visible.'
+  ruling: null
+- item: cy-1-3-s13
+  rev: 1
+  hash: bd0f5713289f8208eb2310b611d154ff2fac4ef13a291d62a21cc259b52c33dd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; Only weakness 4 is unrecorded. Wording/facts: no material ambiguity or technical
+    error identified.'
+  ruling: null
+- item: cy-1-3-s15
+  rev: 1
+  hash: 0ca597946bab4d7fc07a50764ff1e14cff18b28951d50f33aa189c93f4d3dd88
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The note shows dependence on the seller to maintain a ready-made tool. Wording/facts:
+    no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s17
+  rev: 1
+  hash: 6d20e654c37dcf212a8e2b0f77ebdd55747da693035cb0b9669faaf06c3bd517
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The private message says the writer wants the money and does not care about the
+    cause. Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s22
+  rev: 1
+  hash: 1a1001f732b116a21f79f793b968c89305e7f72991042c3fc7c6c379777d997a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; A two-year-old published flaw is not zero-day, and a sold tool does not show high
+    skill. Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s30
+  rev: 1
+  hash: 607c3008220f802abe2ab9390f04faab78f86f9a7da9795337e722bf1d8eef4b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Jamming can disrupt the Wi-Fi link from servers’ tablets to the kitchen screen.
+    Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s31
+  rev: 1
+  hash: 5ac2efbe7e43174ead3be7f883c8653814324ebef9e43dc04588a1283f086a7b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Matching a name alone ignores the hardware identity and can admit an impostor. Wording/facts:
+    no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s34
+  rev: 1
+  hash: 9b50ba8b7f7c386c3d81c19c7a7930eee79ef51768731751bd37efd311858c6f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Radio interference prevents the scanners from performing their job. Wording/facts:
+    no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s44
+  rev: 1
+  hash: 8370d183bba006f06742133f7d40addc28eedcbcd33f994c0881b9d5aa8a0197
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The VPN protects the route to the look-alike site; the fraudulent site receives
+    the entered number. Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-3-s45
+  rev: 1
+  hash: be876eb852c6e92ad9a5f0253d8b3ec722746f50dfe45dfa13a730b1cb7fe940
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Joining the strongest similarly named network can select an impostor despite the
+    verified name. Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
