@@ -23,6 +23,8 @@ pub async fn pick(window: WebviewWindow) -> Result<Option<PathBuf>> {
             dialog.add_button("_Choose", gtk::ResponseType::Accept);
             dialog.set_default_response(gtk::ResponseType::Accept);
             dialog.set_modal(true);
+            // Without a start folder GTK opens on an empty "Recent" list, where a typed location is ignored.
+            dialog.set_current_folder(gtk::glib::home_dir());
             dialog.connect_response(move |dialog, response| {
                 let folder = (response == gtk::ResponseType::Accept)
                     .then(|| dialog.filename())
