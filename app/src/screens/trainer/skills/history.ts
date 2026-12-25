@@ -7,7 +7,8 @@ export interface Answered {
   id: string;
   t: number;
   skill: string;
-  d: Difficulty;
+  /** Null for a mock question whose level is not known. */
+  d: Difficulty | null;
   ok: boolean;
   /** Null for a question of a mock exam, which the Trainer never shows. */
   answer: AnswerEvent | null;

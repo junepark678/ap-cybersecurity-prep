@@ -1343,5 +1343,5 @@ Every record has `v` (1), `id`, `dev` (device id), `seq` (count on that device),
 | `set_end` | `set`, `reason`, `ms` |
 | `sheet` | `skill`, `rev`, `ms` |
 | `flag` | `item`, `rev`, `reason`, `on` |
-| `evidence` | `attempt`, `question` (ids only), `skill`, `d`, `ok` |
+| `evidence` | `attempt`, `form` and `question` (ids only), `skill`, `d` or null, `ok`, `taken` (when the mock was finished) or null |
 | `reset` | `scope`, `upto` (device id to the last `seq` it covers) |

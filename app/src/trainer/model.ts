@@ -19,7 +19,8 @@ const READ = new Set(['prefs', 'set_start', 'answer', 'set_end', 'flag', 'eviden
 /** How many of the latest answers `recent` looks at. */
 const RECENT = 50;
 
-export interface Miss { t: number; d: Difficulty; mock: boolean }
+/** `d` is null for a mock question whose level is not known. */
+export interface Miss { t: number; d: Difficulty | null; mock: boolean }
 /** What `explain` needs beyond a `SkillState`. */
 export interface Facts {
   /** The success rate of the skill's group, where a skill without records starts. */
@@ -51,8 +52,8 @@ interface Tally {
   lastMiss: Miss | null;
 }
 
-function count(tally: Tally, t: number, d: Difficulty, ok: boolean, mock: boolean): void {
-  const weight = (ok ? RIGHT : WRONG)[d] * (mock ? 0.5 : 1);
+function count(tally: Tally, t: number, d: Difficulty | null, ok: boolean, mock: boolean): void {
+  const weight = (ok ? RIGHT : WRONG)[d ?? 'm'] * (mock ? 0.5 : 1);
   tally.W = 0.8 * tally.W + weight;
   tally.G = 0.8 * tally.G + (ok ? weight : 0);
   tally.n += 1;

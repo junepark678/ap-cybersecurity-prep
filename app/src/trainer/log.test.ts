@@ -391,7 +391,7 @@ describe('append', () => {
   it('writes nothing for an evidence id it holds, and gives back the line that counts', async () => {
     const { store, files, tear } = faulty();
     const log = await open(store);
-    const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'x', question: 'q07', skill: 'cy-3-4', d: 'm', ok: true };
+    const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'x', form: 'mock', question: 'q07', skill: 'cy-3-4', d: 'm', ok: true, taken: null };
     tear(10_000);
     await expect(log.append(evidence)).rejects.toMatchObject({ code: 'io' });
     const first = await log.append({ ...evidence });

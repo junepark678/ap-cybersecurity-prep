@@ -323,10 +323,10 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 | `set_end` | `set, reason: done\|time\|left, ms` | |
 | `sheet` | `skill, rev, ms` | A sheet was read to the end |
 | `flag` | `item, rev, reason: wrong\|unclear\|hide, on` | Latest per item wins. Flagged items are not picked. |
-| `evidence` | `attempt, question, skill, d, ok` | From a finished mock. `id` is the first 32 hex of `sha256("mock\|" + attempt + "\|" + question)`, so importing twice, or on two devices, counts once. |
+| `evidence` | `attempt, form, question, skill, d, ok, taken` | From a finished mock. `form` is the id of the mock exam's form in the exam catalogue. `d` is null when the form does not give the level. `taken` is when the mock was finished, in the unit of `t`, or null when the attempt does not say. All are always written [C35]. `id` is the first 32 hex of `sha256("mock\|" + attempt + "\|" + question)`, so importing twice, or on two devices, counts once. |
 | `reset` | `scope: all \| <skill>, upto: {<dev>: seq}` | The answers and evidence in scope up to these `seq` stop counting [C1] |
 
-`schemas/trainer-event.schema.json` is exact for version 1 and closed: an unlisted field is an error. A new record type keeps `v` at 1. A change to the fields of an existing type raises `v`.
+`schemas/trainer-event.schema.json` is exact for version 1 and closed: an unlisted field is an error. A new record type keeps `v` at 1. A change to the fields of an existing type, or a new value in one of its closed lists (a program, a mode, a reason, a scope), raises `v` [C35]. An older app would call such a line damaged and leave it out, while it keeps a line with a higher `v`.
 
 - **Clock.** `t = max(now, last + 1)`, where `last` is the highest `t` seen that is not more than 5 minutes ahead of `now`. The caller filters, `nextStamp(now, last)` does the arithmetic. A device with a fast clock cannot drag others forward.
 - **Goals, field by field.** The goals start with all four programs on without a date, 5 minutes and no stars. The `prefs` records are applied in `(t, id)` order, and each field a record names replaces that field: `on` and `exam` of each program, `minutes`, and each star by itself. Two devices that change different goals before they meet both keep their change, and the same field goes to the later record. An empty change writes nothing, and one action writes one record. The learner has set goals when any `prefs` record is held. The largest record, with every program and all 128 skills, takes 3327 of the 4096 bytes of a line [C34].
@@ -476,7 +476,7 @@ For each counted answer or evidence record of a skill, in `(t, id)` order, with 
 | right | 0.7 | 1.0 | 1.3 |
 | wrong | 1.3 | 1.0 | 0.7 |
 
-Mock evidence uses half the weight. `W = 0.8 * W + w` and `G = 0.8 * G + (right ? w : 0)`.
+Mock evidence uses half the weight, and with `d` null it weighs as medium [C35]. The model does not read `taken`: mock evidence counts at its `t`, the time it was added. `taken` is there because a record cannot be written again under its `id`, and a later model may want to weigh an old mock by its age. `W = 0.8 * W + w` and `G = 0.8 * G + (right ? w : 0)`.
 Group rate `P = (1 + sum of G) / (2 + sum of W)` over the group's skills, added in the order of the index so that every engine rounds alike. `strength = (2 * P + G) / (2 + W)`.
 `groupRate` holds `P` for every group: it is where a skill without records starts, and what placement compares.
 
@@ -564,7 +564,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals (TU0.4) C34. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -601,6 +601,7 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C32 | 64 variants for each template and level | 40, and fewer where a template's draw holds fewer different questions | At 64 a Calculus BC unit with about 45 template levels came near the app's 4 MB limit for one pack on a phone |
 | C33 | Only the longest key was limited, at 35% of the hand-written Reading and Writing and Cybersecurity questions of a skill or unit | `check` also holds every template's choice questions, for each level and for the whole template: the key may be the longest option, the shortest, the one with the largest number outside exponents, or the one sharing most with the others (ratio of matching tokens) in at most n/4 + 3·√(3n)/4 of n questions, ties shared. `distract.choices` given a pool and `rng` picks the three mistakes to meet it | In the first pilot template the key was the longest option in 56 of 120 variants and the one most like the rest in 61, against 30 by chance, and a port's key was the most like the rest in 36 of 40. Each new template would have copied the fault |
 | C34 | A `prefs` record holds all the goals, and the latest one wins | It holds what changed, and the goals are all of them applied field by field | Of two devices that changed different goals before they met, one lost its change without a word: a date set on the phone undid the program switched off on the desktop. `v` stays 1, because no log had been written yet |
+| C35 | `evidence` holds `attempt, question, skill, d, ok`, and `d` is a level. Only a change to the fields raises `v` | It also holds `form` and `taken`, and `d` may be null. A new value in a closed list raises `v` as well | The `id` is made from attempt and question, so an evidence record can never be written again with more in it. Attempts do not sync, so `q07` of an attempt out of reach did not say which question it was, and a level that nobody knew stood as medium. `v` stays 1, because no log had been written yet |
 
 **Known limits**
 
