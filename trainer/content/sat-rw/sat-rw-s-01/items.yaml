@@ -1202,7 +1202,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "an object, that brushes them,"}], feedback: "Fencing off the clause makes it an extra detail, although without it the sentence says that any object, touching once, shuts the trap.", trap: stray-mark}
         - {id: b, correct: true, content: [{type: paragraph, text: "an object that brushes them"}], feedback: "The clause says which objects count, so it belongs to “object” with no commas."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "an object, that brushes them"}], feedback: "A comma splits “object” from the words that say which object is meant, and nothing closes the aside.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "an object; that brushes them"}], feedback: "A semicolon needs a complete sentence before it, and “Only an object” has not reached its verb.", trap: false-stop}
         - {id: d, correct: false, content: [{type: paragraph, text: "an object that brushes them,"}], feedback: "A comma after “them” separates the whole subject from “twice” and the verb that follow.", trap: stray-mark}
     explanation: [{type: paragraph, text: "“That brushes them twice within about twenty seconds” tells which object can shut the trap. Words needed to pick out the thing meant are not set off."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1275,7 +1275,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "temperature, slender"}], feedback: "A comma alone cannot join two complete sentences, however closely they are related.", trap: weak-join}
         - {id: b, correct: true, content: [{type: paragraph, text: "temperature; slender"}], feedback: "Two complete sentences stand side by side, one about plates and one about needles, and a semicolon joins them."}
         - {id: c, correct: false, content: [{type: paragraph, text: "temperature slender"}], feedback: "Without a mark, the two sentences run into each other.", trap: weak-join}
-        - {id: d, correct: false, content: [{type: paragraph, text: "temperature, however, slender"}], feedback: "“However” suits the contrast, but commas around it cannot join two sentences.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "temperature however slender"}], feedback: "“However” suits the contrast, but it cannot join two sentences, and no mark stands here at all.", trap: weak-join}
     explanation: [{type: paragraph, text: "“Flat plates tend to grow” and “slender needles form” each have a subject and a verb, so the break between them needs more than a comma."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1292,7 +1292,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "awkward it"}], feedback: "Run together, “finds awkward it” reads as if speech found “it” awkward, and the two sentences are never separated.", trap: weak-join}
         - {id: b, correct: false, content: [{type: paragraph, text: "awkward, it"}], feedback: "A comma cannot separate the announcement from the complete sentence that delivers it.", trap: weak-join}
-        - {id: c, correct: false, content: [{type: paragraph, text: "awkward, which it"}], feedback: "“Which it” makes the rest a description of what is awkward, and then “it” has nothing sensible to stand for."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "awkward which it"}], feedback: "“Which it” makes the rest a description of what is awkward, and then “it” has nothing sensible to stand for."}
         - {id: d, correct: true, content: [{type: paragraph, text: "awkward: it"}], feedback: "A complete sentence promises “something,” and the colon hands over what it is."}
     explanation: [{type: paragraph, text: "Everything up to “awkward” can stand alone and points ahead to “something.” What follows says what that something is, which is the work of a colon."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1302,7 +1302,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A hummingbird spends energy so fast that one long, cold night could starve it. Many get through by letting their bodies cool far below daytime warmth (in some mountain species, to within a few degrees of ______ a state called torpor that cuts the cost of staying alive to a small fraction. At dawn the bird shivers itself warm and goes looking for nectar. The saving has a price, since warming up takes many minutes, during which it is too sluggish to flee."}]
+    passage: [{type: paragraph, text: "A hummingbird spends energy so fast that one long, cold night could starve it. Many get through by letting their bodies cool far below daytime warmth (in some mountain species, to within a few degrees of ______ a state called torpor that cuts the cost of staying alive to a small fraction. At dawn the bird shivers itself warm and goes looking for nectar. Warming up again takes many minutes, and until they have passed the bird is too sluggish to flee."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1400,7 +1400,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "camera fitted with the better lens is"}], feedback: "There are two cameras, and these words say which one is meant, so they take no commas."}
         - {id: b, correct: false, content: [{type: paragraph, text: "camera, fitted with the better lens, is"}], feedback: "Commas would make the lens an extra detail about “The camera,” but without it the reader cannot tell which of the two cameras is heavy.", trap: stray-mark}
-        - {id: c, correct: false, content: [{type: paragraph, text: "camera, fitted with the better lens is"}], feedback: "A comma opens an aside that never closes.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "camera—fitted with the better lens is"}], feedback: "A dash opens an aside that never closes, so the subject never cleanly reaches its verb.", trap: broken-pair}
         - {id: d, correct: false, content: [{type: paragraph, text: "camera fitted with the better lens, is"}], feedback: "A lone comma separates the subject from its verb.", trap: stray-mark}
     explanation: [{type: paragraph, text: "“Two cameras” at the start and “the other” at the end show that “fitted with the better lens” picks out one of them. Identifying words are not set off."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1452,11 +1452,11 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "in, so"}], feedback: "A comma followed by “so” joins two complete sentences and shows that the second follows from the first."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "in, therefore,"}], feedback: "“Therefore” gives the right sense but cannot join two sentences, with or without commas.", trap: weak-join}
-        - {id: c, correct: false, content: [{type: paragraph, text: "in, consequently"}], feedback: "“Consequently” is not a joining word, so only a comma holds the two sentences together.", trap: weak-join}
-        - {id: d, correct: false, content: [{type: paragraph, text: "in"}], feedback: "With nothing at all between them, the two sentences run together.", trap: weak-join}
-    explanation: [{type: paragraph, text: "Lacquer “hardens” and a craftsperson “may set” are two full clauses. “So” can join them after a comma; “therefore” and “consequently” cannot."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "in; consequently,"}], feedback: "A semicolon ends the first sentence, and “consequently” opens the second and takes a comma."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "in,"}], feedback: "A comma alone cannot join two complete sentences, even when one plainly follows from the other.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "in"}], feedback: "With nothing at all between them, the two sentences run together.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "in, which"}], feedback: "“Which” seems to take the moisture as something the craftsperson sets in the cupboard, and the sentence falls apart.", trap: weak-join}
+    explanation: [{type: paragraph, text: "Lacquer “hardens” and a craftsperson “may set” are two full statements. A semicolon can stand between them, with “consequently” showing how the second follows."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-01-s82
@@ -1545,7 +1545,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "hand, with"}], feedback: "The pause sounds natural, but a comma alone cannot join “people have to pollinate” to “the worker lifts.”", trap: weak-join}
         - {id: b, correct: true, content: [{type: paragraph, text: "hand. With"}], feedback: "A period ends the sentence about who does the pollinating, and a new one tells how."}
         - {id: c, correct: false, content: [{type: paragraph, text: "hand with"}], feedback: "Run together, people seem to pollinate by “hand with a sliver of bamboo,” and then a second sentence crashes in.", trap: weak-join}
-        - {id: d, correct: false, content: [{type: paragraph, text: "hand, thus with"}], feedback: "“Thus” is not a joining word, so two sentences still meet at a comma.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "hand and with"}], feedback: "“And with” seems to add a second tool to “by hand,” and then a new sentence about the worker arrives with no break.", trap: weak-join}
     explanation: [{type: paragraph, text: "The toothpick phrase belongs to the sentence about the worker. A complete sentence ends at “hand,” and it needs a full stop."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1590,13 +1590,13 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A glass vessel fresh from the blowpipe looks finished, but it is in danger. Unless it is cooled very slowly, in an oven whose heat is lowered by small steps over many hours, or even over days in the case of a thick ______ the outer skin stiffens and shrinks while the inside is still soft, and the strain left behind can crack the piece weeks later on a quiet shelf. This is why a heavy paperweight may sit in the cooling oven far longer than a thin wine glass."}]
+    passage: [{type: paragraph, text: "A glass vessel fresh from the blowpipe holds its shape, yet it is far from safe. Unless it is cooled very slowly, in an oven whose heat is lowered by small steps over many hours, or even over days in the case of a thick ______ the outer skin stiffens and shrinks while the inside is still soft, and the strain left behind can crack the piece weeks later on a quiet shelf. This is why a heavy paperweight may sit in the cooling oven far longer than a thin wine glass."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "bowl. The"}], feedback: "The words so far are long and full of detail, but “Unless” leaves them waiting for a main clause.", trap: false-stop}
+        - {id: a, correct: false, content: [{type: paragraph, text: "bowl, so the"}], feedback: "“So” cannot follow an “Unless” clause, which is already waiting for its main clause.", trap: false-stop}
         - {id: b, correct: false, content: [{type: paragraph, text: "bowl; the"}], feedback: "A semicolon needs a complete sentence before it, and an “Unless” clause is not one.", trap: false-stop}
         - {id: c, correct: true, content: [{type: paragraph, text: "bowl, the"}], feedback: "Everything from “Unless” to “bowl” states a condition, and a comma leads from it to the main clause."}
         - {id: d, correct: false, content: [{type: paragraph, text: "bowl the"}], feedback: "With no mark, “a thick bowl the outer skin” runs the condition into what follows from it."}
@@ -1626,17 +1626,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A large whale has no way to clean its ears. Its earwax, which collects in a long plug over the whole of the animal’s ______ is laid down in light and dark bands that can be counted much like the rings of a tree."}]
+    passage: [{type: paragraph, text: "A large whale has no way to clean its ears. Its ______ laid down in light and dark bands that can be counted much like the rings of a tree."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "life is"}], feedback: "The first comma is never matched, so the description runs into the main verb.", trap: broken-pair}
-        - {id: b, correct: false, content: [{type: paragraph, text: "life; is"}], feedback: "A semicolon leaves “Its earwax” without a verb and what follows without a subject.", trap: false-stop}
-        - {id: c, correct: false, content: [{type: paragraph, text: "life—is"}], feedback: "An aside opened with a comma cannot be closed with a dash.", trap: broken-pair}
-        - {id: d, correct: true, content: [{type: paragraph, text: "life, is"}], feedback: "The description opened by the comma after “earwax” closes here, and the verb follows."}
-    explanation: [{type: paragraph, text: "“Its earwax ... is laid down” is the main sentence. The part beginning “which” is extra and sits between a pair of commas."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "earwax, a long plug is"}], feedback: "The first comma is never matched, so “a long plug” seems to start a new subject.", trap: broken-pair}
+        - {id: b, correct: false, content: [{type: paragraph, text: "earwax a long plug, is"}], feedback: "With no first comma the two names run together, and a lone comma cuts them from the verb.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "earwax, a long plug; is"}], feedback: "A semicolon leaves “Its earwax” without a verb and what follows without a subject.", trap: false-stop}
+        - {id: d, correct: true, content: [{type: paragraph, text: "earwax, a long plug, is"}], feedback: "“A long plug” renames the earwax and has a comma on each side, and then the verb follows."}
+    explanation: [{type: paragraph, text: "“Its earwax is laid down” is the main sentence. “A long plug” only says what form the wax takes, so it sits between a pair of commas."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-01-s92
@@ -1671,7 +1671,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "lacks, the"}], feedback: "The explanation follows closely, but a comma cannot hold two complete sentences together.", trap: weak-join}
         - {id: b, correct: false, content: [{type: paragraph, text: "lacks the"}], feedback: "Run together, the words seem to say that the other side “badly lacks the bird.”", trap: weak-join}
         - {id: c, correct: true, content: [{type: paragraph, text: "lacks: the"}], feedback: "A complete sentence promises two things, one from each side, and the colon goes on to name them."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "lacks, which the"}], feedback: "“Which” turns what follows into a description of the thing lacked, and then nothing fits together."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "lacks which the"}], feedback: "“Which” turns what follows into a description of the thing lacked, and then nothing fits together."}
     explanation: [{type: paragraph, text: "Up to “lacks” the sentence is complete. What follows explains it by saying what each side brings, so a colon can introduce it."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1689,7 +1689,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "mud, at"}], feedback: "A comma alone cannot join the sentence about the roots sticking out to the one about their taking in air.", trap: weak-join}
         - {id: b, correct: true, content: [{type: paragraph, text: "mud; at"}], feedback: "Two complete sentences meet here, and a semicolon separates them."}
         - {id: c, correct: false, content: [{type: paragraph, text: "mud at"}], feedback: "Run together, the roots seem to stick out of “the mud at low tide,” and then the sentence starts again.", trap: weak-join}
-        - {id: d, correct: false, content: [{type: paragraph, text: "mud, thus at"}], feedback: "“Thus” shows a result but is not a word that can join sentences after a comma.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "mud which at"}], feedback: "“Which at low tide” starts to describe the mud, but “these roots take in air” then has nothing to tie it to the description.", trap: weak-join}
     explanation: [{type: paragraph, text: "Each side of the blank can stand alone, so the break needs a semicolon or a period."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1698,7 +1698,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "An archerfish knocks insects off overhanging leaves with a jet of water spat from below. The shot is harder than it looks, because light bends as it passes from water to air, and an insect seen from under the surface is not quite where it appears to be (the error vanishes only when the fish is directly beneath its ______ practiced fish learns to allow for the bend, or swims underneath before it fires. The fallen insect does not always go to the marksman, since others wait nearby to snatch it."}]
+    passage: [{type: paragraph, text: "An archerfish knocks insects off overhanging leaves with a jet of water spat from below. Aiming is no simple matter, because light bends as it passes from water to air, and an insect seen from under the surface is not quite where it appears to be (the error vanishes only when the fish is directly beneath its ______ practiced fish learns to allow for the bend, or swims underneath before it fires. The fallen insect does not always go to the marksman, since others wait nearby to snatch it."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1724,7 +1724,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "square with a dot in it"}], feedback: "These words say which square is meant, so they take no commas."}
         - {id: b, correct: false, content: [{type: paragraph, text: "square, with a dot in it,"}], feedback: "Commas would make the dot an extra detail, as if every square told the knitter to purl.", trap: stray-mark}
-        - {id: c, correct: false, content: [{type: paragraph, text: "square, with a dot in it"}], feedback: "A comma opens an aside that never closes.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "square (with a dot in it"}], feedback: "A parenthesis opens an aside that is never closed.", trap: broken-pair}
         - {id: d, correct: false, content: [{type: paragraph, text: "square with a dot in it,"}], feedback: "A lone comma separates the subject from its verb, “tells.”", trap: stray-mark}
     explanation: [{type: paragraph, text: "There are dotted squares and blank ones. “With a dot in it” picks out which kind, so it is not set off."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1904,7 +1904,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "lengthening; the"}], feedback: "A semicolon needs a complete sentence before it, and a clause that opens with “Once” is not one.", trap: false-stop}
         - {id: b, correct: true, content: [{type: paragraph, text: "lengthening, the"}], feedback: "The words from “Once” to “lengthening” set the time, and a comma leads from them to the main clause."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "lengthening. The"}], feedback: "The “Once” clause would be left as a fragment.", trap: false-stop}
+        - {id: c, correct: false, content: [{type: paragraph, text: "lengthening, and the"}], feedback: "“And” has nothing to join: the words before it are only the “Once” clause, not a finished statement."}
         - {id: d, correct: false, content: [{type: paragraph, text: "lengthening the"}], feedback: "With no mark, the stems seem to have finished “lengthening the swinging.”"}
     explanation: [{type: paragraph, text: "“Once” holds the first half open until the main clause arrives. A comma marks where that happens."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1922,7 +1922,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "water, larvae"}], feedback: "A comma cannot join the two complete sentences, and it makes the larvae look like part of a list with water.", trap: weak-join}
         - {id: b, correct: false, content: [{type: paragraph, text: "water larvae"}], feedback: "Run together, the tanks seem to carry more than something called “water larvae.”", trap: weak-join}
-        - {id: c, correct: false, content: [{type: paragraph, text: "water, which larvae"}], feedback: "“Which” turns the rest into a description of water, and the sentence no longer says what else is carried.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "water which larvae"}], feedback: "“Which” turns the rest into a description of water, and the sentence no longer says what else is carried.", trap: weak-join}
         - {id: d, correct: true, content: [{type: paragraph, text: "water: larvae"}], feedback: "The first statement is complete and raises a question, what else is carried, which the colon answers."}
     explanation: [{type: paragraph, text: "What follows the blank explains “more than water.” A colon after a complete sentence brings in that explanation."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1959,7 +1959,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "melt. Once"}], feedback: "“Once it has set” opens the second sentence, which says what cannot be done with hardened resin."}
         - {id: b, correct: false, content: [{type: paragraph, text: "melt once"}], feedback: "This reads smoothly as “will not melt once it has set,” but then the rest of the sentence is jammed on with only a comma.", trap: weak-join}
         - {id: c, correct: false, content: [{type: paragraph, text: "melt, once"}], feedback: "A comma alone cannot join the sentence about the resin to the one about heating.", trap: weak-join}
-        - {id: d, correct: false, content: [{type: paragraph, text: "melt, thus once"}], feedback: "“Thus” cannot join two sentences after a comma.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "melt which once"}], feedback: "“Which” turns the rest into a description and leaves “once it has set” and what follows tangled inside it.", trap: weak-join}
     explanation: [{type: paragraph, text: "The comma after “set” shows that “once it has set” leads into what follows. A new sentence therefore begins at “Once.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2011,7 +2011,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "base; the"}], feedback: "“The great fronds drifting away” has its own subject, but no complete verb, so it cannot follow a semicolon.", trap: false-stop}
-        - {id: b, correct: false, content: [{type: paragraph, text: "base. The"}], feedback: "As a separate sentence, the description of fronds and floor is a fragment.", trap: false-stop}
+        - {id: b, correct: false, content: [{type: paragraph, text: "base, and the"}], feedback: "“And” promises another full statement, but the fronds are only “drifting” and the floor only “left.”"}
         - {id: c, correct: true, content: [{type: paragraph, text: "base, the"}], feedback: "The words about the fronds and the floor have no full verb, so they hang on the main sentence by a comma."}
         - {id: d, correct: false, content: [{type: paragraph, text: "base the"}], feedback: "Without a comma, the urchins seem to gnaw at “its base the great fronds.”"}
     explanation: [{type: paragraph, text: "“Drifting” and “left” describe the result without making a new sentence. Such an ending is joined with a comma."}]
@@ -2040,17 +2040,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Tall buildings needed more than a strong motor. The safety ______ pair of spring-loaded jaws that grip the guide rails if the rope goes slack, made people willing to ride many floors above the ground."}]
+    passage: [{type: paragraph, text: "Tall buildings needed more than a strong motor. The safety ______ made people willing to ride many floors above the ground. If the rope goes slack, the jaws bite into the guide rails and hold the car."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "catch a"}], feedback: "The description is closed after “slack” but never opened, so “catch” seems to be an action.", trap: broken-pair}
-        - {id: b, correct: true, content: [{type: paragraph, text: "catch, a"}], feedback: "A comma opens the description of the catch, to match the comma that closes it after “slack.”"}
-        - {id: c, correct: false, content: [{type: paragraph, text: "catch—a"}], feedback: "A dash cannot open an aside that a comma closes.", trap: broken-pair}
-        - {id: d, correct: false, content: [{type: paragraph, text: "catch; a"}], feedback: "A semicolon leaves “The safety catch” with no verb.", trap: false-stop}
-    explanation: [{type: paragraph, text: "The sentence is “The safety catch made people willing to ride.” What the catch consists of sits inside a pair of commas."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "catch a pair of spring-loaded jaws,"}], feedback: "The description is closed but never opened, so “catch” seems to be something done to the jaws.", trap: broken-pair}
+        - {id: b, correct: true, content: [{type: paragraph, text: "catch, a pair of spring-loaded jaws,"}], feedback: "The description of the catch is opened by one comma and closed by another, before the verb."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "catch, a pair of spring-loaded jaws"}], feedback: "The description is opened but never closed, so the jaws seem to be what “made people willing.”", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "catch—a pair of spring-loaded jaws,"}], feedback: "A comma cannot close what a dash opened.", trap: broken-pair}
+    explanation: [{type: paragraph, text: "The sentence is “The safety catch made people willing to ride.” What the catch consists of sits inside a matching pair of commas."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-01-s115
@@ -2067,7 +2067,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "printer who is careless about this will leave"}], feedback: "The clause says which printer is meant, so no commas set it off."}
         - {id: b, correct: false, content: [{type: paragraph, text: "printer, who is careless about this, will leave"}], feedback: "Commas make carelessness an extra fact, as if every printer left a fringe.", trap: stray-mark}
         - {id: c, correct: false, content: [{type: paragraph, text: "printer who is careless about this, will leave"}], feedback: "A lone comma separates the subject, “A printer who is careless about this,” from its verb.", trap: stray-mark}
-        - {id: d, correct: false, content: [{type: paragraph, text: "printer, who is careless about this will leave"}], feedback: "A comma opens an aside that is never closed.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "printer who is careless about this; will leave"}], feedback: "A semicolon needs a complete sentence before it, and this subject is still waiting for its verb.", trap: false-stop}
     explanation: [{type: paragraph, text: "Only the careless printer leaves a fringe. Words that narrow down who is meant are written without commas."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2101,7 +2101,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "wood; the"}], feedback: "A semicolon needs a complete sentence before it, and the opening has no subject or main verb.", trap: false-stop}
-        - {id: b, correct: false, content: [{type: paragraph, text: "wood. The"}], feedback: "Alone, the words from “Still joined” to “wood” are a fragment.", trap: false-stop}
+        - {id: b, correct: false, content: [{type: paragraph, text: "wood, and the"}], feedback: "“And” has nothing to join: the words before it describe the stem and are not a statement."}
         - {id: c, correct: false, content: [{type: paragraph, text: "wood the"}], feedback: "With no comma, the opening runs into the subject, as if the bark and wood belonged to “the bent stem.”"}
         - {id: d, correct: true, content: [{type: paragraph, text: "wood, the"}], feedback: "The opening words describe the stem, and a comma leads from them to the main clause."}
     explanation: [{type: paragraph, text: "“Still joined to its root” tells something about the stem that is named next. A comma ends this kind of opening."}]
