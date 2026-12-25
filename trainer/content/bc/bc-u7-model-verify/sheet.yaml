@@ -1,0 +1,64 @@
+schema_version: 1
+skill: bc-u7-model-verify
+rev: 1
+title: Verifying solutions and writing equations
+minutes: 5
+key_idea:
+- type: paragraph
+  text: To test a solution, put the function and its derivatives into both sides. They must match for every x, and any condition must hold too.
+- type: paragraph
+  text: A constant that multiplies an exponential passes through the derivative; a constant added does not, unless the equation makes room for it.
+- type: paragraph
+  text: 'To write an equation from words: the rate is the derivative. Proportional gives a factor k, inversely puts it underneath, and separate causes add.'
+worked:
+- prompt:
+  - type: paragraph
+    text: Is \(y = 3e^{2x} - 1\) a solution of \(\frac{dy}{dx} = 2y + 2\)?
+  steps:
+  - do:
+    - type: paragraph
+      text: The left side is \(6e^{2x}\).
+    why: Differentiate the function.
+  - do:
+    - type: paragraph
+      text: The right side is \(2\left(3e^{2x} - 1\right) + 2 = 6e^{2x}\).
+    why: Put the function in for y.
+  answer:
+  - type: paragraph
+    text: Yes, the sides agree for every x.
+- prompt:
+  - type: paragraph
+    text: A quantity Q decays at a rate proportional to its square. Write an equation.
+  steps:
+  - do:
+    - type: paragraph
+      text: The rate is \(\frac{dQ}{dt}\).
+    why: A rate of change is a derivative.
+  - do:
+    - type: paragraph
+      text: Proportional to the square gives \(kQ^{2}\).
+    why: The words name what the constant multiplies.
+  - do:
+    - type: paragraph
+      text: Decays gives a minus sign when k is positive.
+    why: Check the sign against the story.
+  answer:
+  - type: paragraph
+    text: \(\frac{dQ}{dt} = -kQ^{2}\)
+traps:
+- id: rate-words
+  wrong: Turn the sentence into the wrong operation, or lose the sign of a fall.
+  right: Name the rate, then what it is proportional to, then check the sign against the story.
+- id: lost-factor
+  wrong: Forget the factor that the chain rule brings down.
+  right: Differentiate fully before you compare.
+- id: constant-role
+  wrong: Treat every constant as free, or mix it up with a value of y.
+  right: Put the condition into the whole function and solve.
+- id: sign-check
+  wrong: Accept a function because it has the right shape.
+  right: Compare both sides, signs included.
+checks:
+- bc-u7-model-verify-s04
+- bc-u7-model-verify-s06
+see_also: []

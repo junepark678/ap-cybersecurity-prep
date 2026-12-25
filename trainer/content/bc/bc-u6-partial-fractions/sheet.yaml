@@ -1,0 +1,61 @@
+schema_version: 1
+skill: bc-u6-partial-fractions
+rev: 1
+title: Partial fractions
+minutes: 5
+key_idea:
+- type: paragraph
+  text: 'First look at degrees: if the top is not lower than the bottom, divide.'
+- type: paragraph
+  text: Then factor the bottom. For different linear factors write one constant over each.
+- type: paragraph
+  text: Find a constant by covering its factor and putting that factor's zero into the rest.
+- type: paragraph
+  text: 'Each term integrates to a logarithm: \(\int \frac{dx}{ax + b} = \frac{1}{a}\ln\left|ax + b\right|\). Watch the minus in a factor like \(4 - x\).'
+- type: paragraph
+  text: Differentiate or add the fractions back to check.
+worked:
+- prompt:
+  - type: paragraph
+    text: Split \(\frac{x + 7}{(x - 2)(x + 1)}\).
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Cover \(x - 2\) and put in 2: \(A = \frac{9}{3} = 3\).'
+    why: At the zero of its factor only that constant survives.
+  - do:
+    - type: paragraph
+      text: 'Cover \(x + 1\) and put in \(-1\): \(B = \frac{6}{-3} = -2\).'
+    why: Use the zero, which is minus one here.
+  answer:
+  - type: paragraph
+    text: \(\frac{3}{x - 2} - \frac{2}{x + 1}\)
+- prompt:
+  - type: paragraph
+    text: Find \(\int_{1}^{2} \frac{1}{x(x + 1)}\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Split into \(\frac{1}{x} - \frac{1}{x + 1}\).
+    why: Cover each factor in turn.
+  - do:
+    - type: paragraph
+      text: \(\left[\ln\left|\frac{x}{x + 1}\right|\right]_{1}^{2} = \ln\frac{2}{3} - \ln\frac{1}{2}\)
+    why: Join the logarithms before the limits.
+  answer:
+  - type: paragraph
+    text: \(\ln\frac{4}{3}\)
+traps:
+- id: wrong-constant
+  wrong: Leave the other factor in the constant, or keep the constants from a split with the wrong numbers.
+  right: Cover one factor, put its zero into everything else.
+- id: wrong-root
+  wrong: Put in a zero with the wrong sign, or swap which constant goes over which factor.
+  right: x + 3 is zero at minus 3. Add the fractions back to check.
+- id: log-rule
+  wrong: Take the logarithm of the whole bottom, forget the 1/a of a factor, or combine logarithms wrongly.
+  right: Differentiate the result. A difference of logarithms is the logarithm of a quotient.
+checks:
+- bc-u6-partial-fractions-s02
+- bc-u6-partial-fractions-s04
+see_also: []

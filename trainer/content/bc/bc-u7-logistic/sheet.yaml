@@ -1,0 +1,63 @@
+schema_version: 1
+skill: bc-u7-logistic
+rev: 1
+title: Logistic models
+minutes: 4
+key_idea:
+- type: paragraph
+  text: 'First find the sizes where the rate is zero: 0 and the carrying capacity M. They settle most questions.'
+- type: paragraph
+  text: 'From any positive start the population tends to M: it grows below M and falls above it.'
+- type: paragraph
+  text: The rate is greatest at P = M/2. That is also where the graph of P has its point of inflection, if P passes through it.
+- type: paragraph
+  text: 'Read M from the form given: put the whole right side equal to zero.'
+worked:
+- prompt:
+  - type: paragraph
+    text: For \(\frac{dP}{dt} = 3P - 0.01P^{2}\), find the capacity and the greatest rate.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(P(3 - 0.01P) = 0\) gives \(P = 300\).
+    why: The nonzero zero is the capacity.
+  - do:
+    - type: paragraph
+      text: At \(P = 150\) the rate is \(150 \cdot 1.5 = 225\).
+    why: Half the capacity gives the fastest growth.
+  answer:
+  - type: paragraph
+    text: The capacity is 300 and the greatest rate is 225.
+- prompt:
+  - type: paragraph
+    text: A logistic population has \(M = 90\) and \(P(0) = 70\). Describe its graph for \(t > 0\).
+  steps:
+  - do:
+    - type: paragraph
+      text: P rises toward 90.
+    why: It starts between 0 and M.
+  - do:
+    - type: paragraph
+      text: Its rate falls the whole time, so the graph is concave down.
+    why: It is already past 45.
+  - do:
+    - type: paragraph
+      text: There is no point of inflection.
+    why: It never passes through half the capacity.
+  answer:
+  - type: paragraph
+    text: It rises toward 90, concave down.
+traps:
+- id: capacity-form
+  wrong: Read the capacity or a rate off a coefficient.
+  right: Set the right side to zero for the capacity; put a size in for a rate.
+- id: half-capacity
+  wrong: Mix up the capacity, the size where growth is fastest, and the fastest rate.
+  right: M is where growth stops, M/2 is where it is fastest, and the rate there is a third number.
+- id: sign-region
+  wrong: Treat every solution as rising, or concave up then down.
+  right: Check whether the start is below M/2, between M/2 and M, or above M.
+checks:
+- bc-u7-logistic-s04
+- bc-u7-logistic-s05
+see_also: []

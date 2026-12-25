@@ -1,0 +1,174 @@
+schema_version: 1
+skill: bc-u7-logistic
+reviews:
+- item: bc-u7-logistic-t1h-029
+  rev: 1
+  hash: 760af1b5bdac0344f7f38e24155b6ed2dbf3649928f3db08657cc098d585978d
+  author: sonnet-5.6
+  solver: luna
+  given: '1440'
+  agrees: true
+  note: 'level: hard; the carrying capacity is 1.5/0.000375 = 4000, so the rate peaks at P = 2000, already
+    passed from P(0) = 2400; the maximum for t >= 0 is the initial rate 2400(1.5 - 0.9) = 1440 per year.'
+  ruling: null
+- item: bc-u7-logistic-t2h-004
+  rev: 1
+  hash: 1719e631e5295558fe0fa9ee561afaff96ff190f11567f6a4fd06497f9464f1d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; C has carrying capacity 1.2/0.00048 = 2500 and starts at 2000, between half-capacity
+    1250 and capacity, where growth is positive and decreasing.'
+  ruling: null
+- item: bc-u7-logistic-t1m-022
+  rev: 1
+  hash: e87d395eafc2ccab4e7ed2f47e8436b7a32f6c6a3bd1c22ed17e2d852df7c58a
+  author: sonnet-5.6
+  solver: luna
+  given: '500'
+  agrees: true
+  note: 'level: medium; logistic growth is fastest at half the carrying capacity, K/2 = (0.4/0.0004)/2
+    = 500.'
+  ruling: null
+- item: bc-u7-logistic-t1m-038
+  rev: 1
+  hash: e028afd7a778e7e84b92fa1fa043e43bd1aa6b091340b15f658dba7004445671
+  author: sonnet-5.6
+  solver: luna
+  given: '800'
+  agrees: true
+  note: 'level: medium; the greatest logistic growth rate is aK/4 = 0.8(4000)/4 = 800 per year, reached
+    after the initial P = 1200 passes K/2.'
+  ruling: null
+- item: bc-u7-logistic-t2h-002
+  rev: 1
+  hash: 6cbdae9ab1c4076a21b5de39838e1b43d2ca1f02bbc310b318fad4beda044520
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; B has K = 0.5/0.000625 = 800 and starts below K/2 = 400, so it crosses the inflection
+    level at a positive time.'
+  ruling: null
+- item: bc-u7-logistic-t2h-039
+  rev: 1
+  hash: abb27cd971b405bd19f9cebd1dcd03b158921af4a6775b416cd460a2bc4cd195
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; starting at 500 below K/2=2500, the rate first rises then falls as y approaches
+    5000; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2m-009
+  rev: 1
+  hash: f4d94336109c8cd9327a03c50ea4b3cedef56f0c9b2159f218542ae3c582075d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; P(0)=5500 exceeds K=0.8/0.00016=5000, making the initial derivative negative;
+    no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2e-011
+  rev: 1
+  hash: 0ce9dfb21b21693f6a81f5f2411753ab969be0d0cb24d459ff5d4b418a010662
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'level: medium; the maximum occurs at P=1.2/(2·0.0012)=500, which is absent from the listed choices;
+    the options are wrong.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The question asks which of the listed values has the greatest rate, not where the rate peaks.
+      The peak is at 500, and 450 is the nearest of the four.
+- item: bc-u7-logistic-s01
+  rev: 1
+  hash: e938d94b873ca4d2144c06cbe9d200fdfeaad4a996c07b7d1b516bc12a6618e9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; with P far below 5000, the per-capita rate is near 0.4 per year, so growth is
+    nearly exponential; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2e-035
+  rev: 1
+  hash: cff2cdfca677a212a3ddcdd3d06ddaa0bf03265968dfef90ad8c9cc8154bf2d8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; K=1.5/0.001875=800 and P(0)=1040>K, so P decreases toward 800; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2m-039
+  rev: 1
+  hash: 94c562ce983ba9a459d7316ff40c85bfa880a179b2e1c2e35e83edd6aa3f1a5f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; equilibrium values solve P(0.2-0.00004P)=0, and the listed positive equilibrium
+    is 5000; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2m-013
+  rev: 1
+  hash: a48aa188ae7202697f8f58f84a44835fa3cdc27c0f0f545c96e117dfa7b84981
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; positive growth accelerates when 0<P<K/2=250, and among the listed values only
+    75 qualifies; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2m-012
+  rev: 1
+  hash: 61fc53e3b580c378317801beb6d6f69fda3fe945d9036c767e9825ac6b1085a0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; positive growth decelerates for K/2<P<K, here 200<P<400, so 360 qualifies; no
+    ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t1e-013
+  rev: 1
+  hash: 40bf9d6298c274a2de3ab64bddc6089dade16102f1373ce85a9741c1e6c9d73c
+  author: sonnet-5.6
+  solver: luna
+  given: '400'
+  agrees: true
+  note: 'level: easy; positive initial population tends to carrying capacity 0.2/0.0005=400; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t1e-037
+  rev: 1
+  hash: 17554074eae1d93229141b687cfe81952476017beb6df25e0b4e001292af8345
+  author: sonnet-5.6
+  solver: luna
+  given: '2500'
+  agrees: true
+  note: 'level: easy; carrying capacity is the positive zero 0.6/0.00024=2500; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t1h-015
+  rev: 1
+  hash: 137c758553fc123e88b77118c445bfdb9ce956d2b0c3b93ab7ba8e2892b29767
+  author: sonnet-5.6
+  solver: luna
+  given: 567/8
+  agrees: true
+  note: 'level: hard; scaling P(400-P) from 320 to 120 multiplies 54 by (120·280)/(320·80)=21/16, giving
+    567/8 per year; no ambiguity.'
+  ruling: null
+- item: bc-u7-logistic-t2m-023
+  rev: 1
+  hash: ea7401376e83077c435000440be1b230730f838109d2c1ec60e7306109897582
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; at y=640<K=800 the derivative is positive, while y''''=f''(640)y''<0 since 640>K/2;
+    no ambiguity.'
+  ruling: null

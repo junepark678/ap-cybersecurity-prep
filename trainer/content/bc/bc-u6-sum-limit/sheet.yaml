@@ -1,0 +1,67 @@
+schema_version: 1
+skill: bc-u6-sum-limit
+rev: 1
+title: Definite integral as a limit of sums
+minutes: 4
+key_idea:
+- type: paragraph
+  text: 'First find the width: a constant over \(n\) that multiplies every term. You may have to factor it out yourself.'
+- type: paragraph
+  text: It is \(\Delta x\), the length of the interval divided by \(n\).
+- type: paragraph
+  text: Then look at what goes into the function. Its value at the first and the last \(k\), as \(n\) grows, gives the two limits.
+- type: paragraph
+  text: Starting the count at 0 or at 1 does not change the limit.
+worked:
+- prompt:
+  - type: paragraph
+    text: Write \(\lim_{n\to\infty}\sum_{k=1}^{n}\cos\left(\frac{5k}{n}\right)\frac{5}{n}\) as an integral.
+  steps:
+  - do:
+    - type: paragraph
+      text: The width is \(\frac{5}{n}\), so the interval is 5 long.
+    why: The width fixes the length before anything else.
+  - do:
+    - type: paragraph
+      text: The term \(\frac{5k}{n}\) runs from near 0 to 5.
+    why: These are the limits.
+  - do:
+    - type: paragraph
+      text: The integrand is \(\cos x\).
+    why: The term inside the function becomes x.
+  answer:
+  - type: paragraph
+    text: \(\int_{0}^{5} \cos x\,dx\)
+- prompt:
+  - type: paragraph
+    text: Find \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^{2} + k^{2}}\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Write the term as \(\frac{k/n}{1 + (k/n)^{2}} \cdot \frac{1}{n}\).
+    why: No width shows until you divide by n squared.
+  - do:
+    - type: paragraph
+      text: With \(x = \frac{k}{n}\), the limits are 0 and 1.
+    why: The first point is near 0 and the last is 1.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{1} \frac{x}{1 + x^{2}}\,dx = \frac{1}{2}\ln 2\)
+    why: Evaluate the integral that the sum turns into.
+  answer:
+  - type: paragraph
+    text: The limit is \(\frac{1}{2}\ln 2\).
+traps:
+- id: width
+  wrong: Leave the width out, take \(\frac{1}{n}\) for an interval that is not 1 long, or add a constant term once.
+  right: Write the width first. A constant in every term adds that constant times the length.
+- id: wrong-limits
+  wrong: Take the limits from numbers on the page instead of from the first and last points.
+  right: Put the first and the last k into what goes inside the function, then let n grow.
+- id: inside-shift
+  wrong: Lose the number that shifts the interval, or use it in the limits and in the integrand both.
+  right: 'The start goes in one place: in the limits, or in the integrand with limits from 0.'
+checks:
+- bc-u6-sum-limit-s02
+- bc-u6-sum-limit-s04
+see_also: []

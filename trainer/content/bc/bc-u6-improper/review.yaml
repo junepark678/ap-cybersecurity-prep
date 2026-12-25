@@ -1,0 +1,158 @@
+schema_version: 1
+skill: bc-u6-improper
+reviews:
+- item: bc-u6-improper-t2m-017
+  rev: 1
+  hash: 48c198d68db93d538b837888880240214b71079a33d5bd081f5f17dc2d864940
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; send the lower bound to negative infinity while keeping 3 as the upper bound.'
+  ruling: null
+- item: bc-u6-improper-t2m-026
+  rev: 1
+  hash: e856f90e8cb98965b817fb9b01982f601187e6fe95a7ea191ab38fb4f608b63d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; split the whole line at -3 and take the left and right endpoint limits separately.'
+  ruling: null
+- item: bc-u6-improper-t2m-030
+  rev: 1
+  hash: c1244f6638903161e3b6a5a219c0d97acacd9fe0726ddc1a120f4b52ea1fa839
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the leading minus reverses the integral from 1 to a positive infinite bound.'
+  ruling: null
+- item: bc-u6-improper-t2m-018
+  rev: 1
+  hash: 97bfb1994db08cb39e3665f0828d381130c97ebd411535474bd1cc3cac2feff0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the square-root denominator vanishes at the upper endpoint x=1, so approach 1 from
+    the left.'
+  ruling: null
+- item: bc-u6-improper-t2m-022
+  rev: 1
+  hash: 14b0469531e1772c6251cfcb007f9c29c245523af6a958aa68340a8fd70d53ed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; negate both separately defined tails of the whole-line integral.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's own note says to negate the two tails, each with a limit of its own, as the key
+      does. The option picked joins both ends in one letter, which is not the definition.
+- item: bc-u6-improper-t2m-004
+  rev: 1
+  hash: 8ccbb6f3749762387548fe49ea30d6eab305f491d94bc2c469debd1c53346568
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; negate the integral by reversing its bounds, with the lower endpoint tending to
+    negative infinity.'
+  ruling: null
+- item: bc-u6-improper-t2m-007
+  rev: 1
+  hash: 47a8b02c90837a34147fd8357a78d840b20f9eab88dbe46d526a1af41049326c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the square-root denominator vanishes at x=5, so approach that endpoint from the
+    left.'
+  ruling: null
+- item: bc-u6-improper-t2m-036
+  rev: 1
+  hash: 290419e47c6fd504b41a5096643ce323024c70303edc03e362c218f4a7461bd6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; send the lower bound to negative infinity and retain -2 as the upper bound.'
+  ruling: null
+- item: bc-u6-improper-t2e-030
+  rev: 1
+  hash: 9f4d22cb1cc44254ad950d0c6012c4a548f72cab9b96055e3d484d3637526e82
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; x^(-5/3) has exponent at least 1 at zero, so its improper integral diverges; the
+    other powers are integrable there.'
+  ruling: null
+- item: bc-u6-improper-s01
+  rev: 1
+  hash: d0c0227c3e05bab920d6cf68bfa8a83268501615e08361e8103f95298b848811
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the singularity at zero requires splitting, and each positive-side improper contribution
+    diverges; option D identifies the needed split.'
+  ruling: null
+- item: bc-u6-improper-t2h-020
+  rev: 1
+  hash: 70264f7326b70f78fc8125e896f972c029ead9e679ea8ac8981ded8ac3876088
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; integrate the endpoint power (x+2)^(-2/3) to get -6; endpoint singularity is integrable.'
+  ruling: null
+- item: bc-u6-improper-t2e-028
+  rev: 1
+  hash: c1a7c0c8657ed40fbaae625e29a51e4ed71dd310b253468b4ef437a0be322517
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; compare the tails with the p-integral test: 5/x^3 converges while the other tails
+    are harmonic-sized.'
+  ruling: null
+- item: bc-u6-improper-t1m-001
+  rev: 1
+  hash: 3938ca1308c97c8aa3c2b53cee8a3355feb4b77f8b4b5a08de88caff402fd5af
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: medium; integrate 6x^(-2/3) from 0 to 8, giving 18 times the cube root of 8.'
+  ruling: null
+- item: bc-u6-improper-t1h-010
+  rev: 1
+  hash: a29e11a5d516148dc35ea3020273912e515f26f4ebdf1897d22665341880616c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; split at x=1 and integrate the |x-1|^(-2/3) singularity on both sides to obtain
+    -60.'
+  ruling: null
+- item: bc-u6-improper-t1e-033
+  rev: 1
+  hash: 2b9c0b40d7e1ca3f9be3a0ebe432de479d08b9ee3990362a46054503ee7e1488
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; integrate 8x^(-3) from 1 to infinity.'
+  ruling: null
+- item: bc-u6-improper-t1h-001
+  rev: 1
+  hash: 61079ef4c59a6275a1ea21432edb4a1e75a117958d3665deb233b7b325a39c47
+  author: sonnet-5.6
+  solver: luna
+  given: 17/20
+  agrees: true
+  note: 'level: medium; substitute u=x^2+1 and evaluate the resulting reciprocal-square tail.'
+  ruling: null

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u6-ftc-evaluate-s01": {
+   "hash": "ead97c4d18ac9433143e73396933a89d83aefa5be40e69562f445259237ea4ea",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s02": {
+   "hash": "5a62c8576b8bd9ea4069db1ca8068ed45ed366de170adab034dae2861f6d008d",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s03": {
+   "hash": "6209a756e00d9c2ee79ef8e2088f6a455681b4ea9714b13c76004fbe3c37a3c5",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s04": {
+   "hash": "4242572a66475a9f462bd447cc1666cef236672d4927c06f7cbb133f59955bb4",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s05": {
+   "hash": "a8bec02020324370b1691d2ce24a62a5500ce7f7800707132f2a0eed0673179b",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-ftc-evaluate",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "9b49e38aa8ad6de3cfadaed784c5a7a1d516e5b51368a17a36a89644132e26a8",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "645d75a0e8413eaee44febbb2a4029563b5121329e4161ba0b6655c26f6a9ac2",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u7-exponential-model-s01": {
+   "hash": "a5bcab3021bab1d15feeea1d9d46e850858a28c4e796971b45b33240a12ac270",
+   "rev": 1
+  },
+  "bc-u7-exponential-model-s02": {
+   "hash": "a1b6321b4d6019735d6c39db17f4892121bc6c1f6379e8759bec1735192a09ae",
+   "rev": 1
+  },
+  "bc-u7-exponential-model-s03": {
+   "hash": "f625123b49d74bc041a8b31676b7e42edd01ba638a088a349000ee424c789991",
+   "rev": 1
+  },
+  "bc-u7-exponential-model-s04": {
+   "hash": "f86a20d0d2fef72c74282cfb82d3544946a29bda1ace11fc07703a6ef57134a9",
+   "rev": 1
+  },
+  "bc-u7-exponential-model-s05": {
+   "hash": "9c7591d51088a7b51aa3bb6828bea17d24bd96e6c7175d73b22e4df611e2d7e3",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u7-exponential-model",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "8b0021caf64fba667104cd6f286983c185e27191279efc2b89ded7868cf3f707",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "2d5942706052e5fc3f082450ab002248a6c2c922e54703769157f0bf09163eef",
+   "version": 1
+  }
+ }
+}

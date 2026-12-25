@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u6-riemann-s01": {
+   "hash": "1497cbb5936124b8ad588af87f534c329efafd6487ee607ec9d404b87adf7989",
+   "rev": 1
+  },
+  "bc-u6-riemann-s02": {
+   "hash": "35091526f17bf5e38926568e5a3743c0f7e86654dae8ca5b0b30aa8d0c027848",
+   "rev": 1
+  },
+  "bc-u6-riemann-s03": {
+   "hash": "81296cd88ed72cd524ebdbe897a4f6c13e82faac0c1d91310e33ff5b3fca38cc",
+   "rev": 1
+  },
+  "bc-u6-riemann-s04": {
+   "hash": "4718beeca61188dae932f915cbf576cd5080a553e1cce652ba36d551f1d92235",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-riemann",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "123221d1a4b7fc0c139ccdcbfa20a1a309428a7056e3b2c2deb2a5b8b37c4fda",
+   "version": 1
+  },
+  "t2": {
+   "count": 68,
+   "digest": "7626452cc76e7d7128f624d6f75f2d21871220e6d270f3f2fc7d3d7a64b8fbcf",
+   "version": 1
+  }
+ }
+}

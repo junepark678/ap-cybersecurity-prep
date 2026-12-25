@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u6-integral-properties-s01": {
+   "hash": "cf9bde7c6553cc559a00a1046a43592e348e3f97a7ce8cdae300b6ec83d1f444",
+   "rev": 1
+  },
+  "bc-u6-integral-properties-s02": {
+   "hash": "ec023ffa87726a638dc1d8676d1894c06b5153d7d3b8992406b6a1656b3bff01",
+   "rev": 1
+  },
+  "bc-u6-integral-properties-s03": {
+   "hash": "5fea1510fc2a9859d836d5bc0bff1e7132333f68fe45712e1580f40a07571933",
+   "rev": 1
+  },
+  "bc-u6-integral-properties-s04": {
+   "hash": "9297e1f12e56f7a438337cc0a46594d56c24c731db008b14ca8b8ea19ca8d4ba",
+   "rev": 1
+  },
+  "bc-u6-integral-properties-s05": {
+   "hash": "94bfa88665a2192836ae1dc819a64115929ea0b994b4533e9cae3bfa70ec94c5",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-integral-properties",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "048b38f9ceae399399a425d76f09ab0f237179c1eaac7cb3725cb77194580fb6",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "b914b86b44afdda1e503ee991d9ce3eff0020c77275acb868751cb3fb9130dc3",
+   "version": 1
+  }
+ }
+}
