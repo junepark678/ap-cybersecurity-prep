@@ -43,6 +43,142 @@ worked:
   answer:
   - type: paragraph
     text: Move rule 2 above rule 1.
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A realtor’s office has a firewall on its internet line and then adds a second line from another provider
+      for backup. Where is a firewall now needed?
+  - type: paragraph
+    text: 1. On the first line alone, which carries the usual traffic
+  - type: paragraph
+    text: 2. Between each desk PC and the switch
+  - type: paragraph
+    text: 3. On the first line and on the new line
+  - type: paragraph
+    text: 4. On the new line alone, as it is the newer one
+  steps:
+  - do:
+    - type: paragraph
+      text: Find each place data can leave for the internet or come in from it.
+    why: There are now two such places.
+  - do:
+    - type: paragraph
+      text: A line left without a firewall is a way in and out that nothing filters.
+    why: It does not matter which line is used more.
+  answer:
+  - type: paragraph
+    text: 3. On the first line and on the new line
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A florist wants the accounts PC, 10.63.60.8, to reach a payroll server on TCP port 443, and nothing
+      else to reach it. The firewall stops at the first rule that fits. Which inbound list does this?
+  - type: paragraph
+    text: 1. Allow TCP 443 from 10.63.60.8, then deny ALL from ALL
+  - type: paragraph
+    text: 2. Deny ALL from ALL, then allow TCP 443 from 10.63.60.8
+  - type: paragraph
+    text: 3. Allow TCP 443 from 10.63.60.0/24, then deny ALL from ALL
+  - type: paragraph
+    text: 4. Allow TCP ALL from 10.63.60.8, then deny ALL from ALL
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Write the exception with each field the requirement names: one source, one port.'
+    why: A /24 or port ALL lets in more than was asked.
+  - do:
+    - type: paragraph
+      text: Put it above the rule that refuses the rest.
+    why: A deny ALL read first leaves the allow rule unread.
+  answer:
+  - type: paragraph
+    text: 1. Allow TCP 443 from 10.63.60.8, then deny ALL from ALL
+- level: medium
+  prompt:
+  - type: paragraph
+    text: 'A library’s next-generation firewall has this rule: deny outbound, application: file sharing, from
+      ALL. A computer runs a file sharing program that uses TCP port 443, and a browser on the same port. What
+      does the rule stop?'
+  - type: paragraph
+    text: 1. Both, as they use the same port
+  - type: paragraph
+    text: 2. The browser, which is the usual user of port 443
+  - type: paragraph
+    text: 3. Neither, as the rule names no port
+  - type: paragraph
+    text: 4. The file sharing program
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Read the criterion: it is an application, not a port.'
+    why: A next-generation firewall can tell programs apart on one port.
+  - do:
+    - type: paragraph
+      text: Match each program against it. One is file sharing and the other is a browser.
+    why: A rule needs no port when its criterion is the program.
+  answer:
+  - type: paragraph
+    text: 4. The file sharing program
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'An infected PC, 10.63.61.9, calls out on TCP port 443. The outbound list reads: rule 1, allow TCP port
+      443 from 10.63.61.0/24; rule 2, deny ALL from ALL. The others must keep browsing. Which change stops the
+      infected PC?'
+  - type: paragraph
+    text: 1. Add an inbound deny for 10.63.61.9 above rule 1
+  - type: paragraph
+    text: 2. Add an outbound deny for 10.63.61.9 above rule 1
+  - type: paragraph
+    text: 3. Add an outbound deny for 10.63.61.9 below rule 1
+  - type: paragraph
+    text: 4. Delete rule 1, so that rule 2 decides
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Name the direction: the PC opens connections that leave.'
+    why: An inbound rule is passed over for them.
+  - do:
+    - type: paragraph
+      text: Put the narrow deny where it is read before the block’s allow rule.
+    why: Below rule 1 it is never reached for port 443.
+  - do:
+    - type: paragraph
+      text: 'Check the others: they miss the new rule and fit rule 1.'
+    why: Deleting rule 1 would stop them too.
+  answer:
+  - type: paragraph
+    text: 2. Add an outbound deny for 10.63.61.9 above rule 1
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'An inbound list reads: rule 1, allow TCP port 443 from ALL; rule 2, deny TCP port 22 from ALL; rule
+      3, deny ALL from ALL. A technician deletes rule 2. Which packets are now treated differently?'
+  - type: paragraph
+    text: 1. SSH packets, which are now allowed
+  - type: paragraph
+    text: 2. Web packets, which are now denied
+  - type: paragraph
+    text: 3. No packets
+  - type: paragraph
+    text: 4. Packets on ports other than 22 and 443
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what rule 2 caught: TCP port 22.'
+    why: Only those packets could be affected.
+  - do:
+    - type: paragraph
+      text: Follow one down the shorter list. It misses rule 1 and fits the deny ALL rule.
+    why: It is denied as before.
+  - do:
+    - type: paragraph
+      text: Web packets still fit rule 1, and other ports still reach the last rule.
+    why: So deleting rule 2 changes no decision.
+  answer:
+  - type: paragraph
+    text: 3. No packets
 traps:
 - id: order-ignored
   wrong: Judge a rule without asking what stands above it.
