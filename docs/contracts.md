@@ -1217,6 +1217,14 @@ Each skill directory also holds two records with two different hashes:
 
 An id is shipped once it is in `lock.json` on the main branch. The solve sheet prints 12 digits of a third hash, of the question without its key, so that it cannot be used to test a guess. A review row is never replaced, and every solver, author and ruler name holds exactly one of the model lines `sonnet`, `opus`, `haiku`, `fable`, `astra`, `sol` and `luna`.
 
+### Template variants
+
+The variants of the templates in `tools/apcy/trainer/templates/` join their skill as items `<skill>-t<k><e|m|h>-<001..064>`, with `rev` the template's `VERSION`. `check` reads the safety, registry, broken-text, answer, option-letter and style rules over every variant, and compares every variant with the mocks but with no other Trainer item. A template with a failing variant gives none: `check` names the fault, and `lock` refuses the skill.
+
+`lock.json` holds `version`, `count` and `digest` of each template under `templates`. Output that changes needs a higher `VERSION`.
+
+`solve-sheet` asks one variant of each level of each template: the one whose `[id, rev]` has the smallest SHA-256. Its `review.yaml` row has the shape above, with the variant in `item` and the version in `rev`. A row counts only for that version, so raising `VERSION` asks for new solves. The template names its author in `Template.author`, and the solver must be of another model line.
+
 ## Review ledger
 
 `reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.

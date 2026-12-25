@@ -68,6 +68,9 @@ def _lock(arguments: argparse.Namespace) -> int:
     for skill in check.select(bank, arguments.paths, report):
         if not _well_formed(skill, report, "not locked"):
             continue
+        if skill.broken:  # a lock without the failed template would drop it
+            report.add(skill.path, "not locked: fix the failing templates first")
+            continue
         written = write_lock(bank, skill)
         report.problems += written.problems
         report.warnings += [note for note in written.warnings if note not in report.warnings]

@@ -141,7 +141,7 @@ independence remain editorial work under the SAT screening contract.
 
 `uv run apcy trainer check` (and so `apcy trainer compile`) runs its own comparison, `tools/apcy/dupes/trainer.py`. No Trainer item may be a mock question, a re-numbered or re-worded-in-places copy of one, or a near copy of another Trainer item.
 
-Every item being checked is scored against the three mock sources (`exams/`, `items/calculus-bc/`, `items/sat/`) and against every other hand-written item and drill. Drills are not compared with each other, which `apcy dupes` already does. A template is compared through the first variant of each level, and with the mocks only, because its variants are copies of one another by design. A failure names the Trainer file and item, the mock or item id and the score. It never prints mock text. Each run also lists the highest-scoring pair for each mock source, failing or not.
+Every item being checked is scored against the three mock sources (`exams/`, `items/calculus-bc/`, `items/sat/`) and against every other hand-written item and drill. Drills are not compared with each other, which `apcy dupes` already does. Every variant of a template is compared with the mocks only, because its variants are copies of one another by design. A failure names the Trainer file and item, the mock or item id and the score. It never prints mock text. Each run also lists the highest-scoring pair for each mock source, failing or not.
 
 Normalization, masking and 5-token shingles are those of `apcy dupes`, with the same Jaccard score. Three views are scored: the passage, the prompt (passage and stem) and the full text (passage, stem and sorted options). A view is **long** when both sides have at least 20 normalized tokens.
 

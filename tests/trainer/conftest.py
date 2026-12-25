@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 import yaml
-from apcy.trainer import review
+from apcy.trainer import review, templates
 from apcy.trainer.check import check
 from apcy.trainer.load import load
 from apcy.trainer.lock import write_lock
@@ -37,6 +37,12 @@ class Tree:
 
     def items(self, skill: str, items: list[dict[str, Any]]) -> None:
         self.write(skill, "items.yaml", {"schema_version": 1, "skill": skill, "items": items})
+
+    def template(self, path: str, source: str) -> None:
+        """Add or replace one template module, such as sat_math/seeded.py."""
+        module = self.root / "templates" / path
+        module.parent.mkdir(parents=True, exist_ok=True)
+        module.write_text(source, encoding="utf-8")
 
     def lock(self, skill: str) -> list[str]:
         bank, _ = load(self.root)
@@ -121,5 +127,7 @@ def make_item(skill: str, number: int = 1, **changes: Any) -> dict[str, Any]:
 
 
 @pytest.fixture
-def tree(tmp_path: Path) -> Tree:
+def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Tree:
+    # The repository's templates belong to its bank. A throwaway one has those a test writes.
+    monkeypatch.setattr(templates, "ROOT", tmp_path / "templates")
     return Tree(tmp_path)

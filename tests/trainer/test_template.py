@@ -429,24 +429,6 @@ def test_a_near_value_too_close_to_the_answer_fails(tmp_path):
     assert len(found) == 64 and "is the answer" in found[0]
 
 
-def test_lock_check_refuses_a_change_without_a_new_version(tmp_path):
-    skill = "bc-u2-basic-rules"
-    root, cache = module(tmp_path / "root"), tmp_path / "cache"
-    locked = engine.build(root=root, cache=cache).locks[skill]
-    assert locked["t1"]["version"] == 1 and locked["t1"]["count"] == 64
-    assert engine.lock_errors(locked, engine.build(root=root, cache=cache).locks[skill]) == []
-
-    changed = BASE.replace('"Add."', '"Add them."')
-    module(root, body=changed)
-    now = engine.build(root=root, cache=cache).locks[skill]
-    assert engine.lock_errors(locked, now) == ["t1: the output changed without raising version"]
-
-    module(root, body=changed.replace('Template("t1", 1,', 'Template("t1", 2,'))
-    raised = engine.build(root=root, cache=cache).locks[skill]
-    assert engine.lock_errors(locked, raised) == []
-    assert engine.lock_errors(raised, locked) == ["t1: version went down from 2"]
-
-
 def test_the_cache_returns_the_same_items(tmp_path):
     cache = tmp_path / "cache"
     first = engine.variants("cy-5-4", cache=cache)

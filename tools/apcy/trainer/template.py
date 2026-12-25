@@ -42,7 +42,8 @@ nothing but what the learner sees. A complete module::
         return mathread.derivative(f, at(), order)  # another method: finite differences
 
     TEMPLATES = [Template(key="t1", version=1, levels=("easy", "medium"),
-                          draw=draw, solve=solve, est_seconds=45)]
+                          draw=draw, solve=solve, est_seconds=45,
+                          author="sonnet-5.6")]  # name the model that wrote it
 
 Rules for authors:
 
@@ -62,7 +63,10 @@ Rules for authors:
   from run to run. Templates read no files.
 * A variant whose printed question repeats an earlier one is redrawn. Set ``Draft.identity`` when
   the print has incidental parts, so that two variants cannot ask the same thing.
-* Raise ``version`` whenever the output changes. ``lock_errors`` refuses a silent change.
+* Raise ``version`` whenever the output changes. ``apcy trainer check`` compares it with the
+  skill's lock.json and refuses a silent change, and it asks for new blind solves.
+* Set ``Template.author`` to the model that wrote the template: one variant of each level is
+  solved blind by another model line.
 
 Comparisons: integers, fractions and strings are exact. An ``mpf`` matches within 1e-12
 (relative above 1), and every wrong option or ``near`` value must lie more than 1e-11 away.
@@ -330,8 +334,8 @@ class TemplateError(ValueError):
 class Build:
     variants: dict[str, list[dict]] = field(default_factory=dict)
     failures: list[Failure] = field(default_factory=list)
-    # skill -> template key -> {"version", "count", "digest"}, for the templates that passed.
-    locks: dict[str, dict[str, dict]] = field(default_factory=dict)
+    # skill -> template key -> the author the template names.
+    authors: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 # -- sources -------------------------------------------------------------------
@@ -878,10 +882,6 @@ def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
 # -- the whole build -----------------------------------------------------------
 
 
-def template_digest(items: Sequence[dict]) -> str:
-    return hashlib.sha256(canonical_json(list(items))).hexdigest()
-
-
 def build(
     skill: str | None = None,
     *,
@@ -909,6 +909,7 @@ def build(
                 result.failures.append(Failure(owner, template.key, "", None, "key used twice"))
                 continue
             keys.add((owner, template.key))
+            result.authors.setdefault(owner, {})[template.key] = template.author
             if skill is None or owner == skill:
                 units.append((path, owner, template.key, cache))
     workers = min(processes or min(8, os.cpu_count() or 1), len(units))
@@ -928,12 +929,6 @@ def build(
                 result.failures.append(
                     Failure(owner, key, item["difficulty"], number, f"repeats {first}")
                 )
-        if items and not failures:
-            result.locks.setdefault(owner, {})[key] = {
-                "version": items[0]["rev"],
-                "count": len(items),
-                "digest": template_digest(items),
-            }
     return result
 
 
@@ -948,21 +943,3 @@ def variants(skill: str, **options) -> list[dict]:
 def verify(skill: str | None = None, **options) -> list[Failure]:
     """Every failure, each naming skill, template, level and variant number."""
     return build(skill, **options).failures
-
-
-def lock_errors(locked: dict[str, dict], current: dict[str, dict]) -> list[str]:
-    """Changes to a skill's templates that a new lock file must not paper over.
-
-    Both arguments map a template key to {"version", "count", "digest"}. A new or removed
-    template and a raised version are left to the caller, which rewrites the lock.
-    """
-    errors = []
-    for key in sorted(set(locked) & set(current)):
-        before, after = locked[key], current[key]
-        if after["version"] < before["version"]:
-            errors.append(f"{key}: version went down from {before['version']}")
-        elif after["version"] == before["version"] and (
-            after["digest"] != before["digest"] or after["count"] != before["count"]
-        ):
-            errors.append(f"{key}: the output changed without raising version")
-    return errors

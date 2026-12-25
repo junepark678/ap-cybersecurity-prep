@@ -20,6 +20,11 @@ The row's `hash` covers what the solver saw and the key (`solve_hash`): correcti
 explanation or a trap costs no new solve. A row is never replaced. A row that disagrees needs
 `ruling: {by, verdict: keep|fix|drop, why}`, written by a third model.
 
+Hand-written items with a blind check are each solved. Of a template, one variant of each level is:
+the one whose `[id, rev]` has the smallest SHA-256, so the choice is the same on every machine and
+moves when `VERSION` rises. Its row holds the variant's id and the template version as `rev`, and
+counts only for that version. The author is the template's `author`.
+
 A solver, an author and a ruler are told apart by model line: the one of `MODEL_LINES` in the name.
 """
 
@@ -51,14 +56,42 @@ def model_line(name: str) -> str | None:
     return found[0] if len(found) == 1 else None
 
 
-def _independent(solver: Any, data: dict[str, Any]) -> bool:
-    line, author = model_line(str(solver)), _author_line(data)
+def _independent(solver: Any, item: Item) -> bool:
+    line, author = model_line(str(solver)), _author_line(item)
     return line is not None and author is not None and line != author
 
 
 def needs_solve(item: Item) -> bool:
+    """Whether a hand-written item needs a blind solve."""
     check = item.data.get("check")
     return item.origin == "authored" and isinstance(check, dict) and check.get("kind") == "blind"
+
+
+def chosen_variants(skill: Skill) -> list[Item]:
+    """The variant of each level of each template that a blind solver is asked."""
+
+    def rank(item: Item) -> str:
+        return digest([item.id, item.data.get("rev")])
+
+    chosen: dict[str, Item] = {}
+    for item in skill.of("template"):
+        level = item.id.rsplit("-", 1)[0]
+        if level not in chosen or rank(item) < rank(chosen[level]):
+            chosen[level] = item
+    return [chosen[level] for level in sorted(chosen)]
+
+
+def blind_items(skill: Skill) -> list[Item]:
+    return [*filter(needs_solve, skill.items), *chosen_variants(skill)]
+
+
+def _solves(row: dict[str, Any], item: Item) -> bool:
+    """Whether a row is about this question and key; a template's also about this version."""
+    return (
+        row.get("item") == item.id
+        and row.get("hash") == solve_hash(item.data)
+        and (item.origin != "template" or row.get("rev") == item.data["rev"])
+    )
 
 
 def _format(answer: dict[str, Any]) -> str:
@@ -112,14 +145,9 @@ def solve_sheet(skill: Skill) -> str:
     """YAML of every blind item that has no independent solve of its question and key."""
     rows = _rows(skill)
     items = []
-    for item in skill.items:
+    for item in blind_items(skill):
         data = item.data
-        if not needs_solve(item) or any(
-            row.get("item") == item.id
-            and row.get("hash") == solve_hash(data)
-            and _independent(row.get("solver"), data)
-            for row in rows
-        ):
+        if any(_solves(row, item) and _independent(row.get("solver"), item) for row in rows):
             continue
         entry: dict[str, Any] = {"item": item.id, "hash": sheet_hash(data)[:HASH_DIGITS]}
         if data.get("passage"):
@@ -129,8 +157,7 @@ def solve_sheet(skill: Skill) -> str:
         if answer["kind"] == "choice":
             content = {option["id"]: option["content"] for option in answer["options"]}
             entry["options"] = {
-                letter: content[key]
-                for letter, key in zip(LETTERS, shown_order(data), strict=True)
+                letter: content[key] for letter, key in zip(LETTERS, shown_order(data), strict=True)
             }
         else:
             entry["format"] = _format(answer)
@@ -164,13 +191,20 @@ def _rows(skill: Skill) -> list[dict[str, Any]]:
     return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
 
 
-def _author(data: dict[str, Any]) -> str:
-    origin = data.get("origin")
+def _author(item: Item) -> str:
+    if item.origin == "template":
+        return item.template_author
+    origin = item.data.get("origin")
     return str(origin.get("author")) if isinstance(origin, dict) else ""
 
 
-def _author_line(data: dict[str, Any]) -> str | None:
-    return model_line(_author(data))
+def _author_line(item: Item) -> str | None:
+    return model_line(_author(item))
+
+
+def _nameless(item: Item) -> str:
+    field = "Template.author" if item.origin == "template" else "origin.author"
+    return f"{field} {_author(item)!r} must name exactly {ONE_LINE}"
 
 
 def number(text: str) -> Fraction | None:
@@ -227,9 +261,9 @@ def _row(item: Item, entry: dict[str, Any], solver: str) -> dict[str, Any] | str
             f"hash {given_hash!r} is not this question's; copy the {HASH_DIGITS} digits from a "
             "current solve sheet"
         )
-    if _author_line(data) is None:
-        return f"origin.author {_author(data)!r} must name exactly {ONE_LINE}"
-    if model_line(solver) == _author_line(data):
+    if _author_line(item) is None:
+        return _nameless(item)
+    if model_line(solver) == _author_line(item):
         return f"solver {solver} shares the author's model line"
     answer = data["answer"]
     given = entry.get("answer")
@@ -257,7 +291,7 @@ def _row(item: Item, entry: dict[str, Any], solver: str) -> dict[str, Any] | str
         item.id,
         data["rev"],
         solve_hash(data),
-        _author(data),
+        _author(item),
         solver,
         given,
         is_correct(answer, given) and not also,
@@ -289,7 +323,7 @@ def record_solve(bank: Bank, path: Path) -> Report:
     if _malformed(skill):
         report.add(f"{skill.path}/review.yaml", "is malformed; nothing was added to it")
         return report
-    items = {item.id: item for item in skill.items if needs_solve(item)}
+    items = {item.id: item for item in blind_items(skill)}
     old, new = _rows(skill), []
     for index, entry in enumerate(answers):
         ident = entry.get("item") if isinstance(entry, dict) else None
@@ -308,6 +342,7 @@ def record_solve(bank: Bank, path: Path) -> Report:
             other
             for other in (*old, *new)
             if (other["item"], other["hash"]) == (row["item"], row["hash"])
+            and (item.origin != "template" or other["rev"] == row["rev"])
             and model_line(str(other["solver"])) == model_line(solver)
         ]
         # The same answer in other words is the same solve.
@@ -321,6 +356,7 @@ def record_solve(bank: Bank, path: Path) -> Report:
             )
     if new:
         skill.review = {"schema_version": 1, "skill": skill.id, "reviews": [*old, *new]}
+        skill.directory.mkdir(parents=True, exist_ok=True)
         (skill.directory / "review.yaml").write_text(_dump(skill.review), encoding="utf-8")
     report.warnings.append(f"added {len(new)} rows from {len(answers)} answers")
     return report
@@ -364,24 +400,16 @@ def check_review(skill: Skill, report: Report) -> None:
     file = skill.directory / "review.yaml"
     text = file.read_text(encoding="utf-8") if rows else ""
     unsolved, same_line = [], []
-    for item in skill.items:
-        if not needs_solve(item):
-            continue
+    for item in blind_items(skill):
         try:
-            current = solve_hash(item.data)
-            mine = [r for r in rows if r["item"] == item.id and r["hash"] == current]
-            if _author_line(item.data) is None:
-                report.add(
-                    item.path,
-                    f"origin.author {_author(item.data)!r} must name exactly {ONE_LINE}",
-                    item.id,
-                    item.line,
-                )
-            elif not any(_independent(r["solver"], item.data) for r in mine):
+            mine = [r for r in rows if _solves(r, item)]
+            if _author_line(item) is None:
+                report.add(item.path, _nameless(item), item.id, item.line)
+            elif not any(_independent(r["solver"], item) for r in mine):
                 (same_line if mine else unsolved).append(item.id.removeprefix(f"{skill.id}-"))
             for row in mine:
                 agrees = row["agrees"] is True and is_correct(item.data["answer"], row["given"])
-                if not agrees and (problem := _ruling_problem(row, _author_line(item.data))):
+                if not agrees and (problem := _ruling_problem(row, _author_line(item))):
                     message = f"{problem} (solver {row['solver']})"
                     report.add(path, message, item.id, _row_line(text, rows, row))
         except (KeyError, TypeError, AttributeError, ValueError):
@@ -392,7 +420,9 @@ def check_review(skill: Skill, report: Report) -> None:
     ):
         if names:
             report.add(
-                f"{skill.path}/items.yaml",
+                f"{skill.path}/review.yaml"
+                if skill.document is None
+                else f"{skill.path}/items.yaml",
                 f"{len(names)} items with {message} ({' '.join(names)}); "
                 f"see `uv run apcy trainer solve-sheet {skill.id}`",
             )

@@ -21,6 +21,7 @@ CONTENT = Path("trainer/content")
 SKILLS = Path("trainer/skills.json")
 WITHDRAWN = Path("trainer/withdrawn.yaml")
 SKILL_FILES = ("items.yaml", "sheet.yaml", "review.yaml", "lock.json")
+TEMPLATE_KEY = re.compile(r"-(t\d{1,2})[emh]-\d{3}$")  # in a variant's id
 
 
 class _Fast(yaml.CSafeLoader):
@@ -60,6 +61,7 @@ class Item:
     origin: str  # "authored", "drill" or "template"
     path: str
     line: int | None = None
+    template_author: str = ""  # who wrote a variant's template; a ported one names only its drill
 
     @property
     def id(self) -> str:
@@ -76,6 +78,7 @@ class Skill:
     sheet: Any = None
     review: Any = None
     lock: dict[str, Any] | None = None
+    broken: set[str] = field(default_factory=set)  # template keys that failed and gave nothing
 
     @property
     def id(self) -> str:
@@ -178,6 +181,27 @@ def _authored(skill: Skill) -> list[Item]:
     ]
 
 
+def _variants(skill: Skill) -> list[Item]:
+    rows = templates.variants(skill.id)
+    authors = templates.authors(skill.id) if rows else {}
+    items = []
+    for data in rows:
+        key = TEMPLATE_KEY.search(str(data.get("id")))
+        author = authors.get(key[1], "") if key else ""
+        items.append(Item(data, "template", skill.path, template_author=author))
+    return items
+
+
+def _template_failures(skills: dict[str, Skill], report: Report) -> None:
+    for failure in templates.failures():
+        skill = skills.get(failure.skill)
+        if skill is None:  # a module that could not be read names its file, not a skill
+            report.add("tools/apcy/trainer/templates", f"template {failure}")
+        else:
+            skill.broken.add(failure.template)
+            report.add(skill.path, f"template {failure}")
+
+
 def load(root: Path, source: Path | None = None) -> tuple[Bank, Report]:
     """The whole bank under `root`, and the problems met while reading it.
 
@@ -204,11 +228,12 @@ def load(root: Path, source: Path | None = None) -> tuple[Bank, Report]:
                 _read_skill(root, skill, report)
     bank = Bank(root, skills, _withdrawn(withdrawn, _shown(root, withdrawn), report))
     drills = {} if source else drill_import.drill_items(root, report)
+    if not source:
+        _template_failures(skills, report)
     for skill in skills.values():
-        variants = [] if source else templates.variants(skill.id)
         skill.items = [
             *drill_import.with_revs(drills.get(skill.id, []), skill.lock),
             *_authored(skill),
-            *(Item(data, "template", skill.path) for data in variants),
+            *([] if source else _variants(skill)),
         ]
     return bank, report
