@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { fill } from '../../../text/trainer';
+import { setText } from '../../../text/trainer-set';
 import { sheetText } from '../../../text/trainer-sheets';
 import { MORE_MINUTES, timeLeft } from '../../../trainer/focus';
 import type { SetController, SetView } from '../../../trainer/set';
@@ -10,6 +11,7 @@ import { Button, Page } from '../layout';
 import { useEarly, useSetClock, useSetView } from '../set/hooks';
 import { SetScreen, type SetScreenProps } from '../set/SetScreen';
 import { openSheet, type SheetMemory } from '../sheets/memory';
+import { ExampleList } from '../sheets/MoreExamples';
 import { NoSheet, SheetBody } from '../sheets/SheetBody';
 import { useSheet } from '../sheets/view';
 import '../sheets/Sheets.css';
@@ -23,7 +25,7 @@ export interface FocusScreenProps extends Omit<SetScreenProps, 'corner'> {
 
 /**
  * A focus session: one set of the set controller that begins with sheets. The questions are the set screen's own; this
- * adds the sheets, the clock, the pause and the choice when the time is up. It ends as every set does.
+ * adds the sheets, the clock, the pause, the examples when no question is left and the choice when the time is up. It ends as every set does.
  */
 export function FocusScreen({ memory, clock, onRead, ...questions }: FocusScreenProps) {
   const { sets, index, pack, onLeave } = questions;
@@ -60,6 +62,11 @@ export function FocusScreen({ memory, clock, onRead, ...questions }: FocusScreen
       <Button variant="primary" onClick={() => { if (!early()) void sets.end(); }}>{sheetText.stop}</Button>
       <Button onClick={() => { if (!early()) void sets.extend(MORE_MINUTES); }}>{fill(sheetText.addMinutes, { minutes: MORE_MINUTES })}</Button>
     </>}><p>{fill(sheetText.soFar, { right: view.answers.filter(({ ok }) => ok).length, count: view.answers.length })}</p></Page>;
+    if (view.phase === 'spare') return <Page title={sheetText.spare} class="SheetPage SheetPage--middle SheetPage--session FocusSpare" trailing={corner}
+      action={<Button variant="primary" onClick={() => { if (!early()) void sets.end(); }}>{setText.finish}</Button>}>
+      <p class="FocusSpare__about">{sheetText.spareAbout}</p>
+      <div class="Sheet">{view.skills.map(skill => <Spare key={skill} skill={skill} index={index} pack={pack} memory={memory} />)}</div>
+    </Page>;
     if (view.phase === 'reading') return <Reading key={view.skill} view={view} index={index} pack={pack} memory={memory} clock={clock} corner={corner}
       onRead={onRead} onNext={() => { if (!early()) void sets.next(); }} />;
     return <SetScreen {...questions} corner={corner} />;
@@ -81,6 +88,15 @@ function Clock({ sets }: { sets: SetController }) {
     <button type="button" aria-label={shown ? sheetText.hideClock : sheetText.showClock}
       onClick={() => { void sets.showClock(!shown); setTime(sets.time()); setShown(!shown); }} />
   </div>;
+}
+
+/** The further examples of one sheet, under its title. */
+function Spare({ skill, index, pack, memory }: { skill: string; index: TrainerIndex; pack: SetScreenProps['pack']; memory: SheetMemory }) {
+  const loaded = useSheet(index, pack, skill), { sheet } = loaded;
+  return <section aria-labelledby={`spare-${skill}`}>
+    <h2 id={`spare-${skill}`}>{index.sheets.find(sheet => sheet.skill === skill)?.title}</h2>
+    {sheet ? <ExampleList sheet={sheet} kept={openSheet(memory, skill)} /> : <NoSheet {...loaded} />}
+  </section>;
 }
 
 function Reading({ view: { plan, skill, checks, more }, index, pack, memory, clock, corner, onRead, onNext }: {
