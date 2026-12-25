@@ -74,8 +74,9 @@ The other pages:
 
 - **Start**: the next set, and its length from 2 to 20 minutes.
 - **Skills**: every skill with its strength and when it is due.
-- **Sheets**: the key idea, a worked example and common traps of a skill. A
-  focus session reads a sheet and then asks questions, for 15 to 45 minutes.
+- **Sheets**: the key idea, a worked example and common traps of a skill. Some
+  hold more: open **More worked examples** below the quick checks. A focus
+  session reads a sheet and then asks questions, for 15 to 45 minutes.
 - **Settings** (the gear on the phone): programs and exam dates, placement,
   sync, question packs, the licences of what the app contains, and its version.
 

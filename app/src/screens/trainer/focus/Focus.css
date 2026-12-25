@@ -42,6 +42,9 @@
   .FocusStop .TrainerPage__action { display: grid; gap: 12px; }
   .FocusStop .TrainerPage__action > .TrainerButton--quiet { width: 100%; max-width: var(--trainer-measure); border-radius: var(--trainer-radius); }
 
+  /* The examples stand alone here, with no traps beside them. */
+  .Trainer .FocusSpare .TrainerPage__body > .FocusSpare__about { margin-bottom: var(--trainer-space-3); font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+
   @media (hover: hover) {
     .FocusSkill:not(:has(:disabled)):hover { background: var(--trainer-quiet); }
     .FocusClock:hover { background: var(--trainer-quiet); }
@@ -49,6 +52,8 @@
   @media (min-width: 1200px) and (min-height: 481px) {
     .FocusSetup .TrainerPage__body { grid-template: auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; }
     .FocusSetup .FocusSkills { grid-area: 1 / 2 / 3 / 3; }
+    .Trainer .FocusSpare.SheetPage--middle.TrainerPage { --column: var(--trainer-measure); }
+    .FocusSpare.SheetPage .Sheet { grid-template-columns: minmax(0, 1fr); }
   }
   @media (forced-colors: active) {
     .FocusSkill:has(:checked) .FocusSkill__box { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
