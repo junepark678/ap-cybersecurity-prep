@@ -980,3 +980,482 @@ items:
       the adversary has chosen whom to call with it.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_4:s22'}
+- id: cy-1-4-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A museum’s rules for odd events are read from the top, and the first that
+      fits is followed:'}
+  - type: list
+    style: ordered
+    items: ['A voice or face of someone we know asks for money or data: stop and verify.', 'A written
+        message asks us to open a link or pay: check the sender’s address.', 'A chatbot gives out a person’s
+        private detail: take it offline.', 'Anything else: log it and correct what is wrong.']
+  - {type: paragraph, text: The museum’s chatbot tells a visitor that the museum café closes at 3. It
+      closes at 5.}
+  stem:
+  - {type: paragraph, text: 'Which rule is followed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 1}
+      feedback: No voice or face of a known person is involved.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 2}
+      feedback: No message asks anyone to open or pay anything.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 3}
+      feedback: The chatbot gave a wrong hour, which is nobody’s private detail.
+      trap: wrong-use
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Rule 4}
+      feedback: None of the first three fits.
+  explanation:
+  - {type: paragraph, text: 'A chatbot can be wrong without leaking anything. A false opening hour still
+      needs correcting and recording, and it is not a disclosure.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_4:s23'}
+- id: cy-1-4-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.4.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A library volunteer’s public profile shows their job, their dog’s name and
+      their weekend shift. Only the staff group chat has mentioned that the side door began sticking on
+      Tuesday. A message from a stranger asking for the key box code says:'}
+  - type: list
+    style: ordered
+    items: ['“Since the side door started sticking this week, I had better use the front.”', “I hear you
+        are on the weekend shift.”, “Give your dog a pat from me.”, “You must be settling in well at the
+        library.”]
+  stem:
+  - {type: paragraph, text: 'Which sentence could a search of public pages not have supplied?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Sentence 1}
+      feedback: The sticking door was mentioned in the private chat and nowhere public.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Sentence 2}
+      feedback: The weekend shift is on the public profile.
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Sentence 3}
+      feedback: The dog’s name and picture are on the public profile.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Sentence 4}
+      feedback: The job is on the public profile.
+      trap: seems-genuine
+  explanation:
+  - {type: paragraph, text: 'Automated reconnaissance gathers what is public. A detail that was only ever
+      shared privately points to some other source, such as someone who can read the chat.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Within one minute, a rental firm’s offices in Brazil, Japan and Poland each
+      get a phishing email in the local language. Each reads as a native speaker would write it.'}
+  stem:
+  - {type: paragraph, text: 'What does generative AI make possible here?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: One sender can write naturally to each office without knowing the language}
+      feedback: The model supplies the fluency.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Three senders are needed, each a native speaker of one of the languages'}
+      feedback: That was true before generative AI, and it is no longer needed.
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The emails are likely real, since natural wording shows a local colleague'}
+      feedback: Fluent wording no longer shows who wrote.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A digital avatar in each country is speaking the words to the staff}
+      feedback: These are written emails. No likeness of a person is involved.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: 'A large language model can write fluently in many languages, so one adversary
+      can reach each office in its own words.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'To stop phishing, a housing office starts holding any email that has spelling
+      or grammar mistakes. Many of its tenants write in their second language.'}
+  stem:
+  - {type: paragraph, text: 'What is this rule likely to do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Hold honest tenants’ mail and let well-written scams through}
+      feedback: It tests the writing, which says little about the aim of a message.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Hold well-written scams and let honest tenants’ mail through}
+      feedback: 'The rule works the other way round: it holds mistakes, and a generated scam has none.'
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Hold both the tenants’ mistaken mail and the generated scams}
+      feedback: Tenants’ mistakes are caught, but a generated scam gives the rule nothing to catch.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Let both the tenants’ mail and the generated scams through}
+      feedback: Mail with mistakes is held, and many tenants make them.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: 'Clumsy wording once gave scams away. With generative AI a scam can be flawless,
+      so a rule built on mistakes lets it through and catches honest writers.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: Two cousins agreed a secret word face to face. Last week one of them typed
+      it into the family group chat as a reminder. Today a voice like the other’s asks for $300 and gives
+      the word.}
+  stem:
+  - {type: paragraph, text: 'What does the word prove now?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Little, since others may have read it, so check another way'}
+      feedback: The group chat is open to more people and devices than two.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'That it is the cousin, since the word given is the right one'}
+      feedback: The right word no longer narrows the caller to one person.
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'That it is someone in the family, since the chat is private'}
+      feedback: A group chat can be read from a lost or taken phone, or passed on.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'That the caller is a fake, since the word was typed out'}
+      feedback: Typing it does not show that this caller is lying. It removes the proof either way.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: 'A shared secret proves something only while it is shared by those two. Once
+      it has been written where others can read it, agree a new one face to face.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A voice like Ravi’s phones to ask for a loan today. Ravi and the friend who
+      answers have a secret word. The friend says “It really is me, by the way. Our word is heron.” The
+      voice says “Great, heron. Now, about the money.”'}
+  stem:
+  - {type: paragraph, text: 'What went wrong?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The friend said the word first, so hearing it back proves nothing'}
+      feedback: The caller had only to repeat it.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend should have asked for two words, one from each side'}
+      feedback: The fault is who said the word, not how many words there are.
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The word was used on a call, and it is meant for meetings in person'}
+      feedback: A secret word is for just such a call. The fault is in who spoke it.
+      trap: wrong-use
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: each side showed the other that they knew the word'}
+      feedback: The voice showed only that it could repeat what it had just heard.
+      trap: seems-genuine
+  explanation:
+  - {type: paragraph, text: The secret word is a test of the caller who wants something. Ask for it and
+      wait. A word that you have just said proves nothing when it is said back.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s29
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A volunteer wants a chatbot to shorten a printed flyer. It gives the date,
+      the hall’s public address and the ticket price. A friend says “Don’t paste anything into those things.”'}
+  stem:
+  - {type: paragraph, text: 'Which answer to the friend is sound?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'This flyer is public already, so pasting it gives nothing away'}
+      feedback: Each detail is meant to be read by anyone.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is right, since a hall’s address is personal information'}
+      feedback: It is the public address of a hall, not of a person.
+      trap: wrong-use
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: It is safe to paste if the chat is deleted as soon as the flyer is done}
+      feedback: Deleting a chat would not undo what was kept. Here there is nothing to protect.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is right, since the chatbot may get the wording wrong'}
+      feedback: Check what comes back. That is no reason to hold back a public flyer.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: The habit protects personal and sensitive information. Words already printed
+      for the public are neither.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A club keeps out of chatbots anything about a named person, and any password,
+      code or card number. A helper wants to paste in these:'}
+  - type: table
+    columns: [Draft, What it holds]
+    rows:
+    - ['1', a slogan for the bake sale]
+    - ['2', a named member’s home address]
+    - ['3', 'the door code, in a reminder']
+    - ['4', the club’s public opening hours]
+    - ['5', a named child’s allergy note]
+    - ['6', an empty schedule with headings]
+  stem:
+  - {type: paragraph, text: 'How many of the six drafts does the club’s rule keep out?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '2', feedback: The door code is kept out as well as the two drafts about named people.}
+    - {value: '1', feedback: 'An address, a code and an allergy note are each kept out.'}
+    - {value: '4', feedback: Public hours and a blank schedule name no person and hold no secret.}
+  explanation:
+  - {type: paragraph, text: Personal and sensitive details stay out of tools that may keep them. A task
+      with those details left blank can usually still be done.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_4:s30'}
+- id: cy-1-4-s31
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A clerk pasted a client list into a chatbot that trains on what users type,
+      then deleted the chat from the screen.'}
+  stem:
+  - {type: paragraph, text: 'What should the clerk assume about the list?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It may already be kept, so report it to whoever handles client data'}
+      feedback: The deletion changed what the clerk can see, not what the tool took in.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It went with the chat, so there is nothing further to do about it'}
+      feedback: Nothing shows that deleting a chat removes what was taken for training.
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: It is safe once the chatbot has been asked to forget it and agrees}
+      feedback: A reply saying so is AI output, not proof that anything was removed.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: It can be hidden by pasting a made-up list after the real one}
+      feedback: Adding more text does not take the first list back.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: 'Removing a chat from view says nothing about what the service has already
+      stored or learned. Report it, so that whoever handles such data can act.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'An adversary has a copy of a plumber’s voice and has found the plumber’s
+      birth date on an open profile. They have nothing else. These accounts take calls:'}
+  - type: table
+    columns: [Account, To get in by phone]
+    rows:
+    - [bank, 'voice match, then birth date']
+    - [mobile, 'voice match, then texted code']
+    - [gym, voice match]
+    - [insurer, 'voice match, then secret word']
+    - [pharmacy, 'birth date, then voice match']
+  stem:
+  - {type: paragraph, text: 'Into how many of the five accounts can the adversary get?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1', feedback: The bank and pharmacy also ask only for things that the adversary has.}
+    - {value: '5', feedback: The adversary has neither the texted code nor the secret word.}
+    - {value: '2', feedback: 'Gym, bank and pharmacy each ask for nothing beyond the voice and the date.'}
+  explanation:
+  - {type: paragraph, text: 'A second factor helps when the adversary cannot supply it. A fact that is
+      posted openly is no barrier, while a code on the owner’s phone or an unshared word is.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_4:s32'}
+- id: cy-1-4-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: A clinic’s phone line lets a patient hear their records once the voice matches.}
+  stem:
+  - {type: paragraph, text: 'Which change stops a copied voice from being enough?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Also ask for a code that is sent to the patient’s own phone}
+      feedback: The caller would need the phone as well as the voice.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Have the patient speak a longer sentence for the voice check}
+      feedback: A copied voice can say any sentence.
+      trap: seems-genuine
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Run the voice check a second time later in the same call}
+      feedback: The same copy passes both checks.
+      trap: seems-genuine
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Record a fresh sample of the patient’s voice each year}
+      feedback: A newer sample does not stop a copy made from newer recordings.
+      trap: seems-genuine
+  explanation:
+  - {type: paragraph, text: Multifactor authentication adds a different kind of proof. A copy of the voice
+      does not include the patient’s phone.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

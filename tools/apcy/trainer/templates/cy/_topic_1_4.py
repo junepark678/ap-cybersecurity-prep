@@ -53,4 +53,46 @@ def _s22(q) -> str:
     return _option(q, order[0].upper() + order[1:])
 
 
-CHECKS = {"s17": _s17, "s22": _s22}
+def _label(q, label: str) -> str:
+    return _option(q, label)
+
+
+def _s23(q) -> str:
+    """The first rule of the list that the event meets."""
+    case = _text(q).split("correct what is wrong.")[-1]
+    held = {
+        "voice or face": bool(re.search(r"\b(voice|video|face)\b", case)),
+        "written message": bool(re.search(r"\b(email|text message|message)\b", case)),
+        "private detail": bool(re.search(r"\b(address|number|record)\b", case)),
+    }
+    (rules,) = _lists(q)
+    for number, rule in enumerate(rules, 1):
+        named = [value for name, value in held.items() if name in rule]
+        if (named and all(named)) or rule.startswith("Anything else"):
+            return _label(q, f"Rule {number}")
+    raise ValueError("no rule fits")
+
+
+def _s30(q) -> str:
+    """Drafts that hold a kind of thing the club's rule keeps out."""
+    rule = _text(q).split("A helper wants")[0]
+    kinds = {
+        "named person": r"\bnamed\b",
+        "password": r"\bpassword\b",
+        "code": r"\bcode\b",
+        "card number": r"\bcard number\b",
+    }
+    wanted = [pattern for name, pattern in kinds.items() if name in rule]
+    return str(sum(any(re.search(w, held) for w in wanted) for _, held in _table(q)))
+
+
+def _s32(q) -> str:
+    """Accounts whose every item the adversary has."""
+    start = _text(q).split("These accounts")[0]
+    have = {"voice match"} if "copy of a plumber’s voice" in start else set()
+    if "birth date on an open profile" in start:
+        have.add("birth date")
+    return str(sum(set(needs.split(", then ")) <= have for _, needs in _table(q)))
+
+
+CHECKS = {"s17": _s17, "s22": _s22, "s23": _s23, "s30": _s30, "s32": _s32}
