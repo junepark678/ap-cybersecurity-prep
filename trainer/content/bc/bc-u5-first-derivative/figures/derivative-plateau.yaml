@@ -1,0 +1,11 @@
+schema_version: 1
+id: derivative-plateau
+kind: derivative-graph
+title: Graph of the derivative of f
+window: {x: [0, 7], y: [-2, 4]}
+grid: {step: 1}
+describe: vertices
+curves:
+  - id: d
+    data: [[0, -1], [2, 3], [4, 3], [6, -1], [7, 1]]
+    label: {text: 'y = f′(x)', x: '3', y: '3.4', anchor: middle}
