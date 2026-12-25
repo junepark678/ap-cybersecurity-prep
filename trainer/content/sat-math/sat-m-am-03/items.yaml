@@ -1507,3 +1507,46 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_03:s31
+- id: sat-m-am-03-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/valley.svg
+    sha256: 113eacf232ee72b85940f3dafa02ebcb9e335a8ef59bc5af976ae7d71fbc2359
+    alt: A parabola in the xy-plane that opens upward.
+    long_description: The horizontal x-axis runs from −2 to 8 and the vertical y-axis from −6 to 8. A parabola opens upward through (0, 5), (1, 0), (2, −3), (3, −4), (4, −3), (5, 0) and (6, 5). Its lowest point is (3, −4).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: In the equation \(f(x) = k\), \(k\) is an integer constant, and the equation has one positive solution and one negative solution.
+  - type: paragraph
+    text: What is the least possible value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      feedback: At \(k = 5\) the solutions are 0 and 6, and 0 is not negative.
+    - value: '-3'
+      feedback: At \(k = -3\) both solutions are positive. One has to lie to the left of the y-axis.
+    - value: '-4'
+      trap: check
+      feedback: At this height the level line touches the lowest point, so there is only one solution.
+  explanation:
+  - type: paragraph
+    text: The solutions are the x-coordinates of the points where the level line \(y = k\) meets the graph. At height 5 the line passes through \((0, 5)\), so one solution is 0. Higher than that, the left point is left of the y-axis and the right point stays right of it. The least integer above 5 is 6.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s32

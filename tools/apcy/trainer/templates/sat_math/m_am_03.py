@@ -1296,6 +1296,20 @@ def _shared_factor(q) -> Fraction:
     return c.only([y for x, y in meeting if x < 0])
 
 
+def _both_sides(q) -> Fraction:
+    """s32: the least integer height whose level line meets the parabola on both sides of x = 0."""
+    c.page(
+        q,
+        r"In the equation \\\(f\(x\) = k\\\), \\\(k\\\) is an integer constant, and the equation "
+        r"has one positive solution and one negative solution\.",
+        r"What is the least possible value of \\\(k\\\)\?",
+    )
+    f = _fitted(q)
+    if f(10) + f(-10) <= 2 * f(0):
+        raise ValueError("the parabola does not open upward")
+    return Fraction(next(k for k in range(-50, 51) if f(0) - k < 0))
+
+
 CHECKS = {
     "s01": _drawn_pair,
     "s02": _negative_x,
@@ -1328,4 +1342,5 @@ CHECKS = {
     "s29": _level_apart,
     "s30": _through_vertex,
     "s31": _shared_factor,
+    "s32": _both_sides,
 }
