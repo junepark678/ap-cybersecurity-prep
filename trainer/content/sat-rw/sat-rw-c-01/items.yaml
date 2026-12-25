@@ -1261,3 +1261,183 @@ items:
   explanation: [{type: paragraph, text: "The list runs from the most expected place to the least, so the point is how widely the fibers have spread."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-c-01-s71
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A question on one school’s homework survey does not merely ask about putting work off; it ______ it. Pupils were asked which of five changes would most help them stop leaving assignments to the last night. There was no box for “I don’t do that,” and the form could not be handed in with the question blank. A pupil who had finished every essay a week early still had to choose a remedy, and was then counted in the report among those who need one."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "insinuates"}], feedback: "A loaded question can hint at a fault. This one does more than hint: no pupil can answer it and be free of the habit.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "induces"}], feedback: "A form about late work cannot be shown to make anyone late. The pupil with early essays is miscounted, not changed.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "magnifies"}], feedback: "The report may well overstate the problem, but the blank is about what the question itself does with the habit.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "presupposes"}], feedback: "Every pupil who answers is made to stand as someone who puts work off, whatever the facts."}
+  explanation: [{type: paragraph, text: "With no way to deny the habit and no way to skip the question, the wording takes it for granted that the person answering has it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s72
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Either of the jet’s two hydraulic systems can move every control surface by itself, and so the engineers who look after it call the second one redundant. They inspect it as closely as the first. A leak found in it on a winter night keeps the aircraft on the ground until the line is replaced, however many passengers are waiting and however well the other system is working."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “redundant” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "surplus to requirements"}], feedback: "This is the everyday sense, and “either” seems to invite it. A part that could be spared would not ground the aircraft.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "needlessly wordy"}], feedback: "Writing that says a thing twice is redundant, but a hydraulic line says nothing.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "out of work"}], feedback: "A worker made redundant has no job; this system stands ready to do one.", trap: usual-meaning}
+      - {id: d, correct: true, content: [{type: paragraph, text: "kept as a safeguard"}], feedback: "The second system can do the whole job alone and is guarded so carefully that the jet will not fly without it."}
+  explanation: [{type: paragraph, text: "The second system is extra in the sense that the first could manage alone. The strict inspection and the grounding show that the extra is there on purpose, to protect the flight."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s73
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The team’s account of the trackway is ______, as such an account should be. Two lines of prints meet on a slab of old mudstone, one made by a large animal and one by a small one, and only the large prints lead away. The authors say that a chase ending in a meal is the explanation they favor. They add that the rock shows where feet fell and not when, and that the part of the slab still under soil may yet send them back to the beginning."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "noncommittal"}], feedback: "Such caution can sound like refusing to say. But they name the explanation they favor.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "sensational"}], feedback: "A hunt on an ancient shore is a thrilling story, but the authors hedge it instead of playing it up.", trap: topic-match}
+      - {id: c, correct: true, content: [{type: paragraph, text: "tentative"}], feedback: "The authors do choose an explanation, and they hold it open to what the rest of the slab may show."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "contradictory"}], feedback: "Favoring a chase and doubting it may seem to clash. Preferring an explanation that could be wrong is consistent.", trap: half-read}
+  explanation: [{type: paragraph, text: "A favorite is named and two reasons for doubt are attached to it. That is taking a position provisionally, which is more than declining to take one and less than insisting."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s74
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A novelist’s first book, much talked about in its year, has since been ______ by the three that followed it. Each of the later ones is far larger in scope, and a reader who finishes them seldom thinks to ask what came before. The few who do go back find a short, exact and very funny book, and wonder why no one had pressed it on them sooner."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "discredited"}], feedback: "A neglected book may have lost its good name, yet those who return to it find it very fine.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "eclipsed"}], feedback: "The bigger later books take all the attention, so a book that is still good goes unnoticed."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "repudiated"}], feedback: "Writers sometimes disown early work, but nothing here reports what the novelist thinks of it.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "completed"}], feedback: "Four books might form a series that finishes what the first began. The later ones are only said to be larger.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The first book has not become worse. Larger works beside it have drawn readers’ eyes away, which is what it is to be eclipsed."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s75
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Under the terms of the loan, the arts center that borrows the painted screen must report any material change in its condition. In June the registrar found a hairline scratch on the lacquer of the back, visible only under a slanting light and needing no treatment. She measured it, photographed it for her own file and sent nothing to the owner. In July, when one panel slipped in its frame by the width of a coin, she telephoned within the hour. The owner, reading her file at the end of the season, had no complaint."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “material” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "significant"}], feedback: "The duty covers changes that matter: the slipped panel was one, and the faint scratch was not."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "tangible"}], feedback: "Material often means physical. The scratch was as physical as the slipped panel, yet it went unreported and no one objected.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "permanent"}], feedback: "A scratch in lacquer lasts, so lasting harm cannot be the test.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "financial"}], feedback: "A loan may involve money, but the term is about the screen’s condition, and no cost is mentioned.", trap: topic-match}
+  explanation: [{type: paragraph, text: "Two changes to the screen are treated differently, and the owner accepts this. What separates them is how much each one matters."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s76
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The figure logged at the ford gauge on the third of May is ______, and anyone working out the stream’s usual spring level should not simply average it in with the rest. It is more than twice the height recorded on any other day that season. The gauge was tested that week and found to be sound. No rain had fallen upstream for several days, but a farmer there had opened a pond to clean it on the morning of the reading."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "anomalous"}], feedback: "The water really did stand that high, but for a one-off reason, so the figure departs from the usual pattern."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "erroneous"}], feedback: "A wildly high number suggests a fault, but the gauge tested sound and the pond accounts for the water.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "unverifiable"}], feedback: "One reading cannot be taken again. Yet the test of the gauge and the emptied pond both bear on it.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "provisional"}], feedback: "A provisional figure awaits correction, and nothing suggests that this one will be revised.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The number is accurate and also untypical. The warning against averaging it in concerns what it represents, not whether it was read correctly."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s77
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The inspector’s report on the town pool was short and, the manager felt, needlessly critical. It listed the cracked tiles, the slow filter and the faded depth markings, and it had not one word for the new changing rooms."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “critical” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "pivotal"}], feedback: "Critical can mean deciding, as in a critical moment, but a report is not said to be needlessly that.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "analytical"}], feedback: "A critical essay analyzes, but the complaint is about finding fault and withholding praise.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "precarious"}], feedback: "A patient in a critical state is in danger, and the manager is not describing danger to the report.", trap: usual-meaning}
+      - {id: d, correct: true, content: [{type: paragraph, text: "censorious"}], feedback: "A list of faults with no praise is what the manager objects to: the report dwells on what is wrong."}
+  explanation: [{type: paragraph, text: "Three defects are listed and the improvement is passed over, so here the word has its everyday sense of finding fault."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s78
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For someone who has twice swum across the strait, our club’s newest coach is oddly ______ about it. Asked at supper how the second crossing went, she said that the water was cold, and then she wanted to hear how the juniors had done on Saturday."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "boastful"}], feedback: "Two crossings would give anyone something to boast of, but she says almost nothing.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "ambivalent"}], feedback: "A brief answer might hide mixed feelings, yet no feeling for or against the swim appears.", trap: wrong-shade}
+      - {id: c, correct: true, content: [{type: paragraph, text: "reticent"}], feedback: "She gives the question one short sentence and turns to other people."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "apprehensive"}], feedback: "Cold water could worry a swimmer, but the crossing is over and she shows no fear.", trap: topic-match}
+  explanation: [{type: paragraph, text: "“Oddly” sets her manner against what one would expect after such a feat, and her manner is to say very little."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s79
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A newspaper column had called the coach a fraud, by name, on the morning of the final. Her answer, when it came that evening, was measured: she listed the dates of her qualifications, corrected one figure and wished the writer a pleasant season."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “measured” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "quantified"}], feedback: "Dates and a figure appear in the answer, but the word describes its manner, not whether it can be counted.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "temperate"}], feedback: "Facts, a correction and a polite wish show someone keeping a firm hold on her temper."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "metrical"}], feedback: "Verse in a regular beat is measured, but nothing suggests that she answered in verse.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "hesitant"}], feedback: "An answer that arrives in the evening might seem slow or unsure, yet it is exact and complete.", trap: half-read}
+  explanation: [{type: paragraph, text: "She had cause to be angry and replies with facts and courtesy, so the word points to restraint."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s80
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In our town the ice man once called every other morning. Home refrigerators made his round ______, and within a few years the ice house had become a garage. A family that could make cold in the kitchen had no need of a block of it at the door."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "profitable"}], feedback: "New machines can bring new business, but this one removed the need for his.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "obsolete"}], feedback: "Once families could make their own cold, there was nothing left for the round to do."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "strenuous"}], feedback: "Carrying ice is hard work, yet refrigerators did nothing to make it harder.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "seasonal"}], feedback: "Ice might be wanted more in summer, but the change described ends the round altogether.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The last sentence gives the reason: the service was no longer needed, and its building was put to other use."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
