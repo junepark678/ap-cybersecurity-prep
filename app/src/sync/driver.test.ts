@@ -7,7 +7,7 @@ const RUNS = 2000, BATCH = 250;
 
 describe('devices and a hostile synchroniser', () => {
   it.each(only ? [only] : Array.from({ length: RUNS / BATCH }, (_, i) => i * BATCH + 1))('runs from seed %i', async from => {
-    const total = { records: 0, rotations: 0, kills: 0, clones: 0, departed: 0, carried: 0 };
+    const total = { records: 0, rotations: 0, kills: 0, clones: 0, departed: 0, carried: 0, asked: 0 };
     for (let seed = from; seed < from + (only ? 1 : BATCH); seed++) {
       // Every failure carries the seed, also one that the engine or the driver threw.
       const outcome: Outcome = await play(seed).catch((error: Error) => {

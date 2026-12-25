@@ -1,6 +1,7 @@
 // Plays two to four devices and a hostile synchroniser, from a seed. Every I/O call of every device waits in one queue,
 // and the seed picks what happens next: which call runs, an answer, a pass, what the synchroniser does, a failure, or a
-// process that dies in a call and starts again. So a device can die at any await, and appends run through a pass.
+// process that dies in a call and starts again. So a device can die at any await, and appends run through a pass. Some
+// folders give file times in whole seconds or none at all, and clocks are now and then set back.
 import { openEventLog } from '../../trainer/log';
 import { foldLearner } from '../../trainer/model';
 import type { EventLog, Line, NewEvent, TrainerIndex } from '../../trainer/types';
@@ -36,11 +37,18 @@ function seeded(seed: number) {
   };
 }
 
+/** What a folder says a file's time is: exact, in whole seconds, or always the same. */
+const TIMES: ((mtime: number) => number)[] = [
+  mtime => mtime, mtime => mtime, mtime => Math.floor(mtime / 1000) * 1000, () => 0
+];
+
 interface Device {
   name: string;
   disk: Disk;
   replica: Disk;
   platform: 'linux' | 'android';
+  /** The file time its folder reports. */
+  listed(mtime: number): number;
   /** How far this device's clock is off. */
   skew: number;
   /** Which run of the process this is. A call of an earlier one never returns. */
@@ -58,7 +66,9 @@ interface Device {
 
 interface Pending { device: Device; length: number; writes: boolean; run(): void; die(cut: number): void; fail(cut: number): void }
 
-export interface Outcome { records: number; rotations: number; kills: number; clones: number; departed: boolean; carried: boolean }
+export interface Outcome {
+  records: number; rotations: number; kills: number; clones: number; departed: boolean; carried: boolean; asked: boolean;
+}
 
 export async function play(seed: number): Promise<Outcome> {
   const random = seeded(seed);
@@ -104,7 +114,7 @@ export async function play(seed: number): Promise<Outcome> {
     const clock = (): number => now + device.skew;
     const store = privateStore(device.disk, tick, gate);
     const folder = syncFolder({
-      disk: device.replica, own: device.disk, clock: tick, platform: device.platform, gate,
+      disk: device.replica, own: device.disk, clock: tick, platform: device.platform, gate, listed: device.listed,
       refused: path => refused.push(`${device.name} ${path}`)
     });
     Object.assign(device, { alive: true, log: undefined, sync: undefined, folder, appending: false, unsaved: undefined });
@@ -125,6 +135,7 @@ export async function play(seed: number): Promise<Outcome> {
     const device: Device = {
       name, disk: copy(from?.disk), replica: copy(from && random.chance(0.5) ? from.replica : undefined),
       platform: from?.platform ?? random.pick(['linux', 'android']),
+      listed: random.pick(TIMES),
       skew: random.pick([0, 0, 0, -3_600_000, 400 * DAY]), life: 0, alive: false, gone: false, appending: false,
       confirmed: new Set(from?.confirmed)
     };
@@ -279,7 +290,7 @@ export async function play(seed: number): Promise<Outcome> {
     } else if (roll < 88) {
       synchronise();
     } else if (roll < 91) {
-      now += random.pick([1000, 60_000, 3_600_000, 25 * 3_600_000]);
+      now += random.pick([1000, 60_000, 3_600_000, 25 * 3_600_000, 25 * 3_600_000, -3_600_000, -25 * 3_600_000]);
     } else if (roll < 93 && open.length) {
       const device = random.pick(open);
       device.folder!.state = device.folder!.state === 'ready' ? random.pick(['missing', 'no-permission', 'read-only', 'off']) : 'ready';
@@ -325,6 +336,43 @@ export async function play(seed: number): Promise<Outcome> {
     }
   }
 
+  /** Every line a device holds is in its replica of the folder. */
+  const published = ({ log, replica }: Device): boolean => {
+    const there = new Set(logFiles(replica).flatMap(path => replica.get(path)!.text.split('\n')));
+    return log!.stored().every(({ raw }) => there.has(raw));
+  };
+
+  async function writeEverything(): Promise<void> {
+    for (const device of devices) {
+      if (device.gone) continue;
+      const before = logFiles(device.replica).map(path => [path, device.replica.get(path)!.text] as const);
+      const share = random.pick([0.5, 1]);
+      for (const [path] of before) if (random.chance(share)) device.replica.delete(path);
+      const passedAt = device.sync!.state.passedAt;
+      now += 1000;
+      hostile.faults = 0.04;
+      void device.sync!.writeEverything();
+      await settle();
+      while (queue.length) {
+        const gone = before.filter(([path]) => !device.replica.has(path));
+        if (gone.length && random.chance(0.3)) {
+          // Cut after a whole line, as an earlier version of the file would end.
+          const [path, text] = random.pick(gone);
+          const lines = text.split('\n').slice(0, -1);
+          const older = lines.slice(0, random.below(lines.length + 1)).map(line => `${line}\n`).join('');
+          device.replica.set(path, { text: older, mtime: tick() });
+        } else {
+          await step(random.below(queue.length));
+        }
+      }
+      hostile.faults = 0;
+      const after = device.sync!.state;
+      check(after.error !== null || after.passedAt === passedAt || published(device), `${device.name} says everything was written, and it was not`);
+      void device.sync!.run();
+      await drain();
+    }
+  }
+
   // ---- The run ------------------------------------------------------------------------------------------------------
 
   const count = 2 + random.below(3);
@@ -354,6 +402,8 @@ export async function play(seed: number): Promise<Outcome> {
     for (const device of devices) if (!device.alive) boot(device);
     await drain();
     const leaver = random.pick(devices);
+    // A day on, so that its last passes read everything, also where the folder gives no file times.
+    now += 25 * 3_600_000;
     for (let n = 1 + random.below(3); n > 0; n--) { answer(leaver); await drain(); }
     leaver.folder!.state = 'ready';
     for (let n = 0; n < 2; n++) { void leaver.sync!.run(); await drain(); }
@@ -412,6 +462,11 @@ export async function play(seed: number): Promise<Outcome> {
   await heal(3);
   await passes();
 
+  // In some runs files then vanish from the folders, and each learner presses "Write everything I have". Older versions
+  // turn up again in the middle of that, and calls fail. One ordinary pass follows, and no day goes by.
+  const asked = random.chance(0.5);
+  if (asked) await writeEverything();
+
   // ---- What must hold -----------------------------------------------------------------------------------------------
 
   const survivors = devices.filter(device => !device.gone);
@@ -426,7 +481,8 @@ export async function play(seed: number): Promise<Outcome> {
   };
   check(refused.length === 0, `wrote outside its own directory: ${refused[0]}`);
   const first = survivors[0].log!;
-  for (const { name, log, sync, replica } of survivors) {
+  for (const device of survivors) {
+    const { name, log, sync } = device;
     check(sync!.state.error === null && sync!.state.folder === 'ready', `${name} ends in ${sync!.state.folder} ${sync!.state.error}`);
     const lines = log!.lines();
     const ids = new Set(lines.map(line => line.id));
@@ -435,11 +491,10 @@ export async function play(seed: number): Promise<Outcome> {
     check(new Set(sets).size === sets.length, `${name} counts an answer twice`);
     check(raws(lines) === raws(first.lines()), `${name} and ${survivors[0].name} hold different records`);
     check(learner(log!) === learner(first), `${name} and ${survivors[0].name} show different learners`);
-    const published = new Set(logFiles(replica).flatMap(path => replica.get(path)!.text.split('\n')));
-    for (const { raw, id } of log!.stored()) check(published.has(raw), `${name} holds ${id}, which is nowhere in its folder`);
+    check(published(device), `${name} holds a record that is nowhere in its folder`);
   }
   check(new Set(survivors.map(device => device.log!.dev)).size === survivors.length, 'two installations end with one id');
   check(clones > 0 || rotations === 0, 'a device changed its id although none was copied');
   const carried = survivors.some(({ replica }) => logFiles(replica).some(path => path.includes('/carry-')));
-  return { records: first.lines().length, rotations, kills, clones, departed, carried };
+  return { records: first.lines().length, rotations, kills, clones, departed, carried, asked };
 }
