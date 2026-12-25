@@ -891,3 +891,456 @@ items:
       - {type: paragraph, text: "A crypto policy covers how keys are made as well as which algorithms and sizes are allowed."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-2-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A shop’s cryptography policy sets RSA keys at 2,048 bits or more and 4,096 bits or fewer. Four systems are set up as shown."}
+      - type: table
+        columns: ["System", "RSA key"]
+        rows:
+          - ["web store", "3,072 bits"]
+          - ["payroll", "4,096 bits"]
+          - ["archive", "8,192 bits"]
+          - ["email", "2,048 bits"]
+    stem:
+      - {type: paragraph, text: "Which system breaks the policy?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "web store"}]
+          feedback: "3,072 lies inside the allowed range."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "payroll"}]
+          feedback: "4,096 is the maximum and is still allowed."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "archive"}]
+          feedback: "8,192 is above the maximum. A policy can cap key size, for speed and compatibility."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "email"}]
+          feedback: "2,048 is the minimum and is allowed."
+    explanation:
+      - {type: paragraph, text: "A policy’s limits run both ways. A key longer than the maximum is outside it, however strong it sounds."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A hospital’s cryptography policy assigns algorithms by use:"}
+      - type: list
+        style: unordered
+        items:
+          - "Stored files: AES-256"
+          - "Links between sites: AES-128 or AES-256"
+          - "Exchanging keys with partners: RSA, 3,072 bits"
+      - {type: paragraph, text: "Four settings are in place."}
+    stem:
+      - {type: paragraph, text: "Which setting breaks the policy?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A link between wards under AES-128"}]
+          feedback: "Links may use either size."
+          trap: gut-over-rule
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A link between sites under AES-256"}]
+          feedback: "Links may use AES-256."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A partner exchange using RSA at 3,072 bits"}]
+          feedback: "This is the algorithm and size set for partner exchanges."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Stored scans kept under AES-128"}]
+          feedback: "AES-128 is approved for links, not for stored files, which need AES-256."
+    explanation:
+      - {type: paragraph, text: "Approval is per use. An algorithm that is fine for one job can be out of policy for another."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A web security policy says each application is assessed every 12 months and also after each major change. It is now June 2026."}
+      - type: table
+        columns: ["Site", "Assessed", "Major change"]
+        rows:
+          - ["shop", "Aug 2025", "none since"]
+          - ["booking", "Feb 2026", "April 2026"]
+          - ["news", "Sep 2025", "July 2025"]
+          - ["careers", "Mar 2026", "none since"]
+    stem:
+      - {type: paragraph, text: "Which site is overdue for an assessment?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "shop"}]
+          feedback: "Ten months have passed with no major change, so it is not yet due."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "booking"}]
+          feedback: "It changed after its last assessment, so the change calls for a new one, recent as that assessment was."
+          trap: gut-over-rule
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "news"}]
+          feedback: "Its change came before the September assessment, which covered it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "careers"}]
+          feedback: "Assessed in March and unchanged since."
+    explanation:
+      - {type: paragraph, text: "Check both triggers. The oldest date is not the answer when a newer one has a change after it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A policy says web assessments use the company’s approved scanner with its saved checklist. A contractor used a scanner of their own and reported no flaws."}
+    stem:
+      - {type: paragraph, text: "What should the company conclude?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The policy is met if the contractor signs the report"}]
+          feedback: "A signature does not change which method was used."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The assessment the policy calls for is still to be done"}]
+          feedback: "The method is part of the requirement, so a different tool and no checklist do not meet it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The site has passed, since a scanner found nothing"}]
+          feedback: "A clean result from another method does not show what the required checks would find."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The site has failed, since an unapproved tool was used"}]
+          feedback: "The tool breaks the procedure. It is not a flaw in the site."
+    explanation:
+      - {type: paragraph, text: "A web application security policy can prescribe tools and frameworks as well as dates."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A policy gives each web flaw a fixing time from the day it is found: high 7 days, moderate 30, low 90. Four flaws were all found on May 1."}
+      - type: table
+        columns: ["Flaw", "Rating", "Fixed"]
+        rows:
+          - ["login page", "high", "May 12"]
+          - ["search box", "moderate", "May 29"]
+          - ["site map", "low", "July 20"]
+          - ["cart", "high", "May 6"]
+    stem:
+      - {type: paragraph, text: "Which fix came too late?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "login page"}]
+          feedback: "High flaws had until May 8, and this one was fixed on May 12."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "search box"}]
+          feedback: "Moderate flaws had until May 31."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "site map"}]
+          feedback: "Low flaws had until late July, so July 20 is in time."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "cart"}]
+          feedback: "May 6 is inside the 7 days."
+    explanation:
+      - {type: paragraph, text: "Lateness is measured against the time the rating allows, not by which fix took longest."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s29
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A shop is writing its cryptography policy."}
+    stem:
+      - {type: paragraph, text: "Which sentence belongs in it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "High web flaws are fixed within 7 days."}]
+          feedback: "A fixing time for web flaws belongs in the web application security policy."
+          trap: model-by-clue
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Visitors are escorted past the server room."}]
+          feedback: "That is a physical access rule."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Staff lock their screens when stepping away."}]
+          feedback: "That is a rule for staff behavior, not for cryptography."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Backup files are encrypted with AES-256."}]
+          feedback: "It names an approved algorithm for a use, which is what a cryptography policy assigns."
+    explanation:
+      - {type: paragraph, text: "A cryptography policy covers approved algorithms, key sizes and how keys are made and kept."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s30
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "An agency uses mandatory access control. An analyst writes a report that is labeled Secret and wants a colleague cleared to Confidential to read it."}
+    stem:
+      - {type: paragraph, text: "What decides whether the colleague may read it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The colleague’s job title in the department"}]
+          feedback: "Deciding by job is role-based access control."
+          trap: model-by-clue
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Whether the colleague asks from the office"}]
+          feedback: "A condition on the request is a rule-based check, not what mandatory access control compares."
+          trap: model-by-clue
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The levels an administrator assigned to each"}]
+          feedback: "Under mandatory access control the rules compare assigned levels. The author cannot override them."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The analyst, as the person who wrote it"}]
+          feedback: "Letting the creator decide is discretionary access control."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "In mandatory access control the subjects do not choose. An outside administrator sets the levels and the rules apply them."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A club uses discretionary access control. tnkosi owns a roster and lets rtanabe read it. rtanabe saves a copy, which rtanabe then owns."}
+    stem:
+      - {type: paragraph, text: "Who decides whether a third member may read the copy?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A rule tied to the member’s job title"}]
+          feedback: "Access by job is role-based. Here owners decide."
+          trap: model-by-clue
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "rtanabe, as the owner of the copy"}]
+          feedback: "Each owner decides access to their own object, and the copy is rtanabe’s."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "tnkosi, who wrote the roster first"}]
+          feedback: "tnkosi controls the original. The copy is a separate object with its own owner."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "An administrator who assigns levels"}]
+          feedback: "Assigned levels belong to mandatory access control."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "Discretionary control follows ownership of each object, so what a reader copies can spread further."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A museum grants access by role and checks a rule on each request: no changes to the catalog from outside the building. Curators may change the catalog. Guides may read it."}
+    stem:
+      - {type: paragraph, text: "Which request succeeds?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "A curator changes an entry from the gallery"}]
+          feedback: "The role allows changes and the rule is satisfied inside the building."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A curator changes an entry from a hotel"}]
+          feedback: "The role allows it, and the rule refuses it from outside."
+          trap: gut-over-rule
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A guide changes an entry from the gallery"}]
+          feedback: "The rule raises no objection, but the guide’s role does not include changes."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A guide changes an entry from a hotel"}]
+          feedback: "The role does not allow it and the rule refuses it."
+    explanation:
+      - {type: paragraph, text: "A rule-based layer refuses requests. It does not give a role a right it lacks."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A photographer sets their project folder so that other staff cannot open it. The server has one administrator."}
+    stem:
+      - {type: paragraph, text: "Who can still get to the folder’s files?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The photographer and no one besides them"}]
+          feedback: "An owner’s settings do not bind the administrator."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The administrator and the other staff"}]
+          feedback: "The staff are kept out by the owner’s setting."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The studio manager and the photographer"}]
+          feedback: "A manager’s post in the studio gives no file rights by itself."
+          trap: model-by-clue
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The photographer and the administrator"}]
+          feedback: "An administrator, a super user, can override settings that users make."
+    explanation:
+      - {type: paragraph, text: "Administrators can generally override what other subjects set."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A file is labeled Confidential in a Bell-LaPadula system whose levels, from the top, are Secret, Confidential and Public."}
+    stem:
+      - {type: paragraph, text: "Whose level lets them both read and write it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Public"}]
+          feedback: "This subject may write up to it, and may not read an object above their level."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Secret and Confidential"}]
+          feedback: "A Secret subject writing to it would be writing down."
+          trap: gut-over-rule
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Confidential"}]
+          feedback: "At the same level, reading is not reading up and writing is not writing down."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Secret"}]
+          feedback: "This subject may read it, and may not write to an object below their level."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "No reading up and no writing down together leave both actions to a subject at the object’s own level."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s35
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.C"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A temporary worker is hired for two weeks to type supplier invoices into the finance system."}
+    stem:
+      - {type: paragraph, text: "Which grant follows least privilege?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entering invoices, with no end date set"}]
+          feedback: "The right would outlive the work."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Entering invoices, ending after two weeks"}]
+          feedback: "It covers the task and no more, and it ends when the work does."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The finance manager’s role for two weeks"}]
+          feedback: "That role carries far more than typing invoices."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Reading the finance records for two weeks"}]
+          feedback: "Entering invoices does not require reading the whole of finance."
+    explanation:
+      - {type: paragraph, text: "Least privilege limits both what a subject may do and how long they need it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
