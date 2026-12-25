@@ -633,3 +633,723 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-5-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A bus depot has two network sensors. One morning both record the same flood of requests.
+  - type: log
+    rows:
+    - n: 1
+      text: '09:41 sensor-1: flood from 10.63.6.44'
+    - n: 2
+      text: '09:41 sensor-1: alert sent'
+    - n: 3
+      text: '09:41 sensor-2: flood from 10.63.6.44'
+    - n: 4
+      text: '09:41 sensor-2: alert sent'
+    - n: 5
+      text: '09:41 sensor-2: 10.63.6.44 blocked'
+  stem:
+  - type: paragraph
+    text: Which sensor is acting as a NIPS here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: sensor-1
+      feedback: sensor-1 reports the flood and does nothing to it, which is a NIDS’s job.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: sensor-2
+      feedback: It reports the flood and then acts against it by blocking the source.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both sensors
+      feedback: Sending an alert is not enough. A NIPS does something about the attack.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither sensor
+      feedback: Row 5 shows sensor-2 blocking an address, which is a NIPS’s action.
+  explanation:
+  - type: paragraph
+    text: 'Both tools can report. The difference is row 5: one of them also acts against the source.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A museum’s director sends a ticket: “A laptop we do not own, hardware address ending 4e, was on our
+      network yesterday. Which wall socket was it plugged into?”'
+  stem:
+  - type: paragraph
+    text: Which log is the place to look first?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The switch’s log
+      feedback: A switch sees on which of its ports each hardware address arrives.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The firewall’s log
+      feedback: A firewall records traffic crossing it, not the port a device is plugged into on the office switch.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The web server’s log
+      feedback: A web server records requests made to it. It does not know about wall sockets.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The ticket desk PC’s log
+      feedback: A PC records its own activity, not where another device is plugged in.
+  explanation:
+  - type: paragraph
+    text: Pick the record kept by the device that saw the fact. Wall sockets lead to switch ports.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A youth hostel’s guests reach its network tool through one router, so the tool sees one source address,
+      10.63.7.18, for them all.
+  - type: code
+    variant: code
+    text: "NIPS rule 4\nif one source > 100 requests/min:\n  block that source address"
+  - type: paragraph
+    text: At 20:00 one guest’s laptop starts sending 900 requests a minute.
+  stem:
+  - type: paragraph
+    text: What will this rule cost the hostel when it fires?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Each guest loses the connection while it is blocked
+      feedback: The address the rule blocks is shared, so blocking it blocks everyone behind it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: That laptop is cut off, and the other guests carry on
+      feedback: That would need each guest to have an address of their own. The tool sees one for all.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff get an alert, and the laptop’s requests still pass
+      feedback: That is how a tool that only reports behaves. This rule says to block.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing is blocked until an analyst approves it
+      feedback: The rule blocks by itself once the count is passed. No approval step is written in it.
+  explanation:
+  - type: paragraph
+    text: Find what the rule blocks, then ask who shares it. A blocked shared address takes the whole group with
+      it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A dental practice wants to hear within an hour if one office PC starts probing another. The PCs reach
+      each other through the office switch. The plan:'
+  - type: list
+    style: ordered
+    items:
+    - Put a NIDS on a copy of the internet link
+    - Send the NIDS alerts to the SIEM
+    - Have the SIEM text the on-call analyst
+    - Have the analyst answer within 30 minutes
+  stem:
+  - type: paragraph
+    text: Which step keeps the plan from meeting its aim?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Traffic between two PCs stays on the office switch and never crosses the internet link, so the
+        NIDS does not see it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: Passing alerts on to the SIEM is how they reach one place. It loses nothing.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A text reaches the analyst quickly, which suits a one-hour aim.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Thirty minutes leaves time inside the hour.
+  explanation:
+  - type: paragraph
+    text: Follow the traffic you care about. A sensor helps with what passes it, and PC-to-PC traffic does not
+      pass the internet link.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A furniture store’s SIEM is set up like this:'
+  - type: code
+    variant: code
+    text: "collects: firewall log, server log\nalert when both occur within 10 min:\n  a new device on a switch\
+      \ port\n  5 failed sign-ins on the server"
+  - type: paragraph
+    text: At 14:02 a new device joined port 6, and by 14:05 the server had logged 9 failed sign-ins from it. A
+      colleague says the SIEM’s silence shows that nothing unusual happened.
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The SIEM gets no switch log, so this rule cannot fire
+      feedback: The new port is recorded by the switch, and the switch log is not among the sources.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The failed sign-ins were too few for the rule to count
+      feedback: There were nine, and the rule asks for five.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The two events fell outside the rule’s ten minutes
+      feedback: They were three minutes apart.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: the SIEM leaves the decision to an analyst'
+      feedback: An analyst decides what an alert means. Here no alert was raised for anyone to decide on.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: 'A SIEM can link just the records it receives. Set the rule’s events against the sources: one of them
+      never arrives.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A physiotherapy practice’s rule: “Take first what is still going on. If two things are, client files
+      come first.” The morning’s records:'
+  - type: log
+    rows:
+    - n: 1
+      text: '09:05 NIPS: client files leaving'
+    - n: 2
+      text: '09:05 NIPS: that connection closed'
+    - n: 3
+      text: '09:08 NIDS: flood on booking page'
+    - n: 4
+      text: '09:12 NIDS: scan from lobby-kiosk'
+    - n: 5
+      text: '09:15 NIDS: lobby-kiosk scan ended'
+    - n: 6
+      text: '09:20 NIDS: flood still arriving'
+  stem:
+  - type: paragraph
+    text: Which should the analyst take first?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The flood on the booking page
+      feedback: A NIDS only reports, and row 6 shows the flood still arriving.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The client files that were leaving
+      feedback: They matter most, but the NIPS closed that connection at 09:05, so it is not still going on.
+      trap: loud-not-odd
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The scan from the lobby kiosk
+      feedback: Row 5 says it ended at 09:15.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Not one of them, as each has ended
+      feedback: Row 6 shows the booking page flood still arriving.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: Strike out what has stopped before weighing what matters most. The file transfer was closed, so the
+      flood is left.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A theater’s written steps for an alert on its ticket server, which will be cut off:'
+  - type: list
+    style: unordered
+    items:
+    - Do not cut the server off until its owner agrees.
+    - Write the ticket before calling the owner, who reads it during the call.
+    - Look at the change record before anything else.
+  stem:
+  - type: paragraph
+    text: Which order follows the written steps?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Check record, write ticket, call owner, cut off
+      feedback: The record comes first, the ticket before the call, and the cut after the owner agrees.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Check record, call owner, cut off, write ticket
+      feedback: The ticket has to be written before the call, so that the owner can read it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Cut off, check record, write ticket, call owner
+      feedback: The server is not cut off until its owner agrees, and the record comes first.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Write ticket, check record, call owner, cut off
+      feedback: The change record is looked at before anything else, the ticket included.
+  explanation:
+  - type: paragraph
+    text: Each sentence orders two or more actions. Take “before anything else” first, then fit the other two
+      around it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A rowing club’s router and one office PC write about 300 log lines a day. The treasurer reads them over
+      coffee and has kept up for a year. A member says the club needs an AI model, “because logs are too much
+      for people”.
+  stem:
+  - type: paragraph
+    text: What do these facts support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: This volume does not call for a new tool
+      feedback: A person is already reading each line. The case for AI is volume that people cannot handle.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An AI model should take over the treasurer’s reading
+      feedback: AI helps where records run to millions a day. Here one person keeps up.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A second member should read the same lines each day
+      feedback: Nothing shows the treasurer falling behind or missing lines.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The router should stop logging its routine events
+      feedback: Fewer records would take evidence away, and the volume is not a problem here.
+  explanation:
+  - type: paragraph
+    text: Ask what the volume is and whether someone keeps up with it. AI earns its place when the records are
+      far beyond what people can read.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A town’s library and its pool use the same AI model. The library alerts at a score of 80% or higher,
+      the pool at 50% or higher. Tonight the model gives the same kind of event a score of 65% at both sites.
+  stem:
+  - type: paragraph
+    text: Whose staff get an alert?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The library’s, not the pool’s
+      feedback: 65% is below the library’s 80% and above the pool’s 50%.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The pool’s, not the library’s
+      feedback: 65% reaches the pool’s 50% and falls short of the library’s 80%.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both sites’ staff
+      feedback: The model is shared, but each site sets its own threshold.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither site’s staff
+      feedback: 65% is above the pool’s threshold of 50%.
+  explanation:
+  - type: paragraph
+    text: Compare the score with each organization’s own threshold. The same score can alert at one site and not
+      the other.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s19
+- id: cy-3-5-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A law office’s AI detector raises an alert when a score is at or above the threshold for that system:'
+  - type: code
+    variant: code
+    text: 'payroll server     40%
+
+      staff PCs          65%
+
+      guest Wi-Fi        90%
+
+      any other system   75%'
+  - type: list
+    style: unordered
+    items:
+    - 'Event A: 60% on a staff PC'
+    - 'Event B: 45% on the payroll server'
+    - 'Event C: 85% on the guest Wi-Fi'
+    - 'Event D: 70% on a door badge reader'
+  stem:
+  - type: paragraph
+    text: Which event raises an alert?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Event A
+      feedback: A staff PC needs 65%, and this score is 60%.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Event B
+      feedback: The payroll server’s threshold is 40%, so 45% reaches it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Event C
+      feedback: The score is the highest, but the guest Wi-Fi needs 90%.
+      trap: loud-not-odd
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Event D
+      feedback: A badge reader is not listed, so it needs 75%.
+  explanation:
+  - type: paragraph
+    text: Look up the threshold for each event’s system before comparing. A low score on a sensitive system can
+      alert where a high one elsewhere does not.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s20
+- id: cy-3-5-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A clinic rates each score from its AI detector by this list:'
+  - type: list
+    style: unordered
+    items:
+    - 'Critical: 90% or more, on a system with patient notes'
+    - 'High: 90% or more elsewhere, or 60 to 89% with patient notes'
+    - 'Moderate: 60 to 89% elsewhere, or under 60% with patient notes'
+    - 'Low: under 60% elsewhere'
+  - type: paragraph
+    text: The model gives 55% to odd traffic from the reception PC, which stores patient notes.
+  stem:
+  - type: paragraph
+    text: How is this event rated?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Critical
+      feedback: That needs 90% or more, and the score is 55%.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: High
+      feedback: That needs 90% elsewhere or at least 60% with patient notes. 55% is below both.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Moderate
+      feedback: The score is under 60% and the PC holds patient notes.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Low
+      feedback: 55% sounds small, but Low is for systems without patient notes.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: 'The rating uses two facts: the score and what the system holds. Read both before picking a line.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s21
+- id: cy-3-5-s22
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A delivery firm opened a second office and, in the same week, lowered its AI detector’s threshold from
+      80% to 70%.
+  - type: table
+    columns:
+    - Week
+    - Records a day
+    - Alerts a day
+    rows:
+    - - '1'
+      - 10 million
+      - '40'
+    - - '2'
+      - 20 million
+      - '160'
+  - type: paragraph
+    text: Analysts confirmed two attacks in each week. A colleague says, “Attacks have quadrupled.”
+  stem:
+  - type: paragraph
+    text: What is wrong with the colleague’s reading?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: More volume and a lower bar raised alerts; found attacks did not
+      feedback: Twice the records and a lower threshold account for more alerts, and the confirmed attacks stayed
+        at two.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts doubled in step with the records, and nothing else changed
+      feedback: Alerts went up four times, not two, and the threshold changed too.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The share of records flagged held steady, so volume explains the rise
+      feedback: 'The share doubled: 4 alerts per million records became 8.'
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The threshold change explains the whole rise, and the new office adds no alerts
+      feedback: The records doubled, so the same share of them already gives twice the alerts.
+  explanation:
+  - type: paragraph
+    text: An alert count moves with the volume and with the threshold, so it is not a count of attacks. Check
+      what analysts confirmed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

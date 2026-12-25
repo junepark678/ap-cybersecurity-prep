@@ -8,6 +8,7 @@ solvers/topic_3_5.py opens a window at each log line and reads forward, and judg
 
 from __future__ import annotations
 
+import re
 from random import Random
 from typing import NamedTuple
 
@@ -584,3 +585,86 @@ TEMPLATES = [
         author=AUTHOR,
     )
 ]
+
+
+# -- checks for the hand-written questions ----------------------------------------
+# Each reads the rule and the thing asked about from the page and returns the option id.
+
+
+def _text(printed, kind, place="passage"):
+    blocks = [b for b in getattr(printed, place) if b["type"] == kind]
+    return " ".join(block["text"] for block in blocks)
+
+
+def _items(printed):
+    (block,) = [b for b in printed.passage if b["type"] == "list"]
+    return block["items"]
+
+
+def _option(printed, words):
+    (found,) = [key for key, content in printed.options.items() if content[0]["text"] == words]
+    return found
+
+
+def _sites(printed):
+    """Which of two sites alerts on one score."""
+    text = _text(printed, "paragraph")
+    first, high, second, low = re.search(
+        r"The (\w+) alerts at a score of (\d+)% or higher, the (\w+) at (\d+)% or higher", text
+    ).groups()
+    score = int(re.search(r"score of (\d+)% at both sites", text).group(1))
+    alerts = (score >= int(high), score >= int(low))
+    words = {
+        (True, False): f"The {first}’s, not the {second}’s",
+        (False, True): f"The {second}’s, not the {first}’s",
+        (True, True): "Both sites’ staff",
+        (False, False): "Neither site’s staff",
+    }
+    return _option(printed, words[alerts])
+
+
+def _by_system(printed):
+    """The one event that reaches its own system's threshold."""
+    lines = _text(printed, "code").splitlines()
+    rules = dict(re.fullmatch(r"(.+?)\s+(\d+)%", line).groups() for line in lines)
+    other = rules.pop("any other system")
+    reached = []
+    for line in _items(printed):
+        event, score, target = re.fullmatch(r"(Event \w): (\d+)% on (?:a|the) (.+)", line).groups()
+        named = [limit for name, limit in rules.items() if name.rstrip("s") in target]
+        if int(score) >= int(named[0] if named else other):
+            reached.append(event)
+    (event,) = reached
+    return _option(printed, event)
+
+
+def _rating(printed):
+    """The line of the rating list that the score and the system fall under."""
+    text = _text(printed, "paragraph")
+    score, holds = re.search(
+        r"gives (\d+)% to .+, which stores (patient notes|no patient notes)", text
+    ).groups()
+    score, notes = int(score), holds == "patient notes"
+    fits = []
+    for line in _items(printed):
+        level, rest = line.split(": ", 1)
+        clauses = re.findall(
+            r"(\d+% or more|under \d+%|\d+ to \d+%),? "
+            r"(on a system with patient notes|with patient notes|elsewhere)",
+            rest,
+        )
+        for span, scope in clauses:
+            numbers = [int(n) for n in re.findall(r"\d+", span)]
+            if "or more" in span:
+                within = score >= numbers[0]
+            elif "under" in span:
+                within = score < numbers[0]
+            else:
+                within = numbers[0] <= score <= numbers[1]
+            if within and notes == (scope != "elsewhere"):
+                fits.append(level)
+    (level,) = fits
+    return _option(printed, level)
+
+
+CHECKS = {"s19": _sites, "s20": _by_system, "s21": _rating}
