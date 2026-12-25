@@ -221,6 +221,8 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       pending = null;
       done = [];
       elapsed = 0;
+      // The screen of an earlier set may have left `hidden` behind: time away from this set counts from here.
+      hiddenAt = clock();
       show({ phase: 'idle' });
       await log.append({ type: 'set_start', ...plan });
       await ask(plan, first);
@@ -234,6 +236,8 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       const { open: { plan, done: answered }, draft } = found;
       pending = null;
       done = [...answered];
+      // `openSet` has judged the time before now. It does not count a second time when the screen comes.
+      hiddenAt = clock();
       elapsed = storedMs(plan.set, draft);
       // A draft whose question already has an answer is dropped (section 3.6); only its time was wanted.
       if (draft && !done.some(a => a.item === draft.item)) {

@@ -201,6 +201,30 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
   });
 }
 
+test('a set started hours after the last one runs, for only time away from it counts', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await begin(page, appUrl, 'browser');
+  await start(page).click();
+  for (const n of [1, 2]) {
+    const { right } = await question(page, n);
+    await option(page, right).click();
+    await page.clock.fastForward(5 * MINUTE);
+    await button(page, setText.check).click();
+    await expect(page.locator('.TrainerChoiceRow--right')).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await button(page, n === 1 ? setText.next : setText.finish).click();
+  }
+  await expect(heading(page, fill(skillsText.result, { right: 2, count: 2 }))).toBeFocused();
+  // The app stays open overnight.
+  await page.clock.fastForward(13 * 60 * MINUTE);
+  await page.goBack();
+  await start(page).click();
+  const { right } = await question(page, 1);
+  await option(page, right).click();
+  await expect(option(page, right)).toHaveAttribute('aria-checked', 'true');
+  await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
+});
+
 test('inside the app an answer of another device appears in Skills and Start by itself, and sync goes on at Home', async ({ page, appUrl, shot }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await begin(page, appUrl, 'linux');

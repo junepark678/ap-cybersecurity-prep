@@ -142,6 +142,19 @@ describe('a set', () => {
     expect(of('set_end')).toHaveLength(1);
   });
 
+  it('counts only time away from the running set, not since the screen of an earlier one went', async () => {
+    const { open, of, wait } = device();
+    const set = open();
+    await set.start(quick);
+    await set.end();
+    await set.setHidden(true); // its screen goes
+    wait(13 * HOUR);
+    await set.start(quick);
+    await set.setHidden(false); // the screen of the new one comes
+    expect(at(set, 'question').n).toBe(1);
+    expect(of('set_end')).toHaveLength(1);
+  });
+
   it('runs a placement to its twelve questions, whatever the minutes', async () => {
     const { open, wait } = device();
     const set = open();
@@ -223,6 +236,19 @@ describe('interrupted', () => {
     expect(at(set, 'question').pick).toEqual(third.pick);
     expect(of('set_end')).toHaveLength(0);
     expect(killed.view().phase).toBe('question');
+  });
+
+  it('judges the time before a set is continued once, by the rule for continuing', async () => {
+    const { open, of, wait } = device();
+    const set = open();
+    await set.setHidden(true); // the screen of an earlier set has gone
+    wait(13 * HOUR);
+    await open().start(quick); // the log now holds an open set that this controller does not have on screen
+    wait(HOUR);
+    expect(await set.resume()).toBe(true);
+    await set.setHidden(false);
+    expect(at(set, 'question').n).toBe(1);
+    expect(of('set_end')).toHaveLength(0);
   });
 
   it('ends by time on return when the crossing question had been answered', async () => {
