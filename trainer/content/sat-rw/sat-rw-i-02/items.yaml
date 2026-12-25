@@ -1621,3 +1621,183 @@ items:
     explanation: [{type: paragraph, text: "The notebook page was written after March 1890, two years after the book was out."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-02-s91
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pollster wants to learn what the adults of a town think of a new bus fare. She rings only home telephone numbers, on weekday mornings. In this town most adults with jobs are away from home at that hour, and few people under thirty have a home telephone at all. However many calls she makes, her results therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "may well not match what the town’s adults as a whole think."}], feedback: "Many workers and young adults are left out, however long she dials."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will show that young adults dislike the new fare more than others."}], feedback: "Young adults are mostly missing, and nothing gives a step to their views.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "will grow to match the whole town once enough numbers are rung."}], feedback: "More calls to home numbers on weekday mornings do not reach the people left out.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "show that people at home on weekday mornings seldom ride a bus."}], feedback: "Nothing tells whether those at home ride the bus or not.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Large groups of adults can hardly be reached, and more calls of the same kind reach the same sort of people."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s92
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Snow began to fall at dusk and stopped, Jory is sure, at midnight, when he looked out before going to bed. In the morning a line of boot prints runs from the gate to the shed, sharp at the edges, with no snow lying in any of them. There has been no wind. Jory can conclude that whoever made the prints ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "crossed the yard at dusk, just as the snow was beginning to fall."}], feedback: "Prints made at dusk would have filled with the snow that fell until midnight.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "walked from the gate to the shed after the snow had stopped."}], feedback: "Sharp, empty prints were pressed after the last snow fell."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is still inside the shed and has been waiting there all night."}], feedback: "One line leads to the shed, but the passage does not say whether anyone is still in it.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "came to take something that Jory keeps locked away in the shed."}], feedback: "Footprints give no step to a purpose.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Prints made during the snowfall would have snow in them, and these have none."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s93
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An object floats in a liquid if it is less dense than the liquid and sinks if it is denser. A fresh egg lowered into a glass of tap water goes to the bottom. Moved to a glass of water in which plenty of salt has been stirred, the same egg bobs at the top. It follows that the egg ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "becomes lighter in weight as soon as it is put in salty water."}], feedback: "The liquid changed, not the egg; floating needs no loss of weight.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is a little less dense than the water in each of the two glasses."}], feedback: "It sinks in the tap water, so it is denser than that.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "is denser than the tap water but less dense than the salty water."}], feedback: "Each glass gives one limit, and the egg lies between them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "soaks up enough salt to be carried up to the top of the glass."}], feedback: "The rule about density explains the rise with nothing entering the egg.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Sinking sets the egg above the density of tap water, and floating sets it below that of the salt water."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s94
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Under the rules of one guild, no boy could be bound as an apprentice before his twelfth birthday, every apprentice then served seven full years, and only a man who had finished those years could be admitted as a master. The guild’s roll, which records admissions but no births, shows Anders admitted as a master in 1540. A neighbor’s letter calls him a slow starter, but gives no date. If the rules were kept in his case, Anders ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "was born in 1521 and was bound on his twelfth birthday."}], feedback: "That is the latest case. Nothing rules out an earlier birth or a later start as apprentice.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was nineteen years old in the year he became a master."}], feedback: "Nineteen is the youngest possible age, and nothing shows that he was as young as that.", trap: one-step-further}
+        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been born any later than the year 1521."}], feedback: "He was bound by 1533 at the latest and was at least twelve by then."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was born after 1521, since he had first to reach twelve."}], feedback: "A birth after 1521 would leave too few years before 1540.", trap: reverses}
+    explanation: [{type: paragraph, text: "Counting back seven years of service and twelve of childhood from 1540 gives the latest possible year of birth."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s95
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Clover draws nitrogen from the air only with the help of certain bacteria that live in its roots. A grower bakes a batch of sand until nothing in it is alive, adds every food that clover needs except nitrogen, and sows clover in two pots of it. Into one she stirs a spoonful of soil from an old clover field; into the other, a spoonful of the same soil after baking it. The first pot thrives and the second turns yellow. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the nitrogen in the spoonful of soil was enough by itself to feed the plants."}], feedback: "The second pot had a spoonful of the same soil and failed.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "something living in the field soil let the clover get nitrogen from the air."}], feedback: "Baking removed the living part and with it the benefit."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "baking the soil had left in it a poison that harmed the clover in one pot."}], feedback: "The sand in both pots was baked too, and nothing points to a poison.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "clover cannot be grown in sand unless some old field soil is mixed into it."}], feedback: "Nitrogen was held back here. Sand given nitrogen might grow clover well.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The two spoonfuls held the same soil and differed in whether anything in it was still alive."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s96
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A small library lent 1,200 books last month to 100 borrowers, an average of twelve each. Its records also show that ten of those borrowers, mostly parents collecting picture books by the armful, took 900 of the books between them. The librarian, who had been planning next year’s loan limit around the figure of twelve, looked again at her numbers. It follows that most of the other ninety borrowers ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "took home either three or four books apiece in the course of the month."}], feedback: "About three and a third is their average, not what each one took.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "took home fewer books than the average of twelve that she began with."}], feedback: "To give even half of the ninety twelve books each would need more than 300."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had no young children and so did not borrow any picture books at all."}], feedback: "The heavy borrowers were mostly parents; nothing says the others were not.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "came into the library less often than the ten heavy borrowers did."}], feedback: "Fewer books need not mean fewer visits.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Ninety people share 300 books, so only a minority of them can have had twelve or more."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s97
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two hand copies of an old poem survive. In the older one, a passage of four lines sits between two lines that both end with the word “morning.” The younger copy has the first of those two lines and then goes straight on with what follows the second, so that four lines and one “morning” line are missing and the sense breaks off. Nowhere else do the two differ by more than a letter. It is most likely that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "a copyist’s eye slipped from one “morning” to the other and skipped what lay between."}], feedback: "The gap runs exactly from one such line ending to the next and damages the sense."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the four lines were added to the poem after the younger copy had been made."}], feedback: "Without them the sense breaks off, so they belonged there.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the younger copy was made directly from the older copy that still survives."}], feedback: "The slip could have happened in copying from another manuscript that is now lost.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a copyist cut the lines on purpose because they struck him as dull or rude."}], feedback: "A deliberate cut would hardly leave the sense broken and stop exactly at a repeated word.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The gap begins and ends at the same word, the place where an eye returning to the page would go astray."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s98
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a certain tree frog, females choose mates by their calls. Placed between two speakers that play the same recording at the same volume, a female hops to whichever is nearer, and so sounds louder to her. In a second trial the positions are unchanged, but the call from the farther speaker has been lowered in pitch, as a large male’s would be. She now usually passes the nearer speaker and goes on to the farther one. These results suggest that to a female ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "how near and loud a caller is counts for nothing beside pitch."}], feedback: "One distance was tried. A much farther or fainter low call might lose.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a low call is attractive because it carries farther than a high one."}], feedback: "She chose it at a set distance; nothing tests how far it carries.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the size of a male matters more than anything about how he sounds."}], feedback: "Only sounds were played. Pitch stood for size, and no male was seen.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "a deeper pitch can count for more than a nearer, louder call."}], feedback: "The same difference in distance was outweighed once the farther call was lower."}
+    explanation: [{type: paragraph, text: "Distance decided between equal calls, and a change of pitch alone reversed the choice."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s99
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The stone road that leads to an old fort carries two deep ruts, worn by cart wheels set about 1.4 meters apart, and no other ruts are on it. The only gate on that side is a passage between stone posts 1.2 meters wide, as old as the road and never widened or narrowed since. A cart cannot draw its wheels closer together, and accounts show that the fort was supplied by this road for years. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "the carts that wore those ruts did not drive in through that gate."}], feedback: "Wheels 1.4 meters apart cannot pass between posts 1.2 meters apart."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "nothing that came along the road by cart was ever taken into the fort."}], feedback: "Goods could be unloaded at the gate and carried in by hand.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the fort was given its supplies by porters who walked the whole road."}], feedback: "The ruts show that carts used the road; only the gate stopped them.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the ruts are later than the gate and were worn after the fort was left."}], feedback: "The accounts and ruts give no step to carts coming only after the fort’s time.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The wheels that made the ruts were set wider than the passage, so those carts stayed outside, and supplies must have gone in some other way."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s100
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "At one company, a larger share of women than of men in the sales department were promoted last year, and the same was true in engineering, the only other department. Yet taking the company as a whole, a smaller share of its women than of its men were promoted. No one worked in both departments or moved between them, and all these figures are correct. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the company as a whole tilts its promotions in favor of the men who work there."}], feedback: "In each department women did better; the overall gap comes from where they work.", trap: keeps-old-answer}
+        - {id: b, correct: false, content: [{type: paragraph, text: "bias against women lies hidden inside each of the two departments that it has."}], feedback: "Within each, women were promoted at a higher rate than men.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "a larger share of the women than of the men work where promotions are rarer."}], feedback: "That is how two leads can turn into a shortfall when the departments are added together."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "one of the two departments cannot have promoted any of its women at all."}], feedback: "Both departments promoted a larger share of women than of men, which is above zero.", trap: reverses}
+    explanation: [{type: paragraph, text: "Women can lead in each department and trail overall only if more of them sit where promotion is scarcer for everyone."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
