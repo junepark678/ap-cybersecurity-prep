@@ -1484,3 +1484,478 @@ items:
       that kind of attack on a wireless network.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-1-3-s35
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A sign at an aquarium says the guest network is Aquarium-Guest. A visitor’s
+      phone lists two networks with that name, exactly alike.'}
+  stem:
+  - {type: paragraph, text: 'What should the visitor do before joining either one?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Ask the staff whether the aquarium runs more than one with that name}
+      feedback: They can say whether a second one is expected.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Start a VPN as soon as either one is joined, and then use it freely'}
+      feedback: A VPN helps, but it starts after joining and does not show whose network this is.
+      trap: hides-everything
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Join the stronger one, since the aquarium’s own is likely to be nearer'}
+      feedback: A copy can be run from the next bench and show a stronger signal.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Join either one, since each matches the sign character for character'}
+      feedback: A matching name does not show who runs the network.
+      trap: one-sign
+  explanation:
+  - {type: paragraph, text: 'Matching the name is a first check. A copy can bear the same name, so when
+      the name shows twice, ask someone who knows what the place runs.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: A traveler’s card rates a visit on open Wi-Fi with no VPN. The first line
+      that fits applies. Lookups travel unencrypted.}
+  - type: list
+    style: unordered
+    items: ['Stop: the network’s name differs from the sign.', 'High: what is read or typed would travel
+        unencrypted.', 'Medium: the site’s name alone would tell something private.', 'Low: none of the
+        above.']
+  - {type: paragraph, text: 'The sign and the network both read PellwickHall. The traveler will read posts
+      about their own illness on thistledown.test, a forum for any subject, which uses HTTPS.'}
+  stem:
+  - {type: paragraph, text: 'How does the card rate this visit?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Stop}
+      feedback: The name matches the sign.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: High}
+      feedback: HTTPS encrypts the posts, although they are about something private.
+      trap: hides-everything
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Medium}
+      feedback: The name of a forum for any subject says nothing about illness.
+      trap: hides-everything
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Low}
+      feedback: No earlier line fits.
+  explanation:
+  - {type: paragraph, text: 'On open Wi-Fi with HTTPS, a listener gets the site’s name from the lookup
+      and not the page. Ask what that name by itself gives away.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s36'}
+- id: cy-1-3-s37
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A laptop on open Wi-Fi keeps this record. While the VPN is on, it carries
+      all of the laptop’s traffic, lookups included. Lookups are otherwise unencrypted.'}
+  - type: log
+    rows:
+    - {n: 1, text: '10:01 joined network'}
+    - {n: 2, text: '10:02 lookup quillferry.test'}
+    - {n: 3, text: '10:03 VPN on'}
+    - {n: 4, text: '10:05 lookup mossgate.test'}
+    - {n: 5, text: '10:09 lookup pellwick.test'}
+    - {n: 6, text: '10:20 VPN off'}
+    - {n: 7, text: '10:21 lookup thistledown.test'}
+  stem:
+  - {type: paragraph, text: 'How many of these lookups could someone capturing the Wi-Fi read?'}
+  answer:
+    kind: numeric
+    accept: ['2']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '4', feedback: The two lookups made while the VPN was on went inside it.}
+    - {value: '1', feedback: Count the lookup after the VPN was switched off as well as the one before.}
+    - {value: '0', feedback: 'The VPN was on for part of the record, not all of it.'}
+  explanation:
+  - {type: paragraph, text: A VPN protects what goes through it while it is on. Traffic sent before it
+      starts or after it stops travels as it did without one.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s37'}
+- id: cy-1-3-s38
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'To hide lookups from a library’s Wi-Fi, a visitor sends all traffic through
+      a free VPN run by a company they know nothing about.'}
+  stem:
+  - {type: paragraph, text: 'What does the visitor give up in exchange?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: That company can now see which sites the visitor looks up}
+      feedback: Its operator sits where the lookups come out.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The library’s staff can now read the pages sent over HTTPS}
+      feedback: The VPN hides more from the library, not less.
+      trap: hides-everything
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Sites that use HTTPS will now arrive at the library unencrypted}
+      feedback: HTTPS goes on working inside the VPN.
+      trap: hides-everything
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The library can now see the lookups that it could not see before}
+      feedback: The VPN takes the lookups out of the library’s view.
+  explanation:
+  - {type: paragraph, text: A VPN moves the view of your traffic from the local network to the VPN operator.
+      Using one means trusting that operator.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: A worker on open Wi-Fi with no VPN uses four things. A listener records each
+      of them. Sites marked https are encrypted and sites marked http are not.}
+  - type: log
+    rows:
+    - {n: 1, text: '09:00 https://mossgate.test sign-in'}
+    - {n: 2, text: '09:04 https://copperlark.test sign-in'}
+    - {n: 3, text: '09:07 http://pellwick.test sign-in'}
+    - {n: 4, text: '09:12 https://saltmarrow.test payment'}
+  stem:
+  - {type: paragraph, text: 'At which row number could the listener read the password that was typed?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1', feedback: 'The mossgate.test page uses https, so the listener sees scrambled data.'}
+    - {value: '2', feedback: The copperlark.test page uses https.}
+    - {value: '4', feedback: The saltmarrow.test page uses https.}
+  explanation:
+  - {type: paragraph, text: 'Most sites encrypt what is sent to them, and an open network adds no protection
+      of its own. A site without encryption sends what you type as it is.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s39'}
+- id: cy-1-3-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'At a gym, a member turns on a VPN that they trust, then scans a code on a
+      poster. It opens mossgate.test, which is the gym’s true sign-in address and uses HTTPS, and the
+      member types their password.'}
+  stem:
+  - {type: paragraph, text: 'What can whoever runs the gym’s Wi-Fi learn from this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'That the member’s phone is using a VPN, and not the password'}
+      feedback: The password and the lookups are inside the VPN.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The password, since the page was reached by scanning a poster'}
+      feedback: The code led to the gym’s true address. Scanning it did not expose what was typed.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The password, since the gym’s own Wi-Fi carried it to the site'}
+      feedback: The Wi-Fi carried it encrypted by the VPN.
+      trap: hides-everything
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The name mossgate.test, from the lookup that the phone sent'}
+      feedback: The lookup travelled inside the VPN.
+      trap: hides-everything
+  explanation:
+  - {type: paragraph, text: 'A poster code is worth checking because it can lead anywhere. Once it has
+      led to the true address, the VPN and HTTPS together leave the local network very little to see.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A traveler wants to check a platform number on the rail company’s public
+      HTTPS site, over a station’s open Wi-Fi. A friend says “Open Wi-Fi is not safe for anything at all.”'}
+  stem:
+  - {type: paragraph, text: 'Which answer to the friend is sound?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'This visit would give away little, so using the network is a fair choice'}
+      feedback: The page is encrypted and the site’s name tells nothing private.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is right, since others on the network can read HTTPS pages'}
+      feedback: HTTPS keeps the page from others on the network.
+      trap: hides-everything
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is wrong, since a public site’s lookup cannot be seen'}
+      feedback: The lookup can be seen. It just says little.
+      trap: hides-everything
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is right, since the station can then read the traveler’s files'}
+      feedback: Loading a web page does not open the files on a phone.
+      trap: one-sign
+  explanation:
+  - {type: paragraph, text: Whether to use open Wi-Fi depends on what could be exposed. Here a listener
+      would learn that someone in a station looked up a rail company.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A guest says “I have a VPN, so I need not check which network I join.” At
+      their hotel the VPN starts after the phone has joined, and some networks first show a sign-in page
+      that has to be filled in before anything else can connect.'}
+  stem:
+  - {type: paragraph, text: 'What has the guest overlooked?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A copy network’s sign-in page is filled in before the VPN can protect
+          anything}
+      feedback: Whatever is typed there goes to the copy’s owner.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A copy network can refuse to let the VPN start, so the guest has no internet'}
+      feedback: That would stop the guest, which they would notice. The sign-in page takes what they type
+        before then.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A VPN shows the guest’s lookups to the hotel, whichever network is joined'}
+      feedback: Once running, the VPN hides lookups from the local network.
+      trap: hides-everything
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A copy network can read the HTTPS pages that are sent through the VPN}
+      feedback: Running the network does not open traffic inside the VPN.
+      trap: hides-everything
+  explanation:
+  - {type: paragraph, text: A VPN protects traffic once it is running. What is typed into a network’s
+      own page before that goes to whoever set up the network.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s43
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A listener on an open network records that one phone sent an unencrypted
+      lookup for brackenshore.test, a debt advice service that uses HTTPS.'}
+  stem:
+  - {type: paragraph, text: 'Which statement do the records support?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: The phone asked for the address of a debt advice service}
+      feedback: That is what the lookup itself records.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The phone’s owner is in debt and wants advice about it}
+      feedback: A lookup does not say why. The owner may be helping a friend or writing a report.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The phone’s owner read the service’s opening page}
+      feedback: A lookup asks for an address. Nothing here shows that a page then loaded.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The listener can see which pages of the service were read}
+      feedback: HTTPS hides the pages.
+      trap: hides-everything
+  explanation:
+  - {type: paragraph, text: 'A lookup shows which site a device asked for. It does not show who held the
+      device, why they asked, or what they did there.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'On a hotel’s open Wi-Fi, a guest’s phone runs a VPN from a company called
+      Copperlark that carries all traffic. The hotel buys its internet service from Brackenshore.'}
+  stem:
+  - {type: paragraph, text: 'Which of these can see the names of the sites the guest looks up?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Copperlark, and neither the hotel nor Brackenshore'}
+      feedback: The traffic leaves the tunnel at Copperlark’s system.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The hotel and Brackenshore, and not Copperlark'}
+      feedback: That is what happens without the VPN, turned around.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Brackenshore and Copperlark, and not the hotel'}
+      feedback: The traffic is still encrypted while Brackenshore carries it.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The hotel and Copperlark, and not Brackenshore'}
+      feedback: The hotel’s own network carries the traffic already encrypted.
+      trap: one-sign
+  explanation:
+  - {type: paragraph, text: 'Everything is encrypted as far as the VPN operator. The local network and
+      the service provider see that a VPN is in use, and the operator sees where the traffic goes.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s45
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A nurse writes down a routine for joining Wi-Fi at a conference:'}
+  - type: list
+    style: ordered
+    items: [Get the exact network name from the registration desk., Join the strongest network whose name
+        begins the same way., Start a trusted VPN before opening anything else., Forget the network on
+        leaving.]
+  stem:
+  - {type: paragraph, text: 'Which step throws away the protection of the step before it?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: This gets the name from someone who knows it.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: It accepts a near match, after the exact name had been obtained.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: A VPN adds protection once the right network is joined.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: Forgetting a network does no harm to the earlier steps.
+  explanation:
+  - {type: paragraph, text: A name has to match in full. A network that starts the same way and has a
+      strong signal is what an evil twin can offer.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

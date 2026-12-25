@@ -141,4 +141,55 @@ def _s32(q) -> str:
     return str(sum(number not in numbers and copies(other) for other, number in _table(q)))
 
 
-CHECKS = {"s18": _s18, "s21": _s21, "s24": _s24, "s27": _s27, "s29": _s29, "s32": _s32}
+def _s36(q) -> str:
+    """The first line of the card that the visit meets."""
+    text = _text(q)
+    case = text.split("none of the above.")[-1]
+    sign = re.search(r"The sign (?:and the network both read (\S+?)\.|reads (\S+?) )", case)
+    held = {
+        "differs from the sign": not (sign and sign[1]),
+        "travel unencrypted": "uses HTTPS" not in case,
+        "site’s name alone": not re.search(r"a forum for any subject", case),
+    }
+    (rules,) = _lists(q)
+    for rule in rules:
+        label, _, condition = rule.partition(":")
+        named = [value for name, value in held.items() if name in condition]
+        if (named and all(named)) or "none of the above" in condition:
+            found = [i for i, c in q.options.items() if plain_text(c) == label]
+            return found[0]
+    raise ValueError("no line fits")
+
+
+def _s37(q) -> str:
+    """Lookups made while the VPN was off."""
+    covers = "lookups included" in _text(q)
+    on, seen = False, 0
+    for row in _rows(q):
+        if row.endswith("VPN on"):
+            on = True
+        elif row.endswith("VPN off"):
+            on = False
+        elif " lookup " in row:
+            seen += not (on and covers)
+    return str(seen)
+
+
+def _s39(q) -> str:
+    """The row whose site is not encrypted."""
+    marked = re.search(r"Sites marked (\w+) are encrypted and sites marked (\w+) are not", _text(q))
+    (number,) = [n for n, row in enumerate(_rows(q), 1) if f" {marked[2]}://" in row]
+    return str(number)
+
+
+CHECKS = {
+    "s18": _s18,
+    "s21": _s21,
+    "s24": _s24,
+    "s27": _s27,
+    "s29": _s29,
+    "s32": _s32,
+    "s36": _s36,
+    "s37": _s37,
+    "s39": _s39,
+}
