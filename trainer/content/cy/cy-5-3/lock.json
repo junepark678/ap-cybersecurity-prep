@@ -15,6 +15,46 @@
   "cy-5-3-d04": {
    "hash": "49770df84dc6c0d039d45ed1086e618c990c3472dc325d5840b66e3905dc6f70",
    "rev": 1
+  },
+  "cy-5-3-s01": {
+   "hash": "c21e78c7ddaf5980fc4a2e045446737684a1b51f8ee8951049e5d8fce49d5ba9",
+   "rev": 1
+  },
+  "cy-5-3-s02": {
+   "hash": "0122a988a9e839aa6b183d0a26f06f376b0d6e69d110957ba1f586ef11e4255e",
+   "rev": 1
+  },
+  "cy-5-3-s03": {
+   "hash": "9828e5f5afab6e4cf4aa76f8caa55f32659f0a1f4f7d123d08e71d9f6c601215",
+   "rev": 1
+  },
+  "cy-5-3-s04": {
+   "hash": "a6c753dfbd05073bed0541e1cd0bf67da9f2257742ed9f134e76f1e3039df520",
+   "rev": 1
+  },
+  "cy-5-3-s05": {
+   "hash": "6675be83ef98b857f5d9a38388b7b045e6398a938158ff4b5ebc1105a92acb45",
+   "rev": 1
+  },
+  "cy-5-3-s06": {
+   "hash": "34641b197be73cb3a0a9d05ed765629e7aa8010ebca074800924efb661f07d7a",
+   "rev": 1
+  },
+  "cy-5-3-s07": {
+   "hash": "389423889807075523799390549460ac77922ae46816356be6714322487918a8",
+   "rev": 1
+  },
+  "cy-5-3-s08": {
+   "hash": "5e9a45da8eab015ba4ef21b91a857f06cab18ee1cb7af151e412b8c3c2aefac7",
+   "rev": 1
+  },
+  "cy-5-3-s09": {
+   "hash": "69412afd22a89a645e584587962b25e477a60c15d7b48dda9e954bd22652a1d2",
+   "rev": 1
+  },
+  "cy-5-3-s10": {
+   "hash": "51733825d904912ba43c363ae2ee2997de7551f499d559b6eb6d5f1c526c88d6",
+   "rev": 1
   }
  },
  "schema_version": 1,

@@ -1,0 +1,99 @@
+schema_version: 1
+skill: cy-5-5
+reviews:
+- item: cy-5-5-s01
+  rev: 1
+  hash: f84d9c184a802bc1a745c0e0214a3d0de422675d74e3d159c2ec2ab4afb3104c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; misuse analysis and safeguards are included in the design before coding.'
+  ruling: null
+- item: cy-5-5-s02
+  rev: 1
+  hash: 9fc4a61633b475e3bc7b30f5d3bd9e2a7b11336b55e23b9ccaadf09e2d647979
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; checking against the newsletter allowlist blocks traversal names.'
+  ruling: null
+- item: cy-5-5-s03
+  rev: 1
+  hash: 2652628bbbdfb5339580a13d900ebb39ec22427f96e2caa0f642c85ce0b0420d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the company shifts responsibility for customers’ security onto owners.'
+  ruling: null
+- item: cy-5-5-s04
+  rev: 1
+  hash: 8f047fc9e808c8bc1fabe8896dd9fd6360f5f47148b64fef8ad54fe1d3675038
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; test 4 shows numeric input is required, while test 3 shows the maximum is not
+    enforced.'
+  ruling: null
+- item: cy-5-5-s06
+  rev: 1
+  hash: 2ae887a183698261c6792f5530666ccc21c9c497dcbb3714e4bc5f4057425398
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a link that anyone can use leaves viewing access open by default.'
+  ruling: null
+- item: cy-5-5-s07
+  rev: 1
+  hash: 31ea44a70d1902889c4d9006559efc503f5437ec7fc6257a8163d0dd70418148
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; rendering the reflected search term as text prevents its script from running for
+    later visitors.'
+  ruling: null
+- item: cy-5-5-s08
+  rev: 1
+  hash: d245acba7ba5588d644506e6aadebdef6ee01d5b4d0dcaea373c388b5e0dfc41
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; named security leadership can own the decision to delay a release when a flaw
+    is found.'
+  ruling: null
+- item: cy-5-5-s09
+  rev: 1
+  hash: 2ba883d7b1876d8bd8cb197fab902e4bb783acd98d3f765e7a3e6ca918f76b55
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the baker had the pre-update sharing-on default and never changed it.'
+  ruling: null
+- item: cy-5-5-s10
+  rev: 1
+  hash: 14bd287c0270702a07d187cc27f5b263fc86b73d13d706a360ee9517e713c3b5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; ab;; passes the original four-character check and saves ab after stripping, while
+    stripping first makes it fail the minimum length.'
+  ruling: null
+- item: cy-5-5-s05
+  rev: 1
+  hash: 7390d575a7a0020b1b3c081ffb6d7ed1eb9f8bf3a65ec63171cc5478f44efbdd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a semicolon can end a database command; the prompt treats semicolon rejection as
+    the control, but rejecting punctuation is not a sound SQL injection defense; parameterized queries
+    should be used.'
+  ruling: null
