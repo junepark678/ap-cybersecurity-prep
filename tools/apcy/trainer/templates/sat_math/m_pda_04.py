@@ -49,7 +49,7 @@ AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 # (the sentence about the start, the unit of time, the lowest and highest start)
 STARTS = (
     ("The number of members of a club is {a} at first.", "month", 40, 400),
-    ("A tank holds {a} liters of water at first.", "hour", 200, 900),
+    ("A warehouse holds {a} crates at first.", "week", 200, 900),
     ("A collector has {a} stamps at first.", "year", 100, 800),
     ("An account holds ${a} at first.", "year", 300, 900),
 )
@@ -525,11 +525,11 @@ MODELS = (
         True,
     ),
     (
-        "The equation \\(V = {b} - {m}t\\) models the water \\(V\\), in liters, left in a tank "
-        "\\(t\\) minutes after a valve opens.",
+        "The equation \\(V = {b} - {m}t\\) models the sand \\(V\\), in kilograms, left in a hopper "
+        "\\(t\\) minutes after a gate opens.",
         "V",
         "t",
-        "amount of water, in liters,",
+        "amount of sand, in kilograms,",
         "after how many minutes",
         False,
     ),
