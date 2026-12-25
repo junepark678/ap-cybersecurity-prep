@@ -101,12 +101,12 @@ more:
       - {type: paragraph, text: "1. The Saturday class for adult beginners moves into deep water in only its third week."}
       - {type: paragraph, text: "2. Both classes for adult beginners last eight weeks, cost the same and have eight places."}
       - {type: paragraph, text: "3. Choose the Monday class, which stays in the shallow pool, where everyone can stand."}
-      - {type: paragraph, text: "4. The Monday class, one of two for adult beginners, has eight places over eight weeks."}
+      - {type: paragraph, text: "4. Choose the Saturday class, which has eight places, lasts eight weeks and costs the same as the other."}
     steps:
       - do: [{type: paragraph, text: "Mark the two demands: a class must be recommended, and the reason must concern depth."}]
         why: "A sentence that only informs does not recommend."
-      - do: [{type: paragraph, text: "Sentences 2 and 4 give length, cost and places."}]
-        why: "True details that would matter to someone else."
+      - do: [{type: paragraph, text: "Sentence 2 gives length, cost and places, and sentence 4 recommends a class for those reasons alone."}]
+        why: "True details that would matter to someone else, and Saturday is the class that goes deep."
       - do: [{type: paragraph, text: "Sentence 1 is about depth and would put the reader off Saturday."}]
         why: "It tempts because it speaks to the fear, but it leaves the reader without a class to join."
       - do: [{type: paragraph, text: "Sentence 3 names a class and says why it suits."}]
@@ -114,11 +114,11 @@ more:
     answer: [{type: paragraph, text: "Sentence 3."}]
   - level: hard
     prompt:
-      - {type: paragraph, text: "Notes: A café began lending metal cups for a deposit. The owner hoped to throw away fewer paper cups. In the first month, the café’s use of paper cups fell by a fifth. About one metal cup in three was never brought back. A metal cup costs as much to make as many paper ones."}
+      - {type: paragraph, text: "Notes: A café began lending metal cups to its customers. The owner hoped to throw away fewer paper cups. In the first month, the café’s use of paper cups fell by a fifth. About one metal cup in three was never brought back. A metal cup costs as much to make as many paper ones."}
       - {type: paragraph, text: "The student wants to show that the scheme served the owner’s aim while noting a problem with it. Which choice does this?"}
       - {type: paragraph, text: "1. In its first month of lending metal cups, the café cut its use of paper cups by a full fifth."}
       - {type: paragraph, text: "2. Although a metal cup costs as much to make as many paper ones, about a third never came back."}
-      - {type: paragraph, text: "3. The owner, who hoped to throw away fewer paper cups, lent out metal ones, often for good."}
+      - {type: paragraph, text: "3. The owner lent out metal cups in the hope of throwing away fewer paper ones, but many never came back."}
       - {type: paragraph, text: "4. The café used a fifth fewer paper cups, though about a third of its metal ones went missing."}
     steps:
       - do: [{type: paragraph, text: "Write the two halves down: evidence that the aim was served, and a problem."}]

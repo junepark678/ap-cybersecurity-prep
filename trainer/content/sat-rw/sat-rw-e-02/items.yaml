@@ -1210,7 +1210,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Fairness is a new matter and does not restate the talk of length and speed.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "To put it another way,"}], feedback: "Fairness is a new matter and does not restate the talk of length and speed.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "What follows is a point in the single line’s favor, not one more drawback to add to the list.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "After two points against the single line, this one speaks for it."}
       - {id: d, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "Looking long is no cause of serving people in order.", trap: looks-cause}
@@ -1230,7 +1230,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "A quicker reaction sounds like quicker ruin, and the long life of the frame shows otherwise."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "“Also” invites this, but the frame that lasts is what makes aluminum unlike iron.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "“Also” invites this, but the frame that lasts is what makes aluminum unlike iron.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "A long-lasting frame is not one more sign that aluminum is as open to attack as iron.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A frame that survives for decades is no instance of a metal reacting readily with air.", trap: same-topic}
   explanation: [{type: paragraph, text: "Iron is destroyed because its rust comes off. A metal that reacts even more readily might be expected to fare worse, but its oxide stays put, which reverses the expectation."}]
@@ -1242,7 +1242,7 @@ items:
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "An ice house could keep winter ice until late summer. Its thick walls were often sunk into a hillside, its door faced north, and straw packed round the blocks held warm air at bay, while a drain carried off whatever melted. ______ nothing in the building made cold; every part of it only slowed the arrival of heat."}
+  - {type: paragraph, text: "An ice house could keep winter ice until late summer. Its thick walls were often sunk into a hillside, its door faced north, and straw packed round the blocks held warm air at bay, while a drain carried off whatever melted. ______ every part of the building did the same work: it slowed the arrival of heat."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
@@ -1251,7 +1251,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "Walls, door, straw and drain all fit the closing claim, so nothing runs against it.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "No new feature is named; the features already listed are drawn together.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "In short,"}], feedback: "The last sentence sums up what all the listed features have in common."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The claim that nothing made cold covers all the features; it is not one more of them.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The closing claim covers all the features; it is not one more of them.", trap: same-topic}
   explanation: [{type: paragraph, text: "Several details are followed by the one idea that explains them, which makes the last sentence a summary."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1268,7 +1268,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "A belief that salmon use smell could not cause hatchery fish to behave this way.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The hatchery fish are not a second kind of case set beside the claim; they are evidence for it.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "By the same token,"}], feedback: "The hatchery fish are not a second kind of case set beside the claim; they are evidence for it.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The result agrees with the claim that salmon know their stream by smell.", trap: looks-contrast}
       - {id: d, correct: true, content: [{type: paragraph, text: "In fact,"}], feedback: "The hatchery result backs up the claim about smell with something firmer than appearance."}
   explanation: [{type: paragraph, text: "“Appear to” makes a cautious claim, and the next sentence strengthens it with a test."}]
@@ -1288,7 +1288,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "It may look like one more fault beside cracking spines, yet “newer glues stay supple” speaks in favor of glue.", trap: same-topic}
       - {id: b, correct: true, content: [{type: paragraph, text: "Admittedly,"}], feedback: "The sentence concedes points against the libraries’ preference before the closing “But” restores it."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "Cracking glue does not cause sewn books to be badly made.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Hence,"}], feedback: "Cracking glue does not cause sewn books to be badly made.", trap: looks-cause}
       - {id: d, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "Weak sewing and supple glue are not a closer look at how glued spines crack.", trap: same-topic}
   explanation: [{type: paragraph, text: "The passage argues for sewing, pauses to grant what can be said on the other side and then returns with “But”. The pause answers the whole case for thread, not the line about glue alone."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1326,7 +1326,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "What is more,"}], feedback: "A second strength of the form is added to the first."}
       - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Setting two accounts side by side is not a case of a reader being brought close by the first person.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The closeness that first-person writing gives does not cause two accounts to differ.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Showing two accounts side by side is a different effect and does not say again that the reader is brought close.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Showing two views is another thing the form does well, so nothing here cuts against the first claim.", trap: looks-contrast}
   explanation: [{type: paragraph, text: "The passage praises the form for one effect, gives the reason for it and then names a different effect."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1344,7 +1344,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "for instance,"}], feedback: "The unburned scrub is not one more shrub whose seeds need fire; it is where the rule leads.", trap: same-topic}
-      - {id: b, correct: false, content: [{type: paragraph, text: "likewise,"}], feedback: "The second sentence draws a consequence and does not offer a second, parallel fact.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "in the same way,"}], feedback: "The second sentence draws a consequence and does not offer a second, parallel fact.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "nevertheless,"}], feedback: "Few seedlings are just what a lack of fire should produce, not something that happens despite it.", trap: looks-contrast}
       - {id: d, correct: true, content: [{type: paragraph, text: "therefore,"}], feedback: "No fire means no cracked coats, so few seeds sprout."}
   explanation: [{type: paragraph, text: "A condition for sprouting is stated, then what follows in a place where the condition is not met."}]
@@ -1401,7 +1401,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "A steadier income is not why a gifted waiter might lose money.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Earning less is a new point and does not reword the gain in steadiness.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "That is,"}], feedback: "Earning less is a new point and does not reword the gain in steadiness.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "On the other hand,"}], feedback: "A point against the charge follows a point in its favor."}
       - {id: d, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "The gifted waiter is not a special case of a steadier and better income.", trap: same-topic}
   explanation: [{type: paragraph, text: "One effect of the charge is welcome to staff and the next is unwelcome to some of them."}]
@@ -1439,7 +1439,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Following the wind’s hours is what the first sentence leads one to expect.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "No second case is compared with the windmill.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In the same way,"}], feedback: "No second case is compared with the windmill.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "The hours are not a second fact about windmills; they result from the first.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "Consequently,"}], feedback: "The odd working hours follow from depending on the wind."}
   explanation: [{type: paragraph, text: "A limit that nobody controls is followed by the way people had to live with it."}]
@@ -1447,8 +1447,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s77
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "On an undisturbed beach, a newly hatched sea turtle crawls straight toward the brightest part of the horizon, which on a dark night is the open sea. It has never seen water before, and no parent waits at the edge of the surf to show it the way. ______ a young shearwater leaving its burrow for the first time at night sets off toward the pale sky above the ocean, steering by a rule that no older bird has taught it."}
@@ -1466,8 +1466,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s78
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Cleaning the painted face of an old clock goes in a set order. The restorer first lifts loose dirt with a soft brush and then fixes any flaking paint in place, working under a magnifying lens with a brush a few hairs wide. This second stage can take weeks, and it is far the slowest part of the whole job. ______ when nothing is left that could come away, the whole face is gently wiped with damp swabs."}
@@ -1478,7 +1478,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "That the second stage is slow is no reason for wiping the face.", trap: far-sentence}
       - {id: b, correct: true, content: [{type: paragraph, text: "Finally,"}], feedback: "The wiping is the last stage of the order announced at the start."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Wiping the face does not restate that flakes dry one at a time.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Wiping the face does not say again that the second stage is slow.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The wiping waits until nothing can come away, so it does not happen alongside the fixing.", trap: same-topic}
   explanation: [{type: paragraph, text: "The passage counts off stages: brushing, fixing and then wiping. The remark about how long the middle one takes only fills it out."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1489,17 +1489,17 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "The door of a freezer has to shut so closely that hardly any outside air can get in, for the air of a kitchen is far warmer than the food inside and carries much more moisture. The soft rubber strip around its edge usually manages this for many years, bending to fit the frame each time the door swings closed. ______ warm, damp air creeps in, and before long frost coats every shelf and the motor has to run far more than it should."}
+  - {type: paragraph, text: "The soft rubber strip around a freezer door keeps the kitchen air out. That air is far warmer and damper than the air inside. ______ it creeps in, and frost soon coats every shelf while the motor runs far more than it should."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "Otherwise,"}], feedback: "It means “if the door does not shut closely,” which the frost then illustrates."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "A strip that does its job cannot be what lets damp air in.", trap: far-sentence}
+      - {id: a, correct: true, content: [{type: paragraph, text: "Otherwise,"}], feedback: "It means “if the strip did not keep that air out,” and the frost shows what would follow."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Because of this,"}], feedback: "The strip keeps the air out, so nothing said about that air can be why it creeps in.", trap: far-sentence}
       - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Frost is not one more good thing the strip does.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Creeping air is no example of a strip bending to fit its frame.", trap: same-topic}
-  explanation: [{type: paragraph, text: "The first sentence sets a requirement and the second says it is normally met. The last says what happens when it is not."}]
+      - {id: d, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Frost on the shelves is no instance of the strip keeping air out.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The first sentence says what the strip does and the second why that matters. The last tells what happens when the job is not done, so it reaches back past the second."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s80
@@ -1508,17 +1508,17 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "Economists like to point out that money already spent and beyond recovery should not sway what a person does next. The point is easy to state: a ticket that has been paid for is paid for whether or not its owner goes to the show, and a sensible choice looks only at what is still to come. ______ people who have bought concert tickets will often struggle through a storm to use them, although they would not cross the street for the same concert had the seats been free."}
+  - {type: paragraph, text: "Economists point out that money already spent should not sway what a person does next. A concert ticket that has been paid for is paid for whether or not its owner goes. ______ people who bought their seats will set out through a storm that keeps at home those whose seats were free."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "Braving a storm is the opposite of what the advice would lead someone to do.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The ticket holders break the rule, so they cannot serve as a case of it.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "Braving a storm for that reason is the opposite of what the rule would lead someone to do.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "These people are swayed by money already spent, which the first sentence says should not happen, so they are no case of the rule.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "People act against the rule that the first two sentences set out."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The behavior does not parallel the economists’ point; it defies it.", trap: same-topic}
-  explanation: [{type: paragraph, text: "A rule about spent money is stated and explained, and then behavior that ignores the rule is described."}]
+  explanation: [{type: paragraph, text: "The first sentence states a rule about spent money and the second applies it to a ticket. The third describes people who do not follow it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s81
@@ -1618,8 +1618,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s86
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The charter that a medieval town obtained for its weekly market could be remarkably exact. ______ it might name the day of trading, forbid any rival market within a certain distance and fix the toll that each loaded cart had to pay at the gate."}
@@ -1649,15 +1649,15 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "After all,"}], feedback: "The nature of silk is the reason the habit is not wasteful."}
       - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The cost of silk is not one case of a thrifty habit but the ground for calling it thrifty.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "No second habit is being compared.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "By the same token,"}], feedback: "No second habit is being compared.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The facts about protein support the claim before them; they do not run against it.", trap: looks-contrast}
   explanation: [{type: paragraph, text: "A claim that might surprise is followed by the fact that makes it reasonable."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s88
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "For much of their early history, spectacles were sold by traveling peddlers from shallow trays, and a buyer tried on pair after pair until one seemed to make the letters sharper. The lenses came in only a few strengths, and both eyes received the same one. A fussy customer might stand over the tray for an hour, holding a printed page at arm’s length while the peddler waited. ______ an optician tests each eye separately and orders a lens ground to suit it alone."}
@@ -1705,8 +1705,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "A shark’s success with buried wires does not cause fields to fade.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "The short range does not strengthen the report of how well sharks dig up fish.", trap: far-sentence}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Weak fields at a distance are not a second experiment like the buried wires.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "The short range does not strengthen the report of how well sharks dig up fish.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In the same way,"}], feedback: "Weak fields at a distance are not a second experiment like the buried wires.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "That said,"}], feedback: "The praise of the sense is accepted and then held within a short range, against the popular picture."}
   explanation: [{type: paragraph, text: "The experiments confirm that the sense is real, while the last sentence limits the claim made in the first about how far it reaches."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1770,8 +1770,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s94
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Praise that names what a child did, such as “You kept trying different pieces until one fitted,” gives the child something to do again next time. ______ a bare “Good job” tells the child that someone is pleased but not what was good."}
@@ -1781,7 +1781,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "By contrast,"}], feedback: "Vague praise is set against praise that names the act."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "Both are praise, but they are shown to work differently.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In the same way,"}], feedback: "Both are praise, but they are shown to work differently.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "Specific praise does not cause vague praise to say less.", trap: looks-cause}
       - {id: d, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "A bare remark is not a special case of praise that names what was done.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first kind of praise gives the child something to use and the second does not."}]
@@ -1801,7 +1801,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Since then,"}], feedback: "Gatherings around a great horn come before today’s earbuds, not after them."}
       - {id: b, correct: true, content: [{type: paragraph, text: "At first,"}], feedback: "The scene described belongs to the machine’s earliest days, against present habits."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The early habit is shown to be unlike today’s, not like it.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The early habit is shown to be unlike today’s, not like it.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "For that reason,"}], feedback: "The surprise of early owners would not cause the machine to be shared.", trap: looks-cause}
   explanation: [{type: paragraph, text: "“The first owners” moves the passage back in time, and the next sentence describes that early period."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1837,10 +1837,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "A forecast’s weakness is not a reason to consult it.", trap: far-sentence}
+      - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "A forecast’s weakness is not a reason to consult it.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "Nonetheless,"}], feedback: "The farmer relies on the outlook although it has just been called shaky."}
       - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "A farmer’s habit does not restate how errors grow.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The farmer is not a second case of something that grows shakier with time.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "By the same token,"}], feedback: "The farmer is not a second case of something that grows shakier with time.", trap: same-topic}
   explanation: [{type: paragraph, text: "Two sentences explain why the long outlook cannot be trusted far, and the third defends using it anyway."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1850,13 +1850,13 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While the grain was being brought in, every adult who could swing a sickle or bind a sheaf was out in the fields from first light. If rain threatened, the work went on into the dusk, and food was carried out in baskets so that nobody had to walk home to eat. ______ the oldest villagers stayed by their own doors and minded all the infants together, so that the parents could go on cutting."}
+  - {type: paragraph, text: "While the grain was being brought in, every adult who could swing a sickle or bind a sheaf was out in the fields from first light. If rain threatened, the work went on into the dusk, and only when the last sheaf was under cover did anyone walk home to eat. ______ the oldest villagers, too frail for the fields, stayed by their own doors and minded all the infants together."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "The baskets and late hours suggest a sequence, but parents “could go on cutting” while the infants were minded.", trap: far-sentence}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "The walk home comes just before, but the minding goes with the time “while the grain was being brought in,” when the parents were away."}
       - {id: b, correct: false, content: [{type: paragraph, text: "In the same way,"}], feedback: "The old are not doing what the reapers do; they make it possible.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "At the same time,"}], feedback: "The minding goes on during the harvest work described from the start."}
       - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Minding infants is not an instance of carrying food or working into the dusk.", trap: same-topic}
@@ -1888,17 +1888,17 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "A tunnel under the strait would cut the crossing from two hours by ferry to about twenty minutes by car. For years the one serious doubt concerned the rock beneath the seabed, and that doubt has now been laid to rest: soundings show firm stone along the entire route. ______ the councils on both shores have voted the scheme down, unwilling to see the ferry towns lose the trade that keeps them alive."}
+  - {type: paragraph, text: "A tunnel under the strait would cut the crossing from two hours by ferry to about twenty minutes by car, and engineers no longer doubt that it can be built. For years they did, since nobody had yet drilled into the rock beneath the seabed. ______ the councils on both shores have voted the scheme down, unwilling to see the ferry towns lose the trade that keeps them alive."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "Firm rock favors the tunnel, so it cannot be why the councils refused it.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "A vote against the scheme is not something done in place of the soundings.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The vote does not restate what the soundings found.", trap: same-topic}
-      - {id: d, correct: true, content: [{type: paragraph, text: "Even so,"}], feedback: "The councils reject a scheme whose speed and soundness have just been granted."}
-  explanation: [{type: paragraph, text: "Everything before the blank speaks for building, and what follows is a refusal on other grounds."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "Engineers “no longer” doubt the tunnel, so the old doubt cannot be why the councils refused it.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "A vote against the scheme is not something done in place of the engineers’ old doubt.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The vote does not say again why engineers once doubted.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Even so,"}], feedback: "The councils reject a tunnel that would be quick and can be built, so the refusal runs against both points."}
+  explanation: [{type: paragraph, text: "The first sentence makes the case for the tunnel. The second only looks back at a doubt that is gone, so the blank answers the first."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s101
@@ -1915,7 +1915,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "As a consequence,"}], feedback: "The low water follows from the lack of snow and rain."}
       - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The level of the reservoir is a new fact, not a rewording of the weather.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "A low reservoir is what a dry winter and spring would lead one to expect.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "All the same,"}], feedback: "A low reservoir is what a dry winter and spring would lead one to expect.", trap: looks-contrast}
       - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The reservoir is not a second dry season set beside the first.", trap: same-topic}
   explanation: [{type: paragraph, text: "Two causes of a water shortage are followed by their effect."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1933,9 +1933,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "In short,"}], feedback: "The beads on the glass bring in a new case and do not sum up the drying of shirts.", trap: same-topic}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A cooled glass shedding water is not an instance of warm air drying shirts.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To illustrate,"}], feedback: "A cooled glass shedding water is not an instance of warm air drying shirts.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Conversely,"}], feedback: "The second case runs the principle the other way: cooling releases what warmth can hold."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The glass shows the reverse process, not a like one.", trap: looks-contrast}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The glass shows the reverse process, not a like one.", trap: same-topic}
   explanation: [{type: paragraph, text: "First warmth takes water up, then cold forces it out: one rule seen from both ends."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1990,7 +1990,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The broad statement is not one case of the stranger’s sketch; the sketch is a case of it.", trap: same-topic}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The closing claim agrees with the example of the sketch.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "All the same,"}], feedback: "The closing claim agrees with the example of the sketch.", trap: looks-contrast}
       - {id: c, correct: true, content: [{type: paragraph, text: "Put differently,"}], feedback: "The general sentence says again what the stranger’s case showed."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "No second event is going on at the same time."}
   explanation: [{type: paragraph, text: "A case in which less information helped is turned into a general statement of the same point."}]
@@ -2030,7 +2030,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Cold, clear water and fond memories are no cause for replacing a well.", trap: far-sentence}
       - {id: b, correct: true, content: [{type: paragraph, text: "Since then,"}], feedback: "The changes are those that have come after the time when the well was the only source."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The reservoirs replace the well; they are not a second case like it.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "For that reason,"}], feedback: "That no one now living hauled the water does not explain why pipes were laid.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The reservoirs do not say again what the well was; they tell what came after it.", trap: same-topic}
   explanation: [{type: paragraph, text: "“Until the 1890s” sets up a before, and after a few words about the well the passage moves to what came after."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2066,7 +2066,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "An automatic station would not cause anyone to walk out to the gauges.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The two ways of recording are contrasted, not shown to be alike.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The two ways of recording are contrasted, not shown to be alike.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "A teacher copying figures does not strengthen the claim about the station.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "Previously,"}], feedback: "The teacher’s notebook is how readings were taken before the station."}
   explanation: [{type: paragraph, text: "“Now” in the first sentence and the past tense in the second place the teacher earlier."}]
@@ -2074,8 +2074,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s110
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The small painting is first recorded in 1790, hanging above a staircase in a grain merchant’s house, where a visitor noted it in a diary and judged it rather gloomy. It left the family when the merchant’s debts were settled after his death. ______ it passed through at least three dealers’ shops before a village school bought it for very little."}
@@ -2150,8 +2150,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s114
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A runner who sets off much too fast in a long race often pays for it in the final miles, walking where she had meant to sprint. ______ a student who polishes the first answers of a long test with great care may find that only a few minutes remain for the last page."}
@@ -2169,8 +2169,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s115
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The names of streets often keep a memory of what a place was once used for. A road called Tanyard Lane, ______ may run past the spot where hides were soaked in stinking pits, although nothing there now smells of leather."}
@@ -2207,11 +2207,11 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s117
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "Few translators would claim that a poem comes through the passage into another language unharmed. Its sounds are lost at once, and a rhyme that arrived freely in one tongue must be hunted for in another, often at some cost to the sense. A pun that a child would catch in the first language may need a footnote in the second. ______ readers who know no word of Persian or Chinese have for generations found in translated poems something that they could not have found anywhere else."}
+  - {type: paragraph, text: "Few translators would claim that a poem comes through the passage into another language unharmed. Its sounds are lost at once, and a rhyme that arrived freely in one tongue must be hunted for in another, often at some cost to the sense. A line that sings in the first language may plod in the second. ______ readers who know no word of Persian or Chinese have for generations found in translated poems something that they could not have found anywhere else."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
@@ -2219,8 +2219,8 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The benefit to readers stands despite every loss that has been listed."}
       - {id: b, correct: false, content: [{type: paragraph, text: "What is more,"}], feedback: "It is not one more harm on the list but something that weighs against it.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For that reason,"}], feedback: "Lost rhymes and puns cannot be why readers have gained so much.", trap: looks-cause}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Thus,"}], feedback: "What readers find does not follow from the harm described.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For that reason,"}], feedback: "Lost sounds and rhymes cannot be why readers have gained so much.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "What readers have found is not a case of something lost in translation.", trap: same-topic}
   explanation: [{type: paragraph, text: "An admission that translation damages poems is developed, and then its value is asserted anyway."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

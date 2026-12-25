@@ -90,22 +90,22 @@ more:
     answer: [{type: paragraph, text: "What is more,"}]
   - level: hard
     prompt:
-      - {type: paragraph, text: "Freshly poured concrete has to be kept damp while it hardens. Laying wet sacking over it and hosing the sacking down twice a day for a week is usually enough. ______ the surface may dry before the cement has finished reacting, and fine cracks spread across it."}
+      - {type: paragraph, text: "Old photographs are often trusted as plain records of whatever stood in front of the camera. Many of them were arranged with some care, though, before the shutter was ever opened. ______ a street scene of the 1860s that looks like a lucky snapshot may show neighbors who were asked to hold still for several seconds, since anyone walking would have left a blur or nothing at all."}
       - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
-      - {type: paragraph, text: "1. As a result,"}
-      - {type: paragraph, text: "2. In addition,"}
-      - {type: paragraph, text: "3. Otherwise,"}
-      - {type: paragraph, text: "4. For instance,"}
+      - {type: paragraph, text: "1. However,"}
+      - {type: paragraph, text: "2. For example,"}
+      - {type: paragraph, text: "3. Likewise,"}
+      - {type: paragraph, text: "4. In other words,"}
     steps:
-      - do: [{type: paragraph, text: "Ask what the middle sentence does. It says how to carry out the first and how long that takes."}]
-        why: "A sentence that only fills in another may not be what the blank answers."
-      - do: [{type: paragraph, text: "Read the last sentence: it tells of damage. What would cause damage? Not keeping the concrete damp."}]
-        why: "That condition is “if this is not done,” which is “otherwise.”"
-      - do: [{type: paragraph, text: "Try “as a result” after the middle sentence: a week of wet sacking would let the surface dry."}]
-        why: "It is the reverse of what the sacking is for."
-      - do: [{type: paragraph, text: "Cracks are neither one more step in the care nor an example of wet sacking."}]
-        why: "That rules out the other two."
-    answer: [{type: paragraph, text: "Otherwise,"}]
+      - do: [{type: paragraph, text: "Find the turn that is already there: “though” in the second sentence sets arranged pictures against plain records."}]
+        why: "The contrast has been made before the blank, so the blank need not make it again."
+      - do: [{type: paragraph, text: "Ask what the last sentence does with the second. It shows one arranged picture: neighbors told to hold still."}]
+        why: "One case of a general statement is an example."
+      - do: [{type: paragraph, text: "Try “however”: the posed street scene would have to go against the claim that many pictures were arranged."}]
+        why: "It bears the claim out."
+      - do: [{type: paragraph, text: "The street scene is not a second kind of thing beside arranged photographs, and one case does not say the whole claim again."}]
+        why: "That rules out “likewise” and “in other words.”"
+    answer: [{type: paragraph, text: "For example,"}]
   - level: hard
     prompt:
       - {type: paragraph, text: "The advice to take a walk when a problem will not yield can sound like a polite way of giving up. It is easy to see why. Someone strolling round the park has no notes, no pencil and nothing to show for the half hour. ______ many people come back to the desk to find that the step which stopped them now looks plain."}
