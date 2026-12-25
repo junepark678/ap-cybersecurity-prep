@@ -185,8 +185,8 @@ items:
           feedback: "-e encrypts, -in reads roster and -out writes the new file beside it."
         - id: d
           correct: false
-          content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -e -in roster-aes -k Elm9Pass -out roster"}]}]
-          feedback: "The files are swapped: this reads a copy that does not exist and writes over roster."
+          content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -d -in roster-aes -k Elm9Pass -out roster"}]}]
+          feedback: "This is the later step, getting the list back from roster-aes. No such file exists yet, and roster is the output."
           trap: command-match
     explanation:
       - {type: paragraph, text: "Read the flags as a sentence: encrypt, take this file in, write that file out. The file to keep is never the output."}
@@ -242,7 +242,7 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A stream cipher waits for the last reading"}]
+          content: [{type: paragraph, text: "A stream cipher has to fill a buffer first"}]
           feedback: "A stream cipher handles data as it arrives, so it could send each 2 bytes at once."
           trap: two-questions
         - id: b
@@ -251,7 +251,7 @@ items:
           feedback: "Nothing gives a key length, and a longer key adds far less than minutes to 16 bytes."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "A block cipher waits for its block to fill"}]
+          content: [{type: paragraph, text: "A block cipher has to fill its block first"}]
           feedback: "16 bytes at 2 bytes a minute takes 8 minutes to collect."
         - id: d
           correct: false
@@ -287,8 +287,8 @@ items:
           feedback: "Symmetric secrecy rests on who holds the secret. The third center does not hold the new one."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Addressing new files to each other by name"}]
-          feedback: "The third center can still reach the network and still has the password."
+          content: [{type: paragraph, text: "Taking the third off the list of recipients"}]
+          feedback: "The third center can still reach the network, so it can pick up the files and use the password."
         - id: d
           correct: false
           content: [{type: paragraph, text: "A note asking the third to delete the password"}]

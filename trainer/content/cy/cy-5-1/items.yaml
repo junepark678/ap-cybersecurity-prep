@@ -228,8 +228,8 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Email donors from the volunteer’s address"}]
-          feedback: "The volunteer’s email was open to the standard account, so this harm needed no new rights."
+          content: [{type: paragraph, text: "Read the payroll officer’s emails to the volunteer"}]
+          feedback: "Those sit in the volunteer’s own mailbox, which the standard account already reached."
           trap: whose-rights
         - id: b
           correct: true
@@ -265,7 +265,7 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "It has no guest of that name on its list"}]
+          content: [{type: paragraph, text: "Its database holds no guest of that name"}]
           feedback: "A name that is not there gives an empty result, not a database error."
         - id: b
           correct: false

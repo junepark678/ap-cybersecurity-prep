@@ -227,8 +227,8 @@ items:
           trap: detector-blind-spot
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Have a person reread the page each hour"}]
-          feedback: "That costs steady time to save a few hours on a harm that can wait until morning."
+          content: [{type: paragraph, text: "Compare the digest weekly, not nightly"}]
+          feedback: "A wrong time could then stay up for days, longer than the next-day fix the club can live with."
     explanation:
       - {type: paragraph, text: "Spend on monitoring according to what is at stake. A cheap check that reports in time is enough for public, replaceable data."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -335,8 +335,8 @@ items:
           feedback: "Whoever alters a page through the website can then no longer alter the record it is compared with."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Keep a separate list beside each page"}]
-          feedback: "Those lists still sit where the website’s account can write."
+          content: [{type: paragraph, text: "Give the website’s account a longer password"}]
+          feedback: "The change came through the website, and the account it runs under could still rewrite the list."
           trap: detector-blind-spot
     explanation:
       - {type: paragraph, text: "The page stayed altered and the check ran clean, so the baseline must have followed the page. A baseline is trustworthy when the attacker cannot reach it."}

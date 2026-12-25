@@ -471,7 +471,7 @@ items:
         style: ordered
         items:
           - "AES-128, made by the tool, kept in the vault"
-          - "AES-256, typed in by the manager, kept in the vault"
+          - "AES-256, made up and typed in by the manager, kept in the vault"
           - "AES-192, made by the tool, kept in the vault"
           - "AES-256, made by the tool, kept in the vault since 2020"
     stem:
