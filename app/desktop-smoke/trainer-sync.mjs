@@ -271,8 +271,8 @@ async function rebootEmulator() {
 
 class Phone extends Page {
   name = 'the phone';
-  /** As the app itself, which the debug build allows. */
-  own = command => sh(`run-as ${PACKAGE} sh -c ${quoted(command)}`);
+  /** In the app's private folder, as root, which this emulator allows. So a release build can be tested too. */
+  own = command => sh(`su 0 sh -c ${quoted(`cd /data/data/${PACKAGE} && ${command}`)}`);
   async page(body, ...args) {
     const page = await within(connect(serial), 60_000, 'the devtools socket of the Trainer on the phone');
     try { return await within(page.evaluate(inPage(body, args)), 240_000, 'the Trainer\'s page on the phone'); } finally { page.close(); }
@@ -290,7 +290,7 @@ class Phone extends Page {
   async killAfterCheck(delay) {
     const { box: [left, top, right, bottom] } = await device.find('Check');
     const pid = device.pid();
-    sh(`input tap ${(left + right) >> 1} ${(top + bottom) >> 1}; sleep ${(delay / 1000).toFixed(3)}; run-as ${PACKAGE} kill -9 ${pid}`);
+    sh(`input tap ${(left + right) >> 1} ${(top + bottom) >> 1}; sleep ${(delay / 1000).toFixed(3)}; su 0 kill -9 ${pid}`);
     await until(() => device.pid() !== pid, 'the app to be gone');
   }
   async relaunch() { await sleep(1000); await this.launch(); }
