@@ -12,15 +12,18 @@ session. You need rootless Podman, the Android SDK, a JDK, Node, `openssl`,
 
 ## Once: the key
 
-The key is one entry in your keyring. Its value is text: an unencrypted private
-key (`BEGIN PRIVATE KEY`) followed by its certificate (`BEGIN CERTIFICATE`).
+**This app's key exists already. Do not make a second one.** It is in your
+keyring as "Trainer Android release key", and the SHA-256 of its certificate is
+committed in `app/src-tauri/android-signing.json`. No other key can sign a
+release, and `tools/android.sh keygen` refuses while a fingerprint is committed.
 
-**If you have no key yet**, `tools/android.sh keygen` makes one, stores it as
-"Trainer Android release key" and prints its certificate's SHA-256.
+The entry's value is text: an unencrypted private key (`BEGIN PRIVATE KEY`)
+followed by its certificate (`BEGIN CERTIFICATE`). `sign` finds it by itself,
+and shows the SHA-256 of what it found before it does anything with it.
 
-**If you already have one**, say which entry it is by two of its attributes, in
-the file `~/.config/apcy-android/signing-entry`, one `NAME=VALUE` a line. With
-invented names:
+If you ever keep the key in another entry, say which by two of its attributes,
+in the file `~/.config/apcy-android/signing-entry`, one `NAME=VALUE` a line.
+With invented names:
 
 ```
 service=example-signing
@@ -28,16 +31,9 @@ account=example-phone
 ```
 
 or give them each time: `--entry service=example-signing --entry account=example-phone`.
-The names stay on your computer: do not put them in the repository.
-
-Either way, write the certificate's SHA-256 into
-`app/src-tauri/android-signing.json` as `certificateSha256` and commit it. From
-then on no other key can sign a release. (`sign` shows the SHA-256 of the entry
-it was given before it does anything with it.)
+Names of your own stay on your computer: do not put them in the repository.
 
 ### Back it up, now
-
-With the two attributes of your entry (these are the ones `keygen` uses):
 
 ```sh
 secret-tool lookup application dev.apcyprep.practice use android-release-signing \
