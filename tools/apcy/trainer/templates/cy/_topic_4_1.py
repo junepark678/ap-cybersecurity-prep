@@ -93,16 +93,30 @@ def _s43(q) -> str:
     ranked = []
     for finding, reach, facts in _table(q):
         attack, harm = facts.split(", ")
-        score = (attack == "likely") + (harm == "serious")
+        score = (harm == "serious") * (1 + (attack == "likely"))
         people = 10**9 if "public" in reach else int(reach.split()[0])
         ranked.append(((score, people), finding))
     best = max(rank for rank, _ in ranked)
     return _option(q, f"Finding {_one([f for rank, f in ranked if rank == best], 'findings')}")
 
 
+def _s24(q) -> str:
+    """The absence that the script's condition on days catches."""
+    (script,) = [block["text"] for block in q.passage if block["type"] == "code"]
+    limit = int(re.search(r"idle > (\d+)", script)[1])
+    days = {"two": 14, "six": 42}
+    fires = []
+    for ident, content in q.options.items():
+        leave = re.search(r"takes (\w+) weeks of leave", plain_text(content))
+        if (days[leave[1]] if leave else 7) > limit:
+            fires.append(ident)
+    return _one(fires, "events")
+
+
 CHECKS = {
     "s15": _s15,
     "s22": _s22,
+    "s24": _s24,
     "s31": _s31,
     "s32": _s32,
     "s37": _s37,

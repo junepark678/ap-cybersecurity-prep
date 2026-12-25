@@ -173,7 +173,7 @@ items:
   check:
     kind: blind
 - id: cy-4-1-s04
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
@@ -182,7 +182,7 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: 'A parcel depot rates a flaw on its sorting computer High. It can be exploited from the public
+    text: 'A package depot rates a flaw on its sorting computer High. It can be exploited from the public
       Wi-Fi, and the computer holds recipients’ addresses and runs the sorting belt. The depot’s rule:'
   - type: list
     style: unordered
@@ -653,7 +653,6 @@ items:
       - type: paragraph
         text: Machine 3
       feedback: A chip that runs part of a larger machine is an embedded computer.
-      trap: one-clue
     - id: d
       correct: false
       content:
@@ -803,42 +802,46 @@ items:
       text: 09:00 pos-07 asks to store sales.csv
     - n: 4
       text: 09:00 saves sales.csv from pos-07
+    - n: 5
+      text: 10:00 patch-server asks for a list
+    - n: 6
+      text: 10:00 sends patch-server its list
   stem:
   - type: paragraph
-    text: With which computer was nas-64 the client?
+    text: At which time was nas-64 a client?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: pos-07, since the sales file traveled to nas-64
-      feedback: pos-07 made the request and nas-64 met it, so nas-64 was the server.
-      trap: one-clue
-    - id: b
       correct: true
       content:
       - type: paragraph
-        text: patch-server, since nas-64 asked it for updates
-      feedback: nas-64 made the request there, which is what a client does.
+        text: 02:00, when it asked patch-server for updates
+      feedback: It made the request there and patch-server answered it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 09:00, when pos-07 sent it the sales file
+      feedback: pos-07 made that request, so nas-64 served it, whichever way the file went.
+      trap: one-clue
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Both, since files reached nas-64 from each of them
-      feedback: The way the data moved does not decide the role. Who asked does.
+        text: 10:00, when patch-server took its list
+      feedback: patch-server asked and nas-64 answered, so nas-64 was the server.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Neither: a storage computer acts as a server'
-      feedback: A role belongs to an exchange. In line 1 this storage computer is the one asking.
+        text: At no time, as it is a storage computer
+      feedback: What a computer is for does not stop it asking others for things.
+      trap: one-clue
   explanation:
   - type: paragraph
-    text: The client is the side that makes the request. A computer can serve one machine and be a client
-      of another on the same day.
+    text: Client and server are roles in one exchange. The same two computers can swap them later.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -934,7 +937,7 @@ items:
     - n: 3
       text: 08:05 clund’s laptop gets its settings
     - n: 4
-      text: 08:07 etulloch opens the staff page
+      text: 08:07 etulloch opens staff page
   stem:
   - type: paragraph
     text: Which line records DHCP at work?
@@ -1000,7 +1003,7 @@ items:
       - label printer fixed to a bench
   stem:
   - type: paragraph
-    text: Which is a mobile computer without being a handheld one?
+    text: Which is a handheld computer?
   answer:
     kind: choice
     order: fixed
@@ -1010,28 +1013,29 @@ items:
       content:
       - type: paragraph
         text: Unit 1
-      feedback: A tower stays under the desk, so it is not mobile.
+      feedback: A tower stays under the desk.
     - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: Unit 2
-      feedback: It travels, and it is also held in the hand.
-    - id: c
       correct: true
       content:
       - type: paragraph
+        text: Unit 2
+      feedback: It is carried on the round, runs on its battery and is worked in one hand.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
         text: Unit 3
-      feedback: It travels with its user and is too large to work in one hand.
+      feedback: It travels, but a notebook is a personal computer and needs a lap or a desk.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Unit 4
-      feedback: It is fixed in place, so it does not travel with a user.
+      feedback: It is fixed in place.
   explanation:
   - type: paragraph
-    text: A mobile computer goes where its user goes. A handheld one also fits in the hand.
+    text: A handheld computer is small enough to hold and use in the hand. The course counts a notebook
+      with personal computers, however often it travels.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1123,23 +1127,23 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: 3, 2, 1, 4
-      feedback: The user types the address, so no name needs looking up.
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: 2, 1, 4
-      feedback: The laptop starts with no settings, so it needs step 3 first.
-    - id: c
       correct: true
       content:
       - type: paragraph
         text: 3, 1, 4
       feedback: Settings first, then the transfer by address, then the editing.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1, 4
+      feedback: The user types the address, so no name needs looking up.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 1, 4
+      feedback: The laptop starts with no settings, so it needs step 3 first.
     - id: d
       correct: false
       content:
@@ -1165,9 +1169,9 @@ items:
     code: 1.A
   passage:
   - type: paragraph
-    text: At an optician’s, someone keeps learning the new password of the front desk PC. A software scan
-      finds nothing. A small unlisted plug sits between the keyboard cable and the PC, and it stores what
-      passes through it.
+    text: At an eye doctor’s office, someone keeps learning the new password of the front desk PC. A software
+      scan finds nothing. A small unlisted plug sits between the keyboard cable and the PC, and it stores
+      what passes through it.
   stem:
   - type: paragraph
     text: What is taking the password?
@@ -1381,7 +1385,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Reach the computer once blohse next opens the form
+        text: Reach the computer the next time blohse opens the form
       feedback: The service is already installed and connecting. It needs no one to open the form again.
     - id: c
       correct: true
@@ -1406,57 +1410,58 @@ items:
     kind: blind
 - id: cy-4-1-s24
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 4.1.B
     code: 1.A
   passage:
   - type: paragraph
-    text: A bakery’s PC sent data to an unknown address last night. A full scan of its saved files found
-      nothing, and no file on it has been added or changed this month. The firewall record shows that
-      the sender was the computer’s own scripting tool.
+    text: 'A script found in a payroll system reads:'
+  - type: code
+    text: "gone = not account_exists('mferrer')\nidle = days_since_sign_in('mferrer')\nif gone or idle\
+      \ > 30:\n    delete_files()"
   stem:
   - type: paragraph
-    text: Which check is most likely to show what was run?
+    text: Which of these would set it off?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: A second scan of the saved files with newer signatures
-      feedback: No file has been added or changed, so there is nothing new on disk for it to match.
+        text: mferrer takes six weeks of leave and keeps the account
+      feedback: Six weeks without a sign-in is more than 30 days, and either condition is enough.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The install log for programs added during this month
-      feedback: No file has been added this month. The sender is a tool the computer already had.
+        text: mferrer takes two weeks of leave and keeps the account
+      feedback: The account exists, and two weeks is short of 30 days.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: A comparison of the scripting tool’s file with the maker’s
-      feedback: No file has changed, and that includes the tool’s own.
+        text: The help desk resets the password of mferrer on a Friday
+      feedback: A reset leaves the account in place.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: The record of the commands the scripting tool was given
-      feedback: A built-in tool acting on commands leaves its trace in what it was told to do.
+        text: mferrer moves desks and signs in from the new one each week
+      feedback: The account exists and is used well inside 30 days.
   explanation:
   - type: paragraph
-    text: Fileless activity uses tools already present and runs in memory. Process and command records
-      can still show it.
+    text: A logic bomb waits for a condition. This one has two, joined by or, so test each.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: cy._topic_4_1:s24
 - id: cy-4-1-s25
   rev: 1
   difficulty: medium
@@ -1531,10 +1536,10 @@ items:
   - type: list
     style: ordered
     items:
-    - A ransom note on a PC that is unplugged from the network
-    - A worm on a desk PC that is running and connected
+    - A worm on a PC that is unplugged from the network
     - A virus in a price sheet that staff open each day
     - A worm on a laptop that is shut down in a drawer
+    - A program on pos-07 that is copying itself to other PCs
   stem:
   - type: paragraph
     text: Which is dealt with first?
@@ -1549,23 +1554,23 @@ items:
         text: Finding 1
       feedback: It is cut off, so nothing can travel from it now.
     - id: b
-      correct: true
+      correct: false
       content:
       - type: paragraph
         text: Finding 2
-      feedback: It spreads by itself and it has a path at this moment.
+      feedback: A virus moves when a person opens or runs its host.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Finding 3
-      feedback: A virus moves when a person opens or runs its host.
+      feedback: It could spread by itself, but a computer that is off sends nothing.
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
         text: Finding 4
-      feedback: It could spread by itself, but a computer that is off sends nothing.
+      feedback: It is spreading by itself at this moment, whatever it is called.
   explanation:
   - type: paragraph
     text: 'Two conditions must hold together: it spreads without help, and it can do so now.'
@@ -1717,7 +1722,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: A member of staff opens the program on the drive
+        text: A staff member opens the program on the drive
       feedback: Turning off autorun leaves the choice to a person, who can still choose to run it.
     - id: c
       correct: false
@@ -1866,8 +1871,8 @@ items:
     hook: cy._topic_4_1:s31
 - id: cy-4-1-s32
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.1.C
@@ -2025,17 +2030,17 @@ items:
         text: 2, 3, 1, 4
       feedback: The service has to be found before anything can be sent to it.
     - id: c
-      correct: true
-      content:
-      - type: paragraph
-        text: 3, 2, 4, 1
-      feedback: Find the port, trip the flaw, gain control, then take the records.
-    - id: d
       correct: false
       content:
       - type: paragraph
         text: 3, 2, 1, 4
       feedback: Here the records are copied through control of the server, which comes first.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 2, 4, 1
+      feedback: Find the port, trip the flaw, gain control, then take the records.
   explanation:
   - type: paragraph
     text: An exposed service is found, its flaw is used, and the control that results is what reaches
@@ -2047,8 +2052,8 @@ items:
     kind: blind
 - id: cy-4-1-s35
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.1.C
@@ -2056,7 +2061,7 @@ items:
   passage:
   - type: paragraph
     text: 'A print shop’s server has its FTP port open to the internet. The address 203.0.113.73 is not
-      one the shop uses. The FTP service’s log for one night:'
+      one the shop or its staff use. The FTP service’s log for one night:'
   - type: log
     rows:
     - n: 1
@@ -2091,7 +2096,7 @@ items:
       content:
       - type: paragraph
         text: A worker at home reached the service and mistyped twice
-      feedback: The address is not one the shop uses.
+      feedback: No worker uses that address, and the two tries were for two different accounts.
     - id: d
       correct: true
       content:
@@ -2117,9 +2122,9 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: A pool’s pump controller has a flaw that anyone on the public Wi-Fi can use. Its patch restarts
-      it and stops the pumps for ten minutes. Swimmers are in until 22:00, there is no spare controller,
-      and nobody needs to reach it over public Wi-Fi.
+    text: A pool’s pump controller has a flaw that anyone on the public Wi-Fi can use. Its patch does
+      nothing until a restart, and the restart stops the pumps for ten minutes. Swimmers are in until
+      22:00, and nobody needs to reach the controller over public Wi-Fi.
   stem:
   - type: paragraph
     text: Which plan closes the risk soonest and keeps the pumps running while people swim?
@@ -2131,8 +2136,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Patch it at once: the flaw can be used at any time'
-      feedback: The patch stops the pumps while swimmers are in.
+        text: 'Install the patch and restart right away: the flaw can be used now'
+      feedback: The restart stops the pumps while swimmers are in.
     - id: b
       correct: false
       content:
@@ -2149,8 +2154,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Move the pumps to a spare controller and patch this one
-      feedback: There is no spare controller.
+        text: Install the patch now and hold the restart until 22:00
+      feedback: Until the restart the patch does nothing, so the flaw stays open all afternoon.
   explanation:
   - type: paragraph
     text: Removing the route does not need a restart. The patch can then be applied when stopping the
@@ -2184,8 +2189,8 @@ items:
       - Low
       - Low
   - type: paragraph
-    text: Its lobby screen has a flaw that passers-by trigger often. A crash blanks a looping ad until
-      a restart. The screen holds no data.
+    text: The tablet that plays the rink’s music has a flaw that passers-by trigger often. A crash stops
+      the music until a restart. The tablet holds no data.
   stem:
   - type: paragraph
     text: How does the finding rate?
@@ -2205,7 +2210,7 @@ items:
       content:
       - type: paragraph
         text: Moderate, as the harm is serious but the attack unlikely
-      feedback: The attack is frequent and the harm is a blank ad.
+      feedback: The attack is frequent and the harm is a short stop in the music.
     - id: c
       correct: true
       content:
@@ -2216,9 +2221,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: High, as a blank screen stops the rink’s essential work
-      feedback: It shows a looping ad. Nothing says the rink depends on it.
-      trap: half-rating
+        text: High, as the music stopping halts the rink’s essential work
+      feedback: It stops the music until a restart. Nothing says the rink depends on it.
   explanation:
   - type: paragraph
     text: Likelihood and harm are looked up together. With little harm, a frequent attack still rates
@@ -2239,9 +2243,9 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: A food bank’s sign-in tablet is on the public Wi-Fi. It stores volunteers’ home addresses and
-      also shows the shift times that are posted on the front door. The team notes likelihood and harm
-      apart, and wants to shrink one of them.
+    text: A food bank’s sign-in tablet is on the public Wi-Fi. It stores volunteers’ phone numbers and
+      shows the shift times that are posted on the front door. Home addresses are kept on an office computer
+      and were never on it. The team notes likelihood and harm apart, and wants to shrink one of them.
   stem:
   - type: paragraph
     text: Which change lowers the harm a break-in could do, but leaves its likelihood?
@@ -2259,14 +2263,15 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Keep the home addresses on an office computer instead
+        text: Keep the phone numbers on an office computer instead
       feedback: A break-in of the tablet would then expose less.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Patch the flaw that an outsider would use to get in
-      feedback: That makes the attack less likely to work.
+        text: Keep the home addresses on a second office computer
+      feedback: They are not on the tablet, so moving them changes nothing that a break-in of it could
+        do.
     - id: d
       correct: false
       content:
@@ -2312,8 +2317,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Rate it again now that the display has been moved
-      feedback: Nothing has changed since March, so it has not moved.
+        text: Rate it again now, so that the record is fresh
+      feedback: Nothing has changed since March, and the rule waits for June or for a change.
     - id: c
       correct: false
       content:
@@ -2511,7 +2516,8 @@ items:
   passage:
   - type: paragraph
     text: 'A bus depot fixes High before Moderate, and among equals the one more people can reach. High:
-      an attack is likely and the harm serious. Moderate: one of the two. Low: neither.'
+      an attack is likely and the harm serious. Moderate: the harm is serious but an attack unlikely.
+      Low: little harm.'
   - type: table
     columns:
     - Finding
@@ -2548,7 +2554,7 @@ items:
       content:
       - type: paragraph
         text: Finding 2
-      feedback: Many can reach it, but with little harm it rates Moderate.
+      feedback: Many can reach it, but with little harm it rates Low.
       trap: half-rating
     - id: c
       correct: false
@@ -2588,9 +2594,12 @@ items:
   - type: list
     style: ordered
     items:
-    - 'Map screen: attacked daily, and a crash blanks the map until a restart'
-    - 'Vet records PC: holds owners’ home addresses; needs a stolen key and rare skill'
-    - 'Ticket kiosk: public, a known flaw, holds card data'
+    - 'Feeding roster tablet: its flaw is used every week, and a wipe loses a roster that is also pinned
+      up in the barn'
+    - 'Gate controller: a stop shuts the entrance for the day; using the flaw takes the maker’s service
+      laptop'
+    - 'Donor PC: opens files from strangers daily with a reader that has a known flaw, and holds donors’
+      bank details'
   stem:
   - type: paragraph
     text: In which order are the three worked on?
@@ -2603,27 +2612,27 @@ items:
       content:
       - type: paragraph
         text: 3, 1, 2
-      feedback: The map screen’s harm is little, so it rates Low and comes last.
+      feedback: Losing the roster is little harm, so the tablet rates Low and comes last.
       trap: half-rating
     - id: b
       correct: true
       content:
       - type: paragraph
         text: 3, 2, 1
-      feedback: The kiosk is High, the records PC Moderate and the map screen Low.
+      feedback: The donor PC is High, the gate controller Moderate and the roster tablet Low.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: 1, 3, 2
-      feedback: Daily attempts do not lift a little harm above Low.
+      feedback: Weekly use does not lift a little harm above Low.
       trap: half-rating
     - id: d
       correct: false
       content:
       - type: paragraph
         text: 2, 3, 1
-      feedback: The records hold weight, but an attack is unlikely, so the kiosk is ahead.
+      feedback: A shut gate is serious, but an attack on it is unlikely, so the donor PC is ahead.
       trap: half-rating
   explanation:
   - type: paragraph
