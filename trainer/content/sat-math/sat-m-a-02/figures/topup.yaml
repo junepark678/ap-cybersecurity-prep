@@ -1,0 +1,12 @@
+schema_version: 1
+id: topup
+kind: line-graph
+title: Water a cistern still needs
+x_label: Time (minutes)
+y_label: Water needed (gallons)
+y: {min: 0, max: 52, step: 4}
+scale: 8
+label_every: 2
+categories: [0, 4, 8, 12, 16]
+series:
+  - {id: needed, label: Water needed, values: [48, 36, 24, 12, 0]}

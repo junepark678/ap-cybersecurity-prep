@@ -96,6 +96,6 @@ more:
         why: 'It does not say which is which.'
       - do: [{type: paragraph, text: 'The line goes from one side of the x-axis to the other between \(x = 1\) and \(x = 5\), so it is zero somewhere there.'}]
         why: 'A line has no jumps.'
-      - do: [{type: paragraph, text: 'Try two lines. \(f(x) = x - 2\) is rising with its zero at 2, so 1, 2 and 4 can fail: \(f(3) = 1\) is not 0, and it rises. \(f(x) = 2 - x\) gives \(f(3) < 0\).'}]
+      - do: [{type: paragraph, text: 'Try two lines. \(f(x) = x - 2\) rises and has its zero at 2, so 1 and 4 can fail: \(f(3) = 1\) is not 0. \(f(x) = 2 - x\) gives \(f(3) = -1\), so 2 can fail.'}]
         why: 'One line that breaks a claim shows that the claim is not forced.'
     answer: [{type: paragraph, text: '\(f(x) = 0\) for some \(x\) between 1 and 5.'}]

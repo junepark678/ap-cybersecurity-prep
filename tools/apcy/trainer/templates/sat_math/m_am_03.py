@@ -1036,13 +1036,17 @@ def _two_numbers(q) -> Fraction:
     return greater
 
 
-def _with_drawn_line(q) -> Fraction:
-    said, _ = c.page(
+def _negative_root(q) -> Fraction:
+    c.page(
         q,
-        r"A system is made of \\\(y = f\(x\)\\\) and \\\((y = [^\\]+)\\\)\.",
-        r"What is the greater x-coordinate among the solutions to the system\?",
+        r"In this system, one solution \\\(\(x, y\)\\\) has a negative value of \\\(x\\\)\. What "
+        r"is that value of \\\(x\\\)\?",
     )
-    return max(x for x, _ in _meet(_fitted(q), _rule(said[1])))
+    curve, line = _displayed(q)
+    found = re.fullmatch(r"(\d+)x - y = (-?\d+)", line)
+    slope, total = int(found[1]), int(found[2])
+    meeting = _meet(_rule(curve), lambda x: slope * x - total)
+    return c.only([x for x, _ in meeting if x < 0])
 
 
 def _with_table_line(q) -> Fraction:
@@ -1164,20 +1168,25 @@ def _other_height(q) -> Fraction:
     return other
 
 
-def _touching_circle(q) -> Fraction:
-    """The circle that just reaches a line has the line's distance from the origin as radius."""
+def _single_point(q) -> Fraction:
+    """Each positive k and each x among quarters: the two sides must be equal at x, and the
+    difference the same on both sides of x, which is a root that is also the turning point."""
     c.page(
         q,
-        r"In this system, \\\(c\\\) is a positive constant, and the system has exactly one "
-        r"solution\.",
-        r"What is the value of \\\(c\\\)\?",
+        r"In this system, \\\(k\\\) is a positive constant, and the system has exactly one "
+        r"solution \\\(\(x, y\)\\\)\. What is the value of \\\(y\\\)\?",
     )
-    circle, line = _displayed(q)
-    if circle != r"x^{2} + y^{2} = c":
-        raise ValueError("another circle")
-    rule = _rule(line)
-    slope, start = rule(1) - rule(0), rule(0)
-    return start * start / (1 + slope * slope)
+    curve, line = _displayed(q)
+    square, start = map(int, re.fullmatch(r"y = (\d+)x\^\{2\} \+ (\d+)", curve).groups())
+    added = int(re.fullmatch(r"y = kx \+ (\d+)", line)[1])
+    found = set()
+    for k in (k for k in GRID if k > 0):
+
+        def gap(x, k=k):
+            return square * x * x + start - (k * x + added)
+
+        found |= {k * x + added for x in GRID if gap(x) == 0 and gap(x - 1) == gap(x + 1)}
+    return c.only(found)
 
 
 def _touching_line(q) -> Fraction:
@@ -1267,6 +1276,26 @@ def _through_vertex(q) -> Fraction:
     return lowest / x
 
 
+def _shared_factor(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The graph of the linear function \\\(g\\\) is shown\. A system is made of "
+        r"\\\(y = g\(x\)\\\) and \\\(y = \(x - (\d+)\)\(x \+ (\d+)\)\\\)\.",
+        r"What is the value of \\\(y\\\) in the solution that has a negative value of \\\(x\\\)\?",
+    )
+    left, right = map(int, said.groups())
+    points = c.drawn_points(q)
+    (p, u), (r, v) = points[:2]
+
+    def line(x):
+        return u + Fraction(v - u, r - p) * (x - p)
+
+    if any(line(x) != y for x, y in points):
+        raise ValueError("the described points are not on one line")
+    meeting = _meet(line, lambda x: (x - left) * (x + right))
+    return c.only([y for x, y in meeting if x < 0])
+
+
 CHECKS = {
     "s01": _drawn_pair,
     "s02": _negative_x,
@@ -1285,17 +1314,18 @@ CHECKS = {
     "s15": _common_row,
     "s16": _line_for,
     "s17": _two_numbers,
-    "s18": _with_drawn_line,
+    "s18": _negative_root,
     "s19": _with_table_line,
     "s20": _cloth,
     "s21": _level_first,
     "s22": _wrong_step,
     "s23": _wider,
     "s24": _other_height,
-    "s25": _touching_circle,
+    "s25": _single_point,
     "s26": _touching_line,
     "s27": _always,
     "s28": _circle_count,
     "s29": _level_apart,
     "s30": _through_vertex,
+    "s31": _shared_factor,
 }

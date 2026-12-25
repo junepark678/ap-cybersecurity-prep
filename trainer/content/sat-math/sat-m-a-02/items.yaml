@@ -286,7 +286,7 @@ items:
       src: figures/fare.svg
       sha256: fd8ded80f47d1347b8c5aae23a42512f8e9e64111680123f90af5108f772183d
       alt: A line graph of the fare for a taxi ride against the distance of the ride.
-      long_description: 'Fare by distance (miles): 0: 4; 1: 7; 2: 10; 3: 13; 4: 16; 5: 19.'
+      long_description: 'The horizontal axis shows distance (miles) and the vertical axis fare (dollars), from 0 to 20. Fare by distance (miles): 0: 4; 1: 7; 2: 10; 3: 13; 4: 16; 5: 19.'
       caption: The fare, in dollars, for a taxi ride of each distance.
     - type: paragraph
       text: Which statement about the fare is supported by the graph?
@@ -306,7 +306,6 @@ items:
         - type: paragraph
           text: Each additional mile adds $7 to the fare.
         feedback: $7 is the whole fare for 1 mile, and part of it is charged before the taxi moves.
-        trap: rate-start
       - id: c
         correct: false
         content:
@@ -458,9 +457,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: s(d) = 40 + \frac{5}{3}d
-        feedback: This divides the days by the meters. The rate is meters for each day, 3 over 5.
-        trap: input-output
+          tex: s(d) = 40 - \frac{3}{5}d
+        feedback: The rate is right, but the edge moves away from the post, so the distance grows.
+        trap: lost-sign
       - id: d
         correct: false
         content:
@@ -479,41 +478,89 @@ items:
       hook: sat_math.m_a_02:s12
   - id: sat-m-a-02-s13
     rev: 1
-    difficulty: easy
-    est_seconds: 60
+    difficulty: medium
+    est_seconds: 90
     tags:
       lo: []
       code: null
     passage: null
     stem:
-    - type: figure
-      src: figures/signs.svg
-      sha256: 85d52f444da8c2895516e9ac4e6f7e7b0e03f8b5a06584a0184d77b7e2460c0a
-      alt: A straight line in the xy-plane that rises from left to right.
-      long_description: The horizontal axis runs from −2 to 6 and the vertical axis from −8 to 4. A straight line rises through (0, −6), (1, −4), (2, −2), (3, 0), (4, 2) and (5, 4).
-      caption: The graph of y = ax + b.
     - type: paragraph
-      text: The graph of \(y = ax + b\), where \(a\) and \(b\) are constants, is shown. What is the value of \(ab\)?
+      text: A bamboo shoot was 14 centimeters tall when it was first measured, and it grows 3 centimeters every 2 weeks at a constant rate.
+    - type: paragraph
+      text: Which table could give its height \(h(w)\), in centimeters, \(w\) weeks after it was first measured?
     answer:
-      kind: numeric
-      accept:
-      - '-12'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '12'
-        trap: lost-sign
-        feedback: The line meets the y-axis below the origin, so b is negative.
-      - value: '6'
-        feedback: b is where the line meets the y-axis. 3 is where it meets the x-axis.
-      - value: '-4'
-        feedback: This is a + b. The question asks for the product.
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(14\)
+          - - \(4\)
+            - \(20\)
+          - - \(10\)
+            - \(29\)
+        feedback: 'The shoot gains 1.5 centimeters a week: 6 in the first 4 weeks and 9 in the next 6.'
+      - id: b
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(14\)
+          - - \(4\)
+            - \(26\)
+          - - \(10\)
+            - \(44\)
+        feedback: This adds 3 centimeters every week, but 3 centimeters take 2 weeks.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(14\)
+          - - \(4\)
+            - \(17\)
+          - - \(10\)
+            - \(20\)
+        feedback: The rows are 4 weeks and then 6 weeks apart, so each gap holds more than one 2-week step.
+        trap: partial-step
+      - id: d
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(17\)
+          - - \(4\)
+            - \(23\)
+          - - \(10\)
+            - \(32\)
+        feedback: Week 0 is the first measurement, when the shoot was 14 centimeters tall. These heights all start 3 too high.
+        trap: rate-start
     explanation:
     - type: paragraph
-      text: The line rises 2 for each step of 1, so a = 2, and it meets the y-axis at −6, so b = −6.
+      text: 3 centimeters every 2 weeks is 1.5 centimeters a week, so \(h(w) = 14 + 1.5w\).
     - type: math-display
-      tex: ab = 2(-6) = -12
+      tex: h(4) = 20, \quad h(10) = 29
     origin:
       kind: authored
       author: sonnet-5.6
@@ -533,7 +580,7 @@ items:
       src: figures/twice-f.svg
       sha256: d8361bdfb9c3459b9b21e242d11cdb2929da0e4cd5c6fd5dbc88fedfaf0b93c0
       alt: A straight line in the xy-plane, labeled y = f(x), that rises from left to right.
-      long_description: The horizontal axis runs from −2 to 8 and the vertical axis from −1 to 8. A straight line labeled y = f(x) rises through (0, 3), (2, 4), (4, 5), (6, 6) and (8, 7).
+      long_description: The horizontal x-axis runs from −2 to 8 and the vertical y-axis from −1 to 8. A straight line labeled y = f(x) rises through (0, 3), (2, 4), (4, 5), (6, 6) and (8, 7).
       caption: The graph of y = f(x).
     - type: paragraph
       text: What is the value of \(f(f(2))\)?
@@ -731,7 +778,7 @@ items:
       src: figures/snow.svg
       sha256: 3815fa2337fb52dd38c821938dc5d64ee7607a47d67b47e17e8073eceab2f830
       alt: A line graph of the snow depth at two weather stations over eight days.
-      long_description: 'Ridge station by time (days): 0: 44; 2: 36; 4: 28; 6: 20; 8: 12. Valley station by time (days): 0: 30; 2: 28; 4: 26; 6: 24; 8: 22.'
+      long_description: 'The horizontal axis shows time (days) and the vertical axis snow depth (centimeters), from 0 to 48. Ridge station by time (days): 0: 44; 2: 36; 4: 28; 6: 20; 8: 12. Valley station by time (days): 0: 30; 2: 28; 4: 26; 6: 24; 8: 22.'
       caption: Snow depth, in centimeters, at two weather stations.
     - type: paragraph
       text: The graph shows the snow depth at two weather stations during a warm spell. At each station the depth fell at a constant rate.
@@ -777,7 +824,7 @@ items:
       src: figures/rate-f.svg
       sha256: 8dd1ceea214c88782a526aa6dd327761a29e6d0b24ddb656dfffaa06bd5fc452
       alt: A straight line in the xy-plane, labeled y = f(x), that rises from left to right.
-      long_description: The horizontal axis runs from −2 to 6 and the vertical axis from −3 to 9. A straight line labeled y = f(x) rises through (−2, −2), (0, 1), (2, 4) and (4, 7).
+      long_description: The horizontal x-axis runs from −2 to 6 and the vertical y-axis from −3 to 9. A straight line labeled y = f(x) rises through (−2, −2), (0, 1), (2, 4) and (4, 7).
       caption: The graph of y = f(x).
     - type: table
       columns:
@@ -835,7 +882,7 @@ items:
       src: figures/doubled.svg
       sha256: f5d908ce0778b2a21b83401b1dc3b80d6924444cf1a4f07ad1ad802bfd8a3c77
       alt: A straight line in the xy-plane, labeled y = f(x), that falls from left to right.
-      long_description: The horizontal axis runs from −1 to 8 and the vertical axis from −1 to 8. A straight line labeled y = f(x) falls from upper left to lower right through (0, 6), (3, 4) and (6, 2).
+      long_description: The horizontal x-axis runs from −1 to 8 and the vertical y-axis from −1 to 8. A straight line labeled y = f(x) falls from upper left to lower right through (0, 6), (3, 4) and (6, 2).
       caption: The graph of y = f(x).
     - type: paragraph
       text: The function \(f\) is linear. The graph of \(y = g(x)\) is a line with the same y-intercept as the graph of \(y = f(x)\) and twice its slope.
@@ -870,43 +917,53 @@ items:
       hook: sat_math.m_a_02:s20
   - id: sat-m-a-02-s21
     rev: 1
-    difficulty: medium
-    est_seconds: 80
+    difficulty: easy
+    est_seconds: 60
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: figure
-      src: figures/reach.svg
-      sha256: 2d09968d3e96d8d8813abfc0127c581bfb36a6b884e7c112745a833642e93a8c
-      alt: A straight line in the xy-plane, labeled y = f(x), that rises from left to right.
-      long_description: The horizontal axis runs from −2 to 8 and the vertical axis from −8 to 16. A straight line labeled y = f(x) rises through (0, −4), (2, 1), (4, 6) and (6, 11).
-      caption: The graph of y = f(x).
+      src: figures/topup.svg
+      sha256: 6d8ea09605638cfc4a45c181b1d67bcc1a6086e2eb0f74078d17d9982a323974
+      alt: A line graph of the water a cistern still needs against time.
+      long_description: 'The horizontal axis shows time in minutes and the vertical axis water needed in gallons, from 0 to 52. Water needed by time (minutes): 0: 48; 4: 36; 8: 24; 12: 12; 16: 0.'
+      caption: The number of gallons of water that a cistern still needs to be full, t minutes after a pump is turned on.
     - type: paragraph
-      text: The graph of the linear function \(f\) is shown. For what value of \(x\) is \(f(x) = 41\)?
+      text: The graph reaches the horizontal axis at the point \((16, 0)\). What does this point mean?
     answer:
-      kind: numeric
-      accept:
-      - '18'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '98.5'
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The cistern is full 16 minutes after the pump is turned on.
+        feedback: A height of 0 means that no more water is needed.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The cistern is empty 16 minutes after the pump is turned on.
+        feedback: The height is the water still needed, not the water inside, so 0 means that the cistern is full.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The cistern needs 16 more gallons when the pump is turned on.
+        feedback: 16 is a number of minutes, read along the bottom. At 0 minutes the graph is at 48 gallons.
         trap: input-output
-        feedback: This is f(41). Here 41 is the output, not the input.
-      - value: '14.8'
-        trap: lost-sign
-        feedback: The line meets the y-axis at −4, so 4 is added to 41 before dividing.
-      - value: '16.4'
-        trap: partial-step
-        feedback: This divides 41 by the slope and leaves out the value at 0.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The pump adds 16 gallons of water each minute.
+        feedback: 16 is when the line reaches 0. The amount needed drops by 12 gallons every 4 minutes.
     explanation:
     - type: paragraph
-      text: The line rises 5 for every 2 steps and starts at −4.
-    - type: math-display
-      tex: \frac{5}{2}x - 4 = 41, \quad x = 18
+      text: The point says that after 16 minutes the cistern needs 0 more gallons, so it is full.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -984,7 +1041,7 @@ items:
       src: figures/wall.svg
       sha256: 51e6f331ca0508b9cd711338c4a8c49995c7ac3c49399f19497231d7d91f897f
       alt: A line graph of the height of a wall against the number of days of work.
-      long_description: 'Height by time (days): 0: 20; 1: 32; 2: 44; 3: 56; 4: 68; 5: 80.'
+      long_description: 'The horizontal axis shows time (days) and the vertical axis height (centimeters), from 0 to 100. Height by time (days): 0: 20; 1: 32; 2: 44; 3: 56; 4: 68; 5: 80.'
       caption: The height, in centimeters, of a wall at the end of each day of work.
     - type: paragraph
       text: A mason is building a wall that already had some height at day 0. The mason goes on building at the same rate as in the graph.
@@ -1022,8 +1079,8 @@ items:
       hook: sat_math.m_a_02:s23
   - id: sat-m-a-02-s24
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
@@ -1115,39 +1172,44 @@ items:
   - id: sat-m-a-02-s26
     rev: 1
     difficulty: hard
-    est_seconds: 110
+    est_seconds: 100
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: The function \(f\) is linear and increasing, and \(f(f(x)) = 9x + 8\) for all values of \(x\).
+      text: The number of times \(n\) that a cricket chirps in a minute is used to estimate the temperature. The estimate is \(F\) degrees Fahrenheit, and \(C\) is the same temperature in degrees Celsius.
+    - type: math-display
+      tex: F = \frac{n}{4} + 40
+    - type: math-display
+      tex: C = \frac{5}{9}(F - 32)
     - type: paragraph
-      text: What is the value of \(f(1)\)?
+      text: By how many degrees Celsius does the estimate rise when the cricket chirps 72 more times in a minute?
     answer:
       kind: numeric
       accept:
-      - '5'
+      - '10'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '17'
-        feedback: This is f(f(1)). The function f itself is a different rule, which gives 9x + 8 when it is applied twice.
-      - value: '11'
+      - value: '18'
         trap: partial-step
-        feedback: '8 is not the constant of f: applying f twice multiplies the constant once more and then adds it again.'
-      - value: '-7'
-        trap: lost-sign
-        feedback: Two slopes have the square 9, but an increasing function has the positive one.
+        feedback: This is the rise in degrees Fahrenheit. The second equation turns it into Celsius.
+      - value: 130/9
+        feedback: This puts 72 in as the number of chirps, but 72 is how many more there are. The 40 and the 32 drop out of a change.
+      - value: '40'
+        trap: partial-step
+        feedback: This treats 72 as a rise in degrees Fahrenheit, but it is a rise in chirps.
+      - value: '32.4'
+        trap: input-output
+        feedback: This multiplies the Fahrenheit rise by 9 over 5. A rise in Celsius is 5 ninths of the rise in Fahrenheit.
     explanation:
     - type: paragraph
-      text: 'Write \(f(x) = ax + b\). Then:'
+      text: 'Only the rates matter for a change. 72 more chirps raise \(F\) by \(\frac{72}{4} = 18\), and then \(C\) rises by:'
     - type: math-display
-      tex: f(f(x)) = a^{2}x + ab + b
-    - type: paragraph
-      text: So \(a = 3\) and \(4b = 8\), which gives \(f(x) = 3x + 2\) and \(f(1) = 5\).
+      tex: \frac{5}{9}(18) = 10
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1157,37 +1219,40 @@ items:
   - id: sat-m-a-02-s27
     rev: 1
     difficulty: hard
-    est_seconds: 90
+    est_seconds: 110
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: The function \(f\) is linear, and \(f(2) + f(4) + f(12) = 48\).
+      text: The function \(f\) is linear, \(f(2) + f(4) + f(12) = 48\) and \(f(10) = 28\).
     - type: paragraph
-      text: What is the value of \(f(6)\)?
+      text: What is the value of \(f(0)\)?
     answer:
       kind: numeric
       accept:
-      - '16'
+      - '-2'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '48'
+      - value: '16'
         trap: partial-step
-        feedback: This is the sum of three values. f(6) is one value.
-      - value: '24'
+        feedback: This is f(6), the value at the mean of the inputs 2, 4 and 12. Go on to x = 0.
+      - value: '34'
+        trap: lost-sign
+        feedback: f rises by 3 for each step of 1, so going left from 6 to 0 takes 18 away.
+      - value: '3'
         trap: partial-step
-        feedback: This is half the sum, but three values were added.
-      - value: '8'
-        feedback: Divide by the number of values added, not by the input asked for.
+        feedback: This is the slope. The question asks for the value of f at 0.
     explanation:
     - type: paragraph
-      text: For a line, three values add to three times the value at the mean input.
+      text: For a line, the three values add to three times the value at the mean input, 6. So \(f(6) = 16\).
+    - type: paragraph
+      text: From \(x = 6\) to \(x = 10\) the value rises by 12, so the slope is 3.
     - type: math-display
-      tex: \frac{2 + 4 + 12}{3} = 6, \quad f(6) = \frac{48}{3} = 16
+      tex: f(0) = 16 - 6 \cdot 3 = -2
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1207,7 +1272,7 @@ items:
       src: figures/scarves.svg
       sha256: b81625e5c398126011cef260466cb2a39f15cf9c65176a544f876dd4a0bdf011
       alt: A line graph of the length of two scarves over four days of knitting.
-      long_description: 'Blue scarf by time (days): 0: 30; 1: 35; 2: 40; 3: 45; 4: 50. Gray scarf by time (days): 0: 10; 1: 20; 2: 30; 3: 40; 4: 50.'
+      long_description: 'The horizontal axis shows time (days) and the vertical axis length (centimeters), from 0 to 60. Blue scarf by time (days): 0: 30; 1: 35; 2: 40; 3: 45; 4: 50. Gray scarf by time (days): 0: 10; 1: 20; 2: 30; 3: 40; 4: 50.'
       caption: The length, in centimeters, of two scarves at the end of each day.
     - type: paragraph
       text: The graph shows the lengths of two scarves that are being knitted. Each scarf keeps growing at the same rate.
@@ -1325,8 +1390,8 @@ items:
       hook: sat_math.m_a_02:s30
   - id: sat-m-a-02-s31
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 80
     tags:
       lo: []
       code: null
@@ -1374,3 +1439,46 @@ items:
     check:
       kind: machine
       hook: sat_math.m_a_02:s31
+  - id: sat-m-a-02-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A block of ice in a cooler weighed 18 pounds 45 minutes after it was put in, and 16 pounds 2 hours after it was put in. The block loses weight at a constant rate.
+    - type: paragraph
+      text: How many hours after it was put in does the block weigh 13.2 pounds?
+    answer:
+      kind: numeric
+      accept:
+      - '3.75'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: rate-start
+        feedback: This takes 18 pounds as the weight when the block was put in. It weighed 18 pounds 45 minutes later.
+      - value: '1.75'
+        trap: partial-step
+        feedback: This is the time after the 2-hour mark. Add the 2 hours.
+      - value: '225'
+        trap: partial-step
+        feedback: This is the time in minutes. The question asks for hours.
+    explanation:
+    - type: paragraph
+      text: The two weights are \(1.25\) hours apart, so the block loses \(\frac{2}{1.25} = 1.6\) pounds an hour.
+    - type: paragraph
+      text: From 16 pounds it has 2.8 pounds more to lose.
+    - type: math-display
+      tex: 2 + \frac{2.8}{1.6} = 3.75
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s32

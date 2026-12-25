@@ -88,16 +88,16 @@ more:
     answer: [{type: paragraph, text: '5'}]
   - level: hard
     prompt:
-      - {type: paragraph, text: 'In the system \(y = \frac{k}{x}\) and \(y = x + 4\), \(k\) is a constant other than 0, and there is exactly one solution. What is \(k\)?'}
-      - {type: paragraph, text: '1. 4'}
-      - {type: paragraph, text: '2. \(-4\)'}
-      - {type: paragraph, text: '3. \(-16\)'}
-      - {type: paragraph, text: '4. 16'}
+      - {type: paragraph, text: 'How many solutions does the system \(x^{2} + y^{2} = 4\), \(y = x^{2} + 2\) have?'}
+      - {type: paragraph, text: '1. None'}
+      - {type: paragraph, text: '2. One'}
+      - {type: paragraph, text: '3. Two'}
+      - {type: paragraph, text: '4. Three'}
     steps:
-      - do: [{type: paragraph, text: 'Set equal and multiply by x, which is not 0: \(x^{2} + 4x - k = 0\).'}]
-        why: 'The fraction goes away and a quadratic is left.'
-      - do: [{type: paragraph, text: 'One solution means \(b^{2} - 4ac = 0\): \(16 + 4k = 0\), so \(k = -4\).'}]
-        why: 'Here c is \(-k\), so the sign before 4ac turns.'
-      - do: [{type: paragraph, text: '4 loses that sign. \(-16\) and 16 forget the factor 4.'}]
-        why: 'Write a, b and c with their signs first.'
-    answer: [{type: paragraph, text: '\(-4\)'}]
+      - do: [{type: paragraph, text: 'The second equation gives \(x^{2} = y - 2\). Then \(y - 2 + y^{2} = 4\), so \((y - 2)(y + 3) = 0\).'}]
+        why: 'Putting in the whole of x² leaves an equation in y alone.'
+      - do: [{type: paragraph, text: 'For \(y = 2\), \(x^{2} = 0\), so there is one point, \((0, 2)\). For \(y = -3\), \(x^{2} = -5\), which no x gives.'}]
+        why: 'Each value of y has to be turned back into x before it counts.'
+      - do: [{type: paragraph, text: 'Choice 1 misses \((0, 2)\), which fits both equations. Choices 3 and 4 need a second or third x, but \(y = 2\) has only \(x = 0\) and \(y = -3\) has none.'}]
+        why: 'A root for y is not yet a point.'
+    answer: [{type: paragraph, text: 'One'}]

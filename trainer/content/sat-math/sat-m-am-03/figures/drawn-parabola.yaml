@@ -1,8 +1,0 @@
-schema_version: 1
-id: drawn-parabola
-kind: function-graph
-title: Graph of a parabola
-window: {x: [-2, 5], y: [-5, 6]}
-grid: {step: 1}
-curves:
-  - {id: curve, expr: 'x^2-2*x-3', domain: [-2, 4]}

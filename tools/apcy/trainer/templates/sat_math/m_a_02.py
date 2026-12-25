@@ -1431,15 +1431,25 @@ def _glacier(q) -> str:
     return _judged(q, fits)
 
 
-def _product(q) -> Fraction:
-    c.page(
+def _bamboo(q) -> str:
+    said, _ = c.page(
         q,
-        r"The graph of \\\(y = ax \+ b\\\), where \\\(a\\\) and \\\(b\\\) are constants, "
-        r"is shown\. "
-        r"What is the value of \\\(ab\\\)\?",
+        r"A bamboo shoot was (\d+) centimeters tall when it was first measured, and it grows "
+        r"(\d+) centimeters every (\d+) weeks at a constant rate\.",
+        r"Which table could give its height \\\(h\(w\)\\\), in centimeters, \\\(w\\\) weeks after "
+        r"it was first measured\?",
     )
-    line = _drawn_line(q)
-    return (line(1) - line(0)) * line(0)
+    start, grown, weeks = map(int, said.groups())
+
+    def true(content) -> bool:
+        ((_, *head), rows) = content[0]["columns"], content[0]["rows"]
+        if head != [r"\(h(w)\)"]:
+            raise ValueError("another table")
+        pairs = [[int(cell[2:-2]) for cell in row] for row in rows]
+        return all(height == start + Fraction(grown * w, weeks) for w, height in pairs)
+
+    (right,) = [ident for ident, content in q.options.items() if true(content)]
+    return right
 
 
 def _twice_applied(q) -> Fraction:
@@ -1554,14 +1564,34 @@ def _steeper(q) -> Fraction:
     return c.only([c.root(lambda x: f(0) + 2 * (f(x) - f(0)))])
 
 
-def _far(q) -> Fraction:
-    (asked,) = c.page(
+def _cistern(q) -> str:
+    (said,) = c.page(
         q,
-        r"The graph of the linear function \\\(f\\\) is shown\. For what value of \\\(x\\\) is "
-        r"\\\(f\(x\) = (-?\d+)\\\)\?",
+        r"The graph reaches the horizontal axis at the point \\\(\((\d+), 0\)\\\)\. What does "
+        r"this point mean\?",
     )
-    f = _drawn_line(q)
-    return c.only([c.root(lambda x: f(x) - int(asked[1]))])
+    ((_, points),) = _series(q).items()
+    level, rate = dict(points), -_steady(points)
+    if level[Fraction(int(said[1]))] != 0:
+        raise ValueError("the graph is not at 0 there")
+
+    def true(words: str) -> bool:
+        if found := re.fullmatch(
+            r"The cistern is (full|empty) (\d+) minutes after the pump is turned on\.", words
+        ):
+            needed = level[Fraction(int(found[2]))]
+            # an empty cistern needs all it holds, at least as much as was needed at the start
+            return needed == 0 if found[1] == "full" else needed >= level[0]
+        if found := re.fullmatch(
+            r"The cistern needs (\d+) more gallons when the pump is turned on\.", words
+        ):
+            return level[0] == int(found[1])
+        if found := re.fullmatch(r"The pump adds (\d+) gallons of water each minute\.", words):
+            return rate == int(found[1])
+        raise ValueError(f"unknown statement: {words}")
+
+    (right,) = [ident for ident, content in q.options.items() if true(plain_text(content))]
+    return right
 
 
 def _first_wrong(q) -> str:
@@ -1640,42 +1670,41 @@ def _through_own_slope(q) -> Fraction:
     return Fraction(k * (int(asked[1]) * k) + constant)
 
 
-def _composed(q) -> Fraction:
-    said, asked = c.page(
+def _cricket(q) -> Fraction:
+    """The estimate before and after the extra chirps, from two different starting counts."""
+    _, asked = c.page(
         q,
-        r"The function \\\(f\\\) is linear and increasing, and "
-        r"\\\(f\(f\(x\)\) = (\d+)x \+ (\d+)\\\) for all values of \\\(x\\\)\.",
-        r"What is the value of \\\(f\((-?\d+)\)\\\)\?",
+        r"The number of times \\\(n\\\) that a cricket chirps in a minute is used to estimate the "
+        r"temperature\. The estimate is \\\(F\\\) degrees Fahrenheit, and \\\(C\\\) is the same "
+        r"temperature in degrees Celsius\.",
+        r"By how many degrees Celsius does the estimate rise when the cricket chirps (\d+) more "
+        r"times in a minute\?",
     )
-    steep, added = map(int, said.groups())
-    found = []
-    for slope in range(1, 40):
-        constant = Fraction(added, slope + 1)
+    first, second = [block["tex"] for block in q.stem if block["type"] == "math-display"]
+    per, base = map(int, re.fullmatch(r"F = \\frac\{n\}\{(\d+)\} \+ (\d+)", first).groups())
+    top, under, off = map(
+        int, re.fullmatch(r"C = \\frac\{(\d+)\}\{(\d+)\}\(F - (\d+)\)", second).groups()
+    )
 
-        def f(x, slope=slope, constant=constant):
-            return slope * x + constant
+    def celsius(n: int) -> Fraction:
+        return Fraction(top, under) * (Fraction(n, per) + base - off)
 
-        if all(f(f(x)) == steep * x + added for x in (0, 1, 7)):
-            found.append(f(int(asked[1])))
-    (value,) = found
-    return value
+    (rise,) = {celsius(n + int(asked[1])) - celsius(n) for n in (0, 140)}
+    return rise
 
 
 def _summed(q) -> Fraction:
-    """Three lines of different slopes with the printed sum must agree on the value asked."""
+    """The slope and the value at 0 from the two printed facts, by elimination."""
     said, asked = c.page(
         q,
-        r"The function \\\(f\\\) is linear, and \\\(f\((\d+)\) \+ f\((\d+)\) \+ f\((\d+)\) = "
-        r"(\d+)\\\)\.",
+        r"The function \\\(f\\\) is linear, \\\(f\((\d+)\) \+ f\((\d+)\) \+ f\((\d+)\) = "
+        r"(\d+)\\\) and \\\(f\((\d+)\) = (\d+)\\\)\.",
         r"What is the value of \\\(f\((\d+)\)\\\)\?",
     )
-    *inputs, total = map(int, said.groups())
-    values = set()
-    for slope in (-5, 1, 9):
-        constant = c.only([c.root(lambda b: sum(slope * x + b for x in inputs) - total)])
-        values.add(slope * int(asked[1]) + constant)
-    (value,) = values
-    return value
+    *inputs, total, at, value = map(int, said.groups())
+    # total = sum(inputs) m + 3 b  and  value = at m + b
+    slope = Fraction(3 * value - total, 3 * at - sum(inputs))
+    return value + slope * (int(asked[1]) - at)
 
 
 def _overtakes(q) -> Fraction:
@@ -1746,6 +1775,19 @@ def _table_constant(q) -> Fraction:
     return value
 
 
+def _ice(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"A block of ice in a cooler weighed (\d+) pounds (\d+) minutes after it was put in, and "
+        r"(\d+) pounds (\d+) hours after it was put in\. The block loses weight at a constant "
+        r"rate\.",
+        r"How many hours after it was put in does the block weigh (\d+\.\d+) pounds\?",
+    )
+    early, minutes, late, hours = map(int, said.groups())
+    weight = _line_through((Fraction(minutes), early), (Fraction(60 * hours), late))
+    return c.only([c.root(lambda t: weight(t) - Fraction(asked[1]))]) / 60
+
+
 CHECKS = {
     "s02": _graph,
     "s03": _stack,
@@ -1758,7 +1800,7 @@ CHECKS = {
     "s10": _phone,
     "s11": _quilt,
     "s12": _glacier,
-    "s13": _product,
+    "s13": _bamboo,
     "s14": _twice_applied,
     "s15": _session,
     "s16": _mural,
@@ -1766,15 +1808,16 @@ CHECKS = {
     "s18": _snow,
     "s19": _borrowed,
     "s20": _steeper,
-    "s21": _far,
+    "s21": _cistern,
     "s22": _first_wrong,
     "s23": _wall,
     "s24": _must,
     "s25": _through_own_slope,
-    "s26": _composed,
+    "s26": _cricket,
     "s27": _summed,
     "s28": _overtakes,
     "s29": _intercept_sum,
     "s30": _above_until,
     "s31": _table_constant,
+    "s32": _ice,
 }
