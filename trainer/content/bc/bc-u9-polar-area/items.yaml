@@ -209,3 +209,26 @@ items:
         text: 'All of \(R\) has area \(\frac{1}{2}\int_{0}^{\frac{\pi}{2}} \cos\theta \, d\theta = \frac{1}{2}\). The part up to the ray has area \(\frac{1}{2}\sin k\), and it must be \(\frac{1}{4}\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_polar_area:s06'}
+  - id: bc-u9-polar-area-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A region is bounded by the rays \(\theta = 0\) and \(\theta = \frac{\pi}{3}\) and by the circle \(r = 6\). Its area is \(k\pi\). What is k?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '12', trap: one-half, feedback: 'The formula has a factor \(\frac{1}{2}\).'}
+        - {value: '1', trap: r-not-squared, feedback: 'The radius is squared in the area formula.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{1}{2}\int_{0}^{\frac{\pi}{3}} 36 \, d\theta = 6\pi'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s07'}

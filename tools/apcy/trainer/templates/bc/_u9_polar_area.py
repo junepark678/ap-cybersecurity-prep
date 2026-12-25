@@ -170,6 +170,19 @@ def _check_s06(q) -> Fraction:
     return Fraction(math.sin(k)).limit_denominator(100)
 
 
+def _check_s07(q) -> Fraction:
+    """The sector as the polygon that points of the circle make with the pole."""
+    found = re.fullmatch(
+        r"A region is bounded by the rays \\\(\\theta = 0\\\) and \\\(\\theta = "
+        r"\\frac\{\\pi\}\{(\d+)\}\\\) and by the circle \\\(r = (\d+)\\\)\. Its area is "
+        r"\\\(k\\pi\\\)\. What is k\?",
+        plain_text(q.stem),
+    )
+    parts, radius = int(found[1]), int(found[2])
+    area = _enclosed(_points(lambda t: radius, 0, math.pi / parts))
+    return Fraction(area / math.pi).limit_denominator(100)
+
+
 CHECKS = {
     "s01": when_asked(
         [
@@ -228,5 +241,13 @@ CHECKS = {
             r"What is \\\(\\sin k\\\)\?",
         ],
         _check_s06,
+    ),
+    "s07": when_asked(
+        [
+            r"A region is bounded by the rays \\\(\\theta = 0\\\) and \\\(\\theta = "
+            r"\\frac\{\\pi\}\{\d+\}\\\) and by the circle \\\(r = \d+\\\)\. Its area is "
+            r"\\\(k\\pi\\\)\. What is k\?"
+        ],
+        _check_s07,
     ),
 }
