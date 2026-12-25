@@ -384,7 +384,7 @@ items:
   passage:
   - {type: paragraph, text: 'Cleaners must enter a server room each night. The servers sit in a locked cabinet inside it, and the technician keeps the one key. The manager worries that a cleaner could touch a server.'}
   stem:
-  - {type: paragraph, text: 'What should the manager add for this worry?'}
+  - {type: paragraph, text: 'What should the manager do about this worry?'}
   answer:
     kind: choice
     order: shuffle
@@ -392,26 +392,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: A second card reader on the room door}
-      feedback: The cleaners are meant to get through the door, so this changes nothing for them.
+      - {type: paragraph, text: Rely on the card reader already on the door}
+      feedback: The reader lets the cleaners in, so it cannot keep them from anything inside.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A camera facing the front of the cabinet}
+      - {type: paragraph, text: Add a camera facing the front of the cabinet}
       feedback: It would show someone trying, while the lock is what stops them.
       trap: stop-or-spot
     - id: c
       correct: true
       content:
-      - {type: paragraph, text: Nothing further for this particular worry}
-      feedback: The locked cabinet already keeps cleaners from the servers while they clean the room.
+      - {type: paragraph, text: Rely on the lock already on the cabinet}
+      feedback: It keeps the cleaners from the servers while leaving them free to clean the room.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A rule keeping the cleaners out of the room}
+      - {type: paragraph, text: Add a rule keeping cleaners out of the room}
       feedback: They have to go in to do their work.
   explanation:
-  - {type: paragraph, text: 'A control placed around the asset lets people use the space without reaching what matters. When it does that, the job is done.'}
+  - {type: paragraph, text: 'A lock placed around the asset lets people use the space without reaching what matters. When the control in place does that, nothing more is needed for this worry.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s11

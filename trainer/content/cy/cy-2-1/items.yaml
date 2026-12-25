@@ -370,7 +370,7 @@ items:
   passage:
   - {type: paragraph, text: 'Steps for using a flaw in a tennis club’s public notice page are posted online. Pranksters often deface club pages for fun. Undoing the damage means retyping two notices, a ten-minute job.'}
   stem:
-  - {type: paragraph, text: 'Which rating do these facts support?'}
+  - {type: paragraph, text: 'Which entry gives one that matches these facts?'}
   answer:
     kind: choice
     order: shuffle
@@ -378,28 +378,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Likelihood high, severity low'}
-      feedback: The attack is easy and there are people who enjoy making it, while the harm is small and quickly put right.
+      - {type: paragraph, text: $400 of expected loss a year}
+      feedback: It is a figure, and it spreads a $2,000 loss over the five years in which one is expected.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Likelihood low, severity high'}
-      feedback: This swaps the two. The documented steps raise likelihood, and ten minutes’ work is slight harm.
+      - {type: paragraph, text: '$2,000 of expected loss a year'}
+      feedback: That is the severity of one incident. It leaves out how seldom one happens.
       trap: one-factor
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Likelihood high, severity high'}
-      feedback: Being easy to attack says nothing about how much damage results.
+      - {type: paragraph, text: '$10,000 of expected loss a year'}
+      feedback: This multiplies the cost by the years. A rarer event lowers the yearly figure.
       trap: one-factor
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Likelihood low, severity low'}
-      feedback: A small loss does not make an attack unlikely.
-      trap: one-factor
+      - {type: paragraph, text: 'Likelihood low, severity high'}
+      feedback: These may describe the facts, but ranked words make a qualitative rating, not a quantitative one.
   explanation:
-  - {type: paragraph, text: Likelihood and severity are estimated separately. Ease and the attacker’s interest feed the first; the harm done feeds the second.}
+  - {type: paragraph, text: 'Quantitative ratings use numbers, such as money lost in a year; qualitative ones use ranked words. A yearly figure needs both how much and how often.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s10
