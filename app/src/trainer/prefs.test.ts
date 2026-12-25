@@ -1,10 +1,11 @@
 // The goals as changes field by field (ADR 0010 section 3.6, C34).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { asciiJson, mergeLines, parseSegment } from './log';
+import { fakePrivateStore } from './fakes';
+import { asciiJson, mergeLines, openEventLog, parseSegment } from './log';
 import { applyPrefs, defaultPrefs, hasPrefs, joinPrefs, latestPrefs, prefsChange, type NewPrefs } from './prefs';
 import { prng } from './simulate/learner';
-import type { Line, Prefs, Program } from './types';
+import type { DeviceLog, Line, Prefs, Program } from './types';
 
 const PROGRAMS: Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
 const { skills } = JSON.parse(readFileSync(new URL('../../../trainer/skills.json', import.meta.url), 'utf8')) as { skills: { id: string }[] };
@@ -26,6 +27,19 @@ function changes(seed: number) {
     ][below(5)]();
   };
   return { below, tap };
+}
+
+/** The goals worked out in another way than the app's: for each field, the value in the last record that names it. */
+function expected(lines: readonly Line[]): Prefs {
+  const records = lines.filter(({ type }) => type === 'prefs').sort((a, b) => b.t - a.t || (a.id < b.id ? 1 : -1)).map(({ raw }) => JSON.parse(raw) as NewPrefs);
+  const last = <T,>(field: (record: NewPrefs) => T | undefined, start: T): T => records.map(field).find(value => value !== undefined) ?? start;
+  return {
+    programs: Object.fromEntries(PROGRAMS.map(program => [program, {
+      on: last(({ programs }) => programs?.[program]?.on, true), exam: last<string | null>(({ programs }) => programs?.[program]?.exam, null)
+    }])) as Prefs['programs'],
+    minutes: last(({ minutes }) => minutes, 5),
+    stars: skills.map(({ id }) => id).filter(id => last(({ stars }) => stars?.[id], false)).sort()
+  };
 }
 
 describe('the goals', () => {
@@ -64,23 +78,41 @@ describe('the goals', () => {
     }
   });
 
-  it('are the same however the same changes are split over two or three devices and merged', () => {
-    for (let seed = 1; seed <= 200; seed++) {
-      const { below, tap } = changes(seed), at = 1798163441379;
-      let now = defaultPrefs();
-      const made = Array.from({ length: 20 }, () => { const change = prefsChange(now, tap(now)); if (change) now = applyPrefs(now, change); return change; }).filter(change => change !== null);
-      // Some fall in the same millisecond, where the id decides.
-      const stamps = made.map((_, i) => at + Math.floor(i / 2));
-      const split = (devices: number): Line[][] => {
-        const logs: Line[][] = Array.from({ length: devices }, () => []);
-        made.forEach((change, i) => { const of = below(devices); logs[of].push(line(change, i + 1, String(of).repeat(16), stamps[i])); });
-        return logs;
+  it('come out the same on every device, whatever order the records arrive in and however far a clock is off', async () => {
+    const DAY = 86_400_000;
+    let written = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const { below, tap } = changes(seed), count = 2 + below(2);
+      let now = 1798163441379, opened = 0;
+      // One device may run 400 days fast, and one a day slow.
+      const off = Array.from({ length: count }, (_, i) => i === 0 && below(2) ? 400 * DAY : i === 1 && below(3) === 0 ? -DAY : 0);
+      const stores = off.map(() => fakePrivateStore()), logs: DeviceLog[] = [];
+      const open = async (at: number) => {
+        const random = prng(seed * 1000 + opened++);
+        const hex = (bytes: number) => Array.from({ length: bytes }, () => Math.floor(random() * 256).toString(16).padStart(2, '0')).join('');
+        logs[at] = await openEventLog(stores[at], () => now + off[at], hex, async () => ({ name: 'Test laptop', platform: 'linux', app: '0.2.0', tz: 'UTC' }));
       };
-      for (const logs of [split(1), split(2), split(3)]) {
-        expect(latestPrefs(mergeLines(logs)), `seed ${seed}`).toEqual(now);
-        expect(latestPrefs(mergeLines([mergeLines(logs.slice(1)), ...[...logs].reverse()])), `seed ${seed}`).toEqual(now);
+      for (let at = 0; at < count; at++) await open(at);
+      for (let step = 0; step < 40; step++) {
+        now += [1, 1, 1000, 60_000, 3_600_000][below(5)];
+        const at = below(count), roll = below(10);
+        if (roll < 5) {
+          const before = logs[at].lines(), shown = latestPrefs(before), next = tap(shown), change = prefsChange(shown, next);
+          if (!change) continue;
+          const { t } = await logs[at].append(change);
+          written++;
+          expect(before.every(seen => seen.type !== 'prefs' || seen.t < t), `seed ${seed}`).toBe(true);
+          expect(plain(latestPrefs(logs[at].lines())), `seed ${seed}`).toEqual(plain(next));
+        } else if (roll < 9) {
+          // Some of the records of another device, in any order and some of them twice.
+          const some = logs[below(count)].stored().filter(() => below(3)).map(line => ({ line, key: below(1000) })).sort((a, b) => a.key - b.key).map(({ line }) => line);
+          await logs[at].importLines([...some, ...some.slice(0, below(3))]);
+        } else await open(at);
       }
+      for (let round = 0; round < 2; round++) for (const to of logs) for (const from of logs) await to.importLines(from.stored());
+      for (const log of logs) expect(plain(latestPrefs(log.lines())), `seed ${seed}`).toEqual(expected(logs[0].stored()));
     }
+    expect(written).toBeGreaterThan(400);
   });
 
   it('keep both of two changes made at the same time on two devices, and the later one of the same field', () => {
