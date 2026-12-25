@@ -10,7 +10,7 @@ items:
     stem:
       - type: figure
         src: figures/segments.svg
-        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        sha256: 36324dfe966065aa4a4eafcdcc0044e20a9ec6723aa86e26979967b46ba0f28e
         alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
         long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
         caption: 'The graph of f.'
@@ -43,7 +43,7 @@ items:
     stem:
       - type: figure
         src: figures/segments.svg
-        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        sha256: 36324dfe966065aa4a4eafcdcc0044e20a9ec6723aa86e26979967b46ba0f28e
         alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
         long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
         caption: 'The graph of f.'
@@ -76,7 +76,7 @@ items:
     stem:
       - type: figure
         src: figures/zigzag.svg
-        sha256: 7f0b7d2786565d5215a86567218a4429983ed848aeff6640a3c65f7369ca83f0
+        sha256: 52a71dd59e2e94420fbb2a3ba8c06004040ff940ba6409ee5e62bd45393507bc
         alt: 'Graph of f, made of four straight segments for x from 0 to 8.'
         long_description: 'The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (0, 1), (2, 3), (4, −3), (6, 1) and (8, −1).'
         caption: 'The graph of f.'
@@ -108,7 +108,7 @@ items:
     stem:
       - type: figure
         src: figures/zigzag.svg
-        sha256: 7f0b7d2786565d5215a86567218a4429983ed848aeff6640a3c65f7369ca83f0
+        sha256: 52a71dd59e2e94420fbb2a3ba8c06004040ff940ba6409ee5e62bd45393507bc
         alt: 'Graph of f, made of four straight segments for x from 0 to 8.'
         long_description: 'The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (0, 1), (2, 3), (4, −3), (6, 1) and (8, −1).'
         caption: 'The graph of f.'
@@ -122,8 +122,8 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: '\(x = 2\), 4 and 6'}], feedback: 'There \(g'' = f\) changes between rising and falling.'}
         - {id: b, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(x = 3\), 5.5 and 7'}], feedback: 'These are the zeros of \(f\), where \(g\) has its relative extremes.'}
-        - {id: c, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(x = 2\) and 6 only'}], feedback: '\(f\) also turns at 4, from falling to rising, so \(g\) changes concavity there.'}
-        - {id: d, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(x = 4\) only'}], feedback: '\(f\) also turns at 2 and at 6, from rising to falling.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: '\(x = 2\) and 6 only'}], feedback: '\(f\) also turns at 4, from falling to rising, so \(g\) changes concavity there.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '\(x = 4\) only'}], feedback: '\(f\) also turns at 2 and at 6, from rising to falling.'}
     explanation:
       - type: paragraph
         text: '\(g'''' = f''\), so the graph of \(g\) has an inflection point where the slope of \(f\) changes sign.'
@@ -140,7 +140,7 @@ items:
     stem:
       - type: figure
         src: figures/segments.svg
-        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        sha256: 36324dfe966065aa4a4eafcdcc0044e20a9ec6723aa86e26979967b46ba0f28e
         alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
         long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
         caption: 'The graph of f.'
@@ -174,7 +174,7 @@ items:
     stem:
       - type: figure
         src: figures/segments.svg
-        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        sha256: 36324dfe966065aa4a4eafcdcc0044e20a9ec6723aa86e26979967b46ba0f28e
         alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
         long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
         caption: 'The graph of f.'

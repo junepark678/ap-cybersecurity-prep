@@ -5,7 +5,9 @@ title: Accumulation functions
 minutes: 5
 key_idea:
   - type: paragraph
-    text: '\(g(x) = \int_{a}^{x} f(t)\,dt\) is the signed area from \(a\) to \(x\). So \(g(a) = 0\), area below the axis is negative, and going left of \(a\) turns the sign round.'
+    text: 'For \(g(x) = \int_{a}^{x} f(t)\,dt\), first look at what is asked: \(g\), \(g''\) or \(g''''\).'
+  - type: paragraph
+    text: 'A value of \(g\) is the signed area from \(a\) to \(x\). So \(g(a) = 0\), area below the axis is negative, and going left of \(a\) turns the sign round.'
   - type: paragraph
     text: '\(g''(x) = f(x)\): the sign of \(f\) says whether \(g\) rises, and whether \(f\) rises says how \(g\) bends.'
   - type: paragraph

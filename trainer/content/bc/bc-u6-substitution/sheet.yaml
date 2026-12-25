@@ -13,15 +13,15 @@ key_idea:
 worked:
   - prompt:
       - type: paragraph
-        text: 'Find the value of \(\int_{0}^{1} x^{2}e^{x^{3}}\,dx\).'
+        text: 'Find the value of \(\int_{0}^{2} x^{2}e^{x^{3}}\,dx\).'
     steps:
       - do: [{type: paragraph, text: 'Let \(u = x^{3}\), so \(du = 3x^{2}\,dx\) and \(x^{2}\,dx = \frac{du}{3}\).'}]
         why: 'The factor beside the exponential is the derivative of the exponent, apart from the 3.'
-      - do: [{type: paragraph, text: 'Change the limits: \(x = 0\) gives \(u = 0\), and \(x = 1\) gives \(u = 1\).'}]
-        why: 'The new integral is in \(u\), so its limits are values of \(u\).'
-      - do: [{type: paragraph, text: 'Integrate: \(\frac{1}{3}\int_{0}^{1} e^{u}\,du = \frac{e - 1}{3}\).'}]
+      - do: [{type: paragraph, text: 'Change the limits: \(x = 0\) gives \(u = 0\), and \(x = 2\) gives \(u = 8\).'}]
+        why: 'The new integral is in \(u\), so its limits are values of \(u\). Here the upper limit changes from 2 to 8.'
+      - do: [{type: paragraph, text: 'Integrate: \(\frac{1}{3}\int_{0}^{8} e^{u}\,du = \frac{e^{8} - 1}{3}\).'}]
         why: 'The constant from \(du\) stays in front.'
-    answer: [{type: paragraph, text: 'The value is \(\frac{e - 1}{3}\).'}]
+    answer: [{type: paragraph, text: 'The value is \(\frac{e^{8} - 1}{3}\).'}]
   - prompt:
       - type: paragraph
         text: 'Find \(\int \frac{2x + 1}{x - 3}\,dx\).'

@@ -20,7 +20,7 @@ items:
       unit: null
       near:
         - {value: '-46', trap: xy-swap, feedback: 'Here \(x = 7\) and \(y = 3\). This puts them the other way round.'}
-        - {value: '1', trap: one-feature, feedback: '\(y^{2}\) means \(y\) times \(y\), which is 9 here, not 6.'}
+        - {value: '1', feedback: '\(y^{2}\) means \(y\) times \(y\), which is 9 here, not 6.'}
     explanation:
       - type: paragraph
         text: 'A segment''s slope is the right side of the equation at that point.'
@@ -49,7 +49,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dy}{dx} = x - 1'}], feedback: 'Each column has one slope, and it is 0 in the column \(x = 1\).'}
         - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = 1 - x'}], feedback: 'Right of \(x = 1\) the segments rise, so the slope is positive there.'}
-        - {id: c, correct: false, trap: one-feature, content: [{type: math-inline, tex: '\frac{dy}{dx} = x + 1'}], feedback: 'This is flat in the column \(x = -1\). The flat column is \(x = 1\).'}
+        - {id: c, correct: false, trap: xy-swap, content: [{type: math-inline, tex: '\frac{dy}{dx} = 1 - y'}], feedback: 'This gives one slope along each row. Here the slope is the same down each column.'}
         - {id: d, correct: false, trap: xy-swap, content: [{type: math-inline, tex: '\frac{dy}{dx} = y - 1'}], feedback: 'This gives one slope along each row. Here the slope is the same down each column.'}
     explanation:
       - type: paragraph
@@ -80,7 +80,7 @@ items:
         - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{y(2 - y)}{2}'}], feedback: 'The rows \(y = 0\) and \(y = 2\) are flat, and the segments rise between them.'}
         - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{y(y - 2)}{2}'}], feedback: 'At \(y = 1\) this is negative, but the segments there rise.'}
         - {id: c, correct: false, trap: xy-swap, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{x(2 - x)}{2}'}], feedback: 'This has flat columns. The field has flat rows.'}
-        - {id: d, correct: false, trap: one-feature, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{2 - y}{2}'}], feedback: 'This is flat only at \(y = 2\), and the row \(y = 0\) is flat too.'}
+        - {id: d, correct: false, trap: xy-swap, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{x(x - 2)}{2}'}], feedback: 'This has flat columns. The field has flat rows.'}
     explanation:
       - type: paragraph
         text: 'Each row has one slope, so the slope depends on \(y\) alone.'
@@ -104,7 +104,7 @@ items:
       - type: paragraph
         text: 'This is the slope field of a differential equation. A solution passes through \((0, 1)\).'
       - type: paragraph
-        text: 'What value does \(y\) approach on this solution as \(x\) grows without bound?'
+        text: 'Judging by the field, what value does \(y\) approach on this solution as \(x\) grows without bound?'
     answer:
       kind: numeric
       accept: ['2']
@@ -204,7 +204,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: 'y = \sqrt{4 - x^{2}}'}], feedback: 'The segments turn around the origin, and this half circle follows them.'}
         - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: 'y = \sqrt{4 + x^{2}}'}], feedback: 'This rises to the right of 0, but the segments there fall.'}
-        - {id: c, correct: false, trap: follow-point, content: [{type: math-inline, tex: 'y = 2 - \frac{x^{2}}{4}'}], feedback: 'This passes through \((2, 1)\) with slope \(-1\), but the segment there has slope \(-2\).'}
+        - {id: c, correct: false, trap: follow-point, content: [{type: math-inline, tex: 'y = 2 - x^{2}'}], feedback: 'This passes through \((1, 1)\) with slope \(-2\), but the segment there has slope \(-1\).'}
         - {id: d, correct: false, trap: one-feature, content: [{type: math-inline, tex: 'y = 2'}], feedback: 'The segment is flat at \((0, 2)\) only. To the right of it the segments fall.'}
     explanation:
       - type: paragraph
@@ -343,8 +343,8 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: 'y < x^{2}'}], feedback: 'There \(y - x^{2}\) is negative.'}
         - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: 'y > x^{2}'}], feedback: 'Above the parabola \(y - x^{2}\) is positive, so the segments rise.'}
-        - {id: c, correct: false, trap: xy-swap, content: [{type: math-inline, tex: 'x < y^{2}'}], feedback: 'The square is on \(x\), not on \(y\).'}
-        - {id: d, correct: false, trap: xy-swap, content: [{type: math-inline, tex: 'x > y^{2}'}], feedback: 'The square is on \(x\), not on \(y\).'}
+        - {id: c, correct: false, trap: xy-swap, content: [{type: math-inline, tex: 'x < y^{2}'}], feedback: 'The square is on \(x\), not on \(y\). At \((0, 1)\) the segment rises.'}
+        - {id: d, correct: false, trap: xy-swap, content: [{type: math-inline, tex: 'x > y^{2}'}], feedback: 'The square is on \(x\), not on \(y\). This leaves out \((-1, 0)\), where the segment falls.'}
     explanation:
       - type: paragraph
         text: 'A segment falls where the slope is negative.'
@@ -394,7 +394,7 @@ items:
         long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 4, 4, 4, 4, 4, 4, 4; at y = 2: 9/4, 9/4, 9/4, 9/4, 9/4, 9/4, 9/4; at y = 1: 1, 1, 1, 1, 1, 1, 1; at y = 0: 1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4; at y = −1: 0, 0, 0, 0, 0, 0, 0; at y = −2: 1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4; at y = −3: 1, 1, 1, 1, 1, 1, 1.'
         caption: 'A slope field.'
       - type: paragraph
-        text: 'Each segment below follows one rule, \(\frac{dy}{dx} = F(x, y)\). Which choice of \(F\) fits them all?'
+        text: 'Each segment in the figure follows one rule, \(\frac{dy}{dx} = F(x, y)\). Which choice of \(F\) fits them all?'
     answer:
       kind: choice
       order: shuffle

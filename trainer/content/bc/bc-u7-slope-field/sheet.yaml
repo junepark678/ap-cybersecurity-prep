@@ -44,5 +44,5 @@ traps:
   - id: follow-point
     wrong: 'Stop at the starting value, or draw a curve that cuts across the segments.'
     right: 'Start at the given point and move as each segment points.'
-checks: [bc-u7-slope-field-s09, bc-u7-slope-field-s13]
+checks: [bc-u7-slope-field-s09, bc-u7-slope-field-s11]
 see_also: []

@@ -17,6 +17,7 @@ import mpmath
 
 from apcy.trainer import mathread
 from apcy.trainer.template import formulas, plain_text
+from apcy.trainer.templates.bc._u6 import when_asked
 
 SKILL = "bc-u7-slope-field"
 
@@ -162,13 +163,14 @@ def _slope_at(q) -> mpmath.mpf:
 
 
 def _long_run(q) -> mpmath.mpf:
-    """Walks up the drawn rows from y = 1 while the segments rise."""
+    """Walks up the drawn rows from the printed start while the segments rise."""
     rows = {}
     for (_, y), angle in _field(q.stem[0]).items():
         rows.setdefault(y, []).append(angle)
     if any(max(angles) - min(angles) > 0.5 for angles in rows.values()):
         raise ValueError("the slope changes along a row")
-    y = 1
+    start = re.search(r"passes through \\\(\((-?\d+), (-?\d+)\)\\\)\.", plain_text(q.stem[1:2]))
+    y = int(start[2])
     while rows[y][0] > 0.5:
         y += 1
     if abs(rows[y][0]) > 0.5:
@@ -259,6 +261,8 @@ def _concave_up(q) -> str:
 
 
 def _falling(q) -> str:
+    if "do the segments slope downward?" not in plain_text(q.stem[-1:]):
+        raise ValueError("a question this does not know")
     f = _stem_equation(q)
     return _region(q, lambda x, y: f(x, y) < 0)
 
@@ -279,14 +283,18 @@ CHECKS = {
     "s01": _slope_at,
     "s02": _which,
     "s03": _which,
-    "s04": _long_run,
-    "s05": _find_k,
-    "s06": _line_of_slope_one,
-    "s07": _through,
-    "s08": _straight,
+    "s04": when_asked(
+        r"Judging by the field, what value does \(y\) approach on this solution as \(x\) grows "
+        "without bound?",
+        _long_run,
+    ),
+    "s05": when_asked(r"What is \(k\)?", _find_k),
+    "s06": when_asked("On which line does every segment have slope 1?", _line_of_slope_one),
+    "s07": when_asked(r"Which is the solution with \(y(0) = 2\), for \(-2 < x < 2\)?", _through),
+    "s08": when_asked("Which line is it?", _straight),
     "s09": _which,
-    "s10": _flat_count,
-    "s11": _concave_up,
+    "s10": when_asked("How many of its segments are horizontal?", _flat_count),
+    "s11": when_asked("In which region are they concave up?", _concave_up),
     "s12": _falling,
     "s13": _flat_then_slope,
     "s14": _which,

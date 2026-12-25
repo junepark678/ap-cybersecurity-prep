@@ -157,7 +157,7 @@ items:
         - {id: a, correct: true, content: [{type: math-inline, tex: '\ln\left(\ln x\right) + C'}], feedback: 'With \(u = \ln x\), \(du = \frac{dx}{x}\), and the integral is \(\int \frac{du}{u}\).'}
         - {id: b, correct: false, trap: wrong-rule, content: [{type: math-inline, tex: '\frac{\left(\ln x\right)^{2}}{2} + C'}], feedback: 'That is the integral of \(\frac{\ln x}{x}\). Here the logarithm is in the bottom.'}
         - {id: c, correct: false, trap: du-factor, content: [{type: math-inline, tex: '\ln\left(x \ln x\right) + C'}], feedback: 'This takes the whole bottom as \(u\), but its derivative is \(\ln x + 1\), and that is not on top.'}
-        - {id: d, correct: false, trap: wrong-rule, content: [{type: math-inline, tex: '-\frac{1}{\left(\ln x\right)^{2}} + C'}], feedback: 'With \(u = \ln x\) the integrand is \(\frac{1}{u}\), whose integral is a logarithm and not a power.'}
+        - {id: d, correct: false, trap: wrong-rule, content: [{type: math-inline, tex: '-\frac{1}{\left(\ln x\right)^{2}} + C'}], feedback: 'This differentiates \(\frac{1}{u}\), with \(u = \ln x\). The integral of \(\frac{1}{u}\) is a logarithm.'}
     explanation:
       - type: paragraph
         text: 'The factor \(\frac{1}{x}\) is the derivative of \(\ln x\).'

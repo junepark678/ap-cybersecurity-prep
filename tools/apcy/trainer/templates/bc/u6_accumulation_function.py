@@ -30,8 +30,8 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._shared import drawn, nonzero, typed, work
-from apcy.trainer.templates.bc._u6 import unread
+from apcy.trainer.templates.bc._shared import drawn, nonzero, operand, typed, work
+from apcy.trainer.templates.bc._u6 import unread, when_asked
 
 SKILL = "bc-u6-accumulation-function"
 AUTHOR = "sonnet-5.6"
@@ -102,7 +102,11 @@ def _derivative_formula(rng: Random) -> Draft:
     if whole * whole == square:
         at_lower = whole * (lower if kind == "times" else 1)
     mistakes = [
-        (slope, "This differentiates the integrand. The derivative of g is f itself.", VALUE_FOR),
+        (
+            slope,
+            "This differentiates the integrand. The derivative of g is the integrand itself.",
+            VALUE_FOR,
+        ),
     ]
     if at_lower is not None and at_lower:
         note = "The lower limit is a constant, so it adds nothing."
@@ -137,6 +141,12 @@ def _areas(points: list, values: list) -> list[Fraction]:
         Fraction((values[i] + values[i + 1]) * (points[i + 1] - points[i]), 2)
         for i in range(len(points) - 1)
     ]
+
+
+def _sum(areas: list) -> str:
+    """The signed areas as a printed sum: ``3 - 2 + 1``."""
+    first, *rest = areas
+    return _num(first) + "".join(f" {'-' if a < 0 else '+'} {_num(abs(a))}" for a in rest)
 
 
 def _sizes(points: list, values: list) -> Fraction:
@@ -183,7 +193,7 @@ def _table_value(rng: Random) -> Draft:
         work(
             "Add the signed area of each straight piece, averaging its two ends.",
             rf"g({c}) = \int_{{0}}^{{{c}}} f(t)\,dt",
-            rf"g({c}) = {_num(key)}",
+            rf"g({c}) = {_sum(_areas(points[: last + 1], values[: last + 1]))} = {_num(key)}",
         ),
     )
 
@@ -222,7 +232,7 @@ def _backwards(rng: Random) -> Draft:
         work(
             "Turn the limits around, then add the signed areas.",
             rf"g({c}) = -\int_{{{c}}}^{{{lower}}} f(t)\,dt",
-            rf"g({c}) = {_num(key)}",
+            rf"g({c}) = -\left({_sum(_areas(*part))}\right) = {_num(key)}",
         ),
     )
 
@@ -248,7 +258,7 @@ def _chain_value(rng: Random) -> Draft:
         (rate, "The integrand at the upper limit is missing: multiply by it.", VALUE_FOR),
         (
             Fraction(rate, 2 * root),
-            "This differentiates the integrand. The derivative of g uses f itself.",
+            "This differentiates the integrand. The derivative of g uses the integrand itself.",
             VALUE_FOR,
         ),
     ]
@@ -324,34 +334,63 @@ def _two_limits_value(rng: Random) -> Draft:
         mistakes,
         work(
             "With f the integrand, each limit gives f at the limit times the limit's derivative.",
-            rf"g'({c}) = {rate}f({top}) - {mathwrite.term(low_rate, f'f({bottom})')}",
-            rf"g'({c}) = {_num(key)}",
+            rf"g'({c}) = {mathwrite.term(rate, f'f({top})')} - "
+            rf"{mathwrite.term(low_rate, f'f({bottom})')}",
+            rf"g'({c}) = {_num(rate * high_value)} - {operand(low_rate * low_value, _num)}"
+            rf" = {_num(key)}",
         ),
     )
+
+
+AT_END = 0.5  # before redrawing: the end is the extreme less often than an inner entry
 
 
 def _greatest_value(rng: Random) -> Draft:
     """The greatest or least value of g from a table in which every sign change is at an entry."""
     points = [2 * i for i in range(6)]
-    values = []
+    values, side = [], rng.choice((-1, 1))
     for _ in points:
-        choices = [v for v in range(-4, 5) if not values or v * values[-1] >= 0]
-        values.append(rng.choice(choices))
+        if values and values[-1] and rng.random() < 0.4:
+            values.append(0)
+            side *= -1 if rng.random() < 0.8 else 1
+        else:
+            values.append(side * rng.randint(1, 4))
     g = [sum(_areas(points[: i + 1], values[: i + 1])) for i in range(len(points))]
     greatest = rng.random() < 0.5
     key = max(g) if greatest else min(g)
     where = g.index(key)
-    if where in (0, len(points) - 1) or g.count(key) > 1 or abs(key) < 3:
-        raise Reject("the extreme is at an end, repeated or too small")
+    signs = [v > 0 for v in values if v]
+    if sum(a != b for a, b in zip(signs, signs[1:])) < 2:
+        raise Reject("g turns only once, so there is nothing to compare")
+    # In about a quarter of the questions the extreme is at the end and beats an earlier one.
+    at_end = rng.random() < AT_END
+    if where == 0 or (where == len(points) - 1) != at_end or g.count(key) > 1 or abs(key) < 3:
+        raise Reject("the extreme is at the start, on the other side, repeated or too small")
+    turning = 1 if greatest else -1
+    earlier = [
+        g[i]
+        for i in range(1, len(points) - 1)
+        if (g[i] - g[i - 1]) * turning > 0 and (g[i + 1] - g[i]) * turning < 0
+    ]
+    if at_end and not earlier:
+        raise Reject("nothing to compare the end with")
     word = "greatest" if greatest else "least"
     last = points[-1]
     extreme = max(values) if greatest else min(values)
+    if at_end:
+        best = max(earlier) if greatest else min(earlier)
+        kind = "maximum" if greatest else "minimum"
+        first = (best, f"This is a relative {kind}. Compare it with the value at the end.")
+    else:
+        first = (g[-1], rf"This is \(g({last})\). g turns around before the end.")
     mistakes = [
-        (g[-1], rf"This is \(g({last})\). g turns around before the end."),
+        first,
         (extreme, rf"This is the {word} value of f, not of g.", VALUE_FOR),
         (
             _sizes(points, values) if greatest else -_sizes(points, values),
-            "Area below the axis takes away from g.",
+            "Area below the axis takes away from g."
+            if greatest
+            else "Area above the axis adds to g. Only the area below it takes away.",
             AREA,
         ),
         (0, r"\(g(0) = 0\), but \(g\) goes further on."),
@@ -366,9 +405,9 @@ def _greatest_value(rng: Random) -> Draft:
         key,
         mistakes,
         work(
-            "g turns where f changes sign, so add the signed areas up to each such entry.",
-            r"g'(x) = f(x), \quad g(0) = 0",
-            rf"g({points[where]}) = {_num(key)}",
+            "g turns where f changes sign, so compare g there and at both ends.",
+            rf"g({points[where]}) = {_sum(_areas(points[: where + 1], values[: where + 1]))}"
+            rf" = {_num(key)}",
         ),
     )
 
@@ -389,6 +428,11 @@ def _factor(root: int) -> str:
     return "t" if root == 0 else rf"\left({mathwrite.shift('t', root)}\right)"
 
 
+def _turned(root: int) -> str:
+    """The factor ``root - t``, for a positive root."""
+    return rf"\left({root} - t\right)"
+
+
 ASKS = {
     "up": r"On which of these is \(g\) increasing?",
     "down": r"On which of these is \(g\) decreasing?",
@@ -397,16 +441,21 @@ ASKS = {
 }
 
 
-def _shape(rng: Random) -> Draft:
-    """Where g rises, falls or bends, with f a quadratic in factors."""
+def _shape_back(rng: Random) -> Draft:
+    """``_shape`` with x as the lower limit, so that every sign turns."""
+    return _shape(rng, backwards=True)
+
+
+def _shape(rng: Random, backwards: bool = False) -> Draft:
+    """Where g rises, falls or bends, with f a quadratic in factors that opens up or down."""
     a = rng.randint(-6, 4)
     b = a + rng.choice((2, 4, 6, 8))
     middle = (a + b) // 2
     lower = rng.randint(-3, 3)
-    backwards = rng.random() < 0.4
-    sign = -1 if backwards else 1
+    opens_down = b > 0 and rng.random() < 0.5
+    sign = -1 if backwards != opens_down else 1
     ask = rng.choice(("up", "down", "cup", "cap"))
-    integrand = _factor(a) + _factor(b)
+    integrand = _factor(a) + (_turned(b) if opens_down else _factor(b))
     g = _g("x", lower, integrand) if backwards else _g(lower, "x", integrand)
     between = rf"\({a} < x < {b}\)"
     outside = rf"\(x < {a}\) or \(x > {b}\)"
@@ -417,11 +466,13 @@ def _shape(rng: Random) -> Draft:
     sets["cap"] = left if sign > 0 else right
     key = sets[ask]
     f_sign = "-f(x)" if backwards else "f(x)"
+    inner, outer = ("positive", "negative") if opens_down else ("negative", "positive")
+    first, then = ("rising", "falling") if opens_down else ("falling", "rising")
     said = {
-        between: rf"Between \({a}\) and \({b}\) the integrand is negative.",
-        outside: rf"Below \({a}\) and above \({b}\) the integrand is positive.",
-        left: rf"Left of \({middle}\) the integrand is falling.",
-        right: rf"Right of \({middle}\) the integrand is rising.",
+        between: rf"Between \({a}\) and \({b}\) the integrand is {inner}.",
+        outside: rf"Below \({a}\) and above \({b}\) the integrand is {outer}.",
+        left: rf"Left of \({middle}\) the integrand is {first}.",
+        right: rf"Right of \({middle}\) the integrand is {then}.",
     }
     wrong = []
     for text in (between, outside, left, right):
@@ -449,11 +500,17 @@ def _shape(rng: Random) -> Draft:
     return Draft(
         stem=stem,
         answer=distract.choices(key, wrong, why=why, show=str),
-        explanation=work(
-            "g' is the integrand, with a minus sign if x is the lower limit.",
-            rf"g'(x) = {'-' if backwards else ''}{_in_x(integrand)}",
-        ),
-        identity=plain_text(stem),
+        explanation=[
+            *work(
+                "x is the lower limit, so g' is the integrand with a minus sign."
+                if backwards
+                else "x is the upper limit, so g' is the integrand.",
+                rf"g'(x) = {'-' if backwards else ''}{_in_x(integrand)}",
+            ),
+            paragraph(said[key]),
+        ],
+        # The constant limit changes nothing in the question.
+        identity=f"{ask} {a} {b} {opens_down} {backwards}",
     )
 
 
@@ -462,24 +519,29 @@ def _extreme(rng: Random) -> Draft:
     a, b, c = sorted(rng.sample(range(-6, 7), 3))
     double = rng.choice((a, b, c))
     first, second = [root for root in (a, b, c) if root != double]
-    lower = rng.choice([n for n in range(-6, 7) if n not in (a, b, c)])
-    negative = rng.random() < 0.5
+    # The lower limit is one of the four options, and the key as often as the others.
+    lower = rng.choice((a, b, c, None))
+    away = rng.choice([n for n in range(-6, 7) if n not in (a, b, c)])
+    turned = max(first, second)
+    negative = turned > 0 and rng.random() < 0.5
     want_max = rng.random() < 0.5
     square = rf"{_factor(double)}^{{2}}" if double else "t^{2}"
     factors = sorted([(first, _factor(first)), (second, _factor(second)), (double, square)])
-    integrand = "".join(tex for _, tex in factors)
     if negative:
-        integrand = "-" + integrand
-    g = _g(lower, "x", integrand)
+        factors = [(root, _turned(root) if root == turned else tex) for root, tex in factors]
+    integrand = "".join(tex for _, tex in factors)
+    g = _g(away if lower is None else lower, "x", integrand)
     # With a plus sign f is positive outside the two simple roots, so g turns down at the first.
     key_root = first if want_max != negative else second
     other = second if key_root == first else first
     kind = "maximum" if want_max else "minimum"
     opposite = "minimum" if want_max else "maximum"
     wrong = [
-        (other, rf"There \(f\) changes sign the other way: a relative {opposite}.", AREA),
-        (double, r"\(f\) touches 0 there without changing sign, so g does not turn.", VALUE_FOR),
-        (lower, rf"\(g({lower}) = 0\), but that does not make g turn there.", LOWER),
+        (other, rf"There \(g'\) changes sign the other way: a relative {opposite}.", AREA),
+        (double, r"\(g'\) touches 0 there without changing sign, so g does not turn.", VALUE_FOR),
+        (away, rf"\(g({away}) = 0\), but that does not make g turn there.", LOWER)
+        if lower is None
+        else (away, rf"\(g'({away})\) is not 0, so g does not turn there.", VALUE_FOR),
     ]
     stem = [
         math(g, display=True),
@@ -495,10 +557,10 @@ def _extreme(rng: Random) -> Draft:
             show=lambda value: value,
         ),
         explanation=work(
-            rf"A relative {kind} of g is where g' = f changes from {change}.",
+            rf"A relative {kind} of g is where g' changes from {change}.",
             rf"g'(x) = {_in_x(integrand)}",
         ),
-        identity=plain_text(stem),
+        identity=f"{kind} {integrand}",
     )
 
 
@@ -558,18 +620,25 @@ def _derivative_choice(rng: Random) -> Draft:
     other = "low" if spoiled == "up" else "up"
     first, second = ("low", "up") if swapped else ("up", "low")
 
-    def option(sign: str, factors: dict) -> str:
-        ahead = _times(factors[first], bodies[first])
-        return f"{ahead} {sign} {_times(factors[second], bodies[second])}"
+    def option(factors: dict, right: bool = True) -> str:
+        parts = [_times(factors[name], bodies[name]) for name in (first, second)]
+        if right:
+            return f"{parts[0]} - {parts[1]}"
+        return f"{parts[0]} + {parts[1]}" if added else f"{parts[1]} - {parts[0]}"
 
-    right = fronts
     bad = {spoiled: wrong_front, other: fronts[other]}
-    sign_words = "The part of the lower limit is subtracted, not added."
-    key = option("-", right)
+    # Added now and then, else the wrong way round: a minus alone does not mark the key.
+    added = rng.random() < 0.25
+    sign_words = (
+        "The part of the lower limit is subtracted, not added."
+        if added
+        else "This takes the upper limit's part from the lower limit's. It is the other way round."
+    )
+    key = option(fronts)
     wrong = [
-        (option("+", right), sign_words, LOWER),
-        (option("-", bad), words, CHAIN),
-        (option("+", bad), f"{words} {sign_words}", CHAIN),
+        (option(fronts, right=False), sign_words, LOWER),
+        (option(bad), words, CHAIN),
+        (option(bad, right=False), f"{words} {sign_words}", CHAIN),
     ]
     if len({key, *(row[0] for row in wrong)}) != 4:
         raise Reject("two options alike")
@@ -595,7 +664,11 @@ def _derivative_choice(rng: Random) -> Draft:
 
 
 def draw_choice(rng: Random, level: str) -> Draft:
-    families = {"easy": (_shape,), "medium": (_extreme,), "hard": (_derivative_choice,)}[level]
+    families = {
+        "easy": (_shape,),
+        "medium": (_extreme, _shape_back),
+        "hard": (_derivative_choice,),
+    }[level]
     return drawn(families, rng, level)
 
 
@@ -610,13 +683,13 @@ def _printed_g(tex: str) -> tuple:
     if found is None:
         raise ValueError(f"a g this does not know: {tex!r}")
     lower, upper, integrand = found.groups()
-    integrand = mathread.read_expr(_in_x(integrand))
+    integrand = mathread.read_expr(integrand)
 
     def bound(text: str):
         expr = mathread.read_expr(text)
         return lambda x: expr(x=x) if expr.variables else expr()
 
-    return bound(lower), bound(upper), lambda t: integrand(x=t)
+    return bound(lower), bound(upper), lambda t: integrand(t=t)
 
 
 def _table_f(block: dict):
@@ -651,7 +724,11 @@ def solve_typed(q: Printed) -> mpmath.mpf:
         base = int(found[1])
         if asked := re.fullmatch(r"What is \\\(g\((-?\d+)\)\\\)\?", question):
             return _area(f, xs, base, int(asked[1]))
-        asked = re.fullmatch(r"What is the (greatest|least) value .* \\le (\d+)\\\)\?", question)
+        asked = re.fullmatch(
+            r"What is the (greatest|least) value of \\\(g\(x\)\\\) for "
+            r"\\\(0 \\le x \\le (\d+)\\\)\?",
+            question,
+        )
         if asked is None:
             raise ValueError("a question this does not know")
         step = mpmath.mpf(1) / 4
@@ -728,13 +805,23 @@ def solve_choice(q: Printed):
             if all(mathread.close(expr(x=p), t) for p, t in zip(points, truth)):
                 right.append(name)
         return right
-    for kind in ("increasing", "decreasing", "concave up", "concave down"):
-        if question.endswith(f"{kind}?"):
-            return _solve_shape(q, kind)
-    asked = re.fullmatch(r"At which of .* a relative (maximum|minimum)\?", question)
+    shape = re.fullmatch(
+        r"On which of these is (?:\\\(g\\\) (increasing|decreasing)"
+        r"|the graph of \\\(g\\\) (concave up|concave down))\?",
+        question,
+    )
+    if shape:
+        return _solve_shape(q, shape[1] or shape[2])
+    asked = re.fullmatch(
+        r"At which of these values of \\\(x\\\) does \\\(g\\\) have a relative "
+        r"(maximum|minimum)\?",
+        question,
+    )
     if asked is None:
         raise ValueError("a question this does not know")
-    _, _, f = _printed_g(q.stem[0]["tex"])
+    lower, upper, f = _printed_g(q.stem[0]["tex"])
+    if lower(1) != lower(2) or (upper(1), upper(2)) != (1, 2):
+        raise ValueError("a relative extreme with another moving limit")
     step = mpmath.mpf(1) / 1000
     right = []
     for name, content in q.options:
@@ -911,9 +998,15 @@ def _s07(q) -> str:
 CHECKS = {
     "s01": _value_asked,
     "s02": _value_asked,
-    "s03": _s03,
-    "s04": _s04,
-    "s05": _s05,
-    "s06": _s06,
-    "s07": _s07,
+    "s03": when_asked(
+        r"At which of these values of \(x\) is \(g\) greatest on \(0 \le x \le 8\)?", _s03
+    ),
+    "s04": when_asked(
+        r"At which values of \(x\), with \(0 < x < 8\), does the graph of \(g\) have a point of "
+        "inflection?",
+        _s04,
+    ),
+    "s05": when_asked(r"What is \(h''(1)\)?", _s05),
+    "s06": when_asked(r"Which line is tangent to the graph of \(g\) where \(x = 4\)?", _s06),
+    "s07": when_asked("Which must be true?", _s07),
 }

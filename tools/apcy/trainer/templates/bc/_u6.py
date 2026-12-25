@@ -177,6 +177,18 @@ def unmarked(rng: Random, key: str, wrong: list) -> None:
 # -- solving ----------------------------------------------------------------
 
 
+def when_asked(question: str, check: Callable) -> Callable:
+    """``check``, refused when the last line of the question is not ``question``."""
+
+    def read(q):
+        said = plain_text(q.stem[-1:])
+        if said != question:
+            raise ValueError(f"a question this does not know: {said!r}")
+        return check(q)
+
+    return read
+
+
 def _slopes(function: Callable, points: list) -> list:
     """The numeric derivative at each point, None where the function is not defined."""
     found = []
