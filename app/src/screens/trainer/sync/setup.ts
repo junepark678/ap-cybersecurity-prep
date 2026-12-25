@@ -119,6 +119,8 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
 
   /** Records that hold progress or settings and are being saved (false) or could not be (true). */
   const open = new Map<NewEvent, boolean>();
+  /** The line each event object was saved as. Both "Try again" buttons hold the same object, and it is written once (C4). */
+  const saved = new WeakMap<NewEvent, Line>();
   /** Records saved here so far; how many there were when the running pass began; how many the folder is known to hold. */
   let written = 0, atStart = 0, mirrored = 0;
   /** A file of ours was left for the next pass, because it had changed. */
@@ -138,11 +140,14 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     if (event.type === 'prefs') for (const [other, lost] of open) if (lost && other !== event && other.type === 'prefs') open.delete(other);
   };
   async function append(event: NewEvent): Promise<Line> {
+    const before = saved.get(event);
+    if (before) return before;
     // A set that did not start, or a mock that is imported again next time, is nothing to lose.
     const matters = event.type !== 'set_start' && event.type !== 'evidence';
     if (matters) { open.set(event, false); show(writes()); }
     try {
       const line = await log.append(event);
+      saved.set(event, line);
       written++;
       if (matters) open.delete(event);
       takenUp(event);
