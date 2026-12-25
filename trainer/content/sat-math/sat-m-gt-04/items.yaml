@@ -74,7 +74,7 @@ items:
       unit: null
       near:
         - {value: '4/3', trap: angle-rule, feedback: 'This is the slope of the radius. The tangent is at a right angle to it.'}
-        - {value: '3/4', trap: sign-flipped, feedback: 'The slope at a right angle is the negative reciprocal. The sign changes too.'}
+        - {value: '3/4', trap: angle-rule, feedback: 'The slope at a right angle is the negative reciprocal. The sign changes too.'}
         - {value: '-4/3', trap: angle-rule, feedback: 'The sign was changed but the fraction was not turned over.'}
     explanation:
       - {type: paragraph, text: 'The radius from the center to the point has slope'}
@@ -148,8 +148,8 @@ items:
     check: {kind: machine, hook: 'sat_math.m_gt_04:s06'}
   - id: sat-m-gt-04-s07
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 75
     tags: {lo: [], code: null}
     passage: null
     stem:

@@ -48,10 +48,10 @@ AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 # (the sentence about the start, the unit of time, the lowest and highest start)
 STARTS = (
-    ("The number of members of a club is {a} at first.", "month", 40, 400),
+    ("The number of members of a club is {a} at first.", "month", 120, 400),
     ("The number of crates in a warehouse is {a} at first.", "week", 200, 900),
-    ("A collector has {a} stamps at first.", "year", 100, 800),
-    ("An account holds ${a} at first.", "year", 300, 900),
+    ("The number of stamps in a collection is {a} at first.", "year", 100, 800),
+    ("The balance of an account is ${a} at first.", "year", 300, 900),
 )
 KINDS = (
     ("linear", "increasing"),
@@ -85,8 +85,10 @@ def _words_kind(rng: Random) -> Draft:
     up = way == "increasing"
     verb = "goes up" if up else "goes down"
     if shape == "linear":
-        step = rng.choice((8, 12, 15, 25, 30, 45))
-        change = f"It {verb} by {step} each {period}."
+        # Small enough that a falling amount lasts for eight steps or more.
+        step = rng.choice([n for n in (8, 12, 15, 25, 30, 45) if 8 * n <= start])
+        sign = "$" if "$" in opening else ""
+        change = f"It {verb} by {sign}{step} each {period}."
     elif rng.random() < 0.6:
         percent = rng.choice((3, 4, 6, 8, 12, 15, 20))
         change = f"It {verb} by {percent}% each {period}."
@@ -338,33 +340,38 @@ def _table_model(rng: Random) -> Draft:
 
 # -- t1, hard: a period of several units, and scaled units ---------------------------
 
-# (the sentences, the unit of time, the question, the verbs for a rise and a fall by a percent)
+# (the sentences, the unit of time, the question, the verbs for a rise and a fall by a percent,
+# the smaller unit and how many of it make one unit)
 PERIODS = (
     (
         "A lab culture of {a} cells {change} {when}.",
         "hours",
         "Which function gives the number of cells after \\(t\\) hours?",
         ("grows", "shrinks"),
+        ("minutes", 60),
     ),
     (
-        "A sample holds {a} milligrams of a substance. The amount {change} {when}.",
+        "A tank holds {a} milligrams of algae. The amount {change} {when}.",
         "days",
         "Which function gives the amount, in milligrams, after \\(t\\) days?",
         ("rises", "falls"),
+        ("hours", 24),
     ),
     (
-        "The number of followers of a new account is {a}. It {change} {when}.",
-        "months",
-        "Which function gives the number of followers after \\(t\\) months?",
+        "The number of followers of an account is {a}. It {change} {when}.",
+        "years",
+        "Which function gives the number of followers after \\(t\\) years?",
         ("grows", "drops"),
+        ("months", 12),
     ),
 )
 
 
 def _period(rng: Random) -> Draft:
-    text, unit, question, verbs = rng.choice(PERIODS)
+    text, unit, question, verbs, (small, many) = rng.choice(PERIODS)
     start = 100 * rng.randint(2, 9)
-    count = rng.choice((2, 3, 4, 5, 6))
+    # A whole number of the smaller unit goes into each change, both ways of timing alike.
+    count = rng.choice([n for n in (2, 3, 4, 5, 6) if many % n == 0])
     # Each change has its opposite among the options, and each way of timing it the other way.
     kind = rng.choice(("double", "halve", "up", "down"))
     often = rng.random() < 0.5  # ``count`` times in each unit, not once in ``count`` units
@@ -378,7 +385,7 @@ def _period(rng: Random) -> Draft:
         change = f"{verbs[0] if up else verbs[1]} by {percent}%"
         base = 1 + Fraction(percent if up else -percent, 100)
         turned = 2 - base
-    when = f"{count} times every {unit[:-1]}" if often else f"every {count} {unit}"
+    when = f"every {many // count} {small}" if often else f"every {count} {unit}"
     story = text.format(a=start, change=change, when=when)
 
     def written(b: Fraction, many: bool) -> str:
@@ -388,7 +395,8 @@ def _period(rng: Random) -> Draft:
 
     key = written(base, often)
     timed = (
-        f"This changes once every {count} {unit}. It should change {count} times every {unit[:-1]}."
+        f"This changes once every {count} {unit}. It should change {when}, which is {count} times "
+        f"every {unit[:-1]}."
         if often
         else f"This changes {count} times every {unit[:-1]}. It should change once every "
         f"{count} {unit}."
@@ -400,17 +408,20 @@ def _period(rng: Random) -> Draft:
         (written(turned, not often), f"{way} The exponent is also wrong.", "direction"),
     ]
     changes = f"{count}t" if often else f"t over {count}"
+    timing = f"A change {when} is {count} changes every {unit[:-1]}. " if often else ""
     return Draft(
         stem=[paragraph(story), paragraph(question)],
         answer=distract.choices(
             math(key),
             [(math(value), note, trap) for value, note, trap in wrong],
-            why=f"In t {unit} there are {changes} changes, and each multiplies by {_d(base)}.",
+            why=f"{timing}In t {unit} there are {changes} changes, and each multiplies by "
+            f"{_d(base)}.",
             show=lambda block: [block],
         ),
         explanation=[
             paragraph(
-                f"In t {unit} there are {changes} changes, and each multiplies by {_d(base)}:"
+                f"{timing}In t {unit} there are {changes} changes, and each multiplies by "
+                f"{_d(base)}:"
             ),
             math(key, display=True),
         ],
@@ -594,14 +605,14 @@ def _input(rng: Random) -> Draft:
             "direction",
         ),
         (
-            base + slope * value if rises else abs(base - slope * value),
+            base + slope * value if rises else base - slope * value,
             f"{value} was put in place of {into}. It is the value of {out}.",
             "start-and-rate",
         ),
     ]
     return Draft(
         stem=[paragraph(story), paragraph(question)],
-        answer=typed(at, slips),
+        answer=typed(at, slips, negative=True),
         explanation=[
             paragraph(f"Set {out} equal to {value} and solve for {into}:"),
             math(rf"{value} = {base} {'+' if rises else '-'} {slope}{into}", display=True),
@@ -873,13 +884,15 @@ def _solve_words(q: Printed, story: str) -> list[str]:
         re.escape(text).replace(re.escape("{a}"), r"\d+") for text, _, _, _ in STARTS
     )
     found = re.fullmatch(
-        rf"(?:{openings}) (?:It goes (up|down) by (\d+)(%?) each (\w+)\.|Each (\w+) it is "
+        rf"(?:{openings}) (?:It goes (up|down) by (\$?)(\d+)(%?) each (\w+)\.|Each (\w+) it is "
         r"multiplied by ([\d.]+)\.)",
         story,
     )
     if not found:
         raise ValueError(f"unknown sentence: {story!r}")
-    way, amount, percent, period, other, factor = found.groups()
+    way, dollar, amount, percent, period, other, factor = found.groups()
+    if way and bool(dollar) != ("$" in story.split(". ")[0] and not percent):
+        raise ValueError("another unit")
     unit = period or other
     if not any(unit == row[1] and story.startswith(row[0].split("{a}")[0]) for row in STARTS):
         raise ValueError("another unit of time")
@@ -933,14 +946,14 @@ def _solve_table(q: Printed, story: str, question: str):
 
 
 def _solve_period(q: Printed, story: str, question: str) -> list[str]:
-    for text, unit, asked, verbs in PERIODS:
+    for text, unit, asked, verbs, (small, many) in PERIODS:
         pattern = (
             re.escape(text)
             .replace(re.escape("{a}"), r"(\d+)")
             .replace(re.escape("{change}"), rf"(doubles|halves|(?:{verbs[0]}|{verbs[1]}) by \d+%)")
             .replace(
                 re.escape("{when}"),
-                rf"(every \d+ {unit}|\d+ times every {unit[:-1]})",
+                rf"every (\d+) ({unit}|{small})",
             )
         )
         if found := re.fullmatch(pattern, story):
@@ -949,16 +962,19 @@ def _solve_period(q: Printed, story: str, question: str) -> list[str]:
         raise ValueError(f"unknown sentence: {story!r}")
     if question != asked:
         raise ValueError("another question")
-    start, change, when = int(found[1]), found[2], found[3]
+    start, change, length = int(found[1]), found[2], int(found[3])
     if change in ("doubles", "halves"):
         factor = Fraction(2) if change == "doubles" else Fraction(1, 2)
     else:
         verb, percent = _match(r"(\w+) by N%", change).groups()
         factor = 1 + Fraction(int(percent), 100) * (1 if verb == verbs[0] else -1)
-    count = int(_match(r"\D*(\d+)\D*", when)[1])
-    often = when.endswith(f"times every {unit[:-1]}")
+    # The time from one change to the next, in the unit of t.
+    apart = Fraction(length) if found[4] == unit else Fraction(length, many)
     # Times at which a whole number of changes has passed either way of reading the sentence.
-    points = [(count * k, start * factor ** (count * count * k if often else k)) for k in (0, 1, 2)]
+    step = max(apart, 1 / apart)
+    if step.denominator != 1:
+        raise ValueError("no whole number of changes")
+    points = [(int(step * k), start * factor ** int(step * k / apart)) for k in (0, 1, 2)]
 
     def holds(tex: str) -> bool:
         expr = mathread.read_expr(tex)
@@ -1235,8 +1251,8 @@ def _curve(q) -> str:
     """s06: the equation that takes every point."""
     _asked(
         q,
-        r"Which equation best models the data, where \\\(x\\\) is the time in tenths of a second "
-        r"and \\\(y\\\) is the height in decimeters\?",
+        r"Which equation best models the data, where \\\(x\\\) is the horizontal distance in feet "
+        r"and \\\(y\\\) is the height in inches\?",
     )
     points = _plot(q)[0]
 

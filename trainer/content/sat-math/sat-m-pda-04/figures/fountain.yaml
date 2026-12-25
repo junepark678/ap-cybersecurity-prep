@@ -1,10 +1,10 @@
 schema_version: 1
-id: ball
+id: fountain
 kind: scatterplot
 scale: 8
-title: Height of a launched ball
-x_label: Time (tenths of a second)
-y_label: Height (decimeters)
+title: Jet of water from a fountain
+x_label: Horizontal distance (feet)
+y_label: Height (inches)
 x: {min: 0, max: 8, step: 1}
 y: {min: 0, max: 36, step: 2}
 points:

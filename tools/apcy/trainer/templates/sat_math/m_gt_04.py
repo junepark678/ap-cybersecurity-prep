@@ -30,6 +30,7 @@ from apcy.trainer.template import (
 )
 from apcy.trainer.templates.sat_math._measure import (
     SECONDS,
+    asks,
     drawn,
     exact,
     exact_options,
@@ -280,7 +281,8 @@ def _expanded(rng: Random, factor: int) -> Draft:
         slips.append(
             (
                 factor * r * r,
-                f"The equation was not divided by {factor} first.",
+                f"This is {factor} times the radius squared. Divide every term by {factor} "
+                "first, then take the root.",
                 "radius-mixed",
             )
         )
@@ -840,15 +842,34 @@ def _area(q: Printed) -> str:
 
 
 CHECKS = {
-    "s01": _inscribed,
-    "s02": _tangent,
+    "s01": asks(
+        r"In the figure, \(O\) is the center of the circle. What is the value of \(x\)?",
+        _inscribed,
+    ),
+    "s02": asks(
+        r"In the figure, \(PT\) is tangent to the circle with center \(O\) at point "
+        r"\(T\). What is the value of \(x\)?",
+        _tangent,
+    ),
     "s03": _slope,
     "s04": _cosine,
-    "s05": _diameter,
+    "s05": asks(
+        "Which equation represents the circle?",
+        _diameter,
+    ),
     "s06": _inside,
-    "s07": _moved,
-    "s08": _share,
-    "s09": _area,
+    "s07": asks(
+        "Which equation represents the new circle?",
+        _moved,
+    ),
+    "s08": asks(
+        "What fraction of the area of the circle is the sector?",
+        _share,
+    ),
+    "s09": asks(
+        r"What is the value of \(k\)?",
+        _area,
+    ),
 }
 
 

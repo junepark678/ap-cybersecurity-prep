@@ -209,8 +209,8 @@ items:
     check: {kind: machine, hook: 'sat_math.m_gt_03:s08'}
   - id: sat-m-gt-03-s09
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 70
     tags: {lo: [], code: null}
     passage: null
     stem:

@@ -32,6 +32,7 @@ from apcy.trainer.template import (
 )
 from apcy.trainer.templates.sat_math._measure import (
     SECONDS,
+    asks,
     drawn,
     exact,
     exact_options,
@@ -234,9 +235,20 @@ def _root_sides(rng: Random) -> Draft:
             why=rule,
             show=lambda block: [block],
         ),
-        explanation=[paragraph(rule), math(key, display=True)]
-        if area
-        else [paragraph(rule), math(rf"\sqrt{{{right}}}", display=True)],
+        explanation=[
+            paragraph(rule),
+            math(
+                f"{one}^2 {'+' if hyp else '-'} {two}^2 = {one * one} {'+' if hyp else '-'} "
+                f"{two * two} = {right}",
+                display=True,
+            ),
+            paragraph(
+                "That is the area of the square."
+                if area
+                else "The length is the square root of that:"
+            ),
+            *([] if area else [math(rf"\sqrt{{{right}}}", display=True)]),
+        ],
         identity=f"root {one} {two} {hyp} {area}",
     )
 
@@ -274,11 +286,13 @@ def _special(rng: Random) -> Draft:
     three = (WRONG_FAMILY.format(3, "30-60-90"), "special-mixed")
     two = (WRONG_FAMILY.format(2, "45-45-90"), "special-mixed")
     iso = "isosceles right triangle"
+    root2, root3 = r"\sqrt{2}", r"\sqrt{3}"
     half = "right triangle with acute angles of 30° and 60°"
     forms = _forms(m)
     if key == "two":
         story = f"Each leg of an {iso} has length {m}."
         question = "What is the length of the hypotenuse?"
+        work = rf"{m} \cdot {root2} = {forms[key]}"
         why = LEG
         notes = {
             "one": ("This is a leg. The hypotenuse is the longest side.", "special-mixed"),
@@ -291,6 +305,7 @@ def _special(rng: Random) -> Draft:
         if case == "iso":
             story = rf"The hypotenuse of an {iso} has length \({forms['two']}\)."
             question = "What is the length of each leg?"
+            work = rf"\frac{{{forms['two']}}}{{{root2}}} = {m}"
             notes = {
                 "two": ("This is the hypotenuse. A leg is shorter.", "special-mixed"),
                 "three": three,
@@ -302,6 +317,7 @@ def _special(rng: Random) -> Draft:
         elif case == "hyp":
             story = f"A {half} has a hypotenuse of length {2 * m}."
             question = "What is the length of its shorter leg?"
+            work = rf"\frac{{{2 * m}}}{{2}} = {m}"
             notes = {
                 "two": two,
                 "three": ("This is the longer leg.", "special-mixed"),
@@ -310,6 +326,7 @@ def _special(rng: Random) -> Draft:
         else:
             story = rf"The longer leg of a {half} has length \({forms['three']}\)."
             question = "What is the length of its shorter leg?"
+            work = rf"\frac{{{forms['three']}}}{{{root3}}} = {m}"
             notes = {
                 "two": two,
                 "three": ("This is the longer leg itself.", "special-mixed"),
@@ -320,8 +337,10 @@ def _special(rng: Random) -> Draft:
         why = THIRTY
         if case == "short":
             story = f"The shorter leg of a {half} has length {m}."
+            work = rf"{m} \cdot {root3} = {forms[key]}"
         else:
             story = f"A {half} has a hypotenuse of length {2 * m}."
+            work = rf"\frac{{{2 * m}}}{{2}} \cdot {root3} = {forms[key]}"
         question = "What is the length of its longer leg?"
         notes = {
             "one": (
@@ -338,7 +357,9 @@ def _special(rng: Random) -> Draft:
         why = THIRTY
         if case == "short":
             story = f"The shorter leg of a {half} has length {m}."
+            work = rf"2 \cdot {m} = {2 * m}"
         else:
+            work = rf"2 \cdot \frac{{{forms['three']}}}{{{root3}}} = {2 * m}"
             story = rf"The longer leg of a {half} has length \({forms['three']}\)."
         question = "What is the length of its hypotenuse?"
         notes = {
@@ -349,42 +370,81 @@ def _special(rng: Random) -> Draft:
     return Draft(
         stem=[paragraph(story), paragraph(question)],
         answer=_four(m, key, notes, why),
-        explanation=[paragraph(why), math(forms[key], display=True)],
+        explanation=[paragraph(why), math(work, display=True)],
         identity=f"special {m} {key} {story}",
     )
 
 
 def _equilateral(rng: Random) -> Draft:
+    """Side to height or back, with the root on the given side or on the asked one: the four
+    options stay the same four forms, and each is the key equally often."""
     m = rng.randint(2, 14)
-    forms = _forms(m)
+    forms = {
+        "root": rf"{m}\sqrt{{3}}",
+        "two": str(2 * m),
+        "three": str(3 * m),
+        "both": rf"{2 * m}\sqrt{{3}}",
+    }
     why = (
-        "The height cuts an equilateral triangle into two 30-60-90 triangles with shorter leg "
-        "half a side."
+        "The height cuts an equilateral triangle into two 30-60-90 triangles. Half a side is the "
+        "shorter leg, and the height is that times the square root of 3."
     )
-    if rng.random() < 0.5:
-        story = f"An equilateral triangle has sides of length {2 * m}."
-        question = "What is the height of the triangle?"
-        key = "three"
+    itself = "This is the height itself. A side is longer."
+    half = "This is half a side."
+    given, key = rng.choice(
+        (("two", "root"), ("root", "two"), ("both", "three"), ("three", "both"))
+    )
+    if key == "root":
         notes = {
-            "one": ("This is half a side. The height is the longer leg.", "special-mixed"),
-            "two": (WRONG_FAMILY.format(2, "45-45-90"), "special-mixed"),
-            "double": ("The height is shorter than a side.", "special-mixed"),
+            "two": "This is the side itself. The height is shorter.",
+            "three": "Half a side was multiplied by 3, not by the square root of 3.",
+            "both": "The whole side was used. Only half a side is the shorter leg.",
         }
+        work = rf"\frac{{{forms['two']}}}{{2}} \cdot \sqrt{{3}} = {forms['root']}"
+    elif key == "two":
+        notes = {
+            "root": itself,
+            "three": "This multiplies the height by the square root of 3. Divide to get half a "
+            "side.",
+            "both": "This doubles the height. Double the shorter leg, which is half a side.",
+        }
+        work = rf"2 \cdot \frac{{{forms['root']}}}{{\sqrt{{3}}}} = {forms['two']}"
+    elif key == "three":
+        notes = {
+            "root": half,
+            "two": "This divides the side by the square root of 3. Halve it, then multiply.",
+            "both": "This is the side itself. The height is shorter.",
+        }
+        work = rf"\frac{{{forms['both']}}}{{2}} \cdot \sqrt{{3}} = {forms['three']}"
     else:
-        story = rf"The height of an equilateral triangle is \({forms['three']}\)."
-        question = "What is the length of one of its sides?"
-        key = "double"
         notes = {
-            "one": ("This is half a side.", "wrong-quantity"),
-            "two": (WRONG_FAMILY.format(2, "45-45-90"), "special-mixed"),
-            "three": ("This is the height itself. A side is longer.", "special-mixed"),
+            "root": half,
+            "two": "This divides the height by 3. Half a side is the height over the square root "
+            "of 3.",
+            "three": itself,
         }
+        work = rf"2 \cdot \frac{{{forms['three']}}}{{\sqrt{{3}}}} = {forms['both']}"
+    if given in ("two", "both"):
+        story = f"An equilateral triangle has sides of length {_shown(forms[given])}."
+        question = "What is the height of the triangle?"
+    else:
+        story = f"The height of an equilateral triangle is {_shown(forms[given])}."
+        question = "What is the length of one of its sides?"
     return Draft(
         stem=[paragraph(story), paragraph(question)],
-        answer=_four(m, key, notes, why),
-        explanation=[paragraph(why), math(forms[key], display=True)],
+        answer=distract.choices(
+            math(forms[key]),
+            [(math(forms[name]), note, "special-mixed") for name, note in notes.items()],
+            why=why,
+            show=lambda block: [block],
+        ),
+        explanation=[paragraph(why), math(work, display=True)],
         identity=f"equilateral {m} {key}",
     )
+
+
+def _shown(length: str) -> str:
+    return rf"\({length}\)" if "sqrt" in length else length
 
 
 # -- t1, hard: areas -----------------------------------------------------------------
@@ -930,14 +990,15 @@ def _solve_special(q: Printed, story: str, question: str) -> list[str]:
 
 def _solve_equilateral(q: Printed, story: str, question: str):
     steep = _m.sin(_m.radians(60))
-    if found := re.fullmatch(r"An equilateral triangle has sides of length (\d+)\.", story):
+    wrapped = rf"(?:\\\()?{LENGTH}(?:\\\))?"
+    if found := re.fullmatch(rf"An equilateral triangle has sides of length {wrapped}\.", story):
         if question != "What is the height of the triangle?":
             raise ValueError("another question")
-        return _close(q, int(found[1]) * steep)
+        return _close(q, _value(found[1]) * steep)
     if found := re.fullmatch(r"An equilateral triangle has a perimeter of (\d+)\.", story):
         side = int(found[1]) / 3
         return _area_over_root(side, question)
-    found = _match(r"The height of an equilateral triangle is \\\((\d+\\sqrt\{3\})\\\)\.", story)
+    found = _match(rf"The height of an equilateral triangle is {wrapped}\.", story)
     side = _value(found[1]) / steep
     if question == "What is the length of one of its sides?":
         return _close(q, side)
@@ -1221,11 +1282,26 @@ CHECKS = {
     "s01": _sine_of_p,
     "s02": _altitude,
     "s03": _facing,
-    "s04": _wire,
-    "s05": _rod,
-    "s06": _isosceles_hand,
-    "s07": _ramp,
-    "s08": _around,
+    "s04": asks(
+        "How many meters of wire are used in all?",
+        _wire,
+    ),
+    "s05": asks(
+        "What is the length, in inches, of the longest straight rod that fits inside the box?",
+        _rod,
+    ),
+    "s06": asks(
+        "What is the area of the triangle?",
+        _isosceles_hand,
+    ),
+    "s07": asks(
+        "What is the length of the ramp, in feet?",
+        _ramp,
+    ),
+    "s08": asks(
+        "What is the perimeter of the triangle?",
+        _around,
+    ),
     "s09": _cos_of_other,
 }
 

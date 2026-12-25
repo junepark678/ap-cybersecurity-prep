@@ -83,21 +83,22 @@ items:
     stem:
       - type: figure
         src: figures/cars.svg
-        sha256: 563b09ece4c6b24d8cf4e952f3605e1a3ecfa246ad32ed198b2ccb8e610dd902
+        sha256: 0f7ea29e9f74e9c1612cd8f4b27fcbb2039ac1d066cad133a007f33f37098af6
         alt: 'Scatterplot of the price of used scooters against their age, with a line of best fit.'
-        long_description: 'Age runs from 0 to 8 years and price from 0 to 26 hundred dollars. The points are (1, 24), (2, 18), (3, 18), (4, 18), (5, 12), (6, 14) and (7, 8). The line of best fit passes through (0, 24) and (8, 8).'
+        long_description: 'Age runs from 0 to 8 years and price from 0 to 26 hundred dollars. The points are (1, 24), (2, 16), (3, 18), (4, 18), (5, 16), (6, 14) and (7, 6). The line of best fit passes through (0, 24) and (8, 8).'
       - {type: paragraph, text: 'How many of the data points lie above the line of best fit?'}
     answer:
       kind: numeric
-      accept: ['3']
+      accept: ['4']
       tolerance: null
       entry: sat
       unit: null
       near:
-        - {value: '4', feedback: 'The point at 3 years lies on the line, not above it.'}
+        - {value: '5', feedback: 'The point at 3 years lies on the line, not above it.'}
+        - {value: '2', trap: direction, feedback: 'This counts the points below the line.'}
         - {value: '7', feedback: '7 is the number of all the points.'}
     explanation:
-      - {type: paragraph, text: 'The points at 1, 4 and 6 years are above the line. The one at 3 years is on it, and the other three are below.'}
+      - {type: paragraph, text: 'The points at 1, 4, 5 and 6 years are above the line. The one at 3 years is on it, and the other two are below.'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_04:s04'}
   - id: sat-m-pda-04-s05
@@ -112,20 +113,20 @@ items:
         sha256: b4633d10de4d3573c42a1dc310f990ddd29b82d1dc51dda487661a04fb9d3070
         alt: 'Scatterplot of test score against hours studied, with a line of best fit.'
         long_description: 'The points are (1, 55), (2, 50), (3, 65), (4, 60), (5, 75), (6, 70), (7, 70), (8, 90) and (9, 85). The line of best fit passes through (0, 45) and (10, 95).'
-      - {type: paragraph, text: 'For the student who studied 6 hours, what is the actual score minus the score predicted by the line?'}
+      - {type: paragraph, text: 'For the student who studied 5 hours, what is the actual score minus the score predicted by the line?'}
     answer:
       kind: numeric
-      accept: ['-5']
+      accept: ['5']
       tolerance: null
       entry: sat
       unit: null
       near:
-        - {value: '5', trap: direction, feedback: 'This is predicted minus actual. The actual score is below the line, so the difference is negative.'}
-        - {value: '75', feedback: '75 is the predicted score. Subtract it from the actual score of 70.'}
-        - {value: '70', feedback: '70 is the actual score. Subtract the predicted 75 from it.'}
+        - {value: '-5', trap: direction, feedback: 'This is predicted minus actual. The actual score is above the line, so the difference is positive.'}
+        - {value: '70', feedback: '70 is the predicted score. Subtract it from the actual score of 75.'}
+        - {value: '75', feedback: '75 is the actual score. Subtract the predicted 70 from it.'}
     explanation:
-      - {type: paragraph, text: 'The point is at 70 and the line is at 75:'}
-      - {type: math-display, tex: '70 - 75 = -5'}
+      - {type: paragraph, text: 'The point is at 75 and the line is at 70:'}
+      - {type: math-display, tex: '75 - 70 = 5'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_04:s05'}
   - id: sat-m-pda-04-s06
@@ -136,11 +137,11 @@ items:
     passage: null
     stem:
       - type: figure
-        src: figures/ball.svg
-        sha256: 59b631a4b7d39a69942f0367d3eac6cb5ebb5f0adff2338e1462b009b563e608
-        alt: 'Scatterplot of the height of a launched ball against time.'
-        long_description: 'Time runs from 0 to 8 tenths of a second and height from 0 to 36 decimeters. The points are (0, 0), (1, 14), (2, 24), (3, 30), (4, 32), (5, 30), (6, 24), (7, 14) and (8, 0).'
-      - {type: paragraph, text: 'Which equation best models the data, where \(x\) is the time in tenths of a second and \(y\) is the height in decimeters?'}
+        src: figures/fountain.svg
+        sha256: 6f1a7cf8ff10d8d19b613b31026a2cdda1770e4a88b856bbb43d0d3907fe6e6e
+        alt: 'Scatterplot of the height of a jet of water against horizontal distance.'
+        long_description: 'Horizontal distance runs from 0 to 8 feet and height from 0 to 36 inches. The points are (0, 0), (1, 14), (2, 24), (3, 30), (4, 32), (5, 30), (6, 24), (7, 14) and (8, 0).'
+      - {type: paragraph, text: 'Which equation best models the data, where \(x\) is the horizontal distance in feet and \(y\) is the height in inches?'}
     answer:
       kind: choice
       order: shuffle

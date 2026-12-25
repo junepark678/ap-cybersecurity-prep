@@ -155,7 +155,7 @@ items:
     tags: {lo: [], code: null}
     passage: null
     stem:
-      - {type: paragraph, text: 'To learn what residents of a city think of its parks, a student stands at the gate of one park on Saturday mornings and picks every fifth visitor through a random starting number. There are 300 answers.'}
+      - {type: paragraph, text: 'To learn what residents of a city think of its parks, a student stands at the gate of one park on Saturday mornings and asks every fifth visitor, starting from one chosen at random. There are 300 answers.'}
       - {type: paragraph, text: 'What is the largest group the answers can reasonably describe?'}
     answer:
       kind: choice
@@ -163,7 +163,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: 'Saturday morning visitors to that park'}], feedback: 'Only they could be picked. The random start makes the pick fair among them.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'All residents of the city'}], trap: overgeneralized, feedback: 'Residents who do not visit that park on Saturdays had no chance to be picked.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'All visitors to parks in the city'}], trap: overgeneralized, feedback: 'Visitors to other parks, and on other days, could not be picked.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'All visitors to that park'}], trap: overgeneralized, feedback: 'People who visit the park only at other times had no chance to be picked.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'Only the 300 people who answered'}], trap: randomness-mixed, feedback: 'A random pick among the visitors lets the answers speak for those visitors.'}
     explanation:
       - {type: paragraph, text: 'A random pick speaks only for those who had a chance of being picked.'}

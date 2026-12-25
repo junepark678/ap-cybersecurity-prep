@@ -175,20 +175,20 @@ items:
     tags: {lo: [], code: null}
     passage: null
     stem:
-      - {type: paragraph, text: 'A rectangle is changed by making its length 20% greater and its width 20% smaller.'}
+      - {type: paragraph, text: 'A rectangle is changed by making its length 50% greater and its width 20% smaller.'}
       - {type: paragraph, text: 'The area of the new rectangle is what percent of the area of the old one?'}
     answer:
       kind: numeric
-      accept: ['96']
+      accept: ['120']
       tolerance: null
       entry: sat
       unit: null
       near:
-        - {value: '100', trap: wrong-scaling, feedback: 'The two changes do not cancel. The 20% taken off the width is taken from the longer rectangle.'}
-        - {value: '4', trap: wrong-measure, feedback: '4% is how much smaller the area is. The question asks what percent the new area is of the old.'}
-        - {value: '64', trap: wrong-scaling, feedback: 'Both lengths were made smaller. The length grew.'}
+        - {value: '130', trap: wrong-scaling, feedback: 'The percents were added and taken off. The 20% comes off a rectangle that is already longer.'}
+        - {value: '20', trap: wrong-measure, feedback: '20% is how much greater the area is. The question asks what percent the new area is of the old.'}
+        - {value: '180', trap: wrong-scaling, feedback: 'Both lengths were made greater. The width got smaller.'}
     explanation:
-      - {type: paragraph, text: 'The new area is 1.2 times 0.8 times the old area:'}
-      - {type: math-display, tex: '1.2 \cdot 0.8 = 0.96'}
+      - {type: paragraph, text: 'The new area is 1.5 times 0.8 times the old area:'}
+      - {type: math-display, tex: '1.5 \cdot 0.8 = 1.2'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_01:s08'}

@@ -64,7 +64,7 @@ items:
       near:
         - {value: '6', trap: wrong-base, feedback: '6 is the percent of all employees who work in the office and cycle. The question asks what percent of the office that is.'}
         - {value: '15', trap: wrong-base, feedback: '6 was divided by 40, the share of the warehouse. The office has 60% of the employees.'}
-        - {value: '12', trap: added-percents, feedback: 'This takes 30% away from 18% as if both were percents of the same group. 30% of the warehouse is 12% of everyone.'}
+        - {value: '12', trap: wrong-base, feedback: '12 is the percent of all employees who work in the warehouse and cycle. Take it from 18, then compare with the office.'}
     explanation:
       - {type: paragraph, text: 'Take 100 employees. 40 work in the warehouse, and 30% of 40 is 12 cyclists. That leaves 18 - 12 = 6 cyclists among the 60 in the office:'}
       - {type: math-display, tex: '\frac{6}{60} = 10\%'}

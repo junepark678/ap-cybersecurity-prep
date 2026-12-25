@@ -31,6 +31,7 @@ from apcy.trainer.template import (
 )
 from apcy.trainer.templates.sat_math._measure import (
     SECONDS,
+    asks,
     drawn,
     exact,
     exact_options,
@@ -211,7 +212,7 @@ def _compared_side(rng: Random) -> Draft:
             {
                 "width": Fraction(area - more, 2),
                 "length": Fraction(area + more, 2),
-                "perimeter": area,
+                "perimeter": 2 * area,
             }[ask],
             "This treats the area as if the two sides added to it. They multiply to it.",
             "wrong-measure",
@@ -286,6 +287,11 @@ def _could_be(area, volume) -> bool:
     return 300 * volume**2 <= area**3 <= 4000 * volume**2
 
 
+def _power(k: Fraction, times: int) -> str:
+    shown = _d(k)
+    return rf"\left({shown}\right)^{times}" if "frac" in shown else f"{shown}^{times}"
+
+
 def _similar(rng: Random) -> Draft:
     solids = rng.choice(("boxes", "bottles", "vases", "pyramids"))
     small, large = rng.choice(((2, 3), (1, 2), (3, 4), (2, 5), (1, 3), (3, 5)))
@@ -328,7 +334,7 @@ def _similar(rng: Random) -> Draft:
                 f"Volumes are in the ratio {v2} to {v1}, so lengths are in its cube root, "
                 f"{_d(k)}. Areas take that factor twice:"
             ),
-            math(rf"{a1} \cdot {_d(k)}^2 = {a2}", display=True),
+            math(rf"{a1} \cdot {_power(k, 2)} = {a2}", display=True),
         ]
     else:
         story = (
@@ -359,7 +365,7 @@ def _similar(rng: Random) -> Draft:
                 f"Areas are in the ratio {a2} to {a1}, so lengths are in its square root, "
                 f"{_d(k)}. Volumes take that factor three times:"
             ),
-            math(rf"{v1} \cdot {_d(k)}^3 = {v2}", display=True),
+            math(rf"{v1} \cdot {_power(k, 3)} = {v2}", display=True),
         ]
     return Draft(
         stem=[paragraph(story), paragraph(question)],
@@ -394,7 +400,11 @@ def _box(rng: Random) -> Draft:
     question = f"What is its volume, in cubic {unit}?"
     key = a * b * c
     slips = [
-        (a * b + c, "Only two of the lengths were multiplied.", "wrong-measure"),
+        (
+            a * b,
+            "This is the area of the bottom. Only two of the lengths were multiplied.",
+            "wrong-measure",
+        ),
         (a + b + c, "The lengths were added. A volume multiplies all three.", "wrong-measure"),
         (
             2 * (a * b + a * c + b * c),
@@ -1175,11 +1185,23 @@ def _stretched(q: Printed) -> str:
 CHECKS = {
     "s01": _floor,
     "s03": _fence,
-    "s04": _two_cans,
+    "s04": asks(
+        "How does the volume of the second can compare with the volume of the first?",
+        _two_cans,
+    ),
     "s05": _glued,
-    "s06": _tube,
-    "s07": _patio,
-    "s08": _stretched,
+    "s06": asks(
+        "What fraction of the volume of the tube do the balls take up?",
+        _tube,
+    ),
+    "s07": asks(
+        r"Which equation can be used to find the width \(x\), in feet?",
+        _patio,
+    ),
+    "s08": asks(
+        "The area of the new rectangle is what percent of the area of the old one?",
+        _stretched,
+    ),
 }
 
 

@@ -103,6 +103,17 @@ def question(q: Printed) -> str:
     return plain_text(q.stem[-1:])
 
 
+def asks(line: str, check: Callable) -> Callable:
+    """The check of a hand-written question, refused when its last line is another question."""
+
+    def checked(q):
+        if plain_text(q.stem[-1:]) != line:
+            raise ValueError(f"another question: {plain_text(q.stem[-1:])!r}")
+        return check(q)
+
+    return checked
+
+
 def walk(gap: Callable[[float], float], low: float, high: float) -> float:
     """The point between low and high where gap changes sign, found by halving."""
     below = gap(low) < 0

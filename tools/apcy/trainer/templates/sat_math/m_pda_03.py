@@ -347,7 +347,7 @@ def _greatest(rng: Random) -> Draft:
             None,
         ),
         (
-            5 * mean - 10,
+            5 * mean - (10 if different else 4),
             "The median was not used. The third number in order must be the median.",
             "center-mixed",
         ),
@@ -358,8 +358,8 @@ def _greatest(rng: Random) -> Draft:
             "wrong-count",
         ),
         (
-            5 * mean - 3 - median,
-            "The fourth number also has to be at least the median.",
+            5 * mean - (3 if different else 2) - median,
+            "This leaves out the fourth number in order. It has to be at least the median too.",
             None,
         ),
     ]
@@ -433,13 +433,19 @@ def _expand(rows) -> list[int]:
 @picks
 def _mode_or_range(rng: Random) -> Draft:
     text, values, counts, noun = rng.choice(COUNTED)
-    rows = _rows(rng, 5, rng.choice((0, 1)))
+    asks_mode = rng.random() < 0.5
+    if asks_mode:
+        rows = _rows(rng, 5, rng.choice((0, 1)))
+    else:
+        # Rows of other lengths and with gaps, or every range would be the same number.
+        found = sorted(rng.sample(range(1, 10), rng.choice((4, 5, 6))))
+        rows = [(value, rng.randint(1, 9)) for value in found]
     top = max(c for _, c in rows)
     if [c for _, c in rows].count(top) != 1:
         raise Reject("one mode")
     mode = next(v for v, c in rows if c == top)
     spread = rows[-1][0] - rows[0][0]
-    if rng.random() < 0.5:
+    if asks_mode:
         if mode == top or mode == rows[2][0]:
             raise Reject("the mode must differ from its count and the middle row")
         question = f"What is the mode of the numbers of {noun}?"
@@ -472,8 +478,17 @@ def _mode_or_range(rng: Random) -> Draft:
                 f"This is the largest number of {noun}. Take away the smallest.",
                 "center-mixed",
             ),
+            (
+                len(rows) - 1,
+                "This goes by the number of rows. The range is the largest value minus the "
+                "smallest.",
+                "center-mixed",
+            ),
         ]
-        why = [paragraph(f"The values run from {rows[0][0]} to {rows[-1][0]}.")]
+        why = [
+            paragraph(f"The values run from {rows[0][0]} to {rows[-1][0]}:"),
+            math(f"{rows[-1][0]} - {rows[0][0]} = {spread}", display=True),
+        ]
     return Draft(
         stem=[paragraph(text), _sheet(values, counts, rows), paragraph(question)],
         answer=typed(key, slips, minimum=1),

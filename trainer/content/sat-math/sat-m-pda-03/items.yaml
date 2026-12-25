@@ -125,7 +125,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: '36'}], feedback: 'The 20th and 21st times both lie between 30 and 39 minutes, and so does the median.'}
         - {id: b, correct: false, content: [{type: paragraph, text: '44'}], trap: not-sorted, feedback: 'This lies in the middle row. The median is the middle runner, and most runners are in the first two rows.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: '24'}], trap: center-mixed, feedback: 'This lies in the row with the most runners. Only 14 of the 40 are there, fewer than half.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: '24'}], trap: count-or-value, feedback: 'This lies in the row with the most runners. Only 14 of the 40 are there, fewer than half.'}
         - {id: d, correct: false, content: [{type: paragraph, text: '20'}], trap: count-or-value, feedback: '20 is the place of a middle runner, not a time in the row that place falls in.'}
     explanation:
       - {type: paragraph, text: 'With 40 times the median is halfway between the 20th and 21st. The first row holds places 1 to 14 and the second holds 15 to 25, so both are in the second row.'}

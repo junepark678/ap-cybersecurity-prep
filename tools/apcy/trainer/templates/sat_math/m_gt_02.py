@@ -887,10 +887,17 @@ def _proportion(rng: Random) -> Draft:
     ab = ad + db
     find_bc = rng.random() < 0.5
     whole_given = rng.random() < 0.5
-    times = rng.randint(1, 4)
-    other = times * (ad if find_bc else ab)
-    if other < 4 or other in (ad, db, ab):
+    other = rng.randint(12, 90)
+    if other in (ad, db, ab):
         raise Reject("a length of its own")
+    # A whole x under one option only would show the key without the triangles.
+    if any(
+        other * top % bottom == 0
+        for top in (ad, db, ab)
+        for bottom in (ad, db, ab)
+        if top != bottom
+    ):
+        raise Reject("an option with a whole answer")
     side = f"AB = {ab}" if whole_given else f"DB = {db}"
     printed = f"DE = {other}" if find_bc else f"BC = {other}"
     asked = "BC" if find_bc else "DE"
