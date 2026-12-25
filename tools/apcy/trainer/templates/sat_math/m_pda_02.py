@@ -397,20 +397,33 @@ CHAIN = (20, 25, 30, 40, 50, 60, 75, 80, 120, 125, 140, 150, 160)
 
 
 def _chain(rng: Random) -> Draft:
+    # The other coefficient is the difference half the time, when it is the smaller one, so
+    # that the size of a number does not tell which is the product.
+    smaller = rng.random() < 0.5
     p, q = rng.sample(CHAIN, 2)
     product = Fraction(p * q, 10_000)
     difference = Fraction(abs(p - q), 100)
     total = Fraction(p + q, 100)
-    other = difference if difference < product and rng.random() < 0.8 else total
+    if smaller and difference >= product:
+        raise Reject("a difference smaller than the product")
+    other = difference if smaller else total
     if product == 1 or other == 1:
         raise Reject("no coefficient of one")
-    names = "a", "b", "c"
-    story = (
-        rf"The number \(a\) is {p}% of the number \(b\), and \(b\) is {q}% of the number "
-        r"\(c\)."
-    )
-    forward = rng.random() < 0.5
-    asked, given = (names[0], names[2]) if forward else (names[2], names[0])
+    # The chain runs from a down to c or from c down to a, and either end is asked for, so
+    # that the letter in the options does not tell whether to multiply or to divide.
+    top, bottom = rng.choice((("a", "c"), ("c", "a")))
+    if top == "a":
+        story = (
+            rf"The number \(a\) is {p}% of the number \(b\), and \(b\) is {q}% of the number "
+            r"\(c\)."
+        )
+    else:
+        story = (
+            rf"The number \(b\) is {q}% of the number \(a\), and \(c\) is {p}% of the number "
+            r"\(b\)."
+        )
+    forward = rng.random() < 0.5  # the end of the chain is asked for in terms of its start
+    asked, given = (top, bottom) if forward else (bottom, top)
     question = rf"Which expression gives \({asked}\) in terms of \({given}\)?"
 
     def times(x: Fraction) -> str:
@@ -421,8 +434,7 @@ def _chain(rng: Random) -> Draft:
 
     right, turned = (times, over) if forward else (over, times)
     mixed = (
-        "The two percents were added. The first is a percent of b and the second of c, so they "
-        "multiply."
+        "The two percents were added. One percent is taken of a percent, so they multiply."
         if other == total
         else "The two percents were subtracted. A percent of a percent multiplies."
     )
@@ -430,31 +442,37 @@ def _chain(rng: Random) -> Draft:
         (right(other), mixed, "added-percents"),
         (
             turned(product),
-            "This goes the wrong way. a comes from c by multiplying by the two decimals in turn, "
-            "and c comes back by dividing."
+            f"This goes the wrong way. {top} comes from {bottom} by multiplying by the two "
+            f"decimals in turn, and {bottom} comes back by dividing."
             if forward
-            else "This goes the wrong way. a is c times both decimals, so c is a divided by them.",
+            else f"This goes the wrong way. {top} is {bottom} times both decimals, so {bottom} is "
+            f"{top} divided by them.",
             "wrong-base",
         ),
         (turned(other), "The percents were combined wrongly and used the wrong way round.", None),
     ]
     key = right(product)
     steps = [
-        paragraph(rf"Take one step at a time: \(b\) is \({_d(Fraction(q, 100))}c\), so"),
-        math(rf"a = {_d(Fraction(p, 100))} \cdot {_d(Fraction(q, 100))}c = {_d(product)}c", True),
+        paragraph(rf"Take one step at a time: \(b\) is \({_d(Fraction(q, 100))}{bottom}\), so"),
+        math(
+            rf"{top} = {_d(Fraction(p, 100))} \cdot {_d(Fraction(q, 100))}{bottom} "
+            rf"= {_d(product)}{bottom}",
+            True,
+        ),
     ]
     if not forward:
-        steps.append(paragraph(rf"To get \(c\) from \(a\), divide by {_d(product)}."))
+        steps.append(paragraph(rf"To get \({bottom}\) from \({top}\), divide by {_d(product)}."))
     return Draft(
         stem=[paragraph(story), paragraph(question)],
         answer=distract.choices(
             math(key),
             [(math(value), feedback, trap) for value, feedback, trap in wrong],
-            why=rf"b is {_d(Fraction(q, 100))} of c, and a is {_d(Fraction(p, 100))} of that.",
+            why=rf"b is {_d(Fraction(q, 100))} of {bottom}, and "
+            rf"{top} is {_d(Fraction(p, 100))} of that.",
             show=lambda block: [block],
         ),
         explanation=steps,
-        identity=f"chain {p} {q} {asked}",
+        identity=f"chain {p} {q} {top} {asked}",
     )
 
 
@@ -938,20 +956,34 @@ def _solve_greater(story: str, question: str) -> Fraction:
 
 
 def _solve_chain(q: Printed, story: str, question: str) -> list[str]:
-    p, q_percent = _match(
-        r"The number \\\(a\\\) is N% of the number \\\(b\\\), and \\\(b\\\) is N% of "
-        r"the number \\\(c\\\)\.",
+    found = re.fullmatch(
+        r"The number \\\(([abc])\\\) is (\d+)% of the number \\\(([abc])\\\), and "
+        r"\\\(([abc])\\\) is (\d+)% of the number \\\(([abc])\\\)\.",
         story,
-    ).groups()
+    )
+    if not found:
+        raise ValueError(f"unknown sentence: {story!r}")
+    one, first, of_one, two, second, of_two = found.groups()
+    # Each sentence says one number in terms of another. The end that no sentence gives is where
+    # the chain starts.
+    said = {one: (Fraction(int(first), 100), of_one), two: (Fraction(int(second), 100), of_two)}
+    bottom = set("abc") - set(said)
+    if len(said) != 2 or len(bottom) != 1:
+        raise ValueError("not a chain")
+    bottom = bottom.pop()
     asked, given = _match(
         r"Which expression gives \\\(([ac])\\\) in terms of \\\(([ac])\\\)\?", question
     ).groups()
-    if asked == given:
-        raise ValueError("one letter in terms of itself")
-    points = []
-    for c in (100, 340):
-        b = Fraction(c) * _f(q_percent) / 100
-        points.append({"c": Fraction(c), "a": b * _f(p) / 100})
+    if asked == given or bottom not in (asked, given):
+        raise ValueError("not the two ends of the chain")
+
+    def value(name: str, start: int) -> Fraction:
+        if name == bottom:
+            return Fraction(start)
+        share, other = said[name]
+        return share * value(other, start)
+
+    points = [{name: value(name, start) for name in "abc"} for start in (100, 340)]
 
     def holds(tex: str) -> bool:
         expr = mathread.read_expr(tex)
