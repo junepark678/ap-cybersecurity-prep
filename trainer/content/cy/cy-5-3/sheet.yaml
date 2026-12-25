@@ -1,0 +1,41 @@
+schema_version: 1
+skill: cy-5-3
+rev: 1
+title: "Encrypting Stored Files"
+minutes: 6
+key_idea:
+  - {type: paragraph, text: "To judge a protected file, ask who can still read it, who can still use it, and where the key is. Ciphertext without the key stays private; losing the sole copy costs availability; a password stored beside the file protects nothing."}
+  - {type: paragraph, text: "Encryption turns plaintext into ciphertext by an algorithm and a key; decryption reverses it. Symmetric: one shared key. Asymmetric: a pair. A block cipher takes fixed-size blocks; a stream cipher takes bits or bytes as they arrive."}
+  - {type: paragraph, text: "AES is a symmetric block cipher with 128-bit blocks. A longer key means a larger keyspace."}
+  - {type: paragraph, text: "In openssl enc -aes-128-cbc, -e encrypts, -d decrypts, -in reads, -out writes and -k gives the password."}
+worked:
+  - prompt:
+      - {type: paragraph, text: "A tutor encrypted a 100-byte file of quiz scores with AES-256, using openssl and the password Pine7Key, and saved it as quiz-aes. How many blocks does the data fill, and what command writes the scores to quiz-back?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Divide by the block size, 16 bytes: 100 ÷ 16 = 6.25."}
+        why: "The block is 16 bytes at any key length, and part of a block still takes a whole one."
+      - do:
+          - {type: paragraph, text: "Keep the cipher and password, turn -e into -d, and read the encrypted file."}
+        why: "Decryption needs what encryption used, run in the other direction."
+      - do:
+          - {type: paragraph, text: "Name a new output file."}
+        why: "Writing to quiz-back leaves quiz-aes in place if something goes wrong."
+    answer:
+      - {type: paragraph, text: "7 blocks."}
+      - type: code
+        text: |-
+          openssl enc -aes-256-cbc -d \
+            -in quiz-aes -k Pine7Key -out quiz-back
+traps:
+  - id: longer-key-cure
+    wrong: "Reaching for a longer key when the password is weak, shared too widely or stored with the file."
+    right: "Find what an intruder has to guess or get hold of. A longer key helps when guessing the key is the way in."
+  - id: two-questions
+    wrong: "Mixing up which keys a cipher uses with how it takes in the data."
+    right: "Shared key or pair: symmetric or asymmetric. Fixed blocks or one unit at a time: block or stream."
+  - id: command-match
+    wrong: "Judging a command by its file names or the order of its options."
+    right: "Check the direction, -e or -d, then which file -in reads and -out writes. To decrypt, cipher and password must also match."
+checks: [cy-5-3-s02, cy-5-3-s09, cy-5-3-s10]
+see_also: []

@@ -1,0 +1,93 @@
+schema_version: 1
+skill: cy-3-5
+rev: 1
+title: Detecting Network Attacks
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Set each record against what was expected, then look for a change that explains it. Loud can be
+    ordinary; a quiet mismatch can be the attack.
+- type: paragraph
+  text: 'Tools: a NIDS alerts, a NIPS also blocks, a SIEM links records, an analyst closes or escalates.
+    AI scores how likely harm is. Lower alert thresholds mean more false alarms, higher ones more misses.'
+- type: paragraph
+  text: 'Methods: signature (known patterns; fast, cheap), anomaly (departs from a clean baseline; catches
+    new attacks), hybrid (both; costliest).'
+- type: paragraph
+  text: 'Signs: evil twin, a copied name; jamming, wireless dead in one area; ARP poisoning, one MAC for
+    two IPs; MAC flooding, a burst of new MACs; DNS poisoning, visits drop; smurf, pings to the broadcast
+    address; a program on the wrong port.'
+worked:
+- prompt:
+  - type: paragraph
+    text: An observatory’s gateway table lists 10.63.6.31 at MAC ending 1a, and 10.63.6.20 at MAC ending
+      7c. Which later ARP message is a sign of ARP poisoning?
+  - type: list
+    style: ordered
+    items:
+    - 10.63.6.20 is at 7c
+    - 10.63.6.35 is at e4 (a laptop added today)
+    - 10.63.6.20 is at 1a
+    - 10.63.6.31 is at 1a
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Write down who owns which hardware address: .31 has 1a, .20 has 7c.'
+    why: A claim can be judged only against what was true before.
+  - do:
+    - type: paragraph
+      text: Messages 1 and 4 repeat the table.
+    why: A device announcing its own address is routine.
+  - do:
+    - type: paragraph
+      text: Message 2 adds a new pair that clashes with nothing, and the laptop is expected.
+    why: New is not the same as false.
+  - do:
+    - type: paragraph
+      text: Message 3 gives .20 the address that belongs to .31.
+    why: One hardware address now stands for two IP addresses, so traffic for .20 would go to the other
+      device.
+  answer:
+  - type: paragraph
+    text: Message 3
+- prompt:
+  - type: paragraph
+    text: A county’s public website carries very heavy traffic. The team worries about known attacks,
+      has little time for false alarms and has a small budget. Signature-based, anomaly-based or hybrid?
+  steps:
+  - do:
+    - type: paragraph
+      text: 'List what decides: heavy traffic, known attacks, little time, little money.'
+    why: Each method is strong on different points.
+  - do:
+    - type: paragraph
+      text: Signature matching is the fastest, the cheapest and raises the fewest false alarms.
+    why: That meets each of the four.
+  - do:
+    - type: paragraph
+      text: Anomaly detection is slower, costs more and raises more false alarms.
+    why: Its strength, catching new attacks, is not what was asked for.
+  - do:
+    - type: paragraph
+      text: Hybrid costs the most and raises more alerts than signatures.
+    why: It suits sensitive or critical networks that can pay and have people to check.
+  answer:
+  - type: paragraph
+    text: Signature-based detection
+traps:
+- id: wrong-method
+  wrong: 'Mixing the methods up: expecting anomaly detection to match a list, or to flag harm that its
+    baseline holds.'
+  right: Signatures compare with known patterns. Anomaly detection compares with its recorded baseline,
+    whatever that holds.
+- id: loud-not-odd
+  wrong: Taking the biggest or noisiest activity for the attack.
+  right: 'Ask what was expected: an approved backup, scan or change can be loud and ordinary.'
+- id: half-record
+  wrong: Deciding from one detail, such as a name, a port number or a run of failures.
+  right: Read the whole line, then what else is known about who did it and when.
+checks:
+- cy-3-5-s02
+- cy-3-5-s03
+- cy-3-5-s10
+see_also: []

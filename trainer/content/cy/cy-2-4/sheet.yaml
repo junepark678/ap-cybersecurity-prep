@@ -1,0 +1,38 @@
+schema_version: 1
+skill: cy-2-4
+rev: 1
+title: Detecting Physical Attacks
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Ask what each method can see or record, who learns of it, and how soon.'}
+- {type: paragraph, text: 'Camera footage helps afterward, and helps in the moment when someone watches or software raises an alarm. Motion sensors suit rooms that should be empty. Employees report strangers, and guards respond.'}
+- {type: paragraph, text: 'Place cameras for coverage, angle and resistance to tampering. Lock each entrance to a sensitive area. Guards stand where people funnel through and patrol long boundaries.'}
+- {type: paragraph, text: 'Trace footage and logs in time order, and claim no more than each one records.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'A door log shows one badge read and an opening of the usual length. The camera shows two people going in side by side. What do the two records establish together?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Read the log: one badge, and nothing unusual about the time.'}
+    why: 'Two people close together can pass in a normal opening.'
+  - do:
+    - {type: paragraph, text: 'Read the picture: two people went in.'}
+    why: 'It does not show whether the second had permission, or what the badge holder knew.'
+  answer:
+  - {type: paragraph, text: 'Two people entered on one badge read. Whether that was allowed still has to be asked'}
+- prompt:
+  - {type: paragraph, text: 'Face software at a clinic door raises an alarm naming a worker whose access ended last month. What happens next?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Treat the alarm as a prompt to look.}
+    why: A match can be wrong.
+  - do:
+    - {type: paragraph, text: 'Check the picture and the person, then tell security.'}
+    why: If it is that worker, they have no permission to enter.
+  answer:
+  - {type: paragraph, text: Someone checks who is at the door and acts on what they find}
+traps:
+- {id: recorded-not-seen, wrong: Treating a recording or a later report as a warning., right: 'Ask who learns of it, and when.'}
+- {id: more-than-shown, wrong: Reading more into an alarm or a log row than it records., right: 'Say what was detected, then check what caused it and whether it fits the rest of the facts.'}
+checks: [cy-2-4-s05, cy-2-4-s09, cy-2-4-s11]
+see_also: []

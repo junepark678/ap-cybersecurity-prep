@@ -1,0 +1,393 @@
+schema_version: 1
+skill: cy-5-4
+items:
+  - id: cy-5-4-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.4.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A seed library posts its public key so that members can send it encrypted orders. A log shows one unfamiliar computer downloading that key 400 times in a night. Nobody has touched the private key."}
+    stem:
+      - {type: paragraph, text: "What should the librarian do about the key pair?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Keep the pair as it is"}]
+          feedback: "A public key is made to be handed out. Any number of copies of it cannot decrypt an order."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Replace both of the keys"}]
+          feedback: "A pair is replaced when the private key is lost or exposed. Nothing here touches it."
+          trap: public-not-secret
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Replace the private key alone"}]
+          feedback: "The two keys are made together, so one cannot be swapped on its own, and nothing happened to either."
+          trap: public-not-secret
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Take the public key offline"}]
+          feedback: "Members need that key to send orders, and it holds no secret to hide."
+          trap: public-not-secret
+    explanation:
+      - {type: paragraph, text: "The public key only encrypts; decrypting takes the private key. Downloads of the public half put no order at risk."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "“Here is my new public key,” says an email that seems to come from a client. A stranger wrote it and made that key pair. The accountant uses the new key to encrypt the client’s tax file."}
+    stem:
+      - {type: paragraph, text: "The file goes to the client’s usual address. Who can decrypt it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The client cannot; the stranger could with a copy"}]
+          feedback: "It was encrypted with the stranger’s public key, so the matching private key is the stranger’s. Where the file is sent does not change that."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The client can; the stranger could not with a copy"}]
+          feedback: "The client’s private key matches the client’s own public key, which was not used."
+          trap: wrong-half
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The client and the stranger can each decrypt it"}]
+          feedback: "A file encrypted with one public key takes that key’s own partner to decrypt, not a key from another pair."
+          trap: wrong-half
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Neither can until the client approves the key"}]
+          feedback: "The key was chosen when the file was encrypted. Approving a key afterward changes nothing."
+    explanation:
+      - {type: paragraph, text: "Whoever holds the private half of the key used is the real recipient. So a new public key needs a check: a call to a number already on file, or a digital certificate that ties the key to its owner."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: cy-5-4-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "So that members could send encrypted forms, a rowing club’s secretary ran these commands. Later, a volunteer put one file on the club’s public website by mistake."}
+      - type: code
+        text: |-
+          openssl genrsa -out north.pem 2048
+          openssl rsa -pubout -in north.pem \
+            -out south.pem
+    stem:
+      - {type: paragraph, text: "Which upload would mean the club needs a new key pair?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: [{code: "north.pem"}]}]
+          feedback: "genrsa wrote the private key there. Anyone who downloads it can decrypt what members send, so the pair is replaced."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "south.pem"}]}]
+          feedback: "-pubout wrote the public part there, which is meant to be shared."
+          trap: public-not-secret
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A form encrypted with south.pem"}]
+          feedback: "Ciphertext can be seen by others. Without the private key it stays unreadable."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A form decrypted with north.pem"}]
+          feedback: "That exposes one member’s details and needs its own response, but neither key was exposed."
+    explanation:
+      - {type: paragraph, text: "The genrsa output is the private key, and the -pubout output is the part to share. A leaked private key ends the whole pair."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.4.C"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A hardware store posts its public key on its website, and suppliers encrypt price lists with it. A new list decrypts without trouble, but its prices are far too low, and the supplier says it sent no list."}
+    stem:
+      - {type: paragraph, text: "What should come with this supplier’s lists, so that a false one stands out?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A digital certificate for the store’s public key"}]
+          feedback: "It would help suppliers trust the store’s key. It does not show who wrote a list sent to the store."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A second layer of encryption with the store’s public key"}]
+          feedback: "A stranger can add a second layer as easily as the first. Encryption hides the list and does not name the sender."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The supplier’s digital signature on each list"}]
+          feedback: "A signature helps the store check who signed a list and whether it changed. A stranger cannot sign as the supplier."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The supplier’s private key, for the store to compare"}]
+          feedback: "Once it is sent, the key is no longer the supplier’s alone, and whoever gets it can pose as the supplier."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "Decrypting shows that the store’s public key was used, and anyone can use it. A digital signature is evidence of who signed a file and of whether it changed afterward."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - type: code
+        text: |-
+          # line 1
+          openssl genrsa -out desk.pem 2048
+          # line 2
+          openssl rsa -pubout -in desk.pem \
+            -out share.pem
+          # line 3
+          openssl pkeyutl -encrypt -pubin \
+            -inkey share.pem -in note -out wrapped
+          # line 4
+          openssl pkeyutl -decrypt \
+            -inkey desk.pem -in wrapped -out plain
+      - {type: paragraph, text: "A supplier ran lines 1 and 2 and handed out share.pem. Later every copy of share.pem is lost. desk.pem is safe."}
+    stem:
+      - {type: paragraph, text: "What does the supplier run to get share.pem back?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Line 1"}]
+          feedback: "genrsa makes a different pair and would write over desk.pem. The old pair is still good."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Line 2"}]
+          feedback: "-pubout takes the public key out of desk.pem, so the same share.pem can be written again."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Line 3"}]
+          feedback: "This is a sender’s step, and it reads share.pem, the file that is missing."
+          trap: wrong-half
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Line 4"}]
+          feedback: "This uses desk.pem to turn an encrypted note back into a readable one. It writes no key."
+    explanation:
+      - {type: paragraph, text: "The private key file holds what is needed to write the public key again. It does not work the other way around, so desk.pem is the file to guard."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "From next year, a policy raises the minimum size for RSA keys from 2048 to 3072 bits. No key has leaked and no file has been stolen."}
+    stem:
+      - {type: paragraph, text: "What usually drives a change like this?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Longer keys let computers encrypt faster"}]
+          feedback: "Longer keys take more computation to use, not less."
+          trap: bigger-is-better
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A key of one size wears out after some years"}]
+          feedback: "A key does not wear out with use. A set lifetime would be a separate rule."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Longer public keys are safer to publish widely"}]
+          feedback: "A public key is meant to be published at any approved size."
+          trap: public-not-secret
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Computers keep getting faster at breaking keys"}]
+          feedback: "A size that was out of reach becomes less so as computing improves, so minimums move up."
+    explanation:
+      - {type: paragraph, text: "Key sizes are chosen against the computing an attacker can bring. That grows over time, even when nothing has happened to your own keys."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "In 2019 a thief copied an archive’s files, encrypted with a 2048-bit RSA key. This year the archive makes a 4096-bit pair and encrypts its own files again with it."}
+    stem:
+      - {type: paragraph, text: "What does this do for the thief’s copies?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "They stay as hard to break as before"}]
+          feedback: "The copies are still encrypted with the 2048-bit key. Nothing done at the archive reaches them."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "They become as hard to break as the new ones"}]
+          feedback: "The longer key protects what is encrypted with it. The stolen files were not."
+          trap: bigger-is-better
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Their old private key stops working on them"}]
+          feedback: "A key that decrypts a file keeps decrypting it, whether or not the archive still uses it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "They now need the new private key to be read"}]
+          feedback: "The new pair has no tie to files encrypted with the old one."
+    explanation:
+      - {type: paragraph, text: "A new key changes what you encrypt from now on. Ciphertext already in someone else’s hands keeps the protection it had when it left."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.B"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A florist’s rule: RSA keys of at least 3072 bits, and a file must decrypt on the counter tablet within 2 seconds. The present 3072-bit key takes 1 second. A salesperson offers an 8192-bit key, which takes 14 seconds there."}
+    stem:
+      - {type: paragraph, text: "What should the florist do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Move to the 8192-bit key"}]
+          feedback: "It gives a larger margin, but 14 seconds breaks the florist’s own time limit."
+          trap: bigger-is-better
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Go back to 2048 bits to gain speed"}]
+          feedback: "2048 bits is below the minimum, and speed is already within the limit."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Keep the 3072-bit key"}]
+          feedback: "It meets both the minimum size and the time limit."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Encrypt each file with both keys"}]
+          feedback: "Undoing both layers would take the 14 seconds of the long key and more."
+          trap: bigger-is-better
+    explanation:
+      - {type: paragraph, text: "A longer key is a trade between margin and time. Here the current key already satisfies both written requirements."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "On average a guessing program needs 1 day for a research lab’s 40-bit test key. The next test uses a 50-bit key, and a computer that tries keys 4 times as fast."}
+    stem:
+      - {type: paragraph, text: "About how long will the average search take now?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "2.5 days"}]
+          feedback: "Ten more bits do not multiply the work by ten. Each added bit doubles it."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "256 days"}]
+          feedback: "Ten more bits make 1,024 times the work, and 4 times the speed divides that by 4."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "1,024 days"}]
+          feedback: "This counts the added bits and leaves out the faster computer."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "4,096 days"}]
+          feedback: "A faster computer shortens the search, so divide by 4 instead of multiplying."
+    explanation:
+      - {type: paragraph, text: "Each added bit doubles the keyspace and so the average number of guesses. Divide that growth by the gain in speed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A manager wants a clerk to send a short note of Friday’s shifts. Both can use one shared folder, but each can read only their own private key. These lines run in order, and line 6 does not give back the note."}
+      - type: code
+        text: |-
+          # line 1, manager
+          openssl genrsa -out manager.pem 2048
+          # line 2, manager
+          openssl rsa -pubout -in manager.pem \
+            -out share.pem
+          # line 3, clerk
+          openssl genrsa -out clerk.pem 2048
+          # line 4, clerk
+          openssl rsa -pubout -in clerk.pem \
+            -out share.pem
+          # line 5, clerk
+          openssl pkeyutl -encrypt -pubin \
+            -inkey share.pem -in shifts -out msg
+          # line 6, manager
+          openssl pkeyutl -decrypt \
+            -inkey manager.pem -in msg -out shifts
+    stem:
+      - {type: paragraph, text: "Which line, changed, would let the manager read the note?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Line 2"}]
+          feedback: "Writing the manager’s public key elsewhere does not help while line 5 still reads what line 4 put in share.pem."
+          trap: wrong-half
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Line 4"}]
+          feedback: "It overwrote the manager’s public key with the clerk’s. With another output name, line 5 uses the manager’s key."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Line 5"}]
+          feedback: "It is written as a sender should write it, and no file the clerk can read still holds the manager’s public key."
+          trap: wrong-half
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Line 6"}]
+          feedback: "The fault shows here, but the manager’s own private key is the only one this person has."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "Trace what each file holds at the moment it is used. By line 5, share.pem contains the sender’s own public key."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

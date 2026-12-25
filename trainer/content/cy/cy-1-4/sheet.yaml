@@ -1,0 +1,40 @@
+schema_version: 1
+skill: cy-1-4
+rev: 1
+title: AI-Enabled Attacks
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Ask what the AI made or was fed. Then ask which check a copied voice, face or writing style could not pass.'}
+- {type: paragraph, text: 'Adversaries use AI to imitate voices and faces, write fluent phishing, draw data out of chatbots with prompts, plant false claims where models learn, gather facts about targets and help write or rework malicious code.'}
+- {type: paragraph, text: 'Defend yourself: check through a route the sender neither chose nor controls; agree on a secret word beforehand for high-stakes requests; use factors that a cloned voice cannot supply; keep sensitive data out of AI tools; and check what AI says against a reputable source that is not AI.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'An email in a small country’s language asks a bakery there to pay an old bill into a new account. “No stranger writes our language this well,” says the baker. What is wrong with that?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what fluent writing proves.'}
+    why: 'AI can write smoothly in many languages, so it proves nothing about the sender.'
+  - do:
+    - {type: paragraph, text: 'Look at what is asked: money to a new account.'}
+    why: 'That deserves a check, however well the email reads.'
+  - do:
+    - {type: paragraph, text: 'Call the supplier on the number already on file.'}
+    why: 'The sender neither chose that route nor controls it.'
+  answer:
+  - {type: paragraph, text: 'Good writing does not show who wrote it, so the baker should call the supplier first'}
+- prompt:
+  - {type: paragraph, text: 'A message to a choir director mentions their dentist, their last concert and two colleagues. All of it can be found on public pages. What may AI have done, and what do the details prove?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what was used: scattered public facts about one person.'}
+    why: 'AI tools can gather these quickly, which is automated reconnaissance.'
+  - do:
+    - {type: paragraph, text: 'Ask which detail a stranger could not know.'}
+    why: 'None of them qualifies.'
+  answer:
+  - {type: paragraph, text: 'It may have gathered public facts, and they prove nothing about who is writing'}
+traps:
+- {id: seems-genuine, wrong: 'Trusting a request because it looks, sounds or reads right, or comes from a familiar number.', right: 'Voices, faces, writing and caller numbers can be faked. Check with something a copy cannot supply.'}
+- {id: wrong-use, wrong: 'Mixing up what AI is doing: imitating a person, planting a claim, profiling a target or working on code.', right: 'Ask what the AI produced and what it was fed: a voice, a web page, a prompt, a profile or a program.'}
+checks: [cy-1-4-s04, cy-1-4-s06, cy-1-4-s07]
+see_also: []

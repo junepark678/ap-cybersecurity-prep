@@ -1,6 +1,125 @@
 schema_version: 1
 skill: cy-5-2
 reviews:
+- item: cy-5-2-s01
+  rev: 1
+  hash: eb87665fa5df7d465d3085d6c05a7c2688260c17ff8c9178c2e2d52e3ff15084
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; q3 grants read/write only to its owner; no unclear wording.'
+  ruling: null
+- item: cy-5-2-s02
+  rev: 1
+  hash: 3aef80771f3a0d9a5e6e77ef5d410d9f17536f8760ca1a26e9cc70d195af812a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the missed-update device rule causes refusal even though the user''s role permits
+    chart access; no unclear wording.'
+  ruling: null
+- item: cy-5-2-s03
+  rev: 1
+  hash: 3114c2f793c1b40bfe79279ca26e93833854b2389d3ff76e24bf4bba0a8e25b0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; public holiday hours are less sensitive, so the low-risk window is 90 days and
+    March 1 plus 90 days is May 30; day-count convention is unstated, but the options imply elapsed days.'
+  ruling: null
+- item: cy-5-2-s04
+  rev: 1
+  hash: f3e5c0d115168143406d2dd8e5d3fb537642f6894b28e2383bc99c5c5943778b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; jreyes can execute backup through the ops group but needs group read permission
+    on app.config; no unclear wording.'
+  ruling: null
+- item: cy-5-2-s05
+  rev: 1
+  hash: cc8b9d296c8fe5276d8260018751669895d9d58ec728a3392397aa6f22307ad6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; child signup information fits COPPA and a federal agency''s applicant records
+    fit the Privacy Act; no unclear wording in the scenario.'
+  ruling: null
+- item: cy-5-2-s06
+  rev: 1
+  hash: f84ce37310d2eadbbc6888b3e014fc71e74d49ef4528143482748877936cf6ec
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the photographer chooses and can revoke access to their folder, which is discretionary
+    access control; no unclear wording.'
+  ruling: null
+- item: cy-5-2-s08
+  rev: 1
+  hash: 2a43bc8f589b31be8cbbc6a83226a327ced10e269df1455799f676b090201076
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; chmod g-w removes group write while preserving all other permission bits; no unclear
+    wording.'
+  ruling: null
+- item: cy-5-2-s10
+  rev: 1
+  hash: 03bf634abcd9789f558c536982211c8c0c39973225db33b037c6f6b87d1e9b5e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; Bell-LaPadula permits writing up from Public to Restricted, while the other requests
+    violate read-up or write-down; no unclear wording.'
+  ruling: null
+- item: cy-5-2-s07
+  rev: 1
+  hash: 9f0d9c3919bb62c89ea7c58fac96a7da05634cdbc0005ae9d53dd4fb5a602a05
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; role based access lets changing the worker’s role swap the associated file access;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-s09
+  rev: 1
+  hash: 164e7d6c513003b4a7f211d752236950fad0a1b7f9790c0ac7d19d151d434ebd
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the owner and named user entries lack write permission, while rtanabe matches the
+    helpers group entry with rw- allowed by the rw- mask; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-s11
+  rev: 1
+  hash: d7fa98f443f2ede110be8010248fe141c9a5fc99d90fd39c4466b2c289db50eb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; hidden card data is still present so copy A fits PCI, and copy B still contains
+    diagnoses so it fits PHI; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-s12
+  rev: 1
+  hash: b3820ef9feaa96201d8272ce4eaaaa8faa8f7c4c460e19abff1690153eb0ab91
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the warehouse orders are in transit and must use AES-256, so the AES-192 key violates
+    policy; no unclear wording or missing fact.'
+  ruling: null
 - item: cy-5-2-t1e-027
   rev: 1
   hash: 74f6baaa96d53a4c0b5758ea3a1eee38c481aa6b5c1f31fe53b02baa0d871068
