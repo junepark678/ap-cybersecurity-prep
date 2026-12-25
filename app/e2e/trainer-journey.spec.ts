@@ -12,7 +12,7 @@ import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
 import { bandNames, skillsText } from '../src/text/trainer-skills.ts';
 import { startText } from '../src/text/trainer-start.ts';
-import { syncText } from '../src/text/trainer-sync.ts';
+import { syncStates, syncText } from '../src/text/trainer-sync.ts';
 
 /**
  * One made-up learner's way through the whole Trainer (#532), on the built pages as they are and with the questions of
@@ -87,14 +87,16 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     test.setTimeout(90_000);
     const violations = await recordCspViolations(page);
     await page.setViewportSize({ width, height });
-    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Only those refusals are left out.
-    let pictured = 0;
-    const refusals = async () => (await violations()).slice(pictured);
+    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Of what a
+    // picture brings, only refusals of `style-src` are left out.
+    const pictures: unknown[] = [];
+    const refusals = async () => (await violations()).filter(refusal => !pictures.includes(refusal));
     const keep = async (name: string) => {
       await expectNoHorizontalOverflow(page);
       expect(await refusals()).toEqual([]);
+      const before = (await violations()).length;
       await shot(`${host}-${width}x${height}-${name}`, 'viewport');
-      pictured = (await violations()).length;
+      pictures.push(...(await violations()).slice(before).filter(({ directive }) => directive.startsWith('style-src')));
     };
     await begin(page, appUrl, host);
     const native = host !== 'browser';
@@ -235,9 +237,66 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(page.getByRole('button', { name: new RegExp(`^${startText.resume}`) })).toHaveCount(0);
     const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('trainer/')).length);
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
+
+    // The file of answers is marked for the desktop shell, which names it. The phone app has no such button.
+    await way(page, trainerText.skills).click();
+    await button(page, skillsText.activity).click();
+    await expect(heading(page, skillsText.activity)).toBeVisible();
+    if (host === 'android') await expect(button(page, skillsText.exportAction)).toHaveCount(0);
+    else {
+      const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
+      expect(download.url()).toMatch(/#trainer-log-export$/);
+    }
     expect(await refusals()).toEqual([]);
   });
 }
+
+test('a set started hours after the last one runs, for only time away from it counts', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await begin(page, appUrl, 'browser');
+  await start(page).click();
+  for (const n of [1, 2]) {
+    const { right } = await question(page, n);
+    await option(page, right).click();
+    await page.clock.fastForward(5 * MINUTE);
+    await button(page, setText.check).click();
+    await expect(page.locator('.TrainerChoiceRow--right')).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await button(page, n === 1 ? setText.next : setText.finish).click();
+  }
+  await expect(heading(page, fill(skillsText.result, { right: 2, count: 2 }))).toBeFocused();
+  // The app stays open overnight.
+  await page.clock.fastForward(13 * 60 * MINUTE);
+  await page.goBack();
+  await start(page).click();
+  const { right } = await question(page, 1);
+  await option(page, right).click();
+  await expect(option(page, right)).toHaveAttribute('aria-checked', 'true');
+  await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
+});
+
+test('inside the app an answer saved by the "Try again" on Start is not written again by the set', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await begin(page, appUrl, 'linux');
+  await start(page).click();
+  const { wrong } = await question(page, 1);
+  await option(page, wrong.id).click();
+  // The disk is full.
+  await page.evaluate(() => window.native!.fail('append', 'no-space'));
+  await button(page, setText.check).click();
+  await expect(page.getByRole('alert')).toContainText(setText.unsaved);
+  await button(page, setText.leave).click();
+  await page.getByRole('dialog', { name: setText.leaveUnsaved }).getByRole('button', { name: setText.leave }).click();
+  await expect(page.getByText(syncStates.unsaved.words)).toBeVisible();
+  await page.evaluate(() => window.native!.fail('append', null));
+  await button(page, syncStates.unsaved.action).click();
+  await expect(page.getByText(syncStates.unsaved.words)).toHaveCount(0);
+  await page.getByRole('button', { name: `${startText.resume}, 1 done` }).click();
+  await expect(page.locator('.TrainerChoiceRow--wrong')).toBeVisible();
+  await expect(page.getByText(setText.unsaved)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: trainerText.tryAgain })).toHaveCount(0);
+  expect(await answers(page)).toHaveLength(1);
+});
 
 test('inside the app an answer of another device appears in Skills and Start by itself, and sync goes on at Home', async ({ page, appUrl, shot }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

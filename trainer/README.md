@@ -95,7 +95,7 @@ The explanation shows the clue and how it decides the answer, in other words tha
 
 ## 5. Focus sheet
 
-`sheet.yaml` is read alone on a phone. It has `schema_version`, `skill`, `rev`, `title`, `minutes`, `key_idea` (at most 120 words), 1 or 2 `worked` examples that are not items (`prompt`, `steps` of `do` and `why`, `answer`), 2 to 4 `traps` (`id`, `wrong`, `right`), and `checks`: 2 or 3 of the skill's hand-written item ids, one of them truly hard. Link each trap (`trap:`) from at least three wrong options you wrote. Worked examples deal with every option and do not repeat the argument of one of the skill's questions. `see_also` may be `[]`. Copy the pilot's shape.
+`sheet.yaml` is read alone on a phone. It has `schema_version`, `skill`, `rev`, `title`, `minutes`, `key_idea` (at most 120 words), 1 or 2 `worked` examples that are not items (`prompt`, `steps` of `do` and `why`, `answer`), 2 to 4 `traps` (`id`, `wrong`, `right`), and `checks`: 2 or 3 of the skill's hand-written item ids, one of them truly hard. Link each trap (`trap:`) from at least three wrong options you wrote. Worked examples deal with every option and do not repeat the argument of one of the skill's questions. A worked example puts the question in its own paragraph, then each choice in a paragraph of its own numbered `1.` to `4.`, with no quotation marks around a whole choice and a period only after a choice that is a whole sentence. `check` refuses a paragraph there that holds choices run together with ` / `. `see_also` may be `[]`. Copy the pilot's shape.
 
 ## 6. Writing a batch
 
