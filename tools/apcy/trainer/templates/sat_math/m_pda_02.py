@@ -400,13 +400,12 @@ def _chain(rng: Random) -> Draft:
     # The other coefficient is the difference half the time, when it is the smaller one, so
     # that the size of a number does not tell which is the product.
     smaller = rng.random() < 0.5
-    p, q = rng.sample(CHAIN, 2)
+    pairs = [
+        (p, q) for p in CHAIN for q in CHAIN if p != q and (not smaller or abs(p - q) * 100 < p * q)
+    ]
+    p, q = rng.choice(pairs)
     product = Fraction(p * q, 10_000)
-    difference = Fraction(abs(p - q), 100)
-    total = Fraction(p + q, 100)
-    if smaller and difference >= product:
-        raise Reject("a difference smaller than the product")
-    other = difference if smaller else total
+    other = Fraction(abs(p - q), 100) if smaller else Fraction(p + q, 100)
     if product == 1 or other == 1:
         raise Reject("no coefficient of one")
     # The chain runs from a down to c or from c down to a, and either end is asked for, so
