@@ -1,0 +1,1083 @@
+schema_version: 1
+skill: sat-rw-c-01
+items:
+- id: sat-rw-c-01-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Many gardeners assume that the small spotted beetle found on squash leaves in midsummer damages the plants. An entomologist’s field notes suggest that the assumption is ______: in the forty plots she watched, the beetles ate only the mildew growing on the leaves and left the leaves themselves untouched."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "mistaken"}], feedback: "The beetles ate only mildew and left the leaves untouched, so the belief that they damage the plants is wrong."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "widespread"}], feedback: "“Many gardeners” does say the belief is common, but the words after the colon test whether it is true.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "harmless"}], feedback: "The passage is about harm, but whether the beetle does harm is one question and whether the belief does harm is another. The notes show the belief is false.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "tentative"}], feedback: "A tentative assumption is one held cautiously. The notes do more than make this one uncertain: they show the beetles leaving the leaves alone.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The colon introduces the evidence: the beetles “ate only the mildew” and left the leaves alone. Evidence that directly contradicts a belief shows that the belief is mistaken."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Our town’s rules give the mayor broad powers over the market, but any new stall fee must be approved by a council of traders. The requirement serves as a check on the mayor, who cannot simply raise charges whenever the treasury runs low."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “check” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "inspection"}], feedback: "“Check” often means a look for errors, but the council is not examining the mayor. It can stop a fee from being imposed.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "restraint"}], feedback: "The mayor “cannot simply raise charges,” so the rule holds the mayor’s power back."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "payment"}], feedback: "The fees make money a natural thing to think of, but the sentence calls the approval requirement itself a check, and a requirement is not a payment.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "rebuke"}], feedback: "A rebuke is blame for something done. This rule applies before the mayor does anything and limits what the mayor can do.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The mayor has “broad powers,” and then one of them is limited. The final clause says what the limit does: the mayor cannot raise charges alone. Here a check is something that holds power back."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 55
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "My aunt kept her opinions about my cooking to herself, but she could not keep them off her face. Whenever I set down a new dish, she would thank me warmly, take one bite, and go very still, so that her praise, however generous, was never quite ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "private"}], feedback: "The aunt keeps her opinions to herself, but the blank describes her praise, which she says out loud to the narrator.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "lavish"}], feedback: "“However generous” already grants that there was plenty of praise. The blank has to name what it lacked in spite of that.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "convincing"}], feedback: "Her face told a different story from her words, so the narrator could not believe the praise."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "critical"}], feedback: "Her real opinion may be critical, but the praise itself is warm. The problem is that it is not believed.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The first sentence sets up a gap between what the aunt says and what her face shows. “However generous” grants that the words were kind, so what they lacked was the power to persuade."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Early accounts of the reef’s recovery were enthusiastic, describing coral cover that had doubled in five years. A marine ecologist does not dispute the figure but tempers the enthusiasm by noting that most of the new growth belongs to a single fast-spreading species, which one unusually warm summer could destroy."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “tempers” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "provokes"}], feedback: "“Temper” can suggest anger, but nobody is being angered here. The ecologist gives a reason to be less excited.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "toughens"}], feedback: "A smith tempers steel to toughen it, but the ecologist’s point makes the good news weaker, not stronger.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "rejects"}], feedback: "The ecologist “does not dispute the figure,” so the good news is not thrown out. It is made more cautious.", trap: wrong-shade}
+      - {id: d, correct: true, content: [{type: paragraph, text: "moderates"}], feedback: "The figure is accepted and a worry is added, which lowers the excitement without removing it."}
+  explanation: [{type: paragraph, text: "The pattern “does not dispute … but” signals a partial correction. The fact that one species accounts for the growth is a reason for less enthusiasm, so to temper is to moderate."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Headphones that cancel noise listen to an incoming sound and play its mirror image, so that where one wave has a crest the other has a trough and the two largely wipe each other out. The circuit, however, needs a moment to hear and to answer. For the slow waves of an engine’s drone, that moment hardly matters. For certain quicker waves, though, what the circuit does is ______. By the time its reply reaches the ear, the incoming wave has moved on by half a cycle, and crest falls on crest."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "counterproductive"}], feedback: "Cancelling needs crest on trough. Crest on crest adds the reply to the noise, so for these waves the circuit works against its own purpose."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "negligible"}], feedback: "Negligible would mean that the circuit hardly changes what reaches the ear. A reply landing crest on crest changes it a good deal, in the wrong direction.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "erratic"}], feedback: "The quicker waves do cause trouble, but not an unpredictable kind: the same delay puts crest on crest every time.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "selective"}], feedback: "The circuit does treat slow and quick waves differently, but the blank is about what it does to the quick ones.", trap: half-read}
+  explanation: [{type: paragraph, text: "The first sentence says that waves cancel when crest meets trough. The last says that for quick waves the late reply lands crest on crest, so the two add up. A noise-cancelling circuit that adds to a noise is counterproductive."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A school cafeteria wanted more students to take fruit with their lunch. Posters about vitamins made no difference, and neither did a talk at assembly. Then a member of the kitchen staff moved the fruit bowl from a corner behind the drinks cooler to the counter beside the register, within arm’s reach of everyone waiting in line. Fruit sales rose by half within a week. Taking a piece had simply become more ______. No one, it turned out, had needed persuading that fruit was good for them."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "convenient"}], feedback: "The only change was where the bowl stood, which put fruit within easy reach."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "affordable"}], feedback: "The register brings price to mind, but nothing says the fruit got cheaper. It only moved.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "persuasive"}], feedback: "“Persuading” is in the next sentence, but that sentence says persuasion was not what had been missing.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "nutritious"}], feedback: "The posters were about health, but moving a bowl does not change what is in the fruit.", trap: topic-match}
+  explanation: [{type: paragraph, text: "Messages changed nothing and a shorter reach changed a lot. What the move altered was how easy it was to take fruit: it became convenient."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "My grandmother was not a woman who wasted words, and her letter to my father ran to four lines. It said that the house had been sold and by what date he must collect his trunk. He read it twice, admiring its economy even as he wished that she had spared him one sentence of feeling."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “economy” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "conciseness"}], feedback: "A woman who wastes no words writes four lines. What her son admires is how much the letter says in so little."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "prosperity"}], feedback: "An economy can be a system of money, and a house is being sold, but the son is admiring the way the letter is written.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "cheapness"}], feedback: "“Economy” on a package means low cost. Here it is something a reader admires in a piece of writing: no wasted words.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "coldness"}], feedback: "He does wish for more feeling, but that is what he misses. “Even as” sets it against the quality he admires.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The first sentence says she wasted no words and the letter ran to four lines. “Economy” names that sparing use of words, which he admires even while wanting something warmer."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Some frogs that live where winters are severe can survive being partly frozen. Their trick is to ______ the ice that they cannot keep out. As ice begins to form under the skin, the liver floods the blood with sugar. The sugar helps the cells hold on to their water and keeps them from freezing through, so that ice builds up mainly in the spaces between them, where it does less harm. A frog in this state may show no heartbeat for weeks and still hop away in spring."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "manage"}], feedback: "The frog lets ice form but controls where it goes."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "expel"}], feedback: "Keeping cells from freezing can sound like pushing ice out, but the ice stays in the body, between the cells.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "melt"}], feedback: "The frog does thaw in spring, but the sugar works while the frog stays frozen.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "ignore"}], feedback: "A body that releases sugar as soon as ice forms is doing something about it.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The ice “cannot” be kept out, yet the sugar steers it to places where it does less harm. Dealing with something in that way is managing it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I asked the framer whether my grandfather’s old travel poster could be saved. It had spent thirty years rolled up in a closet, and he doubted that it would ever lie flat again without a month under weights."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “flat” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "outright"}], feedback: "A flat refusal is an outright one, but nothing is being refused here. The word describes how the paper will lie.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "level"}], feedback: "Rolled paper curls, and the weights are meant to press it until it lies level."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "dull"}], feedback: "A drink or a voice can be flat in this sense, but the sentence is about the shape of the paper, not its liveliness.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "fixed"}], feedback: "A flat fee is a fixed one, but the framer is not talking about fastening the poster or setting a price.", trap: half-read}
+  explanation: [{type: paragraph, text: "A poster rolled for years keeps its curl, and weights would press it down. Here flat has its ordinary meaning, level."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Scientists once treated the faint tremors beneath Mount Ysolde as background noise, too weak and irregular to mean anything. Instruments installed last year have shown that the tremors cluster in the hours before gas escapes from the summit. Signals once dismissed as ______ may in fact carry a warning. The observatory now keeps watch on them day and night."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "dangerous"}], feedback: "The warning suggests danger, but the tremors were “dismissed” for seeming to mean nothing, not for seeming risky.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "volcanic"}], feedback: "The tremors come from a volcano, but that would be no reason to dismiss them.", trap: topic-match}
+      - {id: c, correct: true, content: [{type: paragraph, text: "random"}], feedback: "The first sentence says they were thought to be irregular noise with no meaning."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "regular"}], feedback: "The tremors now turn out to follow a pattern, so this may come to mind. The blank is what they were once dismissed as, and the first sentence says irregular.", trap: half-read}
+  explanation: [{type: paragraph, text: "“Signals once dismissed as” points back to the old view: the tremors were noise, “too weak and irregular to mean anything.” Random matches that view."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In a farming village, an economist found that older residents predicted the next day’s weather nearly as well as the regional forecast office did. She did not discount the office’s advantage over longer periods, however: for anything beyond two days, its computer models remained far superior."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “discount” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "reduce"}], feedback: "A discount lowers a price, but the economist is not making the office’s advantage smaller. She is making sure it is not forgotten.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "exaggerate"}], feedback: "“However” can sound as if she is now cutting the office down to size, but she goes on to call its models far superior. She is giving them their due.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "disregard"}], feedback: "She goes on to report the advantage plainly, so she did not set it aside."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "calculate"}], feedback: "An economist might calculate things, but “however” shows that this sentence is about giving the office its due.", trap: topic-match}
+  explanation: [{type: paragraph, text: "After praising the villagers, the text adds “however” and states where the office is much better. The economist did not disregard that advantage; to discount something here is to treat it as unimportant."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A dental office tried two text messages, each sent on the morning of a checkup. One warned that missed appointments would be billed. The other just repeated the hour and added a button that did what a call to the front desk had always done: move the visit to another day. People who got the second message missed fewer appointments, and many pressed the button within minutes. Some of them, it appears, had known for days that they could not come. What had kept them from saying so earlier was that changing an appointment had seemed ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "troublesome"}], feedback: "A single button made people do what they had put off, so the effort of changing was the obstacle."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "expensive"}], feedback: "The first message is about a bill, but that bill was for missing a visit, not for moving one.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "forbidden"}], feedback: "A call to the front desk had always moved a visit, so changing was allowed all along. The button made it easier, not newly permitted.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "pointless"}], feedback: "This suggests they did not care, but they pressed the button readily once it was there.", trap: half-read}
+  explanation: [{type: paragraph, text: "The button did nothing that a phone call had not done; all it changed was the effort. Some who pressed it within minutes had known for days, so what had held them back was that changing seemed troublesome."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The weavers of one town filled their petitions to the governor with such warm expressions of devotion that the documents have been read as proof of loyalty. Yet the same households were, in those very months, hiding looms from the tax assessors. The devotion in the petitions is better understood as ______: a form of words the weavers had to use if their complaint was to be heard at all."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "heartfelt"}], feedback: "That is the first reading, the one that takes the petitions as proof of loyalty. “Yet” and the hidden looms set it aside.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "defiant"}], feedback: "Hiding looms was defiant, but the blank describes the language of the petitions, which was warm and deferential.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "extraordinary"}], feedback: "“Such warm expressions” can make the devotion sound unusual, but the colon says these were words a petition had to contain.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "obligatory"}], feedback: "“A form of words the weavers had to use” says the devotion was required of anyone who petitioned."}
+  explanation: [{type: paragraph, text: "The colon defines the blank: words the weavers “had to use” to be heard. Required language is obligatory, which also explains how it could sit beside tax evasion."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The inn at the top of the pass offered a fire and a good bed. What it wanted was conversation. The landlord answered questions with nods, and the only other guest that week, a surveyor, ate facing the wall. By the third evening I would gladly have traded the fire for one talkative stranger."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “wanted” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "lacked"}], feedback: "The first sentence lists what the inn had, and this one names what was missing: nobody there would talk."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "desired"}], feedback: "The narrator longs for talk, but the sentence is about the inn, and its silent landlord shows no wish for any.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "demanded"}], feedback: "No one at the inn asks anyone to talk. The landlord only nods.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "supplied"}], feedback: "This reads the sentence as one more item on the list of comforts, but the nods and the surveyor facing the wall show there was no talk.", trap: half-read}
+  explanation: [{type: paragraph, text: "After listing what the inn offered, the text turns to what it did not. Every detail that follows shows silence, so the inn wanted, or lacked, conversation."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A drug that lowers blood pressure in a trial of volunteers aged twenty to thirty has not thereby been shown to lower it in people of seventy, whose kidneys clear the compound more slowly and who often take other medicines besides. No one need call the trial’s results false. The error lies in treating a finding that is ______ as though it were general."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "tentative"}], feedback: "A tentative finding is one not yet settled. The text does not doubt what happened to the young volunteers; it doubts how far that reaches.", trap: wrong-shade}
+      - {id: b, correct: true, content: [{type: paragraph, text: "specific"}], feedback: "The result holds for the group tested, and the blank is set against “general.”"}
+      - {id: c, correct: false, content: [{type: paragraph, text: "mistaken"}], feedback: "“No one need call the trial’s results false” rules this out. The mistake is in how the result is used.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "medical"}], feedback: "The finding is about medicine, but that would not stop it from being general.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The passage accepts the result and objects to stretching it from young volunteers to older patients. The blank contrasts with “general,” so it means limited to a particular group: specific."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A glassblower I know says that beginners usually want to control molten glass completely, gripping the pipe hard and correcting every sag at once. Her advice is to be more ______. Let the glass move, she says, watch where its own weight takes it, and step in only when needed."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "forceful"}], feedback: "This is the beginners’ habit, easy to carry over from the first sentence. “Be more” asks for what she advises instead.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "exact"}], feedback: "Exactness suits the subject of craft, but correcting every sag at once is the habit she advises against.", trap: topic-match}
+      - {id: c, correct: true, content: [{type: paragraph, text: "patient"}], feedback: "Letting the glass move and waiting to see what it does takes patience."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "fearful"}], feedback: "Holding back can look like fear, but she describes watching calmly and then stepping in.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The last sentence spells out the advice: let it move, watch, and act only when needed. That is waiting before acting, which is being patient."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "By the time conservators opened a chest of family letters from an old farmhouse, salt and damp had browned the outer sheets and begun to eat into the ink. Moving the collection to a dry, cool room arrested the damage: the letters are no better than they were, but ten years later they are no worse."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “arrested” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "seized"}], feedback: "Police arrest people by seizing them, but damage is not something that can be taken into custody.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "repaired"}], feedback: "Conservators often repair things, but the letters are “no better than they were.”", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "revealed"}], feedback: "The damage was found when the chest was opened. Moving the letters is what happened to the damage afterwards.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "halted"}], feedback: "No better and no worse: the damage stopped where it was."}
+  explanation: [{type: paragraph, text: "The colon spells out the result of the move. The letters have not improved or declined in ten years, so the damage was halted."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Economists studying carpool lanes around one city expected the commuters who stood to save the most time to be the likeliest to share rides. Instead, sharing was most common on streets where neighbors already knew one another, even when the time saved was trivial. The finding does not show that time is irrelevant to commuters. It shows that a saving of time was, on its own, ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "insufficient"}], feedback: "Time may matter, but it did not get people to share rides unless something else, such as knowing neighbors, was there too."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "negligible"}], feedback: "“Negligible” means too small to matter, which comes close to calling time irrelevant, the very reading the sentence before rules out.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "irrelevant"}], feedback: "The sentence just before says the finding does not show this.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "decisive"}], feedback: "That is what the economists expected, and the pattern of who shared rides went against it.", trap: half-read}
+  explanation: [{type: paragraph, text: "“Does not show that time is irrelevant” rules out the strongest reading. What remains is that time alone was not enough to change behavior: it was insufficient."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 55
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I sat beside my friend while the committee read out the names of the new fellows. When his own was not among them, he congratulated the winners one by one in a voice that never wavered. Only his printed program, which he had rolled so tightly that the paper split, betrayed how much he had hoped."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “betrayed” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "deceived"}], feedback: "Betraying someone often involves deceit, but the program does the reverse: it lets the truth show.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "abandoned"}], feedback: "A person can betray a friend by leaving them, but here what is betrayed is a feeling that shows despite him.", trap: usual-meaning}
+      - {id: c, correct: true, content: [{type: paragraph, text: "revealed"}], feedback: "His voice and manner hid the hope, and the split paper let it out."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "exaggerated"}], feedback: "A split program is a vivid sign, but nothing suggests it shows more than he felt. It is the only thing that shows it at all.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "“Only” contrasts the split program with his calm voice and polite manner. It was the one sign of how much he had hoped, so it revealed that hope."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A wet cloth hung in the sun is dry within hours. A cushion of bog moss behaves differently. Its leaves are full of large hollow cells that ______ water, so that the cushion can stay damp for days after the rain has stopped. Press one two days after a shower and your fingers still come away wet."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "repel"}], feedback: "The moss “behaves differently” from the cloth, which soaks water up, so the opposite may come to mind. Cells that kept water out could not leave the cushion damp for days.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "retain"}], feedback: "The cushion is still damp days later, so the cells keep hold of the water."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "purify"}], feedback: "Mosses and clean water may go together in your mind, but the sentence is about why the cushion stays damp.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "release"}], feedback: "Giving water up is what the cloth does, and the moss “behaves differently.”", trap: half-read}
+  explanation: [{type: paragraph, text: "The moss is set against a cloth that dries quickly. Staying damp for days means its cells retain water."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The founders of a mutual aid society voted to admit “any person of good character,” a phrase later praised as remarkably open. The minutes of the following year complicate that praise. Good character, it turns out, had to be vouched for by two current members. The door that the first vote seemed to open was thus in practice ______ by those already inside. Over the next decade the society did take in some forty newcomers, most of them cousins or neighbors of the members who spoke for them."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "ignored"}], feedback: "The members did not disregard their own vote. They used the condition about vouching to decide who came under it.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "sealed"}], feedback: "Some forty newcomers got in over ten years, so the door was controlled, not shut.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "admired"}], feedback: "The praise for the open phrase comes from later readers, and it is exactly what this sentence complicates.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "guarded"}], feedback: "Current members decided who got through, like keepers standing at a door."}
+  explanation: [{type: paragraph, text: "Two members had to vouch for anyone who joined, and those who got in were mostly the members’ own relatives and neighbors. Insiders did not close the door; they chose who passed: it was guarded."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "“By all means build your stage,” the headmistress told the drama club, and the members cheered before she had finished. Her support, they soon learned, was qualified. The stage could go up only if it came down again before examinations, and only if no school money paid for it."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “qualified” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "certified"}], feedback: "A qualified teacher holds a certificate, but the word here describes her support, not a person.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "enthusiastic"}], feedback: "The members cheered as if it were, but the two conditions that follow hold the support back.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "conditional"}], feedback: "She agrees only if the stage comes down in time and costs the school nothing."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "withheld"}], feedback: "She did say yes. What follows limits the yes without taking it away.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The sentence after “qualified” lists what the support depends on. Support that comes with conditions is conditional."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The lighthouse keeper’s daughter had seen the open sea every day of her life. When visitors climbed to the gallery and gasped at the view, she was therefore ______. To her it was simply what one saw from the window."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "unmoved"}], feedback: "A sight seen daily and thought of as “simply” the window view did not stir her."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "astonished"}], feedback: "That is how the visitors felt. “Therefore” says her long familiarity led somewhere else.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "proud"}], feedback: "You might expect pride in a home with such a view, but to her it was “simply” what one saw, nothing to show off.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "resentful"}], feedback: "Nothing suggests she minds the visitors or the view. She just finds it ordinary.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "“Therefore” makes her reaction follow from seeing the sea daily, and the last sentence confirms that it seemed ordinary. She was unmoved."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Two instruments at an observatory picked up a faint companion beside a bright star. They work on different principles and share no parts, so a flaw in one is unlikely to be copied in the other. That is why their agreement is worth more than a hundred repeat readings from either. A companion so faint could easily be a trick of the optics, and the same optics would play the same trick every night. Repetition shows only that a signal is steady; the agreement of independent witnesses makes it ______ that the signal is not of the equipment’s own making."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "certain"}], feedback: "Two instruments agreeing is strong evidence, which makes “certain” tempting. But a shared flaw is called “unlikely,” not impossible, so the agreement makes the signal likely to be real, not sure.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "doubtful"}], feedback: "The passage dwells on how a signal could be false, which can leave doubt as the last impression. Agreement between separate instruments answers that doubt.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "probable"}], feedback: "A shared fault is unlikely, so it becomes likely, though not sure, that the signal is real."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "remarkable"}], feedback: "A faint companion star may be an exciting find, but the sentence is about how far to trust the signal, not how striking it is.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The argument rests on a shared flaw being “unlikely.” Evidence of that kind raises the chance that the signal is real without proving it, so the right word is probable."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The joiner’s early chairs were spare: four legs, a seat, a back of two plain rails, and not one curve that a sitter’s spine had not asked for. The thirty she has just delivered to the town hall are another matter, carved from crest to foot with vines and herons."}]
+  stem: [{type: paragraph, text: "As used in the first sentence, what does the word “spare” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "extra"}], feedback: "A spare chair is an extra one, but the colon goes on to describe how the chairs were made, not how many there were.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "merciful"}], feedback: "To spare someone is to show mercy, but here the word describes the design of a chair.", trap: usual-meaning}
+      - {id: c, correct: true, content: [{type: paragraph, text: "austere"}], feedback: "Legs, seat, two plain rails and nothing more: a design cut back to what is needed."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "unfinished"}], feedback: "The chairs have few parts, but none is missing: even their one kind of curve is fitted to the sitter.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The colon lists what a spare chair has, and the carved chairs are set against it. Spare here means plain and stripped down: austere."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When speakers of one language take a word from another, the newcomer does not always push an older word aside. Suppose a borrowed word for bread arrives by way of the shops. For a while both words may be used for any loaf at all. Gradually, though, the new one settles on the sliced kind sold in packets, while the old one is heard mainly at home, for loaves that someone has baked. Children grow up knowing that the two cannot be swapped. The older word survives, and may even be spoken with more affection than before. Yet a survey that noted only that both words are still heard would give a picture that is ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "incomplete"}], feedback: "It leaves out the change that matters: what each word is now used for."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "false"}], feedback: "Both words really are still heard, so nothing the survey notes is untrue. The trouble is what it does not note.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "confused"}], feedback: "Two words for bread can sound like a muddle, but a record that both are heard is perfectly clear.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "outdated"}], feedback: "Any survey of speech may go out of date in time, but this one would fall short on the day it was made.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The words have divided up their uses, so that the older one now covers less than it did. A survey that noted only that both survive would say nothing false and still miss that change: its picture would be incomplete."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The town council was prepared to entertain the engineer’s plan for a canal, which is not to say that it was disposed to accept it. Members heard him out over three afternoons and sent a clerk to measure the water at the upper ford before any vote was so much as scheduled."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “entertain” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "amuse"}], feedback: "Entertaining an audience means amusing it, but here the council is doing something to a plan, and doing it with care.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "finance"}], feedback: "Councils do pay for canals, but the members have not agreed to the plan, let alone to paying for it. “Entertain” names what comes before that.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "endorse"}], feedback: "The first sentence denies exactly this: being ready to hear the plan is not being inclined to accept it.", trap: wrong-shade}
+      - {id: d, correct: true, content: [{type: paragraph, text: "consider"}], feedback: "Hearings and measurements are ways of weighing a plan before deciding."}
+  explanation: [{type: paragraph, text: "The council looks into the plan without committing to it. To entertain a proposal is to consider it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s28
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Uncle Ray liked to describe himself as a man with no use for ceremony. I have never met anyone whose account of himself was so ______ his conduct. He made the claim while seating us by age at his birthday dinner, and he made it again while ruling that the toasts be given in a fixed order."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "at odds with"}], feedback: "He says he dislikes ceremony while insisting on seating plans and toast order."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "borne out by"}], feedback: "His behavior would bear out his claim only if it were casual, and every example is formal.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "indifferent to"}], feedback: "He calls himself indifferent to ceremony, but the blank compares his self-description with what he does.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "modest about"}], feedback: "“No use for ceremony” sounds like modesty, but the blank compares what he says of himself with what he does, and the two clash.", trap: half-read}
+  explanation: [{type: paragraph, text: "Both things he does while saying he has no use for ceremony are ceremonious. His account and his conduct are opposed: at odds."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Field guides often cite the long tail of the male swallow as a trait that females prefer despite what it costs him. A long tail drags in the air, makes tight turns harder, and leaves its owner slower in pursuit of the insects he lives on. Some biologists dispute none of this, nor do they question the preference. They question the word “despite.” If only a vigorous bird can afford to fly with so awkward an ornament, then the cost is no drawback that the preference has to overcome. It is what makes the tail worth noticing, for a tail that any bird could afford would be ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "burdensome"}], feedback: "A burden is what the long tail is now. The blank describes an imagined tail that costs any bird little.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "irresistible"}], feedback: "Females prefer long tails, so a long tail that came cheap may sound ideal. The argument is that the preference is worth having only because the tail is costly.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "uninformative"}], feedback: "A tail every bird can manage says nothing about which birds are strong."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "conspicuous"}], feedback: "Tails are things to be seen, but cost, not visibility, is what the argument turns on.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The tail is worth noticing because only a vigorous bird can carry it, so it reveals vigor. Remove the cost and it reveals nothing: it would be uninformative."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Our class has weighed the harvest from the old pear tree behind the school for as long as the notebook goes back, and we have noticed a rhythm. The tree yields about forty kilograms of fruit one year and barely twelve the next."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “yields” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "surrenders"}], feedback: "To yield can mean to give in, but the tree is not giving up a contest. It is making fruit.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "produces"}], feedback: "The amounts are what the tree bears in each year’s harvest."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "bends"}], feedback: "A branch can yield, or give way, under weight, but the sentence gives a quantity of fruit that the tree yields.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "weighs"}], feedback: "The class does the weighing. The tree does the yielding.", trap: half-read}
+  explanation: [{type: paragraph, text: "“Yields about forty kilograms of fruit” reports the size of a harvest, so the tree produces that much."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s31
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The first mail service over the mountain pass was so ______ that villagers on the far side stopped expecting letters at any particular time. A parcel might arrive in a week, or it might arrive after the spring thaw."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "expensive"}], feedback: "Cost is a fair thing to wonder about with mail, but the passage is only about when things arrived.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "slow"}], feedback: "Some deliveries took months, but others took a week. The trouble was that no one could tell which it would be.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "seasonal"}], feedback: "The spring thaw brings seasons to mind, but a seasonal service would tell villagers when to expect letters.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "erratic"}], feedback: "A week one time and months another is delivery with no pattern."}
+  explanation: [{type: paragraph, text: "The villagers gave up expecting mail at any particular time because arrival times swung widely. The service was erratic."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A new library’s reading room ignores the garden below: the windows are so high that a seated reader sees only sky. The architect drew the sills at that height in every version of the plan, and has said that a reader who can watch the gardeners will watch the gardeners. Whatever one thinks of the room, its refusal of the view was ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "deliberate"}], feedback: "Sills that never moved and a stated reason show that the architect meant to block the view."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "regrettable"}], feedback: "Some may think so, but “whatever one thinks of the room” sets opinions aside and turns to what was intended.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "unavoidable"}], feedback: "The remark about gardeners gives a reason for choosing high windows, not a reason they could not have been lower.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "temporary"}], feedback: "Versions of a plan may suggest work in progress, but the sills stayed the same height in all of them.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The sills never moved from one version of the plan to the next, and the architect has said why they are high. A refusal held to for a reason was deliberate."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s33
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I cycle to work, and I will not pretend it is free merely because it is cheap. I pay in soaked trousers and in minutes spent changing. And the long climb up from the river taxes me most on the mornings when a meeting is waiting at the top."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “taxes” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "accuses"}], feedback: "To tax someone with a fault is to accuse them of it, but a hill makes no charges of that kind.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "assesses"}], feedback: "Officials assess what is owed when they tax, and the talk of paying points that way, but the hill is wearing the rider out, not working out a sum.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "strains"}], feedback: "The climb is hard on the writer, most of all when arriving fresh matters."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "bills"}], feedback: "“Free” and “cheap” bring money to mind, but no payment in money is made to a hill.", trap: usual-meaning}
+  explanation: [{type: paragraph, text: "The paragraph counts the unpaid costs of cycling, and the last is the effort of the climb. A hill that taxes a rider strains them."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A widely repeated claim holds that nothing shared by many households has ever lasted more than a few generations without an owner or a government to police it. The irrigation channel of one mountain village ______ that claim. Sixty households have drawn their water from it for three hundred years. It has no owner, and no official has ever inspected it. The households take turns by the hour and mend the banks together each spring, and a family that opens its gate early finds that no neighbor will lend it a mule that season."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "complicates"}], feedback: "A claim about what has never happened is not merely made more complicated by a case where it did happen. One such case makes it false.", trap: wrong-shade}
+      - {id: b, correct: true, content: [{type: paragraph, text: "refutes"}], feedback: "The claim allows no exceptions, and the channel is one: shared for three centuries with neither an owner nor a government."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "corroborates"}], feedback: "The withheld mule is a kind of policing, which can look like support. But the claim asks for an owner or a government, and these neighbors are neither.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "sidesteps"}], feedback: "The village is not a special case that the claim leaves out. Many households share the channel, which is just what the claim is about.", trap: half-read}
+  explanation: [{type: paragraph, text: "The claim says that no such thing has ever lasted without an owner or a government. The channel has lasted three hundred years with neither, and a single case is enough to refute a claim of that kind."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Nothing in the town charter sanctioned the Thursday night market. The charter named two market days, both in daylight, and was silent about any other. Yet for forty years officials bought their suppers at the lamp-lit stalls and fined no one, until a new magistrate, reading the charter strictly, treated its silence as a ban."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “sanctioned” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "penalized"}], feedback: "To sanction can mean to punish, and a silent charter did not punish the market either. But “Yet” makes forty years of tolerance a surprise, which it is only if the market had no permission.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "overlooked"}], feedback: "The charter did pass over the night market, so saying that nothing overlooked it would contradict the next sentence.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "authorized"}], feedback: "The charter allowed two daytime markets and gave no permission for a night one."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "attended"}], feedback: "Officials attended the market, but the sentence is about what the written charter did.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The charter names permitted days and says nothing about Thursday night. “Yet” then presents forty years of tolerance as surprising, so what was missing was permission: the charter did not authorize the market."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A newsletter reported that towns with more libraries record more cases of eye strain, and it warned readers against long hours over books. But the towns with more libraries are also the bigger towns, which have more of nearly everything, including eye clinics to do the recording. A town with five clinics will note down complaints that a town with none never hears about. The figures do not show that reading is harmless. They are simply ______ on the question, since one would expect to see them whether or not reading hurts anyone’s eyes."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "divided"}], feedback: "Divided evidence points both ways. These figures point neither way, because town size accounts for them.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "mistaken"}], feedback: "The counts may well be accurate. The fault is in what the newsletter concluded from them.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "conclusive"}], feedback: "The newsletter treats the figures as settling the matter, and it is easy to carry that over. Figures that would look the same either way cannot settle anything.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "silent"}], feedback: "If the numbers would look the same whether or not reading does harm, they tell us nothing about it."}
+  explanation: [{type: paragraph, text: "The last clause is the key: the figures are expected “whether or not reading hurts.” Evidence that fits both possibilities equally says nothing: it is silent on the question."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s37
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The line between restoring a painting and repainting it is a fine one, the curator says, and it is tested whenever a conservator meets a bare patch. A few neutral strokes that keep the eye from snagging on the gap count as restoring. A confident reconstruction of a missing hand, however skillful, does not."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “fine” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "excellent"}], feedback: "Art may bring “fine” work to mind, but the word describes a line between two acts, not the quality of a painting.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "subtle"}], feedback: "A line that is tested case by case, between a few strokes and a rebuilt hand, is one that takes care to draw."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "obvious"}], feedback: "If the difference were obvious, it would not be “tested” every time a patch turns up.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "costly"}], feedback: "A fine can be a payment, but nothing here is being charged.", trap: usual-meaning}
+  explanation: [{type: paragraph, text: "The curator describes a distinction that must be judged afresh with each gap. A fine line is a subtle one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A computer model of how heat passes through walls predicted that a brick with air pockets set in staggered rows would stay cool far longer than a solid brick of the same clay. No brick of that design had yet been made. Engineers then fired several, heated one face of each, and found the other face warming just as slowly as the model had said it would. The match counts for a great deal. Had the forecast been made after the firing, one might suspect that its figures had been ______ to suit the results. As things stand, that suspicion has no footing."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "adjusted"}], feedback: "Figures altered after the fact could be made to match anything. These came first."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "measured"}], feedback: "The heat was measured, but the suspicion named here is that someone changed the forecast, and measuring changes nothing.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "tested"}], feedback: "The bricks were tested, but testing a figure would check it, not bend it to fit.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "expected"}], feedback: "The model did say what to expect. The sentence imagines something done to the figures to make them fit.", trap: half-read}
+  explanation: [{type: paragraph, text: "A forecast made first cannot have been altered to match what came later. That rules out its figures having been adjusted."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s39
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "If you want to teach a finch a tune, start early, because a young bird is remarkably plastic. In its first spring it will reshape its song after hearing a new model only once or twice. A year later you may play it that model every day and change nothing."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “plastic” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "insincere"}], feedback: "A “plastic smile” is a fake one, but nothing about the young bird’s song is put on.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "synthetic"}], feedback: "“Plastic” is also a manufactured material, but the finch is a living bird learning from what it hears.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "sculptural"}], feedback: "Sculpture and pottery are called the plastic arts, but the finch is changing a song, not shaping an object.", trap: usual-meaning}
+      - {id: d, correct: true, content: [{type: paragraph, text: "adaptable"}], feedback: "After one or two hearings the young finch changes its song, so it is easily shaped."}
+  explanation: [{type: paragraph, text: "The second sentence gives an example of being plastic: reshaping a song quickly. The older bird, which changes nothing, shows the opposite."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s40
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "“I used to rehearse every gesture,” the puppeteer told me, “and the shows were ______: I knew what the heron would do a full second before it did it, every night of the run. Now I leave the last scene loose. Some nights it fails, and some nights the bird does something I didn’t know it could do.”"}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "flawless"}], feedback: "Careful rehearsal may well have removed mistakes, but the colon explains the blank by saying what the puppeteer knew in advance.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "predictable"}], feedback: "The puppeteer knew every move before it happened."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "thrilling"}], feedback: "The surprises come now, with the loose last scene, not in the rehearsed shows.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "hurried"}], feedback: "“A full second before” is about knowing what was coming, not about moving too fast.", trap: half-read}
+  explanation: [{type: paragraph, text: "The colon defines the blank: the puppeteer knew what would happen before it did. Shows like that are predictable."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Readers who come to one woman’s diaries looking for the war are usually disappointed, and some call the author indifferent to it. The entries from its worst months record what she sowed and what the frost took; the shelling of the town across the river gets half a line, between the onions and a shortage of twine. Yet she had kept no garden notes before the fighting began, and she gave them up the week it ended. Set against those dates, the notes look less like a sign of indifference than like a way of ______ the war: somewhere to put an attention that would otherwise have gone, unbearably, to the news."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "belittling"}], feedback: "Half a line for the shelling can look like making the war small. That is the indifference reading the sentence sets aside, and “unbearably” shows how heavily the war weighed on her.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "chronicling"}], feedback: "She is a diarist, but these entries are about her garden, not about the war.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "protesting"}], feedback: "Turning to a garden in wartime might look like quiet protest, but the passage gives the notes a private purpose: somewhere to put her attention.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "enduring"}], feedback: "The garden gave her somewhere else to look, which helped her get through what she could not bear to follow."}
+  explanation: [{type: paragraph, text: "The dates show the notes were tied to the war. They kept her attention off unbearable news, so they were a way of enduring it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I have sold apples at the Wednesday market for nine years, and my neighbors on the row are wrong to think our shoppers will take anything. They are more discriminating than that. Set two crates before them at one price, and most will pick up several from each, turn them to the light, and walk on if the stems look dry."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “discriminating” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "discerning"}], feedback: "They examine the fruit closely and notice small signs such as dry stems."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "prejudiced"}], feedback: "“Discriminating” can suggest unfair treatment, but these shoppers judge each crate by what they can see in it.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "thrifty"}], feedback: "Markets bring price to mind, but the two crates cost the same.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "suspicious"}], feedback: "They check the apples with care, which is not the same as distrusting the seller.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The example shows careful judging of quality: handling, turning to the light, noticing stems. A discriminating shopper is a discerning one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For years the only sign that a fishing people had lived beside the upper river was its place names, and those of us who argued from them had nothing else to stand on. Then divers recovered net weights of a style found nowhere downstream. The weights cannot say what the people called themselves or what they spoke, yet they ______ our central claim."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "translate"}], feedback: "Linguists may translate, but the weights cannot even say what these people spoke.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "overturn"}], feedback: "“The weights cannot say” sounds like a setback, so you may have expected an overturning. That clause only limits what they show, and “yet” turns back to support.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "bolster"}], feedback: "Physical finds now support a claim that had rested on names alone."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "broaden"}], feedback: "The weights add support for the same claim. The passage gives nothing new about language or name that would widen it.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The claim had “nothing else to stand on” until the weights. “Yet” says that, limited as they are, they still help it: they bolster it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The carpenters in one workshop follow a rule of thumb for softwoods: leave boards indoors for two weeks before fitting them, and they will not twist afterward. Last month an apprentice waited the full two weeks, put up an oak shelf, and watched it warp within days. The rule, she announced, was wrong. The others were unmoved, and reasonably so. Oak is a hardwood and gives up its moisture much more slowly than pine, and no one had ever claimed that two weeks was enough for it. So far as softwoods are concerned, her shelf leaves the rule ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "intact"}], feedback: "The rule was about softwoods, and nothing happened to a softwood."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "confirmed"}], feedback: "The others were right to keep the rule, but an oak shelf tells them nothing new in its favor. Surviving an irrelevant case is not proof.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "refined"}], feedback: "The shelf does show where the rule stops, but no one had claimed it went further, so the rule itself has not changed.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "discredited"}], feedback: "This is the apprentice’s view, and the sentences after it explain why the others reject it.", trap: half-read}
+  explanation: [{type: paragraph, text: "A case outside what a rule covers cannot count for or against it. The warped oak leaves the softwood rule as it was: intact."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s45
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Those who met one astronomer only in her old age assumed that a retiring scientist was simply one who had stopped working. Colleagues from the night shifts used the word differently. She had always been retiring: she sent others to collect her prizes and once hid in a dome stairwell to avoid a photographer."}]
+  stem: [{type: paragraph, text: "As used in the last sentence, what does the word “retiring” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "departing"}], feedback: "This is the newcomers’ sense, about leaving work, and she had “always been” retiring, long before she stopped.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "shy"}], feedback: "Sending others for prizes and hiding from a camera are the habits of someone who avoids attention."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "ungrateful"}], feedback: "Not collecting a prize could look like that, but hiding from a photographer shows she was avoiding notice, not scorning the honor.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "nocturnal"}], feedback: "Night shifts and a dome belong to astronomy, but her examples are all about avoiding attention.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The passage says the colleagues meant something other than stopping work, then shows her dodging attention. Here retiring means shy."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s46
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When one city began posting each restaurant’s inspection grade in its window, reports of food poisoning fell by a third, and officials took this as proof of cleaner kitchens. Kitchens may well have improved. But a diner who falls ill after eating beneath a posted top grade is likely to suspect something else, such as a bug going around the office, and to file no report against the restaurant at all. Part of the decline, then, may reflect not fewer illnesses but illnesses differently ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "treated"}], feedback: "Illness brings treatment to mind, but the change described is in what diners suspect made them ill.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "prevented"}], feedback: "Preventing illness is the officials’ cleaner-kitchens account. The blank names the other possibility, in which people fall ill just as often.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "attributed"}], feedback: "The diners still fall ill but blame something other than the restaurant."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "contracted"}], feedback: "The grade in the window changes nothing about how a person catches an illness, only what they think caused it.", trap: half-read}
+  explanation: [{type: paragraph, text: "A diner under a top grade “is likely to suspect something else.” The illness happens but is assigned to another cause: it is differently attributed."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s47
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The seeds of this desert shrub can lie ______ in dry soil for years, showing no sign of life. Then a single heavy rain arrives, and within days the ground is green with seedlings."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "dormant"}], feedback: "The seeds show no sign of life yet are able to sprout: they are resting."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "barren"}], feedback: "Barren seeds could never sprout, and these do as soon as it rains.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "exposed"}], feedback: "Desert soil may suggest exposure, but the words that follow are about showing no life.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "growing"}], feedback: "“Showing no sign of life” rules this out. Growth starts only after the rain.", trap: half-read}
+  explanation: [{type: paragraph, text: "The seeds seem lifeless but later sprout. A living thing that waits inactive is dormant."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s48
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For twelve years one woman pressed the case for a public bathhouse. She spoke at every budget meeting and went door to door collecting signatures until the council finally voted the money to build it."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “pressed” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "ironed"}], feedback: "Clothes are pressed with an iron, but a “case” here is an argument, not something in a laundry basket.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "crowded"}], feedback: "People can press around a speaker, and she went from door to door, but it is the case that she presses.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "squeezed"}], feedback: "To press is often to squeeze, but an argument for a building is pushed forward, not compressed.", trap: usual-meaning}
+      - {id: d, correct: true, content: [{type: paragraph, text: "urged"}], feedback: "Speeches and signatures are ways of pushing an argument on people."}
+  explanation: [{type: paragraph, text: "The second sentence shows what pressing the case involved: speaking and gathering support. She urged it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s49
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In one town, poorer households paid far more than richer ones to heat their drafty homes, and the council offered a rebate on insulation to close the gap. Three winters later, the scheme has ______ it. The rebate is generous and no applicant has been refused, but it is paid only after the work is done and the builder’s bill settled, so the households that claim it are mostly those with money to spare. Their fuel use has dropped sharply. The rebates themselves are funded by a charge added to every household’s fuel bill."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "widened"}], feedback: "Households with money to spare now pay less, and everyone else pays what they did plus the new charge. The two have moved further apart."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "preserved"}], feedback: "Poorer households got no insulation, so it can seem that nothing changed for them. Their bills now carry the charge, while the richer households’ bills have fallen.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "narrowed"}], feedback: "Narrowing was the aim, and fuel use did drop. But it dropped for the households that were already paying less.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "reversed"}], feedback: "The scheme did work against its purpose, but to reverse the gap would be to leave the poorer households paying less than the richer ones.", trap: half-read}
+  explanation: [{type: paragraph, text: "The rebate reaches mostly households that can pay a builder first, which are the ones that already paid less to stay warm. Their costs fall, while the charge raises everyone’s bill, including the bills of those who got nothing. The gap has widened."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s50
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The guild’s rule limiting each baker to a single oven made sense when firewood was scarce and the town shared a few small woodlots. Those conditions no longer obtain. Coal now arrives by barge in any quantity a baker can pay for, yet the rule survives, defended on grounds its authors never mentioned."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “obtain” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "prevail"}], feedback: "Firewood is no longer scarce, so the old situation is no longer the one that exists."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "acquire"}], feedback: "“Obtain” usually means to get something, but nothing follows the word here: conditions are not getting anything.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "persuade"}], feedback: "You may have read “those conditions” as the old reasons for the rule, which no longer convince. They are facts about firewood and woodlots, and facts hold or fail to hold rather than persuade.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "supply"}], feedback: "Ovens and fuel bring supply to mind, but conditions do not deliver anything in this sentence.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The next sentence shows that fuel is now plentiful, so the earlier conditions no longer hold. Conditions that obtain are conditions that prevail."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s51
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Botanists studying one mountain range hold that wind, not cold, is what keeps the pines near its ridges so stunted. A colleague’s discovery of pines three times the usual height, growing just below one of those ridges, ______ that view. The tall trees stand in a narrow cleft that is, if anything, colder than the open slope around it, since frost collects there and the sun reaches it late. What the cleft does offer the trees is shelter from moving air."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "undermines"}], feedback: "Tall pines near a ridge look at first like a counterexample. But they grow where the wind cannot reach, which is where the view would expect tall trees.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "complicates"}], feedback: "A find that fits the view exactly adds no difficulty to it. The cleft separates wind from cold, and the trees side with wind.", trap: wrong-shade}
+      - {id: c, correct: true, content: [{type: paragraph, text: "corroborates"}], feedback: "The trees are colder than their neighbors yet far taller, and what they are spared is wind."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "supplants"}], feedback: "Shelter may sound like a new explanation, but shelter is only the absence of wind. It is the same explanation.", trap: half-read}
+  explanation: [{type: paragraph, text: "If cold stunted the pines, those in the frosty cleft should be the smallest of all. They are unusually tall, and the one thing they lack is wind, which is what the botanists’ view would predict."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s52
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "At public meetings about the new flood wall, the engineers answered questions on cost and schedule readily. One resident asked each time what would happen to the houses just downstream, which the wall would leave outside, and each time she was thanked and told that her point had been noted. Only at the fourth meeting did an engineer engage the question, unrolling a map and going through the expected water levels street by street until she had no more to ask."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “engage” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "tackle"}], feedback: "The map and the street-by-street figures are a real attempt to answer."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "attract"}], feedback: "An engaging speaker attracts listeners, but here the engineer is doing something to a question.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "hire"}], feedback: "To engage someone can mean to hire them, but a question cannot be taken on as staff.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "acknowledge"}], feedback: "Thanking the resident and noting the point were ways of acknowledging it. “Only at the fourth meeting” marks something more than that.", trap: half-read}
+  explanation: [{type: paragraph, text: "Thanking and noting are set against what happens “only at the fourth meeting”: a detailed answer. To engage a question is to tackle it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s53
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Each morning for a hundred days, a forecaster in one valley town announced a seventy percent chance of rain, and on every one of those days it rained. Such a record suggests that the forecaster was ______. A figure of seventy percent is a statement about frequency: of many days so described, about seven in ten should be wet and three dry. Had the forecaster announced ninety-five percent instead, the same hundred days would have matched the words far more closely."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "underconfident"}], feedback: "Rain came on ten days in ten while the forecast promised seven. The forecaster claimed less certainty than the facts supported."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "overconfident"}], feedback: "A run with no dry day can sound bold. Overconfidence would mean rain on fewer days than the figure promised, not more.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "infallible"}], feedback: "It rained every time, but the forecast never said that it would. It said seven in ten, and that was wrong.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "inconsistent"}], feedback: "The forecaster said the same thing each day and got the same weather. The mismatch is between the figure and the record.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "Seventy percent promises some dry days. A hundred wet days out of a hundred show that rain was more likely than the figure said, so the forecaster was underconfident."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s54
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The museum’s largest carpet spent eighty years rolled in a dark storeroom. When staff unrolled it last month, the reds were still bright, far brighter than those of the smaller carpets that had hung all that time beside the windows."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “bright” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "clever"}], feedback: "A bright student is a clever one, but the word describes the reds in a carpet.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "vivid"}], feedback: "The reds kept their strength in the dark, while those by the windows lost some of theirs."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "sunny"}], feedback: "The windows bring sunshine to mind, but the reds that stayed bright are the ones that were kept in the dark.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "hopeful"}], feedback: "A bright future is a hopeful one, but nothing here is about what lies ahead.", trap: half-read}
+  explanation: [{type: paragraph, text: "The reds are compared with those of carpets that hung in the light and faded. Bright here has its ordinary meaning: strong in color, or vivid."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s55
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A lighting designer sets the angle and strength of every lamp while the stage is still bare, working from the script and a model of the set. What she has at that point is only a ______. She does not trust those settings until the cast has walked through the play in costume. A white dress throws light back into the audience’s eyes, a dark coat swallows it, and an actor who stands a step left of the chalk mark has half a face in shadow."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "draft"}], feedback: "It is a first version, to be changed once the actors are on stage."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "formality"}], feedback: "If the plan is going to change, it can seem a mere ritual, but it is careful work that the later changes start from.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "failure"}], feedback: "The plan will need changes, which is expected. Nothing says it was bad work.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "copy"}], feedback: "She works from a model of the set, but the plan reproduces no earlier lighting.", trap: half-read}
+  explanation: [{type: paragraph, text: "She sets the lamps but waits to trust them, and costumes and positions will change what works. A plan expected to change is a draft."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s56
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Here in the hill villages we name a new barn after the debt that paid for it, a habit peculiar to us and one that nobody finds remarkable. Our children learn to tell the Second Mortgage from the Aunt’s Loan as early as they learn the names of birds."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “peculiar” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "puzzling"}], feedback: "A newcomer might find the habit odd, but the speaker says nobody there does, and “peculiar to us” says whose habit it is.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "important"}], feedback: "Children learn the names early, but that shows the habit is familiar. “Peculiar to” says where it is found.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "unique"}], feedback: "Something peculiar to a place belongs there and not elsewhere."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "harmful"}], feedback: "Debts may sound like trouble, but nothing suggests that naming barns after them hurts anyone.", trap: topic-match}
+  explanation: [{type: paragraph, text: "“Peculiar to us” ties the habit to one people, and “nobody finds remarkable” rules out strangeness as they see it. The habit is unique to them."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s57
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In the craft of paper cutting, the artist cannot add a line but can only take paper away, and everything left must hang together as one sheet. An eye in the middle of a face has to be held to the cheek by at least a thin bridge. Beginners cut neatly all the way around it and watch it drop to the table. Experienced cutters plan these bridges first and often disguise them as eyelashes or strands of hair. However delicate the picture looks, every part of it has to stay ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "connected"}], feedback: "A piece that is not joined to the rest falls out of the sheet."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "hidden"}], feedback: "Bridges are often disguised, but the parts of the picture are meant to be seen.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "separate"}], feedback: "An eye looks like a separate shape, yet cutting it free is the beginner’s mistake.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "sharp"}], feedback: "Paper cutting calls for sharp blades and crisp edges, but the fallen eye is a problem of joining, not of edges.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The dropped eye shows what goes wrong, and the bridges show the cure. Every part must stay connected to the sheet."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s58
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "My two aunts ran the same bakery, but their methods could hardly have been more ______. Aunt May weighed every ingredient to the gram. Aunt Rosa poured flour from the sack until the bowl looked about right."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "alike"}], feedback: "“But” and the two examples set the aunts apart: one measures and the other guesses.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "successful"}], feedback: "Sharing a bakery may suggest they did well, but the sentences that follow only compare how they measured.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "careful"}], feedback: "This describes Aunt May but not Aunt Rosa, and the blank is about the two methods together.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "different"}], feedback: "Weighing to the gram and pouring by eye are opposite ways of working."}
+  explanation: [{type: paragraph, text: "The two examples that follow contrast exact measuring with guessing, so the methods could hardly have been more different."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s59
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A theory that can absorb any result is sometimes mistaken for a powerful one. Suppose its defenders would have been equally content had the liquid turned blue, turned red, or stayed clear. Then, when it turns blue, the theory has not so much explained the color as ______ it."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "predicted"}], feedback: "A prediction rules other results out. This theory would have accepted any color.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "allowed"}], feedback: "The theory merely has room for blue, as it has room for red or clear."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "disputed"}], feedback: "The defenders are content with the result, so the theory does not contest it.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "produced"}], feedback: "A theory is an account of the liquid; it does not make the color happen.", trap: topic-match}
+  explanation: [{type: paragraph, text: "To explain blue, a theory would have to say why it was blue rather than red. One content with any color only permits what happened: it allowed it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s60
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Critics call a new translation faithful, because it keeps the poet’s word order wherever English will bear it, and sometimes where it will not. But the poet wrote sentences that a child of his own country could follow at first hearing. A version that makes readers stop and untangle each line has saved his arrangement at the cost of his ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "vocabulary"}], feedback: "Translation changes a poet’s words, but the complaint is that readers must untangle the lines, not that the words are wrong.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "complexity"}], feedback: "His sentences were easy for a child to follow. It is the translation that has become complicated.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "clarity"}], feedback: "His lines were understood at once; the translated ones are not."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "reputation"}], feedback: "A poor translation could harm a reputation, but the sentence weighs one quality of the lines against another.", trap: topic-match}
+  explanation: [{type: paragraph, text: "The child who follows at first hearing shows what the original had. Readers who must stop and untangle have lost it: the poet’s clarity."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
