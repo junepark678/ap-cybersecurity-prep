@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Android APK pipeline (#541): builds unsigned arm64 and x86_64 APKs in a pinned
+# Debian container under rootless Podman, and boots one on an emulator.
+# Usage: tools/android.sh image|fetch|build|install|smoke
+#   image    download and verify the pinned tools, build the container
+#   fetch    one-time dependency fetch: a full build with network access
+#   build    the same build with no network; APKs land in $APCY_ANDROID_CACHE/out
+#   install  sign with a local debug key and install on the emulator $ANDROID_SERIAL
+#   smoke    install, start, and check the page, Back and the log
+# The source is exported from the files git tracks, as they are in the checkout.
+# Release signing is separate (#544); no key enters the container.
+set -euo pipefail
+
+ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+HERE=$ROOT/app/scripts/android
+CACHE=${APCY_ANDROID_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-android}
+SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
+PACKAGE=dev.apcyprep.practice
+
+mkdir -p "$CACHE"/{downloads,deps,out}
+CACHE=$(realpath "$CACHE")
+TAG=localhost/apcy-android:$(cat "$HERE"/{Containerfile,downloads.sha256,debs.sha256} | sha256sum | cut -c1-20)
+
+step_image() {
+  local sum url file
+  while read -r sum url; do
+    file=$CACHE/downloads/${url##*/}
+    if [ ! -f "$file" ]; then
+      curl -sSfL --retry 3 -o "$file.part" "$url"
+      mv "$file.part" "$file"
+    fi
+    echo "$sum  $file" | sha256sum --strict -c -
+  done < "$HERE/downloads.sha256"
+  podman image exists "$TAG" || podman build -v "$CACHE/downloads:/dl:ro" -t "$TAG" -f "$HERE/Containerfile" "$HERE"
+}
+
+# run_build OFFLINE(0|1) PODMAN_ARGS...
+run_build() {
+  local offline=$1
+  shift
+  exec 9>"$CACHE/.lock"
+  flock 9
+  rm -rf "$CACHE/src" "$CACHE/out"
+  mkdir -p "$CACHE/src" "$CACHE/out"
+  git -C "$ROOT" ls-files -z -- app | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
+  podman run --rm --pull=never "$@" -v "$CACHE/src:/work" -v "$CACHE/deps:/cache" -v "$CACHE/out:/out" \
+    -e OFFLINE="$offline" -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
+}
+
+step_fetch() { run_build 0; }
+step_build() { run_build 1 --network=none; }
+
+adb() { "$SDK/platform-tools/adb" "$@"; }
+
+step_install() {
+  : "${ANDROID_SERIAL:?set ANDROID_SERIAL to the emulator, see adb devices}"
+  # A debug-signed install on a phone would have to be uninstalled, progress and
+  # all, before a release-signed one. Phones get their APK from #544.
+  [ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1 ] || { echo "$ANDROID_SERIAL is not an emulator" >&2; return 1; }
+  local abi arch
+  abi=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
+  case $abi in
+    x86_64) arch=x86_64 ;;
+    arm64-v8a) arch=arm64 ;;
+    *) echo "no APK for $abi" >&2; return 1 ;;
+  esac
+  local key=$CACHE/debug.keystore apk=$CACHE/out/app-$arch-debug-signed.apk
+  [ -f "$key" ] || keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey \
+    -dname "CN=Android Debug" -keyalg RSA -keysize 2048 -validity 10000
+  "$SDK/build-tools/36.0.0/apksigner" sign --ks "$key" --ks-pass pass:android --out "$apk" \
+    "$CACHE/out/app-$arch-release-unsigned.apk"
+  adb install -r "$apk"
+}
+
+# Waits for TEXT on screen, the web page's text included.
+wait_for() {
+  local i
+  for i in $(seq 30); do
+    if adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -qF "$1"; then return 0; fi
+    sleep 1
+  done
+  echo "did not appear on screen: $1" >&2
+  return 1
+}
+
+start_app() {
+  adb shell am start -W -n "$PACKAGE/.MainActivity"
+  wait_for "Native shell: android"
+}
+
+step_smoke() {
+  step_install
+  adb logcat -c
+  adb shell am force-stop "$PACKAGE"
+  start_app
+  adb exec-out screencap -p > "$CACHE/out/smoke.png"
+  # Back leaves the app without ending its process; opening it again must work.
+  local pid
+  pid=$(adb shell pidof "$PACKAGE")
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+  start_app
+  [ "$(adb shell pidof "$PACKAGE")" = "$pid" ] || { echo "Back ended the app process" >&2; return 1; }
+  adb logcat -d > "$CACHE/out/smoke-logcat.txt"
+  if grep -E "FATAL EXCEPTION|Fatal signal|ANR in $PACKAGE|RustPanic|panicked at" "$CACHE/out/smoke-logcat.txt"; then
+    echo "crash in logcat: $CACHE/out/smoke-logcat.txt" >&2
+    return 1
+  fi
+  adb shell dumpsys webviewupdate | grep -m1 "Current WebView package" || true
+  echo "smoke passed: $CACHE/out/smoke.png"
+}
+
+case ${1:-} in
+  image | fetch | build | install | smoke) "step_$1" ;;
+  *) echo "usage: tools/android.sh image|fetch|build|install|smoke" >&2; exit 2 ;;
+esac

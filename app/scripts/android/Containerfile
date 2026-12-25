@@ -1,0 +1,42 @@
+# Build image for the Android APK (#541). Built under rootless Podman by
+# tools/android.sh, with the verified downloads of downloads.sha256 mounted at
+# /dl. It holds no key: signing happens on the host.
+FROM docker.io/library/debian:trixie-slim@sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea
+ARG SNAPSHOT=20261220T000000Z
+# LOCKED=0 prints a new debs.sha256 instead of checking against it.
+ARG LOCKED=1
+COPY debs.sha256 /etc/apcy/debs.sha256
+RUN set -eu; \
+    rm /etc/apt/apt.conf.d/docker-clean; \
+    for source in debian:trixie:trixie-updates debian-security:trixie-security; do \
+      printf 'Types: deb\nURIs: http://snapshot.debian.org/archive/%s/%s\nSuites: %s\nComponents: main\nSigned-By: /usr/share/keyrings/debian-archive-keyring.pgp\n\n' \
+        "${source%%:*}" "$SNAPSHOT" "$(echo "${source#*:}" | tr : ' ')"; \
+    done > /etc/apt/sources.list.d/debian.sources; \
+    apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update; \
+    apt-get install -y --no-install-recommends -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true \
+      ca-certificates gcc libc6-dev openjdk-21-jdk-headless unzip xz-utils; \
+    (cd /var/cache/apt/archives && LC_ALL=C sha256sum *.deb) > /tmp/debs.sha256; \
+    if [ "$LOCKED" = 1 ]; then diff /etc/apcy/debs.sha256 /tmp/debs.sha256; fi; \
+    cp /tmp/debs.sha256 /etc/apcy/debs.sha256; \
+    apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/debs.sha256
+
+RUN set -eu; \
+    sdk=/opt/android-sdk; mkdir -p "$sdk/platforms" "$sdk/build-tools" "$sdk/ndk" /tmp/x; \
+    unzip -q /dl/platform-36_r02.zip -d "$sdk/platforms"; \
+    unzip -q /dl/build-tools_r36_linux.zip -d /tmp/x; mv /tmp/x/* "$sdk/build-tools/36.0.0"; \
+    unzip -q /dl/platform-tools_r37.0.3-linux.zip -d "$sdk"; \
+    unzip -q /dl/android-ndk-r29-beta3-linux.zip -d /tmp/x; mv /tmp/x/android-ndk-* "$sdk/ndk/29.0.13846066"; \
+    unzip -q /dl/gradle-9.9.2-bin.zip -d /opt; mv /opt/gradle-9.9.2 /opt/gradle; \
+    mkdir /opt/node; tar -xJf /dl/node-v26.15.0-linux-x64.tar.xz -C /opt/node --strip-components=1; \
+    tar -xzf /dl/exe.linux-x64-12.29.0.tgz -C /tmp/x; install -m 755 /tmp/x/package/pnpm /usr/local/bin/pnpm; \
+    for part in /dl/*-1.100.1-*.tar.xz; do \
+      rm -rf /tmp/x; mkdir /tmp/x; tar -xJf "$part" -C /tmp/x --strip-components=1; \
+      /tmp/x/install.sh --prefix=/opt/rust --disable-ldconfig >/dev/null; \
+    done; \
+    rm -rf /tmp/x
+
+ENV ANDROID_HOME=/opt/android-sdk \
+    ANDROID_SDK_ROOT=/opt/android-sdk \
+    NDK_HOME=/opt/android-sdk/ndk/29.0.13846066 \
+    JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
+    PATH=/opt/rust/bin:/opt/node/bin:/opt/gradle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
