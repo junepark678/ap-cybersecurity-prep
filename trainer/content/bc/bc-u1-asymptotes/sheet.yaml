@@ -1,0 +1,50 @@
+schema_version: 1
+skill: bc-u1-asymptotes
+rev: 1
+title: Limits at infinity and asymptotes
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'Horizontal asymptotes: look at which term of the top and of the bottom grows fastest, at each end separately. Logarithms lose to powers, and powers lose to exponentials.'
+  - type: paragraph
+    text: 'On the left, \(\sqrt{x^{2}} = -x\) and \(e^{x}\) goes to 0.'
+  - type: paragraph
+    text: 'Vertical asymptotes: factor, cancel, then take the zeros left in the bottom, and check where a logarithm runs out.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the horizontal asymptotes of \(f(x) = \frac{6x + 1}{\sqrt{4x^{2} + 7}}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Far out, the bottom behaves like \(\sqrt{4x^{2}} = 2|x|\).'}]
+        why: 'The 7 no longer matters, but the root of the 4 does.'
+      - do: [{type: paragraph, text: 'On the right \(|x| = x\), so \(f(x) \to \frac{6x}{2x} = 3\).'}]
+        why: 'Each end is its own limit.'
+      - do: [{type: paragraph, text: 'On the left \(|x| = -x\), so \(f(x) \to \frac{6x}{-2x} = -3\).'}]
+        why: 'A root is never negative, while the top is.'
+    answer: [{type: paragraph, text: 'Two asymptotes: \(y = 3\) and \(y = -3\).'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find all asymptotes of \(g(x) = \frac{x^{2} - x - 2}{x^{2} - 4}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Factor and cancel: \(g(x) = \frac{(x - 2)(x + 1)}{(x - 2)(x + 2)} = \frac{x + 1}{x + 2}\) for \(x \ne 2\).'}]
+        why: 'A factor that cancels leaves a gap in the graph, not a vertical line.'
+      - do: [{type: paragraph, text: 'The factor \(x + 2\) stays, so \(x = -2\) is a vertical asymptote.'}]
+        why: 'Near \(-2\) the bottom goes to 0 and the top to \(-1\): the values are unbounded.'
+      - do: [{type: paragraph, text: 'The degrees are equal, so \(y = 1\) is the horizontal asymptote at both ends.'}]
+        why: 'A quotient of polynomials has the same level left and right.'
+    answer: [{type: paragraph, text: '\(x = -2\) and \(y = 1\)'}]
+traps:
+  - id: wrong-comparison
+    wrong: 'Read the limit off the constants or the size of an exponent, or take \(\frac{\infty}{\infty}\) as 0 or 1.'
+    right: 'Find the term that grows fastest on top and in the bottom, and compare those two.'
+  - id: lost-sign
+    wrong: 'Use \(\sqrt{x^{2}} = x\) on the left, or read a factor \(x - b\) as giving \(-b\).'
+    right: 'Far to the left \(\sqrt{x^{2}} = -x\). The factor \(x - b\) is 0 at \(b\).'
+  - id: one-end
+    wrong: 'Work out one end and assume the other is the same.'
+    right: 'Take the two ends one at a time. Exponentials and roots behave differently on each.'
+  - id: bottom-zero
+    wrong: 'Call every zero of a bottom, or of a top, a vertical asymptote.'
+    right: 'Cancel first. Only a zero left in the bottom, with the top not 0 there, gives the line.'
+checks: [bc-u1-asymptotes-s03, bc-u1-asymptotes-s04]
+see_also: []

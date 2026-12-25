@@ -18,6 +18,7 @@ from random import Random
 
 import mpmath
 
+from apcy.package import canonical_json
 from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
@@ -51,6 +52,23 @@ def drawn(families: Sequence[Callable], rng: Random, level: str) -> Draft:
         except Reject:
             continue
     raise Reject(f"{level}: {family.__name__} gives nothing")
+
+
+def unprinted(family: Callable) -> Callable:
+    """The family, redrawn where its typed key is a whole number that the question prints, since a
+    student could then copy it."""
+
+    def draw(rng: Random) -> Draft:
+        draft = family(rng)
+        if isinstance(draft.answer, Numeric):
+            value = Fraction(draft.answer.accept)
+            text = re.sub(r"\^\{?-?\d+\}?", "", canonical_json(list(draft.stem)).decode())
+            if value.denominator == 1 and str(abs(value.numerator)) in re.findall(r"\d+", text):
+                raise Reject("the key is printed in the question")
+        return draft
+
+    draw.__name__ = family.__name__
+    return draw
 
 
 def nonzero(rng: Random, low: int, high: int) -> int:
