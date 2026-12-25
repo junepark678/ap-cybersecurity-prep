@@ -2292,7 +2292,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The organizers of a hill race give no medal for fourth place. Instead the fourth runner home receives a large wooden spoon, a custom that began as a joke at that runner’s expense. Imke, who missed third place by one second last autumn, says that she would trade twenty spoons for the bronze. Still, on the long drive home the thing on the seat beside her was, she admits, a real ______."}]
+  passage: [{type: paragraph, text: "The organizers of a hill race give no medal for fourth place. Instead the fourth runner home receives a large wooden spoon, a custom that began as a joke at that runner’s expense. Imke, who missed third place by one second last autumn, says that she would trade twenty spoons for the bronze. Still, she admits that on the long drive home, sore and close to tears, she was glad to have the thing on the seat beside her. It was a real ______."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
