@@ -1,0 +1,276 @@
+schema_version: 1
+skill: sat-m-pda-07
+items:
+  - id: sat-m-pda-07-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A university has 9,000 students. A researcher picks 400 of them at random and asks how many hours a week they study.'}
+      - {type: paragraph, text: 'What is the largest group to which the results can reasonably be applied?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'All 9,000 students at the university'}], feedback: 'The 400 were picked at random from these students, so they can stand for all of them.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Only the 400 students who were asked'}], trap: randomness-mixed, feedback: 'A random sample is taken so that it can speak for the group it came from.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'All university students in the country'}], trap: overgeneralized, feedback: 'Nobody at another university could have been picked.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'All adults who live near the university'}], trap: overgeneralized, feedback: 'The sample came from the students, not from the town.'}
+    explanation:
+      - {type: paragraph, text: 'A random sample stands for the group it was drawn from, and no larger one.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A company picked 120 of its office workers at random. Chance then decided which 60 of them got a standing desk, and the other 60 kept a sitting desk. After three months, the standing group reported less back pain.'}
+      - {type: paragraph, text: 'Which conclusion is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'For office workers of the company, standing desks reduced back pain.'}], feedback: 'Chance chose the desks, which supports cause. Chance chose the workers from the company, which supports applying it there.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'In the company, standing desks are only linked with less back pain, not a cause of it.'}], trap: randomness-mixed, feedback: 'Chance, not the workers, decided who got which desk. That rules out most other explanations.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'For office workers everywhere, standing desks reduce back pain.'}], trap: overgeneralized, feedback: 'Only workers of this company could have been picked.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Standing desks helped these 60 workers, and nothing follows for others.'}], trap: randomness-mixed, feedback: 'The workers were a random sample, so the result can speak for the rest of the company.'}
+    explanation:
+      - {type: paragraph, text: 'Random assignment supports a claim of cause. Random selection says to whom it applies: the office workers of the company.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A radio station asks its listeners to call in and say whether the town should build a new pool. Of the 230 people who call, 81% say yes.'}
+      - {type: paragraph, text: 'What is the main reason this result may not describe the adults of the town?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The callers chose to take part and may differ from others.'}], feedback: 'Callers are likely to be listeners with a strong view.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'A sample of 230 people is too small to describe a town.'}], trap: size-fixes, feedback: 'A random sample of this size would be informative. The problem is how these people came to answer.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The station did not give each caller a random choice of pool to support.'}], trap: randomness-mixed, feedback: 'This was a survey, not an experiment, so nothing needed to be assigned.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The result of 81% is too far from one half to be believable.'}], feedback: 'A percent far from one half says nothing about how the sample was chosen.'}
+    explanation:
+      - {type: paragraph, text: 'People who choose to answer are not a random sample.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'Sixty adults who answered an advertisement were split by a coin toss into two groups. One group memorized a list of words with music playing and the other in silence. The group with music remembered fewer words.'}
+      - {type: paragraph, text: 'Which conclusion is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Among people like these volunteers, the music caused them to remember fewer words.'}], feedback: 'The coin toss supports cause. Volunteers may not stand for everyone, so the claim stays with people like them.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Among all adults, music causes people to remember fewer words.'}], trap: overgeneralized, feedback: 'The coin toss supports cause, but the sixty were not picked at random from all adults.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Music and remembering fewer words are linked, but the study cannot say whether the music was the cause.'}], trap: randomness-mixed, feedback: 'The coin toss evened out the groups, so music is the difference between them.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'No conclusion can be drawn, since the adults were volunteers.'}], trap: randomness-mixed, feedback: 'Volunteering limits whom the result describes. It does not remove the comparison between the two groups.'}
+    explanation:
+      - {type: paragraph, text: 'Random assignment gives cause; volunteers limit the claim to people like them.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'In a random sample of 900 adults of a county, those who drank three or more cups of coffee a day slept, on average, 40 minutes less than those who drank none.'}
+      - {type: paragraph, text: 'Which conclusion is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Among the county’s adults, more coffee goes with less sleep; no cause is shown.'}], feedback: 'The sample was random, so the link holds for the county. Nobody was told how much coffee to drink.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Among adults of the county, drinking more coffee is what makes people sleep less.'}], trap: cause-claimed, feedback: 'People chose their own coffee. Those who sleep little may drink more because they are tired.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Among adults everywhere, not only in this county, more coffee goes with less sleep each night.'}], trap: overgeneralized, feedback: 'Only adults of this county could be picked.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The link between coffee and sleep holds only for the 900 adults who were asked.'}], trap: randomness-mixed, feedback: 'A random sample can speak for the group it came from.'}
+    explanation:
+      - {type: paragraph, text: 'Random selection lets the link apply to the county. Without random assignment, no cause is shown.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A school counselor compares the 45 students who chose to join a study club with 45 who did not. The club members have higher grades.'}
+      - {type: paragraph, text: 'Which conclusion is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Among these 90 students, being in the club goes with higher grades.'}], feedback: 'Students chose for themselves and were not picked at random, so only the link among them is shown.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Joining the club raises the grades of the students at the school.'}], trap: cause-claimed, feedback: 'Students who join may already study more. No chance assigned them to the club.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Being in the club goes with higher grades for every student who attends the school.'}], trap: overgeneralized, feedback: 'The 90 students were not a random sample of the school.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Joining the club raised the grades of these 45 members.'}], trap: cause-claimed, feedback: 'Even for these students, their own choice to join may explain the difference.'}
+    explanation:
+      - {type: paragraph, text: 'With no random selection and no random assignment, the study shows a link among the students compared.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A farmer spread a new fertilizer on the plots nearest the barn and none on the others. The plots with fertilizer grew taller corn.'}
+      - {type: paragraph, text: 'Which change would best let the farmer conclude that the fertilizer causes taller corn?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Let chance decide which plots get the fertilizer.'}], feedback: 'Then soil, sun and distance from the barn are spread over both groups.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Use many more plots, still choosing those nearest the barn for the fertilizer.'}], trap: size-fixes, feedback: 'More plots do not remove the difference in where the two groups lie.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Pick the plots to measure at random, still spreading fertilizer near the barn.'}], trap: randomness-mixed, feedback: 'That helps the sample describe the farm. It does not separate fertilizer from position.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Measure the corn every week instead of once.'}], trap: size-fixes, feedback: 'More measurements of the same plots keep the same difference between them.'}
+    explanation:
+      - {type: paragraph, text: 'A claim of cause needs random assignment of the treatment.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'To learn what residents of a city think of its parks, a student stands at the gate of one park on Saturday mornings and asks every fifth visitor, starting from one chosen at random. There are 300 answers.'}
+      - {type: paragraph, text: 'What is the largest group the answers can reasonably describe?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Saturday morning visitors to that park'}], feedback: 'Only they could be picked. The random start makes the pick fair among them.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'All residents of the city'}], trap: overgeneralized, feedback: 'Residents who do not visit that park on Saturdays had no chance to be picked.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'All visitors to that park'}], trap: overgeneralized, feedback: 'People who visit the park only at other times had no chance to be picked.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Only the 300 people who answered'}], trap: randomness-mixed, feedback: 'A random pick among the visitors lets the answers speak for those visitors.'}
+    explanation:
+      - {type: paragraph, text: 'A random pick speaks only for those who had a chance of being picked.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A survey of members of a gym finds that those who drink protein shakes can lift more weight than those who do not.'}
+      - {type: paragraph, text: 'Which is the best reason this does not show that the shakes are the cause?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Members who drink shakes may also train more often.'}], feedback: 'A third thing that goes with both could produce the difference.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Some members who do not drink shakes may also lift a lot of weight.'}], feedback: 'A link is about averages. Single members that do not follow it do not explain it away.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The survey did not ask people outside the gym.'}], trap: randomness-mixed, feedback: 'That limits whom the link describes, not whether shakes cause it.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The members were not all the same age when they joined.'}], feedback: 'A difference in age matters only if it goes with drinking shakes, and nothing says it does.'}
+    explanation:
+      - {type: paragraph, text: 'Without random assignment, something that goes with drinking shakes may explain the difference.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A group mails a random sample of voters this question: Do you agree that the city should stop wasting money on a new stadium? Most who reply say yes.'}
+      - {type: paragraph, text: 'Which is the most serious problem with using this result?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The wording pushes people toward one answer.'}], feedback: 'The word wasting tells the reader what to think before they answer.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The voters were not randomly assigned to a stadium.'}], trap: randomness-mixed, feedback: 'This is a survey of opinion. There is nothing to assign.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'A mailed question cannot reach a random sample.'}], feedback: 'The sample was drawn at random. Mail only carries the question.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Only voters were asked, so the result describes no one.'}], trap: overgeneralized, feedback: 'It can describe voters, if the question is fair.'}
+    explanation:
+      - {type: paragraph, text: 'A loaded question measures the wording as much as the opinion.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s11
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A clinic picked 80 of its patients who often have mild headaches, at random. Each was assigned by chance to drink either two more glasses of water a day or nothing extra. The water group had fewer headaches.'}
+      - {type: paragraph, text: 'Which conclusion is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Extra water reduced headaches for the clinic’s patients with frequent mild ones.'}], feedback: 'Both uses of chance are present, and the group is the one the patients were picked from.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'For all people who get headaches, drinking two more glasses of water a day reduces them.'}], trap: overgeneralized, feedback: 'Only this clinic’s patients with mild headaches could be picked.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'For patients of this clinic, drinking more water causes fewer headaches, whatever kind they have.'}], trap: overgeneralized, feedback: 'The study picked only patients with mild headaches.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Among these 80 patients, water and fewer headaches are linked, but no cause can be claimed.'}], trap: randomness-mixed, feedback: 'Chance decided who drank the water, so the groups differ only in that and in luck.'}
+    explanation:
+      - {type: paragraph, text: 'Chance assignment supports cause, and chance selection carries it to the group the sample came from: this clinic’s patients with mild headaches.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'Forty students of one school volunteered for a study of sleep. Chance split them into two groups, which slept 6 hours or 9 hours before a memory test. The 9-hour group scored higher.'}
+      - {type: paragraph, text: 'Which statement is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'For students like these volunteers, the longer sleep caused higher scores.'}], feedback: 'Chance split the groups, so sleep is the cause. The volunteers limit whom it describes.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'For all students at the school, the longer sleep causes higher scores.'}], trap: overgeneralized, feedback: 'The students volunteered, so they may not stand for the whole school.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'For all students at the school, longer sleep and higher scores are linked, but sleep may not be the cause.'}], trap: randomness-mixed, feedback: 'This has both parts backward: the split supports cause, and the volunteers do not stand for the school.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'For students like these volunteers, longer sleep and higher scores are linked, but sleep may not be the cause.'}], trap: randomness-mixed, feedback: 'The volunteers did not choose their own sleep. Chance did, so other explanations are evened out.'}
+    explanation:
+      - {type: paragraph, text: 'Ask two questions: did chance split the groups, and did chance choose the people. Here only the first.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-07-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A random sample of 5,000 adults of a country reports their daily screen time and how often they have eye strain. Those with more screen time report eye strain more often.'}
+      - {type: paragraph, text: 'Which statement is best supported?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'For the country’s adults, more screen time goes with more frequent eye strain.'}], feedback: 'A random sample carries the link to the country’s adults. It says nothing about cause.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Because the sample is so large, screen time must be the cause of the eye strain.'}], trap: size-fixes, feedback: 'A large sample makes the link more precise. It does not turn a survey into an experiment.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Cutting screen time would reduce eye strain for adults of the country.'}], trap: cause-claimed, feedback: 'This is a claim of cause, and nobody’s screen time was assigned.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The link cannot be applied to adults who were not asked.'}], trap: randomness-mixed, feedback: 'A random sample is meant to speak for those not asked.'}
+    explanation:
+      - {type: paragraph, text: 'Size narrows chance error. Only random assignment can support cause.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

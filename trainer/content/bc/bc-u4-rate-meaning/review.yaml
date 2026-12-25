@@ -1,0 +1,81 @@
+schema_version: 1
+skill: bc-u4-rate-meaning
+reviews:
+- item: bc-u4-rate-meaning-s11
+  rev: 1
+  hash: 23f3d14fde4b2e855c6a12a0e4934e2f6c07a9f8d6cbb77f2a3c745a1b460523
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; E′(80)=0 states that economy has zero instantaneous rate of change with respect
+    to speed.'
+  ruling: null
+- item: bc-u4-rate-meaning-s01
+  rev: 1
+  hash: ef6d7b35841f66e353bd79085bdc5aa7445899a95f38a35f429f3cbf78caf010
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; dr/dt=-0.5 at t=3 means the radius is shrinking then at 0.5 mm/min (C).'
+  ruling: null
+- item: bc-u4-rate-meaning-s02
+  rev: 1
+  hash: 19262e2bedb36654539fe6a4b9ebfd59d98bc2e60ad02db37bf571fc31238171
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; cost derivative at 200 is 1.5 dollars/loaf, approximately per added loaf near 200
+    (C).'
+  ruling: null
+- item: bc-u4-rate-meaning-s03
+  rev: 1
+  hash: 7d7fa35bcaaae65ef10a06f4bfde5861d0a3baa035fd59c1d1cfdbabc873d0c4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; N derivative positive and second derivative negative mean homes increase more
+    slowly (D).'
+  ruling: null
+- item: bc-u4-rate-meaning-s04
+  rev: 1
+  hash: 9658a0e4d48f435cd1286d441fd530f14084755d1ac0697a799667ef604e694c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; depth falls so h derivative is negative, and the loss accelerates so its second
+    derivative is negative (C).'
+  ruling: null
+- item: bc-u4-rate-meaning-s05
+  rev: 1
+  hash: d344e1cc293f45d3067a9227a2b9145f28c5754c0fda0d2850b7633dfca3557c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; g derivative at 10 is -150 m/°C, so at 10°C height decreases about 150 m per degree
+    warming (C).'
+  ruling: null
+- item: bc-u4-rate-meaning-s10
+  rev: 1
+  hash: f6c289ce2c671a86923bf8d0bace346306e2774217d0531f4e521e0bf6d00521
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; at t=10, a decrease of 3 cars/minute means the derivative of N is -3 (C).'
+  ruling: null
+- item: bc-u4-rate-meaning-s12
+  rev: 1
+  hash: fd3f5f3b1342c51bfd4351a34bd47c22ec95afb764fe96f14a3f37ef72074996
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; V is in liters and P in kilopascals, so the derivative units are liters per kilopascal
+    (D).'
+  ruling: null

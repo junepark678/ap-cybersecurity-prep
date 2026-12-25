@@ -1,5 +1,5 @@
 // Freeze for the Android shell (#541): the Tauri overlay, the files committed
-// under src-tauri/gen/android, the placeholder page, the commands the phone's
+// under src-tauri/gen/android, the page folder, the commands the phone's
 // page gets and the permissions that grant them, the resolved Gradle
 // dependencies and, with --apk, the manifest of built APKs. Restricted marks
 // in these files are `apcy guard`'s to refuse, as everywhere under app/.
@@ -29,7 +29,7 @@ const COMPONENTS = [
 const OVERLAY = {
   $schema: 'https://schema.tauri.app/config/2',
   productName: 'Trainer',
-  build: { frontendDist: '../scripts/android/stub' },
+  build: { frontendDist: '../dist-trainer' },
   app: { windows: [{ label: 'main', create: false, title: 'Trainer' }] },
 };
 
@@ -49,15 +49,7 @@ export const TRAINER_COMMANDS = [
   'trainer_device_info',
   'trainer_keep_awake',
 ];
-/** The commands only the Android shell has: build.rs declares them, capabilities/android.json alone grants them. */
-export const ANDROID_COMMANDS = ['shell_info'];
 export const permission = name => `allow-${name.replaceAll('_', '-')}`;
-const CAPABILITY = {
-  identifier: 'android',
-  windows: ['main'],
-  platforms: ['android'],
-  permissions: ANDROID_COMMANDS.map(permission),
-};
 
 /** data_extraction_rules.xml: what neither a cloud backup nor a device transfer may copy. */
 const EXCLUDED = ['root', 'file', 'database', 'sharedpref', 'external'];
@@ -71,6 +63,7 @@ export const PROJECT_FILES = [
   `${MAIN}/java/dev/apcyprep/practice/FolderPlugin.kt`,
   `${MAIN}/java/dev/apcyprep/practice/MainActivity.kt`,
   `${MAIN}/res/drawable/ic_launcher_foreground.xml`,
+  `${MAIN}/res/drawable/ic_launcher_monochrome.xml`,
   `${MAIN}/res/mipmap-anydpi-v26/ic_launcher.xml`,
   `${MAIN}/res/values/colors.xml`,
   `${MAIN}/res/values/strings.xml`,
@@ -147,21 +140,10 @@ function checkProject(dir, errors) {
   if (banned) errors.push(`verification-metadata.xml: Google service dependency ${banned[0].split('"')[1]}`);
 }
 
-function checkStub(appDir, csp, errors) {
-  const dir = join(appDir, 'scripts', 'android', 'stub');
-  const files = existsSync(dir) ? readdirSync(dir).sort() : [];
-  if (!isDeepStrictEqual(files, ['index.html', 'stub.css', 'stub.js'])) {
-    return void errors.push(`scripts/android/stub: must hold exactly index.html, stub.css, stub.js, found [${files.join(', ')}]`);
-  }
-  if (!read(join(dir, 'index.html')).includes(`http-equiv="Content-Security-Policy" content="${csp}"`)) {
-    errors.push('scripts/android/stub/index.html: policy meta tag differs from tauri.conf.json');
-  }
-}
-
 function checkCommands(tauriDir, errors) {
   const build = read(join(tauriDir, 'build.rs')).replace(/\/\/.*$/gm, '');
   const declared = /const COMMANDS[^=]*=\s*&\[([^\]]*)\]/.exec(build)?.[1] ?? '';
-  for (const name of [...TRAINER_COMMANDS, ...ANDROID_COMMANDS]) {
+  for (const name of TRAINER_COMMANDS) {
     if (!declared.includes(`"${name}"`)) errors.push(`build.rs: COMMANDS must declare ${name}`);
   }
   // A capability without `platforms` applies to Android too.
@@ -169,10 +151,6 @@ function checkCommands(tauriDir, errors) {
   if (main.platforms !== undefined || !isDeepStrictEqual(main.windows, ['main'])
     || !TRAINER_COMMANDS.every(name => main.permissions?.includes(permission(name)))) {
     errors.push('capabilities/main.json: must grant every Trainer command to the main window on every platform');
-  }
-  const { description, ...capability } = JSON.parse(read(join(tauriDir, 'capabilities', 'android.json')));
-  if (!isDeepStrictEqual(capability, CAPABILITY)) {
-    errors.push(`capabilities/android.json: must be exactly ${JSON.stringify(CAPABILITY)} and a description`);
   }
 }
 
@@ -184,7 +162,6 @@ export function checkAndroidConfig(appDir) {
   }
   checkProject(join(tauriDir, 'gen', 'android'), errors);
   checkCommands(tauriDir, errors);
-  checkStub(appDir, JSON.parse(read(join(tauriDir, 'tauri.conf.json'))).app.security.csp, errors);
   return errors;
 }
 

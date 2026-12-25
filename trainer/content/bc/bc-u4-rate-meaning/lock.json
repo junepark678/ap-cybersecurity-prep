@@ -1,0 +1,55 @@
+{
+ "items": {
+  "bc-u4-rate-meaning-s01": {
+   "hash": "8025052b1adccaf35925cf4d3749dada2c2e86e2bafaa5c916d21cb2e55d3817",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s02": {
+   "hash": "f115c9a60c2a687ed384971ff0002ff51338c0dee2ae6c36df54a854de3467d3",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s03": {
+   "hash": "a5a8f47808fdc736dbf88a9fc4830e78afc6ec7a222a76e285acdcdb3ca30773",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s04": {
+   "hash": "3ed5974c54b8bc0b8e20aba8ea365f10c3b73da7ed1207c39ae8c6cf6574678e",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s05": {
+   "hash": "7cf42b999367143c8355f9148fd2eb8cc0904091839c09ffb232c6e33d97e82f",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s06": {
+   "hash": "156a04b47916f3a4a6db678cd9f526a8d18a6021b9a92246200791c5e559c9c7",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s07": {
+   "hash": "163c4e25b8ac1f2f0d87c2893d0ef90b94ff93d9695fd6664f0b03f50b8276fa",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s08": {
+   "hash": "a71b931bb96ef42290664e6a7898853cc2636dd43e5689fb9acd4f2a2ddc038a",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s09": {
+   "hash": "3e272dc2ef85358fce0bf38d1eac2ee29b0bffdfea95cbe0ba083e8f5576ebc9",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s10": {
+   "hash": "60f84fe49dc1fac80f181f22cc5031761d74204b62e2f2d3e90a2d2655430a3c",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s11": {
+   "hash": "3b30f46873c774642afeef67a43ea04c68adaed600810e9cc119635505582bbd",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s12": {
+   "hash": "3d0de938e68dca047b288ef82a70f9f7678fc2bc4c9e15912da1953198fe750d",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u4-rate-meaning",
+ "templates": {}
+}

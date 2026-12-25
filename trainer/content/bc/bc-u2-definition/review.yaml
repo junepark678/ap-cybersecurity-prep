@@ -1,0 +1,103 @@
+schema_version: 1
+skill: bc-u2-definition
+reviews:
+- item: bc-u2-definition-s02
+  rev: 1
+  hash: 89482b16d6646a56932b38eee550f29f68c22927809cb038556186326bd0bc5b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; For h>0 and h<0, |h|-|h|=0, so the displayed limit is 0; f(x)=|x-1| has unequal
+    one-sided slopes at 1. Question values: f(x)=|x-1|, center x=1.'
+  ruling: null
+- item: bc-u2-definition-t1e-028
+  rev: 1
+  hash: 4afec3e92e4afefae850dc7a3eb8fdbf542c230a3a8bb67e7a943491be770ee3
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; Factor x^3-1=(x-1)(x^2+x+1); at x=1 the remaining factor times 3 is 9. Question
+    values: 3x^3-3, x=1.'
+  ruling: null
+- item: bc-u2-definition-t1h-037
+  rev: 1
+  hash: ce03b8520386f9b5f6ad80ad88a621937923c7327ce401615caa063089e3effb
+  author: sonnet-5.6
+  solver: luna
+  given: '-24'
+  agrees: true
+  note: 'level: medium; Expanding (-3+h)^2-(-3-3h)^2 gives -24h-8h^2; divide by h and let h->0. Question
+    values: (-3+h)^2 and (-3-3h)^2.'
+  ruling: null
+- item: bc-u2-definition-t1m-004
+  rev: 1
+  hash: 321ae2f608478392f8344e651e47b304771eae7e7421168c0c207fce38c7add4
+  author: sonnet-5.6
+  solver: luna
+  given: -3/5
+  agrees: true
+  note: 'level: medium; (15/(5+h)-3)/h simplifies to -3/(5+h), which tends to -3/5. Question values: 15/(5+h)-3,
+    x=5.'
+  ruling: null
+- item: bc-u2-definition-t2e-032
+  rev: 1
+  hash: 923f52cf1182eed8275332c7cb0ed6facd23ee48791973ea826901edc5d89815
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; The numerator is f(x)-f(3) for f(x)=x^2 and x->3; reread option A. Question values:
+    x^2, a=3.'
+  ruling: null
+- item: bc-u2-definition-t2e-008
+  rev: 1
+  hash: d4065487b32838a49ff013df9b31d6ffd223ed7c60b8a968f654ff625c3d57e9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; Derivative definition for sqrt(x) at a=9 has x->9 and numerator sqrt(x)-sqrt(9);
+    reread D. Question values: sqrt(x), a=9.'
+  ruling: null
+- item: bc-u2-definition-t2h-021
+  rev: 1
+  hash: 91c0663f4a4955c67f3496fca1f4dfc59eb0987375bc3859534733a8299856d7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Linearizing at a gives f(a-5h)-f(a+2h) approximately -7h f''(a); reread B. Question
+    values: a-5h and a+2h.'
+  ruling: null
+- item: bc-u2-definition-t2m-032
+  rev: 1
+  hash: 9c39234f469c39892ef93c0533d245e721167bfb35fef84f4b7144f18b0bccf7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; The quotient is the derivative definition for ln x at x=7; reread B. Question values:
+    ln(x), a=7.'
+  ruling: null
+- item: bc-u2-definition-t2m-023
+  rev: 1
+  hash: 953575d3e7a50a54a7b8ff2c4d2ef158156e377dddde373ac17dd1b798020491
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Derivative definition for e^x at 5 has h->0 and numerator e^(5+h)-e^5; reread D.
+    Question values: e^x, a=5.'
+  ruling: null
+- item: bc-u2-definition-t2m-021
+  rev: 1
+  hash: b30ce72b083e2f33cb968244e1198e8dd3eac6bb6a0977c507ff5d0c86d8601a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Derivative definition for sin x at pi has h->0 and numerator sin(pi+h)-sin(pi);
+    reread C. Question values: sin(x), a=pi.'
+  ruling: null

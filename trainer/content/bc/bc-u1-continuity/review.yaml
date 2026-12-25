@@ -1,0 +1,167 @@
+schema_version: 1
+skill: bc-u1-continuity
+reviews:
+- item: bc-u1-continuity-t2m-035
+  rev: 1
+  hash: 7e2ff51f71272b30a0639e81178f18b97ceb1ff813856e8588f28c6eeee7e17b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: easy; factor as (x+1)(x+2)/((x+3)(x-2)) and inspect the uncancelled denominator zeros.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The denominator is (x + 3)(x - 2) and the numerator (x + 1)(x + 2) is 0 at neither, so both are
+      infinite. The solver's note says the same; its letter does not fit it.
+- item: bc-u1-continuity-t1h-024
+  rev: 1
+  hash: c2a9e5e294c7b478089231af0fb20619581699c4a215e05e7354d8758ac33f7b
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; match values at 1 and 2 to get a+b=1 and 4a+b=-5.'
+  ruling: null
+- item: bc-u1-continuity-t2h-003
+  rev: 1
+  hash: 17661695bb99ae239ebcf80b336f0422bafe70aee913aadb753b04cc893dd786
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; require x+5≥0 and exclude the denominator zero x=-1.'
+  ruling: null
+- item: bc-u1-continuity-t1e-008
+  rev: 1
+  hash: 03eb95df3f936cc8ac7c1ae30a255133150564d74a6ee9526e5a4b82ecedc252
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: easy; cancel x-1 and evaluate the remaining factor at 1.'
+  ruling: null
+- item: bc-u1-continuity-s04
+  rev: 1
+  hash: 70f946e587e009c6380b64e34eac73c23ede01bc792efc98423865d626475340
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Continuity is exactly equality of the two-sided limit and function value; reread
+    C. Question values: x=5.'
+  ruling: null
+- item: bc-u1-continuity-t1e-021
+  rev: 1
+  hash: e3ac955d9c870369a90844e5f76e32522576c891892c318178e6542a17c2f19f
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: easy; At x=-3, continuity requires -3k+9=-6, so k=5. Question values: x=-3.'
+  ruling: null
+- item: bc-u1-continuity-t1h-002
+  rev: 1
+  hash: b160cc45c5ab97bba3d01b8617fdf904307be525e5f4dae738b6112043e35884
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; At x=1, continuity requires 1+k=-5+4k, so k=2. Question values: x=1.'
+  ruling: null
+- item: bc-u1-continuity-t1h-020
+  rev: 1
+  hash: 958701ec6e33fd1966ca57a2ac71b19890329151d6783f3f41db6a41f0d435ab
+  author: sonnet-5.6
+  solver: luna
+  given: 6/5
+  agrees: true
+  note: 'level: medium; At x=-2, continuity requires 4-2k=-2+3k, so k=6/5. Question values: x=-2.'
+  ruling: null
+- item: bc-u1-continuity-t1h-004
+  rev: 1
+  hash: e96ccbb3d94f2e124ced9a06bd3273e2c6bfc7c94eeaa131121e9c97b7a9d882
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; At x=2 and x=3, the middle polynomial must equal 13 and 23; subtracting 9a+b=23
+    and 4a+b=13 gives a=2. Question values: x=2 and x=3.'
+  ruling: null
+- item: bc-u1-continuity-t1m-008
+  rev: 1
+  hash: 4a322eff3ee1ccc992bd83f9b73611ff52bf9510149a999497c439bb2bd16911
+  author: sonnet-5.6
+  solver: luna
+  given: 3/4
+  agrees: true
+  note: 'level: medium; Use tan(6x)/(8x) -> 6/8 as x->0-. Question values: tan(6x)/(8x), x=0.'
+  ruling: null
+- item: bc-u1-continuity-t1m-014
+  rev: 1
+  hash: e879df5d21399ab98d64a8d99eb1da8185ba775e8deeeffd962f2b10870cee37
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; At x=-2, the left value is 4k-9 and right limit is e^0+2=3, so k=3. Question values:
+    x=-2.'
+  ruling: null
+- item: bc-u1-continuity-t2e-039
+  rev: 1
+  hash: d6d5180b733c0a4f6b9a1e98720e0090d2f414e7fb62cdb843eead542bab201e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; At x=3 both side limits are 5, while f(3)=2; this is removable; reread option C.
+    Question values: x=3.'
+  ruling: null
+- item: bc-u1-continuity-t2e-040
+  rev: 1
+  hash: d5604dce7ff78dce9e7e2956947cedfb30dbdfffe4d6aae5a07d65d104cccfe7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Both side limits equal -4, but f(-3)=-1; reread A. Question values: x=-3.'
+  ruling: null
+- item: bc-u1-continuity-t2h-028
+  rev: 1
+  hash: 2cf9d9cca6dd8a72e0a99de8cc74e3b2c6f9c72b39bc841f6bded5aca5f7695b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; f has a jump and g has a jump; sums jump, products match at -8; reread B. Question
+    values: x=4.'
+  ruling: null
+- item: bc-u1-continuity-t2h-038
+  rev: 1
+  hash: 69a82693fcf428c5fe34576553360f44fc881dff5346234d59685103b7c0cc70
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; At -3 the left/right sums are both 4 and products both 3; reread B. Question values:
+    x=-3.'
+  ruling: null
+- item: bc-u1-continuity-t2m-023
+  rev: 1
+  hash: 759bca4046c99167441de33c4f5d648984946d42f115bcfc8a2937f21bc68698
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Absolute-value quotient has one-sided limits 11 and -11 at 5; reread D. Question
+    values: x=5.'
+  ruling: null
+- item: bc-u1-continuity-t2m-033
+  rev: 1
+  hash: 0ec35f80e65c07ff688cfd3b6bfad29639e170a805ce8d2855af373f68428d37
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; One-sided limits at -5 are 7 and -7; reread D. Question values: x=-5.'
+  ruling: null

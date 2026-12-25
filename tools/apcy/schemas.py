@@ -53,6 +53,7 @@ SCHEMA_NAMES = (
     "versioned-answers",
     "versioned-route-keys",
     "trainer-event",
+    "trainer-report",
 )
 
 

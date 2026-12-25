@@ -1,0 +1,46 @@
+schema_version: 1
+skill: bc-u4-rate-meaning
+rev: 1
+title: Meaning of a derivative in context
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Look first at what goes in and what comes out. The derivative is in units of the output per unit of the input, and it holds at one value of the input.'
+  - type: paragraph
+    text: 'Its sign says whether the output rises or falls as the input grows. A second derivative says how that rate is changing, not the quantity itself.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A town''s population is \(P(t)\) people, \(t\) years after 2020. Read \(P''(4) = -120\).'
+    steps:
+      - do: [{type: paragraph, text: 'The output is people and the input is years: people per year.'}]
+        why: 'Units come first.'
+      - do: [{type: paragraph, text: 'The value 4 is the year 2024.'}]
+        why: 'The rate holds at that moment.'
+      - do: [{type: paragraph, text: 'The sign is negative: the population is falling.'}]
+        why: 'A negative rate means a decrease.'
+    answer: [{type: paragraph, text: 'In 2024 the population is falling at 120 people per year.'}]
+  - prompt:
+      - type: paragraph
+        text: 'The price of a ticket, \(p(n)\) dollars for the \(n\)th week of sales, has \(p'' > 0\) and \(p'''' > 0\). What happens to the price?'
+    steps:
+      - do: [{type: paragraph, text: '\(p'' > 0\): the price goes up.'}]
+        why: 'The first derivative is about the price.'
+      - do: [{type: paragraph, text: '\(p'''' > 0\): the rate of increase grows.'}]
+        why: 'The second derivative is about the rate.'
+    answer: [{type: paragraph, text: 'It rises, faster as the weeks pass.'}]
+traps:
+  - id: wrong-direction
+    wrong: 'Read a negative rate as a rise, or mix up rising faster with rising more slowly.'
+    right: 'The sign of the first derivative is about the quantity; the sign of the second is about the rate.'
+  - id: instant-not-span
+    wrong: 'Read a derivative at one point as something that holds over a whole interval, or for all values.'
+    right: 'A derivative describes the rate at that one value of the input.'
+  - id: amount-for-rate
+    wrong: 'Give the value of the quantity, or a total, where a rate is meant.'
+    right: 'Ask whether the sentence says how much there is or how fast it changes.'
+  - id: wrong-unit
+    wrong: 'Turn the units upside down, or take the wrong variable as the input.'
+    right: 'Units of the output, per unit of the input.'
+checks: [bc-u4-rate-meaning-s05, bc-u4-rate-meaning-s08]
+see_also: []

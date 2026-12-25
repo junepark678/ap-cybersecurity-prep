@@ -368,7 +368,7 @@ test('a skill is starred and starts its own set, and a write that fails says so'
   await button(page, trainerText.tryAgain).click();
   await expect(star).toHaveAttribute('aria-pressed', String(!wasOn));
   await expect(page.getByRole('status')).toBeEmpty();
-  expect((await records(page, 'prefs')).pop()).toMatchObject({ minutes: 5, stars: wasOn ? expect.not.arrayContaining(['bc-u3-chain']) : expect.arrayContaining(['bc-u3-chain']) });
+  expect((await records(page, 'prefs')).pop()).toMatchObject({ stars: { 'bc-u3-chain': !wasOn } });
 
   await button(page, skillsText.practise).click();
   await expect(heading(page, fill(setText.question, { n: 1 }))).toBeFocused();

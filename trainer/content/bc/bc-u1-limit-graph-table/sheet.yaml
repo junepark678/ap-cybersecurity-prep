@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u1-limit-graph-table
+rev: 1
+title: Limits read from a graph or a table
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First find which side the question asks about: left, right or both. Then follow the graph, or read the entries toward the point, and ask where the heights head.'
+  - type: paragraph
+    text: 'The value at the point does not count. Both sides must head to the same number, or there is no limit. Heights that grow without bound give \(\infty\) or \(-\infty\), and endless swinging gives no limit.'
+  - type: paragraph
+    text: 'A table only supports an estimate. For \(f(g(x))\), find where \(g\) goes and from which side.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'The table gives values of \(f\). Estimate \(\lim_{x \to 3} f(x)\).'
+      - type: table
+        columns: ['\(x\)', '2.9', '2.99', '2.999', '3', '3.001', '3.01', '3.1']
+        rows:
+          - ['\(f(x)\)', '5.7', '5.97', '5.997', '1', '2.003', '2.03', '2.3']
+    steps:
+      - do: [{type: paragraph, text: 'Read the left entries toward 3: they head to 6.'}]
+        why: 'The estimate is where they head, not the last entry, 5.997.'
+      - do: [{type: paragraph, text: 'Read the right entries toward 3: they head to 2.'}]
+        why: 'Each side is read on its own.'
+      - do: [{type: paragraph, text: 'Ignore \(f(3) = 1\) and compare the two sides.'}]
+        why: 'A limit never uses the value at the point.'
+    answer: [{type: paragraph, text: 'The limit does not exist: 6 on the left, 2 on the right.'}]
+  - prompt:
+      - type: paragraph
+        text: 'As \(x \to 0\), \(g(x)\) approaches 4 through values above 4. Also \(\lim_{u \to 4^{-}} h(u) = -3\), \(\lim_{u \to 4^{+}} h(u) = 8\) and \(h(4) = 0\). Find \(\lim_{x \to 0} h(g(x))\).'
+    steps:
+      - do: [{type: paragraph, text: 'Note the side: the inner values are above 4.'}]
+        why: 'Only that side of \(h\) is ever met.'
+      - do: [{type: paragraph, text: 'Take the right-hand limit of \(h\) at 4.'}]
+        why: 'Neither \(h(4)\) nor the left side is used.'
+    answer: [{type: paragraph, text: '8'}]
+traps:
+  - id: value-not-limit
+    wrong: 'Give the value at the point as the limit, or ask for a value before there can be a limit.'
+    right: 'Look only at points near it. The value there may differ or be missing.'
+  - id: nearest-entry
+    wrong: 'Copy the entry closest to the point, or trust a table as proof.'
+    right: 'Say where the entries head. The estimate can still be wrong between them.'
+  - id: wrong-side
+    wrong: 'Read the other side, or one side when both are asked, or forget from which side the inner values come.'
+    right: 'Mark the side before reading. For a composite, follow the inner side into the outer function.'
+  - id: limit-laws
+    wrong: 'Combine limits wrongly, or use a law when a limit does not exist.'
+    right: 'Sums, products and quotients of limits need each limit to exist and no 0 below.'
+checks: [bc-u1-limit-graph-table-s03, bc-u1-limit-graph-table-s02]
+see_also: []

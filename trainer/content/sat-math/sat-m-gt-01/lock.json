@@ -1,0 +1,50 @@
+{
+ "items": {
+  "sat-m-gt-01-s01": {
+   "hash": "16784ed8d706c299d6089b79b79ba5953f92e3ab2cb595588e101c61d0c396e0",
+   "rev": 1
+  },
+  "sat-m-gt-01-s02": {
+   "hash": "b91eb794dda94e29d924991be4e986d2cb966d22045cdd26233e8dfe2ff042dd",
+   "rev": 1
+  },
+  "sat-m-gt-01-s03": {
+   "hash": "809f87b326bc4f3f36ba69780e79cfd766171a56b0413ff1c2c42d98c09aa31f",
+   "rev": 1
+  },
+  "sat-m-gt-01-s04": {
+   "hash": "06e8dcad2e304a0fffcf4814c328c2fb4913d599ea29bf351bc57d2e288901b9",
+   "rev": 1
+  },
+  "sat-m-gt-01-s05": {
+   "hash": "392ab13579886b553dc359c8a58e995f3289db84f875082a8e1f4c4ed1cbac0d",
+   "rev": 1
+  },
+  "sat-m-gt-01-s06": {
+   "hash": "f8041fd320137a88119b7ccccc02cbf211b55ced676132339db1ad078db63491",
+   "rev": 1
+  },
+  "sat-m-gt-01-s07": {
+   "hash": "8ad922e6e2d1a9646c4075f8a05082e429637f079b3f5935c082505584f54472",
+   "rev": 1
+  },
+  "sat-m-gt-01-s08": {
+   "hash": "8a8065e0a7db963b3aba786aa2e26e5063044700e1457ab5e5e03685d345f137",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "sat-m-gt-01",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "4f3d04199439e9af4e735ed501b0489e5dc0e2eb851806f5ac08fcdff1e8ca37",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "56434ac8dd1e79566d4832c89d2b8abdbcab678312250943d1e18efa96db902d",
+   "version": 1
+  }
+ }
+}

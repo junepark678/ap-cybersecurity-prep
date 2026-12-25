@@ -2,11 +2,13 @@
 // nothing here removes a line from the log, and a pass that stops anywhere is simply run again.
 //
 // A line is identified by its bytes. A folder file is written only when this pass knows what it holds, and only under
-// this device's directory. Step 7, the report, comes with #539.
+// this device's directory, but for its own report. The dropped packs are taken from the same list of the folder.
 import { NATIVE_ERRORS, type NativeError, type PrivateStore, type SyncFolder } from '../native/types';
 import type { EventLog, Line } from '../trainer/types';
 import { WAIT, absentDevices, ask, carry, noteMissing } from './carry';
 import { mirror, type Pass } from './mirror';
+import type { Shelf } from './packs';
+import type { Report } from './report';
 import { codeOf, remember, scan, type FolderFile } from './scan';
 import { readMissing, summarise, writeMissing, type SyncState } from './state';
 
@@ -41,9 +43,13 @@ export interface Sync {
   stop(): void;
 }
 
-export interface SyncOptions { log: EventLog; store: PrivateStore; folder: SyncFolder; clock: () => number }
+export interface SyncOptions {
+  log: EventLog; store: PrivateStore; folder: SyncFolder; clock: () => number;
+  /** Where the folder's packs go, and what writes this device's report. Without them neither is looked at. */
+  packs?: Shelf; report?: Report;
+}
 
-export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
+export function createSync({ log, store, folder, clock, packs, report }: SyncOptions): Sync {
   let state: SyncState = { folder: 'off', label: null, error: null, passedAt: null, devices: [], newer: 0 };
   const listeners = new Set<() => void>();
   let known = new Map<string, FolderFile>();
@@ -84,6 +90,8 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     const all = !known.size;
     const scanned = await scan(folder, known, pass.fail);
     pass.files = scanned.files;
+    // Before the mirroring, so that new questions arrive also where the folder cannot be written.
+    await packs?.update(folder, scanned.entries, all);
     // The log may still have a late write of its own to take in, which would otherwise pass for another device's.
     await log.importLines([]);
     // A line in this device's directory, or under its id, that it does not hold: another installation has the same id.
@@ -99,6 +107,8 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     if (all) readAll = now;
     await mirror(pass);
     await missingLines(pass, press);
+    // Step 7: after the import, so that it also covers what has just arrived.
+    await report?.write(folder, scanned.entries, all).catch(pass.fail);
   }
 
   async function runPass(): Promise<void> {
@@ -119,6 +129,8 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
         await sync({ log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched }, press);
       } else {
         known = new Map();
+        // With no folder chosen there are no packs. One that cannot be reached for a while keeps those it gave.
+        if (found === 'off') packs?.clear();
       }
     } catch (error) {
       failures.push(error);

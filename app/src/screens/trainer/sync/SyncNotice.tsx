@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { syncStates } from '../../../text/trainer-sync';
 import { Notice } from '../layout';
-import { messages } from './messages';
+import { folderTrouble, messages } from './messages';
 import type { SyncSetup, SyncView } from './setup';
 
 /** What `sync` says now, drawn again whenever that changes. It listens before the first paint: a change just after must not be missed. */
@@ -11,9 +11,13 @@ export function useSync(sync: SyncSetup | null): SyncView | null {
   return sync?.view() ?? null;
 }
 
-/** The line on Start, while the learner has to know something about sync or an unsaved answer. */
-export function SyncNotice({ sync, clock, onOpen }: { sync: SyncSetup | null; clock: () => number; onOpen: () => void }) {
+/**
+ * The line on Start, while the learner has to know something about sync or an unsaved answer. `line` is one of the
+ * page's own, which gives way only to a folder that has to be looked after: nothing else on it can work before that.
+ */
+export function SyncNotice({ sync, clock, onOpen, line }: { sync: SyncSetup | null; clock: () => number; onOpen: () => void; line?: string | null }) {
   const view = useSync(sync);
+  if (line && !(sync && view && folderTrouble(view, sync.platform, clock())?.attention)) return <Notice>{line}</Notice>;
   if (!sync || !view) return null;
   const message = messages(view, sync.platform, clock()).find(({ attention }) => attention);
   if (!message) return null;

@@ -66,6 +66,13 @@ export function messages(view: SyncView, platform: SyncSetup['platform'], now: n
   return found;
 }
 
+/** The states in which what the folder holds is not to be had. */
+const NOT_READY: readonly Message['state'][] = ['review', 'checking', 'off', 'withdrawn', 'denied', 'missing'];
+
+/** What the Sync page says of a folder that cannot be read, or undefined for one that can. */
+export const folderTrouble = (view: SyncView, platform: SyncSetup['platform'], now: number): Message | undefined =>
+  messages(view, platform, now).find(({ state }) => NOT_READY.includes(state));
+
 /** The sentences behind Details, for a pass that failed. */
 export function details({ pass, ownStorage }: SyncView, now: number): string[] {
   if (!pass) return [];

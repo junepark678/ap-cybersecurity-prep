@@ -10,6 +10,8 @@ if [ "$OFFLINE" = 1 ]; then
   pnpm_offline=--offline
 fi
 cd /work/app
+# /out holds APKs that have passed the checks below, or none.
+rm -f /out/*.apk
 pin=$(sed -n 's/^channel *= *"\(.*\)"/\1/p' src-tauri/rust-toolchain.toml)
 [ "$(rustc --version | cut -d' ' -f2)" = "$pin" ] || { echo "the image's rustc is not $pin" >&2; exit 1; }
 # Gradle builds Tauri's Android library inside its crate, so start from fresh sources.
@@ -21,9 +23,11 @@ node scripts/check-android-config.mjs
 pnpm exec tauri icon src/assets/own/app-icon.svg --output src-tauri/icons --png 32
 pnpm exec tauri android build --apk --split-per-abi --target aarch64 x86_64 -- --locked
 
+apks=
 for arch in arm64 x86_64; do
-  cp "src-tauri/gen/android/app/build/outputs/apk/$arch/release/app-$arch-release-unsigned.apk" /out/
+  apks="$apks src-tauri/gen/android/app/build/outputs/apk/$arch/release/app-$arch-release-unsigned.apk"
 done
-node scripts/check-android-config.mjs --apk /out/app-arm64-release-unsigned.apk /out/app-x86_64-release-unsigned.apk
-node scripts/android/scan-apk.mjs /out/app-arm64-release-unsigned.apk /out/app-x86_64-release-unsigned.apk
+node scripts/check-android-config.mjs --apk $apks
+node scripts/android/scan-apk.mjs $apks
+cp $apks /out/
 ( cd /out && sha256sum app-*.apk )

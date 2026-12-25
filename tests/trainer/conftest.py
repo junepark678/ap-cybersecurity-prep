@@ -48,9 +48,12 @@ class Tree:
         bank, _ = load(self.root)
         return write_lock(bank, bank.skills[skill]).problems
 
-    def solve(self, skill: str, solver: str = "opus-5.5", **changes: Any) -> list[str]:
-        """Answer the solve sheet with the key; `changes` overrides fields of every answer."""
-        bank, _ = load(self.root)
+    def solve(
+        self, skill: str, solver: str = "opus-5.5", source: Path | None = None, **changes: Any
+    ) -> list[str]:
+        """Answer the solve sheet with the key; `changes` overrides fields of every answer.
+        `source` is a pack's directory, in place of the bank."""
+        bank, _ = load(self.root, source)
         sheet = yaml.safe_load(review.solve_sheet(bank.skills[skill]))
         by_id = {item.id: item.data for item in bank.skills[skill].items}
         answers = []
@@ -70,7 +73,7 @@ class Tree:
                 {"schema_version": 1, "skill": skill, "solver": solver, "answers": answers}
             )
         )
-        bank, _ = load(self.root)
+        bank, _ = load(self.root, source)
         return review.record_solve(bank, path).problems
 
     def finish(self, skill: str) -> None:

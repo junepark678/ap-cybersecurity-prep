@@ -61,7 +61,8 @@ function chooseItem(items: readonly PoolItem[], level: number, state: LearnerSta
   const d = first(items.filter(fresh)) ?? first(items);
   return best(items.filter(item => item.d === d), item => item.item, set, entry => {
     const seen = state.seen.get(entry.item);
-    return seen ? [fresh(entry) ? 1 : 2, seen.t] : [0, 0];
+    // Among the unseen, those of a dropped pack first: they were written for a weak skill, to be met soon (C36).
+    return seen ? [fresh(entry) ? 1 : 2, seen.t] : [0, entry.item.startsWith('x-') ? 0 : 1];
   });
 }
 

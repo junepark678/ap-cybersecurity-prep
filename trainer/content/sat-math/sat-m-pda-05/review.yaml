@@ -1,0 +1,858 @@
+schema_version: 1
+skill: sat-m-pda-05
+reviews:
+- item: sat-m-pda-05-t1e-018
+  rev: 1
+  hash: 7eb6d93d14fe12c012681ef5662126b3ac993f2c94dcf11f412ffb9ed8cb1a1e
+  author: sonnet-5.6
+  solver: luna
+  given: 5/14
+  agrees: true
+  note: 'level: easy; fiction total over all members: 30/84 = 5/14.'
+  ruling: null
+- item: sat-m-pda-05-t1e-014
+  rev: 1
+  hash: bd1cfc40c061f98c355d4ea5396a84ebcf35f2a639635c0ef3c1ef1c9eb6b446
+  author: sonnet-5.6
+  solver: luna
+  given: 2/5
+  agrees: true
+  note: 'level: easy; history total over all members: 28/70 = 2/5.'
+  ruling: null
+- item: sat-m-pda-05-t1e-004
+  rev: 1
+  hash: 594b47510a0a7db9e782ff336340da8e662db8eccbf3a5b020d54f879985563b
+  author: sonnet-5.6
+  solver: luna
+  given: 3/28
+  agrees: true
+  note: 'level: easy; child-fiction cell over all members: 9/84 = 3/28.'
+  ruling: null
+- item: sat-m-pda-05-t1e-025
+  rev: 1
+  hash: 1ea4a9ce3824128f4679d095dd397e76a12cb9c1b128ed77858adc3b3a7de70c
+  author: sonnet-5.6
+  solver: luna
+  given: 11/84
+  agrees: true
+  note: 'level: easy; child-history cell over all members: 11/84.'
+  ruling: null
+- item: sat-m-pda-05-t1e-027
+  rev: 1
+  hash: fa4b973da6cb3ad0636f4ff80afa5d4547abb308d7dd66af5b2ca49c9b31d3d3
+  author: sonnet-5.6
+  solver: luna
+  given: 6/19
+  agrees: true
+  note: 'level: easy; children over total members: 24/76 = 6/19.'
+  ruling: null
+- item: sat-m-pda-05-t1e-006
+  rev: 1
+  hash: e8ff20388498bb51eae2ceea13084859141729173bf9dad72183f55fa0747047
+  author: sonnet-5.6
+  solver: luna
+  given: 5/83
+  agrees: true
+  note: 'level: easy; monthly-afternoon cell over all members: 5/83.'
+  ruling: null
+- item: sat-m-pda-05-t1e-001
+  rev: 1
+  hash: 435a9793ea65b3a1ac234deb241757c79492adb6ff48afa950fc8ad77632aa66
+  author: sonnet-5.6
+  solver: luna
+  given: 7/24
+  agrees: true
+  note: 'level: easy; monthly-morning cell over all members: 21/72 = 7/24.'
+  ruling: null
+- item: sat-m-pda-05-t1e-022
+  rev: 1
+  hash: 0552ebb95a05e0182397cbd0d86f30abdf6cc4ee4e6277e14f898337058185d5
+  author: sonnet-5.6
+  solver: luna
+  given: 3/28
+  agrees: true
+  note: 'level: easy; yearly-afternoon cell over all members: 9/84 = 3/28.'
+  ruling: null
+- item: sat-m-pda-05-t1e-013
+  rev: 1
+  hash: fe765a9d8f6a4ee899ca28a2537e6a4e98aa843c242a546e8d2c6949a3383df7
+  author: sonnet-5.6
+  solver: luna
+  given: 40/99
+  agrees: true
+  note: 'level: easy; yearly members over total members: 40/99.'
+  ruling: null
+- item: sat-m-pda-05-t1e-011
+  rev: 1
+  hash: ca87431d130653661dfcf8bbb622c99b3a142c68ea056120512263010d31ec22
+  author: sonnet-5.6
+  solver: luna
+  given: 4/31
+  agrees: true
+  note: 'level: easy; adult-history cell over all members: 12/93 = 4/31.'
+  ruling: null
+- item: sat-m-pda-05-t1e-009
+  rev: 1
+  hash: bcc7c366219603bca47161e2aaf8ee2e494a62c1c3c8280f652a5e374de9dc85
+  author: sonnet-5.6
+  solver: luna
+  given: 11/93
+  agrees: true
+  note: 'level: easy; adult-science cell over all members: 11/93.'
+  ruling: null
+- item: sat-m-pda-05-t1e-019
+  rev: 1
+  hash: 71ab1125aeb0b036ab449c8473f304ae56e07fbe2f4f428c044c5d07042b9338
+  author: sonnet-5.6
+  solver: luna
+  given: 6/19
+  agrees: true
+  note: 'level: easy; afternoon total over all members: 24/76 = 6/19.'
+  ruling: null
+- item: sat-m-pda-05-t1e-017
+  rev: 1
+  hash: 6c71f046f2dd080efce2a0e4099a9a66ff97fc810ad76f2ac7f77506b1aa8a4b
+  author: sonnet-5.6
+  solver: luna
+  given: 5/16
+  agrees: true
+  note: 'level: easy; morning total over all members: 25/80 = 5/16.'
+  ruling: null
+- item: sat-m-pda-05-t1e-023
+  rev: 1
+  hash: af3804d3f376f0ca979f988003ede22f9ce3bdba0af351d51fc42f0950042b70
+  author: sonnet-5.6
+  solver: luna
+  given: 26/71
+  agrees: true
+  note: 'level: easy; car total over all students: 26/71.'
+  ruling: null
+- item: sat-m-pda-05-t1e-034
+  rev: 1
+  hash: b0eac6abced49ffc9b68d54309d80b9530abbd936beee0fe54a5c8fd60a91b03
+  author: sonnet-5.6
+  solver: luna
+  given: 23/81
+  agrees: true
+  note: 'level: easy; junior-car cell over all students: 23/81.'
+  ruling: null
+- item: sat-m-pda-05-t1e-028
+  rev: 1
+  hash: 37cb61fe1d16b9f986a33abe3164145958744bd9a4405cebd22eef0b5cb47e8b
+  author: sonnet-5.6
+  solver: luna
+  given: 9/64
+  agrees: true
+  note: 'level: easy; junior-bus cell over all students: 9/64.'
+  ruling: null
+- item: sat-m-pda-05-t1e-035
+  rev: 1
+  hash: 854d91b3b652a2259e6bf6f2d4680587c85eed2a7e3d86758679f216d7463832
+  author: sonnet-5.6
+  solver: luna
+  given: 14/83
+  agrees: true
+  note: 'level: easy; junior-walk cell over all students: 14/83.'
+  ruling: null
+- item: sat-m-pda-05-t1e-032
+  rev: 1
+  hash: 263d9b569997ceade10f4074be2775043c6570b7f16e13ab46cb23840b1ca89c
+  author: sonnet-5.6
+  solver: luna
+  given: 43/91
+  agrees: true
+  note: 'level: easy; juniors over all students: 43/91.'
+  ruling: null
+- item: sat-m-pda-05-t1e-039
+  rev: 1
+  hash: b91f74472d8256fe266f154a0addc12870223e55223808aaabfbd3fbcf79689d
+  author: sonnet-5.6
+  solver: luna
+  given: 17/72
+  agrees: true
+  note: 'level: easy; senior-car cell over all students: 17/72.'
+  ruling: null
+- item: sat-m-pda-05-t1e-012
+  rev: 1
+  hash: 1b5471c14b6aac5eb5a125c5b8621471340000aee279d5a865ba56c6d43ac209
+  author: sonnet-5.6
+  solver: luna
+  given: 20/83
+  agrees: true
+  note: 'level: easy; senior-bus cell over all students: 20/83.'
+  ruling: null
+- item: sat-m-pda-05-t1e-031
+  rev: 1
+  hash: 46a032b81b4f17e571a9dd047258327fca941188c18a35c3c61992c9a4b8b38e
+  author: sonnet-5.6
+  solver: luna
+  given: 5/14
+  agrees: true
+  note: 'level: easy; walking total over all students: 30/84 = 5/14.'
+  ruling: null
+- item: sat-m-pda-05-t1h-001
+  rev: 1
+  hash: 5434345a486644b809a58e7bce0204e3dda6872d1522172dd57749cb7b6b4105
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the event is 11 junior bus riders out of all 97 students.'
+  ruling: null
+- item: sat-m-pda-05-t1h-004
+  rev: 1
+  hash: 24cb8144fd4f4c049b2ea3f84f769b2bd42835b37650dae4067eafe10604e1c3
+  author: sonnet-5.6
+  solver: luna
+  given: 11/17
+  agrees: true
+  note: 'level: medium; child science is 32-15-6=11 and science total is 17.'
+  ruling: null
+- item: sat-m-pda-05-t1h-033
+  rev: 1
+  hash: 401e00fbe7f35bcc658c46db5dc2a774787040db5644c29637a24222f8d5c7d4
+  author: sonnet-5.6
+  solver: luna
+  given: 4/13
+  agrees: true
+  note: 'level: medium; monthly evening is 33-14-11=8, evening total is 26.'
+  ruling: null
+- item: sat-m-pda-05-t1h-014
+  rev: 1
+  hash: 2b92685f6d6bd3bf3a6661456cc6e45862b1d90e0c988fbafb05ef413372afaf
+  author: sonnet-5.6
+  solver: luna
+  given: 22/37
+  agrees: true
+  note: 'level: medium; yearly morning is 52-23-7=22 and morning total is 37.'
+  ruling: null
+- item: sat-m-pda-05-t1h-034
+  rev: 1
+  hash: 26db98a99556c9cb72ab3a43c1c4621d70be278c2ab00533830202347ee5f6dd
+  author: sonnet-5.6
+  solver: luna
+  given: 14/37
+  agrees: true
+  note: 'level: medium; adult fiction is 50-21-15=14, fiction total is 37.'
+  ruling: null
+- item: sat-m-pda-05-t1h-036
+  rev: 1
+  hash: d401d025b530e753ef43d635a1fb3e5c85db3d6080405f9e5f4d88ef49c05031
+  author: sonnet-5.6
+  solver: luna
+  given: 13/41
+  agrees: true
+  note: 'level: medium; yearly afternoon is 34-21=13 and yearly total is 6+13+22=41.'
+  ruling: null
+- item: sat-m-pda-05-t1h-002
+  rev: 1
+  hash: e97a977c6883274a97c0cfede3ad8bdd4aa506a584452c2bf6c84d74d104d856
+  author: sonnet-5.6
+  solver: luna
+  given: 17/54
+  agrees: true
+  note: 'level: medium; monthly evening is 31-14=17 and monthly total is 94-40=54.'
+  ruling: null
+- item: sat-m-pda-05-t1h-027
+  rev: 1
+  hash: 25d0daa50f7ee518db4eb53b0f56fde3977d85a7f48db8a5a8bc7d22888dfb3a
+  author: sonnet-5.6
+  solver: luna
+  given: 4/33
+  agrees: true
+  note: 'level: medium; senior car is 19-15=4 and seniors total 70-37=33.'
+  ruling: null
+- item: sat-m-pda-05-t1h-010
+  rev: 1
+  hash: baa4bab27130b7fa5789c8f822dc7e14ae3849c2b1bbdd21e741521e23638abe
+  author: sonnet-5.6
+  solver: luna
+  given: 2/3
+  agrees: true
+  note: 'level: medium; senior car is 32-12-8=12, car total 18, so 12/18=2/3.'
+  ruling: null
+- item: sat-m-pda-05-t1h-020
+  rev: 1
+  hash: 498c56e40f52d139ab306ee8dfb063d512fe917c5fc0c52181255ed7632bac1b
+  author: sonnet-5.6
+  solver: luna
+  given: 10/19
+  agrees: true
+  note: 'level: medium; senior bus is 42-22=20 and senior total is 94-56=38.'
+  ruling: null
+- item: sat-m-pda-05-t1h-028
+  rev: 1
+  hash: cd61a4a5f40bf8b378017506a79d11dd49ec945d913f9553ef3b36e5c15795ca
+  author: sonnet-5.6
+  solver: luna
+  given: 17/48
+  agrees: true
+  note: 'level: medium; junior walk is 32-15=17 and junior total is 73-25=48.'
+  ruling: null
+- item: sat-m-pda-05-t1m-035
+  rev: 1
+  hash: b5d2507edf30237b99e8111968194204a733ad0901bfa9a9c25c27ef3dcd4690
+  author: sonnet-5.6
+  solver: luna
+  given: 46/81
+  agrees: true
+  note: 'level: medium; union count is children 33 plus fiction 19 minus overlap 6.'
+  ruling: null
+- item: sat-m-pda-05-t1m-018
+  rev: 1
+  hash: 544a5bdf636d3df4eaaccd9d5d3034bd536f71591dea7d71847d00c5455beba2
+  author: sonnet-5.6
+  solver: luna
+  given: 19/29
+  agrees: true
+  note: 'level: medium; union count is children 30 plus history 14 minus overlap 6, over 58.'
+  ruling: null
+- item: sat-m-pda-05-t1m-010
+  rev: 1
+  hash: f9434845839c31b79e0e6a898966f0d27dbc74aadf16a49d6cd200ed64b4d931
+  author: sonnet-5.6
+  solver: luna
+  given: 54/85
+  agrees: true
+  note: 'level: medium; union count is monthly 44 plus evening 20 minus overlap 10, over 85.'
+  ruling: null
+- item: sat-m-pda-05-t1m-020
+  rev: 1
+  hash: ea265eaadbddead1879c84c2d98e911e609c12a039edc41eb50f6c97e67dbabf
+  author: sonnet-5.6
+  solver: luna
+  given: 71/99
+  agrees: true
+  note: 'level: medium; union count is adults 48 plus science 39 minus overlap 16, over 99.'
+  ruling: null
+- item: sat-m-pda-05-t1m-030
+  rev: 1
+  hash: ce391298091dc0c89f74f182144f8bb21eecb6a76470a27589e4de21baae304d
+  author: sonnet-5.6
+  solver: luna
+  given: 5/8
+  agrees: true
+  note: 'level: medium; union count is juniors 34 plus car 28 minus overlap 12, over 80.'
+  ruling: null
+- item: sat-m-pda-05-t1m-013
+  rev: 1
+  hash: 0342ed5a66147e186580d1e548aba5c391b50465d7aa5805fa06f8a058b4b1de
+  author: sonnet-5.6
+  solver: luna
+  given: 56/73
+  agrees: true
+  note: 'level: medium; union count is juniors 37 plus bus 24 minus overlap 5, over 73.'
+  ruling: null
+- item: sat-m-pda-05-t1m-017
+  rev: 1
+  hash: d2d6f60f5f2a4c7899e4a2c3afa057e7d0be22fc2d704dace3cc72511abc3178
+  author: sonnet-5.6
+  solver: luna
+  given: 1/7
+  agrees: true
+  note: 'level: easy; among adults, fiction is 5/35 = 1/7.'
+  ruling: null
+- item: sat-m-pda-05-t1m-001
+  rev: 1
+  hash: f5b4dcced605220b94bf0b4b2f7cd4bc5cd019dedffe222aa034c00b1f21bfc8
+  author: sonnet-5.6
+  solver: luna
+  given: 1/7
+  agrees: true
+  note: 'level: easy; among adults, history is 4/28 = 1/7.'
+  ruling: null
+- item: sat-m-pda-05-t1m-026
+  rev: 1
+  hash: c46767f8a7c5da2616c818e96cd157de390178e98ad86579895107689b081a45
+  author: sonnet-5.6
+  solver: luna
+  given: 17/41
+  agrees: true
+  note: 'level: medium; conditional child count 17 over history total 41.'
+  ruling: null
+- item: sat-m-pda-05-t1m-011
+  rev: 1
+  hash: 1d7c71986d2718cc164721285f123352164c8621c1f0dcc7feac0a3d6e06652f
+  author: sonnet-5.6
+  solver: luna
+  given: 25/68
+  agrees: true
+  note: 'level: medium; monthly not-afternoon count is 9+16=25, total not-afternoon is 89-21=68.'
+  ruling: null
+- item: sat-m-pda-05-t1m-003
+  rev: 1
+  hash: 380d5fff12f2cec2a9b632e9a34c9fadc44af237c89c001a9fb563890f2b1539
+  author: sonnet-5.6
+  solver: luna
+  given: 13/33
+  agrees: true
+  note: 'level: medium; of 33 afternoon trainers, 13 are yearly members.'
+  ruling: null
+- item: sat-m-pda-05-t1m-033
+  rev: 1
+  hash: c88c6aa68d7fa004c3638e2ffa694d2ef13764987ed85df6977cb45ed3e3f628
+  author: sonnet-5.6
+  solver: luna
+  given: 4/11
+  agrees: true
+  note: 'level: medium; conditional adult science is 12/33 = 4/11.'
+  ruling: null
+- item: sat-m-pda-05-t1m-007
+  rev: 1
+  hash: 42fe39f5b558424677febf802a38ec36c9ffe9d9ad265a82cc5269585de6c94f
+  author: sonnet-5.6
+  solver: luna
+  given: 4/33
+  agrees: true
+  note: 'level: easy; among yearly members, 4 of 33 train in the afternoon.'
+  ruling: null
+- item: sat-m-pda-05-t1m-024
+  rev: 1
+  hash: 16c1270c35e4fa9a2594c30b1d72baa4de05305a9ac51cd08012713fe474d1f1
+  author: sonnet-5.6
+  solver: luna
+  given: 21/47
+  agrees: true
+  note: 'level: easy; among monthly members, 21 of 47 train in the evening.'
+  ruling: null
+- item: sat-m-pda-05-t1m-009
+  rev: 1
+  hash: 1aeb57c1afb69fd47646e337ab692fb0ab8392cea4844c2b5413219fd9dee982
+  author: sonnet-5.6
+  solver: luna
+  given: 5/18
+  agrees: true
+  note: 'level: easy; among yearly members, 5 of 18 train in the morning.'
+  ruling: null
+- item: sat-m-pda-05-t1m-038
+  rev: 1
+  hash: 003ea9cd51768b42b769687b7646b93a675331bab3af13212a5c339f11666914
+  author: sonnet-5.6
+  solver: luna
+  given: 24/47
+  agrees: true
+  note: 'level: easy; among juniors, 24 of 47 come by car.'
+  ruling: null
+- item: sat-m-pda-05-t1m-021
+  rev: 1
+  hash: a311c52cba38f7fe8f19c31b8a78ef022f4678df1962e4a06da50e9483984a4a
+  author: sonnet-5.6
+  solver: luna
+  given: 1/2
+  agrees: true
+  note: 'level: medium; nonbus juniors 16+9=25 and all nonbus students 27+23=50.'
+  ruling: null
+- item: sat-m-pda-05-t1m-015
+  rev: 1
+  hash: 8b26b4a0642edf7f89b7716fa79e6ef99034609593b900c8b129b269ba6a1016
+  author: sonnet-5.6
+  solver: luna
+  given: 3/10
+  agrees: true
+  note: 'level: medium; nonbus seniors 14+4=18 and all nonbus students 38+22=60.'
+  ruling: null
+- item: sat-m-pda-05-t1m-036
+  rev: 1
+  hash: 2d9fcc3221d1899a9ed09a20101072748821cd6bb5af586949ffb3bcc2246b56
+  author: sonnet-5.6
+  solver: luna
+  given: 2/9
+  agrees: true
+  note: 'level: easy; among seniors, 8 of 36 take the bus, or 2/9.'
+  ruling: null
+- item: sat-m-pda-05-t1m-034
+  rev: 1
+  hash: b51184ee1afc868318ab4892fa95f5740c36d923e8ef4edb78928b0ee0c12252
+  author: sonnet-5.6
+  solver: luna
+  given: 2/7
+  agrees: true
+  note: 'level: easy; among seniors, 10 of 35 walk, which is 2/7.'
+  ruling: null
+- item: sat-m-pda-05-t2e-028
+  rev: 1
+  hash: fb334425e8150a72cc2deb7611bfdff47e711028f0e4a7aa8fdf3109ac7f0147
+  author: sonnet-5.6
+  solver: luna
+  given: '88'
+  agrees: true
+  note: 'level: easy; 0.55 times 160 apples is 88 green apples.'
+  ruling: null
+- item: sat-m-pda-05-t2e-015
+  rev: 1
+  hash: 9833013c95ac2ece3eb847c1fc4666f1dc6d8c12a7ea75dab126a1a3bdcb152a
+  author: sonnet-5.6
+  solver: luna
+  given: '42'
+  agrees: true
+  note: 'level: easy; not green is 1-0.7=0.3, and 0.3 times 140 is 42.'
+  ruling: null
+- item: sat-m-pda-05-t2e-024
+  rev: 1
+  hash: 541b56673988aa0b258a4fa55a5ec042a8899e8a1185e1d760508285730f414b
+  author: sonnet-5.6
+  solver: luna
+  given: '54'
+  agrees: true
+  note: 'level: easy; not red is 1-0.55=0.45, and 0.45 times 120 is 54.'
+  ruling: null
+- item: sat-m-pda-05-t2e-019
+  rev: 1
+  hash: c9d4d8ce6ebe6cd45881196bc1f0f1f871cd1b684363322ad6e1f8be1058226e
+  author: sonnet-5.6
+  solver: luna
+  given: '88'
+  agrees: true
+  note: 'level: easy; not yellow is 1-0.45=0.55, and 0.55 times 160 is 88.'
+  ruling: null
+- item: sat-m-pda-05-t2e-001
+  rev: 1
+  hash: 165832cbfd9e01f36d107337b5ded4a7825c1a0bc2cc66b877302cbfb1854359
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: easy; 0.2 times 80 apples is 16 yellow apples.'
+  ruling: null
+- item: sat-m-pda-05-t2e-023
+  rev: 1
+  hash: 4e700e742955e4d2770b253e385210fb4d792e25fb0f82d09f2baa05399139b4
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: easy; not green is 0.35 times 80, or 28 marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2e-014
+  rev: 1
+  hash: a0cdc8e192c3704da4c5cf16e28b6321cfb85c5ea31bb7a48c1ddabd71e091b0
+  author: sonnet-5.6
+  solver: luna
+  given: '52'
+  agrees: true
+  note: 'level: easy; not white is 0.65 times 80, or 52 marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2e-010
+  rev: 1
+  hash: f5b66aa8d896b10c3b45f531e5b952025772ac7f10a97faee265ded50c382ed6
+  author: sonnet-5.6
+  solver: luna
+  given: '66'
+  agrees: true
+  note: 'level: easy; 0.55 times 120 marbles is 66 white marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2e-005
+  rev: 1
+  hash: 1902e9a5b5c6e7e9968d9aecb7911c61a9c59a25dcbe33d316233dd0f0b1e3f4
+  author: sonnet-5.6
+  solver: luna
+  given: '42'
+  agrees: true
+  note: 'level: easy; not red is 0.7 times 60 pens, or 42.'
+  ruling: null
+- item: sat-m-pda-05-t2e-033
+  rev: 1
+  hash: e0b12aa5ea01bc867fece64428201af2f935ad29088a8f51f4e6039e74ed67e8
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: easy; 0.55 times 40 pens is 22 red pens.'
+  ruling: null
+- item: sat-m-pda-05-t2e-026
+  rev: 1
+  hash: 2071db10962c986ca5c6e6234c0a0ecdf7f9dcefa90877c7f61cd9259296e3e2
+  author: sonnet-5.6
+  solver: luna
+  given: '66'
+  agrees: true
+  note: 'level: easy; not black is 0.55 times 120, or 66 socks.'
+  ruling: null
+- item: sat-m-pda-05-t2e-008
+  rev: 1
+  hash: 289a7e108f26cf7c96d55ece3a0ad00b24d41f070a6b7443bd1ca24e984561df
+  author: sonnet-5.6
+  solver: luna
+  given: 31/40
+  agrees: true
+  note: 'level: easy; black or red is 13+18=31 of 40 pens.'
+  ruling: null
+- item: sat-m-pda-05-t2e-027
+  rev: 1
+  hash: cf236a3d2ea2e6bd25611be3af394dd3101de60dcc5d8c1012d5cb112f960178
+  author: sonnet-5.6
+  solver: luna
+  given: 29/39
+  agrees: true
+  note: 'level: easy; gray or white is 24+5=29 of 39 socks.'
+  ruling: null
+- item: sat-m-pda-05-t2e-004
+  rev: 1
+  hash: ac56ae55cf1aafaa18cb456b510d270779e78642d32ff36d036993059325c76c
+  author: sonnet-5.6
+  solver: luna
+  given: 27/32
+  agrees: true
+  note: 'level: easy; green or red is 7+20=27 of 32 apples.'
+  ruling: null
+- item: sat-m-pda-05-t2e-011
+  rev: 1
+  hash: e14972c13bea1491b75869afa7d522727e42bef758aed5f8c7dfa6902ab37b28
+  author: sonnet-5.6
+  solver: luna
+  given: 22/45
+  agrees: true
+  note: 'level: easy; not black is 19+3=22 of 45 pens.'
+  ruling: null
+- item: sat-m-pda-05-t2e-022
+  rev: 1
+  hash: ca263418fd868425d96a681213bf7543d9d75fab4ea5e051b9f61bd94758c56f
+  author: sonnet-5.6
+  solver: luna
+  given: 2/5
+  agrees: true
+  note: 'level: easy; not blue is 14 of 35 pens, or 2/5.'
+  ruling: null
+- item: sat-m-pda-05-t2e-013
+  rev: 1
+  hash: 540bd7ba2489a7c17b2936e038b8d51f609dc22388900d0205e24502edad27a0
+  author: sonnet-5.6
+  solver: luna
+  given: 23/42
+  agrees: true
+  note: 'level: easy; not green is 6+17=23 of 42 apples.'
+  ruling: null
+- item: sat-m-pda-05-t2e-025
+  rev: 1
+  hash: f4c2c636e68b71fc8be5d70e4380de35de1902809a15ab0736e5bf2aa7bd1183
+  author: sonnet-5.6
+  solver: luna
+  given: 2/3
+  agrees: true
+  note: 'level: easy; not red is 15+19=34 of 51 apples, or 2/3.'
+  ruling: null
+- item: sat-m-pda-05-t2e-007
+  rev: 1
+  hash: d7a613aaced47601c4d615fdbeea27b50fd854d26a2ab5d8e01e752cf3305993
+  author: sonnet-5.6
+  solver: luna
+  given: 29/48
+  agrees: true
+  note: 'level: easy; not white is 9+20=29 of 48 marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2e-003
+  rev: 1
+  hash: 4e26d7670451474fde2cbcb74ed9b084e013dcf030ad0c4457f7017b32e0108e
+  author: sonnet-5.6
+  solver: luna
+  given: 13/21
+  agrees: true
+  note: 'level: easy; not yellow is 7+19=26 of 42 apples, or 13/21.'
+  ruling: null
+- item: sat-m-pda-05-t2e-038
+  rev: 1
+  hash: 7c82352f97bf83e73cea2d165a47440aedd0ca9af7c6d0770c6f2fa1450bfbd0
+  author: sonnet-5.6
+  solver: luna
+  given: 40/49
+  agrees: true
+  note: 'level: easy; red or white is 20+20=40 of 49 marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2e-032
+  rev: 1
+  hash: dfe3eabe5779093d801b3e5741d60e4e4094126b5bd70d7567409992a9c51ec6
+  author: sonnet-5.6
+  solver: luna
+  given: 10/21
+  agrees: true
+  note: 'level: easy; red or yellow is 5+5=10 of 21 apples.'
+  ruling: null
+- item: sat-m-pda-05-t2e-030
+  rev: 1
+  hash: 010b99af9b43e0c01410bf391ce31a7486c4215580884f27117e47c65f0be2e0
+  author: sonnet-5.6
+  solver: luna
+  given: 19/28
+  agrees: true
+  note: 'level: easy; white or black is 15+23=38 of 56 socks, or 19/28.'
+  ruling: null
+- item: sat-m-pda-05-t2e-020
+  rev: 1
+  hash: 277fa604a923fed3b7993f03841e338a53b8ded81efbbcaa64c6bd1ddeb661c8
+  author: sonnet-5.6
+  solver: luna
+  given: 37/51
+  agrees: true
+  note: 'level: easy; yellow or green is 24+13=37 of 51 apples.'
+  ruling: null
+- item: sat-m-pda-05-t2h-001
+  rev: 1
+  hash: c88e9a79c3dbfbb9932140bd2d7baa4a706e64383119b3d1f842da11a86d01bd
+  author: sonnet-5.6
+  solver: luna
+  given: '34'
+  agrees: true
+  note: 'level: medium; (14+x)/(26+x)=0.8 gives 0.2x=6.8, so x=34.'
+  ruling: null
+- item: sat-m-pda-05-t2h-004
+  rev: 1
+  hash: 55deb96de25c9dda82742d7ecdac20ebf1ad1a4aa44d673dd02505d5c7f859ac
+  author: sonnet-5.6
+  solver: luna
+  given: '47'
+  agrees: true
+  note: 'level: medium; (9+x)/(23+x)=0.8 gives 0.2x=9.4, so x=47.'
+  ruling: null
+- item: sat-m-pda-05-t2h-031
+  rev: 1
+  hash: 580f5b0811208df673002c9147141466ac3a29122e980e869a1b803f79df837d
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; (14+x)/(26+x)=0.6 gives 0.4x=1.6, so x=4.'
+  ruling: null
+- item: sat-m-pda-05-t2h-023
+  rev: 1
+  hash: 3a6e176f1bf9bddb90c391a2b726f6d3113e39ddcda89ca6378f5a6590c5ff69
+  author: sonnet-5.6
+  solver: luna
+  given: '39'
+  agrees: true
+  note: 'level: medium; (9+x)/(21+x)=0.8 gives 0.2x=7.8, so x=39.'
+  ruling: null
+- item: sat-m-pda-05-t2h-024
+  rev: 1
+  hash: 6615054a3ec4bff4ba57217ab9733c390203ec76fa53e4ab2c8a9e8c73bd7ffe
+  author: sonnet-5.6
+  solver: luna
+  given: '123'
+  agrees: true
+  note: 'level: medium; 300(0.7×0.5+0.3×0.2)=300×0.41=123 balcony buyers.'
+  ruling: null
+- item: sat-m-pda-05-t2h-017
+  rev: 1
+  hash: 262210d93c9af52f14663fbc8f98f654def198f2a08db321bf025cb4e9d12773
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: medium; 20%×60 club runners plus 30%×80 others gives 12+24=36.'
+  ruling: null
+- item: sat-m-pda-05-t2h-019
+  rev: 1
+  hash: 6f00c47c0db12bb753732faf91eb967518e5de1290730ee284ae13dd50cd5bc6
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: medium; 40%×20 students plus 20%×80 others gives 8+16=24.'
+  ruling: null
+- item: sat-m-pda-05-t2h-036
+  rev: 1
+  hash: 0a2229688ab3793ae02593fe31cbcce4565c9b09eac49b962ea28e37b50e43f1
+  author: sonnet-5.6
+  solver: luna
+  given: 35/38
+  agrees: true
+  note: 'level: hard; club finishers 140×0.5=70; all finishers 70+60×0.1=76, so 70/76=35/38.'
+  ruling: null
+- item: sat-m-pda-05-t2h-011
+  rev: 1
+  hash: 3bf3e96eebeb2fd12f723424d2b17e59e6403e6e717518703c6ba35b9a242352
+  author: sonnet-5.6
+  solver: luna
+  given: 9/23
+  agrees: true
+  note: 'level: hard; student tour takers are 9 and total tour takers 9+14=23.'
+  ruling: null
+- item: sat-m-pda-05-t2m-003
+  rev: 1
+  hash: 6421face9ff413ae37aee6586f4476c06f36c527b88ec32a6650f1afc8081799
+  author: sonnet-5.6
+  solver: luna
+  given: 6/17
+  agrees: true
+  note: 'level: easy; 12 black remain out of 34 pens, or 6/17.'
+  ruling: null
+- item: sat-m-pda-05-t2m-034
+  rev: 1
+  hash: f6b2d04fdce7382eaa8bd27dcbd4508af2abccd312639f1e78d3d783e8db4322
+  author: sonnet-5.6
+  solver: luna
+  given: 6/11
+  agrees: true
+  note: 'level: easy; 12 blue remain out of 22 pens, or 6/11.'
+  ruling: null
+- item: sat-m-pda-05-t2m-024
+  rev: 1
+  hash: a4eef037e7876b14f76374e57eb3d5adbeed5022e89c5bdcb4aa9bedcca75402
+  author: sonnet-5.6
+  solver: luna
+  given: 9/29
+  agrees: true
+  note: 'level: easy; 9 gray remain out of 29 socks.'
+  ruling: null
+- item: sat-m-pda-05-t2m-013
+  rev: 1
+  hash: 63648f81549327925f3701ac41080c462e152f642be0cb8194cc8a4732c1d208
+  author: sonnet-5.6
+  solver: luna
+  given: 2/23
+  agrees: true
+  note: 'level: easy; 2 green remain out of 23 marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2m-040
+  rev: 1
+  hash: fce30f5d034be00b8c294b53080cbf10096f7fde8f754f7805454739284dffc0
+  author: sonnet-5.6
+  solver: luna
+  given: 11/32
+  agrees: true
+  note: 'level: easy; 11 red remain out of 32 marbles.'
+  ruling: null
+- item: sat-m-pda-05-t2m-022
+  rev: 1
+  hash: 6b208108dabd659aedc3368e5a0a07e3f35cc9675e2a0ce2446ff3d34dccf401
+  author: sonnet-5.6
+  solver: luna
+  given: 6/13
+  agrees: true
+  note: 'level: easy; 6 white remain out of 13 socks.'
+  ruling: null
+- item: sat-m-pda-05-t2m-009
+  rev: 1
+  hash: 9e20100431fbd8790cdd9748b8c7040ebb6a684b5ad5815c9ff4c2f7c3572b3e
+  author: sonnet-5.6
+  solver: luna
+  given: 3/5
+  agrees: true
+  note: 'level: medium; driver night workers are 30×0.8=24 of 40 workers, or 3/5.'
+  ruling: null
+- item: sat-m-pda-05-t2m-005
+  rev: 1
+  hash: 867b84b9147a9fc41dabc7c0ad1de6ec6234f5d9a6b913cff7a481820c8e959d
+  author: sonnet-5.6
+  solver: luna
+  given: 2/5
+  agrees: true
+  note: 'level: medium; employed seniors are 40×0.5=20 of 50 students, or 2/5.'
+  ruling: null
+- item: sat-m-pda-05-t2m-023
+  rev: 1
+  hash: 09c6bf33aa4427cba9fefc0a4c7128272f43d3150d091be9abf5c66e1c1e2f7b
+  author: sonnet-5.6
+  solver: luna
+  given: 1/4
+  agrees: true
+  note: 'level: medium; soprano readers are 20×0.5=10 of 40 singers, or 1/4.'
+  ruling: null
+- item: sat-m-pda-05-t2m-019
+  rev: 1
+  hash: c9a38498b9b6be22949d98cfe5987c6e5ae6a1336de5dfad73256c12a175f4c3
+  author: sonnet-5.6
+  solver: luna
+  given: 9/40
+  agrees: true
+  note: 'level: medium; adult chess players are 60×0.3=18 of 80 members, or 9/40.'
+  ruling: null

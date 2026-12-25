@@ -3,7 +3,7 @@
 import type { PrivateStore } from '../native/types';
 import type { PoolEntry, Skill, TrainerIndex, TrainerItem, TrainerPack, TrainerSheet } from '../content/generated/trainer';
 import type {
-  AnswerEvent, DeviceEvent, Difficulty, PickReason, PrefsEvent, Program, SetMode, TrainerEvent
+  AnswerEvent, DeviceEvent, Difficulty, PickReason, Program, SetMode, TrainerEvent
 } from '../content/generated/trainer-event';
 
 export type { AnswerEvent, Difficulty, PickReason, PoolEntry, Program, SetMode, Skill, TrainerEvent, TrainerIndex, TrainerItem, TrainerPack, TrainerSheet };
@@ -42,7 +42,8 @@ export interface EventLog {
   /**
    * Resolves only after the private write is durable. After a rejection nothing is in `lines()`; appending the same
    * event object again continues that write under the same id. An `evidence` id already held writes nothing and
-   * resolves to the line that counts.
+   * resolves to the line that counts. A `prefs` that could not be saved is not left behind either: the next one that is
+   * saved holds its fields too, except those it names itself.
    */
   append(event: NewEvent): Promise<Line>;
   /** Stores each line that is not held byte for byte, whatever its id. Returns how many it stored. */
@@ -64,7 +65,8 @@ export type OpenEventLog = (
 
 // ---- Learner model (section 3.8) ----------------------------------------------------------------------------------
 
-export interface Prefs { programs: PrefsEvent['programs']; minutes: number; stars: string[] }
+/** The goals after every `prefs` record. A record itself holds only what changed (`prefs.ts`). */
+export interface Prefs { programs: Record<Program, { on: boolean; exam: string | null }>; minutes: number; stars: string[] }
 export type Band = 'new' | 'shaky' | 'building' | 'solid';
 export interface SkillState {
   skill: string;

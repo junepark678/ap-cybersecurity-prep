@@ -1,0 +1,11 @@
+schema_version: 1
+id: loans
+kind: bar-graph
+scale: 1
+title: Books lent by a branch library
+x_label: Month
+y_label: Books lent
+y: {min: 0, max: 180, step: 30}
+categories: [January, February, March, April]
+series:
+  - {id: books, label: Books lent, values: [120, 90, 150, 180]}

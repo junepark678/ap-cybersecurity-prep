@@ -3,10 +3,10 @@ import { TrainerPackError, type TrainerPackErrorCode, type TrainerPackLoader } f
 import type { NativeError } from '../native/types';
 import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../trainer/fakes';
 import type { TrainerIndex } from '../trainer/types';
-import { openBackend } from './trainer-host';
+import { openBackend, packsArrival } from './trainer-host';
 
 const loader = (index: () => Promise<TrainerIndex>): TrainerPackLoader => ({ index, pack: () => Promise.reject(new Error('unused')) });
-const holding = (...ids: string[]) => ({ packs: ids.map(id => ({ id })) }) as TrainerIndex;
+const holding = (...ids: string[]) => ({ packs: ids.map(id => ({ id })), skills: [] as TrainerIndex['skills'] }) as TrainerIndex;
 /** As little of a browser's storage as the log needs. */
 const storage = (values = new Map<string, string>()) => ({
   get length() { return values.size; }, key: (n: number) => [...values.keys()][n] ?? null, getItem: (key: string) => values.get(key) ?? null,
@@ -39,7 +39,7 @@ describe('the store', () => {
   beforeEach(() => { vi.stubGlobal('document', { visibilityState: 'visible', addEventListener: () => {} }); });
   afterEach(() => { vi.unstubAllGlobals(); });
   const bank = loader(async () => holding('sat-rw-c'));
-  const prefs = { type: 'prefs' as const, programs: { cy: { on: true, exam: null }, bc: { on: true, exam: null }, 'sat-rw': { on: true, exam: null }, 'sat-math': { on: true, exam: null } }, minutes: 10, stars: [] };
+  const prefs = { type: 'prefs' as const, minutes: 10 };
   const app = () => {
     const store = fakePrivateStore(), folder = fakeSyncFolder(() => '');
     folder.setState('off');
@@ -79,5 +79,47 @@ describe('the store', () => {
     native.store.fail('replace', null);
     native.device.info = info;
     expect((await openBackend(bank, native, storage(values))).sync).toBeDefined();
+  });
+});
+
+describe('the wait for a dropped pack', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+  const never = new Promise<true>(() => {});
+  type View = ReturnType<Parameters<typeof packsArrival>[1]['view']>;
+  function sync(first: Partial<View> = {}) {
+    let view = { pass: null, review: null, ...first } as View;
+    const listeners = new Set<() => void>();
+    return {
+      view: () => view, listeners,
+      subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
+      show(next: Partial<View>) { view = { ...view, ...next }; for (const listener of [...listeners]) listener(); },
+    };
+  }
+  const passed = { pass: { folder: 'missing' } } as unknown as Partial<View>;
+  const review = { review: { kind: 'unreadable' } } as unknown as Partial<View>;
+
+  it('is over as soon as the packs have been looked at, also when a pass has ended by then', async () => {
+    await expect(packsArrival(Promise.resolve(true), sync())).resolves.toBe(true);
+    await expect(packsArrival(Promise.resolve(true), sync(passed))).resolves.toBe(true);
+  });
+
+  it.each([['a pass that ended without them', passed], ['a folder that waits to be agreed to', review]])('is over, with no look, at %s', async (_, next) => {
+    // Already so, or coming to be so while it is waited for. No time passes in either.
+    await expect(packsArrival(never, sync(next))).resolves.toBe(false);
+    const later = sync();
+    const found = packsArrival(never, later);
+    later.show(next);
+    await expect(found).resolves.toBe(false);
+    expect(later.listeners.size).toBe(0);
+  });
+
+  it('gives up after five seconds on a folder that does not answer', async () => {
+    let found: boolean | undefined;
+    void packsArrival(never, sync()).then(looked => { found = looked; });
+    await vi.advanceTimersByTimeAsync(4999);
+    expect(found).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(found).toBe(false);
   });
 });

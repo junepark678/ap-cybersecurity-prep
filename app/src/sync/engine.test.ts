@@ -193,7 +193,7 @@ describe('mirroring and importing', () => {
 
   it('counts a mock that two devices imported once', async () => {
     const a = await device(), b = await device();
-    const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'mock-1', question: 'q1', skill: 'cy-1-1', d: 'm', ok: true };
+    const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'mock-1', form: 'mock', question: 'q1', skill: 'cy-1-1', d: 'm', ok: true, taken: null };
     await a.log.append(evidence);
     await b.log.append(evidence);
     await a.sync.run();

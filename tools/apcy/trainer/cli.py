@@ -16,7 +16,7 @@ import sys
 from importlib import import_module
 from pathlib import Path
 
-from apcy.trainer import check, coverage, review, skills
+from apcy.trainer import brief, check, coverage, pack, review, skills
 from apcy.trainer.compile import compile_packs
 from apcy.trainer.load import Report, Skill, load
 from apcy.trainer.lock import write_lock
@@ -64,7 +64,7 @@ def _well_formed(skill: Skill, report: Report, refused: str) -> bool:
 
 
 def _lock(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), targets=arguments.paths)
     for skill in check.select(bank, arguments.paths, report):
         if not _well_formed(skill, report, "not locked"):
             continue
@@ -78,7 +78,7 @@ def _lock(arguments: argparse.Namespace) -> int:
 
 
 def _coverage(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), targets=arguments.paths)
     lines, short = coverage.report(bank, check.select(bank, arguments.paths, report))
     print("\n".join(lines))
     if arguments.require_full and short:
@@ -89,7 +89,7 @@ def _coverage(arguments: argparse.Namespace) -> int:
 
 
 def _solve_sheet(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), arguments.source, targets=[arguments.skill])
     skill = bank.skills.get(arguments.skill)
     if skill is None:
         report.problems.append(f"unknown skill {arguments.skill}")
@@ -105,8 +105,16 @@ def _solve_sheet(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def _pack(arguments: argparse.Namespace) -> int:
+    return pack.run(Path("."), arguments.directory, arguments.output)
+
+
+def _brief(arguments: argparse.Namespace) -> int:
+    return brief.run(Path("."), arguments.folder, arguments.output)
+
+
 def _record_solve(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), arguments.source)
     if not report.problems:
         report = review.record_solve(bank, arguments.answers)
     return _finish(report, "Solves recorded")
@@ -145,10 +153,20 @@ def configure(parser: argparse.ArgumentParser) -> None:
     sub = commands.add_parser("solve-sheet", help="unsolved items without keys, for a blind solver")
     sub.add_argument("skill", metavar="SKILL")
     sub.add_argument("-o", "--output", type=Path)
+    sub.add_argument("--source", type=Path, help="the directory of a pack, in place of the bank")
     sub.set_defaults(run=_solve_sheet)
     sub = commands.add_parser("record-solve", help="add a solver's answers to review.yaml")
     sub.add_argument("answers", type=Path)
+    sub.add_argument("--source", type=Path, help="the directory of a pack, in place of the bank")
     sub.set_defaults(run=_record_solve)
+    sub = commands.add_parser("pack", help="gate new questions and write them as a dropped pack")
+    sub.add_argument("directory", type=Path, metavar="DIR", help="holds content/<program>/<skill>/")
+    sub.add_argument("-o", "--output", type=Path, required=True, metavar="FILE")
+    sub.set_defaults(run=_pack)
+    sub = commands.add_parser("brief", help="what to write next, from the sync folder's reports")
+    sub.add_argument("folder", type=Path, metavar="FOLDER")
+    sub.add_argument("-o", "--output", type=Path, required=True, metavar="FILE")
+    sub.set_defaults(run=_brief)
     for name in EXTENSIONS:
         import_module(name).configure(commands)
 
