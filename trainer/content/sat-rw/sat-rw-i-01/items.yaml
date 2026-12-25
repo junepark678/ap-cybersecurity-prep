@@ -1290,7 +1290,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The leaves, once they have been chewed to a soft pulp"}], feedback: "The leaves are chewed to a pulp, but the pulp is spread out to grow something else."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The leaves themselves, once they have been chewed to a soft pulp"}], feedback: "The leaves are chewed to a pulp, but the pulp is spread out to grow something else."}
         - {id: b, correct: true, content: [{type: paragraph, text: "A fungus that they raise on a bed of chewed leaf pulp"}], feedback: "The last words say it: “it is the fungus that they feed to their young.”"}
         - {id: c, correct: false, content: [{type: paragraph, text: "Green scraps that they have left to rot underground"}], feedback: "The scraps do go underground, where they are used to grow food rather than left to rot.", trap: outside-text}
         - {id: d, correct: false, content: [{type: paragraph, text: "Juice that they squeeze from the leaves as they chew"}], feedback: "Chewing is mentioned, but no juice is taken from it.", trap: outside-text}
@@ -1832,7 +1832,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "It takes her past the plot where her father once grew his beans"}], feedback: "She stops at that one plot and leaves “much cheered.”"}
         - {id: b, correct: false, content: [{type: paragraph, text: "It lets her help a stranger who is struggling to raise beans"}], feedback: "She disapproves of the stranger’s beans but offers no help.", trap: outside-text}
-        - {id: c, correct: false, content: [{type: paragraph, text: "It is quieter and pleasanter than walking along the main street"}], feedback: "Many would choose a route for this, but the text mentions neither quiet nor scenery.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is quieter and much pleasanter than walking along the main street"}], feedback: "Many would choose a route for this, but the text mentions neither quiet nor scenery.", trap: outside-text}
         - {id: d, correct: false, content: [{type: paragraph, text: "It gives her time to wake up fully before she catches the train"}], feedback: "Her alarm is set early to allow the walk, not to suit a slow start.", trap: outside-text}
     explanation: [{type: paragraph, text: "The only thing on the route that the text describes is her father’s old plot, and seeing it lifts her."}]
     origin: {kind: authored, author: sonnet-5.6}
