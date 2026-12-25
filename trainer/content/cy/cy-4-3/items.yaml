@@ -605,3 +605,686 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-3-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A cinema’s acceptable use policy says that work computers are not used for streaming. During
+      a lunch break a worker streams a match on the box office PC and says that breaks are their own time.
+  stem:
+  - type: paragraph
+    text: How does the policy apply?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Allowed: a break is the worker’s own time to spend'
+      feedback: The rule is about what the computer is used for, and it names no break.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Allowed: the rule bars streaming sites, not matches'
+      feedback: Streaming a match is streaming.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Forbidden: that PC is kept for selling tickets'
+      feedback: The rule given is about streaming. It does not reserve the PC.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Forbidden: the rule makes no exception for breaks'
+      feedback: It is a work computer and the use is streaming.
+  explanation:
+  - type: paragraph
+    text: Test the facts against the words of the rule. An exception that is not written cannot be assumed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A nurse needs a charting program that is not on the approved list. By policy, staff install
+      nothing themselves, support installs listed programs, and others are asked for on a form. A program
+      run from a drive counts as installed.
+  stem:
+  - type: paragraph
+    text: What should the nurse do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Run the program from a drive, with no install
+      feedback: The policy counts that as installing it.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Ask a colleague who has admin rights to set it up
+      feedback: Admin rights do not make a colleague support, and the program is not listed.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Ask support to install it today, as support may
+      feedback: Support installs listed programs. This one is not listed.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Send the request form, and use listed tools meanwhile
+      feedback: That is the route the policy gives for a program that is not listed.
+  explanation:
+  - type: paragraph
+    text: An installation policy says which programs, who installs them and how to ask for another.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A firm’s policy says passwords are kept in its approved password manager. A worker keeps theirs
+      in a spreadsheet on their desktop PC, which asks for a sign-in. A colleague says this is fine, since
+      nothing is on paper.
+  stem:
+  - type: paragraph
+    text: What decides whether the worker follows the policy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the copy is kept on paper or on a screen
+      feedback: The policy does not turn on paper. It names where passwords go.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the desktop PC asks for a sign-in
+      feedback: A locked PC does not turn a spreadsheet into the approved manager.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the spreadsheet has a password of its own
+      feedback: A protected spreadsheet is still not the manager.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Whether it is the manager that the policy names
+      feedback: The policy names one place, and a spreadsheet is not it.
+  explanation:
+  - type: paragraph
+    text: A password policy can say how secrets are stored as well as what they look like.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A policy sets a minimum password age of one day, so that people cannot cycle through the history.
+      A worker changes their password at 10:00. At 11:00 they learn that someone watched them type it.
+  stem:
+  - type: paragraph
+    text: What does the minimum age cost here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The history forgets the password that was used before
+      feedback: A minimum age limits how soon a change is made. It removes nothing from history.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The account is locked until the following morning
+      feedback: A minimum age is not a lockout. Signing in still works.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The previous password comes back into use
+      feedback: Nothing restores an old password.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The seen password stays in use until a change is allowed
+      feedback: The worker cannot replace it for a day under the rule.
+  explanation:
+  - type: paragraph
+    text: A rule that stops quick changes also stops a quick change that is wanted.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A firm’s acceptable use policy says each update is installed within 7 days of its notice. A
+      notice came on March 3. Today is March 12.
+  - type: table
+    columns:
+    - User
+    - Downloaded
+    - Installed
+    rows:
+    - - abanks
+      - March 3
+      - March 10
+    - - blohse
+      - March 9
+      - March 10
+    - - clund
+      - March 4
+      - March 11
+    - - dpillai
+      - March 5
+      - March 9
+  stem:
+  - type: paragraph
+    text: Who broke the policy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: abanks
+      feedback: March 10 is the seventh day after the notice.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse
+      feedback: The download was late in the week, and the install was still in time.
+      trap: half-rule
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: clund
+      feedback: March 11 is eight days after the notice, however early the download was.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: dpillai
+      feedback: March 9 is inside the seven days.
+      trap: half-rule
+  explanation:
+  - type: paragraph
+    text: The rule is about installing. Count from the notice to the day the update was installed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s15
+- id: cy-4-3-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A school drafts a plan so that staff computers run approved programs:'
+  - type: list
+    style: ordered
+    items:
+    - Publish a list of the approved programs
+    - Let staff install anything that passes a scan
+    - Have support staff install the listed programs
+    - Give staff a form for asking for other programs
+  stem:
+  - type: paragraph
+    text: Which step undoes the rest of the plan?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: A list is what the other steps work from.
+      trap: half-rule
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: A scan finds known malware. It does not limit programs to the list.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: This keeps installing with people who follow the list.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: A request route lets the list grow without users installing.
+      trap: half-rule
+  explanation:
+  - type: paragraph
+    text: A program can be harmless to a scanner and still be unapproved.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: An acceptable use policy bars gaming sites on work computers, unless a manager has given a written
+      note for a work task. A reviewer at a school visited one during lessons, to judge whether students
+      could be sent to it.
+  stem:
+  - type: paragraph
+    text: Which check settles whether the policy was kept?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the site has been found to carry malware
+      feedback: The rule bars the kind of site, whether or not it is harmful.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the visit was made for a work task
+      feedback: That is already known. The exception asks for a note as well.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the visit fell inside working hours
+      feedback: The rule is about work computers, not about the hour.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Whether a manager had written a note for the task
+      feedback: The exception needs the note, and nothing yet says one exists.
+  explanation:
+  - type: paragraph
+    text: An exception applies when each of its conditions is met. The work task is given, so the written
+      note is the open one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'An agency deals first with a policy breach that has already put data outside the firm. It has
+      found four:'
+  - type: list
+    style: ordered
+    items:
+    - A game installed by its user on the break room PC
+    - A password shorter than the policy’s minimum
+    - A customer list copied to a worker’s own drive
+    - An update installed two days after it was due
+  stem:
+  - type: paragraph
+    text: Which is dealt with first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Breach 1
+      feedback: A breach, with no sign that data has left.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Breach 2
+      feedback: It weakens an account and has not moved any data.
+      trap: half-rule
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Breach 3
+      feedback: The list is now on a drive that the firm does not control.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Breach 4
+      feedback: The update is in, and nothing has left.
+  explanation:
+  - type: paragraph
+    text: Apply the printed rule for order. Each of the four is a breach, and one has already sent data
+      out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A known trojan sat in a clerk’s Downloads folder for a week while each daily scan reported
+      nothing. The scanner knows this trojan. Its settings:'
+  - type: code
+    text: 'skip folders: Downloads
+
+      scan folders: Documents, Desktop
+
+      schedule:     daily 12:00
+
+      updates:      hourly'
+  stem:
+  - type: paragraph
+    text: Which line of the settings explains this?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: The folder that held the file is left out of each scan.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Those two folders were scanned. The file was elsewhere.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: A daily scan ran, and it reported each time.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: Signatures are current, and the trojan is known.
+  explanation:
+  - type: paragraph
+    text: A scan checks what it is pointed at. An excluded folder is a place where a known file can stay.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A clerk opened an infected attachment at 09:00 on Monday. The scanner knows this malware, updates
+      its signatures each hour and runs a full scan on Sunday nights.
+  stem:
+  - type: paragraph
+    text: Which setting would have stopped it at 09:00?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Update the signatures each minute instead of hourly
+      feedback: The signature was already there.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Run the Sunday night scan twice over
+      feedback: Monday’s file arrives after both runs.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep quarantined files for a year before removal
+      feedback: That concerns files already caught.
+      trap: wrong-fix
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Check each file against signatures as it is opened
+      feedback: The match would be made before the file could run.
+  explanation:
+  - type: paragraph
+    text: A scheduled scan finds what is already there at its hour. A check on opening acts at the moment
+      of use.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A finance office sets its scanner to delete each match at once, with no quarantine. A signature
+      update elsewhere once matched a genuine payroll program by mistake.
+  stem:
+  - type: paragraph
+    text: What does this setting risk for the office?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Matched malware keeps running while staff look at it
+      feedback: A match is deleted at once.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Matched files pile up in quarantine and fill the disk
+      feedback: Nothing is quarantined here.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The scanner stops taking updates after a deletion
+      feedback: Deleting a match does not switch off updates.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A wrong match destroys a genuine file for good
+      feedback: With no quarantine there is nothing to restore after a false alarm.
+  explanation:
+  - type: paragraph
+    text: Quarantine keeps a way back. Deleting at once trades that for speed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: On the morning after a signature update, a lab’s scanner quarantines a measuring program that
+      the lab has used for two years. The lab needs it today, and no newer set of signatures is out yet.
+  stem:
+  - type: paragraph
+    text: Which check should come before restoring it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Scan it again with the same set of signatures
+      feedback: The same signatures give the same match.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Fetch newer signatures and scan the program once more
+      feedback: No newer set is out yet, so there is nothing to fetch.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Look up whether it ran without trouble last month
+      feedback: A file can be changed since then.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Ask the program’s maker whether the match is an error
+      feedback: Someone who knows the genuine file can say whether this is it.
+  explanation:
+  - type: paragraph
+    text: A long history of use does not show that today’s file is unchanged. Confirm before putting it
+      back.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
