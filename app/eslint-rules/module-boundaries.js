@@ -17,6 +17,10 @@ const allowed = {
   screens: ['contracts', 'engine', 'content', 'storage', 'render', 'annotations', 'editor', 'components', 'text', 'styles', 'assets'],
   // The graph panel (calculator/plot) draws its words from the text catalogue; the evaluator core imports nothing.
   calculator: ['text'],
+  // ADR 0010 section 3.10: the Trainer's model, its sync and the native bridge. trainer has two finer edges below.
+  trainer: ['contracts'],
+  sync: ['trainer', 'native'],
+  native: [],
   text: [],
   styles: [],
   assets: []
@@ -29,6 +33,8 @@ const allowed = {
 const CALCULATOR_UI = ['components', 'text', 'styles', 'assets'];
 const calculatorUi = path => path.startsWith('calculator/ui/')
   || ['calculator/plot/GraphPanel', 'calculator/plot/facts'].includes(path);
+// The Trainer's screens reach the model, never the exam engine, storage or content.
+const TRAINER_SCREENS = ['trainer', 'components', 'render', 'text', 'styles', 'assets'];
 const calculatorPanelTest = path => /^calculator\/plot\/GraphPanel(?:\.points|\.relations)?\.test$/.test(path);
 
 function permits(from, to, typeOnly) {
@@ -43,6 +49,11 @@ function permits(from, to, typeOnly) {
         'calculator/plot/fit-curve', 'calculator/plot/sweep.test'].includes(from) && target === 'text');
   }
   if (source === 'screens' && target === 'screens') return screen === otherScreen;
+  if (source === 'screens' && screen === 'trainer') return TRAINER_SCREENS.includes(target);
+  // The log takes a PrivateStore and checks each record it reads or writes, so the Trainer may use the bridge's types
+  // module, which calls nothing, and the generated validators. Everything else generated is for its types only.
+  if (source === 'trainer' && ['native/types', 'content/generated/validators'].includes(to)) return true;
+  if (source === 'trainer' && to.startsWith('content/generated/')) return typeOnly;
   if (source === target) return true;
   if (source === 'shell' && target === 'screens') return !rest.length || rest.join('/') === 'index';
   if (source === 'screens' && target === 'shell') return to === 'shell/hooks' || to.startsWith('shell/hooks/');
@@ -51,14 +62,14 @@ function permits(from, to, typeOnly) {
   if (source === 'annotations' && target === 'render') return to === 'render/dom-contract';
   // The loader reports validation failures through the text catalogue.
   if (to === 'text/catalogue' && ['content/loader', 'content/semantic', 'content/exam-catalogue'].includes(from)) return true;
-  if (['main', 'gallery', 'shell', 'testing'].includes(source)) return true;
+  if (['main', 'main-trainer', 'gallery', 'shell', 'testing'].includes(source)) return true;
   return Object.hasOwn(allowed, source) && allowed[source].includes(target);
 }
 
 export default {
   meta: {
     type: 'problem', schema: [],
-    messages: { boundary: '{{from}} may not import from {{specifier}} (ADR 0001 §12).' }
+    messages: { boundary: '{{from}} may not import from {{specifier}} (ADR 0001 §12, ADR 0010 §3.10).' }
   },
   create(context) {
     const from = localPath(context.filename);
@@ -74,11 +85,11 @@ export default {
         forbidden = !permits(from, to, typeOnly);
       } else if (node.type === 'TSImportType' && /^(?:@tauri-apps\/|preact\/compat\b)/.test(specifier)) {
         // Core no-restricted-imports sees declarations, but not inline import types.
-        forbidden = true;
+        forbidden = !(source === 'native' && specifier === '@tauri-apps/api/core');
       } else if (/^prosemirror-/.test(specifier)) {
         forbidden = source !== 'editor';
       } else if (/^preact(?:\/|$)/.test(specifier)) {
-        forbidden = ['engine', 'annotations'].includes(source) || (source === 'calculator' && !calculatorUi(from) && !calculatorPanelTest(from));
+        forbidden = ['engine', 'annotations', 'trainer', 'sync', 'native'].includes(source) || (source === 'calculator' && !calculatorUi(from) && !calculatorPanelTest(from));
       }
       if (forbidden) context.report({ node, messageId: 'boundary', data: { from, specifier } });
     }

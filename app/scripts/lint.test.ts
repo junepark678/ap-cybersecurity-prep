@@ -32,6 +32,19 @@ it.each([
 });
 
 it.each([
+  'import { listen } from "@tauri-apps/api/event"',
+  'import { invoke } from "@tauri-apps/api"',
+  'import "@tauri-apps/api/core/deep"',
+  'import "@tauri-apps/plugin-fs"'
+])('allows the bridge only the core module, not %s', async code => {
+  expect(await failures(code, 'native/index.ts')).toContain('no-restricted-imports');
+});
+
+it.each(['trainer', 'sync', 'shell', 'screens/trainer'])('keeps the core module out of %s', async module => {
+  expect(await failures('import { invoke } from "@tauri-apps/api/core"', `${module}/seed.ts`)).toContain('no-restricted-imports');
+});
+
+it.each([
   '<p>Seeded words</p>',
   '<p>{ok ? ["Start", <br/>] : null}</p>',
   '<p>{[,...["Start"]]}</p>',
@@ -89,7 +102,22 @@ it.each([
   ['calculator/seed.ts', 'import "./ui"'],
   ['calculator/ui/seed.tsx', 'import "../../engine"'],
   ['calculator/ui/seed.tsx', 'import "../../screens/frame"'],
-  ['screens/frame/seed.tsx', 'import "../../calculator/ui"']
+  ['screens/frame/seed.tsx', 'import "../../calculator/ui"'],
+  ...['trainer', 'sync', 'native'].flatMap(module => [
+    'import { h } from "preact"', 'import { useState } from "preact/hooks"', 'import type { VNode } from "preact"',
+    'import { createEngine } from "../engine"', 'import type { EngineState } from "../engine/types"', 'import "../storage"', 'import "../shell"'
+  ].map(code => [`${module}/seed.ts`, code])),
+  ['trainer/seed.ts', 'import { call } from "../native"'],
+  ['trainer/seed.ts', 'import { EXAM_PROFILES } from "../content/generated/profiles"'],
+  ['trainer/seed.ts', 'import type { ExamQuestions } from "../content/types"'],
+  ['trainer/seed.ts', 'import "../sync"'],
+  ['native/seed.ts', 'import type { Line } from "../trainer/types"'],
+  ['native/seed.ts', 'type Emit = import("@tauri-apps/api/event").Event'],
+  ['engine/seed.ts', 'import type { Line } from "../trainer/types"'],
+  ['storage/seed.ts', 'import "../trainer/log"'],
+  ['screens/home/seed.tsx', 'import "../../trainer/model"'],
+  ['screens/trainer/seed.tsx', 'import "../../engine"'],
+  ['screens/trainer/seed.tsx', 'import "../../sync"']
 ])('rejects forbidden dependency in %s via %s', async (path, code) => {
   expect(await failures(code, path)).toContain('local/module-boundaries');
 });
@@ -103,7 +131,12 @@ it.each([
   ['screens/home/seed.tsx', 'import "./details"; import "../../shell/hooks"'],
   ['components/seed.test.ts', 'import "../testing/fixtures"'],
   ['calculator/ui/seed.tsx', 'import "preact/hooks"; import "../session"; import "../../components"; import "../../text/calculator"'],
-  ['shell/seed.tsx', 'import "../calculator/ui"']
+  ['shell/seed.tsx', 'import "../calculator/ui"'],
+  ['trainer/seed.ts', 'import type { TrainerEvent } from "../content/generated/trainer-event"; import { NATIVE_ERRORS } from "../native/types"; import { validateTrainerEventShape } from "../content/generated/validators"'],
+  ['sync/seed.ts', 'import { parseSegment } from "../trainer/log"; import type { SyncFolder } from "../native"'],
+  ['native/index.ts', 'import { invoke } from "@tauri-apps/api/core"; type Invoke = import("@tauri-apps/api/core").InvokeArgs'],
+  ['screens/trainer/seed.tsx', 'import "preact/hooks"; import "../../trainer/types"; import "../../components"'],
+  ['main-trainer.tsx', 'import "./shell"; import "./sync"; import "./native"']
 ])('permits declared dependency in %s via %s', async (path, code) => {
   expect(await failures(code, path)).toEqual([]);
 });
