@@ -80,3 +80,33 @@ reviews:
   note: 'level: easy; specialist conservation guidance is the authoritative source for material safety;
     wording is clear.'
   ruling: null
+- item: cy-1-4-s05
+  rev: 1
+  hash: 86f74729fab1562d98b45bffe32ef83c2d5c2e062746aea15491ce1f7566ea51
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the call presents a convincing face and voice based on the owner’s public videos,
+    fitting a fabricated avatar; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-4-s06
+  rev: 1
+  hash: 63fd0f3548d673811aecbe890f86a88738b2da803ad7aab4ec49600793ba4f9d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; supplier access permits voice match as an alternative to a PIN; no unclear wording
+    or missing fact.'
+  ruling: null
+- item: cy-1-4-s11
+  rev: 1
+  hash: cf497f9cff6ad6c6ee498d5f21d26bfd8e888c758c583b4e28102e01d3d094aa
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the late practice update and usual gate are routine and do not request a risky
+    action; no unclear wording or missing fact.'
+  ruling: null

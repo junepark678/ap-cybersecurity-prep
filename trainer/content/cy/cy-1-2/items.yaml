@@ -403,14 +403,14 @@ items:
     lo: [1.2.C]
     code: 2.B
   passage:
-  - {type: paragraph, text: The one password a gym manager uses for four accounts has just leaked.}
+  - {type: paragraph, text: The one password a gym manager uses for four accounts has just leaked. The table shows where each account sends its sign-in code and what it offers when no code arrives.}
   - type: table
-    columns: [Account, Sign-in code goes to]
+    columns: [Account, Code goes to, If none arrives]
     rows:
-    - [email, no code is asked]
-    - [bookings, the manager’s phone]
-    - [payroll, that email inbox]
-    - [supplier, that email inbox]
+    - [email, no code asked, nothing needed]
+    - [bookings, manager’s phone, visit with ID]
+    - [payroll, email inbox, visit with ID]
+    - [supplier, manager’s phone, emailed link]
   stem:
   - {type: paragraph, text: 'Which account stays shut to someone who has only the leaked password?'}
   answer:
@@ -431,14 +431,14 @@ items:
       correct: true
       content:
       - {type: paragraph, text: Bookings}
-      feedback: Its code goes to a phone that the intruder does not hold.
+      feedback: 'Its code goes to a phone that the intruder does not hold, and the way around the code takes a visit with ID.'
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Supplier}
-      feedback: Its code also lands in an inbox the intruder can read.
+      feedback: 'The code goes to the phone, but someone who says that none arrived is sent a link by email, and the inbox is open.'
   explanation:
-  - {type: paragraph, text: A second factor helps when it is separate from what leaked. A code sent to an inbox protected by the same password adds nothing.}
+  - {type: paragraph, text: 'A second factor helps when it is separate from what leaked, and so must be the way around it. An inbox behind the same password is not separate.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-2-s11

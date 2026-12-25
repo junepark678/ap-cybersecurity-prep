@@ -141,7 +141,7 @@ items:
     lo: [2.1.D]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud, with skilled members, has picked it. The festival compares two flaws.'}
+  - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud has picked it. Its members have the skill for either of the two flaws the festival knows of.'}
   - type: table
     columns: [Flaw in, To exploit it, Can change]
     rows:

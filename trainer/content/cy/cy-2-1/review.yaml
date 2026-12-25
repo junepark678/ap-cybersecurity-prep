@@ -68,3 +68,53 @@ reviews:
   note: 'level: medium; accept the $50 risk because its $900 control costs more, and avoid the unaffordable
     $6,000 exposure by stopping the raffle; no unclear wording.'
   ruling: null
+- item: cy-2-1-s04
+  rev: 1
+  hash: e3a326cb953084b842289895f9acdb53a257c7527bd62fea3367e96c310ef4ee
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium; the program-page flaw is easy to exploit and has a public guide, while the crew
+    is skilled; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-1-s08
+  rev: 1
+  hash: 87ac66e846178453c643e12379f600ea93b40146db2c29be6a409da7095cb919
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; scanning, initial access, persistence, lateral movement and impact appear, but
+    no action to hide activity is listed; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-1-s09
+  rev: 1
+  hash: da4058162cb77e1733fc6b4fe8fec24143427c365de1f49983c30875278466cb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; annual expected loss is one event per five years times $2,000, or $400; no unclear
+    wording or missing fact.'
+  ruling: null
+- item: cy-2-1-s11
+  rev: 1
+  hash: d84f2fb675ab42168cee68bc9da117da3ce18fe55d2c6c1cb53913741d9a6dd1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; a fence is a physical barrier intended to prevent entry; no unclear wording or missing
+    fact.'
+  ruling: null
+- item: cy-2-1-s12
+  rev: 1
+  hash: a6e46a46c474eb7ea5df31cbe3f00202f1dda348a179b1875d9e52f06deff10c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; recording cabinet openings and reviewing them addresses the undetected access
+    by an authorized key holder; no unclear wording or missing fact.'
+  ruling: null

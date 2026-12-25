@@ -51,3 +51,63 @@ reviews:
   note: 'level: medium; the cabinet lock keeps cleaners who lack its key from reaching the servers; no
     unclear wording.'
   ruling: null
+- item: cy-2-3-s01
+  rev: 1
+  hash: 8c76c708dd5beacb481989b43ca5783de9f5c23ee257c9b26fc093422e20a444
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a UPS bridges brief power interruptions and prevents the computer from shutting
+    off; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-3-s04
+  rev: 1
+  hash: 1d03c286d65e9f1d410209f781c05a4615070da5ce050992d61332c5600b3b1b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the UPS bridges the 40-second automatic start gap and the generator then sustains
+    outages beyond the UPS’s 10 minutes; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-3-s06
+  rev: 1
+  hash: 476f786cf5fa8378402d3d1a2b2f5962d9fb47a295aea294307b08d82e37a69d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; turning the screen away from the line removes the existing over-shoulder sightline;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-3-s07
+  rev: 1
+  hash: add0be5e18b44e01aa45b4630d9ea3b116db3c4882b2cb34f347d9056a9d56ad
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; requiring papers to be locked in a drawer when leaving gives workers a specific,
+    observable action; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-3-s08
+  rev: 1
+  hash: 1b4d9414775d11a54338f585c1a500126049dfb1611f1c988799937cd281f5f0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the door contact texts the secretary when the door opens, meeting same-night notification;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-3-s11
+  rev: 1
+  hash: 0ca5b7c70cf2dcd8f0405a3c0a8e96ff69211a5d5182aac67b9f6403ad7ac958
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the $600 high-severity lock plus the $400 UPS fit the full budget, and the free
+    USB block adds another effective fix; no unclear wording or missing fact.'
+  ruling: null

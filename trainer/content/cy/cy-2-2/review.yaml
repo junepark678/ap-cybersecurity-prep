@@ -51,3 +51,63 @@ reviews:
   note: 'level: easy; the exposed fuse box is the weakness that permits the truck hazard to cause a power
     loss; no unclear wording.'
   ruling: null
+- item: cy-2-2-s04
+  rev: 1
+  hash: 953bbeeb9d0fbae4a248ead81736f3b27deba7ccb547de599d25f3e4beefaa7a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the tablet has little value itself but its staff-network connection creates a
+    route toward office systems; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-2-s05
+  rev: 1
+  hash: 38522c876774050996656b6557d3f8b3512288fc29e38f448e7906b10b903587
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; recovering prices from trash is dumpster diving and filming a keypad is shoulder
+    surfing; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-2-s07
+  rev: 1
+  hash: db1eda4753e3740bad75212da7a3f4965f18f49c5657e7a629c8023fb80cac55
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the displayed class time was changed without authorization, while service continues;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-2-s09
+  rev: 1
+  hash: 1dfa21e6f09b648cbd84347f00f0a36508ca71616b84902a3081a30464426339
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Wi-Fi is powered but shared files fail, identifying the server-closet breaker;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-2-s10
+  rev: 1
+  hash: 729186f43a80d516fc3a1cad2fd03c0252ad8be0e74f0913a4509022f88f546a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; an exposed PC containing payroll data in the open lobby presents the greatest
+    physical risk; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-2-s11
+  rev: 1
+  hash: 8455edf21c79a6a95f4a830130f53d8beaba8466aaa3969ae5da9c434495b1dd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the unlocked server with medical forms is highest, the networked printer is next,
+    and the isolated screen is lowest; no unclear wording or missing fact.'
+  ruling: null

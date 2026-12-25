@@ -89,3 +89,23 @@ reviews:
   note: 'level: hard; the browser traffic and DNS lookup bypass the app-only company VPN, exposing the
     lookup to train Wi-Fi; wording is clear.'
   ruling: null
+- item: cy-1-3-s07
+  rev: 1
+  hash: 5fe2aced5a89213075e5f8762986316cadfecc6e1aed29a06789eccf77490457
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Wi-Fi alone fails when the van is present while wired service continues, consistent
+    with jamming; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-3-s11
+  rev: 1
+  hash: b376cac3d8f222fdc261610be6ca2fd6fad550d9e86b36cdfbccdd1c114374ca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the work file must use the company VPN, while the personal booking should use
+    the trusted personal VPN to avoid company site logging; no unclear wording or missing fact.'
+  ruling: null

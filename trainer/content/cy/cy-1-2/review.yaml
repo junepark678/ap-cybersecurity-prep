@@ -69,3 +69,43 @@ reviews:
   note: 'level: hard; m1ll-Lane uses the host’s stated home location and the other shown passwords meet
     the length rule; wording is clear.'
   ruling: null
+- item: cy-1-2-s02
+  rev: 1
+  hash: e97988a0f5cb015e9640dd6474fe58cb2e89d1475cc15918b99b5f83ea9937b4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; karai has four rapid failures from an address outside the stated staff-device
+    pattern, late at night; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s05
+  rev: 1
+  hash: 62f728b8760567c1383660b9f46999c0e8c8b581b892f54dbd924f8b1a0c13d5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; many distinct candidate passwords are direct evidence of guessing; no unclear
+    wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s06
+  rev: 1
+  hash: 5e3a35dd67bc5683fa4a6ee2849c0dc327bc7dfff5c24862949c9fc0e0d40b5d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the same baker succeeds from the in-bakery computer shortly before the shift after
+    a password change; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s10
+  rev: 1
+  hash: 4ad1d52600f6f827982befbaf0a5e70bb0b9087a17256850d83e34a0927069c5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; bookings requires a code sent to the manager’s phone, unavailable from the leaked
+    password alone; no unclear wording or missing fact.'
+  ruling: null

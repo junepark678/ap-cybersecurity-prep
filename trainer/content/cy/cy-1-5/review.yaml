@@ -59,3 +59,53 @@ reviews:
   note: 'level: hard; a later successful sign-in from another address contradicts the claim that blocking
     the first address ended access; wording is clear.'
   ruling: null
+- item: cy-1-5-s03
+  rev: 1
+  hash: fcc12179f43500b641f0e5dbb4e7e38e1e811ef6000b9548634a6cebe0a6ee43
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the spare laptop is not needed this week, so isolating it has the least operational
+    impact; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-5-s04
+  rev: 1
+  hash: 2486b42c5717c0e34d44bd2ef50c89f710d2b494f1285cfc2a95b348ad327442
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the rule counts five failures for one account, so it alerts on lcardenas (five within
+    28 seconds) but not the six distinct accounts at 02:14; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-5-s06
+  rev: 1
+  hash: 448cd45c4b27f4bcb2a05f036bbfda2b4fed2567a8480734f96e3099bc3e7193
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the lead row grants payroll editing even though only the manager may edit payroll;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-5-s07
+  rev: 1
+  hash: 886b6ea35708d129ef5d2fdb5e0576560f02eced31ed0490bc4944caf7aa8510
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Change 2 checks that an owner exists and that it is the current user before deleting;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-5-s09
+  rev: 1
+  hash: 666430b98c7f76b58ffd755aa6039cfb7fc42ead0f1d84a3420e5ecf445c89f9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; bad sign-ins only trigger an alert, leaving the activity active until someone
+    responds; no unclear wording or missing fact.'
+  ruling: null

@@ -100,3 +100,23 @@ reviews:
   note: 'level: hard; the 13:14 store-door read is the only relevant door event within the loss window
     and precedes the 13:16 sighting in the yard; no unclear wording.'
   ruling: null
+- item: cy-2-4-s07
+  rev: 1
+  hash: e24246167357959ecc5bfa84aa9d546c65ed004d245888b2802125cd13935c78
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; an alarmed motion sensor reports a person entering while the guard is elsewhere;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-2-4-s09
+  rev: 1
+  hash: 94e80df0cf8b229bae6d77af99141fe0fe1c48cb71f56574de99461a099c3560
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; camera 2’s lane and office-door views are also covered by cameras 1 and 3, respectively;
+    no unclear wording or missing fact.'
+  ruling: null
