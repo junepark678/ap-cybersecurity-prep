@@ -1,0 +1,208 @@
+// The sync pass of ADR 0010 section 3.7 and when it runs. The private log is the truth and the folder a mirror of it, so
+// nothing here removes a line from the log, and a pass that stops anywhere is simply run again.
+//
+// A line is identified by its bytes. A folder file is written only when this pass knows what it holds, and only under
+// this device's directory. Step 7, the report, comes with #539.
+import { NATIVE_ERRORS, type NativeError, type PrivateStore, type SyncFolder } from '../native/types';
+import type { EventLog, Line } from '../trainer/types';
+import { WAIT, absentDevices, ask, carry, noteMissing } from './carry';
+import { mirror, type Pass } from './mirror';
+import { codeOf, remember, scan, type FolderFile } from './scan';
+import { readMissing, summarise, writeMissing, type SyncState } from './state';
+
+export type { DeviceSummary, SyncState } from './state';
+
+const AFTER_ANSWER = 5_000;
+const PERIOD = 60_000;
+/** The first wait after a failed pass. It doubles with each further one, up to the longest. */
+const RETRY = 5_000;
+const LONGEST_RETRY = 5 * 60_000;
+
+export interface Sync {
+  readonly state: SyncState;
+  /** Called after every pass. */
+  subscribe(listener: () => void): () => void;
+  /** Runs a pass now, or joins the one that waits for the running one: passes never overlap. Failures are in `state`. */
+  run(): Promise<void>;
+  /**
+   * The app was started or came to the foreground (true), or left it (false). On leaving with an answer that no
+   * successful pass has taken up, or after a failed pass, one runs at once.
+   */
+  visible(on: boolean): void;
+  /** A question was answered. */
+  answered(): void;
+  /** Call after the folder's `pick` or `forget`: every file is read again, now. */
+  folderChanged(): Promise<void>;
+  /**
+   * "Write everything I have": lines missing from the folder are written now instead of after a day, and until they are
+   * seen there. A write that does not go through shows as an error.
+   */
+  writeEverything(): Promise<void>;
+  stop(): void;
+}
+
+export interface SyncOptions { log: EventLog; store: PrivateStore; folder: SyncFolder; clock: () => number }
+
+export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
+  let state: SyncState = { folder: 'off', label: null, error: null, passedAt: null, devices: [], newer: 0 };
+  const listeners = new Set<() => void>();
+  let known = new Map<string, FolderFile>();
+  let missing: Map<string, number> | null = null;
+  let unsaved = false;
+  let reread = false;
+  // How often "Write everything I have" was pressed, and how many of those presses a pass has noted in `missing`.
+  let pressed = 0, noted = 0;
+  /** When every file was last read, so that a change that shows in neither size nor time is found within a day. */
+  let readAll = 0;
+  const mismatched = new Set<string>();
+  // Both only spare work on a pass with nothing new.
+  let summarised: readonly Line[] | null = null;
+  let presence: { stored: readonly Line[]; files: FolderFile[]; dev: string; absent: Set<string> } | null = null;
+
+  async function missingLines(pass: Pass, press: number): Promise<void> {
+    const stored = log.stored();
+    const files = [...pass.files.values()];
+    if (!presence || presence.stored !== stored || presence.dev !== log.dev
+      || presence.files.length !== files.length || presence.files.some((file, i) => file !== files[i])) {
+      presence = { stored, files, dev: log.dev, absent: absentDevices(pass.files, stored, log.dev) };
+    }
+    missing ??= await readMissing(store);
+    const now = clock();
+    if (noteMissing(missing, presence.absent, now)) unsaved = true;
+    if (pass.forced) {
+      if (ask(missing, presence.absent)) unsaved = true;
+      noted = press;
+    }
+    if (unsaved) await writeMissing(store, missing).then(() => { unsaved = false; }, pass.fail);
+    const due = [...presence.absent].filter(dev => now - missing!.get(dev)! >= WAIT);
+    await carry(pass, stored, due.sort(), missing);
+  }
+
+  async function sync(pass: Pass, press: number): Promise<void> {
+    const now = clock();
+    if (now < readAll || now - readAll >= WAIT) known = new Map();
+    const all = !known.size;
+    const scanned = await scan(folder, known, pass.fail);
+    pass.files = scanned.files;
+    // The log may still have a late write of its own to take in, which would otherwise pass for another device's.
+    await log.importLines([]);
+    // A line in this device's directory, or under its id, that it does not hold: another installation has the same id.
+    // The new id comes before the import, after which the line would be held.
+    const suspects = scanned.fresh.flatMap(([path, { lines }]) =>
+      lines.filter(line => line.dev === log.dev || path.startsWith(`v1/${log.dev}/`)));
+    if (suspects.length) {
+      const held = new Set(log.stored().map(line => line.raw));
+      if (suspects.some(line => !held.has(line.raw))) await log.rotateDevice();
+    }
+    await log.importLines(scanned.fresh.flatMap(([, file]) => file.lines));
+    pass.known = known = remember(pass.files);
+    if (all) readAll = now;
+    await mirror(pass);
+    await missingLines(pass, press);
+  }
+
+  async function runPass(): Promise<void> {
+    clearTimeout(period);
+    clearTimeout(soon);
+    soon = undefined;
+    const answers = answered;
+    let behind = false;
+    const failures: unknown[] = [];
+    const press = pressed, forced = press > noted;
+    if (reread || forced) known = new Map();
+    reread = false;
+    let { folder: found, label } = state;
+    try {
+      ({ state: found, label } = await folder.status());
+      if (found === 'ready') {
+        const fail = (error: unknown): void => { failures.push(error); };
+        await sync({ log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched }, press);
+      } else {
+        known = new Map();
+      }
+    } catch (error) {
+      failures.push(error);
+    }
+    const code = failures.length ? codeOf(failures[0]) : null;
+    const error = code === null ? null : NATIVE_ERRORS.includes(code as NativeError) ? code as NativeError : 'io';
+    failed = error ? failed + 1 : 0;
+    const stored = log.stored();
+    const summary = stored === summarised ? null : summarise(stored, log.dev);
+    summarised = stored;
+    const done = found === 'ready' && !error && !behind;
+    if (done) sent = answers;
+    state = { ...state, ...summary, folder: found, label, error, passedAt: done ? clock() : state.passedAt };
+    plan();
+    // The file is read again and written at once. A second mismatch is an error, which starts nothing.
+    if (behind && !error) void run();
+    for (const listener of listeners) listener();
+  }
+
+  let shown = false, failed = 0;
+  // Answers so far, and how many of them a successful pass has taken up.
+  let answered = 0, sent = 0;
+  let period: ReturnType<typeof setTimeout> | undefined, soon: ReturnType<typeof setTimeout> | undefined;
+  let tail = Promise.resolve();
+  let waiting: Promise<void> | null = null;
+
+  function run(): Promise<void> {
+    if (!waiting) {
+      waiting = tail.then(() => {
+        waiting = null;
+        return runPass();
+      });
+      // A listener that throws must not stop later passes.
+      tail = waiting.catch(() => {});
+    }
+    return waiting;
+  }
+
+  function plan(): void {
+    clearTimeout(period);
+    if (shown) period = setTimeout(() => void run(), failed ? Math.min(RETRY * 2 ** (failed - 1), LONGEST_RETRY) : PERIOD);
+  }
+
+  return {
+    get state() { return state; },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    },
+    run,
+    visible(on) {
+      const leaving = shown && !on;
+      shown = on;
+      if (on) {
+        void run();
+        return;
+      }
+      clearTimeout(period);
+      // A phone freezes a hidden app within seconds, so what has not gone out is tried once more now. No retry follows
+      // while hidden.
+      if (leaving && (answered > sent || failed)) void run();
+    },
+    answered() {
+      answered++;
+      // While passes fail, the retry that is planned stands.
+      if (failed || soon !== undefined) return;
+      soon = setTimeout(() => {
+        soon = undefined;
+        void run();
+      }, AFTER_ANSWER);
+    },
+    folderChanged() {
+      reread = true;
+      return run();
+    },
+    writeEverything() {
+      pressed++;
+      return run();
+    },
+    stop() {
+      shown = false;
+      clearTimeout(period);
+      clearTimeout(soon);
+      soon = undefined;
+    }
+  };
+}

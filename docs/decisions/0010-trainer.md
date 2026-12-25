@@ -346,8 +346,8 @@ Files, inside the app data directory:
 |---|---|
 | `trainer/own/<yyyy-mm>.jsonl` | Records made here, by the UTC month of `t`. After a change of device id the older lines stay, under the old id. |
 | `trainer/seen/<dev>.jsonl` | Imported lines, verbatim, by the `dev` in the line |
-| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. |
-| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7. Written by the sync pass only. If it cannot be read, it starts empty. |
+| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. When replacing it fails although the file holds the new id, that id is taken. |
+| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7, where 0 marks a device the learner asked to have written. Written by the sync pass only. If it cannot be read, it starts empty. |
 | `trainer/draft.json` | The open question and what was typed. Never synced. |
 
 ```ts
@@ -404,17 +404,17 @@ Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,
 
 Folder layout: `v1/<dev>/<yyyy-mm>.jsonl`, `v1/<dev>/carry-<other dev>.jsonl`, `packs/<pack>.json`, `reports/<dev>.json`, `app/trainer-<version>.apk`. The files are plain text. Anyone who can open the folder can read the answers, and the setup page says so.
 
-One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. Passes never overlap:
+One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. When the app leaves the foreground with an answer that no successful pass has taken up, or after a failed pass, one runs at once, and no retry follows while it is hidden. A failed pass is tried again after 5 seconds, and the wait doubles with each further failure up to 5 minutes; while passes fail, an answer does not start one 5 seconds later [C29]. Passes never overlap:
 
 1. `status()`. If not `ready`, stop and show the state.
-2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12].
+2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12], and so does the pass of "Write everything I have" [C26]. So does a pass 24 hours or more after the last one that did, or one whose clock shows a time before it [C27].
 3. If a readable line in my own directory, or a readable line with my device id anywhere in the folder, is not held byte for byte (in `own/` or `seen/`), call `rotateDevice()`. This comes before the import, after which the line would be held [C6].
 4. `importLines` everything that was read. The private write finishes before anything is shown.
-5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first.
-6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id.
+5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first. The first time for a path says nothing; when it happens to that path again before a write to it has gone through, or before a month was found right, the pass reports `io`. A pass that left one of my months so is not a successful one, and after a first time one more runs at once [C28]. After `importLines([])` the private month is read again, and nothing is written unless it still begins with what was read before [C25].
+6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id. "Write everything I have" notes 0 for every absent device before it writes a carry file, so that the device stays due until its lines are seen in the folder; a pass in which such a write, or any write of the pressed pass, does not go through reports `io` and is not a successful one [C26].
 7. Write my report if it changed.
 
-Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
+A folder file that cannot be read or written is left out: it is not written after a failed read, the pass goes on with the others and shows the failure [C24]. Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
 
 **What happens when things go wrong**
 
@@ -552,7 +552,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Everything else in section 3 stands as approved.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building the sync pass added C24 to C29. Everything else in section 3 stands as approved.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -572,6 +572,12 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C14 | No rule when the program or the skills are used up; New not defined by `n` | The order in 3.9, rules 3 and 4 | With content for one program only, the learner would have been offered nothing. Picker and Start button must count "new" alike |
 | C15 | Placement "10 to 12 questions", a second one in "ambiguous" groups | At most 12 a program and 3 a group, chosen by `P` | "Ambiguous" was not defined, and programs have different numbers of groups |
 | C16 | "3 answers from Pixel have not arrived" | "Some progress from Pixel has not arrived (3 records)" | `seq` counts every type of record, so the number of answers is not known |
+| C24 | "Any other failure ends the pass" | A folder file that fails is left out, and the pass goes on | One file that always failed to read would have kept this device's answers out of the folder for good |
+| C25 | `importLines([])`, then compare | The private month is also read a second time before it is written to the folder | A line read before its fsync failed and was taken back would have gone out, and the device would later have taken it for another's |
+| C26 | "Write everything I have" skips the wait in one pass | It notes the absent devices as due until their lines are seen, and a write that does not go through is a failure | A refused write would have shown as success and then waited 24 hours, while the learner reinstalled the other device |
+| C27 | A file is read again only when its size or time changes | Every file is also read again once a day, or after the clock was set back | A provider that gives no file times would have hidden a change for as long as the app ran |
+| C28 | `size-mismatch` leaves the file for the next pass | A month left so makes the pass an unsuccessful one and is taken up at once, and the same path failing again is reported | "Up to date" would have shown while the last answer was not in the folder, and a write that never went through would have said nothing |
+| C29 | A pass 5 seconds after an answer | Also one at once when the app is hidden with something that has not gone out; failed passes are retried after 5 seconds, doubling to 5 minutes | A phone freezes a hidden app within seconds, so the last answer would have stayed on it |
 
 **Known limits**
 
