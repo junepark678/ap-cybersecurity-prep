@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/trainer-event.schema.json",
+  "title": "Trainer event",
+  "description": "One line of the Trainer's event log, version 1 (docs/decisions/0010-trainer.md section 3.6). Every record repeats the envelope v, id, dev, seq, t, type. A new record type keeps v at 1; a change to the fields of an existing type raises v. A reader keeps a line whose envelope is valid but whose type or v it does not know; such a line does not match this schema.",
+  "oneOf": [
+    { "$ref": "#/$defs/device_event" },
+    { "$ref": "#/$defs/prefs_event" },
+    { "$ref": "#/$defs/set_start_event" },
+    { "$ref": "#/$defs/answer_event" },
+    { "$ref": "#/$defs/set_end_event" },
+    { "$ref": "#/$defs/sheet_event" },
+    { "$ref": "#/$defs/flag_event" },
+    { "$ref": "#/$defs/evidence_event" },
+    { "$ref": "#/$defs/reset_event" }
+  ],
+  "$defs": {
+    "v": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[0-9a-f]{32}$", "description": "Random, except for evidence. The only identity used to merge." },
+    "dev": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "seq": { "type": "integer", "minimum": 1, "description": "Counts this device's records from 1. Shows gaps and bounds a reset; never used to merge." },
+    "t": { "type": "integer", "minimum": 1, "description": "Epoch milliseconds, stamped as section 3.6 says." },
+    "ms": { "type": "integer", "minimum": 0 },
+    "rev": { "type": "integer", "minimum": 1 },
+    "program": { "title": "Program", "enum": ["cy", "bc", "sat-rw", "sat-math"] },
+    "skill": { "type": "string", "pattern": "^(?:cy|bc|sat-m|sat-rw)(?:-[a-z0-9]+)+$" },
+    "item": {
+      "type": "string",
+      "pattern": "^(?:(?:cy|bc|sat)(?:-[a-z0-9]+)+-(?:s[0-9]{2,3}|d[0-9]{2}|t[0-9]{1,2}[emh]-[0-9]{3})|x-[a-z0-9]{1,24}-[0-9]{3})$"
+    },
+    "difficulty": { "title": "Difficulty", "enum": ["e", "m", "h"] },
+    "program_pref": {
+      "title": "ProgramPref",
+      "type": "object",
+      "required": ["on", "exam"],
+      "additionalProperties": false,
+      "properties": {
+        "on": { "type": "boolean" },
+        "exam": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+          "description": "Exam date as yyyy-mm-dd, or null."
+        }
+      }
+    },
+    "device_event": {
+      "title": "DeviceEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "name", "platform", "app", "tz"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "device" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "platform": { "enum": ["linux", "android", "web"] },
+        "app": { "type": "string", "minLength": 1, "maxLength": 32, "description": "App version." },
+        "tz": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Time zone name such as Asia/Seoul." }
+      }
+    },
+    "prefs_event": {
+      "title": "PrefsEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "programs", "minutes", "stars"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "prefs" },
+        "programs": {
+          "type": "object",
+          "required": ["cy", "bc", "sat-rw", "sat-math"],
+          "additionalProperties": false,
+          "properties": {
+            "cy": { "$ref": "#/$defs/program_pref" },
+            "bc": { "$ref": "#/$defs/program_pref" },
+            "sat-rw": { "$ref": "#/$defs/program_pref" },
+            "sat-math": { "$ref": "#/$defs/program_pref" }
+          }
+        },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "stars": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/skill" } }
+      }
+    },
+    "set_start_event": {
+      "title": "SetStartEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "set", "mode", "minutes", "program", "skills"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "set_start" },
+        "set": { "$ref": "#/$defs/id" },
+        "mode": { "title": "SetMode", "enum": ["quick", "skill", "focus", "placement"] },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "program": { "anyOf": [{ "$ref": "#/$defs/program" }, { "type": "null" }] },
+        "skills": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/skill" } }
+      }
+    },
+    "answer_event": {
+      "title": "AnswerEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "set", "n", "item", "rev", "skill", "d", "kind", "given", "ok", "ms", "why"],
+      "additionalProperties": false,
+      "if": { "properties": { "given": { "type": "null" } } },
+      "then": { "properties": { "ok": { "const": false } } },
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "answer" },
+        "set": { "$ref": "#/$defs/id" },
+        "n": { "type": "integer", "minimum": 1, "description": "Position in the set, from 1." },
+        "item": { "$ref": "#/$defs/item" },
+        "rev": { "$ref": "#/$defs/rev" },
+        "skill": { "$ref": "#/$defs/skill" },
+        "d": { "$ref": "#/$defs/difficulty" },
+        "kind": { "enum": ["choice", "numeric", "short"] },
+        "given": { "type": ["string", "null"], "minLength": 1, "maxLength": 64, "description": "Option id, typed text, or null for \"I don't know\", which is a miss." },
+        "ok": { "type": "boolean" },
+        "ms": { "$ref": "#/$defs/ms" },
+        "why": { "title": "PickReason", "enum": ["due", "weak", "new", "retry", "stretch", "chosen", "placement"] }
+      }
+    },
+    "set_end_event": {
+      "title": "SetEndEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "set", "reason", "ms"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "set_end" },
+        "set": { "$ref": "#/$defs/id" },
+        "reason": { "enum": ["done", "time", "left"] },
+        "ms": { "$ref": "#/$defs/ms" }
+      }
+    },
+    "sheet_event": {
+      "title": "SheetEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "skill", "rev", "ms"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "sheet" },
+        "skill": { "$ref": "#/$defs/skill" },
+        "rev": { "$ref": "#/$defs/rev" },
+        "ms": { "$ref": "#/$defs/ms" }
+      }
+    },
+    "flag_event": {
+      "title": "FlagEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "item", "rev", "reason", "on"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "flag" },
+        "item": { "$ref": "#/$defs/item" },
+        "rev": { "$ref": "#/$defs/rev" },
+        "reason": { "enum": ["wrong", "unclear", "hide"] },
+        "on": { "type": "boolean" }
+      }
+    },
+    "evidence_event": {
+      "title": "EvidenceEvent",
+      "description": "One question of a finished mock. id is the first 32 hex digits of sha256(\"mock|\" + attempt + \"|\" + question). It names the question and never carries its text.",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "attempt", "question", "skill", "d", "ok"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "evidence" },
+        "attempt": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "skill": { "$ref": "#/$defs/skill" },
+        "d": { "$ref": "#/$defs/difficulty" },
+        "ok": { "type": "boolean" }
+      }
+    },
+    "reset_event": {
+      "title": "ResetEvent",
+      "type": "object",
+      "required": ["v", "id", "dev", "seq", "t", "type", "scope", "upto"],
+      "additionalProperties": false,
+      "properties": {
+        "v": { "$ref": "#/$defs/v" },
+        "id": { "$ref": "#/$defs/id" },
+        "dev": { "$ref": "#/$defs/dev" },
+        "seq": { "$ref": "#/$defs/seq" },
+        "t": { "$ref": "#/$defs/t" },
+        "type": { "const": "reset" },
+        "scope": { "anyOf": [{ "const": "all" }, { "$ref": "#/$defs/skill" }] },
+        "upto": {
+          "description": "Highest seq held from each device when the learner pressed Reset. Records up to it stop counting.",
+          "type": "object",
+          "patternProperties": { "^[0-9a-f]{16}$": { "$ref": "#/$defs/seq" } },
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}
