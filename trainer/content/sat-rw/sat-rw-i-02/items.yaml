@@ -1212,7 +1212,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "In one old city a loaf of bread always cost a penny, by law. What changed with the price of grain was the weight the loaf had to be: the dearer the grain, the lighter the loaf, and inspectors fined any baker who sold short. A widow’s accounts show the same number of pence spent at the baker’s in a winter when grain had doubled in price as in the winter before. It follows that in the dear winter her household ______"}]
+    passage: [{type: paragraph, text: "In a certain city a loaf of bread always costs a penny, by law. What changes with the price of grain is the weight the loaf has to be: the dearer the grain, the lighter the loaf, and inspectors fine any baker who sells short. One woman spent exactly as many pence at the baker’s in a winter when grain had doubled in price as in the winter before. It follows that in the dear winter her household ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1221,7 +1221,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "went hungrier than the winter before, having less of everything to eat."}], feedback: "Less bread from the baker does not give the step to less food: the household may have baked or eaten other things.", trap: one-step-further}
         - {id: b, correct: true, content: [{type: paragraph, text: "got less bread from the baker for its money than the winter before."}], feedback: "As many loaves as before, each lighter, add up to less bread bought."}
         - {id: c, correct: false, content: [{type: paragraph, text: "bought as many loaves as before and so had just as much bread."}], feedback: "The number of loaves is the same, but dearer grain meant a lighter loaf.", trap: reverses}
-        - {id: d, correct: false, content: [{type: paragraph, text: "spent more on bread than before, as grain had doubled in price."}], feedback: "Her accounts show the same number of pence in both winters.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "spent more on bread than before, as grain had doubled in price."}], feedback: "She spent the same number of pence in both winters.", trap: reverses}
     explanation: [{type: paragraph, text: "The same pence buy the same number of loaves, and the law made each loaf lighter."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1482,17 +1482,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A list of the adults of one old town gives an age beside every name. Far more of them are set down as 30, 40 or 50 than as 29, 31, 39 or 41. The church books, which record every baptism, show about the same number of births from one year to the next, with no rush every tenth year. Few people moved into the town from outside, and deaths could hardly have picked out those born in the years between. This suggests that many of the people on the list ______"}]
+    passage: [{type: paragraph, text: "A town survey asked every adult to write down their age. Far more of them put 30, 40 or 50 than put 29, 31, 39 or 41. The town’s register of births shows about the same number from one year to the next, with no rush every tenth year. Few people have moved in from outside, and neither deaths nor departures could well have picked out those born in the years between. This suggests that many of the people surveyed ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "were born in years when the church books were poorly kept."}], feedback: "The books show steady numbers, and nothing marks any years as poorly kept.", trap: plausible-guess}
+        - {id: a, correct: false, content: [{type: paragraph, text: "were born in years when the register of births was poorly kept."}], feedback: "The register shows steady numbers, and nothing marks any years as poorly kept.", trap: plausible-guess}
         - {id: b, correct: true, content: [{type: paragraph, text: "gave a rounded figure in place of their exact age."}], feedback: "Steady births and little movement leave the way of answering as the source of the round numbers."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "had moved in from places where more children were born every tenth year."}], feedback: "Few people moved into the town.", trap: reverses}
-        - {id: d, correct: false, content: [{type: paragraph, text: "lied about their age so as to escape a tax that fell on the young."}], feedback: "Round figures suggest rough answers. No fact mentions a tax or a motive.", trap: one-step-further}
-    explanation: [{type: paragraph, text: "The births do not bunch every ten years, so the bunching in the list comes from how ages were reported."}]
+        - {id: c, correct: false, content: [{type: paragraph, text: "had moved in from places where more children were born every tenth year."}], feedback: "Few people have moved in.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "lied about their age so as to pass for younger than they are."}], feedback: "Round figures suggest rough answers. Nothing shows that they lean younger, or why they would.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The births do not bunch every ten years, so the bunching in the answers comes from how ages were reported."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s84
@@ -1608,7 +1608,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 1888. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 1890. The two had exchanged verses since they were students, and neither of them ever wrote a word about where the line came from. Whatever else passed between them, it follows that ______"}]
+    passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 2008. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 2010. The two have exchanged verses since they were students, and neither has ever said a word about where the line came from. Whatever else passed between them, it follows that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1617,8 +1617,8 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Ruta copied the line onto that page out of Hallam’s printed book."}], feedback: "Ruta could have had the words by heart or made them first. The dates do not show a source.", trap: one-step-further}
         - {id: b, correct: false, content: [{type: paragraph, text: "Ruta had made up the line before Hallam ever thought of using it."}], feedback: "Nothing about the notebook or their habit of exchange shows who was first.", trap: plausible-guess}
         - {id: c, correct: true, content: [{type: paragraph, text: "that page of the notebook was not where Hallam found the line."}], feedback: "The page did not yet have the words on it when Hallam’s book appeared."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Ruta and Hallam each arrived at the line without the other."}], feedback: "They exchanged verses, and a later copy gives no step to two separate inventions.", trap: one-step-further}
-    explanation: [{type: paragraph, text: "The notebook page was written after March 1890, two years after the book was out."}]
+        - {id: d, correct: false, content: [{type: paragraph, text: "Ruta and Hallam each arrived at the line without the other."}], feedback: "They exchange verses, and a later copy gives no step to two separate inventions.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The notebook page was written after March 2010, two years after the book was out."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s91
@@ -1680,17 +1680,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Under the rules of one guild, no boy could be bound as an apprentice before his twelfth birthday, every apprentice then served seven full years, and only a man who had finished those years could be admitted as a master. The guild’s roll, which records admissions but no births, shows Anders admitted as a master in 1540. A neighbor’s letter calls him a slow starter, but gives no date and does not say at what age he was bound. If the rules were kept in his case, Anders ______"}]
+    passage: [{type: paragraph, text: "Under the rules of one profession, no one may begin training before the age of eighteen, the training then takes seven full years, and only a person who has finished it may be licensed. The public register, which gives the year of each license but no dates of birth, shows that Anders was licensed in 2019. A colleague calls him a late starter but does not say at what age he began. If the rules were kept in his case, Anders ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "was born in 1521 and was bound on his twelfth birthday."}], feedback: "That is the latest case. Nothing rules out an earlier birth or a later start as apprentice.", trap: one-step-further}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was nineteen years old in the year he became a master."}], feedback: "Nineteen is the youngest possible age, and nothing shows that he was as young as that.", trap: one-step-further}
-        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been born any later than the year 1521."}], feedback: "He was bound by 1533 at the latest and was at least twelve by then."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "was born after 1521, since he had first to reach twelve."}], feedback: "A birth after 1521 would leave too few years before 1540.", trap: reverses}
-    explanation: [{type: paragraph, text: "Counting back seven years of service and twelve of childhood from 1540 gives the latest possible year of birth."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "was born in 1994 and began training on his eighteenth birthday."}], feedback: "That is the latest case. Nothing rules out an earlier birth or a later start.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was twenty-five years old in the year he was licensed."}], feedback: "Twenty-five is the youngest possible age, and nothing shows that he was as young as that.", trap: one-step-further}
+        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been born any later than the year 1994."}], feedback: "He had begun by 2012 at the latest and was at least eighteen by then."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was born after 1994, since he had first to reach eighteen."}], feedback: "A birth after 1994 would leave too few years before 2019.", trap: reverses}
+    explanation: [{type: paragraph, text: "Counting back seven years of training and eighteen of life from 2019 gives the latest possible year of birth."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s95
@@ -1878,17 +1878,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "In 1702 a fire destroyed the town hall of a certain borough along with every document then stored inside it. A deed dated 1650, recording the sale of a mill, is kept in the borough’s archive today, on paper that shows no trace of smoke or scorching. If the deed is genuine and is the original rather than a copy, it follows that in 1702 it ______"}]
+    passage: [{type: paragraph, text: "A fire last spring destroyed a firm’s head office along with every paper then stored inside it. A signed contract dated two years before the fire has now been produced, on paper that shows no trace of smoke or scorching. If the contract is genuine and is the signed original rather than a copy, it follows that on the day of the fire it ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "had not yet been written out, and was drawn up from memory later."}], feedback: "An original deed dated 1650 existed long before the fire.", trap: reverses}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was carried out of the burning hall by one of the town’s clerks."}], feedback: "Every document stored there was destroyed, so none was carried out.", trap: reverses}
-        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been lying in the building that burned."}], feedback: "Everything stored in the hall was destroyed, and this was not."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "was in the hands of the family that had bought the mill from its owner."}], feedback: "It may have been, but the facts only put it somewhere outside the hall.", trap: one-step-further}
-    explanation: [{type: paragraph, text: "An original that existed in 1702 and was not destroyed cannot have been among the papers in the hall."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "had not yet been written out, and was drawn up from memory later."}], feedback: "A genuine original signed two years earlier existed before the fire.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was carried out of the burning office by one of the firm’s staff."}], feedback: "Every paper stored there was destroyed, so none was carried out.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been lying in the building that burned."}], feedback: "Everything stored in the office was destroyed, and this was not."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was being kept at home by the person who had signed it for the firm."}], feedback: "It may have been, but the facts only put it somewhere outside the office.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "An original that already existed and was not destroyed cannot have been among the papers in the office."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s106
@@ -1932,17 +1932,17 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "In one county, the number of households paying a tax on their fireplaces fell by a quarter in five years. Over the same years the parish books show baptisms and burials running at their usual level, and the lists of households bound to supply a man to the militia stayed the same length. The tax was gathered by officers who went from door to door and asked. This suggests that ______"}]
+    passage: [{type: paragraph, text: "In one county, the number of households paying for a dog license fell by a quarter in five years. Over the same years the county’s vets treated about as many dogs as before, and its shops sold as much dog food. A license is bought only by an owner who takes the trouble to visit the county office and pay, and the rules on who needs one have not changed. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "a good many households still living there had stopped paying the tax."}], feedback: "Steady baptisms, burials and militia lists point to the same people, fewer of whom paid."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "the officers had grown careless about calling at each and every house."}], feedback: "That is one way payments could drop, but households could also turn them away or claim to owe nothing.", trap: one-step-further}
-        - {id: c, correct: false, content: [{type: paragraph, text: "a quarter of the households had left the county or had died out."}], feedback: "The militia list is as long as before, and burials are at their usual level.", trap: reverses}
-        - {id: d, correct: false, content: [{type: paragraph, text: "the tax had been made so light that few people minded paying it."}], feedback: "A lighter tax gives no step to fewer households paying.", trap: plausible-guess}
-    explanation: [{type: paragraph, text: "The other records show the households still there, so what shrank was the number that paid."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "a good many households with dogs have stopped paying for a license."}], feedback: "Steady vet visits and food sales point to about as many dogs, with fewer licensed."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "county officials have grown careless about reminding owners to pay."}], feedback: "That is one possible reason, but owners could stop paying for others, such as a higher price.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "a quarter of the households that had dogs no longer keep one."}], feedback: "The vets and shops would then be likely to see far fewer dogs, and they do not.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the license has become so cheap that few owners mind paying it."}], feedback: "A cheaper license gives no step to fewer households paying.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The dogs seem to be there still, so what shrank is the number of owners who pay."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s109
@@ -2022,17 +2022,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The rule of a certain religious house allowed no one under its roof, member or guest, to eat meat unless the infirmarian had declared that person sick. The kitchen’s accounts, kept with great care, show meat bought fresh and served at table in every week of one year. The infirmarian’s own book for that year has been lost. If the rule was obeyed, it follows that ______"}]
+    passage: [{type: paragraph, text: "A certain retreat house allows no one under its roof, staff or guest, to eat meat unless the house nurse has listed that person as needing it for their health. The kitchen’s receipts show meat bought fresh and served at table in every week of last year. The nurse’s own list for the year has been lost. If the rule was obeyed, it follows that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "an illness swept through the house and lasted for that whole year."}], feedback: "A string of different complaints, or one invalid, would give the same accounts.", trap: one-step-further}
-        - {id: b, correct: false, content: [{type: paragraph, text: "the same few people were sick from the start of the year to its end."}], feedback: "The accounts show meat each week, not who ate it.", trap: one-step-further}
-        - {id: c, correct: false, content: [{type: paragraph, text: "the kitchen bought the meat for guests, whom the rule did not concern."}], feedback: "The rule covers guests as well as members.", trap: reverses}
-        - {id: d, correct: true, content: [{type: paragraph, text: "in every week of that year someone in the house was counted as sick."}], feedback: "Each week’s meat needed an eater, and every eater had to be declared sick."}
-    explanation: [{type: paragraph, text: "Meat served in a week needed at least one person who was allowed to eat it, and only the sick were."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "one person in poor health stayed at the house for that whole year."}], feedback: "A string of different people would give the same receipts.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the same few people were on the list from January to December."}], feedback: "The receipts show meat each week, not who ate it.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the kitchen bought the meat for guests, whom the rule did not concern."}], feedback: "The rule covers guests as well as staff.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "in every week of that year at least one person was on the nurse’s list."}], feedback: "Each week’s meat needed an eater, and every eater had to be listed."}
+    explanation: [{type: paragraph, text: "Meat served in a week needed at least one person who was allowed to eat it, and only those listed were."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s114
@@ -2112,17 +2112,17 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Household lists from one century show that town dwellers owned looking glasses far more often than farm families did. Townspeople were also richer on average, and among all households the richer were the likelier to own one. A historian therefore sets town and farm households of about the same wealth side by side. The townspeople still own glasses much more often. This suggests that ______"}]
+    passage: [{type: paragraph, text: "A survey of one region finds that town households own a piano far more often than farm households do. Town households are also richer on average, and among all households the richer are the likelier to own one. The researcher therefore sets town and farm households of about the same income side by side. The town households still own pianos much more often. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "something about town life besides wealth bore on who owned a glass."}], feedback: "With wealth matched, the difference remains."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "the gap between town and farm had nothing to do with wealth at all."}], feedback: "Wealth may account for part of the whole gap; what remains after matching cannot show that it accounts for none.", trap: one-step-further}
-        - {id: c, correct: false, content: [{type: paragraph, text: "the townspeople were vainer than the farm families of their day."}], feedback: "Vanity is one possible cause; nothing tests it against price, supply or custom.", trap: one-step-further}
-        - {id: d, correct: false, content: [{type: paragraph, text: "farm families who could afford a glass had no wish to own one."}], feedback: "Some owned them less often, which is not a step to having no wish.", trap: one-step-further}
-    explanation: [{type: paragraph, text: "Holding wealth about equal leaves a gap, so something else that differs between town and farm has a part in it."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "something about town life besides income bears on who owns a piano."}], feedback: "With income matched, the difference remains."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the gap between town and farm has nothing to do with income at all."}], feedback: "Income may account for part of the whole gap; what remains after matching cannot show that it accounts for none.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "townspeople care more about music than farm families of the same means."}], feedback: "Taste is one possible cause; nothing tests it against space, teachers or custom.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "farm families who could afford a piano have no wish to own one."}], feedback: "Some own them less often, which is not a step to having no wish.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Holding income about equal leaves a gap, so something else that differs between town and farm has a part in it."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s119
@@ -2130,7 +2130,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Visitors to an old market town often remark that builders three centuries ago plainly knew their trade, since the houses of that age still standing there are solid and true. The town’s records show that it then had some nine hundred houses, and that about sixty of them remain. Houses that sagged or leaked were, as a rule, the first to be pulled down and replaced. The sixty therefore ______"}]
+    passage: [{type: paragraph, text: "Visitors to an old market town often remark that builders three centuries ago plainly knew their trade, since the houses of that age still standing there are solid and true. The town then had some nine hundred houses, and about sixty of them remain. Houses that sagged or leaked were, as a rule, the first to be pulled down and replaced. The sixty therefore ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
