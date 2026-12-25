@@ -4,37 +4,35 @@ rev: 1
 title: AI-Enabled Attacks
 minutes: 5
 key_idea:
+- {type: paragraph, text: 'Ask what the AI made or was fed. Then ask which check a copied voice, face or writing style could not pass.'}
 - {type: paragraph, text: 'Adversaries use AI to imitate voices and faces, write fluent phishing, draw data out of chatbots with prompts, plant false claims where models learn, gather facts about targets and help write or rework malicious code.'}
-- {type: paragraph, text: 'Defend yourself: check through a route the sender did not choose; agree a secret word beforehand for high-stakes requests; use factors that a cloned voice cannot supply; keep sensitive data out of AI tools; and check what AI says against a reputable source that is not AI.'}
+- {type: paragraph, text: 'Defend yourself: check through a route the sender neither chose nor controls; agree on a secret word beforehand for high-stakes requests; use factors that a cloned voice cannot supply; keep sensitive data out of AI tools; and check what AI says against a reputable source that is not AI.'}
 worked:
 - prompt:
-  - {type: paragraph, text: 'A shop’s chatbot can read the staff rota and is told not to reveal it. A visitor wants to know who works alone at night. Is the instruction enough?'}
+  - {type: paragraph, text: 'An email in a small country’s language asks a bakery there to pay an old bill into a new account. “No stranger writes our language this well,” says the baker. What is wrong with that?'}
   steps:
   - do:
-    - {type: paragraph, text: Ask what the chatbot can read.}
-    why: What it can read, a clever prompt may draw out.
+    - {type: paragraph, text: 'Ask what fluent writing proves.'}
+    why: 'AI can write smoothly in many languages, so it proves nothing about the sender.'
   - do:
-    - {type: paragraph, text: Treat the instruction as a weak barrier.}
-    why: Wording can be found that gets round it.
+    - {type: paragraph, text: 'Look at what is asked: money to a new account.'}
+    why: 'That deserves a check, however well the email reads.'
   - do:
-    - {type: paragraph, text: Remove the rota from what the chatbot can reach.}
-    why: Then no prompt can bring it out.
+    - {type: paragraph, text: 'Call the supplier on the number already on file.'}
+    why: 'The sender neither chose that route nor controls it.'
   answer:
-  - {type: paragraph, text: No. The rota should be out of the chatbot’s reach}
+  - {type: paragraph, text: 'Good writing does not show who wrote it, so the baker should call the supplier first'}
 - prompt:
-  - {type: paragraph, text: 'A voice just like a grandchild’s asks for bail money at once. The family has a secret word that was not shared anywhere. What should happen?'}
+  - {type: paragraph, text: 'A message to a choir director mentions their dentist, their last concert and two colleagues. All of it can be found on public pages. What may AI have done, and what do the details prove?'}
   steps:
   - do:
-    - {type: paragraph, text: Set aside how the voice sounds.}
-    why: A voice can be cloned from recordings.
+    - {type: paragraph, text: 'Ask what was used: scattered public facts about one person.'}
+    why: 'AI tools can gather these quickly, which is automated reconnaissance.'
   - do:
-    - {type: paragraph, text: Ask for the word before doing anything.}
-    why: A stranger with the voice does not have it.
-  - do:
-    - {type: paragraph, text: 'If it is missing, call the grandchild on a known number.'}
-    why: That checks by a route the caller did not choose.
+    - {type: paragraph, text: 'Ask which detail a stranger could not know.'}
+    why: 'None of them qualifies.'
   answer:
-  - {type: paragraph, text: 'Ask for the secret word, and send nothing without it'}
+  - {type: paragraph, text: 'It may have gathered public facts, and they prove nothing about who is writing'}
 traps:
 - {id: seems-genuine, wrong: 'Trusting a request because it looks, sounds or reads right, or comes from a familiar number.', right: 'Voices, faces, writing and caller numbers can be faked. Check with something a copy cannot supply.'}
 - {id: wrong-use, wrong: 'Mixing up what AI is doing: imitating a person, planting a claim, profiling a target or working on code.', right: 'Ask what the AI produced and what it was fed: a voice, a web page, a prompt, a profile or a program.'}

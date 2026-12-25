@@ -368,9 +368,9 @@ items:
     lo: [2.1.D]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'Steps for using a flaw in a tennis club’s public notice page are posted online. Pranksters often deface club pages for fun. Undoing the damage means retyping two notices, a ten-minute job.'}
+  - {type: paragraph, text: 'A tennis club’s booking page has a flaw. Clubs of its size are hit through one like it about once in five years, and putting things right costs about $2,000 each time. The committee asks for a quantitative rating.'}
   stem:
-  - {type: paragraph, text: 'Which entry gives one that matches these facts?'}
+  - {type: paragraph, text: 'Which entry is quantitative and fits these facts?'}
   answer:
     kind: choice
     order: shuffle
@@ -482,8 +482,8 @@ items:
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Bollards in front of the front door}
-      feedback: They are solid objects that stop a vehicle from reaching the door.
+      - {type: paragraph, text: A fence around the storage yard}
+      feedback: It is a solid barrier, and it keeps people out before anything happens.
   explanation:
   - {type: paragraph, text: 'Both labels must fit: what the control is made of, and whether it stops, spots or puts right.'}
   origin: {kind: authored, author: sonnet-5.6}

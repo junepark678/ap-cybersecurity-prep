@@ -229,9 +229,9 @@ items:
     - [bank, 'voice match, then a code']
     - [supplier, 'voice match, or a PIN']
     - [insurer, 'voice match, then a PIN']
-    - [gym, staff ring your number back]
+    - [gym, staff call the saved number]
   stem:
-  - {type: paragraph, text: 'With a clone of the manager’s voice and nothing else, which account could a caller get into?'}
+  - {type: paragraph, text: 'With a clone of the plumber’s voice and nothing else, which account could a caller get into?'}
   answer:
     kind: choice
     order: fixed
@@ -255,7 +255,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: The gym}
-      feedback: Staff ring the saved number, so a call made by someone else goes nowhere.
+      feedback: Staff call the saved number, so a call made by someone else goes nowhere.
   explanation:
   - {type: paragraph, text: 'Count what the account needs besides the voice. “Then” adds a second factor, while “or” leaves the voice as a way in by itself.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -356,8 +356,8 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s09
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.4.A]
     code: 1.B

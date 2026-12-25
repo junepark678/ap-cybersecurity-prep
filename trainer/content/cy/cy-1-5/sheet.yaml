@@ -4,9 +4,10 @@ rev: 1
 title: AI for Defense
 minutes: 5
 key_idea:
+- {type: paragraph, text: 'Ask what the AI output would change, and who would feel it if the output is wrong.'}
 - {type: paragraph, text: 'AI can check defenses and suggest changes: device settings, which a security technician checks; application code, which a programmer checks; detection rules, which a detection engineer checks.'}
 - {type: paragraph, text: 'AI can also watch. A model sorts millions of events, picks out likely hostile ones, then alerts a person or takes corrective action, so attacks are found and stopped sooner.'}
-- {type: paragraph, text: Its suggestions and summaries can be wrong. Compare them with who needs what and with the log. Letting it act alone suits strong evidence where a wrong block costs little.}
+- {type: paragraph, text: 'Its suggestions and summaries can be wrong. Compare them with who needs what and with the log. Letting it act alone suits strong evidence where a wrong block costs little.'}
 worked:
 - prompt:
   - {type: paragraph, text: 'An AI tool drafts the rule “alert on each sign-in after 18:00”. Cleaners sign in at 22:00 every night. Who checks it, and what will they find?'}
@@ -20,7 +21,7 @@ worked:
   answer:
   - {type: paragraph, text: 'A detection engineer, who will find that ordinary work triggers it'}
 - prompt:
-  - {type: paragraph, text: 'An AI tool suggests blocking all traffic from the network that the tills use. What should happen first?'}
+  - {type: paragraph, text: 'An AI tool suggests blocking all traffic from the network that the cash registers use. What should happen first?'}
   steps:
   - do:
     - {type: paragraph, text: Ask who needs that network and for what.}
@@ -29,7 +30,7 @@ worked:
     - {type: paragraph, text: Have a security technician compare the rule with that need.}
     why: A rule that stops sales costs more than it protects.
   answer:
-  - {type: paragraph, text: A technician checks it against what the tills need before anything is applied}
+  - {type: paragraph, text: A technician checks it against what the registers need before anything is applied}
 traps:
 - {id: wrong-checker, wrong: 'Sending AI output to whoever is handy, or to the wrong specialist.', right: 'Device settings: security technician. Application code: programmer. Detection rules: detection engineer.'}
 - {id: takes-it-on-trust, wrong: 'Accepting AI output because it is tidy, runs without error or reports the events correctly.', right: 'Test what a change lets people do, and whether the conclusion follows from the log.'}

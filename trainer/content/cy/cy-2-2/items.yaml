@@ -258,7 +258,7 @@ items:
     lo: [2.2.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'On the counter of a garden center lies a list of members’ addresses. A visitor photographs it, puts it back and leaves.'}
+  - {type: paragraph, text: 'A driving school posts its class times on a board in the lobby. One morning the 4:00 class reads 5:00. No one on the staff changed it. The board is undamaged, and classes run as usual.'}
   stem:
   - {type: paragraph, text: 'Which form of compromise is this?'}
   answer:
@@ -266,27 +266,27 @@ items:
     order: shuffle
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: Unauthorized access}
-      feedback: Someone with no right to the addresses has read and copied them.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: Unauthorized modification}
-      feedback: Nothing on the list was altered.
+      - {type: paragraph, text: 'Unauthorized access'}
+      feedback: 'The board is there for anyone to read, so nothing was seen without permission.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Unauthorized modification'}
+      feedback: 'A time was changed by someone with no right to change it, so the board can no longer be trusted.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Theft or destruction}
-      feedback: The list is still on the counter, undamaged.
+      - {type: paragraph, text: 'Theft or destruction'}
+      feedback: 'Nothing was taken or broken.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Disruption of service}
-      feedback: The center can carry on using the list and everything else.
+      - {type: paragraph, text: 'Disruption of service'}
+      feedback: 'The classes still run. What went wrong is the information about them.'
   explanation:
-  - {type: paragraph, text: 'The list looks untouched, yet what it held is no longer confidential. Seeing information without permission is a compromise by itself.'}
+  - {type: paragraph, text: 'Ask what happened to the information: was it seen, changed, taken or put out of use? A change without permission damages its integrity, even when everything else carries on.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s08
@@ -382,11 +382,11 @@ items:
     lo: [2.2.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'During a public event, a walk round the hired hall finds four things.'}
+  - {type: paragraph, text: 'During a public event, a walk around the rented hall finds four things.'}
   - type: table
     columns: [Finding, What and where]
     rows:
-    - ['1', '$4,000 projector, in the busy hall']
+    - ['1', '$4,000 projector, bolted to ceiling']
     - ['2', 'old PC with payroll, open lobby']
     - ['3', 'new TV, locked staff room']
     - ['4', 'spare keyboard, open lobby']
@@ -400,7 +400,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: Finding 1}
-      feedback: It is the dearest item, but it holds no sensitive information.
+      feedback: It is the most expensive item, but it holds no sensitive information and is fixed out of reach.
       trap: price-is-risk
     - id: b
       correct: true

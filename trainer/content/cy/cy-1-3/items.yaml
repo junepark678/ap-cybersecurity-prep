@@ -427,7 +427,7 @@ items:
     lo: [1.3.C]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'Station Wi-Fi with no encryption. A sales rep on it has two tasks: update a work file and book a fertility clinic. A company rule sends work files through the company VPN, which logs each site. The rep wants the booking kept from the employer and has a paid VPN that they trust.'}
+  - {type: paragraph, text: 'Station Wi-Fi with no encryption. A sales rep, working on their own laptop, has two tasks: update a work file and book a fertility clinic. A company rule sends work files through the company VPN, which logs each site. The rep wants the booking kept from the employer and has a paid VPN that they trust.'}
   stem:
   - {type: paragraph, text: 'Which plan fits?'}
   answer:

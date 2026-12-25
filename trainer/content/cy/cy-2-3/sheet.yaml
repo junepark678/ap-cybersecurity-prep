@@ -4,9 +4,10 @@ rev: 1
 title: Protecting Physical Spaces
 minutes: 5
 key_idea:
+- {type: paragraph, text: 'Name what has gone wrong or could, then choose the measure that acts on exactly that.'}
 - {type: paragraph, text: 'Awareness training covers phishing, not letting others in on your badge and preventing device theft. A workstation policy sets tiers: lock the screen when away, clear the desk, use a privacy filter, protect the power.'}
 - {type: paragraph, text: 'Choose controls by their job: prevent, detect or correct. Bollards stop vehicles; locks guard doors, cabinets and devices; card readers refuse and record; vestibules pass one person at a time.'}
-- {type: paragraph, text: A UPS covers short gaps for equipment plugged into it; a generator runs long. Rank fixes by severity against cost.}
+- {type: paragraph, text: 'A UPS covers short gaps for equipment plugged into it; a generator runs long. Rank fixes by severity against cost.'}
 worked:
 - prompt:
   - {type: paragraph, text: 'A clinic wants strangers kept out of its drug store and wants to know who opened it. Which single control does both?'}

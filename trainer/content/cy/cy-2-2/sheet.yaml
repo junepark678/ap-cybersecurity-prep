@@ -4,21 +4,22 @@ rev: 1
 title: Physical Weaknesses and Attacks
 minutes: 5
 key_idea:
+- {type: paragraph, text: 'For an attack, ask how the access or information was gained. For a risk, ask what is exposed and what still stands in the way.'}
 - {type: paragraph, text: 'Physical attacks: piggybacking (a deceived person knowingly lets someone in), tailgating (following unnoticed), shoulder surfing (watching, in person or by camera), dumpster diving (searching waste), card cloning (copying a badge).'}
 - {type: paragraph, text: 'Harm comes as unauthorized access, unauthorized change, disrupted service, or theft and destruction, from people, natural events, cut power or hands on a device.'}
 - {type: paragraph, text: 'Physical risk is high where sensitive systems or information lack adequate restriction, moderate where a thing of little value gives a foothold, and low where value and likelihood of use are both small.'}
 worked:
 - prompt:
-  - {type: paragraph, text: 'An employee walks through a door reading their phone. A stranger catches the door as it closes and follows. Which attack is it?'}
+  - {type: paragraph, text: 'A storm brings a tree down on the power line to a bakery, and its ordering site is dark for a day. Nobody attacked it. What is the threat, and which form of compromise followed?'}
   steps:
   - do:
-    - {type: paragraph, text: Ask what the employee knew.}
-    why: They did not notice anyone behind them.
+    - {type: paragraph, text: 'Ask what caused the harm.'}
+    why: 'The storm did. A threat can be a natural event as well as a person.'
   - do:
-    - {type: paragraph, text: Match it to the term.}
-    why: Following without the person’s knowledge is tailgating. Knowingly letting them in would be piggybacking.
+    - {type: paragraph, text: 'Ask what was lost.'}
+    why: 'Nothing was read, changed or taken, but customers could not order.'
   answer:
-  - {type: paragraph, text: Tailgating}
+  - {type: paragraph, text: 'The storm is the threat, and disrupted service is the result'}
 - prompt:
   - {type: paragraph, text: 'A laptop holding payroll sits unlocked to the desk in a room that visitors walk through. How does its physical risk rate?'}
   steps:

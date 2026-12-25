@@ -258,9 +258,9 @@ items:
     lo: [2.3.A]
     code: 2.D
   passage:
-  - {type: paragraph, text: '“I can read names and account numbers off the papers on your desks,” a night cleaner tells the office manager.'}
+  - {type: paragraph, text: '“Take good care of customer papers,” says the desk policy at a repair shop. Each worker reads it differently, and the inspector cannot tell who is breaking it.'}
   stem:
-  - {type: paragraph, text: 'Which line should the workstation policy gain?'}
+  - {type: paragraph, text: 'Which new wording fixes that?'}
   answer:
     kind: choice
     order: shuffle
@@ -268,27 +268,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Lock your screen before leaving your desk}
-      feedback: This protects what is on the screen. The papers stay where they are.
-      trap: misses-the-fault
+      - {type: paragraph, text: 'Treat customer papers as you would treat your own'}
+      feedback: 'People treat their own papers in different ways, so the inspector still has nothing to check.'
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: Put papers away before leaving your desk}
-      feedback: A clean desk rule takes the documents out of sight.
+      - {type: paragraph, text: 'Lock customer papers in a drawer when you leave'}
+      feedback: 'It names an action, a place and a moment, so anyone can see whether it was done.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Fit a privacy filter before using your screen}
-      feedback: A filter has no effect on paper.
+      - {type: paragraph, text: 'Lock your computer screen when you leave the desk'}
+      feedback: 'This can be checked, but it does nothing for papers.'
       trap: misses-the-fault
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Plug your computer into a UPS before using it}
-      feedback: A UPS guards against power cuts.
+      - {type: paragraph, text: 'Stay aware of who could be reading customer papers'}
+      feedback: 'It is good advice, but nobody can see whether it is followed.'
   explanation:
-  - {type: paragraph, text: 'Name what is exposed, then pick the rule that covers it. Paper needs a clean desk.'}
+  - {type: paragraph, text: 'A workable rule says what to do and when, so that staff can follow it and someone else can check it. Here it also has to be about papers.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s08

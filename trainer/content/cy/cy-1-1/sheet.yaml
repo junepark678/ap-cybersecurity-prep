@@ -4,9 +4,9 @@ rev: 1
 title: Understanding Social Engineering
 minutes: 5
 key_idea:
-- {type: paragraph, text: 'Social engineering pushes a person to give away details (elicitation), open a malicious file or follow a malicious link.'}
-- {type: paragraph, text: 'Two pressures: intimidation threatens a bad result for refusing. Urgency gives a reason to act now, leaving no time to check.'}
-- {type: paragraph, text: 'Harm depends on what was handed over. Personal details help someone pose as you or answer challenge questions. A one-time code opens the account. A file or link can install malware, take browser data or capture a password on a copy of a sign-in page.'}
+- {type: paragraph, text: 'Ask two things of a message: what does it want done, and what pushes you to do it? Then ask what a slip has handed over.'}
+- {type: paragraph, text: 'It may want private details (elicitation), a malicious file opened or a malicious link followed. Intimidation pushes with a bad result for refusing, urgency with a reason to act now that leaves no time to check.'}
+- {type: paragraph, text: 'Personal details help someone pose as you or answer challenge questions. A one-time code can finish a sign-in that someone else started. A file or link can install malware, take browser data or capture a password on a copy of a sign-in page.'}
 worked:
 - prompt:
   - {type: paragraph, text: 'A message says, “Your parking permit is cancelled tonight unless you pay now at parcel-notice.example/permit.” Which warning signs does it carry?'}
@@ -23,16 +23,16 @@ worked:
   answer:
   - {type: paragraph, text: 'Urgency, intimidation and a malicious link'}
 - prompt:
-  - {type: paragraph, text: 'A caller asks a worker for their birth town and first school, and the worker answers. The worker’s email can be reset with those two answers. What is at risk?'}
+  - {type: paragraph, text: 'A friendly stranger on a train learns a nurse’s full name, employer and phone number. No password came up. What could the stranger do with them?'}
   steps:
   - do:
-    - {type: paragraph, text: 'List what was given: two personal answers and no password.'}
-    why: The harm is decided by what the answers can do.
+    - {type: paragraph, text: 'List what was given: three details that identify the nurse.'}
+    why: 'Elicitation needs no threat and no deadline.'
   - do:
-    - {type: paragraph, text: 'Ask what the email accepts: the two answers set a new password.'}
-    why: Details that answer challenge questions work like a key.
+    - {type: paragraph, text: 'Ask who would believe someone holding them.'}
+    why: 'The employer might, if a caller gives the right name and number.'
   answer:
-  - {type: paragraph, text: 'The email account, although no password was shared'}
+  - {type: paragraph, text: 'Pose as the nurse, for example in a call to the employer'}
 traps:
 - {id: pressure-mixed, wrong: 'Taking one kind of pressure for another, such as calling a deadline a threat.', right: A threat says what will be done to you. Urgency cuts the time to check. A friendly question uses neither.}
 - {id: password-only, wrong: Thinking a password is the one thing that lets an attacker in or keeps them out., right: 'Codes, recovery answers and open sessions matter too. Ask what each account accepts.'}

@@ -347,42 +347,42 @@ items:
     lo: [2.4.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'With money for one motion sensor, an office wants to protect something sensitive without raising false alarms overnight.'}
+  - {type: paragraph, text: 'A storage yard needs a camera on its new side gate and has no money for another one. Each place that is watched today has to stay watched.'}
   - type: table
-    columns: [Room, Contents and night use]
+    columns: [Camera, What it sees]
     rows:
-    - [server room, 'servers; empty after 18:00']
-    - [drug store, medicines; staff in and out]
-    - [mop store, 'cleaning kit; empty after 18:00']
-    - [lobby, chairs; cleaners until dawn]
+    - ['1', 'front gate, lane']
+    - ['2', 'lane, office door']
+    - ['3', 'office door, fire exit']
+    - ['4', loading dock]
   stem:
-  - {type: paragraph, text: 'Where should it go?'}
+  - {type: paragraph, text: 'Which camera can be moved to the side gate?'}
   answer:
     kind: choice
     order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: The server room}
-      feedback: It holds something sensitive and should be empty, so movement there means something.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: The drug store}
-      feedback: The contents are sensitive, but staff moving about would keep setting it off.
+      - {type: paragraph, text: 'Camera 1'}
+      feedback: 'Camera 2 also sees the lane, but no other camera sees the front gate.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Camera 2'}
+      feedback: 'Camera 1 still covers the lane and camera 3 the office door, so nothing is lost.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The mop store}
-      feedback: It is quiet enough, yet holds nothing that calls for watching.
+      - {type: paragraph, text: 'Camera 3'}
+      feedback: 'Camera 2 also sees the office door, but the fire exit would go unwatched.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The lobby}
-      feedback: It is busy all night and holds little to protect.
+      - {type: paragraph, text: 'Camera 4'}
+      feedback: 'It sees one place, which makes it look easy to spare, but no other camera sees the loading dock.'
   explanation:
-  - {type: paragraph, text: Motion sensors suit places that are meant to be empty and matter. Both conditions have to hold.}
+  - {type: paragraph, text: 'Judge coverage place by place. A camera can be spared when another one sees each place it covers, however much it takes in.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s10

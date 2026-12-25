@@ -180,7 +180,7 @@ items:
     lo: [1.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: '“I usually ring to check,” says a hairdresser who paid a supplier from a text, “but it said the lower price ended in ten minutes.”'}
+  - {type: paragraph, text: 'An unsigned text reaches parents at a soccer club: “Your child will lose their place on the team unless you send us their date of birth.” It gives no date to answer by. Most parents replied within minutes and asked no one.'}
   stem:
   - {type: paragraph, text: 'Why did the message work?'}
   answer:
@@ -190,26 +190,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: A threat of punishment made them afraid to ask}
-      feedback: Nothing bad was threatened. A lower price that ends soon is pressure from time.
+      - {type: paragraph, text: 'A short deadline left them no time to ask about it'}
+      feedback: 'The text sets no deadline. They could have waited and asked the coach.'
       trap: pressure-mixed
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: The time limit left no room for the usual check}
-      feedback: 'The hairdresser says what they skipped and why: there seemed to be no time.'
+      - {type: paragraph, text: 'Fear of losing the place pushed other questions aside'}
+      feedback: 'The text threatens a loss. People move fast to avoid a bad result and may not stop to ask who is writing.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The supplier’s name made a check seem needless}
-      feedback: The hairdresser says they would normally ring this supplier, so the name did not settle it.
+      - {type: paragraph, text: 'A friendly tone made them trust whoever had sent it'}
+      feedback: 'The wording is a threat, and nobody has signed it.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The sum was too small to seem worth checking}
-      feedback: Nothing says how large the payment was, and the reason they give is the time.
+      - {type: paragraph, text: 'News that the others had replied made them join in'}
+      feedback: 'The text says nothing about what other parents did.'
   explanation:
-  - {type: paragraph, text: 'Urgency gives a reason to act at once. The target skips the check they would otherwise make, which is why it works.'}
+  - {type: paragraph, text: 'Intimidation works through fear. The reader thinks about the loss and how to prevent it, not about whether the request makes sense. It needs no deadline.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s06

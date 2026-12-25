@@ -4,21 +4,22 @@ rev: 1
 title: Networks and Adversaries
 minutes: 5
 key_idea:
-- {type: paragraph, text: 'War driving scouts for wireless networks. An evil twin copies a network’s name on an access point that does not belong. Jamming floods the radio so wireless devices cannot talk, while cabled ones carry on.'}
-- {type: paragraph, text: 'On open Wi-Fi, HTTPS hides page contents, yet unencrypted name lookups show which sites you want. A VPN hides traffic from the local network; its provider can see it.'}
-- {type: paragraph, text: 'Skill: low-skilled adversaries use ready tools and known flaws; high-skilled ones write or change tools and find new flaws. Motives: greed, recognition, revenge, political aims, beliefs, dedication to a cause.'}
+- {type: paragraph, text: 'Decide from more than one fact: what the devices did, what the attacker did and wanted, or which path the traffic took.'}
+- {type: paragraph, text: 'War driving scouts for wireless networks. An evil twin copies a network’s name. Jamming floods the radio, so wireless devices fail while cabled ones carry on.'}
+- {type: paragraph, text: 'Join a network only if its whole name matches. On open Wi-Fi, HTTPS hides page contents, yet unencrypted name lookups show which sites you want. A VPN hides traffic from the local network, but its provider can see it.'}
+- {type: paragraph, text: 'Low-skilled adversaries use ready tools and known flaws; high-skilled ones write or change tools and find new flaws. Motives: greed, recognition, revenge, political aims, beliefs, dedication to a cause.'}
 worked:
 - prompt:
-  - {type: paragraph, text: 'An attacker wrote their own tool to use an unreported flaw at a farm supplier, then posted a call to ban a pesticide. What are the skill and motive?'}
+  - {type: paragraph, text: 'An attacker found an unreported flaw in a theme park’s ticket machines, wrote a tool for it and put their nickname on each screen. Nothing was taken or demanded. What are the skill and motive?'}
   steps:
   - do:
-    - {type: paragraph, text: Look at the tool and the flaw.}
-    why: Writing a tool for a flaw nobody had reported takes high skill.
+    - {type: paragraph, text: 'Look at the tool and the flaw.'}
+    why: 'Finding a flaw nobody had reported and writing a tool for it takes high skill.'
   - do:
-    - {type: paragraph, text: Look at what the attacker asked for.}
-    why: A call to change a rule is a political aim, whatever the target sells.
+    - {type: paragraph, text: 'Look at what the attacker got out of it.'}
+    why: 'A nickname on show, with no demand and no message, points to a wish to be noticed.'
   answer:
-  - {type: paragraph, text: 'High skill, acting for political aims'}
+  - {type: paragraph, text: 'High skill, acting for recognition'}
 - prompt:
   - {type: paragraph, text: 'On a café’s open Wi-Fi, a customer reads a salary review site over HTTPS, with lookups unencrypted. What can someone capturing the Wi-Fi learn?'}
   steps:

@@ -4,21 +4,22 @@ rev: 1
 title: Detecting Physical Attacks
 minutes: 5
 key_idea:
-- {type: paragraph, text: 'Detection needs someone to notice. Camera footage helps afterward, and helps in the moment when someone watches or software raises an alarm. Motion sensors suit rooms that should be empty. Employees report strangers, and guards respond.'}
+- {type: paragraph, text: 'Ask what each method can see or record, who learns of it, and how soon.'}
+- {type: paragraph, text: 'Camera footage helps afterward, and helps in the moment when someone watches or software raises an alarm. Motion sensors suit rooms that should be empty. Employees report strangers, and guards respond.'}
 - {type: paragraph, text: 'Place cameras for coverage, angle and resistance to tampering. Lock each entrance to a sensitive area. Guards stand where people funnel through and patrol long boundaries.'}
 - {type: paragraph, text: 'Trace footage and logs in time order, and claim no more than each one records.'}
 worked:
 - prompt:
-  - {type: paragraph, text: 'A loading bay camera records to a disk that nobody watches. Stock vanishes overnight. What did the camera give the business?'}
+  - {type: paragraph, text: 'A door log shows one badge read and an opening of the usual length. The camera shows two people going in side by side. What do the two records establish together?'}
   steps:
   - do:
-    - {type: paragraph, text: Ask who saw the picture at the time.}
-    why: Nobody did, so no one could respond.
+    - {type: paragraph, text: 'Read the log: one badge, and nothing unusual about the time.'}
+    why: 'Two people close together can pass in a normal opening.'
   - do:
-    - {type: paragraph, text: Ask what remains.}
-    why: The footage can show when and how the stock left.
+    - {type: paragraph, text: 'Read the picture: two people went in.'}
+    why: 'It does not show whether the second had permission, or what the badge holder knew.'
   answer:
-  - {type: paragraph, text: 'Evidence after the event, but no warning during it'}
+  - {type: paragraph, text: 'Two people entered on one badge read. Whether that was allowed still has to be asked'}
 - prompt:
   - {type: paragraph, text: 'Face software at a clinic door raises an alarm naming a worker whose access ended last month. What happens next?'}
   steps:
