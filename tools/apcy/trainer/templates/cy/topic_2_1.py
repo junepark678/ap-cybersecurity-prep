@@ -1,9 +1,9 @@
 """Topic 2.1: rating and ranking risks from a printed table.
 
-Easy reads one line of a printed rating rule. Medium works out expected yearly loss, or ranks
-three rated risks. Hard sets what a fix saves against its price, or looks for the change that
-moves a rating. solvers/topic_2_1.py reads the printed rule and tables back and judges every
-option.
+Easy reads one line of a printed rating rule, or works out one risk's expected yearly loss.
+Medium compares that loss across four risks, or ranks three rated risks. Hard sets what a fix
+saves against its price, or looks for the change that moves a rating. solvers/topic_2_1.py reads
+the printed rule and tables back and judges every option.
 """
 
 from __future__ import annotations
@@ -12,9 +12,11 @@ from fractions import Fraction
 from itertools import permutations
 from random import Random
 
+from apcy.trainer import distract
 from apcy.trainer.template import (
     Choices,
     Draft,
+    Numeric,
     Option,
     Reject,
     Template,
@@ -42,13 +44,15 @@ LIKELIHOOD = ("Unlikely", "Possible", "Likely")
 IMPACT = ("Minor", "Substantial", "Severe")
 RATING = ("Low", "Moderate", "High")
 # Rating rules: a row for each likelihood, a column for each impact. The framework sets no
-# universal grid, so each organization prints its own. Each rule that leans one way has its
-# mirror image, so that neither factor alone is the better guess.
+# universal grid, so each organization prints its own. Both factors count in every rule, and none
+# rates a minor harm High. A rule that leans one way has its mirror image, so that neither factor
+# alone is the better guess.
 _LEANING = (
-    ((0, 1, 2), (0, 1, 2), (1, 1, 2)),  # impact weighs more
     ((0, 0, 0), (0, 0, 1), (1, 1, 2)),  # slow to rate high
-    ((0, 1, 2), (1, 2, 2), (1, 2, 2)),  # quick to rate high
+    ((0, 0, 0), (0, 1, 1), (1, 2, 2)),  # nothing unlikely above low
     ((0, 0, 1), (0, 1, 1), (1, 2, 2)),  # high only when likely
+    ((0, 0, 1), (1, 1, 1), (1, 2, 2)),  # possible is never low
+    ((0, 0, 1), (1, 1, 2), (1, 2, 2)),  # low only when unlikely
 )
 GRIDS = (
     ((0, 0, 1), (0, 1, 2), (1, 2, 2)),  # the unit guide's
@@ -205,6 +209,58 @@ def _one_rating(rng: Random, wanted: int) -> Draft:
 # -- medium: expected yearly loss --------------------------------------------------
 
 
+PART = {2: "half", 4: "a quarter", 5: "a fifth"}
+ONE_LOSS_QUESTION = "What is the expected yearly loss from this risk, in dollars?"
+
+
+# (risk, how often, cost) for one risk. Where it happens several times a year, the cost divides by
+# that number, so that the slip of dividing prints; once a year would leave nothing to work out.
+_ONES = [
+    (name, Fraction(rate), cost)
+    for name, (rates, costs) in RISKS.items()
+    for rate in rates
+    for cost in costs
+]
+ONE_RARE = [one for one in _ONES if one[1] < 1]
+ONE_OFTEN = [one for one in _ONES if one[1] > 1 and one[2] % one[1] == 0]
+
+
+def _one_loss(rng: Random) -> Draft:
+    """How often times cost for one risk, typed: the step that comparing four risks builds on."""
+    # Drawn first: whether it happens less than once a year.
+    rare = rng.random() < 0.6
+    name, rate, cost = rng.choice(ONE_RARE if rare else ONE_OFTEN)
+    key = int(rate * cost)
+    if rare:
+        years = int(1 / rate)
+        part = f"1 in {years} years is {PART[years]} of a time a year"
+        slips = [
+            (str(cost * years), f"{part}, not {years} times.", None),
+            (str(cost), f"That is what one time costs. {part}.", "one-factor"),
+        ]
+        worked = f"{part}, so take {PART[years]} of {_money(cost)}: {_money(key)} a year."
+    else:
+        slips = [
+            (
+                str(cost),
+                f"That is what one time costs. It happens {int(rate)} times a year.",
+                "one-factor",
+            ),
+            (str(int(cost / rate)), "This divides by how often. Multiply by it.", None),
+        ]
+        worked = f"{int(rate)} times a year at {_money(cost)} each is {_money(key)} a year."
+    return Draft(
+        stem=[
+            paragraph(f"{rng.choice(PLACES)} estimates one risk."),
+            table(("Risk", "How often", "Cost each time"), [(name, _often(rate), _money(cost))]),
+            paragraph(ONE_LOSS_QUESTION),
+        ],
+        answer=Numeric(key, distract.near(str(key), slips)),
+        explanation=f"Expected yearly loss is how often a year times the cost each time. {worked}",
+        identity=f"one loss {rate} {cost}",
+    )
+
+
 def _draw_risk(rng: Random, name: str) -> tuple[Fraction, int]:
     rates, costs = RISKS[name]
     return Fraction(rng.choice(rates)), rng.choice(costs)
@@ -239,19 +295,21 @@ def _largest_loss(rng: Random) -> Draft:
 
     def why(name: str) -> tuple[str, str | None]:
         rate, cost = drawn[name]
-        said = f"Its yearly loss is {_money(loss[name])}, less than {_money(loss[key])}."
+        said = (
+            f"{_often(rate)} at {_money(cost)} each comes to {_money(loss[name])} a year, less "
+            f"than {_money(loss[key])}."
+        )
         if name == fooled and rate < 1:
             years = int(1 / rate)
-            part = {2: "half", 4: "a quarter", 5: "a fifth"}[years]
             return (
-                f"{said} 1 in {years} years is {part} of a time a year, not {years} times.",
+                f"{said} 1 in {years} years is {PART[years]} of a time a year, not {years} times.",
                 None,
             )
         if cost == max(c for _, c in drawn.values()):
             return f"{said} It costs the most each time, but happens less.", "one-factor"
         if rate == max(r for r, _ in drawn.values()):
             return f"{said} It happens most often, but each time costs less.", "one-factor"
-        return f"{said} Multiply how often by what one time costs.", None
+        return said, None
 
     rows = [(name, _often(drawn[name][0]), _money(drawn[name][1])) for name in names]
     worked = f"{_money(loss[key])} a year"
@@ -324,8 +382,6 @@ SLIPPED = {
     "reverse": "This runs from the lowest rating to the highest.",
     "likelihood": "This ranks by likelihood alone.",
     "impact": "This ranks by impact alone.",
-    "reverse likelihood": "This goes by likelihood alone, least likely first.",
-    "reverse impact": "This goes by impact alone, lightest first.",
 }
 
 
@@ -342,6 +398,14 @@ def _ranking(rng: Random) -> Draft:
         return ", ".join([first, *(name.lower() for name in rest)])
 
     rated = ", ".join(f"{name.lower()} {RATING[2 - i]}" for i, name in enumerate(names))
+
+    def misplaced(order, slip: str) -> str:
+        if slip in SLIPPED:
+            return SLIPPED[slip]
+        early, late = next((a, b) for a, b in zip(order, order[1:]) if a > b)
+        low, high = (f"{names[i].lower()} ({RATING[2 - i]})" for i in (early, late))
+        return f"This puts {low} ahead of {high}."
+
     return Draft(
         stem=[
             *_rated(rng.choice(PLACES), grid, rows),
@@ -352,8 +416,8 @@ def _ranking(rng: Random) -> Draft:
             [
                 (
                     listed(order),
-                    f"{SLIPPED[slip]} The rule gives {rated}.",
-                    None if slip == "reverse" else "one-factor",
+                    f"{misplaced(order, slip)} The rule gives {rated}.",
+                    "one-factor" if slip in ("likelihood", "impact") else None,
                 )
                 for order, slip in wrong
             ],
@@ -375,8 +439,12 @@ def _fix_name(risk: str) -> str:
 
 def _best_fix(rng: Random) -> Draft:
     # Drawn first: which of the three fixes is the answer, or none of them.
+    # Where one is, also its place among the prices and among the yearly losses: were it as a rule
+    # the middle one, no sum would be needed.
     winner = rng.choice((0, 1, 2, None))
-    for _ in range(4000):
+    for attempt in range(6000):
+        if attempt % 600 == 0:  # some pairs of places cannot be had: draw others
+            by_price, by_loss = rng.randrange(3), rng.randrange(3)
         names = rng.sample(FIXABLE, 3)
         drawn = {name: _draw_risk(rng, name) for name in names}
         effect = {name: rng.choice(sorted(EFFECTS)) for name in names}
@@ -407,25 +475,37 @@ def _best_fix(rng: Random) -> Draft:
             or len(set(price.values())) < 3
         ):
             continue
-        # Every wrong fix is one that a shortcut picks.
-        if any(name not in tops.values() for name in names if name != key):
+        if key is None:
+            break
+        # The one fix that stops its risk is no better a guess than the others.
+        whole = [name for name in names if effect[name] == "stops it"]
+        if whole == [key] and rng.random() < 0.5:
             continue
-        # A shortcut should be right about as often as not: two cases in five keep it off the key.
-        if key is not None and rng.random() < 0.5 and tops["removes"] == key:
+        # Nor is the one that removes the most, before its price is taken off.
+        if tops["removes"] == key and rng.random() < 0.6:
             continue
-        break
+        # Nor is the one for what happens most often.
+        if drawn[key][0] == max(rate for rate, _ in drawn.values()) and rng.random() < 0.4:
+            continue
+        if (
+            sorted(names, key=price.get).index(key) == by_price
+            and sorted(names, key=loss.get).index(key) == by_loss
+        ):
+            break
     else:
         raise Reject("no three fixes suit this answer")
 
     def sums(name: str) -> str:
         gain = net[name]
-        end = f"{_money(gain)} ahead" if gain >= 0 else f"{_money(-gain)} behind"
+        if not gain:
+            return f"It removes {_money(removed[name])} a year and costs just as much."
+        end = f"{_money(gain)} ahead" if gain > 0 else f"{_money(-gain)} behind"
         return (
             f"It removes {_money(removed[name])} a year for {_money(price[name])}, "
             f"which leaves the business {end}."
         )
 
-    def why(name: str) -> tuple[str, str]:
+    def why(name: str) -> tuple[str, str | None]:
         if name == tops["removes"]:
             return f"{sums(name)} It removes the most, but the price comes off that.", (
                 "one-factor"
@@ -434,7 +514,10 @@ def _best_fix(rng: Random) -> Draft:
             return f"{sums(name)} The biggest risk does not make its fix the one that pays most.", (
                 "one-factor"
             )
-        return f"{sums(name)} The lowest price says nothing about what it removes.", "one-factor"
+        if name == tops["cheap"]:
+            said = f"{sums(name)} The lowest price says nothing about what it removes."
+            return said, "one-factor"
+        return sums(name), None
 
     if key is None:
         right = (NO_FIX, "Each fix costs more in a year than the loss it removes.")
@@ -455,7 +538,7 @@ def _best_fix(rng: Random) -> Draft:
                 [(name, _often(drawn[name][0]), _money(drawn[name][1])) for name in names],
             ),
             table(
-                ("Fix for", "Price a year", "Effect"),
+                ("Fix for", "Price a year", "Effect on risk"),
                 [(name, _money(price[name]), effect[name]) for name in names],
             ),
             paragraph("Which fix, if any, leaves the business furthest ahead over a year?"),
@@ -507,7 +590,11 @@ def _which_change(rng: Random) -> Draft:
         flat = rng.sample(keep, count)
         right = [] if factor is None else [rng.choice([m for m in lower if m[1] == factor])]
         moves = right + flat
-        if len({cell for cell, _ in moves}) == 3 and {f for _, f in moves} == {0, 1}:
+        if len({cell for cell, _ in moves}) != 3 or {f for _, f in moves} != {0, 1}:
+            continue
+        # A risk rated Low already cannot be lowered: one such row beside a change that works, or
+        # the rule need not be read.
+        if sum(grid[a][b] == 0 for (a, b), _ in flat) <= (2 if factor is None else 1):
             break
     else:
         raise Reject("no three changes fit this rule")
@@ -557,7 +644,7 @@ def risk(rng: Random, level: str) -> Draft:
     # The form is drawn first, so that each takes about half of its level.
     second = rng.random() < 0.5
     if level == "easy":
-        return _one_rating(rng, 0 if second else 2)
+        return _one_rating(rng, rng.choice((0, 2))) if second else _one_loss(rng)
     if level == "medium":
         return (_ranking if second else _largest_loss)(rng)
     return (_which_change if second else _best_fix)(rng)
@@ -570,7 +657,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         risk,
         solvers.risk,
-        est_seconds={"easy": 40, "medium": 65, "hard": 90},
+        est_seconds={"easy": 40, "medium": 65, "hard": 105},
         lo=("2.1.D", "2.1.E"),
         code="1.C",
         author=AUTHOR,

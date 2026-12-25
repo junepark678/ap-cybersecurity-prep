@@ -97,7 +97,7 @@ def _highest(values: dict) -> str | None:
     return ranked[0] if values[ranked[0]] > values[ranked[1]] else None
 
 
-def risk(q: Printed) -> list[str]:
+def risk(q: Printed) -> list[str] | Fraction:
     *before, question = _paragraphs(q)
     (intro,) = before
     if found := re.fullmatch(r"Which risk does this rule rate (High|Low)\?", question):
@@ -116,6 +116,11 @@ def risk(q: Printed) -> list[str]:
             if len(ratings) == len(by_word) and ratings == descending:
                 right.append(identifier)
         return right
+    if question == "What is the expected yearly loss from this risk, in dollars?":
+        _match(r".+ estimates one risk\.", intro)
+        (rows,) = _tables(q, ("Risk", "How often", "Cost each time"))
+        (cells,) = rows.values()
+        return _yearly(*cells)
     if question == "Which risk has the largest expected yearly loss?":
         _match(r".+ estimates four risks\.", intro)
         (rows,) = _tables(q, ("Risk", "How often", "Cost each time"))
@@ -124,7 +129,9 @@ def risk(q: Printed) -> list[str]:
     if question == "Which fix, if any, leaves the business furthest ahead over a year?":
         _match(r".+ can buy one fix\.", intro)
         risks, fixes = _tables(
-            q, ("Risk", "How often", "Cost each time"), ("Fix for", "Price a year", "Effect")
+            q,
+            ("Risk", "How often", "Cost each time"),
+            ("Fix for", "Price a year", "Effect on risk"),
         )
         if set(risks) != set(fixes):
             raise ValueError("each risk has one fix")
