@@ -1128,7 +1128,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "the shed could preserve its winter ice until late summer."}], feedback: "The sentence before ends on the shed, but “them” in the opening is plural, and a shed is not stacked in tiers.", trap: lost-subject}
+        - {id: a, correct: false, content: [{type: paragraph, text: "the shed could preserve its winter ice until late summer."}], feedback: "A shed is where the ice was kept, but “them” in the opening is plural, and a shed is not stacked in tiers.", trap: lost-subject}
         - {id: b, correct: false, content: [{type: paragraph, text: "sawdust kept the blocks from melting until late summer."}], feedback: "The sawdust is what lay between the stacked things, not what was stacked.", trap: lost-subject}
         - {id: c, correct: true, content: [{type: paragraph, text: "the winter’s blocks of ice could last until late summer."}], feedback: "What was stacked in tiers is the blocks, and they are named right after the comma."}
         - {id: d, correct: false, content: [{type: paragraph, text: "it was possible to keep the ice until late summer."}], feedback: "“It” describes nothing, so the opening about stacking has nothing to attach to.", trap: lost-subject}
@@ -1155,8 +1155,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s65
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some cicadas spend almost their whole lives underground, sucking sap from tree roots, and then climb out all at once in their millions. Birds and other hunters gorge for a few weeks but cannot eat them all. The insects’ cycles, ______ thirteen or seventeen years in the best-known groups, both of them prime numbers, may also make it hard for a predator with a shorter cycle to fall into step with them. A child who sees one of the longer broods come out may be nearly grown before its offspring appear."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -1230,17 +1230,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A dragonfly can hover, dart sideways, and even fly backward, partly because it can move each of its four wings separately. A bee’s front and hind wings are hooked together, so a dragonfly’s flight is more versatile than ______."}]
+    passage: [{type: paragraph, text: "A dragonfly spends most of its life under water. By the time one of the larger kinds climbs a reed and unfolds its wings for the first time, it ______ in a pond or stream for a year or more, hunting tadpoles and shedding its skin again and again."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "a bee"}], feedback: "This compares a dragonfly’s flight with a whole insect."}
-        - {id: b, correct: true, content: [{type: paragraph, text: "that of a bee"}], feedback: "The comparison is between two kinds of flight, and “that” stands for “flight.”"}
-        - {id: c, correct: false, content: [{type: paragraph, text: "those of a bee"}], feedback: "“Those” is plural, but the thing compared is “flight.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "a bee is"}], feedback: "This sets the flight against how agile the bee itself is, not against its flying."}
-    explanation: [{type: paragraph, text: "Like is compared with like: a dragonfly’s flight with a bee’s flight, and one singular thing is replaced by “that.”"}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "lives"}], feedback: "A plain present cannot carry a year that is already complete when the wings unfold.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "has lived"}], feedback: "“By the time one ... climbs” is a present habit, and the year under water runs up to that moment, which calls for “has.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had lived"}], feedback: "“Had” measures up to a past moment, but “climbs” and “unfolds” are present.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will live"}], feedback: "This puts the time under water in the future, after the climb.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Find the verbs that set the time: “climbs” and “unfolds.” A span that leads up to a present, repeated moment takes “has” with the past participle."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s70
@@ -1266,17 +1266,17 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A grower on a steep hillside has spent thirty years collecting old apple trees as cuttings from abandoned farms. She labels each with the name the farm family used, even where no book lists it, and she gives cuttings to anyone who promises to plant them. Among the forty kinds now standing in her rows, several of which survive nowhere else and two of which her neighbors remember from childhood, ______ a small, rough-skinned russet that no one has yet managed to name."}]
+    passage: [{type: paragraph, text: "A grower on a steep hillside has spent thirty years collecting old roses as cuttings from abandoned farms. She labels each with the name the farm family used, even where no book lists it, and she gives cuttings to anyone who promises to plant them. Among the forty kinds now standing in her rows, several of which survive nowhere else and two of which her neighbors remember from childhood, ______ a small, pale climber that no one has yet managed to name."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "grows"}], feedback: "The subject follows the verb: it is “a small, rough-skinned russet,” which is singular."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "grow"}], feedback: "The verb seems to answer to the forty kinds, but they are inside the phrase that says where the russet is.", trap: nearest-noun}
-        - {id: c, correct: false, content: [{type: paragraph, text: "have grown"}], feedback: "This too is plural, matching “kinds” or “neighbors” and not the one russet named after the blank.", trap: nearest-noun}
+        - {id: a, correct: true, content: [{type: paragraph, text: "grows"}], feedback: "The subject follows the verb: it is “a small, pale climber,” which is singular."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "grow"}], feedback: "The verb seems to answer to the forty kinds, but they are inside the phrase that says where the climber is.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have grown"}], feedback: "This too is plural, matching “kinds” or “neighbors” and not the one climber named after the blank.", trap: nearest-noun}
         - {id: d, correct: false, content: [{type: paragraph, text: "growing"}], feedback: "With an “-ing” form the sentence has no main verb at all.", trap: missing-verb}
-    explanation: [{type: paragraph, text: "Everything from “Among” to “childhood” says where. Turned round, the sentence reads “A russet grows among the forty kinds,” so the verb is singular."}]
+    explanation: [{type: paragraph, text: "Everything from “Among” to “childhood” says where. Turned round, the sentence reads “A climber grows among the forty kinds,” so the verb is singular."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s72
@@ -1284,7 +1284,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Some bamboos flower only once in many decades, and when a stand does, seeds rain down by the basketful. So many reach the ground that rats gorging on ______ can multiply many times over before turning to farmers’ grain."}]
+    passage: [{type: paragraph, text: "Some bamboos flower only once in many decades, and when a stand does, seeds rain down by the basketful. So many reach the ground that rats gorging on ______ can multiply many times over before turning to farmers’ grain. Villages near such forests have learned to dread a flowering year, because the swarm of rats that follows it can strip fields and storehouses and leave families without enough to eat until the next harvest."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1443,16 +1443,16 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s81
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A young songbird does not hatch knowing the finished song of its kind. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against its memory of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom. Birds raised where they can hear no adult still sing, but what they produce stays thin and odd."}]
+    passage: [{type: paragraph, text: "A young songbird does not hatch knowing how its kind sings. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against what it remembers of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom. Birds raised where they can hear no adult still sing, but what they produce stays thin and odd."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "that"}], feedback: "“That” needs a singular noun. “Memory” is close by, but the young bird’s phrases do not come to match a memory of the tutor.", trap: nearest-noun}
+        - {id: a, correct: false, content: [{type: paragraph, text: "that"}], feedback: "“That” needs a singular noun to stand for, and the things matched are the notes and phrases.", trap: nearest-noun}
         - {id: b, correct: true, content: [{type: paragraph, text: "those"}], feedback: "The thing matched is the tutor’s “notes and phrases,” a plural, so the pronoun that stands for them is “those.”"}
         - {id: c, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“It of the tutor” is not English: a pronoun that takes an “of” phrase is “that” or “those.”"}
         - {id: d, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Them of the tutor” is not English either; the plural that an “of” phrase can follow is “those.”"}
@@ -1518,17 +1518,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "On clear winter nights far to the north, curtains of green light sometimes ______ across the sky for hours. They are made high overhead, where particles streaming from the Sun strike the thin upper air."}]
+    passage: [{type: paragraph, text: "On clear winter nights far to the north, a curtain of shifting green rays sometimes ______ across the sky for hours. It is made high overhead, where particles streaming from the Sun strike the thin upper air."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "ripple"}], feedback: "“Curtains” is plural and needs a main verb, and this is one."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "ripples"}], feedback: "The verb seems to follow “light,” but the subject is “curtains.”", trap: nearest-noun}
-        - {id: c, correct: false, content: [{type: paragraph, text: "rippling"}], feedback: "With an “-ing” form, the curtains are described and never do anything.", trap: missing-verb}
-        - {id: d, correct: false, content: [{type: paragraph, text: "is rippling"}], feedback: "“Is” is singular, but the subject is “curtains.”", trap: nearest-noun}
-    explanation: [{type: paragraph, text: "The subject is “curtains of green light,” headed by “curtains,” and the sentence still needs its verb."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "ripples"}], feedback: "The subject is “a curtain,” which is singular, and this is its main verb."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "ripple"}], feedback: "The verb seems to follow “rays,” but the subject is “a curtain,” and the rays only say what it is made of.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "rippling"}], feedback: "With an “-ing” form, the curtain is described and never does anything.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are rippling"}], feedback: "“Are” is plural, but the subject is the single “curtain.”", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "The subject is “a curtain of shifting green rays,” headed by “curtain,” so the verb is singular."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s86
@@ -1536,17 +1536,17 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Much neon signage is still bent by hand, and the work cannot be hurried: glass that is too cool will not bend, while glass that is too hot slumps under its own weight. The bender softens a stretch of glass tube over a ribbon of flame, lays it at once on a full-size drawing, and coaxes it round the curve of a letter, all the while puffing gently into a rubber hose, ______ the walls of the hot tube from sagging shut at the bend. Cheaper strips of tiny lamps now imitate the look, but many shop owners still ask for the real thing."}]
+    passage: [{type: paragraph, text: "Much neon signage is still bent by hand, and the work cannot be hurried: glass that is too cool will not bend, while glass that is too hot slumps under its own weight. The bender first softens a stretch of glass tube over a ribbon of flame. The small, careful puffs that the bender then blows down a rubber hose, while laying the soft tube on a full-size drawing and coaxing it round the curve of each letter, ______ the walls of the hot glass from sagging shut. Cheaper strips of tiny lamps now imitate the look, but many shop owners still ask for the real thing."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "keeps"}], feedback: "This reads like one more action in the list, but the list closed at “and coaxes,” so nothing joins it on.", trap: missing-verb}
-        - {id: b, correct: false, content: [{type: paragraph, text: "keep"}], feedback: "This would need a plural subject and a joining word, and it has neither.", trap: missing-verb}
-        - {id: c, correct: false, content: [{type: paragraph, text: "kept"}], feedback: "A past verb does not fit the present routine, and nothing joins it to the actions before it.", trap: wrong-time}
-        - {id: d, correct: true, content: [{type: paragraph, text: "keeping"}], feedback: "The series of actions has ended, and this phrase only tells what the puffing does."}
-    explanation: [{type: paragraph, text: "“Softens ..., lays ..., and coaxes” is the complete list of main verbs. What follows the hose describes an effect, so it takes an “-ing” form."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "keeps"}], feedback: "The verb seems to follow “each letter,” but what holds the walls apart is the puffs.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "keeping"}], feedback: "Everything before the blank only describes the puffs, so an “-ing” form leaves them with no main verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to keep"}], feedback: "A “to” form cannot be the main verb of the sentence.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "keep"}], feedback: "The subject is “The small, careful puffs,” which is plural, and this is its main verb."}
+    explanation: [{type: paragraph, text: "Set aside the clause about how the puffs are blown and the description between the commas. What is left is “The puffs keep the walls from sagging.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s87
@@ -1644,7 +1644,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A feature film may need more than a thousand captions, each on the screen for only a few seconds. Writing them is a craft of leaving things out, because an actor can say three sentences in the time a viewer needs to read one. Jokes that turn on the sound of a word are the hardest to keep. Forced to drop perhaps a third of what is said without losing the point of any of it, ______"}]
+    passage: [{type: paragraph, text: "A feature film may need more than a thousand captions, each on the screen for only a few seconds. Writing them is a craft of leaving things out, because quick talk outruns what a viewer can read while still watching the scene. Jokes that turn on the sound of a word are the hardest to keep. Forced to drop perhaps a third of what is said without losing the point of any of it, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1734,17 +1734,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The curved wooden panels that hang above the stage of the concert hall ______ the sound of the orchestra back down to the players, so that they can hear one another."}]
+    passage: [{type: paragraph, text: "The row of curved wooden panels that hangs above the stage of the concert hall ______ the sound of the orchestra back down to the players, so that they can hear one another."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "sends"}], feedback: "The verb seems to follow “hall” or “stage,” but what hangs and sends sound is the panels.", trap: nearest-noun}
+        - {id: a, correct: false, content: [{type: paragraph, text: "send"}], feedback: "The verb seems to follow “panels,” but the subject is the one row.", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "sending"}], feedback: "An “-ing” form leaves the sentence with no main verb.", trap: missing-verb}
-        - {id: c, correct: true, content: [{type: paragraph, text: "send"}], feedback: "The subject is “panels,” which is plural."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "sent"}], feedback: "A past verb speaks of one occasion, while the panels “hang” there and players “can hear” now.", trap: wrong-time}
-    explanation: [{type: paragraph, text: "“That hang above the stage of the concert hall” only says which panels. The panels send."}]
+        - {id: c, correct: true, content: [{type: paragraph, text: "sends"}], feedback: "The subject is “The row,” which is singular."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "sent"}], feedback: "A past verb speaks of one occasion, while the row “hangs” there and players “can hear” now.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "“Of curved wooden panels that hangs above the stage of the concert hall” only says which row. The row sends."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s98
@@ -1770,14 +1770,14 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A crossword’s clues are written only after its grid is full, and a good constructor treats them as a second craft. Beginners often fill a grid with whatever will fit and hope to make up for it afterward. Sharp clues can rescue a grid crowded with dull words, but the reverse does not hold: a solver gets little pleasure from lively words if the path to every one of ______ runs through a flat definition. An editor is likely to send such a puzzle back, asking for hints that make the solver think twice and then smile."}]
+    passage: [{type: paragraph, text: "A crossword’s clues are written only after its grid is full, and a good constructor treats them as a second craft. The lively words that took the constructor a whole evening to fit into the grid, each crossing several others, will give a solver little pleasure if the path to every one of ______ runs through a flat definition."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“The grid” is singular, but there is no “every one of it”; the things reached one at a time are the words.", trap: nearest-noun}
-        - {id: b, correct: true, content: [{type: paragraph, text: "them"}], feedback: "“Every one of” takes a plural, and here it is the “lively words.”"}
+        - {id: b, correct: true, content: [{type: paragraph, text: "them"}], feedback: "“Every one of” takes a plural, and here it is the “lively words” that open the sentence."}
         - {id: c, correct: false, content: [{type: paragraph, text: "whom"}], feedback: "“Whom” is for people and would begin a new clause, but the words to be replaced are words in a grid."}
         - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and nothing follows “of” for it to own."}
     explanation: [{type: paragraph, text: "“Every one of” points to several things, and they are reached through clues: the lively words."}]
@@ -1824,17 +1824,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A glider has no engine, so its pilot hunts for places where warm air is rising. A dark plowed field heats the air above ______ much faster than a green meadow does."}]
+    passage: [{type: paragraph, text: "The continents are never quite still, though no one can feel them move. At this moment, while you read, North America ______ away from Europe at about the speed that a fingernail grows."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "Nothing plural has air above it here: the sentence speaks of one “dark plowed field.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "these"}], feedback: "“These” is plural, while the thing with air above it is one field."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a plural subject form, and the word after “above” cannot be either."}
-        - {id: d, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The air is above the field, one thing, and “it” stands for it."}
-    explanation: [{type: paragraph, text: "The pronoun follows “above” and stands for “a dark plowed field,” which is singular."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "was moving"}], feedback: "“Was” places the movement in the past, but the time named is this moment.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will move"}], feedback: "This puts the movement in the future, though it is happening as you read.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had moved"}], feedback: "“Had” measures up to a past moment, and none is named.", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "is moving"}], feedback: "“At this moment” calls for a verb that shows something going on now."}
+    explanation: [{type: paragraph, text: "The time words are “At this moment, while you read.” The movement is in progress then, which takes “is” with the “-ing” form."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s103
@@ -1857,10 +1857,10 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s104
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Many desert rocks wear a thin, dark, glossy skin, ______ growth is so slow that a line scratched through it may still look fresh after a hundred years. People who pecked pictures into such rocks long ago were cutting through that skin to the paler stone beneath. Wind-blown clay and metals that gather over centuries both seem to play a part in healing such cuts, though not every step is understood. A visitor can sometimes tell which of two neighboring figures is older simply by how dark its lines have become."}]
+    passage: [{type: paragraph, text: "Many desert rocks wear a thin, dark, glossy skin, ______ growth is so slow that a line scratched through it may still look fresh after a hundred years. That is why pictures pecked into such rocks long ago can still be made out."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1914,17 +1914,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A good hand-woven rug feels dense because of how it is built. Tied one at a time around pairs of upright threads and then beaten down tight, ______"}]
+    passage: [{type: paragraph, text: "A band of volunteers is rebuilding an old narrow railway that once ran five miles from a village to a stone quarry. They began at the village end and have managed about half a mile in each of the last four summers. If they keep up that pace, then by the time the line’s hundred and fiftieth anniversary arrives, six summers from now, they ______ track all the way back to the quarry."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "a fine rug may hold hundreds of thousands of knots in all."}], feedback: "The rug is made of the knots; it is not itself tied around pairs of threads.", trap: lost-subject}
-        - {id: b, correct: true, content: [{type: paragraph, text: "the knots of a fine rug may number in the hundreds of thousands."}], feedback: "Knots are what get tied around threads, and they open the main clause."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "weavers may tie hundreds of thousands of knots in one rug."}], feedback: "The weavers do the tying and are not tied around anything.", trap: lost-subject}
-        - {id: d, correct: false, content: [{type: paragraph, text: "it can take a weaver many months to finish a single rug."}], feedback: "“It” stands for no object that could be tied or beaten down.", trap: lost-subject}
-    explanation: [{type: paragraph, text: "What is tied around threads and beaten down? The knots. They must come first after the comma."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "have laid"}], feedback: "This says the whole line is down already, but only about two miles of it are.", trap: wrong-time}
+        - {id: b, correct: true, content: [{type: paragraph, text: "will have laid"}], feedback: "“By the time ... arrives” sets a point in the future by which the work will be finished."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had laid"}], feedback: "“Had” measures up to a past moment, and the anniversary is still to come.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are laying"}], feedback: "This is work going on now, not work that will be complete by a future date.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Two miles are done and six summers remain for the other three. Work to be finished before a future moment takes “will have” with the past participle."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s108
@@ -2073,8 +2073,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s116
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "City ground is largely roofs and pavement, which shed rain almost as fast as it falls. A rain garden is a shallow hollow planted to catch what runs off a roof or a street. Instead of rushing into a drain, the water pools there and soaks away over a day or two, the soil and the matted roots ______ out much of the grit and oil that it picked up on the way. One such garden cannot stop a flood, but dozens along a street can spare the pipes below in an ordinary storm."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -2148,16 +2148,16 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Paper cannot be recycled forever. Each time it is soaked, beaten, and pressed into new sheets, the fibers that give it strength ______ a little shorter, until after several rounds they are too short to hold together well."}]
+    passage: [{type: paragraph, text: "Paper cannot be recycled forever. Each time it is soaked, beaten, and pressed into new sheets, the average length of the fibers that give it strength ______ a little, until after several rounds they are too short to hold together well."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "becomes"}], feedback: "The verb seems to follow “it” or “strength,” but the fibers are what grow shorter.", trap: nearest-noun}
-        - {id: b, correct: false, content: [{type: paragraph, text: "becoming"}], feedback: "An “-ing” form leaves “the fibers” with no main verb.", trap: missing-verb}
-        - {id: c, correct: false, content: [{type: paragraph, text: "is becoming"}], feedback: "“Is” is singular, and the fibers that grow shorter are plural.", trap: nearest-noun}
-        - {id: d, correct: true, content: [{type: paragraph, text: "become"}], feedback: "The subject is “the fibers,” plural, and this is its main verb."}
-    explanation: [{type: paragraph, text: "“That give it strength” only says which fibers. The fibers still need a verb, and it is plural."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "fall"}], feedback: "The verb seems to follow “fibers,” but what falls is their average length.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "falling"}], feedback: "An “-ing” form leaves “the average length” with no main verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have fallen"}], feedback: "“Have” is plural, and the subject is one length.", trap: nearest-noun}
+        - {id: d, correct: true, content: [{type: paragraph, text: "falls"}], feedback: "The subject is “the average length,” which is singular."}
+    explanation: [{type: paragraph, text: "“Of the fibers that give it strength” only says which length. The length still needs a verb, and it is singular."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
