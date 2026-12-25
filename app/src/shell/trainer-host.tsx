@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { Button, Notice, Page, SetPlaceholder, StartScreen, TrainerLayout } from '../screens/trainer';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
@@ -7,8 +8,8 @@ import { fakeEventLog, fakeLearner } from '../trainer/fakes';
 import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerEvent, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
-/** What the Trainer runs on. `index` is null when the build carries no questions. */
-export interface TrainerBackend { index: TrainerIndex | null; log: EventLog; fold: FoldLearner; clock(): number }
+/** What the Trainer runs on. `index` is null when the build carries no questions; `pack` reads one group's questions. */
+export interface TrainerBackend { index: TrainerIndex | null; pack: TrainerPackLoader['pack']; log: EventLog; fold: FoldLearner; clock(): number }
 
 const NOW_TICK_MS = 60_000;
 
@@ -29,11 +30,23 @@ export const foldChoices: FoldLearner = (lines, index) => {
   return state;
 };
 
+let windowLoader: TrainerPackLoader | undefined;
 let windowLog: EventLog | undefined;
-/** One log for the window. It is in memory until the log (#528) and the private store (#537) exist. */
-async function openBackend(): Promise<TrainerBackend> {
+/**
+ * One loader and one log for the window. The log is in memory until the log (#528) and the private store (#537) exist.
+ * A fault in the index other than there being none rejects, and the loader reads the file again when asked again.
+ */
+export async function openBackend(loader: TrainerPackLoader = (windowLoader ??= createTrainerPackLoader())): Promise<TrainerBackend> {
   windowLog ??= fakeEventLog(Date.now, randomHex(8), { name: 'Browser', platform: 'web', app: '0.1.0', tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
-  return { index: (window.APCY_DATA?.['trainer/index'] as TrainerIndex | undefined) ?? null, log: windowLog, fold: foldChoices, clock: Date.now };
+  let index: TrainerIndex | null = null;
+  try {
+    const read = await loader.index();
+    if (read.packs.length) index = read;
+  } catch (error) {
+    // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
+    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
+  }
+  return { index, pack: loader.pack, log: windowLog, fold: foldChoices, clock: Date.now };
 }
 
 /**

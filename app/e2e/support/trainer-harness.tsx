@@ -39,6 +39,7 @@ render(params.has('sample') ? sample : <TrainerHost nav={nav} open={async () => 
   if (control.refuseToOpen) throw new Error('refused');
   return {
     index, log, clock: () => now,
+    pack: () => Promise.reject(new Error('the harness has no packs')),
     fold: lines => {
       const { prefs, openSets } = foldChoices(lines, index);
       const written = lines.some(({ type }) => type === 'prefs');
