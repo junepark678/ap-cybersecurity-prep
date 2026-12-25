@@ -107,3 +107,13 @@ reviews:
   agrees: true
   note: 'level: easy; deciding fact: meter 14 reports a changed value; wording issue: none.'
   ruling: null
+- item: cy-3-1-s11
+  rev: 1
+  hash: 9cff1cf79868e469a335772509936a0848b674fdc0931b1974d92531aca8f0c6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; high needs easy exploitation and serious harm, while the boat shed is hard to
+    exploit; wording is clear.'
+  ruling: null

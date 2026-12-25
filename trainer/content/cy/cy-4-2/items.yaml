@@ -557,8 +557,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: No change, since the leaked one was replaced
-      feedback: Replacing it was right, but it says nothing about whether the settings meet the standard.
+        text: No change, since nothing was exposed
+      feedback: One password did leak last month. It was replaced that day, as the standard asks, so the leak calls
+        for nothing more.
       trap: wrong-setting
     - id: c
       correct: true

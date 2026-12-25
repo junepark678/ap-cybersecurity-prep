@@ -69,3 +69,33 @@ reviews:
   agrees: true
   note: 'level: medium; remote help is both listening and allowed by the firewall; no unclear wording.'
   ruling: null
+- item: cy-4-1-s07
+  rev: 1
+  hash: 60ca67584d198e73cc93a54425cdd1e19eeaffeb9fdc22e9f98627649b22b6ce
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the program spreads from PC to PC and encrypts files for payment, which fits a
+    worm carrying ransomware; the scenario is clear.'
+  ruling: null
+- item: cy-4-1-s08
+  rev: 1
+  hash: c2141939011e4ea5817426ae2da5495e00f29c634fc1c61f845eb9955bbf97fd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a rootkit can hide a disk resident program from ordinary system views; the clean
+    USB scan exposes it.'
+  ruling: null
+- item: cy-4-1-s10
+  rev: 1
+  hash: 17e53762b107e28599bc5a205571bed09322e2029e9852b3ab26e2c46d08ef56
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the payroll PC is difficult to attack but would plausibly cause serious harm, so
+    it has only one high-risk condition; harm to payroll is implied rather than stated explicitly.'
+  ruling: null

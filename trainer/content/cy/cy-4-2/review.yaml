@@ -59,3 +59,33 @@ reviews:
   note: 'level: medium; one failed attempt per account is below the four-failure lockout threshold; no
     unclear wording.'
   ruling: null
+- item: cy-4-2-s01
+  rev: 1
+  hash: b77bc131b56c0c75be96be4b41f222986cb79f73df8dbe51587624e28de229f3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; account lockout stops repeated guesses after the configured failure count; wording
+    is clear.'
+  ruling: null
+- item: cy-4-2-s08
+  rev: 1
+  hash: 09c58d08eceeffec09e6ba78bc278d18c4cd22055f24a0feaf68ed1b428f990c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; refusing non-office source addresses blocks the remote intruder, who has both
+    credentials; the other setups accept the supplied factors.'
+  ruling: null
+- item: cy-4-2-s09
+  rev: 1
+  hash: 02ac6ea80b941e4fc033ba8142a31904394a6b817871d3b79873ef41e9f7afcc
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; identical salted SHA-256 digests normally indicate the same password with the
+    same salt; a cryptographic collision is theoretically possible but not a practical competing explanation.'
+  ruling: null

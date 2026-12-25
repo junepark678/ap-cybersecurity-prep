@@ -91,3 +91,23 @@ reviews:
   note: 'level: hard; deciding fact: the site needs access only to 10.63.20.8, while rule 2 permits connections
     to the whole /24; wording issue: none.'
   ruling: null
+- item: cy-3-3-s04
+  rev: 1
+  hash: a92e3d35d51ff626dbf3fc81f3ce9d2f53d49d7d97aa669b9a345f28b6ae43b1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; after address spoofing, tablet and register appeared to share the register subnet
+    on one VLAN, so switching bypassed the router; wording is clear.'
+  ruling: null
+- item: cy-3-3-s10
+  rev: 1
+  hash: 51227d79a50a176a540561d5b5aa48f527e26a5e3c5ac81965386df179200e2a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; blocking office to shop stops the path at office-2 and spares the register, stock
+    PC and both scanners; the stated trail makes this unambiguous.'
+  ruling: null

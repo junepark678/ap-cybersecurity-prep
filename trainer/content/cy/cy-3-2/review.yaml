@@ -70,3 +70,44 @@ reviews:
   note: 'level: medium; deciding fact: split tunneling sends some traffic outside the VPN; wording issue:
     none.'
   ruling: null
+- item: cy-3-2-s01
+  rev: 1
+  hash: 702394b7f338f5d638193853e00aeeb9a3248dd185f91246fb4217d3d0d00a05
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; disabling unused switch ports blocks an unauthorized wired connection; the scenario
+    is clear.'
+  ruling: null
+- item: cy-3-2-s09
+  rev: 1
+  hash: 2b63fc16114b76de617d0b52ed5dbfe896ab21437a0507aa14f5a59da3b7cc66
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; beacon hiding and address filtering do not stop passive capture of encrypted radio
+    frames; the passphrase is needed to decrypt them.'
+  ruling: null
+- item: cy-3-2-s10
+  rev: 1
+  hash: b9c610e382c5902e297885ff976e8440ed1d764d286c0f34750d5b8bd7ca640a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the same address appears at both access points in each logged second, supporting
+    simultaneous address use; log timestamp precision is unstated, so rapid roaming could resemble this
+    record.'
+  ruling: null
+- item: cy-3-2-s11
+  rev: 1
+  hash: 601b3820828d6fcdd955e7b3e045bf84509256df66396665c2e447579677624f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; a guest phone reached the staff register, crossing the required separation; the
+    evidence is clear.'
+  ruling: null

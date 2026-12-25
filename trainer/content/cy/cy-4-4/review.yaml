@@ -71,3 +71,33 @@ reviews:
   note: 'level: medium; the known laptop VPN exits through the listed foreign address, explaining the
     second successful sign-in; no unclear wording.'
   ruling: null
+- item: cy-4-4-s02
+  rev: 1
+  hash: 28d1a62dece044186ee4d6aee368e6bae3db026f7212b8e06b38ed64077af8f2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; anomaly-based detection can identify behavior not represented by known signatures,
+    so switching gives up that advantage; the question is clear.'
+  ruling: null
+- item: cy-4-4-s06
+  rev: 1
+  hash: e306ba996d121f6d2a3d0c8c952f9a93de83b65a41171e24adcc48bd3b6300a4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; EDR provides endpoint monitoring and shared visibility across PCs for the technician;
+    wording is clear.'
+  ruling: null
+- item: cy-4-4-s09
+  rev: 1
+  hash: 5e95358c8f389072f7a6032d1b0a8c6eb79587bebd796921bd64fd1d4f010d3f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the program ran under the account after sign-out despite no later sign-in, task
+    or service; the log supports unlogged account use, not a malware classification.'
+  ruling: null

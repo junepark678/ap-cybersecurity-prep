@@ -81,3 +81,23 @@ reviews:
   note: 'level: medium; deciding fact: channel noise coincides with microwave use and wired devices are
     unaffected; wording issue: none.'
   ruling: null
+- item: cy-3-5-s09
+  rev: 1
+  hash: 93280050211096386c8b0813f65cc1f357af91dab4d132f2862d2abd902914ba
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; both anomaly alerts and signature matches appear after the change, indicating
+    anomaly checks were added; the evidence is clear.'
+  ruling: null
+- item: cy-3-5-s10
+  rev: 1
+  hash: 76e7c0ee0686364df6b6c1f824831afb4c04c36ef97eef2ee2b9be0fdee911d6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the ticket printer port suddenly learns 1,210 addresses, an implausible jump for
+    that endpoint and a flooding pattern; the table is clear.'
+  ruling: null
