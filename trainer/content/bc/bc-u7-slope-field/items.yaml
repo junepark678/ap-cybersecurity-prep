@@ -494,3 +494,1221 @@ items:
         tex: '(4, -1): \quad \frac{dy}{dx} = -3 < 0, \quad \frac{d^{2}y}{dx^{2}} = 5 > 0'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u7_slope_field:s17'}
+  - id: bc-u7-slope-field-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-h.svg
+      sha256: 3f3498397ce59f563710bed0f7f0c95e180596abf5bbae9b6c4b75c887421b23
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: −3/2, −1, −1/2, 0, 1/2, 1, 3/2; at y = 2: 0, 0, 0, 0, 0, 0, 0; at y = 1: 3/2, 1, 1/2, 0, −1/2, −1, −3/2; at y = 0: 3, 2, 1, 0, −1, −2, −3; at y = −1: 9/2, 3, 3/2, 0, −3/2, −3, −9/2; at y = −2: 6, 4, 2, 0, −2, −4, −6; at y = −3: 15/2, 5, 5/2, 0, −5/2, −5, −15/2.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: Which of these is a constant solution of the equation?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = 2
+        feedback: Every segment on the row \(y = 2\) is flat, so the horizontal line follows the field.
+      - id: b
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: x = 0
+        feedback: This column of segments is flat, but a solution gives \(y\) for each \(x\). A constant solution is a row.
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: y = 0
+        feedback: On the row \(y = 0\) only one segment is flat.
+      - id: d
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: x = 2
+        feedback: A constant solution has the form \(y = c\), and \(x = 2\) is not flat.
+    explanation:
+    - type: paragraph
+      text: A constant solution is a whole row of flat segments, here \(y = 2\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s18
+  - id: bc-u7-slope-field-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-i.svg
+      sha256: 7a00e88fe7d314ec3be5cc6170e4fb513034ba0ee36c747d59ee6cb6f432a446
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 5/4, 0, −3/4, −1, −3/4, 0, 5/4; at y = 2: 5/4, 0, −3/4, −1, −3/4, 0, 5/4; at y = 1: 5/4, 0, −3/4, −1, −3/4, 0, 5/4; at y = 0: 5/4, 0, −3/4, −1, −3/4, 0, 5/4; at y = −1: 5/4, 0, −3/4, −1, −3/4, 0, 5/4; at y = −2: 5/4, 0, −3/4, −1, −3/4, 0, 5/4; at y = −3: 5/4, 0, −3/4, −1, −3/4, 0, 5/4.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: Which describes how \(F\) depends on \(x\) and \(y\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(F\) depends on \(x\) only.
+        feedback: All segments in one column are parallel, and the columns differ.
+      - id: b
+        correct: false
+        trap: xy-swap
+        content:
+        - type: paragraph
+          text: \(F\) depends on \(y\) only.
+        feedback: Then the segments along each row would be parallel. They are not.
+      - id: c
+        correct: false
+        trap: xy-swap
+        content:
+        - type: paragraph
+          text: \(F\) depends on both \(x\) and \(y\).
+        feedback: Moving up a column changes nothing, so y does not enter.
+      - id: d
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: \(F\) has one value at every point.
+        feedback: The segments of different columns have different slopes.
+    explanation:
+    - type: paragraph
+      text: The slope changes from column to column and stays the same up each column.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s19
+  - id: bc-u7-slope-field-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A slope field is drawn for \(\frac{dy}{dx} = \frac{x - 2}{y + 1}\), with no segment where the right side is not defined.
+    - type: paragraph
+      text: On which line are segments missing?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = -1
+        feedback: There the bottom is 0.
+      - id: b
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: x = 2
+        feedback: There the top is 0, so the segments are flat, not missing.
+      - id: c
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: y = 1
+        feedback: \(y + 1 = 0\) gives \(y = -1\).
+      - id: d
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: x = -1
+        feedback: The bottom holds \(y\), so the missing segments form a row.
+    explanation:
+    - type: paragraph
+      text: 'A quotient is not defined where its bottom is 0: \(y + 1 = 0\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s20
+  - id: bc-u7-slope-field-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the slope field of \(\frac{dy}{dx} = 2x + y\), which of these points has a segment parallel to the one at \((1, 3)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (4, -3)
+        feedback: The slope is \(8 - 3 = 5\) here and \(2 + 3 = 5\) there.
+      - id: b
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: (3, 1)
+        feedback: This is \((1, 3)\) with \(x\) and \(y\) exchanged, where the slope is 7.
+      - id: c
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: (-1, -3)
+        feedback: 'The slope is \(-5\) here: as steep, but falling.'
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (2, 2)
+        feedback: \(x + y\) is 4 at both points, but the slope is \(2x + y\), which is 6 here.
+    explanation:
+    - type: paragraph
+      text: Parallel segments have equal slopes. At \((1, 3)\) it is 5, and \(2 \cdot 4 - 3 = 5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s21
+  - id: bc-u7-slope-field-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the slope field of \(\frac{dy}{dx} = y - 4x\), one segment on the row \(y = 6\) is horizontal.
+    - type: paragraph
+      text: At what value of \(x\) is it? Give a fraction or a decimal.
+    answer:
+      kind: numeric
+      accept:
+      - '1.5'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '24'
+        trap: xy-swap
+        feedback: This puts 6 in for \(x\). The row \(y = 6\) fixes \(y\).
+      - value: '-1.5'
+        trap: sign-region
+        feedback: \(6 - 4x = 0\) gives a positive \(x\).
+    explanation:
+    - type: paragraph
+      text: A segment is horizontal where the slope is 0.
+    - type: math-display
+      tex: 6 - 4x = 0 \Rightarrow x = 1.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s22
+  - id: bc-u7-slope-field-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-j.svg
+      sha256: 7fc979b319ff3dcdbb33ff6a401293699162aae7eca8405f70bbc1d9a5f69f64
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 9/2, 7/2, 5/2, 3/2, 1/2, −1/2, −3/2; at y = 2: 4, 3, 2, 1, 0, −1, −2; at y = 1: 7/2, 5/2, 3/2, 1/2, −1/2, −3/2, −5/2; at y = 0: 3, 2, 1, 0, −1, −2, −3; at y = −1: 5/2, 3/2, 1/2, −1/2, −3/2, −5/2, −7/2; at y = −2: 2, 1, 0, −1, −2, −3, −4; at y = −3: 3/2, 1/2, −1/2, −3/2, −5/2, −7/2, −9/2.'
+      caption: A slope field.
+    - type: paragraph
+      text: In the field shown, at which of these points is the segment steepest?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (3, -2)
+        feedback: It falls with slope −4, farther from flat than the others.
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: (-2, 3)
+        feedback: This one rises steeply, with slope 7/2, but the falling one with slope −4 is steeper.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (3, 3)
+        feedback: This one falls with slope −3/2 only.
+      - id: d
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: (-3, -3)
+        feedback: This one rises with slope 3/2 only. Distance from the origin does not give steepness.
+    explanation:
+    - type: paragraph
+      text: Steepness is the size of the slope, whichever way the segment leans.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s23
+  - id: bc-u7-slope-field-s24
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which describes all the points at which the slope field of \(\frac{dy}{dx} = (y - 2)(x + 3)\) has horizontal segments?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The lines \(y = 2\) and \(x = -3\)
+        feedback: Each factor can be 0 by itself.
+      - id: b
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: The line \(y = 2\) only
+        feedback: The factor \(x + 3\) gives flat segments too.
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: The point \((-3, 2)\) only
+        feedback: A product is 0 when either factor is 0, not only when both are.
+      - id: d
+        correct: false
+        trap: sign-region
+        content:
+        - type: paragraph
+          text: The lines \(y = -2\) and \(x = 3\)
+        feedback: \(y - 2 = 0\) gives \(y = 2\), and \(x + 3 = 0\) gives \(x = -3\).
+    explanation:
+    - type: paragraph
+      text: The product is 0 where \(y = 2\) or where \(x = -3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s24
+  - id: bc-u7-slope-field-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-k.svg
+      sha256: 80f49f42c6c49d73ca0e4d70befc1ae30612785c1f056c867e7ce193a7a5330c
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 0, 1/2, 1, 3/2, 2, 5/2, 3; at y = 2: −1/2, 0, 1/2, 1, 3/2, 2, 5/2; at y = 1: −1, −1/2, 0, 1/2, 1, 3/2, 2; at y = 0: −3/2, −1, −1/2, 0, 1/2, 1, 3/2; at y = −1: −2, −3/2, −1, −1/2, 0, 1/2, 1; at y = −2: −5/2, −2, −3/2, −1, −1/2, 0, 1/2; at y = −3: −3, −5/2, −2, −3/2, −1, −1/2, 0.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: Which shows that \(F\) cannot be a function \(g(x)\) of \(x\) alone?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Segments in one column have different slopes.
+        feedback: In a column \(x\) is fixed, so \(g(x)\) would give one slope.
+      - id: b
+        correct: false
+        trap: xy-swap
+        content:
+        - type: paragraph
+          text: Segments in one row have different slopes.
+        feedback: This rules out a function of \(y\) alone. A function of \(x\) changes along a row.
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: Some of the segments are horizontal.
+        feedback: \(g(x)\) can be 0 at some values of \(x\).
+      - id: d
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: Some of the segments rise and others fall.
+        feedback: \(g(x)\) can be positive for some \(x\) and negative for others.
+    explanation:
+    - type: paragraph
+      text: If \(F = g(x)\), every column shows one slope.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u7-slope-field-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Consider the solutions of \(\frac{dy}{dx} = x^{2} + y^{2} + 1\).
+    - type: paragraph
+      text: Which shows that no solution has a relative maximum?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The right side is never 0, so no solution has a horizontal tangent.
+        feedback: A relative maximum of a solution needs a slope of 0.
+      - id: b
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: The right side is positive at \((0, 0)\), so the solution through that point is increasing there.
+        feedback: One point says nothing about the other solutions.
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: The right side grows as \(x\) moves away from 0, so solutions get steeper.
+        feedback: How steep a solution gets does not say whether it can turn.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The right side is the same at \((x, y)\) and \((-x, -y)\), so the field has a symmetry.
+        feedback: A field with this symmetry can have solutions with maximums.
+    explanation:
+    - type: paragraph
+      text: \(x^{2} + y^{2} + 1 \ge 1\), so every solution rises everywhere.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u7-slope-field-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-l.svg
+      sha256: 330595fb5ad8e270ceaa8077437595a0a925529c76a905ada7e1c8021e0c1501
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 5/2, 5/2, 5/2, 5/2, 5/2, 5/2, 5/2; at y = 2: 1, 1, 1, 1, 1, 1, 1; at y = 1: 0, 0, 0, 0, 0, 0, 0; at y = 0: −1/2, −1/2, −1/2, −1/2, −1/2, −1/2, −1/2; at y = −1: −1/2, −1/2, −1/2, −1/2, −1/2, −1/2, −1/2; at y = −2: 0, 0, 0, 0, 0, 0, 0; at y = −3: 1, 1, 1, 1, 1, 1, 1.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: Which describes all values of \(y(0)\) for which the solution increases without bound?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y(0) > 1
+        feedback: Above the flat row \(y = 1\) the segments rise more and more steeply.
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: y(0) > -2
+        feedback: Between \(-2\) and 1 the segments fall.
+      - id: c
+        correct: false
+        trap: follow-point
+        content:
+        - type: math-inline
+          tex: y(0) < -2
+        feedback: From below \(-2\) a solution rises, but only toward \(-2\).
+      - id: d
+        correct: false
+        trap: follow-point
+        content:
+        - type: math-inline
+          tex: y(0) < -2 \text{ or } y(0) > 1
+        feedback: Solutions rise in both, but those below \(-2\) level off at \(-2\).
+    explanation:
+    - type: paragraph
+      text: Only above \(y = 1\) is there no flat row to stop the rise.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s27
+  - id: bc-u7-slope-field-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives slopes of some segments of a slope field.
+    - type: table
+      columns:
+      - point
+      - slope
+      rows:
+      - - \((0, 2)\)
+        - '2'
+      - - \((1, 2)\)
+        - '1'
+      - - \((2, 2)\)
+        - '0'
+      - - \((2, 1)\)
+        - −1
+    - type: paragraph
+      text: Which differential equation fits every row?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = y - x
+        feedback: It gives 2, 1, 0 and −1.
+      - id: b
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = 2 - x
+        feedback: This fits the row y = 2, but at (2, 1) it gives 0.
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = \frac{y(2 - x)}{2}
+        feedback: This fits the first three rows, but at (2, 1) it gives 0.
+      - id: d
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = \frac{y(y - x)}{2}
+        feedback: This fits the first three rows, but at (2, 1) it gives −1/2.
+    explanation:
+    - type: paragraph
+      text: 'Three of the points lie on \(y = 2\). The fourth separates the equations: \(1 - 2 = -1\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s28
+  - id: bc-u7-slope-field-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In which equation's slope field are all the segments along each line \(y = x + c\) parallel to one another?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = (x - y)^{2}
+        feedback: On \(y = x + c\) the slope is \(c^{2}\).
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = x + y
+        feedback: On \(y = x + c\) this is \(2x + c\), which changes along the line.
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = x^{2} - y^{2}
+        feedback: This is constant on \(y = x\), but not on \(y = x + 1\).
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = xy
+        feedback: On \(y = x + c\) this is \(x(x + c)\), which changes along the line.
+    explanation:
+    - type: paragraph
+      text: On \(y = x + c\) the difference \(x - y\) is always \(-c\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s29
+  - id: bc-u7-slope-field-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-e.svg
+      sha256: 056ac9d244ef68d6fefe903ba0886edf66a2c9de53586a76b427f4c570ce43c4
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: −9/2, −3, −3/2, 0, 3/2, 3, 9/2; at y = 2: −3, −2, −1, 0, 1, 2, 3; at y = 1: −3/2, −1, −1/2, 0, 1/2, 1, 3/2; at y = 0: 0, 0, 0, 0, 0, 0, 0; at y = −1: 3/2, 1, 1/2, 0, −1/2, −1, −3/2; at y = −2: 3, 2, 1, 0, −1, −2, −3; at y = −3: 9/2, 3, 3/2, 0, −3/2, −3, −9/2.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = \frac{xy}{2}\) is shown. At which of these points does the solution through it have a relative minimum?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (0, 2)
+        feedback: The segments fall to its left and rise to its right.
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: (0, -2)
+        feedback: 'The segments rise to its left and fall to its right: a relative maximum.'
+      - id: c
+        correct: false
+        trap: follow-point
+        content:
+        - type: math-inline
+          tex: (2, 0)
+        feedback: The solution here is the constant \(y = 0\), flat on both sides.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (2, 2)
+        feedback: The segment there has slope 2, so the solution is still rising.
+    explanation:
+    - type: paragraph
+      text: Look for a flat segment with falling ones before it and rising ones after it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s30
+  - id: bc-u7-slope-field-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Take each point \((x, y)\) with \(x\) and \(y\) integers from \(-3\) to \(3\), and give it the slope that \(\frac{dy}{dx} = (x - 1)(y + 2)\) assigns.
+    - type: paragraph
+      text: How many of these slopes are positive?
+    answer:
+      kind: numeric
+      accept:
+      - '14'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '10'
+        trap: sign-region
+        feedback: This counts where both factors are positive. Two negative factors give a positive slope too.
+      - value: '22'
+        trap: sign-region
+        feedback: These are the segments that fall.
+    explanation:
+    - type: paragraph
+      text: 'Both factors positive: \(x = 2, 3\) and \(y = -1\) to 3. Both negative: \(x = -3\) to 0 and \(y = -3\).'
+    - type: math-display
+      tex: 2 \cdot 5 + 4 \cdot 1 = 14
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s31
+  - id: bc-u7-slope-field-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-m.svg
+      sha256: af32456710005ce61a0c39323df361e38cdf4dfd9c962efa908e61ef9433370d
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 3, 1/2, −1, −3/2, −1, 1/2, 3; at y = 2: 7/2, 1, −1/2, −1, −1/2, 1, 7/2; at y = 1: 4, 3/2, 0, −1/2, 0, 3/2, 4; at y = 0: 9/2, 2, 1/2, 0, 1/2, 2, 9/2; at y = −1: 5, 5/2, 1, 1/2, 1, 5/2, 5; at y = −2: 11/2, 3, 3/2, 1, 3/2, 3, 11/2; at y = −3: 6, 7/2, 2, 3/2, 2, 7/2, 6.'
+      caption: A slope field.
+    - type: paragraph
+      text: The segments drawn here all come from one rule.
+    - type: paragraph
+      text: Which of these is the rule?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = \frac{x^{2} - y}{2}
+        feedback: The segments are flat on \(y = x^{2}\) and rise below it.
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = \frac{y - x^{2}}{2}
+        feedback: This is flat on \(y = x^{2}\) too, but it makes the segments below the parabola fall.
+      - id: c
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = \frac{x - y^{2}}{2}
+        feedback: This is flat on \(x = y^{2}\). At \((-1, 1)\) the field is flat.
+      - id: d
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: \frac{dy}{dx} = \frac{y^{2} - x}{2}
+        feedback: This is flat on \(x = y^{2}\). At \((-1, 1)\) the field is flat.
+    explanation:
+    - type: paragraph
+      text: The flat segments lie on \(y = x^{2}\), and a point under it, such as \((2, 0)\), has a rising segment.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s32
+  - id: bc-u7-slope-field-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-n.svg
+      sha256: 6f7b404da5ce70f4468b6e763edda3d18d588103e625f0f322eca9a8d1ac7601
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: −4, −3/2, 0, 1/2, 0, −3/2, −4; at y = 2: −4, −3/2, 0, 1/2, 0, −3/2, −4; at y = 1: −4, −3/2, 0, 1/2, 0, −3/2, −4; at y = 0: −4, −3/2, 0, 1/2, 0, −3/2, −4; at y = −1: −4, −3/2, 0, 1/2, 0, −3/2, −4; at y = −2: −4, −3/2, 0, 1/2, 0, −3/2, −4; at y = −3: −4, −3/2, 0, 1/2, 0, −3/2, −4.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: At which of these values of \(x\) does the solution through \((0, 0)\) have a relative maximum?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: x = 1
+        feedback: The segments rise in the columns before 1 and fall after it.
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: x = -1
+        feedback: 'The segments fall before this column and rise after it: a relative minimum.'
+      - id: c
+        correct: false
+        trap: follow-point
+        content:
+        - type: math-inline
+          tex: x = 0
+        feedback: The solution rises fastest here, so it goes on rising.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: x = 3
+        feedback: The segments here fall steeply, so the solution is still going down.
+    explanation:
+    - type: paragraph
+      text: 'Follow the solution: it turns from rising to falling in the flat column \(x = 1\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s33
+  - id: bc-u7-slope-field-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Consider the solutions of \(\frac{dy}{dx} = x - y^{2}\).
+    - type: paragraph
+      text: Which is true at every point where a solution has a horizontal tangent?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The solution has a relative minimum there.
+        feedback: There \(\frac{d^{2}y}{dx^{2}} = 1 - 2y\frac{dy}{dx} = 1\), which is positive.
+      - id: b
+        correct: false
+        trap: sign-region
+        content:
+        - type: paragraph
+          text: The solution has a relative maximum there.
+        feedback: \(\frac{d^{2}y}{dx^{2}} = 1 - 2y\frac{dy}{dx}\) is 1 there, not negative.
+      - id: c
+        correct: false
+        trap: sign-region
+        content:
+        - type: paragraph
+          text: It has a minimum there if \(y < 0\) and a maximum if \(y > 0\).
+        feedback: The sign of \(y\) stands in front of \(\frac{dy}{dx}\), which is 0 there.
+      - id: d
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: The solution has no relative extreme there.
+        feedback: The second derivative is not 0 there, so the point is an extreme.
+    explanation:
+    - type: paragraph
+      text: Differentiate once more and put in \(\frac{dy}{dx} = 0\).
+    - type: math-display
+      tex: \frac{d^{2}y}{dx^{2}} = 1 - 2y\frac{dy}{dx} = 1
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s34
+  - id: bc-u7-slope-field-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-o.svg
+      sha256: a42156f533ebbc591e0562536fda1e4e5a0778f6ba49360e6fbf85d8df62b2b3
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4; at y = 2: 0, 0, 0, 0, 0, 0, 0; at y = 1: −3/4, −3/4, −3/4, −3/4, −3/4, −3/4, −3/4; at y = 0: −1, −1, −1, −1, −1, −1, −1; at y = −1: −3/4, −3/4, −3/4, −3/4, −3/4, −3/4, −3/4; at y = −2: 0, 0, 0, 0, 0, 0, 0; at y = −3: 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: A solution has \(y(0) = c\). Which describes all values of \(c\) for which its graph is concave up near \(x = 0\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: -2 < c < 0 \text{ or } c > 2
+        feedback: In these ranges the slope grows as the solution moves along.
+      - id: b
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: c > 2
+        feedback: 'Between \(-2\) and 0 counts too: there the solution falls, less and less steeply.'
+      - id: c
+        correct: false
+        trap: one-feature
+        content:
+        - type: math-inline
+          tex: c < -2 \text{ or } c > 2
+        feedback: These are the starts from which the solution increases. The bend asks how the slope changes.
+      - id: d
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: c < -2 \text{ or } 0 < c < 2
+        feedback: These are the starts from which the graph is concave down.
+    explanation:
+    - type: paragraph
+      text: Follow the slope along the solution. Above 2 it rises into steeper slopes. Between \(-2\) and 0 it falls toward the flat row, where the negative slopes come back to 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s35
+  - id: bc-u7-slope-field-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-p.svg
+      sha256: 8ed77176761b928c3fb9e818c15adf911de193c0ba95353dc66f2b6e7e31bdf8
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 2, 2, 2, 2, 2, 2, 2; at y = 2: 3/2, 3/2, 3/2, 3/2, 3/2, 3/2, 3/2; at y = 1: 1, 1, 1, 1, 1, 1, 1; at y = 0: 1/2, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2; at y = −1: 0, 0, 0, 0, 0, 0, 0; at y = −2: −1/2, −1/2, −1/2, −1/2, −1/2, −1/2, −1/2; at y = −3: −1, −1, −1, −1, −1, −1, −1.'
+      caption: A slope field.
+    - type: paragraph
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+    - type: paragraph
+      text: If \(y = f(x)\) is a solution, which of these is certainly a solution too?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = f(x + 2)
+        feedback: The slopes are the same along each row, so a curve moved sideways still follows them.
+      - id: b
+        correct: false
+        trap: xy-swap
+        content:
+        - type: math-inline
+          tex: y = f(x) + 2
+        feedback: Moving a curve up puts it on rows with other slopes.
+      - id: c
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: y = f(-x)
+        feedback: Turning a curve left to right changes the sign of its slopes, but the rows do not.
+      - id: d
+        correct: false
+        trap: sign-region
+        content:
+        - type: math-inline
+          tex: y = -f(x)
+        feedback: This turns the curve upside down about \(y = 0\), and the flat row is at \(y = -1\).
+    explanation:
+    - type: paragraph
+      text: 'The field does not depend on \(x\): every row has one slope.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s36
+  - id: bc-u7-slope-field-s37
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Every solution of \(\frac{dy}{dx} = 4x - 2y\) comes closer and closer to one straight line as \(x\) increases.
+    - type: paragraph
+      text: What is the \(y\)-intercept of that line?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '0'
+        trap: one-feature
+        feedback: This takes the line \(y = 2x\), where the segments are flat. A line with slope 2 cannot run along flat segments.
+      - value: '2'
+        feedback: This is the slope of the line.
+    explanation:
+    - type: paragraph
+      text: The line is a solution \(y = mx + q\), so \(m = 4x - 2mx - 2q\) for every \(x\).
+    - type: math-display
+      tex: m = 2, \quad 2 = -2q \Rightarrow q = -1
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s37
+  - id: bc-u7-slope-field-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(y\) be the solution of \(\frac{dy}{dx} = (2 - y)\left(x^{2} + 1\right)\) with \(y(0) = 1\).
+    - type: paragraph
+      text: Which shows that \(y < 2\) for every \(x\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(y = 2\) is itself a solution, and two solutions of this equation do not cross.
+        feedback: A solution that starts below the line y = 2 cannot reach it.
+      - id: b
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: \(\frac{dy}{dx}\) is positive at \((0, 1)\), so the solution increases there.
+        feedback: A rising solution could pass 2, if nothing held it back.
+      - id: c
+        correct: false
+        trap: follow-point
+        content:
+        - type: paragraph
+          text: In each column the segments get flatter as \(y\) goes from 1 to 2.
+        feedback: A slope can shrink and stay large enough to carry a curve past a level.
+      - id: d
+        correct: false
+        trap: one-feature
+        content:
+        - type: paragraph
+          text: \(\frac{d^{2}y}{dx^{2}}\) is negative at \((0, 1)\), so the graph bends downward there.
+        feedback: The bend at one point says nothing about larger x.
+    explanation:
+    - type: paragraph
+      text: The constant \(y = 2\) solves the equation, and solutions cannot cross it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u7-slope-field-s39
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A slope field belongs to \(\frac{dy}{dx} = ax + by\), where \(a\) and \(b\) are constants.
+    - type: table
+      columns:
+      - point
+      - slope
+      rows:
+      - - \((1, 1)\)
+        - '1'
+      - - \((2, 1)\)
+        - '3'
+    - type: paragraph
+      text: What is \(\frac{d^{2}y}{dx^{2}}\) on the solution through \((3, 1)\), at that point?
+    answer:
+      kind: numeric
+      accept:
+      - '-3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        trap: one-feature
+        feedback: This is \(a\). The term \(by\) has the derivative \(b\frac{dy}{dx}\).
+      - value: '7'
+        trap: sign-region
+        feedback: \(b = -1\), so the second term is subtracted.
+      - value: '5'
+        feedback: This is the slope at \((3, 1)\). Differentiate the equation once more.
+    explanation:
+    - type: paragraph
+      text: The rows give \(a + b = 1\) and \(2a + b = 3\), so \(a = 2\), \(b = -1\).
+    - type: paragraph
+      text: At \((3, 1)\) the slope is 5.
+    - type: math-display
+      tex: \frac{d^{2}y}{dx^{2}} = 2 - \frac{dy}{dx} = -3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s39
+  - id: bc-u7-slope-field-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/field-q.svg
+      sha256: b1ba12cf64e5469144bef0fdf8782af2be399f3d44415e32e551a50c7e805845
+      alt: A slope field at the points with whole coordinates from −3 to 3.
+      long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: −10, −15/2, −5, −5/2, 0, 5/2, 5; at y = 2: −8, −6, −4, −2, 0, 2, 4; at y = 1: −6, −9/2, −3, −3/2, 0, 3/2, 3; at y = 0: −4, −3, −2, −1, 0, 1, 2; at y = −1: −2, −3/2, −1, −1/2, 0, 1/2, 1; at y = −2: 0, 0, 0, 0, 0, 0, 0; at y = −3: 2, 3/2, 1, 1/2, 0, −1/2, −1.'
+      caption: A slope field.
+    - type: paragraph
+      text: The field shown belongs to \(\frac{dy}{dx} = k(x - a)(y - b)\), where \(k\), \(a\) and \(b\) are constants.
+    - type: paragraph
+      text: What is the slope of the field at \((5, 6)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '16'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '12'
+        trap: sign-region
+        feedback: This takes \(a = -1\) and \(b = 2\). The flat column is \(x = 1\) and the flat row is \(y = -2\).
+      - value: '32'
+        trap: one-feature
+        feedback: This leaves out \(k\). The segment at \((0, 0)\) has slope \(-1\), so \(k = \frac{1}{2}\).
+    explanation:
+    - type: paragraph
+      text: The flat column gives \(a = 1\), the flat row \(b = -2\), and the slope \(-1\) at \((0, 0)\) gives \(k = \frac{1}{2}\).
+    - type: math-display
+      tex: \frac{1}{2} \cdot 4 \cdot 8 = 16
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u7_slope_field:s40

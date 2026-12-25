@@ -46,3 +46,112 @@ traps:
     right: 'Start at the given point and move as each segment points.'
 checks: [bc-u7-slope-field-s09, bc-u7-slope-field-s11]
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is the slope of the segment at \((-6, 3)\) in the slope field of \(\frac{dy}{dx} = \frac{x}{y}\)?
+  - type: paragraph
+    text: 1. \(2\)
+  - type: paragraph
+    text: 2. \(-2\)
+  - type: paragraph
+    text: 3. \(-\frac{1}{2}\)
+  - type: paragraph
+    text: 4. \(3\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Put \(x = -6\) and \(y = 3\) into the right side.
+    why: The first number of a point is x.
+  - do:
+    - type: paragraph
+      text: \(\frac{-6}{3} = -2\).
+    why: 'A negative slope: the segment falls.'
+  answer:
+  - type: paragraph
+    text: 2. \(-2\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which describes, for \(x > 0\), the solution of \(\frac{dy}{dx} = (y - 1)^{2}\) through \((0, 0)\)?
+  - type: paragraph
+    text: 1. It rises without bound
+  - type: paragraph
+    text: 2. It falls toward \(-1\)
+  - type: paragraph
+    text: 3. It rises toward 1 and stays below it
+  - type: paragraph
+    text: 4. It rises to 1 and then falls
+  steps:
+  - do:
+    - type: paragraph
+      text: At \(y = 0\) the slope is 1, so the solution rises.
+    why: Start at the point and ask which way the segments lead.
+  - do:
+    - type: paragraph
+      text: The row \(y = 1\) is a constant solution, and the slopes near it die away.
+    why: A solution cannot cross a constant solution.
+  - do:
+    - type: paragraph
+      text: Above 1 the slopes are positive as well, so nothing turns it down.
+    why: A square is never negative.
+  answer:
+  - type: paragraph
+    text: 3. It rises toward 1 and stays below it
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Through which of these points is the solution of \(\frac{dy}{dx} = x + y - 2\) concave down?
+  - type: paragraph
+    text: 1. \((2, 1)\)
+  - type: paragraph
+    text: 2. \((0, 3)\)
+  - type: paragraph
+    text: 3. \((1, 1)\)
+  - type: paragraph
+    text: 4. \((-1, 0)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Differentiate: \(\frac{d^{2}y}{dx^{2}} = 1 + \frac{dy}{dx} = x + y - 1\).'
+    why: The bend depends on the slope too, not only on the point.
+  - do:
+    - type: paragraph
+      text: It is negative only where \(x + y < 1\).
+    why: At \((1, 1)\) the slope is 0, but the second derivative there is 1.
+  - do:
+    - type: paragraph
+      text: Only \((-1, 0)\) has \(x + y < 1\).
+    why: The other sums are 3, 3 and 2.
+  answer:
+  - type: paragraph
+    text: 4. \((-1, 0)\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(f\) solve \(\frac{dy}{dx} = y^{2} + x\) with \(f(-1) = 1\). What does \(f\) have at \(x = -1\)?
+  - type: paragraph
+    text: 1. A relative minimum
+  - type: paragraph
+    text: 2. A relative maximum
+  - type: paragraph
+    text: 3. No extreme, although the slope is 0
+  - type: paragraph
+    text: 4. No extreme, as the slope is not 0
+  steps:
+  - do:
+    - type: paragraph
+      text: The slope is \(1 - 1 = 0\).
+    why: An extreme needs a flat tangent here.
+  - do:
+    - type: paragraph
+      text: \(\frac{d^{2}y}{dx^{2}} = 2y\frac{dy}{dx} + 1 = 1\).
+    why: The equation is differentiated with y as a function of x.
+  - do:
+    - type: paragraph
+      text: A flat point on a graph that bends upward is a minimum.
+    why: This is the second derivative test.
+  answer:
+  - type: paragraph
+    text: 1. A relative minimum
