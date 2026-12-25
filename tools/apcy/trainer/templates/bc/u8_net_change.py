@@ -163,7 +163,8 @@ def _e_four(rng: Random) -> Draft:
     # 0: the amount with a rate in, 1: the amount with a rate out, 2: how much came or went
     asked = rng.randrange(3)
     into = asked == 0 if asked < 2 else rng.random() < 0.5
-    if not into and _whole(rate, 0, end) >= start:
+    # also where the rate comes in: an option below zero could not be an amount
+    if _whole(rate, 0, end) >= start:
         raise Reject("an amount below zero")
     total = _integral(0, end, body)
     at_end = mathwrite.number(_at(rate, end))

@@ -67,17 +67,18 @@ def _squared_shift(var: str, by: int) -> str:
 
 
 def _e_circle(rng: Random) -> Draft:
-    """The two kinds of point, each also with the sign of one coordinate of the center wrong."""
+    """The two kinds of point, about the center and about the center with both signs misread, so
+    that the options alone show two circles alike."""
     r = rng.choice((2, 3, 4, 5, 6, 7, 8, 9, 10))
     h, k = nonzero(rng, -7, 7), nonzero(rng, -7, 7)
-    if abs(h) == r or abs(k) == r:
-        raise Reject("a wrong sign would still give a point of the curve")
     up, right = rng.choice((1, -1)), rng.choice((1, -1))
+    if h * h + k * k in (up * r * k, right * r * h):
+        raise Reject("a wrong sign would still give a point of the curve")
     points = {
         ("horizontal", True): (h, k + up * r),
         ("vertical", True): (h + right * r, k),
-        ("horizontal", False): (h, -k + up * r),
-        ("vertical", False): (-h + right * r, k),
+        ("horizontal", False): (-h, -k + up * r),
+        ("vertical", False): (-h + right * r, -k),
     }
     asked = rng.choice(("horizontal", "vertical"))
     other = "vertical" if asked == "horizontal" else "horizontal"
@@ -87,12 +88,12 @@ def _e_circle(rng: Random) -> Draft:
         (_point(*points[other, True]), f"Here the tangent is {other}.", SWAP),
         (
             _point(*points[asked, False]),
-            "Not on the curve: the sign of a coordinate of the center is reversed.",
+            "Not on the curve: the signs of the center's coordinates are reversed.",
             CHECK,
         ),
         (
             _point(*points[other, False]),
-            "Not on the curve, and this is where the other kind of tangent would be.",
+            "Not on the curve: the center's signs are reversed, and the tangent is the other kind.",
             CHECK,
         ),
     ]
