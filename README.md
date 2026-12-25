@@ -115,7 +115,7 @@ A release holds these questions:
 | Program | Questions written one by one | Questions made from templates | Focus sheets |
 | --- | ---: | ---: | ---: |
 | Cybersecurity | 342 | 1466 | 24 |
-| SAT Reading and Writing | 990 | 0 | 10 |
+| SAT Reading and Writing | 1230 | 0 | 10 |
 | SAT Math | 179 | 4320 | 20 |
 
 <!-- trainer-counts:end -->
