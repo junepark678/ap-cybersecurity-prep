@@ -5,9 +5,9 @@ title: Systems of two linear equations
 minutes: 4
 key_idea:
   - type: paragraph
-    text: 'A solution is a pair that makes both equations true. Substitute when one variable is already alone. Otherwise multiply one equation so that a variable has the same coefficient in both, then subtract or add.'
+    text: 'First look at what is asked. For x + y or x - y, try adding or subtracting the equations as they stand. For one variable, substitute if the other is already alone. Otherwise multiply one equation so that the other variable has the same coefficient in both, up to sign, and add or subtract.'
   - type: paragraph
-    text: 'Compare the equations term by term. If the x and y coefficients of one are the same multiple of the other, the lines never cross once: they are the same line (infinitely many solutions) when the right side follows that multiple too, and parallel (no solution) when it does not.'
+    text: 'For the number of solutions, collect terms and compare x with x, y with y, right side with right side. Different multiples for x and y: one solution. The same for x and y but not the right side: none. The same for all three: infinitely many. A constant k takes the value that makes this happen.'
 worked:
   - prompt:
       - type: paragraph
@@ -27,7 +27,7 @@ worked:
       - do: [{type: paragraph, text: 'Find the multiple from the x terms: \(6 \div 4 = 1.5\).'}]
         why: 'It shows what the second equation would have to be if it were the same line.'
       - do: [{type: paragraph, text: 'Check y: \(1.5 \cdot (-6) = -9\), which matches.'}]
-        why: 'The two lines have the same slope, so they do not cross once.'
+        why: 'The two lines have the same slope, so they are parallel or one line.'
       - do: [{type: paragraph, text: 'Check the right side: \(1.5 \cdot 10 = 15\), but it is 12.'}]
         why: 'The lines are parallel, not one line.'
     answer: [{type: paragraph, text: 'None.'}]
@@ -44,5 +44,5 @@ traps:
   - id: crossed-numbers
     wrong: 'Attach a count, price or total to the wrong variable or equation.'
     right: 'Say what each equation adds up, and check that every term is that thing.'
-checks: [sat-m-a-04-s02, sat-m-a-04-s05]
+checks: [sat-m-a-04-s02, sat-m-a-04-s06]
 see_also: []

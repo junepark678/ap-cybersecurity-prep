@@ -81,7 +81,7 @@ items:
       - type: paragraph
         text: 'So \(3h = 15\), \(h = 5\), and \(f = 19 - 2 \cdot 5 = 9\).'
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s03'}
   - id: sat-m-a-04-s04
     rev: 1
     difficulty: medium
@@ -106,13 +106,13 @@ items:
         text: 'The totals are equal where the two expressions agree.'
       - {type: math-display, tex: '18 + 4v = 30 + 2v'}
       - type: paragraph
-        text: 'This gives \(v = 6\). Pass A starts $12 lower and gains $2 on Pass B with each visit, so it stays cheaper only up to 6 visits.'
+        text: 'This gives \(v = 6\). Pass A starts $12 lower and costs $2 more for each visit, so it has caught up with Pass B after 6 visits. Before that it is cheaper.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-m-a-04-s05
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: null
     stem:
@@ -139,3 +139,68 @@ items:
         text: 'So \(b = 5\) and \(a + b = 17\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_04:s05'}
+  - id: sat-m-a-04-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The table gives three points of a line in the xy-plane.'
+      - type: table
+        columns: ['\(x\)', '\(y\)']
+        rows:
+          - ['\(-2\)', '\(7\)']
+          - ['\(1\)', '\(5\)']
+          - ['\(4\)', '\(3\)']
+      - {type: math-display, tex: '4x + by = c'}
+      - type: paragraph
+        text: 'In this equation, \(b\) and \(c\) are constants. The equation of the line in the table and this equation form a system with infinitely many solutions. What is the value of \(c\)?'
+    answer:
+      kind: numeric
+      accept: ['34']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '17', trap: slope-only, feedback: 'The line is \(2x + 3y = 17\). In the given equation the x term is twice as large, so the right side has to be doubled too.'}
+        - {value: '6', trap: other-quantity, feedback: 'This is b. The question asks for c, the number on the right.'}
+        - {value: '17/3', feedback: 'This is where the line meets the y-axis. c is what 4x + by comes to at every point of the line.'}
+    explanation:
+      - type: paragraph
+        text: 'Infinitely many solutions means one line, so every point of the table fits the equation. Two points are enough:'
+      - {type: math-display, tex: '4(1) + 5b = c'}
+      - {type: math-display, tex: '4(4) + 3b = c'}
+      - type: paragraph
+        text: 'Both are equal to c, so \(4 + 5b = 16 + 3b\). That gives \(b = 6\) and \(c = 4 + 30 = 34\). The third point agrees: \(-8 + 42 = 34\).'
+    origin: {kind: authored, author: opus-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s06'}
+  - id: sat-m-a-04-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/two-lines.svg
+        sha256: cb6ad07c7f7873e0270e215ea3213821d708ca2b7babfc73861b36c9dff2c72b
+        alt: 'Two straight lines in the xy-plane that cross once.'
+        long_description: 'The horizontal axis runs from 0 to 7 and the vertical axis from −1 to 6. One line rises through (1, 0), (2, 2), (3, 4) and (4, 6). The other falls through (0, 5), (3, 4) and (6, 3).'
+        caption: 'The graph of a system of two linear equations.'
+      - type: paragraph
+        text: 'What is the solution \((x, y)\) to the system?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(3, 4)'}], feedback: 'Only this point lies on both lines, so only this pair makes both equations true.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(4, 3)'}], trap: crossed-numbers, feedback: 'The two coordinates are exchanged. Read across for x first, then up for y.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(0, 5)'}], feedback: 'This is where one line meets the y-axis. The other line does not pass through it.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(1, 0)'}], feedback: 'This is where one line meets the x-axis. The other line does not pass through it.'}
+    explanation:
+      - type: paragraph
+        text: 'A solution makes both equations true, so its point lies on both lines. The lines cross 3 to the right and 4 up.'
+    origin: {kind: authored, author: opus-5.6}
+    check: {kind: blind}

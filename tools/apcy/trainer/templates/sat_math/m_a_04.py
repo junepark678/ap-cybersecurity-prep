@@ -1,19 +1,22 @@
 r"""Systems of two linear equations in two variables.
 
-``t1`` solves and models: substitution or choosing the model (easy), elimination after one
-multiplication or a sale to set up and solve (medium), and a constant found from a fact about the
-solution (hard). ``t2`` asks for the constant that leaves no solution or infinitely many, once in a
-single coefficient (medium) and once where the constant stands in both equations (hard).
+``t1`` solves and models: substitution or choosing the model (easy); elimination, a sum that one
+step gives, a sale to set up, or a constant found from a fact about the solution (medium); and the
+points of a whole line, or a sum of counts from two totals (hard). ``t2`` is about the number of
+solutions: how many there are (easy), the one constant that leaves none or infinitely many
+(medium), and the same with the constant in both equations or terms still to collect (hard).
 
 ``draw`` starts from the solution or from the proportion and works out the constants. The solvers go
-the other way: determinants for a printed system, a walk over every whole split for a sale, and the
-rank of the two equations at each value of the constant for the special cases.
+the other way: determinants for a printed system, a walk over every whole count for a sale, several
+points of each option for a line, and the rank of the two equations at each value of the constant
+for the special cases.
 """
 
 from __future__ import annotations
 
 import re
 from fractions import Fraction
+from functools import partial
 from math import gcd, isqrt
 from random import Random
 
@@ -51,6 +54,18 @@ PURCHASES = (
     ("a fruit stand", "melon", "mango"),
     ("a cinema", "adult ticket", "child ticket"),
 )
+
+
+def _drawn(families, rng: Random) -> Draft:
+    """One family, drawn until it gives a question. Rejecting the whole draw instead would pick
+    the family again and starve the ones that reject most."""
+    family = rng.choice(families)
+    for _ in range(500):
+        try:
+            return family(rng)
+        except Reject:
+            continue
+    raise Reject(f"{family} gives nothing")
 
 
 def _nonzero(rng: Random, low: int, high: int) -> int:
@@ -149,33 +164,29 @@ def _model(rng: Random) -> Draft:
         raise Reject("the two totals must differ")
     swap = rng.random() < 0.5  # which kind x stands for
     names = (two, one) if swap else (one, two)
-
-    def pair(rows, totals):
-        return _system(
-            *(_line(*(row[::-1] if swap else row), total) for row, total in zip(rows, totals))
-        )
-
     by_purchase, by_kind = ((a, b), (c, d)), ((a, c), (b, d))
+
+    def system(rows, exchanged: bool) -> list:
+        """The two equations; ``exchanged`` gives each count to the other variable."""
+        turned = [row[::-1] if swap != exchanged else row for row in rows]
+        return _system(*(_line(*row, total) for row, total in zip(turned, (first, second))))
+
+    kinds = "Each equation gathers the counts of one kind, but a total pays for one purchase"
     options = (
         Option(
-            pair(by_purchase, (first, second)),
-            "Each equation is one purchase, with its own counts and its own total.",
+            system(by_purchase, False),
+            "Each equation is one purchase, with x and y on the counts they price.",
             True,
         ),
         Option(
-            pair(by_purchase, (second, first)),
-            "Each total stands with the counts of the other purchase.",
+            system(by_purchase, True),
+            f"The counts are exchanged: here x is the price of one {names[1]}.",
             trap="crossed-numbers",
         ),
+        Option(system(by_kind, False), f"{kinds}.", trap="crossed-numbers"),
         Option(
-            pair(by_kind, (first, second)),
-            "Each equation gathers the counts of one kind, but a total pays for one purchase.",
-            trap="crossed-numbers",
-        ),
-        Option(
-            pair(by_kind, (second, first)),
-            "The counts are grouped by kind instead of by purchase, and the totals are "
-            "exchanged too.",
+            system(by_kind, True),
+            f"{kinds}. The rows stand in the other order too.",
             trap="crossed-numbers",
         ),
     )
@@ -205,92 +216,144 @@ def _model(rng: Random) -> Draft:
 # -- t1, medium: eliminate after one multiplication, or solve a sale ---------------
 
 
-def _numbers(rng: Random, shows: str):
-    """Coefficients that need one multiplication and on which the chosen mistake gives a whole
-    number, so that it can stand among the options."""
+def _numbers(rng: Random, target: str, shows: str):
+    """Two rows (on the asked variable, on the other, right side), of which the second holds
+    ``s`` times the first's other coefficient, with x positive in both, so that no equation
+    starts with a minus. The mistake ``shows`` gives a whole number that can be an option."""
+    at = 0 if target == "x" else 1  # where x stands in (asked, other)
     for _ in range(500):
         u, w = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
-        alpha, beta, s = rng.randint(2, 6), _nonzero(rng, -5, 5), rng.choice((2, 3, -2, -3))
-        gamma = _nonzero(rng, -9, 9)
-        if abs(u) == abs(w) or abs(gamma) in (1, alpha) or gcd(gamma, s * beta) != 1:
+        s = rng.choice((2, 3, -2, -3))
+        alpha, beta, gamma = (_nonzero(rng, -7, 7) for _ in range(3))
+        rows = [(alpha, beta), (gamma, s * beta)]
+        (alpha, beta), (gamma, delta) = [row if row[at] > 0 else (-row[0], -row[1]) for row in rows]
+        s = delta // beta
+        if abs(u) == abs(w) or abs(alpha) == 1 or gcd(gamma, delta) != 1 or gamma % alpha == 0:
             continue
-        if gamma in (s * alpha, -s * alpha):
+        if abs(gamma) == abs(s * alpha):
             continue
-        c, f = alpha * u + beta * w, gamma * u + s * beta * w
-        added = Fraction(f + s * c, gamma + s * alpha)
-        oneside = Fraction(f - c, gamma - s * alpha)
-        value = {"added": added, "oneside": oneside, "sign": Fraction(-u)}[shows]
-        usable = value.denominator == 1 and 0 < abs(value) <= 20 and abs(value) != abs(u)
-        if usable or shows == "sign":
-            return u, w, alpha, beta, gamma, s, c, f, added, oneside
+        c, f = alpha * u + beta * w, gamma * u + delta * w
+        sign = 1 if s > 0 else -1
+        wrong = {
+            "way": Fraction(f + s * c, gamma + s * alpha),
+            "oneside": Fraction(f - sign * c, gamma - s * alpha),
+            "sign": Fraction(-u),
+        }
+        value = wrong[shows]
+        if shows == "sign" or (value.denominator == 1 and 0 < abs(value) <= 20):
+            return u, w, (alpha, beta, c), (gamma, delta, f), s, wrong
     raise Reject("no coefficients show this mistake")
 
 
 def _eliminate(rng: Random) -> Draft:
-    asked = rng.choice(("x", "y", "x + y"))
-    target = rng.choice(("x", "y")) if asked == "x + y" else asked
-    shows = rng.choice(("added", "oneside", "sign"))
-    u, w, alpha, beta, gamma, s, c, f, added, oneside = _numbers(rng, shows)
-    x, y = (u, w) if target == "x" else (w, u)
+    target = rng.choice(("x", "y"))
+    other = "y" if target == "x" else "x"
+    shows = rng.choice(("way", "oneside", "sign"))
+    u, w, one, two, s, wrong = _numbers(rng, target, shows)
 
-    def line(on_u: int, on_w: int, right: int) -> str:
-        on_x, on_y = (on_u, on_w) if target == "x" else (on_w, on_u)
-        return _line(on_x, on_y, right)
+    def line(row) -> str:
+        on_u, on_w, right = row
+        return _line(*((on_u, on_w) if target == "x" else (on_w, on_u)), right)
 
-    lines = [line(alpha, beta, c), line(gamma, s * beta, f)]
+    n, adding = abs(s), s < 0
+    scaled = tuple(n * value for value in one)
+    # Subtract so that the asked variable keeps a positive coefficient.
+    top, bottom = (two, scaled) if adding or two[0] > scaled[0] else (scaled, two)
+    left = top[0] + bottom[0] if adding else top[0] - bottom[0]
+    right = top[2] + bottom[2] if adding else top[2] - bottom[2]
+    mistakes = {
+        "way": (
+            wrong["way"],
+            f"The equations have to be {'added' if adding else 'subtracted'}: "
+            f"only then does {other} disappear.",
+            "lost-sign",
+        ),
+        "oneside": (
+            wrong["oneside"],
+            f"One equation was multiplied by {n} on the left and not on the right.",
+            "lost-sign",
+        ),
+        "sign": (-u, "The size is right and the sign is not. Check each sign.", "lost-sign"),
+    }
+    slips = [(w, f"This is {other}. The question asks for {target}.", "other-quantity")]
+    slips.append(mistakes.pop(shows))
+    rest = [row for row in mistakes.values() if Fraction(row[0]).denominator == 1]
+    rest = [row for row in rest if abs(row[0]) <= 20]
+    rest.append((-w, f"This solves for {other}, with its sign lost.", "other-quantity"))
+    rng.shuffle(rest)
+    lines = [line(one), line(two)]
     if rng.random() < 0.5:
         lines.reverse()
-
-    if asked == "x + y":
-        key = x + y
-        slips = [
-            (x, "This is x alone. The question asks for the sum.", "other-quantity"),
-            (y, "This is y alone. The question asks for the sum.", "other-quantity"),
-            (x - y, "The sign of y is wrong, which gives x minus y.", "lost-sign"),
-            (-key, "The signs were lost while the equations were combined.", "lost-sign"),
-        ]
-        rng.shuffle(slips)
-    else:
-        other = "y" if target == "x" else "x"
-        mistakes = {
-            "added": (
-                added,
-                "The equations were added where one had to be subtracted from the other.",
-                "lost-sign",
-            ),
-            "oneside": (
-                oneside,
-                "The left side was multiplied but the number on the right was not.",
-                "lost-sign",
-            ),
-            "sign": (-u, "A sign was lost at the last step.", "lost-sign"),
-        }
-        slips = [(w, f"This is {other}. The question asks for {target}.", "other-quantity")]
-        slips.append(mistakes.pop(shows))
-        rest = [row for row in mistakes.values() if row[0].denominator == 1 and abs(row[0]) <= 20]
-        rest.append((-w, f"This solves for {other}, with its sign lost.", "other-quantity"))
-        rng.shuffle(rest)
-        slips += rest
-        key = u
-    scaled = line(s * alpha, s * beta, s * c)
-    difference = f"{mathwrite.term(gamma - s * alpha, target)} = {mathwrite.number(f - s * c)}"
+    move = (
+        rf"Add \({line(two)}\) to it"
+        if adding
+        else rf"Subtract \({line(two)}\) from it"
+        if top is scaled
+        else rf"Subtract it from \({line(two)}\)"
+    )
+    steps = [
+        paragraph(rf"To remove {other}, multiply \({line(one)}\) by \({n}\):"),
+        math(line(scaled), display=True),
+        paragraph(f"{move}. The terms in {other} cancel:"),
+        math(f"{mathwrite.term(left, target)} = {mathwrite.number(right)}", display=True),
+    ]
+    if left != 1:
+        steps.append(paragraph(rf"So \({target} = {u}\)."))
     return Draft(
         stem=[
             *_system(*lines),
-            paragraph(rf"What is the value of \({asked}\) in the solution to this system?"),
+            paragraph(rf"What is the value of \({target}\) in the solution to this system?"),
         ],
         answer=distract.choices(
-            key, slips, why="It comes from the values that fit both equations.", order="fixed"
+            u,
+            slips + rest,
+            why=f"With {other} at {w}, this value makes both equations true.",
+            order="fixed",
         ),
+        explanation=steps,
+        identity=f"eliminate {sorted((one, two))} {target}",
+    )
+
+
+def _combine(rng: Random) -> Draft:
+    """x + y or x - y, which one addition or subtraction gives without x and y."""
+    q = rng.choice((1, -1))
+    asked = "x + y" if q == 1 else "x - y"
+    x, y = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    a, d, adding = rng.randint(1, 9), rng.randint(1, 9), rng.random() < 0.5
+    n = a + d if adding else a - d
+    b = _nonzero(rng, -9, 9)
+    e = n * q - b if adding else b - n * q
+    key = x + q * y
+    if not 2 <= n <= 9 or not e or abs(e) > 9 or a * e == b * d or not key or abs(x) == abs(y):
+        raise Reject("keep one plain step that gives a multiple of the sum")
+    if abs(b) == abs(e) or a == d:
+        raise Reject("one variable would cancel instead")
+    c, f = a * x + b * y, d * x + e * y
+    single = rng.choice(((x, "x"), (y, "y")))
+    slips = [
+        (n * key, f"This is {n} times what is asked. Divide by {n}.", "other-quantity"),
+        (single[0], f"This is {single[1]} alone.", "other-quantity"),
+        (
+            x - q * y,
+            f"This is x {'minus' if q == 1 else 'plus'} y. The sign in front of y is turned round.",
+            "lost-sign",
+        ),
+    ]
+    total = mathwrite.signed_sum([(n, "x"), (n * q, "y")])
+    return Draft(
+        stem=[
+            *_system(_line(a, b, c), _line(d, e, f)),
+            paragraph(rf"What is the value of \({asked}\) in the solution to this system?"),
+        ],
+        answer=_typed(key, slips),
         explanation=[
-            paragraph(rf"Multiply the equation \({line(alpha, beta, c)}\) by \({s}\):"),
-            math(scaled, display=True),
-            paragraph(rf"Subtract it from \({line(gamma, s * beta, f)}\):"),
-            math(difference, display=True),
             paragraph(
-                rf"So \({target} = {u}\). Putting that into either equation gives "
-                rf"\({'y' if target == 'x' else 'x'} = {w}\)."
+                "Look at what is asked before solving for x and y. "
+                + ("Add the equations:" if adding else "Subtract the second from the first:")
             ),
+            math(f"{total} = {n * key}", display=True),
+            paragraph(rf"Divide by {n}: \({asked} = {key}\)."),
         ],
     )
 
@@ -323,18 +386,25 @@ def _solve_sale(rng: Random) -> Draft:
         answer=_typed(key, slips),
         explanation=[
             paragraph(
-                rf"Let n be the number sold at ${price}. The other \({count} - n\) "
-                f"were sold at ${other} each."
+                rf"Let \(x\) be the number sold at ${price} and \(y\) the number sold at ${other}. "
+                "One equation counts, the other adds up the money:"
             ),
-            math(f"{price}n + {other}({count} - n) = {total}", display=True),
-            math(f"{mathwrite.term(price - other, 'n')} = {total - other * count}", display=True),
-            paragraph(rf"So \(n = {key}\)."),
+            *_system(f"x + y = {count}", f"{price}x + {other}y = {total}"),
+            paragraph(
+                rf"Multiply the first by \({other}\) to get \({other}x + {other}y = "
+                rf"{other * count}\). Subtract one from the other, so that y disappears:"
+            ),
+            math(
+                f"{mathwrite.term(abs(price - other), 'x')} = {abs(total - other * count)}",
+                display=True,
+            ),
+            *([paragraph(rf"So \(x = {key}\).")] if abs(price - other) != 1 else []),
         ],
         identity=f"sale {p} {q} {counts} {dear}",
     )
 
 
-# -- t1, hard: a constant from a fact about the solution --------------------------
+# -- t1, medium: a constant from a fact about the solution ------------------------
 
 
 def _from_condition(rng: Random) -> Draft:
@@ -387,12 +457,126 @@ def _from_condition(rng: Random) -> Draft:
     )
 
 
+def _every_point(rng: Random) -> Draft:
+    """Two multiples of one line: its points, written with r.
+
+    The wrong constant is the right side left as it was, which is larger than the key's, or the
+    right side divided by the other coefficient, which is smaller, each half the time.
+    """
+    smaller = rng.random() < 0.5
+    free_x = rng.random() < 0.5  # r stands for x and y follows, or the other way round
+    for _ in range(500):
+        a, b, t = rng.randint(2, 7), _nonzero(rng, -7, 7), _nonzero(rng, -12, 12)
+        # The coefficient of the variable solved for, and of the one that r stands for.
+        solved, free = (b, a) if free_x else (a, b)
+        if gcd(a, b) != 1 or abs(b) == 1 or abs(t) == abs(b):
+            continue
+        if smaller and (abs(solved) >= abs(free) or t % free):
+            continue
+        if not smaller and abs(t) > 6:
+            continue
+        break
+    else:
+        raise Reject("no line shows this slip")
+    c = t * solved
+    one, two = rng.sample((1, 2, 3, 4, 5), 2)
+    if gcd(one, two) != 1:
+        raise Reject("a system in plain numbers")
+    slope = Fraction(-free, solved)
+    wrong, slip = rng.choice(
+        (
+            (-slope, "The term in r kept its sign when it changed sides."),
+            (1 / slope, "The coefficients of x and y were divided the wrong way round."),
+        )
+    )
+    trap = "lost-sign" if wrong == -slope else None
+    first, second = ("x", "y") if free_x else ("y", "x")
+    if smaller:
+        other = c // free
+        late = (
+            f"The number on the right was divided by the coefficient of {first}, not of {second}."
+        )
+    else:
+        other = c
+        late = "The number on the right was not divided along with the term in r."
+
+    def point(slope: Fraction, constant: int) -> list:
+        found = mathwrite.linear(slope, constant, "r")
+        return [math(rf"\left(r, {found}\right)" if free_x else rf"\left({found}, r\right)")]
+
+    lines = [_line(m * a, m * b, m * c) for m in (one, two)]
+    return Draft(
+        stem=[
+            *_system(*lines),
+            paragraph(r"For every real number \(r\), which point is a solution to the system?"),
+        ],
+        answer=Choices(
+            (
+                Option(point(slope, t), "It fits both equations, whatever r is.", True),
+                Option(point(wrong, t), slip, trap=trap),
+                Option(point(slope, other), late),
+                Option(point(wrong, other), f"{slip} {late}", trap=trap),
+            )
+        ),
+        explanation=[
+            paragraph("Both equations are multiples of one equation, so they are one line:"),
+            math(_line(a, b, c), display=True),
+            paragraph(rf"Put \(r\) for \({first}\) and solve for \({second}\):"),
+            math(f"{second} = {mathwrite.linear(slope, t, 'r')}", display=True),
+        ],
+        identity=f"points {a} {b} {c} {free_x}",
+    )
+
+
+def _exchanged(rng: Random) -> Draft:
+    """Two totals of one sale; the sum of the counts comes at one stroke."""
+    who, things, one, two = rng.choice(SALES)
+    p = rng.randint(5, 12)
+    q = rng.randint(2, p - 2)
+    n1, n2 = rng.sample(range(6, 31), 2)
+    now, then = p * n1 + q * n2, q * n1 + p * n2
+    return Draft(
+        stem=[
+            paragraph(
+                f"{who} sold {one} at ${p} each and {two} at ${q} each. "
+                f"The sales came to ${now}. With the two prices exchanged, the same {things} "
+                f"would have brought in ${then}."
+            ),
+            paragraph("How many were sold altogether?"),
+        ],
+        answer=_typed(
+            n1 + n2,
+            [
+                (
+                    abs(n1 - n2),
+                    "This is how many more of one kind were sold than of the other: the equations "
+                    "were subtracted, and the question asks for the sum.",
+                    "lost-sign",
+                ),
+                (n1, f"This is the number sold at ${p} each.", "other-quantity"),
+                (n2, f"This is the number sold at ${q} each.", "other-quantity"),
+            ],
+        ),
+        explanation=[
+            paragraph(rf"With \(x\) sold at ${p} and \(y\) at ${q}, the two totals say:"),
+            *_system(f"{p}x + {q}y = {now}", f"{q}x + {p}y = {then}"),
+            paragraph("The question asks for x + y, so add the equations:"),
+            math(f"{p + q}x + {p + q}y = {now + then}", display=True),
+            paragraph(rf"Divide by {p + q}: \(x + y = {n1 + n2}\)."),
+        ],
+        identity=f"exchanged {p} {q} {n1} {n2}",
+    )
+
+
+FAMILIES = {
+    "easy": (_substitute, _model),
+    "medium": (_eliminate, _combine, _solve_sale, _from_condition),
+    "hard": (_every_point, _exchanged),
+}
+
+
 def draw_solve(rng: Random, level: str) -> Draft:
-    if level == "easy":
-        return (_substitute if rng.random() < 0.5 else _model)(rng)
-    if level == "medium":
-        return (_eliminate if rng.random() < 0.5 else _solve_sale)(rng)
-    return _from_condition(rng)
+    return _drawn(FAMILIES[level], rng)
 
 
 # -- t2: the constant that leaves no solution or infinitely many ------------------
@@ -419,6 +603,7 @@ def _one_place(rng: Random) -> Draft:
     else:
         right = s * c
     first = _line(a, b, c)
+    known = b if on_x else a  # the coefficient whose multiple is printed
     if constant:
         key, unscaled = s * c, c
         second = f"{mathwrite.signed_sum([(s * a, 'x'), (s * b, 'y')])} = k"
@@ -453,11 +638,16 @@ def _one_place(rng: Random) -> Draft:
         ],
         answer=_typed(key, slips),
         explanation=[
-            paragraph(f"{matched} The multiple is {s}."),
+            paragraph(rf"{matched} The multiple is \({s * known} \div {_paren(known)} = {s}\)."),
             math(f"k = {s} \\cdot {_paren(unscaled)} = {key}", display=True),
         ],
     )
 
+
+VALUES = {
+    "none": r"For which value of \(k\) does the system have no solution?",
+    "many": r"For which value of \(k\) does the system have infinitely many solutions?",
+}
 
 # Coefficient pairs whose product is a square, with its root.
 PAIRS = tuple(
@@ -468,7 +658,7 @@ PAIRS = tuple(
 )
 
 
-def _two_places(rng: Random) -> Draft:
+def _two_places(asked: str, rng: Random) -> Draft:
     b, d, m = rng.choice(PAIRS)
     sign = rng.choice((1, -1))  # k = sign * m makes one line; the other root, parallel lines
     t = rng.choice((1, 2, 3, 4, -1, -2, -3))
@@ -476,54 +666,205 @@ def _two_places(rng: Random) -> Draft:
     c, e = sign * (m // shared) * t, (d // shared) * t
     if abs(c) > 30 or abs(e) > 30:
         raise Reject("large constants")
-    key, same = -sign * m, sign * m
+    one_line, parallel = sign * m, -sign * m
     # One of b and d is smaller than m and one larger, so the key is as often outside as inside.
     other = min(b, d) if rng.random() < 0.5 else rng.choice((max(b, d), b * d))
-    first = f"kx + {mathwrite.term(b, 'y')} = {c}"
-    second = f"{mathwrite.term(d, 'x')} + ky = {e}"
-    note = (
-        "This is a product or a coefficient read off the equations. "
-        "It does not make the x and y coefficients proportional."
+    read = (
+        "This is a coefficient read off the equations. Put it in for k: the terms in x and the "
+        "terms in y give different multiples."
     )
+    notes = (
+        read,
+        "This is a coefficient with its sign turned. Put it in for k: the terms in x and the terms "
+        "in y give different multiples.",
+    )
+    if other == b * d:
+        notes = (
+            f"This is {b} times {d}, which is the square of k. Take the root.",
+            f"This is {b} times {d} with a minus sign. The square of k is {b * d}: take the root.",
+        )
     options = [
-        (key, Option(math(str(key)), "The lines are parallel and distinct.", True)),
         (
-            same,
+            one_line,
             Option(
-                math(str(same)),
-                "Here the coefficients match, but the constants match too: the equations are "
-                "one line, with infinitely many solutions.",
-                trap="slope-only",
+                math(str(one_line)),
+                "The right sides follow the same multiple: one line, infinitely many solutions.",
+                asked == "many",
+                None if asked == "many" else "slope-only",
             ),
         ),
-        (other, Option(math(str(other)), note)),
-        (-other, Option(math(str(-other)), note)),
+        (
+            parallel,
+            Option(
+                math(str(parallel)),
+                "The right sides do not follow the multiple: parallel lines, no solution.",
+                asked == "none",
+                None if asked == "none" else "slope-only",
+            ),
+        ),
+        (other, Option(math(str(other)), notes[0])),
+        (-other, Option(math(str(-other)), notes[1])),
     ]
     options.sort(key=lambda row: row[0])
+    ratio = mathwrite.number(Fraction(e, c))
     return Draft(
         stem=[
-            *_system(first, second),
+            *_system(
+                f"kx + {mathwrite.term(b, 'y')} = {c}", f"{mathwrite.term(d, 'x')} + ky = {e}"
+            ),
             paragraph(r"In this system, \(k\) is a constant."),
-            paragraph(r"For which value of \(k\) does the system have no solution?"),
+            paragraph(VALUES[asked]),
         ],
         answer=Choices(tuple(option for _, option in options), "fixed"),
         explanation=[
+            paragraph("In both special cases the terms in x and y follow one multiple:"),
+            math(rf"\frac{{{d}}}{{k}} = \frac{{k}}{{{b}}}", display=True),
+            paragraph(rf"So \(k^{{2}} = {b * d}\), and \(k\) is \({m}\) or \({-m}\)."),
             paragraph(
-                "With no solution or infinitely many, the x and y coefficients are in proportion:"
-            ),
-            math(rf"\frac{{k}}{{{d}}} = \frac{{{b}}}{{k}}", display=True),
-            math(f"k^{{2}} = {b * d}", display=True),
-            paragraph(
-                rf"So \(k\) is \({m}\) or \({-m}\). At \(k = {same}\) the second equation is a "
-                rf"multiple of the first, constant included. At \(k = {key}\) the constants do "
-                "not follow, so the system has no solution."
+                rf"The right sides decide between them. Their multiple is \({ratio}\), which is "
+                rf"\(\frac{{{d}}}{{k}}\) for \(k = {one_line}\): one line. For "
+                rf"\(k = {parallel}\) it is not, so the lines are parallel."
             ),
         ],
+        identity=f"square {min(b, d)} {max(b, d)} {asked} {sign}",
     )
 
 
+def _uncollected(asked: str, rng: Random) -> Draft:
+    """Terms in y on both sides. The second equation is p/q times the first once collected."""
+    q = rng.choice((1, 2, 3))
+    for _ in range(500):
+        a0, b0 = rng.randint(1, 7), _nonzero(rng, -7, 7)
+        c0, p = _nonzero(rng, -9, 9), rng.choice((2, 3, 4, 5, -2, -3, -4, -5))
+        right = _nonzero(rng, -9, 9)
+        a, b, c = q * a0, q * b0, q * c0
+        left = b + right
+        if gcd(a0, b0) != 1 or gcd(p, q) != 1 or abs(p) == q or not 2 <= a <= 12 or abs(b) < 2:
+            continue
+        if not 1 <= abs(left) <= 12 or not left + right or abs(c) > 18:
+            continue
+        break
+    else:
+        raise Reject("terms to collect")
+    s = Fraction(p, q)
+    e, key, same = p * b0, p * a0, p * c0
+    f = same if asked == "many" else same + _nonzero(rng, -9, 9)
+    if not f or abs(e) > 24 or abs(key) > 40 or abs(f) > 60:
+        raise Reject("plain constants")
+    moved = rf"\({mathwrite.term(right, 'y')}\)"
+    slips = [
+        (Fraction(a * e, left), f"The {moved} on the right was left out. Collect y first."),
+        (
+            Fraction(a * e, left + right),
+            f"The {moved} changed sides without changing its sign.",
+            "lost-sign",
+        ),
+        (-key, "The size is right and the sign is not.", "lost-sign"),
+    ]
+    times = rf"{mathwrite.number(s)} \cdot {_paren(c)} = {same}"
+    return Draft(
+        stem=[
+            *_system(
+                f"{mathwrite.signed_sum([(a, 'x'), (left, 'y')])} = "
+                f"{mathwrite.signed_sum([(right, 'y'), (c, '')])}",
+                f"kx {'-' if e < 0 else '+'} {mathwrite.term(abs(e), 'y')} = {f}",
+            ),
+            paragraph(r"In this system, \(k\) is a constant."),
+            paragraph(QUESTIONS[asked]),
+        ],
+        answer=_typed(key, slips),
+        explanation=[
+            paragraph("Collect the terms of the first equation:"),
+            math(_line(a, b, c), display=True),
+            paragraph(
+                rf"The terms in y give the multiple, \({e} \div {_paren(b)} = "
+                rf"{mathwrite.number(s)}\). The terms in x must follow it:"
+            ),
+            math(rf"k = {mathwrite.number(s)} \cdot {a} = {key}", display=True),
+            paragraph(
+                rf"The right side follows it too, \({times}\), so this is one line."
+                if asked == "many"
+                else rf"For one line the right side would be \({times}\). It is \({f}\), so "
+                "there is no solution."
+            ),
+        ],
+        identity=f"uncollected {a} {left} {right} {e} {asked}",
+    )
+
+
+COUNTS = {"none": "Zero", "one": "Exactly one", "two": "Exactly two", "many": "Infinitely many"}
+
+
+def _how_many(status: str, rng: Random) -> Draft:
+    a, b, c = rng.randint(2, 7), _nonzero(rng, -7, 7), _nonzero(rng, -9, 9)
+    s = rng.choice((2, 3, 4, -2))
+    if gcd(a, b) != 1 or a == abs(b):
+        raise Reject("a line in lowest terms")
+    d, e, f = s * a, s * b, s * c
+    if status == "none":
+        f = rng.choice((c, s * c + _nonzero(rng, -6, 6)))
+    elif status == "one":  # two of the three numbers follow the multiple
+        e = rng.choice((b, -s * b))
+    if not f or (status == "none" and f == s * c):
+        raise Reject("a zero, or the same line")
+    follows = rf"The terms in x give the multiple \({s}\)."
+    feedback = {
+        "none": {
+            "none": "The slopes are equal and the lines are distinct, so they never meet.",
+            "one": "Lines cross once when their slopes differ. These slopes are equal.",
+            "many": "The terms in x and y match, but the right side does not follow.",
+            "why": rf"{follows} The y term follows it and the right side does not: "
+            rf"\({s} \cdot {_paren(c)} = {s * c}\), not \({f}\). The lines are parallel.",
+        },
+        "one": {
+            "none": "Parallel lines need equal slopes. Compare the terms in y as well.",
+            "one": "The slopes differ, so the lines cross at one point.",
+            "many": "The x term and the right side follow one multiple, but the y term does not.",
+            "why": rf"{follows} For y it would be \({s} \cdot {_paren(b)} = {s * b}\), but the "
+            rf"coefficient is \({e}\). The slopes differ, so the lines cross once.",
+        },
+        "many": {
+            "none": "The slopes are equal, but the right side follows too: it is one line.",
+            "one": "Lines cross once when their slopes differ. These equations are one line.",
+            "many": "Every number follows the same multiple, so the equations are one line.",
+            "why": rf"{follows} The y term and the right side follow it too, "
+            rf"\({s} \cdot {_paren(b)} = {e}\) and \({s} \cdot {_paren(c)} = {f}\), so both "
+            "equations describe one line.",
+        },
+    }[status]
+    feedback["two"] = "Two different lines meet once at most."
+    return Draft(
+        stem=[
+            *_system(_line(a, b, c), _line(d, e, f)),
+            paragraph("How many solutions does this system have?"),
+        ],
+        answer=Choices(
+            tuple(
+                Option(
+                    words,
+                    feedback[name],
+                    name == status,
+                    "slope-only" if {name, status} == {"none", "many"} else None,
+                )
+                for name, words in COUNTS.items()
+            ),
+            "fixed",
+        ),
+        explanation=[paragraph(feedback["why"])],
+    )
+
+
+SPECIAL = {
+    "easy": tuple(partial(_how_many, status) for status in ("none", "one", "many")),
+    "medium": (_one_place,),
+    "hard": tuple(
+        partial(family, asked) for family in (_two_places, _uncollected) for asked in VALUES
+    ),
+}
+
+
 def draw_special(rng: Random, level: str) -> Draft:
-    return (_one_place if level == "medium" else _two_places)(rng)
+    return _drawn(SPECIAL[level], rng)
 
 
 # -- solvers ----------------------------------------------------------------------
@@ -541,7 +882,11 @@ def _coefficients(tex: str, **more) -> tuple[Fraction, Fraction, Fraction]:
         return _value(left, x=x, y=y, **more) - _value(right, x=x, y=y, **more)
 
     base = gap(0, 0)
-    return gap(1, 0) - base, gap(0, 1) - base, -base
+    a, b = gap(1, 0) - base, gap(0, 1) - base
+    # Three values fit a line through anything: x^2 and xy show themselves only here.
+    if any(gap(x, y) != a * x + b * y + base for x, y in ((2, 3), (-3, 5))):
+        raise ValueError(f"{tex!r} is not linear in x and y")
+    return a, b, -base
 
 
 def _intersection(one, two) -> tuple[Fraction, Fraction]:
@@ -580,15 +925,17 @@ def _judge_models(q: Printed) -> list[str]:
     ).groups()
     assert sorted(names) == sorted((one, two))
     purchases = (({one: a, two: b}, first), ({one: c, two: d}, second))
+    # Per dollar of the total, so that a multiple of a right equation is right too.
     wanted = sorted(
-        (*(Fraction(counts[name]) for name in names), Fraction(total))
+        tuple(Fraction(int(counts[name]), int(total)) for name in names)
         for counts, total in purchases
     )
-    return [
-        ident
-        for ident, content in q.options
-        if sorted(_coefficients(tex) for tex in formulas(content)) == wanted
-    ]
+
+    def models(content) -> bool:
+        rows = [_coefficients(tex) for tex in formulas(content)]
+        return all(c for *_, c in rows) and sorted((a / c, b / c) for a, b, c in rows) == wanted
+
+    return [ident for ident, content in q.options if models(content)]
 
 
 def _solve_from_condition(q: Printed) -> Fraction:
@@ -600,7 +947,44 @@ def _solve_from_condition(q: Printed) -> Fraction:
     def gap(k: int) -> Fraction:
         return _value(left, x=x, y=y, k=k) - _value(right, x=x, y=y, k=k)
 
-    return -gap(0) / (gap(1) - gap(0))
+    k = -gap(0) / (gap(1) - gap(0))
+    if _count_solutions((one, two), k) != "one":
+        raise ValueError("the question speaks of the solution, and there is not one")
+    return k
+
+
+def _judge_points(q: Printed) -> list[str]:
+    """Every option whose point lies on both lines for several values of r."""
+    lines = [_coefficients(tex) for tex in formulas(q.stem[:2])]
+
+    def lies(content) -> bool:
+        first, second = mathread.read_tuple(formulas(content)[0])
+        return all(
+            a * _value(first, r=r) + b * _value(second, r=r) == c
+            for a, b, c in lines
+            for r in (Fraction(-3), Fraction(0), Fraction(1, 2), Fraction(7))
+        )
+
+    return [ident for ident, content in q.options if lies(content)]
+
+
+def _exchanged_count(q: Printed) -> Fraction:
+    """Every pair of counts that brings in both totals."""
+    p, price, now, then = map(
+        int,
+        re.fullmatch(
+            r"A [a-z ]+ sold [a-z ]+ at \$(\d+) each and [a-z ]+ at \$(\d+) each\. The sales came "
+            r"to \$(\d+)\. With the two prices exchanged, the same [a-z]+ would have brought in "
+            r"\$(\d+)\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    (found,) = {
+        (n, (now - p * n) // price)
+        for n in range(1, now // p + 1)
+        if (now - p * n) % price == 0 and price * n + p * ((now - p * n) // price) == then
+    }
+    return Fraction(sum(found))
 
 
 def solve_solve(q: Printed):
@@ -609,16 +993,20 @@ def solve_solve(q: Printed):
         return _judge_models(q)
     if question == r"What is the value of \(k\)?":
         return _solve_from_condition(q)
+    if question == r"For every real number \(r\), which point is a solution to the system?":
+        return _judge_points(q)
+    if question == "How many were sold altogether?":
+        return _exchanged_count(q)
     if question.startswith("How many were sold at $"):
         count, _, _, p, other, total = _sale_facts(q)
         at_p, at_other = _split(count, p, other, total)
         asked = int(re.fullmatch(r"How many were sold at \$(\d+) each\?", question)[1])
         return Fraction({p: at_p, other: at_other}[asked])
     asked = re.fullmatch(
-        r"What is the value of \\\((x \+ y|x|y)\\\) in the solution to this system\?", question
+        r"What is the value of \\\((x [+-] y|x|y)\\\) in the solution to this system\?", question
     )[1]
     x, y = _intersection(*(_coefficients(tex) for tex in formulas(q.stem[:2])))
-    return {"x": x, "y": y, "x + y": x + y}[asked]
+    return {"x": x, "y": y, "x + y": x + y, "x - y": x - y}[asked]
 
 
 def _count_solutions(lines: tuple[str, str], k: Fraction) -> str:
@@ -646,6 +1034,9 @@ def _roots(function) -> set[Fraction]:
 def solve_special(q: Printed):
     lines = tuple(formulas(q.stem[:2]))
     question = plain_text(q.stem[-1:])
+    if question == "How many solutions does this system have?":
+        words = COUNTS[_count_solutions(lines, Fraction(0))]
+        return [ident for ident, content in q.options if plain_text(content) == words]
     wanted = {"no solution": "none", "infinitely many": "many"}
     (status,) = [value for words, value in wanted.items() if words in question]
     if q.options:
@@ -671,19 +1062,66 @@ def solve_special(q: Printed):
 
 
 def _one_line(q) -> Fraction:
-    """s05: the values of a and b that make two printed lines one, each from a determinant."""
+    """s05: the one pair a, b that makes two printed lines one, tried out and not derived."""
+    asked = re.fullmatch(
+        r"In this system, \\\(a\\\) and \\\(b\\\) are constants\. If the system has infinitely "
+        r"many solutions, what is the value of \\\(a \+ b\\\)\?",
+        plain_text(q.stem[-1:]),
+    )
+    if not asked:
+        raise ValueError("another question than the one this check answers")
     lines = formulas(q.stem[:2])
 
-    def minor(i: int, j: int, a: int, b: int) -> Fraction:
+    def many(a: int, b: int) -> bool:
         one, two = (_coefficients(tex, a=Fraction(a), b=Fraction(b)) for tex in lines)
-        return one[i] * two[j] - two[i] * one[j]
+        return all(one[i] * two[j] == two[i] * one[j] for i, j in ((0, 1), (0, 2), (1, 2)))
 
-    a = -minor(0, 1, 0, 0) / (minor(0, 1, 1, 0) - minor(0, 1, 0, 0))
-    b = -minor(1, 2, 0, 0) / (minor(1, 2, 0, 1) - minor(1, 2, 0, 0))
-    return a + b
+    ((a, b),) = [(a, b) for a in range(-60, 61) for b in range(-60, 61) if many(a, b)]
+    return Fraction(a + b)
 
 
-CHECKS = {"s05": _one_line}
+def _table_line(q) -> Fraction:
+    """s06: b tried out until 4x + by gives one number c at every point of the table."""
+    if "infinitely many solutions" not in plain_text(q.stem) or not plain_text(
+        q.stem[-1:]
+    ).endswith(r"What is the value of \(c\)?"):
+        raise ValueError("another question than the one this check answers")
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    points = [tuple(int(cell.strip("\\()")) for cell in row) for row in rows]
+    left, right = mathread.read_equation(formulas(q.stem[2:3])[0])
+    found = []
+    for b in range(-60, 61):
+        values = {
+            _value(left, x=x, y=y, b=b) - _value(right, x=x, y=y, b=b, c=0) for x, y in points
+        }
+        if len(values) == 1:
+            found += values
+    (c,) = found
+    return c
+
+
+def _rental(q) -> Fraction:
+    """s03: every whole fee and hourly charge is tried against both rentals."""
+    hours_one, one, hours_two, two = map(
+        int,
+        re.fullmatch(
+            r"A shop rents a canoe for a fixed fee plus the same charge for each hour\. A rental "
+            r"of (\d+) hours costs \$(\d+) and a rental of (\d+) hours costs \$(\d+)\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    if plain_text(q.stem[-1:]) != "What is the fixed fee, in dollars?":
+        raise ValueError("another question than the one this check answers")
+    ((fee, _),) = [
+        (fee, hourly)
+        for fee in range(one + 1)
+        for hourly in range(1, one + 1)
+        if fee + hours_one * hourly == one and fee + hours_two * hourly == two
+    ]
+    return Fraction(fee)
+
+
+CHECKS = {"s03": _rental, "s05": _one_line, "s06": _table_line}
 
 
 TEMPLATES = [
@@ -697,6 +1135,12 @@ TEMPLATES = [
         author=AUTHOR,
     ),
     Template(
-        "t2", 1, ("medium", "hard"), draw_special, solve_special, est_seconds=75, author=AUTHOR
+        "t2",
+        1,
+        ("easy", "medium", "hard"),
+        draw_special,
+        solve_special,
+        est_seconds=75,
+        author=AUTHOR,
     ),
 ]
