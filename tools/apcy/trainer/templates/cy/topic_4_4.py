@@ -242,4 +242,48 @@ def _s17(q) -> str:
     return _option(q, rf"(?i)^The {re.escape(name)}$")
 
 
-CHECKS = {"s17": _s17}
+def _s25(q) -> int:
+    """Whole computers that fit what the servers leave of the budget."""
+    text = plain_text(q.passage)
+    budget = int(re.search(r"has \$(\d+) a month", text)[1])
+    servers = int(re.search(r"its (\d+) servers", text)[1])
+    hybrid = int(re.search(r"hybrid detection at \$(\d+)", text)[1])
+    each = int(re.search(r"costs \$(\d+) a month for each other", text)[1])
+    return (budget - servers * hybrid) // each
+
+
+def _s26(q) -> str:
+    """The action of the first rule that fits the sign-in; the rules are read from the top."""
+    (rules,) = [block["items"] for block in _blocks(q, "list")]
+    story = plain_text(q.passage).rsplit("\n", 1)[1]
+    words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+    failures = words[re.search(r"(\w+) times and then gets in", story)[1]]
+    outside = "at home" in story
+    for rule in rules:
+        condition, _, action = rule.partition(": ")
+        if found := re.search(r"after (\d+) or more failures", condition):
+            fits = failures >= int(found[1])
+        elif "outside the office" in condition:
+            fits = outside
+        else:
+            fits = True
+        if fits:
+            wanted = {"page": "paged", "email": "emailed", "write": "written to the log"}
+            return _option(q, wanted[action.split()[0]])
+    raise ValueError("no rule fits")
+
+
+def _s29(q) -> int:
+    """Count the bursts that start before the time asked about, at the spacing the log shows."""
+    (record,) = _blocks(q, "log")
+    starts = []
+    for row in record["rows"]:
+        hour, minute, tries = re.match(r"(\d\d):(\d\d) (\d+) failures", row["text"]).groups()
+        starts.append((60 * int(hour) + int(minute), int(tries)))
+    (gap,) = {b[0] - a[0] for a, b in zip(starts, starts[1:])}
+    hour, minute = map(int, re.search(r"by (\d\d):(\d\d)", plain_text(q.stem)).groups())
+    first, tries = starts[0]
+    return tries * len(range(first, 60 * hour + minute, gap))
+
+
+CHECKS = {"s17": _s17, "s25": _s25, "s26": _s26, "s29": _s29}

@@ -1327,3 +1327,620 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-4-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: At a surgery one job runs unattended on nas-64, under the account backup. It reads the records,
+      writes a copy to a second disk and mails a report to the help desk.
+  - type: log
+    rows:
+    - n: 1
+      text: '02:00 backup: session opened'
+    - n: 2
+      text: '02:06 backup: reads payroll.db'
+    - n: 3
+      text: '02:11 backup: writes to disk-2'
+    - n: 4
+      text: '02:13 backup: sends to 203.0.113.73'
+    - n: 5
+      text: '02:15 backup: mails help desk'
+  stem:
+  - type: paragraph
+    text: Which line shows activity the job does not explain?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Payroll at night looks like snooping, but the job reads the records to copy them.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: The second disk is where the job is meant to write its copy.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: The job writes to a second disk. Nothing in it sends data to an outside address.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 5
+      feedback: A report to the help desk is the last step the job is given.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: Set each line against what the job is described as doing. Reading, writing to the second disk
+      and reporting are expected. Sending to an outside address is not.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s24
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A museum’s ticket server runs its full scan at 3 a.m. and works hard until about 4 a.m. Tickets
+      go on sale at 9 a.m. and no other job runs overnight. A trustee sees the processor graph and wants
+      the scan cut back.
+  stem:
+  - type: paragraph
+    text: What should the technician advise?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Scan fewer folders each night
+      feedback: That gives up some detection to save power nothing else is asking for.
+      trap: stands-out
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Leave the scan as it is
+      feedback: The load falls when nothing else needs the server, and it ends long before sales.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the scan to opening time
+      feedback: Then the heavy load would land on ticket sales.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Price a faster server
+      feedback: The scan already finishes five hours before anybody needs the machine.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: A detector’s cost matters when it takes something from the work. At this hour it takes nothing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A swimming club has $125 a month for detection. Each of its 2 servers is to get hybrid detection
+      at $18 a month. EDR from another firm costs $7 a month for each other computer.
+  stem:
+  - type: paragraph
+    text: With both servers covered, how many other computers can the club pay to have under EDR?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '13'
+      feedback: 89 divided by 7 is about 12.7, and part of a computer cannot be covered.
+    - value: '15'
+      feedback: This takes off the price of one server. Both need hybrid.
+    - value: '17'
+      feedback: This spends the whole budget on EDR and forgets the two servers.
+  explanation:
+  - type: paragraph
+    text: The servers take $36 of the $125, which leaves $89. At $7 each that pays for 12 computers with
+      $5 over.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s25
+- id: cy-4-4-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A dental office reads its sign-in rules from the top and stops at the first that fits.
+  - type: list
+    style: ordered
+    items:
+    - 'Success after 3 or more failures: page the technician'
+    - 'Success from outside the office: email the technician'
+    - 'Any other success: write it to the log'
+  - type: paragraph
+    text: mzhang, at home on a day off, mistypes a password four times and then gets in.
+  stem:
+  - type: paragraph
+    text: What happens to the successful sign-in?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The technician is emailed
+      feedback: It did come from outside, but an earlier rule fits first.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It is written to the log and no more
+      feedback: A typing slip explains the failures, but the rule counts them whatever the cause.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The account is locked and the sign-in undone
+      feedback: No rule here locks an account or refuses a sign-in.
+      trap: more-than-shown
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The technician is paged
+      feedback: Four failures and then success fits the first rule, so the reading stops there.
+  explanation:
+  - type: paragraph
+    text: Read the rules in order. The first counts failures before a success, and four is more than three,
+      so the later rules are never reached.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s26
+- id: cy-4-4-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: After a break-in attempt, a courier depot tries to line up log entries from three computers.
+      One clock turns out to run 4 minutes ahead and another 7 minutes behind, and nobody had noticed.
+  stem:
+  - type: paragraph
+    text: Which change stops this from happening again?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Send the three computers’ logs to one log server
+      feedback: The entries would sit together and still carry the wrong times.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep each computer’s log for a full year
+      feedback: This keeps more entries, stamped by the same wrong clocks.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Have the three computers take their time from one source
+      feedback: Then entries from different machines can be put in order.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Record more kinds of event on each computer
+      feedback: More detail arrives with the same wrong times.
+  explanation:
+  - type: paragraph
+    text: Records from several machines can be compared only if their times mean the same thing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A garden center reviews a week of its new detector:'
+  - type: list
+    style: ordered
+    items:
+    - The shop’s own price-update script is quarantined as malware
+    - A keylogger runs for three days with no flag
+    - A new program is flagged and proves to be ransomware
+    - A thief’s sign-in with a real password is flagged for its hour
+  stem:
+  - type: paragraph
+    text: Which event is a false positive?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Event 1
+      feedback: The script is the shop’s own and harmless, yet it was reported as a threat.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Event 2
+      feedback: A threat got by unnoticed. That is a miss, not a false alarm.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Event 3
+      feedback: The flag was right, as the program proved to be harmful.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Event 4
+      feedback: The password was real, but the person was a thief. The flag was right.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: A false positive is a flag on something harmless. Missing a threat is the opposite fault.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A file server locks an account for 15 minutes after 5 failed sign-ins, and each failure is
+      one password tried. Here is one account’s log overnight:'
+  - type: log
+    rows:
+    - n: 1
+      text: '01:00 5 failures from .72: locked'
+    - n: 2
+      text: '01:16 5 failures from .72: locked'
+    - n: 3
+      text: '01:32 5 failures from .72: locked'
+  stem:
+  - type: paragraph
+    text: If the source keeps to this pattern, how many passwords will it have tried on the account by
+      03:00?
+  answer:
+    kind: numeric
+    accept:
+    - '40'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '15'
+      feedback: This counts the three bursts shown and stops there.
+    - value: '35'
+      feedback: The burst due at 02:52 still falls before 03:00.
+    - value: '45'
+      feedback: A ninth burst would not start until 03:08.
+    - value: '5'
+      feedback: The lock lifts after 15 minutes and the tries start again.
+  explanation:
+  - type: paragraph
+    text: 'A burst of 5 comes every 16 minutes: 01:00, 01:16 and so on to 02:52. That is eight bursts,
+      so 40 passwords. A lockout slows guessing without ending it.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s29
+- id: cy-4-4-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A bakery’s office computer is set to fetch new malware signatures every hour, on the hour. A
+      manager reads tonight’s log and asks why a program went online at 2 a.m.
+  - type: log
+    rows:
+    - n: 1
+      text: 02:00 anti-malware connects out
+    - n: 2
+      text: 02:00 signature list updated
+    - n: 3
+      text: 02:01 connection closed
+  stem:
+  - type: paragraph
+    text: What should the technician do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Block its connection until someone is there to watch
+      feedback: A blocked program cannot fetch signatures, so its list goes stale.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Run a full scan in case the connection was malware
+      feedback: The log shows the anti-malware doing what it is set to do.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow the fetching during office hours and not at night
+      feedback: Nothing is wrong with the night fetch, and new signatures would arrive later.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: this is the hourly fetch the computer is set for'
+      feedback: The program, the hour and what followed all match the setting.
+  explanation:
+  - type: paragraph
+    text: An odd hour is only odd if nothing is meant to happen then.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: 'A bike shop plans to add anomaly detection to its one computer:'
+  - type: list
+    style: ordered
+    items:
+    - Scan the computer and confirm it is free of malware
+    - Install the detector on a Monday evening
+    - Let it learn normal use for two weeks while the shop is shut for repairs
+    - Turn its alerts on the day the shop reopens
+  stem:
+  - type: paragraph
+    text: Which step defeats the plan?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Starting clean keeps malware from being learned as normal.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: An evening install leaves the working day alone.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A shut shop shows none of its usual work, so ordinary trading will look strange.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Alerts are wanted from the first day of trading. The fault lies in what was learned.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: Anomaly detection compares with what it has learned, so it has to learn from normal work.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A school’s internet filter is there to stop known malware being downloaded. Today a PC’s anti-malware
+      quarantined a known trojan in the downloads folder. A colleague says the protection worked, so there
+      is nothing more to look at.
+  stem:
+  - type: paragraph
+    text: What has the colleague missed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The filter let it through, so the PC’s match is wrong
+      feedback: A filter can miss a file. That does not make the signature match mistaken.
+      trap: more-than-shown
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: It reached a PC despite the filter, so find out how
+      feedback: The last check caught it. The one meant to stop it earlier did not.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A trojan spreads on its own, so each school PC has it now
+      feedback: A trojan needs someone to run it. Spreading on its own is what a worm does.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: it was quarantined, and the filter has no part in it'
+      feedback: The filter was meant to stop this very download.
+  explanation:
+  - type: paragraph
+    text: A catch at the computer still protects it, and also shows that something earlier let the file
+      by.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s33
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: An office with 200 accounts got this alert. Whoever sent the tries changed address during the
+      run and may have more addresses.
+  - type: code
+    text: 'ALERT: password spraying
+
+      accounts tried: 30 of 200
+
+      sources: 203.0.113.72, then .73'
+  stem:
+  - type: paragraph
+    text: Which check best shows whether they have got into any of the accounts tried?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Sign-ins accepted from those two addresses on any account
+      feedback: A guess that worked could be used later from an address not in the alert.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Which of the 30 accounts reached the failure limit and locked
+      feedback: One try on each account locks none, and a lock would not show an entry.
+      trap: wrong-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Failed sign-ins on those 30 accounts since the alert
+      feedback: Failures show tries that did not work. Getting in shows as an accepted sign-in.
+      trap: wrong-record
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Sign-ins accepted on those 30 accounts since, from any address
+      feedback: These are the accounts guessed at, and a working password can be used from anywhere.
+  explanation:
+  - type: paragraph
+    text: 'Follow the accounts, not the addresses: the source can change, but a password that was guessed
+      still belongs to the same account.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
