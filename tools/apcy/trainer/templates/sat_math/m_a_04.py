@@ -3,8 +3,21 @@ r"""Systems of two linear equations in two variables.
 ``t1`` solves and models: substitution or choosing the model (easy); elimination, a sum that one
 step gives, a sale to set up, or a constant found from a fact about the solution (medium); and the
 points of a whole line, or a sum of counts from two totals (hard). ``t2`` is about the number of
-solutions: how many there are (easy), the one constant that leaves none or infinitely many
-(medium), and the same with the constant in both equations or terms still to collect (hard).
+solutions: how many there are or which equation completes the system
+(easy), the one constant that leaves none or infinitely many, or two constants joined by a
+sentence (medium), and the same with the constant in both equations or terms still to collect
+(hard).
+
+Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
+
+* ``_every_point``: solving for x and y fails, since the two equations are one line; that has to
+  be seen and then the line written with a parameter.
+* ``_exchanged``: finding the two counts from the first total is not possible and finding them
+  from both is long; adding the two equations gives the sum at once.
+* ``_two_places``: k stands in both equations, so the slopes give two values of k and only the
+  right sides tell them apart.
+* ``_uncollected``: comparing the coefficients as printed fails; the terms are collected first
+  and then the multiple is taken.
 
 ``draw`` starts from the solution or from the proportion and works out the constants. The solvers go
 the other way: determinants for a printed system, a walk over every whole count for a sale, several
@@ -42,18 +55,19 @@ AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 SALES = (
     ("A drama club", "tickets", "adult tickets", "student tickets"),
     ("A bakery stall", "items", "pies", "muffins"),
-    ("A school shop", "items", "binders", "notebooks"),
+    ("A juice bar", "drinks", "smoothies", "juices"),
     ("A plant sale", "pots", "fern pots", "herb pots"),
     ("A car wash", "washes", "van washes", "car washes"),
 )
 # (where, the dearer kind, the cheaper); each takes a plural in -s
 PURCHASES = (
-    ("a bakery stall", "pie", "muffin"),
-    ("a school shop", "binder", "notebook"),
-    ("a plant sale", "fern", "herb pot"),
-    ("a fruit stand", "melon", "mango"),
-    ("a cinema", "adult ticket", "child ticket"),
+    ("a garden center", "spade", "rake"),
+    ("a music shop", "tuner", "cable"),
+    ("a bike shop", "bell", "reflector"),
+    ("a toy store", "kite", "puzzle"),
+    ("a stationery shop", "stapler", "ruler"),
 )
+TURNS: dict = {}
 
 
 def _line(a, b, c, x: str = "x", y: str = "y") -> str:
@@ -247,7 +261,12 @@ def _eliminate(rng: Random) -> Draft:
             f"One equation was multiplied by {n} on the left and not on the right.",
             "lost-sign",
         ),
-        "sign": (-u, "The size is right and the sign is not. Check each sign.", "lost-sign"),
+        "sign": (
+            -u,
+            f"Once {other} is gone, what is left says {mathwrite.term(left, target)} = "
+            f"{mathwrite.number(right)}, so {target} is {u} and not {-u}.",
+            "lost-sign",
+        ),
     }
     slips = [(w, f"This is {other}. The question asks for {target}.", "other-quantity")]
     slips.append(mistakes.pop(shows))
@@ -594,7 +613,11 @@ def _one_place(rng: Random) -> Draft:
             "This number is copied from the first equation. The second is a multiple of it.",
             "slope-only" if constant else None,
         ),
-        (-key, "The size is right and the sign is not.", "lost-sign"),
+        (
+            -key,
+            f"The multiple keeps its sign: k = {s} · {common.paren(unscaled)} = {key}.",
+            "lost-sign",
+        ),
         (Fraction(unscaled, s), "The multiple was divided out where it had to be multiplied in."),
     ]
     matched = (
@@ -735,7 +758,11 @@ def _uncollected(asked: str, rng: Random) -> Draft:
             f"The {moved} changed sides without changing its sign.",
             "lost-sign",
         ),
-        (-key, "The size is right and the sign is not.", "lost-sign"),
+        (
+            -key,
+            f"The multiple keeps its sign: k is {mathwrite.number(s)} times {a}, which is {key}.",
+            "lost-sign",
+        ),
     ]
     times = rf"{mathwrite.number(s)} \cdot {common.paren(c)} = {same}"
     return Draft(
@@ -827,9 +854,131 @@ def _how_many(status: str, rng: Random) -> Draft:
     )
 
 
+PARTNER = {
+    "none": "Which equation, together with the one above, makes a system with no solution?",
+    "many": "Which equation, together with the one above, makes a system with infinitely many "
+    "solutions?",
+}
+
+
+def _partner(asked: str, rng: Random) -> Draft:
+    """A line in slope-intercept form and four second equations, each ``k`` times a line: slope
+    the same or turned, constant multiplied as it should be or not."""
+    m, b = common.nonzero(rng, -6, 6), common.nonzero(rng, -9, 9)
+    k = rng.choice((2, 3, 4))
+    if abs(m) == abs(b):
+        raise Reject("two numbers that can be told apart")
+    given = f"y = {mathwrite.linear(m, b)}"
+    # Left alone or multiplied too far, so that the size of the constant does not say which.
+    other = b if rng.random() < 0.45 else (k + 1) * b
+
+    def option(slope: int, constant: int, feedback: str, correct=False, trap=None) -> Option:
+        tex = f"{k}y = {mathwrite.linear(slope, constant)}"
+        return Option(common.shown(tex), feedback, correct, trap)
+
+    one_line = f"Divided by {k} this is the given equation, so the two are one line."
+    parallel = f"Divided by {k} this has the slope {m} and another y-intercept: parallel lines."
+    crossing = f"Divided by {k} the slope is {-m}, not {m}, so the two lines cross once."
+    return Draft(
+        stem=[math(given, display=True), paragraph(PARTNER[asked])],
+        answer=Choices(
+            (
+                option(
+                    k * m,
+                    k * b,
+                    one_line,
+                    asked == "many",
+                    None if asked == "many" else "slope-only",
+                ),
+                option(
+                    k * m,
+                    other,
+                    parallel,
+                    asked == "none",
+                    None if asked == "none" else "slope-only",
+                ),
+                option(-k * m, k * b, crossing, trap="lost-sign"),
+                option(-k * m, other, crossing, trap="lost-sign"),
+            )
+        ),
+        explanation=[
+            paragraph(rf"Multiply every term of the given equation by {k}:"),
+            math(f"{k}y = {mathwrite.linear(k * m, k * b)}", display=True),
+            paragraph(
+                "That equation describes the same line, so the system has infinitely many "
+                "solutions."
+                if asked == "many"
+                else "A system with no solution keeps the term in x and changes the number, which "
+                "gives a parallel line."
+            ),
+        ],
+        identity=f"partner {m} {b} {k} {other} {asked}",
+    )
+
+
+def _related(asked: str, rng: Random) -> Draft:
+    """The two constants of the second equation are tied by a sentence, not named by one letter.
+
+    With no solution the right side is a number and ``a`` is asked. With infinitely many it is a
+    third constant, which is asked: a number there would give the multiple away.
+    """
+    on_x, on_y = rng.randint(2, 7), common.nonzero(rng, -9, 9)
+    c = common.nonzero(rng, -12, 12)
+    s = rng.choice((2, 3, 4, 5, -2, -3, -4))
+    gap = s * (on_y - on_x)
+    if abs(on_y) == 1 or gcd(on_x, abs(on_y)) != 1 or abs(on_y - on_x) < 2 or abs(gap) > 40:
+        raise Reject("plain coefficients")
+    right = s * c + common.nonzero(rng, -9, 9)
+    if not right or abs(right) > 90 or abs(s * c) > 90 or abs(c) in (1, abs(s)):
+        raise Reject("a plain right side")
+    word = "more" if gap > 0 else "less"
+    turned = f"b is {abs(gap)} {word} than a, so b - a is {gap} and not {-gap}."
+    if asked == "none":
+        key, wanted, shown, ending = s * on_x, "a", str(right), "no solution"
+        named = r"\(a\) and \(b\) are constants"
+        slips = [
+            (s * on_y, "This is b. The question asks for a.", "other-quantity"),
+            (s, f"This is the multiple. a is the multiple of {on_x}.", "other-quantity"),
+            (-key, turned, "lost-sign"),
+        ]
+    else:
+        key, wanted, shown, ending = s * c, "d", "d", "infinitely many solutions"
+        named = r"\(a\), \(b\) and \(d\) are constants"
+        slips = [
+            (c, "The right side follows the same multiple as x and y.", "slope-only"),
+            (s, f"This is the multiple. d is the multiple of {c}.", "other-quantity"),
+            (-key, turned, "lost-sign"),
+        ]
+    last = (
+        f"t = {s}, \\quad a = {key}"
+        if asked == "none"
+        else f"t = {s}, \\quad d = {mathwrite.term(c, 't')} = {key}"
+    )
+    return Draft(
+        stem=[
+            math(_line(on_x, on_y, c), display=True),
+            paragraph(
+                rf"A second equation is \(ax + by = {shown}\), where {named} and \(b\) is "
+                rf"{abs(gap)} {word} than \(a\). The two equations form a system with {ending}."
+            ),
+            paragraph(rf"What is the value of \({wanted}\)?"),
+        ],
+        answer=common.typed(key, slips),
+        explanation=[
+            paragraph(
+                "In both cases the terms in x and y of the second equation are one multiple t of "
+                "those of the first:"
+            ),
+            math(f"a = {on_x}t, \\quad b = {mathwrite.term(on_y, 't')}", display=True),
+            paragraph(rf"Then \(b - a\) is \({mathwrite.term(on_y - on_x, 't')} = {gap}\):"),
+            math(last, display=True),
+        ],
+        identity=f"related {on_x} {on_y} {c} {s} {asked}",
+    )
+
+
 SPECIAL = {
-    "easy": tuple(partial(_how_many, status) for status in ("none", "one", "many")),
-    "medium": (_one_place,),
+    "medium": (_one_place, partial(_related, "none"), partial(_related, "many")),
     "hard": tuple(
         partial(family, asked) for family in (_two_places, _uncollected) for asked in VALUES
     ),
@@ -837,7 +986,14 @@ SPECIAL = {
 
 
 def draw_special(rng: Random, level: str) -> Draft:
-    return common.drawn(SPECIAL[level], rng)
+    if level != "easy":
+        return common.drawn(SPECIAL[level], rng)
+    # The status is taken in turn, so that each is the key as often as the others.
+    if rng.random() < 0.5:
+        status = common.in_turn(TURNS, "count", ("none", "one", "many"))
+        return common.drawn((partial(_how_many, status),), rng)
+    asked = common.in_turn(TURNS, "partner", tuple(PARTNER))
+    return common.drawn((partial(_partner, asked),), rng)
 
 
 # -- solvers ----------------------------------------------------------------------
@@ -845,7 +1001,12 @@ def draw_special(rng: Random, level: str) -> Draft:
 
 def _coefficients(tex: str, **more) -> tuple[Fraction, Fraction, Fraction]:
     """(a, b, c) of a printed line, read as a x + b y = c."""
-    left, right = mathread.read_equation(tex)
+    return _of(mathread.read_equation(tex), tex, **more)
+
+
+def _of(sides, tex: str, **more) -> tuple[Fraction, Fraction, Fraction]:
+    """The same from an equation that has been read, for a check that tries many constants."""
+    left, right = sides
 
     def gap(x: int, y: int) -> Fraction:
         return common.value(left, x=x, y=y, **more) - common.value(right, x=x, y=y, **more)
@@ -1000,9 +1161,49 @@ def _roots(function) -> set[Fraction]:
     return {(-linear + root) / (2 * square), (-linear - root) / (2 * square)}
 
 
+def _judge_partners(q: Printed, status: str) -> list[str]:
+    (given,) = formulas(q.stem[:1])
+    return [
+        ident
+        for ident, content in q.options
+        if _count_solutions((given, formulas(content)[0]), Fraction(0)) == status
+    ]
+
+
+RELATION = re.compile(
+    r"A second equation is \\\(ax \+ by = (-?\d+|d)\\\), where [^.]+ are constants and "
+    r"\\\(b\\\) is (\d+) (more|less) than \\\(a\\\)\. The two equations form a system with "
+    r"(no solution|infinitely many solutions)\."
+)
+
+
+def _solve_related(q: Printed) -> Fraction:
+    """Every whole a in reach is tried, with b beside it as the sentence says."""
+    right, gap, word, ending = RELATION.fullmatch(q.stem[1]["text"]).groups()
+    gap = int(gap) if word == "more" else -int(gap)
+    none = ending == "no solution"
+    wanted = "a" if none else "d"
+    line = rf"What is the value of \({wanted}\)?"
+    if (right != "d") != none or plain_text(q.stem[-1:]) != line:
+        raise ValueError("another question than the one this solver answers")
+    (first,) = formulas(q.stem[:1])
+    one = _coefficients(first)
+    (a,) = [a for a in range(-200, 201) if one[0] * (a + gap) == a * one[1]]
+    if not none:
+        return a * one[2] / one[0]
+    if one[0] * int(right) == a * one[2]:
+        raise ValueError("that right side gives one line")
+    return Fraction(a)
+
+
 def solve_special(q: Printed):
-    lines = tuple(formulas(q.stem[:2]))
     question = plain_text(q.stem[-1:])
+    for status, line in PARTNER.items():
+        if question == line:
+            return _judge_partners(q, status)
+    if question in (r"What is the value of \(a\)?", r"What is the value of \(d\)?"):
+        return _solve_related(q)
+    lines = tuple(formulas(q.stem[:2]))
     if question == "How many solutions does this system have?":
         words = common.COUNTS[_count_solutions(lines, Fraction(0))]
         return [ident for ident, content in q.options if plain_text(content) == words]
@@ -1039,10 +1240,10 @@ def _one_line(q) -> Fraction:
     )
     if not asked:
         raise ValueError("another question than the one this check answers")
-    lines = formulas(q.stem[:2])
+    lines = [(mathread.read_equation(tex), tex) for tex in formulas(q.stem[:2])]
 
     def many(a: int, b: int) -> bool:
-        one, two = (_coefficients(tex, a=Fraction(a), b=Fraction(b)) for tex in lines)
+        one, two = (_of(*line, a=Fraction(a), b=Fraction(b)) for line in lines)
         return all(one[i] * two[j] == two[i] * one[j] for i, j in ((0, 1), (0, 2), (1, 2)))
 
     ((a, b),) = [(a, b) for a in range(-60, 61) for b in range(-60, 61) if many(a, b)]
@@ -1098,11 +1299,11 @@ def _constants_from_solution(q) -> Fraction:
     if not found or q.stem[-1]["text"] != r"What is the value of \(a\)?":
         raise ValueError("another question than the one this check answers")
     x, y = map(int, found.groups())
-    lines = formulas(q.stem[:2])
+    lines = [(mathread.read_equation(tex), tex) for tex in formulas(q.stem[:2])]
 
     def holds(a: int, b: int) -> bool:
-        for tex in lines:
-            on_x, on_y, right = _coefficients(tex, a=Fraction(a), b=Fraction(b))
+        for line in lines:
+            on_x, on_y, right = _of(*line, a=Fraction(a), b=Fraction(b))
             if on_x * x + on_y * y != right:
                 return False
         return True
@@ -1111,8 +1312,77 @@ def _constants_from_solution(q) -> Fraction:
     return Fraction(a)
 
 
+def _completes(q) -> str:
+    """s02: the one option that makes one line with the printed equation."""
+    if plain_text(q.stem[-1:]) != PARTNER["many"]:
+        raise ValueError("another question than the one this check answers")
+    (given,) = formulas(q.stem[:1])
+    (found,) = [
+        ident
+        for ident, content in q.options.items()
+        if _count_solutions((given, formulas(content)[0]), Fraction(0)) == "many"
+    ]
+    return found
+
+
+def _passes(q) -> str:
+    """s04: each statement compared with the two totals at every number of visits."""
+    costs = {
+        name: (int(start), int(each))
+        for name, start, each in re.findall(
+            r"Pass ([AB]) costs \$(\d+) plus \$(\d+) for each visit", q.stem[0]["text"]
+        )
+    }
+    if set(costs) != {"A", "B"} or plain_text(q.stem[-1:]) != "Which statement is true?":
+        raise ValueError("another question than the one this check answers")
+
+    def true(content) -> bool:
+        one, two, bound = re.fullmatch(
+            r"Pass ([AB]) costs less than Pass ([AB]) for fewer than (\d+) visits\.",
+            plain_text(content),
+        ).groups()
+
+        def total(name: str, n: int) -> int:
+            start, each = costs[name]
+            return start + each * n
+
+        return all((total(one, n) < total(two, n)) == (n < int(bound)) for n in range(200))
+
+    (found,) = [ident for ident, content in q.options.items() if true(content)]
+    return found
+
+
+def _crossing(q) -> str:
+    """s07: the point that lies on both lines the figure's description names."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    if plain_text(q.stem[-1:]) != r"What is the solution \((x, y)\) to the system?":
+        raise ValueError("another question than the one this check answers")
+    lines = []
+    for named in re.findall(r"(?:rises|falls) through ([^.]+)\.", figure["long_description"]):
+        points = [
+            (int(x), int(y))
+            for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", named.replace("−", "-"))
+        ]
+        (x0, y0), (x1, y1) = points[:2]
+        if any((y - y0) * (x1 - x0) != (y1 - y0) * (x - x0) for x, y in points):
+            raise ValueError("the points named are not on one line")
+        lines.append(((y0, x0), (y1 - y0, x1 - x0)))
+    if len(lines) != 2:
+        raise ValueError("two lines are expected")
+
+    def on_both(tex: str) -> bool:
+        x, y = map(int, re.fullmatch(r"\((-?\d+), (-?\d+)\)", tex).groups())
+        return all((y - y0) * run == rise * (x - x0) for (y0, x0), (rise, run) in lines)
+
+    (found,) = [ident for ident, content in q.options.items() if on_both(formulas(content)[0])]
+    return found
+
+
 CHECKS = {
+    "s02": _completes,
     "s03": _rental,
+    "s04": _passes,
+    "s07": _crossing,
     "s05": _one_line,
     "s06": _table_line,
     "s08": _constants_from_solution,

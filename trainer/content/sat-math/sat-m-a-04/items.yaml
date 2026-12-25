@@ -51,7 +51,7 @@ items:
       - {type: math-display, tex: '9x + 6y = 24'}
       - {type: math-display, tex: '6y = 24 - 9x'}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s02'}
   - id: sat-m-a-04-s03
     rev: 1
     difficulty: medium
@@ -108,7 +108,7 @@ items:
       - type: paragraph
         text: 'This gives \(v = 6\). Pass A starts $12 lower and costs $2 more for each visit, so it has caught up with Pass B after 6 visits. Before that it is cheaper.'
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s04'}
   - id: sat-m-a-04-s05
     rev: 1
     difficulty: medium
@@ -203,7 +203,7 @@ items:
       - type: paragraph
         text: 'A solution makes both equations true, so its point lies on both lines. The lines cross 3 to the right and 4 up.'
     origin: {kind: authored, author: opus-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s07'}
   - id: sat-m-a-04-s08
     rev: 1
     difficulty: hard
