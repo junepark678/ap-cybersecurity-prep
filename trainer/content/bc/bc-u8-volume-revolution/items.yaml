@@ -1,0 +1,205 @@
+schema_version: 1
+skill: bc-u8-volume-revolution
+items:
+  - id: bc-u8-volume-revolution-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(R\) be the region enclosed by the graphs of \(y = x + 2\) and \(y = x^{2}\). \(R\) is revolved about the \(x\)-axis.'
+      - type: paragraph
+        text: 'The cross section of the solid perpendicular to the \(x\)-axis at \(x = 1\) has area \(k\pi\). What is \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: washer-difference, feedback: 'This squares the gap \(3 - 1\). Square the outer and the inner radius each, then subtract.'}
+        - {value: '9', trap: washer-difference, feedback: 'This is the whole disk of radius 3. The washer has a hole of radius 1.'}
+        - {value: '2', trap: radius-not-squared, feedback: 'This is the gap between the graphs. The radii have to be squared.'}
+    explanation:
+      - type: paragraph
+        text: 'At \(x = 1\) the graphs are at heights 3 and 1, so the cross section is a washer of area \(\pi(3^{2} - 1^{2}) = 8\pi\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u8_volume_revolution:s01'}
+  - id: bc-u8-volume-revolution-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A vase is 12 centimeters tall. At height \(h\) centimeters above its base, a horizontal cross section of the vase is a disk of radius \(r(h)\) centimeters. The table gives some values of \(r(h)\).'
+      - type: table
+        columns: ['\(h\)', '\(r(h)\)']
+        rows:
+          - ['0', '3']
+          - ['4', '5']
+          - ['8', '4']
+          - ['12', '2']
+      - type: paragraph
+        text: 'Which is the right Riemann sum approximation, with the three subintervals in the table, for the volume of the vase in cubic centimeters?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(180\pi\)'}]
+          feedback: 'Each slice is 4 tall with the radius at its top: \(4\pi(5^{2} + 4^{2} + 2^{2})\).'
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: '\(200\pi\)'}]
+          feedback: 'This is the left sum. It uses the radius at the bottom of each slice.'
+        - id: c
+          correct: false
+          trap: radius-not-squared
+          content: [{type: paragraph, text: '\(44\pi\)'}]
+          feedback: 'This adds the radii without squaring them. Each slice has area \(\pi r^{2}\).'
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: '\(45\pi\)'}]
+          feedback: 'This leaves out the height, 4, of each slice.'
+    explanation:
+      - type: paragraph
+        text: 'A right sum takes the radius at \(h = 4\), 8 and 12. The volume is about \(4\pi(25 + 16 + 4) = 180\pi\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u8_volume_revolution:s02'}
+  - id: bc-u8-volume-revolution-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/root-region.svg
+        sha256: 2ad3af4130b3575aebe4eaae2abea115a69ad74b57ca62b3031a81bb5f4cf746
+        alt: 'Graph of y = √x and y = 0 with the region between them shaded from x = 0 to x = 4, with a dashed y = −1, and no marked points.'
+        long_description: 'Reading from left to right, the curve y = √x starts at (0, 0), rises to (4, 2). Reading from left to right, the curve y = 0 starts at (0, 0), stays level to (4, 0). The curve y = 0 lies on the x-axis from x = 0 to x = 4. The shaded region is bounded above by the curve y = √x, below by the curve y = 0 and on the right by the vertical line x = 4; on the left the two curves meet at (0, 0). A dashed horizontal line is drawn, labelled y = −1.'
+        caption: 'The region R and a dashed line.'
+      - type: paragraph
+        text: 'The shaded region \(R\) is bounded by the graph of \(y = \sqrt{x}\), the \(x\)-axis, and the line \(x = 4\). \(R\) is revolved about the dashed line.'
+      - type: paragraph
+        text: 'Which integral gives the volume of the solid?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\pi \int_{0}^{4} \left(\left(\sqrt{x} + 1\right)^{2} - 1\right)\,dx\)'}]
+          feedback: 'Both radii are measured from \(y = -1\): \(\sqrt{x} + 1\) outside and 1 inside.'
+        - id: b
+          correct: false
+          trap: washer-difference
+          content: [{type: paragraph, text: '\(\pi \int_{0}^{4} \left(\sqrt{x} + 1\right)^{2}\,dx\)'}]
+          feedback: 'This is the solid without its hole. The \(x\)-axis is 1 above the dashed line, so there is a hole of radius 1.'
+        - id: c
+          correct: false
+          trap: radius-from-axis
+          content: [{type: paragraph, text: '\(\pi \int_{0}^{4} \left(\sqrt{x}\right)^{2}\,dx\)'}]
+          feedback: 'This turns \(R\) about the \(x\)-axis. The radii start at the dashed line.'
+        - id: d
+          correct: false
+          trap: radius-from-axis
+          content: [{type: paragraph, text: '\(\pi \int_{0}^{4} \left(\left(\sqrt{x} - 1\right)^{2} - 1\right)\,dx\)'}]
+          feedback: 'The distance from \(y = -1\) up to the graph is \(\sqrt{x} + 1\), not \(\sqrt{x} - 1\).'
+    explanation:
+      - type: paragraph
+        text: 'The line is below the region. The outer radius reaches up to the curve and the inner radius up to the \(x\)-axis.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u8_volume_revolution:s03'}
+  - id: bc-u8-volume-revolution-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these solids has volume \(\pi \int_{0}^{2} \left(16 - x^{4}\right)\,dx\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis, revolved about the \(x\)-axis'}]
+          feedback: 'The outer radius is 4 and the inner radius \(x^{2}\), so each washer has area \(\pi(16 - x^{4})\).'
+        - id: b
+          correct: false
+          trap: wrong-variable
+          content: [{type: paragraph, text: 'The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis, revolved about the \(y\)-axis'}]
+          feedback: 'About the \(y\)-axis the disks are stacked in \(y\): the volume is \(\pi \int_{0}^{4} y\,dy\).'
+        - id: c
+          correct: false
+          trap: washer-difference
+          content: [{type: paragraph, text: 'The region bounded by \(y = x^{2}\), the \(x\)-axis and \(x = 2\), revolved about the \(x\)-axis'}]
+          feedback: 'This is \(\pi \int_{0}^{2} x^{4}\,dx\), the hole that is left out of the solid asked for.'
+        - id: d
+          correct: false
+          trap: washer-difference
+          content: [{type: paragraph, text: 'The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis, revolved about the line \(y = 4\)'}]
+          feedback: 'Here each cross section is a disk of radius \(4 - x^{2}\). Its square is not \(16 - x^{4}\).'
+    explanation:
+      - type: paragraph
+        text: 'Read the integrand as \(4^{2} - (x^{2})^{2}\): an outer radius of 4 and an inner radius of \(x^{2}\), both measured from the \(x\)-axis.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u8-volume-revolution-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The region bounded by the graph of \(y = \frac{1}{x}\), the \(x\)-axis, and the lines \(x = 1\) and \(x = 3\) is revolved about the \(x\)-axis. The plane \(x = h\) divides the solid into two parts of equal volume.'
+      - type: paragraph
+        text: 'What is \(h\)?'
+    answer:
+      kind: numeric
+      accept: ['3/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', feedback: 'This halves the interval. The disks near \(x = 1\) are much larger than those near \(x = 3\).'}
+        - {value: '1.732', trap: radius-not-squared, feedback: 'This halves the area of the region. The volume uses the square of the radius.'}
+    explanation:
+      - type: paragraph
+        text: 'The whole volume is \(\pi \int_{1}^{3} \frac{1}{x^{2}}\,dx = \frac{2\pi}{3}\). Set \(\pi \left(1 - \frac{1}{h}\right) = \frac{\pi}{3}\), so \(h = \frac{3}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u8_volume_revolution:s05'}
+  - id: bc-u8-volume-revolution-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(k\) be a positive constant. The region enclosed by the graphs of \(y = kx\) and \(y = x^{2}\) is revolved about the \(x\)-axis, and the volume of the solid is \(\frac{64\pi}{15}\).'
+      - type: paragraph
+        text: 'What is \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2.639', trap: washer-difference, feedback: 'This squares \(kx - x^{2}\). Square \(kx\) and \(x^{2}\) each, then subtract.'}
+        - {value: '2.947', trap: radius-not-squared, feedback: 'This sets the area of the region, times \(\pi\), equal to the volume. The radii have to be squared.'}
+    explanation:
+      - type: paragraph
+        text: 'The graphs meet at 0 and \(k\). The volume is \(\pi \int_{0}^{k} \left(k^{2}x^{2} - x^{4}\right)\,dx = \frac{2\pi k^{5}}{15}\), so \(k^{5} = 32\) and \(k = 2\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u8_volume_revolution:s06'}
