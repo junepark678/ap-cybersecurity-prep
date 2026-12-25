@@ -1,7 +1,9 @@
 """Check the notice index against the source tree without installing the app."""
 
+import hashlib
 import json
 import re
+import tomllib
 from pathlib import Path
 
 import yaml
@@ -21,6 +23,52 @@ def rows(heading: str) -> list[list[str]]:
 def font_files(directory: Path) -> list[Path]:
     suffixes = {".woff2", ".woff", ".otf", ".ttf", ".ttc"}
     return sorted(path for path in directory.rglob("*") if path.suffix.lower() in suffixes)
+
+
+def apk_list(name: str, source: str) -> list[str]:
+    """A list that scripts/android/apk-dependencies.mjs wrote, still true to its source."""
+    lines = (APP / "scripts/android" / name).read_text(encoding="utf-8").splitlines()
+    head = [line for line in lines if line.startswith("#")]
+    digest = hashlib.sha256((APP / source).read_bytes()).hexdigest()
+    assert f"# {source} sha256 {digest}" in head, (
+        f"{source} changed: run `node app/scripts/android/apk-dependencies.mjs` "
+        "and bring NOTICE.md up to date"
+    )
+    return lines[len(head) :]
+
+
+def test_apk_libraries():
+    gradle = "src-tauri/gen/android/gradle/verification-metadata.xml"
+    listed = apk_list("apk-libraries.txt", gradle)
+    assert listed and len(set(listed)) == len(listed)
+
+    shown = []
+    for group, libraries, licence, credit in rows("Android app"):
+        assert licence == "Apache-2.0" and credit
+        for name, version in re.findall(r"`([^`]+)` ([^,]+)", libraries):
+            shown.append(f"{group.strip('`')}:{name}:{version}")
+    assert sorted(shown) == sorted(listed)
+
+    verified = (APP / gradle).read_text(encoding="utf-8")
+    for coordinate in listed:
+        group, name, version = coordinate.split(":")
+        assert f'<component group="{group}" name="{name}" version="{version}">' in verified, name
+    # What the app asks for by name is in the APK.
+    build = (APP / "src-tauri/gen/android/app/build.gradle.kts").read_text(encoding="utf-8")
+    asked = re.findall(r'^\s*implementation\("([^"]+)"\)', build, re.M)
+    assert asked and set(asked) <= set(listed)
+
+
+def test_apk_crates():
+    listed = apk_list("apk-crates.txt", "src-tauri/Cargo.lock")
+    lock = tomllib.loads((APP / "src-tauri/Cargo.lock").read_text(encoding="utf-8"))
+    locked = {(package["name"], package["version"]) for package in lock["package"]}
+    crates = [tuple(line.split(" ", 2)) for line in listed]
+    assert crates
+    assert {(name, version) for name, version, _ in crates} <= locked
+    assert {"tauri", "ndk", "ndk-sys", "jni"} <= {name for name, _, _ in crates}
+    assert all(licence for _, _, licence in crates)
+    assert "(app/scripts/android/apk-crates.txt)" in NOTICE
 
 
 def test_runtime_packages():
