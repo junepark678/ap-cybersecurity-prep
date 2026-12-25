@@ -803,7 +803,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "At narrow entrances, bees on their way out often collided with bees that were on their way in."}], feedback: "Crowding is visible here, but not that it keeps any bee at home.", trap: half-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Marked foragers moved from a narrow-doored hive to another beside more flowers soon flew far more."}], feedback: "The door stayed narrow and the flowers changed, so this points toward the flowers."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Marked foragers moved to a second narrow-doored hive beside more flowers soon flew far more often."}], feedback: "The door stayed narrow and the flowers changed, so this points toward the flowers."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Hives with narrow entrances usually held about as much stored honey as nearby hives with wide ones."}], feedback: "Equal stores would suggest that a narrow door costs a hive little, which does not help the suspicion.", trap: rival-open}
         - {id: d, correct: true, content: [{type: paragraph, text: "Marked foragers moved from a narrow-doored hive to a wide-doored one nearby soon flew far more often."}], feedback: "The same bees, with the same flowers around them, went out once the door was wider."}
     explanation: [{type: paragraph, text: "Moving the same bees to a different door changes the suspected cause and little else."}]

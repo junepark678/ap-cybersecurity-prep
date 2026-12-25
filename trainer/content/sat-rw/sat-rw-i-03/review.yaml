@@ -1,0 +1,312 @@
+schema_version: 1
+skill: sat-rw-i-03
+reviews:
+- item: sat-rw-i-03-s02
+  rev: 1
+  hash: 331fb051fe95d43bbda96a14b16414a055ebf04e7a582ef890adcfd4691fff09
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s06
+  rev: 1
+  hash: 8ef2a70e7f0514ea6cadf1ee20afded3e7d5db46242d1a3a49ce3488785c4dc2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s07
+  rev: 1
+  hash: 0c5628774536e4855cc6362b4157c1954d997822ed0250946d1c8385ec18313b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; It correctly notes that the puzzle group outperformed both
+    other groups on unfamiliar positions, also supporting the conclusion.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The conclusion sets handling the unfamiliar against “rather than the familiar”, and the other
+      option gives no familiar-position figure, so it cannot show that contrast.
+- item: sat-rw-i-03-s09
+  rev: 1
+  hash: b38bbcb98ebb9b19c12b8b62a0aea07cd5376900603fd76dc455de7a23ca357a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s11
+  rev: 1
+  hash: e343f61eddba507172f535f32d025f54daf27dbebd3b2a071a23f3a34e45ff5b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s12
+  rev: 1
+  hash: b0864f779dadb431a9d23710e494d9fa35d9c00bde6bf8898fd7ff162ce8dec8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s13
+  rev: 1
+  hash: bdb15dc0435579c3b7c391728220e03ad343df2401148737c6668187f18ebc95
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s14
+  rev: 1
+  hash: a5b5afeaea6f1d46002ac372e02ff3d6c78653774eb68dadb88d8e5c428256ca
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s15
+  rev: 1
+  hash: ce7ad9a2fb1883473211303b254726201a997550c1725831c8a431068099b506
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s16
+  rev: 1
+  hash: 07a41ec25dd9155a5bf93ba7619e1c4bbb2b431ddc414bf0b906f53f13345eb5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s19
+  rev: 1
+  hash: 2fb71e255bc546519fe315193fe78e4e42c1b12c349d5d511b7d4796dd77c8c1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s20
+  rev: 1
+  hash: ddc280a9c85d5cbe3bd3ff202ad8282dc2223a22356d11cce7d00e2424c5f5c4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: c. level: medium; The chimney hut warmed much less over the day than the window
+    hut, consistent with the reported time-dependent cooling advantage.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The sentence to be completed is about which hut is “cooler”, and the other option gives only
+      how much each hut warmed, never which was cooler at either time.
+- item: sat-rw-i-03-s22
+  rev: 1
+  hash: e5efb38cbe775ee69b5aec27a29dc41c43fd6c7937c5a97810d618424de44e57
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s23
+  rev: 1
+  hash: 3069415f406dc1ac0d46662b11ab0047ace3eca489aefc0dcccaf26a9ddb1d23
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s26
+  rev: 1
+  hash: ba87f625e675b0c6f5c199afef78ecde52eab99c9678ca2d11a0d9c26b3251a5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: d. level: medium; The large-type group still averaged mistakes, though this
+    is weaker than the direct equal-to-small-type comparison.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The claim is that large type brings “fewer mistakes”, not none, and the other option gives no
+      figure for smaller type to compare the large-type group with.
+- item: sat-rw-i-03-s30
+  rev: 1
+  hash: d3f4144c3ddda9251d0815b02482ba840b11e02ec5d092bd8871a77e8c1c594f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s31
+  rev: 1
+  hash: 6bac09fb5f7638c00a3de9564ffe595231f8ede1fc44879bfeca67240960437b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: b. level: medium; Workers with the longest commutes had the same 3% raise with
+    or without classes, directly showing no apparent class benefit.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: That the benefit “vanished” needs the workers who took no classes, and the answer given names
+      only those who took them, so it shows a smaller raise and not an absent benefit.
+- item: sat-rw-i-03-s32
+  rev: 1
+  hash: 4d48c852cd46d3230b3f25aa0b7d14000ab4733850f06312830955d183afdff3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s33
+  rev: 1
+  hash: 8d88d1fe8eb61d8822f154eab63b544d4eb382ace3f51750af47733644c676cf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s37
+  rev: 1
+  hash: 18fa026c199573aa87703514705553ae1688a993e5e2c3b88167d07f41a77f08
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s38
+  rev: 1
+  hash: 5970cd69130a5a7be88fe62461edccb4be31faf63e1379fd850dda501feb3b62
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s41
+  rev: 1
+  hash: 0742b4adb32aae0468c78aaf1b0470fe345e4876d1c8ec240d2ee3fae34b10b3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s43
+  rev: 1
+  hash: e42739db54b48eb3f11b9b297a9bdf3600aab8c207bf242d8ea438d5188cbda8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s44
+  rev: 1
+  hash: b313a6ce0854b9fda9fbf6bac87541d8a85d3bddc09982fc5468adfd67d4bbb2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: d. level: hard; It correctly shows an exception to the proposed pattern: the
+    shallowest snow year bloomed later than the 2019 year.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The other option says the 2021 lily opened later than in 2019, but the table gives May 28 for
+      2021 and June 2 for 2019, which is earlier.
+- item: sat-rw-i-03-s50
+  rev: 1
+  hash: 94095bdca5547fa4ebe1ed3bcbac07cecd4ab348baf7a2381c8e7afdd382fa60
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s51
+  rev: 1
+  hash: 383ce187c4e59db14204ed31dd51c0a344b565c8cccfd87c05c244e738b79d49
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s52
+  rev: 1
+  hash: f9a186e9fae4ed6975f34587a5a5fe60de999ea6f0ef2071a340d4e17e46c869
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s53
+  rev: 1
+  hash: a44d7b43bead50e2e6fee89b3f534fb6851193eb9621159573bf4fc72f9371be
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; The still-weather crowd in 2024 was slightly larger than the
+    still-weather crowd in 2022, consistent with no further loss of interest.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The statement is that people “have not lost interest”, and the other option compares two still
+      days only, with no windy-day crowd to show that people still come.
+- item: sat-rw-i-03-s54
+  rev: 1
+  hash: b38fa20b8d7586fe58e369c0b582c21998a507a6eeee2fc95a9d7a15b704ebc0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-i-03-s57
+  rev: 1
+  hash: 75f01ddb363fd668f701dbc568b3e5871554beb7fccbc88930c774e6ffde8413
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s59
+  rev: 1
+  hash: 78b80ae5f738f47d2315e11896106b844934bd8caf1d02f61797181b0a8cca71
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
