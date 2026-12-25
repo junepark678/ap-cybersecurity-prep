@@ -2032,3 +2032,673 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-1-s34
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'An intruder used a known flaw in an old file service to take a funeral home’s family records.
+      These events are listed out of order:'
+  - type: list
+    style: ordered
+    items:
+    - Copies the family records to an outside address
+    - Sends input that trips the known flaw
+    - Finds the file service’s port open
+    - Gains control of the server
+  stem:
+  - type: paragraph
+    text: In which order did they happen?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 4, 2, 1
+      feedback: Control comes from tripping the flaw, so step 2 is before step 4.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 3, 1, 4
+      feedback: The service has to be found before anything can be sent to it.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 2, 4, 1
+      feedback: Find the port, trip the flaw, gain control, then take the records.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1, 4
+      feedback: Here the records are copied through control of the server, which comes first.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: An exposed service is found, its flaw is used, and the control that results is what reaches
+      the data.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A print shop’s server has its FTP port open to the internet. The address 203.0.113.73 is not
+      one the shop uses. The FTP service’s log for one night:'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:00 203.0.113.73 connects
+    - n: 2
+      text: 01:00 sign-in as admin fails
+    - n: 3
+      text: 01:01 sign-in as backup fails
+    - n: 4
+      text: 01:01 203.0.113.73 disconnects
+  stem:
+  - type: paragraph
+    text: What do these lines support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: An outsider reached the service and got in at the second try
+      feedback: Both sign-ins are recorded as failing.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The firewall stopped the outsider before any sign-in
+      feedback: The address connected and tried to sign in, so it was let through.
+      trap: half-route
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A worker at home reached the service and mistyped twice
+      feedback: The address is not one the shop uses.
+      trap: half-route
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: An outsider reached the service and both tries failed
+      feedback: It connected from outside and neither sign-in worked.
+  explanation:
+  - type: paragraph
+    text: Reaching a service and getting into it are different findings. An open port shows the first.
+      These lines do not show the second.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A pool’s pump controller has a flaw that anyone on the public Wi-Fi can use. Its patch restarts
+      it and stops the pumps for ten minutes. Swimmers are in until 22:00, there is no spare controller,
+      and nobody needs to reach it over public Wi-Fi.
+  stem:
+  - type: paragraph
+    text: Which plan closes the risk soonest and keeps the pumps running while people swim?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Patch it at once, since the flaw can be used at any time
+      feedback: The patch stops the pumps while swimmers are in.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Leave the network as it is, and patch it after 22:00
+      feedback: The controller stays reachable all afternoon.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Cut it off from public Wi-Fi now, and patch after 22:00
+      feedback: The route closes at once and the restart waits for an empty pool.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the pumps to a spare controller and patch this one
+      feedback: There is no spare controller.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Removing the route does not need a restart. The patch can then be applied when stopping the
+      pumps harms nothing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'An ice rink rates findings with this table:'
+  - type: table
+    columns:
+    - Harm if used
+    - Likely
+    - Unlikely
+    rows:
+    - - Serious
+      - High
+      - Moderate
+    - - Little
+      - Low
+      - Low
+  - type: paragraph
+    text: Its lobby screen has a flaw that passers-by trigger often. A crash blanks a looping ad until
+      a restart. The screen holds no data.
+  stem:
+  - type: paragraph
+    text: How does the finding rate?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: High, as passers-by are able to set the flaw off often
+      feedback: That settles likelihood. The harm is little, and the table gives Low for it.
+      trap: half-rating
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Moderate, as the harm is serious but the attack unlikely
+      feedback: The attack is frequent and the harm is a blank ad.
+      trap: half-rating
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Low, as a crash does little harm however often it comes
+      feedback: In the Little row both columns read Low.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: High, as a blank screen stops the rink’s essential work
+      feedback: It shows a looping ad. Nothing says the rink depends on it.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: Likelihood and harm are looked up together. With little harm, a frequent attack still rates
+      Low.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s37
+- id: cy-4-1-s38
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A food bank’s sign-in tablet is on the public Wi-Fi. It stores volunteers’ home addresses and
+      also shows the shift times that are posted on the front door. The team notes likelihood and harm
+      apart, and wants to shrink one of them.
+  stem:
+  - type: paragraph
+    text: Which change lowers the harm a break-in could do, but leaves its likelihood?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Take the tablet off the public Wi-Fi it is now joined to
+      feedback: Fewer people can reach it, which lowers likelihood.
+      trap: half-rating
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Keep the home addresses on an office computer instead
+      feedback: A break-in of the tablet would then expose less.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Patch the flaw that an outsider would use to get in
+      feedback: That makes the attack less likely to work.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep the shift times on an office computer instead of on it
+      feedback: The times are posted on the door, so moving them protects nothing.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: Harm follows from what is on the device and what it does. Likelihood follows from how an attacker
+      could get there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s39
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A bookstore looks at Low findings again in June, or sooner if the device moves, gains data or
+      can be reached by more people. In March a Low was recorded for its wall display. Nothing has changed
+      since.
+  stem:
+  - type: paragraph
+    text: What should the team do about it in April?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Delete the record, since a Low needs no later look
+      feedback: The rule looks at Low findings again in June.
+      trap: half-rating
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rate it again now, since the display has been moved
+      feedback: Nothing has changed since March, so it has not moved.
+      trap: half-rating
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Patch it tonight, since more people can now reach it
+      feedback: Nothing has changed, so no more people can reach it.
+      trap: half-rating
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Leave the record as it stands until the June review
+      feedback: No trigger for an earlier look has happened.
+  explanation:
+  - type: paragraph
+    text: A recorded low rating with a review date needs no action until the date or a change in the facts.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.D
+  passage:
+  - type: paragraph
+    text: 'A gym wants each rating entry to give a reason for the likelihood and a reason for the harm.
+      Four entries describe the same flaw on its door desk PC:'
+  - type: list
+    style: ordered
+    items:
+    - 'High: the maker of the software calls this flaw critical'
+    - 'High: the PC is on public Wi-Fi, where many people can try it'
+    - 'High: the PC is on public Wi-Fi, and it holds member cards'
+    - 'High: the PC holds member cards and opens the outer doors'
+  stem:
+  - type: paragraph
+    text: Which entry gives both reasons?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: The maker’s label says nothing of this PC’s reach or of what would be lost.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: It explains how likely an attack is and says nothing of the harm.
+      trap: half-rating
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: Public Wi-Fi gives the likelihood and member cards give the harm.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: Both facts are about harm. Who can reach the flaw is missing.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: A record that can be checked later says why an attack is plausible and what it would cost.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A print shop rated a flaw Low on a spare laptop that sat in a locked cabinet with no network.
+      Today the laptop went to the counter and joined the customer Wi-Fi. A colleague keeps the rating,
+      since what it stores has not changed.
+  stem:
+  - type: paragraph
+    text: What has the colleague missed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since moving a laptop adds no new weakness to it
+      feedback: The weakness is the same, and far more people can now reach it.
+      trap: half-rating
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The harm has risen, as the laptop now sits where sales happen
+      feedback: Nothing says it now does the sales or holds anything new.
+      trap: half-rating
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The likelihood has risen, as far more people can now reach it
+      feedback: It moved from a locked cabinet to a network that customers use.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The likelihood has fallen, as staff can now watch the laptop
+      feedback: Watching the case does not stop someone on the Wi-Fi.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: A rating rests on both halves. A change in who can reach a device reopens likelihood even when
+      its contents are the same.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A lumber yard’s payroll PC has an unpatched flaw. Losing the PC would expose staff bank details.
+      The flaw works against a computer that the attacker can connect to. The yard rates by likelihood
+      and harm.
+  stem:
+  - type: paragraph
+    text: What should the team find out before rating it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Which details about the staff the payroll PC stores
+      feedback: It is already known that bank details would be exposed.
+      trap: half-rating
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: What harm the yard would suffer if the PC were lost
+      feedback: 'The harm is printed: staff bank details would be exposed.'
+      trap: half-rating
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the flaw has already had its patch installed
+      feedback: The PC is described as having the flaw unpatched.
+      trap: half-rating
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Which people are able to open a connection to that PC
+      feedback: Likelihood turns on who can reach the flaw, and nothing says yet.
+  explanation:
+  - type: paragraph
+    text: The harm side is settled. The open question is how plausible an attack is, which starts with
+      who can connect.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s43
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A bus depot fixes High before Moderate, and among equals the one more people can reach. High:
+      an attack is likely and the harm serious. Moderate: one of the two. Low: neither.'
+  - type: table
+    columns:
+    - Finding
+    - Who can reach it
+    - Attack, harm
+    rows:
+    - - '1'
+      - 200 staff
+      - likely, serious
+    - - '2'
+      - public Wi-Fi
+      - likely, little
+    - - '3'
+      - public Wi-Fi
+      - unlikely, serious
+    - - '4'
+      - 40 staff
+      - likely, serious
+  stem:
+  - type: paragraph
+    text: Which finding is fixed first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: It rates High, and more people can reach it than the other High.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: Many can reach it, but with little harm it rates Moderate.
+      trap: half-rating
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: Serious but unlikely rates Moderate, however many can reach it.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: It rates High, but fewer can reach it than finding 1.
+  explanation:
+  - type: paragraph
+    text: Rate first, then break the tie. Reach decides between equal ratings and does not lift a lower
+      one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s43
+- id: cy-4-1-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A zoo orders its work High, Moderate, then Low. High: attack likely and harm serious. Moderate:
+      serious harm but unlikely. Low: little harm, however likely.'
+  - type: list
+    style: ordered
+    items:
+    - 'Map screen: attacked daily, and a crash blanks the map'
+    - 'Vet records PC: needs a stolen key and rare skill'
+    - 'Ticket kiosk: public, a known flaw, holds card data'
+  stem:
+  - type: paragraph
+    text: In which order are the three worked on?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 1, 2
+      feedback: The map screen’s harm is little, so it rates Low and comes last.
+      trap: half-rating
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 2, 1
+      feedback: The kiosk is High, the records PC Moderate and the map screen Low.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 3, 2
+      feedback: Daily attempts do not lift a little harm above Low.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 3, 1
+      feedback: The records hold weight, but an attack is unlikely, so the kiosk is ahead.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: Frequency alone does not set the order. Harm has to be more than little before likelihood can
+      raise a rating.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
