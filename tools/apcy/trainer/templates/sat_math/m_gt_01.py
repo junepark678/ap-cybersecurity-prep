@@ -749,7 +749,11 @@ def _packed(rng: Random) -> Draft:
             "This fills only the bottom layer.",
             "wrong-measure",
         ),
-        (a * b * c // edge, "This divides by the edge once. The volume of a cube takes its edge three times.", "wrong-scaling"),
+        (
+            a * b * c // edge,
+            "This divides by the edge once. The volume of a cube takes its edge three times.",
+            "wrong-scaling",
+        ),
     ]
     return Draft(
         stem=[paragraph(story), paragraph(question)],
