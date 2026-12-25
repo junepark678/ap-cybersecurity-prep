@@ -1,0 +1,60 @@
+schema_version: 1
+skill: bc-u6-integral-properties
+rev: 1
+title: Properties of definite integrals
+minutes: 4
+key_idea:
+- type: paragraph
+  text: 'First look at the limits and at what is inside: which of the given integrals can it be made from?'
+- type: paragraph
+  text: Adjoining intervals add, swapped limits change the sign, a constant factor comes out, and an added constant is integrated over the width. Products, powers and absolute values do not split.
+- type: paragraph
+  text: Across a symmetric interval an even \(f\) doubles and an odd \(f\) cancels. A shifted graph keeps its area if the limits shift with it.
+worked:
+- prompt:
+  - type: paragraph
+    text: Suppose that \(\int_{1}^{4} f(x)\,dx = 7\). Find \(\int_{4}^{1} \left(2 f(x) + 3\right)\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Over 1 to 4, \(2 f\) gives \(14\) and the constant 3 gives \(3 \cdot 3 = 9\).
+    why: Split the sum; the constant has a width to cover.
+  - do:
+    - type: paragraph
+      text: The limits run from 4 to 1, so the value is \(-23\).
+    why: Swapping the limits changes the sign of both parts.
+  answer:
+  - type: paragraph
+    text: The value is \(-23\).
+- prompt:
+  - type: paragraph
+    text: An odd function \(f\) has \(\int_{-2}^{5} f(x)\,dx = 6\). Find \(\int_{2}^{5} f(x)\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: The part from \(-2\) to 2 is 0.
+    why: An odd function cancels across a symmetric interval.
+  - do:
+    - type: paragraph
+      text: So the whole 6 comes from 2 to 5.
+    why: The intervals join end to end.
+  answer:
+  - type: paragraph
+    text: \(\int_{2}^{5} f(x)\,dx = 6\).
+traps:
+- id: interval-order
+  wrong: Add where you should subtract, or keep the sign when the limits run backwards.
+  right: Draw the intervals on a line and mark the direction of each.
+- id: constant-term
+  wrong: Add a constant once instead of integrating it, or lose a factor.
+  right: \(\int_{a}^{b} c\,dx = c(b - a)\); a factor multiplies the whole integral.
+- id: false-rule
+  wrong: Split a product, a power or a shifted inside as if it were a sum.
+  right: Only sums and constant factors split.
+- id: area-sign
+  wrong: Treat area below the axis as positive, or an absolute value outside as one inside.
+  right: The integral is signed; |f| is a different integrand.
+checks:
+- bc-u6-integral-properties-s02
+- bc-u6-integral-properties-s05
+see_also: []
