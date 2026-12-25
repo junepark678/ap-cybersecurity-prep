@@ -41,10 +41,40 @@ ID_FORMS = {
     "drill": r"d\d{2}",
     "template": r"t\d{1,2}[emh]-\d{3}",
 }
-LETTER_REFERENCES = (
-    re.compile(r"(?i:\b(?:option|choice|answer)s?)\s+\(?[A-D](?![\w'’-])"),
-    re.compile(r"(?i:\b(?:option|choice)s?)\s+\(?[bcd](?![\w'’-])"),
-    re.compile(r"(?:^|[.;:!?]\s+)\(?[B-D]\)?\s+(?:is|would be)\s+(?:in)?(?:correct|wrong|right)\b"),
+# A letter or a position names an option, and the order of options changes. Each pattern reads one
+# string: a feedback line or one block of an explanation.
+_LETTER = r"\(?[A-D]\)?"
+_LINK = r"(?i:\b(?:option|choice|answer|key)s?)(?:\s+(?i:is|are|was)\b|\s*:)\s*\(?"
+_SENTENCE = r"(?:^|[.;!?]\s+)"
+# "A" before a lowercase word is the article, and a letter before an operator is a variable.
+_NAMED = (
+    r"(?:[B-D]|A(?![ \t]+(?!(?:because|since|and|or|which|as)\b)[a-z]))"
+    r"(?![\w'’-])(?![ \t]*[=<>+*/^_]|\()"
+)
+LETTER_REFERENCES = tuple(
+    re.compile(pattern)
+    for pattern in (
+        # option B, choice (c)
+        r"(?i:\b(?:option|choice|answer)s?)\s+\(?[A-D](?![\w'’-])",
+        r"(?i:\b(?:option|choice)s?)\s+\(?[bcd](?![\w'’-])",
+        # The answer is B. Answer: C. The key is (d).
+        _LINK + _NAMED,
+        _LINK + r"[bcd]\)?(?=\s*(?:[.,;!?]|$))",
+        # B is the answer.
+        r"(?<![\w'’(-])\(?[A-D]\)?\s+(?:is|was)\s+(?:the\s+)?(?:(?:correct|right|best)\s+)?"
+        r"(?:answer|key|option|choice)\b(?=\s*(?:[.,;:!?)]|$|(?:because|since|here)\b))",
+        # B is wrong.
+        _SENTENCE + _LETTER + r"\s+(?:is|would be)\s+(?:in)?(?:correct|wrong|right)\b",
+        # A and C both leave a splice.
+        _SENTENCE + r"(?:(?i:both|neither|either)\s+)?" + _LETTER + r"(?:,\s*" + _LETTER + r")*,?"
+        r"\s+(?:and|or|nor)\s+\(?[A-D](?![\w'’-])",
+        # (b) drops the comma.
+        r"(?:^|[.;:!?]\s+)\([A-Da-d]\)(?=\s)",
+        # Unlike A, this keeps the verb.
+        r"(?i:\b(?:unlike|like))\s+\(?[A-D]\)?(?=\s*(?:[,;.!?]|$|(?:and|or)\s+[A-D]\b))",
+        # The second option runs the clauses together.
+        r"(?i:\b(?:first|second|third|fourth|last)\s+(?:option|choice)s?\b)",
+    )
 )
 ALL_OR_NONE = re.compile(
     r"\b(?:all|none|both|neither) of the above\b"
@@ -304,7 +334,8 @@ def _references(data_strings: list[tuple[str, str]]) -> Iterator[tuple[str, str]
     for field, text in data_strings:
         for pattern in LETTER_REFERENCES:
             if match := pattern.search(text):
-                yield field, f"refers to an option by letter ({match[0].strip()!r}); order changes"
+                found = match[0].strip(" .;:!?")
+                yield field, f"refers to an option by letter or position ({found!r}); order changes"
                 break
 
 

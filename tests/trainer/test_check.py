@@ -147,6 +147,45 @@ def test_a_cyber_figure_needs_alt_text_and_no_long_description(tree: Tree) -> No
 @pytest.mark.parametrize(
     "sentence",
     [
+        "The answer is B.",
+        "The correct answer is C, since it keeps the verb.",
+        "Answer: C",
+        "The key is B.",
+        "B is the answer.",
+        "A and C both leave a splice.",
+        "(b) drops the comma.",
+        "Unlike A, this keeps the verb.",
+        "The second option runs the clauses together.",
+        "The answer is A.",
+        "The key is option (d).",
+        "Both B and D add a comma.",
+        "B is wrong because it drops the subject.",
+        "Choice B repeats the noun.",
+    ],
+)
+def test_a_reference_to_an_option_fails(tree: Tree, sentence: str) -> None:
+    item = make_item(SAT)
+    item["answer"]["options"][1]["feedback"] = sentence
+    tree.items(SAT, [item])
+    tree.finish(SAT)
+    # The schema names the plainest forms itself, so either message will do.
+    assert any(
+        f"{SAT}-s01: answer.options[1].feedback:" in p and "option" in p and "letter" in p
+        for p in tree.problems(SAT)
+    )
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Point B is where the line crosses.",
+        "Vitamin D is correct here.",
+        "P(A) counts everyone surveyed.",
+        "A comma is needed here.",
+        "The key is a comma after the clause.",
+        "The answer is A = 12 square units.",
+        "Events A and B are independent.",
+        "Vitamin D is the key nutrient in the study.",
         "The clerk has the option a manager gave them.",
         "Choose the answer a reader would expect.",
         "Vitamin C is listed, and the plan B team is right on time.",
