@@ -1,12 +1,13 @@
 r"""Variants for Calculus BC, ``bc-u7-model-verify``.
 
-``t1`` chooses among four answers to four related questions on the same numbers, so that the
-options alone point nowhere: the solution of an equation with an exponential, or the equation of
+``t1`` chooses among four answers to four questions that differ in two signs or places and print
+the same numbers, so that the options alone point nowhere and every wrong option is one slip or
+two from the question: the solution of an equation with an exponential, or the equation of
 a family of functions (easy), a solution with a line beside the exponential, or a relation
 between x and y (medium), a second derivative with two conditions, or a square root with its
 sign (hard). ``t2`` types the constant that makes a given function a solution: a rate or a power
-(easy), a frequency or a power from a second derivative (medium), the size of an exponential or
-the constant of a line under a forced equation (hard).
+(easy), a frequency or a power from a second derivative (medium), the second constant of a
+product with an exponential or of a line under a forced equation (hard).
 
 ``draw`` differentiates by rule. ``solve`` puts each printed function into the printed equation
 numerically, or looks for the constant that makes the two sides equal.
@@ -51,7 +52,10 @@ K_EXP = r"For which value of \(k\) is \(y = e^{kx}\) a solution?"
 K_POWER = r"For which value of \(k\) is \(y = x^{k}\) a solution for \(x > 0\)?"
 K_SINE = r"For which positive value of \(k\) is \(y = \sin kx\) a solution?"
 K_BIG = r"For which positive value of \(k\) is \(y = x^{k}\) a solution for \(x > 0\)?"
-_A = r"For which value of \(A\) is \(y = Ae^{%sx}\) a solution?"
+PRODUCT = (
+    r"The function \(y = \left(Ax + B\right)e^{%sx}\) is a solution for constants \(A\) and "
+    r"\(B\). What is \(B\)?"
+)
 B_ASKED = r"The line \(y = Ax + B\) is a solution. What is \(B\)?"
 
 _WHY = "Put the function and its derivative into both sides and compare them."
@@ -65,24 +69,27 @@ def _exp(k: int) -> str:
     return "e^{%s}" % mathwrite.term(k, "x")
 
 
-def _four(rng: Random, stem, cases: list, question: str, trap: str) -> Draft:
-    """``cases`` holds four (what the stem shows, the answer to it): one is shown, and the other
-    three answers are the wrong options."""
+def _four(rng: Random, cases: list, question: str, note: str = _WHY) -> Draft:
+    """``cases`` holds four (what the stem shows, the answer to it, two sides) in the order 00,
+    01, 10, 11 of two things that the stems differ in: one is shown, and the other three answers
+    are the wrong options. A side is (what the shown formula says of that thing, the trap of
+    reading it the other way)."""
     at = rng.randrange(4)
-    shown, key = cases[at]
-    wrong = [
-        (answer, rf"That one goes with \({other}\), not with what is given here.", trap)
-        for n, (other, answer) in enumerate(cases)
-        if n != at
-    ]
-    blocks = stem(shown, question)
+    shown, key, sides = cases[at]
+    wrong = []
+    for n, (other, answer, _) in enumerate(cases):
+        differs = [i for i, bit in enumerate((2, 1)) if (n ^ at) & bit]
+        if differs:
+            said = " ".join(sides[i][0] for i in differs)
+            wrong.append((answer, rf"That one goes with \({other}\). {said}", sides[differs[0]][1]))
+    blocks = _equation_first(shown, question)
     return options(
         blocks,
         key,
         wrong,
-        _WHY,
-        [paragraph(_WHY), math(key, display=True)],
-        identity=f"{question} {shown} {sorted(answer for _, answer in cases)}",
+        note,
+        [paragraph(note), math(key, display=True)],
+        identity=f"{question} {shown} {sorted(case[1] for case in cases)}",
     )
 
 
@@ -91,40 +98,70 @@ def _equation_first(shown: str, question: str) -> list:
 
 
 def _exponential_cases(rng: Random) -> list:
-    """(equation, function) for y' = ±ky and y' = ±k(y - m)."""
+    """(equation, function, sides of the equation, sides of the function) for y' = ±k(y ∓ m)."""
     k, m = rng.choice((2, 3, 4, 5, 6)), rng.randint(1, 9)
-    return [
-        (_ode(f"{k}y"), f"y = C{_exp(k)}"),
-        (_ode(f"-{k}y"), f"y = C{_exp(-k)}"),
-        (_ode(rf"{k}\left(y - {m}\right)"), f"y = {m} + C{_exp(k)}"),
-        (_ode(rf"{k}\left({m} - y\right)"), f"y = {m} + C{_exp(-k)}"),
-    ]
+    cases = []
+    for rate in (k, -k):
+        for level in (m, -m):
+            if rate > 0:
+                right = rf"{k}\left({mathwrite.shift('y', level)}\right)"
+            elif level > 0:
+                right = rf"{k}\left({m} - y\right)"
+            else:
+                right = rf"-{k}\left({mathwrite.shift('y', level)}\right)"
+            function = f"y = {level} + C{_exp(rate)}"
+            equation_says = (
+                (
+                    rf"The rate here has the sign of \({mathwrite.term(rate, 'u')}\) with "
+                    rf"\(u = {mathwrite.shift('y', level)}\).",
+                    SIGN,
+                ),
+                (rf"The right side is 0 at \(y = {level}\).", CONSTANT),
+            )
+            function_says = (
+                (rf"The exponential \({_exp(rate)}\) has the rate {rate}.", SIGN),
+                (rf"The constant part {level} is where the rate is 0.", CONSTANT),
+            )
+            cases.append((_ode(right), function, equation_says, function_says))
+    return cases
 
 
 # -- t1 easy ----------------------------------------------------------------
 
 
 def _solution_of(rng: Random) -> Draft:
-    return _four(rng, _equation_first, _exponential_cases(rng), SOLUTION, SIGN)
+    cases = [(equation, function, says) for equation, function, says, _ in _exponential_cases(rng)]
+    return _four(rng, cases, SOLUTION)
 
 
 def _equation_of(rng: Random) -> Draft:
-    cases = [(function, equation) for equation, function in _exponential_cases(rng)]
-    return _four(rng, _equation_first, cases, EQUATION, CONSTANT)
+    cases = [(function, equation, says) for equation, function, _, says in _exponential_cases(rng)]
+    return _four(rng, cases, EQUATION)
 
 
 # -- t1 medium --------------------------------------------------------------
 
 
 def _with_line(rng: Random) -> Draft:
-    """y' = sy + ax with s = ±1 has the solutions Ce^(sx) - sax - a."""
+    """y' = sy + bx with s = ±1 has the solutions Ce^(sx) - sbx - b."""
     a = rng.randint(1, 9)
     cases = []
     for s, slope in ((1, a), (1, -a), (-1, a), (-1, -a)):
         right = joined("y" if s == 1 else "-y", mathwrite.term(slope, "x"))
         line = joined(mathwrite.term(-s * slope, "x"), mathwrite.number(-slope))
-        cases.append((_ode(right), "y = " + joined("Ce^{x}" if s == 1 else "Ce^{-x}", *_two(line))))
-    return _four(rng, _equation_first, cases, SOLUTION, SIGN)
+        says = (
+            (
+                f"The y term is {'y' if s == 1 else '-y'}, which sets the sign of the exponent.",
+                SIGN,
+            ),
+            (
+                f"The x term is {mathwrite.term(slope, 'x')}: put the line in to see its signs.",
+                CONSTANT,
+            ),
+        )
+        function = "y = " + joined("Ce^{x}" if s == 1 else "Ce^{-x}", *_two(line))
+        cases.append((_ode(right), function, says))
+    return _four(rng, cases, SOLUTION)
 
 
 def _two(line: str) -> list:
@@ -136,50 +173,66 @@ def _two(line: str) -> list:
 
 def _relation(rng: Random) -> Draft:
     n = rng.choice((2, 3, 4, 5))
-    cases = [
-        (_ode(rf"\frac{{{n}x}}{{y}}"), f"y^{{2}} - {n}x^{{2}} = C"),
-        (_ode(rf"-\frac{{{n}x}}{{y}}"), f"y^{{2}} + {n}x^{{2}} = C"),
-        (_ode(rf"\frac{{{n}y}}{{x}}"), f"y = Cx^{{{n}}}"),
-        (_ode(rf"-\frac{{{n}y}}{{x}}"), f"x^{{{n}}}y = C"),
-    ]
-    return _four(rng, _equation_first, cases, RELATION, FACTOR)
+    rows = (
+        (rf"\frac{{{n}x}}{{y}}", f"y^{{2}} - {n}x^{{2}} = C"),
+        (rf"-\frac{{{n}x}}{{y}}", f"y^{{2}} + {n}x^{{2}} = C"),
+        (rf"\frac{{{n}y}}{{x}}", f"y = Cx^{{{n}}}"),
+        (rf"-\frac{{{n}y}}{{x}}", f"x^{{{n}}}y = C"),
+    )
+    cases = []
+    for at, (right, relation) in enumerate(rows):
+        above, below = ("x", "y") if at < 2 else ("y", "x")
+        sign = "negative" if at % 2 else "positive"
+        says = (
+            (f"Here {above} is on top and {below} underneath.", FACTOR),
+            (f"Here the right side has a {sign} factor.", SIGN),
+        )
+        cases.append((_ode(right), relation, says))
+    return _four(rng, cases, RELATION)
 
 
 # -- t1 hard ----------------------------------------------------------------
 
 
 def _second_order(rng: Random) -> Draft:
-    """All four options have the same value at 0, so the slope there and the equation decide."""
+    """All four options have the same value at 0, so the equation and the slope there decide."""
     k, a = rng.choice((2, 3, 4, 5)), rng.randint(2, 7)
     turn = k * k
-
-    def shown(sign: str, slope: int) -> str:
-        return rf"y'' {sign} {turn}y = 0, \quad y(0) = {a}, \quad y'(0) = {slope}"
-
-    cases = [
-        (shown("+", 0), rf"y = {a}\cos {k}x"),
-        (shown("+", a * k), rf"y = {a}\cos {k}x + {a}\sin {k}x"),
-        (shown("-", a * k), f"y = {a}{_exp(k)}"),
-        (shown("-", -a * k), f"y = {a}{_exp(-k)}"),
-    ]
-    return _four(rng, _equation_first, cases, CONDITIONS, FACTOR)
+    rows = (
+        ("+", a * k, rf"y = {a}\cos {k}x + {a}\sin {k}x"),
+        ("+", -a * k, rf"y = {a}\cos {k}x - {a}\sin {k}x"),
+        ("-", a * k, f"y = {a}{_exp(k)}"),
+        ("-", -a * k, f"y = {a}{_exp(-k)}"),
+    )
+    cases = []
+    for sign, slope, function in rows:
+        kind = "sines and cosines" if sign == "+" else "exponentials"
+        says = (
+            (f"With y'' {sign} {turn}y = 0 the solutions are built from {kind}.", FACTOR),
+            (f"The slope at 0 must be {slope}.", SIGN),
+        )
+        shown = rf"y'' {sign} {turn}y = 0, \quad y(0) = {a}, \quad y'(0) = {slope}"
+        cases.append((shown, function, says))
+    return _four(rng, cases, CONDITIONS)
 
 
 def _with_sign(rng: Random) -> Draft:
     n, a = rng.choice((1, 2, 3, 4, 5)), rng.randint(2, 9)
     top = mathwrite.term(n, "x")
     inside = mathwrite.term(n, "x^{2}")
-
-    def shown(sign: str, start: int) -> str:
-        return rf"{_ode(sign + rf'\frac{{{top}}}{{y}}')}, \quad y(0) = {start}"
-
-    cases = [
-        (shown("", a), rf"y = \sqrt{{{inside} + {a * a}}}"),
-        (shown("", -a), rf"y = -\sqrt{{{inside} + {a * a}}}"),
-        (shown("-", a), rf"y = \sqrt{{{a * a} - {inside}}}"),
-        (shown("-", -a), rf"y = -\sqrt{{{a * a} - {inside}}}"),
-    ]
-    return _four(rng, _equation_first, cases, CONDITIONS, SIGN)
+    cases = []
+    for sign in ("", "-"):
+        for start in (a, -a):
+            shown = rf"{_ode(sign + rf'\frac{{{top}}}{{y}}')}, \quad y(0) = {start}"
+            under = f"{a * a} - {inside}" if sign else f"{inside} + {a * a}"
+            function = rf"y = {'-' if start < 0 else ''}\sqrt{{{under}}}"
+            moves = "falls" if sign else "grows"
+            says = (
+                (rf"Here \(y^{{2}}\) {moves} as \(x\) leaves 0.", SIGN),
+                (f"The root has the sign of y(0) = {start}.", SIGN),
+            )
+            cases.append((shown, function, says))
+    return _four(rng, cases, CONDITIONS)
 
 
 T1 = {
@@ -301,30 +354,39 @@ def _big_power(rng: Random) -> Draft:
     )
 
 
-def _size(rng: Random) -> Draft:
-    r = rng.choice((2, 3, 4, -2, -3, -4))
-    p = nonzero(rng, -8, 8)
-    if p + r == 0:
-        raise Reject("the exponential solves the unforced equation")
-    a = Fraction(nonzero(rng, -12, 12), rng.choice((1, 2, 4)))
-    q = a * (r + p)
-    if q.denominator != 1:
-        raise Reject("a whole right side")
+def _product_size(rng: Random) -> Draft:
+    """y' + py = qx e^(rx): A = q/(r + p), and B takes up the A e^(rx) that is left over."""
+    r = rng.choice((1, 2, 3, -1, -2, -3))
+    total = rng.choice((1, 2, 4, 5, -1, -2, -4, -5))
+    p = total - r
+    if not p or abs(p) > 8:
+        raise Reject("no y term, or a large one")
+    a = Fraction(nonzero(rng, -8, 8))
+    if abs(total) == 1 and abs(a) == 1:
+        raise Reject("A and B alike")
+    q = a * total
+    b = -a / total
     sign = "+" if p > 0 else "-"
-    right = mathwrite.term(q, "e^{%s}" % mathwrite.term(r, "x"))
+    right = mathwrite.term(q, "x e^{%s}" % mathwrite.term(r, "x"))
     tex = rf"y' {sign} {mathwrite.term(abs(p), 'y')} = {right}"
     wrong = [
-        (q / p, "The derivative of the exponential counts too.", FACTOR),
-        (q / r, "The y term counts too.", FACTOR),
-        (q / (r - p) if r != p else q / (2 * r), "Keep the sign of the y term.", SIGN),
+        (
+            0,
+            "With B = 0 the product rule leaves A e^(rx) on the left with nothing to match.",
+            FACTOR,
+        ),
+        (a, "This is A.", FACTOR),
+        (-a, "B times the number in front of the exponential cancels A: divide by it.", FACTOR),
+        (-b, "B has to cancel the A that the product rule leaves, so its sign is turned.", SIGN),
     ]
     return _typed(
         tex,
-        _A % ("" if r == 1 else r),
-        a,
+        PRODUCT % ("" if r == 1 else "-" if r == -1 else r),
+        b,
         wrong,
-        "Put the function in and divide out the exponential.",
-        rf"A\left({r} {sign} {abs(p)}\right) = {mathwrite.number(q)}",
+        "Differentiate the product, then match the terms with x and the terms without.",
+        rf"A = {mathwrite.number(a)}, \quad A + \left({total}\right)B = 0, \quad "
+        rf"B = {mathwrite.number(b)}",
     )
 
 
@@ -357,7 +419,7 @@ def _line_constant(rng: Random) -> Draft:
 T2 = {
     "easy": (_rate, _power),
     "medium": (_frequency, _big_power),
-    "hard": (_size, _line_constant),
+    "hard": (_product_size, _line_constant),
 }
 
 
@@ -475,10 +537,11 @@ def solve_value_form(q: Printed):
                 return gap(x=x, y=y, v=k * y, w=k * k * y)
 
         elif question in (K_POWER, K_BIG):
-
+            # Away from x = 1, so that a changed power of x in the equation shows.
             def given(k):
-                x_ = mpmath.mpf(1)
-                return gap(x=x_, y=x_, v=k, w=k * (k - 1))
+                x_ = mpmath.mpf(2)
+                y = x_**k
+                return gap(x=x_, y=y, v=k * y / x_, w=k * (k - 1) * y / x_**2) / y
 
         elif question == K_SINE:
 
@@ -496,17 +559,23 @@ def solve_value_form(q: Printed):
             (root,) = found
             return _round(root)
         asked = re.fullmatch(
-            r"For which value of \\\(A\\\) is \\\(y = Ae\^\{(-?\d*)x\}\\\) a solution\?", question
+            r"The function \\\(y = \\left\(Ax \+ B\\right\)e\^\{(-?\d*)x\}\\\) is a solution "
+            r"for constants \\\(A\\\) and \\\(B\\\)\. What is \\\(B\\\)\?",
+            question,
         )
         if asked:
-            r = int(asked[1] or 1)
+            r = int(asked[1] + "1" if asked[1] in ("", "-") else asked[1])
 
-            def forced(a):
-                y = a * mpmath.exp(r * x)
-                return gap(x=x, y=y, v=r * y, w=r * r * y)
+            def product(a, b, at):
+                grown = mpmath.exp(r * at)
+                return gap(x=at, y=(a * at + b) * grown, v=(a + r * (a * at + b)) * grown, w=0)
 
-            zero, one = forced(0), forced(1)
-            return _round(-zero / (one - zero))
+            rows, rest = [], []
+            for at in (mpmath.mpf(1) / 2, mpmath.mpf(1)):
+                base = product(0, 0, at)
+                rows.append([product(1, 0, at) - base, product(0, 1, at) - base])
+                rest.append(-base)
+            return _round(mpmath.lu_solve(mpmath.matrix(rows), mpmath.matrix(rest))[1])
         if question == B_ASKED:
 
             def line(a, b, at):

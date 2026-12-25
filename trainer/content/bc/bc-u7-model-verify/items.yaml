@@ -18,7 +18,7 @@ items:
     options:
     - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dT}{dt} = -k\left(T - 20\right)'}], feedback: 'The difference is T minus 20, and the minus sign makes the temperature fall.'}
     - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = k\left(T - 20\right)'}], feedback: 'T is above 20, so this is positive and the coffee would warm up.'}
-    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = -kT - 20'}], feedback: 'The 20 belongs inside the difference, not taken off the rate.'}
+    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = \frac{k}{T - 20}'}], feedback: 'This is inversely proportional to the difference, and it is positive, so the coffee would warm up.'}
     - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = -\frac{k}{T - 20}'}], feedback: This is inversely proportional to the difference.}
   explanation:
   - type: paragraph
@@ -43,7 +43,7 @@ items:
     - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dr}{dt} = -\frac{k}{r^{2}}'}], feedback: 'Inversely proportional to the square of r, and decreasing.'}
     - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = -kr^{2}'}], feedback: This is directly proportional to the square.}
     - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = \frac{k}{r^{2}}'}], feedback: This makes the radius grow.}
-    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = -\frac{k}{t^{2}}'}], feedback: 'The square is of the radius, not of the time.'}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = kr^{2}'}], feedback: 'This is directly proportional to the square, and it makes the radius grow.'}
   explanation:
   - type: paragraph
     text: Inversely proportional to \(r^{2}\) means a constant divided by \(r^{2}\), with a minus sign for a decrease.
@@ -67,7 +67,7 @@ items:
     - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dN}{dt} = kN\left(900 - N\right)'}], feedback: 'Those who have heard are N, those who have not are 900 minus N.'}
     - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = kN\left(N - 900\right)'}], feedback: 'This is negative while some have not heard, so N would fall.'}
     - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = k\left(900 - N\right)'}], feedback: 'This leaves out those who have heard, one of the two factors.'}
-    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = kN + \left(900 - N\right)'}], feedback: 'The sentence asks for a product, not a sum.'}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = k\left(N - 900\right)'}], feedback: 'This leaves out those who have heard, and it is negative while some have not heard.'}
   explanation:
   - type: paragraph
     text: The product of the two groups is \(N(900 - N)\).
@@ -81,20 +81,22 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A lake holds \(F\) fish. Births and natural deaths together add fish at a rate proportional to \(F\), and people take 200 fish from the lake each year.
+    text: A lake holds \(F\) fish. Births and natural deaths together add fish at a rate proportional to \(F\), and people take 200 fish from the lake each year. When the lake holds 5000 fish, their number is neither rising nor falling.
   - type: paragraph
-    text: With \(k > 0\) and \(t\) in years, which equation describes \(F\)?
+    text: With \(t\) in years, which equation describes \(F\)?
   answer:
     kind: choice
     order: shuffle
     options:
-    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dF}{dt} = kF - 200'}], feedback: 'A rate in proportion to F, less a steady rate of 200 fish per year.'}
-    - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = k\left(F - 200\right)'}], feedback: This makes the catch 200k fish per year. It is 200.}
-    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = kF - 200t'}], feedback: \(200t\) is the number caught so far. A rate equation needs the catch per year.}
-    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = \left(k - 200\right)F'}], feedback: This takes 200 per fish per year.}
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dF}{dt} = 0.04F - 200'}], feedback: 'At 5000 the rate is 0, so the births less deaths are 200 a year there: 0.04 of F.'}
+    - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = 0.04\left(F - 200\right)'}], feedback: 'This takes 8 fish a year, not 200, and F still rises at 5000.'}
+    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = 25F - 200'}], feedback: 'The constant is 200 over 5000, not 5000 over 200.'}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = 0.04F - 200t'}], feedback: \(200t\) is the number caught so far. A rate equation needs the catch per year.}
   explanation:
   - type: paragraph
-    text: 'Add the rates of change: growth kF, less the catch of 200 per year.'
+    text: A rate in proportion to \(F\), less the catch, is \(kF - 200\). It is 0 at 5000, which gives \(k\).
+  - type: math-display
+    tex: 5000k - 200 = 0 \Rightarrow k = 0.04
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: bc-u7-model-verify-s05
