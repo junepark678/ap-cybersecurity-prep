@@ -10,7 +10,7 @@
 
 import assert from 'node:assert/strict';
 import { execFile, execFileSync, spawn } from 'node:child_process';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { chmodSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { request } from 'node:https';
 import { createConnection } from 'node:net';
@@ -406,7 +406,15 @@ class Node extends Syncthing {
       const path = dir ? `${dir}/${entry.name}` : entry.name;
       if (entry.name === '.stfolder' || entry.name === '.stversions') continue;
       if (entry.isDirectory()) Object.assign(found, this.files(path));
-      else found[`./${path}`] = execFileSync('sha256sum', [join(this.data, path)], { encoding: 'utf8' }).slice(0, 64);
+      else {
+        try {
+          found[`./${path}`] = createHash('sha256').update(readFileSync(join(this.data, path))).digest('hex');
+        } catch (error) {
+          // A receiving Syncthing moves the old version away before the new file takes its name.
+          if (error.code !== 'ENOENT') throw error;
+          found[`./${path}`] = 'being replaced';
+        }
+      }
     }
     return found;
   }
