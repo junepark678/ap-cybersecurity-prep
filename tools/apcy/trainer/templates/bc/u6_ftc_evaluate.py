@@ -36,8 +36,9 @@ from apcy.trainer.templates.bc._u6 import (
     graph_area,
     options,
     read_graph,
-    seldom,
+    scaled,
     solve_antiderivative,
+    two_by_two,
     value_typed,
     when_asked,
 )
@@ -500,45 +501,56 @@ def _trig_form(rng: Random) -> Draft:
 
 
 def _base_form(rng: Random) -> Draft:
-    """a^x beside x^a: the two rules that look alike."""
-    a = rng.choice((2, 3, 4, 5, 6))
-    c = rng.choice((1, 2, 3, 4, 5))
-    ln = rf"\ln {a}"
-    exp_right = frac(mathwrite.term(c, f"{a}^{{x}}"), ln)
-    exp_wrong = rng.choice(
-        (
-            (
-                rf"{mathwrite.term(c, f'{a}^{{x}}')} \ln {a}" if c > 1 else rf"{a}^{{x}} \ln {a}",
-                rf"\(\ln {a}\) divides: it multiplies in the derivative.",
-            ),
-            (
-                frac(mathwrite.term(c, f"{a}^{{x + 1}}"), "x + 1"),
-                rf"The power rule does not hold for \({a}^{{x}}\), where x is the exponent.",
-            ),
-        )
-    )
-    power_right = frac(f"x^{{{a + 1}}}", str(a + 1))
-    power_wrong = rng.choice(
-        (
-            (
-                mathwrite.term(a, "x" if a == 2 else f"x^{{{a - 1}}}"),
-                rf"\(x^{{{a}}}\) was differentiated.",
-            ),
-            (f"x^{{{a + 1}}}", "Divide by the new power."),
-        )
-    )
-    integrand = rf"\left({mathwrite.term(c, f'{a}^{{x}}')} + x^{{{a}}}\right)"
+    """a^x beside x^b: which rule each term takes, with a factor on one of them."""
+    a, b = rng.sample((2, 3, 4, 5, 6), 2)
+    c = rng.choice((2, 3, 5, 7))
+    # Which term the factor stands on, so that its place in an option tells nothing.
+    first, second = (c, 1) if rng.random() < 0.5 else (1, c)
+
+    def exponential(base: int, front: int, divides: bool = True) -> str:
+        head = f"{base}^{{x}}" if front == 1 else mathwrite.term(front, f"{base}^{{x}}")
+        return frac(head, rf"\ln {base}") if divides else rf"{head} \ln {base}"
+
+    def power(exponent: int, front: int) -> str:
+        return scaled(Fraction(front, exponent + 1), f"x^{{{exponent + 1}}}")
 
     def form(one: str, two: str) -> str:
         return f"{one} + {two} + C"
 
-    key = form(exp_right, power_right)
-    wrong = [
-        (form(exp_wrong[0], power_right), exp_wrong[1], RULE),
-        (form(exp_right, power_wrong[0]), power_wrong[1], RULE),
-        (form(exp_wrong[0], power_wrong[0]), f"{exp_wrong[1]} {power_wrong[1]}", RULE),
-    ]
-    seldom(rng, key, [row[0] for row in wrong], "shared", "number", "longest")
+    exp_term = f"{a}^{{x}}" if first == 1 else mathwrite.term(first, f"{a}^{{x}}")
+    power_term = f"x^{{{b}}}" if second == 1 else mathwrite.term(second, f"x^{{{b}}}")
+    terms = [exp_term, power_term]
+    rng.shuffle(terms)
+    integrand = rf"\left({terms[0]} + {terms[1]}\right)"
+    roles = (
+        rf"Base and exponent were changed about: \({a}^{{x}}\) and \(x^{{{b}}}\) "
+        "follow different rules."
+    )
+    if rng.random() < 0.5:
+
+        def moved_form(swapped: bool, moved: bool) -> str:
+            one, two = (second, first) if moved else (first, second)
+            if swapped:
+                return form(exponential(b, two), power(a, one))
+            return form(exponential(a, one), power(b, two))
+
+        key, wrong = two_by_two(
+            moved_form,
+            (False, True, roles, RULE),
+            (False, True, "The factor belongs to the other term.", RULE),
+        )
+    else:
+
+        def times_form(swapped: bool, divides: bool) -> str:
+            if swapped:
+                return form(exponential(b, second, divides), power(a, first))
+            return form(exponential(a, first, divides), power(b, second))
+
+        key, wrong = two_by_two(
+            times_form,
+            (False, True, roles, RULE),
+            (True, False, r"The logarithm divides: it multiplies in the derivative.", RULE),
+        )
     return options(
         [math(rf"\int {integrand}\,dx", display=True), INTEGRAL_IS],
         key,
@@ -899,7 +911,11 @@ def _written_as_g(q) -> str:
 
 
 CHECKS = {
-    "s01": when_asked(r"What is \(\int_{1}^{6} f(x)\,dx\)?", _from_table),
+    "s01": when_asked(
+        r"What is \(\int_{1}^{6} f(x)\,dx\)?",
+        _from_table,
+        r"The function \(F\) is an antiderivative of \(f\), and \(f\) is continuous.",
+    ),
     "s02": when_asked(r"What is \(f(7)\)?", _end_value),
     "s03": when_asked(r"What is the least value of \(f(x)\) for \(0 \le x \le 8\)?", _least),
     "s05": when_asked(
