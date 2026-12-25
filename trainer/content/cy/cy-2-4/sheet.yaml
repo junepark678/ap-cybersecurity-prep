@@ -54,7 +54,7 @@ more:
   - {type: paragraph, text: '1. High inside the room, facing the door and the hands of people leaving'}
   - {type: paragraph, text: '2. On the window wall, facing out at the street below'}
   - {type: paragraph, text: '3. In the busy lobby, facing the front desk'}
-  - {type: paragraph, text: '4. Low beside the door, within reach, facing the shelves'}
+  - {type: paragraph, text: '4. Inside the room beside the shelves, facing away from the door'}
   steps:
   - do:
     - {type: paragraph, text: Find the way a volume leaves.}

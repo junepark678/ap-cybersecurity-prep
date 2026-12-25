@@ -69,23 +69,20 @@ more:
   - {type: paragraph, text: 1. Fit the privacy filter to the screen}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A records office wants to stop a second person slipping in behind a badge holder, to keep a list of who entered and to let a wheeled file cart through. Which plan does all three?'}
-  - {type: paragraph, text: 1. A card reader on the single door that is there now}
-  - {type: paragraph, text: 2. A waist-high turnstile with a card reader}
-  - {type: paragraph, text: '3. A vestibule sized for the cart, with card readers'}
-  - {type: paragraph, text: 4. A camera over the door and a sign about badges}
+  - {type: paragraph, text: 'A school office has $400 for one term. A cabinet of pupils’ health forms has no lock, a high risk, and a lock costs $150. Lobby laptops are loose, a moderate risk, and cable locks cost $120. A drinks cooler loses power now and then, a low risk, and a battery unit for it costs $300. What should it buy?'}
+  - {type: paragraph, text: 1. The cabinet lock and the cable locks}
+  - {type: paragraph, text: 2. The battery unit and nothing else}
+  - {type: paragraph, text: 3. The cable locks and the battery unit}
+  - {type: paragraph, text: 4. The cabinet lock and the battery unit}
   steps:
   - do:
-    - {type: paragraph, text: Test each plan against the second person.}
-    why: A single reader releases the door for whoever follows. A camera and a sign stop nobody.
+    - {type: paragraph, text: Order the risks by severity.}
+    why: Health forms come first, then the laptops, then the cooler.
   - do:
-    - {type: paragraph, text: Test what is left against the cart.}
-    why: A turnstile passes people one at a time and leaves no room for a cart. A vestibule can be built to take one.
-  - do:
-    - {type: paragraph, text: Check for the list.}
-    why: Card readers log each badge, so the remaining plan does all three.
+    - {type: paragraph, text: Spend down the list while the money lasts.}
+    why: The two locks come to $270. The $130 left does not cover the battery unit, which guards the smallest harm.
   answer:
-  - {type: paragraph, text: '3. A vestibule sized for the cart, with card readers'}
+  - {type: paragraph, text: 1. The cabinet lock and the cable locks}
 - level: hard
   prompt:
   - {type: paragraph, text: 'A gym fits a card reader to its staff door, and only staff badges open it. A week later a stranger is found inside, and the log shows nothing but staff badges. Which explanation fits both facts?'}
