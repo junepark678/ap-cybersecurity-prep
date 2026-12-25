@@ -1,0 +1,217 @@
+schema_version: 1
+skill: sat-m-gt-04
+items:
+  - id: sat-m-gt-04-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/inscribed.svg
+        sha256: 54cf11a2666b98c6c87d1116544baaef35882a815cf543bad85d7f7e4ce1325f
+        alt: 'A circle with center O, with three points A, B and C on it joined to make two angles.'
+        long_description: 'A circle has center O, and points A, B and C lie on it. A and B are near the bottom and C is at the top. Segments OA and OB make an angle at O labeled 110°. Segments CA and CB make an angle at C labeled x°.'
+      - {type: paragraph, text: 'In the figure, \(O\) is the center of the circle. What is the value of \(x\)?'}
+    answer:
+      kind: numeric
+      accept: ['55']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '110', trap: angle-rule, feedback: 'An angle at the circle is half the angle at the center on the same arc, not equal to it.'}
+        - {value: '220', trap: angle-rule, feedback: 'The angle was doubled. The angle at the circle is the smaller one.'}
+        - {value: '70', trap: angle-rule, feedback: 'This takes the angle from 180. The two angles stand on the same arc.'}
+    explanation:
+      - {type: paragraph, text: 'Both angles stand on arc AB. The angle at the circle is half the angle at the center:'}
+      - {type: math-display, tex: 'x = \frac{110}{2} = 55'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s01'}
+  - id: sat-m-gt-04-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/tangent.svg
+        sha256: 2c608f4440cad748f4bc7847a653df577dbcb5a24dcb757e53b128843ca53611
+        alt: 'A circle with center O and a line from an outside point P that touches the circle at T.'
+        long_description: 'A circle has center O. Segment PT runs from a point P outside the circle to a point T on it, touching the circle only at T. Segments OT and OP are drawn. The angle at P is labeled 28° and the angle at O is labeled x°.'
+      - {type: paragraph, text: 'In the figure, \(PT\) is tangent to the circle with center \(O\) at point \(T\). What is the value of \(x\)?'}
+    answer:
+      kind: numeric
+      accept: ['62']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '28', trap: angle-rule, feedback: 'The two angles are not equal: the triangle has a right angle at T.'}
+        - {value: '152', trap: angle-rule, feedback: 'The two angles do not add to 180. The third angle of the triangle is 90.'}
+        - {value: '76', trap: angle-rule, feedback: 'This takes the triangle to have two equal angles. Its angle at T is a right angle.'}
+    explanation:
+      - {type: paragraph, text: 'A tangent meets the radius to the point of contact at a right angle, so angle OTP is 90 degrees:'}
+      - {type: math-display, tex: 'x = 180 - 90 - 28 = 62'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s02'}
+  - id: sat-m-gt-04-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'In the \(xy\)-plane, a circle has center \((2, -1)\). The point \((5, 3)\) is on the circle.'}
+      - {type: paragraph, text: 'What is the slope of the line tangent to the circle at \((5, 3)\)?'}
+    answer:
+      kind: numeric
+      accept: ['-3/4']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '4/3', trap: angle-rule, feedback: 'This is the slope of the radius. The tangent is at a right angle to it.'}
+        - {value: '3/4', trap: sign-flipped, feedback: 'The slope at a right angle is the negative reciprocal. The sign changes too.'}
+        - {value: '-4/3', trap: angle-rule, feedback: 'The sign was changed but the fraction was not turned over.'}
+    explanation:
+      - {type: paragraph, text: 'The radius from the center to the point has slope'}
+      - {type: math-display, tex: '\frac{3 - (-1)}{5 - 2} = \frac{4}{3}'}
+      - {type: paragraph, text: 'and the tangent is at a right angle to it, so its slope is -3/4.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s03'}
+  - id: sat-m-gt-04-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'Angles are measured in radians.'}
+      - {type: paragraph, text: 'What is the value of \(\cos \frac{2\pi}{3}\)?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '-\frac{1}{2}'}], feedback: 'The angle is in the second quadrant, where cosine is negative, 60 degrees from the negative x-axis.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '\frac{1}{2}'}], trap: sign-flipped, feedback: 'The size is right, but the point is left of the y-axis, so the cosine is negative.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '\frac{\sqrt{3}}{2}'}], trap: angle-rule, feedback: 'This is the sine of the angle, the height of the point.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '-\frac{\sqrt{3}}{2}'}], trap: angle-rule, feedback: 'This is the sine with its sign changed. Cosine is the x-coordinate.'}
+    explanation:
+      - {type: paragraph, text: '2π/3 is 120 degrees. The point on the unit circle is 60 degrees from the negative x-axis, so its x-coordinate is'}
+      - {type: math-display, tex: '-\cos 60^\circ = -\frac{1}{2}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s04'}
+  - id: sat-m-gt-04-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A segment with endpoints \((-2, 1)\) and \((4, 9)\) is a diameter of a circle in the \(xy\)-plane.'}
+      - {type: paragraph, text: 'Which equation represents the circle?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(x - 1)^2 + (y - 5)^2 = 25'}], feedback: 'The center is the midpoint, (1, 5), and the radius is half of 10.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(x - 1)^2 + (y - 5)^2 = 100'}], trap: radius-mixed, feedback: 'The right side uses the diameter, 10. It takes the radius, 5, squared.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(x + 1)^2 + (y + 5)^2 = 25'}], trap: sign-flipped, feedback: 'The signs are turned: a center at (1, 5) gives (x - 1) and (y - 5).'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(x + 1)^2 + (y + 5)^2 = 100'}], trap: radius-mixed, feedback: 'The signs are turned and the diameter was used for the radius.'}
+    explanation:
+      - {type: paragraph, text: 'The center is the midpoint of the diameter, (1, 5). The diameter has length 10, so the radius is 5.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s05'}
+  - id: sat-m-gt-04-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'In the \(xy\)-plane, a circle has equation \((x - 1)^2 + (y - 2)^2 = 25\).'}
+      - {type: paragraph, text: 'Which of these points lies inside the circle?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(4, 5)'}], feedback: 'Its squared distance from (1, 2) is 9 + 9 = 18, less than 25.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(4, 6)'}], feedback: 'Its squared distance is 9 + 16 = 25, so it is on the circle, not inside.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(-4, 2)'}], feedback: 'It is 5 to the left of the center, so it is on the circle.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(-1, -3)'}], trap: sign-flipped, feedback: 'It seems close only with the center at (-1, -2). From (1, 2) its squared distance is 29.'}
+    explanation:
+      - {type: paragraph, text: 'A point is inside when its squared distance from the center (1, 2) is less than 25.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s06'}
+  - id: sat-m-gt-04-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The circle with equation \((x - 3)^2 + (y + 1)^2 = 16\) is moved 5 units to the left and 2 units up.'}
+      - {type: paragraph, text: 'Which equation represents the new circle?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(x + 2)^2 + (y - 1)^2 = 16'}], feedback: 'The center moves from (3, -1) to (-2, 1).'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(x - 8)^2 + (y - 1)^2 = 16'}], trap: sign-flipped, feedback: 'The center moved 5 units right, not left.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(x + 2)^2 + (y + 3)^2 = 16'}], trap: sign-flipped, feedback: 'The center moved 2 units down, not up.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(x - 8)^2 + (y + 3)^2 = 16'}], trap: sign-flipped, feedback: 'Both moves went the wrong way.'}
+    explanation:
+      - {type: paragraph, text: 'The center (3, -1) moves to (-2, 1), and the radius stays 4.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s07'}
+  - id: sat-m-gt-04-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A sector of a circle has a central angle of \(72^\circ\).'}
+      - {type: paragraph, text: 'What fraction of the area of the circle is the sector?'}
+    answer:
+      kind: numeric
+      accept: ['1/5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2/5', trap: angle-rule, feedback: 'A whole turn is 360 degrees, not 180.'}
+        - {value: '4/5', trap: circle-measure-mixed, feedback: 'This is the rest of the circle, outside the sector.'}
+        - {value: '5', trap: circle-measure-mixed, feedback: 'This is how many such sectors fill the circle, not the fraction one takes.'}
+    explanation:
+      - {type: paragraph, text: 'A whole turn is 360 degrees:'}
+      - {type: math-display, tex: '\frac{72}{360} = \frac{1}{5}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s08'}
+  - id: sat-m-gt-04-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'The circumference of a circle is \(18\pi\). The area of the circle is \(k\pi\).'}
+      - {type: paragraph, text: 'What is the value of \(k\)?'}
+    answer:
+      kind: numeric
+      accept: ['81']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '324', trap: radius-mixed, feedback: '18 was squared. It is the diameter, and the area takes the radius, 9.'}
+        - {value: '9', trap: radius-mixed, feedback: '9 is the radius. The area is pi times the radius squared.'}
+        - {value: '18', trap: circle-measure-mixed, feedback: 'This is the number in the circumference, not in the area.'}
+    explanation:
+      - {type: paragraph, text: 'The circumference is 2πr, so r = 9:'}
+      - {type: math-display, tex: '\pi \cdot 9^2 = 81\pi'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_04:s09'}
