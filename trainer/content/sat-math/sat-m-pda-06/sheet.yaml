@@ -7,49 +7,28 @@ key_idea:
   - type: paragraph
     text: 'First ask what group the estimate is about: the whole group the random sample came from. Write the range, estimate minus margin to estimate plus margin. Its values are plausible for that group’s percent or mean, not certain, and they say nothing about single members.'
   - type: paragraph
-    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. If a range crosses a line such as one half, or two ranges overlap, the data do not settle the question. A larger random sample gives a smaller margin.'
+    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. A range that crosses a line such as one half, or a gap smaller than the margins, settles nothing. A range wholly on one side, or a gap wider than both margins together, does. A larger random sample gives a smaller margin.'
 worked:
   - prompt:
       - type: paragraph
-        text: 'A random sample of the members of a gym estimates that 30% swim, with a margin of error of 5 percentage points. The gym has 4,000 members. What is the largest plausible number of swimmers?'
+        text: 'Random samples of students at two campuses give the percent who cycle to class: 62% at North and 45% at South. Each estimate has a margin of error of 5 percentage points. Which statement is best supported?'
       - type: paragraph
-        text: '1. 1,000'
+        text: '1. The data do not settle which campus has the greater percent of cyclists.'
       - type: paragraph
-        text: '2. 1,205'
+        text: '2. North has a greater percent of cyclists than South.'
       - type: paragraph
-        text: '3. 1,400'
+        text: '3. North’s percent is exactly 17 points above South’s.'
       - type: paragraph
-        text: '4. 1,260'
+        text: '4. South’s percent of cyclists is above 50%.'
     steps:
-      - do: [{type: paragraph, text: 'Largest percent: 30 + 5 = 35. Then 35% of 4,000 is 1,400, choice 3.'}]
-        why: 'The margin is in percentage points, so add it to the percent first.'
-      - do: [{type: paragraph, text: 'Rule out 1,000. It is 25% of 4,000, the smallest plausible number.'}]
-        why: 'The question asks for the largest.'
-      - do: [{type: paragraph, text: 'Rule out 1,205. It adds 5 people to the estimate of 1,200.'}]
-        why: '5 is a number of points, not of people.'
-      - do: [{type: paragraph, text: 'Rule out 1,260. It adds 5% of 1,200.'}]
-        why: 'The 5 points are a share of all members, not of the swimmers.'
-    answer: [{type: paragraph, text: '1,400, choice 3.'}]
-  - prompt:
-      - type: paragraph
-        text: 'A random sample of a school’s students gives a mean sleep time of 7.1 hours. The margin of error for the mean of all students is 0.3 hour. Which statement is best supported?'
-      - type: paragraph
-        text: '1. All students sleep from 6.8 to 7.4 hours.'
-      - type: paragraph
-        text: '2. The mean for all students is plausibly 6.9 hours.'
-      - type: paragraph
-        text: '3. The mean for all students is more than 7 hours.'
-      - type: paragraph
-        text: '4. The mean for all students is exactly 7.1 hours.'
-    steps:
-      - do: [{type: paragraph, text: 'The range for the mean is 6.8 to 7.4 hours. 6.9 is inside it, so choice 2 holds.'}]
-        why: 'The margin gives plausible values of the mean.'
+      - do: [{type: paragraph, text: 'North’s range is 57% to 67% and South’s is 40% to 50%. They do not meet, and the gap of 17 is more than both margins together. Choice 2 holds.'}]
+        why: 'Even the lowest plausible value for North is above the highest for South.'
       - do: [{type: paragraph, text: 'Rule out choice 1.'}]
-        why: 'The range is about the mean, not about each student.'
-      - do: [{type: paragraph, text: 'Rule out choice 3. The range reaches down to 6.8.'}]
-        why: 'A range that crosses 7 does not settle whether the mean is above it.'
-      - do: [{type: paragraph, text: 'Rule out choice 4.'}]
-        why: '7.1 is the sample’s mean, only an estimate for everyone.'
+        why: 'Data leave a comparison open when the gap is small next to the margins, not every time there are margins.'
+      - do: [{type: paragraph, text: 'Rule out choice 3.'}]
+        why: '17 is the gap between two samples. For all students it may be more or less.'
+      - do: [{type: paragraph, text: 'Rule out choice 4. South’s range stops at 50%.'}]
+        why: 'No value above 50% is plausible for South.'
     answer: [{type: paragraph, text: 'Choice 2.'}]
 traps:
   - id: exact-value
@@ -63,6 +42,6 @@ traps:
     right: 'The range is for the percent or mean of the whole group sampled from.'
   - id: ignore-overlap
     wrong: 'Compare estimates and forget their margins.'
-    right: 'Write the ranges. If they overlap or cross the line asked about, the data do not decide.'
+    right: 'Write the ranges. A gap smaller than the margins, or a range that crosses the line asked about, decides nothing.'
 checks: [sat-m-pda-06-s11, sat-m-pda-06-s09]
 see_also: []

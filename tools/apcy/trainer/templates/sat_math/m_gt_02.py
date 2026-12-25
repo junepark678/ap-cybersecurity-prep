@@ -1,10 +1,10 @@
 r"""Lines, angles and triangles, asked in words.
 
-``t1`` is about angle measures: two crossing lines and a triangle's sum (easy); parallel lines cut
-by a third, an exterior angle and an isosceles triangle (medium); two isosceles triangles to chase
-through, or measures given by how they compare (hard). ``t2`` is about similar triangles: a side
-and an angle from a stated correspondence (easy); a segment parallel to a side, and a perimeter
-(medium); areas, and the part of a side below the parallel segment (hard).
+``t1`` is about angle measures: two crossing lines, a triangle's sum and an isosceles triangle
+(easy); parallel lines cut by a third, an exterior angle, and measures given by how they compare
+(medium); two isosceles triangles to chase through (hard). ``t2`` is about similar triangles: a side
+and an angle from a stated correspondence (easy); a segment parallel to a side, a side it cuts, and
+a perimeter (medium); areas, and the part of a side below the segment from its length (hard).
 
 ``draw`` starts from the angles or lengths and works the givens out from them. The solvers read the
 printed sentences and go another way: they build the figure in coordinates and measure it, walk a
@@ -15,14 +15,13 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable
 from fractions import Fraction
+from functools import partial
 from random import Random
 
 from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Draft,
-    Numeric,
     Printed,
     Reject,
     Template,
@@ -31,29 +30,11 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.template import math as formula
+from apcy.trainer.templates.sat_math._measure import SECONDS, drawn, exact_options, typed, walk
+from apcy.trainer.templates.sat_math._measure import match as _match_whole
 
 SKILL = "sat-m-gt-02"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
-
-
-def _drawn(families, rng: Random) -> Draft:
-    """One family, drawn until it gives a question. Rejecting the whole draw instead would pick
-    the family again and starve the ones that reject most."""
-    family = rng.choice(families)
-    for _ in range(500):
-        try:
-            return family(rng)
-        except Reject:
-            continue
-    raise Reject(f"{family} gives nothing")
-
-
-def _typed(key, slips, minimum: int = 2) -> Numeric:
-    """A typed answer. Only a slip that gives a plain positive number is kept."""
-    plain = [
-        row for row in slips if row[0] > 0 and Fraction(row[0]).denominator in (1, 2, 4, 5, 10)
-    ]
-    return Numeric(key, distract.near(key, plain, minimum=minimum), entry="sat")
 
 
 def _expr(a: int, b: int) -> str:
@@ -122,7 +103,7 @@ def _crossing(rng: Random) -> Draft:
             ),
             paragraph(ASK_X),
         ],
-        answer=_typed(x, slips),
+        answer=typed(x, slips),
         explanation=[
             paragraph(f"Angles in this position {rule}:"),
             formula(
@@ -159,11 +140,12 @@ def _sum(rng: Random) -> Draft:
             ),
             paragraph(f"What is the measure, in degrees, of angle {third}?"),
         ],
-        answer=_typed(r, slips),
+        answer=typed(r, slips),
         explanation=[
             paragraph("The three angles of a triangle add to 180 degrees:"),
             formula(f"180 - {p} - {q} = {r}", display=True),
         ],
+        identity=f"sum {min(p, q)} {max(p, q)}",
     )
 
 
@@ -231,7 +213,7 @@ def _parallel(rng: Random) -> Draft:
             ),
             paragraph(ASK_X),
         ],
-        answer=_typed(x, slips),
+        answer=typed(x, slips),
         explanation=[
             paragraph(rule),
             formula(condition, display=True),
@@ -279,7 +261,7 @@ def _exterior(rng: Random) -> Draft:
             ),
             paragraph(ASK_X),
         ],
-        answer=_typed(x, slips),
+        answer=typed(x, slips),
         explanation=[
             paragraph("An exterior angle equals the sum of the two angles away from it:"),
             formula(
@@ -307,7 +289,12 @@ def _isosceles(rng: Random) -> Draft:
                 "This is the sum of angles Q and R. They share it equally.",
                 "stops-early",
             ),
-            (apex, "Angle P is between the equal sides. Its equals are Q and R.", "wrong-pair"),
+            (
+                apex,
+                "Angle P lies between the equal sides, so it is not one of the equal pair. Q and R "
+                "are.",
+                "wrong-pair",
+            ),
         ]
         work = rf"(180 - {apex}) \div 2 = {base}"
     else:
@@ -330,7 +317,7 @@ def _isosceles(rng: Random) -> Draft:
             paragraph(f"In triangle PQR, sides PQ and PR have the same length. {story}"),
             paragraph(question),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=[
             paragraph("The angles across from the equal sides, Q and R, are equal."),
             formula(work, display=True),
@@ -352,6 +339,10 @@ def _two_isosceles(rng: Random) -> Draft:
             (base, "This is the whole angle ABC. Angle DBC is part of it.", "stops-early"),
         ]
         tail = [
+            paragraph(
+                "In triangle BDC, BD = BC, so angle BDC equals angle C and angle DBC is "
+                rf"\(180 - 2 \cdot {base} = {apex}\) degrees."
+            ),
             paragraph("The rest of angle ABC is what is asked:"),
             formula(rf"{base} - {apex} = {key}", display=True),
         ]
@@ -366,7 +357,10 @@ def _two_isosceles(rng: Random) -> Draft:
             (base - apex, "This is angle ABD, not angle ADB.", "stops-early"),
         ]
         tail = [
-            paragraph("Angles ADB and BDC lie side by side on line AC:"),
+            paragraph(
+                "BD = BC, so angle BDC equals angle C. Angles ADB and BDC lie side by side on line "
+                "AC:"
+            ),
             formula(rf"180 - {base} = {key}", display=True),
         ]
     rng.shuffle(slips)
@@ -378,15 +372,11 @@ def _two_isosceles(rng: Random) -> Draft:
             ),
             paragraph(f"What is the measure, in degrees, of angle {ask}?"),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=[
             paragraph(
                 "Triangle ABC has two equal sides, so angles ABC and C are each "
                 rf"\((180 - {apex}) \div 2 = {base}\) degrees."
-            ),
-            paragraph(
-                "In triangle BDC, BD = BC, so angle BDC equals angle C and angle DBC is "
-                rf"\(180 - 2 \cdot {base} = {apex}\) degrees."
             ),
             *tail,
         ],
@@ -447,7 +437,7 @@ def _cut(rng: Random) -> Draft:
             paragraph(f"In triangle ABC, point D lies on side BC, and AD = BD. {given}"),
             paragraph(question),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=work,
     )
 
@@ -493,7 +483,7 @@ def _compared(rng: Random) -> Draft:
             ),
             paragraph(f"What is the measure, in degrees, of an exterior angle at vertex {name}?"),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=[
             paragraph(
                 rf"Let angle B measure \(n\) degrees. Then angle A is \({k}n\) and angle C is "
@@ -510,14 +500,14 @@ def _compared(rng: Random) -> Draft:
 
 
 T1 = {
-    "easy": (_crossing, _sum),
-    "medium": (_parallel, _exterior, _isosceles),
-    "hard": (_two_isosceles, _cut, _compared),
+    "easy": (_crossing, _sum, _isosceles),
+    "medium": (_parallel, _exterior, _compared),
+    "hard": (_two_isosceles, _cut),
 }
 
 
 def draw_angles(rng: Random, level: str) -> Draft:
-    return _drawn(T1[level], rng)
+    return drawn(T1[level], rng)
 
 
 # -- t2: similar triangles --------------------------------------------------------
@@ -533,16 +523,14 @@ def _ratio(rng: Random) -> tuple[int, int]:
 
 def _side(rng: Random) -> Draft:
     m, n = _ratio(rng)
-    if m == n:
-        raise Reject("triangles of two sizes")
     u, v = rng.sample(range(2, 9), 2)
     ab, bc, de, ef = m * u, m * v, n * u, n * v
-    if len({ab, bc, de, ef}) < 4 or not bc < ab + bc or max(u, v) >= 3 * min(u, v):
-        raise Reject("four different lengths of a real triangle")
+    if len({ab, bc, de, ef}) < 4 or max(u, v) >= 3 * min(u, v):
+        raise Reject("four different lengths")
     slips = [
         (
             bc + de - ab,
-            "The difference between the triangles was added. Similar sides keep one "
+            "AB and DE differ by this much, but BC and EF need not. Similar sides keep one "
             "ratio, not one difference.",
             "scale-misused",
         ),
@@ -560,7 +548,7 @@ def _side(rng: Random) -> Draft:
             paragraph(f"{LIKE} AB = {ab}, BC = {bc}, and DE = {de}."),
             paragraph("What is the length of EF?"),
         ],
-        answer=_typed(ef, slips),
+        answer=typed(ef, slips),
         explanation=[
             paragraph("AB matches DE and BC matches EF, so the two ratios are equal:"),
             formula(rf"\frac{{EF}}{{{bc}}} = \frac{{{de}}}{{{ab}}}", display=True),
@@ -571,35 +559,28 @@ def _side(rng: Random) -> Draft:
 
 
 def _angle(rng: Random) -> Draft:
-    place = rng.randrange(4)  # how many wrong options are smaller than the key, drawn first
-    for _ in range(500):
-        k = rng.choice((2, 3))
-        c = rng.randint(20, 180 // k - 1)
-        a = rng.randint(20, 160 - c)
-        b = 180 - a - c
-        mistakes = [
-            (a, "This is angle D. Angle F matches angle C.", "wrong-pair"),
-            (b, "This is angle E. Angle F matches angle C.", "wrong-pair"),
-            (
-                c * k,
-                f"The angle was multiplied by {k}. Similar triangles scale sides, not angles.",
-                "scale-misused",
-            ),
-            (
-                Fraction(c, k),
-                f"The angle was divided by {k}. Similar triangles scale sides, not angles.",
-                "scale-misused",
-            ),
-            (a + b, "This is the sum of angles A and B. Take it from 180.", "stops-early"),
-        ]
-        mistakes = [row for row in mistakes if Fraction(row[0]).denominator == 1 and row[0] != c]
-        below = [row for row in mistakes if row[0] < c]
-        above = [row for row in mistakes if row[0] > c]
-        if len({a, b, c}) == 3 and len(below) >= place and len(above) >= 3 - place:
-            break
-    else:
-        raise Reject("the key cannot stand there")
-    chosen = rng.sample(below, place) + rng.sample(above, 3 - place)
+    """Typed: among four options the key is the one tied to the others, by k or by 180 degrees."""
+    k = rng.choice((2, 3))
+    c = rng.randint(20, 110)
+    a = rng.randint(20, 160 - c)
+    b = 180 - a - c
+    if len({a, b, c}) < 3:
+        raise Reject("three different angles")
+    slips = [
+        (
+            c * k,
+            f"The angle was multiplied by {k}. Similar triangles scale sides, not angles.",
+            "scale-misused",
+        ),
+        (
+            Fraction(c, k),
+            f"The angle was divided by {k}. Similar triangles scale sides, not angles.",
+            "scale-misused",
+        ),
+        (a, "This is angle D. Angle F matches angle C.", "wrong-pair"),
+        (b, "This is angle E. Angle F matches angle C.", "wrong-pair"),
+        (a + b, "This is the sum of angles A and B. Take it from 180.", "stops-early"),
+    ]
     return Draft(
         stem=[
             paragraph(
@@ -608,18 +589,13 @@ def _angle(rng: Random) -> Draft:
             ),
             paragraph("What is the measure, in degrees, of angle F?"),
         ],
-        answer=distract.choices(
-            c,
-            chosen,
-            why="Angle F matches angle C, and matching angles of similar triangles are equal.",
-            order="fixed",
-        ),
+        answer=typed(c, slips),
         explanation=[
             paragraph("First find angle C in triangle ABC:"),
             formula(f"180 - {a} - {b} = {c}", display=True),
             paragraph("Angle F matches it. The side ratio does not change any angle."),
         ],
-        identity=f"angle {a} {b} {k}",
+        identity=f"angle {min(a, b)} {max(a, b)} {k}",
     )
 
 
@@ -685,7 +661,7 @@ def _parallel_side(rng: Random) -> Draft:
             ),
             paragraph(f"What is the length of {'BC' if find_bc else 'DE'}?"),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=[
             paragraph("Triangle ADE is similar to triangle ABC, and the whole side AB is"),
             formula(f"{ad} + {db} = {ab}", display=True),
@@ -716,7 +692,7 @@ def _perimeter(rng: Random) -> Draft:
             "scale-misused",
         ),
         (
-            side + (bigger - total) // 3 if (bigger - total) % 3 == 0 else 0,
+            side + Fraction(bigger - total, 3),
             "The difference was shared equally. The sides grow by a factor, not by equal amounts.",
             "scale-misused",
         ),
@@ -737,7 +713,7 @@ def _perimeter(rng: Random) -> Draft:
             ),
             paragraph(f"What is the length of the {word} side of triangle DEF?"),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=[
             paragraph(f"The perimeter of triangle ABC is {total}, so every length is scaled by"),
             formula(f"{bigger} \\div {total} = {k}", display=True),
@@ -780,7 +756,10 @@ def _area(rng: Random) -> Draft:
             ),
         ]
     else:
-        story = f"AB = {ab}, the area of triangle ABC is {small}, and the area of DEF is {large}."
+        story = (
+            f"AB = {ab}, the area of triangle ABC is {small}, and the area of "
+            f"triangle DEF is {large}."
+        )
         question = "What is the length of DE?"
         key = de
         slips = [
@@ -798,7 +777,7 @@ def _area(rng: Random) -> Draft:
         ]
         ratio = Fraction(large, small)
         work = [
-            paragraph("The areas are in the square of the ratio of the sides:"),
+            paragraph("The ratio of the areas is the square of the ratio of the sides:"),
             formula(rf"\frac{{{large}}}{{{small}}} = {mathwrite.number(ratio)}", display=True),
             paragraph("Its square root scales the side:"),
             formula(rf"{ab} \cdot {mathwrite.number(Fraction(n, m))} = {de}", display=True),
@@ -806,13 +785,13 @@ def _area(rng: Random) -> Draft:
     rng.shuffle(slips)
     return Draft(
         stem=[paragraph(f"{LIKE} {story}"), paragraph(question)],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=work,
         identity=f"area {ab} {de} {small} {find_area}",
     )
 
 
-def _lower(rng: Random) -> Draft:
+def _lower(rng: Random, by_sides: bool) -> Draft:
     m, n = _ratio(rng)
     if m > n:
         m, n = n, m
@@ -823,7 +802,6 @@ def _lower(rng: Random) -> Draft:
     db = (n - m) * u
     if len({de, bc, ad, db}) < 4 or bc > 40:
         raise Reject("four different lengths")
-    by_sides = rng.random() < 0.5
     if by_sides:
         story = f"DE = {de}, BC = {bc}, and AD = {ad}."
         question = "What is the length of DB?"
@@ -833,7 +811,7 @@ def _lower(rng: Random) -> Draft:
             (Fraction(ad * de, bc - de), "The ratio was turned upside down.", "wrong-pair"),
             (
                 bc - de,
-                "Side lengths differ by a factor along each side, not by the same amount.",
+                "This is BC minus DE. The sides differ by one factor, not by one amount.",
                 "scale-misused",
             ),
             (
@@ -886,21 +864,92 @@ def _lower(rng: Random) -> Draft:
             ),
             paragraph(question),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=work,
         identity=f"lower {story}",
     )
 
 
+def _proportion(rng: Random) -> Draft:
+    """The equation for a side, not its length: the whole side or the part below the segment,
+    either way up."""
+    # Whether DB over AD is less than AD over AB decides which option is the smallest or the
+    # largest, so each case is drawn as often as the other.
+    short = rng.random() < 0.5
+    ad, db = rng.choice(
+        [
+            (a, b)
+            for a in range(2, 14)
+            for b in range(2, 14)
+            if a != b and math.gcd(a, b) == 1 and (b * (a + b) < a * a) == short
+        ]
+    )
+    ab = ad + db
+    find_bc = rng.random() < 0.5
+    whole_given = rng.random() < 0.5
+    times = rng.randint(1, 4)
+    other = times * (ad if find_bc else ab)
+    if other < 4 or other in (ad, db, ab):
+        raise Reject("a length of its own")
+    side = f"AB = {ab}" if whole_given else f"DB = {db}"
+    printed = f"DE = {other}" if find_bc else f"BC = {other}"
+    asked = "BC" if find_bc else "DE"
+
+    def equation(top: int, bottom: int) -> str:
+        return rf"\frac{{x}}{{{other}}} = \frac{{{top}}}{{{bottom}}}"
+
+    right = (ab, ad) if find_bc else (ad, ab)
+    part = (db, ad) if find_bc else (ad, db)
+    compare = "more" if find_bc else "less"
+    wrong = [
+        (
+            equation(*part),
+            "DB is only the part of side AB below D. The side that matches AD is all of AB.",
+            "wrong-pair",
+        ),
+        (
+            equation(*right[::-1]),
+            f"One ratio is upside down: {asked} is {'longer' if find_bc else 'shorter'} than "
+            f"{'DE' if find_bc else 'BC'}, so the fraction must be {compare} than 1.",
+            "wrong-pair",
+        ),
+        (
+            equation(*part[::-1]),
+            "This uses DB in place of the whole side AB, and turns the ratio upside down.",
+            "wrong-pair",
+        ),
+    ]
+    return Draft(
+        stem=[
+            paragraph(
+                "In triangle ABC, point D lies on side AB, point E lies on side AC, and DE is "
+                f"parallel to BC. AD = {ad}, {side}, and {printed}."
+            ),
+            paragraph(rf"Which equation can be used to find \(x\), the length of {asked}?"),
+        ],
+        answer=distract.choices(
+            formula(equation(*right)),
+            [(formula(value), feedback, trap) for value, feedback, trap in wrong],
+            why="Triangle ADE is similar to triangle ABC, and AD matches the whole side AB.",
+            show=lambda block: [block],
+        ),
+        explanation=[
+            paragraph(f"Triangle ADE is similar to triangle ABC, AD = {ad}, and AB = {ab}. So:"),
+            formula(equation(*right), display=True),
+        ],
+        identity=f"proportion {ad} {db} {other} {find_bc} {whole_given}",
+    )
+
+
 T2 = {
     "easy": (_side, _angle),
-    "medium": (_parallel_side, _perimeter),
-    "hard": (_area, _lower),
+    "medium": (_parallel_side, _perimeter, partial(_lower, by_sides=False), _proportion),
+    "hard": (_area, partial(_lower, by_sides=True)),
 }
 
 
 def draw_similar(rng: Random, level: str) -> Draft:
-    return _drawn(T2[level], rng)
+    return drawn(T2[level], rng)
 
 
 # -- solvers ----------------------------------------------------------------------
@@ -911,24 +960,7 @@ def _number(value: float) -> Fraction:
 
 
 def _match(pattern: str, text: str) -> tuple[str, ...]:
-    found = re.fullmatch(pattern, text)
-    if not found:
-        raise ValueError(f"unknown sentence: {text!r}")
-    return found.groups()
-
-
-def _walk(gap: Callable[[float], float], low: float, high: float) -> float:
-    """The point between low and high where gap changes sign, found by halving."""
-    below = gap(low) < 0
-    if (gap(high) < 0) == below:
-        raise ValueError("no sign change")
-    for _ in range(200):
-        mid = (low + high) / 2
-        if (gap(mid) < 0) == below:
-            low = mid
-        else:
-            high = mid
-    return (low + high) / 2
+    return _match_whole(pattern, text).groups()
 
 
 def _at(point, angle: float, distance: float = 1.0) -> tuple[float, float]:
@@ -953,6 +985,8 @@ def _meet(p, u: float, q, v: float) -> tuple[float, float]:
 
 def _built(at_b: float, at_c: float, base: float = 10.0):
     """A, B, C with BC along the x-axis and the given angles, in degrees, at B and C."""
+    if not (at_b > 0 and at_c > 0 and at_b + at_c < 180):
+        raise ValueError("no triangle has these angles")
     b, c = (0.0, 0.0), (base, 0.0)
     a = _meet(b, math.radians(at_b), c, math.radians(180 - at_c))
     return a, b, c
@@ -1033,7 +1067,7 @@ def _solve_parallel(story: str) -> Fraction:
         if 0 < a * x + b < 180 and (a * x + b < 90) == (kinds[0] == "acute")
     ]
     low, high = float(values[0]), float(values[-1])
-    x = _number(_walk(gap, low, high))
+    x = _number(walk(gap, low, high))
     if (c * x + d < 90) != (kinds[1] == "acute"):
         raise ValueError("the second angle is not of the stated kind")
     return x
@@ -1055,7 +1089,7 @@ def _solve_exterior(story: str) -> Fraction:
         return _angle_at(right, apex, beyond) - (float(c) * x + float(d))
 
     values = [x for x in (Fraction(n, 4) for n in range(1, 401)) if 0 < a * x + b < 180 - alpha]
-    return _number(_walk(gap, float(values[0]), float(values[-1])))
+    return _number(walk(gap, float(values[0]), float(values[-1])))
 
 
 def _solve_isosceles(story: str, question: str) -> Fraction:
@@ -1072,7 +1106,7 @@ def _solve_isosceles(story: str, question: str) -> Fraction:
         r = _at(p, math.radians(-90 + apex / 2))
         return {"P": _angle_at(p, q, r), "Q": _angle_at(q, p, r)}
 
-    apex = given if name == "P" else _walk(lambda t: given - shape(t)["Q"], 0.5, 179.5)
+    apex = given if name == "P" else walk(lambda t: given - shape(t)["Q"], 0.5, 179.5)
     (asked,) = _match(r"What is the measure, in degrees, of angle (P|Q)\?", question)
     return _number(shape(apex)[asked])
 
@@ -1094,7 +1128,7 @@ def _solve_two_isosceles(story: str, question: str) -> Fraction:
 
     # The other point of AC at the distance BC from B; C itself is the first. The distance from B
     # is least at the share cos A of AC, and the point wanted lies before it.
-    t = _walk(lambda s: math.dist(b, on(s)) - bc, 0.0, math.cos(2 * half))
+    t = walk(lambda s: math.dist(b, on(s)) - bc, 0.0, math.cos(2 * half))
     d = on(t)
     (asked,) = _match(r"What is the measure, in degrees, of angle (ABD|ADB)\?", question)
     return _number(_angle_at(b, a, d) if asked == "ABD" else _angle_at(d, a, b))
@@ -1111,14 +1145,14 @@ def _solve_cut(story: str, question: str) -> Fraction:
     def measure(at_c: float) -> float:
         a, b, c = _built(at_b, at_c)
         # D on BC at the same distance from A as from B.
-        t = _walk(lambda x: math.dist(a, (x, 0.0)) - x, 0.0, c[0])
+        t = walk(lambda x: math.dist(a, (x, 0.0)) - x, 0.0, c[0])
         return _angle_at(a, (t, 0.0), c)
 
     if other == "C":
         _match(r"What is the measure, in degrees, of angle DAC\?", question)
         return _number(measure(value))
     _match(r"What is the measure, in degrees, of angle C\?", question)
-    return _number(_walk(lambda c: measure(c) - value, 1.0, 180 - 2 * at_b - 0.5))
+    return _number(walk(lambda c: measure(c) - value, 1.0, 180 - 2 * at_b - 0.5))
 
 
 def _solve_compared(story: str, question: str) -> Fraction:
@@ -1131,7 +1165,7 @@ def _solve_compared(story: str, question: str) -> Fraction:
         r"What is the measure, in degrees, of an exterior angle at vertex (A|C)\?", question
     )
     k, more = int(k), int(more) * (1 if way == "more" else -1)
-    b = _walk(lambda t: k * t + t + (t + more) - 180, 0.0, 180.0)
+    b = walk(lambda t: k * t + t + (t + more) - 180, 0.0, 180.0)
     measures = {"A": k * b, "B": b, "C": b + more}
     apex, left, right = _built(measures["B"], measures["C"])
     corners = {"A": apex, "B": left, "C": right}
@@ -1201,12 +1235,12 @@ def _solve_side(story: str) -> Fraction:
         _match(rf"{re.escape(LIKE)} AB = (\d+), BC = (\d+), and DE = (\d+)\.", story),
     )
     first = _triangle(ab, bc)
-    scale = _walk(lambda k: math.dist(*_scaled(first[:2], k)) - de, 0.001, 1000.0)
+    scale = walk(lambda k: math.dist(*_scaled(first[:2], k)) - de, 0.001, 1000.0)
     second = _scaled(first, scale)
     return _number(math.dist(second[1], second[2]))
 
 
-def _solve_angle(story: str, q: Printed) -> list[str]:
+def _solve_angle(story: str) -> Fraction:
     first, second, k = _match(
         rf"{re.escape(LIKE)} Angle A measures \\\((.+?)\\\), angle B measures \\\((.+?)\\\), "
         r"and DE is (\d+) times AB\.",
@@ -1216,12 +1250,7 @@ def _solve_angle(story: str, q: Printed) -> list[str]:
     c_a, c_b, c_c = _built(b, 180 - a - b)
     _, _, f = _scaled((c_a, c_b, c_c), float(k))
     d, e, _ = _scaled((c_a, c_b, c_c), float(k))
-    measured = _number(_angle_at(f, d, e))
-    return [
-        ident
-        for ident, content in q.options
-        if mathread.read_expr(formulas(content)[0].removesuffix(r"^\circ")).exact() == measured
-    ]
+    return _number(_angle_at(f, d, e))
 
 
 def _solve_parallel_side(story: str, question: str) -> Fraction:
@@ -1250,10 +1279,12 @@ def _solve_perimeter(story: str, question: str) -> Fraction:
             story,
         ),
     )
+    if 2 * max(one, two, three) >= one + two + three:
+        raise ValueError("no triangle has these sides")
     (word,) = _match(
         r"What is the length of the (longest|shortest) side of triangle DEF\?", question
     )
-    factor = _walk(lambda k: k * (one + two + three) - total, 0.0, 1000.0)
+    factor = walk(lambda k: k * (one + two + three) - total, 0.0, 1000.0)
     return _number((max if word == "longest" else min)(one, two, three) * factor)
 
 
@@ -1275,14 +1306,14 @@ def _solve_area(story: str, question: str) -> Fraction:
         int,
         _match(
             rf"{re.escape(LIKE)} AB = (\d+), the area of triangle ABC is (\d+), and the area of "
-            r"DEF is (\d+)\.",
+            r"triangle DEF is (\d+)\.",
             story,
         ),
     )
     _match(r"What is the length of DE\?", question)
     height = 2 * small_area / (ab * math.sin(turn))
     small = _triangle(ab, height, turn)
-    scale = _walk(lambda k: _shoelace(*_scaled(small, k)) - large_area, 0.0001, 1000.0)
+    scale = walk(lambda k: _shoelace(*_scaled(small, k)) - large_area, 0.0001, 1000.0)
     return _number(math.dist(*_scaled(small, scale)[:2]))
 
 
@@ -1302,24 +1333,54 @@ def _solve_lower(story: str, question: str) -> Fraction:
     if sides:
         _match(r"What is the length of DB\?", question)
         de, bc, ad = map(int, sides.groups())
-        db = _walk(lambda t: cut(ad + t, ad)[0] - de / bc, 0.0001, 1000.0)
+        db = walk(lambda t: cut(ad + t, ad)[0] - de / bc, 0.0001, 1000.0)
         return _number(db)
     ad, db, ac = map(int, _match(head + r"AD = (\d+), DB = (\d+), and AC = (\d+)\.", story))
     _match(r"What is the length of EC\?", question)
     b = (float(ad + db), 0.0)
     d = (float(ad), 0.0)
-    scale = _walk(lambda t: math.dist(a, (t * c[0], t * c[1])) - ac, 0.0001, 1000.0)
+    scale = walk(lambda t: math.dist(a, (t * c[0], t * c[1])) - ac, 0.0001, 1000.0)
     far = (scale * c[0], scale * c[1])
     e = _meet(d, math.atan2(far[1] - b[1], far[0] - b[0]), a, math.atan2(far[1], far[0]))
     return _number(math.dist(e, far))
 
 
+def _solve_proportion(q: Printed, story: str, question: str) -> list[str]:
+    ad, name, value, given, length = _match(
+        r"In triangle ABC, point D lies on side AB, point E lies on side AC, and DE is parallel "
+        r"to BC\. AD = N, (DB|AB) = N, and (DE|BC) = N\.",
+        story,
+    )
+    (asked,) = _match(
+        r"Which equation can be used to find \\\(x\\\), the length of (DE|BC)\?", question
+    )
+    if asked == given:
+        raise ValueError("the question asks what is given")
+    ad, value, length = int(ad), int(value), int(length)
+    ab = value if name == "AB" else ad + value
+    if ab <= ad:
+        raise ValueError("D does not lie on side AB")
+    a, b, c = (0.0, 0.0), (float(ab), 0.0), (3.0, 7.0)
+    d = (float(ad), 0.0)
+    e = _meet(d, math.atan2(c[1] - b[1], c[0] - b[0]), a, math.atan2(c[1], c[0]))
+    ratio = math.dist(d, e) / math.dist(b, c)
+    x = _number(length / ratio if given == "DE" else length * ratio)
+
+    def holds(tex: str) -> bool:
+        left, right = mathread.read_equation(tex)
+        return left.exact(x=x) == right.exact()
+
+    return exact_options(q, holds)
+
+
 def solve_similar(q: Printed):
     story, question = q.stem[0]["text"], plain_text(q.stem[-1:])
+    if question.startswith("Which equation"):
+        return _solve_proportion(q, story, question)
     if "Angle A measures" in story:
         if question != "What is the measure, in degrees, of angle F?":
             raise ValueError(f"unknown question: {question!r}")
-        return _solve_angle(story, q)
+        return _solve_angle(story)
     if question == "What is the length of EF?":
         return _solve_side(story)
     if story.startswith("Triangle ABC has sides"):
@@ -1388,7 +1449,7 @@ def _base_side(q) -> str:
         e = _meet(d, 0.0, a, math.atan2(c[1] - a[1], c[0] - a[0]))
         return math.dist(d, e)
 
-    length = _number(_walk(lambda bc: parallel_length(bc) - de, 0.001, 1000.0))
+    length = _number(walk(lambda bc: parallel_length(bc) - de, 0.001, 1000.0))
     (found,) = [
         ident
         for ident, content in q.options.items()
@@ -1412,7 +1473,7 @@ def _apex(q) -> Fraction:
         a, _, c = _built(base, base)
         return _angle_at(a, (a[0] + 1, a[1]), c)
 
-    base = _walk(lambda t: beside(t) - int(angle), 0.5, 89.5)
+    base = walk(lambda t: beside(t) - int(angle), 0.5, 89.5)
     a, b, c = _built(base, base)
     return _number(_angle_at(a, b, c))
 
@@ -1488,7 +1549,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_angles,
         solve_angles,
-        est_seconds=70,
+        est_seconds=SECONDS,
         author=AUTHOR,
     ),
     Template(
@@ -1497,7 +1558,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_similar,
         solve_similar,
-        est_seconds=75,
+        est_seconds=SECONDS,
         author=AUTHOR,
     ),
 ]

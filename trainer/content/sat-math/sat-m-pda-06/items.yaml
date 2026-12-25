@@ -190,25 +190,25 @@ items:
   - id: sat-m-pda-06-s08
     rev: 1
     difficulty: medium
-    est_seconds: 70
+    est_seconds: 75
     tags: {lo: [], code: null}
     passage: null
     stem:
       - type: paragraph
-        text: 'In a random sample of 500 voters in a region, 44% said they support a water measure. The margin of error for all voters in the region is 4 percentage points.'
+        text: 'A café will keep soup on its menu only if at least 25% of its customers order it. In a random sample of 500 customers, 17% ordered soup. The margin of error for all customers is 4 percentage points.'
       - type: paragraph
-        text: 'Which statement is best supported?'
+        text: 'Which conclusion is best supported?'
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'Support among all the region’s voters could well be 47%.'}], feedback: '47% lies between 40% and 48%, so it is a plausible value for all voters.'}
-        - {id: b, correct: false, content: [{type: paragraph, text: 'Support among all the region’s voters is exactly 44%.'}], trap: exact-value, feedback: '44% describes the 500 voters asked. It is only an estimate for everyone else.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'Support among the 500 voters asked could well be 47%.'}], trap: wrong-subject, feedback: 'The sample’s percent is known: it was 44%. The margin is about all the voters.'}
-        - {id: d, correct: false, content: [{type: paragraph, text: 'Support among all the region’s voters could well be 53%.'}], trap: margin-misused, feedback: '53% is 9 points above the estimate. The margin allows 4, up to 48%.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The share of all customers who order soup is below the 25% the café requires.'}], feedback: 'The plausible range is 13% to 21%. All of it is below 25%.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The sample does not show whether the share of all customers reaches 25%.'}], trap: margin-misused, feedback: 'It does: even the top of the range, 21%, is short of 25%.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The share of all customers who order soup is exactly the 17% in the sample.'}], trap: exact-value, feedback: '17% is an estimate from 500 customers. The share of all of them may differ.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The share of all customers who order soup is below the 15% mark as well.'}], trap: margin-misused, feedback: 'The range runs up to 21%, so a share above 15% is plausible.'}
     explanation:
       - type: paragraph
-        text: 'The estimate with its margin gives a range of plausible values for all voters, 40% to 48%. It gives no certain value or limit.'
+        text: 'The range for all customers runs from 17 - 4 = 13 to 17 + 4 = 21 percent. It lies wholly below 25%, so the data do settle the question.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-m-pda-06-s09
@@ -231,13 +231,13 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'The data do not settle which side has the greater percent of riders.'}], feedback: 'The ranges, 44% to 52% and 47% to 55%, share many values, so either side could be ahead.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The data do not settle which side has the greater percent of riders.'}], feedback: 'The estimates are 3 points apart and each may be off by 4, so either side could be ahead.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'The west side has the greater percent of riders, as 51 exceeds 48.'}], trap: ignore-overlap, feedback: 'The gap of 3 points is inside what chance could produce. With the margins, East could be ahead.'}
         - {id: c, correct: false, content: [{type: paragraph, text: 'The two sides have the same percent of riders, as the ranges overlap.'}], trap: exact-value, feedback: 'Overlap means the data cannot tell them apart. It does not show that they are equal.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'The data do not settle whether more than 40% of each side’s residents ride.'}], trap: margin-misused, feedback: 'They do: the low ends of the two ranges, 44% and 47%, are both above 40%.'}
     explanation:
       - type: paragraph
-        text: 'Write both ranges: East from 44% to 52%, West from 47% to 55%. They overlap widely, so the samples do not show which side is ahead.'
+        text: 'Write both ranges: East from 44% to 52%, West from 47% to 55%. The gap of 3 points between the estimates is smaller than either margin, so the samples do not show which side is ahead.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-m-pda-06-s10
@@ -256,7 +256,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: 'The sample does not show whether more than half of members want it.'}], feedback: 'The plausible range, 48% to 56%, has values on both sides of one half.'}
-        - {id: b, correct: false, content: [{type: paragraph, text: 'More than half of members want it, because 52% is above one half.'}], trap: ignore-overlap, feedback: '52% is only the sample. With the margin, 49% is just as open to all members.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'More than half of members want it, because 52% is above one half.'}], trap: ignore-overlap, feedback: '52% is only the sample. With the margin, 49% is plausible for all members too.'}
         - {id: c, correct: false, content: [{type: paragraph, text: 'Fewer than half of members want it, because 48% is plausible.'}], trap: ignore-overlap, feedback: 'One plausible value below half does not place the true percent there.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'The sample does not show whether more than 45% of members want it.'}], trap: margin-misused, feedback: 'It does: even the low end of the range, 48%, is above 45%.'}
     explanation:
@@ -296,8 +296,8 @@ items:
     check: {kind: machine, hook: 'sat_math._m_pda_06:s11'}
   - id: sat-m-pda-06-s12
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 80
     tags: {lo: [], code: null}
     passage: null
     stem:

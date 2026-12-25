@@ -2,9 +2,11 @@ r"""Ratios, rates, proportional relationships and units.
 
 ``t1`` asks about rates and ratios: a unit rate used forward or backward and a two-part ratio
 (easy); a three-part ratio and two machines at work together (medium); an average speed over two
-legs and a ratio that changes when one group does (hard). ``t2`` asks about units: one printed
-fact used either way (easy); a rate with two units to change, or a square or cubic unit (medium);
-and a price or a density whose quantities are printed in another unit (hard).
+legs, a ratio that changes when one group does, and a rate with a letter in it (hard). ``t2`` asks
+about units: one printed fact used either way, for an amount or for a rate (easy); a rate with two
+units to change, as a number or as an expression, a square or cubic unit, or a wall to tile
+(medium); and a price per square yard or a density whose quantities are printed in another unit
+(hard).
 
 ``draw`` multiplies out from the unit rate or the share it chose. The solvers read the printed
 sentences and go the other way: a proportion by cross products, a walk over every whole share for a
@@ -16,13 +18,13 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
+from functools import partial
 from math import gcd
 from random import Random
 
-from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer import distract, mathread
 from apcy.trainer.template import (
     Draft,
-    Numeric,
     Printed,
     Reject,
     Template,
@@ -31,6 +33,10 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.sat_math._measure import SECONDS, drawn, exact_options, number, typed
+from apcy.trainer.templates.sat_math._measure import match as _match
+from apcy.trainer.templates.sat_math._measure import tex as _d
+from apcy.trainer.templates.sat_math._measure import words as _n
 
 SKILL = "sat-m-pda-01"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -38,49 +44,6 @@ AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 def _parts(count: int) -> str:
     return "1 part" if count == 1 else f"{count} parts"
-
-
-def _drawn(families, rng: Random) -> Draft:
-    """One family, drawn until it gives a question. Rejecting the whole draw instead would pick
-    the family again and starve the ones that reject most."""
-    family = rng.choice(families)
-    for _ in range(500):
-        try:
-            return family(rng)
-        except Reject:
-            continue
-    raise Reject(f"{family} gives nothing")
-
-
-def _n(value) -> str:
-    """A number as a test prints it in words: thousands separated, decimals not fractions."""
-    value = Fraction(value)
-    if value.denominator == 1:
-        return f"{value.numerator:,}"
-    text = f"{float(value):,.6f}".rstrip("0")
-    if Fraction(text.replace(",", "")) != value:
-        raise Reject("no exact decimal")
-    return text
-
-
-def _d(value) -> str:
-    """The same inside a formula: no separators, a fraction where no decimal is exact."""
-    value = Fraction(value)
-    try:
-        return _n(value).replace(",", "")
-    except Reject:
-        return mathwrite.number(value)
-
-
-def _typed(key, slips, minimum: int = 2) -> Numeric:
-    """A typed answer. A slip that gives an awkward fraction is one a student would not enter."""
-    plain = [row for row in slips if Fraction(row[0]).denominator in (1, 2, 4, 5, 8, 10)]
-    return Numeric(key, distract.near(key, plain, minimum=minimum), entry="sat")
-
-
-def _whole(slips) -> list:
-    """The slips that give a positive whole number, which a student could mistake for a count."""
-    return [row for row in slips if Fraction(row[0]).denominator == 1 and row[0] > 0]
 
 
 # -- t1, easy: a unit rate, or a two-part ratio -----------------------------------
@@ -97,86 +60,84 @@ RATES = (
 def _rate(rng: Random) -> Draft:
     who, does, things = rng.choice(RATES)
     per = rng.randint(6, 30)
-    first, later = rng.sample(range(3, 21), 2)
+    first, later = rng.sample(range(3, 13), 2)
     total, wanted = per * first, per * later
     story = f"{who} {does} {total} {things} in {first} minutes at a constant rate."
     noun = things.split()[0]
     if rng.random() < 0.5:
         question = f"At this rate, what is the total after {later} minutes?"
-        slips = _whole(
-            [
-                (
-                    total + later - first,
-                    f"The extra minutes were added to the count. Each minute adds {per}, not 1.",
-                    "added-difference",
-                ),
-                (
-                    Fraction(total * first, later),
-                    "The ratio of the times was turned upside down: more time gives more, not "
-                    "less.",
-                    "wrong-way",
-                ),
-                (per, f"This is the number of {noun} in 1 minute only.", None),
-                (
-                    total * later,
-                    f"The {total} {noun} take {first} minutes, so divide by {first} as well.",
-                    "wrong-way",
-                ),
-                (
-                    abs(wanted - total),
-                    "This is only the difference between the two counts, not the count asked for.",
-                    "added-difference",
-                ),
-            ]
-        )
+        slips = [
+            (
+                total + later - first,
+                "The difference in minutes was used as a difference in the count. Each minute "
+                f"counts for {per}, not 1.",
+                "added-difference",
+            ),
+            (
+                Fraction(total * first, later),
+                "The ratio of the times was turned upside down. The count grows and shrinks "
+                "with the time.",
+                "wrong-way",
+            ),
+            (per, f"This is the number of {noun} in 1 minute only.", None),
+            (
+                total * later,
+                f"The {total} {noun} take {first} minutes, so divide by {first} as well.",
+                "wrong-way",
+            ),
+            (
+                abs(wanted - total),
+                "This is only the difference between the two counts, not the count asked for.",
+                "added-difference",
+            ),
+        ]
         key = wanted
         steps = [
             paragraph("Find what happens in one minute first:"),
             math(rf"{total} \div {first} = {per}", display=True),
             math(rf"{per} \cdot {later} = {wanted}", display=True),
         ]
-        identity = f"forward {noun} {per} {first} {later}"
+        identity = f"forward {per} {first} {later}"
     else:
         question = f"At this rate, how many minutes does it take to reach a total of {wanted}?"
-        slips = _whole(
-            [
-                (
-                    first + abs(wanted - total),
-                    f"The extra count was added to the minutes. A minute covers {per}, not 1.",
-                    "added-difference",
-                ),
-                (
-                    Fraction(wanted, total),
-                    f"This counts the groups of {total}. Each group takes {first} minutes.",
-                    None,
-                ),
-                (
-                    Fraction(wanted, first),
-                    f"The {wanted} was divided by the minutes, not by the number in one minute.",
-                    "wrong-way",
-                ),
-                (
-                    wanted * first,
-                    f"Multiplying by {first} needs a division by {total} as well.",
-                    "wrong-way",
-                ),
-                (
-                    abs(later - first),
-                    "This is how much the time differs, not the whole time.",
-                    "added-difference",
-                ),
-            ]
-        )
+        slips = [
+            (
+                first + wanted - total,
+                "The difference in the count was used as a difference in minutes. A minute "
+                f"counts for {per}, not 1.",
+                "added-difference",
+            ),
+            (
+                Fraction(wanted, total),
+                f"This counts the groups of {total}. Each group takes {first} minutes.",
+                None,
+            ),
+            (
+                Fraction(wanted, first),
+                f"The {wanted} was divided by the minutes, not by the number in one minute.",
+                "wrong-way",
+            ),
+            (
+                wanted * first,
+                f"Multiplying by {first} needs a division by {total} as well.",
+                "wrong-way",
+            ),
+            (
+                abs(later - first),
+                "This is how much the time differs, not the whole time.",
+                "added-difference",
+            ),
+        ]
         key = later
         steps = [
             paragraph("Find what happens in one minute first:"),
             math(rf"{total} \div {first} = {per}", display=True),
             math(rf"{wanted} \div {per} = {later}", display=True),
         ]
-        identity = f"backward {noun} {per} {first} {later}"
+        identity = f"backward {per} {first} {later}"
     return Draft(
         stem=[paragraph(story), paragraph(question)],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=steps,
         identity=identity,
     )
@@ -204,27 +165,25 @@ def _ratio(rng: Random) -> Draft:
         share, rest = sorted((a, b), reverse=larger)
         key, other = share * k, rest * k
         question = f"How many are in the {'larger' if larger else 'smaller'} of the two groups?"
-        slips = _whole(
-            [
-                (other, "This is the number in the other group.", None),
-                (
-                    Fraction(total * share, rest),
-                    f"The {share} was compared with the other part, not with all {a + b} parts.",
-                    "part-not-whole",
-                ),
-                (
-                    Fraction(total, share),
-                    f"The total was split into {share} parts. It holds {a + b} parts.",
-                    "part-not-whole",
-                ),
-                (k, "This is the size of one part of the ratio.", None),
-                (
-                    total * share,
-                    f"The total was multiplied by {share} without being divided by {a + b}.",
-                    "wrong-way",
-                ),
-            ]
-        )
+        slips = [
+            (other, "This is the number in the other group.", None),
+            (
+                Fraction(total * share, rest),
+                f"The {share} was compared with the other part, not with all {a + b} parts.",
+                "part-not-whole",
+            ),
+            (
+                Fraction(total, share),
+                f"The total was split into {share} parts. It holds {a + b} parts.",
+                "part-not-whole",
+            ),
+            (k, "This is the size of one part of the ratio.", None),
+            (
+                total * share,
+                f"The total was multiplied by {share} without being divided by {a + b}.",
+                "wrong-way",
+            ),
+        ]
         steps = [
             paragraph(f"The ratio has {a} + {b} = {a + b} equal parts, so one part is:"),
             math(rf"{total} \div {a + b} = {k}", display=True),
@@ -234,14 +193,19 @@ def _ratio(rng: Random) -> Draft:
     else:
         given = f"There are {first} {one} in the {place}."
         ask_total = rng.random() < 0.5
-        upside = Fraction(first * a, b)
+        # What the slip gives for the second kind; the question may ask for both kinds together.
+        base = first if ask_total else 0
         slips = [
             (
-                first + b - a,
+                base + first + b - a,
                 "The ratio compares by multiplying. Adding the difference does not keep it.",
                 "added-difference",
             ),
-            (upside, f"The ratio was turned round: {one} take {a} parts, not {b}.", "wrong-way"),
+            (
+                base + Fraction(first * a, b),
+                f"The ratio was turned round: {one} take {a} parts, not {b}.",
+                "wrong-way",
+            ),
             (k, "This is the size of one part of the ratio.", None),
         ]
         if ask_total:
@@ -270,12 +234,13 @@ def _ratio(rng: Random) -> Draft:
                 paragraph(f"{first} {one} are {a} parts, so one part is {k}. Then:"),
                 math(rf"{b} \cdot {k} = {second}", display=True),
             ]
-        slips = _whole(slips)
     return Draft(
         stem=[paragraph(f"{story} {given}"), paragraph(question)],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=steps,
-        identity=f"ratio {place} {a} {b} {k} {question}",
+        identity=f"ratio {sorted((a, b))} {k} {question}"
+        if "larger" in question or "smaller" in question
+        else f"ratio {a} {b} {k} {question}",
     )
 
 
@@ -370,8 +335,9 @@ def _three(rng: Random) -> Draft:
         ]
     return Draft(
         stem=[paragraph(f"{story} {given}"), paragraph(question)],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=steps,
+        identity=f"mix {ask} {sorted(shares)} {k} {key}",
     )
 
 
@@ -384,6 +350,7 @@ TEAMS = (
 
 def _together(rng: Random) -> Draft:
     one, two, does, things = rng.choice(TEAMS)
+    lower = one[0].lower() + one[1:]
     r, s = rng.sample((6, 8, 10, 12, 15, 18, 20, 24, 25, 30, 36, 40), 2)
     a, b = rng.sample((2, 3, 4, 5, 6, 8), 2)
     minutes = rng.randint(4, 15)
@@ -394,15 +361,15 @@ def _together(rng: Random) -> Draft:
         (
             alone,
             "The two times alone were added. Working at once takes less time than either one.",
-            "added-difference",
+            None,
         ),
         (
             Fraction(2 * job, r + s),
             "The two rates were averaged. Working at once, their rates add.",
             None,
         ),
-        (Fraction(job, r), f"This is the time for {one} alone.", "part-not-whole"),
-        (Fraction(job, s), f"This is the time for {two} alone.", "part-not-whole"),
+        (Fraction(job, r), f"This is the time for {lower} alone.", None),
+        (Fraction(job, s), f"This is the time for {two} alone.", None),
     ]
     rng.shuffle(slips)
     return Draft(
@@ -414,12 +381,13 @@ def _together(rng: Random) -> Draft:
             ),
             paragraph("Working at the same time, how many minutes do they need for the job?"),
         ],
-        answer=_typed(minutes, slips),
+        answer=typed(minutes, slips),
         explanation=[
-            paragraph(f"Each minute, {one} {does} {r} and {two} {does} {s}. Rates add:"),
+            paragraph(f"Each minute, {lower} {does} {r} and {two} {does} {s}. Rates add:"),
             math(rf"{r} + {s} = {r + s}", display=True),
             math(rf"{job} \div {r + s} = {minutes}", display=True),
         ],
+        identity=f"together {sorted((r, s))} {minutes}",
     )
 
 
@@ -479,27 +447,28 @@ def _speed(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(story),
-            paragraph("What was the average speed for the whole trip, in the same units?"),
+            paragraph(f"What was the average speed for the whole trip, in {per}?"),
         ],
-        answer=_typed(average, slips),
+        answer=typed(average, slips),
         explanation=[
             paragraph(f"{first} Divide all the distance by all the time:"),
             math(rf"\frac{{{d} + {e}}}{{{s} + {t}}} = {_d(average)}", display=True),
         ],
-        identity=f"speed {who} {v} {w} {s} {t} {by_distance}",
+        identity=f"speed {v} {w} {s} {t} {by_distance}",
     )
 
 
-# (where, the group that changes, the group that stays)
+# (where, the group that changes, the group that stays, which count is asked, the question). Each
+# place has one question, so that it can name the group and still cost one blind solve.
 GROUPS = (
-    ("An animal shelter", "cats", "dogs"),
-    ("A library cart", "novels", "atlases"),
-    ("A plant stand", "ferns", "cactuses"),
+    ("An animal shelter", "cats", "dogs", "first", "How many cats were there before the change?"),
+    ("A library cart", "novels", "atlases", "stay", "How many atlases are on the cart?"),
+    ("A plant stand", "ferns", "cactuses", "now", "How many ferns are there after the change?"),
 )
 
 
 def _changed(rng: Random) -> Draft:
-    where, moving, staying = rng.choice(GROUPS)
+    where, moving, staying, ask, question = rng.choice(GROUPS)
     a, b = rng.sample(range(2, 10), 2)
     k = rng.randint(3, 15)
     step = rng.choice((1, -1)) * rng.randint(2, 30)
@@ -516,13 +485,7 @@ def _changed(rng: Random) -> Draft:
         if arrived
         else f"After {-step} {moving} are taken away"
     )
-    ask = rng.choice(("stay", "first", "now"))
     keys = {"stay": b * k, "first": a * k, "now": now}
-    question = {
-        "stay": "How many are there of the kind that did not change?",
-        "first": "Of the kind that changed, how many were there before the change?",
-        "now": "Of the kind that changed, how many are there after the change?",
-    }[ask]
     key = keys[ask]
     named = {
         "stay": f"This is the number of {staying}, the kind that did not change.",
@@ -539,7 +502,7 @@ def _changed(rng: Random) -> Draft:
                 wrong,
                 f"The {abs(step)} was set against {a} and {p} as if both ratios had parts of one "
                 f"size. The number of {staying} fixes each size.",
-                "added-difference",
+                None,
             )
         )
     slips += [
@@ -559,7 +522,7 @@ def _changed(rng: Random) -> Draft:
             ),
             paragraph(question),
         ],
-        answer=_typed(key, _whole(slips)),
+        answer=typed(key, slips),
         explanation=[
             paragraph(rf"With {a}n {moving} and {b}n {staying} at first, the new ratio says:"),
             math(
@@ -572,14 +535,108 @@ def _changed(rng: Random) -> Draft:
                 f"and {b * k} {staying}."
             ),
         ],
+        identity=f"changed {a} {b} {step} {p} {q} {ask}",
     )
 
 
-T1 = {"easy": (_rate, _ratio), "medium": (_three, _together), "hard": (_speed, _changed)}
+# (the small unit of time, the large one, its letter)
+SPANS = (("seconds", "minutes", "m"), ("minutes", "hours", "h"))
+
+
+def _letters(rng: Random) -> Draft:
+    """A rate with a letter in it, asked in another unit of time: the count after a time, or the
+    time for a count. The four options are the rate either way up, converted or not."""
+    small, big, letter = rng.choice(SPANS)
+    every = rng.choice((7, 11, 13, 17, 19, 23))  # shares no factor with 60
+    one = small.removesuffix("s")
+    story = rf"A printer prints \(p\) pages every {every} {small} at a constant rate."
+    if rng.random() < 0.5:
+        question = (
+            rf"At this rate, which expression gives the number of pages it prints in "
+            rf"\({letter}\) {big}?"
+        )
+        key = rf"\frac{{p}}{{{every}}} \cdot 60{letter}"
+        right = f"There are 60 {small} in each of the {letter} {big}."
+        wrong = [
+            (
+                rf"\frac{{p}}{{{every}}} \cdot {letter}",
+                f"This takes {letter} as a number of {small}. It is a number of {big}.",
+                "one-unit",
+            ),
+            (
+                rf"\frac{{{every}}}{{p}} \cdot 60{letter}",
+                f"The rate is upside down: {every} over p is the number of {small} for one page.",
+                "wrong-way",
+            ),
+            (
+                rf"\frac{{{every}}}{{p}} \cdot {letter}",
+                f"The rate is upside down, and the {big} were not changed into {small}.",
+                "wrong-way",
+            ),
+        ]
+        steps = [
+            paragraph(
+                rf"It prints \(\frac{{p}}{{{every}}}\) pages each {one}, and \({letter}\) {big} "
+                rf"are \(60{letter}\) {small}:"
+            ),
+            math(key, display=True),
+        ]
+        asked = "count"
+    else:
+        question = (
+            rf"At this rate, which expression gives the number of {big} it takes to print "
+            r"\(k\) pages?"
+        )
+        key = rf"\frac{{{every}}}{{p}} \cdot \frac{{k}}{{60}}"
+        right = f"It takes {every}k over p {small}, and 60 {small} make one of the {big}."
+        wrong = [
+            (
+                rf"\frac{{{every}}}{{p}} \cdot k",
+                f"This is the number of {small}. The question asks for {big}.",
+                "one-unit",
+            ),
+            (
+                rf"\frac{{p}}{{{every}}} \cdot \frac{{k}}{{60}}",
+                f"The rate is upside down: p over {every} is pages for each {one}, so k is "
+                "divided by it.",
+                "wrong-way",
+            ),
+            (
+                rf"\frac{{p}}{{{every}}} \cdot k",
+                f"The rate is upside down, and the {small} were not changed into {big}.",
+                "wrong-way",
+            ),
+        ]
+        steps = [
+            paragraph(
+                rf"One page takes \(\frac{{{every}}}{{p}}\) {small}, so \(k\) pages take "
+                rf"\(\frac{{{every}k}}{{p}}\) {small}. Sixty of them make one of the {big}:"
+            ),
+            math(rf"\frac{{{every}k}}{{p}} \div 60 = \frac{{{every}k}}{{60p}}", display=True),
+        ]
+        asked = "time"
+    return Draft(
+        stem=[paragraph(story), paragraph(question)],
+        answer=distract.choices(
+            math(key),
+            [(math(value), feedback, trap) for value, feedback, trap in wrong],
+            why=right,
+            show=lambda block: [block],
+        ),
+        explanation=steps,
+        identity=f"letters {every} {small} {asked}",
+    )
+
+
+T1 = {
+    "easy": (_rate, _ratio),
+    "medium": (_three, _together),
+    "hard": (_speed, _changed, _letters),
+}
 
 
 def draw_rates(rng: Random, level: str) -> Draft:
-    return _drawn(T1[level], rng)
+    return drawn(T1[level], rng)
 
 
 # -- t2: units ----------------------------------------------------------------------
@@ -590,14 +647,14 @@ SINGLE = (
     ("A shelf is {} long.", "foot", "feet", "inches", 12),
     ("A parcel has a mass of {}.", "kilogram", "kilograms", "grams", 1000),
     ("A sack of flour weighs {}.", "pound", "pounds", "ounces", 16),
-    ("A jug holds {} of cider.", "gallon", "gallons", "cups", 16),
+    ("A barrel holds {} of cider.", "gallon", "gallons", "cups", 16),
 )
 
 
 def _one_fact(rng: Random) -> Draft:
     text, big, bigs, small, f = rng.choice(SINGLE)
     down = rng.random() < 0.5  # from the larger unit to the smaller
-    count = Fraction(rng.randint(3, 40))
+    count = Fraction(rng.randint(3, 12 if big == "foot" else 40))
     if f in (12, 16, 1000) and rng.random() < 0.5:
         count += Fraction(1, 2) if f != 1000 else Fraction(rng.choice((1, 3, 7)), 10)
     fine = count * f
@@ -622,7 +679,7 @@ def _one_fact(rng: Random) -> Draft:
             paragraph(f"{text.format(f'{_n(given)} {unit}')} (1 {big} = {f:,} {small})"),
             paragraph("What is this measurement in the other unit?"),
         ],
-        answer=_typed(key, slips, minimum=1),
+        answer=typed(key, slips, minimum=1),
         explanation=[
             paragraph(
                 f"Each {big} holds {f:,} {small}, so the number of {goal} is "
@@ -630,14 +687,78 @@ def _one_fact(rng: Random) -> Draft:
             ),
             math(rf"{_d(given)} {op} {f} = {_d(key)}", display=True),
         ],
+        identity=f"fact {f} {count} {down}",
     )
+
+
+# (the sentence, what the rate counts, the larger unit, the smaller, its plural, how many, and the
+# least and most for one of the smaller)
+PRICED = (
+    ("Ribbon costs {} dollars per {}.", "dollars", "yard", "foot", "feet", 3, 2, 9),
+    ("Cider costs {} dollars per {}.", "dollars", "gallon", "cup", "cups", 16, 1, 3),
+    (
+        "Copper wire has a mass of {} grams per {}.",
+        "grams",
+        "meter",
+        "centimeter",
+        "centimeters",
+        100,
+        2,
+        9,
+    ),
+    ("A tap drips {} milliliters per {}.", "milliliters", "hour", "minute", "minutes", 60, 3, 40),
+)
+
+
+def _per_unit(rng: Random) -> Draft:
+    text, counted, big, small, smalls, f, low, high = rng.choice(PRICED)
+    each = rng.randint(low, high)
+    up = rng.random() < 0.5  # given for one of the smaller, asked for one of the larger
+    given, key = (each, each * f) if up else (each * f, each)
+    one, goal = (small, big) if up else (big, small)
+    slips = [
+        (
+            Fraction(given, f) if up else given * f,
+            f"{'Divided' if up else 'Multiplied'} the wrong way: a {big} holds {f} {smalls}, so "
+            f"there are {'more' if up else 'fewer'} {counted} for each {goal} than for each {one}.",
+            "wrong-way",
+        ),
+        (
+            given + f,
+            f"One {big} is {f} times one {small}. The {f} multiplies or divides; it is not added.",
+            None,
+        ),
+    ]
+    return Draft(
+        stem=[
+            paragraph(f"{text.format(f'{given:,}', one)} (1 {big} = {f} {smalls})"),
+            paragraph("What is this rate in the other unit?"),
+        ],
+        answer=typed(key, slips, minimum=1),
+        explanation=[
+            paragraph(
+                f"One {big} is {f} {smalls}, so the number of {counted} for one {big} is {f} "
+                f"times the number for one {small}:"
+            ),
+            math(
+                rf"{each} \cdot {f} = {key}" if up else rf"{given} \div {f} = {key}", display=True
+            ),
+        ],
+        identity=f"per {f} {each} {up}",
+    )
+
+
+# (the thing, its slowest and fastest likely speed in meters per second)
+MOVERS = (("A train", 10, 45), ("A car", 8, 35), ("A drone", 4, 20), ("A cyclist", 4, 12))
 
 
 def _speed_units(rng: Random) -> Draft:
     to_seconds = rng.random() < 0.5
-    ms = rng.choice((5, 10, 15, 20, 25, 30, 35, 40, 45)) if to_seconds else rng.randint(4, 45)
+    thing, slow, fast = rng.choice(MOVERS)
+    ms = rng.randint(slow, fast)
     kmh = Fraction(ms * 18, 5)
-    thing = rng.choice(("A train", "A cyclist", "A boat", "A drone", "A car"))
+    if to_seconds and kmh.denominator != 1:
+        raise Reject("a whole number of kilometers per hour")
     given, key = (kmh, ms) if to_seconds else (ms, kmh)
     unit, goal = (
         ("kilometers per hour", "meters per second")
@@ -694,8 +815,9 @@ def _speed_units(rng: Random) -> Draft:
             paragraph(f"{thing} moves at {_n(given)} {unit}. {facts}"),
             paragraph(f"What is this speed in {goal}?"),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=steps,
+        identity=f"speed {ms} {to_seconds}",
     )
 
 
@@ -746,8 +868,9 @@ def _flow_units(rng: Random) -> Draft:
         ]
     return Draft(
         stem=[paragraph(f"{what} {_n(given)} {unit}. {facts}"), paragraph(question)],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=steps,
+        identity=f"flow {cups} {up}",
     )
 
 
@@ -782,10 +905,15 @@ def _powers(rng: Random) -> Draft:
             "one-unit",
         ),
         (
-            step(given, power * f),
-            f"The {f} was {'doubled' if power == 2 else 'tripled'}. It has to appear "
-            f"{'twice' if power == 2 else 'three times'} as a factor, "
-            f"not be multiplied by {power}.",
+            step(given, 2 * f),
+            f"The {f} was doubled. It has to appear twice as a factor, not be multiplied by 2.",
+            "one-unit",
+        )
+        if power == 2
+        else (
+            step(given, f**2),
+            f"This uses {f**2}, the factor for an area. A cubic {big} holds {f} times {f} times "
+            f"{f} cubic {smalls}.",
             "one-unit",
         ),
         (
@@ -801,24 +929,28 @@ def _powers(rng: Random) -> Draft:
             paragraph(f"{text} {_n(given)} {unit}. (1 {big} = {f} {smalls})"),
             paragraph(f"What is this {measure} in the other unit?"),
         ],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=[
-            paragraph(f"A {word} {big} is {f} {smalls} along every edge, so it holds"),
+            paragraph(
+                f"A {word} {big} is {f} {smalls} along every "
+                f"{'side' if power == 2 else 'edge'}, so it holds"
+            ),
             math(f"{product} = {f**power}", display=True),
             paragraph(f"{word} {smalls}."),
             math(rf"{_d(given)} {op} {f**power} = {_d(key)}", display=True),
         ],
+        identity=f"power {f} {power} {count} {down}",
     )
 
 
-def _floor(rng: Random) -> Draft:
-    """A price per square unit and a floor or wall measured in the other unit."""
-    carpet = rng.random() < 0.5  # priced by the square yard, measured in feet
+def _cost(rng: Random, carpet: bool) -> Draft:
+    """Carpet priced by the square yard on a floor in feet, or tile priced by the square foot on a
+    wall in yards."""
     if carpet:
         price = rng.randint(12, 48)
-        length, width = rng.randint(7, 24), rng.randint(7, 24)
+        width, length = sorted(rng.sample(range(7, 25), 2))
         yards = Fraction(length * width, 9)
-        if yards.denominator != 1 or length == width:
+        if yards.denominator != 1:
             raise Reject("whole square yards")
         key = price * yards
         story = (
@@ -884,7 +1016,7 @@ def _floor(rng: Random) -> Draft:
         identity = f"tile {price} {length} {width}"
     return Draft(
         stem=[paragraph(story), paragraph(question)],
-        answer=_typed(key, slips),
+        answer=typed(key, slips),
         explanation=steps,
         identity=identity,
     )
@@ -905,7 +1037,8 @@ def _density(rng: Random) -> Draft:
             ),
             paragraph("What is the mass of the block, in kilograms?"),
         ],
-        answer=_typed(
+        identity=f"density {density} {thousandths}",
+        answer=typed(
             key,
             [
                 (
@@ -937,31 +1070,110 @@ def _density(rng: Random) -> Draft:
     )
 
 
+# The units of the two chains: (larger, smaller, their plurals, how many).
+UNITS = {
+    "volume": ("gallon", "cup", "gallons", "cups", 16),
+    "length": ("kilometer", "meter", "kilometers", "meters", 1000),
+    "days": ("day", "hour", "days", "hours", 24),
+    "seconds": ("hour", "second", "hours", "seconds", 3600),
+}
+# For each way the two conversions can go (times for the amount, times for the time):
+# (sentence, what is measured, unit of time, its least and most likely number)
+RATED = {
+    (True, False): (
+        ("A pump moves {} gallons of water per day.", "volume", "days", 15, 95),
+        ("A train travels at {} kilometers per hour.", "length", "seconds", 40, 160),
+    ),
+    (False, True): (
+        ("A drip line gives out {} cups of water per hour.", "volume", "days", 3, 45),
+        ("A drone flies at {} meters per second.", "length", "seconds", 4, 19),
+    ),
+    (True, True): (
+        ("A filter cleans {} gallons of water per hour.", "volume", "days", 25, 95),
+        ("A satellite moves at {} kilometers per second.", "length", "seconds", 3, 9),
+    ),
+    (False, False): (
+        ("A kitchen uses {} cups of water per day.", "volume", "days", 90, 900),
+        ("A drilling machine advances {} meters per hour.", "length", "seconds", 3, 45),
+    ),
+}
+
+
+def _built_rate(n: int, p: int, q: int, amount: bool, time: bool) -> str:
+    """``n`` with ``p`` and ``q`` each as a factor or a divisor."""
+    times = {True: r"\cdot", False: r"\div"}
+    return f"{n} {times[amount]} {p} {times[time]} {q}"
+
+
+def _express(rng: Random) -> Draft:
+    amount, time = rng.random() < 0.5, rng.random() < 0.5  # the key multiplies by these
+    text, measured, span, low, high = rng.choice(RATED[amount, time])
+    big, small, bigs, smalls, p = UNITS[measured]
+    long, short, longs, shorts, q = UNITS[span]
+    n = rng.randint(low, high)
+    to_amount = smalls if amount else bigs
+    # Times for the time: the rate is wanted for the longer unit.
+    to_time, from_time = (long, short) if time else (short, long)
+    for_amount = f"a {big} holds {p:,} {smalls}, so {'multiply' if amount else 'divide'} by {p:,}"
+    for_time = f"a {long} holds {q:,} {shorts}, so {'multiply' if time else 'divide'} by {q:,}"
+    wrong = [
+        (
+            _built_rate(n, p, q, not amount, time),
+            f"The {bigs} and {smalls} are converted the wrong way: {for_amount}.",
+            "wrong-way",
+        ),
+        (
+            _built_rate(n, p, q, amount, not time),
+            f"The {longs} and {shorts} are converted the wrong way: {for_time}.",
+            "wrong-way",
+        ),
+        (
+            _built_rate(n, p, q, not amount, not time),
+            "Both conversions are the wrong way round.",
+            "wrong-way",
+        ),
+    ]
+    key = _built_rate(n, p, q, amount, time)
+    return Draft(
+        stem=[
+            paragraph(
+                f"{text.format(n)} The rate is wanted in {to_amount} per {to_time}. "
+                f"(1 {big} = {p:,} {smalls}; 1 {long} = {q:,} {shorts})"
+            ),
+            paragraph("Which expression gives the rate in the units wanted?"),
+        ],
+        answer=distract.choices(
+            math(key),
+            [(math(value), feedback, trap) for value, feedback, trap in wrong],
+            why=f"Both conversions go the right way: {for_amount}; {for_time}.",
+            show=lambda block: [block],
+        ),
+        explanation=[
+            paragraph(
+                f"Change one unit at a time. For the amount, {for_amount}. For the time, the rate "
+                f"goes from per {from_time} to per {to_time}: {for_time}."
+            ),
+            math(key, display=True),
+        ],
+        identity=f"express {measured} {span} {amount} {time} {n}",
+    )
+
+
 T2 = {
-    "easy": (_one_fact,),
-    "medium": (_speed_units, _flow_units, _powers),
-    "hard": (_floor, _density),
+    "easy": (_one_fact, _per_unit),
+    "medium": (_speed_units, _flow_units, _powers, partial(_cost, carpet=False), _express),
+    "hard": (partial(_cost, carpet=True), _density),
 }
 
 
 def draw_units(rng: Random, level: str) -> Draft:
-    return _drawn(T2[level], rng)
+    return drawn(T2[level], rng)
 
 
 # -- solvers ------------------------------------------------------------------------
 
 _NUMBER = r"[\d,]+(?:\.\d+)?"
-
-
-def _f(text: str) -> Fraction:
-    return Fraction(text.replace(",", ""))
-
-
-def _match(pattern: str, text: str) -> re.Match:
-    found = re.fullmatch(pattern.replace("N", f"({_NUMBER})"), text)
-    if not found:
-        raise ValueError(f"unknown sentence: {text!r}")
-    return found
+_f = number
 
 
 def _solve_rate(story: str, question: str) -> Fraction:
@@ -983,12 +1195,15 @@ def _solve_rate(story: str, question: str) -> Fraction:
 
 def _solve_ratio(story: str, question: str) -> Fraction:
     found = _match(
-        r"A [a-z]+ holds only (.+?) and (.+?)\. The ratio of \1 to \2 is N to N\. "
-        r"There are N (.+?) in the [a-z]+\.",
+        r"A ([a-z]+) holds only (.+?) and (.+?)\. The ratio of \2 to \3 is N to N\. "
+        r"There are N (.+?) in the \1\.",
         story,
     )
-    one, two, a, b, given, what = found.groups()
+    place, one, two, a, b, given, what = found.groups()
     a, b, given = int(a), int(b), int(given)
+    together = {"box": "pens", "shelter": "animals", "garden": "bushes"}[place]
+    if what not in (one, two, together):
+        raise ValueError(f"{what!r} is none of the things in the {place}")
     # Every whole number of the first kind and of the second, kept in the ratio and matching
     # what is stated.
     ((first, second),) = [
@@ -1000,8 +1215,9 @@ def _solve_ratio(story: str, question: str) -> Fraction:
         "How many are in the larger of the two groups?": max(first, second),
         "How many are in the smaller of the two groups?": min(first, second),
         "How many are there in the two groups together?": first + second,
-        "How many are there of the other kind?": second,
     }
+    if what != together:
+        answers["How many are there of the other kind?"] = second if what == one else first
     return Fraction(answers[question])
 
 
@@ -1030,12 +1246,12 @@ def _solve_mix(story: str, question: str) -> Fraction:
 
 def _solve_together(story: str, question: str) -> Fraction:
     found = _match(
-        r"(?:Printer|Pump) R (?:prints|moves) N [a-z ]+? in N minutes, and (?:printer|pump) S "
-        r"(?:prints|moves) N [a-z]+ in N minutes\. Each works at a constant rate\. The two are "
-        r"given a job of N [a-z]+\.",
+        r"P(rinter|ump) R (prints|moves) N ([a-z]+)(?: of water)? in N minutes, and p\1 S "
+        r"\2 N \4 in N minutes\. Each works at a constant rate\. The two are given a job of "
+        r"N \4\.",
         story,
     )
-    r_count, a, s_count, b, job = map(_f, found.groups())
+    r_count, a, s_count, b, job = (_f(found[i]) for i in (3, 5, 6, 7, 8))
     if question != "Working at the same time, how many minutes do they need for the job?":
         raise ValueError(f"unknown question: {question!r}")
     # Over a shared time of a * b minutes, count what both make, then scale to the job.
@@ -1044,11 +1260,15 @@ def _solve_together(story: str, question: str) -> Fraction:
 
 
 def _solve_speed(story: str, question: str) -> Fraction:
-    if question != "What was the average speed for the whole trip, in the same units?":
+    asked = re.fullmatch(
+        r"What was the average speed for the whole trip, in (miles|kilometers) per hour\?", question
+    )
+    if not asked:
         raise ValueError(f"unknown question: {question!r}")
-    per = r"(?:miles|kilometers) per hour"
+    unit = asked[1]  # and every distance and speed has to be in it
+    per = f"{unit} per hour"
     by_distance = re.fullmatch(
-        rf"A [a-z]+ [a-z]+ ({_NUMBER}) [a-z]+ at ({_NUMBER}) {per} and then ({_NUMBER}) [a-z]+ at "
+        rf"A [a-z]+ [a-z]+ ({_NUMBER}) {unit} at ({_NUMBER}) {per} and then ({_NUMBER}) {unit} at "
         rf"({_NUMBER}) {per}\.",
         story,
     )
@@ -1081,14 +1301,14 @@ def _solve_speed(story: str, question: str) -> Fraction:
 
 def _solve_changed(story: str, question: str) -> Fraction:
     found = re.fullmatch(
-        r"(?:An|A) [a-z ]+ has ([a-z]+) and ([a-z]+) in the ratio (\d+) to (\d+)\. After (\d+) "
-        r"(more )?\1 are (?:brought in|taken away), and no \2 come or go, the ratio of \1 to \2 is "
-        r"(\d+) to (\d+)\.",
+        r"(?:An|A) [a-z ]+ has ([a-z]+) and ([a-z]+) in the ratio (\d+) to (\d+)\. After "
+        r"(?:(\d+) more \1 are brought in|(\d+) \1 are taken away), and no \2 come or go, the "
+        r"ratio of \1 to \2 is (\d+) to (\d+)\.",
         story,
     )
-    moving, staying, a, b, step, more, p, q = found.groups()
+    moving, staying, a, b, came, left, p, q = found.groups()
     a, b, p, q = int(a), int(b), int(p), int(q)
-    step = int(step) if more else -int(step)
+    step = int(came) if came else -int(left)
     # Every whole number of the staying group, kept if both ratios come out whole.
     ((first, stay),) = [
         (Fraction(a * stay, b), stay)
@@ -1096,15 +1316,57 @@ def _solve_changed(story: str, question: str) -> Fraction:
         if stay % b == 0 and (a * stay // b + step) * q == p * stay
     ]
     answers = {
-        "How many are there of the kind that did not change?": stay,
-        "Of the kind that changed, how many were there before the change?": first,
-        "Of the kind that changed, how many are there after the change?": first + step,
+        f"How many {moving} were there before the change?": first,
+        f"How many {staying} are on the cart?": stay,
+        f"How many {moving} are there after the change?": first + step,
     }
     return Fraction(answers[question])
 
 
+def _solve_letters(q: Printed, story: str, question: str) -> list[str]:
+    every, small = _match(
+        r"A printer prints \\\(p\\\) pages every (\d+) (seconds|minutes) at a constant rate\.",
+        story,
+    ).groups()
+    big = {"seconds": "minutes", "minutes": "hours"}[small]
+    every = int(every)
+    counted = re.fullmatch(
+        rf"At this rate, which expression gives the number of pages it prints in "
+        rf"\\\(([a-z])\\\) {big}\?",
+        question,
+    )
+    if counted:
+        letter = counted[1]
+        points = [{"p": p, letter: t} for p, t in ((3, 2), (5, 7), (11, 13))]
+
+        def wanted(at):
+            # Count the stretches of `every` small units that fit in the time.
+            return at["p"] * Fraction(60 * at[letter], every)
+
+    else:
+        _match(
+            rf"At this rate, which expression gives the number of {big} it takes to print "
+            r"\\\(k\\\) pages\?",
+            question,
+        )
+        points = [{"p": p, "k": k} for p, k in ((3, 4), (5, 9), (11, 2))]
+
+        def wanted(at):
+            return Fraction(at["k"], at["p"]) * every / 60
+
+    def fits(formula: str) -> bool:
+        expr = mathread.read_expr(formula)
+        return all(
+            expr.exact(**{name: at[name] for name in expr.variables}) == wanted(at) for at in points
+        )
+
+    return exact_options(q, fits)
+
+
 def solve_rates(q: Printed):
     story, question = q.stem[0]["text"], plain_text(q.stem[-1:])
+    if " pages every " in story:
+        return _solve_letters(q, story, question)
     if "Each works at a constant rate." in story:
         key = _solve_together(story, question)
     elif "at a constant rate." in story:
@@ -1122,26 +1384,29 @@ def solve_rates(q: Printed):
     return key
 
 
+PLURALS = {
+    "meter": "meters",
+    "centimeter": "centimeters",
+    "foot": "feet",
+    "inch": "inches",
+    "yard": "yards",
+    "kilometer": "kilometers",
+    "kilogram": "kilograms",
+    "pound": "pounds",
+    "gallon": "gallons",
+    "hour": "hours",
+    "day": "days",
+    "gram": "grams",
+    "cup": "cups",
+    "ounce": "ounces",
+    "second": "seconds",
+    "minute": "minutes",
+}
+
+
 def _sizes(facts: str) -> dict[str, Fraction]:
     """The size of each unit named in the facts, in the smallest unit of its chain."""
-    plurals = {
-        "meter": "meters",
-        "centimeter": "centimeters",
-        "foot": "feet",
-        "inch": "inches",
-        "yard": "yards",
-        "kilometer": "kilometers",
-        "kilogram": "kilograms",
-        "pound": "pounds",
-        "gallon": "gallons",
-        "hour": "hours",
-        "day": "days",
-        "gram": "grams",
-        "cup": "cups",
-        "ounce": "ounces",
-        "second": "seconds",
-    }
-    single = {plural: one for one, plural in plurals.items()}
+    single = {plural: one for one, plural in PLURALS.items()}
     links = []
     for fact in facts.split(";"):
         big, count, small = re.fullmatch(rf"\s*1 ([a-z]+) = ({_NUMBER}) ([a-z]+)", fact).groups()
@@ -1152,7 +1417,7 @@ def _sizes(facts: str) -> dict[str, Fraction]:
             sizes.setdefault(small, Fraction(1))
             sizes[big] = count * sizes[small]
     for one, size in list(sizes.items()):
-        sizes[plurals[one]] = size
+        sizes[PLURALS[one]] = size
     return sizes
 
 
@@ -1168,48 +1433,101 @@ def _named(facts: str) -> list[str]:
     ]
 
 
+def _kinds(facts: str) -> dict[str, int]:
+    """Which units the facts link: one number for all the units of one kind of measure."""
+    kind: dict[str, int] = {}
+    for index, fact in enumerate(facts.split(";")):
+        big, small = re.fullmatch(rf"\s*1 ([a-z]+) = {_NUMBER} ([a-z]+)", fact).groups()
+        small = next(one for one, plural in PLURALS.items() if small == plural)
+        found = {kind[name] for name in (big, small) if name in kind}
+        group = min(found, default=index)
+        kind = {name: group if value in found else value for name, value in kind.items()}
+        for name in (big, small):
+            kind[name] = kind[PLURALS[name]] = group
+    return kind
+
+
+def _alike(facts: str, *pairs: tuple[str, str]) -> None:
+    """Each pair of units must measure the same kind of thing."""
+    kind = _kinds(facts)
+    for one, other in pairs:
+        if kind[one] != kind[other]:
+            raise ValueError(f"{one} cannot be changed into {other}")
+
+
 def _split_facts(story: str) -> tuple[str, str]:
     found = re.fullmatch(r"(.*) \((1 [^()]*)\)", story)
     return found[1], found[2]
 
 
-def solve_units(q: Printed) -> Fraction:
+def _solve_express(text: str, facts: str) -> Fraction:
+    n, amount, time, to_amount, to_time = _match(
+        r"A [a-z ]+? (?:moves|gives out|travels at|flies at|cleans|moves at|uses|advances) N "
+        r"([a-z]+)(?: of water)? per ([a-z]+)\. The rate is wanted in ([a-z]+) per ([a-z]+)\.",
+        text,
+    ).groups()
+    size = _sizes(facts)
+    _alike(facts, (amount, to_amount), (time, to_time))
+    if _kinds(facts)[amount] == _kinds(facts)[time]:
+        raise ValueError("an amount per time of the same kind")
+    return _f(n) * size[amount] / size[to_amount] * size[to_time] / size[time]
+
+
+def solve_units(q: Printed):
     story, question = q.stem[0]["text"], plain_text(q.stem[-1:])
     text, facts = _split_facts(story)
     size = _sizes(facts)
+    if question == "What is this rate in the other unit?":
+        given, one = _match(
+            r"(?:Ribbon costs|Cider costs|Copper wire has a mass of|A tap drips) N "
+            r"(?:dollars|grams|milliliters) per ([a-z]+)\.",
+            text,
+        ).groups()
+        (goal,) = [name for name in _named(facts) if size[name] != size[one]]
+        return _f(given) * size[goal] / size[one]
+    if question == "Which expression gives the rate in the units wanted?":
+        return _solve_express(text, facts)
     if question == "What is this measurement in the other unit?":
-        given, unit = re.search(rf"({_NUMBER}) ([a-z]+)(?: of cider| long)?\.$", text).groups()
+        given, unit = _match(
+            r"A [a-z ]+? (?:is|has a mass of|weighs|holds) N ([a-z]+)(?: of cider| long)?\.", text
+        ).groups()
         (other,) = [name for name in _named(facts) if size[name] != size[unit]]
         return _f(given) * size[unit] / size[other]
     if found := re.fullmatch(r"What is this speed in ([a-z]+) per ([a-z]+)\?", question):
-        given, length, time = re.search(
-            rf"moves at ({_NUMBER}) ([a-z]+) per ([a-z]+)\.", text
-        ).groups()
+        given, length, time = _match(r"A [a-z]+ moves at N ([a-z]+) per ([a-z]+)\.", text).groups()
         goal, per = found.groups()
+        _alike(facts, (length, goal), (time, per))
         return _f(given) * size[length] / size[time] * size[per] / size[goal]
     if found := re.fullmatch(r"How many ([a-z]+) per ([a-z]+) is this\?", question):
-        given, volume, time = re.search(
-            rf" ({_NUMBER}) ([a-z]+) of water per ([a-z]+)\.", text
-        ).groups()
+        given, volume, time = _match(r"A [a-z ]+ N ([a-z]+) of water per ([a-z]+)\.", text).groups()
         goal, per = found.groups()
+        _alike(facts, (volume, goal), (time, per))
         return _f(given) * size[volume] / size[time] * size[per] / size[goal]
-    if re.fullmatch(r"What is this (area|volume) in the other unit\?", question):
-        given, word, unit = re.search(rf"of ({_NUMBER}) (square|cubic) ([a-z]+)\.$", text).groups()
-        power = {"square": 2, "cubic": 3}[word]
+    if found := re.fullmatch(r"What is this (area|volume) in the other unit\?", question):
+        word, power = {"area": ("square", 2), "volume": ("cubic", 3)}[found[1]]
+        article = {"area": "an", "volume": "a"}[found[1]]
+        given, unit = _match(
+            rf"A [a-z ]+ has {article} {found[1]} of N {word} ([a-z]+)\.", text
+        ).groups()
         (other,) = [name for name in _named(facts) if size[name] != size[unit]]
         return _f(given) * size[unit] ** power / size[other] ** power
-    if question.startswith("What is the cost, in dollars, of the "):
-        price, priced, length, unit, width = re.search(
-            r"costs \$(\d+) per square ([a-z]+)\. A (?:floor|wall) is a rectangle (\d+) ([a-z]+) "
-            r"long and (\d+) [a-z]+ (?:wide|high)\.",
+    if found := re.fullmatch(
+        r"What is the cost, in dollars, of the (carpet|tile) that covers the (floor|wall) "
+        r"exactly\?",
+        question,
+    ):
+        price, priced, length, unit, width, other = _match(
+            rf"{found[1].capitalize()} costs \$N per square ([a-z]+)\. A {found[2]} is a rectangle "
+            r"N ([a-z]+) long and N ([a-z]+) (?:wide|high)\.",
             text,
         ).groups()
-        area = _f(length) * size[unit] * _f(width) * size[unit]
+        _alike(facts, (unit, other), (unit, priced))
+        area = _f(length) * size[unit] * _f(width) * size[other]
         return _f(price) * area / size[priced] ** 2
     if question == "What is the mass of the block, in kilograms?":
-        density, volume = re.search(
-            rf"density of (\d+) grams per cubic centimeter\. A block of it has a volume of "
-            rf"({_NUMBER}) cubic meter\.",
+        density, volume = _match(
+            r"An? [a-z]+ has a density of N grams per cubic centimeter\. A block of it has a "
+            r"volume of N cubic meter\.",
             text,
         ).groups()
         cubic_cm = _f(volume) * (size["meter"] / size["centimeter"]) ** 3
@@ -1236,8 +1554,7 @@ def _rows(q) -> list[list[str]]:
 def _almonds(q) -> Fraction:
     """s01: every filled row must give one price, which then prices the missing weight."""
     _asked(q, r"What number belongs in place of the question mark\?")
-    if "proportional" not in q.stem[0]["text"]:
-        raise ValueError("the table is not said to be proportional")
+    _match(r"At a market, the cost of almonds is proportional to their weight\.", q.stem[0]["text"])
     known = [(Fraction(w), Fraction(c)) for w, c in _rows(q) if c != "?"]
     (price,) = {c / w for w, c in known}
     (weight,) = [Fraction(w) for w, c in _rows(q) if c == "?"]
@@ -1288,9 +1605,10 @@ def _bed(q) -> Fraction:
 
 def _density_ratio(q) -> Fraction:
     """s05: a southern district of side 1 and 1000 residents, and a northern one built from it."""
-    sides, people = re.search(
-        r"Each side of the northern district is (\d+) times as long as a side of the southern "
-        r"district, and the northern district has (\d+) times as many residents\.",
+    sides, people = _match(
+        r"Two districts are squares\. Each side of the northern district is N times as long as a "
+        r"side of the southern district, and the northern district has N times as many residents\. "
+        r"The population density of a district is its residents per square kilometer\.",
         q.stem[0]["text"],
     ).groups()
     _asked(
@@ -1306,8 +1624,9 @@ def _density_ratio(q) -> Fraction:
 def _seed(q) -> str:
     """s06: each option at several areas against pounds counted from the printed rate."""
     _asked(q, r"Which expression gives the number of pounds of seed the field needs\?")
-    pounds, per, feet = re.search(
-        r"uses (\d+) pounds of grass seed for every (\d+) square feet .*\(1 yard = (\d+) feet\)",
+    pounds, per, feet = _match(
+        r"A groundskeeper uses N pounds of grass seed for every N square feet of ground\. A field "
+        r"has an area of \\\(y\\\) square yards\. \(1 yard = N feet\)",
         q.stem[0]["text"],
     ).groups()
 
@@ -1322,6 +1641,29 @@ def _seed(q) -> str:
     return found
 
 
+def _kept(q) -> Fraction:
+    """s07: the water that keeps the ratio, for two sizes of the usual batch."""
+    flour, water, times = map(
+        int,
+        _match(
+            r"A bakery keeps the ratio of flour to water in its dough at N to N, by weight\. For "
+            r"one order it uses N times as much flour as in its usual batch\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    _asked(
+        q,
+        r"The water in the order must be how many times the water in the usual batch\?",
+    )
+    found = set()
+    for usual in (10, 35):
+        water_before = Fraction(usual * water, flour)
+        water_after = Fraction(times * usual * water, flour)
+        found.add(water_after / water_before)
+    (answer,) = found
+    return answer
+
+
 CHECKS = {
     "s01": _almonds,
     "s02": _pump,
@@ -1329,14 +1671,27 @@ CHECKS = {
     "s04": _bed,
     "s05": _density_ratio,
     "s06": _seed,
+    "s07": _kept,
 }
 
 
 TEMPLATES = [
     Template(
-        "t1", 1, ("easy", "medium", "hard"), draw_rates, solve_rates, est_seconds=75, author=AUTHOR
+        "t1",
+        1,
+        ("easy", "medium", "hard"),
+        draw_rates,
+        solve_rates,
+        est_seconds=SECONDS,
+        author=AUTHOR,
     ),
     Template(
-        "t2", 1, ("easy", "medium", "hard"), draw_units, solve_units, est_seconds=70, author=AUTHOR
+        "t2",
+        1,
+        ("easy", "medium", "hard"),
+        draw_units,
+        solve_units,
+        est_seconds=SECONDS,
+        author=AUTHOR,
     ),
 ]
