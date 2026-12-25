@@ -1,0 +1,79 @@
+schema_version: 1
+skill: bc-u5-optimization
+rev: 1
+title: Optimization
+minutes: 4
+key_idea:
+- type: paragraph
+  text: Name the variable, write the quantity to be made greatest or least, and use the fact that links the variables to leave one.
+- type: paragraph
+  text: 'State the interval that makes sense, set the derivative to zero, and check the ends or the sign of the derivative. Then answer what was asked: the value, the length, or the point.'
+worked:
+- prompt:
+  - type: paragraph
+    text: A rectangle with perimeter 20 has the greatest area when one side is what?
+  - type: paragraph
+    text: 1. 4
+  - type: paragraph
+    text: 2. 5
+  - type: paragraph
+    text: 3. 10
+  - type: paragraph
+    text: 4. 25
+  steps:
+  - do:
+    - type: paragraph
+      text: With side \(x\), the other is \(10 - x\).
+    why: Choice 3 takes \(x = 10\), which leaves no rectangle.
+  - do:
+    - type: paragraph
+      text: \(A = x(10 - x)\) and \(A' = 10 - 2x\).
+    why: It is zero at 5, so choice 2, not 1.
+  - do:
+    - type: paragraph
+      text: Choice 4 is the area.
+    why: The question asks for a side.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: 5.'
+- prompt:
+  - type: paragraph
+    text: For \(x > 0\), where is \(x + \frac{9}{x}\) least?
+  - type: paragraph
+    text: 1. 3
+  - type: paragraph
+    text: 2. 6
+  - type: paragraph
+    text: 3. 9
+  - type: paragraph
+    text: 4. It has no least value.
+  steps:
+  - do:
+    - type: paragraph
+      text: The derivative is \(1 - \frac{9}{x^{2}}\).
+    why: It is zero at 3, choice 1.
+  - do:
+    - type: paragraph
+      text: It is negative before 3 and positive after.
+    why: So 3 gives the absolute minimum, against choice 4.
+  - do:
+    - type: paragraph
+      text: 6 is the least value and 9 the numerator.
+    why: Choices 2 and 3 are not places of a zero derivative.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: at \(x = 3\).'
+traps:
+- id: critical-not-value
+  wrong: Answering with the critical number when something else is asked.
+  right: Read again what the question wants.
+- id: constraint
+  wrong: Writing the link between the variables wrongly.
+  right: Count every piece of fence, face or price once.
+- id: domain-ends
+  wrong: Forgetting which values make sense.
+  right: Lengths are positive; compare the ends when the interval is closed.
+checks:
+- bc-u5-optimization-s05
+- bc-u5-optimization-s06
+see_also: []
