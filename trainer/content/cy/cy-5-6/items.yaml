@@ -56,10 +56,12 @@ items:
           correct: false
           content: [{type: paragraph, text: "Put Monday’s copy of the page back online"}]
           feedback: "That would undo an approved change. A mismatch says the page changed, not that changing it was wrong."
+          trap: odd-is-not-attack
         - id: c
           correct: false
           content: [{type: paragraph, text: "Lock the manager’s account for review"}]
           feedback: "The manager sets the prices and logged the change. Nothing shows the account was misused."
+          trap: odd-is-not-attack
         - id: d
           correct: false
           content: [{type: paragraph, text: "Switch the check over to SHA-512"}]
@@ -133,10 +135,12 @@ items:
           correct: false
           content: [{type: paragraph, text: "Entry 1"}]
           feedback: "A Saturday evening looks odd, but the approval covers Saturday and runs until 7."
+          trap: odd-is-not-attack
         - id: b
           correct: false
           content: [{type: paragraph, text: "Entry 2"}]
           feedback: "Old forms are seldom opened, yet the records request asks for that year."
+          trap: odd-is-not-attack
         - id: c
           correct: true
           content: [{type: paragraph, text: "Entry 3"}]
@@ -145,7 +149,272 @@ items:
           correct: false
           content: [{type: paragraph, text: "Entry 4"}]
           feedback: "It is after the usual finish but inside the approved hours, on the forms the clerk normally handles."
+          trap: odd-is-not-attack
     explanation:
       - {type: paragraph, text: "Compare each entry with the pattern and with what was approved. An unusual file in a usual hour can matter more than a usual file at an unusual hour."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.6.E"], code: "3.D"}
+    passage:
+      - type: log
+        rows:
+          - {n: 1, text: "10:04 seat=14 accepted"}
+          - {n: 2, text: "10:06 seat tokens=[', OR, 1=1, --] rejected"}
+          - {n: 3, text: "10:09 seat=140 rejected"}
+          - {n: 4, text: "10:12 seat=[fourteen] rejected"}
+      - {type: paragraph, text: "This log is from a booking form’s seat field, which takes a number. For one entry it lists the pieces found in the typed text."}
+    stem:
+      - {type: paragraph, text: "Which entry is a sign of SQL injection?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entry 1"}]
+          feedback: "A plain seat number, as the field expects."
+          trap: odd-is-not-attack
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Entry 2"}]
+          feedback: "A quote, the word OR, an always-true comparison and two dashes have no place in a number."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Entry 3"}]
+          feedback: "It was refused, perhaps for want of such a seat, but it is still a plain number."
+          trap: odd-is-not-attack
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Entry 4"}]
+          feedback: "A word where a number belongs is likely a typing slip. Nothing in it could act as a command."
+          trap: odd-is-not-attack
+    explanation:
+      - {type: paragraph, text: "Look for pieces of a database command in a field meant for data. Being refused is not the clue; what was typed is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.6.B"], code: "3.B"}
+    passage:
+      - {type: paragraph, text: "A sports club’s public page lists match times. A wrong time would do little harm if fixed the next day, and retyping takes five minutes. A script already compares the page’s digest each night and emails the secretary about any change."}
+    stem:
+      - {type: paragraph, text: "What should the club do about monitoring this page?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Leave the monitoring as it is"}]
+          feedback: "Next-day notice is soon enough for harm this small, and the nightly check gives it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Buy a DLP service to watch the page"}]
+          feedback: "DLP watches sensitive data being used and moved. These times are public, and the worry is a wrong change."
+          trap: detector-blind-spot
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Add a decoy page that alerts when opened"}]
+          feedback: "A decoy reports whoever opens the decoy. It says nothing about changes to the real page."
+          trap: detector-blind-spot
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Have a person reread the page each hour"}]
+          feedback: "That costs steady time to save a few hours on a harm that can wait until morning."
+    explanation:
+      - {type: paragraph, text: "Spend on monitoring according to what is at stake. A cheap check that reports in time is enough for public, replaceable data."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.6.B"], code: "3.B"}
+    passage:
+      - {type: paragraph, text: "A physiotherapy practice must meet two sets of rules. For patient charts, HIPAA: be able to tell which person opened one, and when, and review that record. For card payments, PCI DSS: check the payment program for changes at least weekly."}
+      - {type: paragraph, text: "Staff open charts through one shared account, desk. Openings are logged with the time and reviewed each Friday. The payment program’s digest is compared nightly."}
+    stem:
+      - {type: paragraph, text: "Which duty is not being met?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "HIPAA: recording when a chart was opened"}]
+          feedback: "Each opening is logged with its time."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "HIPAA: reviewing the record of openings"}]
+          feedback: "The record is reviewed each Friday."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "PCI DSS: checking the program for changes"}]
+          feedback: "A nightly comparison is more often than the weekly check asked for."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "HIPAA: knowing which person opened a chart"}]
+          feedback: "Every entry names desk, which any of the staff could have been using."
+    explanation:
+      - {type: paragraph, text: "Accounting ties an action to someone and a time. A shared account keeps the time and loses the someone."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.6.C"], code: "3.C"}
+    passage:
+      - {type: paragraph, text: "At 02:00 each night a school’s server compares the payroll file’s digest with a stored one. A decoy file raises an alert whenever it is opened, read or written, and copying it reads it. An intruder is on the server at 3 p.m."}
+    stem:
+      - {type: paragraph, text: "Which act would neither detector report?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Change payroll, then put it back by 5 p.m."}]
+          feedback: "By 02:00 the file matches its digest again, and the decoy was never touched."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Change the decoy, then put it back by 5 p.m."}]
+          feedback: "Writing to the decoy raises an alert at once. Undoing the change does not undo the alert."
+          trap: detector-blind-spot
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Change payroll and leave it that way"}]
+          feedback: "The 02:00 comparison finds a digest that differs."
+          trap: detector-blind-spot
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Copy the decoy file to a USB stick"}]
+          feedback: "Copying reads the decoy, so the alert fires although the file is unchanged."
+          trap: detector-blind-spot
+    explanation:
+      - {type: paragraph, text: "One detector looks at contents once a night, the other at any touch of one file. A change to the real file that is undone in between slips past both."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.6.D"], code: "3.B"}
+    passage:
+      - {type: paragraph, text: "Each night a script compares every web page’s digest with a list saved in the web folder. The website’s account can write to every file there. A page was altered through the website last week and is still altered, yet no mismatch was reported."}
+    stem:
+      - {type: paragraph, text: "Which change would let the check catch this next time?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Use SHA-512 digests in place of SHA-256"}]
+          feedback: "A longer digest does not stop the saved list from being rewritten."
+          trap: detector-blind-spot
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Run the comparison hourly, not nightly"}]
+          feedback: "Each run would read the same list, which can be rewritten to match."
+          trap: detector-blind-spot
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Keep the list where that account cannot write"}]
+          feedback: "Whoever alters a page through the website can then no longer alter the record it is compared with."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Keep a separate list beside each page"}]
+          feedback: "Those lists still sit where the website’s account can write."
+          trap: detector-blind-spot
+    explanation:
+      - {type: paragraph, text: "The page stayed altered and the check ran clean, so the baseline must have followed the page. A baseline is trustworthy when the attacker cannot reach it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.6.A"], code: "3.A"}
+    passage:
+      - {type: paragraph, text: "A gym wants a decoy file that will raise an alert when an intruder goes browsing on its server."}
+    stem:
+      - {type: paragraph, text: "Which file makes the best decoy?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "“cards”: members’ real card numbers, in an unused folder"}]
+          feedback: "An intruder who opens it gets real card numbers. A decoy holds invented data."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "“rota”: invented names, in the folder staff open daily"}]
+          feedback: "Staff would set off the alert in ordinary work, and it would soon be ignored."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "“cards”: invented card numbers, in an unused folder"}]
+          feedback: "It looks worth opening, loses nothing and has no reason to be touched."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "“menu”: invented snack prices, in an unused folder"}]
+          feedback: "Nothing about it would draw an intruder to open it."
+    explanation:
+      - {type: paragraph, text: "A good decoy is tempting to an intruder, harmless to lose and useless to anyone doing their job."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.6.E"], code: "3.D"}
+    passage:
+      - type: log
+        rows:
+          - {n: 1, text: "09:58 GET /reviews user=aeze"}
+          - {n: 2, text: "10:02 POST /review <script>[omitted] saved"}
+          - {n: 3, text: "10:05 GET /reviews user=srao"}
+          - {n: 4, text: "10:12 GET /reviews user=mgreco"}
+          - {n: 5, text: "10:20 review deleted by admin"}
+          - {n: 6, text: "10:25 GET /reviews user=jreyes"}
+      - {type: paragraph, text: "A garden center’s review page shows every saved review as page content."}
+    stem:
+      - {type: paragraph, text: "Whose browsers were sent the script?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "srao, mgreco and jreyes"}]
+          feedback: "jreyes came after the review was deleted, so the page no longer held it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "aeze, srao and mgreco"}]
+          feedback: "aeze loaded the page before the review was posted."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "srao and mgreco"}]
+          feedback: "Their visits fall between the saving at 10:02 and the deletion at 10:20."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "mgreco and jreyes"}]
+          feedback: "This drops srao, whose visit came three minutes after the save, and adds one made after the deletion."
+    explanation:
+      - {type: paragraph, text: "A stored script reaches whoever loads the page while it is stored. Set each visit against the times of saving and removal."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

@@ -1,0 +1,34 @@
+schema_version: 1
+skill: cy-5-6
+rev: 1
+title: "Detecting Attacks on Data"
+minutes: 6
+key_idea:
+  - {type: paragraph, text: "Ask what a detector measures and when. A digest comparison shows that contents changed, not who read them, and misses a change undone before the check. A decoy (honeypot) warns when touched. Audit logs give accounting: who did what, when. A missed attack is a false negative."}
+  - {type: paragraph, text: "Real-time alerts act during an attack; later reviews only look back. Choose monitoring by sensitivity, criticality, cost and law; DLP costs more."}
+  - {type: paragraph, text: "In logs: SQL words or quotes in data (SQL injection), <script> (XSS), oversized requests (buffer overflow), ../ (directory traversal). An attempt is not a success, and odd may be approved."}
+  - {type: paragraph, text: "SHA-256: Get-FileHash, sha256sum or shasum -a 256."}
+worked:
+  - prompt:
+      - {type: paragraph, text: "A shop’s search requests are usually under 300 bytes. At 14:02 one arrives with a 6,000-byte search term and gets status 500, and a second later the web service restarts. What should the report say?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Compare the size with what is normal for this field."}
+        why: "An input far past the usual length is the sign of a buffer overflow attempt."
+      - do:
+          - {type: paragraph, text: "Read what happened next: an error, then a restart."}
+        why: "A crash right after the request suggests the input did damage."
+      - do:
+          - {type: paragraph, text: "Stop short of saying code ran or data left."}
+        why: "Nothing here shows either; the program’s error record would be the next thing to read."
+    answer:
+      - {type: paragraph, text: "A likely buffer overflow attempt at 14:02 that appears to have crashed the service. No evidence yet of code running or data taken."}
+traps:
+  - id: odd-is-not-attack
+    wrong: "Treating anything unusual, refused or changed as an attack."
+    right: "Set it against the job, the approval and what was actually typed or done."
+  - id: detector-blind-spot
+    wrong: "Expecting a detector to see what it does not measure, or a stronger version of it to close the gap."
+    right: "Name what it looks at and when. Then ask what an intruder could do outside that."
+checks: [cy-5-6-s04, cy-5-6-s08, cy-5-6-s09]
+see_also: []
