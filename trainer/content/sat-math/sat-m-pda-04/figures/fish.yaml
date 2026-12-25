@@ -1,0 +1,34 @@
+schema_version: 1
+id: fish
+kind: scatterplot
+title: Age and length of fish in a pond
+x_label: Age (years)
+y_label: Length (cm)
+x:
+  min: 0
+  max: 7
+  step: 1
+y:
+  min: 0
+  max: 65
+  step: 5
+points:
+- x: 1
+  y: 10
+- x: 2
+  y: 25
+- x: 3
+  y: 25
+- x: 4
+  y: 35
+- x: 5
+  y: 45
+- x: 6
+  y: 50
+- x: 7
+  y: 60
+scale: 6
+label_every: 2
+line:
+  slope: 8
+  intercept: 4

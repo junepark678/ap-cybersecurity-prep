@@ -202,3 +202,474 @@ items:
       - {type: math-display, tex: '4.5 \cdot 5 \cdot 1000 = 22{,}500'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_04:s08'}
+  - id: sat-m-pda-04-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/cider.svg
+      sha256: f27cc57d69d079a33bc741f1dcc887f7afa811e4f3b8831ebb5d9252a6ed07f6
+      alt: Scatterplot of the cups of hot cider sold against the outdoor temperature.
+      long_description: The points are (2, 70), (4, 60), (6, 60), (8, 50), (10, 40), (12, 40), (14, 30), (16, 20) and (18, 10).
+    - type: paragraph
+      text: Which best describes the association between the temperature and the number of cups sold?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: A negative linear association
+        feedback: The points fall by about the same amount for each step to the right, so they lie near a falling line.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: A positive linear association
+        trap: direction
+        feedback: The points go down, not up, as the temperature rises.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: A negative exponential association
+        trap: kind-mixed
+        feedback: A fall is not enough to make it exponential. Here the drop is about the same from step to step.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: A positive exponential association
+        feedback: The sales fall as the temperature rises, and by about equal steps.
+    explanation:
+    - type: paragraph
+      text: 'As the temperature goes up, the sales go down by roughly equal amounts: a negative linear association.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s09
+  - id: sat-m-pda-04-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/greenhouse.svg
+      sha256: bcc5768010c3eb23fe4f8c734b9894f1547b8b85e350b5ce627f42a02886783c
+      alt: Line graph of the temperature in a greenhouse at six times of one day.
+      long_description: 'Temperature by time of day (7 a.m. to 5 p.m.): 7: 12; 9: 16; 11: 24; 1: 30; 3: 28; 5: 18.'
+    - type: paragraph
+      text: What was the greatest rise in temperature, in degrees Celsius, from one reading to the next?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '10'
+        trap: direction
+        feedback: This is the greatest change, but it is a fall, from 28 to 18. The question asks for a rise.
+      - value: '18'
+        feedback: This is the whole rise from the first reading to the highest one, over three steps.
+      - value: '6'
+        feedback: This is one of the rises, but another step rises more.
+    explanation:
+    - type: paragraph
+      text: 'The rises between readings are 4, 8 and 6 degrees. The greatest is from 9 a.m. to 11 a.m.:'
+    - type: math-display
+      tex: 24 - 16 = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s10
+  - id: sat-m-pda-04-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/candles.svg
+      sha256: ec37967b1f7f0b8dd398b5f658f0f659f2a882999a14a70f5a8a99b4ab24e36b
+      alt: Scatterplot of the height of several candles against how long each has burned, with a line of best fit.
+      long_description: The points are (1, 22), (2, 22), (3, 16), (4, 18), (5, 14), (6, 12) and (7, 10). The dashed line passes through (1, 22) and (8, 8).
+    - type: paragraph
+      text: Which statement does the line of best fit support?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: A candle was about 24 cm tall before it was lit.
+        feedback: At 0 hours the line is at 24.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: A candle was about 22 cm tall before it was lit.
+        trap: start-and-rate
+        feedback: 22 is the height of a candle after 1 hour. At 0 hours the line is higher.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: A candle burns down by about 4 cm each hour.
+        trap: per-step
+        feedback: 4 is the drop over 2 hours. In one hour the line falls 2.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: A candle burns down by about 22 cm each hour.
+        feedback: 22 is the height of the candle that burned for 1 hour, not a change in one hour.
+    explanation:
+    - type: paragraph
+      text: The line starts at 24 and falls 2 cm in each hour, so a new candle was about 24 cm tall.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s11
+  - id: sat-m-pda-04-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/paperbacks.svg
+      sha256: 7b3a6958af03476e53f3b01a7afd9e33c5df8bad5d420c8c108784005ef20c71
+      alt: Scatterplot of the mass of paperback books against their number of pages.
+      long_description: The points are (1, 150), (2, 200), (3, 200), (4, 300), (5, 350), (6, 450) and (7, 450).
+    - type: paragraph
+      text: Which equation best models the data, where \(x\) is the number of pages in hundreds and \(y\) is the mass in grams?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = 50x + 100
+        feedback: The points rise about 50 grams for each hundred pages and head back to about 100 grams at 0.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 0.5x + 150
+        trap: per-step
+        feedback: Here x counts hundreds of pages, so each unit adds about 50 grams, not half a gram. 150 grams is the first book, not the start.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 50x + 150
+        trap: start-and-rate
+        feedback: 150 grams is the mass of the first book, which already has 100 pages.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 0.5x + 100
+        trap: per-step
+        feedback: This adds half a gram for each unit of x, but one unit of x is 100 pages.
+    explanation:
+    - type: paragraph
+      text: From 100 to 700 pages the mass rises by about 300 grams, or 50 grams for each hundred pages. Going back one hundred pages from the first book gives about 100 grams at 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s12
+  - id: sat-m-pda-04-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A ball is dropped. Each bounce reaches the same fraction of the height that the bounce before it reached.
+    - type: table
+      columns:
+      - Bounce
+      - Height (cm)
+      rows:
+      - - '1'
+        - '162'
+      - - '2'
+        - '108'
+      - - '3'
+        - '72'
+    - type: paragraph
+      text: How high, in centimeters, does the ball reach on the 4th bounce?
+    answer:
+      kind: numeric
+      accept:
+      - '48'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '36'
+        trap: kind-mixed
+        feedback: 'This takes away 36 cm again, the last drop. The drops get smaller: the fraction stays the same.'
+      - value: '18'
+        trap: kind-mixed
+        feedback: This takes away the first drop, 54 cm. A bounce keeps a fraction of the height; it does not lose a fixed amount.
+      - value: '108'
+        trap: direction
+        feedback: This multiplies by 3 over 2, which makes the ball bounce higher.
+    explanation:
+    - type: paragraph
+      text: 'Each height is two thirds of the one before:'
+    - type: math-display
+      tex: 72 \cdot \frac{2}{3} = 48
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s13
+  - id: sat-m-pda-04-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/fish.svg
+      sha256: 1ec61e1836988265a7b6045abf8af6b7fc67a31c80bb893571875f248bc87f18
+      alt: Scatterplot of the length of fish against their age, with a line of best fit.
+      long_description: The points are (1, 10), (2, 25), (3, 25), (4, 35), (5, 45), (6, 50) and (7, 60). The dashed line passes through (2, 20) and (7, 60).
+    - type: paragraph
+      text: According to the line of best fit, at what age, in years, is a fish predicted to be 40 centimeters long?
+    answer:
+      kind: numeric
+      accept:
+      - 9/2
+      - '4.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        trap: start-and-rate
+        feedback: This divides 40 by the 8 centimeters of a year and forgets that the line starts above 0.
+      - value: '324'
+        feedback: This is the length the line gives at 40 years. Here 40 is a length, and the age is asked.
+    explanation:
+    - type: paragraph
+      text: Go across from 40 to the dashed line and then down. It meets the line halfway between 4 and 5 years.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s14
+  - id: sat-m-pda-04-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/deliveries.svg
+      sha256: 90c870857897f7501b03cdf91cd6b4d0eb13956a04c84c33f013e99370b5332e
+      alt: Scatterplot of delivery time against distance, with a line of best fit.
+      long_description: The points are (1, 12), (2, 20), (3, 28), (4, 16), (5, 28), (6, 40), (7, 32) and (8, 32). The dashed line passes through (1, 12) and (8, 40).
+    - type: paragraph
+      text: For how many of the deliveries does the actual time differ from the time the line predicts by more than 4 minutes?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        feedback: This also counts the two points exactly 4 minutes from the line. The difference must be more than 4.
+      - value: '2'
+        trap: direction
+        feedback: This counts the far points on one side of the line only. A point far below it differs too.
+    explanation:
+    - type: paragraph
+      text: The points at 3 and 6 kilometers are 8 minutes above the line, and those at 4 and 8 kilometers are 8 minutes below. No other point is more than 4 minutes away, so there are 4.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s15
+  - id: sat-m-pda-04-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A hiker climbs at a steady rate. The table shows the altitude every 10 minutes, but one altitude was copied wrong.
+    - type: table
+      columns:
+      - Time (minutes)
+      - Altitude (meters)
+      rows:
+      - - '0'
+        - '250'
+      - - '10'
+        - '310'
+      - - '20'
+        - '370'
+      - - '30'
+        - '440'
+      - - '40'
+        - '490'
+    - type: paragraph
+      text: What should the wrong altitude be, in meters?
+    answer:
+      kind: numeric
+      accept:
+      - '430'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '500'
+        feedback: This trusts 440 and changes the row after it. Changing 440 itself mends both of the uneven steps beside it.
+      - value: '60'
+        feedback: This is the climb in 10 minutes. The question asks for the altitude that was copied wrong.
+    explanation:
+    - type: paragraph
+      text: 'The first two steps are 60 meters each. The steps beside 440 are 70 and 50, so that row is wrong:'
+    - type: math-display
+      tex: 370 + 60 = 430
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s16
+  - id: sat-m-pda-04-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/drone.svg
+      sha256: 03480ffe78fc092e0b4d9328c56438c8f55f066e89f9b6f03689c79ee186a13a
+      alt: Scatterplot of the battery left in a drone against flight time, with a line of best fit.
+      long_description: The points are (2, 90), (4, 80), (6, 80), (8, 70), (10, 60), (12, 50) and (14, 50). The dashed line passes through (10, 60) and (20, 20).
+    - type: paragraph
+      text: If the drone keeps following the line of best fit, after how many minutes of flight is the battery predicted to reach 0 percent?
+    answer:
+      kind: numeric
+      accept:
+      - '25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '20'
+        feedback: This is where the graph ends. The line is still at 20 percent there.
+      - value: '14'
+        feedback: This is the time of the last reading, when the battery was far from empty.
+    explanation:
+    - type: paragraph
+      text: 'The line falls from 100 to 60 percent in 10 minutes, or 4 percent a minute:'
+    - type: math-display
+      tex: 100 \div 4 = 25
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s17
+  - id: sat-m-pda-04-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/snowpack.svg
+      sha256: f66ffc1025fa5435a96796968f61572ba3b14ac8ed47c4abd501352403420970
+      alt: Scatterplot of snow depth against time, with a line of best fit.
+      long_description: The points are (2, 90), (4, 70), (6, 60), (8, 40), (10, 30) and (12, 20). The dashed line passes through (2, 86) and (10, 30).
+    - type: paragraph
+      text: According to the line of best fit, by about how many centimeters does the depth fall each day?
+    answer:
+      kind: numeric
+      accept:
+      - '7'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '14'
+        trap: per-step
+        feedback: This is the fall between two marks on the time axis, which are 2 days apart.
+      - value: '70'
+        trap: per-step
+        feedback: This is the fall over 10 days, not over one.
+      - value: '100'
+        trap: start-and-rate
+        feedback: This is the depth at the start, not the change in a day.
+    explanation:
+    - type: paragraph
+      text: 'The line is at 100 cm on day 0 and at 30 cm on day 10:'
+    - type: math-display
+      tex: \frac{100 - 30}{10} = 7
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s18

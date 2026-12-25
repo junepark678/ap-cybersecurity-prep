@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
+from math import exp as math_exp
+from math import log as math_log
 from random import Random
 
 from apcy.trainer import distract, mathread
@@ -35,6 +37,7 @@ from apcy.trainer.templates.sat_math._measure import (
     drawn,
     exact,
     exact_options,
+    says,
     typed,
     walk,
 )
@@ -1327,6 +1330,187 @@ def _sales(q) -> Fraction:
     return (start + slope * (second - since)) * 1000 - (start + slope * (first - since)) * 1000
 
 
+def _cloud(points: int, line: bool = True) -> str:
+    """The description of a scatterplot of so many points, with or without its line."""
+    listed = ", ".join(["(#, #)"] * (points - 1)) + " and (#, #)"
+    drawn_line = " The dashed line passes through (#, #) and (#, #)." if line else ""
+    return f"The points are {listed}.{drawn_line}"
+
+
+def _two(numbers: list[Fraction]) -> list[tuple[Fraction, Fraction]]:
+    return list(zip(numbers[::2], numbers[1::2], strict=True))
+
+
+def _through(numbers: list[Fraction], points: int) -> tuple[list, Fraction, Fraction]:
+    """The points, and the slope and start of the line, from the numbers of a ``_cloud``."""
+    pairs = _two(numbers[: 4 + 2 * points])
+    slope, start = _line(pairs[points:])
+    return pairs[:points], slope, start
+
+
+def _least_squares(pairs) -> tuple[float, float]:
+    xs, ys = [float(x) for x, _ in pairs], [float(y) for _, y in pairs]
+    mean_x, mean_y = sum(xs) / len(xs), sum(ys) / len(ys)
+    slope = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys, strict=True)) / sum(
+        (x - mean_x) ** 2 for x in xs
+    )
+    return slope, mean_y - slope * mean_x
+
+
+def _association(q) -> str:
+    """s09: a line and a power are both fitted, and the closer one names the shape."""
+    numbers = says(
+        q,
+        _cloud(9, line=False),
+        "Which best describes the association between the temperature and the number of cups "
+        "sold?",
+    )
+    pairs = _two(numbers)
+    slope, start = _least_squares(pairs)
+    rate, at_zero = _least_squares([(x, math_log(y)) for x, y in pairs])
+    straight = sum((float(y) - start - slope * float(x)) ** 2 for x, y in pairs)
+    curved = sum((float(y) - math_exp(at_zero + rate * float(x))) ** 2 for x, y in pairs)
+    shape = "linear" if straight < curved else "exponential"
+    way = "positive" if slope > 0 else "negative"
+
+    return _option(q, lambda content: plain_text(content) == f"A {way} {shape} association")
+
+
+def _greatest_rise(q) -> Fraction:
+    """s10: each reading is taken from the next one."""
+    readings = says(
+        q,
+        "Temperature by time of day (7 a.m. to 5 p.m.): 7: #; 9: #; 11: #; 1: #; 3: #; 5: #.",
+        "What was the greatest rise in temperature, in degrees Celsius, from one reading to the "
+        "next?",
+    )[-6:]
+    return max(b - a for a, b in zip(readings, readings[1:], strict=False))
+
+
+def _candle_claim(q) -> str:
+    """s11: each claim is tried against the line."""
+    numbers = says(q, _cloud(7), "Which statement does the line of best fit support?")
+    _, slope, start = _through(numbers, 7)
+
+    def true(content) -> bool:
+        text = plain_text(content)
+        if found := re.fullmatch(r"A candle was about (\d+) cm tall before it was lit\.", text):
+            return int(found[1]) == start
+        found = re.fullmatch(r"A candle burns down by about (\d+) cm each hour\.", text)
+        if not found:
+            raise ValueError(f"unknown statement: {text!r}")
+        return int(found[1]) == -slope
+
+    return _option(q, true)
+
+
+def _nearest_equation(q) -> str:
+    """s12: the option whose squared gaps to the points add to least."""
+    numbers = says(
+        q,
+        _cloud(7, line=False),
+        "Which equation best models the data, where \\(x\\) is the number of pages in hundreds "
+        "and \\(y\\) is the mass in grams?",
+    )
+    pairs = _two(numbers)
+
+    def gap(content) -> Fraction:
+        expr = mathread.read_expr(formulas(content)[0].removeprefix("y = "))
+        return sum((y - expr.exact(x=x)) ** 2 for x, y in pairs)
+
+    ranked = sorted(q.options.items(), key=lambda row: gap(row[1]))
+    if gap(ranked[0][1]) == gap(ranked[1][1]):
+        raise ValueError("two equations fit alike")
+    return ranked[0][0]
+
+
+def _bounce(q) -> Fraction:
+    """s13: the fraction kept, applied bounce by bounce."""
+    first, one, second, two, third, three, asked = says(
+        q,
+        "A ball is dropped. Each bounce reaches the same fraction of the height that the bounce "
+        "before it reached.",
+        "Bounce | Height (cm) / # | # / # | # / # | #",
+        "How high, in centimeters, does the ball reach on the #th bounce?",
+    )
+    kept = two / one
+    if (first, second, third) != (1, 2, 3) or three / two != kept or asked <= third:
+        raise ValueError("not the same fraction")
+    height = three
+    for _ in range(int(asked - third)):
+        height *= kept
+    return height
+
+
+def _age_at(q) -> Fraction:
+    """s14: the line is halved until it reaches the asked length."""
+    numbers = says(
+        q,
+        _cloud(7),
+        "According to the line of best fit, at what age, in years, is a fish predicted to be # "
+        "centimeters long?",
+    )
+    _, slope, start = _through(numbers[:-1], 7)
+    length = float(numbers[-1])
+    return exact(walk(lambda t: float(start) + float(slope) * t - length, -100.0, 100.0))
+
+
+def _far(q) -> Fraction:
+    """s15: the distance of every point from the line."""
+    numbers = says(
+        q,
+        _cloud(8),
+        "For how many of the deliveries does the actual time differ from the time the line "
+        "predicts by more than # minutes?",
+    )
+    pairs, slope, start = _through(numbers[:-1], 8)
+    return Fraction(sum(abs(y - start - slope * x) > numbers[-1] for x, y in pairs))
+
+
+def _copied_wrong(q) -> Fraction:
+    """s16: the one row that leaves the other four on a line."""
+    numbers = says(
+        q,
+        "A hiker climbs at a steady rate. The table shows the altitude every 10 minutes, but one "
+        "altitude was copied wrong.",
+        "Time (minutes) | Altitude (meters) / # | # / # | # / # | # / # | # / # | #",
+        "What should the wrong altitude be, in meters?",
+    )
+    rows = _two(numbers)
+    found = []
+    for index, (time, _) in enumerate(rows):
+        others = rows[:index] + rows[index + 1 :]
+        slope, start = _line(others[:2])
+        if all(y == start + slope * x for x, y in others):
+            found.append(start + slope * time)
+    (value,) = found
+    return value
+
+
+def _runs_out(q) -> Fraction:
+    """s17: the line is followed past the window."""
+    numbers = says(
+        q,
+        _cloud(7),
+        "If the drone keeps following the line of best fit, after how many minutes of flight is "
+        "the battery predicted to reach # percent?",
+    )
+    _, slope, start = _through(numbers[:-1], 7)
+    return exact(walk(lambda t: float(start + slope * t - numbers[-1]), 0.0, 1000.0))
+
+
+def _daily_fall(q) -> Fraction:
+    """s18: the line one day later."""
+    numbers = says(
+        q,
+        _cloud(6),
+        "According to the line of best fit, by about how many centimeters does the depth fall "
+        "each day?",
+    )
+    _, slope, start = _through(numbers, 6)
+    return (start + slope * 3) - (start + slope * 4)
+
+
 CHECKS = {
     "s01": _predicted,
     "s02": _meaning,
@@ -1336,6 +1520,16 @@ CHECKS = {
     "s06": _curve,
     "s07": _off_line,
     "s08": _sales,
+    "s09": _association,
+    "s10": _greatest_rise,
+    "s11": _candle_claim,
+    "s12": _nearest_equation,
+    "s13": _bounce,
+    "s14": _age_at,
+    "s15": _far,
+    "s16": _copied_wrong,
+    "s17": _runs_out,
+    "s18": _daily_fall,
 }
 
 TEMPLATES = [
