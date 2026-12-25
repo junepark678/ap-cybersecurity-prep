@@ -1050,3 +1050,213 @@ items:
     explanation: [{type: paragraph, text: "The second writer accepts the finding and changes the plan, placing light only where it does the good."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s51
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: What matters about a neighborhood mural is the finished wall. People will be looking at it for twenty years, so it should be painted by someone who can really paint."}
+      - {type: paragraph, text: "Text 2: Ours was painted by sixty residents, and parts of it wobble. I often see people stop to show their children the patch they did. No one would stop like that before a flawless wall by a stranger."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the view in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The finished wall is what counts, so residents should have left it to a painter."}], feedback: "That is the position of Text 1, which Text 2 resists.", trap: swapped}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Taking part in the painting can give people something that skill alone cannot."}], feedback: "The wobbly patches are what make residents stop and show their children."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Sixty residents can paint as well as any trained painter if they are given time."}], feedback: "Text 2 admits that parts of the wall wobble.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A mural is better painted badly, since people soon tire of looking at skilled work."}], feedback: "Text 2 values the residents’ share, not bad painting for its own sake.", trap: too-far}
+    explanation: [{type: paragraph, text: "Text 1 judges the wall by how it looks. Text 2 judges it also by what it means to those who made it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s52
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Garden bird feeders do what people hope they will. In streets where households have put them up and kept them filled, the number of birds counted each winter has climbed year after year. A sack of seed is about the cheapest help a town can offer its wildlife, and more households should be encouraged to buy one."}
+      - {type: paragraph, text: "Text 2: The winter totals in my street have climbed too. Almost all of the rise is finches and sparrows, which come to seed and crowd round it. The wrens and thrushes, which take little from a feeder and dislike a crowd, are each scarcer than they were. A count that adds every bird together records the first change and buries the second."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim that feeders do what people hope?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "They help some birds and may be costing others, which a single total cannot show."}], feedback: "The rise is real, but it conceals falls among particular kinds."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "They have not raised the number of birds, which only seems larger because of poor counting."}], feedback: "Text 2 found the totals climbing too; its complaint is about adding unlike birds together.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "They help all birds, since even wrens and thrushes gain from a rise in the winter total."}], feedback: "Wrens and thrushes are reported as scarcer.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "They harm garden birds on the whole and ought to be taken down before the next winter."}], feedback: "Text 2 reports more birds in total and does not call for removing feeders.", trap: too-far}
+    explanation: [{type: paragraph, text: "Text 2 accepts the figure and takes it apart. A larger total can be made of gains for some species and losses for others."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s53
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: I miss the library’s card catalog. Thumbing through a drawer for one title, I would come across a dozen books I had never thought to look for."}
+      - {type: paragraph, text: "Text 2: The search box finds what I ask for in seconds, and I would not go back to drawers. I do still wander along the shelves now and then, for the sake of what I did not ask for."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The card catalog was a better tool than the search box that has replaced it."}], feedback: "The author of Text 2 would not go back.", trap: swapped}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Coming upon a book by chance is something worth having."}], feedback: "One misses it in the drawers, and the other still goes looking for it on the shelves."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Wandering the shelves has become pointless now that books can be searched."}], feedback: "Text 2 still does it, and for a reason.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A search box is now the best way to discover books one did not know about."}], feedback: "Text 2 turns to the shelves for that, not to the search box.", trap: not-said}
+    explanation: [{type: paragraph, text: "They disagree about the catalog’s value as a tool and agree that unplanned finds matter."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s54
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: We lit a side chamber of the cave with a copy of an ancient stone lamp burning animal fat. The flame was steady, the colors showed true, and we could see well enough to draw on the wall for an hour. The long argument over how the painters saw what they were doing can now be closed."}
+      - {type: paragraph, text: "Text 2: The trial shows that a fat lamp would have been enough for the work. So, very likely, would a bundle of burning pine. Beneath the painted panels the floor holds a great deal of charcoal from pine splints, laid down in the same layer as the painters’ lumps of pigment, and no one has found a lamp there."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "That is premature: the trial shows what would work, and the floor points to something else."}], feedback: "A method that succeeds is not thereby the method used, and the remains suggest pine."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "That is wrong, since a lamp burning animal fat could not have given light enough to paint."}], feedback: "Text 2 grants that a fat lamp would have been enough.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "That is wrong, since the charcoal on the floor comes from a time long after the painting."}], feedback: "The charcoal lies in the same layer as the painters’ pigment.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "That is right about the lamp, though the painters may well have carried some pine too."}], feedback: "Text 2 finds no sign of a lamp, so it has no grounds for accepting one.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 moves from can to did. Text 2 allows the first and sets evidence on the floor against the second."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s55
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The council should refuse the new garden plots on the low ground by the river. Sooner or later, whoever digs there will stand ankle-deep in the ruin of a summer’s work."}
+      - {type: paragraph, text: "Text 2: I have gardened on that ground for nine years and lost my crop twice. I knew that I might. The soil is the best in the district, and seven good summers are worth two bad ones to me. Warn people, and let them choose."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The council is right to refuse, since two ruined summers in nine are far too many."}], feedback: "For the author of Text 2 the good summers outweigh the bad.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The council should pay gardeners for any crop that the river happens to destroy."}], feedback: "Neither text mentions paying for losses.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The danger is real, but people who have been told of it should be free to accept it."}], feedback: "Text 2 confirms the losses and still finds the plots worth having."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The danger has been much exaggerated, since good soil protects a crop from flooding."}], feedback: "Text 2 lost two crops and praises the soil for its yield, not as a defense.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Both accept that floods will come. They differ on who should decide whether the risk is worth taking."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s56
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: People shown photographs of dogs named each dog’s mood correctly far more often than chance would allow. Dogs, it seems, wear their feelings on their faces."}
+      - {type: paragraph, text: "Text 2: Those photographs showed the whole scene: a leash in an owner’s hand, an empty bowl, a vet’s steel table. When my students cut each picture down to the face alone, viewers did no better than if they had guessed."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The faces alone carried the mood, and the scenes merely distracted the viewers."}], feedback: "With only the faces, viewers did no better than guessing.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Dogs have no feelings, so there is nothing for any face or scene to give away."}], feedback: "Text 2 concerns what viewers can tell, not whether dogs feel anything.", trap: too-far}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Viewers were probably reading the surroundings, not the faces, when they judged mood."}], feedback: "Their success disappeared along with everything around the face."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Viewers who own dogs would read a face correctly even without the scene around it."}], feedback: "Neither text compares owners with other viewers.", trap: not-said}
+    explanation: [{type: paragraph, text: "Removing the scene is the test of what viewers used. Without it they could not tell."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s57
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Volunteers sorting pictures of galaxies on their home computers have done in months what one astronomer could not have done in a lifetime. We should invite the public into such work far more often."}
+      - {type: paragraph, text: "Text 2: Volunteers are quick and there are many of them, but any one may mistake a smudge for a spiral. Our project shows each picture to forty people and trusts a label only when most of them agree."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Volunteers can help researchers get through far more material than they could alone."}], feedback: "One reports it directly, and the other has built a project around the volunteers’ numbers."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Each picture must be seen by forty people before any use can be made of volunteers."}], feedback: "Forty is the practice of one project; Text 1 says nothing of it.", trap: swapped}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Public sorting should be given up, since volunteers mistake smudges for spirals."}], feedback: "Text 2 handles the mistakes and goes on using volunteers.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A single volunteer’s label can be trusted as much as that of a trained astronomer."}], feedback: "Text 2 says any one volunteer may be mistaken.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The second text adds a safeguard. Both regard volunteers as able to do a great volume of useful sorting."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s58
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A dictionary should record the words people actually use, including those that teachers mark wrong. A reader who meets “ain’t” in a song or a letter needs to be able to find it, and a book that pretends the word does not exist has failed that reader."}
+      - {type: paragraph, text: "Text 2: I used to want my dictionary to stand guard over the language. Then I took a post as a nurse among the hill farms, where patients told me they were “starved” on mornings when they were merely very cold. The one book on my shelf that helped me was the one with no interest in whether they ought to say it."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is beside the point, since no printed book can keep up with the speech of hill farms."}], feedback: "Text 2 reports that one book on the shelf did help.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It is right: a reader is best served by a record of what is said, approved or not."}], feedback: "The writer has given up the wish for a guard after needing exactly such a record."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is wrong, since patients would be better served if they learned the approved words."}], feedback: "Text 2 asks the book to explain the patients, not to correct them.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right about songs and patients, though a dictionary should still guard the language."}], feedback: "The wish to stand guard is something the writer says belongs to the past.", trap: not-said}
+    explanation: [{type: paragraph, text: "The story in Text 2 is an example of the very need that Text 1 describes, told by someone who once held the opposite view."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s59
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A shop where families swap outgrown school uniforms sounds kind, but it will stand empty. No child wants to be seen in another child’s castoffs."}
+      - {type: paragraph, text: "Text 2: Ours washes and presses everything, takes out the old name tags and hangs it all by size. It is open to every family, not just those short of money. Half the school has used it, and no one can tell whose blazer was new."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It can be overcome if the clothes look cared for and anyone at all may use the shop."}], feedback: "Clean, unmarked clothes and a shop for everyone remove the reason for shame."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is sound for older children, though the youngest do not mind what they are given."}], feedback: "Neither text separates children by age.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It can be overcome only if the shop serves families who cannot pay for new clothes."}], feedback: "Text 2’s shop is open to every family.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is sound, since even washed and pressed uniforms are easy to pick out as used ones."}], feedback: "Text 2 says no one can tell.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 predicts shame. Text 2 describes a way of running the shop under which it has not arisen."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s60
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The salt marsh should be left to nature. Cutting the grass there every August, as the village does, is one more way of bending wild land to human habit."}
+      - {type: paragraph, text: "Text 2: The marsh that people love was made by centuries of grazing and cutting. Leave it alone and tall coarse grass closes over it, and the birds that nest in short turf go elsewhere. Here, nature has long worked with a blade in its hand."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the first sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The marsh should be left alone, since tall grass would make a better home for its birds."}], feedback: "The birds that nest in short turf would leave.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Cutting does the marsh no good, but the village may go on with it as a harmless custom."}], feedback: "Text 2 holds that the cutting does real work.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Leaving the marsh alone would not keep it as it is, for cutting helped to make it so."}], feedback: "What looks natural depends on the very habit that Text 1 wants ended."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Grazing is natural and cutting is not, so animals should replace the August mowing."}], feedback: "Text 2 names grazing and cutting together and ranks neither above the other.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 sets nature against cutting. Text 2 argues that in this place the two cannot be separated."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
