@@ -55,20 +55,20 @@ more:
     answer: [{type: paragraph, text: "2. the pear beside the banana will soften first"}]
   - level: medium
     prompt:
-      - {type: paragraph, text: "A certain vine flowers only in a year that has had both a hard winter and a wet spring. The one on Mr. Abara’s wall has not flowered this year, although the spring was as wet as any he can remember. Assuming the rule holds for his vine, it follows that ______"}
+      - {type: paragraph, text: "A certain vine flowers only in a year that has had both a hard winter and a wet spring. The one on Mr. Abara’s wall flowered last year. It has not flowered this year, although this spring was every bit as wet as the last. Assuming the rule holds for his vine, it follows that ______"}
       - {type: paragraph, text: "Which choice most logically completes the text?"}
-      - {type: paragraph, text: "1. the vine is now too old to flower again on that wall"}
-      - {type: paragraph, text: "2. a wet spring by itself can stop the vine from flowering"}
-      - {type: paragraph, text: "3. the winter before this spring was not a hard one"}
-      - {type: paragraph, text: "4. the vine will flower next year if the spring is wet"}
+      - {type: paragraph, text: "1. the winter just past was not a hard one"}
+      - {type: paragraph, text: "2. the winter that came before last year’s flowers was a hard one"}
+      - {type: paragraph, text: "3. a wet spring is enough to bring the vine into flower"}
+      - {type: paragraph, text: "4. the vine will flower next year if the winter is hard"}
     steps:
-      - do: [{type: paragraph, text: "Write the rule as two conditions: hard winter and wet spring."}]
-        why: "Both are needed, so a year without flowers lacks at least one."
-      - do: [{type: paragraph, text: "Check which condition was met: the spring was wet. That leaves the winter."}]
-        why: "Ruling one out points to the other."
-      - do: [{type: paragraph, text: "Test each choice. Age is never mentioned. A wet spring is one of the needs, not a harm. Next year also needs a hard winter."}]
-        why: "Each of the others either adds a fact or drops a condition."
-    answer: [{type: paragraph, text: "3. the winter before this spring was not a hard one"}]
+      - do: [{type: paragraph, text: "Read which way the rule runs. “Only in” names what flowering needs. It does not promise flowers whenever both come."}]
+        why: "A need can be met and the thing still not happen."
+      - do: [{type: paragraph, text: "Use the year in which it flowered. Flowers mean that both needs were met, so the winter before them was hard."}]
+        why: "From a result you may reason back to everything it needs."
+      - do: [{type: paragraph, text: "Test the others. A year without flowers proves nothing about its winter: something else may have gone wrong. A wet spring alone left the vine bare this year. Next year needs a wet spring too, and even both would be no promise."}]
+        why: "Each of these treats what the vine needs as if it were all the vine needs."
+    answer: [{type: paragraph, text: "2. the winter that came before last year’s flowers was a hard one"}]
   - level: hard
     prompt:
       - {type: paragraph, text: "A rehearsal room used to ring with echoes. In one week it was given both heavy curtains and a thick carpet, and the echoes stopped. Months later the carpet was taken away for cleaning while the curtains stayed up, and the room remained as quiet as before. Nothing else in the room had been changed. This suggests that ______"}

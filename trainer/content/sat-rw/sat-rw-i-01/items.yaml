@@ -1140,16 +1140,16 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A food bank used to ask new volunteers to come “whenever you can.” Hundreds signed up, and on most mornings a handful appeared. This year the form asks each person to pick one weekly hour or not to sign up at all. The list is now less than half as long, and some staff miss the old one, which looked so well in reports. The shelves, however, are being filled: nearly everyone who chose an hour turns up for it."}]
+    passage: [{type: paragraph, text: "An animal shelter used to ask new volunteers to come “whenever you can.” Hundreds signed up, and on most mornings a handful appeared. This year the form asks each person to pick one weekly hour or not to sign up at all. The list is now less than half as long, and some staff miss the old one, which looked so well in reports. The dogs, however, are being walked: nearly everyone who chose an hour turns up for it."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Choosing an hour cut the list by more than half, but staff have come to prefer it."}], feedback: "The list did shrink, but “some staff miss the old one,” and the shelves are what the text turns to.", trap: part-only}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Choosing an hour cut the list by more than half, but staff have come to prefer it."}], feedback: "The list did shrink, but “some staff miss the old one,” and the walks are what the text turns to.", trap: part-only}
         - {id: b, correct: true, content: [{type: paragraph, text: "Asking for a set hour has traded a long list of names for help that actually arrives."}], feedback: "This keeps the cost and the gain: a shorter list, and volunteers who turn up."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Some staff regret the change because a shorter list looks worse in their reports."}], feedback: "This is one reaction along the way, not what the text reports as the result.", trap: part-only}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Volunteers will help a charity only if they are made to promise a fixed time."}], feedback: "Under the old form a handful did come. One food bank’s experience cannot show this about all volunteers.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Volunteers will help a charity only if they are made to promise a fixed time."}], feedback: "Under the old form a handful did come. One shelter’s experience cannot show this about all volunteers.", trap: too-far}
     explanation: [{type: paragraph, text: "The loss (a shorter list) and the gain (people who actually come) both belong in the answer, and the final sentence gives the gain the last word."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1191,8 +1191,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s67
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Set into the wall of the old market hall is an iron bar exactly one yard long, by the town’s own reckoning of a yard. A buyer who suspected that a draper had measured cloth short could carry the length to the wall and lay it there. The drapers, knowing this, had reason to measure with care in the first place."}]
     stem: [{type: paragraph, text: "According to the text, what could a buyer do with the iron bar?"}]
@@ -1212,7 +1212,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Banks that replace a separate queue at each window with one line feeding all of them are sometimes thought to have made service faster. The tellers work no quicker, and when every window stays busy the average wait comes out much the same. What the single line removes is the sight of someone who arrived after you being served first because they happened to pick the luckier queue. Customers describe the new arrangement as shorter, and they are wrong about the minutes. They are not wrong that something has improved, unless one holds that a wait is only its length."}]
+    passage: [{type: paragraph, text: "Banks that replace a separate line at each window with one line feeding all of them are sometimes thought to have made service faster. The tellers work no quicker, and when every window stays busy the average wait comes out much the same. What the single line removes is the sight of someone who arrived after you being served first because they happened to pick the luckier line. Customers describe the new arrangement as shorter, and they are wrong about the minutes. They are not wrong that something has improved, unless one holds that a wait is only its length."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -1266,7 +1266,7 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Five dumpling carts stand in a row on one corner of the night market, while the next corner has none. A newcomer might expect each seller to flee the others. But hungry people head for the corner where they can compare, and a cart alone down the street is passed by those who have already set off toward the row."}]
+    passage: [{type: paragraph, text: "Five dumpling carts stand in a row on one corner of the night market, while the next corner has none. Hungry people head for the corner where they can compare, and a cart alone down the street is passed by those who have already set off toward the row."}]
     stem: [{type: paragraph, text: "According to the text, why do the dumpling sellers stay close together?"}]
     answer:
       kind: choice
@@ -1276,7 +1276,7 @@ items:
         - {id: b, correct: false, content: [{type: paragraph, text: "The market rules put all sellers of one food on one corner."}], feedback: "A rule would explain the row, but none is mentioned.", trap: outside-text}
         - {id: c, correct: true, content: [{type: paragraph, text: "Customers go to where several carts can be compared."}], feedback: "Buyers “head for the corner where they can compare,” so a cart in the row is where they are going."}
         - {id: d, correct: false, content: [{type: paragraph, text: "The next corner draws too few people for a cart to do well."}], feedback: "A lone cart does poorly because buyers have gone to the row, not because of the corner itself."}
-    explanation: [{type: paragraph, text: "The reason follows “But”: buyers choose the corner before they choose the cart."}]
+    explanation: [{type: paragraph, text: "The second sentence gives the reason: buyers choose the corner before they choose the cart."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s72
@@ -1284,7 +1284,7 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Leafcutter ants march home under green scraps many times their size, and it is natural to suppose that the leaves are supper. The ants cannot digest much of a leaf. They chew the scraps into a pulp, spread it in underground chambers and let a fungus grow on it, and it is the fungus that they feed to their young."}]
+    passage: [{type: paragraph, text: "Leafcutter ants march home under green scraps many times their size. They cannot digest much of a leaf, however. They chew the scraps into a pulp, spread it in underground chambers and let a fungus grow on it, and it is the fungus that they feed to their young."}]
     stem: [{type: paragraph, text: "According to the text, what do leafcutter ants feed to their young?"}]
     answer:
       kind: choice
@@ -1338,23 +1338,23 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The painted numbers went onto the houses of the capital to help tax collectors and officers seeking beds for soldiers find people, and the people knew it. Some scraped them off or limewashed over them at night. Within a generation the same streets were complaining when a number faded. Parcels went to the wrong door, and a doctor sent for in haste might knock at three houses before the right one. The numbers had not changed, and neither had their first use."}]
+    passage: [{type: paragraph, text: "The cellist Anneke Roos has said that she plays the slow dances more slowly at seventy-eight because she hears more in them now. Reviewers of her new recording have politely doubted this; old fingers, they suggest, are simply stiff. The trouble with that idea is the quick dances. Stiff fingers would spoil those first, yet she takes them as fast as she did at thirty, with every note in place."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Some residents scraped or limewashed the new numbers off their own houses by night."}], feedback: "This is where the story begins, before the change within a generation.", trap: first-view}
-        - {id: b, correct: true, content: [{type: paragraph, text: "Numbers that residents first resented became something they missed when faded."}], feedback: "It follows the change from scraping numbers off to complaining when they faded."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "House numbers were first painted to help officials find people for taxes and billets."}], feedback: "This gives the first purpose and leaves out how residents came to feel.", trap: part-only}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Residents accepted the numbers once officials had stopped using them to collect taxes."}], feedback: "The last sentence says their first use had not changed.", trap: outside-text}
-    explanation: [{type: paragraph, text: "The text runs from hostility to complaint at their absence, although officials still used the numbers."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "Roos’s fingers may have grown too stiff for her to play as she did at thirty."}], feedback: "This is the reviewers’ suggestion. The quick dances, as fast and clean as ever, count against it.", trap: first-view}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Roos’s slower playing is better explained by her own account than by stiff fingers."}], feedback: "The unchanged quick dances count against stiffness, so what she says about hearing more is left standing."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Roos now takes the quick dances as fast as she did when she was thirty."}], feedback: "True, but this is the evidence used to answer the reviewers, not what the text is driving at.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A musician’s own account of a performance is more to be trusted than a reviewer’s."}], feedback: "One case is settled by one fact about the quick dances. No rule about musicians and reviewers follows.", trap: too-far}
+    explanation: [{type: paragraph, text: "The quick dances test the reviewers’ explanation, and it fails, which leaves the cellist’s own account standing."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s76
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "By day a glass frog sleeps on the underside of a leaf, and its belly is so clear that the heart can be seen. A clear animal with red blood would still show a red web of vessels. As the frog drops off, however, it draws most of its red blood cells into its liver, which is wrapped in a reflective layer. What circulates elsewhere is nearly colorless, and the frog all but vanishes. On waking it releases the cells again."}]
     stem: [{type: paragraph, text: "According to the text, what happens to the frog’s red blood cells when it falls asleep?"}]
@@ -1401,7 +1401,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "An archerfish’s spit may be inborn; its good aim is something the fish builds up."}], feedback: "It separates the act, which the young already perform, from the aim, which improves."}
         - {id: b, correct: false, content: [{type: paragraph, text: "An archerfish must learn to spit by watching other fish that already can."}], feedback: "Watching helps the aim, but “even young fish spit.”", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "Archerfish have to correct for the way light bends at the surface of water."}], feedback: "This is the difficulty the fish faces, not what the text concludes about how it copes.", trap: part-only}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Archerfish practice their spitting, but they are born allowing for bent light."}], feedback: "This is the tempting view. Shots that go wide at first count against it.", trap: first-view}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Archerfish practice their spitting, but they are born allowing for bent light."}], feedback: "Practice is right. But the text never says that the allowance for light comes ready-made: it calls that view of the whole performance tempting and then shows the aim being learned.", trap: outside-text}
     explanation: [{type: paragraph, text: "Young fish can spit, but their accuracy grows through practice and watching, so only part of the skill comes ready-made."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1410,7 +1410,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A line of signal towers could pass a short message from the coast to the capital in under an hour, each station copying the arms of the one before, while a rider needed two days. Ministers who had seen it work spoke of doing away with couriers altogether. Yet the arms had to be seen to be read. Morning mist in one valley could halt a dispatch halfway for hours, with nobody at either end aware of where it lay. The couriers were kept, and urgent orders often went by both."}]
+    passage: [{type: paragraph, text: "A line of signal towers could pass a short message from the coast to the capital in under an hour, while a rider needed two days, and ministers who had seen it work spoke of doing away with couriers. Yet the towers’ signal arms had to be seen to be read, and morning mist in one valley could halt a dispatch for hours. The couriers were kept, and urgent orders often went by both."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -1425,8 +1425,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s80
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A museum with free entry asks for a gift at the door. For one month the sign suggested three coins, and the next month it suggested eight. At the higher figure, fewer visitors gave anything at all, and those who did put in noticeably more. When the two months’ boxes were counted, and allowance made for the number of visitors, the takings per head came out almost the same. The director, who had predicted a windfall, and the guard at the door, who had predicted a loss, were both mistaken."}]
     stem: [{type: paragraph, text: "According to the text, what did raising the suggested gift do?"}]
@@ -1536,15 +1536,15 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "When our mother died, my sister wanted the button tin sorted properly: horn in one pile, shell in another, the plastic thrown away. I kept holding up buttons and saying that this one was from the green coat, or that one from a school blazer. She said at that rate we would be there until June. We were there, as it happens, until after midnight, and somewhere in the third hour she picked a cheap red one out of the discard pile, said nothing and put it in her pocket."}]
+    passage: [{type: paragraph, text: "When our mother moved into the small apartment, my sister wanted the button tin sorted properly: horn in one pile, shell in another, the plastic thrown away. I kept holding up buttons and saying that this one was from the green coat, or that one from a school blazer. She said at that rate we would be there until June. We were there, as it happens, until after midnight, and somewhere in the third hour she picked a cheap red one out of the discard pile, said nothing and put it in her pocket."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The two sisters disagree about whether to sort buttons by material or by memory."}], feedback: "They do differ at first. The ending shows the sister moving toward the narrator.", trap: first-view}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The two of them disagree about whether to sort buttons by material or by memory."}], feedback: "They do differ at first. The ending shows the sister moving toward the narrator.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "The narrator wins the argument, and the sister agrees to keep every button."}], feedback: "One button is saved, and nothing is said about the rest.", trap: too-far}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Sorting their mother’s buttons took the two sisters far longer than expected."}], feedback: "It did, but the late hours matter for what happened during them.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Sorting their mother’s buttons took the two of them far longer than expected."}], feedback: "It did, but the late hours matter for what happened during them.", trap: part-only}
         - {id: d, correct: true, content: [{type: paragraph, text: "The sister, set on sorting briskly, proves to be attached to a button herself."}], feedback: "A cheap one, due to be thrown away, goes into her pocket."}
     explanation: [{type: paragraph, text: "The sister who set the rule about plastic breaks it herself, which the story saves for its last words."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1554,7 +1554,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A slime mold, a creeping yellow organism with no brain, can be set in a maze with food at two places. It first spreads through every passage, then shrinks from the dead ends and thickens along a short route between the meals. Researchers have laid food in the pattern of towns on a map and watched it draw a network that resembles the roads. No part of it surveys the whole; tubes that carry more simply grow wider. Run the same layout again, and the mold may settle on a somewhat longer web than before."}]
+    passage: [{type: paragraph, text: "A slime mold, which has no brain, can be set in a maze with food at two places. It spreads through every passage, then shrinks from the dead ends and thickens along a short route. Laid among food placed like towns on a map, it draws something like the roads between them. Run the same layout again, and it may settle on a somewhat longer web than before."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -1562,17 +1562,17 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "A slime mold can work out the shortest way between meals without any brain."}], feedback: "Its route is short, but another run may give a longer web, so the shortest is not assured.", trap: too-far}
         - {id: b, correct: false, content: [{type: paragraph, text: "A slime mold first spreads everywhere and then withdraws from the dead ends."}], feedback: "This is the first stage of the process, not what the whole text shows.", trap: part-only}
-        - {id: c, correct: true, content: [{type: paragraph, text: "With no brain, a slime mold finds good routes, if not always the best."}], feedback: "It credits the feat and keeps the limit in the last sentence."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A slime mold with no brain finds good routes, if not always the best."}], feedback: "It credits the feat and keeps the limit in the last sentence."}
         - {id: d, correct: false, content: [{type: paragraph, text: "A slime mold has no brain, yet road planners would do well to copy its webs."}], feedback: "The likeness to roads is noted, but no advice to planners follows.", trap: outside-text}
     explanation: [{type: paragraph, text: "The mold’s networks are impressive for something with no brain, but a second run can give a longer web, so it does not always find the best."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s88
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Visitors to the old quarter are told that every blind window, a frame filled with brick, marks a householder who would rather sit in the dark than pay the window tax. Some do. The tax was real, and parish accounts record owners stopping up lights to fall below a higher rate. But builders also put blind windows into new houses where a chimney ran behind the wall, so that the front would stay evenly spaced, and several rows with such windows went up decades after the tax was gone. From the pavement the two kinds look alike."}]
+    passage: [{type: paragraph, text: "In the old quarter a blind window, a frame filled with brick, is commonly read as the mark of a householder who would rather sit in the dark than pay the window tax. The tax was real, and parish accounts record owners stopping up lights to fall below a higher rate. But builders also put blind windows into new houses where a chimney ran behind the wall, so that the front would stay evenly spaced, and several rows with such windows went up decades after the tax was gone. From the sidewalk the two kinds look alike."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -1580,7 +1580,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The tale that bricked windows were made to avoid a tax turns out to be a myth."}], feedback: "The tax was real and the accounts record owners bricking up lights.", trap: too-far}
         - {id: b, correct: false, content: [{type: paragraph, text: "Owners bricked up windows in order to pay a lower rate of window tax."}], feedback: "This is the part of the story that holds, with the builders’ windows left out.", trap: part-only}
-        - {id: c, correct: true, content: [{type: paragraph, text: "The window tax accounts for some bricked windows and by no means for all."}], feedback: "It denies the guide’s “every” and keeps the text’s “Some do.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The window tax accounts for some bricked windows and by no means for all."}], feedback: "The accounts show the tax bricking up some windows, and the builders’ rows show others that it cannot explain."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Builders left blind windows in new houses to keep their fronts evenly spaced."}], feedback: "This is the other origin only, and drops the windows that the tax did produce.", trap: part-only}
     explanation: [{type: paragraph, text: "The tax story is true of some windows and false of others that look the same."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1590,7 +1590,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A café set out two tip jars labeled “cats” and “dogs,” so that leaving a coin cast a vote. Tips rose sharply in the first week, as customers campaigned for their side and some came back to check the score. The owner congratulated herself on learning that people like to be asked their opinion. By the sixth week, with the question unchanged, the two jars together held no more than the old single jar had. When she switched the labels to “mountains” and “sea,” the coins came back, for a while."}]
+    passage: [{type: paragraph, text: "A café set out two tip jars labeled “cats” and “dogs,” so that a coin cast a vote. Tips rose sharply in the first week, and the owner concluded that people like to be asked their opinion. By the sixth week the two jars together held no more than the old single jar had. When she switched the labels to “mountains” and “sea,” the coins came back, for a while."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -1598,7 +1598,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Customers tip more when a café lets them say what they think."}], feedback: "This is the owner’s first conclusion, and by the sixth week it no longer fits.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Tips rose in the first week as customers voted for cats or for dogs."}], feedback: "True of the first week; the text goes on to show the rise fading.", trap: part-only}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Changing the labels on tip jars is a lasting way for a café to earn more."}], feedback: "The coins came back only “for a while.”", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Changing the labels on tip jars may be a lasting way for a café to earn more."}], feedback: "The coins came back only “for a while.”", trap: too-far}
         - {id: d, correct: true, content: [{type: paragraph, text: "A question on the tip jar lifted tips for just as long as it stayed new."}], feedback: "Takings fell back under the old question and rose for a while with a new one."}
     explanation: [{type: paragraph, text: "The rise faded while the voting stayed, then returned with a new question, so what mattered was newness."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1713,8 +1713,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s96
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In winter an arctic ground squirrel lets its body cool below the freezing point of water without turning to ice. It does not stay that way until spring. Every two or three weeks it shivers itself back to normal warmth, remains so for most of a day, then cools again. These bouts burn a large part of the fat it stored in autumn, so they are unlikely to be idle. Several uses have been proposed, among them that the brain needs a warm spell for repairs, but none has been settled."}]
     stem: [{type: paragraph, text: "According to the text, what is still unsettled about the arctic ground squirrel?"}]
@@ -1734,17 +1734,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A design firm began holding its morning meeting on foot, in a corridor with nowhere to sit. Meetings that had run to forty minutes now end in twelve, and staff are glad to have the time back. The project manager has noticed, though, that more of what is settled in the corridor gets reopened by lunch. Quieter people, she suspects, used to speak around minute twenty. She has not brought back the chairs, but on Fridays, when plans are made, the meeting now sits down."}]
+    passage: [{type: paragraph, text: "Swahili took its word for a book, kitabu, from Arabic, where the first syllable is simply part of the word. In Swahili, though, many nouns begin with ki- in the singular and swap it for vi- in the plural: one chair is kiti, several are viti. Speakers heard the same opening in the new word and treated it alike. More than one book is vitabu, a form that Arabic never supplied."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Holding the meeting on foot cut its usual length from forty minutes to twelve."}], feedback: "This is the gain alone, before “though.”", trap: part-only}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Standing meetings save time, but the manager has judged them a mistake."}], feedback: "She has not brought the chairs back except on Fridays.", trap: too-far}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The quieter staff at the firm tend to speak only when a meeting is well along."}], feedback: "This is her guess about one cause, not the main point.", trap: part-only}
-        - {id: d, correct: true, content: [{type: paragraph, text: "What standing meetings gain in time they may lose on matters that need talk."}], feedback: "The manager keeps them on most days and sits down for plans."}
-    explanation: [{type: paragraph, text: "Short meetings are kept for ordinary mornings and dropped for planning, so their worth depends on what is being decided."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "The Swahili word for a book, kitabu, was taken from the Arabic language."}], feedback: "The first sentence says so, but the text goes on to what speakers then did with the word.", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Many Swahili nouns trade an opening ki- for vi- to show that there is more than one."}], feedback: "This is the rule the text uses to explain what happened to the borrowed word.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A word that one language borrows from another always takes on its new grammar."}], feedback: "The text follows one word. It says nothing about every borrowing.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Swahili speakers fitted a borrowed word to their own grammar, plural and all."}], feedback: "It joins the borrowing to what happened next: the word was given the plural that native words with that opening take."}
+    explanation: [{type: paragraph, text: "The pattern of chair and chairs explains why the borrowed word for book received a plural of Swahili’s own making."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s98
@@ -1761,7 +1761,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Matthias is a strict teacher who will not put up with careless work from the boy."}], feedback: "He is strict, but the text frames that strictness with the move and the slow fruit.", trap: part-only}
         - {id: b, correct: false, content: [{type: paragraph, text: "Matthias hopes that the boy’s family will stay long enough to see the pears ripen."}], feedback: "He knows they will move, and nothing shows him hoping otherwise.", trap: outside-text}
         - {id: c, correct: false, content: [{type: paragraph, text: "Matthias teaches grafting chiefly so that hungry neighbors will have pears to pick."}], feedback: "His answer about the hungry brushes the question aside; his care goes to how the boy works.", trap: too-far}
-        - {id: d, correct: true, content: [{type: paragraph, text: "What Matthias cares about is that the boy takes the skill away with him."}], feedback: "He insists on the craft though the fruit will come after the boy has gone."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Matthias cares most that the boy takes the skill away with him."}], feedback: "He insists on the craft though the fruit will come after the boy has gone."}
     explanation: [{type: paragraph, text: "Neither of them expects to share the fruit, so the care Matthias takes is for a skill that will travel, and the willow shows the boy taking it up."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1785,20 +1785,20 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s100
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "At the Saturday market, pitches near the bus stop sell far more than those by the back fence, and for years they went to whoever had traded longest. The organizers now draw lots each week. Veterans grumble, but most find that their regular customers follow them to the fence. It is the first-year traders, with no regulars to follow them, who feel the change: on a lucky week they are seen by hundreds who would never have walked to the back, and some of those come looking for them the week after."}]
+    passage: [{type: paragraph, text: "At the Saturday market, spots near the bus stop sell far more than those by the back fence, and for years they went to whoever had traded longest. The organizers now draw lots each week. Veterans grumble, but most find that their regular customers follow them to the fence. It is the first-year traders, with no regulars to follow them, who feel the change: on a lucky week they are seen by hundreds who would never have walked to the back, and some of those come looking for them the week after."}]
     stem: [{type: paragraph, text: "According to the text, what does the weekly draw mainly do for newer traders?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "It has brought their weekly takings level with those of older traders"}], feedback: "Better pitches now and then are described, not equal takings.", trap: too-far}
+        - {id: a, correct: false, content: [{type: paragraph, text: "It has brought their weekly takings level with those of older traders"}], feedback: "Better spots now and then are described, not equal takings.", trap: too-far}
         - {id: b, correct: false, content: [{type: paragraph, text: "It lets them hold on to their regular customers even from the back fence"}], feedback: "This is what veterans find; first-year traders have no regulars."}
         - {id: c, correct: false, content: [{type: paragraph, text: "It gives each of them a place by the bus stop at some time in the first year"}], feedback: "A weekly draw gives a chance, with no promise about when or whether.", trap: outside-text}
         - {id: d, correct: true, content: [{type: paragraph, text: "It sometimes puts them before buyers who then seek them out again"}], feedback: "On a lucky week they are seen by many, and some return to find them."}
-    explanation: [{type: paragraph, text: "A good pitch brings them passing trade, and part of it becomes custom that follows them."}]
+    explanation: [{type: paragraph, text: "A good spot brings them passing trade, and part of it becomes custom that follows them."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s101
@@ -1806,17 +1806,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The four of us dropped our chore rota in October on the theory that adults would simply do what needed doing. For about a week they did. Since then the kitchen has been cleaned almost entirely by Priya, who notices crumbs sooner than anyone else can bring themselves to, and who on Sunday night got out a ruler and began drawing columns."}]
+    passage: [{type: paragraph, text: "The four of us dropped our chore schedule in October on the theory that adults would simply do what needed doing. For about a week they did. Since then the kitchen has been cleaned almost entirely by Priya, who notices crumbs sooner than anyone else can bring themselves to, and who on Sunday night got out a ruler and began drawing columns."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Adults who share a house will do what needs doing when no rota tells them to."}], feedback: "This was the theory, and it held only for about a week.", trap: first-view}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Priya notices mess in the kitchen sooner than the other three housemates do."}], feedback: "This explains who ended up cleaning but leaves out the rota.", trap: part-only}
-        - {id: c, correct: true, content: [{type: paragraph, text: "Without a rota, the cleaning fell to one housemate, who seems set on restoring one."}], feedback: "Priya has done nearly all of it and is now “drawing columns.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "A written rota seems to be the one fair way for people in a house to share work."}], feedback: "One household’s trouble cannot show this about all shared living.", trap: too-far}
-    explanation: [{type: paragraph, text: "The experiment failed for one person in particular, and the ruler and columns show a rota on the way back."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "Adults who share a house will do what needs doing when no schedule tells them to."}], feedback: "This was the theory, and it held only for about a week.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Priya notices mess in the kitchen sooner than the other three housemates do."}], feedback: "This explains who ended up cleaning but leaves out the schedule.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Without a schedule, the cleaning fell to one housemate, who seems set on restoring one."}], feedback: "Priya has done nearly all of it and is now “drawing columns.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A written schedule seems to be the one fair way for people in a house to share work."}], feedback: "One household’s trouble cannot show this about all shared living.", trap: too-far}
+    explanation: [{type: paragraph, text: "The experiment failed for one person in particular, and the ruler and columns show a schedule on the way back."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s102
@@ -1824,7 +1824,7 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Yusra could reach the station in six minutes by the high street. She takes the route past the allotments, which costs her nearly twenty, and sets her alarm to suit. There is one plot, third from the gate, where her father grew beans. A stranger has it now and grows them badly. She stops just long enough to disapprove, and goes on to her train much cheered."}]
+    passage: [{type: paragraph, text: "Yusra could reach the station in six minutes by the main street. She takes the route past the community gardens, which costs her nearly twenty, and sets her alarm to suit. There is one plot, third from the gate, where her father grew beans. A stranger has it now and grows them badly. She stops just long enough to disapprove, and goes on to her train much cheered."}]
     stem: [{type: paragraph, text: "Based on the text, why does Yusra take the longer way to the station?"}]
     answer:
       kind: choice
@@ -1832,7 +1832,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "It takes her past the plot where her father once grew his beans"}], feedback: "She stops at that one plot and leaves “much cheered.”"}
         - {id: b, correct: false, content: [{type: paragraph, text: "It lets her help a stranger who is struggling to raise beans"}], feedback: "She disapproves of the stranger’s beans but offers no help.", trap: outside-text}
-        - {id: c, correct: false, content: [{type: paragraph, text: "It is quieter and pleasanter than walking along the high street"}], feedback: "Many would choose a route for this, but the text mentions neither quiet nor scenery.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is quieter and pleasanter than walking along the main street"}], feedback: "Many would choose a route for this, but the text mentions neither quiet nor scenery.", trap: outside-text}
         - {id: d, correct: false, content: [{type: paragraph, text: "It gives her time to wake up fully before she catches the train"}], feedback: "Her alarm is set early to allow the walk, not to suit a slow start.", trap: outside-text}
     explanation: [{type: paragraph, text: "The only thing on the route that the text describes is her father’s old plot, and seeing it lifts her."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1857,8 +1857,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s104
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "One winter when coin had all but vanished from the district, a small town printed slips worth modest sums and paid its road menders with them. Shops in the town took the slips, since the town would accept them for rates and every shopkeeper owed rates. A merchant in the next county took them at half their face value, if at all. He owed the town nothing and knew no one who did."}]
     stem: [{type: paragraph, text: "According to the text, why did shopkeepers in the town accept the slips?"}]
@@ -1896,17 +1896,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A clinic’s waiting room used to offer patients nothing but a clock. Since spring a board has shown which doctor is running late and roughly why: an emergency, a long first visit. The waits themselves have not improved; the clinic has checked. Complaints at the desk have dropped by more than half all the same, and the receptionist says that people now ask how long, not whether anyone remembers they are there. A few still leave. But they leave, she says, having decided to."}]
+    passage: [{type: paragraph, text: "In 1967 Sweden moved its traffic from the left side of the road to the right. New road signs could be put up in advance and kept under black plastic, and drivers could be prepared for months. The change of sides itself could not be spread out, for a district that switched early would have sent its drivers head-on into those next door. So early one September morning the whole country’s traffic stopped, crossed over and started again."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "Explaining delays has calmed patients without making their waits any shorter."}], feedback: "Complaints fell by half while the waits “have not improved.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "The clinic has found that its patients wait as long now as they did before spring."}], feedback: "This is one finding, which the text sets against the fall in complaints.", trap: part-only}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Patients no longer mind a wait once they are told why their doctor is late."}], feedback: "Complaints are down by more than half, not gone, and a few still leave.", trap: too-far}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The waits are as long as before, but the board has stopped patients from leaving."}], feedback: "A few still leave; no fall in their number is reported.", trap: outside-text}
-    explanation: [{type: paragraph, text: "The board changed how patients feel about waiting and left the length of the wait as it was."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "Sweden could prepare its change of driving sides slowly but had to make it all at once."}], feedback: "It joins the months of preparation to the single morning on which everyone had to move."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Sweden kept its new road signs under black plastic until the day of the change."}], feedback: "This is one piece of the preparation, not what the text is about.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Sweden’s drivers needed many months of teaching before they could keep to the right."}], feedback: "The text says that drivers could be prepared for months, not that they could not have managed with less.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Any large change to public life is safest when a whole country makes it on one morning."}], feedback: "The reason given concerns two streams of traffic meeting. Other changes are never considered.", trap: too-far}
+    explanation: [{type: paragraph, text: "Signs and drivers could be readied bit by bit; the crossing over could not, and the last two sentences say why and what followed."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s107
@@ -1959,7 +1959,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Bartholomew treats his small part as a wait for a better one, as young actors do."}], feedback: "He did “for the first month” only.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Bartholomew varies the porter’s manner in order to make audiences notice him."}], feedback: "No one has remarked on it, and he goes on all the same.", trap: outside-text}
         - {id: c, correct: true, content: [{type: paragraph, text: "A part that others might treat as trivial has become one Bartholomew gladly works at."}], feedback: "He keeps finding new things in it and comes early to think."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Bartholomew’s porter carries the trunk differently from one night to another."}], feedback: "This is the visible sign, without what the part has come to mean to him.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Bartholomew’s porter may carry the trunk differently from one night to the next."}], feedback: "This is the visible sign, without what the part has come to mean to him.", trap: part-only}
     explanation: [{type: paragraph, text: "He began by waiting for something better and now studies the small part, though no one notices."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1977,7 +1977,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Signing households up automatically brought a tenfold rise in their use of leak alerts."}], feedback: "This is the report’s reading; the share opened fell to very low.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Households that once asked for leak alerts opened them far more often than most do now."}], feedback: "True, and it is evidence for the main point, but it is not the whole of it.", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "Automatic sign-up raised membership, but it has done nothing at all for repairs."}], feedback: "Prompt repairs have grown “a little,” which is more than nothing.", trap: too-far}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Default sign-up swelled the list and left what most people did almost as it was."}], feedback: "Membership rose tenfold while alerts went unopened and repairs barely rose."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Default sign-up did far more to lengthen the list than to change what people did."}], feedback: "Membership rose tenfold while alerts went unopened and repairs barely rose."}
     explanation: [{type: paragraph, text: "The list grew because staying took no action; opening and repairing, which do, hardly followed."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2031,14 +2031,14 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "The narrator never managed to make the soup taste the way the mother used to make it."}], feedback: "True for that year, but the text goes on to what came of the trying.", trap: part-only}
         - {id: b, correct: false, content: [{type: paragraph, text: "The narrator’s two aunts did not agree about how the soup had been made."}], feedback: "This is one obstacle and not the point.", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "The narrator has come to think that the new soup is better than the old one."}], feedback: "The daughter asks for it, but the narrator makes no such comparison.", trap: outside-text}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Trying to copy a mother’s soup, the narrator arrived at one that is now the narrator’s."}], feedback: "An added orange and the daughter’s name for the soup show whose it has become."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The narrator set out to copy a mother’s soup and arrived at one that is now the narrator’s."}], feedback: "An added orange and the daughter’s name for the soup show whose it has become."}
     explanation: [{type: paragraph, text: "The copy never succeeded, but along the way it became a new dish that the daughter knows as the narrator’s."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s114
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A rail line added to its app a display of how full each coming train would be. When the next train was shown as a little emptier, riders glanced at the figure and mostly boarded whatever came first, as before. Only when the difference was stark, a packed train now against rows of free seats in four minutes, did many hang back. The line had hoped to spread the crowd gently all day. It got a useful shift on the worst mornings and little otherwise."}]
     stem: [{type: paragraph, text: "According to the text, when did many riders let a train go and wait for the next?"}]
@@ -2091,8 +2091,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-i-01-s117
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On a summer evening a male firefly flashes a pattern peculiar to his species, and a female of his kind, waiting in the grass, answers after a set delay. The code lets partners find each other among several species flashing at once. Its very exactness can be turned against him. Females of certain larger fireflies can produce the replies of other species. A male who sees the right answer at the right interval flies down to it and is eaten. Being careful about the signal does not help him, for the signal is right."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
