@@ -1,6 +1,6 @@
 // The window and its native hooks (ADR 0002 section 3). Linux has export,
-// print, single-instance and the Trainer's commands (ADR 0010 section 3.7);
-// the Android shell (#541) has none of them yet.
+// print and single-instance; the Trainer's commands (ADR 0010 section 3.7) are
+// on Linux and on Android.
 
 #[cfg(target_os = "linux")]
 mod export;
@@ -11,7 +11,7 @@ mod marking_status;
 mod platform;
 #[cfg(target_os = "linux")]
 mod print;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "android"))]
 mod trainer;
 
 #[cfg(target_os = "linux")]
@@ -19,7 +19,6 @@ use tauri::Manager;
 use tauri::{webview::NewWindowResponse, WebviewWindowBuilder};
 
 /// What the Android placeholder page shows, to prove the native bridge works.
-#[cfg(target_os = "android")]
 #[tauri::command]
 fn shell_info() -> String {
     format!("{} {}", std::env::consts::OS, std::env::consts::ARCH)
@@ -36,14 +35,11 @@ pub fn run() {
             let _ = window.set_focus();
         }
     }));
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     let builder = trainer::install(builder);
-    // Tauri keeps only the last invoke handler: the Trainer's stays off Android until #542.
-    #[cfg(target_os = "android")]
-    let builder = builder.invoke_handler(tauri::generate_handler![shell_info]);
     builder
         .setup(|app| {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "android"))]
             trainer::clean_up(app.handle());
             // `create: false` in tauri.conf.json: the hooks attach only at build time.
             let config = app

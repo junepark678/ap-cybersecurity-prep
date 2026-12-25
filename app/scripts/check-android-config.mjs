@@ -1,7 +1,7 @@
 // Freeze for the Android shell (#541): the Tauri overlay, the files committed
-// under src-tauri/gen/android, the placeholder page, the shell's own command and
-// its Android-only permission, the resolved Gradle dependencies and, with --apk,
-// the manifest of built APKs. Restricted marks
+// under src-tauri/gen/android, the placeholder page, the commands the phone's
+// page gets and the permissions that grant them, the resolved Gradle
+// dependencies and, with --apk, the manifest of built APKs. Restricted marks
 // in these files are `apcy guard`'s to refuse, as everywhere under app/.
 //
 // Usage: node scripts/check-android-config.mjs [appDir]
@@ -33,13 +33,30 @@ const OVERLAY = {
   app: { windows: [{ label: 'main', create: false, title: 'Trainer' }] },
 };
 
-/** The shell's own commands on Android: build.rs declares them, this capability alone grants them. */
+/** The Trainer's commands (ADR 0010 section 3.7), the same on Linux and Android. capabilities/main.json grants them on both. */
+export const TRAINER_COMMANDS = [
+  'trainer_private_list',
+  'trainer_private_read',
+  'trainer_private_append',
+  'trainer_private_replace',
+  'trainer_folder_status',
+  'trainer_folder_pick',
+  'trainer_folder_forget',
+  'trainer_folder_list',
+  'trainer_folder_read',
+  'trainer_folder_append',
+  'trainer_folder_replace',
+  'trainer_device_info',
+  'trainer_keep_awake',
+];
+/** The commands only the Android shell has: build.rs declares them, capabilities/android.json alone grants them. */
 export const ANDROID_COMMANDS = ['shell_info'];
+export const permission = name => `allow-${name.replaceAll('_', '-')}`;
 const CAPABILITY = {
   identifier: 'android',
   windows: ['main'],
   platforms: ['android'],
-  permissions: ANDROID_COMMANDS.map(name => `allow-${name.replaceAll('_', '-')}`),
+  permissions: ANDROID_COMMANDS.map(permission),
 };
 
 /** data_extraction_rules.xml: what neither a cloud backup nor a device transfer may copy. */
@@ -51,6 +68,7 @@ export const PROJECT_FILES = [
   'app/.gitignore',
   'app/build.gradle.kts',
   `${MAIN}/AndroidManifest.xml`,
+  `${MAIN}/java/dev/apcyprep/practice/FolderPlugin.kt`,
   `${MAIN}/java/dev/apcyprep/practice/MainActivity.kt`,
   `${MAIN}/res/drawable/ic_launcher_foreground.xml`,
   `${MAIN}/res/mipmap-anydpi-v26/ic_launcher.xml`,
@@ -143,8 +161,14 @@ function checkStub(appDir, csp, errors) {
 function checkCommands(tauriDir, errors) {
   const build = read(join(tauriDir, 'build.rs')).replace(/\/\/.*$/gm, '');
   const declared = /const COMMANDS[^=]*=\s*&\[([^\]]*)\]/.exec(build)?.[1] ?? '';
-  for (const name of ANDROID_COMMANDS) {
+  for (const name of [...TRAINER_COMMANDS, ...ANDROID_COMMANDS]) {
     if (!declared.includes(`"${name}"`)) errors.push(`build.rs: COMMANDS must declare ${name}`);
+  }
+  // A capability without `platforms` applies to Android too.
+  const main = JSON.parse(read(join(tauriDir, 'capabilities', 'main.json')));
+  if (main.platforms !== undefined || !isDeepStrictEqual(main.windows, ['main'])
+    || !TRAINER_COMMANDS.every(name => main.permissions?.includes(permission(name)))) {
+    errors.push('capabilities/main.json: must grant every Trainer command to the main window on every platform');
   }
   const { description, ...capability } = JSON.parse(read(join(tauriDir, 'capabilities', 'android.json')));
   if (!isDeepStrictEqual(capability, CAPABILITY)) {
