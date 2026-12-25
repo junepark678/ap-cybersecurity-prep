@@ -442,7 +442,7 @@ items:
     lo: [2.4.C]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'Between 13:10 and 13:20 a laptop vanished from a studio office. A yard camera shows a laptop bag being carried off at 13:16, and the yard is reached through the store room.'}
+  - {type: paragraph, text: 'Between 13:10 and 13:20 a laptop vanished from a studio office, and at 13:16 a yard camera shows a laptop bag being carried off. The one way from the office to the yard is a store door that needs a badge each time.'}
   - type: log
     rows:
     - {n: 1, text: '13:02 store-door  badge=sberg'}
