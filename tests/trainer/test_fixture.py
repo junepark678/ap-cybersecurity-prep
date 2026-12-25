@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-import runpy
 from pathlib import Path
 from typing import Any
 
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import schema_errors
+from apcy.trainer.compile import compile_packs
 from apcy.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,8 +45,11 @@ def compiled() -> tuple[dict, list[dict], dict[str, dict]]:
 
 
 def test_compiled_output_is_current(tmp_path: Path) -> None:
-    runpy.run_path(str(FIXTURE / "build.py"))["build"](tmp_path)
-    assert files(tmp_path) == files(COMPILED), "run app/e2e/fixtures/trainer/build.py"
+    assert compile_packs(ROOT, tmp_path, FIXTURE).problems == []
+    assert files(tmp_path) == files(COMPILED), (
+        "run `uv run apcy trainer compile --source app/e2e/fixtures/trainer "
+        "-o app/e2e/fixtures/trainer/compiled`"
+    )
 
 
 def test_authored_and_compiled_files_match_their_schemas() -> None:

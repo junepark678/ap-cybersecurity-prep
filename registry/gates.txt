@@ -23,3 +23,5 @@ uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat --re
 uv run apcy council check
 uv run apcy study-bc check --complete
 uv run apcy study-sat check --complete
+uv run apcy trainer skills check
+uv run apcy trainer compile -o build/trainer

@@ -71,7 +71,7 @@ def violations(root: Path) -> list[str]:
             re.IGNORECASE,
         ):
             found.append(f"extracted reference text file: {relative}")
-        if relative.parts[0] == "app":
+        if relative.parts[0] in ("app", "trainer"):  # both are shown in the app
             try:
                 content = path.read_text(encoding="utf-8", errors="replace")
             except OSError:

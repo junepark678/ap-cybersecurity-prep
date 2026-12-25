@@ -85,7 +85,9 @@ SAT_NAMESPACES = tuple(f"sat-{number}" for number in range(1, 6))
 
 
 def categories_of(namespace: str) -> tuple[str, ...]:
-    return BC_CATEGORIES if namespace in BC_NAMESPACES + SAT_NAMESPACES else CATEGORIES
+    # `trainer` covers Calculus BC and SAT Trainer text; `trainer-uN` are Cybersecurity pools.
+    applied = (*BC_NAMESPACES, *SAT_NAMESPACES, "trainer")
+    return BC_CATEGORIES if namespace in applied else CATEGORIES
 
 
 ALLOWED_NETS = tuple(
@@ -418,6 +420,9 @@ def scenario_content(
     if study_only is None:
         for item, data in load_content(content_files(root, errors), root, errors):
             yield item, content_segments(item.kind, data)
+        from apcy.trainer.check import lint_content
+
+        yield from lint_content(root, errors)
         directories = [root / path for path in (*STUDY_PATHS, Path("study/drills/generated"))]
     else:
         directories = [study_only]
@@ -458,35 +463,47 @@ def check_registry(root: Path | None = None, *, study_only: Path | None = None) 
         if item.namespace not in registry.values:
             errors.append(f"{relative}: no namespace {item.namespace} in {REGISTRY}")
             continue
-        for segment in segments:
-            for artifact in harvest(
-                segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
-            ):
-                errors.extend(
-                    ownership_errors(registry, item.namespace, artifact, relative, segment)
-                )
-            text = scan_text(segment.text)
-            for leak in leaks:
-                if leak.namespace == item.namespace:
-                    continue
-                regions = ((0, len(text)),)
-                if leak.code_only and segment.ctx not in (CODE, LOG):
-                    regions = segment.inline_code
-                for match in (
-                    hit
-                    for left, right in regions
-                    for hit in leak.pattern.finditer(text[left:right])
-                ):
-                    errors.append(
-                        where(
-                            relative,
-                            match.group(0),
-                            f"{LEAK_NAMES[leak.category]} belongs to namespace "
-                            f"{leak.namespace}, not {item.namespace}",
-                            segment.field,
-                        )
-                    )
+        errors.extend(
+            segment_ownership(registry, item.namespace, segments, relative, lexicon, leaks)
+        )
     return report(errors)
+
+
+def segment_ownership(
+    registry: Registry,
+    namespace: str,
+    segments: list[Segment],
+    relative: str,
+    lexicon: Lexicon,
+    leaks: list[Leak],
+) -> list[str]:
+    """Artifacts not registered in this namespace, and names another namespace owns."""
+    errors: list[str] = []
+    for segment in segments:
+        for artifact in harvest(
+            segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
+        ):
+            errors.extend(ownership_errors(registry, namespace, artifact, relative, segment))
+        text = scan_text(segment.text)
+        for leak in leaks:
+            if leak.namespace == namespace:
+                continue
+            regions = ((0, len(text)),)
+            if leak.code_only and segment.ctx not in (CODE, LOG):
+                regions = segment.inline_code
+            for match in (
+                hit for left, right in regions for hit in leak.pattern.finditer(text[left:right])
+            ):
+                errors.append(
+                    where(
+                        relative,
+                        match.group(0),
+                        f"{LEAK_NAMES[leak.category]} belongs to namespace "
+                        f"{leak.namespace}, not {namespace}",
+                        segment.field,
+                    )
+                )
+    return errors
 
 
 def ownership_errors(
@@ -590,16 +607,25 @@ def safety(root: Path | None = None, *, study_only: Path | None = None) -> int:
         return report([str(exc)])
     for item, segments in scenario_content(root, errors, study_only):
         relative = posix(item.path, root)
-        for segment in segments:
-            for artifact in harvest(
-                segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
-            ):
-                errors.extend(safety_errors(artifact, relative, segment))
-            for name in denied.findall(scan_text(segment.text)):
-                errors.append(
-                    where(relative, name, "organization is on the real-org denylist", segment.field)
-                )
+        errors.extend(segment_safety(segments, relative, lexicon, denied))
     return report(errors)
+
+
+def segment_safety(
+    segments: list[Segment], relative: str, lexicon: Lexicon, denied: Denylist
+) -> list[str]:
+    """Addresses, domains and organization names that could be real."""
+    errors: list[str] = []
+    for segment in segments:
+        for artifact in harvest(
+            segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
+        ):
+            errors.extend(safety_errors(artifact, relative, segment))
+        for name in denied.findall(scan_text(segment.text)):
+            errors.append(
+                where(relative, name, "organization is on the real-org denylist", segment.field)
+            )
+    return errors
 
 
 # -- style -----------------------------------------------------------------------------------
@@ -671,6 +697,9 @@ def style(root: Path | None = None) -> int:
                 )
         if item.kind == "item" and isinstance(data, dict):
             check_item(data, item.exam_dir, relative, absolutes, production, errors, longest_keys)
+    from apcy.trainer.check import style_errors
+
+    errors.extend(style_errors(root))
     for exam_dir, flags in sorted(longest_keys.items()):
         if sum(flags) * 100 > len(flags) * KEY_LONGEST_LIMIT_PERCENT:
             errors.append(
