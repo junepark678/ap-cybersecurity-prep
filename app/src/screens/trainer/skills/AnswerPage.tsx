@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { classes } from '../../../components/state';
 import { trainerText } from '../../../text/trainer';
+import { packsText } from '../../../text/trainer-packs';
 import { skillsText } from '../../../text/trainer-skills';
+import { isExtra } from '../../../trainer/packs';
 import type { TrainerIndex, TrainerItem } from '../../../trainer/types';
 import { Notice } from '../layout';
 import { dayName } from './days';
@@ -34,6 +36,7 @@ export function AnswerPage({ entry, index, now, openItem, onBack }: {
     notice={failed ? <Notice action={trainerText.tryAgain} onAction={attempt}>{skillsText.openFailed}</Notice> : null}>
     <div class="AnswerPage__about">
       <p class="AnswerPage__verdict"><Verdict ok={entry.ok} /><span>{dayName(entry.t, now)}</span></p>
+      {isExtra(index, answer.item) ? <p class="TrainerSet__extra">{packsText.extra}</p> : null}
       {entry.voided || item === null ? <p>{entry.voided ? skillsText.voided : skillsText.gone}</p>
         : failed ? null : typeof item === 'string' ? <p>{skillsText.opening}</p>
         : item.rev !== answer.rev ? <p>{skillsText.changed}</p> : null}

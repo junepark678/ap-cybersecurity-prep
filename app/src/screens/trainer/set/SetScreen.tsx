@@ -1,10 +1,12 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Dialog } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
+import { packsText } from '../../../text/trainer-packs';
 import { reasonText, setText } from '../../../text/trainer-set';
 import { gradeAnswer } from '../../../trainer/grade';
+import { isExtra } from '../../../trainer/packs';
 import type { SetController, SetView } from '../../../trainer/set';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
@@ -44,7 +46,8 @@ const titleOf = (index: TrainerIndex, { plan, n }: Running): string => plan.mode
 /** The running set (#532): one question at a time with its feedback. */
 export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap, corner }: SetScreenProps) {
   const view = useSetView(sets);
-  const [items] = useState(() => createItems(index, pack));
+  // A new index means new or changed packs, so what was loaded before them is not asked again.
+  const items = useMemo(() => createItems(index, pack), [index]);
   useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' ? view.saved : 'saved', intercept, onLeave);
   const ended = view.phase === 'ended' ? view.plan.set : null;
@@ -55,7 +58,9 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   const skill = index.skills.find(({ id }) => id === view.pick.skill)?.title ?? '';
   return <>
     <Question key={`${view.plan.set} ${view.n}`} view={view} title={titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
-      onFlag={onFlag} onLeave={onLeave} onTrap={onTrap} corner={corner} />
+      extra={isExtra(index, view.pick.item)}
+      // A dropped question may name a trap for a skill that has no sheet to show it on.
+      onFlag={onFlag} onLeave={onLeave} onTrap={index.sheets.some(sheet => sheet.skill === view.pick.skill) ? onTrap : undefined} corner={corner} />
     {guard.asking ? <Dialog class="TrainerAsk" title={setText.leaveUnsaved} closeLabel={setText.stay} onClose={guard.stay}
       actions={<><Button onClick={guard.leave}>{setText.leave}</Button><Button onClick={guard.stay}>{setText.stay}</Button></>}>
       <p>{setText.leaveUnsavedWhy}</p>
@@ -63,33 +68,44 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   </>;
 }
 
+/**
+ * A question that has been on screen stays as it was for as long as that pick is, also when its pack has been taken
+ * from the sync folder or replaced since, and whichever page was visited in between.
+ */
+const seen = new WeakMap<Pick, TrainerItem>();
+
 /** The question of `pick`, or null while its pack loads or when that failed. `missing`: the pack is here and does not hold it. */
 function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: boolean; missing: boolean; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [, setLoaded] = useState(0);
-  const item = items.ready(pick);
+  const item = seen.get(pick) ?? items.ready(pick);
+  if (item) seen.set(pick, item);
   useEffect(() => {
     if (item !== undefined) return undefined;
     let here = true;
     setFailed(false);
     items.load(pick).then(() => { if (here) setLoaded(count => count + 1); }, () => { if (here) setFailed(true); });
     return () => { here = false; };
-  }, [attempt]);
+  }, [attempt, items]);
   return { item: item ?? null, failed, missing: item === null, retry: () => setAttempt(count => count + 1) };
 }
 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap, corner }: {
+function Question({ view, title, sets, items, skill, extra, keys, onFlag, onLeave, onTrap, corner }: {
   view: Running; title: string; sets: SetController; items: Items; skill: string;
+  /** The question came in a dropped pack. */
+  extra: boolean;
   /** False while a dialog takes the keys. */
   keys: boolean;
   onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap']; corner: ComponentChildren;
 }) {
   const { plan, pick, n } = view;
   const { item, failed, missing, retry } = useItem(items, pick);
+  // As it was when the question appeared: its pack may be gone before it is answered.
+  const [marked] = useState(extra);
   const body = useRef<HTMLDivElement>(null);
   const passage = useRef<HTMLElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -211,6 +227,7 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
       <p class="TrainerSet__announcer" role="status">{verdict ? verdictWord(verdict.given, verdict.ok) : loading ? setText.loading : ''}</p>
       {missing ? <p>{setText.missing}</p> : failed ? <p>{setText.loadFailed}</p> : loading ? <p aria-hidden="true">{setText.loading}</p> : null}
       {item ? <>
+        {marked ? <p class="TrainerSet__extra">{packsText.extra}</p> : null}
         <Content item={item} id="stem" blocks={item.stem} />
         {item.answer.kind === 'choice'
           ? <Choices item={item} order={order} selected={selected} locked={locked} verdict={verdict} onChoose={choose} />

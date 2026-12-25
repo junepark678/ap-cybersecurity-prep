@@ -6,7 +6,7 @@ import type { TrainerIndex } from '../trainer/types';
 import { openBackend } from './trainer-host';
 
 const loader = (index: () => Promise<TrainerIndex>): TrainerPackLoader => ({ index, pack: () => Promise.reject(new Error('unused')) });
-const holding = (...ids: string[]) => ({ packs: ids.map(id => ({ id })) }) as TrainerIndex;
+const holding = (...ids: string[]) => ({ packs: ids.map(id => ({ id })), skills: [] as TrainerIndex['skills'] }) as TrainerIndex;
 /** As little of a browser's storage as the log needs. */
 const storage = (values = new Map<string, string>()) => ({
   get length() { return values.size; }, key: (n: number) => [...values.keys()][n] ?? null, getItem: (key: string) => values.get(key) ?? null,
