@@ -16,7 +16,7 @@ from apcy.trainer.template import Printed, plain_text
 
 CLOCK = r"(\d\d:\d\d:\d\d)"
 RULE = re.compile(
-    r".+ alerts when one source tries (\d+) or more different (hosts|ports on one host) "
+    r".+ alerts as soon as one source has tried (\d+) or more different (hosts|ports on one host) "
     rf"(?:within any 60 seconds|from {CLOCK} through {CLOCK})\."
 )
 LINE = re.compile(rf"{CLOCK} (\d+\.\d+\.\d+\.\d+) > ([a-z0-9-]+):(\d+)")

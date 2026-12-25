@@ -219,7 +219,7 @@ def _rule_text(place: str, need: int, rule: str, window: tuple) -> str:
         if window[0] == "fixed"
         else "within any 60 seconds"
     )
-    return f"{place} alerts when one source tries {need} or more {things} {when}."
+    return f"{place} alerts as soon as one source has tried {need} or more {things} {when}."
 
 
 def _setup(rng: Random, level: str) -> tuple[str, int, str, tuple, int]:
@@ -253,6 +253,13 @@ UNDER = {
     "easy": ("repeats", "spread"),
     "medium": ("repeats", "spread"),
     "hard": ("repeats", "scattered", "scattered", "spread"),
+}
+
+
+# What the rule is there to notice.
+SCAN = {
+    "hosts": "One source trying host after host is what a network scan looks like.",
+    "ports": "One source trying port after port on a host is what a port scan looks like.",
 }
 
 
@@ -302,11 +309,12 @@ def _told(lines: list[Line], source: str, need: int, rule: str, window: tuple) -
 
 
 def _trap(lines: list[Line], source: str, need: int, window: tuple, rule: str) -> str | None:
-    """The sheet's trap that alerting on this source would be."""
+    """The slip that alerting on this source would be: the sheet's trap of taking a loud source
+    for the attack, or counting past the window, which the sheet has no trap for."""
     mine = _of(lines, source)
     if _most(mine, window, "lines")[0] >= need:
         return "loud-not-odd"
-    return "half-record" if _most(mine, WHOLE, rule)[0] >= need else None
+    return "window" if _most(mine, WHOLE, rule)[0] >= need else None
 
 
 def _which_sources(rng: Random, level: str) -> Draft:
@@ -354,14 +362,14 @@ def _which_sources(rng: Random, level: str) -> Draft:
             words[said],
             " ".join(told[s] for s in missed),
             False,
-            next(filter(None, traps), None),
+            "loud-not-odd" if "loud-not-odd" in traps else None,
         )
 
     return Draft(
         stem=_stem(place, need, rule, window, lines, SOURCE_QUESTION),
         answer=Choices(tuple(option(said) for said in words)),
         explanation=(
-            "Take one source at a time and count "
+            f"{SCAN[rule]} Take one source at a time and count "
             + ("different hosts" if rule == "hosts" else "different ports on each host")
             + ". "
             + " ".join(told.values())
@@ -378,15 +386,16 @@ NO_ALERT = "It raises no alert"
 
 def _slips(lines: list[Line], need: int, rule: str, window: tuple) -> dict[str, int | None]:
     """When each misreading of the rule has it alert first."""
-    found = {
+    found = {}
+    if rule == "ports":  # first: where this and "lines" agree, no try was a repeat
+        found["anyports"] = _first(lines, need, window, "anyports")
+    found |= {
         "lines": _first(lines, need, window, "lines"),
         "whole": _first(lines, need, WHOLE, rule),
         "merged": _first(lines, need, window, rule, merged=True),
         "more": _first(lines, need + 1, window, rule),
         "end": _closed(lines, need, window, rule),
     }
-    if rule == "ports":
-        found["anyports"] = _first(lines, need, window, "anyports")
     if window == ROLLING:
         found["minute"] = _first(lines, need, ("minute",), rule)
         found["blocks"] = _first(lines, need, ("blocks", lines[0].at), rule)
@@ -402,7 +411,7 @@ SLIP_TOLD = {
     "merged": "This adds the two sources together. The rule counts one source at a time.",
     "anyports": "This counts ports on different hosts together. The rule takes one host.",
     "more": "This waits for more than {need}. “{need} or more” includes {need}.",
-    "end": "This waits for the minute to run out. The rule alerts as soon as the count is reached.",
+    "end": "This is that source’s last try in the minute. The count was reached before it.",
     "minute": "This starts a new count at each clock minute. Any 60 seconds may be taken.",
     "blocks": "This counts in fixed minutes from the first line. Any 60 seconds may be taken.",
     "start": "This leaves out the first second of the window, which “from” includes.",
@@ -472,13 +481,13 @@ def _first_alert(rng: Random, level: str) -> Draft:
     options = [Option(words(key), right, True)]
     for at in wrong:
         slip = by_time[at][0]
-        trap = {"lines": "loud-not-odd", "whole": "half-record"}.get(slip)
+        trap = "loud-not-odd" if slip == "lines" else None
         told = SLIP_TOLD[slip].format(thing=thing, need=need)
         options.append(Option(words(at), told, False, trap))
     return Draft(
         stem=_stem(place, need, rule, window, lines, TIME_QUESTION),
         answer=Choices(tuple(options)),
-        explanation=right,
+        explanation=f"{SCAN[rule]} {right}",
         identity=f"when {need} {rule} {[tuple(line) for line in lines]}",
     )
 
@@ -540,7 +549,7 @@ def _how_many(rng: Random, level: str) -> Draft:
                         "That counts lines. A host tried twice counts once.",
                         "loud-not-odd",
                     ),
-                    (str(whole), "That also counts lines from before the window.", "half-record"),
+                    (str(whole), "That also counts lines from before the window."),
                     (str(merged), "That also counts the other source's hosts."),
                     (str(len(_of(lines, asked))), "That counts every line of this source."),
                 ],
