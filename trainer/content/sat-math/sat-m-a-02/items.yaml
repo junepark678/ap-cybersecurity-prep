@@ -15,9 +15,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: 'The height of a sapling that grows 3 centimeters every week'}], feedback: 'The same amount is added in each equal stretch of time, which is what a linear function does.'}
-        - {id: b, correct: false, content: [{type: paragraph, text: 'The number of bacteria in a dish, which doubles every hour'}], trap: rate-start, feedback: 'The amount added each hour keeps growing with the size of the colony, so the rate is not constant.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'The value of a car that loses 15 percent of its value every year'}], trap: rate-start, feedback: '15 percent of a smaller value is a smaller amount, so the drop is not the same each year.'}
-        - {id: d, correct: false, content: [{type: paragraph, text: 'The area of a square whose side grows 2 centimeters every minute'}], trap: input-output, feedback: 'The side is linear, but the area is the side squared, which grows faster and faster.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The number of bacteria in a dish, which doubles every hour'}], feedback: 'The amount added each hour keeps growing with the size of the colony, so the rate is not constant.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The value of a car that loses 15 percent of its value every year'}], feedback: '15 percent of a smaller value is a smaller amount, so the drop is not the same each year.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The area of a square whose side grows 2 centimeters every minute'}], feedback: 'The side is linear, but the area is the side squared, which grows faster and faster.'}
     explanation:
       - type: paragraph
         text: 'A linear function changes by the same amount over every step of the same length. Only the sapling does: 3 centimeters each week.'
@@ -32,7 +32,7 @@ items:
     stem:
       - type: figure
         src: figures/falling-line.svg
-        sha256: cf8f063cb2bd1882841d690f838def5e1f87ad8cffec3efdb8a13f4803283b96
+        sha256: 228cf54931283fc5eb1b0ccb679717a1ad8bd8c33607b63476e550f2a5451158
         alt: 'A straight line in the xy-plane that falls from left to right.'
         long_description: 'The horizontal axis runs from −2 to 6 and the vertical axis from −2 to 8. A straight line falls from upper left to lower right through (0, 6), (1, 4), (2, 2) and (3, 0).'
         caption: 'The graph of y = f(x).'
@@ -135,3 +135,33 @@ items:
         text: 'The sum is 13.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_02:s05'}
+  - id: sat-m-a-02-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/shifted-line.svg
+        sha256: 9295f837a94382cd06de79095f2f7e8e5f0a4de0dabc79e5ff090f34be94a1ee
+        alt: 'A straight line in the xy-plane that falls from left to right.'
+        long_description: 'The horizontal axis runs from −4 to 8 and the vertical axis from −6 to 10. A straight line, labeled y = f(x + 4), falls from upper left to lower right through (0, 7) and (2, 4).'
+        caption: 'The graph of y = f(x + 4).'
+      - type: paragraph
+        text: 'The function \(f\) is linear. What is the value of \(f(0)\)?'
+    answer:
+      kind: numeric
+      accept: ['13']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '7', trap: input-output, feedback: 'This is the shown graph at x = 0, which is f(4), not f(0).'}
+        - {value: '1', trap: lost-sign, feedback: 'The shift was taken the other way. f(0) needs x + 4 = 0, so x = -4.'}
+        - {value: '3', trap: partial-step, feedback: 'The shift of 4 is in the input, so it is multiplied by the slope before it changes the value.'}
+    explanation:
+      - type: paragraph
+        text: 'The shown graph is y = f(x + 4). Its value is f(0) where \(x + 4 = 0\), that is at \(x = -4\). From (0, 7) and (2, 4) the slope is \(-\frac{3}{2}\), so the line at \(x = -4\) is at \(7 + 6 = 13\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_02:s06'}

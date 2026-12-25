@@ -3,8 +3,20 @@ r"""Linear functions.
 ``t1`` works with a function's rule: a value, the input for a value, or the rule for a story
 (easy); a value from two others, the rule for a table, or the change over a step (medium); a
 shifted input, or a rule pinned by a value and a difference (hard). ``t2`` reads what a function
-says: the meaning of a number and the y-intercept (easy), the x-intercept and a value in a story
-(medium), a shifted graph and two functions that meet (hard).
+says: the meaning of a number, an intercept, or an amount after a time (easy); the x-intercept or
+the time for an amount (medium); a graph shifted sideways, a function given by two of its values,
+or a rule from a step and one value (hard).
+
+Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
+
+* ``_shifted_input``: putting the asked number in for x fails, because f takes x + h.
+* ``_conditions``: the difference is not the slope and the given value is not the start.
+* ``_shifted_graph``: a sideways shift moves the y-intercept by the slope times the shift, not by
+  the shift, and a shift to the right subtracts inside f.
+* ``_two_functions``: g is given by two values, neither at 0, so its rule has to be built before
+  the two can be set equal.
+* ``_step_rule``: reading the added number as the slope and the given value as the constant both
+  fail.
 
 ``draw`` starts from the slope and the value asked for. The solvers read the print: a rule is
 evaluated at chosen points, a story's numbers are counted through one step at a time, and each
@@ -18,7 +30,7 @@ from collections.abc import Callable
 from fractions import Fraction
 from random import Random
 
-from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -134,58 +146,68 @@ def _input_for(rng: Random) -> Draft:
 
 
 # (the opening, the quantity asked for, the function's name, its variable, what it counts,
-# whether the amount rises, the range of the start, the range of the rate)
+# whether the amount rises, the range of the start, the range of the rate). The two ranges overlap,
+# so the rate is the larger number about as often as the smaller one.
 STORIES = (
     (
-        "A pool holds {s} gallons of water, and more is pumped in at {r} gallons per minute.",
-        "the number of gallons of water in the pool",
-        "V",
-        "t",
-        "minutes",
-        True,
-        (100, 900),
-        (5, 40),
-    ),
-    (
-        "A candle is {s} centimeters tall when it is lit, and it burns down {r} centimeters "
-        "each hour.",
-        "the height of the candle, in centimeters,",
-        "L",
-        "t",
-        "hours",
-        False,
-        (18, 40),
-        (2, 5),
-    ),
-    (
-        "A jar has {s} coins in it, and {r} coins are added each week.",
-        "the number of coins in the jar",
+        "A shelf holds {s} books, and {r} books are added each week.",
+        "the number of books on the shelf",
         "N",
         "w",
         "weeks",
         True,
-        (5, 90),
-        (3, 25),
+        (4, 30),
+        (4, 30),
     ),
     (
-        "A phone battery is at {s} percent and loses {r} percent each hour.",
-        "the battery level, in percent,",
-        "B",
-        "h",
-        "hours",
-        False,
-        (55, 98),
-        (3, 12),
+        "A jar has {s} coins in it, and {r} coins are added each day.",
+        "the number of coins in the jar",
+        "C",
+        "d",
+        "days",
+        True,
+        (5, 40),
+        (5, 40),
     ),
     (
-        "A hiker starts {s} meters above sea level and climbs {r} meters each minute.",
-        "the height of the hiker above sea level, in meters,",
-        "E",
+        "A climber starts {s} meters above a ledge and goes up {r} meters each minute.",
+        "the height of the climber above the ledge, in meters,",
+        "H",
         "m",
         "minutes",
         True,
-        (120, 900),
-        (4, 30),
+        (3, 20),
+        (3, 20),
+    ),
+    (
+        "The temperature is {s} degrees Celsius at noon and falls {r} degrees each hour.",
+        "the temperature, in degrees Celsius,",
+        "T",
+        "h",
+        "hours",
+        False,
+        (2, 9),
+        (2, 9),
+    ),
+    (
+        "A drone is {s} meters above the rim of a canyon and descends {r} meters each second.",
+        "the height of the drone above the rim, in meters,",
+        "R",
+        "t",
+        "seconds",
+        False,
+        (4, 20),
+        (4, 20),
+    ),
+    (
+        "A balloon is {s} meters above the roof of a tower and sinks {r} meters each second.",
+        "the height of the balloon above the roof, in meters,",
+        "B",
+        "t",
+        "seconds",
+        False,
+        (3, 18),
+        (3, 18),
     ),
 )
 
@@ -199,105 +221,42 @@ def _which_function(rng: Random) -> Draft:
     def rule(body: str) -> str:
         return f"{name}({var}) = {body}"
 
-    if rising:
-        key = rule(f"{r}{var} + {s}")
-        why = "The rate multiplies the time, and the starting amount is added once."
-        mistakes = [
-            (
-                rule(f"{s}{var} + {r}"),
-                f"Here {s} is gained again and again. It is only the starting amount.",
-                "rate-start",
-            ),
-            (
-                rule(f"{r}{var} - {s}"),
-                f"The starting amount is already there, so {s} is added.",
-                "lost-sign",
-            ),
-            (
-                rule(rf"\left({r} + {s}\right){var}"),
-                f"This makes the starting {s} arrive again with every one of the {units}.",
-                "rate-start",
-            ),
-            (
-                rule(f"{r}{var}"),
-                f"The starting {s} was left out: at time 0 this gives nothing.",
-                "partial-step",
-            ),
-            (
-                rule(rf"{r}\left({var} + {s}\right)"),
-                f"This multiplies the starting amount by {r} as well.",
-                "rate-start",
-            ),
-            (
-                rule(f"{var} + {s}"),
-                f"This adds 1 for each unit of time, not {r}.",
-                "partial-step",
-            ),
-            (
-                rule(f"{s}{var} - {r}"),
-                f"{s} and {r} have changed places, and the {r} is taken off instead of added.",
-                "rate-start",
-            ),
-            (
-                rule(rf"{s}\left({var} + {r}\right)"),
-                f"This gains {s} in each unit of time. {s} is what there is at the start.",
-                "rate-start",
-            ),
-        ]
-    else:
-        key = rule(f"{s} - {r}{var}")
-        why = "Start with the first amount and take off the rate for each unit of time."
-        mistakes = [
-            (
-                rule(f"{r} - {s}{var}"),
-                f"Here {r} is the start and {s} is lost each time. They are the other way round.",
-                "rate-start",
-            ),
-            (
-                rule(f"{s} + {r}{var}"),
-                "The amount goes down, so the rate is taken away.",
-                "lost-sign",
-            ),
-            (
-                rule(rf"\left({s} - {r}\right){var}"),
-                f"This gives nothing at the start, when there should be {s}.",
-                "rate-start",
-            ),
-            (
-                rule(f"{r}{var} - {s}"),
-                "The two terms are the wrong way round: this starts below zero.",
-                "lost-sign",
-            ),
-            (rule(f"{s} - {var}"), f"This takes 1 for each unit of time, not {r}.", "partial-step"),
-            (
-                rule(rf"{s} - {r}\left({var} + 1\right)"),
-                "This has already taken one unit of time off at the start.",
-                "partial-step",
-            ),
-            (
-                rule(f"{r} + {s}{var}"),
-                f"This starts at {r} and gains {s}. It should start at {s} and lose {r}.",
-                "rate-start",
-            ),
-            (
-                rule(f"{s}{var} - {r}"),
-                f"{s} is the starting amount, so it does not multiply the time.",
-                "rate-start",
-            ),
-        ]
+    exchanged = f"{s} is the amount at the start and {r} is the rate, so they are exchanged here."
+    direction = (
+        "The amount goes up, so the term with the variable is added."
+        if rising
+        else "The amount goes down, so the term with the variable is taken away."
+    )
+    rules = {
+        (True, False): rule(f"{r}{var} + {s}"),
+        (True, True): rule(f"{s}{var} + {r}"),
+        (False, False): rule(f"{s} - {r}{var}"),
+        (False, True): rule(f"{r} - {s}{var}"),
+    }
+    options = []
+    for (up, swapped), text in rules.items():
+        if up == rising and not swapped:
+            why = "The rate multiplies the time, and the starting amount stands alone."
+            options.append(Option(c.shown(text), why, True))
+        elif up == rising:
+            options.append(Option(c.shown(text), exchanged, trap="rate-start"))
+        elif not swapped:
+            options.append(Option(c.shown(text), direction, trap="lost-sign"))
+        else:
+            options.append(Option(c.shown(text), f"{direction} {exchanged}", trap="lost-sign"))
     return Draft(
         stem=[
             paragraph(opening.format(s=s, r=r)),
             paragraph(rf"The function \({name}\) gives {asked} after \({var}\) {units}."),
             paragraph("Which equation defines this function?"),
         ],
-        answer=distract.choices(key, mistakes, why=why, show=c.shown, rng=rng),
+        answer=Choices(tuple(options)),
         explanation=[
             paragraph(
                 f"At the start the amount is {s}, and it {'rises' if rising else 'falls'} by {r} "
                 "for each unit of time:"
             ),
-            math(key, display=True),
+            math(rules[rising, False], display=True),
         ],
         identity=f"story {name} {s} {r}",
     )
@@ -352,44 +311,48 @@ def _two_values(rng: Random) -> Draft:
     )
 
 
+def _table_numbers(rng: Random) -> tuple:
+    """A table's numbers and the wrong slope. Which number of each pair is the smaller one is
+    drawn first, so that the sizes say nothing."""
+    smaller_slope, smaller_constant = rng.random() < 0.5, rng.random() < 0.5
+    for _ in range(500):
+        m, b = c.nonzero(rng, -8, 8), c.nonzero(rng, -24, 24)
+        x0, step = rng.randint(1, 4), rng.randint(2, 4)
+        first, wide = m * x0 + b, m * step
+        if abs(m) < 2 or step == abs(m) or not first or abs(b) == abs(first):
+            continue
+        others = (
+            (wide, f"The change in f is {wide} for every {step} units of x, so divide by {step}."),
+            (step, f"{step} is how far x moves between rows. Divide the change in f by it."),
+        )
+        fitting = [row for row in others if (abs(m) < abs(row[0])) == smaller_slope]
+        if fitting and (abs(b) < abs(first)) == smaller_constant:
+            return m, b, x0, step, first, *rng.choice(fitting)
+    raise Reject("the drawn order")
+
+
 def _table_function(rng: Random) -> Draft:
-    m, b = c.nonzero(rng, -8, 8), c.nonzero(rng, -12, 12)
-    x0, step = rng.randint(1, 4), rng.randint(2, 4)
+    m, b, x0, step, first, other, slip = _table_numbers(rng)
     inputs = [x0 + step * i for i in range(3)]
-    first = m * x0 + b
-    if abs(m) < 2 or step == m or not first or first == b:
-        raise Reject("a slope and a start that show")
     wide = m * step
     start = f"{first} is f({x0}), not the value at 0."
-    change = f"The change in f is {wide} for every {step} units of x, so divide."
-    across = f"{step} is how far x moves between rows. Divide the change in f by it."
-    turned = "The slope is upside down: it is the change in f over the change in x."
 
-    def rule(slope, constant: int) -> str:
-        return _rule("f", slope, constant)
+    def option(slope, constant: int, feedback: str, correct=False, trap=None) -> Option:
+        return Option(c.shown(_rule("f", slope, constant)), feedback, correct, trap)
 
-    mistakes = [
-        (rule(wide, b), change, "partial-step"),
-        (rule(m, first), start, "rate-start"),
-        (rule(wide, first), f"{change} Also, {start}", "partial-step"),
-        (rule(step, b), across, "partial-step"),
-        (rule(step, first), f"{across} Also, {start}", "partial-step"),
-        (rule(-m, b), "The sign of the slope is turned round.", "lost-sign"),
-        (rule(Fraction(1, m), b), turned, "input-output"),
-        (rule(Fraction(1, m), first), f"{turned} Also, {start}", "input-output"),
-    ]
     return Draft(
         stem=[
             paragraph(r"The table gives values of the linear function \(f\)."),
             table([r"\(x\)", r"\(f(x)\)"], [[rf"\({x}\)", rf"\({m * x + b}\)"] for x in inputs]),
             paragraph(r"Which equation defines \(f\)?"),
         ],
-        answer=distract.choices(
-            rule(m, b),
-            mistakes,
-            why="Every row of the table fits this rule.",
-            show=c.shown,
-            rng=rng,
+        answer=Choices(
+            (
+                option(m, b, "Every row of the table fits this rule.", True),
+                option(m, first, start, trap="rate-start"),
+                option(other, b, slip, trap="input-output"),
+                option(other, first, f"{slip} Also, {start}", trap="input-output"),
+            )
         ),
         explanation=[
             paragraph(
@@ -543,19 +506,24 @@ def draw_rule(rng: Random, level: str) -> Draft:
 
 # -- t2, easy ----------------------------------------------------------------------
 
-# (the sentence, then the wordings: the rate, the start, the time to reach zero, one unit in)
+# (the sentence, the function, the unit of time, then the wordings: the rate, the start, the time
+# to reach zero, one unit in)
 MEANINGS = (
     (
-        r"The function \(V(t) = {s} - {r}t\) gives the number of liters of water left in a tank "
-        r"\(t\) minutes after a drain is opened.",
-        "Each minute, the amount of water in the tank drops by {n} liters.",
-        "The tank starts with {n} liters of water in it.",
-        "The tank is empty {n} minutes after the drain is opened.",
-        "It holds {n} liters after 1 minute.",
+        r"The function \(P(h) = {s} - {r}h\) gives the number of pages a reader has left in a book "
+        r"\(h\) hours after starting it.",
+        "P",
+        "hour",
+        "Each hour, the reader gets through {n} pages.",
+        "The book has {n} pages left when the reader starts.",
+        "The reader finishes the book {n} hours after starting.",
+        "The reader has {n} pages left after 1 hour.",
     ),
     (
         r"The function \(L(t) = {s} - {r}t\) gives the height, in millimeters, of a candle \(t\) "
         r"hours after it is lit.",
+        "L",
+        "hour",
         "The candle gets {n} millimeters shorter each hour that it burns.",
         "The candle is {n} millimeters tall at the moment that it is lit.",
         "The candle burns out in {n} hours.",
@@ -564,6 +532,8 @@ MEANINGS = (
     (
         r"The function \(C(d) = {s} - {r}d\) gives the number of cans of food left on a shelf "
         r"\(d\) days after it is filled.",
+        "C",
+        "day",
         "Each day, {n} cans are taken away.",
         "The shelf has {n} cans on it when it is first filled.",
         "The shelf is empty {n} days after it is filled.",
@@ -572,101 +542,165 @@ MEANINGS = (
     (
         r"The function \(D(h) = {s} - {r}h\) gives the distance, in miles, that a bus still has "
         r"to travel \(h\) hours after it leaves.",
+        "D",
+        "hour",
         "Each hour, the bus gets {n} miles closer to the end of its trip.",
         "The whole trip is {n} miles long.",
         "The bus finishes its trip {n} hours after it leaves.",
         "The bus has {n} miles still to go 1 hour after it leaves.",
     ),
 )
+MEANT = r"What is the best interpretation of the number {n} in this function?"
+STATED = r"In this context, what does \({name}({at}) = {value}\) mean?"
 
 
 def _meaning(rng: Random) -> Draft:
     index = rng.randrange(len(MEANINGS))
-    sentence, *wordings = MEANINGS[index]
+    sentence, name, unit, *wordings = MEANINGS[index]
     r, whole = rng.randint(3, 25), rng.randint(6, 30)
     s = r * whole
-    rate = rng.random() < 0.5
-    n = r if rate else s
-    if whole == r:
-        raise Reject("the amount is gone after as many units as it loses in one")
-    feedback = (
-        "The number beside the variable is the change in one unit of time.",
-        "The constant is the value when the time is 0.",
-        "The amount reaches zero when the whole expression is 0, not at this number.",
-        f"After 1 unit of time the value is {s} - {r} = {s - r}, not this number.",
-    )
-    key = 0 if rate else 1
-    traps = ("rate-start", "rate-start", "input-output", "partial-step")
-    return Draft(
-        stem=[
-            paragraph(sentence.format(s=s, r=r)),
-            paragraph(f"What is the best interpretation of the number {n} in this function?"),
-        ],
-        answer=Choices(
-            tuple(
-                Option(
-                    [paragraph(words.format(n=n))],
-                    feedback[i],
-                    i == key,
-                    None if i == key else traps[i],
-                )
-                for i, words in enumerate(wordings)
-            )
+    if whole in (r, s - r):
+        raise Reject("two readings of one number")
+    key = rng.randrange(4)
+    n = (r, s, whole, s - r)[key]
+    asked = (
+        MEANT.format(n=n),
+        MEANT.format(n=n),
+        STATED.format(name=name, at=whole, value=0),
+        STATED.format(name=name, at=1, value=s - r),
+    )[key]
+    truths = (
+        (f"The number beside the variable, {r}, is the change in one {unit}.", "rate-start"),
+        (f"The value at time 0 is the constant, {s}.", "rate-start"),
+        (
+            f"The value reaches zero after {whole} {unit}s, since {r} x {whole} = {s}.",
+            "input-output",
         ),
-        explanation=[
-            paragraph(
-                f"{r} multiplies the time, so it is the amount lost in each unit of time."
-                if rate
-                else f"At time 0 the term with {r} is zero, so {s} is the amount at the start."
+        (f"After 1 {unit} the value is {s} - {r} = {s - r}.", "partial-step"),
+    )
+    options = []
+    for i, words in enumerate(wordings):
+        truth, trap = truths[i]
+        feedback = truth if i == key else f"{truth} So this is not true of {n}."
+        options.append(
+            Option(
+                [paragraph(words.format(n=n))],
+                feedback,
+                i == key,
+                None if i == key else trap,
             )
-        ],
-        identity=f"meaning {index} {s} {r} {rate}",
+        )
+    return Draft(
+        stem=[paragraph(sentence.format(s=s, r=r)), paragraph(asked)],
+        answer=Choices(tuple(options)),
+        explanation=[paragraph(truths[key][0])],
+        identity=f"meaning {index} {s} {r} {key}",
     )
 
 
 def _intercept_point(rng: Random) -> Draft:
-    m, b = c.nonzero(rng, -12, 12), c.nonzero(rng, -12, 12)
-    if abs(m) == 1 or abs(b) == 1 or abs(m) == abs(b):
+    """The same four points serve both questions, so each is the key as often as the others."""
+    steep = c.nonzero(rng, -6, 6)
+    if abs(steep) == 1:
+        raise Reject("a slope that shows")
+    if rng.random() < 0.5:  # the value at 0 is the larger number
+        m, x0 = steep, c.nonzero(rng, -9, 9)
+    else:
+        m, x0 = Fraction(1, steep), steep * c.nonzero(rng, -5, 5)
+    b = int(-m * x0)
+    if abs(x0) == 1 or abs(b) == 1 or abs(b) == abs(x0):
         raise Reject("four different points")
-
-    def option(x: int, y: int, feedback: str, correct=False, trap=None) -> Option:
-        return Option(c.shown(_point(x, y)), feedback, correct, trap)
-
+    axis = rng.choice("xy")
+    key = (x0, 0) if axis == "x" else (0, b)
+    said = {
+        (x0, 0): ("The graph meets the x-axis where f(x) = 0.", "input-output"),
+        (0, x0): (f"{x0} is where f(x) = 0, so it goes on the x-axis.", "input-output"),
+        (0, b): ("The graph meets the y-axis where x = 0.", "input-output"),
+        (b, 0): (f"{b} is f(0), so it goes on the y-axis.", "input-output"),
+    }
+    options = []
+    for point, (words, trap) in said.items():
+        correct = point == key
+        feedback = words
+        if not correct and (point[1] == 0) != (axis == "x"):
+            feedback = f"{words} The {axis}-intercept is asked."
+        options.append(
+            Option(c.shown(_point(*point)), feedback, correct, None if correct else trap)
+        )
     return Draft(
         stem=[
             paragraph(_defined(_rule("f", m, b))),
-            paragraph(r"In the xy-plane, what is the y-intercept of the graph of \(y = f(x)\)?"),
+            paragraph(
+                rf"In the xy-plane, what is the {axis}-intercept of the graph of \(y = f(x)\)?"
+            ),
         ],
-        answer=Choices(
-            (
-                option(0, b, "On the y-axis x is 0, and f(0) is the constant.", True),
-                option(
-                    b,
-                    0,
-                    "The coordinates are exchanged: on the y-axis x is 0.",
-                    False,
-                    "input-output",
-                ),
-                option(
-                    0,
-                    m,
-                    f"{m} is the slope of the line, not its value at x = 0.",
-                    False,
-                    "rate-start",
-                ),
-                option(
-                    m,
-                    0,
-                    "This puts the slope on the x-axis. The y-intercept has x = 0.",
-                    False,
-                    "rate-start",
-                ),
-            )
+        answer=Choices(tuple(options)),
+        explanation=[
+            paragraph(rf"The graph meets the y-axis where \(x = 0\), and \(f(0) = {b}\)."),
+            paragraph(rf"It meets the x-axis where \(f(x) = 0\), at \(x = {x0}\)."),
+        ],
+        identity=f"intercept {m} {x0} {axis}",
+    )
+
+
+# (the story, the unit of time, which way, the sentence that names a later amount)
+AMOUNTS = (
+    (
+        "A warehouse has {s} boxes and ships {r} of them each hour.",
+        "hours",
+        -1,
+        "Later, {v} boxes are left.",
+    ),
+    (
+        "A channel has {s} followers and gains {r} more each hour.",
+        "hours",
+        1,
+        "Later, the channel has {v} followers.",
+    ),
+    (
+        "A machine has made {s} labels and prints {r} more each minute.",
+        "minutes",
+        1,
+        "Later, it has made {v} labels in all.",
+    ),
+    (
+        "A crate holds {s} apples, and a packer takes out {r} of them each minute.",
+        "minutes",
+        -1,
+        "Later, {v} apples are left.",
+    ),
+)
+
+
+def _amounts(rng: Random) -> tuple:
+    story, unit, way, later = rng.choice(AMOUNTS)
+    r, n = rng.randint(4, 18), rng.randint(6, 25)
+    s = rng.randint(8, 40) * 10
+    v = s + way * r * n
+    if v <= 0 or v > 990:
+        raise Reject("an amount that is left")
+    return story.format(s=s, r=r), unit, way, later.format(v=v), s, r, n, v
+
+
+def _story_after(rng: Random) -> Draft:
+    story, unit, way, _, s, r, n, v = _amounts(rng)
+    return Draft(
+        stem=[paragraph(story), paragraph(f"How many are there after {n} {unit}?")],
+        answer=c.typed(
+            v,
+            [
+                (r * n, f"This is the change alone. Start from {s}.", "rate-start"),
+                (s - way * r * n, "The change went the wrong way.", "lost-sign"),
+                (s + way * r, "This is the amount after just one unit of time.", "partial-step"),
+            ],
         ),
         explanation=[
-            paragraph(rf"The graph meets the y-axis where \(x = 0\), and \(f(0) = {b}\).")
+            paragraph(
+                f"Start with {s} and {'add' if way > 0 else 'take off'} {r} for each of the {n} "
+                f"{unit}:"
+            ),
+            math(f"{s} {'+' if way > 0 else '-'} {r} \\cdot {n} = {v}", display=True),
         ],
-        identity=f"intercept {m} {b}",
     )
 
 
@@ -702,84 +736,38 @@ def _zero(rng: Random) -> Draft:
     )
 
 
-# (the story, the question for the time, the question for the amount, which way, the time unit)
-AMOUNTS = (
-    (
-        "A tank holds {s} liters of water and drains at a steady {r} liters per minute.",
-        "After how many minutes are {v} liters left?",
-        "How many liters are left after {n} minutes?",
-        -1,
-        "minutes",
-    ),
-    (
-        "A printer has {s} sheets of paper loaded and uses {r} sheets per minute.",
-        "After how many minutes are {v} sheets left?",
-        "How many sheets are left after {n} minutes?",
-        -1,
-        "minutes",
-    ),
-    (
-        "A diver is {s} feet below the surface and goes {r} feet deeper each minute.",
-        "After how many minutes is the diver {v} feet below the surface?",
-        "How many feet below the surface is the diver after {n} minutes?",
-        1,
-        "minutes",
-    ),
-    (
-        "A club has raised ${s} and raises ${r} more each week.",
-        "After how many weeks has the club raised ${v} in all?",
-        "How many dollars has the club raised in all after {n} weeks?",
-        1,
-        "weeks",
-    ),
-)
-
-
-def _story_value(rng: Random) -> Draft:
-    story, when, amount, way, unit = rng.choice(AMOUNTS)
-    r, n = rng.randint(4, 18), rng.randint(6, 25)
-    s = rng.randint(8, 40) * 10
-    v = s + way * r * n
-    if v <= 0 or v > 990:
-        raise Reject("an amount that is left")
-    timed = rng.random() < 0.5
-    if timed:
-        line, key = when.format(v=v), Fraction(n)
-        slips = [
-            (
-                Fraction(v, r),
-                f"The starting {s} was left out: only the change takes time.",
-                "rate-start",
-            ),
-            (
-                Fraction(v + s, r),
-                "The starting amount was added where the difference is needed.",
-                "lost-sign",
-            ),
-            (abs(v - s), f"This is the change. Divide it by {r} to get the time.", "partial-step"),
-        ]
-        why = [
+def _story_when(rng: Random) -> Draft:
+    story, unit, _, later, s, r, n, v = _amounts(rng)
+    return Draft(
+        stem=[
+            paragraph(story),
+            paragraph(later),
+            paragraph(f"After how many {unit} is that?"),
+        ],
+        answer=c.typed(
+            n,
+            [
+                (
+                    Fraction(v, r),
+                    f"The starting {s} was left out: only the change takes time.",
+                    "rate-start",
+                ),
+                (
+                    Fraction(v + s, r),
+                    "The starting amount was added where the difference is needed.",
+                    "lost-sign",
+                ),
+                (
+                    abs(v - s),
+                    f"This is the change. Divide it by {r} to get the time.",
+                    "partial-step",
+                ),
+            ],
+        ),
+        explanation=[
             paragraph(f"The amount changes by {r} each time, from {s} to {v}:"),
             math(rf"\frac{{{abs(v - s)}}}{{{r}}} = {n}", display=True),
-        ]
-    else:
-        line, key = amount.format(n=n), Fraction(v)
-        slips = [
-            (r * n, f"This is the change alone. Start from {s}.", "rate-start"),
-            (s - way * r * n, "The change went the wrong way.", "lost-sign"),
-            (s + way * r, "This is the amount after just one unit of time.", "partial-step"),
-        ]
-        why = [
-            paragraph(
-                f"Start with {s} and {'add' if way > 0 else 'take off'} {r} for each of the {n} "
-                f"{unit}:"
-            ),
-            math(f"{s} {'+' if way > 0 else '-'} {r} \\cdot {n} = {v}", display=True),
-        ]
-    return Draft(
-        stem=[paragraph(story.format(s=s, r=r)), paragraph(line)],
-        answer=c.typed(key, slips),
-        explanation=why,
+        ],
     )
 
 
@@ -789,72 +777,51 @@ def _story_value(rng: Random) -> Draft:
 def _shifted_graph(rng: Random) -> Draft:
     m, b = c.nonzero(rng, -7, 7), c.nonzero(rng, -20, 20)
     k = rng.randint(2, 9)
-    way = rng.choice(("up", "down", "left", "right"))
+    way = rng.choice(("left", "right"))
     if abs(m) == 1 or abs(b) == k:
         raise Reject("a shift that shows")
     opening = (
         rf"{_defined(_rule('f', m, b))} The graph of \(y = g(x)\) in the xy-plane is the graph of "
         rf"\(y = f(x)\) shifted {way} {k} units."
     )
-    if way in ("up", "down"):
-        move = k if way == "up" else -k
-        key = Fraction(-(b + move), m)
-        if not b + move or key.denominator > 5:
-            raise Reject("a crossing that can be typed")
-        line = r"What is the x-coordinate of the x-intercept of the graph of \(y = g(x)\)?"
-        slips = [
-            (
-                Fraction(-b, m) + move,
-                f"The graph moved {way}, which does not slide the x-intercept by {k}.",
-                "partial-step",
-            ),
-            (Fraction(-(b - move), m), f"The shift {way} was taken the other way.", "lost-sign"),
-            (b + move, "This is where the new graph meets the y-axis.", "input-output"),
-        ]
-        why = [
-            paragraph(f"Shifting {way} changes the constant:"),
-            math(_rule("g", m, b + move), display=True),
-            math(f"{mathwrite.linear(m, b + move)} = 0", display=True),
-            math(f"x = {mathwrite.number(key)}", display=True),
-        ]
-    else:
-        move = k if way == "right" else -k
-        key = Fraction(b - m * move)
-        inner = f"x {_signed(-move)}"
-        line = r"What is the y-coordinate of the y-intercept of the graph of \(y = g(x)\)?"
-        slips = [
-            (b + m * move, f"The shift {way} was taken the other way.", "lost-sign"),
-            (
-                b - move,
-                "The shift changes the input, so it is multiplied by the slope.",
-                "partial-step",
-            ),
-            (b, f"A shift {way} moves the point where the graph meets the y-axis.", "rate-start"),
-        ]
-        why = [
-            paragraph(rf"Shifting {way} means \(g(x) = f({inner})\), so \(g(0) = f({-move})\):"),
-            math(f"{m} \\cdot {c.paren(-move)} {_signed(b)} = {mathwrite.number(key)}", True),
-        ]
+    move = k if way == "right" else -k
+    key = Fraction(b - m * move)
+    inner = f"x {_signed(-move)}"
+    line = r"What is the y-coordinate of the y-intercept of the graph of \(y = g(x)\)?"
+    slips = [
+        (b + m * move, f"The shift {way} was taken the other way.", "lost-sign"),
+        (
+            b - move,
+            "The shift changes the input, so it is multiplied by the slope.",
+            "partial-step",
+        ),
+        (b, f"A shift {way} moves the point where the graph meets the y-axis.", "rate-start"),
+    ]
     return Draft(
         stem=[paragraph(opening), paragraph(line)],
         answer=c.typed(key, slips),
-        explanation=why,
+        explanation=[
+            paragraph(rf"Shifting {way} means \(g(x) = f({inner})\), so \(g(0) = f({-move})\):"),
+            math(f"{m} \\cdot {c.paren(-move)} {_signed(b)} = {mathwrite.number(key)}", True),
+        ],
     )
 
 
 def _two_functions(rng: Random) -> Draft:
     a, n = c.nonzero(rng, 2, 9), c.nonzero(rng, -6, 7)
     b, x = c.nonzero(rng, -12, 20), rng.randint(2, 12)
-    q = rng.randint(2, 6)
-    p = b + (a - n) * x
-    r = p + n * q
-    if a == n or abs(n) == 1 or a + n == 0 or not p or not r or q == x or abs(p) > 90:
+    p, q = sorted(rng.sample([v for v in range(-5, 10) if v], 2))
+    start = b + (a - n) * x  # g(0)
+    first, second = start + n * p, start + n * q
+    if a == n or abs(n) == 1 or a + n == 0 or not first or not second or q - p < 2:
         raise Reject("two lines that meet once")
+    if x in (p, q) or abs(start) > 90:
+        raise Reject("values that stay apart")
     return Draft(
         stem=[
             paragraph(
-                rf"{_defined(_rule('f', a, b))} The function \(g\) is linear, with \(g(0) = {p}\) "
-                rf"and \(g({q}) = {r}\)."
+                rf"{_defined(_rule('f', a, b))} The function \(g\) is linear, with "
+                rf"\(g({p}) = {first}\) and \(g({q}) = {second}\)."
             ),
             paragraph(r"For what value of \(x\) is \(f(x) = g(x)\)?"),
         ],
@@ -862,12 +829,12 @@ def _two_functions(rng: Random) -> Draft:
             x,
             [
                 (
-                    Fraction(p - b, a),
-                    "Only one rate was used. Both functions change with x.",
+                    Fraction(first - b, a - n),
+                    f"g({p}) was used as the value of g at 0. It is the value at {p}.",
                     "rate-start",
                 ),
                 (
-                    Fraction(p - b, a + n),
+                    Fraction(start - b, a + n),
                     "The x term of g changed sides without changing its sign.",
                     "lost-sign",
                 ),
@@ -875,20 +842,79 @@ def _two_functions(rng: Random) -> Draft:
             ],
         ),
         explanation=[
-            paragraph(r"The values of \(g\) give its rule:"),
-            math(rf"\frac{{{r} - {c.paren(p)}}}{{{q}}} = {n}", display=True),
-            math(_rule("g", n, p), display=True),
+            paragraph(r"The two values of \(g\) give its slope, and one of them its constant:"),
+            math(
+                rf"\frac{{{second} - {c.paren(first)}}}{{{q} - {c.paren(p)}}} = {n}", display=True
+            ),
+            math(_rule("g", n, start), display=True),
             paragraph("Set the two rules equal:"),
-            math(f"{mathwrite.linear(a, b)} = {mathwrite.linear(n, p)}", display=True),
+            math(f"{mathwrite.linear(a, b)} = {mathwrite.linear(n, start)}", display=True),
             math(f"x = {x}", display=True),
         ],
     )
 
 
+def _step_numbers(rng: Random) -> tuple:
+    """As ``_table_numbers``: the sizes of the slopes and of the constants are drawn first. A
+    wrong slope that is the larger one is often longer too, so the key is the smaller less often."""
+    smaller_slope, smaller_constant = rng.random() < 0.4, rng.random() < 0.5
+    for _ in range(500):
+        k, m = rng.randint(2, 6), c.nonzero(rng, -8, 8)
+        at, value = c.nonzero(rng, -7, 7), c.nonzero(rng, -20, 20)
+        b, step = value - m * at, m * k
+        if abs(m) < 2 or not b or abs(b) > 40 or abs(b) == abs(value):
+            continue
+        if (abs(b) < abs(value)) != smaller_constant:
+            continue
+        if smaller_slope:
+            slip = f"{abs(step)} is the change over {k} units of x, not over 1."
+            return k, m, at, value, b, step, step, slip
+        if k < abs(m):
+            slip = f"{k} is how far x moves. The slope is the change in f divided by it."
+            return k, m, at, value, b, step, k if m > 0 else -k, slip
+    raise Reject("the drawn order")
+
+
+def _step_rule(rng: Random) -> Draft:
+    """Two slopes by two constants: the text decides both."""
+    k, m, at, value, b, step, other, slip = _step_numbers(rng)
+    start = f"f({at}) = {value} is the value at {at}, not at 0."
+
+    def option(slope: int, constant: int, feedback: str, correct=False, trap=None) -> Option:
+        return Option(c.shown(_rule("f", slope, constant)), feedback, correct, trap)
+
+    return Draft(
+        stem=[
+            paragraph(
+                rf"The function \(f\) is linear. For all values of \(x\), "
+                rf"\(f(x + {k}) = f(x) {_signed(step)}\). Also, \(f({at}) = {value}\)."
+            ),
+            paragraph(r"Which equation defines \(f\)?"),
+        ],
+        answer=Choices(
+            (
+                option(m, b, "The slope and the value given both fit.", True),
+                option(m, value, start, trap="rate-start"),
+                option(other, b, slip, trap="partial-step"),
+                option(other, value, f"{slip} Also, {start}", trap="partial-step"),
+            )
+        ),
+        explanation=[
+            paragraph(rf"Over {k} units of \(x\) the function changes by {step}:"),
+            math(rf"\frac{{{step}}}{{{k}}} = {m}", display=True),
+            paragraph(
+                rf"Then \(f({at}) = {value}\) gives the constant, "
+                rf"\({value} - {c.paren(m)} \cdot {c.paren(at)} = {b}\)."
+            ),
+        ],
+        identity=f"step {k} {m} {at} {value}",
+    )
+
+
 READING = {
-    "easy": (_meaning, _intercept_point),
-    "medium": (_zero, _story_value),
-    "hard": (_shifted_graph, _two_functions),
+    "easy": (_meaning, _intercept_point, _story_after),
+    "medium": (_zero, _story_when),
+    "hard": (_shifted_graph, _two_functions, _step_rule),
 }
 
 
@@ -937,7 +963,7 @@ def _asked_input(tex: str) -> Fraction:
 def _judge_story(q: Printed) -> list[str]:
     opening = q.stem[0]["text"]
     start, rate = map(int, re.findall(r"\d+", opening))
-    way = {"pumped in": 1, "added": 1, "climbs": 1, "burns down": -1, "loses": -1}
+    way = {"are added": 1, "goes up": 1, "falls": -1, "descends": -1, "sinks": -1}
     (step,) = [sign * rate for words, sign in way.items() if words in opening]
     (var,) = re.findall(r"after \\\(([a-z])\\\) ", q.stem[-2]["text"])
     right = []
@@ -1003,19 +1029,33 @@ def solve_rule(q: Printed):
 
 def _judge_meaning(q: Printed) -> list[str]:
     (tex,) = formulas(q.stem[:1])[:1]
-    var = re.fullmatch(r"[A-Z]\(([a-z])\) = .+", tex)[1]
+    name, var = re.fullmatch(r"([A-Z])\(([a-z])\) = .+", tex).groups()
     rule = _function(tex, var)
-    n = int(
-        re.fullmatch(
-            r"What is the best interpretation of the number (\d+) in this function\?",
-            q.stem[-1]["text"],
-        )[1]
-    )
+    asked = q.stem[-1]["text"]
+    if found := re.fullmatch(
+        r"What is the best interpretation of the number (\d+) in this function\?", asked
+    ):
+        n = int(found[1])
+    elif found := re.fullmatch(
+        rf"In this context, what does \\\({name}\((\d+)\) = (\d+)\\\) mean\?", asked
+    ):
+        at, value = int(found[1]), int(found[2])
+        if rule(at) != value:
+            raise ValueError("the equation asked about is not true")
+        n = at if value == 0 else value
+    else:
+        raise ValueError(f"unknown question: {asked}")
     readings = (
-        (r".+(drops by|shorter each|are taken away|closer to).+", lambda: rule(0) - rule(1) == n),
-        (r".+(starts with|moment that|first filled|whole trip is).+", lambda: rule(0) == n),
-        (r".+\b1 (minute|hour|day)\b.*", lambda: rule(1) == n),
-        (r".+(is empty|burns out|finishes its trip).+", lambda: rule(n) == 0),
+        (
+            r".+(gets through|shorter each|are taken away|closer to).+",
+            lambda: rule(0) - rule(1) == n,
+        ),
+        (
+            r".+(when the reader starts|moment that|first filled|whole trip is).+",
+            lambda: rule(0) == n,
+        ),
+        (r".+\b1 (hour|day)\b.*", lambda: rule(1) == n),
+        (r".+(finishes the book|burns out|is empty|finishes its trip).+", lambda: rule(n) == 0),
     )
     right = []
     for ident, content in q.options:
@@ -1026,12 +1066,12 @@ def _judge_meaning(q: Printed) -> list[str]:
     return right
 
 
-def _points(q: Printed, rule: Callable) -> list[str]:
+def _points(q: Printed, rule: Callable, axis: str) -> list[str]:
     right = []
     for ident, content in q.options:
         (tex,) = formulas(content)
         x, y = map(int, re.fullmatch(r"\((-?\d+), (-?\d+)\)", tex).groups())
-        if x == 0 and y == rule(0):
+        if (x if axis == "y" else y) == 0 and rule(x) == y:
             right.append(ident)
     return right
 
@@ -1040,44 +1080,70 @@ def _count(q: Printed) -> Fraction:
     """The story played forward one unit of time at a step."""
     opening, asked = q.stem[0]["text"], q.stem[-1]["text"]
     start, rate = map(int, re.findall(r"\d+", opening))
-    way = {"drains at": -1, "uses": -1, "deeper": 1, "more each": 1}
+    way = {"ships": -1, "takes out": -1, "gains": 1, "prints": 1}
     (step,) = [sign * rate for words, sign in way.items() if words in opening]
-    (number,) = map(int, re.findall(r"\d+", asked))
-    if asked.startswith("After how many"):
-        (time,) = [t for t in range(500) if start + step * t == number]
-        return Fraction(time)
-    if not asked.startswith("How many"):
+    if found := re.fullmatch(r"How many are there after (\d+) (hours|minutes)\?", asked):
+        unit = found[2]
+        amount = start
+        for _ in range(int(found[1])):
+            amount += step
+        answer = Fraction(amount)
+    elif found := re.fullmatch(r"After how many (hours|minutes) is that\?", asked):
+        unit = found[1]
+        (value,) = map(int, re.findall(r"\d+", q.stem[1]["text"]))
+        (time,) = [t for t in range(500) if start + step * t == value]
+        answer = Fraction(time)
+    else:
         raise ValueError(f"unknown question: {asked}")
-    amount = start
-    for _ in range(number):
-        amount += step
-    return Fraction(amount)
+    if f"each {unit[:-1]}" not in opening:
+        raise ValueError("the unit asked is not the unit of the rate")
+    return answer
 
 
 def _solve_shifted(q: Printed) -> Fraction:
     opening = q.stem[0]["text"]
     rule = _function(formulas(q.stem[:1])[1])
-    way, k = re.search(r"shifted (up|down|left|right) (\d+) units\.", opening).groups()
-    across, up = {"up": (0, 1), "down": (0, -1), "left": (-1, 0), "right": (1, 0)}[way]
+    way, k = re.search(r"shifted (left|right) (\d+) units\.", opening).groups()
+    across = {"left": -1, "right": 1}[way]
 
     def moved(x):
-        return rule(x - across * int(k)) + up * int(k)
+        return rule(x - across * int(k))
 
     asked = q.stem[-1]["text"]
-    if "x-coordinate of the x-intercept" in asked:
-        return c.only([c.root(moved)])
     if "y-coordinate of the y-intercept" in asked:
         return moved(Fraction(0))
     raise ValueError(f"unknown question: {asked}")
 
 
+def _judge_step(q: Printed) -> list[str]:
+    given = re.fullmatch(
+        r"The function \\\(f\\\) is linear\. For all values of \\\(x\\\), "
+        r"\\\(f\(x \+ (\d+)\) = f\(x\) ([+-]) (\d+)\\\)\. Also, \\\(f\((-?\d+)\) = (-?\d+)\\\)\.",
+        q.stem[0]["text"],
+    )
+    k, sign, size, at, value = given.groups()
+    k, step, at, value = int(k), int(sign + size), int(at), int(value)
+    if q.stem[-1]["text"] != r"Which equation defines \(f\)?":
+        raise ValueError("another question is asked")
+    right = []
+    for ident, content in q.options:
+        (tex,) = formulas(content)
+        rule = _function(tex)
+        if rule(at) == value and all(rule(x + k) - rule(x) == step for x in (0, 3, -8)):
+            right.append(ident)
+    return right
+
+
 def solve_reading(q: Printed):
     text = q.stem[-1]["text"]
     spans = formulas(q.stem)
-    if text.startswith("What is the best interpretation"):
+    if text.startswith(("What is the best interpretation", "In this context")):
         return _judge_meaning(q)
-    if "what is the y-intercept of the graph" in text:
-        return _points(q, _function(spans[1]))
+    if found := re.fullmatch(
+        r"In the xy-plane, what is the ([xy])-intercept of the graph of \\\(y = f\(x\)\\\)\?",
+        text,
+    ):
+        return _points(q, _function(spans[1]), found[1])
     if "crosses the x-axis at" in text:
         return c.only([c.root(_function(spans[1]))])
     if text.startswith(("After how many", "How many")):
@@ -1086,9 +1152,11 @@ def solve_reading(q: Printed):
         return _solve_shifted(q)
     if text.endswith(r"For what value of \(x\) is \(f(x) = g(x)\)?"):
         first = _function(spans[1])
-        values = [s for s in spans if re.fullmatch(r"g\(\d+\) = -?\d+", s)]
+        values = [s for s in spans if re.fullmatch(r"g\(-?\d+\) = -?\d+", s)]
         second = _line_through(*map(_value_at, values))
         return c.only([c.root(lambda x: first(x) - second(x))])
+    if text == r"Which equation defines \(f\)?":
+        return _judge_step(q)
     raise ValueError(f"unknown question: {text}")
 
 
@@ -1171,4 +1239,25 @@ def _sum_of_values(q) -> Fraction:
     return rule(int(asked[1])) + rule(int(asked[2]))
 
 
-CHECKS = {"s02": _graph, "s03": _stack, "s04": _swapped, "s05": _sum_of_values}
+def _shifted_figure(q) -> Fraction:
+    """The drawn line is y = f(x + h): its value where x + h is the asked number."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    described = figure["long_description"].replace("\u2212", "-")
+    first, second = [
+        (Fraction(x), Fraction(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", described)
+    ]
+    shift = int(re.search(r"labeled y = f\(x \+ (\d+)\),", described)[1])
+    asked = re.fullmatch(
+        r"The function \\\(f\\\) is linear\. What is the value of \\\(f\((-?\d+)\)\\\)\?",
+        q.stem[-1]["text"],
+    )[1]
+    return _line_through(first, second)(Fraction(asked) - shift)
+
+
+CHECKS = {
+    "s02": _graph,
+    "s03": _stack,
+    "s04": _swapped,
+    "s05": _sum_of_values,
+    "s06": _shifted_figure,
+}
