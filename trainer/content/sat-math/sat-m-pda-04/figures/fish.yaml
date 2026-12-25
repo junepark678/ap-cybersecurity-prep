@@ -28,6 +28,7 @@ points:
 - x: 7
   y: 60
 scale: 6
+x_scale: 44
 label_every: 2
 line:
   slope: 8

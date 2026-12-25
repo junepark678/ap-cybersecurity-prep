@@ -593,7 +593,7 @@ items:
     stem:
     - type: figure
       src: figures/arc.svg
-      sha256: 5f1ccc07de80ed41fa394497573d16354926618c6ca560369cf45efa00fddf55
+      sha256: aaa504fdf04ccbba0da2b4f5a1e2474faa687eb2b2f64103148b7b1b48f5ef37
       alt: A circle with center O, a radius with its length, and an angle at a point C on the circle.
       long_description: A circle has center O, and points A, B and C lie on it, with C on the longer arc between A and B. Segments OA, OB, CA and CB are drawn. Segment OA is labeled 9 and the angle at C is labeled 40°.
     - type: paragraph
@@ -1009,7 +1009,7 @@ items:
         content:
         - type: math-inline
           tex: (x - 4)^2 + (y - 6)^2 = 9
-        feedback: Radius 3 and radius 4 add to 7, more than the 5 between the centers, so the two circles cross twice.
+        feedback: This takes the centers to be 3 + 4 = 7 apart. They are 5 apart, less than the two radii together, so the circles cross twice.
       - id: d
         correct: false
         content:

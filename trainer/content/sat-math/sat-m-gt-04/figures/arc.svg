@@ -20,7 +20,7 @@
 <text class="point-label" data-id="A" x="88.68" y="333.03">A</text>
 <text class="point-label" data-id="B" x="305.32" y="333.03">B</text>
 <text class="point-label" data-id="C" x="197" y="39">C</text>
-<text class="segment-label" data-from="O" data-to="A" x="137.1" y="254.6">9</text>
+<text class="segment-label" data-from="O" data-to="A" x="158.55" y="272.6">9</text>
 <text class="angle-label" data-at="C" data-from="A" data-to="B" x="197" y="89">40°</text>
 </g>
 </g>

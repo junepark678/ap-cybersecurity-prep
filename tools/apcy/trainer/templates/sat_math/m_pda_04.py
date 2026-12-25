@@ -1678,19 +1678,33 @@ def _factor_read(q) -> Fraction:
     return exact(walk(lambda b: float(y0) * b**hours - float(y1), 0.0, 100.0))
 
 
+COUNTS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+
 def _tree_claim(q) -> str:
     """s28: each claim is read against the points and the line."""
-    numbers = says(q, _cloud(6), "Which statement is true according to the graph?")
+    numbers = says(
+        q,
+        "Age is in decades and trunk width in centimeters. " + _cloud(6),
+        "Which statement is true according to the graph?",
+    )
     trees, slope, start = _through(numbers, 6)
 
     def true(content) -> bool:
         text = plain_text(content)
         if found := re.fullmatch(
-            r"Most of the trees (older|younger) than (\d+) years lie below the line\.", text
+            r"Of the (\w+) trees older than (\d+) years, (\w+) lie below the line\.", text
         ):
-            side = 1 if found[1] == "older" else -1
-            named = [(x, y) for x, y in trees if side * (x * 10 - int(found[2])) > 0]
-            return 2 * sum(y < start + slope * x for x, y in named) > len(named)
+            named = [(x, y) for x, y in trees if x * 10 > int(found[2])]
+            below = sum(y < start + slope * x for x, y in named)
+            return (len(named), below) == (COUNTS[found[1]], COUNTS[found[3]])
+        if found := re.fullmatch(
+            r"The (\d+)-year-old tree is about (\d+) cm (wider|narrower) than the line predicts\.",
+            text,
+        ):
+            ((x, y),) = [(x, y) for x, y in trees if x * 10 == int(found[1])]
+            sign = 1 if found[3] == "wider" else -1
+            return y - (start + slope * x) == sign * int(found[2])
         if text == "The oldest of the trees also has the widest trunk of all.":
             return max(trees)[1] == max(y for _, y in trees)
         found = re.fullmatch(r"By the line, each year of age adds about (\d+) cm of width\.", text)

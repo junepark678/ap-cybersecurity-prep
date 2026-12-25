@@ -24,6 +24,7 @@ segments:
 - from: O
   to: A
   label: '9'
+  side: left
 - from: O
   to: B
 - from: C

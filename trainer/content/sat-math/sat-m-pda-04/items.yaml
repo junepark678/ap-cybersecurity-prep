@@ -363,7 +363,7 @@ items:
     stem:
     - type: figure
       src: figures/paperbacks.svg
-      sha256: 7b3a6958af03476e53f3b01a7afd9e33c5df8bad5d420c8c108784005ef20c71
+      sha256: 14481ce03bffb3a149fac0a1b7fc04a3a2f3a278423ad0c3d852000beb4f5ace
       alt: Scatterplot of the mass of paperback books against their number of pages.
       long_description: The points are (1, 150), (2, 200), (3, 200), (4, 300), (5, 350), (6, 450) and (7, 450).
     - type: paragraph
@@ -470,7 +470,7 @@ items:
     stem:
     - type: figure
       src: figures/fish.svg
-      sha256: 1ec61e1836988265a7b6045abf8af6b7fc67a31c80bb893571875f248bc87f18
+      sha256: aefd7b60f0cff161c217aab91cbbb6aeb3741ce25a7528e065d53f931da5a043
       alt: Scatterplot of the length of fish against their age, with a line of best fit.
       long_description: The points are (1, 10), (2, 25), (3, 25), (4, 35), (5, 45), (6, 50) and (7, 60). The dashed line passes through (2, 20) and (7, 60).
     - type: paragraph
@@ -680,7 +680,7 @@ items:
     stem:
     - type: figure
       src: figures/lilies.svg
-      sha256: 92d508b456d559fe0e1552e59c3d26d5eb93c9fbef29c1d3a00a96c833de3b1c
+      sha256: 3dd9ee6a7e404b8c15ac9eac05fa1aa4ccba2d41bfcedae1d92d6187f09b5eb7
       alt: Scatterplot of the number of lily pads on a pond against time.
       long_description: The points are (0, 10), (1, 20), (2, 40), (3, 80) and (4, 160).
     - type: paragraph
@@ -752,14 +752,12 @@ items:
         content:
         - type: paragraph
           text: All the tickets are predicted to be sold after about 6 days.
-        trap: start-and-rate
         feedback: 6 is the number of tickets sold each day, not the number of days.
       - id: c
         correct: false
         content:
         - type: paragraph
           text: All the tickets are predicted to be sold after about 96 days.
-        trap: start-and-rate
         feedback: 96 is the number of tickets at the start. It is where the graph crosses the y-axis.
       - id: d
         correct: false
@@ -999,7 +997,7 @@ items:
       hook: sat_math.m_pda_04:s24
   - id: sat-m-pda-04-s25
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 110
     tags:
       lo: []
@@ -1087,8 +1085,8 @@ items:
       hook: sat_math.m_pda_04:s26
   - id: sat-m-pda-04-s27
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 70
     tags:
       lo: []
       code: null
@@ -1110,6 +1108,8 @@ items:
       entry: sat
       unit: null
       near:
+      - value: 1/3
+        feedback: This is the part that is lost in an hour, 3 of 9. The factor is the part that stays, 6 of 9.
       - value: 4/9
         trap: per-step
         feedback: This is the factor over 2 hours, from 9 to 4. One hour takes the number that gives 4/9 when used twice.
@@ -1121,11 +1121,11 @@ items:
         feedback: A factor above 1 makes the amount grow. The curve falls.
     explanation:
     - type: paragraph
-      text: 'In 2 hours the amount goes from 9 to 4, so it is multiplied by \(b^2\):'
+      text: 'The curve passes through (0, 9) and (1, 6), so in one hour the amount is multiplied by'
     - type: math-display
-      tex: b^2 = \frac{4}{9}
+      tex: b = \frac{6}{9} = \frac{2}{3}
     - type: paragraph
-      text: Since \(b\) is positive, \(b = \frac{2}{3}\).
+      text: The point (2, 4) agrees with this, since \(9 \cdot \frac{2}{3} \cdot \frac{2}{3} = 4\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1143,9 +1143,9 @@ items:
     stem:
     - type: figure
       src: figures/trees.svg
-      sha256: ce9721963440d34e098cbf86765783c5a619f12306296675560ff291a2619d98
+      sha256: d1efba746d3b10a8de7b5752f6cc00e0f297c5c27c71003fcfe490bd80ddba31
       alt: Scatterplot of the trunk width of six trees against their age, with a line of best fit.
-      long_description: The points are (1, 15), (2, 10), (3, 20), (4, 20), (5, 35) and (6, 30). The dashed line passes through (1, 10) and (6, 35).
+      long_description: Age is in decades and trunk width in centimeters. The points are (1, 15), (2, 10), (3, 20), (4, 20), (5, 35) and (6, 30). The dashed line passes through (1, 10) and (6, 35).
     - type: paragraph
       text: Which statement is true according to the graph?
     answer:
@@ -1156,7 +1156,7 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Most of the trees older than 30 years lie below the line.
+          text: Of the three trees older than 30 years, two lie below the line.
         feedback: Three trees are older than 3 decades. Those of 4 and 6 decades are below the line.
       - id: b
         correct: false
@@ -1168,8 +1168,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Most of the trees younger than 30 years lie below the line.
-        feedback: 'Those of 1 and 2 decades are one above and one below: half, not most.'
+          text: The 20-year-old tree is about 5 cm wider than the line predicts.
+        trap: direction
+        feedback: 'At 2 decades the line is at 15 cm and the tree at 10 cm: it is 5 cm narrower, not wider.'
       - id: d
         correct: false
         content:
@@ -1269,8 +1270,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: 'Poorly: the values rise and then fall, so a curve that opens upward fits better.'
-        feedback: A curve that opens upward falls first and then rises. These points do the reverse.
+          text: 'Poorly: the values fall and then rise, so a curve that opens upward fits better.'
+        feedback: These points rise first and fall afterward. A curve that opens upward does the reverse.
       - id: c
         correct: false
         content:
@@ -1316,6 +1317,8 @@ items:
       entry: sat
       unit: null
       near:
+      - value: '40'
+        feedback: This starts from 25, the measured point at 4 panels. The line is at 20 there, and the question asks about the line.
       - value: '15'
         feedback: This is the difference in kilowatt-hours. Compare it with the energy for 4 panels, the smaller one.
       - value: '175'

@@ -1168,7 +1168,12 @@ def _three_radii(q: Printed) -> Fraction:
         "In the figure, each of the three circles touches the other two. What is the radius of "
         "the circle with center \\(A\\)?",
     )
-    return exact(walk(lambda a: float(ab - bc + ca) - 2 * a, 0.0, float(min(ab, ca))))
+
+    def left_over(a: float) -> float:
+        b, c = float(ab) - a, float(ca) - a  # the radii that reach A's circle along AB and AC
+        return float(bc) - (b + c)
+
+    return exact(walk(left_over, 0.0, float(min(ab, ca))))
 
 
 def _larger_of_two(q: Printed) -> Fraction:

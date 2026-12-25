@@ -26,6 +26,7 @@ points:
 - x: 6
   y: 30
 scale: 6
+x_scale: 48
 line:
   slope: 5
   intercept: 5
