@@ -118,7 +118,7 @@ def _multiple(rng: Random) -> Draft:
     body = rf"\left({k} f(x) - {m} g(x)\right)"
     key = k * one - m * two
     wrong = [
-        (k * one + m * two, "The second term is subtracted.", FALSE),
+        (k * one + m * two, "The second term is subtracted.", None),
         (one - two, "Each constant multiplies its own integral.", CONSTANT),
         (k * (one - two), rf"The second integral is multiplied by {m}, not by {k}.", CONSTANT),
         (m * two - k * one, "The order of the difference was turned round.", PIECES),
@@ -225,6 +225,7 @@ def _parity(rng: Random) -> Draft:
         ]
         asked = _int(-a, a)
         rule = rf"{_int(-a, 0)} = {across} - ({right}) = {inner}"
+        doubled = [rf"{_int(-a, a)} = 2 \cdot ({inner}) = {key}"]
         words = "An even f has the same integral on both sides of 0."
     else:
         key = right - across
@@ -246,8 +247,10 @@ def _parity(rng: Random) -> Draft:
         asked = _int(0, a)
         rule = rf"{_int(a, b)} = {across}, \quad {right} - ({across}) = {key}"
         words = "For an odd f the parts on the two sides of 0 cancel."
+        doubled = []
     stem = [paragraph(given), math(asked, display=True), paragraph(VALUE)]
-    return value_typed(stem, key, wrong, work(words, rule), printed=f"{given} {asked}")
+    steps = work(words, rule, *doubled)
+    return value_typed(stem, key, wrong, steps, printed=f"{given} {asked}")
 
 
 def _shift(rng: Random) -> Draft:
@@ -288,7 +291,7 @@ def _shift(rng: Random) -> Draft:
 
 
 def _law(rng: Random, kind: str, a: int, b: int) -> tuple:
-    """(a true statement, the same with one slip, what is wrong), both of one shape."""
+    """(a true statement, a false one of the same kind, what is wrong with it)."""
     c = rng.choice([n for n in range(a - 3, b + 4) if n not in (a, b)])
     k = rng.choice((2, 3, 4, 5))
     g = "g(x)"
@@ -325,8 +328,9 @@ def _law(rng: Random, kind: str, a: int, b: int) -> tuple:
         area = added * (b - a)
         return (
             _joined(right, str(area)),
-            _joined(right, str(-area)),
-            "The width is the upper limit less the lower one, and the constant keeps its sign.",
+            _joined(right, str(added)),
+            f"The constant is added all along the interval, so it counts {b - a} times: "
+            "once for each unit of width.",
             CONSTANT,
         )
     if kind == "swap":
@@ -339,11 +343,13 @@ def _law(rng: Random, kind: str, a: int, b: int) -> tuple:
         )
     m = rng.choice([n for n in (2, 3, 4, 5) if n != k])
     left = _int(a, b, rf"\left({k} f(x) - {m} {g}\right)")
+    # The false partner is the rule students invent for a product: it looks as natural as the
+    # true one, which swapped coefficients did not.
     return (
         rf"{left} = {k} {_int(a, b)} - {m} {_int(a, b, g)}",
-        rf"{left} = {m} {_int(a, b)} - {k} {_int(a, b, g)}",
-        "Each factor stays with its own function.",
-        CONSTANT,
+        rf"{_int(a, b, f'f(x) {g}')} = {_int(a, b)} \cdot {_int(a, b, g)}",
+        "Sums and constant factors pass through an integral. A product does not.",
+        FALSE,
     )
 
 
@@ -386,8 +392,13 @@ def _pieces(rng: Random) -> Draft:
     which, one, two = rng.choice((("first", p, r), ("second", r, q)))
     wrong = [
         (_int(q, p), "The limits are the wrong way round.", PIECES),
-        (_int(one, two), f"This covers the {which} piece alone.", PIECES),
-        (_int(two, one), f"This covers the {which} piece alone, backwards.", PIECES),
+        (_int(one, two), f"The pieces join at {r}, so {r} is not an end of the result.", PIECES),
+        (
+            _int(two, one),
+            f"The pieces join at {r}, so {r} is not an end of the result, and these limits are "
+            "turned round.",
+            PIECES,
+        ),
     ]
     stem = [math(stem_tex, display=True), paragraph("Which of these is equal to it?")]
     return options(stem, key, wrong, rule, work(rule, rf"{stem_tex} = {key}"))
@@ -444,7 +455,12 @@ def _shifted(rng: Random) -> Draft:
 
     key, wrong = two_by_two(
         form,
-        (d, -d, rf"The inside must undo the move of the limits: x minus {d}.", PIECES),
+        (
+            d,
+            -d,
+            rf"The inside must undo the move of the limits: \({mathwrite.shift('x', d)}\).",
+            PIECES,
+        ),
         (d, moved, rf"The limits move by {d}, as far as the graph does.", PIECES),
     )
     stem = [
@@ -735,6 +751,12 @@ def _solve_absolute(q: Printed) -> mpmath.mpf:
 def _solve_parts(q: Printed) -> mpmath.mpf:
     """p and q from two functions with different integrals, then their sum."""
     low, high, body = _parts(q.stem[0]["tex"])
+    stated = (
+        rf"For every continuous \(f\), this integral equals \(p {_int(low, high)} + q\) with "
+        rf"numbers \(p\) and \(q\)."
+    )
+    if plain_text(q.stem[1:2]) != stated:
+        raise ValueError("a form this does not know")
     values = []
     for f, _ in PAIRS[:2]:
         whole = _value(_substituted(_int(low, high), f, f))
@@ -752,9 +774,20 @@ def _solve_constant(q: Printed) -> mpmath.mpf:
         plain_text(q.stem[:1]),
     )
     a, b, value = int(said[1]), int(said[2]), int(said[3])
-    low, high, _ = _parts(said[4])
-    mean = mpmath.mpf(value) / (b - a)
-    at = [mpmath.quad(lambda x, k=k: mean + k, [low, high]) for k in (0, 1)]
+    # f is taken as its mean, and the printed integral is worked out at k = 0 and k = 1.
+    mean = rf"\frac{{{value}}}{{{b - a}}}"
+    at = [
+        _value(
+            re.sub(
+                r"(?<![\\a-zA-Z])k(?![a-zA-Z])",
+                rf"\\left({k}\\right)",
+                _substituted(said[4], mean, mean),
+            )
+        )
+        for k in (0, 1)
+    ]
+    if at[0] == at[1]:
+        raise ValueError("the integral does not depend on k")
     return mpmath.nint((int(said[5]) - at[0]) / (at[1] - at[0]) * 10**6) / 10**6
 
 

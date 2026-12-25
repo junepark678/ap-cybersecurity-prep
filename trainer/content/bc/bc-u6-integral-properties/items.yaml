@@ -18,8 +18,8 @@ items:
     options:
     - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{9\pi}{2}'}], feedback: The graph is the upper half of a circle of radius 3.}
     - {id: b, correct: false, trap: area-sign, content: [{type: math-inline, tex: 9\pi}], feedback: 'This is the whole circle. \(y = \sqrt{9 - x^{2}}\) is only its upper half.'}
-    - {id: c, correct: false, trap: false-rule, content: [{type: math-inline, tex: 3\pi}], feedback: This is half the circumference. The integral is an area.}
-    - {id: d, correct: false, trap: interval-order, content: [{type: math-inline, tex: '\frac{9\pi}{4}'}], feedback: 'This is one quarter, from 0 to 3. The interval starts at \(-3\).'}
+    - {id: c, correct: false, content: [{type: math-inline, tex: 3\pi}], feedback: This is half the circumference. The integral is an area.}
+    - {id: d, correct: false, content: [{type: math-inline, tex: 6\pi}], feedback: 'This is the whole circumference, \(2\pi r\). The integral is the area of the upper half.'}
   explanation:
   - type: paragraph
     text: A half disc of radius 3.
@@ -50,7 +50,7 @@ items:
     near:
     - {value: '9', trap: area-sign, feedback: 'The part below the axis, from 3 to 4, takes away.'}
     - {value: 17/2, trap: interval-order, feedback: This stops at 3. The interval goes on to 4.}
-    - {value: '28', trap: false-rule, feedback: This adds \(\int \left|x\right|\) to \(\int 3\). It is subtracted.}
+    - {value: '28', feedback: This adds \(\int \left|x\right|\) to \(\int 3\). It is subtracted.}
   explanation:
   - type: paragraph
     text: Add the areas above the axis and subtract the area below.
@@ -74,7 +74,7 @@ items:
     order: shuffle
     options:
     - {id: a, correct: true, content: [{type: paragraph, text: 'It equals \(\frac{21}{2}\).'}], feedback: 'Away from 2 the function is \(x + 2\), and one point adds no area.'}
-    - {id: b, correct: false, trap: false-rule, content: [{type: paragraph, text: 'It does not exist, because \(f\) is not continuous at 2.'}], feedback: A single removed or moved point does not stop the integral from existing.}
+    - {id: b, correct: false, content: [{type: paragraph, text: 'It does not exist, because \(f\) is not continuous at 2.'}], feedback: A single removed or moved point does not stop the integral from existing.}
     - {id: c, correct: false, trap: constant-term, content: [{type: paragraph, text: 'It equals \(\frac{41}{2}\).'}], feedback: This adds \(f(2) = 10\) to the area. A point has no width.}
     - {id: d, correct: false, trap: constant-term, content: [{type: paragraph, text: 'It equals \(\frac{9}{2}\).'}], feedback: This integrates \(x\) alone. The quotient is \(x + 2\).}
   explanation:
@@ -127,7 +127,7 @@ items:
     entry: plain
     unit: null
     near:
-    - {value: '10', trap: false-rule, feedback: This treats \(f\) as repeating. From 3 to 6 every value is 2 higher.}
+    - {value: '10', feedback: This treats \(f\) as repeating. From 3 to 6 every value is 2 higher.}
     - {value: '12', trap: constant-term, feedback: The added 2 is integrated over a width of 3.}
     - {value: '7', trap: constant-term, feedback: This adds only 2 to the first piece. The second piece is \(5 + 6\).}
     - {value: '11', trap: interval-order, feedback: This is the piece from 3 to 6 alone.}
