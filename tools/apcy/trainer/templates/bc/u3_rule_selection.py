@@ -1767,7 +1767,7 @@ CHECKS = {
     "s02": when_asked(
         [
             r"The function below is defined for \\\(x > 0\\\)\.",
-            r"[^\n]*",
+            r"y = [^\n]*",
             r"Which of these is a correct way to write it before differentiating\?",
         ],
         _s02,
