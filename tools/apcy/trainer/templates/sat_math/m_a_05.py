@@ -496,7 +496,7 @@ LIMITS = (
         "A freight elevator can carry at most {limit} kilograms. It holds a cart that weighs "
         "{fixed} kilograms and crates that weigh {each} kilograms each.",
         "n",
-        "crates on the elevator",
+        "crates it can carry",
         True,
         (15, 60),
         (15, 60),
@@ -505,8 +505,8 @@ LIMITS = (
     (
         "A swim team needs at least ${limit} for a meet. It already has ${fixed} and sells towels "
         "for ${each} each.",
-        "n",
-        "towels the team sells",
+        "t",
+        "towels it must sell",
         False,
         (6, 30),
         (6, 30),
@@ -515,8 +515,8 @@ LIMITS = (
     (
         "Ana may spend no more than ${limit} at a fair. She pays ${fixed} to get in and ${each} "
         "for each ride.",
-        "n",
-        "rides Ana takes",
+        "r",
+        "rides she can take",
         True,
         (3, 12),
         (3, 12),
@@ -525,8 +525,8 @@ LIMITS = (
     (
         "A writer wants a report of at least {limit} words. The writer has {fixed} words and adds "
         "{each} words in each session.",
-        "n",
-        "sessions the writer adds",
+        "s",
+        "sessions that are needed",
         False,
         (100, 400),
         (100, 400),
@@ -646,8 +646,17 @@ GREATEST = r"What is the greatest possible value of \(n\)?"
 LEAST = r"What is the least possible value of \(n\)?"
 
 
+# what n counts in the question about the most or the least, for each story of LIMITS
+ASKED_AS = {
+    "crates it can carry": "crates on the elevator",
+    "towels it must sell": "towels the team sells",
+    "rides she can take": "rides Ana takes",
+    "sessions that are needed": "sessions the writer adds",
+}
+
+
 def _most_items(rng: Random) -> Draft:
-    story, v, counted, upper, fixed_in, each_in, limit_in = rng.choice(LIMITS)
+    story, _, counted, upper, fixed_in, each_in, limit_in = rng.choice(LIMITS)
     fixed, each = rng.randint(*fixed_in), rng.randint(*each_in)
     limit = rng.randint(*limit_in) // 5 * 5
     edge = Fraction(limit - fixed, each)
@@ -660,7 +669,7 @@ def _most_items(rng: Random) -> Draft:
         stem=[
             paragraph(
                 f"{story.format(fixed=fixed, each=each, limit=limit)} "
-                rf"Let \({v}\) be the number of {counted}."
+                rf"Let \(n\) be the number of {ASKED_AS[counted]}."
             ),
             paragraph(GREATEST if upper else LEAST),
         ],
@@ -688,8 +697,8 @@ def _most_items(rng: Random) -> Draft:
             ],
         ),
         explanation=[
-            math(f"{each}{v} + {fixed} {LE if upper else GE} {limit}", display=True),
-            math(f"{v} {LE if upper else GE} {mathwrite.number(edge)}", display=True),
+            math(f"{each}n + {fixed} {LE if upper else GE} {limit}", display=True),
+            math(f"n {LE if upper else GE} {mathwrite.number(edge)}", display=True),
             paragraph(f"The {'greatest' if upper else 'least'} whole number that fits is {key}."),
         ],
     )
