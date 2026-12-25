@@ -354,6 +354,7 @@ test('from 720 px, Tab goes through a skill and the end of a set in the order se
 test('a skill is starred and starts its own set, and a write that fails says so', async ({ page, appUrl }) => {
   await openHarness(page, appUrl, 'answers=600&days=60');
   await go(page, 'skills');
+  await page.getByRole('radio', { name: programNames.bc }).check();
   await row(page, 'Chain rule').click();
   await expect(heading(page, 'Chain rule')).toBeFocused();
   const star = button(page, skillsText.star), wasOn = await star.getAttribute('aria-pressed') === 'true';
@@ -373,7 +374,15 @@ test('a skill is starred and starts its own set, and a write that fails says so'
   await page.goBack();
   await expect(heading(page, 'Chain rule')).toBeFocused();
   await page.goBack();
+  // The list is as it was left, also after a set.
+  await expect(row(page, 'Chain rule')).toBeFocused();
+  await expect(row(page, 'Chain rule')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('radio', { name: programNames.bc })).toBeChecked();
+  // Coming from another destination starts at its top.
+  await go(page, 'start');
+  await go(page, 'skills');
   await expect(heading(page, trainerText.skills)).toBeFocused();
+  await go(page, 'skill/bc-u3-chain');
   // The link to the focus sheet waits for the sheets (#533).
   await expect(button(page, skillsText.sheet)).toHaveCount(0);
 });

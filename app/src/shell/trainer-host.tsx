@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
-import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
+import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, wholeList, type SyncSetup } from '../screens/trainer';
 import { downloadAttempt } from '../storage/files';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
@@ -70,10 +70,17 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
   const [backend, setBackend] = useState<TrainerBackend | 'opening' | 'failed'>('opening');
   const root = useRef<HTMLDivElement>(null);
   const arrived = useRef(!!onHome);
+  const list = useRef(wholeList());
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
   useLayoutEffect(() => bindBack(nav), [nav]);
-  useLayoutEffect(() => nav.subscribe(() => { arrived.current = true; setPlace(nav.place()); }), [nav]);
+  useLayoutEffect(() => nav.subscribe(() => {
+    arrived.current = true;
+    const at = nav.place();
+    // The list of skills is as it was left for whoever comes back to it, also after a set. Another destination ends that.
+    if (!isProgress(at) && at !== 'set') list.current.left = wholeList().left;
+    setPlace(at);
+  }), [nav]);
   useEffect(() => {
     const title = document.title;
     document.title = trainerText.area;
@@ -95,11 +102,12 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
       : place === 'start' || place === 'set' ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} />
-        : <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+        : <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)}
+          onEnd={set => nav.go(`summary/${set}`)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
       : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
-        : <Progress place={place} index={backend.index} log={backend.log} clock={backend.clock} go={nav.go} back={nav.back}
+        : <Progress place={place} index={backend.index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
           pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={onHome && downloadAttempt} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
@@ -153,7 +161,7 @@ function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: 
   }
   // An answer that could not be saved is tried once more first: no set starts over it.
   const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
-  // A set with nothing left to ask ends as it is continued, and the set screen says so.
+  // A set with nothing left to ask ends as it is continued, and the set screen leads to its end.
   const resume = () => begin(async () => await sets.resume() || sets.view().phase === 'ended');
 
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes}

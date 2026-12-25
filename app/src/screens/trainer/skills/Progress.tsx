@@ -1,11 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { trainerText } from '../../../text/trainer';
+import { setText } from '../../../text/trainer-set';
 import { skillsText } from '../../../text/trainer-skills';
 import { foldLearner } from '../../../trainer/model';
+import type { SetController } from '../../../trainer/set';
 import type { EventLog, Program, SetPlan, TrainerIndex, TrainerPack } from '../../../trainer/types';
 import { ActivityPage } from '../activity/ActivityPage';
 import { Notice } from '../layout';
 import { SummaryPage } from '../summary/SummaryPage';
+import { useSetView } from '../set/hooks';
 import { itemFinder } from '../set/question';
 import { AnswerPage } from './AnswerPage';
 import { isoDay } from './days';
@@ -16,6 +19,10 @@ import { SkillPage } from './SkillPage';
 import { inView } from './view';
 import './Skills.css';
 
+/** How the list of skills was left. The host holds it, so that it also outlasts a set. */
+export interface ListView { program: Program | null; left: ListLeft }
+export const wholeList = (): ListView => ({ program: null, left: { skill: null, scroll: 0 } });
+
 const NOW_TICK_MS = 60_000;
 
 export interface ProgressProps {
@@ -23,6 +30,8 @@ export interface ProgressProps {
   index: TrainerIndex;
   log: EventLog;
   clock(): number;
+  sets: SetController;
+  list: ListView;
   /** Loads the questions of a group. */
   pack: (group: string) => Promise<TrainerPack>;
   go(place: ProgressPlace | 'settings'): void;
@@ -43,7 +52,7 @@ function anchorOf(page: Element): Element | undefined {
 }
 
 /** Skills, one skill, an old question, the end of a set and Activity, all over the log as it now stands. */
-export function Progress({ place, index, log, clock, pack, go, back, startSet, openSheet, saveFile }: ProgressProps) {
+export function Progress({ place, index, log, clock, sets, list, pack, go, back, startSet, openSheet, saveFile }: ProgressProps) {
   const root = useRef<HTMLDivElement>(null);
   const [version, setVersion] = useState(0);
   const [now, setNow] = useState(clock);
@@ -69,8 +78,7 @@ export function Progress({ place, index, log, clock, pack, go, back, startSet, o
   // The list alone needs no single answers, and it is what has to open fast.
   const history = useMemo(() => place === 'skills' ? null : readHistory(lines, index), [lines, index, place === 'skills']);
 
-  const [program, setProgram] = useState<Program | null>(null);
-  const left = useRef<ListLeft>({ skill: null, scroll: 0 });
+  const [program, setProgram] = useState(list.program);
   const [failed, setFailed] = useState<{ words: string; retry: () => void } | null>(null);
   useEffect(() => setFailed(null), [place]);
   const saving = useRef(false);
@@ -80,12 +88,15 @@ export function Progress({ place, index, log, clock, pack, go, back, startSet, o
     setFailed(null);
     work().catch(() => setFailed({ words, retry: () => save(work, words) })).finally(() => { saving.current = false; });
   }
+  const set = useSetView(sets);
   const start = (choice: Omit<SetPlan, 'set'>) => save(() => startSet(choice), skillsText.startFailed);
-  const notice = failed ? <Notice action={trainerText.tryAgain} onAction={failed.retry}>{failed.words}</Notice> : null;
+  const notice = failed ? <Notice action={trainerText.tryAgain} onAction={failed.retry}>{failed.words}</Notice>
+    : set.phase === 'ended' && set.saved === 'failed' && place === `summary/${set.plan.set}`
+      ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsavedEnd}</Notice> : null;
 
   function screen() {
-    if (place === 'skills' || !history) return <SkillList state={state} index={index} now={now} program={program} left={left.current}
-      onProgram={setProgram} onLeave={(skill, scroll) => { left.current = { skill, scroll }; go(skill ? `skill/${skill}` : 'activity'); }}
+    if (place === 'skills' || !history) return <SkillList state={state} index={index} now={now} program={program} left={list.left}
+      onProgram={chosen => { list.program = chosen; setProgram(chosen); }} onLeave={(skill, scroll) => { list.left = { skill, scroll }; go(skill ? `skill/${skill}` : 'activity'); }}
       onSettings={() => go('settings')} />;
     if (place === 'activity') return <ActivityPage history={history} now={now} onBack={back} onExport={saveFile && (() => {
       // Every line held, also those that lost a merge: whoever imports the file merges them alike.
