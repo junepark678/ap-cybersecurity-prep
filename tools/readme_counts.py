@@ -1,10 +1,10 @@
-"""Refresh the root README inventory, or check it without writing with --check."""
+"""Refresh the counts in README.md and the Trainer guide, or check them with --check."""
 
 import argparse
 import json
+import os
 import re
 import sys
-from collections.abc import Callable
 from pathlib import Path
 
 from apcy.release import FORMS
@@ -14,6 +14,9 @@ START = "<!-- readme-counts:start -->"
 END = "<!-- readme-counts:end -->"
 TRAINER_START = "<!-- trainer-counts:start -->"
 TRAINER_END = "<!-- trainer-counts:end -->"
+PREFIXES_START = "<!-- trainer-prefixes:start -->"
+PREFIXES_END = "<!-- trainer-prefixes:end -->"
+GUIDE = "docs/trainer.md"
 # The programs a release of the Trainer holds are named in one place, which the app build reads too.
 RELEASE = "app/scripts/trainer-packs.mjs"
 PROGRAMS = {
@@ -61,12 +64,7 @@ def inventory(root: Path) -> str:
 | Forms in the release catalogue | {len(catalogue)} |"""
 
 
-def trainer_inventory(root: Path) -> str:
-    """The Trainer's questions and sheets, for the released programs only.
-
-    A skill's lock.json lists exactly what its content gives (`apcy trainer check` sees to that),
-    so the templates need not be run here.
-    """
+def released_programs(root: Path) -> list[str]:
     named = re.search(
         r"^export const RELEASE_PROGRAMS = \[(.*?)\];",
         (root / RELEASE).read_text(encoding="utf-8"),
@@ -74,12 +72,32 @@ def trainer_inventory(root: Path) -> str:
     )
     if not named:
         raise ValueError(f"no RELEASE_PROGRAMS in {RELEASE}")
+    return re.findall(r"'([^']+)'", named[1])
+
+
+def trainer_prefixes(root: Path) -> str:
+    """The guide's sentence on which skill ids a pack can name."""
+    skills = json.loads((root / "trainer/skills.json").read_text(encoding="utf-8"))["skills"]
+    prefixes = []
+    for program in released_programs(root):
+        shared = os.path.commonprefix([row["id"] for row in skills if row["program"] == program])
+        prefixes.append(f"`{shared[: shared.rfind('-') + 1]}`")
+    listed = " or ".join(filter(None, [", ".join(prefixes[:-1]), prefixes[-1]]))
+    return f"In this release they start with {listed}."
+
+
+def trainer_inventory(root: Path) -> str:
+    """The Trainer's questions and sheets, for the released programs only.
+
+    A skill's lock.json lists exactly what its content gives (`apcy trainer check` sees to that),
+    so the templates need not be run here.
+    """
     withdrawn = load_yaml(root / "trainer/withdrawn.yaml")["withdrawn"]
     lines = [
         "| Program | Questions written one by one | Questions made from templates | Focus sheets |",
         "| --- | ---: | ---: | ---: |",
     ]
-    for program in re.findall(r"'([^']+)'", named[1]):
+    for program in released_programs(root):
         written = generated = sheets = 0
         for skill in sorted((root / "trainer/content" / program).iterdir()):
             sheets += (skill / "sheet.yaml").is_file()
@@ -100,26 +118,35 @@ def trainer_inventory(root: Path) -> str:
     return "\n".join(lines)
 
 
-def _fill(text: str, start: str, end: str, table: Callable[[Path], str], root: Path) -> str:
+def _fill(text: str, start: str, end: str, content: str, gap: str = "\n\n") -> str:
     before, _, rest = text.partition(start)
     _, found, after = rest.partition(end)
     if not found or text.count(start) != 1 or text.count(end) != 1:
-        raise ValueError("expected one ordered pair of README count markers")
-    return f"{before}{start}\n\n{table(root)}\n\n{end}{after}"
+        raise ValueError(f"expected one ordered pair of count markers: {start}")
+    return f"{before}{start}{gap}{content}{gap}{end}{after}"
 
 
 def refresh(root: Path, *, check: bool) -> int:
-    path = root / "README.md"
-    original = path.read_text(encoding="utf-8")
-    updated = _fill(original, START, END, inventory, root)
+    readme = root / "README.md"
+    original = readme.read_text(encoding="utf-8")
+    # The markers are tried first, so that a broken pair is reported before anything is counted.
+    _fill(original, START, END, "")
+    updated = _fill(original, START, END, inventory(root))
+    changes = [(readme, original, updated)]
     if (root / RELEASE).exists():
-        updated = _fill(updated, TRAINER_START, TRAINER_END, trainer_inventory, root)
-    if updated == original:
-        return 0
-    if check:
-        print("Stale README counts. Run uv run python tools/readme_counts.py", file=sys.stderr)
+        updated = _fill(updated, TRAINER_START, TRAINER_END, trainer_inventory(root))
+        changes = [(readme, original, updated)]
+        guide = root / GUIDE
+        text = guide.read_text(encoding="utf-8")
+        sentence = trainer_prefixes(root)
+        changes.append((guide, text, _fill(text, PREFIXES_START, PREFIXES_END, sentence, gap="")))
+    stale = [(path, new) for path, old, new in changes if old != new]
+    if stale and check:
+        names = ", ".join(path.relative_to(root).as_posix() for path, _ in stale)
+        print(f"Stale counts in {names}. Run uv run python tools/readme_counts.py", file=sys.stderr)
         return 1
-    path.write_text(updated, encoding="utf-8")
+    for path, new in stale:
+        path.write_text(new, encoding="utf-8")
     return 0
 
 

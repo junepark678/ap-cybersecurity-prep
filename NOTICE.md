@@ -70,7 +70,9 @@ musl, WebKitGTK, GTK, GLib, Mesa, LLVM and their runtime dependencies. The AppIm
 contains the package versions, source recipe commits and licence declarations in
 `usr/share/doc/practice-exam/ALPINE-PACKAGES.tsv`, with the standard SPDX texts
 and package-supplied notices alongside it. The web and locked Rust crate notices
-are in `THIRD-PARTY-LICENSES.txt`. The native review and release checks are
+are in `THIRD-PARTY-LICENSES.txt`. The program also links the Rust standard
+library 1.100.1 (MIT OR Apache-2.0, The Rust Project contributors), which the
+files inside the AppImage do not name. The native review and release checks are
 recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
 
 WebKitGTK links to Flite, the Carnegie Mellon speech synthesis library,
@@ -106,9 +108,13 @@ library.
 
 Inside the APK, the web library and font notices are part of the Trainer's
 files, as `THIRD-PARTY-LICENSES.txt`, though the app has no screen that shows
-them. The APK does not carry the licence texts of the Rust crates or of the
-Java and Kotlin libraries, apart from the notice files that `jackson-core`
-brings with it.
+them. The APK does not carry the licence texts of the Rust standard library,
+the Rust crates or the Java and Kotlin libraries, apart from the notice files
+that `jackson-core` and two AndroidX libraries bring with them.
+
+The APK's Rust code links the Rust standard library 1.100.1
+(MIT OR Apache-2.0, The Rust Project contributors), with the crates built into
+that library.
 
 [The crate list](app/scripts/android/apk-crates.txt) names every Rust crate in
 the APK, its version and the licence used. To write their licence texts, run in
@@ -124,8 +130,8 @@ The libraries below are under the
 `jackson-core` also carries parts of FastDoubleParser (MIT, 2023 Werner
 Randelshofer), of fast_float and fast_double_parser (Apache-2.0, Daniel Lemire
 and the fast_float authors) and of a big-integer multiplication
-(BSD-2-Clause, Tim Buktu). The Kotlin code that the `tauri` crate adds to the
-app is covered by that crate's row. [The library
+(BSD-2-Clause, Tim Buktu). The Kotlin code that the `tauri` and `wry` crates add to
+the app is covered by those crates' rows. [The library
 list](app/scripts/android/apk-libraries.txt) holds the same names.
 [The script](app/scripts/android/apk-dependencies.mjs) writes both lists.
 

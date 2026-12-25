@@ -71,6 +71,13 @@ def test_apk_crates():
     assert "(app/scripts/android/apk-crates.txt)" in NOTICE
 
 
+def test_rust_standard_library():
+    pinned = tomllib.loads((APP / "src-tauri/rust-toolchain.toml").read_text(encoding="utf-8"))
+    name = f"Rust standard library {pinned['toolchain']['channel']} (MIT OR Apache-2.0"
+    # Once for each program that links it.
+    assert " ".join(NOTICE.split()).count(name) == 2
+
+
 def test_runtime_packages():
     manifest = json.loads((APP / "package.json").read_text(encoding="utf-8"))
     # pnpm records the package manager in a separate YAML document.
