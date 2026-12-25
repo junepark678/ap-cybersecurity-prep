@@ -1437,7 +1437,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "may well have worsened, since complaints are up and easier to make."}], feedback: "The total rose, but per parcel it fell by much.", trap: keeps-old-answer}
         - {id: b, correct: false, content: [{type: paragraph, text: "cannot be compared across the two years because complaining has changed."}], feedback: "The change makes complaints easier, so it cannot explain a fall per parcel.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "has delighted so many customers that few can find anything amiss."}], feedback: "Fewer complaints for each parcel does not show delight.", trap: one-step-further}
-        - {id: d, correct: true, content: [{type: paragraph, text: "now draws fewer complaints, since parcels doubled and complaints did not."}], feedback: "Complaints grew by a fifth while parcels doubled, and an easier button only strengthens the point."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "now draws fewer complaints, since parcels doubled while complaints rose a fifth."}], feedback: "Complaints grew by a fifth while parcels doubled, and an easier button only strengthens the point."}
     explanation: [{type: paragraph, text: "Complaints per parcel fell sharply even though complaining became easier, which should have pushed them up."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1578,7 +1578,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "thinks that what is wrong with the second chapter is more than Leo can mend."}], feedback: "She would have marked anything he could fix, so the trouble she sees lies beyond that."}
+        - {id: a, correct: true, content: [{type: paragraph, text: "thinks that the second chapter’s faults are more than Leo can mend."}], feedback: "She would have marked anything he could fix, so the trouble she sees lies beyond that."}
         - {id: b, correct: false, content: [{type: paragraph, text: "found nothing in the second chapter that she would want to see changed."}], feedback: "The slip says that the chapter is not good enough, so the blank margins are not praise.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "thinks the first chapter, with all its red ink, is the weaker of the two."}], feedback: "Red ink marks faults she believes he can mend. It does not rank the chapters.", trap: keeps-old-answer}
         - {id: d, correct: false, content: [{type: paragraph, text: "means to mark the second chapter once Leo has finished mending the first."}], feedback: "Nothing says that more marks are coming. She marks the faults that she thinks can be mended.", trap: plausible-guess}
