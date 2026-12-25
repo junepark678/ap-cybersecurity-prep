@@ -1,0 +1,41 @@
+schema_version: 1
+skill: cy-1-5
+rev: 1
+title: AI for Defense
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Ask what the AI output would change, and who would feel it if the output is wrong.'}
+- {type: paragraph, text: 'AI can check defenses and suggest changes: device settings, which a security technician checks; application code, which a programmer checks; detection rules, which a detection engineer checks.'}
+- {type: paragraph, text: 'AI can also watch. A model sorts millions of events, picks out likely hostile ones, then alerts a person or takes corrective action, so attacks are found and stopped sooner.'}
+- {type: paragraph, text: 'Its suggestions and summaries can be wrong. Compare them with who needs what and with the log. Letting it act alone suits strong evidence where a wrong block costs little.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'An AI tool drafts the rule “alert on each sign-in after 18:00”. Cleaners sign in at 22:00 every night. Who checks it, and what will they find?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Name the kind of output: a condition that raises an alert.'}
+    why: That makes it a detection rule, for a detection engineer.
+  - do:
+    - {type: paragraph, text: Run the condition against ordinary work.}
+    why: The cleaners would set it off every night, so it needs narrowing.
+  answer:
+  - {type: paragraph, text: 'A detection engineer, who will find that ordinary work triggers it'}
+- prompt:
+  - {type: paragraph, text: 'A library’s systems log about 2 million events a day, and its one technician can read a few hundred. What does an AI monitoring model change, and what does it not?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Compare the number of events with what a person can read.}
+    why: Nearly all of them go unread, so an attack can sit there unseen.
+  - do:
+    - {type: paragraph, text: 'Ask what the model does with them: it sorts the whole set and picks out likely hostile ones.'}
+    why: 'The technician’s time goes to those few, so an attack is found sooner.'
+  - do:
+    - {type: paragraph, text: Ask whether its picks are certain.}
+    why: They are judgments that can be wrong, so each is still compared with the log.
+  answer:
+  - {type: paragraph, text: 'Far more is examined and attacks surface sooner, but the picks still need checking'}
+traps:
+- {id: wrong-checker, wrong: 'Sending AI output to whoever is handy, or to the wrong specialist.', right: 'Device settings: security technician. Application code: programmer. Detection rules: detection engineer.'}
+- {id: takes-it-on-trust, wrong: 'Accepting AI output because it is tidy, runs without error or reports the events correctly.', right: 'Test what a change lets people do, and whether the conclusion follows from the log.'}
+checks: [cy-1-5-s04, cy-1-5-s07, cy-1-5-s10]
+see_also: []

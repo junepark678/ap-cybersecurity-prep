@@ -33,7 +33,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const heading = (page: Page, name: string) => page.getByRole('heading', { level: 1, name, exact: true });
 const notice = (page: Page) => page.locator('.TrainerPage__notice');
 const body = (page: Page) => page.locator('.TrainerPage__body');
-const syncRow = (page: Page) => page.locator('.SettingsRow button');
+const syncRow = (page: Page) => page.locator('.SettingsRow button', { hasText: syncText.title });
 const program = (page: Page, name: string) => page.getByRole('switch', { name, exact: true });
 const addDate = (page: Page, name: string) => button(page, `${syncText.addDate} ${name}`);
 const examDate = (page: Page, name: string) => page.getByLabel(`${syncText.examDate} ${name}`, { exact: true });
@@ -480,11 +480,12 @@ test('Settings switches programs and takes exam dates, each saved at once, and S
   await expect(examDate(page, programNames.cy)).toBeFocused();
   await examDate(page, programNames.cy).fill('2027-05-12');
   await expect.poll(async () => (await records(page, 'prefs')).length).toBe(2);
-  const [, last] = await records(page, 'prefs');
-  expect(last).toMatchObject({ minutes: 5, stars: [], programs: { bc: { on: false, exam: null }, cy: { on: true, exam: '2027-05-12' }, 'sat-rw': { on: true, exam: null } } });
+  // Each record holds what was changed and nothing else.
+  expect((await records(page, 'prefs')).map(({ programs }) => programs)).toEqual([{ bc: { on: false } }, { cy: { exam: '2027-05-12' } }]);
   await shots(page, shot, 'settings-changed');
 
-  // The length chosen on Start and the programs do not undo each other.
+  // The length chosen on Start and the programs do not undo each other. Start offers the lengths once there is an answer.
+  await page.evaluate(() => window.sync!.answer());
   await goTo(page, 'start');
   await page.getByRole('radio', { name: fill(startText.minutes, { minutes: 10 }), exact: true }).check();
   await goTo(page, 'settings');
@@ -496,7 +497,8 @@ test('Settings switches programs and takes exam dates, each saved at once, and S
     await page.keyboard.press('Space');
     await expect(program(page, name)).not.toBeChecked();
   }
-  await expect.poll(async () => (await records(page, 'prefs')).pop()).toMatchObject({ minutes: 10, programs: { cy: { on: false, exam: null }, 'sat-math': { on: false } } });
+  await expect.poll(async () => (await records(page, 'prefs')).slice(2).map(({ programs, minutes }) => programs ?? minutes))
+    .toEqual([10, { cy: { exam: null } }, { cy: { on: false } }, { 'sat-rw': { on: false } }, { 'sat-math': { on: false } }]);
   await goTo(page, 'start');
   await expect(page.getByText(startText.noProgram)).toBeVisible();
   await button(page, startText.openSettings).click();
@@ -532,7 +534,7 @@ test('a date typed by hand is saved once, and half a date or a past one is not',
   await addDate(page, programNames.cy).click();
   await expect(field).toBeFocused();
   await page.keyboard.type('05122027');
-  await expect.poll(async () => (await records(page, 'prefs')).map(({ programs }) => programs.cy.exam)).toEqual(['2027-05-12']);
+  await expect.poll(async () => (await records(page, 'prefs')).map(({ programs }) => programs.cy?.exam)).toEqual(['2027-05-12']);
   await field.focus();
   await page.keyboard.press('Backspace');
   await program(page, programNames.cy).focus();

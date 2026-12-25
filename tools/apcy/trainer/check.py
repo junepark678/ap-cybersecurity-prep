@@ -119,6 +119,8 @@ STATS_MINIMUM = 20
 RW_TARGET = 60  # hand-written questions for each Reading and Writing skill (ADR 0010 section 2.8)
 LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
 LONGEST_KEY_PERCENT = 35
+# A " / " that is not between two digits.
+RUN_IN = re.compile(r"(?<!\d) / | / (?!\d)")
 # The repository's own limit for Cybersecurity keys, counted over a unit as for the drills.
 CYBER_LONGEST_KEY_PERCENT = content_lint.KEY_LONGEST_LIMIT_PERCENT
 NAME_WORD = r"[A-Z][a-zé]+(?:[-’'][A-Z]?[a-zé]+)?"
@@ -680,6 +682,16 @@ def _balance(bank: Bank, skill: Skill, report: Report) -> None:
             )
 
 
+def _run_in_choices(lists: Iterator[tuple[str, Any]]) -> Iterator[str]:
+    """The paragraphs of a worked example that hold choices run together with " / "."""
+    for field, value in lists:
+        if field.startswith("worked["):
+            for here, block in blocks.iter_blocks(value, field):
+                text = str(block.get("text", ""))
+                if block.get("type") == "paragraph" and len(RUN_IN.findall(text)) > 1:
+                    yield here
+
+
 def _shape(skill: Skill, report: Report) -> None:
     """A template's keys win at no rule of shape in ``distract.RULES`` more often than chance
     explains, at any level or over all of them (ADR 0010, C33): at most n/4 + 3·√(3n)/4 of n."""
@@ -732,6 +744,8 @@ def _check_sheet(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None
     if words > KEY_IDEA_WORDS:
         report.add(path, f"key_idea: {words} words (limit {KEY_IDEA_WORDS})")
     lists, strings = _sheet_parts(sheet)
+    for field in _run_in_choices(iter(lists)):
+        report.add(path, f'{field}: give each choice its own paragraph instead of " / "')
     for field, message in _figures(skill, iter(lists)):
         report.add(path, f"{field}: {message}")
     if skill.program != "cy":

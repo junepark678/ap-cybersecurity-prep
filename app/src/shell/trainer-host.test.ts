@@ -39,7 +39,7 @@ describe('the store', () => {
   beforeEach(() => { vi.stubGlobal('document', { visibilityState: 'visible', addEventListener: () => {} }); });
   afterEach(() => { vi.unstubAllGlobals(); });
   const bank = loader(async () => holding('sat-rw-c'));
-  const prefs = { type: 'prefs' as const, programs: { cy: { on: true, exam: null }, bc: { on: true, exam: null }, 'sat-rw': { on: true, exam: null }, 'sat-math': { on: true, exam: null } }, minutes: 10, stars: [] };
+  const prefs = { type: 'prefs' as const, minutes: 10 };
   const app = () => {
     const store = fakePrivateStore(), folder = fakeSyncFolder(() => '');
     folder.setState('off');

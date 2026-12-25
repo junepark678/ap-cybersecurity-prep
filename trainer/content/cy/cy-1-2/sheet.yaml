@@ -1,0 +1,38 @@
+schema_version: 1
+skill: cy-1-2
+rev: 1
+title: Password Attacks
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'In a log, look past the count: when, from which device, with which passwords, and what came next? Guessing often shows as many failures in a short time, at an odd hour, from an unknown device.'}
+- {type: paragraph, text: 'For a password, ask who else could know it or work it out. People often join a pet, a treasured name or an important date to a number and a symbol. An adversary feeds such facts into a word list for an automated tool.'}
+- {type: paragraph, text: 'A strong password is long, random, used on one account and free of personal facts. A password manager or a passphrase of unrelated words helps. Multifactor authentication helps when the leaked password does not also open the second step.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'Each night for two weeks, one sign-in to a landlord’s account fails at about 03:00, from a device the landlord does not know. The password tried is different each time. Is someone guessing?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Note the count: one failure a night.'}
+    why: 'There is no burst, so the count alone looks harmless.'
+  - do:
+    - {type: paragraph, text: 'Check the hour, the device and what was tried.'}
+    why: 'An odd hour, an unknown device and a new password each time all point to guessing.'
+  answer:
+  - {type: paragraph, text: 'Yes. Someone is guessing slowly, which the count alone would hide'}
+- prompt:
+  - {type: paragraph, text: 'A driver’s new passphrase is “the early bird catches the worm”. It is long and holds nothing from the driver’s life. Is it strong?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Check the length: over 30 characters.'}
+    why: 'Length is a good start.'
+  - do:
+    - {type: paragraph, text: 'Check whether the words were picked at random.'}
+    why: 'They form a well-known saying, so the whole line can stand in a list of guesses.'
+  answer:
+  - {type: paragraph, text: 'No. It is long but not random; unrelated words would be better'}
+traps:
+- {id: count-alone, wrong: Judging a log by the number of failures alone., right: 'Look at how fast they came, the hour, the device, what was tried and what happened next.'}
+- {id: surface-match, wrong: 'Judging a guess or a password by its look: any name, any next date.', right: Ask what matters to this owner and what pattern they follow.}
+- {id: long-or-complex, wrong: Believing a long password is safe whatever else is true of it., right: 'It still fails if it is reused, leaked or built from your life. A separate second factor adds a barrier.'}
+checks: [cy-1-2-s03, cy-1-2-s07, cy-1-2-s10]
+see_also: []

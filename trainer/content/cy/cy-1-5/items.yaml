@@ -1,0 +1,507 @@
+schema_version: 1
+skill: cy-1-5
+items:
+- id: cy-1-5-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'While examining a college’s timetable app, an AI tool reports a flaw that lets one student change another’s classes. It also writes a code change that it says will close the flaw.'}
+  stem:
+  - {type: paragraph, text: 'Who should review that change before it is applied?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A security technician}
+      feedback: A technician reviews suggested device settings. This is a change to program code.
+      trap: wrong-checker
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: A programmer}
+      feedback: Application code needs someone who can read it and test what it does.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A detection engineer}
+      feedback: That role reviews suggested detection rules, not application fixes.
+      trap: wrong-checker
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The registrar who owns the app}
+      feedback: The registrar can say what the app should do, but judging code takes someone who reads it.
+  explanation:
+  - {type: paragraph, text: 'An AI tool can find a flaw and draft a repair. The draft still needs a person with the matching skill, and for application code that is a programmer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'Three firewall changes for a youth club’s file server come from an AI tool. Coaches on the sports hall network, 10.61.20.0/24, save training plans to a shared folder on the server daily. The office network is 10.61.10.0/24.'}
+  - type: list
+    style: ordered
+    items: [Block unencrypted remote login (Telnet) from every address, Allow file sharing from 10.61.10.0/24 and block it from elsewhere, 'Turn off unencrypted HTTP on the server’s web page, leaving HTTPS on']
+  stem:
+  - {type: paragraph, text: 'What should the technician decide before applying them?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Change suggestion 2, which would cut coaches off from their plans'}
+      feedback: It admits the office network alone, so the hall network, where the coaches work, would be shut out.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Change suggestion 1, which would stop coaches saving their plans'}
+      feedback: Telnet is for remote login. Coaches save through file sharing, which this suggestion does not touch.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Change suggestion 3, which would take the web page offline'}
+      feedback: The page stays available over HTTPS. What goes away is the unencrypted version.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Apply the three changes just as the tool wrote them}
+      feedback: Settings do not say who needs what. That is why a technician checks suggestions before they take effect.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: A suggestion can tighten security and still stop people doing their work. The technician compares each rule with who needs the service.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'Patient files are going to an unknown address from four devices at a clinic. An AI monitoring tool sees the same sign on each, and the clinic is choosing which of them it may cut off without asking anyone.'}
+  - type: table
+    columns: [Device, Needed this morning for]
+    rows:
+    - [lobby kiosk, patient check-in]
+    - [medicine cabinet, nurses’ rounds]
+    - [spare laptop, nothing this week]
+    - [front desk PC, phone bookings]
+  stem:
+  - {type: paragraph, text: 'Which is the safest to let it cut off by itself?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The lobby kiosk}
+      feedback: It looks minor, but check-in depends on it this morning.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The medicine cabinet}
+      feedback: A wrong block would keep nurses from medicines.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: The spare laptop}
+      feedback: The sign is as strong as on the others and nothing depends on this machine, so a wrong block costs almost nothing.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The front desk PC}
+      feedback: A wrong block would stop bookings in the middle of the morning.
+  explanation:
+  - {type: paragraph, text: 'An automatic response fits where the evidence is strong and a wrong block costs little. Where work depends on a device, a person on call should weigh the harm and act quickly.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'An AI tool drafts this rule for a courier firm’s sign-ins:'}
+  - {type: code, text: 'ALERT if one account has 5 or more
+
+      failed sign-ins within 60 seconds'}
+  - {type: paragraph, text: A detection engineer runs it against last night’s log.}
+  - type: log
+    rows:
+    - {n: 1, text: '02:14:01 FAIL user=pholt from=10.61.9.40'}
+    - {n: 2, text: '02:14:03 FAIL user=dquince from=10.61.9.40'}
+    - {n: 3, text: '02:14:05 FAIL user=ribarra from=10.61.9.40'}
+    - {n: 4, text: '02:14:07 FAIL user=sflynn from=10.61.9.40'}
+    - {n: 5, text: '02:14:09 FAIL user=broux from=10.61.9.40'}
+    - {n: 6, text: '02:14:11 FAIL user=karai from=10.61.9.40'}
+    - {n: 7, text: '06:50:02 FAIL user=lcardenas from=ticket-02'}
+    - {n: 8, text: '06:50:08 FAIL user=lcardenas from=ticket-02'}
+    - {n: 9, text: '06:50:15 FAIL user=lcardenas from=ticket-02'}
+    - {n: 10, text: '06:50:21 FAIL user=lcardenas from=ticket-02'}
+    - {n: 11, text: '06:50:30 FAIL user=lcardenas from=ticket-02'}
+  stem:
+  - {type: paragraph, text: 'What will the engineer find?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'It alerts on 10.61.9.40, which failed six times in ten seconds'}
+      feedback: Six quick failures from one address deserve attention, but the rule counts failures for one account, not for one source.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'It alerts on lcardenas and stays silent about the 02:14 attempts'}
+      feedback: lcardenas reaches five within 28 seconds. The 02:14 source spreads its guesses, one per account, so no account comes near five.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It raises six alerts, one for each account tried at 02:14'}
+      feedback: The rule needs five failures on a single account. Each of those accounts has one.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It stays silent on lcardenas, whose failures came from a staff device'}
+      feedback: The rule says nothing about which device the attempts come from. It counts five failures in 28 seconds.
+  explanation:
+  - {type: paragraph, text: 'Counting by account misses someone who tries one guess against many accounts, while a worker’s repeated slips set it off. The engineer would add a count by source before putting the rule into use.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'Four pieces of output from an AI tool at a small office:'}
+  - type: list
+    style: ordered
+    items: [“Turn off remote login on the office router.”, “Change line 14 so the form limits how much text it accepts.”, “Alert when one account fails 10 sign-ins in a minute.”, '“Last night brought 40 alerts, and two look urgent.”']
+  stem:
+  - {type: paragraph, text: 'Which should go to a detection engineer to check?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Output 1}
+      feedback: This is a device setting, which a security technician checks.
+      trap: wrong-checker
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Output 2}
+      feedback: This is a change to application code, which a programmer checks.
+      trap: wrong-checker
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Output 3}
+      feedback: It is a rule that says what to watch for and when to raise an alert.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Output 4}
+      feedback: This reports what was seen. It does not set a condition for future alerts.
+  explanation:
+  - {type: paragraph, text: 'A detection rule states a condition to watch for. Settings, code fixes and rules are each checked by the person who knows that kind of thing.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A food bank’s rule: the manager alone edits payroll, leads edit the schedule, and volunteers edit the stock list. An AI tool proposes these permissions.'}
+  - type: table
+    columns: [Role, May edit]
+    rows:
+    - [manager, 'payroll, schedule, stock']
+    - [lead, 'schedule, stock, payroll']
+    - [volunteer, 'stock, own hours']
+    - [driver, mileage sheet]
+  stem:
+  - {type: paragraph, text: 'Which row should the technician correct first?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The manager’s row}
+      feedback: The manager is the one person who should edit payroll, and the rest is ordinary.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: The lead’s row}
+      feedback: It lets leads edit payroll, which the rule keeps to the manager.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The volunteer’s row}
+      feedback: Stock is theirs by the rule, and their own hours expose nobody else’s data.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The driver’s row}
+      feedback: A mileage sheet is not covered by the rule and gives no access to money or staff records.
+  explanation:
+  - {type: paragraph, text: Read each proposed permission against the written rule. The tool may not know who is meant to hold what.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: Bookings with no owner crash a café’s app. Users should be able to delete their own bookings and no others. An AI tool offers four changes.}
+  - {type: code, text: "now:\n  if owner(b).id == me:\n    delete(b)\n1:\n  delete(b)\n2:\n  if owner(b) and owner(b).id == me:\n    delete(b)\n3:\n  if not owner(b) or owner(b).id == me:\n    delete(b)\n4:\n  if owner(b):\n    delete(b)"}
+  stem:
+  - {type: paragraph, text: 'Which change should the programmer accept?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Change 1}
+      feedback: It stops the crash by removing the check, so anyone can delete any booking.
+      trap: takes-it-on-trust
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Change 2}
+      feedback: It checks that there is an owner before reading it, and still requires the owner to be this user.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Change 3}
+      feedback: It stops the crash, but any user can then delete a booking that has no owner.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Change 4}
+      feedback: It skips ownerless bookings but lets any user delete everyone else’s.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'A change can stop an error and open a hole in the same line. Test what the new code lets each user do, not just whether the crash is gone.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'An AI tool suggests turning off file sharing on a reception printer. The security technician checks: nothing has used it in a year, and scans go out by email, which stays on.'}
+  stem:
+  - {type: paragraph, text: 'What should the technician do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Apply the change}
+      feedback: The person with the right skill has checked it, and the unused service is one less way in.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Reject it, to keep scanning working'}
+      feedback: Scans travel by email, which the change leaves alone.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Pass it to a programmer to judge}
+      feedback: This is a device setting, not application code.
+      trap: wrong-checker
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Ask a detection engineer for a rule instead}
+      feedback: A rule would watch the unused service, while turning it off removes it.
+      trap: wrong-checker
+  explanation:
+  - {type: paragraph, text: 'Checking a suggestion can end in approving it. Once a skilled person has confirmed that it removes something unused and harms nothing, apply it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'Overnight entries from an AI monitoring tool at a bowling alley:'}
+  - type: table
+    columns: [Finding, What the tool did]
+    rows:
+    - [many bad sign-ins, sent an alert]
+    - [kiosk sending files, cut it off]
+    - [laptop on odd site, cut it off]
+    - [bad file on register, quarantined it]
+  stem:
+  - {type: paragraph, text: 'Which problem can carry on until a person acts?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: The bad sign-ins}
+      feedback: The tool raised an alert and changed nothing, so the tries can continue.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The kiosk sending files}
+      feedback: It sounds the gravest, but the kiosk has been cut off.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The laptop on an odd site}
+      feedback: Cutting it off stops its traffic.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The bad file on the register}
+      feedback: A quarantined file is kept from running.
+  explanation:
+  - {type: paragraph, text: An alert asks a person to act. A corrective action has already changed something. Check which one happened before deciding what waits.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'The person on call reads 30 alerts a night, in the order they arrive, and leaves the rest. Attacks come at any hour of the night. Four settings of an AI monitoring tool were tried.'}
+  - type: table
+    columns: [Setting, Alerts a night, Attacks flagged]
+    rows:
+    - ['1', '300', 10 of 10]
+    - ['2', '5', 4 of 10]
+    - ['3', '25', 9 of 10]
+    - ['4', '60', 9 of 10]
+  stem:
+  - {type: paragraph, text: 'Which setting puts the most attacks in front of that person?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Setting 1}
+      feedback: Every attack is flagged, but 30 of 300 are read, so about one in ten is seen.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Setting 2}
+      feedback: Everything gets read, but six of ten attacks raise no alert.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Setting 3}
+      feedback: All 25 alerts get read, so the 9 flagged attacks are all seen.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Setting 4}
+      feedback: Half the alerts go unread, so about half of the flagged attacks are missed.
+  explanation:
+  - {type: paragraph, text: A flag that nobody reads finds nothing. Weigh what the tool catches against what the people behind it can handle.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An incident summary written by an AI tool, followed by the log behind it:'}
+  - type: list
+    style: ordered
+    items: [Three sign-ins for karai failed from 10.61.8.50., The next try from that address succeeded., The tool then blocked that address., The block ended the intruder’s access.]
+  - type: log
+    rows:
+    - {n: 1, text: '01:10:02 FAIL user=karai from=10.61.8.50'}
+    - {n: 2, text: '01:10:06 FAIL user=karai from=10.61.8.50'}
+    - {n: 3, text: '01:10:09 FAIL user=karai from=10.61.8.50'}
+    - {n: 4, text: '01:10:13 OK   user=karai from=10.61.8.50'}
+    - {n: 5, text: '01:11:00 BLOCK from=10.61.8.50'}
+    - {n: 6, text: '01:12:30 OK   user=karai from=10.61.8.91'}
+  stem:
+  - {type: paragraph, text: 'Which sentence of the summary does the log fail to support?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Sentence 1}
+      feedback: Three failures from that address are logged.
+      trap: takes-it-on-trust
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Sentence 2}
+      feedback: The fourth try from it is logged as a success.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Sentence 3}
+      feedback: The block is logged at 01:11.
+      trap: takes-it-on-trust
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Sentence 4}
+      feedback: After the block, the account signed in again from another address, so access may well continue.
+  explanation:
+  - {type: paragraph, text: A summary can report each event correctly and still draw a conclusion the log does not bear out. Read on past the action the tool took.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

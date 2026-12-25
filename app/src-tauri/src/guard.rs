@@ -7,9 +7,17 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use tauri::Url;
 
-/// The marker the page puts on an attempt-export blob. It routes a download and
-/// confers no trust.
+/// The markers the page puts on a blob it wants saved, one for each kind of file
+/// the shell names. A marker routes a download and confers no trust.
 pub const EXPORT_FRAGMENT: &str = "attempt-export";
+pub const TRAINER_LOG_FRAGMENT: &str = "trainer-log-export";
+
+/// What a marked blob holds, which decides the shell's name for it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Export {
+    Attempt,
+    TrainerLog,
+}
 
 /// Tauri simplifies the embedded index.html URL to the origin root.
 const LINUX_ENTRY: &str = "tauri://localhost/";
@@ -34,34 +42,39 @@ fn is_uuid(text: &str) -> bool {
         })
 }
 
-/// A `blob:` URL whose inner origin is exactly the app origin, whose path is a
-/// generated UUID, with no credentials and the fragment exactly `#attempt-export`.
-pub fn is_attempt_export(url: &Url, entry: &Url) -> bool {
-    if url.scheme() != "blob" || url.query().is_some() || url.fragment() != Some(EXPORT_FRAGMENT) {
-        return false;
+/// The export that `url` asks for, if it is a `blob:` URL whose inner origin is
+/// exactly the app origin, whose path is a generated UUID, with no credentials
+/// and the fragment exactly one of the two markers.
+pub fn export_of(url: &Url, entry: &Url) -> Option<Export> {
+    if url.scheme() != "blob" || url.query().is_some() {
+        return None;
     }
-    let Ok(inner) = Url::parse(url.path()) else {
-        return false;
+    let export = match url.fragment()? {
+        EXPORT_FRAGMENT => Export::Attempt,
+        TRAINER_LOG_FRAGMENT => Export::TrainerLog,
+        _ => return None,
     };
-    inner.scheme() == entry.scheme()
+    let inner = Url::parse(url.path()).ok()?;
+    let own = inner.scheme() == entry.scheme()
         && inner.host_str() == entry.host_str()
         && inner.port() == entry.port()
         && inner.username().is_empty()
         && inner.password().is_none()
         && inner.query().is_none()
         && inner.fragment().is_none()
-        && inner.path().strip_prefix('/').is_some_and(is_uuid)
+        && inner.path().strip_prefix('/').is_some_and(is_uuid);
+    own.then_some(export)
 }
 
-/// `on_navigation`: the exact entry URL or, where the shell can save one, an
-/// attempt-export blob; nothing else.
+/// `on_navigation`: the exact entry URL or, where the shell can save one, a
+/// marked export blob; nothing else.
 pub fn allows_navigation(url: &Url, entry: &Url) -> bool {
     // Android has no export, so it allows the entry URL alone.
     allows(url, entry, cfg!(target_os = "linux"))
 }
 
 fn allows(url: &Url, entry: &Url, exports: bool) -> bool {
-    url == entry || (exports && is_attempt_export(url, entry))
+    url == entry || (exports && export_of(url, entry).is_some())
 }
 
 /// `YYYYMMDD-HHMMSS` in UTC (civil-from-days, no date dependency).
@@ -149,6 +162,13 @@ mod tests {
             format!("blob:null/{ID}#attempt-export"),
             format!("blob:blob:{origin}/{ID}#attempt-export"),
             format!("blob:{origin}:9/{ID}#attempt-export"),
+            format!("blob:{origin}/{ID}#trainer-log"),
+            format!("blob:{origin}/{ID}#trainer-log-export2"),
+            format!("blob:{origin}/{ID}#Trainer-Log-Export"),
+            format!("blob:{origin}/{ID}#made-up-export"),
+            format!("blob:{origin}/{ID}?x#trainer-log-export"),
+            format!("blob:{scheme}://evil/{ID}#trainer-log-export"),
+            format!("blob:{origin}/report#trainer-log-export"),
         ]
     }
 
@@ -168,11 +188,26 @@ mod tests {
             &url(&format!("blob:tauri://localhost/{ID}#attempt-export")),
             &entry()
         ));
-        let https = url("https://tauri.localhost/");
-        assert!(is_attempt_export(
-            &url(&format!("blob:https://tauri.localhost/{ID}#attempt-export")),
-            &https
+        assert!(allows_navigation(
+            &url(&format!("blob:tauri://localhost/{ID}#trainer-log-export")),
+            &entry()
         ));
+        let https = url("https://tauri.localhost/");
+        assert_eq!(
+            export_of(
+                &url(&format!("blob:https://tauri.localhost/{ID}#attempt-export")),
+                &https
+            ),
+            Some(Export::Attempt)
+        );
+        // Each marker picks its own name and no other.
+        assert_eq!(
+            export_of(
+                &url(&format!("blob:tauri://localhost/{ID}#trainer-log-export")),
+                &entry()
+            ),
+            Some(Export::TrainerLog)
+        );
     }
 
     #[test]
@@ -193,6 +228,7 @@ mod tests {
         // Not even the desktop's entry URL or this origin's own export blob.
         others.push(LINUX_ENTRY.to_string());
         others.push(format!("blob:{origin}/{ID}#attempt-export"));
+        others.push(format!("blob:{origin}/{ID}#trainer-log-export"));
         for other in others {
             assert!(!allows(&url(&other), &entry, false), "{other}");
         }
