@@ -79,10 +79,17 @@ def _lock(arguments: argparse.Namespace) -> int:
 
 def _coverage(arguments: argparse.Namespace) -> int:
     bank, report = load(Path("."), targets=arguments.paths)
-    lines, short = coverage.report(bank, check.select(bank, arguments.paths, report))
+    skills = check.select(bank, arguments.paths, report)
+    lines, short = coverage.report(bank, skills)
     print("\n".join(lines))
     if arguments.require_full and short:
         report.problems.append(f"{short} skills are below their targets")
+    if arguments.require_release:
+        report.problems += [
+            f"{skill.id}: a release still needs {lacks}"
+            for skill in skills
+            if (lacks := coverage.release_gaps(skill))
+        ]
     for problem in report.problems:
         print(problem, file=sys.stderr)
     return int(bool(report.problems))
@@ -149,6 +156,9 @@ def configure(parser: argparse.ArgumentParser) -> None:
     sub = commands.add_parser("coverage", help="content per skill against the targets")
     sub.add_argument("paths", **paths)
     sub.add_argument("--require-full", action="store_true", help="fail on any gap")
+    sub.add_argument(
+        "--require-release", action="store_true", help="fail on a skill too thin for a release"
+    )
     sub.set_defaults(run=_coverage)
     sub = commands.add_parser("solve-sheet", help="unsolved items without keys, for a blind solver")
     sub.add_argument("skill", metavar="SKILL")
