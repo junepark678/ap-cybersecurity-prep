@@ -1644,17 +1644,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Saffron is the dried heart of a crocus, and three things about it keep its price high. Growers cannot hurry or ______ brief autumn flowering, the picking of each bloom by hand, and the careful drying of the red threads afterward."}]
+    passage: [{type: paragraph, text: "Saffron is the dried red threads from the middle of a crocus, and three things keep its price high. Growers have found no good way to shorten or ______ brief autumn flowering, the picking of each bloom by hand, and the careful drying of the threads afterward."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "replace: the"}], feedback: "A list follows, but the words before it are not a complete sentence: they still need something to hurry or replace.", trap: stray-mark}
-        - {id: b, correct: true, content: [{type: paragraph, text: "replace the"}], feedback: "The verbs “cannot hurry or replace” go straight on to their objects, the three things listed."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "replace, the"}], feedback: "A comma separates the verb from its objects.", trap: stray-mark}
-        - {id: d, correct: false, content: [{type: paragraph, text: "replace; the"}], feedback: "A semicolon needs a complete sentence before it, and this one has no object yet.", trap: false-stop}
-    explanation: [{type: paragraph, text: "A list can follow a verb directly. A colon belongs only after words that could already stand as a sentence, and “Growers cannot hurry or replace” cannot."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "simplify: the"}], feedback: "A list follows, but the words before it are not a complete sentence: they still need something to shorten or simplify.", trap: stray-mark}
+        - {id: b, correct: true, content: [{type: paragraph, text: "simplify the"}], feedback: "The verbs “shorten or simplify” go straight on to their objects, the three things listed."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "simplify, the"}], feedback: "A comma separates the verb from its objects.", trap: stray-mark}
+        - {id: d, correct: false, content: [{type: paragraph, text: "simplify; the"}], feedback: "A semicolon needs a complete sentence before it, and this one has no object yet.", trap: false-stop}
+    explanation: [{type: paragraph, text: "A list can follow a verb directly. A colon belongs only after words that could already stand as a sentence, and these words, which stop at “simplify,” cannot."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-01-s93
@@ -1662,7 +1662,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Honey hunters in some dry woodlands do not have to find wild nests on their own. A small brown bird comes chattering to them and then leads the way, flitting from tree to tree until it settles near a hive. The partnership lasts because each side brings what the other, left to search or to dig by itself, badly ______ the bird knows where the bees are, and the people have the smoke and the axes to open the tree."}]
+    passage: [{type: paragraph, text: "Honey hunters in some dry woodlands do not have to find wild nests on their own. A small brown bird comes chattering to them and then leads the way, flitting from tree to tree until it settles near a hive. The partnership lasts because each side brings what the other, left to search or to break in by itself, badly ______ the bird knows where the bees are, and the people have the smoke and the axes to open the tree."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
