@@ -95,4 +95,55 @@ def _s32(q) -> str:
     return str(sum(set(needs.split(", then ")) <= have for _, needs in _table(q)))
 
 
-CHECKS = {"s17": _s17, "s22": _s22, "s23": _s23, "s30": _s30, "s32": _s32}
+def _s38(q) -> str:
+    """The first of the family's rules that the call meets."""
+    case = _text(q).split("nothing of value is asked.")[-1]
+    asked = bool(re.search(r"asks for \$|asks for a code", case))
+    right = "gives the right word" in case
+    written = bool(re.search(r"\b(typed|wrote|sent|texted) the word", case))
+    (rules,) = _lists(q)
+    for rule in rules:
+        label, _, condition = rule.partition(":")
+        if "wrong or missing" in condition:
+            fits = asked and not right
+        elif "written or sent" in condition:
+            fits = right and written
+        elif "the word is right" in condition:
+            fits = asked and right
+        else:
+            fits = "nothing of value" in condition
+        if fits:
+            return _option(q, label)
+    raise ValueError("no rule fits")
+
+
+def _s39(q) -> str:
+    """The first of the optician's rules that the draft meets."""
+    draft = re.search(r"The draft reads: “(.*?)”", _text(q))[1]
+    named = bool(re.search(r"\b(Mr|Mrs|Ms)\.", draft))
+    details = bool(re.search(r"\$|\bowes\b|\btest\b|\bprescription\b", draft))
+    secret = bool(re.search(r"\b(password|card number)\b", draft))
+    (rules,) = _lists(q)
+    for number, rule in enumerate(rules, 1):
+        if "password or card number" in rule:
+            fits = secret
+        elif "names a person" in rule:
+            fits = named and details
+        elif "already public" in rule:
+            fits = not named and not secret and not details
+        else:
+            fits = rule.startswith("Anything else")
+        if fits:
+            return _option(q, f"Rule {number}")
+    raise ValueError("no rule fits")
+
+
+CHECKS = {
+    "s17": _s17,
+    "s22": _s22,
+    "s23": _s23,
+    "s30": _s30,
+    "s32": _s32,
+    "s38": _s38,
+    "s39": _s39,
+}
