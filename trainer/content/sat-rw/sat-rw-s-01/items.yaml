@@ -1122,7 +1122,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Cut a ring of bark from most trees and they die, because the layer that carries sugar down from the leaves comes away with it. A cork oak can have the whole outer coat of its trunk taken off and ______ what the harvester pries away in great curved slabs is a dead, spongy layer that lies outside the living one. Over the next nine years or so the tree grows it back, and the harvester returns. A new tree must wait some twenty-five years for its first stripping, so a grower often plants for the next generation."}]
+    passage: [{type: paragraph, text: "Cut a ring of bark from most trees and they die, because the layer that carries sugar down from the leaves comes away with it. A cork oak can have the whole outer coat of its trunk taken off and ______ what the harvester pries away in great curved slabs is, after all, only dead, spongy tissue lying outside the living layer. Over the next nine years or so the tree grows it back, and the harvester returns. A young tree must wait some twenty-five years for its first stripping, so a grower often plants for the next generation."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1776,10 +1776,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "damage,"}], feedback: "A comma alone cannot join “A mender could try” to “the gold does.”", trap: weak-join}
-        - {id: b, correct: false, content: [{type: paragraph, text: "damage but,"}], feedback: "The comma belongs before “but,” not after it."}
-        - {id: c, correct: true, content: [{type: paragraph, text: "damage, but"}], feedback: "A comma with “but” joins the two sentences and marks the change of direction."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "damage, instead"}], feedback: "“Instead” fits the meaning but cannot join two sentences after a comma.", trap: weak-join}
+        - {id: a, correct: false, content: [{type: paragraph, text: "breaks,"}], feedback: "A comma alone cannot join “A mender could try” to “the gold does.”", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "breaks but,"}], feedback: "The comma belongs before “but,” not after it."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "breaks, but"}], feedback: "A comma with “but” joins the two sentences and marks the change of direction."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "breaks, instead"}], feedback: "“Instead” fits the meaning but cannot join two sentences after a comma.", trap: weak-join}
     explanation: [{type: paragraph, text: "Two complete sentences pull against each other. “But” after a comma joins them; “instead” cannot."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1806,16 +1806,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Builders in dry country have long worked with sun-baked mud, and not only because it is cheap. Mud slows the passage of heat and stores a great deal of it. The thick walls of such a house, which soak up heat all through a blazing afternoon and give it slowly back after sunset, when the open ground outside is fast turning ______ hold the rooms within far steadier than the air around them. Designers who now cool buildings with noisy machines have begun to study these houses again."}]
+    passage: [{type: paragraph, text: "Builders in dry country have long worked with sun-baked mud, and not only because it is cheap. Mud slows the passage of heat and stores a great deal of it. The thick walls of such a house, which soak up heat all through a blazing afternoon and give it slowly back after sunset, when the open ground outside is fast turning ______ the rooms within far steadier than the air around them. Designers who now cool buildings with noisy machines have begun to study these houses again."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "cold, keep"}], feedback: "A comma closes the long aside that began with “which,” and the subject, “The thick walls,” gets its verb."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "cold keep"}], feedback: "Without the closing comma, the aside never ends, and the outdoors seems to be “turning cold” and keeping something.", trap: broken-pair}
-        - {id: c, correct: false, content: [{type: paragraph, text: "cold; keep"}], feedback: "A semicolon leaves “The thick walls” without a verb and “keep” without a subject.", trap: false-stop}
-        - {id: d, correct: false, content: [{type: paragraph, text: "cold—keep"}], feedback: "The aside opened with a comma after “house,” so a dash cannot close it.", trap: broken-pair}
+        - {id: a, correct: true, content: [{type: paragraph, text: "cold, hold"}], feedback: "A comma closes the long aside that began with “which,” and the subject, “The thick walls,” gets its verb, “hold.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cold hold"}], feedback: "Without the closing comma, the aside never ends, and the outdoors seems to be “turning cold” and holding something.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "cold; hold"}], feedback: "A semicolon leaves “The thick walls” without a verb and “hold” without a subject.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "cold—hold"}], feedback: "The aside opened with a comma after “house,” so a dash cannot close it.", trap: broken-pair}
     explanation: [{type: paragraph, text: "The subject, “walls,” waits through everything about heat, sunset, and open ground. The aside that holds it all began with a comma and must end with one."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2004,7 +2004,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A kelp forest, with stalks as tall as a house swaying in the swell, can look like a permanent thing. It depends, however, on who is eating whom. Where the animals that eat them have become scarce, sea urchins leave their crevices and march across a kelp forest, gnawing through each stalk at its ______ the great fronds drifting away and the rocky floor left almost as bare as pavement."}]
+    passage: [{type: paragraph, text: "A kelp forest, with stalks as tall as a house swaying in the swell, can look like a permanent thing. It depends, however, on who is eating whom. Where the animals that eat them have become scarce, sea urchins leave their crevices and march across the forest floor, gnawing through each stalk at its ______ the great fronds drifting away and the rocky floor left almost as bare as pavement."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
