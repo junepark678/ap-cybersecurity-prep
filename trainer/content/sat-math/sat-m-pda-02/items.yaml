@@ -171,3 +171,1104 @@ items:
       - {type: math-display, tex: '\frac{20}{80} = 25\%'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_02:s07'}
+  - id: sat-m-pda-02-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/meeting-day.svg
+      sha256: 288ea0f6444df4616039ca8937fd932e2e79f67730b3f9ba5e22700503694177
+      alt: Bar graph of the votes for four possible meeting days.
+      long_description: 'Horizontal axis: Day. Vertical axis: Number of votes. Votes by day: Mon: 12; Tue: 27; Wed: 9; Thu: 12.'
+    - type: paragraph
+      text: Each member of a garden club voted once. What percent of the votes went to Tuesday?
+    answer:
+      kind: numeric
+      accept:
+      - '45'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '27'
+        feedback: This is the number of votes for Tuesday. Divide it by all 60 votes.
+      - value: '55'
+        feedback: This is the percent that did not go to Tuesday.
+      - value: '2.22'
+        trap: wrong-base
+        feedback: This divides all the votes by Tuesday's votes. Put the part over the whole.
+    explanation:
+    - type: paragraph
+      text: There are \(12 + 27 + 9 + 12 = 60\) votes.
+    - type: math-display
+      tex: \frac{27}{60} = 45\%
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s08
+  - id: sat-m-pda-02-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Item
+      - Amount (dollars)
+      rows:
+      - - Rent
+        - '900'
+      - - Food
+        - '360'
+      - - Travel
+        - '180'
+      - - Savings
+        - '360'
+    - type: paragraph
+      text: The table shows how a monthly budget is divided. What percent of the budget goes to travel and savings together?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '540'
+        trap: percent-as-number
+        feedback: This is the number of dollars. Divide it by the whole budget.
+      - value: '60'
+        trap: wrong-base
+        feedback: This compares the 540 dollars with rent. Compare it with the whole budget.
+      - value: '20'
+        feedback: This counts savings only.
+    explanation:
+    - type: paragraph
+      text: The budget is 1,800 dollars, and travel and savings are \(180 + 360 = 540\).
+    - type: math-display
+      tex: \frac{540}{1800} = 30\%
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s09
+  - id: sat-m-pda-02-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 35
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: What is 0.4% of 2,500?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '10'
+        feedback: '0.4% is 0.004 as a number: 0.004 · 2,500 = 10.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 1,000
+        trap: wrong-factor
+        feedback: This takes 40%. The percent here is 0.4, less than one.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '100'
+        feedback: This takes 4%. The percent is 0.4.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 6,250
+        feedback: This divides 2,500 by 0.4. A percent of a number is a multiplication.
+    explanation:
+    - type: paragraph
+      text: \(0.4\% = 0.004\), and \(0.004 \cdot 2500 = 10\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s10
+  - id: sat-m-pda-02-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The value of \(y\) is 250% of the value of \(x\).
+    - type: paragraph
+      text: Which equation shows this?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = 2.5x
+        feedback: 250% of x is 250 ÷ 100 = 2.5 times x.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 3.5x
+        trap: wrong-factor
+        feedback: This is 250% greater than x, which adds x itself as well.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 250x
+        trap: percent-as-number
+        feedback: This uses the percent as a plain number.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = x + 250
+        trap: percent-as-number
+        feedback: A percent of x is a multiple of x, not a number added to it.
+    explanation:
+    - type: paragraph
+      text: \(250\%\) as a number is \(2.5\), so \(y = 2.5x\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s11
+  - id: sat-m-pda-02-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A tent is on sale at 25% off, and the sale saves a buyer $18.
+    - type: paragraph
+      text: What was the price of the tent, in dollars, before the sale?
+    answer:
+      kind: numeric
+      accept:
+      - '72'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '54'
+        feedback: This is the sale price. The question asks for the price before the sale.
+      - value: '4.5'
+        trap: wrong-base
+        feedback: This takes 25% of the 18 dollars. The 18 dollars are 25% of the price.
+      - value: '22.5'
+        trap: wrong-base
+        feedback: This adds 25% to 18. The 18 dollars are a quarter of the price.
+    explanation:
+    - type: paragraph
+      text: 'The 18 dollars are 25% of the price:'
+    - type: math-display
+      tex: 18 \div 0.25 = 72
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s12
+  - id: sat-m-pda-02-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A bill for a meal is $64. The group adds a tip of 15% of the bill and splits the total equally among 4 people.
+    - type: paragraph
+      text: How many dollars does each person pay?
+    answer:
+      kind: numeric
+      accept:
+      - '18.4'
+      - 92/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16'
+        feedback: This splits the bill and leaves out the tip.
+      - value: '19.75'
+        trap: percent-as-number
+        feedback: This adds 15 dollars as the tip. The tip is 15% of 64 dollars.
+      - value: '2.4'
+        feedback: This is each person's share of the tip alone.
+    explanation:
+    - type: paragraph
+      text: The total is \(64 \cdot 1.15 = 73.60\).
+    - type: math-display
+      tex: 73.60 \div 4 = 18.40
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s13
+  - id: sat-m-pda-02-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of the following is equal to 64% of 25?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 25% of 64
+        feedback: Both are 64 · 25 ÷ 100, which is 16. A quarter of 64 is quicker to see.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 36% of 25
+        feedback: 36% is what is left of 100% after 64%. This is 9, not 16.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 75% of 36
+        feedback: This is 27. The two numbers have to stay 64 and 25.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 6.4% of 25
+        trap: wrong-factor
+        feedback: 6.4% is a tenth of 64%, so this is 1.6.
+    explanation:
+    - type: paragraph
+      text: \(\frac{64}{100} \cdot 25 = \frac{25}{100} \cdot 64 = 16\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s14
+  - id: sat-m-pda-02-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/kiosk.svg
+      sha256: c30ae4ed71dda6ee8c4f3c41505036a7063f0496ef6bddaa850f4195f55b12ea
+      alt: Line graph of the sandwiches sold at a kiosk in five months.
+      long_description: 'Horizontal axis: Month. Vertical axis: Sandwiches sold. Sold by month: Jan: 20; Feb: 30; Mar: 40; Apr: 55; May: 70.'
+    - type: paragraph
+      text: In which month was the percent increase over the month before the greatest?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: February
+        feedback: From 20 to 30 is 10 more on 20, which is 50%.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: March
+        feedback: From 30 to 40 is about 33%, less than February's 50%.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: April
+        trap: percent-as-number
+        feedback: From 40 to 55 is 37.5%. It is a larger rise in sandwiches than February's, on a larger start.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: May
+        trap: percent-as-number
+        feedback: From 55 to 70 is about 27%. Its 15 sandwiches are a smaller share of 55.
+    explanation:
+    - type: paragraph
+      text: The increases are 50% in February, about 33% in March, 37.5% in April and about 27% in May.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s15
+  - id: sat-m-pda-02-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Part of the yearly income
+      - Tax rate on that part
+      rows:
+      - - Up to $10,000
+        - 10%
+      - - Above $10,000
+        - 15%
+    - type: paragraph
+      text: By this table, what is the tax, in dollars, on a yearly income of $24,000?
+    answer:
+      kind: numeric
+      accept:
+      - '3100'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3600'
+        trap: wrong-base
+        feedback: This taxes the whole income at 15%. The first 10,000 dollars are taxed at 10%.
+      - value: '2400'
+        feedback: This taxes the whole income at 10%.
+      - value: '4600'
+        trap: wrong-base
+        feedback: This adds 15% of all 24,000 dollars to the 1,000. The 15% is only on the part above 10,000.
+    explanation:
+    - type: paragraph
+      text: The first 10,000 dollars cost \(1,000\) in tax and the other 14,000 dollars cost \(2,100\).
+    - type: math-display
+      tex: 1000 + 2100 = 3100
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s16
+  - id: sat-m-pda-02-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A salesperson is paid $400 a week plus 6% of the sales above $2,000 in that week. One week the salesperson was paid $640.
+    - type: paragraph
+      text: What were the sales, in dollars, that week?
+    answer:
+      kind: numeric
+      accept:
+      - '6000'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4000'
+        feedback: These are the sales above 2,000 dollars. Add the first 2,000.
+      - value: '2240'
+        trap: percent-as-number
+        feedback: This adds the 240 dollars of extra pay to 2,000. They are 6% of the extra sales.
+      - value: '2000'
+        feedback: Up to 2,000 dollars of sales the pay is 400 dollars, not 640.
+    explanation:
+    - type: paragraph
+      text: 'The extra pay is \(640 - 400 = 240\) dollars, which is 6% of the sales above 2,000: \(240 \div 0.06 = 4000\).'
+    - type: math-display
+      tex: 2000 + 4000 = 6000
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s17
+  - id: sat-m-pda-02-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A jacket has a price of \(p\) dollars. A coupon takes 12 dollars off, and then sales tax of 8% is added to what is left.
+    - type: paragraph
+      text: Which expression gives the number of dollars paid?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 1.08(p - 12)
+        feedback: The coupon comes off first, and the tax raises what is left by 8%.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 1.08p - 12
+        trap: wrong-base
+        feedback: This puts the tax on the whole price and takes the coupon off afterward.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 0.08(p - 12)
+        trap: wrong-factor
+        feedback: This is the tax alone.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 1.8(p - 12)
+        trap: wrong-factor
+        feedback: 8% as a number is 0.08. A factor of 1.8 would add 80%.
+    explanation:
+    - type: paragraph
+      text: After the coupon the price is \(p - 12\), and adding 8% multiplies it by \(1.08\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s18
+  - id: sat-m-pda-02-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The percent of a town's households that compost rose from 20% to 25%.
+    - type: paragraph
+      text: By what percent did the percent of households that compost increase?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 25%
+        feedback: The rise is 5 points on a start of 20, and 5 ÷ 20 is 25%.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 5%
+        trap: percent-as-number
+        feedback: This is the difference of the two percents, in points. Compare it with the 20.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 20%
+        trap: wrong-base
+        feedback: This compares the 5 points with 25, the later percent.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 125%
+        trap: wrong-factor
+        feedback: 125% is the later percent as a percent of the earlier one. The increase is what is above 100%.
+    explanation:
+    - type: paragraph
+      text: The percent went up by \(25 - 20 = 5\) points, and \(\frac{5}{20} = 25\%\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s19
+  - id: sat-m-pda-02-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A hiking club grew by 12% in a year, which was 6 more members.
+    - type: paragraph
+      text: How many members does the club have now?
+    answer:
+      kind: numeric
+      accept:
+      - '56'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        feedback: This is the number a year ago. Add the 6 new members.
+      - value: '72'
+        feedback: This multiplies 12 by 6. The 6 members are 12% of the earlier number.
+      - value: '6.72'
+        trap: wrong-base
+        feedback: This adds 12% to the 6. The 6 is the change itself.
+    explanation:
+    - type: paragraph
+      text: The 6 members are 12% of the earlier number, \(6 \div 0.12 = 50\).
+    - type: math-display
+      tex: 50 + 6 = 56
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s20
+  - id: sat-m-pda-02-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/corner-square.svg
+      sha256: e77f94110122bd8c9611e810bfc9135fbb49d5f68f21a6e9b5cebeadbc44e8be
+      alt: A square with a smaller square in its lower left corner; a side of each is labeled.
+      long_description: The labelled points are A, B, C, D, E, F and G. Segment AE is labelled 6. Segment EB has no label. Segment BC is labelled 10. Segment CD has no label. Segment DG has no label. Segment GA has no label. Segment EF has no label. Segment FG has no label.
+    - type: paragraph
+      text: In the figure, \(AEFG\) is a square inside the square \(ABCD\). What percent of the area of \(ABCD\) is outside \(AEFG\)?
+    answer:
+      kind: numeric
+      accept:
+      - '64'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        trap: wrong-base
+        feedback: 'This compares the sides: 4 is 40% of 10. Compare the areas, 36 and 100.'
+      - value: '36'
+        feedback: This is the percent inside the small square.
+      - value: '16'
+        feedback: This takes the square of the difference of the sides. The part outside is 100 − 36.
+    explanation:
+    - type: paragraph
+      text: The areas are 100 and 36, so 64 of the 100 square units are outside.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s21
+  - id: sat-m-pda-02-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A shop buys a backpack for $24 and sets its price 75% above what it paid. Later the shop sells the backpack at 20% off that price.
+    - type: paragraph
+      text: How many dollars more than the shop paid does the buyer pay?
+    answer:
+      kind: numeric
+      accept:
+      - '9.6'
+      - 48/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '13.2'
+        trap: added-percents
+        feedback: This takes 75 − 20 = 55% of 24. The 20% off is taken from the higher price.
+      - value: '33.6'
+        feedback: This is what the buyer pays. Take away the 24 dollars the shop paid.
+      - value: '18'
+        feedback: This is the amount above cost before the sale.
+    explanation:
+    - type: paragraph
+      text: The price is \(24 \cdot 1.75 = 42\), and the sale price is \(42 \cdot 0.8 = 33.60\).
+    - type: math-display
+      tex: 33.60 - 24 = 9.60
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s22
+  - id: sat-m-pda-02-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A 40-liter drink is 30% juice. Water is added until the drink is 24% juice.
+    - type: paragraph
+      text: How many liters of water are added?
+    answer:
+      kind: numeric
+      accept:
+      - '10'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2.4'
+        trap: percent-as-number
+        feedback: This takes 6% of 40 liters. The 6 points are of a drink that keeps growing.
+      - value: '50'
+        feedback: This is the size of the new drink. Take away the 40 liters that were there.
+      - value: '8'
+        trap: percent-as-number
+        feedback: This takes a fifth of 40, as the percent falls by a fifth. The liters of drink must grow by a quarter.
+    explanation:
+    - type: paragraph
+      text: There are \(0.3 \cdot 40 = 12\) liters of juice, and they stay. They are 24% of \(12 \div 0.24 = 50\) liters.
+    - type: math-display
+      tex: 50 - 40 = 10
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s23
+  - id: sat-m-pda-02-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Class
+      - Students
+      - Percent who passed
+      rows:
+      - - A
+        - '25'
+        - 60%
+      - - B
+        - '75'
+        - 92%
+    - type: paragraph
+      text: What percent of all the students in the two classes passed?
+    answer:
+      kind: numeric
+      accept:
+      - '84'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '76'
+        trap: added-percents
+        feedback: This averages 60 and 92. Class B has three times as many students.
+      - value: '152'
+        trap: added-percents
+        feedback: This adds the two percents. They are percents of different classes.
+      - value: '69'
+        feedback: This counts only those who passed in class B.
+    explanation:
+    - type: paragraph
+      text: In class A, 15 passed; in class B, 69 passed. That is 84 of 100 students.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s24
+  - id: sat-m-pda-02-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Each side of a square is made 30% longer.
+    - type: paragraph
+      text: By what percent does the area of the square increase?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 69%
+        feedback: The area is multiplied by 1.3 · 1.3 = 1.69.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 30%
+        trap: wrong-base
+        feedback: This is the growth of a side. The area grows in two directions.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 60%
+        trap: added-percents
+        feedback: This adds the growth of the two directions. The new corner piece is missing.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 169%
+        trap: wrong-factor
+        feedback: The new area is 169% of the old one, so the increase is 69%.
+    explanation:
+    - type: paragraph
+      text: A side \(s\) becomes \(1.3s\), and the area becomes \(1.69s^2\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s25
+  - id: sat-m-pda-02-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Store A sells a bicycle helmet at 30% off its list price. Store B takes $18 off the same list price and then takes 15% off what is left.
+    - type: paragraph
+      text: For what list price, in dollars, do the two stores charge the same amount?
+    answer:
+      kind: numeric
+      accept:
+      - '102'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '120'
+        feedback: This sets 15% of the price equal to 18. The 15% off at store B is taken after the 18 dollars.
+      - value: '15.3'
+        feedback: 15.3 is 85% of 18, the part of store B's $18 that counts. It is not the price.
+      - value: '40'
+        trap: added-percents
+        feedback: This sets 18 dollars equal to 45% of the price, adding the two percents.
+    explanation:
+    - type: paragraph
+      text: 'Set the prices equal:'
+    - type: math-display
+      tex: 0.7p = 0.85(p - 18)
+    - type: paragraph
+      text: Then \(0.15p = 15.3\), so \(p = 102\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s26
+  - id: sat-m-pda-02-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The price of a ticket to a fair rose by 20%, and the money taken from ticket sales fell by 10%.
+    - type: paragraph
+      text: By what percent did the number of tickets sold fall?
+    answer:
+      kind: numeric
+      accept:
+      - '25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: added-percents
+        feedback: This adds the two percents. The money is the price times the number sold, so divide the factors.
+      - value: '75'
+        feedback: This is the percent of the tickets still sold. The question asks for the fall.
+      - value: '10'
+        feedback: This is the fall in the money. With a higher price, even fewer tickets make up that money.
+    explanation:
+    - type: paragraph
+      text: 'The money is price times number: \(0.9 = 1.2 \cdot n\), so \(n = 0.75\).'
+    - type: math-display
+      tex: 1 - 0.75 = 25\%
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s27
+  - id: sat-m-pda-02-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Department
+      - Sales this year (dollars)
+      - Change from last year
+      rows:
+      - - Books
+        - 5,500
+        - 10% increase
+      - - Toys
+        - 3,600
+        - 10% decrease
+    - type: paragraph
+      text: What were the total sales, in dollars, of the two departments last year?
+    answer:
+      kind: numeric
+      accept:
+      - '9000'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8910'
+        trap: wrong-base
+        feedback: This takes 10% off 5,500 and adds 10% to 3,600. The percents are of last year's sales.
+      - value: '9100'
+        feedback: This is the total for this year. The two changes do not cancel.
+      - value: '9800'
+        trap: wrong-factor
+        feedback: This takes 110% of 5,500 and 90% of 3,600 once more, instead of going back a year.
+    explanation:
+    - type: paragraph
+      text: 'Books: \(5500 \div 1.1 = 5000\). Toys: \(3600 \div 0.9 = 4000\).'
+    - type: math-display
+      tex: 5000 + 4000 = 9000
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s28
+  - id: sat-m-pda-02-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A load of 200 kilograms of cucumbers is 98% water by mass. As the cucumbers dry, they lose only water, until they are 96% water.
+    - type: paragraph
+      text: What is the mass of the load then, in kilograms?
+    answer:
+      kind: numeric
+      accept:
+      - '100'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '196'
+        trap: percent-as-number
+        feedback: This takes 2% off the mass. The solid part, not the mass, stays the same.
+      - value: '192'
+        trap: wrong-base
+        feedback: This takes 4% of 200 kilograms away, as if 96% and 4% were parts of the old mass.
+      - value: '4'
+        feedback: This is the mass of the solid part. It is 4% of the new mass.
+    explanation:
+    - type: paragraph
+      text: The solid part is 2% of 200, which is 4 kilograms, and it stays.
+    - type: math-display
+      tex: 4 \div 0.04 = 100
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s29
+  - id: sat-m-pda-02-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The number \(x\) is 200% greater than the number \(y\), and \(y\) is 50% less than the number \(z\), where \(z > 0\).
+    - type: paragraph
+      text: The number \(x\) is what percent of \(z\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 150%
+        feedback: y is 0.5z, and x is y plus 200% of y, which is 3y = 1.5z.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 100%
+        trap: wrong-factor
+        feedback: This takes x to be 200% of y. 200% greater means 3 times y.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 250%
+        trap: added-percents
+        feedback: This adds 200% and 50%, percents of different numbers.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 50%
+        feedback: 50% is y as a percent of z.
+    explanation:
+    - type: paragraph
+      text: \(y = 0.5z\) and \(x = 3y\), so \(x = 1.5z\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s30
+  - id: sat-m-pda-02-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Year
+      - Employees
+      - Percent who work part time
+      rows:
+      - - '2020'
+        - '200'
+        - 30%
+    - type: paragraph
+      text: By 2025 the number of part-time employees was 40% greater than in 2020, and the number of all employees was 20% greater. What percent of the employees worked part time in 2025?
+    answer:
+      kind: numeric
+      accept:
+      - '35'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        trap: added-percents
+        feedback: This adds 40 − 20 = 20 points to 30. Find the two numbers of people and divide.
+      - value: '42'
+        trap: wrong-base
+        feedback: This raises 30% by 40% and forgets that the number of all employees grew too.
+      - value: '84'
+        trap: percent-as-number
+        feedback: 84 is the number of part-time employees in 2025.
+    explanation:
+    - type: paragraph
+      text: In 2020, 60 worked part time. In 2025 that is \(84\) of \(240\) employees.
+    - type: math-display
+      tex: \frac{84}{240} = 35\%
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_02:s31

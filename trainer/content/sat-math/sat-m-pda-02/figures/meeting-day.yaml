@@ -1,0 +1,24 @@
+schema_version: 1
+id: meeting-day
+kind: bar-graph
+title: Votes for a meeting day
+x_label: Day
+y_label: Number of votes
+y:
+  min: 0
+  max: 30
+  step: 3
+categories:
+- Mon
+- Tue
+- Wed
+- Thu
+series:
+- id: s0
+  label: Votes
+  values:
+  - 12
+  - 27
+  - 9
+  - 12
+scale: 10

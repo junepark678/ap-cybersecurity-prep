@@ -51,6 +51,143 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 22. It treats 40% as 40 − 18 students.'}]
         why: 'A percent is not a count.'
     answer: [{type: paragraph, text: '12 students, choice 2.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A trail is 12 kilometers long. A walker has covered 9 kilometers of it. What percent of the trail is still ahead?
+  - type: paragraph
+    text: 1. 75%
+  - type: paragraph
+    text: 2. 25%
+  - type: paragraph
+    text: 3. 3%
+  - type: paragraph
+    text: 4. 33%
+  steps:
+  - do:
+    - type: paragraph
+      text: The part ahead is 12 − 9 = 3 kilometers.
+    why: The question asks about what is left.
+  - do:
+    - type: paragraph
+      text: '3 is a quarter of 12, so 25% is ahead: choice 2.'
+    why: A percent is taken of the whole trail.
+  - do:
+    - type: paragraph
+      text: Rule out 75%. It is the part already covered.
+    why: Read which part is asked.
+  - do:
+    - type: paragraph
+      text: Rule out 3%. It is the number of kilometers.
+    why: A count is not a percent.
+  - do:
+    - type: paragraph
+      text: Rule out 33%. It compares 3 with the 9 covered.
+    why: The whole is 12.
+  answer:
+  - type: paragraph
+    text: 25%, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: This year a school has 572 students, which is 4% more than last year. How many students did it have last year?
+  - type: paragraph
+    text: 1. 549
+  - type: paragraph
+    text: 2. 568
+  - type: paragraph
+    text: 3. 550
+  - type: paragraph
+    text: 4. 595
+  steps:
+  - do:
+    - type: paragraph
+      text: Last year's number times 1.04 gives 572.
+    why: The 4% is a percent of last year.
+  - do:
+    - type: paragraph
+      text: 572 ÷ 1.04 = 550, choice 3.
+    why: Undo a multiplication by dividing.
+  - do:
+    - type: paragraph
+      text: Rule out 549. It takes 4% off 572.
+    why: That is 4% of the wrong year.
+  - do:
+    - type: paragraph
+      text: Rule out 568 and 595. One takes 4 students off, and the other adds 4%.
+    why: 4% is not 4 students, and last year was smaller.
+  answer:
+  - type: paragraph
+    text: 550, choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: In a jar, 20% of the marbles are glass. After 10 more glass marbles are put in, 36% of the marbles are glass. How many marbles were in the jar at first?
+  - type: paragraph
+    text: 1. 40
+  - type: paragraph
+    text: 2. 62.5
+  - type: paragraph
+    text: 3. 50
+  - type: paragraph
+    text: 4. 26
+  steps:
+  - do:
+    - type: paragraph
+      text: Let n be the first number. Then 0.2n + 10 = 0.36(n + 10).
+    why: Both the glass marbles and all the marbles grow by 10.
+  - do:
+    - type: paragraph
+      text: 'So 10 − 3.6 = 0.16n, and n = 40: choice 1.'
+    why: Collect the terms with n.
+  - do:
+    - type: paragraph
+      text: Rule out 62.5. It takes 10 to be 16% of the first number.
+    why: That forgets that the jar also gained 10.
+  - do:
+    - type: paragraph
+      text: Rule out 50. It takes 10 to be 20%.
+    why: The 10 are not a share of the first jar.
+  - do:
+    - type: paragraph
+      text: Rule out 26. It adds 16 and 10.
+    why: Percent points are not marbles.
+  answer:
+  - type: paragraph
+    text: 40 marbles, choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A car loses 10% of its value in its first year and 10% of its remaining value in its second year. It is then worth $16,200. What was it worth when new, in dollars?
+  - type: paragraph
+    text: 1. 20,250
+  - type: paragraph
+    text: 2. 19,602
+  - type: paragraph
+    text: 3. 19,440
+  - type: paragraph
+    text: 4. 20,000
+  steps:
+  - do:
+    - type: paragraph
+      text: Two years multiply the value by 0.9 · 0.9 = 0.81.
+    why: Each loss is a percent of what is left.
+  - do:
+    - type: paragraph
+      text: 16,200 ÷ 0.81 = 20,000, choice 4.
+    why: Undo the multiplication.
+  - do:
+    - type: paragraph
+      text: Rule out 20,250. It divides by 0.8, adding the two losses.
+    why: The second 10% is of a smaller value.
+  - do:
+    - type: paragraph
+      text: Rule out 19,602 and 19,440. They add 21% and 20% to 16,200.
+    why: The percents are of the value when new, not of 16,200.
+  answer:
+  - type: paragraph
+    text: 20,000 dollars, choice 4.
 traps:
   - id: wrong-base
     wrong: 'Take the percent of the wrong amount, such as the new price when the old one is meant.'
