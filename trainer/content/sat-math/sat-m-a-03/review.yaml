@@ -1,0 +1,256 @@
+schema_version: 1
+skill: sat-m-a-03
+reviews:
+- item: sat-m-a-03-t1e-018
+  rev: 1
+  hash: 203b8bf467e0d5ecdf7cce0c852c41b179eecf360d79328f6c075c985349f9d1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: easy; subtract the $14 fee to get 163, with pottery coefficient 13; B reads 6x+13y=163'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: In this question x counts pottery classes and y drawing classes, so 13 belongs to x. The solver
+      took them the other way round, which is the slip behind that option.
+- item: sat-m-a-03-t2h-006
+  rev: 1
+  hash: ffd75b210c6fb4dd6852fb6cd93b26498f97ce1f4c6bdf6045bd1ab26c60f2aa
+  author: sonnet-5.6
+  solver: luna
+  given: '13'
+  agrees: true
+  note: 'level: medium; 15 yards=45 feet and 8 short rails use 6 feet, leaving 13 long rails'
+  ruling: null
+- item: sat-m-a-03-t2h-021
+  rev: 1
+  hash: 181b1d5d34f6dc573062caaeaaa003821378ee1467328d83fbaf05ef210a479c
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: medium; 10 gallons=160 cups; two large jugs use 40 cups, leaving 24 small jugs'
+  ruling: null
+- item: sat-m-a-03-t2h-005
+  rev: 1
+  hash: 8247c93b5cb8d430e7b9d6a6af6893f66dc8bd1d08ba7e5e3d5ce3db5126eb2b
+  author: sonnet-5.6
+  solver: luna
+  given: '53'
+  agrees: false
+  note: 'level: medium; 15 gallons=960 cups, then (960-28*4)/16=53 large jugs'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: 15 gallons are 60 quarts and 240 cups, not 960. 28 small jugs hold 112 cups, and the other 128
+      fill 8 jugs of 16 cups.
+- item: sat-m-a-03-t2h-037
+  rev: 1
+  hash: e1b508f0e8cbdbce12fba406ba8232cfee310a702985e68e40fe24b0f16b71bb
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; 8 yards=288 inches; subtract 72 for two long rails and divide 216 by 24'
+  ruling: null
+- item: sat-m-a-03-t1e-023
+  rev: 1
+  hash: f9678fa951e59f409f4836ac763e0480bb683f10626e9a7c4f88f95cfdff2c97
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; (5,7) gives 3(5)+9(7)=78.'
+  ruling: null
+- item: sat-m-a-03-t1h-005
+  rev: 1
+  hash: a5b0b3a8621ac5dab28433862b113f27c0e1d69bbed0c2afb26ec4e04b40cf1f
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: medium; slope from the first two rows is 5, so increasing x from 9 to 11 raises y from
+    40 to 50.'
+  ruling: null
+- item: sat-m-a-03-t1h-006
+  rev: 1
+  hash: d30105b120b7144c8985d006d1ea545e9429dbf2534d4c370676e08b97731d35
+  author: sonnet-5.6
+  solver: luna
+  given: 17/3
+  agrees: true
+  note: 'level: medium; shifting up gives 6x+9y=34; at y=0, x=34/6=17/3.'
+  ruling: null
+- item: sat-m-a-03-t1m-031
+  rev: 1
+  hash: b01145cb339ddfa692e0c206c729538f116c69843506654f81822e9d58b853bb
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: easy; substitute (-3,5): -3k-15=-9, hence k=-2.'
+  ruling: null
+- item: sat-m-a-03-t1m-038
+  rev: 1
+  hash: 9192edc615e020394fd0656c395623cefb666a454713d50aa1bdb35f7e9be9d5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; slope is (23-7)/(6-(-2))=2 and the intercept from (-2,7) is 11.'
+  ruling: null
+- item: sat-m-a-03-t2h-039
+  rev: 1
+  hash: 0b226025fb8df4d9d20e82bbfdf0c49476e41fb94881ba3b1e93100c24054ce7
+  author: sonnet-5.6
+  solver: luna
+  given: '315'
+  agrees: true
+  note: 'level: medium; 4 hours=14,400 seconds; 24 posters take 4,320 seconds, leaving 10,080 seconds
+    or 315 pages.'
+  ruling: null
+- item: sat-m-a-03-t2h-031
+  rev: 1
+  hash: 911ede397b19256d9e902e46b0439e4d446a826781ff7e9b01142eaedb12f814
+  author: sonnet-5.6
+  solver: luna
+  given: '116'
+  agrees: true
+  note: 'level: medium; 4 hours=240 minutes; 10 pages take 8 minutes, leaving 232 minutes for 116 posters.'
+  ruling: null
+- item: sat-m-a-03-t2m-040
+  rev: 1
+  hash: 88db77f9b04cdbc13aff0a95a080e13f3f27934006d1858524cf702232658142
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; adding 6 rice bags adds $30, so beans must fall by 30/2=15 bags to keep the total.'
+  ruling: null
+- item: sat-m-a-03-t2m-003
+  rev: 1
+  hash: 1479689596c5023e80b0b59186e97680028a8a9985e5e6a48119be25554e302b
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; $90-$21 left-$45 flags=$24 for banners, or 6 at $4 each.'
+  ruling: null
+- item: sat-m-a-03-t2m-010
+  rev: 1
+  hash: 49f452cae2e7a2acfcf6d58d80ee13897e0155438b7da730b7e7cce1529ce7db
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; total spent is $115; after $27 for mangoes, $88 buys 8 melons.'
+  ruling: null
+- item: sat-m-a-03-t2m-014
+  rev: 1
+  hash: a5ac6efca6a6a7ba5c5bec900ec67e7dcdab3b9eb04a07b2ec37a46e6dfa3685
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; total spent is $138; after $63 for butter, $75 buys 15 sacks of flour.'
+  ruling: null
+- item: sat-m-a-03-s01
+  rev: 1
+  hash: 50bc06d03b76deed6e3af7f569b2f8dbe99b79b96188ec6e652807ff5bbfea8a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; substitute the loaf counts into the dough equation.'
+  ruling: null
+- item: sat-m-a-03-t1e-015
+  rev: 1
+  hash: dd9270ffd051c9d199425ff1967a8693a3fcefdf021d98f812196df59a77ad81
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; subtract 8, then divide by 6.'
+  ruling: null
+- item: sat-m-a-03-t1e-026
+  rev: 1
+  hash: 7c1f39632f12dc8f8be932d39aa948aaaea141d803debfd4b452c300402ababa
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: easy; substitute y=-5, then isolate x.'
+  ruling: null
+- item: sat-m-a-03-t1e-019
+  rev: 1
+  hash: 5254eb98bace89ca8c837bedec7ad0df29f91487466e286c118958005f9b158e
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: easy; substitute x=1, then isolate y.'
+  ruling: null
+- item: sat-m-a-03-t1e-031
+  rev: 1
+  hash: f073fb5a7d15f2945d4b81b5976e841cd530f64dc5d66607bc83cb2e7e42027a
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; substitute x=-3, then isolate y.'
+  ruling: null
+- item: sat-m-a-03-t1h-022
+  rev: 1
+  hash: 7ccfdc27df9b31f1dec08177658d65b8076768684050ba5d24e120d2a940202b
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: medium; use perpendicular slope -2/5 through (-5,-1), then set x=0.'
+  ruling: null
+- item: sat-m-a-03-t1m-028
+  rev: 1
+  hash: aaf15c875e931aca55efc075d89555e23c926d5b1e8accb41979e22e89db5f88
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: easy; rearrange to y=-3x-5.'
+  ruling: null
+- item: sat-m-a-03-t2e-003
+  rev: 1
+  hash: 15375e9b065739433344e33b95f02f69e9832a1fddea48aa315c8d878d3ee214
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the constant is the total revenue.'
+  ruling: null
+- item: sat-m-a-03-t2e-001
+  rev: 1
+  hash: 51f3fd5143e870ae6f84db120e6da8d1949556534c52ec37210707ac2aa15b48
+  author: sonnet-5.6
+  solver: luna
+  given: -7/3
+  agrees: true
+  note: 'level: easy; set y=0 and solve 3x=-7.'
+  ruling: null
+- item: sat-m-a-03-t2e-036
+  rev: 1
+  hash: 146be181aca7dffb5a909742e5a19c500495ac08c5986bb8591189d78a319c78
+  author: sonnet-5.6
+  solver: luna
+  given: -25/4
+  agrees: true
+  note: 'level: easy; set x=0 and divide -50 by 8.'
+  ruling: null
+- item: sat-m-a-03-t2h-038
+  rev: 1
+  hash: 2d8b9b8f154fe726677d508d1572a5a4f234937c345047c965a237a77e70a573
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: hard; equate the x-intercept -5/3 to twice the y-intercept -10/k.'
+  ruling: null
