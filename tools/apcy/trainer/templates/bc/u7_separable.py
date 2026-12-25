@@ -528,13 +528,15 @@ TEMPLATES = [
     ),
 ]
 
+
 def _separable(q) -> str:
     """The one right side f with f(a, b) f(c, d) = f(a, d) f(c, b): a product of x and y parts."""
     points = ((1, 2, 5, 7), (2, 3, 4, 9), (3, 1, 8, 5))
     right = []
     for name, content in q.options.items():
         f = rate_of(content[0]["tex"])
-        if all(abs(f(a, b) * f(c, d) - f(a, d) * f(c, b)) < mpmath.mpf("1e-9") for a, b, c, d in points):
+        crossed = (abs(f(a, b) * f(c, d) - f(a, d) * f(c, b)) for a, b, c, d in points)
+        if all(gap < mpmath.mpf("1e-9") for gap in crossed):
             right.append(name)
     (name,) = right
     return name
@@ -548,7 +550,7 @@ def _lives_on(q) -> str:
         plain_text(q.stem[:1]),
     )
     power, start, value = map(int, said.groups())
-    end = start + mpmath.quad(lambda y: y ** -power, [value, mpmath.inf])
+    end = start + mpmath.quad(lambda y: y**-power, [value, mpmath.inf])
     samples = [mpmath.mpf(n) / 3 for n in range(-30, 31)]
     means = {
         "x < 2": lambda x: x < 2,

@@ -437,10 +437,12 @@ TEMPLATES = [
     ),
 ]
 
+
 def _right_sum(q) -> str:
     """Each option with x cubed for f, against the right sum added up directly."""
     said = re.fullmatch(
-        r"The interval \\\(\[(\d+), (\d+)\]\\\) is cut into \\\(n\\\) subintervals of equal width\.",
+        r"The interval \\\(\[(\d+), (\d+)\]\\\) is cut into \\\(n\\\) subintervals of "
+        r"equal width\.",
         plain_text(q.stem[:1]),
     )
     low, high = int(said[1]), int(said[2])
@@ -465,7 +467,8 @@ def _settled(total: Callable) -> mpmath.mpf:
 
 def _added_constant(q) -> mpmath.mpf:
     said = re.fullmatch(
-        r"The function \\\(f\\\) is continuous, and \\\(\\int_\{1\}\^\{5\} f\(x\)\\,dx = (\d+)\\\)\.",
+        r"The function \\\(f\\\) is continuous, and "
+        r"\\\(\\int_\{1\}\^\{5\} f\(x\)\\,dx = (\d+)\\\)\.",
         plain_text(q.stem[:1]),
     )
     given = int(said[1])
@@ -488,7 +491,8 @@ def _left_sum(q) -> mpmath.mpf:
 def _hidden_width(q) -> mpmath.mpf:
     said = re.fullmatch(
         r"What is \\\(\\lim_\{n\\to\\infty\}\\left\(\\frac\{n\}\{\(n\+1\)\^\{2\}\} \+ "
-        r"\\frac\{n\}\{\(n\+2\)\^\{2\}\} \+ \\cdots \+ \\frac\{n\}\{\((\d+)n\)\^\{2\}\}\\right\)\\\)\?",
+        r"\\frac\{n\}\{\(n\+2\)\^\{2\}\} \+ \\cdots \+ \\frac\{n\}\{\((\d+)n\)\^\{2\}\}"
+        r"\\right\)\\\)\?",
         plain_text(q.stem[-1:]),
     )
     last = int(said[1]) - 1  # the last term is n over (n + k) squared with k = last * n

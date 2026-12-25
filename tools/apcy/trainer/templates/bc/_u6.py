@@ -23,7 +23,6 @@ from apcy.trainer.template import (
     Draft,
     Printed,
     Reject,
-    as_blocks,
     formulas,
     math,
     paragraph,
@@ -131,17 +130,6 @@ def unread(key, stem: str, mistakes: list) -> None:
     printed = re.findall(r"(?<![\w.])-?\d+", stem)
     if key.denominator == 1 and str(key.numerator) in printed:
         raise Reject("the key is printed in the question")
-
-
-def unmarked(rng: Random, key: str, wrong: list) -> None:
-    """Refuses, half of the time, a draw whose key is among the longest options or among those
-    that share most with the others: in a 2 by 2 of two attributes one value often prints
-    longer."""
-    blocks = [as_blocks(math(tex)) for tex in (key, *wrong)]
-    for rule in (distract.lengths, distract.sharing):
-        scores = rule(blocks)
-        if scores[0] == max(scores) and min(scores) != max(scores) and rng.random() < 0.5:
-            raise Reject("the key stands out")
 
 
 # -- graphs that hand-written questions print ----------------------------------

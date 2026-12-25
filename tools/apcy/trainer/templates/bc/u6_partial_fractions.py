@@ -12,7 +12,6 @@ differentiates options and integrates the printed integrand numerically.
 from __future__ import annotations
 
 import re
-import re
 from fractions import Fraction
 from math import log
 from random import Random
@@ -500,6 +499,7 @@ TEMPLATES = [
         author=AUTHOR,
     ),
 ]
+
 
 def _constant_over(q) -> mpmath.mpf:
     """The constant over x - 1, from the fraction itself close to 1."""

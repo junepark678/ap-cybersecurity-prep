@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-import re
 from math import gcd
 from random import Random
 
@@ -579,6 +578,7 @@ TEMPLATES = [
         author=AUTHOR,
     ),
 ]
+
 
 def _true_equation(q) -> str:
     """The option whose two sides agree at several positive x."""

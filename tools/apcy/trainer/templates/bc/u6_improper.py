@@ -670,6 +670,7 @@ TEMPLATES = [
     ),
 ]
 
+
 def _whole_leak(q) -> mpmath.mpf:
     said = re.fullmatch(
         r"Oil leaks from a tank at \\\(r\(t\) = (\d+)e\^\{-t/(\d+)\}\\\) liters per hour, where "

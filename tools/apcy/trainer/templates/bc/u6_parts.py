@@ -542,6 +542,7 @@ TEMPLATES = [
     ),
 ]
 
+
 def _from_moment(q) -> mpmath.mpf:
     """A polynomial with the two facts given, its x² term free, and then its integral."""
     said = re.fullmatch(
@@ -564,7 +565,9 @@ def _from_moment(q) -> mpmath.mpf:
 
 
 def _cycle(q) -> mpmath.mpf:
-    said = re.fullmatch(r"What is \\\((.*)\\\)\? Give a decimal to three places\.", plain_text(q.stem))
+    said = re.fullmatch(
+        r"What is \\\((.*)\\\)\? Give a decimal to three places\.", plain_text(q.stem)
+    )
     return mathread.read_integral(said[1])
 
 
