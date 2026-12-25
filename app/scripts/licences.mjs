@@ -10,6 +10,20 @@ import { trainerScript } from '../src/content/trainer-script.ts';
 const APACHE = resolve(import.meta.dirname, 'android/Apache-2.0.txt');
 const LIBRARIES = resolve(import.meta.dirname, 'android/apk-library-licences.json');
 
+const STD = 'Rust standard library';
+
+/**
+ * The Rust standard library, which both programs link and no lock file names. The toolchain brings its notices in
+ * `share/doc/rust/COPYRIGHT-library.html`; `rust-std-licence.txt` holds what applies of them. A new pin stops the build
+ * until that file, whose first line names the version, has been looked at again.
+ */
+export async function rustStd() {
+  const pin = /^channel *= *"(.*)"$/m.exec(await readFile(resolve(import.meta.dirname, '../src-tauri/rust-toolchain.toml'), 'utf8'))?.[1];
+  const text = await readFile(resolve(import.meta.dirname, 'rust-std-licence.txt'), 'utf8');
+  if (!text.startsWith(`${STD} ${pin}\n`)) throw new Error(`rust-std-licence.txt is not for the ${STD} ${pin}: look at the toolchain's share/doc/rust/COPYRIGHT-library.html again`);
+  return { name: STD, version: pin, licence: 'MIT OR Apache-2.0', texts: [text, await readFile(APACHE, 'utf8')] };
+}
+
 const tidy = text => text.replace(/\r\n?/g, '\n').replace(/^\s*\n/, '').trimEnd();
 /** The names in one of the lists beside `android/apk-dependencies.mjs`. */
 const listed = async file => (await readFile(resolve(import.meta.dirname, 'android', file), 'utf8')).split('\n').filter(line => line && !line.startsWith('#'));
@@ -74,12 +88,13 @@ export async function readLicences(dist) {
   return { groups: self.APCY_DATA['licences/index'], texts: self.APCY_DATA['licences/texts'] };
 }
 
-/** Holds the page of an APK to the two lists: each crate and library is on it, with a text. Returns the counts, for the log. */
+/** Holds the page of an APK to the two lists: each crate and library is on it and the standard library, with a text. Returns the counts, for the log. */
 export async function checkApkLicences(dist) {
   const { groups, texts } = await readLicences(dist);
   const named = groups.flatMap(({ packages }) => packages.filter(({ texts: own }) => own.length && own.every(n => texts[n]?.trim())));
   const names = new Set(named.flatMap(({ name, version, licence }) => [`${name} ${version} ${licence}`, `${name}:${version}`]));
-  const lacking = [...await listed('apk-crates.txt'), ...await listed('apk-libraries.txt')].filter(name => !names.has(name));
+  const std = await rustStd();
+  const lacking = [`${std.name} ${std.version} ${std.licence}`, ...await listed('apk-crates.txt'), ...await listed('apk-libraries.txt')].filter(name => !names.has(name));
   if (lacking.length) throw new Error(`the Licences page has no text for ${lacking.join(', ')}`);
   return `licences: ${groups.map(({ id, packages }) => `${packages.length} ${id}`).join(', ')}, ${texts.length} texts`;
 }

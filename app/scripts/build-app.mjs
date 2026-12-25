@@ -6,7 +6,7 @@ import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'nod
 import { runInNewContext } from 'node:vm';
 import { basename, dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
-import { writeLicences } from './licences.mjs';
+import { rustStd, writeLicences } from './licences.mjs';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 import { bankSizes, FIXTURE_BANK, readBank, RELEASE_PROGRAMS, writeBank } from './trainer-packs.mjs';
 
@@ -240,6 +240,10 @@ async function writeNotices(dist, release) {
     notices.push(`\n${heading}\n${'='.repeat(heading.length)}\n${text}`);
     fonts.push({ name: family.family, version: family.source.version, licence: family.licence, texts: [text] });
   }
+  // Both programs link the Rust standard library, which the lists of crates leave out.
+  const std = await rustStd();
+  const stdHeading = `${std.name} ${std.version} (${std.licence})`;
+  notices.push(`\n${stdHeading}\n${'='.repeat(stdHeading.length)}\n${std.texts.join('\n')}`);
   if (release && process.env.APCY_RUST_NOTICES) {
     const rust = await readFile(process.env.APCY_RUST_NOTICES, 'utf8');
     if (!rust.trim()) throw new Error('Empty Rust notices');
@@ -249,7 +253,8 @@ async function writeNotices(dist, release) {
   await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), noticeText);
   // The same for the Trainer's Licences page, package by package, with what an APK holds besides.
   const shell = process.env.APCY_APK_LICENCES ? JSON.parse(await readFile(process.env.APCY_APK_LICENCES, 'utf8')) : [];
-  await writeLicences(dist, [{ id: 'web', packages: web }, { id: 'fonts', packages: fonts }, ...shell]);
+  const crates = shell.find(({ id }) => id === 'rust')?.packages ?? [];
+  await writeLicences(dist, [{ id: 'web', packages: web }, { id: 'fonts', packages: fonts }, { id: 'rust', packages: [std, ...crates] }, ...shell.filter(({ id }) => id !== 'rust')]);
   return noticeText;
 }
 

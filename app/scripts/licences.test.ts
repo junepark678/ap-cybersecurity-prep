@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { appVersion } from './app-version.mjs';
-import { apkLicences, checkApkLicences, crateLicences, libraryLicences, readLicences, writeLicences } from './licences.mjs';
+import { apkLicences, checkApkLicences, crateLicences, libraryLicences, readLicences, rustStd, writeLicences } from './licences.mjs';
 
 const dist = mkdtempSync(join(tmpdir(), 'licences-'));
 afterAll(() => rmSync(dist, { recursive: true, force: true }));
@@ -22,15 +22,16 @@ const evaluated = crates.map(line => {
 
 describe('the licences of the APK', () => {
   it('cover every crate and library on the two lists, with a text each', async () => {
+    const std = { id: 'std', packages: [await rustStd()] };
     const groups = await apkLicences(evaluated, ['MPL-2.0']);
-    await writeLicences(dist, groups);
-    expect(await checkApkLicences(dist)).toMatch(new RegExp(`^licences: ${crates.length} rust, ${libraries.length} java, `));
+    await writeLicences(dist, [std, ...groups]);
+    expect(await checkApkLicences(dist)).toMatch(new RegExp(`^licences: 1 std, ${crates.length} rust, ${libraries.length} java, `));
     const page = await readLicences(dist);
     const packages = page.groups.flatMap(group => group.packages);
-    expect(packages).toHaveLength(crates.length + libraries.length);
+    expect(packages).toHaveLength(1 + crates.length + libraries.length);
     // Each text is kept once, however many packages share it.
     expect(new Set(page.texts).size).toBe(page.texts.length);
-    expect(page.texts[0]).toBe('The shared text.');
+    expect(page.texts).toContain('The shared text.');
     const textsOf = (name: string) => packages.find(found => found.name === name)!.texts.map(n => page.texts[n]).join('\n');
     expect(textsOf('androidx.core:core')).toContain('Apache License');
     expect(textsOf('com.fasterxml.jackson.core:jackson-core')).toMatch(/Apache License[\s\S]*FastDoubleParser[\s\S]*Tim Buktu/);
@@ -46,6 +47,7 @@ describe('the licences of the APK', () => {
     await expect(writeLicences(dist, [{ id: 'web', packages: [{ name: 'bare', version: '1.2.3', licence: 'MIT', texts: [' \n'] }] }])).rejects.toThrow('bare 1.2.3');
     await writeLicences(dist, [{ id: 'rust', packages: crateLicences(crates, evaluated, []) }]);
     await expect(checkApkLicences(dist)).rejects.toThrow(libraries[0]);
+    await expect(checkApkLicences(dist)).rejects.toThrow('Rust standard library');
   });
 });
 

@@ -10,7 +10,7 @@ export const licencesText = {
   rust: 'Rust libraries',
   java: 'Android libraries',
   /** On the computer, whose own files hold the rest. */
-  appImage: 'The AppImage also holds Rust and system libraries. Their notices are files inside it, under `usr/share/doc`.',
+  appImage: 'The AppImage holds more Rust libraries, and system libraries. Their notices are files inside it, under `usr/share/doc`.',
   openingText: 'Opening the licence…',
   source: 'Unmodified source: {url}',
   close: 'Close {name}',
