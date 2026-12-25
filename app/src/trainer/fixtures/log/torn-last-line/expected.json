@@ -1,0 +1,16 @@
+{
+  "why": "A month file copied halfway: the last line has no newline. It is not counted as bad, because the rest may still arrive.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 2,
+      "torn": true,
+      "bad": 0,
+      "newer": 0
+    }
+  },
+  "stored": 2,
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:2"
+  ]
+}
