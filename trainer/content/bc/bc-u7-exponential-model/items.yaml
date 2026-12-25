@@ -1,0 +1,133 @@
+schema_version: 1
+skill: bc-u7-exponential-model
+items:
+- id: bc-u7-exponential-model-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The mass \(M\) of a sample, in milligrams, satisfies \(\frac{dM}{dt} = -0.05M\), where \(t\) is in days.
+  - type: paragraph
+    text: What does the number 0.05 tell you?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: At each moment the sample loses mass at a rate of 0.05 of its mass per day.}], feedback: '0.05 is the rate divided by the mass: \(\frac{1}{M}\frac{dM}{dt} = -0.05\).'}
+    - {id: b, correct: false, trap: linear-growth, content: [{type: paragraph, text: The sample loses 0.05 milligrams each day.}], feedback: 'The rate is \(0.05M\), so it depends on how much is left.'}
+    - {id: c, correct: false, trap: linear-growth, content: [{type: paragraph, text: The sample loses 5 milligrams each day.}], feedback: 'That would be \(\frac{dM}{dt} = -5\), a straight-line decrease.'}
+    - {id: d, correct: false, trap: linear-growth, content: [{type: paragraph, text: The sample is all gone after 20 days.}], feedback: Only a fixed loss of 0.05 of the first mass would do that. Here the loss shrinks with the mass.}
+  explanation:
+  - type: paragraph
+    text: The constant of an exponential model is a rate relative to what is there.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-exponential-model-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A quantity \(y\) grows by 8 percent each year and satisfies \(\frac{dy}{dt} = ky\), with \(t\) in years.
+  - type: paragraph
+    text: What is \(k\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: \ln 1.08}], feedback: 'One year multiplies \(y\) by 1.08, so \(e^{k} = 1.08\).'}
+    - {id: b, correct: false, trap: wrong-ratio, content: [{type: math-inline, tex: '0.08'}], feedback: '\(e^{0.08}\) is a little more than 1.08. The percent per year is not \(k\).'}
+    - {id: c, correct: false, trap: wrong-ratio, content: [{type: math-inline, tex: '1.08'}], feedback: '1.08 is the factor for one year, which is \(e^{k}\).'}
+    - {id: d, correct: false, trap: wrong-ratio, content: [{type: math-inline, tex: \ln 0.08}], feedback: 'This is negative, and the quantity grows.'}
+  explanation:
+  - type: math-display
+    tex: y(1) = y(0)e^{k} = 1.08\,y(0) \Rightarrow k = \ln 1.08
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_exponential:s02'}
+- id: bc-u7-exponential-model-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Cells in a dish multiply at a rate proportional to their number. When there are 600 cells, the number is growing at 90 cells per hour.
+  - type: paragraph
+    text: With \(t\) in hours, what is \(k\) in \(\frac{dN}{dt} = kN\)?
+  answer:
+    kind: numeric
+    accept:
+    - '0.15'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '6.667', trap: wrong-ratio, feedback: This divides the number by the rate. Divide the rate by the number.}
+    - {value: '90', trap: linear-growth, feedback: This is the rate when \(N = 600\). The constant is the rate for each cell.}
+  explanation:
+  - type: math-display
+    tex: 90 = k \cdot 600 \Rightarrow k = 0.15
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_exponential:s03'}
+- id: bc-u7-exponential-model-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A fund earns interest continuously at a rate of 0.05 per year and pays out 200 dollars per year, also continuously. Its balance \(B\) satisfies \(\frac{dB}{dt} = 0.05B - 200\).
+  - type: paragraph
+    text: What is the least starting balance, in dollars, for which the balance never falls?
+  answer:
+    kind: numeric
+    accept:
+    - '4000'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '200', trap: ignored-level, feedback: This is the amount paid out each year. The interest \(0.05B\) has to cover it.}
+    - {value: '10', trap: ignored-level, feedback: This is \(0.05 \cdot 200\). Solve \(0.05B = 200\).}
+    - {value: '2000', trap: wrong-ratio, feedback: '\(0.05 \cdot 2000 = 100\), which is only half of the payment.'}
+  explanation:
+  - type: paragraph
+    text: The balance stays level where \(0.05B = 200\), at 4000. Below that it falls faster and faster; above it, it grows.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_exponential:s04'}
+- id: bc-u7-exponential-model-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The salt \(S\) in a tank, in grams, satisfies \(\frac{dS}{dt} = 12 - 0.04S\), where \(t\) is in minutes.
+  - type: paragraph
+    text: What value does \(S\) approach as \(t\) increases?
+  answer:
+    kind: numeric
+    accept:
+    - '300'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '0', trap: ignored-level, feedback: 'Only \(\frac{dS}{dt} = -0.04S\) would end at 0. Salt also comes in.'}
+    - {value: '12', trap: ignored-level, feedback: This is the rate at which salt comes in.}
+    - {value: '0.48', trap: wrong-ratio, feedback: This is \(12 \cdot 0.04\). Set the rate to 0 and solve for \(S\).}
+  explanation:
+  - type: paragraph
+    text: \(S\) levels off where the rate is 0.
+  - type: math-display
+    tex: 12 - 0.04S = 0 \Rightarrow S = 300
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_exponential:s05'}

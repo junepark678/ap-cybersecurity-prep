@@ -1,0 +1,70 @@
+schema_version: 1
+skill: bc-u7-exponential-model
+rev: 1
+title: Exponential growth and decay
+minutes: 4
+key_idea:
+- type: paragraph
+  text: First see whether the rate is proportional to the amount itself or to its distance from a level.
+- type: paragraph
+  text: 'For \(\frac{dy}{dt} = ky\), \(y = y(0)e^{kt}\): equal times multiply by equal factors.'
+- type: paragraph
+  text: For \(\frac{dy}{dt} = k(y - A)\), the distance \(y - A\) is what behaves that way, and \(A\) is where it levels off or starts from.
+- type: paragraph
+  text: Find k from two facts by dividing and taking a logarithm.
+worked:
+- prompt:
+  - type: paragraph
+    text: A quantity with a rate proportional to itself is 50 at \(t = 0\) and 80 at \(t = 4\). Find it at \(t = 12\).
+  steps:
+  - do:
+    - type: paragraph
+      text: In 4 units of time it is multiplied by \(\frac{8}{5}\).
+    why: Equal times give equal factors.
+  - do:
+    - type: paragraph
+      text: 12 units are three such spans.
+    why: Count the spans.
+  - do:
+    - type: paragraph
+      text: \(50 \cdot \left(\frac{8}{5}\right)^{3} = 204.8\)
+    why: Apply the factor three times.
+  answer:
+  - type: paragraph
+    text: It is 204.8.
+- prompt:
+  - type: paragraph
+    text: A drink at 5 degrees warms in a room at 21 degrees and reads 13 degrees after 10 minutes. When does it read 17?
+  steps:
+  - do:
+    - type: paragraph
+      text: The difference from the room falls from 16 to 8 in 10 minutes.
+    why: Follow the difference, not the temperature.
+  - do:
+    - type: paragraph
+      text: A reading of 17 is a difference of 4.
+    why: The target is a difference too.
+  - do:
+    - type: paragraph
+      text: From 8 to 4 takes 10 more minutes.
+    why: Each halving takes as long.
+  answer:
+  - type: paragraph
+    text: After 20 minutes.
+traps:
+- id: linear-growth
+  wrong: Add the same amount in equal times, or read k as an amount per unit of time.
+  right: Equal times multiply. k is a rate for each unit of the quantity.
+- id: wrong-ratio
+  wrong: Turn the ratio of two values upside down, or use a percent or a factor as k.
+  right: Write \(y(0)e^{kT}\) with the two values in their places.
+- id: time-scale
+  wrong: Multiply by the time where you should divide, or miscount the spans.
+  right: Count how many spans fit, and check the units.
+- id: ignored-level
+  wrong: Apply the exponential to y when it is y minus a level that decays.
+  right: Subtract the level first, and add it back at the end.
+checks:
+- bc-u7-exponential-model-s02
+- bc-u7-exponential-model-s04
+see_also: []
