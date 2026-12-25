@@ -1,0 +1,36 @@
+schema_version: 1
+skill: cy-5-4
+rev: 1
+title: "Public and Private Keys"
+minutes: 6
+key_idea:
+  - {type: paragraph, text: "Start with who must read the message. The sender encrypts with that person’s public key, and the matching private key decrypts it. The recipient makes the pair, publishes one key and guards the other; a stolen or exposed private key means a new pair. Decrypting does not show the sender; a digital signature can."}
+  - {type: paragraph, text: "Compare key length within one algorithm: more bits, more work. An n-bit key has 2^n values; brute force takes 2^(n-1) tries on average. Faster computers push minimum sizes up. RSA and ECC are asymmetric."}
+  - {type: paragraph, text: "In OpenSSL, genrsa makes the pair, -pubout exports the public key, and pkeyutl encrypts or decrypts."}
+worked:
+  - prompt:
+      - {type: paragraph, text: "Two branch managers each send the day’s takings to a treasurer. Neither manager should be able to read the other’s figures. Which keys are needed, and who holds them?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Name the reader of both messages: the treasurer."}
+        why: "The recipient’s pair is the one that is used, so the treasurer makes it."
+      - do:
+          - {type: paragraph, text: "Give each manager the public key and keep the private key with the treasurer."}
+        why: "Encrypting takes the public key; decrypting takes the private one."
+      - do:
+          - {type: paragraph, text: "Check the worry: a manager holds the other’s ciphertext and the public key."}
+        why: "The public key cannot undo its own encryption, so the figures stay unread."
+    answer:
+      - {type: paragraph, text: "One pair, made by the treasurer. Both managers hold the public key; the private key stays with the treasurer."}
+traps:
+  - id: wrong-half
+    wrong: "Reaching for a key or a step that belongs to the other person."
+    right: "The sender uses the recipient’s public key. The recipient makes the pair and decrypts with the private key."
+  - id: public-not-secret
+    wrong: "Treating a public key as a secret, so that copies of it look like a breach."
+    right: "The public key is meant to be handed out. The private key is the one whose exposure ends the pair."
+  - id: bigger-is-better
+    wrong: "Taking a longer key to be better in every way, or to change files already encrypted."
+    right: "A longer key costs time and protects what is encrypted with it from then on."
+checks: [cy-5-4-s02, cy-5-4-s09, cy-5-4-s10]
+see_also: []
