@@ -97,3 +97,276 @@ reviews:
     the control, but rejecting punctuation is not a sound SQL injection defense; parameterized queries
     should be used.'
   ruling: null
+- item: cy-5-5-s12
+  rev: 1
+  hash: 1e3fb5b2e0278b951d6b727c613e37fcab10cf6fabbf025b3278f830d0b74220
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; router D has a unique random password and remote administration off.'
+  ruling: null
+- item: cy-5-5-s13
+  rev: 1
+  hash: b00a5b6f9ef76e76e3f926b7aaf19e4ada00fe064834891a5d637c6c6c4b7c93
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; traversal is a risk when a visitor value names a file to open.'
+  ruling: null
+- item: cy-5-5-s14
+  rev: 1
+  hash: d13c2a843e5f91c88511b611bdebd24fbd047aacea9550a87fd693a7dca1bb9e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; removing spaces from AB 12 3 yields AB123, two letters followed by three digits.'
+  ruling: null
+- item: cy-5-5-s16
+  rev: 1
+  hash: 2857ddf716eabaecfb6822f5a8ba7f8e9a0f07036f37b5cfa04f342a887c4193
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 2026-06-10 is a real date and is today.'
+  ruling: null
+- item: cy-5-5-s17
+  rev: 1
+  hash: 53c4c290188b012a709eddc0b1b4a921a1ff2b7aadc0bd820438ac90dc7d2295
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; secure by design includes testing before release.'
+  ruling: null
+- item: cy-5-5-s18
+  rev: 1
+  hash: 8560c44f7e926729962eef3fdce32967005e102bb73b114421098337fc00a612
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; refusing ../ targets directory traversal.'
+  ruling: null
+- item: cy-5-5-s19
+  rev: 1
+  hash: 61011007bc9d5fe1388a7d82581ef0b6bffd2cd7e297fbb21cfeb35e9f9684f4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; dated flaw announcements demonstrate radical transparency.'
+  ruling: null
+- item: cy-5-5-s21
+  rev: 1
+  hash: 3d4a3e92359ea9c4d5ce1521ffb50f4a3eb95e9c6a4d1938e47d1fe60f1e4a59
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; unchecked defaults weaken protection for backup encryption and remote help.'
+  ruling: null
+- item: cy-5-5-s22
+  rev: 1
+  hash: f5f598ff58cbb5ef934fec805fee802ad4d6f008fc6058d9ab21344f07252354
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; parameterized database queries address all three query injection flaws.'
+  ruling: null
+- item: cy-5-5-s23
+  rev: 1
+  hash: f10523a49d1ec95b049897f71f415a115d56bdf476e87cd1a9d14ae14bfc50c8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; prompt notice with advice to act best fits radical transparency.'
+  ruling: null
+- item: cy-5-5-s24
+  rev: 1
+  hash: f5c9abddf5ab22eb202521b61573394d11754decbde8352f292e66bd4462bef1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; with remote access off, both the night schedule and office setup cannot work.'
+  ruling: null
+- item: cy-5-5-s25
+  rev: 1
+  hash: 0168ee2d96dce4ecb28da9556ac29a3072ab25195571267dfaa615f7ab6d5ddd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; omitting role uses the function’s default value, viewer.'
+  ruling: null
+- item: cy-5-5-s26
+  rev: 1
+  hash: e9e7cb543c300565a991931e9b09127dc45c7947891366f9c760ef6ac7db8ba7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the import has never been tested, a secure-by-design gap.'
+  ruling: null
+- item: cy-5-5-s27
+  rev: 1
+  hash: 68a707b25c6489d6bd12501b088157d6dff23d40a0e17c4f8614638fafb48ddb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the basic plan starts with security updates off.'
+  ruling: null
+- item: cy-5-5-s28
+  rev: 1
+  hash: f9b5b3362a1a011e335187de5498151175dad9e6cb203c7777e4e63a907c9678
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; removing the currency symbol from $40 preserves the price 40.'
+  ruling: null
+- item: cy-5-5-s30
+  rev: 1
+  hash: 759bf377cd9bf4a50cdaefd04f07531f43f065af3d98440f25bff5d27f092a1f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; concatenated untrusted qty passed to add_html can execute as markup/script.'
+  ruling: null
+- item: cy-5-5-s34
+  rev: 1
+  hash: 50b45e940c813892253fa4b6c11d1b552189db2d74976d4ada3b1c3f792b37b3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; case-insensitive tag parsing lets mixed-case <ScRiPt> survive a lowercase-only
+    filter.'
+  ruling: null
+- item: cy-5-5-s38
+  rev: 1
+  hash: eb273927460f61abfd0085da42b634af6e7f57654a1fea779c792d12da27e0b8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the database treats double quotes as text delimiters, and the input can close and
+    alter that quoted expression.'
+  ruling: null
+- item: cy-5-5-s41
+  rev: 1
+  hash: 80d09c7cddb19dc457334ee0588f5d449619cb2a3b488e2019861cccd3bab9f2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; query binding is present, but the name is still inserted as HTML.'
+  ruling: null
+- item: cy-5-5-s11
+  rev: 1
+  hash: c0b9de8baa0f75624ee498efedc31a1b9b407d03479c38065cd93ebf9f102112
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a public dated list lets customers see flaws and when they were fixed.'
+  ruling: null
+- item: cy-5-5-s15
+  rev: 1
+  hash: b38739b5e2b5560ee1642c1c6ba4200547d8ff2fe2f8d287435d5171dabb0ecd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; stripping selected characters from submitted text is input sanitization.'
+  ruling: null
+- item: cy-5-5-s20
+  rev: 1
+  hash: 8fdfa034890621012a056b963e60c49505cba37e87e0119ebb28565ba82078ae
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; choosing a language that prevents buffer overrun builds safety into the product.'
+  ruling: null
+- item: cy-5-5-s29
+  rev: 1
+  hash: 282f4649e2da207ad8bf467407cbf86566b327c52d5c842743c7e3a38309e78b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; removing quote marks silently changes the password the user chose.'
+  ruling: null
+- item: cy-5-5-s32
+  rev: 1
+  hash: 39ad40355ac01a29dee758803e2fb7e50d51e1efae83bc733d81f02d8f21cf55
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a 10-character limit excludes members whose names exceed 10 characters.'
+  ruling: null
+- item: cy-5-5-s33
+  rev: 1
+  hash: 591172b55d098fefd68a46a7d52288876ea9664947310efc68c6ca18502616b9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the server already rejects values outside the allowed list.'
+  ruling: null
+- item: cy-5-5-s36
+  rev: 1
+  hash: 8293137217e0d94960e9aa4255c06489c122c0e5b6d5e3bc6857a83464fbca5d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; doubling quotes is not a safe general defense for text inserted into a page.'
+  ruling: null
+- item: cy-5-5-s37
+  rev: 1
+  hash: e663abd3aea8df6df320ba9c82ff755b39a28b77c360afaacbebf7dae4fbe310
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; encoded dots are decoded only after the traversal check, so the check misses them.'
+  ruling: null
+- item: cy-5-5-s39
+  rev: 1
+  hash: a0c449dafa524d8bb4a055f4d51529728b943dcf26042f4086170315d2988a7d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; an unquoted item number still needs validation as a whole number.'
+  ruling: null
+- item: cy-5-5-s42
+  rev: 1
+  hash: 642feb897a94ebc494cdb27da93d8036a7f1f972cc6e8548fd733e60cfbba94c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; saving safely does not protect a later query that pastes a saved quote-containing
+    name into SQL.'
+  ruling: null
+- item: cy-5-5-s44
+  rev: 1
+  hash: 0adf4ce02f893d230bde8a232b485739295447e2e8698b7f8f5bb71eecee7070
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the update leaves its fix off, so customers who change nothing remain exposed.'
+  ruling: null

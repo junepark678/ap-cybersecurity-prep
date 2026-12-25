@@ -111,3 +111,285 @@ reviews:
   note: 'level: medium; patient notes are sensitive with broad staff access, while the less sensitive
     menu remains low even with loose access; no unclear wording or missing fact.'
   ruling: null
+- item: cy-5-1-s12
+  rev: 1
+  hash: 3d72e7a58553144cef463474984781d87257210439878808c590ad40d962a158
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the unlocked tablet and unencrypted USB need no password; no issue.'
+  ruling: null
+- item: cy-5-1-s13
+  rev: 1
+  hash: 07fa6c7984864992c8181f4a7f1fb10ff6f3ffb69c0400f62193122cfc637838
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; removing the only change right prevents damage; no issue.'
+  ruling: null
+- item: cy-5-1-s14
+  rev: 1
+  hash: 5e429260ed91447760c6a81e95a3db43f6cad98e7f1ec35cb2d788261890904b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; browser-side totaling and display can run offline; free-court data may be stale
+    but the prompt asks whether the jobs can run.'
+  ruling: null
+- item: cy-5-1-s16
+  rev: 1
+  hash: 9e2220cf6b007cad56302bac843761ca5c8d9aa1260da16200f0951ecdb410c3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; cast notes had no other copy; no issue.'
+  ruling: null
+- item: cy-5-1-s17
+  rev: 1
+  hash: a9398599be8bfe023dd4b7dd49282094e3aa0bd683d0592c061c305ce402770f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; donor letters still grant edit access; no issue.'
+  ruling: null
+- item: cy-5-1-s18
+  rev: 1
+  hash: 97c75ca1e47768e21e6459595c61c2239daa37baf153b235e43fb0c73f7ecf93
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; administrator rights allow server setting changes; no issue.'
+  ruling: null
+- item: cy-5-1-s19
+  rev: 1
+  hash: 86a95617ccbe2ac04324c1aaebe760507ad954ae114f10c454fbb0e729d88831
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the Sunday backup predates songs.docx being added Monday, while dues.xlsx could
+    have been in the backup; the creation time of dues is unstated.'
+  ruling: null
+- item: cy-5-1-s20
+  rev: 1
+  hash: acce5f12ba05f247836c47cb70a6b3f0594ede7315c4b3d35de96e0e7e8af3fe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; read access supports both stated tasks and excludes the donor list; no issue.'
+  ruling: null
+- item: cy-5-1-s21
+  rev: 1
+  hash: a5ed9966f9adea242e43adc65b9bc03aa5aafa809cbb93870078ffef0319718e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; encryption protects records on a stolen drive; the prompt does not specify encryption-at-rest
+    implementation or key handling.'
+  ruling: null
+- item: cy-5-1-s24
+  rev: 1
+  hash: 0c9042a8d83203095f7fee7753d427a2dcd4ad5e97438f105648beecd745f716
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; gallery captions are markup read by managers, allowing visitor script to reach
+    their browsers; no issue.'
+  ruling: null
+- item: cy-5-1-s25
+  rev: 1
+  hash: d4d08285dee357eeccc9a7c3253bc78bdd6ae536fc81148836f559b6b342324a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the class list is printed on the page and thus available to its script; no issue.'
+  ruling: null
+- item: cy-5-1-s26
+  rev: 1
+  hash: 27f3a2bc9990a6b14d41bd040f5cc533ad73a5734bfa333b394fc32c3bfcea64
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the invoice export reads user supplied file names on the clerk PC, so traversal
+    can reach that computer’s files; prompt does not state the export’s privilege boundaries.'
+  ruling: null
+- item: cy-5-1-s27
+  rev: 1
+  hash: acee4c431adebb72fb3f2b2c8926ebb00f953d56f49809fb0fecaca355064aa2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the reflected script runs for users who click the link and receive the echoed
+    address, falbrecht and cbrandt; no issue.'
+  ruling: null
+- item: cy-5-1-s30
+  rev: 1
+  hash: 30e40e708afd5e9aa2bf834dfb7f0ec649bfb6f35afe7fa76725a08bfac5c077
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; oversized input crashing suggests buffer overflow and dot-dot path escape is directory
+    traversal; no issue.'
+  ruling: null
+- item: cy-5-1-s31
+  rev: 1
+  hash: f580ace9a3dc5a1034b3015462cd1495c42c977330aee1a5b5377066ff12ec9c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the photo editor accepts outsider supplied files without checking length; no issue.'
+  ruling: null
+- item: cy-5-1-s33
+  rev: 1
+  hash: 344ff223849a46987d26deb38821d7ca8f504346e377bd21136d0cead4fff87e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; pasting subject into the query exposes it to SQL injection; no issue.'
+  ruling: null
+- item: cy-5-1-s34
+  rev: 1
+  hash: 05bd825b1427d1ae5dc81d84be00a9ec0a86e31ee39066d8c4aaf0e556efb036
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the account may delete rows in bookings, one of its listed tables; no issue.'
+  ruling: null
+- item: cy-5-1-s37
+  rev: 1
+  hash: 602557a3007a4d2cfd0eb7e9872ad386eb1f45237f9c8bd4c8aec36700960712
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; add_text treats saved content as text, so script tags do not execute; no issue.'
+  ruling: null
+- item: cy-5-1-s38
+  rev: 1
+  hash: 6180dc8d828349e186e65a6481be2a0deb3d47ee3013ed72a967e1a1bccef9be
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; fetching staff home addresses exposes confidential information; no issue.'
+  ruling: null
+- item: cy-5-1-s39
+  rev: 1
+  hash: bdccbc3c4c9ea62ea336f30028369756409c586e9d65c61cb3f8b90a0560055c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; client tax files are sensitive and weakly encrypted, meeting moderate; no issue.'
+  ruling: null
+- item: cy-5-1-s42
+  rev: 1
+  hash: 02d7b48c725855daab4b84f1c451221948b42698e2bddf8f5abef00232d7e961
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; using a typed file name without validation can enable directory traversal; no
+    issue.'
+  ruling: null
+- item: cy-5-1-s43
+  rev: 1
+  hash: 6f2c9a2b314321713fbd358acd60cf49fe47656eb5739fd800e9e0a3b0fc8ed0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; finding 2 lacks the data type needed to rate sensitivity; the page gives no other
+    fact that resolves it.'
+  ruling: null
+- item: cy-5-1-s44
+  rev: 1
+  hash: 4b1f30c6c97fb290a69d86b951ac6ce1d9b0351964d547d98ac369b49916789e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; viewing profiles and payment history exposed information, while no change or outage
+    is shown; no issue.'
+  ruling: null
+- item: cy-5-1-s15
+  rev: 1
+  hash: f8c71c104bb5efd14bbc6f310935eb78327d0721ecd134a8c1b88158c4ffda80
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the cleaner can damage settings.txt, which the service needs at startup.'
+  ruling: null
+- item: cy-5-1-s22
+  rev: 1
+  hash: c0fb59a16e0aa83022e1d675b2fee431e9a9fcc845dadb1b6f6833a961e2f8e1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the manager''s monthly update currently depends on the same administrator account.'
+  ruling: null
+- item: cy-5-1-s32
+  rev: 1
+  hash: dcd3f1a9d66896399d3e52afabf03fb73fb2e1a72baf18dbb514dc2b3c0c9e92
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; submit, save, run in manager''s browser, then send the token.'
+  ruling: null
+- item: cy-5-1-s35
+  rev: 1
+  hash: f2bf65cd1d30e72ec159b28e16350974e0f0cd4b057bd591391c424b7a5c00c2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the search page''s finder account can read room and rate records only.'
+  ruling: null
+- item: cy-5-1-s36
+  rev: 1
+  hash: 7fa97c8cc250b6ac89c4d8242e42c603623725993cd4d33fe02ba12aed6a3faa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; rendered bold text shows that saved input is treated as markup.'
+  ruling: null
+- item: cy-5-1-s40
+  rev: 1
+  hash: eb1f63e502ec2693841082fdb683cecf666286dedd0f26285a74b5832ba0209d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the patient portal is vulnerable to injection and probed daily, making likely misuse
+    of sensitive data high.'
+  ruling: null
+- item: cy-5-1-s41
+  rev: 1
+  hash: 449ce895e51fba7a1f58e8071d90e7caf70826e84e1918935e1fb053793fe0d7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; a public link makes misuse highly likely, satisfying the high rating alongside sensitive
+    session notes.'
+  ruling: null
