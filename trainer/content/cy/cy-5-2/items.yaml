@@ -499,3 +499,1214 @@ items:
       - {type: paragraph, text: "Name the state of the data first, then read the line for that state. One key length can pass for a stored file and fail for a message on its way."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-2-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "X-ray images go from a vet’s office to a specialist. What protects each copy:"}
+      - type: list
+        style: unordered
+        items:
+          - "Office computer’s drive: not encrypted"
+          - "Courier’s USB stick: encrypted"
+          - "Link to the specialist: encrypted"
+          - "Specialist’s drive: encrypted"
+    stem:
+      - {type: paragraph, text: "Which copy has no encryption protecting it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The copy on the courier’s stick"}]
+          feedback: "The stick is encrypted."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The copy on its way over the link"}]
+          feedback: "The link it travels over is encrypted."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The copy on the specialist’s drive"}]
+          feedback: "That drive is encrypted."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The copy on the office computer"}]
+          feedback: "That drive stores the images as they are."
+    explanation:
+      - {type: paragraph, text: "Check each place the data sits or moves. Protection at one does not follow it to the next."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A pharmacy stores its records on an encrypted drive and sends them over encrypted links. At the counter, the screen showing a customer’s prescriptions faces the waiting line."}
+    stem:
+      - {type: paragraph, text: "Which safeguard deals with this exposure?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Encrypt the link to the insurer a second time"}]
+          feedback: "The exposure is at the counter, not on the link."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Back up the records to a second locked cabinet"}]
+          feedback: "A backup guards against loss. It does not stop anyone reading the screen."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Turn the screen so that the line cannot read it"}]
+          feedback: "The records are being used, in readable form. The fix has to control who can see them then."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Encrypt the drive with a longer key than before"}]
+          feedback: "The drive’s records are already scrambled. The screen shows them decrypted."
+    explanation:
+      - {type: paragraph, text: "Data in use has to be readable to someone, so the safeguard limits who that is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A museum’s record of its collection exists in three encrypted sets."}
+      - type: list
+        style: unordered
+        items:
+          - "Tapes: brought up to date last week, in a shed with a leaking roof"
+          - "Drive 1: last brought up to date in 2019, in the office safe"
+          - "Drive 2: last brought up to date in 2023, in a director’s home"
+    stem:
+      - {type: paragraph, text: "If the shed floods, what could the museum lose for good?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing, with two drives kept elsewhere"}]
+          feedback: "Neither drive has been brought up to date since 2023."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The entries made since 2023"}]
+          feedback: "The tapes hold the one copy of them, and water can ruin tapes, encrypted or not."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The entries made since 2019"}]
+          feedback: "Drive 2 holds what was added up to 2023."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The secrecy of what is on the tapes"}]
+          feedback: "Encryption keeps a finder from reading them, and a leak reveals nothing."
+    explanation:
+      - {type: paragraph, text: "Encryption protects secrecy. Whether the data survives depends on where it is stored and what other copies hold."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "These are the handling rules of an accounting firm:"}
+      - type: table
+        columns: ["Label", "Email outside", "Print"]
+        rows:
+          - ["Restricted", "encrypted", "allowed"]
+          - ["Internal", "encrypted", "not allowed"]
+          - ["Public", "plain is fine", "allowed"]
+    stem:
+      - {type: paragraph, text: "Which of these breaks the rules?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "An Internal memo is printed for a meeting"}]
+          feedback: "The table does not allow printing Internal files."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A Restricted plan is printed for the board"}]
+          feedback: "It sounds risky, but the table allows printing Restricted files."
+          trap: gut-over-rule
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A Restricted file is emailed out encrypted"}]
+          feedback: "Encrypted email is the permitted way."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A Public flyer is emailed out in plain form"}]
+          feedback: "The table says plain is fine for Public."
+    explanation:
+      - {type: paragraph, text: "A label means what the rule says it means. Read the row before judging."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "Salaries are to be changed by the HR officer and by no other role. The payroll screen now grants this:"}
+      - type: table
+        columns: ["Role", "See salary", "Edit salary"]
+        rows:
+          - ["reception", "no", "yes"]
+          - ["clerk", "yes", "no"]
+          - ["HR officer", "yes", "yes"]
+          - ["intern", "no", "no"]
+    stem:
+      - {type: paragraph, text: "Which single entry has to change?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The clerk’s “See salary”"}]
+          feedback: "The office limits changes. The clerk’s viewing is not at issue."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The HR officer’s “Edit salary”"}]
+          feedback: "HR is the role that should edit."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The intern’s “See salary”"}]
+          feedback: "The intern cannot edit, so the entry has no part in the request."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Reception’s “Edit salary”"}]
+          feedback: "Reception can change a figure it cannot even see, which the office does not want."
+    explanation:
+      - {type: paragraph, text: "Data in use is protected by what each account may see and may change, field by field."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s18
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A nurse meant to send a file to Eastside eye clinic. The send record:"}
+      - type: code
+        text: |-
+          to:   Northside dental
+          link: encrypted
+          file: AES-256, before sending
+          pass: held by Eastside eye clinic
+    stem:
+      - {type: paragraph, text: "Who can read the file’s contents as a result of the mistake?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Neither, as the file did not leave the nurse’s PC"}]
+          feedback: "The send record shows it went to the dental clinic."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The dental clinic and anyone who listened"}]
+          feedback: "Two layers were in place, and neither party has the file’s password."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Neither the dental clinic nor a listener"}]
+          feedback: "The link unwraps at the dental clinic, but the file inside is still encrypted under a password it lacks."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The dental clinic, as the link decrypts there"}]
+          feedback: "The link’s encryption comes off, not the file’s own."
+    explanation:
+      - {type: paragraph, text: "Encryption in transit ends at whoever receives. A second layer on the file stays until its own key is used."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "Four payroll links run through a basement that other tenants can enter."}
+      - type: table
+        columns: ["Link", "Encrypted", "Cable"]
+        rows:
+          - ["1", "no", "bare"]
+          - ["2", "no", "in steel pipe"]
+          - ["3", "yes", "bare"]
+          - ["4", "yes", "in steel pipe"]
+    stem:
+      - {type: paragraph, text: "Which link could a tenant cut but not read?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Link 1"}]
+          feedback: "Its cable can be cut, and what it carries can also be read."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Link 2"}]
+          feedback: "The pipe stands in the way of cutting, and the data is not encrypted."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Link 3"}]
+          feedback: "Encryption hides what is sent, and nothing shields the cable."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Link 4"}]
+          feedback: "The data is hidden and the pipe shields the cable."
+    explanation:
+      - {type: paragraph, text: "Data in transit needs both: encryption against reading and physical protection of the link."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Four things happen at a counseling office in one morning."}
+      - type: list
+        style: ordered
+        items:
+          - "A visitor photographs an open record"
+          - "A drive left on a bus is read"
+          - "Traffic is captured on the office Wi-Fi"
+          - "A file is copied off a server’s disk"
+    stem:
+      - {type: paragraph, text: "Which takes data while it is in use?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Event 1"}]
+          feedback: "A record open on a screen is being worked with."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Event 2"}]
+          feedback: "A stored drive is data at rest."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Event 3"}]
+          feedback: "Data crossing the network is in transit."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Event 4"}]
+          feedback: "A file on a disk is data at rest."
+    explanation:
+      - {type: paragraph, text: "Ask what state the data is in at the moment it is taken."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Four kinds of record are kept at a community pool."}
+      - type: list
+        style: ordered
+        items:
+          - "Online swim sign-ups by children under 13"
+          - "Card numbers taken at the snack bar"
+          - "Lifeguards’ home addresses"
+          - "The clinic nurse’s bills to insurers"
+    stem:
+      - {type: paragraph, text: "Which record does PCI DSS govern?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Record 1"}]
+          feedback: "Children’s online sign-ups point to COPPA."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Record 2"}]
+          feedback: "Card data taken for a payment is what the card industry’s standard covers."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Record 3"}]
+          feedback: "Home addresses are personal information, not card data."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Record 4"}]
+          feedback: "A health bill is protected health information."
+    explanation:
+      - {type: paragraph, text: "Name the kind of data first. The obligation follows from it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A city library has a cryptography policy and a web application security policy. A new manager asks how often the public catalog site should be assessed."}
+    stem:
+      - {type: paragraph, text: "Where should that be written?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "In the cryptography policy’s list of algorithms"}]
+          feedback: "That list says which algorithm serves which use."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "In the file permissions of the catalog server"}]
+          feedback: "Permissions enforce access. They do not set an assessment schedule."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "In the web application security policy"}]
+          feedback: "That policy sets when assessments happen, how they are done and how soon flaws are fixed."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "In the cryptography policy’s section on keys"}]
+          feedback: "Key rules cover how keys are made, sized and stored."
+    explanation:
+      - {type: paragraph, text: "Each policy has its scope: one governs cryptography, the other how web applications are checked and fixed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A print shop’s cryptography policy says keys come from the key tool’s random generator. A technician made a backup key by typing the shop dog’s name twice."}
+    stem:
+      - {type: paragraph, text: "Which part of the policy does this break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The rule for the maximum key size"}]
+          feedback: "A typed name does not exceed a maximum size."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The rule for how keys are generated"}]
+          feedback: "The key was made by hand from a guessable word, not by the generator."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The rule for where keys are stored"}]
+          feedback: "Nothing is said about where this key was put."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The rule for which algorithm backups use"}]
+          feedback: "The algorithm was not changed. The key’s origin was."
+    explanation:
+      - {type: paragraph, text: "A crypto policy covers how keys are made as well as which algorithms and sizes are allowed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A shop’s cryptography policy sets RSA keys at 2,048 bits or more and 4,096 bits or fewer. Four systems are set up as shown."}
+      - type: table
+        columns: ["System", "RSA key"]
+        rows:
+          - ["web store", "3,072 bits"]
+          - ["payroll", "4,096 bits"]
+          - ["archive", "8,192 bits"]
+          - ["email", "2,048 bits"]
+    stem:
+      - {type: paragraph, text: "Which system breaks the policy?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "web store"}]
+          feedback: "3,072 lies inside the allowed range."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "payroll"}]
+          feedback: "4,096 is the maximum and is still allowed."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "archive"}]
+          feedback: "8,192 is above the maximum. A policy can cap key size, for speed and compatibility."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "email"}]
+          feedback: "2,048 is the minimum and is allowed."
+    explanation:
+      - {type: paragraph, text: "A policy’s limits run both ways. A key longer than the maximum is outside it, however strong it sounds."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_2:s24"}
+
+  - id: cy-5-2-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Hospital policy: keys are made by the key tool and kept in the key vault. A spare copy may also go in the locked safe, and nowhere else."}
+      - type: table
+        columns: ["Key", "Made by", "Kept in"]
+        rows:
+          - ["1", "key tool", "vault"]
+          - ["2", "key tool", "vault and safe"]
+          - ["3", "key tool", "safe and vault"]
+          - ["4", "key tool", "vault and a laptop"]
+    stem:
+      - {type: paragraph, text: "Which key breaks the storage rule?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Key 1"}]
+          feedback: "The vault is where the policy puts it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Key 2"}]
+          feedback: "A spare in the safe is allowed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Key 3"}]
+          feedback: "This is the vault with a spare in the safe."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Key 4"}]
+          feedback: "A laptop is not a place the policy allows, even beside a copy in the vault."
+    explanation:
+      - {type: paragraph, text: "A storage rule covers every copy, not just the one in the right place."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A web security policy says each application is assessed every 12 months and also after each major change. It is now June 2026."}
+      - type: table
+        columns: ["Site", "Assessed", "Major change"]
+        rows:
+          - ["shop", "Aug 2025", "none since"]
+          - ["booking", "Feb 2026", "April 2026"]
+          - ["news", "Sep 2025", "July 2025"]
+          - ["careers", "Mar 2026", "none since"]
+    stem:
+      - {type: paragraph, text: "Which site is overdue for an assessment?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "shop"}]
+          feedback: "Ten months have passed with no major change, so it is not yet due."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "booking"}]
+          feedback: "It changed after its last assessment, so the change calls for a new one, recent as that assessment was."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "news"}]
+          feedback: "Its change came before the September assessment, which covered it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "careers"}]
+          feedback: "Assessed in March and unchanged since."
+    explanation:
+      - {type: paragraph, text: "Check both triggers. The oldest date is not the answer when a newer one has a change after it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_2:s26"}
+
+  - id: cy-5-2-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A policy says web assessments use the approved scanner with its saved checklist. The report of the last one:"}
+      - type: code
+        text: |-
+          tool:      approved scanner
+          checklist: saved checklist
+          run by:    outside contractor
+          result:    no flaws
+    stem:
+      - {type: paragraph, text: "Does the assessment meet the policy?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "No: a report with no flaws is a failed test"}]
+          feedback: "A clean result is a result."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Yes: the named tool and checklist were used"}]
+          feedback: "Those are the two things the policy asks for."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Yes: a report that finds no flaws passes"}]
+          feedback: "The policy asks for a tool and a checklist. What the result says is not what makes it met."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No: the company’s own staff have to run it"}]
+          feedback: "The policy says nothing about who runs it."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "Judge against what the policy says, not against what it might have said."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "Web flaws get a fixing time from the day they are found: high 5 days, moderate 21, low 60. Four flaws were all found on May 1."}
+      - type: table
+        columns: ["Flaw", "Rating", "Fixed"]
+        rows:
+          - ["Flaw 1", "high", "May 5"]
+          - ["Flaw 2", "moderate", "May 24"]
+          - ["Flaw 3", "low", "June 20"]
+          - ["Flaw 4", "high", "May 6"]
+    stem:
+      - {type: paragraph, text: "Which fix came too late?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Flaw 1"}]
+          feedback: "May 5 is inside the 5 days."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Flaw 2"}]
+          feedback: "Moderate flaws had until May 22, and this one was fixed on May 24."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Flaw 3"}]
+          feedback: "Low flaws had until June 30, so June 20 is in time."
+          trap: gut-over-rule
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Flaw 4"}]
+          feedback: "May 6 is the fifth day, still in time."
+    explanation:
+      - {type: paragraph, text: "Lateness is measured against the time the rating allows, not by which fix took longest."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_2:s28"}
+
+  - id: cy-5-2-s29
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "In full, a cryptography policy reads: “Staff may use any algorithm, with a key of 256 bits or longer.”"}
+    stem:
+      - {type: paragraph, text: "Which part of a cryptography policy’s job has it left undone?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A smallest size for the keys that are used"}]
+          feedback: "The sentence sets 256 bits as the least."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "How soon a high web flaw has to be fixed"}]
+          feedback: "That belongs in a web application security policy."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "How often a web application is assessed"}]
+          feedback: "That also belongs in a web application security policy."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Which algorithm is approved for which use"}]
+          feedback: "A cryptography policy assigns approved algorithms to particular uses."
+    explanation:
+      - {type: paragraph, text: "Size limits are part of the policy. So is the list of what may be used for what."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s30
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "In a Bell-LaPadula system, a clerk cleared to Confidential asks to read a file labeled Secret. The request is refused."}
+    stem:
+      - {type: paragraph, text: "Which rule refused it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Least privilege"}]
+          feedback: "Least privilege limits access to what work needs. Here levels decided."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The owner’s choice"}]
+          feedback: "Owners do not set access in this model."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The simple security property"}]
+          feedback: "A subject may not read an object above their own level."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The star property"}]
+          feedback: "The star property forbids writing to a lower level."
+    explanation:
+      - {type: paragraph, text: "No read up: that is the simple security property."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A club uses discretionary access control. tnkosi owns a roster and lets rtanabe read it. rtanabe saves a copy, which rtanabe then owns."}
+    stem:
+      - {type: paragraph, text: "Who decides whether a third member may read the copy?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A rule tied to the member’s job title"}]
+          feedback: "Access by job is role-based. Here owners decide."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "rtanabe, as the owner of the copy"}]
+          feedback: "Each owner decides access to their own object, and the copy is rtanabe’s."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "tnkosi, who wrote the roster first"}]
+          feedback: "tnkosi controls the original. The copy is a separate object with its own owner."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "An administrator who assigns levels"}]
+          feedback: "Assigned levels belong to mandatory access control."
+    explanation:
+      - {type: paragraph, text: "Discretionary control follows ownership of each object, so what a reader copies can spread further."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A museum grants access by role and checks a rule on each request: no changes to the catalog from outside the building. Curators may change the catalog. Guides may read it."}
+    stem:
+      - {type: paragraph, text: "Which request succeeds?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "A curator changes an entry from the gallery"}]
+          feedback: "The role allows changes and the rule is satisfied inside the building."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A curator changes an entry from a hotel"}]
+          feedback: "The role allows it, and the rule refuses it from outside."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A guide changes an entry from the gallery"}]
+          feedback: "The rule raises no objection, but the guide’s role does not include changes."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A guide changes an entry from a hotel"}]
+          feedback: "The role does not allow it and the rule refuses it."
+    explanation:
+      - {type: paragraph, text: "A rule-based layer refuses requests. It does not give a role a right it lacks."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A school gives its librarian role read and write access to loan records and its helper role read access. Rui has helped there for ten years under the helper role."}
+    stem:
+      - {type: paragraph, text: "Which request is refused?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Rui looking up a loan"}]
+          feedback: "The helper role may read."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A librarian changing a due date"}]
+          feedback: "The librarian role may write."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A librarian looking up a loan"}]
+          feedback: "The librarian role may read."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Rui changing a due date"}]
+          feedback: "The role decides. The helper role has no write access, however long Rui has served."
+    explanation:
+      - {type: paragraph, text: "Under role-based control, access follows the role a subject holds."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A file is labeled Confidential in a Bell-LaPadula system whose levels, from the top, are Secret, Confidential and Public."}
+    stem:
+      - {type: paragraph, text: "Whose level lets them both read and write it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Public"}]
+          feedback: "This subject may write up to it, and may not read an object above their level."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Secret and Confidential"}]
+          feedback: "A Secret subject writing to it would be writing down."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Confidential"}]
+          feedback: "At the same level, reading is not reading up and writing is not writing down."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Secret"}]
+          feedback: "This subject may read it, and may not write to an object below their level."
+    explanation:
+      - {type: paragraph, text: "No reading up and no writing down together leave both actions to a subject at the object’s own level."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_2:s34"}
+
+  - id: cy-5-2-s35
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.C"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "For two weeks, a temporary worker will type supplier invoices into a finance system with these roles."}
+      - type: list
+        style: unordered
+        items:
+          - "Role A: read finance records"
+          - "Role B: add invoices"
+          - "Role C: add and pay invoices"
+          - "Role D: add finance accounts"
+    stem:
+      - {type: paragraph, text: "Which grant follows least privilege?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Role D, for two weeks"}]
+          feedback: "Managing accounts is not part of the task."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Role A, for two weeks"}]
+          feedback: "Reading alone does not let the worker type anything in."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Role B, for two weeks"}]
+          feedback: "It allows the task and ends with the contract."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Role C, for two weeks"}]
+          feedback: "Paying invoices goes past typing them in."
+    explanation:
+      - {type: paragraph, text: "Give the rights the task needs, for as long as it lasts."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A theater that uses role-based access control adds a new role, usher."}
+    stem:
+      - {type: paragraph, text: "What has to be specified for it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "What an usher may do to each object"}]
+          feedback: "The model sets, for each role, the types of access allowed on each object."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Which files each usher may share with others"}]
+          feedback: "Sharing by owners belongs to discretionary access control."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A security level for each usher and object"}]
+          feedback: "Levels belong to mandatory access control."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The hours during which each file may be read"}]
+          feedback: "Conditions on requests belong to rule-based access control."
+    explanation:
+      - {type: paragraph, text: "A role is defined by the access it carries."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A studio grants access to its project files by role and in no other way. An editor, lpark, left on Friday. Monday’s role list:"}
+      - type: table
+        columns: ["Account", "Role"]
+        rows:
+          - ["aeze", "editor"]
+          - ["lpark", "none"]
+          - ["rtanabe", "editor"]
+          - ["tnkosi", "viewer"]
+    stem:
+      - {type: paragraph, text: "What still has to change so that lpark cannot open project files?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The editor role, which needs its write access removed"}]
+          feedback: "That would stop aeze and rtanabe from working. lpark no longer holds the role."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Nothing: lpark has left, so the account is no use"}]
+          feedback: "Leaving does not by itself take away what an account can do."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Each project file, which needs a higher security level"}]
+          feedback: "Levels are not how this studio grants access."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Nothing: lpark holds no role, so no access is left"}]
+          feedback: "Access comes from roles alone here, and the list shows none for this account."
+    explanation:
+      - {type: paragraph, text: "Under role-based access, taking the role from the account ends what the role gave."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s38
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A studio moves its project files from discretionary access control to mandatory access control. An editor used to let colleagues into any file the editor owned."}
+    stem:
+      - {type: paragraph, text: "What can the editor no longer do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Write to files at the editor’s own level"}]
+          feedback: "Writing at one’s own level is allowed."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Create a new file for the current project"}]
+          feedback: "The change concerns who may grant access, not whether files can be made."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Give a colleague access on their own say"}]
+          feedback: "Levels assigned by an administrator now decide, so ownership no longer lets the editor grant."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Open files at the editor’s own level"}]
+          feedback: "Reading at one’s own level is allowed."
+    explanation:
+      - {type: paragraph, text: "Mandatory control removes the owner’s discretion. That is its purpose and also its cost."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s39
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "According to a setup note, a program file gets mode 754."}
+    stem:
+      - {type: paragraph, text: "Which listing shows that mode?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "-r-xr-xr--"}]}]
+          feedback: "That is 554. The owner’s 7 includes write."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: [{code: "-rwxr-xr--"}]}]
+          feedback: "7 is rwx for the owner, 5 is r-x for the group, 4 is r for others."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "-rwxr--r-x"}]}]
+          feedback: "That is 745: the last two digits are swapped."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "-rwxrw-r--"}]}]
+          feedback: "That is 764. A 5 is read and execute, not read and write."
+    explanation:
+      - {type: paragraph, text: "Each digit is a class: read 4, write 2, execute 1."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "srao belongs to the group payroll, and mgreco does not. A technician types:"}
+      - type: code
+        text: |-
+          $ ls -l prices
+          -rw-r----- 1 jreyes payroll prices
+          $ chmod 604 prices
+    stem:
+      - {type: paragraph, text: "Who can read prices afterward?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "jreyes and mgreco, and not srao"}]
+          feedback: "srao is held to the group triplet, now empty. mgreco is one of the others, who may read."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "jreyes, srao and mgreco"}]
+          feedback: "Others may read, but a group member is judged by the group triplet, not by that one."
+          trap: wrong-triplet
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "jreyes and srao, and not mgreco"}]
+          feedback: "That was the case before the command. 604 moved read from the group to others."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "jreyes and no one else"}]
+          feedback: "The last digit, 4, gives others read."
+    explanation:
+      - {type: paragraph, text: "One triplet applies to each caller, even when a later one grants more."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.D"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "The editors group reads report.pdf each morning. To stop others changing it, a technician plans to run chmod 600 on it. Now it is:"}
+      - type: code
+        text: |-
+          -rw-r--rw- 1 jreyes editors report.pdf
+    stem:
+      - {type: paragraph, text: "What would the plan break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The owner’s saving of changes to the report"}]
+          feedback: "600 keeps read and write for the owner."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The plan itself: others could still change the report"}]
+          feedback: "600 gives others nothing, so that part of the plan works."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "No task, with the group’s read bit kept"}]
+          feedback: "600 sets the group digit to 0, which removes its read."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The editors’ morning reading of the report"}]
+          feedback: "600 leaves the owner with read and write and takes every permission from the group."
+    explanation:
+      - {type: paragraph, text: "A numeric mode sets all three classes at once. Check each class against what people need to do."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s42
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "The volunteer rtanabe has to read a price list."}
+      - type: code
+        text: |-
+          $ id -Gn rtanabe
+          rtanabe helpers
+          $ ls -l prices
+          -rw-r----- 1 jreyes shop prices
+    stem:
+      - {type: paragraph, text: "Which command does that and grants the least?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod 777 prices"}]}]
+          feedback: "This works and also lets any account change and run the file."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod u+r prices"}]}]
+          feedback: "That is the owner’s triplet, and jreyes owns the file."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: [{code: "chmod o+r prices"}]}]
+          feedback: "rtanabe is neither the owner nor in shop, so the others triplet is the one that applies."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod g+r prices"}]}]
+          feedback: "The group shop can read already, and rtanabe is not in it."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "Find which triplet applies to the person, then change that one."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s43
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "The mode of a compiled program was -rw-r----- when a technician ran chmod a+x on it. A colleague says its owner, its group and everyone else can now run it."}
+    stem:
+      - {type: paragraph, text: "Is the colleague right?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "No: execute is added where read was already set"}]
+          feedback: "a+x does not look at who has read. Others could not read and still gain x."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Yes: a adds execute for u, g and o alike"}]
+          feedback: "The letter a stands for u, g and o together. The mode is now -rwxr-x--x."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Yes: a+x adds read as well, which running needs"}]
+          feedback: "a+x adds execute and changes nothing else."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No: others gain it, and u and g need their own commands"}]
+          feedback: "Others are o. The a means u, g and o together."
+    explanation:
+      - {type: paragraph, text: "u is the owner, g the group, o others, and a all three."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s44
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Yesterday, an auditor finds, srao read the file below. srao is not its owner and not in the payroll group, and the listing was the same then."}
+      - type: code
+        text: |-
+          -rw-r----- 1 jreyes payroll rates
+    stem:
+      - {type: paragraph, text: "Which fact would explain it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "srao’s account is an administrator"}]
+          feedback: "An administrator can override the settings, and nothing else in the listing lets srao read."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The others class is allowed to read the file"}]
+          feedback: "The last three characters are dashes, so others have no permission."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "An access control list entry names srao"}]
+          feedback: "Added entries show as a plus after the mode, and there is none."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The group’s read bit covers each signed-in user"}]
+          feedback: "It covers members of payroll, and srao is not one."
+    explanation:
+      - {type: paragraph, text: "Rule out what the listing denies. What is left is an account that the settings do not bind."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

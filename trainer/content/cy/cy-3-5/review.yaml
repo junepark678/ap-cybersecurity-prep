@@ -164,3 +164,232 @@ reviews:
   note: 'level: medium; fact: each source reaches four distinct hosts within its own 60-second span; the
     threshold and rolling window are printed and the source question is clear.'
   ruling: null
+- item: cy-3-5-s26
+  rev: 1
+  hash: b4734d702fa95016b1814c8c1a8954062d3a1862abeca56c8af4634b8803fff2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; April traffic is about ten times January traffic, far beyond the 30% allowance;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-3-5-s11
+  rev: 1
+  hash: 2bca26899a7d5b02b99fb38bcb8cd2f88c469edfc59aea79d4c4b97f2bafdf26
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; sensor-2 blocked the source, so it acted as an inline prevention system; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-5-s12
+  rev: 1
+  hash: 99ebeb54e68c1f71ce7b44379342dc87d469d01ffdf210bc6a9c5c70ae27cc1d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the switch can map a learned hardware address to its connected port; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-5-s16
+  rev: 1
+  hash: 82a20fdc371f7c97431dea1d5187e1bbd73161a285b1d9d740401890fad3c30b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the 09:20 flood is still occurring, while the file transfer and kiosk scan have
+    ended; wording does not explicitly say whether this is the same booking-page flood reported at 09:08.'
+  ruling: null
+- item: cy-3-5-s17
+  rev: 1
+  hash: 9d843ce884f5dc63d6a00da0bcff705f91d89680aa516bf9a4a4999d36343d3b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; check the change record first, write the ticket before calling, then cut off only
+    after owner agreement; no material ambiguity.'
+  ruling: null
+- item: cy-3-5-s22
+  rev: 1
+  hash: 55ad19681e9711621f6c084e82991a1da95eace1964216487c403a321953f59e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; both data volume and the lower threshold can raise alerts, while confirmed attacks
+    stayed at two per week; no material ambiguity.'
+  ruling: null
+- item: cy-3-5-s28
+  rev: 1
+  hash: f8da4182cb91e7f00631893527c2d0e9c6f62e90d85d047e82ac7139897423be
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the installed list predates the added signature and both later updates failed;
+    no material ambiguity.'
+  ruling: null
+- item: cy-3-5-s43
+  rev: 1
+  hash: 000177b3eb5f7524cd59e888c94e52db4234b360112ea345b74cbba88e69fb5e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; an unauthorized access point is cabled into the office network; no material ambiguity.'
+  ruling: null
+- item: cy-3-5-s31
+  rev: 1
+  hash: 6270df19b91a0528ae86b08968537e8d2848a1b73d14f47710cd81522aca3402
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the NIDS cable moved off the switch port receiving the traffic copy; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-5-s13
+  rev: 1
+  hash: 232f4ed86dc704e026006ed9d998e2035873e470160a2f42b013df753dee53c9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; NAT makes all guests appear as one source, so blocking it cuts off every guest.'
+  ruling: null
+- item: cy-3-5-s14
+  rev: 1
+  hash: 93e22038dbe937bc428ad5116d891024cd5c52c417a65b33fd2d045c60833f74
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; nightly SIEM ingestion cannot meet an alert-within-an-hour goal.'
+  ruling: null
+- item: cy-3-5-s15
+  rev: 1
+  hash: fc96127d48c3fe3ec03d6d2a4dffd6f7e0da389057a7c37efdd3ae8d12004ecc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the change record says server, while the event copied files to USB.'
+  ruling: null
+- item: cy-3-5-s18
+  rev: 1
+  hash: c85f8b6e18033030366832ca9a9578eccd2fbf54d9eed76192f496ef9d30e7ad
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the treasurer is keeping up with about 300 daily lines, so these facts do not show
+    a need for AI.'
+  ruling: null
+- item: cy-3-5-s20
+  rev: 1
+  hash: a5e06ec579ed75b83f85dabe519b3a8202d83ac1a6122becf5a3588a2dc7691d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; labeling every failed login malicious teaches the model to flag ordinary typos.'
+  ruling: null
+- item: cy-3-5-s23
+  rev: 1
+  hash: ba52d4a76f757676fce3e257f3fabd7165fe7b5531383bad8b5c144ac4225777
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the listed bad destination can be signed while common filenames should not be, avoiding
+    excess alerts.'
+  ruling: null
+- item: cy-3-5-s24
+  rev: 1
+  hash: 2b6d15cd40d1724e5eedcabb25ace8a733f0f1409fc0abbecf1beb2a964105eb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; loss of the pump controller would deprive herds of water, making the network critical.'
+  ruling: null
+- item: cy-3-5-s25
+  rev: 1
+  hash: ca10f8715ff5ea4f8875a888faf79563d343dba20566dfca29c6daad860369ed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; changing the sending tool leaves both destination and filename conditions intact.'
+  ruling: null
+- item: cy-3-5-s32
+  rev: 1
+  hash: c27c5c72a647ddd7a14557b9593c708b38c94671e8bf3a28bf107fd259e69e50
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; anomaly capacity is 500 records per second against 900 arriving, so backlog grows
+    continuously.'
+  ruling: null
+- item: cy-3-5-s34
+  rev: 1
+  hash: 0f72af6d22a4c6a3863dbde801855be8b27b28671c17a7582818581c2e7fe894
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; both detection delays plus the analyst''s ten minutes are less than the six-hour
+    copying period.'
+  ruling: null
+- item: cy-3-5-s35
+  rev: 1
+  hash: b4850c64054785a62e253a5b7c7483f4f7c9ccc63111f973d55f506565d6b10a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; row 4 duplicates the staff network name with an unrecognized radio address.'
+  ruling: null
+- item: cy-3-5-s36
+  rev: 1
+  hash: 964c7e2a872e170385aeecd9c5224bc736f1682669f1bb014293673435f116e6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; inventory confirms one card ending 31 legitimately answers at both addresses.'
+  ruling: null
+- item: cy-3-5-s38
+  rev: 1
+  hash: f696ad31fb03d5bfb8815a12872ce83937dfc35e1c5c26bc79fcc2a485a1f384
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the listed bad outside address makes repeated denied inbound attempts.'
+  ruling: null
+- item: cy-3-5-s39
+  rev: 1
+  hash: 6a306b506e5b9c68771a437e89459b26a79341ff7c5fe1926ef3385337adb656
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a shut switch port carries no traffic while it remains shut.'
+  ruling: null
+- item: cy-3-5-s41
+  rev: 1
+  hash: 0febb10b5fea22a573f8fcf46ae244717fbc6e6a7066711705624ece5d477134
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; only wireless clients fail and the access point has no lights, so check its power
+    and cable.'
+  ruling: null

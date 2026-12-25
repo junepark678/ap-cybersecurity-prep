@@ -64,6 +64,116 @@ worked:
   answer:
   - type: paragraph
     text: The 09:00 entry, on both lines
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A shop’s access point is on the wall beside the street. It has a directional antenna that points out
+      of the window. Which change keeps more of the signal indoors?
+  - type: paragraph
+    text: 1. Turn off the access point’s beacons
+  - type: paragraph
+    text: 2. Point the antenna into the shop
+  - type: paragraph
+    text: 3. Point the antenna at a second window
+  - type: paragraph
+    text: 4. Raise the access point’s transmit power
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask where the signal is sent now.
+    why: A directional antenna sends most of it where it points.
+  - do:
+    - type: paragraph
+      text: Turning it inward moves the signal away from the street.
+    why: Beacons only announce the name, and more power carries farther.
+  answer:
+  - type: paragraph
+    text: 2. Point the antenna into the shop
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A dairy’s VPN asks for a password and a code from the worker’s phone. A worker loses the phone. What
+      happens at the next sign-in?
+  - type: paragraph
+    text: 1. The password alone gets them in, as they still know it
+  - type: paragraph
+    text: 2. Whoever finds the phone can sign in with the phone alone
+  - type: paragraph
+    text: 3. The VPN drops the phone step for that worker
+  - type: paragraph
+    text: 4. They cannot sign in until another second factor is set up
+  steps:
+  - do:
+    - type: paragraph
+      text: 'List what the sign-in asks for: something known and something held.'
+    why: The worker now has only the first.
+  - do:
+    - type: paragraph
+      text: The finder has the second and not the first.
+    why: Neither has both, so neither gets in.
+  answer:
+  - type: paragraph
+    text: 4. They cannot sign in until another second factor is set up
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A dairy’s router policy takes changes from the management network alone. Each change in this month’s
+      log came from that network. The router’s settings also accept changes from the guest network. Is the requirement
+      met?
+  - type: paragraph
+    text: '1. No: the router would accept a change the policy forbids'
+  - type: paragraph
+    text: '2. Yes: this month’s changes came from the right network'
+  - type: paragraph
+    text: '3. Yes: the guest network has not made a change yet'
+  - type: paragraph
+    text: '4. No: the log shows a change from a guest'
+  steps:
+  - do:
+    - type: paragraph
+      text: Separate what has happened from what the router allows.
+    why: A policy sets what the router must accept and refuse.
+  - do:
+    - type: paragraph
+      text: The log shows no bad change this month.
+    why: That does not stop one tomorrow, so choice 4 misreads it.
+  - do:
+    - type: paragraph
+      text: 'Read the setting: guests are accepted.'
+    why: The router does not enforce the policy.
+  answer:
+  - type: paragraph
+    text: '1. No: the router would accept a change the policy forbids'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'A print shop lowers its access point’s power. The report reads: front counter usable, sidewalk none.
+      Its staff also work in a back bindery. What does the report leave unshown?'
+  - type: paragraph
+    text: 1. Whether the sidewalk can still receive with a phone
+  - type: paragraph
+    text: 2. Whether the front counter still has a signal
+  - type: paragraph
+    text: 3. Whether the signal still reaches the bindery
+  - type: paragraph
+    text: 4. Whether the power was lowered at all
+  steps:
+  - do:
+    - type: paragraph
+      text: 'List the places the aim depends on: each staff place and outside.'
+    why: The change must keep service inside as well as cut it outside.
+  - do:
+    - type: paragraph
+      text: 'Tick off what was read: the counter and the sidewalk.'
+    why: The bindery has no reading.
+  - do:
+    - type: paragraph
+      text: The farthest staff place is the one most likely to have lost out.
+    why: Without it the change cannot be judged.
+  answer:
+  - type: paragraph
+    text: 3. Whether the signal still reaches the bindery
 traps:
 - id: one-setting
   wrong: Expecting one wireless setting to do another one’s job.

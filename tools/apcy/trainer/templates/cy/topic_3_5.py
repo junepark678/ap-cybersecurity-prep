@@ -8,6 +8,8 @@ solvers/topic_3_5.py opens a window at each log line and reads forward, and judg
 
 from __future__ import annotations
 
+import re
+from fractions import Fraction
 from random import Random
 from typing import NamedTuple
 
@@ -584,3 +586,194 @@ TEMPLATES = [
         author=AUTHOR,
     )
 ]
+
+
+# -- checks for the hand-written questions ----------------------------------------
+# Each reads the rule and the thing asked about from the page and returns the option id.
+
+
+def _text(printed, kind, place="passage"):
+    blocks = [b for b in getattr(printed, place) if b["type"] == kind]
+    return " ".join(block["text"] for block in blocks)
+
+
+def _items(printed):
+    (block,) = [b for b in printed.passage if b["type"] == "list"]
+    return block["items"]
+
+
+def _option(printed, words):
+    (found,) = [key for key, content in printed.options.items() if content[0]["text"] == words]
+    return found
+
+
+def _sites(printed):
+    """Which of two sites alerts on one score."""
+    text = _text(printed, "paragraph")
+    first, high, second, low = re.search(
+        r"The (\w+) alerts at a score of (\d+)% or higher, the (\w+) at (\d+)% or higher", text
+    ).groups()
+    score = int(re.search(r"score of (\d+)% at both sites", text).group(1))
+    alerts = (score >= int(high), score >= int(low))
+    words = {
+        (True, False): f"The {first}’s, not the {second}’s",
+        (False, True): f"The {second}’s, not the {first}’s",
+        (True, True): "Both sites’ staff",
+        (False, False): "Neither site’s staff",
+    }
+    return _option(printed, words[alerts])
+
+
+def _rating(printed):
+    """The line of the rating list that the score and the system fall under."""
+    text = _text(printed, "paragraph")
+    score, holds = re.search(
+        r"gives (\d+)% to .+, which stores (patient notes|no patient notes)", text
+    ).groups()
+    score, notes = int(score), holds == "patient notes"
+    fits = []
+    for line in _items(printed):
+        level, rest = line.split(": ", 1)
+        clauses = re.findall(
+            r"(\d+% or more|under \d+%|\d+ to \d+%),? "
+            r"(on a system with patient notes|with patient notes|elsewhere)",
+            rest,
+        )
+        for span, scope in clauses:
+            numbers = [int(n) for n in re.findall(r"\d+", span)]
+            if "or more" in span:
+                within = score >= numbers[0]
+            elif "under" in span:
+                within = score < numbers[0]
+            else:
+                within = numbers[0] <= score <= numbers[1]
+            if within and notes == (scope != "elsewhere"):
+                fits.append(level)
+    (level,) = fits
+    return _option(printed, level)
+
+
+def _off_usual(printed):
+    """The hours whose reading is further from their own usual figure than the rule allows."""
+    limit = int(re.search(r"more than (\d+)% above or below", _text(printed, "paragraph")).group(1))
+    (table_,) = [b for b in printed.passage if b["type"] == "table"]
+    hours = [
+        hour
+        for hour, usual, today in table_["rows"]
+        if abs(int(today) - int(usual)) * 100 > limit * int(usual)
+    ]
+    words = "Each of the three" if len(hours) == len(table_["rows"]) else " and ".join(hours)
+    return _option(printed, words)
+
+
+def _quiet_and_catching(printed):
+    """The setting that holds every harmless reading and leaves out the flood."""
+    text = _text(printed, "paragraph")
+    usual = int(re.search(r"from the usual (\d+) by more than", text).group(1))
+    low, high = map(int, re.search(r"run from (\d+) to (\d+) an hour", text).groups())
+    flood = int(re.search(r"flood reached (\d+)", text).group(1))
+    fits = []
+    for content in printed.options.values():
+        percent = int(content[0]["text"].rstrip("%"))
+        within = [abs(value - usual) * 100 <= percent * usual for value in (low, high, flood)]
+        if within == [True, True, False]:
+            fits.append(f"{percent}%")
+    (words,) = fits
+    return _option(printed, words)
+
+
+def _checking_hours(printed):
+    text = _text(printed, "paragraph")
+    alerts = int(re.search(r"about (\d+) alerts a day", text).group(1))
+    minutes = int(re.search(r"spends (\d+) minutes", text).group(1))
+    return Fraction(alerts * minutes, 60)
+
+
+def _fewest_missed(printed):
+    """The detector that misses fewest among those inside both limits."""
+    alerts, delay = re.search(
+        r"at most (\d+) alerts a day and a delay under (\d+) seconds", _text(printed, "paragraph")
+    ).groups()
+    inside = []
+    for line in _items(printed):
+        name, count, missed, seconds = re.fullmatch(
+            r"(\w): (\d+) alerts a day, misses (\d+), delay ([\d.]+) s", line
+        ).groups()
+        if int(count) <= int(alerts) and float(seconds) < int(delay):
+            inside.append((int(missed), name))
+    inside.sort()
+    if len(inside) > 1 and inside[0][0] == inside[1][0]:
+        raise ValueError("two detectors tie")
+    return _option(printed, f"Detector {inside[0][1]}")
+
+
+def _unexplained_answer(printed):
+    """The resolver whose answer neither the move nor a kept old answer accounts for."""
+    text = _text(printed, "paragraph")
+    moved_at, old, new = re.search(
+        r"Monday (\d\d):00: \S+ moved from ([\d.]+) to ([\d.]+)\.", text
+    ).groups()
+    kept = int(re.search(r"for up to (\d+) hours", text).group(1))
+    looked = int(re.search(r"on Monday at (\d\d):00", text).group(1))
+    allowed = {new} | ({old} if looked - int(moved_at) <= kept else set())
+    lines = _text(printed, "code").splitlines()
+    answers = [re.fullmatch(r"resolver (\w):\s+([\d.]+)", line).groups() for line in lines]
+    odd = [name for name, address in answers if address not in allowed]
+    if len(odd) > 1:
+        raise ValueError("more than one answer is unexplained")
+    return _option(printed, f"{odd[0]}’s answer" if odd else "No answer here")
+
+
+def _true_order(printed):
+    """The events in order once each source's clock is set right."""
+    text = _text(printed, "paragraph")
+    slow = int(re.search(r"desk PC’s clock is (\d+) minutes slow", text).group(1))
+    fast = int(re.search(r"NIDS clock is (\d+) minutes fast", text).group(1))
+    events = {"desk": "trouble", "switch": "join", "gateway": "table", "nids": "claim"}
+    correction = {"desk": slow, "nids": -fast}
+    (record,) = [b for b in printed.passage if b["type"] == "log"]
+    timed = []
+    for row in record["rows"]:
+        source, hours, minutes = re.match(r"(\w+)\s+(\d\d):(\d\d) ", row["text"]).groups()
+        timed.append((60 * int(hours) + int(minutes) + correction.get(source, 0), events[source]))
+    if len({at for at, _ in timed}) != len(timed):
+        raise ValueError("two events fall in one minute")
+    words = ", ".join(event for _, event in sorted(timed))
+    return _option(printed, words[0].upper() + words[1:])
+
+
+def _first_line_that_fits(printed):
+    text = _text(printed, "paragraph")
+    holds = {
+        "an approved test sent the requests": "No test was booked" not in text,
+        "replies are reaching a server": "the server got no replies" not in text,
+        "the gateway passed the requests on": "gateway drops requests to broadcast" not in text,
+        "anything else": True,
+    }
+    for line in _items(printed):
+        outcome, condition = line.split(": ", 1)
+        if holds[condition]:
+            return _option(printed, outcome)
+
+
+def _port_in_use(printed):
+    """The port the switch now sees the forged address on."""
+    text = _text(printed, "paragraph")
+    forged = re.search(r"at the hardware address ending (\w+)", text).group(1)
+    rows = _text(printed, "code").splitlines()[1:]
+    (port,) = [row.split()[0] for row in rows if row.split()[1] == f"...{forged}"]
+    return _option(printed, f"Port {port}")
+
+
+CHECKS = {
+    "s19": _sites,
+    "s21": _rating,
+    "s27": _off_usual,
+    "s29": _quiet_and_catching,
+    "s30": _checking_hours,
+    "s33": _fewest_missed,
+    "s37": _unexplained_answer,
+    "s40": _true_order,
+    "s42": _first_line_that_fits,
+    "s44": _port_in_use,
+}

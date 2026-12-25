@@ -584,3 +584,1959 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-2-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A clinic lists the hash function that each of its services uses to check the files it sends
+      out:'
+  - type: table
+    columns:
+    - Service
+    - Hash
+    rows:
+    - - booking
+      - SHA-256
+    - - payroll
+      - SHA-512
+    - - schedule
+      - SHA-1
+    - - portal
+      - SHA-256
+  stem:
+  - type: paragraph
+    text: Which service should be moved off its hash function?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: booking
+      feedback: SHA-256 is not deprecated.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: payroll
+      feedback: SHA-512 is not deprecated.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: schedule
+      feedback: SHA-1 has practical collision weaknesses and is deprecated.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: portal
+      feedback: SHA-256 is not deprecated.
+  explanation:
+  - type: paragraph
+    text: SHA-1 and MD5 are the ones to retire. The longer names beside it are current members of the
+      SHA family.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s11
+- id: cy-4-2-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A museum publishes the SHA-1 digest of each guide recording it offers. SHA-1 gives 160 bits,
+      and each hexadecimal digit stands for 4 of them. One recording is a file of 200 million bytes.
+  stem:
+  - type: paragraph
+    text: How many hexadecimal digits does the digest of that recording have?
+  answer:
+    kind: numeric
+    accept:
+    - '40'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '160'
+      feedback: That is the number of bits. Each hexadecimal digit carries 4 of them.
+    - value: '20'
+      feedback: That divides the bits by 8, which counts bytes.
+    - value: '64'
+      feedback: That is the length of a SHA-256 digest in hexadecimal.
+  explanation:
+  - type: paragraph
+    text: 160 bits at 4 bits a digit is 40 digits. The size of the file does not change it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s12
+- id: cy-4-2-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A brewery checks a download against the publisher’s value. The publisher’s page gives a SHA-256
+      digest. The brewery’s tool printed the second value. Both are shown with the middle cut out.
+  - type: code
+    text: "published: 7be41a9c...e5b1\n           64 digits\ncomputed:  03afd2c1...9f04\n           128\
+      \ digits"
+  stem:
+  - type: paragraph
+    text: What do the two values show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing yet: the tool used a function with a longer digest'
+      feedback: A SHA-256 digest has 64 hexadecimal digits whatever the file. 128 digits come from another
+        function, so the two cannot be compared.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The files differ, as the two digests are unequal
+      feedback: Unequal digests show different files only when one function made both.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The download gained bytes, as its digest is twice as long
+      feedback: The length of a digest is set by the function, not by the file.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The files match, as a longer digest holds the shorter one
+      feedback: Digests from two functions share nothing that can be compared.
+  explanation:
+  - type: paragraph
+    text: Compare digests made by the same function. The lengths show that these were not, so run SHA-256
+      on the download and compare again.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A garage needs release 5.2 of a maker’s firmware and takes it from a download site that copies
+      the maker’s files. The maker’s own page, run apart from that site, shows 5.2 as current.
+  - type: table
+    columns:
+    - Where
+    - SHA-256 of 5.2
+    rows:
+    - - the maker’s page
+      - 77b0…c4
+    - - the download site
+      - 9c41…e7
+    - - the garage’s file
+      - 9c41…e7
+  stem:
+  - type: paragraph
+    text: What do these values show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The site holds a file that differs from the maker’s release
+      feedback: The maker’s value does not match the file, which is just as the site holds it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The file was damaged on its way from the site to the garage
+      feedback: It matches the value beside it on the site, so it arrived as the site holds it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The file is the maker’s release, as two of the values agree
+      feedback: Both of those come from the download site and its own file.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The maker’s page is out of date, and the site has moved on
+      feedback: The page is the maker’s own and shows 5.2 as current.
+  explanation:
+  - type: paragraph
+    text: The value to trust comes from a source that the site does not control. A file that agrees with
+      the value beside it shows that it arrived as the site holds it, and no more.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s14
+- id: cy-4-2-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A hotel’s leaked table shows each account’s salt beside its hash. The owner says that salts
+      a thief can read protect nothing. A colleague says they still do their job.
+  stem:
+  - type: paragraph
+    text: What makes the colleague right?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The salts are encrypted, which stops the thief using them
+      feedback: The table shows them in readable form beside each account.
+      trap: salt-mix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The salts make each single guess too slow to be worth trying
+      feedback: A salt adds little cost to one comparison.
+      trap: salt-mix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The service has to supply a salt before the thief can test a guess
+      feedback: The thief holds the salts and needs nothing from the service.
+      trap: where-checked
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Each account’s salt still forces separate work on its hash
+      feedback: A guess hashed with one salt says nothing about the other account.
+  explanation:
+  - type: paragraph
+    text: A salt is not a secret. Its job is to stop one calculation from serving many accounts.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A theater’s leaked records hold a SHA-256 hash and a different random salt for each account.
+      Several staff use a season and a year as a password. The sign-in service now locks an account after
+      three failures.
+  stem:
+  - type: paragraph
+    text: What can the thief who holds the copy still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Look the hashes up in a ready-made table of common words
+      feedback: A table built without these salts does not match salted records.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Hash each likely word once and match it against the accounts
+      feedback: Each account’s salt differs, so each needs its own calculation.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Very little, since three wrong tries lock an account
+      feedback: The lock works at the live service. A copy is tested elsewhere.
+      trap: where-checked
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Try likely words against each hash with that account’s salt
+      feedback: A predictable password falls to this whatever the service does.
+  explanation:
+  - type: paragraph
+    text: Salting removes shared work and lockout limits the live service. Neither protects a weak password
+      in a copied file.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A developer posts the SHA-256 digest of a long random key on a public page, so that a partner
+      who receives the key later can check it is the right one.
+  stem:
+  - type: paragraph
+    text: Which property keeps the key from being worked out from the page?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Collision resistance
+      feedback: That concerns finding any two inputs with one digest, not an input for a given one.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Fixed output length
+      feedback: It says how long the digest is, not how hard it is to reverse.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Repeatability
+      feedback: It lets the partner check the key. It hides nothing.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Pre-image resistance
+      feedback: Finding an input for a given digest is impractical.
+  explanation:
+  - type: paragraph
+    text: Pre-image resistance starts from a digest. Collision resistance is about a pair of inputs.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A garden center stores one SHA-256 digest of salt and password for each customer, each with
+      a separate random salt. A review asks what to change so that a copied file would be far slower to
+      guess against.
+  - type: code
+    text: record = salt + sha256(salt + password)
+  stem:
+  - type: paragraph
+    text: Which change does that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Use SHA-512 in place of SHA-256 in the same record
+      feedback: SHA-512 is also a fast function, made for checking files.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Use a function built to make each password check costly
+      feedback: Every guess then costs the thief far more.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Give each customer a salt twice as long as before
+      feedback: A longer salt does not make one guess slower.
+      trap: salt-mix
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Give each customer a salt of their own, not a shared one
+      feedback: Each customer already has one, as the passage says. That stops shared work and does not
+        slow a single guess.
+      trap: salt-mix
+  explanation:
+  - type: paragraph
+    text: Fast hashes suit integrity checks. Password storage wants each comparison to be expensive.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A warehouse checks each price file by adding up its byte values and comparing the total with
+      a stored one. One file holds these three bytes:'
+  - type: code
+    text: 40 12 33
+  stem:
+  - type: paragraph
+    text: Which changed file would pass the check?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 38 15 32
+      feedback: These add to 85, the stored total, though each byte has changed.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 40 33 13
+      feedback: These add to 86, one more than the stored total.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 39 12 33
+      feedback: These add to 84, one less than the stored total.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 41 12 34
+      feedback: These add to 87, two more than the stored total.
+  explanation:
+  - type: paragraph
+    text: Many files share one total, and someone who edits on purpose can pick one of them. A secure
+      hash makes that impractical.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s19
+- id: cy-4-2-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A lab’s test sign-in records each password it is sent:'
+  - type: log
+    rows:
+    - n: 1
+      text: 03:00 nkarimi aaaaaa fail
+    - n: 2
+      text: 03:00 nkarimi aaaaab fail
+    - n: 3
+      text: 03:00 nkarimi aaaaac fail
+    - n: 4
+      text: 03:01 nkarimi aaaaad fail
+  stem:
+  - type: paragraph
+    text: What kind of attack is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: An online dictionary attack
+      feedback: The guesses are not likely words. They step through each string in turn.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Password spraying
+      feedback: Spraying tries one guess on many accounts. Here many guesses hit one.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: An offline dictionary attack
+      feedback: The tries reach a sign-in that records them, and they are not words.
+      trap: where-checked
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: An online brute force attack
+      feedback: Every string in order, sent to a working login.
+  explanation:
+  - type: paragraph
+    text: What is tried names the method, and where it is checked says online or offline.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A print shop’s table of salted password hashes was copied on the 3rd. On the 10th its sign-in
+      log holds this entry for ohrytsenko, with no failures before it. The shop has not seen the address
+      before.
+  - type: log
+    rows:
+    - n: 1
+      text: 10:02 ohrytsenko ok 203.0.113.73
+  stem:
+  - type: paragraph
+    text: What does the entry support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone guessed the password at the sign-in that morning
+      feedback: No failed tries come before the success.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The thief read the password straight from the copied table
+      feedback: The table holds salted hashes, not passwords.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Someone at a new address already had the right password
+      feedback: It worked at the first try, from a place the shop does not know.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: ohrytsenko changed the password from a new place
+      feedback: The entry records a sign-in, not a change.
+  explanation:
+  - type: paragraph
+    text: A first-try success shows the secret was known. It does not show how it was learned.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: log
+    rows:
+    - n: 1
+      text: 02:00 nas-64 admin/admin fail
+    - n: 2
+      text: 02:00 pos-07 root/1234 fail
+    - n: 3
+      text: 02:01 print-srv admin/password ok
+  - type: paragraph
+    text: Each pair tried is the one that the device’s model shipped with, taken from a public list.
+  stem:
+  - type: paragraph
+    text: Which attack is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Credential stuffing
+      feedback: Known username and password pairs are tried where they may fit. Factory pairs count.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Password spraying
+      feedback: Spraying tries one common password on many accounts. Here each device gets its own pair.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A dictionary attack
+      feedback: That works through many likely words. Each device got one try.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Brute force on one login
+      feedback: Three devices got one try each, not a run of guesses on one.
+  explanation:
+  - type: paragraph
+    text: 'Read what was tried where: a known pair on each of several devices is stuffing.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A school resets first any account that an intruder could open today with what is already out.
+      It has four cases:'
+  - type: list
+    style: ordered
+    items:
+    - A password sprayed at it failed, and it has no second check
+    - Its password is in a leak, and sign-in also needs an issued token
+    - Its password is in a leak, and sign-in also mails a code to an inbox that has the same password
+    - A salted hash of its long random password was copied from a server
+  stem:
+  - type: paragraph
+    text: Which case is reset first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Case 1
+      feedback: The guess was wrong, so nothing that is out opens it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Case 2
+      feedback: The password is out, but the token is not.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Case 3
+      feedback: The leaked password opens the inbox, and the inbox receives the code, so both checks fall
+        to what is already out.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Case 4
+      feedback: The copy holds no password, and a long random one is not guessed.
+  explanation:
+  - type: paragraph
+    text: A second check protects when the intruder lacks it. A code sent to a mailbox behind the same
+      leaked password is not such a check.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A rowing club locks an account for an hour after three failed sign-ins and logs each try. Someone
+      who knows the treasurer’s username keeps sending wrong passwords to it.
+  stem:
+  - type: paragraph
+    text: What is this setting costing the club here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone has to unlock the account by hand each time
+      feedback: The lock ends by itself after an hour.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The typist can sign in as soon as the hour of lock is over
+      feedback: The lock ending gives the typist no password.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The treasurer is kept out by another person’s wrong typing
+      feedback: Each burst of three locks the real user out for an hour.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The treasurer waits an hour after a single mistyped password
+      feedback: The lock needs three failures. One slip does not set it off.
+  explanation:
+  - type: paragraph
+    text: A lockout cannot tell whose failures it counts, so someone who knows a username can use it against
+      its owner.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'Staff at a gym know these facts about four accounts:'
+  - type: table
+    columns:
+    - Account
+    - Password
+    - Token
+    rows:
+    - - abanks
+      - a common season word
+      - 'no'
+    - - blohse
+      - long, reused from a leak
+      - 'no'
+    - - clund
+      - five random letters
+      - 'no'
+    - - dpillai
+      - a common season word
+      - 'yes'
+  stem:
+  - type: paragraph
+    text: Which account is a spraying run most likely to open?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: abanks
+      feedback: Spraying tries common passwords, and nothing else is asked for here.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse
+      feedback: A reused leaked password is open to stuffing. Spraying tries common ones.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: clund
+      feedback: Short and random can fall to brute force, not to a few common guesses.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: dpillai
+      feedback: The password may be found, and the token is still asked for.
+  explanation:
+  - type: paragraph
+    text: 'Match the attack to the weakness: spraying needs a common password and no second check.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s25
+- id: cy-4-2-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A thief has a table built for MD5, covering passwords of up to eight small letters. A copied
+      file holds these four records, each password being small letters:'
+  - type: table
+    columns:
+    - User
+    - Stored as
+    - Password
+    rows:
+    - - abanks
+      - MD5, salted
+      - 7 letters
+    - - blohse
+      - MD5, unsalted
+      - 10 letters
+    - - clund
+      - MD5, unsalted
+      - 6 letters
+    - - dpillai
+      - SHA-256, unsalted
+      - 5 letters
+  stem:
+  - type: paragraph
+    text: Whose password can the table give directly?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: abanks
+      feedback: The salt means the table’s entries do not match this record.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse
+      feedback: Ten letters is beyond the eight that the table covers.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: clund
+      feedback: 'MD5, no salt and six letters: all inside what the table covers.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: dpillai
+      feedback: The table was built for MD5, not for SHA-256.
+  explanation:
+  - type: paragraph
+    text: A rainbow table works where the function matches, nothing was added to the password and the
+      password is one the table covers.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s26
+- id: cy-4-2-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A kennel writes a plan against password spraying on its booking sign-in:'
+  - type: list
+    style: ordered
+    items:
+    - Alert when one address fails on many accounts
+    - Salt each of the stored password hashes
+    - Require a second factor at staff sign-in
+    - Refuse the commonest passwords when one is set
+  stem:
+  - type: paragraph
+    text: Which step does nothing against the spraying?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Spraying shows up as failures spread over accounts.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: Salt matters when stored hashes are copied. Spraying uses the sign-in.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A guessed password would not be enough by itself.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: A spray relies on common passwords, which would no longer be in use.
+  explanation:
+  - type: paragraph
+    text: Spraying is an online attack with a common guess. Salting protects a copy of the stored records.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A leak notice from another shop lists a cafe worker’s email address, which is also their username
+      at the cafe. The worker used a different password at the shop. The cafe’s sign-in also asks for
+      a phone code. Today’s log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:55 sbenami ok, usual phone
+    - n: 2
+      text: 08:55 code accepted, usual phone
+  stem:
+  - type: paragraph
+    text: What should the cafe do about the account?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Reset the password, since the email address is in a leak
+      feedback: The leaked password is not the one used at the cafe.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Lock the account: that leaked pair would let an intruder in'
+      feedback: The pair does not work here, and a code is asked as well.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: the leaked address is not the one used at the cafe'
+      feedback: The address is also the worker’s username at the cafe.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing more: the password that leaked is not used here'
+      feedback: The cafe password differs, a second factor is in place and the sign-in is the worker’s
+        own.
+  explanation:
+  - type: paragraph
+    text: Stuffing needs a pair that works here. A different password and a second factor leave this leak
+      with nothing to open.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A warehouse lets a worker in when their issued badge is read at the door while the GPS in their
+      work phone shows the phone inside the yard. A worker without both is turned away.
+  stem:
+  - type: paragraph
+    text: Which two kinds of factor does the door check?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Knowledge and biometric
+      feedback: Nothing is typed, and no trait of the body is read.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Biometric and location
+      feedback: The badge is an object. No trait of the body is read.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Possession twice over
+      feedback: The GPS test asks where the phone is, which is a location check.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Possession and location
+      feedback: The badge shows what is held and the GPS shows where.
+  explanation:
+  - type: paragraph
+    text: Ask what each check tests. A location that decides entry counts as its own factor.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A call center’s voice check lets a caller in at a score of 60 or more. Last week:'
+  - type: table
+    columns:
+    - Claimed
+    - Speaker
+    - Score
+    rows:
+    - - abanks
+      - abanks, with a cold
+      - '55'
+    - - blohse
+      - blohse
+      - '82'
+    - - clund
+      - a stranger
+      - '64'
+    - - dpillai
+      - dpillai
+      - '71'
+  stem:
+  - type: paragraph
+    text: Which calls did the check get wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: abanks and clund
+      feedback: The real abanks was turned away, and a stranger passed as clund.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: abanks and dpillai
+      feedback: dpillai was the real speaker and got in, which is right.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse and clund
+      feedback: blohse was the real speaker and got in, which is right.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse and dpillai
+      feedback: Both were real speakers and both got in, which is right.
+  explanation:
+  - type: paragraph
+    text: A biometric check can refuse the right person and accept the wrong one. Test each call both
+      ways.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s30
+- id: cy-4-2-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A bottling hall wants two different kinds of factor at a floor terminal. Workers may not carry
+      cards or phones inside, keep their gloves on there, and the hall is very loud.
+  stem:
+  - type: paragraph
+    text: Which design works for them?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A PIN, then a fingerprint on a reader
+      feedback: Their gloves stay on, so a finger cannot be read.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A PIN, then a tap of an issued badge
+      feedback: Cards may not be carried inside.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A PIN, then a phrase spoken to the terminal
+      feedback: The hall is too loud to compare a voice.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A PIN, then a camera that checks the face
+      feedback: Knowledge and biometric, with nothing to carry, touch or say.
+  explanation:
+  - type: paragraph
+    text: Each constraint removes one second factor. The one left has to be a different kind from the
+      PIN.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s32
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A law office counts its public IP address as a location factor. The offices, the staff cafeteria
+      and the guest Wi-Fi all go out to the internet through that one address.
+  stem:
+  - type: paragraph
+    text: What does a sign-in that passes this check show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A member of staff was at their own desk
+      feedback: The cafeteria and guest Wi-Fi share the address.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The person signing in holds an office-issued device
+      feedback: An address says nothing about who owns the device.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: It came through the office’s connection, from someone
+      feedback: That is as far as a shared address can go.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The person signing in typed the right knowledge factor
+      feedback: The address is a separate check from whatever was typed.
+  explanation:
+  - type: paragraph
+    text: A shared address can stand for many people. It narrows where, not who.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A member arrives at a gym’s front desk, and these happen in turn:'
+  - type: list
+    style: ordered
+    items:
+    - Types a member number into the screen
+    - Touches a fingerprint reader
+    - Has the day’s bookings looked up
+    - Is let into the classes that the plan covers
+  stem:
+  - type: paragraph
+    text: Which step is authentication?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: The number names an account. It claims an identity and tests nothing.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: The finger is checked against the one on record, which tests the claim.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: Looking up bookings reads data about the account.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Deciding what a member may do is authorization.
+  explanation:
+  - type: paragraph
+    text: Naming an account says who you claim to be. Authentication asks for evidence.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A worker’s sign-in needs a password and then a code sent to their phone, good for one minute.
+      The worker follows a link to a fake page. The record shows:'
+  - type: log
+    rows:
+    - n: 1
+      text: 10:00:05 fake page gets password
+    - n: 2
+      text: 10:00:20 fake page gets code
+    - n: 3
+      text: 10:00:24 real service accepts both
+  stem:
+  - type: paragraph
+    text: What did the attacker get past, and how?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Just the password, as the phone stayed with the worker
+      feedback: The code was typed into the fake page and used in time.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Neither factor: the code went to the worker’s own phone'
+      feedback: The worker then gave the code away.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Both factors, as each was handed over and used in time
+      feedback: The password and the code reached the service within the minute.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Both factors, as the phone was copied to make its codes
+      feedback: Nothing shows a copied phone. The worker typed the code.
+  explanation:
+  - type: paragraph
+    text: One incident can give away more than one kind of evidence. A code that is passed on at once
+      serves the attacker.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'To sign in at a museum vault, a worker meets these checks:'
+  - type: list
+    style: unordered
+    items:
+    - a password
+    - a PIN
+    - a code from a token on their keyring
+    - a fingerprint
+    - the answer to a security question
+    - a test that the request comes from the office network
+  stem:
+  - type: paragraph
+    text: How many different kinds of factor does this sign-in use?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      feedback: That counts checks. Several of them test the same kind.
+    - value: '3'
+      feedback: The network test is a location factor, a kind of its own.
+    - value: '5'
+      feedback: Password, PIN and security question are each something remembered.
+  explanation:
+  - type: paragraph
+    text: Something remembered, something held, something the worker is and somewhere they are.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s35
+- id: cy-4-2-s36
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A newsroom lets a sign-in through when the password is right and the phone’s time zone is the
+      office’s.
+  - type: table
+    columns:
+    - Who
+    - Password
+    - Time zone
+    rows:
+    - - reporter at the desk
+      - right
+      - office
+    - - thief in a cafe nearby
+      - right
+      - office
+    - - reporter on a trip
+      - right
+      - other
+    - - guesser in town
+      - wrong
+      - office
+  stem:
+  - type: paragraph
+    text: How many of these four sign-ins get through?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      feedback: The thief has the password and sits in the same time zone, so passes too.
+    - value: '3'
+      feedback: The reporter on a trip has the password, and the zone check refuses that sign-in.
+    - value: '4'
+      feedback: The guesser has the wrong password, and the traveler the wrong zone.
+  explanation:
+  - type: paragraph
+    text: A wide location check refuses a user far away and lets a nearby thief in.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s36
+- id: cy-4-2-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A school’s history setting refuses the current password and the four used before it. Here are
+      one user’s passwords, newest first:'
+  - type: list
+    style: ordered
+    items:
+    - maple9 (current)
+    - cedar8
+    - birch7
+    - aspen6
+    - willow5
+    - oak4
+  stem:
+  - type: paragraph
+    text: Which may they set as the next password?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: maple9
+      feedback: It is the current password.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: cedar8
+      feedback: It is the newest of the four remembered.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: willow5
+      feedback: It is the fourth one back, still inside the history.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: oak4
+      feedback: It is five back, which is older than the history holds.
+  explanation:
+  - type: paragraph
+    text: Count back from the current one. A history of four ends at the fourth earlier password.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s37
+- id: cy-4-2-s38
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A site’s rule asks for at least 10 characters, with a capital letter, a small letter, a digit
+      and a symbol. Four proposed passwords:'
+  - type: list
+    style: ordered
+    items:
+    - river-stone-lamp
+    - Tq7!
+    - Summer2026!
+    - PASSWORD99!!
+  stem:
+  - type: paragraph
+    text: Which one passes the rule and is still easy to guess?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: It has no capital and no digit, so the rule refuses it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: It is shorter than ten characters.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: It meets each requirement and follows a common pattern.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: It has no small letter, so the rule refuses it.
+  explanation:
+  - type: paragraph
+    text: Complexity rules test which characters are present. A season, a year and a symbol pass and are
+      among the first things tried.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s38
+- id: cy-4-2-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'An office has no scheduled expiry and forces a change on signs of exposure. This week it knows
+      this:'
+  - type: list
+    style: unordered
+    items:
+    - 'fmoss: password found in a leaked list'
+    - 'blohse: the same password for 400 days'
+    - 'oajayi: typed the password into a fake page'
+    - 'dpillai: password has the office’s name in it'
+  stem:
+  - type: paragraph
+    text: Which accounts get a forced change now?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: fmoss and oajayi
+      feedback: A leaked list and a fake page both put the password in other hands.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: fmoss, oajayi and blohse
+      feedback: Age is not a sign of exposure, and there is no schedule.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: fmoss, oajayi and dpillai
+      feedback: A guessable password is a weakness, and nothing shows that anyone has it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse and dpillai
+      feedback: Neither has a sign of being out.
+  explanation:
+  - type: paragraph
+    text: Under this rule the trigger is evidence that a password is out, not its age or its pattern.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s39
+- id: cy-4-2-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A warehouse locks an account after five failed sign-ins in a row. A success starts the count
+      again. One account’s morning:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:00 fail
+    - n: 2
+      text: 08:01 fail
+    - n: 3
+      text: 08:02 fail
+    - n: 4
+      text: 08:03 ok
+    - n: 5
+      text: 08:05 fail
+    - n: 6
+      text: 08:06 fail
+    - n: 7
+      text: 08:07 fail
+    - n: 8
+      text: 08:08 fail
+  stem:
+  - type: paragraph
+    text: How many more failures in a row would lock the account?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: Four failures since the success are already counted.
+    - value: '0'
+      feedback: Seven failures happened in the morning, but the success broke the run. Four are in the
+        current one.
+    - value: '2'
+      feedback: 'Count the failures after the success: 08:05 to 08:08 is four.'
+  explanation:
+  - type: paragraph
+    text: The run restarts at 08:03. Four failures follow it, one short of the limit of five.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s40
+- id: cy-4-2-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A standard asks for at least 12 characters, a history of 5 to 10, no scheduled expiry and, where
+      sign-ins come over the network, lockout after 3 to 5 failures. Staff sign in to fs-records and print-srv
+      over the network, and to vet-db and nas-64 at their own keyboards.
+  - type: table
+    columns:
+    - Server
+    - Length, history
+    - Lock, expiry
+    rows:
+    - - fs-records
+      - 14, 6
+      - 5, none
+    - - vet-db
+      - 12, 10
+      - 3, none
+    - - print-srv
+      - 16, 8
+      - 6, none
+    - - nas-64
+      - 13, 5
+      - no lock, none
+  stem:
+  - type: paragraph
+    text: Which server breaks the standard?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: fs-records
+      feedback: Each of its four values is inside the standard.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: vet-db
+      feedback: 12 characters, 10 remembered and lockout at 3 are all allowed.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: Lockout at 6 allows more failures than the standard does.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: nas-64
+      feedback: It takes no sign-in over the network, so the lockout line does not apply.
+  explanation:
+  - type: paragraph
+    text: Check each value against its own line. A long minimum does not make up for a late lockout.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s41
+- id: cy-4-2-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A hotel’s night desk has no help desk until 7 a.m. Staff must be able to get back in within
+      15 minutes, and guessing at the desk account has to be slowed.
+  stem:
+  - type: paragraph
+    text: Which setting fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Lock after five tries until the help desk resets it
+      feedback: A locked night worker would wait until morning.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Lock for sixty minutes after three failed tries
+      feedback: An hour is longer than the desk can wait.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: No lockout, with a new password each ninety days
+      feedback: Nothing then slows guessing at the account.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Lock for ten minutes after five failed tries
+      feedback: Guessing is slowed and the wait is inside fifteen minutes.
+  explanation:
+  - type: paragraph
+    text: A lockout has a length as well as a threshold. Both come from what the job can bear.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A cinema keeps the last 10 password hashes. mzhang changed Reel-Room-7 to Reel-Room-8 and the
+      change was accepted. A colleague reports the history setting as faulty.
+  stem:
+  - type: paragraph
+    text: What is the right reply?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Raise the history to 20 to catch close copies
+      feedback: A longer history still compares exact values.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Report it: the old hash should have matched the new one'
+      feedback: Different inputs give different digests, however alike they are.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Set a 90-day expiry to catch edits of this kind
+      feedback: Expiry forces changes. It does not compare them.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'No fault: the new one differs, so its hash differs too'
+      feedback: History catches exact repeats within the window and no more.
+  explanation:
+  - type: paragraph
+    text: A stored hash can say whether the same password was used, not whether a similar one was.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A program can try each possible password of a set length. Three sites have these rules:'
+  - type: list
+    style: ordered
+    items:
+    - 10 characters, digits alone, 10 choices each
+    - 8 characters, small letters, 26 choices each
+    - 5 characters from the keyboard, 94 choices each
+  stem:
+  - type: paragraph
+    text: Order the sites from most possible passwords to fewest.
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 2, 1, 3
+      feedback: Eight letters give over 100 billion, ten digits give 10 billion and five keyboard characters
+        under 10 billion.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 2, 3
+      feedback: That orders by length. Eight letters from 26 give more than ten digits.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1
+      feedback: That orders by the size of the set. Five characters from 94 come to less than 100 to the
+        5th, which is 10 billion.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 3, 1
+      feedback: Five characters from 94 are fewer than 100 to the 5th, and that is what ten digits give.
+  explanation:
+  - type: paragraph
+    text: Compare with round numbers. 26 to the 8th is more than 25 to the 8th, which is 625 to the 4th,
+      well over 100 billion. 94 to the 5th is less than 100 to the 5th, which equals 10 to the 10th. Neither
+      length nor the size of the set decides alone.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s44

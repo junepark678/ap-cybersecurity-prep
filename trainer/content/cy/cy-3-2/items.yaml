@@ -692,3 +692,1924 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-2-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'Four lines from a library’s network file:'
+  - type: list
+    style: ordered
+    items:
+    - The switch refuses a second device on port 3
+    - Port 9 has been switched off
+    - Unused switch ports are to be shut down
+    - The switch log shows port 9 as down
+  stem:
+  - type: paragraph
+    text: Which line is a managerial control?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: 'That is the switch doing something: a technical control.'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Switching the port off carries a rule out. It is a setting.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: It is a written rule that says what the organization expects.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: A log is evidence of what happened, not a rule.
+  explanation:
+  - type: paragraph
+    text: A managerial control states the minimum. Technical controls enforce it, and logs show whether they did.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A hotel’s staff take hotel laptops home and reach the booking records on the office server over their
+      own home Wi-Fi.
+  stem:
+  - type: paragraph
+    text: Which of the hotel’s policies sets the minimum for that connection into the office?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its VPN policy
+      feedback: It governs connections into the internal network from elsewhere.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Its wireless security policy
+      feedback: That covers the hotel’s own radio networks, not a home router.
+      trap: wrong-road
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Its switch security policy
+      feedback: That covers the switch that joins devices inside the office.
+      trap: wrong-road
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Its router security policy
+      feedback: That covers how the hotel’s routers are set, not who connects from home.
+  explanation:
+  - type: paragraph
+    text: Follow the connection. It starts outside and comes in through a VPN.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A clinic’s switch policy says a port with nothing plugged in is to be shut down, unless it is booked
+      for use today. Today is Monday. Port 15 is booked for Friday and port 16 for today. The switch reports:'
+  - type: table
+    columns:
+    - Port
+    - Plugged in
+    - State
+    rows:
+    - - '11'
+      - front desk PC
+      - up
+    - - '12'
+      - nothing
+      - up
+    - - '13'
+      - printer
+      - up
+    - - '14'
+      - nothing
+      - shut
+    - - '15'
+      - nothing
+      - up
+    - - '16'
+      - nothing
+      - up
+  stem:
+  - type: paragraph
+    text: How many more ports must be shut to meet the policy?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      feedback: That counts port 16, which is booked for today.
+    - value: '4'
+      feedback: Port 14 is shut already, and port 16 is booked for today.
+    - value: '1'
+      feedback: Port 15 is booked for Friday. Today is Monday, so the booking does not cover it.
+  explanation:
+  - type: paragraph
+    text: Ports 12 and 15 are empty, up and not booked for today.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s14
+- id: cy-3-2-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A firm’s VPN policy ends a session once it has been idle for 15 minutes. Four sessions from its log:'
+  - type: log
+    rows:
+    - n: 1
+      text: last use 23:52, ended 00:31
+    - n: 2
+      text: last use 18:40, ended 18:55
+    - n: 3
+      text: last use 20:05, user quit 20:07
+    - n: 4
+      text: last use 08:10, ended 08:22
+  stem:
+  - type: paragraph
+    text: Which session shows the rule not carried out?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Session 1
+      feedback: It stayed open for 39 idle minutes, across midnight.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Session 2
+      feedback: It was ended at 15 minutes, which is the limit.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Session 3
+      feedback: Its user closed it after 2 minutes.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Session 4
+      feedback: Ending at 12 minutes is sooner than the policy asks.
+  explanation:
+  - type: paragraph
+    text: Count the idle minutes from the last use to the end, also where the clock passes midnight.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s15
+- id: cy-3-2-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A theater’s VPN policy admits a laptop if it was updated within the last 30 days. Today’s admissions:'
+  - type: table
+    columns:
+    - Laptop
+    - Days since update
+    rows:
+    - - A
+      - '12'
+    - - B
+      - '30'
+    - - C
+      - '3'
+    - - D
+      - '31'
+  stem:
+  - type: paragraph
+    text: Which laptop should have been refused?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptop A
+      feedback: 12 days is within 30.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptop B
+      feedback: Day 30 is still within the last 30 days.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptop C
+      feedback: 3 days is the freshest of the four.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Laptop D
+      feedback: 31 days is outside the last 30.
+  explanation:
+  - type: paragraph
+    text: Read the limit and compare each value with it. The value on the limit still passes.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s16
+- id: cy-3-2-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A freight firm’s VPN policy asks for multifactor authentication.
+  stem:
+  - type: paragraph
+    text: Which sign-in meets it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A password, then a second password for the VPN
+      feedback: Two passwords are the same kind of evidence twice.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A password, then the answer to a secret question
+      feedback: A password and an answer are both things the person knows.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A code from the worker’s phone, then a key on a USB stick
+      feedback: 'Both are things the person has: two items, one kind of evidence.'
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A key on a USB stick, then a memorized PIN
+      feedback: Something the person has and something the person knows are two kinds.
+  explanation:
+  - type: paragraph
+    text: Multifactor needs two different kinds of evidence. Two of one kind do not count.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A credit union’s switch policy says unused ports are shut down. An auditor has a signed copy of the
+      policy and the sheet on which staff say they read it.
+  stem:
+  - type: paragraph
+    text: What should the auditor get next to see whether the rule is followed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The state of each port, read from the switch
+      feedback: Only the switch shows which ports are up or shut.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A copy of the policy signed again this year
+      feedback: A newer signature still shows what was asked, not done.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The dates on which each member of staff read the policy
+      feedback: Reading the rule does not shut a port.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The receipt showing which model of switch was bought
+      feedback: The model does not show how its ports are set.
+  explanation:
+  - type: paragraph
+    text: A written rule is one half of the evidence. The setting that carries it out is the other.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A technician in another building manages a school’s switch over Telnet, the one way in that is switched
+      on. The switch policy now asks for encrypted management. The plan, in this order:'
+  - type: list
+    style: ordered
+    items:
+    - Turn Telnet off
+    - Turn SSH on, which encrypts
+    - Sign in over SSH as a test
+    - Record the change in the central log
+  stem:
+  - type: paragraph
+    text: After which step can the technician no longer carry on?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: With Telnet off and SSH not yet on, nothing is left to reach the switch by.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: By then the technician is already cut off and cannot carry this step out.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A test sign-in changes nothing on the switch.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Recording the change closes the plan. It cuts nobody off.
+  explanation:
+  - type: paragraph
+    text: Open the new way in and test it before closing the only old one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A designer left a studio on Friday. On Monday evening the designer’s own account signed in to the VPN
+      from their apartment and copied client files. Their studio laptop had been handed back, fully updated.
+  stem:
+  - type: paragraph
+    text: Which VPN policy rule was not carried out?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Access ends on a person’s last working day
+      feedback: The account still worked after the designer had left.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Idle sessions end after 15 minutes
+      feedback: Files were being copied. Nothing shows an idle session.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptops need current updates
+      feedback: The studio laptop was updated and had been handed back.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Traffic may not be split outside the tunnel
+      feedback: Nothing shows traffic going two ways at once.
+  explanation:
+  - type: paragraph
+    text: The problem is that the sign-in was possible at all.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: An accountants’ office is moving staff phones to a new network name with WPA3 and no beacons. A phone
+      finds a network without beacons only if it has joined it before.
+  - type: list
+    style: unordered
+    items:
+    - 'J: staff phones join the new network'
+    - 'S: switch on the new network with WPA3'
+    - 'B: turn off the new network’s beacons'
+    - 'R: retire the old network'
+  stem:
+  - type: paragraph
+    text: Which order keeps staff phones connected through the move?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: S, B, J, R
+      feedback: With beacons off first, the phones cannot find the new network, and then the old one goes.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: S, J, B, R
+      feedback: Phones join while the network is announced. Only then does it go quiet and the old go.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: S, R, J, B
+      feedback: Retiring the old network before the phones have joined the new one leaves them with neither.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: J, S, B, R
+      feedback: Phones cannot join a network that is not switched on yet.
+  explanation:
+  - type: paragraph
+    text: Do the joining while the new network can still be found, and keep the old one until then.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A tile shop’s access point uses WPA3, sends beacons and admits listed addresses. A new laptop will
+      not connect:'
+  - type: log
+    rows:
+    - n: 1
+      text: 'new laptop: ..:9a'
+    - n: 2
+      text: 'network found: ShopStaff'
+    - n: 3
+      text: 'protocol agreed: WPA3'
+    - n: 4
+      text: 'passphrase: accepted'
+    - n: 5
+      text: 'join: refused'
+  - type: table
+    columns:
+    - Listed device
+    - Address
+    rows:
+    - - counter PC
+      - ..:4c
+    - - office PC
+      - ..:7e
+  stem:
+  - type: paragraph
+    text: What stopped the laptop?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its address is not on the approved list
+      feedback: Everything up to the passphrase succeeds, and ..:9a is not listed.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Its passphrase does not match the network’s
+      feedback: The log shows the passphrase accepted.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It cannot use WPA3, which the network requires
+      feedback: The log shows WPA3 agreed.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It cannot find the network with its beacons on
+      feedback: The log shows the network found, and beacons help a device find it.
+  explanation:
+  - type: paragraph
+    text: Follow the log until the first step that fails, then ask which setting acts there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s22
+- id: cy-3-2-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A shoe shop plans to set its one access point to WPA3 and nothing older. What its devices support:'
+  - type: list
+    style: unordered
+    items:
+    - 'card reader: WPA3, WPA'
+    - 'label printer: WPA'
+    - 'stock tablet: WPA3, WPA'
+    - 'register: WPA3, WPA'
+  stem:
+  - type: paragraph
+    text: What will the change break?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The card reader, which uses WPA as well
+      feedback: It supports WPA3, so it moves to the new protocol.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The label printer, which has no WPA3
+      feedback: It can only speak the protocol being switched off.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The stock tablet, which is not wired in
+      feedback: It supports WPA3. Being wireless does not stop that.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The register, which would need a new address
+      feedback: The register supports WPA3, and a protocol change gives no new address.
+  explanation:
+  - type: paragraph
+    text: A device that cannot speak the new protocol can no longer join.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s23
+- id: cy-3-2-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A cafe’s ordering Wi-Fi has these settings. Someone with a radio receiver sits at the bus stop, where
+      the signal is usable.
+  - type: list
+    style: unordered
+    items:
+    - 'Encryption: none'
+    - 'Beacons: off'
+    - 'Approved address list: on'
+    - 'Signal strength: high'
+  stem:
+  - type: paragraph
+    text: What can that person do while staff send orders?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Read the orders, as they cross unencrypted
+      feedback: Nothing encrypts them, and the signal reaches the bus stop.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Save the orders, but not make sense of them
+      feedback: That would need encryption, and the settings show none.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Hear nothing, as the beacons are turned off
+      feedback: Beacons announce the name. The order traffic is still on the air.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Hear nothing, as the list refuses unknown devices
+      feedback: The list decides who joins. It does not stop anyone receiving radio.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: Admission, announcement and encryption are separate. Only encryption protects what is received.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: An access point on a cafe’s street wall moves to the middle of the building. Its power stays the same.
+      The bus stop is outside that wall, and the back desk is at the far side of the building.
+  stem:
+  - type: paragraph
+    text: What is the likely effect?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Weaker at the bus stop, stronger at the back desk
+      feedback: It is now farther from the street and nearer to the desk.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Stronger at the bus stop, weaker at the back desk
+      feedback: The move takes it away from the street, not toward it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Weaker at both, with the power unchanged
+      feedback: The back desk is now nearer to it than before.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The same at both, with the power unchanged
+      feedback: Power is one thing that shapes coverage. Where the access point stands is another.
+  explanation:
+  - type: paragraph
+    text: 'Placement shapes coverage as power does: toward the middle keeps more of the signal indoors.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s26
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A thrift store lowers its access point’s power. Surveys before and after:'
+  - type: table
+    columns:
+    - Place
+    - Before
+    - After
+    rows:
+    - - shop floor
+      - strong
+      - usable
+    - - back office
+      - usable
+      - none
+    - - sidewalk
+      - usable
+      - none
+  stem:
+  - type: paragraph
+    text: What did the change cost?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The shop floor lost its signal
+      feedback: The shop floor still reads usable.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The back office lost its signal
+      feedback: It went from usable to none.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The sidewalk gained a signal
+      feedback: The sidewalk went from usable to none.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The back office gained a signal
+      feedback: It went from usable to none.
+  explanation:
+  - type: paragraph
+    text: A setting that keeps a signal in can also keep it from where it is needed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s26
+- id: cy-3-2-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A salon keeps a power setting only if the front desk and the treatment room each have at least a usable
+      signal and the sidewalk has none. Among those, it takes the lowest. The storeroom holds stock, and no one
+      works there.
+  - type: list
+    style: unordered
+    items:
+    - '100%: desk strong, room strong, storeroom usable, sidewalk usable'
+    - '75%: desk strong, room usable, storeroom usable, sidewalk none'
+    - '50%: desk usable, room usable, storeroom none, sidewalk none'
+    - '25%: desk usable, room none, storeroom none, sidewalk none'
+  stem:
+  - type: paragraph
+    text: Which setting should it use?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 100%
+      feedback: The sidewalk still has a usable signal.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 75%
+      feedback: It passes, but 50% passes too and is lower.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 50%
+      feedback: Both work places are usable, the sidewalk has none, and it is the lowest that does so.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 25%
+      feedback: The treatment room has no signal.
+  explanation:
+  - type: paragraph
+    text: The storeroom is no work place, so its reading does not count. Then take the lowest setting that passes.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s27
+- id: cy-3-2-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A daycare’s Wi-Fi admits listed addresses. A tablet on the list is lost in the park next door, where
+      the signal reaches. It still has the passphrase saved.
+  stem:
+  - type: paragraph
+    text: Which change shuts the lost tablet out?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Delete its address, as the list admits it until then
+      feedback: Then the lost tablet is refused, saved passphrase or not.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn off beacons so the tablet cannot find it
+      feedback: A device that joined before does not need beacons to know the network.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Do nothing, as the list admits its own tablets
+      feedback: The lost tablet is on the list, so it is still admitted.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the access point to the far side of the room
+      feedback: The signal may still reach the park, and the tablet is still listed.
+  explanation:
+  - type: paragraph
+    text: The list trusts an address, not where the device is or who holds it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A rule counts a network on the air as weak if it uses WEP or the original WPA, or has WPS on. The access
+      point for the Yard network has been unplugged since May.
+  - type: table
+    columns:
+    - Network
+    - Encryption
+    - WPS
+    rows:
+    - - Hall
+      - WPA3
+      - 'off'
+    - - Bar
+      - WPA3
+      - 'on'
+    - - Office
+      - WEP
+      - 'off'
+    - - Store
+      - WPA
+      - 'off'
+    - - Stage
+      - WPA3
+      - 'off'
+    - - Yard
+      - WPA
+      - 'off'
+    - - Cellar
+      - WEP
+      - 'off'
+  stem:
+  - type: paragraph
+    text: How many of the networks are weak under the rule?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: That counts the Yard network. Its access point is unplugged, so it is not on the air.
+    - value: '3'
+      feedback: That leaves out the Bar network, which has WPS on.
+    - value: '2'
+      feedback: That counts WEP alone. The original WPA, and WPS on, also make a network weak.
+  explanation:
+  - type: paragraph
+    text: Count Bar for WPS, Office and Cellar for WEP and Store for the original WPA. Yard is not on the air.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s29
+- id: cy-3-2-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A garden center cuts its Wi-Fi power and surveys again: greenhouse strong, register strong, staff room
+      usable, parking lot usable. A manager says, “People in the parking lot can still pick us up.”'
+  stem:
+  - type: paragraph
+    text: Which reading bears the manager out?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The parking lot’s, which is usable
+      feedback: It is the outdoor place read, and a signal reaches it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The staff room’s, which is usable
+      feedback: The staff room is indoors.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The register’s, which is strong
+      feedback: The register is inside the building.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The greenhouse’s, which is strong
+      feedback: The greenhouse is a place the signal is meant to reach.
+  explanation:
+  - type: paragraph
+    text: A claim about people outside rests on a reading taken outside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A jeweler lowers the power until a phone on the sidewalk finds nothing. Encryption is WPA3 and staff
+      work as before.
+  stem:
+  - type: paragraph
+    text: What may still be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A better antenna outside may still receive frames
+      feedback: A phone’s result does not rule out more sensitive equipment.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A phone outside may now read frames more easily
+      feedback: A weaker signal does not weaken the encryption.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The approved list may no longer apply outdoors
+      feedback: No list is mentioned, and power does not switch one off.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The encryption may stop at the shop’s walls
+      feedback: Encryption travels with the frames wherever they go.
+  explanation:
+  - type: paragraph
+    text: Lowering power narrows where listening is easy. It cannot guarantee that no one hears.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A print shop’s office moves administrator sign-ins for its switches to a central server and removes
+      the local accounts. One morning the server is down.
+  stem:
+  - type: paragraph
+    text: What does the office lose that morning?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Administrators cannot sign in to the switches
+      feedback: With the local accounts gone, the server is the only place a sign-in can be checked.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff PCs cannot send data through the switches
+      feedback: The change is to administrator sign-ins. Traffic is still switched.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Unused ports on the switches come back up
+      feedback: A port’s setting stays as it was set.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Telnet sessions to the switches start again
+      feedback: Nothing turns a disabled service on.
+  explanation:
+  - type: paragraph
+    text: Central checking gives one place to manage accounts, and one thing that must be up.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A museum’s switch policy puts staff devices on the staff segment and visitor devices on the guest segment.
+  - type: table
+    columns:
+    - Port
+    - Device
+    - Segment
+    rows:
+    - - '1'
+      - lobby kiosk for visitors
+      - staff
+    - - '2'
+      - curator’s PC
+      - staff
+    - - '3'
+      - visitor charging desk
+      - guest
+    - - '4'
+      - ticket office PC
+      - staff
+  stem:
+  - type: paragraph
+    text: Which port breaks the policy?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Port 1
+      feedback: A kiosk that visitors use is on the staff segment.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 2
+      feedback: A curator’s PC belongs on the staff segment.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 3
+      feedback: A desk for visitors belongs on the guest segment.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 4
+      feedback: A staff PC belongs on the staff segment.
+  explanation:
+  - type: paragraph
+    text: Match who uses each device with the segment its port is on.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s33
+- id: cy-3-2-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A firm’s VPN checks each sign-in against these lines, top first, and stops at the first that fits:'
+  - type: list
+    style: ordered
+    items:
+    - 'Account closed: refuse'
+    - 'Last update over 30 days ago: refuse'
+    - 'Key pair and second factor: admit'
+    - 'Anything else: refuse'
+  - type: paragraph
+    text: Teo’s account is open, the laptop was updated 10 days ago, and the sign-in used a key pair and nothing
+      else.
+  stem:
+  - type: paragraph
+    text: Which line decides Teo’s sign-in?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1, which refuses it
+      feedback: Teo’s account is open.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2, which refuses it
+      feedback: 10 days is not over 30.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3, which admits it
+      feedback: Line 3 needs a second factor as well as the key pair.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 4, which refuses it
+      feedback: No earlier line fits, so the last one does.
+  explanation:
+  - type: paragraph
+    text: Read down the list and test each line in full.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s34
+- id: cy-3-2-s35
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: An intruder changed a sports club’s router settings and then cleared the router’s own log.
+  stem:
+  - type: paragraph
+    text: Which router policy rule would have kept a record of the change?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Accept changes from the management network
+      feedback: It limits where changes come from. It records nothing.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Record each change in a central log
+      feedback: A copy kept elsewhere is out of reach of a cleared router.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep the firmware on a supported release
+      feedback: It closes known flaws. It keeps no record.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Switch off services such as Telnet
+      feedback: It removes a way in. It keeps no record.
+  explanation:
+  - type: paragraph
+    text: Ask what each minimum does. One of them keeps evidence away from the device itself.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A school’s switches now have unused ports shut, management over SSH, which encrypts, and administrator
+      sign-ins checked by a central server. Desk ports have no limit on hardware addresses.
+  stem:
+  - type: paragraph
+    text: What can an intruder at a classroom desk port still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Flood the switch with made-up addresses from the desk
+      feedback: That port is in use and up, and nothing caps the addresses it may introduce.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Plug into the spare port by the classroom window
+      feedback: Unused ports are shut.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Read an administrator’s password from an SSH session
+      feedback: SSH encrypts the session.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Sign in to the switch with an account left on it
+      feedback: Sign-ins are checked by the central server.
+  explanation:
+  - type: paragraph
+    text: Each rule closes one gap. None of these limits what a port in use may send.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A bike club fixes first whatever lets someone outside the club change its router. The audit found:'
+  - type: list
+    style: ordered
+    items:
+    - Firmware one release old, still supported
+    - Changes from any address, after a key and a phone code
+    - Central log kept 80 days, though policy asks 90
+    - Telnet open to guest Wi-Fi heard in the street, with the maker’s password
+  stem:
+  - type: paragraph
+    text: Which finding comes first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: The release is still supported, and nothing shows it lets anyone in.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: An outsider would also need the key and the phone.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: A short log loses records. It lets nobody change anything.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: Someone in the street can join and sign in with a published password.
+  explanation:
+  - type: paragraph
+    text: Ask what an outsider could use as things stand, not which line sounds widest.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A library’s wireless policy asks for WPA3, AES keys of at least 128 bits, and power of at most 50%.
+  - type: table
+    columns:
+    - Access point
+    - Protocol, key
+    - Power
+    rows:
+    - - '1'
+      - WPA3, 256-bit
+      - 75%
+    - - '2'
+      - WPA, 256-bit
+      - 25%
+    - - '3'
+      - WPA3, 192-bit
+      - 50%
+    - - '4'
+      - WEP, 128-bit
+      - 50%
+  stem:
+  - type: paragraph
+    text: Which access point meets the policy?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Access point 1
+      feedback: Its protocol and key pass, but 75% is over the limit.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Access point 2
+      feedback: Low power and a long key do not make the original WPA into WPA3.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Access point 3
+      feedback: WPA3, a key over the minimum, and power on the limit.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Access point 4
+      feedback: WEP is weak whatever its key length and power.
+  explanation:
+  - type: paragraph
+    text: Each line of the policy has to hold. A strong value in one does not make up for another.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s38
+- id: cy-3-2-s39
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A bakery’s Wi-Fi passphrase is chalked on a board that customers can read. It wants its own two tablets
+      on the network and no customer phones.
+  stem:
+  - type: paragraph
+    text: Which setting meets that aim with the passphrase left where it is?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Admit listed hardware addresses
+      feedback: A phone that knows the passphrase is still not on the list.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn off the access point’s beacons
+      feedback: Customers who know the name can still join.
+      trap: one-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Change the encryption to WPA3
+      feedback: WPA3 still admits whoever knows the passphrase.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Lower the access point’s power
+      feedback: Customers in the shop are inside the signal.
+  explanation:
+  - type: paragraph
+    text: Pick the setting that decides which device may join.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A college lab’s Wi-Fi admits the addresses of its twelve laptops. Students share the laptops, and the
+      college needs to know which student was online.
+  stem:
+  - type: paragraph
+    text: What should it add?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A sign-in for each student
+      feedback: It checks the person, which an address list cannot do.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A list that gives each student one laptop
+      feedback: The students share the laptops, so it would not hold.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A longer passphrase that the students share
+      feedback: A shared secret does not say who used it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A network name for each of the laptops
+      feedback: That again tells laptops apart, not their users.
+  explanation:
+  - type: paragraph
+    text: A device check and a user check answer different questions.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A school moves its Wi-Fi from WEP to WPA3 today. An outsider saved a copy of its traffic last month.
+  stem:
+  - type: paragraph
+    text: What does the move do for that saved copy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: the saved copy keeps the old protection'
+      feedback: The copy was encrypted with WEP and is out of the school’s hands.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It protects the copy too, as the network is now WPA3
+      feedback: The new protocol applies to traffic sent from now on.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It locks the copy, as WEP is no longer switched on
+      feedback: Reading a saved copy does not need the network’s setting.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: WEP had already kept its contents safe'
+      feedback: WEP is weak, so the saved copy was never well protected.
+  explanation:
+  - type: paragraph
+    text: Stronger encryption protects what is sent after it is turned on.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s42
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A charity’s VPN policy ends sessions idle for 15 minutes, requires a second factor and removes leavers’
+      access on their last day. Today is Wednesday. The audit found: idle limit set to 10 minutes; second factor
+      on; one account still active for a worker who leaves on Friday.'
+  stem:
+  - type: paragraph
+    text: What should be done?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: each rule is met or bettered'
+      feedback: A 10 minute limit is stricter than asked, and the worker’s last day has not come.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Raise the idle limit to 15 minutes to match
+      feedback: A policy sets a minimum. Ending sooner meets it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Close the worker’s account today
+      feedback: The policy removes access on the last day, which is Friday.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: idle sessions are no part of the policy'
+      feedback: The policy ends sessions idle for 15 minutes.
+  explanation:
+  - type: paragraph
+    text: Compare each finding with what the rule asks, and by when.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A scanner flags a gallery’s Wi-Fi because it sends beacons. The gallery’s wireless policy asks for WPA3,
+      a sign-in for each person and power that keeps the signal indoors. All three are in place.
+  stem:
+  - type: paragraph
+    text: What should the gallery do about the flag?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Record that its policy asks for no change
+      feedback: The beacons break no line of the policy, and the three lines it has are met.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn off beacons to meet the policy’s WPA3 line
+      feedback: WPA3 is in place. Beacons are a separate setting.
+      trap: looks-wrong
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Lower the power until the beacons stop
+      feedback: Power sets how far beacons travel, not whether they are sent.
+      trap: looks-wrong
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Record that WPA3 already stops the beacons
+      feedback: WPA3 protects traffic. The beacons are still sent.
+  explanation:
+  - type: paragraph
+    text: Compare the finding with what the policy asks before changing anything.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A vet wants two things at once: an unlisted device cannot join, and someone recording outside cannot
+      read the traffic. Today the network has no encryption and no list.'
+  stem:
+  - type: paragraph
+    text: Which pair of changes does both?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: An address list, and WPA3 encryption
+      feedback: The list checks the device and WPA3 protects the traffic.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An address list, and WEP encryption
+      feedback: WEP is weak, so a recording made outside can be read.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A sign-in for each user, and WPA3 encryption
+      feedback: Traffic is unreadable, but a user with a sign-in can join with any device.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Beacons turned off, and WEP encryption
+      feedback: Nothing refuses an unlisted device, and WEP is weak.
+  explanation:
+  - type: paragraph
+    text: Each aim needs a setting that does that job, and a weak one does not do it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s45
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A law office wants passers-by not to learn its network’s name. Its access point cannot stop sending
+      beacons, and with “hide name” on, a survey from the street still read the name. The signal is usable in
+      the street.
+  stem:
+  - type: paragraph
+    text: Which change serves the aim?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn on “hide name”, then test a staff phone
+      feedback: The survey read the name with that setting on, and a staff phone tests the wrong place.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Aim and weaken the signal, then test the street
+      feedback: If the street receives nothing, passers-by have no beacons to read.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Set WPA3, then test what the street hears
+      feedback: WPA3 protects the traffic. It does not hide the announcement.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Add an address list, then test the street
+      feedback: A list decides who joins. The name is still announced.
+  explanation:
+  - type: paragraph
+    text: When one setting cannot do the job, ask what else decides who receives the announcement.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

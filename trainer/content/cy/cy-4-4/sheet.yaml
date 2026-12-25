@@ -72,3 +72,157 @@ checks:
 - cy-4-4-s09
 - cy-4-4-s10
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A park’s ticket kiosk runs with no one beside it after 6 p.m. Its detector can be set to report
+      a match and leave the file running, or to quarantine it as well. Which setting suits the evening?
+  - type: paragraph
+    text: 1. Switch detection off while the kiosk is unattended.
+  - type: paragraph
+    text: 2. Report the match and leave the file for the morning.
+  - type: paragraph
+    text: 3. Report the match twice, an hour apart.
+  - type: paragraph
+    text: 4. Quarantine the matched file and report it.
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask who can act on a report at 8 p.m.
+    why: A report helps only when somebody reads it and does something.
+  - do:
+    - type: paragraph
+      text: Set aside the two choices that leave a matched file running all evening, the plain report
+        and the repeated one.
+    why: A second report reaches the same empty room.
+  - do:
+    - type: paragraph
+      text: Set aside switching detection off.
+    why: Then nothing is noticed at all, whether or not anyone is there.
+  answer:
+  - type: paragraph
+    text: 4. Quarantine the matched file and report it.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A sign-in log shows these two entries for one staff account, which needs a password and then
+      a code from the owner’s phone. The owner says they were asleep and had their phone with them.
+  - type: log
+    rows:
+    - n: 1
+      text: 02:14 password accepted
+    - n: 2
+      text: 02:15 code refused
+  - type: paragraph
+    text: What does this call for?
+  - type: paragraph
+    text: 1. No action, since nobody got into the account.
+  - type: paragraph
+    text: 2. A new password, because someone knows the present one.
+  - type: paragraph
+    text: 3. Removing the code step, which failed.
+  - type: paragraph
+    text: 4. A new phone for the owner, whose codes have been copied.
+  steps:
+  - do:
+    - type: paragraph
+      text: Read each entry for what it proves. The first shows that the right password was typed.
+    why: An accepted password is a fact about the password, even when the sign-in stops afterward.
+  - do:
+    - type: paragraph
+      text: The second shows that the code did not match, so the sign-in ended there.
+    why: The second check held, which is why the account was not entered this time.
+  - do:
+    - type: paragraph
+      text: Weigh the choices. Doing nothing leaves a password that someone else holds. Removing the code
+        step takes away what stopped them. Nothing shows that a code was copied, since it was refused.
+    why: A check that refused an intruder has done its job and has not repaired the leaked secret.
+  answer:
+  - type: paragraph
+    text: 2. A new password, because someone knows the present one.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A technician checks a tool’s file against the digests its maker publishes. The system log shows
+      that the tool updated itself last night. The signature scan of the file reports no match.
+  - type: table
+    columns:
+    - Item
+    - Digest
+    rows:
+    - - Maker’s version 2.1
+      - 5c0a
+    - - Maker’s version 2.2
+      - 9f31
+    - - File on the computer
+      - 9f31
+  - type: paragraph
+    text: The technician noted the file as 2.1 last week. What can be said now?
+  - type: paragraph
+    text: 1. The file is the maker’s 2.2 release, which the update explains.
+  - type: paragraph
+    text: 2. The file was altered, since it no longer has the 2.1 digest.
+  - type: paragraph
+    text: 3. The file is safe because the signature scan found no match.
+  - type: paragraph
+    text: 4. The file is malware that changed its own digest to avoid the scan.
+  steps:
+  - do:
+    - type: paragraph
+      text: A changed digest means changed content. Ask what was meant to change it.
+    why: The log records an update last night, which replaces the file.
+  - do:
+    - type: paragraph
+      text: Compare the present digest with the version that the update would bring, not the old one.
+    why: 9f31 matches the maker’s 2.2 exactly, so the content is the released file.
+  - do:
+    - type: paragraph
+      text: Set aside the scan as the reason. It would also pass a changed file that no signature describes.
+    why: The match with the maker’s digest is the stronger fact here.
+  - do:
+    - type: paragraph
+      text: Set aside both readings that call the file altered.
+    why: An altered file would not match the maker’s digest.
+  answer:
+  - type: paragraph
+    text: 1. The file is the maker’s 2.2 release, which the update explains.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: An accountant’s computer passed last night’s signature scan. Its system log shows the computer’s
+      own command tool packing the client folder at 01:20 and copying it to a drive. Staff leave at 6
+      p.m. and no task is set for the night.
+  - type: log
+    rows:
+    - n: 1
+      text: 01:20 command tool packs clients
+    - n: 2
+      text: 01:24 command tool copies to drive
+  - type: paragraph
+    text: A partner says the clean scan shows that nothing happened. What is the best reply?
+  - type: paragraph
+    text: 1. Agree, since a tool that came with the computer is safe to run.
+  - type: paragraph
+    text: 2. Run the signature scan again, as one pass can skip a file.
+  - type: paragraph
+    text: 3. The scan looks for known files, not at how a sound tool is used.
+  - type: paragraph
+    text: 4. The command tool is malware, so delete it from the computer.
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask what the scan looks for. It compares files with patterns of known malware.
+    why: A tool that came with the computer matches none of them.
+  - do:
+    - type: paragraph
+      text: Look at what was done, by hour and by task. Client files were packed and copied in the night
+        with no one at work and nothing set to run.
+    why: The activity departs from what is normal for this office, which is the indicator.
+  - do:
+    - type: paragraph
+      text: Set aside trusting or deleting the tool, and repeating the same scan.
+    why: The tool is sound and can be misused, and the same scan would ask the same question again.
+  answer:
+  - type: paragraph
+    text: 3. The scan looks for known files, not at how a sound tool is used.

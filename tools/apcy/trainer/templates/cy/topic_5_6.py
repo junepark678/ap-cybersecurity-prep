@@ -19,7 +19,8 @@ SKILL = "cy-5-6"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 ATTACKS = {
-    "SQL injection": "SQL injection shows a quote character together with a database keyword.",
+    "SQL injection": "SQL injection puts pieces of a database command into a value, "
+    "such as a quote or a keyword.",
     "cross-site scripting": "Cross-site scripting puts a script tag into the value.",
     "directory traversal": "Directory traversal climbs with .. steps in the path of a GET request.",
     "buffer overflow": "A buffer overflow attempt shows as a request at or above the "
@@ -266,7 +267,7 @@ def request(rng: Random, level: str) -> Draft:
 TEMPLATES = [
     Template(
         "t1",
-        1,
+        2,
         ("easy", "medium", "hard"),
         request,
         solvers.request,

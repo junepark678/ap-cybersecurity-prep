@@ -380,3 +380,1289 @@ items:
       - {type: paragraph, text: "A check tells you about the value it looked at. If the value changes afterward, what is saved may no longer pass."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-5-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A vendor wants customers to be able to judge how it deals with flaws in its product."}
+    stem:
+      - {type: paragraph, text: "Which of these helps them do that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A rule that customers report flaws by phone"}]
+          feedback: "Taking reports is useful, but it shows nothing about what was done."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "A public list of each flaw, with the date fixed"}]
+          feedback: "Openness about security news lets customers see what happened and how fast it was handled."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A badge on the box that says the product is secure"}]
+          feedback: "A claim gives a customer nothing to check."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A private record that the engineering team keeps"}]
+          feedback: "Customers cannot see it."
+    explanation:
+      - {type: paragraph, text: "Transparency puts the facts where the affected people can see them."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s12
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Four routers, as they come out of the box:"}
+      - type: table
+        columns: ["Router", "Password", "Remote admin"]
+        rows:
+          - ["A", "same on each", "off"]
+          - ["B", "random on each", "on"]
+          - ["C", "same on each", "on"]
+          - ["D", "random on each", "off"]
+    stem:
+      - {type: paragraph, text: "Pick the router that is secure by default on both counts."}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Router A"}]
+          feedback: "Remote admin is off, but one shared password opens each unit."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Router B"}]
+          feedback: "The password is good, but remote administration starts open."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Router C"}]
+          feedback: "Both settings start unprotected."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Router D"}]
+          feedback: "Each unit has its own password, and remote administration waits to be turned on."
+    explanation:
+      - {type: paragraph, text: "A secure default protects the owner who changes nothing."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Where a site uses each value a visitor types:"}
+      - type: list
+        style: unordered
+        items:
+          - "f1: used in a database query"
+          - "f2: shown on a page others read"
+          - "f3: used as the name of a file to open"
+          - "f4: used as the subject of an email"
+    stem:
+      - {type: paragraph, text: "For which value is directory traversal the worry?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "f1"}]
+          feedback: "A query value calls for protection against SQL injection."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "f2"}]
+          feedback: "Text on a page calls for protection against cross-site scripting."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "f3"}]
+          feedback: "A typed name that selects a file can carry ../ steps."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "f4"}]
+          feedback: "A subject line opens no file."
+    explanation:
+      - {type: paragraph, text: "Match the defense to where the value goes."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A code field removes spaces, then accepts exactly two letters followed by three digits."}
+    stem:
+      - {type: paragraph, text: "Which entry gets through?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "ABC 12"}]}]
+          feedback: "It becomes ABC12, with three letters."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "AB 1234"}]}]
+          feedback: "It becomes AB1234, with four digits."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: [{code: "AB 12 3"}]}]
+          feedback: "With the spaces gone it reads AB123: two letters, three digits."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "A1 B23"}]}]
+          feedback: "It becomes A1B23, where the second character is a digit."
+    explanation:
+      - {type: paragraph, text: "Apply the cleaning first, then test what is left against the rule."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A forum strips the characters < and > from each post and then saves the rest."}
+    stem:
+      - {type: paragraph, text: "What is this called?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "That concerns telling customers security news."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Input sanitization"}]
+          feedback: "The unwanted characters are removed and the cleaned value is used."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Input rejection"}]
+          feedback: "Rejection refuses the whole post and asks for another."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "That concerns starting settings."
+    explanation:
+      - {type: paragraph, text: "Sanitizing changes the value and keeps going; rejecting sends it back."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s16
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Today is 2026-06-10, and a booking form takes a real date, today or later."}
+    stem:
+      - {type: paragraph, text: "Which entry should the form accept?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: [{code: "2026-06-10"}]}]
+          feedback: "It is a real date, and today counts."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "2026-06-09"}]}]
+          feedback: "A real date, but yesterday."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "2026-06-31"}]}]
+          feedback: "June has 30 days, so the date does not exist."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "2026-05-31"}]}]
+          feedback: "A real date, but past."
+    explanation:
+      - {type: paragraph, text: "A value can have the right shape and still fail: test that it exists and that it is in range."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "This year a team added four features."}
+      - type: list
+        style: unordered
+        items:
+          - "Feature A: tested by the team, before release"
+          - "Feature B: tested by the team, after release"
+          - "Feature C: not tested yet"
+          - "Feature D: tested by a customer, after release"
+    stem:
+      - {type: paragraph, text: "Which was built the way secure by design asks?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Feature A"}]
+          feedback: "The maker checked it before customers had it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Feature B"}]
+          feedback: "The testing came after customers were already exposed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Feature C"}]
+          feedback: "It has not been tested."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Feature D"}]
+          feedback: "The maker left the testing to a customer, after release."
+    explanation:
+      - {type: paragraph, text: "Secure by design puts the maker’s protection in before the product ships."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - type: code
+        text: |-
+          if "../" in name:
+              refuse()
+      - {type: paragraph, text: "These two lines come from a site’s code."}
+    stem:
+      - {type: paragraph, text: "Name the attack they are meant to stop."}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Cross-site scripting"}]
+          feedback: "That is met by showing typed text as text."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "SQL injection"}]
+          feedback: "That is met by passing values apart from the command."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Directory traversal"}]
+          feedback: "The ../ steps are how a file name climbs out of its folder."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Buffer overflow"}]
+          feedback: "That is met with a length check."
+    explanation:
+      - {type: paragraph, text: "What a check looks for tells which attack it is aimed at."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Here are four facts from a lock maker’s year."}
+      - type: list
+        style: unordered
+        items:
+          - "Locks ship with remote unlock switched on"
+          - "Each flaw is announced with its date"
+          - "Fixes stop a year after sale"
+          - "No person is named to answer for security"
+    stem:
+      - {type: paragraph, text: "In which respect does the maker do well?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Protection for the product’s whole life"}]
+          feedback: "Fixes end after a year, while locks stay on doors."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "Customers hear of each flaw and when it was found."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "Remote unlock starts on."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Accountability through a named leader"}]
+          feedback: "No person is named."
+    explanation:
+      - {type: paragraph, text: "Judge each practice on its own evidence. Doing one well does not carry the others."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A team choosing a programming language picks one that stops a program writing past the end of its buffers."}
+    stem:
+      - {type: paragraph, text: "Which principle does this choice serve?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Secure by design"}]
+          feedback: "It removes a whole class of flaw from how the product is built."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "This is about how the program is made, not its starting settings."
+          trap: design-or-default
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Prompt disclosure"}]
+          feedback: "Nothing is being told to customers."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Input sanitization"}]
+          feedback: "Nothing typed is being cleaned."
+    explanation:
+      - {type: paragraph, text: "Choices made while building can rule out a kind of weakness."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s21
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "At first start, a backup app shows four dialogs, each with an answer already ticked. Many users click straight through."}
+      - type: table
+        columns: ["Dialog", "Question", "Ticked"]
+        rows:
+          - ["1", "Encrypt backups?", "No"]
+          - ["2", "Share publicly?", "No"]
+          - ["3", "Require a password?", "Yes"]
+          - ["4", "Allow remote help?", "Yes"]
+    stem:
+      - {type: paragraph, text: "Which dialogs leave such a user less protected?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Dialogs 2 and 3"}]
+          feedback: "These start with sharing off and a password required."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Dialogs 1 and 2"}]
+          feedback: "A ticked No protects in dialog 2, where the question offers sharing."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Dialogs 3 and 4"}]
+          feedback: "A ticked Yes protects in dialog 3, where the question offers a password."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Dialogs 1 and 4"}]
+          feedback: "Clicking through stores plain copies and lets an outsider in to help."
+    explanation:
+      - {type: paragraph, text: "Read each question with its ticked answer. Neither Yes nor No is safe by itself."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "This year a vendor fixed four flaws, each after a customer reported it."}
+      - type: list
+        style: unordered
+        items:
+          - "Reviews page: text run as markup"
+          - "Sign-in page: text pasted into a query"
+          - "Search page: text pasted into a query"
+          - "Orders page: text pasted into a query"
+    stem:
+      - {type: paragraph, text: "Which one design change would have prevented the most of them?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Check requested file names against a list"}]
+          feedback: "None of the four involves a file name."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Limit the length of each field"}]
+          feedback: "None of the four is a matter of length."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Pass values apart from commands in the database layer"}]
+          feedback: "Three of the four come from text pasted into a query."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Show typed text as text in the page framework"}]
+          feedback: "That addresses the one markup flaw."
+    explanation:
+      - {type: paragraph, text: "Secure by design removes a whole kind of flaw. Count which kind is costing the most."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Outsiders could read saved notes through a flaw in version 4. Four draft notices to customers, each naming the versions:"}
+      - type: table
+        columns: ["Draft", "Says what to do", "Sent"]
+        rows:
+          - ["A", "no", "the same day"]
+          - ["B", "yes", "the same day"]
+          - ["C", "yes", "90 days later"]
+          - ["D", "no", "90 days later"]
+    stem:
+      - {type: paragraph, text: "Pick the draft that fits radical transparency."}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Draft A"}]
+          feedback: "Prompt, but customers cannot tell how to protect themselves."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Draft B"}]
+          feedback: "It is prompt and tells customers what to do."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Draft C"}]
+          feedback: "Useful, but customers stayed exposed for three months without knowing."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Draft D"}]
+          feedback: "It is both late and no help."
+    explanation:
+      - {type: paragraph, text: "Security news helps when it arrives in time to act on and says how."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "From now on, a maker’s thermostat will ship with remote access off until the owner turns it on. The night schedule is sent down from the maker’s servers."}
+      - type: table
+        columns: ["Use", "Needs remote access"]
+        rows:
+          - ["phone app at home", "no"]
+          - ["night schedule", "yes"]
+          - ["wall panel", "no"]
+          - ["installer’s office setup", "yes"]
+    stem:
+      - {type: paragraph, text: "What stops working on a new unit left as shipped?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The night schedule and the office setup"}]
+          feedback: "Both reach the unit from outside, which is now off."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The phone app at home and the office setup"}]
+          feedback: "The app at home needs no remote access."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The wall panel and the night schedule"}]
+          feedback: "The panel is on the unit itself."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The phone app at home and the night schedule"}]
+          feedback: "The app at home keeps working."
+    explanation:
+      - {type: paragraph, text: "A safer default can switch off things people use. List them before the change."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s25
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "This code makes accounts in a shop’s new system."}
+      - type: code
+        text: |-
+          def add_user(name, role="viewer"):
+              accounts.save(name, role)
+      - {type: paragraph, text: "A manager means to add a cashier, and types add_user(\"sam\")."}
+    stem:
+      - {type: paragraph, text: "What rights does Sam get?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Those of a cashier"}]
+          feedback: "Nothing passes the role cashier to the code."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Those of an administrator"}]
+          feedback: "The code names viewer as the default, not admin."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Those of the manager who added Sam"}]
+          feedback: "The code does not look at who is typing."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Those of a viewer"}]
+          feedback: "No role was given, so the default is used, and the default is viewer."
+    explanation:
+      - {type: paragraph, text: "A default is what happens when nobody chooses, so the least powerful role is a safe one to set."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Here is a team’s summary of its release 2.0:"}
+      - type: code
+        text: |-
+          sharing: off at first start
+          import:  never tested
+          notices: flaws posted with dates
+          owner:   a named security lead
+    stem:
+      - {type: paragraph, text: "Which principle does the release still fall short of?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "Flaws are posted with their dates."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Accountable leadership"}]
+          feedback: "A security lead is named."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Secure by design"}]
+          feedback: "A feature shipped without being tested for its flaws."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "Sharing starts off."
+    explanation:
+      - {type: paragraph, text: "Each principle has its own evidence. Look for the line that is missing its work."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s27
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Two plans of a service, as a new customer first finds them:"}
+      - type: table
+        columns: ["Protection", "Basic", "Plus"]
+        rows:
+          - ["sign-in records", "on", "on"]
+          - ["multifactor sign-in", "on", "on"]
+          - ["security updates", "off", "on"]
+          - ["encrypted storage", "on", "on"]
+    stem:
+      - {type: paragraph, text: "Which protection does a basic customer start without?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Encrypted storage"}]
+          feedback: "It is on in both plans."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Security updates"}]
+          feedback: "That row differs between the plans."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Multifactor sign-in"}]
+          feedback: "It is on in both plans."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Sign-in records"}]
+          feedback: "They are on in both plans."
+    explanation:
+      - {type: paragraph, text: "A protection that must be bought is not on by default for those who have not bought it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "From some fields, a shop’s form removes punctuation, letters and spaces. One day’s results:"}
+      - type: table
+        columns: ["Field", "Typed", "Saved"]
+        rows:
+          - ["count", "1.5", "15"]
+          - ["phone", "555-0199 x15", "555019915"]
+          - ["house no.", "12/4", "124"]
+          - ["price", "$40", "40"]
+    stem:
+      - {type: paragraph, text: "In which field did the cleaning keep the meaning?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The price"}]
+          feedback: "The dollar sign says what kind of number it is, which the field already knows."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The phone number"}]
+          feedback: "The extension has run into the number, which now dials differently or not at all."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The house number"}]
+          feedback: "Apartment 4 at number 12 has become number 124."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The count"}]
+          feedback: "One and a half has become fifteen."
+    explanation:
+      - {type: paragraph, text: "Removing a character is safe when it carried no meaning. Otherwise refuse the entry and ask again."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A site removes quote marks from each new password before saving it, and tells the user nothing."}
+    stem:
+      - {type: paragraph, text: "What is the problem?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The quote marks could still reach the database"}]
+          feedback: "They are removed before saving."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Removing quotes lets script run on the sign-in page"}]
+          feedback: "Removing characters does not add markup."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The password becomes longer than the field allows"}]
+          feedback: "Removing characters makes it shorter."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The saved password differs from the one chosen"}]
+          feedback: "Cleaning a secret changes it. The user may not be able to sign in, and the password is weaker than intended."
+    explanation:
+      - {type: paragraph, text: "Some values should be accepted whole or rejected, never silently altered."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "The form refuses a bad quantity, held in qty. Four ways to report it were drafted."}
+      - type: code
+        text: |-
+          # 1
+          page.add_text("Bad: " + qty)
+          # 2
+          page.add_html("Bad value")
+          # 3
+          page.add_html("Bad: " + qty)
+          # 4
+          log.write("Bad: " + qty)
+    stem:
+      - {type: paragraph, text: "Which draft lets a script typed as qty run in the browser?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Draft 1"}]
+          feedback: "The words are added as text, so a tag shows on the screen."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Draft 2"}]
+          feedback: "It adds markup, but none of it comes from the visitor."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Draft 3"}]
+          feedback: "The refused value is added as markup."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Draft 4"}]
+          feedback: "A line in a log is not a page."
+    explanation:
+      - {type: paragraph, text: "A refused value is still untrusted. Show a fixed message, or show the value as text."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A server adds each requested name to the folder /srv/photos, resolves the path, and serves the file if the result begins with the text /srv/photos."}
+    stem:
+      - {type: paragraph, text: "Which request gets a file from another folder?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "photos-private/a.jpg"}]
+          feedback: "This resolves to a folder inside /srv/photos."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "../photos-private/a.jpg"}]
+          feedback: "It resolves to /srv/photos-private/a.jpg, a different folder whose name begins with the same text."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "../../etc/hosts"}]
+          feedback: "This resolves to /etc/hosts, which does not begin with /srv/photos, so it is refused."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "trips/../cat.jpg"}]
+          feedback: "This resolves to /srv/photos/cat.jpg, inside the folder."
+    explanation:
+      - {type: paragraph, text: "Compare folders, not the first letters: require the slash after the folder name."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s31"}
+
+  - id: cy-5-5-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A new membership form limits names to 10 characters to keep input short."}
+    stem:
+      - {type: paragraph, text: "What will the limit break?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Members with longer names cannot register"}]
+          feedback: "A check that is tighter than what belongs in the field turns away real values."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Members with apostrophes cannot register"}]
+          feedback: "The limit is about length, not which characters are used."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Long names will overflow and crash the program"}]
+          feedback: "A refused name is not copied anywhere."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Short names will be rejected as too brief"}]
+          feedback: "No minimum is mentioned."
+    explanation:
+      - {type: paragraph, text: "Set limits from what real values look like."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A shirt order takes the size from a fixed list of S, M and L. The server refuses any other value before saving it."}
+    stem:
+      - {type: paragraph, text: "What further input check does the size need?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A check in the browser that replaces the server’s"}]
+          feedback: "A browser check can be skipped, so it cannot replace the server’s."
+          trap: check-in-wrong-place
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Removing quote marks from the size before saving"}]
+          feedback: "A value on the list holds no quote marks."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "No more, as the browser refuses other values first"}]
+          feedback: "The refusing is done by the server. A request can be sent without the browser at all."
+          trap: check-in-wrong-place
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "No more, as the server already checks the listed values"}]
+          feedback: "The server’s check decides what may be saved, whatever the browser sends."
+    explanation:
+      - {type: paragraph, text: "An allow list checked on the server is as tight as a check can be."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "The comment filter removes the lowercase text <script> and nothing else. Browsers read a tag’s name the same in capitals and small letters."}
+    stem:
+      - {type: paragraph, text: "Which comment still carries a script tag after filtering?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "the word script with no brackets"}]
+          feedback: "Without brackets it is plain text."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "<script> after a long sentence"}]
+          feedback: "The filter finds it wherever it stands."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "<ScRiPt> in mixed case"}]
+          feedback: "The browser reads tag names without regard to case, and the filter looks for one spelling."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "<script> at the start and again at the end"}]
+          feedback: "The filter removes each lowercase copy."
+    explanation:
+      - {type: paragraph, text: "A filter that matches one spelling misses the others. Show comments as text instead."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "To stop directory traversal, a program removes each ../ from a file name once, scanning from left to right, and then uses the result."}
+    stem:
+      - {type: paragraph, text: "Which request leaves ../ in the result?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "..\\notes.txt"}]
+          feedback: "This holds no ../ before or after the removal."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "....//notes.txt"}]
+          feedback: "Removing the inner ../ from ....// joins the outer dots and slash into a new ../."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "../../notes.txt"}]
+          feedback: "Both ../ are found and removed, leaving notes.txt."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "docs/../notes.txt"}]
+          feedback: "The one ../ is removed, leaving docs/notes.txt."
+    explanation:
+      - {type: paragraph, text: "Removing text can build the very thing removed. Check the cleaned result, or allow listed names."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s35"}
+
+  - id: cy-5-5-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A library site handles these three fields:"}
+      - type: table
+        columns: ["Field", "Where it goes", "Protection"]
+        rows:
+          - ["search", "database query", "value bound"]
+          - ["review", "page", "quotes doubled"]
+          - ["cover", "file name", "from a list"]
+    stem:
+      - {type: paragraph, text: "Which field is left unprotected for where it goes?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "search"}]
+          feedback: "A value bound apart from the query is not read as command text."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "review"}]
+          feedback: "A page needs output shown as text. Doubling quotes is for a database, so a tag still runs."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "cover"}]
+          feedback: "Names from a list cannot lead outside the folder."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "search and cover"}]
+          feedback: "Each is protected for its destination."
+    explanation:
+      - {type: paragraph, text: "Match the protection to the destination: query, page or file path."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s37
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A server receives names in which a dot may arrive as %2e. It runs these steps:"}
+      - type: list
+        style: ordered
+        items:
+          - "Reject a name that holds two dots together"
+          - "Turn each %2e back into a dot"
+          - "Open the file with that name"
+    stem:
+      - {type: paragraph, text: "What goes wrong?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Step 3 opens the file before it is checked"}]
+          feedback: "Step 1 already ran. The problem is what it saw."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Step 1 should look for single dots instead"}]
+          feedback: "Names such as map.png hold single dots."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Step 2 should run after the file is opened"}]
+          feedback: "Decoding after opening would not change which file was asked for."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The check runs before the dots are restored"}]
+          feedback: "%2e%2e passes step 1 and becomes two dots in step 2, after the check."
+    explanation:
+      - {type: paragraph, text: "Check a value in the form that will be used."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "This database takes double quotes around a text value. A search page runs:"}
+      - type: code
+        text: |-
+          term = term.replace("'", "")
+          sql = ("SELECT * FROM books "
+                 'WHERE title="' + term + '"')
+    stem:
+      - {type: paragraph, text: "Which typed term can still change the query?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "x; x; x"}]}]
+          feedback: "Inside the quotes a semicolon is part of the value."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "<b>x</b>"}]}]
+          feedback: "Tags matter on a page. They do not end a quoted value."
+          trap: wrong-characters
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: [{code: "x\" OR \"1\"=\"1"}]}]
+          feedback: "The code removes single quotes, but the value sits between double ones."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "x' OR '1'='1"}]}]
+          feedback: "The single quotes are removed, and nothing in what is left ends the value."
+    explanation:
+      - {type: paragraph, text: "The character to fear is the one that ends the value where it is pasted. Binding the value removes the question."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s39
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A shop rejects any item number holding a quote or a semicolon, then pastes the number, unquoted, into a query."}
+    stem:
+      - {type: paragraph, text: "What check is still needed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "That the value holds no < or > character"}]
+          feedback: "Those matter in a page, not in this query."
+          trap: wrong-characters
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "That the value is a whole number"}]
+          feedback: "An unquoted number needs no quote to add words to the command; a type check stops that."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "That the value holds no double quote"}]
+          feedback: "Quotes are already refused."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "That the value is shorter than 100 characters"}]
+          feedback: "A short entry can still add command text."
+    explanation:
+      - {type: paragraph, text: "Character filters miss what a field’s type would catch."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s40
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A form’s rules: quantity is a whole number 1 to 9; code is two capitals and two digits; note is up to 20 letters and spaces."}
+      - type: table
+        columns: ["Entry", "Field", "Value"]
+        rows:
+          - ["1", "quantity", "7"]
+          - ["2", "code", "QT48"]
+          - ["3", "note", "leave at side door"]
+          - ["4", "code", "Q748"]
+    stem:
+      - {type: paragraph, text: "Which entry should be refused?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entry 1"}]
+          feedback: "7 lies in the range."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Entry 2"}]
+          feedback: "Two capitals and two digits."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Entry 3"}]
+          feedback: "Letters and spaces, within 20 characters."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Entry 4"}]
+          feedback: "One capital and three digits do not match the pattern."
+    explanation:
+      - {type: paragraph, text: "Test each value against its own field’s rule."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s40"}
+
+  - id: cy-5-5-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "This is how a clinic’s staff page handles a patient’s preferred name."}
+      - type: code
+        text: |-
+          db.run("... WHERE name = ?", [name])
+          page.add_html("Welcome " + name)
+    stem:
+      - {type: paragraph, text: "What protection is still missing?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Binding the name in the database query"}]
+          feedback: "The first line already passes it apart from the command."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Removing apostrophes from the name"}]
+          feedback: "That damages real names and does nothing about tags."
+          trap: wrong-characters
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Checking the name against a fixed list"}]
+          feedback: "Names cannot be listed in advance."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Showing the name as text on the page"}]
+          feedback: "The second line adds it as markup, so a tag in it would run."
+    explanation:
+      - {type: paragraph, text: "Each place a value goes needs its own protection."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s42
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A site saves display names safely with bound values. A weekly report builds a new query by pasting each saved name into it."}
+    stem:
+      - {type: paragraph, text: "What is the risk?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A saved name with a tag can change the report’s query"}]
+          feedback: "A tag acts in a browser, not in a database command."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A saved name with a quote can crash the sign-up form"}]
+          feedback: "The sign-up already bound it."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A saved name with a quote can change the report’s query"}]
+          feedback: "The name was stored intact and is dangerous again where it is pasted into a command."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No risk: the names were bound when they were saved"}]
+          feedback: "Binding protected the save, not later use."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "Data from your own database is still input to the next command. Protect each use."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s43
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A program’s rule for a phone number: remove spaces, then require three digits, a dash and seven digits. A customer types 302 -555 0144."}
+    stem:
+      - {type: paragraph, text: "What is saved?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing: the entry is refused"}]
+          feedback: "After removing the spaces the value fits the rule."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: [{code: "302-5550144"}]}]
+          feedback: "The spaces go and the dash stays, which is the shape the rule asks for."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "3025550144"}]}]
+          feedback: "The rule removes spaces, not the dash."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "302 -555 0144"}]}]
+          feedback: "What is saved is the value after the spaces are removed."
+    explanation:
+      - {type: paragraph, text: "Work through the rule in order, changing just what it says to change."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_5:s43"}
+
+  - id: cy-5-5-s44
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A router maker fixes a flaw in remote access. So that no one’s setup breaks, the update leaves the fix switched off until an owner turns it on."}
+    stem:
+      - {type: paragraph, text: "What is the result for customers?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Those who change nothing stay exposed"}]
+          feedback: "A protection that is off until someone acts is not there for most people."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Those who install the update are protected"}]
+          feedback: "Installing is not enough while the fix is switched off."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Those who bought recently are protected"}]
+          feedback: "Nothing says newer routers have the fix on."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Those who use remote access are safer at once"}]
+          feedback: "They are protected once they turn it on, not before."
+    explanation:
+      - {type: paragraph, text: "A fix reaches the people who need it when it is active without their doing anything."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

@@ -54,6 +54,117 @@ worked:
   answer:
   - type: paragraph
     text: Allow the print connection to that one printer
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A company’s accounts staff sit on two floors, each with its own switch, and the two switches are linked.
+      Can the staff be in one VLAN without moving desks?
+  - type: paragraph
+    text: '1. No: a VLAN stops at the edge of one switch'
+  - type: paragraph
+    text: '2. No: each floor needs its own router first'
+  - type: paragraph
+    text: '3. Yes: give their ports on both switches that VLAN'
+  - type: paragraph
+    text: '4. Yes: give their PCs addresses from one range'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what puts a device in a VLAN: the setting of its switch port.'
+    why: The group is logical, so it does not follow the walls.
+  - do:
+    - type: paragraph
+      text: Set the ports on both switches to the accounts VLAN.
+    why: The link between the switches carries the group across.
+  answer:
+  - type: paragraph
+    text: '3. Yes: give their ports on both switches that VLAN'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A records segment accepts connections from the two clerks’ PCs alone. An intruder has a clerk’s password
+      and is working on a sales PC. Can the intruder reach the records server from there?
+  - type: paragraph
+    text: '1. No: the boundary refuses connections from that PC'
+  - type: paragraph
+    text: '2. Yes: the password belongs to a clerk'
+  - type: paragraph
+    text: '3. Yes: the sales PC is inside the building'
+  - type: paragraph
+    text: '4. No: a password stops working outside its segment'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what the boundary checks: where the connection comes from.'
+    why: The sales PC is not one of the two it admits.
+  - do:
+    - type: paragraph
+      text: The password would matter once a connection reached the server.
+    why: None is made, and the password itself has not changed.
+  answer:
+  - type: paragraph
+    text: '1. No: the boundary refuses connections from that PC'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A shop has four kinds of device. Guests’ phones may reach the internet and nothing else. Office PCs
+      may reach the internet and the file server, and the office printer may reach the same two. Card readers may
+      reach the bank and nothing else. What is the smallest number of segments that lets a boundary enforce each
+      of these rules?
+  - type: paragraph
+    text: 1. Two
+  - type: paragraph
+    text: 2. Three
+  - type: paragraph
+    text: 3. Four
+  - type: paragraph
+    text: 4. One
+  steps:
+  - do:
+    - type: paragraph
+      text: List what each kind may reach. Count the lists that differ, not the kinds.
+    why: A boundary can only treat devices differently if they are apart.
+  - do:
+    - type: paragraph
+      text: Guests beside office PCs, or readers beside either, breaks an aim.
+    why: Those three lists differ, so they need three segments.
+  - do:
+    - type: paragraph
+      text: The PCs and the printer may reach the same things, so they can share.
+    why: A fourth segment would separate nothing that the rules ask for.
+  answer:
+  - type: paragraph
+    text: 2. Three
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A company says its guests are cut off from the office. Yet a guest phone prints a page on the printer
+      in the office segment. What does this show?
+  - type: paragraph
+    text: 1. Guests can reach each PC in the office
+  - type: paragraph
+    text: 2. The printer has moved to the guest segment
+  - type: paragraph
+    text: 3. The office and guest segments now share a name
+  - type: paragraph
+    text: 4. Some path from the guest segment into the office is open
+  steps:
+  - do:
+    - type: paragraph
+      text: The page came out of a printer in the office segment.
+    why: So traffic from the guest phone got there.
+  - do:
+    - type: paragraph
+      text: It shows one destination and one kind of traffic.
+    why: That is not evidence about each PC, so choice 1 claims too much.
+  - do:
+    - type: paragraph
+      text: The claim of being cut off is false as it stands.
+    why: The rule between the segments needs checking.
+  answer:
+  - type: paragraph
+    text: 4. Some path from the guest segment into the office is open
 traps:
 - id: mixed-tools
   wrong: Using an address, a VLAN or a port limit to do another one’s job.
