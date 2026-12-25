@@ -72,20 +72,20 @@ more:
     answer: [{type: paragraph, text: "hour; it"}]
   - level: medium
     prompt:
-      - {type: paragraph, text: "The oldest tool in the workshop, a wooden plane worn pale by three generations of ______ cuts more cleanly than any of the new ones."}
+      - {type: paragraph, text: "The only road that crosses the hills between the mill and the ______ closed to trucks, so heavy loads go round by the coast."}
       - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
-      - {type: paragraph, text: "1. hands still"}
-      - {type: paragraph, text: "2. hands; still"}
-      - {type: paragraph, text: "3. hands, still"}
-      - {type: paragraph, text: "4. hands—still"}
+      - {type: paragraph, text: "1. harbor is"}
+      - {type: paragraph, text: "2. harbor, is"}
+      - {type: paragraph, text: "3. harbor; is"}
+      - {type: paragraph, text: "4. harbor—is"}
     steps:
-      - do: [{type: paragraph, text: "Find the main subject and verb: “The oldest tool ... cuts.”"}]
-        why: "The words about the plane sit between them and only rename the tool."
-      - do: [{type: paragraph, text: "See how that aside opens: with a comma after “workshop.”"}]
-        why: "Whatever mark opens an aside must close it, before “still cuts.”"
-      - do: [{type: paragraph, text: "Test the rest. Nothing leaves the aside open, a dash does not match the comma, and a semicolon strands “The oldest tool” without a verb."}]
-        why: "Each breaks the frame round the aside or the sentence round it."
-    answer: [{type: paragraph, text: "hands, still"}]
+      - do: [{type: paragraph, text: "Find the main subject and verb: “The only road ... is closed.”"}]
+        why: "Everything from “that” to “harbor” says which road is meant."
+      - do: [{type: paragraph, text: "Ask whether an aside was opened on the way. None was: no comma or dash stands before “that.”"}]
+        why: "Words that say which one is meant belong to the subject and take no marks."
+      - do: [{type: paragraph, text: "Test the rest. A comma or a dash would stand alone between the subject and its verb, and a semicolon would need a complete sentence before it."}]
+        why: "However long the subject is, nothing parts it from its verb."
+    answer: [{type: paragraph, text: "harbor is"}]
   - level: hard
     prompt:
       - {type: paragraph, text: "The first rule that a new volunteer at the animal shelter hears, before learning where the leashes hang or which of the older dogs dislikes being ______ never to open two gates at once."}
@@ -104,20 +104,20 @@ more:
     answer: [{type: paragraph, text: "touched, is"}]
   - level: hard
     prompt:
-      - {type: paragraph, text: "The walking club keeps three routes for wet weekends: the canal path, which stays firm after rain; the old railway bed, which is sheltered from the ______ the loop through town, which is never far from a bus."}
+      - {type: paragraph, text: "Of all the habits that the head gardener, who has trained more apprentices than anyone else in the county, tries to pass on to the new ones, she insists on just ______ a tool goes back on its hook clean, however late the hour."}
       - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
-      - {type: paragraph, text: "1. wind, and"}
-      - {type: paragraph, text: "2. wind; and"}
-      - {type: paragraph, text: "3. wind: and"}
-      - {type: paragraph, text: "4. wind and"}
+      - {type: paragraph, text: "1. one, a"}
+      - {type: paragraph, text: "2. one: a"}
+      - {type: paragraph, text: "3. one a"}
+      - {type: paragraph, text: "4. one, which a"}
     steps:
-      - do: [{type: paragraph, text: "Count what the colon announces: three routes."}]
-        why: "The sentence is a list, and the blank stands between its second and third items."
-      - do: [{type: paragraph, text: "Look at how the first two items are divided: by a semicolon, because each holds a comma of its own."}]
-        why: "A list keeps one kind of divider throughout."
-      - do: [{type: paragraph, text: "Reject the others. A comma would look like the commas inside the items, a colon announces something new, and no mark would let the last route run into the wind."}]
-        why: "Only the semicolon shows where the second route ends."
-    answer: [{type: paragraph, text: "wind; and"}]
+      - do: [{type: paragraph, text: "Look for a complete sentence before the blank. It is “she insists on just one,” and the long opening about the habits leads up to it."}]
+        why: "The aside about the apprentices has its two commas and is finished well before the blank."
+      - do: [{type: paragraph, text: "Read what follows: “a tool goes back on its hook clean.” It could stand alone too, and it says what the “one” is."}]
+        why: "A colon after a complete sentence hands over what the sentence has announced."
+      - do: [{type: paragraph, text: "Reject the others. A comma alone cannot join two complete sentences, no mark runs them together, and “which” starts a description that has no place for itself in what follows."}]
+        why: "Only the colon parts the two sentences and points from the first to the second."
+    answer: [{type: paragraph, text: "one: a"}]
 traps:
   - id: weak-join
     wrong: "Joining two complete sentences with nothing, a bare comma, or commas around “however,” “therefore” or “then.”"
