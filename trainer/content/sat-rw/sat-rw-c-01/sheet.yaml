@@ -127,27 +127,27 @@ more:
   - level: hard
     prompt:
       - type: paragraph
-        text: "The editor enjoyed the essay at first sight but doubted that it would suffer a second reading. Its best lines surprise a reader once, and the argument that ought to hold them together is thin."
+        text: "Becalmed far from any port with a single small can of lamp oil, the old sailor husbanded it: the lamp was lit for a few minutes at supper and put out before the plate was cleared."
       - type: paragraph
-        text: "As used in the text, “suffer” most nearly means:"
+        text: "As used in the text, “husbanded” most nearly means:"
       - type: paragraph
-        text: "1. be harmed by"
+        text: "1. hid away"
       - type: paragraph
-        text: "2. allow"
+        text: "2. used sparingly"
       - type: paragraph
-        text: "3. feel pain during"
+        text: "3. cultivated"
       - type: paragraph
-        text: "4. survive"
+        text: "4. married"
     steps:
-      - do: [{type: paragraph, text: "Find the editor’s worry: what pleases once may not please twice."}]
-        why: "The second sentence gives the reasons, and both are reasons to fear a closer look."
-      - do: [{type: paragraph, text: "Put each choice into the sentence and read what the editor would then doubt."}]
-        why: "With a doubt in the sentence, a choice can reverse the meaning without sounding wrong."
-      - do: [{type: paragraph, text: "“Be harmed by” suits the worry, but doubting that the essay would be harmed says the reverse of it."}]
-        why: "This is the trap: the choice has the right mood and the wrong direction."
-      - do: [{type: paragraph, text: "“Allow” is an old sense of “suffer,” but an essay does not give permission. An essay feels no pain. That leaves “survive”: the editor doubts that it would come through a second reading."}]
-        why: "A rare sense is right only if the sentence can use it."
-    answer: [{type: paragraph, text: "survive"}]
+      - do: [{type: paragraph, text: "Set the word aside and follow the oil: the lamp is lit for a few minutes each supper, then put out."}]
+        why: "When a common word is used in an unusual way, what happens to the thing tells more than what you know about the word."
+      - do: [{type: paragraph, text: "Put that in your own words: the sailor made a little go a long way."}]
+        why: "Your own phrase gives you something to test each choice against."
+      - do: [{type: paragraph, text: "Look hard at “hid away.” It shares the idea of saving, but oil that is hidden away lights no lamp, and this lamp is lit."}]
+        why: "The most dangerous choice gets half of the meaning right."
+      - do: [{type: paragraph, text: "“Married” comes from the familiar noun, and nobody marries oil. “Cultivated” fits the farming that “husbandry” can mean, but oil in a can is not grown. That leaves “used sparingly.”"}]
+        why: "A sense borrowed from a related word still has to work in this sentence."
+    answer: [{type: paragraph, text: "used sparingly"}]
 traps:
   - id: usual-meaning
     wrong: "Taking the everyday meaning of a familiar word, such as reading a “sharp” rise as a pointed one."
