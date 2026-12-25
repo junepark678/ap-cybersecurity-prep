@@ -634,7 +634,7 @@ def _m_area_loopless(rng: Random) -> Draft:
                 None,
             ),
             (k / 2, "This is half the region: the curve needs a whole turn.", "wrong-limits"),
-            (a * a + b * b + a * b, r"The middle term integrates to 0 over a whole turn.", None),
+            (k + a * b, r"The middle term integrates to 0 over a whole turn.", None),
         ]
     )
     return typed(
