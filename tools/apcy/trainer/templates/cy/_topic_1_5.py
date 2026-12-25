@@ -40,8 +40,11 @@ def _option(q, text: str) -> str:
 
 
 def _s13(q) -> str:
-    """Outputs that change what the printed reviewer checks."""
-    what = re.search(r"checks each proposed change to (.*?)\.", _text(q))[1]
+    """Outputs that change what the reviewer named in the question checks."""
+    checks = re.findall(
+        r"[Aa] (programmer|security technician) checks each change to ([\w ]+)", _text(q)
+    )
+    what = dict(checks)[re.search(r"go to the (.*?)\?", plain_text(q.stem))[1]]
     signs = {
         "program code": r"\b(code|function)\b",
         "a setting": r"\b(firewall|port|folder|remote login|permission)\b",
