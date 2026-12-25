@@ -13,10 +13,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession, as if the leaves were skimmed in spite of something that should keep them out. Nothing does."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession, as if the leaves were skimmed in spite of something that should keep them out. Nothing does.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result: an open pool under maples fills with leaves, so it needs skimming."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but the daily skimming is something that follows from the trees, not the same point in different words."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This signals likeness between two cases. There is only one pool here, and the second sentence says what its situation leads to."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but the daily skimming is something that follows from the trees, not the same point in different words.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This signals likeness between two cases. There is only one pool here, and the second sentence says what its situation leads to.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first sentence gives two reasons leaves end up in the water. Skimming them is what follows, so the link is one of cause and result."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -32,10 +32,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "This marks a result, but the other clocks needing to be wound is no reason for this one to have a motor."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "This presents the tall clock as an instance of hand-wound clocks, and it is the one clock described as needing no winding."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "This marks a result, but the other clocks needing to be wound is no reason for this one to have a motor.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "This presents the tall clock as an instance of hand-wound clocks, and it is the one clock described as needing no winding.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "however"}], feedback: "This marks contrast: one clock is set apart from the rest, which need winding."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "in other words"}], feedback: "This signals a restatement, but the second sentence reports an exception rather than repeating the first."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "in other words"}], feedback: "This signals a restatement, but the second sentence reports an exception rather than repeating the first.", trap: same-topic}
   explanation: [{type: paragraph, text: "“Almost all” leaves room for an exception, and the second sentence supplies it. A contrast introduces the clock that differs."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -52,9 +52,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "for example"}], feedback: "This marks an example: the pika is one of the animals that store food."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "This marks a result, but the fact that some animals store food does not cause the pika to do so."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "by contrast"}], feedback: "This marks contrast, but the pika does just what the first sentence describes."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "in addition"}], feedback: "This adds something further, as if the pika were a second point beyond the food-storing animals instead of one of them."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "This marks a result, but the fact that some animals store food does not cause the pika to do so.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "by contrast"}], feedback: "This marks contrast, but the pika does just what the first sentence describes.", trap: looks-contrast}
+      - {id: d, correct: false, content: [{type: paragraph, text: "in addition"}], feedback: "This adds something further, as if the pika were a second point beyond the food-storing animals instead of one of them.", trap: same-topic}
   explanation: [{type: paragraph, text: "A general statement about some animals is followed by one animal that fits it. That is the relation of a claim to its example."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -70,8 +70,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "This announces a second rule, but a blocking quarter is not an extra condition. It is the three-quarters requirement again."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession, as if a small group could block a candidate despite the rule. The rule is exactly what lets it."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "This announces a second rule, but a blocking quarter is not an extra condition. It is the three-quarters requirement again.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession, as if a small group could block a candidate despite the rule. The rule is exactly what lets it.", trap: looks-contrast}
       - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "This points back to an earlier time, but the two sentences describe one rule as it stands."}
       - {id: d, correct: true, content: [{type: paragraph, text: "In other words,"}], feedback: "This marks a restatement: the same rule, seen from the side of those voting against."}
   explanation: [{type: paragraph, text: "If three quarters must be in favor, any group larger than the remaining quarter can stop the vote. The second sentence says the first one over again from the other direction."}]
@@ -89,17 +89,17 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but being visible from far off is not what lets the boardwalk protect plants."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but being visible from far off is not what lets the boardwalk protect plants.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession: the complaint is granted, and the boardwalk’s success is set against it."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but doing its job is a different matter from looking raw and yellow."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This presses the previous point harder. The next sentence does not add to the case against the boardwalk; it speaks in its favor."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but doing its job is a different matter from looking raw and yellow.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This presses the previous point harder. The next sentence does not add to the case against the boardwalk; it speaks in its favor.", trap: far-sentence}
   explanation: [{type: paragraph, text: "“They have a point” admits a fault. What comes next is a merit that holds in spite of it, which calls for a word of concession."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s06
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The earliest recording of the ballad, made in 1931, takes it at a slow, solemn pace that few singers today would choose. The song did not speed up all at once. Recordings from the 1950s are only a little quicker than that first one. ______ in the 1970s, the tempo rises sharply, and it has stayed high ever since."}
@@ -108,10 +108,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This offers the 1970s as an instance of the recordings being only a little quicker, but the change then is sharp."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Thus,"}], feedback: "This marks a result, but nothing says that the slight quickening of the 1950s brought about the sharp rise later."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This offers the 1970s as an instance of the recordings being only a little quicker, but the change then is sharp.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Thus,"}], feedback: "This marks a result, but nothing says that the slight quickening of the 1950s brought about the sharp rise later.", trap: looks-cause}
       - {id: c, correct: true, content: [{type: paragraph, text: "Then,"}], feedback: "This marks sequence: after the small change of the 1950s comes the large one of the 1970s."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but the sentence moves on to a later decade and a new fact."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but the sentence moves on to a later decade and a new fact.", trap: same-topic}
   explanation: [{type: paragraph, text: "The passage walks forward through time in stages: 1931, the 1950s, the 1970s. The blank introduces the next stage, so the relation is sequence."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -128,9 +128,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Moreover,"}], feedback: "This marks addition: cleaner water is a second benefit, listed after calmer shores."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but oysters filter water because they are feeding, not because the reef breaks waves."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "This replaces one idea with another, yet the reef breaks waves and its oysters clean water as well."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but filtering water and breaking waves are two different services."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but oysters filter water because they are feeding, not because the reef breaks waves.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "This replaces one idea with another, yet the reef breaks waves and its oysters clean water as well.", trap: looks-contrast}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but filtering water and breaking waves are two different services.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first sentence promises value beyond food, and two separate benefits follow. The second of them is joined to the first by addition."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -146,9 +146,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "This marks a result. The low price favors the new scales, but the sentence just before is about their being less precise, which is no reason to call them better."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "This marks an example, but being the better choice is not a case of giving imprecise readings."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This marks likeness, as if the verdict were one more drawback of the same sort. It runs the other way."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "This marks a result. The low price favors the new scales, but the sentence just before is about their being less precise, which is no reason to call them better.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "This marks an example, but being the better choice is not a case of giving imprecise readings.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This marks likeness, as if the verdict were one more drawback of the same sort. It runs the other way.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "Even so,"}], feedback: "This marks concession: the loss of precision is admitted, and the new scales are preferred in spite of it."}
   explanation: [{type: paragraph, text: "The sentence before the blank states a weakness, and the sentence after it still ranks the new scales first. The words “are also” and “less precise” show that the verdict has to overcome that weakness."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -165,9 +165,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession and is tempting after “mild” and “frozen.” But the sentence before has already said the mild air gives no cover, so deep freezing is expected, not surprising in light of it."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession and is tempting after “mild” and “frozen.” But the sentence before has already said the mild air gives no cover, so deep freezing is expected, not surprising in light of it.", trap: far-sentence}
       - {id: b, correct: true, content: [{type: paragraph, text: "Consequently,"}], feedback: "This marks a result: with no snow to hold heat in, the soil freezes further down."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness between two cases, but deeper freezing is what the missing cover leads to, not a second case like it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness between two cases, but deeper freezing is what the missing cover leads to, not a second case like it.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "This signals something else going on at the same time, but the frozen soil is not a separate development."}
   explanation: [{type: paragraph, text: "The surprise is already spent in the sentence before, at “yet.” From there the reasoning runs straight: snow insulates, a bare winter has none, and so its soil can freeze more deeply."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -184,10 +184,960 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This is tempting because the figure supports the opening claim. But the sentence just before lists demands, and two refusals are not an instance of a demand."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but how long the form is and how often it fails are different facts."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This is tempting because the figure supports the opening claim. But the sentence just before lists demands, and two refusals are not an instance of a demand.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but how long the form is and how often it fails are different facts.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "This marks contrast: a demanding form leads a reader to expect many refusals, and there have been almost none."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness, but a long list of requirements and a tiny number of refusals point in opposite directions."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness, but a long list of requirements and a tiny number of refusals point in opposite directions.", trap: same-topic}
   explanation: [{type: paragraph, text: "The nine-page form makes the permit sound hard to get. The refusal count says otherwise, so the two sentences stand in contrast, even though together they support the first line."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Young tomato plants of some prized varieties are easily killed by diseases that live in the soil. ______ many growers join the top of such a plant to the roots of a hardier one."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The word “killed” may suggest a struggle against odds, but this marks concession, as if growers grafted even though the plants were safe.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Both sentences are about protecting tomatoes, yet this restates, and grafting is a new step rather than the same point reworded.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness between two cases, but the second sentence is what growers do about the first.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "For this reason,"}], feedback: "The weakness is a problem and grafting answers it, so the link is cause and result."}
+  explanation: [{type: paragraph, text: "A risk in the soil gives growers a motive, and joining the plant to tougher roots is what they do because of it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "At the north entrance of the stadium, a clerk sells each ticket and counts out change by hand. ______ the south entrance has only machines that take cards."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "One sentence follows the other, but a clerk at one gate is no reason for machines at another.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The south entrance is not a case of a clerk selling tickets; it is the other kind of entrance.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Both sentences describe buying tickets, but the second is about a different entrance and says the reverse, so nothing is restated.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "By contrast,"}], feedback: "The two entrances are compared, and they work in opposite ways: a person and cash against machines and cards."}
+  explanation: [{type: paragraph, text: "North and south are matched against each other point by point, which is the relation of contrast."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Some crows make tools to reach food that their beaks cannot. ______ they have been seen trimming a leaf stem into a hook and using it to pull grubs out of holes in wood."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Holes in wood sound like an obstacle, but the hook overcomes it exactly as the first sentence says, so there is no contrast.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "This marks a result, but the general ability does not cause this sighting; the sighting shows the ability.", trap: looks-cause}
+      - {id: c, correct: true, content: [{type: paragraph, text: "For instance,"}], feedback: "The hook is one case of the toolmaking just announced, so the link is that of an example."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Finally,"}], feedback: "This marks the last step in a sequence, and no earlier steps have been given."}
+  explanation: [{type: paragraph, text: "A broad claim about crows is followed by a particular thing crows were seen to do. The second supports the first as an instance of it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The four climbers took turns through the night so that the stove never went out. Two of them melted snow for drinking water from nine until one. ______ the other two slept, packed close together in the small tent, so that they would be fresh to take over at one."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The turns explain the whole plan, but the first pair’s melting snow did not make the others sleep.", trap: looks-cause}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The sleeping fills the same hours as the snow melting: one pair works while the other rests."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Sleeping is not the snow melting described again; it is what the other pair did.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness, and sleeping in a tent is not like melting snow; it is the other half of the arrangement.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The words “until one” and “take over at one” put both activities in the same stretch of time, which calls for a word meaning at the same time."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "At the valley dairy cooperative, members vote on every large purchase, share the profits according to the milk each one delivers, and choose the manager from among themselves. ______ the people who supply the dairy are the people who run it."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "In short,"}], feedback: "The second sentence gathers three arrangements into one statement of what they amount to."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The sentence after the blank may sound surprising, but it agrees entirely with the votes and shares just listed, so there is no contrast.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The list might seem to lead to an instance, but the last sentence is wider than the list, not one case within it.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "This marks something else going on at the same time, and the second sentence is not a separate event."}
+  explanation: [{type: paragraph, text: "Nothing new is reported after the blank. It sums up the voting, sharing and choosing, which is restatement in brief."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Glass can be melted and remade many times without losing its quality. Using old glass in a new batch, ______, lets the furnace run at a lower temperature, which saves fuel."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "furthermore"}], feedback: "A second advantage of reusing glass is added to the first."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "however"}], feedback: "A lower temperature may sound like a drawback after talk of quality, but saving fuel is a further gain, so no contrast is in play.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "for instance"}], feedback: "Saving fuel is not a case of glass keeping its quality; it is a different merit.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "in other words"}], feedback: "Both sentences praise recycled glass, but one is about quality and the other about fuel, so the second does not restate the first.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The passage lines up two separate points in favor of old glass, one about quality and one about fuel. Joining them takes a word of addition."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A violinist learning a hard passage often plays it at a quarter of its proper speed. At that pace she can notice each faulty motion and correct it before it hardens into habit. ______ a basketball team walks through a new play before running it, so that each player learns exactly where to be."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "By contrast,"}], feedback: "The jump from a violin to a basketball court invites this, but the team slows down for the same reason she does.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The team’s walk-through does not follow from how a violinist practices; the two are separate cases.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The second case makes the same point, but it is a new case, not the violinist’s described again.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Likewise,"}], feedback: "Music and sport differ, but both cases show slowness used to get the movements right."}
+  explanation: [{type: paragraph, text: "Two unrelated people do the same thing for the same purpose. Setting the second beside the first is a comparison of likeness."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A cactus’s spines do more than one job, and which job matters most depends on the species and on where it grows. Against a grazing animal they are armor, stopping a mouth before it reaches the wet flesh. On some species they also crowd so thickly over the growing tip that they form a woolly cap, holding a layer of still air against the skin. ______ on a cold, clear night that cap can keep the tip several degrees warmer than the air around it."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Warmth has nothing to do with armor, so a turn seems due. But the sentence just before has already moved to the still air, which is what keeps heat in.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "A cold night may look like an earlier stage of the story, but the passage describes what the spines do at any time."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The layer of still air already promises insulation, and the night-time warmth presses that point further."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The warm tip is what still air brings about, with a new detail about cold nights, so nothing is merely reworded.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A layer of still air slows the loss of heat. The sentence after the blank confirms and strengthens that with a striking figure, so a word of emphasis fits."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "When the town council proposed limiting leaf blowers to afternoons, landscaping firms warned that they could not finish their routes. Most of their customers, they said, expect lawns to be done in the morning, when crews are already busy mowing. The warning was not empty: in the first month, two firms dropped clients, and several crews worked past dusk. ______ by spring most firms were keeping the new hours without losing business, chiefly by assigning rakes to the small yards where a blower had never saved much time."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "The firms did change their methods after a hard month, but keeping all their business does not follow from losing clients.", trap: looks-cause}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The early trouble is admitted in full, and the firms’ success is set against it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "This would fit just after the warning, where the dropped clients illustrate it. By spring the passage is reporting the opposite outcome.", trap: far-sentence}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The sentences share a subject, but one reports trouble and the other recovery, so the second cannot restate the first.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The first month bore out the warning; the spring did not. A result that holds in spite of an admitted difficulty takes a word of concession."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A joke that turns on two meanings of one word is often called impossible to translate, since a second language rarely has a word with the same two meanings. A version that stays close to the original is usually accurate and not at all funny. Skilled translators do not try to keep the words. They keep what the words were doing. One, ______, faced with a pun on the “bank” of a river in a story about money, moved the scene to a bakery, where the characters could quarrel over who had the dough."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "however"}], feedback: "This fits the first sentence, where a solution would cut against “impossible.” The blank follows the claim about what translators do, and the bakery bears that claim out.", trap: far-sentence}
+      - {id: b, correct: true, content: [{type: paragraph, text: "for instance"}], feedback: "“One” picks out a single translator, whose move shows what keeping the joke and dropping the words looks like."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "in short"}], feedback: "This signals a summary, but a single story about a bakery is narrower than the claim before it, not a shorter form of it.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "previously"}], feedback: "Moving a scene sounds like a story with a before and after, but no earlier time is in question."}
+  explanation: [{type: paragraph, text: "The sentences before the blank state a practice. The translator who swapped a river bank for a bakery is a case of it, so the link is example."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s21
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A film of dust on a solar panel stops part of the sunlight before it can reach the cells. ______ a dusty panel produces less electricity than a clean one under the same sky."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Therefore,"}], feedback: "Less light reaching the cells is the reason for less electricity."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "A word like “stops” can suggest a battle the panel wins, but it loses output, just as the dust would lead you to expect.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "Both sentences are about dusty panels, yet the second is the effect of the first, not another case like it.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "This points to an earlier time, and both sentences describe what is true whenever dust settles."}
+  explanation: [{type: paragraph, text: "Electricity comes from the light the cells receive. Block some light and output falls, which is cause and result."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A loaf of raised bread bakes for half an hour or more in a moderately hot oven; ______ a thin flatbread cooks in a minute or two against a very hot surface."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "therefore,"}], feedback: "The long baking of a loaf does not make flatbread cook fast; neither fact causes the other.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "for example,"}], feedback: "A flatbread that cooks in a minute is no example of a loaf that bakes for half an hour.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "in other words,"}], feedback: "Both halves are about baking bread, but they report different things, so the second is no restatement.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "in contrast,"}], feedback: "The two breads are compared on time and heat, and they sit at opposite ends."}
+  explanation: [{type: paragraph, text: "Half an hour against a minute or two, and moderate heat against fierce heat: the second half of the sentence is set against the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "When an ant finds food, the scent trail it lays on the way home guides its nestmates to the spot. The trail ______ fades unless more ants reinforce it, so that routes to places with no food left soon disappear."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "Guiding nestmates to food is not what makes the scent fade.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "Fading is not an instance of guiding; it is another thing the trail does.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "also"}], feedback: "A second property of the trail is added: it guides, and it fades."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "instead"}], feedback: "“Fades” and “disappear” sound like the opposite of guiding, but the trail does both, so nothing is replaced.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "The passage is collecting facts about one trail. The new fact sits beside the earlier one without overturning or explaining it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "In 1891 an enumerator walked the length of the valley, listing each household at its door. The loose sheets she carried were creased and stained by the end of the round. ______ she copied every line onto clean forms at a table, and it is this second version that the archive holds."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Copying the lists is not an example of sheets getting stained; it is the next thing she did.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Writing at a table and writing at doors both produce lists, but the passage is moving forward in time, not matching two cases.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Subsequently,"}], feedback: "The copying comes after the round that dirtied the sheets."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This would reword the point about stains, and the sentence reports a new action.", trap: same-topic}
+  explanation: [{type: paragraph, text: "First the walk, then the damaged sheets, then the fair copy. The blank carries the story to its later stage."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Languages do not all divide up colors in the same places. Some use a single word for shades that English speakers call green and blue. ______ a speaker of such a language may describe both a clear sky and a fresh leaf with one term, adding a comparison when the difference matters."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The sentence does not take back the single word; it shows it at work.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To illustrate,"}], feedback: "The sky and the leaf are a concrete case of one word covering blue and green."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "This would place the sky and leaf in an earlier period, but the sentence describes how such a language works now."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "A sky and a leaf may seem like new material, but they only show the point already made, so nothing further is added.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A general statement about some languages is followed by what one of their speakers would actually say. That makes the second an illustration of the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "An octopus can squeeze its soft body into almost any crack, and young ones often shelter in empty shells or discarded bottles. A large adult has far fewer places to choose from. ______ size alone does not settle where it lives: many adults dig and drag stones about until an unpromising hollow becomes a den."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "The shortage of places is granted, and then its effect is limited."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "If large adults have few places, it may seem to follow that size matters. The words “does not settle” say the opposite of what would follow.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Digging is not an instance of having fewer places to choose from; it is a way around that limit.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This marks likeness, and adults that build dens are being set apart from young ones that use what they find.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The sentence before the blank names a constraint. What follows says the constraint does not decide the matter, so the link concedes it and moves past it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "When a builder says that a dry-stone wall “drains itself,” the claim is meant literally. ______ rain passes straight through the gaps between the stones, so that water never collects behind the wall and pushes it over."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Literally” may sound like a warning that something else is coming, but the sentence backs the claim completely.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Staying upright sounds like a further advantage, yet it is just what draining itself consists of, not a second point.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "No earlier time is involved; the sentence explains a phrase."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "That is,"}], feedback: "The second sentence spells out what the quoted phrase means."}
+  explanation: [{type: paragraph, text: "The passage quotes a phrase and then unpacks it. Explaining the same claim in fuller words is restatement."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Gardeners in this dry valley learn early that the soil decides how to water. Newcomers who put every bed on one schedule soon pay for it with a row of dead beans. In the sandy beds on the ridge, water sinks fast and is soon gone, so plants need small amounts often; a long soaking mostly drains past their roots. ______ in the heavy clay beside the creek, water creeps downward and lingers, so plants do better with a thorough soaking followed by several dry days."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The clay does illustrate the first sentence, that soil decides. But the blank follows the advice for sand, and clay is no example of that.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences run soil, water and advice in the same order, yet the advice is the opposite.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The thorough soaking follows from the nature of clay, not from anything about the sandy beds.", trap: looks-cause}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Conversely,"}], feedback: "The clay reverses both the behavior of the water and the advice that follows from it."}
+  explanation: [{type: paragraph, text: "Small and frequent for sand, deep and rare for clay. Because the second case turns the first around, the transition has to mark an opposite."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A shopkeeper’s ledger from 1840 shows no sales for the whole of February, though the pages for January and March are crowded with lines. It would be rash to conclude that the shop was shut or that trade had stopped. Entries in the same hand show goods arriving all month. Nor is an empty sales page proof that nobody bought anything. ______ the ledger has a column only for purchases made on credit, so a customer who paid in coin gave the shopkeeper no reason to write anything down."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Nor” and “only” sound like a turn, but the credit column backs up the claim just made.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The sentence explains a gap in the book and reports no second event going on alongside it."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "After all,"}], feedback: "What follows is the reason an empty page proves nothing: cash sales were never going to appear on it."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The credit column is not a second warning like the one before; it is the ground for it.", trap: same-topic}
+  explanation: [{type: paragraph, text: "If only credit sales were entered, cash sales would leave no trace. The sentence justifies the warning by showing how the silence could arise."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A gardener who collects rainwater in a barrel has two things to reckon with. One is how fast the barrel fills, which is rarely a problem, since a single good storm will do it. In spring, when showers come every few days, even a small barrel is never empty for long. The other is how long the water must last, and that changes with the season. ______ the dry spells of July and August in this valley commonly run to five weeks, far longer than one barrel can supply a bed of tomatoes."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The long dry spells contrast with how easily the barrel fills, two sentences back. The sentence just before has already moved on to the wait.", trap: far-sentence}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Specifically,"}], feedback: "The general remark that the wait changes with the season is pinned to two months and a length of time."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "The season changing does not by itself make summer spells long; the sentence supplies the detail rather than deducing it.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences are about waiting for rain, but the second is not a parallel case; it is the first made exact.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The sentence before the blank says the wait varies without saying how. The next one fills in which months and how long, which narrows the statement."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s31
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Rubber brake pads press against the rim of a bicycle wheel to slow it, and every stop rubs away a little of the rubber. ______ pads that are used daily sooner or later need to be replaced."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Thus,"}], feedback: "Wear at every stop adds up, so replacement follows."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Still,"}], feedback: "Slowing the wheel is the pads’ job, but wearing out is not something that happens in spite of the rubbing; it happens because of it.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Replacing pads is not one example of a stop rubbing away rubber; it is the upshot of many stops.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The wearing and the replacing are not two separate events running side by side."}
+  explanation: [{type: paragraph, text: "Each stop removes some rubber. A pad has only so much, so daily use leads to a new pad."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s32
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "This season the puppet theatre has replaced its wooden benches with cushioned seats. ______ it has raised the back three rows so that children sitting there can see the stage."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "In addition,"}], feedback: "A second improvement is listed after the first."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Raised rows are not an instance of cushioned seats; they are a separate change.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The raising of rows is new information, not the news about cushions put another way.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Nothing about new cushions stands in the way of raising rows.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "Two changes to the seating are reported, and neither causes, explains or opposes the other."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Most wildflowers in the meadow above town bloom every spring. The rare lily on the dry slope below, ______, may wait several years for enough rain before it flowers."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "Spring blooming in the meadow is no reason for the lily to wait.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "The lily cannot illustrate yearly blooming, since it may skip years.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "in addition"}], feedback: "Both sentences are about flowers, but the second is set against the first, not piled on it.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "however"}], feedback: "The lily breaks the yearly pattern that the meadow flowers keep."}
+  explanation: [{type: paragraph, text: "Every spring for one group and only after years for the other: the second sentence marks an exception to the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s34
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Members of the town’s stamp club collect in very different ways. One retired member, ______, keeps only stamps that show bridges, whatever their age or country."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "however"}], feedback: "Keeping only bridges is narrow, but a narrow habit is exactly one of the varied ways, so nothing is opposed.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "The variety among members does not make this member choose bridges.", trap: looks-cause}
+      - {id: c, correct: true, content: [{type: paragraph, text: "for instance"}], feedback: "The bridge collector is one of the different ways."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "in short"}], feedback: "A single collector cannot sum up how differently the members collect.", trap: same-topic}
+  explanation: [{type: paragraph, text: "“Very different ways” calls for a case, and the next sentence provides one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A weaving draft records everything needed to set up a loom for a particular pattern. ______ it shows which threads pass through which frames, how the frames are tied to the pedals and in what order the pedals are pressed."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The list of frames and pedals delivers on “everything needed,” so nothing is being taken back.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Specifically,"}], feedback: "“Everything needed” is broken down into the exact items the draft records."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The draft’s completeness does not produce these details; they are what make it complete.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Frames and pedals are not a second case resembling the draft; they are its contents.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A broad description is followed by its particulars. Moving from the general to the exact is what the transition has to announce."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "In a survey of one firm’s staff, most of those who now work from home said they got more done there, and their managers largely agreed. ______ the same employees reported that they learned less from colleagues than before, a loss that the firm’s count of finished tasks would not show."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Getting more done at home is not presented as the cause of learning less.", trap: looks-cause}
+      - {id: b, correct: true, content: [{type: paragraph, text: "That said,"}], feedback: "The good news is allowed to stand, and a drawback is set beside it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Learning less is no instance of getting more done; it cuts the other way.", trap: far-sentence}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Both sentences report the survey, but the second reports a loss, not the gain over again.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The first sentence is favorable to home working and the second is not. A word that grants the first while turning to the second fits."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s37
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A young colony of leaf-cutter ants begins with a single queen and a pinch of fungus that she carries from the nest where she was born. For the first weeks she tends the fungus alone. ______ after her daughters have grown up and taken over the gardening, the colony may come to number in the millions."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Eventually,"}], feedback: "The passage moves from the first weeks to a much later stage."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "A colony of millions is not like a lone queen; it is what that beginning turns into over time.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Millions of ants are not an example of a queen working alone.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The growth of the colony is a new stage, not a rewording of the first weeks.", trap: same-topic}
+  explanation: [{type: paragraph, text: "“For the first weeks” starts a timeline, and the workers growing up moves it forward. The relation is order in time."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s38
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Two methods of counting forest birds tend to err in opposite directions. In thick forest, birds are seldom seen, so both methods rest on other evidence. A listener standing at a fixed point records the talkative species faithfully but can miss a silent one entirely, even where it is common near the ground. ______ a net strung low between trees takes silent birds and noisy ones alike, yet it may never catch a talkative species that keeps to the treetops. Neither tally, taken alone, describes the forest."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Each method misses something, but what each one misses is the reverse of the other, and the passage announced opposite directions.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "The listener’s gaps do not cause what a net catches.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The net’s record is a different result from a different method, not a restatement of the listener’s.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Conversely,"}], feedback: "The net’s success and failure are the listener’s turned around."}
+  explanation: [{type: paragraph, text: "The listener gets the loud and loses the quiet; the net gets the quiet and can lose the loud. An exact reversal calls for a word of opposite."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A roundabout is safer than a crossroads with lights largely because drivers must slow to enter it, and because the crashes that do happen are glancing ones. At a crossroads, a driver who runs a red light can hit another car side-on at full speed. A roundabout works, though, only if approaching drivers actually slow down, and a wide, straight road invites them not to. ______ engineers put a bend in each entry road shortly before it meets the circle, so that no driver can arrive at speed without steering hard."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "“Though” has already made the turn. Bending the road acts on the problem just named rather than happening in spite of it.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A bent entry is no example of a straight road that invites speed; it is the remedy for one.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The bend is the engineers’ answer to the danger of a straight approach."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The straight road is the problem and the bend is the response, so the second is not the first reworded.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A problem is stated and then what designers do about it. The transition has to say that the action follows from the problem."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Homeowners disagree about whether moss harms a tile roof. Some say it holds water against the tiles and lifts their edges as it spreads. Others answer that a thin green film does no measurable damage and may even shade the surface from the sun. The question of a thin film has not been settled to everyone’s satisfaction. ______ moss that has grown thick enough to choke a gutter should come off, since water that backs up under the eaves can rot the timber beneath."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "An open question about a thin film is no ground for removing thick moss. The ground comes after “since.”", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Thick moss in a gutter is not an example of an unsettled question; it is a case the writer treats as clear.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Regardless,"}], feedback: "The advice holds however the quarrel about thin moss comes out."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The advice on thick moss is not one more view like those in the dispute.", trap: same-topic}
+  explanation: [{type: paragraph, text: "One matter stays open, and the next sentence gives firm advice that does not wait for it. The link sets the dispute aside."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The channel at the river landing fills with more silt each year, and boats now scrape bottom when the water is low. ______ the town has hired a crew to dredge it this autumn."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "“Scrape” describes trouble, but dredging deals with that trouble and is not done in spite of it.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The scraping boats are the problem, and hiring the crew is the response to it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Hiring a crew is not an example of silt building up.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences concern the channel, but the town’s action is a result and not a second case of silting.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A worsening channel gives the town a reason to act, so the second sentence follows from the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s42
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "To develop a roll of black-and-white film, a photographer first soaks it in developer, which brings out the image. A second bath stops the developing. ______ a fixing solution removes the material that is still sensitive to light, so that the negatives can be brought into daylight."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Next,"}], feedback: "The sentences run through the baths in order, and fixing comes after stopping."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The fixing bath is not an instance of the bath that stops development.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This is a third step with its own job, not the second step explained again.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "One bath removes what another left behind, but that is the plan of the process, not an exception to it.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "“First” and “second” set up a series of steps. The blank introduces the one that follows."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s43
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The school has stopped ringing a bell between classes, which several teachers found harsh; ______ a short piece of music plays through the hall speakers."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "for example,"}], feedback: "Music is not an example of a bell that no longer rings.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "in other words,"}], feedback: "Saying that the bell has stopped is different from saying what is heard now.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "similarly,"}], feedback: "This would treat the music as a second thing that no longer happens, but it does happen."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "instead,"}], feedback: "Music takes the place of the bell."}
+  explanation: [{type: paragraph, text: "One signal is dropped and another used in its place, a replacement that calls for a contrasting word."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Many trees trade with fungi that wrap around their roots: the tree supplies sugar, and the fungus supplies water and minerals. ______ a reef coral trades with the algae that live inside it, providing shelter and nutrients and getting sugar in return."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "The coral receives the sugar rather than giving it, but it is not offered as a replacement for the tree; both trades happen.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Nothing that trees and fungi do brings about what corals and algae do.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "A coral is not a tree, so its trade cannot be an example of theirs.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Similarly,"}], feedback: "The coral’s arrangement is a second trade of the same kind."}
+  explanation: [{type: paragraph, text: "Two different pairs of living things each swap what one can make for what the other can supply. The second is set beside the first as a likeness."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s45
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A test tile is a small slab of clay that is glazed and fired before the glaze is trusted on finished work. A potter in a hurry may be tempted to skip test tiles, which take up kiln room and an afternoon of work. Skipping them is usually a false saving. ______ a tile cannot show everything, since a glaze that merely coats a flat piece may run down the side of a tall vase. But it is far cheaper to learn that a glaze blisters from one tile than from thirty finished bowls."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "The weakness of tiles does not follow from the claim that skipping them is a false saving.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A glaze that runs on a vase is no example of skipping tiles being costly; it counts, if anything, the other way.", trap: far-sentence}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Granted,"}], feedback: "A weakness of tiles is admitted here, before “But” returns to the case for them."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This would offer a second argument of the same kind, but the sentence argues against the writer’s own side.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The writer defends tiles, pauses to allow what they miss, and resumes the defense at “But.” The pause is a concession made in advance."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s46
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Letting residents vote on how part of a town’s budget is spent tends to draw in people who have never attended a council meeting. ______ the projects they choose are often ones that officials had not thought to propose, such as lighting on a footpath used by night-shift workers."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Projects that officials overlooked are a further gain, not something that goes against drawing in new people.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "What is more,"}], feedback: "A second benefit of the vote is added to the first."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Who takes part and what gets chosen are different points, so nothing is being reworded.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The footpath lighting is an example, but it illustrates the overlooked projects, not the arrival of new voters.", trap: same-topic}
+  explanation: [{type: paragraph, text: "Both sentences count in favor of the vote, and each counts something different. The second is piled on the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s47
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The inspector found only one thing about the house that cannot wait: the roof. Loose porch steps and peeling paint on the windows can be left until spring. Most of it is sound, with years of wear left in the slates, and the gutters were cleared this spring. The trouble is confined to places where the roof meets something else. ______ the strip of lead around the chimney has lifted, and water is getting in behind it."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "In particular,"}], feedback: "The chimney is the spot, among those meeting places, where the trouble is."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "A lifted strip sounds like one more fault to list, but only one thing is urgent, and this is where it lies.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The turn away from the sound slates was made a sentence earlier; the chimney fault agrees with what it said.", trap: far-sentence}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The strip is lifted now, and no earlier state of the roof is being described."}
+  explanation: [{type: paragraph, text: "The passage closes in: the roof, then the joints in the roof, then the joint at the chimney. The last step needs a word that narrows."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s48
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Owners put coin machines on a town’s market square so that nobody would have to stand beside them. The town’s old rule for such machines said that a machine that failed to deliver had to return the money. When owners asked to be excused if a customer had fed in a bent coin, the council refused. A seller who chooses to work without a clerk, it answered, takes on the clerk’s duty to hand money back when no sale is made. ______ a sale that fails at the machine is the owner’s loss to make good, whoever or whatever caused it."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Put differently,"}], feedback: "The last sentence states the council’s answer again in broader and plainer words."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "A turn would suit the owners’ request and the refusal. The last sentence sides fully with the answer just given.", trap: far-sentence}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Making good a failed sale may sound like a second burden, but it is the clerk’s duty said another way.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The rule is old, but the sentence does not move to a time before the council answered."}
+  explanation: [{type: paragraph, text: "Taking on a clerk’s duty to repay and bearing the loss of a failed sale are one idea. Saying it a second time in new words is restatement."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s49
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "In one memory experiment, people who read some words on a list aloud and others silently remembered the spoken words better. People who read a whole list aloud did little better than people who read a whole list silently. The voice by itself, then, does little. ______ what helps is difference: a spoken word stands out among silent ones."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "The weak effect of the voice does not cause difference to help; the two are rival explanations.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A spoken word standing out is no example of the voice doing little.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences are about what aids memory, but one says no to an answer and the other says yes to a different one.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Instead,"}], feedback: "One explanation is set aside and another put in its place."}
+  explanation: [{type: paragraph, text: "The passage rejects the voice alone and then names what does the work. Replacing one account with another takes a contrasting word."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s50
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A gecko can hang from a ceiling by one toe. Its toe pads are dry, so no glue is involved, and they hold as well in a vacuum as in air, which rules out suction. ______ the grip comes from millions of hairs so fine that weak forces between molecules, too small for a human fingertip to notice, add up to more than the animal’s weight."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The hairs are not a third thing ruled out like the first two; they are the explanation.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Fine hairs are not an instance of glue or of suction.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "In fact,"}], feedback: "Having cleared away glue and suction, the passage asserts what is really going on."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "No earlier stage of the gecko is in view; the whole passage describes how its foot works."}
+  explanation: [{type: paragraph, text: "Two explanations are dismissed, and the true one follows. A word that asserts how things actually stand introduces it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s51
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The choir director picks warm-ups to suit what the group will sing that evening. ______ before a piece full of wide leaps, the singers practice jumping between low and high notes."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Jumping between notes may sound like a change of subject, but it does just what the first sentence says.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "For example,"}], feedback: "The leaping exercise is one case of a warm-up chosen to suit the music."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The second sentence is inside the practice the first describes, not a second practice like it.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The sentence describes a habit, not something that happened before an earlier habit."}
+  explanation: [{type: paragraph, text: "A general habit is stated and then shown in one instance, the piece with wide leaps."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s52
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The recipes in my grandmother’s box are now typed and kept in plastic sleeves. My aunt did the typing last winter. ______ they existed only as penciled notes on the backs of old envelopes."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The typing did not turn the recipes back into pencil notes.", trap: looks-cause}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Previously,"}], feedback: "The penciled envelopes belong to the time before the typing."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "The recipes are not both typed sleeves and only envelope notes, so this cannot be a further fact about the present.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Penciled notes are not an example of typed pages.", trap: same-topic}
+  explanation: [{type: paragraph, text: "“Are now” and “existed only” place the two states at different times. The blank reaches back to the earlier one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s53
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A good thermos flask has two walls with an empty space between them, which slows the flow of heat in both directions. ______ it keeps hot drinks hot and cold drinks cold."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "That is,"}], feedback: "The familiar words say again what slowing heat both ways means."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Hot and cold are opposites, but the flask does the same thing to both, so nothing contrasts with the first sentence.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "Both sentences describe the flask at all times, not an earlier state of it."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Keeping drinks hot or cold is not a second behavior like slowing heat; it is the same one.", trap: same-topic}
+  explanation: [{type: paragraph, text: "Heat that cannot easily leave a hot drink or enter a cold one leaves both as they were. The second sentence only rewords the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s54
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Several things can go wrong when an old apple tree is pruned hard in a single winter. ______ the tree may answer the loss of wood by sending up a thicket of upright shoots that shade the fruit and bear none themselves."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The shoots sound like new growth after cutting, but they are one of the things that go wrong, as announced.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "There is no earlier problem for this one to resemble; the first sentence only says that there are several.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The shoots come after the pruning, and the sentence is not set before the first one."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "In particular,"}], feedback: "One of the several dangers is singled out and described."}
+  explanation: [{type: paragraph, text: "The first sentence speaks of problems in general and the second picks out one. That move from many to one is narrowing."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s55
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Beavers are often called engineers, and anyone who has watched a valley after they return will not think the word too strong. ______ a single family’s dams can raise the water table under a whole meadow, turning dry ground that cattle once grazed into marsh where herons hunt."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The dry ground turning to marsh is a large change, but it supports the word “engineers” and does not oppose it.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The dry ground came earlier, but the sentence is about what dams do, not about an earlier time than the first sentence."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The raising of a whole water table presses home that “engineers” is no exaggeration."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The meadow is not a second case like the engineers; it is the proof of the name.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The writer says the title is fair and then offers an achievement large enough to settle it. A word of emphasis links the two."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s56
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Ships chart the sea floor by timing echoes, and the method is only as good as the figure used for the speed of sound in water. That speed is not fixed. It rises with temperature, salt and depth, so a value that serves in one sea misleads in another. Survey crews therefore lower instruments to measure the water itself before they trust their soundings; ______ an echo records only how long the trip took, not how fast the sound traveled on the way."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "however,"}], feedback: "“Only” and “not” sound like a turn, but the limit on what an echo records is why the crews do what they do.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "for example,"}], feedback: "What an echo records is not an example of crews lowering instruments.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "after all,"}], feedback: "The last clause gives the reason the crews cannot rely on echoes alone."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "similarly,"}], feedback: "The echo’s limit is not a second precaution like the measuring of water.", trap: same-topic}
+  explanation: [{type: paragraph, text: "An echo gives time, and distance needs speed as well. That is why the speed must be measured, and the clause supplying the reason needs a word that justifies."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s57
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "At this neighborhood’s summer potluck, no one is told what to bring. Some years there are five salads and no bread, and people shrug and enjoy the salads. ______ when the hosts of the winter gathering find that only two guests have stayed to wash up, they simply hand round towels and take their time."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "By contrast,"}], feedback: "Too few helpers sounds like a problem, unlike a table of salads, but it is met with the same shrug.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Likewise,"}], feedback: "The same easy acceptance shows at a second event."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "A summer with no bread does not cause hosts to hand round towels in winter.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "A winter washing-up is a new occasion, not the summer meal described again.", trap: same-topic}
+  explanation: [{type: paragraph, text: "Two gatherings turn out unevenly and both are taken in good humor. The second is offered as a match for the first."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s58
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The archive shows the finished map of the parish as visitors expect to see it: coastline, streams and village names in crisp black ink. The mapmaker did not work in the order that the eye takes these in. Her notebooks show that she fixed the positions of the villages before anything else, since they were the only points she could measure from the hilltops. ______ she sketched the streams that ran between them, and she left the coastline to the very end."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Afterward,"}], feedback: "The villages came first, and the streams are the next stage of the work."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "A turn belongs earlier, where the notebooks part from what the eye expects. Streams after villages only carries on the account of her order.", trap: far-sentence}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Sketching streams is not an example of fixing villages; it is the step that followed.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The streams are not a second case of the villages; the sentence moves on in time.", trap: same-topic}
+  explanation: [{type: paragraph, text: "“Before anything else” opens a sequence and “to the very end” closes it. The blank sits between them, at the second stage."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s59
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Several countries have stopped making their smallest coin because each one cost more to produce than it was worth. When a coin is withdrawn, shoppers often fear that prices will creep upward. The usual rule rounds a cash total to the nearest five cents, down as often as up, and studies of past withdrawals have generally found tiny effects on prices. The fear is mostly misplaced. ______ it is not wholly so, since a seller who knows the rule can set prices so that a common purchase rounds upward."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The fear being mostly misplaced is no reason for part of it to be right.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would strengthen “mostly misplaced,” while the sentence takes something away from it.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The clever seller is an example, but of the exception stated after the blank, not of a misplaced fear.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "The verdict just given is kept, but a limit is put on it."}
+  explanation: [{type: paragraph, text: "“Mostly” leaves room, and the next sentence uses it. Admitting a remaining case after a general verdict is concession."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s60
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The night-blooming cereus opens large white flowers after dusk, and they have wilted by the next morning. Their heavy scent carries a long way in cool night air, and their pale color shows up under the moon. Both suit the flower to moths and bats, which feed in the dark. ______ a blossom that waited for daylight would open just as its likeliest visitors were going to rest."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Going to rest” sounds like a setback, but it describes what the flower avoids, which supports the sentence before.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "A daytime blossom is not a second case like the night one; it is imagined to show why night suits the plant.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "No earlier period is described; the sentence asks what would happen under other timing."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The point that the flower suits night feeders is driven home by imagining the alternative."}
+  explanation: [{type: paragraph, text: "Scent and color fit night visitors. The last sentence reinforces this by showing what opening later would cost."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
