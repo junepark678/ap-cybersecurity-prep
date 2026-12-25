@@ -128,3 +128,642 @@ items:
     text: \(\frac{32}{n} < 1\) needs \(n > 32\).
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u6_riemann:s04'}
+- id: bc-u6-riemann-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A midpoint sum with 5 equal subintervals is taken for \(\int_{2}^{17} f(x)\,dx\).
+  - type: paragraph
+    text: At what value of \(x\) is its third height read? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '9.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '8'
+      trap: which-end
+      feedback: This is the left end of the third subinterval. A midpoint sum reads its middle.
+    - value: '11'
+      trap: which-end
+      feedback: This is the right end of the third subinterval. A midpoint sum reads its middle.
+    - value: '6.5'
+      feedback: This is the middle of the second subinterval.
+  explanation:
+  - type: paragraph
+    text: Each subinterval is \(\frac{17 - 2}{5} = 3\) wide. The third runs from 8 to 11, with middle 9.5.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s05
+- id: bc-u6-riemann-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: f(x) = 3x + 2
+  - type: paragraph
+    text: Sums with 4 equal subintervals are taken for \(\int_{1}^{9} f(x)\,dx\). Which two of them equal the integral exactly?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The trapezoidal and midpoint sums
+      feedback: On a straight line each trapezoid is the region itself, and what a midpoint rectangle adds on one side it loses on the other.
+    - id: b
+      correct: false
+      trap: trapezoid-mid
+      content:
+      - type: paragraph
+        text: The left and right sums
+      feedback: For a rising line every left rectangle leaves area out and every right one adds some.
+    - id: c
+      correct: false
+      trap: which-end
+      content:
+      - type: paragraph
+        text: The trapezoidal and left sums
+      feedback: The trapezoidal sum is exact, but every left rectangle of a rising line leaves out a triangle.
+    - id: d
+      correct: false
+      trap: which-end
+      content:
+      - type: paragraph
+        text: The right and midpoint sums
+      feedback: The midpoint sum is exact, but every right rectangle of a rising line is too tall on its left.
+  explanation:
+  - type: paragraph
+    text: For a linear function the trapezoidal sum and the midpoint sum are both exact.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s06
+- id: bc-u6-riemann-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rectangles.svg
+    sha256: 533ef2774907be928fd6a78317243cbd81d0fa3ba5b6f74f5cd057a04d00b4a2
+    alt: Graph of f, a falling curve for x from 0 to 8, with four rectangles of width 2 on the x-axis.
+    long_description: The curve falls, less and less steeply, from x = 0 to x = 8. Four rectangles have the bases from 0 to 2, 2 to 4, 4 to 6 and 6 to 8. The top right corner of each rectangle lies on the curve, and its top left corner lies below the curve.
+    caption: The graph of f and four rectangles.
+  - type: paragraph
+    text: Which describes the sum of the areas of the four rectangles, as an estimate of \(\int_{0}^{8} f(x)\,dx\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A right sum that is less than the integral
+      feedback: Each height is read at the right end, where a falling graph is lowest.
+    - id: b
+      correct: false
+      trap: which-end
+      content:
+      - type: paragraph
+        text: A left sum that is less than the integral
+      feedback: A left sum takes each height from the left end. These tops meet the curve at the right.
+    - id: c
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: A right sum that is greater than the integral
+      feedback: Each rectangle lies under the curve, so together they give too little.
+    - id: d
+      correct: false
+      trap: which-end
+      content:
+      - type: paragraph
+        text: A left sum that is greater than the integral
+      feedback: This is the left sum of a falling graph. These tops meet the curve at the right.
+  explanation:
+  - type: paragraph
+    text: The tops meet the curve at their right ends, and every rectangle stays under the curve.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s07
+- id: bc-u6-riemann-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A delivery robot's speed \(v(t)\), in meters per second, is recorded at times \(t\) in minutes.
+  - type: table
+    columns:
+    - \(t\)
+    - \(0\)
+    - \(2\)
+    - \(5\)
+    - \(9\)
+    rows:
+    - - \(v(t)\)
+      - \(4\)
+      - \(6\)
+      - \(5\)
+      - \(3\)
+  - type: paragraph
+    text: Use a left Riemann sum with three subintervals to estimate the distance, in meters, that the robot travels from minute 0 to minute 9.
+  answer:
+    kind: numeric
+    accept:
+    - '2760'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '46'
+      trap: width
+      feedback: The times are in minutes and the speed in meters per second. Each width is 60 times as many seconds.
+    - value: '2340'
+      trap: which-end
+      feedback: This is the right sum. A left sum takes the speed at the start of each stretch.
+    - value: '2550'
+      trap: trapezoid-mid
+      feedback: This is the trapezoidal sum, which averages the two ends.
+  explanation:
+  - type: paragraph
+    text: The widths are 2, 3 and 4 minutes, which are 120, 180 and 240 seconds.
+  - type: math-display
+    tex: 4 \cdot 120 + 6 \cdot 180 + 5 \cdot 240 = 2760
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s08
+- id: bc-u6-riemann-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous and strictly increasing. The table gives some of its values.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(1\)
+    - \(4\)
+    - \(6\)
+    rows:
+    - - \(f(x)\)
+      - \(2\)
+      - \(3\)
+      - \(7\)
+      - \(8\)
+  - type: paragraph
+    text: Which of these can be the value of \(\int_{0}^{6} f(x)\,dx\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: '37'
+      feedback: It lies between the left sum 25 and the right sum 40.
+    - id: b
+      correct: false
+      trap: shape-rule
+      content:
+      - type: math-inline
+        tex: '20'
+      feedback: Even the left sum, 25, is less than the integral of a rising function.
+    - id: c
+      correct: false
+      trap: shape-rule
+      content:
+      - type: math-inline
+        tex: '24'
+      feedback: This is below the left sum, \(1 \cdot 2 + 3 \cdot 3 + 2 \cdot 7 = 25\).
+    - id: d
+      correct: false
+      trap: shape-rule
+      content:
+      - type: math-inline
+        tex: '44'
+      feedback: This is above the right sum, \(1 \cdot 3 + 3 \cdot 7 + 2 \cdot 8 = 40\).
+  explanation:
+  - type: paragraph
+    text: For a rising function the left sum is below the integral and the right sum above it, whatever the widths.
+  - type: math-display
+    tex: 25 < \int_{0}^{6} f(x)\,dx < 40
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s09
+- id: bc-u6-riemann-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(2\)
+    - \(4\)
+    - \(6\)
+    - \(8\)
+    - \(10\)
+    - \(12\)
+    rows:
+    - - \(f(x)\)
+      - \(5\)
+      - \(7\)
+      - \(6\)
+      - \(4\)
+      - \(3\)
+      - \(8\)
+      - \(9\)
+  - type: paragraph
+    text: A midpoint sum for \(\int_{0}^{12} f(x)\,dx\) with equal subintervals is taken from this table, with as many subintervals as the table allows.
+  - type: paragraph
+    text: What is its value?
+  answer:
+    kind: numeric
+    accept:
+    - '76'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '70'
+      trap: trapezoid-mid
+      feedback: This is the trapezoidal sum with 6 subintervals. A midpoint sum needs the value at the middle of each subinterval.
+    - value: '66'
+      trap: which-end
+      feedback: This is the left sum with 6 subintervals. The table lacks the middles of those.
+    - value: '48'
+      feedback: This takes one subinterval. Three fit, with middles at 2, 6 and 10.
+  explanation:
+  - type: paragraph
+    text: The middles must be in the table. That allows 3 subintervals, each 4 wide, with middles 2, 6 and 10.
+  - type: math-display
+    tex: 4\left(7 + 4 + 8\right) = 76
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s10
+- id: bc-u6-riemann-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/bowl.svg
+    sha256: caa1e939ab14b9c8848247cdd9ccb5cc1135841554f443b9ca8821bdb53d63e5
+    alt: Graph of f, a rising curve that bends upward, for x from 0 to 4.
+    long_description: The curve rises from (0, 1) through (2, 2) to (4, 5). It is above the x-axis, and it gets steeper from left to right.
+    caption: The graph of f.
+  - type: paragraph
+    text: A trapezoidal sum \(T\) with 4 equal subintervals is taken for \(\int_{0}^{4} f(x)\,dx\).
+  - type: paragraph
+    text: Which statement gives a reason that \(T\) is greater than the integral?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Each chord lies above the curve, since the graph is concave up.
+      feedback: A trapezoid ends in a chord, so chords above the curve give too much area.
+    - id: b
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: Each chord rises from left to right, since \(f\) is increasing.
+      feedback: Chords of a rising graph that bends downward also rise, and they lie below it.
+    - id: c
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: Each chord lies above the \(x\)-axis, since \(f\) is positive.
+      feedback: This compares the chord with the axis. The curve is what it must be compared with.
+    - id: d
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: \(T\) averages the left and right sums, and the right sum is greater than the integral.
+      feedback: The left sum is less than the integral here, so this does not say which way the average falls.
+  explanation:
+  - type: paragraph
+    text: Over or under for a trapezoidal sum is settled by the bend of the graph.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-riemann-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/bent.svg
+    sha256: fbcd7a615cb1b9d3f76ee8a969b7c476ab568b0261e49b6162b9f9145f0e4c99
+    alt: Graph of f, made of four straight segments for x from 0 to 4.
+    long_description: The horizontal axis x runs from 0 to 4 and the vertical axis from 0 to 6. The graph of f is made of straight segments through the points (0, 1), (1, 5), (2, 3), (3, 1) and (4, 1).
+    caption: The graph of f.
+  - type: paragraph
+    text: By how much is \(\int_{0}^{4} f(x)\,dx\) greater than the trapezoidal sum with 2 equal subintervals?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0'
+      trap: trapezoid-mid
+      feedback: A trapezoidal sum is exact only if every corner of the graph is at an end of a subinterval. The corners at 1 and 3 are not.
+    - value: '3'
+      feedback: This counts what the first subinterval misses. In the second the sum is too large by 1.
+    - value: '-2'
+      feedback: This is the sum minus the integral.
+  explanation:
+  - type: paragraph
+    text: The sum uses the points at 0, 2 and 4 only.
+  - type: math-display
+    tex: \int_{0}^{4} f = 3 + 4 + 2 + 1 = 10, \quad T = 4 + 4 = 8
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s12
+- id: bc-u6-riemann-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/derivative.svg
+    sha256: 1d6ee72068942af32aeafe3594c3cac47b7ebd697a9a06c77f263f2921320ad1
+    alt: Graph of f prime, a falling curve above the x-axis, for x from 0 to 4.
+    long_description: The curve shown is the derivative of f, not f. It falls, less and less steeply, from (0, 4) through (1, 2) and (3, 1) to (4, 0.8), and it stays above the x-axis.
+    caption: The graph of f′, the derivative of f.
+  - type: paragraph
+    text: The graph of \(f'\) is shown. A trapezoidal sum with equal subintervals is taken for \(\int_{0}^{4} f(x)\,dx\).
+  - type: paragraph
+    text: Is the sum greater or less than the integral, and why?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Less, because \(f'\) is decreasing, so the graph of \(f\) is concave down.
+      feedback: Chords of a graph that bends downward lie below it.
+    - id: b
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: Greater, because \(f'\) is decreasing, so the graph of \(f\) is concave down.
+      feedback: The bend is right, but chords of a graph that bends downward lie below it.
+    - id: c
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: Greater, because \(f'\) is positive, so \(f\) is increasing.
+      feedback: Rising or falling settles the left and right sums, not the trapezoidal one.
+    - id: d
+      correct: false
+      trap: shape-rule
+      content:
+      - type: paragraph
+        text: Less, because \(f'\) is positive, so \(f\) is increasing.
+      feedback: The verdict happens to hold, but a rising graph can bend either way.
+  explanation:
+  - type: paragraph
+    text: \(f'\) falls, so \(f\) is concave down, and the trapezoidal sum is too small.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s13
+- id: bc-u6-riemann-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For \(\int_{0}^{12} f(x)\,dx\), the left Riemann sum with 4 equal subintervals is 30. Also \(f(0) = 5\) and \(f(12) = 9\).
+  - type: paragraph
+    text: What is the trapezoidal sum with the same subintervals?
+  answer:
+    kind: numeric
+    accept:
+    - '36'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '42'
+      trap: trapezoid-mid
+      feedback: This is the right sum. The trapezoidal sum is halfway from the left sum to it.
+    - value: '32'
+      trap: width
+      feedback: The difference of the end values is multiplied by the width, 3, before it is halved.
+    - value: '37'
+      feedback: This adds the average of the end values once. What changes is one end value for the other, times the width, halved.
+  explanation:
+  - type: paragraph
+    text: The right sum is the left sum plus \(3(9 - 5) = 12\), and the trapezoidal sum is the average of the two.
+  - type: math-display
+    tex: T = \frac{30 + 42}{2} = 36
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s14
+- id: bc-u6-riemann-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous and its graph is concave up. The table gives some of its values.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(1\)
+    - \(2\)
+    - \(3\)
+    - \(4\)
+    rows:
+    - - \(f(x)\)
+      - \(1\)
+      - \(2\)
+      - \(5\)
+      - \(10\)
+      - \(17\)
+  - type: paragraph
+    text: Let \(I = \int_{0}^{4} f(x)\,dx\). Which must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 24 < I < 28
+      feedback: The midpoint sum with 2 subintervals is 24 and the trapezoidal sum with 2 is 28.
+    - id: b
+      correct: false
+      trap: shape-rule
+      content:
+      - type: math-inline
+        tex: 28 < I < 44
+      feedback: For a graph that is concave up the trapezoidal sum, 28, is too large, not too small.
+    - id: c
+      correct: false
+      trap: shape-rule
+      content:
+      - type: math-inline
+        tex: 12 < I < 24
+      feedback: The midpoint sum, 24, is too small here, so it is not an upper bound.
+    - id: d
+      correct: false
+      trap: shape-rule
+      content:
+      - type: math-inline
+        tex: I < 24
+      feedback: The midpoint sum of a graph that is concave up is less than the integral.
+  explanation:
+  - type: paragraph
+    text: With 2 subintervals the midpoints are 1 and 3, so \(M = 2(2 + 10) = 24\). The points 0, 2 and 4 give \(T = 28\).
+  - type: paragraph
+    text: Concave up puts the integral between \(M\) and \(T\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s15
+- id: bc-u6-riemann-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For \(\int_{0}^{8} f(x)\,dx\), the midpoint sum with 2 equal subintervals is 14, and the trapezoidal sum with 4 equal subintervals is 18.
+  - type: paragraph
+    text: What is the trapezoidal sum with 2 equal subintervals?
+  answer:
+    kind: numeric
+    accept:
+    - '22'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      trap: trapezoid-mid
+      feedback: The trapezoidal sum with 4 is the average of the two sums with 2. Solve for the missing one.
+    - value: '32'
+      trap: trapezoid-mid
+      feedback: The sum with 4 is half of the two sums with 2 together, so they total 36, not 14 and 18.
+    - value: '4'
+      feedback: This subtracts the two sums given. Twice 18 is the total of the two sums with 2 subintervals.
+  explanation:
+  - type: paragraph
+    text: The 4 subintervals use the ends and the middles of the 2, so \(T_4\) is the average of \(T_2\) and \(M_2\).
+  - type: math-display
+    tex: 18 = \frac{T_2 + 14}{2} \Rightarrow T_2 = 22
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_riemann:s16

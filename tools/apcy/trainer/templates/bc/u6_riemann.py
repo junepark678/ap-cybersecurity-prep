@@ -12,8 +12,10 @@ that have the stated properties.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from fractions import Fraction
+from pathlib import Path
 from random import Random
 
 import mpmath
@@ -42,6 +44,7 @@ from apcy.trainer.templates.bc._u6 import (
 
 SKILL = "bc-u6-riemann"
 AUTHOR = "sonnet-5.6"
+_CONTENT = Path(__file__).resolve().parents[5] / "trainer" / "content" / "bc" / SKILL
 
 WIDTH = "width"
 SIDE = "which-end"
@@ -918,6 +921,191 @@ def _least_count(q) -> int:
     raise ValueError("no n is large enough")
 
 
+_HIDDEN = re.compile(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"')
+
+
+def _table_cells(q) -> tuple:
+    """(x values, f values) of the printed table."""
+    (printed,) = [block for block in q.stem if block["type"] == "table"]
+    return tuple(
+        [mpmath.mpf(re.search(r"-?\d+", cell)[0]) for cell in row[1:]]
+        for row in (printed["columns"], printed["rows"][0])
+    )
+
+
+def _one(names: list) -> str:
+    (name,) = names
+    return name
+
+
+def _value(content: list) -> str:
+    return content[0]["tex"]
+
+
+def _third_height(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"A midpoint sum with (\d+) equal subintervals is taken for "
+        r"\\\(\\int_\{(\d+)\}\^\{(\d+)\} f\(x\)\\,dx\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    n, a, b = map(int, said.groups())
+    read = []
+    _sum("midpoint", lambda x: read.append(x) or x, a, b, n)
+    return read[2]
+
+
+def _exact_sums(q) -> str:
+    """Every named pair against the sums of the printed line."""
+    line = mathread.read_expr(q.stem[0]["tex"].removeprefix("f(x) = "))
+    exact = mpmath.quad(lambda x: line(x=x), [1, 9])
+    kinds = ("left", "right", "midpoint", "trapezoidal")
+    right = {
+        kind for kind in kinds if mathread.close(_sum(kind, lambda x: line(x=x), 1, 9, 4), exact)
+    }
+    return _one(
+        [
+            name
+            for name, content in q.options.items()
+            if {kind for kind in kinds if kind in content[0]["text"].lower()} == right
+        ]
+    )
+
+
+def _rectangles(q) -> str:
+    """Which end the drawn tops meet the drawn curve at, and on which side the area lies."""
+    block = q.stem[0]
+    raw = (_CONTENT / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    svg = raw.decode()
+    points = re.search(r'<polyline class="curve" points="([^"]+)"', svg)[1].split()
+    curve = {float(x): float(y) for x, y in (point.split(",") for point in points)}
+
+    def height(at: float) -> float:
+        return curve[min(curve, key=lambda x: abs(x - at))]
+
+    ends, above = set(), set()
+    for found in _HIDDEN.findall(svg):
+        x, y, width, _ = map(float, found)
+        for side, at in (("left", x), ("right", x + width)):
+            if abs(height(at) - y) < 0.1:
+                ends.add(side)
+        middle = height(x + width / 2)
+        above.add("greater" if y < middle else "less")  # a smaller pixel row is higher
+    side, size = _one(list(ends)), _one(list(above))
+    wanted = f"A {side} sum that is {size} than the integral"
+    return _one([name for name, content in q.options.items() if content[0]["text"] == wanted])
+
+
+def _bent_side(q) -> str:
+    """f rebuilt from the drawn derivative: the sum against the integral, and the reason."""
+    block = q.stem[0]
+    raw = (_CONTENT / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    svg = raw.decode()
+    points = re.search(r'<polyline class="curve" points="([^"]+)"', svg)[1].split()
+    heights = [float(point.split(",")[1]) for point in points]  # a smaller pixel row is higher
+    falling = all(later > now for now, later in zip(heights, heights[1:]))
+    if not falling or "f prime" not in block["alt"]:
+        raise ValueError("a graph this does not know")
+    # f' falls, so f is concave down: try one such f.
+    exact = mpmath.quad(lambda x: 4 * mpmath.log(1 + x), [0, 4])
+    total = _sum("trapezoidal", lambda x: 4 * mpmath.log(1 + x), 0, 4, 4)
+    way = "Less" if total < exact else "Greater"
+    wanted = rf"{way}, because \(f'\) is decreasing, so the graph of \(f\) is concave down."
+    return _one([name for name, content in q.options.items() if content[0]["text"] == wanted])
+
+
+def _robot(q) -> mpmath.mpf:
+    minutes, speeds = _table_cells(q)
+    return sum((minutes[i + 1] - minutes[i]) * 60 * speeds[i] for i in range(3))
+
+
+def _possible(q) -> str:
+    """The one value between the two sums of a rising function."""
+    xs, ys = _table_cells(q)
+    low = sum((xs[i + 1] - xs[i]) * ys[i] for i in range(len(xs) - 1))
+    high = sum((xs[i + 1] - xs[i]) * ys[i + 1] for i in range(len(xs) - 1))
+    return _one([name for name, content in q.options.items() if low < int(_value(content)) < high])
+
+
+def _most_midpoints(q) -> mpmath.mpf:
+    xs, ys = _table_cells(q)
+    listed = dict(zip(xs, ys))
+    for n in range(20, 0, -1):
+        width = (xs[-1] - xs[0]) / n
+        middles = [xs[0] + width * (i + mpmath.mpf("0.5")) for i in range(n)]
+        if all(middle in listed for middle in middles):
+            return width * sum(listed[middle] for middle in middles)
+    raise ValueError("no midpoint sum fits the table")
+
+
+def _excess(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    exact = mpmath.quad(f, xs)
+    return exact - _sum("trapezoidal", f, xs[0], xs[-1], 2)
+
+
+def _from_left(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"For \\\(\\int_\{0\}\^\{(\d+)\} f\(x\)\\,dx\\\), the left Riemann sum with (\d+) equal "
+        r"subintervals is (\d+)\. Also \\\(f\(0\) = (\d+)\\\) and \\\(f\(\d+\) = (\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    b, n, left, first, last = map(mpmath.mpf, said.groups())
+    # A line with those ends, then moved in the middle until its left sum is the printed one.
+    width = b / n
+    inner = [first + (last - first) * i / n for i in range(1, int(n))]
+    inner[0] += left / width - first - sum(inner)
+    values = [first, *inner, last]
+    return sum(values[i] + values[i + 1] for i in range(int(n))) * width / 2
+
+
+def _bounds(q) -> str:
+    """Tries each interval on convex functions through the table's values."""
+    xs, ys = _table_cells(q)
+
+    def bent(extra):
+        """The chords of the table, pushed down between the points: convex for a small push."""
+
+        def f(x):
+            for i in range(len(xs) - 1):
+                if xs[i] <= x <= xs[i + 1]:
+                    s = x - xs[i]
+                    chord = ys[i] + (ys[i + 1] - ys[i]) * s
+                    return chord - extra * s * (1 - s)
+            raise ValueError("outside the table")
+
+        return f
+
+    totals = [mpmath.quad(bent(mpmath.mpf(n) / 10), xs) for n in (0, 1, 3, 5)]
+    totals.append(mpmath.quad(lambda x: x * x + 1, [0, 4]))
+    right = []
+    for name, content in q.options.items():
+        parts = [part.strip() for part in _value(content).split("<")]
+        low = -mpmath.inf if parts[0] == "I" else mpmath.mpf(parts[0])
+        high = mpmath.mpf(parts[-1])
+        if all(low < total < high for total in totals):
+            right.append(name)
+    return _one(right)
+
+
+def _coarse(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"For \\\(\\int_\{0\}\^\{8\} f\(x\)\\,dx\\\), the midpoint sum with 2 equal subintervals "
+        r"is (\d+), and the trapezoidal sum with 4 equal subintervals is (\d+)\.",
+        plain_text(q.stem[:1]),
+    )
+    middle, fine = map(mpmath.mpf, said.groups())
+    # One function that has both sums: v at the ends and the middle, m at the quarter points.
+    m = middle / 8
+    v = mpmath.findroot(
+        lambda v: _sum("trapezoidal", lambda x: m if int(x) % 4 else v, 0, 8, 4) - fine, 1
+    )
+    return _sum("trapezoidal", lambda x: m if int(x) % 4 else v, 0, 8, 2)
+
+
 CHECKS = {
     "s01": when_asked(
         r"What is the left Riemann sum with 4 equal subintervals for "
@@ -930,4 +1118,56 @@ CHECKS = {
         r"Left and right Riemann sums with \(n\) equal subintervals are taken for "
         r"\(\int_{0}^{4} f(x)\,dx\).",
     ),
+    "s05": when_asked(
+        r"At what value of \(x\) is its third height read? Give a fraction or a decimal.",
+        _third_height,
+    ),
+    "s06": when_asked(
+        r"Sums with 4 equal subintervals are taken for \(\int_{1}^{9} f(x)\,dx\). Which two of "
+        "them equal the integral exactly?",
+        _exact_sums,
+    ),
+    "s07": when_asked(
+        r"Which describes the sum of the areas of the four rectangles, as an estimate of "
+        r"\(\int_{0}^{8} f(x)\,dx\)?",
+        _rectangles,
+    ),
+    "s08": when_asked(
+        "Use a left Riemann sum with three subintervals to estimate the distance, in meters, that "
+        "the robot travels from minute 0 to minute 9.",
+        _robot,
+        r"A delivery robot's speed \(v(t)\), in meters per second, is recorded at times \(t\) in "
+        "minutes.",
+    ),
+    "s09": when_asked(
+        r"Which of these can be the value of \(\int_{0}^{6} f(x)\,dx\)?",
+        _possible,
+        r"The function \(f\) is continuous and strictly increasing. The table gives some of its "
+        "values.",
+    ),
+    "s10": when_asked(
+        "What is its value?",
+        _most_midpoints,
+        r"A midpoint sum for \(\int_{0}^{12} f(x)\,dx\) with equal subintervals is taken from "
+        "this table, with as many subintervals as the table allows.",
+    ),
+    "s12": when_asked(
+        r"By how much is \(\int_{0}^{4} f(x)\,dx\) greater than the trapezoidal sum with 2 equal "
+        "subintervals?",
+        _excess,
+    ),
+    "s13": when_asked(
+        "Is the sum greater or less than the integral, and why?",
+        _bent_side,
+        r"The graph of \(f'\) is shown. A trapezoidal sum with equal subintervals is taken for "
+        r"\(\int_{0}^{4} f(x)\,dx\).",
+    ),
+    "s14": when_asked("What is the trapezoidal sum with the same subintervals?", _from_left),
+    "s15": when_asked(
+        r"Let \(I = \int_{0}^{4} f(x)\,dx\). Which must be true?",
+        _bounds,
+        r"The function \(f\) is continuous and its graph is concave up. The table gives some of "
+        "its values.",
+    ),
+    "s16": when_asked("What is the trapezoidal sum with 2 equal subintervals?", _coarse),
 }

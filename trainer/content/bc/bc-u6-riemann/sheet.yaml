@@ -62,3 +62,108 @@ checks:
 - bc-u6-riemann-s01
 - bc-u6-riemann-s04
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A midpoint sum for \(\int_{1}^{10} f(x)\,dx\) uses 3 equal subintervals. At which values of \(x\) does it read \(f\)?
+  - type: paragraph
+    text: 1. \(1, 4, 7\)
+  - type: paragraph
+    text: 2. \(2.5, 5.5, 8.5\)
+  - type: paragraph
+    text: 3. \(4, 7, 10\)
+  - type: paragraph
+    text: 4. \(1.5, 4.5, 7.5\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Each subinterval is \(\frac{10 - 1}{3} = 3\) wide: 1 to 4, 4 to 7 and 7 to 10.'
+    why: The width comes from the interval, which does not start at 0.
+  - do:
+    - type: paragraph
+      text: 'Take the middle of each: 2.5, 5.5 and 8.5.'
+    why: The ends would give a left or a right sum.
+  answer:
+  - type: paragraph
+    text: 2. \(2.5, 5.5, 8.5\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Sand runs into a bin at \(r(t)\) kilograms per minute. A trapezoidal sum for \(\int_{0}^{6} r(t)\,dt\) comes to 90. What does 90 estimate?
+  - type: paragraph
+    text: 1. The average rate, in kilograms per minute, over the 6 minutes
+  - type: paragraph
+    text: 2. The rate, in kilograms per minute, at minute 6
+  - type: paragraph
+    text: 3. The mass of sand, in kilograms, in the bin at minute 6
+  - type: paragraph
+    text: 4. The mass of sand, in kilograms, that runs in during the 6 minutes
+  steps:
+  - do:
+    - type: paragraph
+      text: Each term is a rate times a time, so the sum is a mass.
+    why: Kilograms per minute times minutes leaves kilograms.
+  - do:
+    - type: paragraph
+      text: The integral is what runs in from minute 0 to minute 6.
+    why: The bin may have held sand before, which the integral does not count.
+  answer:
+  - type: paragraph
+    text: 4. The mass of sand, in kilograms, that runs in during the 6 minutes
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is increasing, \(f(1) = 3\) and \(f(7) = 15\). A right sum \(R\) with 6 equal subintervals estimates \(I = \int_{1}^{7} f(x)\,dx\). What is certain?
+  - type: paragraph
+    text: 1. \(0 < R - I < 12\)
+  - type: paragraph
+    text: 2. \(0 < R - I < 6\)
+  - type: paragraph
+    text: 3. \(0 < R - I < 2\)
+  - type: paragraph
+    text: 4. \(R - I = 12\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The integral lies between the left sum \(L\) and \(R\), so \(R - I\) is less than \(R - L\).
+    why: Only the two sums are under control; the graph between them is not.
+  - do:
+    - type: paragraph
+      text: \(R - L = 1 \cdot (15 - 3) = 12\).
+    why: All heights but the first and the last cancel.
+  - do:
+    - type: paragraph
+      text: Half of that would need the graph to be straight.
+    why: A graph can rise at once after each left end and use almost all of the gap.
+  answer:
+  - type: paragraph
+    text: 1. \(0 < R - I < 12\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Take \(f(x) = x^{2}\) with 4 equal subintervals of \([-2, 2]\). How do the left sum \(L\), the right sum \(R\) and \(I = \int_{-2}^{2} f(x)\,dx\) compare?
+  - type: paragraph
+    text: 1. \(L < I < R\)
+  - type: paragraph
+    text: 2. \(L = R < I\)
+  - type: paragraph
+    text: 3. \(L = R > I\)
+  - type: paragraph
+    text: 4. \(R < I < L\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f(-2) = f(2)\), so \(R - L = 0\).
+    why: The function falls and then rises, so the rule for a rising function does not apply.
+  - do:
+    - type: paragraph
+      text: With equal ends the trapezoidal sum equals both of them.
+    why: It is the average of the left and right sums.
+  - do:
+    - type: paragraph
+      text: The graph is concave up, so the trapezoidal sum is too large.
+    why: The bend settles the trapezoidal sum, and through it the other two here.
+  answer:
+  - type: paragraph
+    text: 3. \(L = R > I\)
