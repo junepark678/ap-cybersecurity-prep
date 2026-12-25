@@ -62,6 +62,7 @@
     },
     "label_every": { "type": "integer", "minimum": 1, "maximum": 10 },
     "scale": { "$ref": "#/$defs/num" },
+    "x_title": { "description": "The letter under the horizontal axis; x if absent.", "type": "string", "pattern": "^[a-z](?![\\s\\S])" },
     "describe": { "enum": ["vertices", "shape"] },
     "graphs": {
       "description": "One ADR 0004 expression per letter, using the full common x window as the domain.",

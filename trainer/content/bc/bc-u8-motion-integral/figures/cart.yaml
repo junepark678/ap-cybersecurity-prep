@@ -1,6 +1,7 @@
 schema_version: 1
 id: cart
 kind: function-graph
+x_title: t
 title: Velocity of a cart
 window:
   x:

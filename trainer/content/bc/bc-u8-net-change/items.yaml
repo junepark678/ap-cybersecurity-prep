@@ -95,7 +95,7 @@ items:
   stem:
   - type: figure
     src: figures/rates.svg
-    sha256: 73ab60238f9deefc35bc8f0136cf0cd3a050dfbf2d03eb01fb8432a807af68b1
+    sha256: 7ed892955b5073938cf80d0898414d3bb2b4e00bd1c1dbed981b883b317949f5
     alt: Graphs of a rate in and a rate out, made of line segments.
     long_description: The graph of r is drawn through the points (0, 5), (4, 5) and (8, 1), and the graph of s through (0, 1) and (8, 5), with straight segments.
     caption: The rate in, r(t), and the rate out, s(t), in liters per minute. The horizontal axis shows the time t.
@@ -277,7 +277,7 @@ items:
   stem:
   - type: figure
     src: figures/tank.svg
-    sha256: 74846a4fbd5163059da5c87067fe583032edda5f5716c8b6c9c608e310f5f88c
+    sha256: 4f8841f40077c4c006521430b57fe12136597b2b20dfdb3aa079e918416cf042
     alt: Graphs of a filling rate and a draining rate.
     long_description: The graph of r is drawn through the points (0, 1), (2, 5), (6, 5) and (8, 1), and s is the horizontal line at height 3.
     caption: The filling rate r(t) and the draining rate s(t), in liters per minute. The horizontal axis shows the time t.

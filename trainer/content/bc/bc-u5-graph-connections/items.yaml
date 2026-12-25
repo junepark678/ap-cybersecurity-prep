@@ -401,7 +401,7 @@ items:
   stem:
   - type: figure
     src: figures/three-curves.svg
-    sha256: ae33340a2d268e352bf250078edf7bc26cf50345ee8b3ff5b0051b57a5ff4eda
+    sha256: 87ad56615b64437ac40c8f76bbe51d560f1659b9fecbbe7b43bccdd3e138d97b
     alt: Three smooth curves labeled u, v and w.
     long_description: Curve u is shaped like a U with its low point at (0, −1), crossing the x-axis at −1 and 1. Curve v has a high point at (0, 0) and low points near (−1.7, −0.75) and (1.7, −0.75). Curve w rises to a high point near (−1, 0.67), falls through (0, 0) to a low point near (1, −0.67), and rises again.
     caption: The graphs u, v and w.

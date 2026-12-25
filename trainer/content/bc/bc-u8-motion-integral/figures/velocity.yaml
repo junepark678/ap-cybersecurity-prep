@@ -1,6 +1,7 @@
 schema_version: 1
 id: velocity
 kind: function-graph
+x_title: t
 title: Velocity of a particle
 window:
   x:

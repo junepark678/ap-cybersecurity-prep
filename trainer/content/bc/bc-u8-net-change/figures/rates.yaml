@@ -1,6 +1,7 @@
 schema_version: 1
 id: rates
 kind: function-graph
+x_title: t
 title: Rates in and out
 window:
   x:

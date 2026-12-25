@@ -20,7 +20,7 @@ curves:
   - 2.2
   label:
     text: u
-    x: '-2.15'
+    x: '-1.9'
     y: '3.3'
     anchor: start
 - id: v

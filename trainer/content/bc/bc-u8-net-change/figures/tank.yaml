@@ -1,6 +1,7 @@
 schema_version: 1
 id: tank
 kind: function-graph
+x_title: t
 title: Filling and draining
 window:
   x:

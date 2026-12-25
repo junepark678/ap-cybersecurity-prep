@@ -1,6 +1,7 @@
 schema_version: 1
 id: car
 kind: function-graph
+x_title: t
 title: Velocity of a toy car
 window:
   x:
