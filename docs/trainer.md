@@ -256,7 +256,7 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | --- | --- |
 | Looking at the folder… | Wait a moment. |
 | Progress stays on this device. | Sync is off. To turn it on, press **Choose folder**. |
-| Up to date. | Nothing. The folder has everything from this device. Whether the other device has it yet, Syncthing shows. |
+| Up to date. | Nothing. The folder has everything from this device. Syncthing shows whether your other devices have it yet. |
 | Up to date. Last answers from …: …. | The same as above. |
 | Your latest progress goes into the folder in a moment. | Wait a few seconds, with the app open. |
 | Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |

@@ -31,14 +31,14 @@ export const syncText = {
   apps: 'Syncthing is free. On Android, use Syncthing-Fork or BasicSync. The older app named only Syncthing is no longer maintained.',
   linux: [
     'Install Syncthing on this computer, and one of those apps on the phone. Start both.',
-    'Connect the two. On this computer, open `Actions` and `Show ID` in Syncthing. On the phone, add a device and scan the code. Then accept the phone on this computer.',
+    'Connect the two. On this computer, open Syncthing’s page in the browser, then `Actions` and `Show ID`. On the phone, add a device and scan the code. Then accept the phone on this computer.',
     'On this computer, make the folder `Documents/apcy-sync`. Add it in Syncthing and share it with the phone. On the phone, accept it and put it in `Documents/apcy-sync` there too.',
     'Set the folder to `Send & Receive` on both devices.',
     'Press Choose folder here and pick `apcy-sync`. Then do the same in this app on the phone.',
   ],
   android: [
     'Install one of those apps on this phone, and Syncthing on the computer. Start both.',
-    'Connect the two. On the computer, open `Actions` and `Show ID` in Syncthing. On this phone, add a device and scan the code. Then accept the phone on the computer.',
+    'Connect the two. On the computer, open Syncthing’s page in the browser, then `Actions` and `Show ID`. On this phone, add a device and scan the code. Then accept the phone on the computer.',
     'On the computer, make the folder `Documents/apcy-sync`. Add it in Syncthing and share it with the phone. On this phone, accept it and put it in `Documents/apcy-sync` too.',
     'Set the folder to `Send & Receive` on both devices.',
     'Press Choose folder here, open `Documents` and pick `apcy-sync`. Then do the same in this app on the computer.',
@@ -66,7 +66,7 @@ export const syncText = {
 
   // Sync, with a folder
   /** Under "Up to date". */
-  readyMeans: 'The folder has everything from this device. Whether your other devices have it yet, Syncthing shows.',
+  readyMeans: 'The folder has everything from this device. Syncthing shows whether your other devices have it yet.',
   hideDetails: 'Hide details',
   devices: 'Devices',
   thisDevice: 'This device',

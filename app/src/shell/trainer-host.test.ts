@@ -70,6 +70,19 @@ describe('the store', () => {
     }
   });
 
+  it('holds back the line about arrived progress on a device that has some of its own, also under a new id', async () => {
+    const native = app();
+    const answer = { type: 'answer' as const, set: 'ab'.repeat(16), n: 1, item: 'sat-rw-c-01-s01', rev: 1, skill: 'sat-rw-c-01', d: 'e' as const, kind: 'choice' as const, given: 'a', ok: true, ms: 1000, why: 'new' as const };
+    const backend = await openBackend(bank, native, storage()), { log } = backend;
+    expect(backend.arrivalSeen).toBe(false);
+    await log.append(answer);
+    // What the engine does when it finds another installation with the same id: a copy of this one, or a backup put back.
+    await log.rotateDevice();
+    expect(arrivedFrom(log.lines(), log.dev), 'the old id now looks like another device').toEqual(['Pixel']);
+    expect(backend.arrivalSeen).toBe(true);
+    expect((await openBackend(bank, native, storage())).arrivalSeen, 'at the next start').toBe(true);
+  });
+
   it('is the browser\'s storage in a browser, which has no sync', async () => {
     const values = new Map<string, string>();
     const backend = await openBackend(bank, null, storage(values));

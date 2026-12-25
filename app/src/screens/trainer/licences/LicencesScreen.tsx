@@ -1,4 +1,4 @@
-// Settings, Licences (#606): every package in the app, and the text of the one that is open.
+// Settings, Licences (#606): every package in the app, and the texts of those that are open.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
@@ -29,7 +29,6 @@ export function LicencesScreen({ licences, appImage, onBack }: {
   appImage: boolean; onBack: () => void;
 }) {
   const [groups, again] = useRead(licences.list);
-  const [open, setOpen] = useState<string | null>(null);
   return <SubPage title={licencesText.title} class="TrainerLicences" onBack={onBack}
     notice={groups === null ? <Notice action={trainerText.tryAgain} onAction={again}>{licencesText.failed}</Notice> : null}>
     <p>{licencesText.lead}</p>
@@ -37,24 +36,23 @@ export function LicencesScreen({ licences, appImage, onBack }: {
     {groups === undefined ? <p>{licencesText.opening}</p> : null}
     {groups?.map(({ id, packages }) => <section key={id} aria-labelledby={`licences-${id}`}>
       <h2 id={`licences-${id}`}>{licencesText[id]}</h2>
-      <ul class="TrainerList">{packages.map(found => {
-        const key = `${id} ${found.name} ${found.version}`;
-        return <Row key={key} found={found} open={open === key} onToggle={() => setOpen(open === key ? null : key)} texts={licences.texts} />;
-      })}</ul>
+      <ul class="TrainerList">{packages.map(found => <Row key={`${found.name} ${found.version}`} found={found} texts={licences.texts} />)}</ul>
     </section>)}
   </SubPage>;
 }
 
-function Row({ found, open, onToggle, texts }: { found: Package; open: boolean; onToggle: () => void; texts: LicenceSource['texts'] }) {
+/** Opening one closes no other: above the one that is pressed, that would move it away from under the finger. */
+function Row({ found, texts }: { found: Package; texts: LicenceSource['texts'] }) {
+  const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   return <li class="LicenceRow">
-    <button ref={button} type="button" class="LicenceRow__name" aria-expanded={open} onClick={onToggle}>
+    <button ref={button} type="button" class="LicenceRow__name" aria-expanded={open} onClick={() => setOpen(!open)}>
       <span>{found.name} <span class="LicenceRow__version">{found.version}</span></span>
       <span class="TrainerList__state">{found.licence}</span>
       <Icon icon={open ? 'chevron-up' : 'chevron-down'} />
     </button>
     {/* The text may be long, so the way back to its name stands at its end too. */}
-    {open ? <Text found={found} texts={texts} onClose={() => { button.current?.focus(); onToggle(); }} /> : null}
+    {open ? <Text found={found} texts={texts} onClose={() => { button.current?.focus(); setOpen(false); }} /> : null}
   </li>;
 }
 

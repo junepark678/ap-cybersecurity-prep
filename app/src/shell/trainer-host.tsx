@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -42,7 +42,7 @@ export interface TrainerBackend {
   /** The device the app runs on. None in a browser. */
   device?: DeviceHost;
   fold: FoldLearner;
-  /** Set once the line on Start about progress from other devices has had its day: it was here at launch, or was closed. */
+  /** Set once the line on Start about progress from other devices has had its day: there was progress at launch, some was made here, or the line was closed. */
   arrivalSeen?: boolean;
   clock(): number;
 }
@@ -66,10 +66,15 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
     if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
   }
   const clock = Date.now;
-  const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => ({
-    index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: arrivedFrom(log.lines(), log.dev).length > 0,
-    sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }),
-  });
+  const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => {
+    const backend: TrainerBackend = {
+      index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: hasProgress(log.lines()),
+      sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }),
+    };
+    // Kept from the first answer here on: a copied installation is given a new id, under which that answer is another device's.
+    log.subscribe(() => { backend.arrivalSeen ||= hasProgress(log.lines(), log.dev); });
+    return backend;
+  };
   if (!native) {
     const store = webPrivateStore(storage);
     return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() })));
@@ -85,7 +90,8 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   const report = bank && createReport({ log, index: bank.index, pack: bank.pack });
   const sync = openSyncSetup({ log, store, folder, platform, clock, createSync: options => createSync({ ...options, packs, report }) });
   const packsArrive = packs && (() => packsArrival(packs.looked, sync));
-  return { ...over(store, sync.log, bank, packsArrive), packs, sync, device };
+  // No copy: `over` goes on writing to the object it made.
+  return Object.assign(over(store, sync.log, bank, packsArrive), { packs, sync, device });
 }
 
 /** The longest that Continue waits for the pack of the question it is to put back. */

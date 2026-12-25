@@ -107,16 +107,28 @@ for (const platform of ['linux', 'android'] as const) {
   });
 }
 
-test('after a join Start names the devices whose progress arrived, until it is dismissed or a set begins', async ({ page, appUrl, shot }) => {
-  test.setTimeout(90_000);
+const line = fill(startText.arrived, { names: 'Laptop and Tablet' });
+async function joinFolder(page: Page, appUrl: string) {
   await page.setViewportSize({ width: 412, height: 915 });
   await first(page, appUrl, 'android', [LAPTOP, TABLET]);
   await expect(notice(page)).toBeEmpty();
   await button(page, new RegExp(`^${goalsText.elsewhere}`)).click();
   await button(page, syncText.chooseFolder).click();
   await button(page, syncText.useFolder).click();
-  const line = fill(startText.arrived, { names: 'Laptop and Tablet' });
   await expect(notice(page)).toContainText(line);
+}
+
+test('after a join Start names the devices whose progress arrived, and not again at the next start', async ({ page, appUrl }) => {
+  await joinFolder(page, appUrl);
+  await page.reload();
+  await expect(heading(page, trainerText.area)).toBeVisible();
+  await expect(page.locator('.TrainerStart')).toContainText('Words in Context');
+  await expect(notice(page)).toBeEmpty();
+});
+
+test('the line about arrived progress goes for good when it is dismissed', async ({ page, appUrl, shot }) => {
+  test.setTimeout(90_000);
+  await joinFolder(page, appUrl);
   await look(page, shot, 'joined');
   await button(page, startText.arrivedSeen).click();
   await expect(notice(page)).toBeEmpty();
@@ -213,8 +225,16 @@ for (const platform of ['linux', 'android'] as const) {
     await expect(words).toContainText('SIL OPEN FONT LICENSE');
     expect(asked).toEqual(['/licences/index.js', '/licences/texts.js']);
     if (platform === 'android') await look(page, shot, 'licence-open', () => name.evaluate(element => element.scrollIntoView()));
+    // A second text opens where its name stands: the long one above it stays.
+    const second = rows.filter({ hasText: 'Rust standard library' }), wasAt = await second.evaluate(element => { element.scrollIntoView({ block: 'center' }); return element.getBoundingClientRect().top; });
+    await second.click();
+    await expect(page.locator('.LicenceText')).toHaveCount(2);
+    await expect(page.locator('.LicenceText').last()).toContainText('Apache License');
+    expect(Math.abs(await second.evaluate(element => element.getBoundingClientRect().top) - wasAt)).toBeLessThan(1);
+    expect(await page.locator('.LicenceText').evaluateAll(all => all.map(element => element.clientHeight > innerHeight)), 'both are long').toEqual([true, true]);
+    if (platform === 'android') await look(page, shot, 'licences-two-open', () => second.evaluate(element => element.scrollIntoView({ block: 'center' })));
     await button(page, fill(licencesText.close, { name: 'Roboto Mono' })).click();
-    await expect(words).toHaveCount(0);
+    await expect(page.locator('.LicenceText')).toHaveCount(1);
     await expect(name).toBeFocused();
     await expect(name).toBeInViewport();
     await page.keyboard.press('Escape');

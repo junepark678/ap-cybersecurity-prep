@@ -14,6 +14,6 @@ export { LicencesScreen } from './licences/LicencesScreen';
 export { Goals } from './goals/Goals';
 export { isGoals, type GoalsPlace } from './goals/places';
 export { MOCK_PROGRAMS, unusedEvidence, usedMocks, type FinishedMock, type FinishedMocks } from './goals/mocks';
-export { arrivedFrom, isNew, Welcome, type Asked } from './welcome/Welcome';
+export { arrivedFrom, hasProgress, isNew, Welcome, type Asked } from './welcome/Welcome';
 export { JoinScreen } from './welcome/JoinScreen';
 export { outlook, startWords } from './start/plan';

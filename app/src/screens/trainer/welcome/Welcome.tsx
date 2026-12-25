@@ -21,12 +21,16 @@ const BEFORE = new Set(['device', 'prefs', 'evidence', 'sheet']);
 export const isNew = (lines: readonly Line[], state: LearnerState): boolean =>
   lines.every(({ type }) => BEFORE.has(type)) && !state.seen.size && !state.openSets.size && !state.recent.length;
 
+/** Whether `lines` hold any progress, or any that device `dev` made. */
+export const hasProgress = (lines: readonly Line[], dev?: string): boolean =>
+  lines.some(line => line.type !== 'device' && line.type !== 'prefs' && (dev === undefined || line.dev === dev));
+
 /**
  * The devices whose progress this one now has, while it has made none of its own: for the line on Start after a join.
  * Empty when nothing has arrived, or when there was something here before.
  */
 export function arrivedFrom(lines: readonly Line[], dev: string): string[] {
-  if (lines.some(line => line.dev === dev && line.type !== 'device' && line.type !== 'prefs')) return [];
+  if (hasProgress(lines, dev)) return [];
   const from = new Set(lines.filter(({ type }) => !BEFORE.has(type)).map(line => line.dev));
   return holdings(lines.filter(line => from.has(line.dev))).map(({ name }) => name ?? syncText.another);
 }
