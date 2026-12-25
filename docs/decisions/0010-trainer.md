@@ -133,16 +133,16 @@ a script refuses to sign with any other key. The app is left out of cloud backup
 
 Targets per skill [C37] (issues #545 to #556 and #561 to #563 are the batches to the first targets, #612 to #625 those to the raised ones):
 
-| Program | Skills | Hand-written per skill | Templates per skill | Sheets |
-|---|---:|---:|---:|---:|
-| Cybersecurity | 24 topics | 48, of which 3-4 are the existing drills | where procedural: 10 ported plus 5 new in total | 24 |
-| Calculus BC | 74 strands | 15 conceptual or graph questions | 1 with at least 2 levels (or 40 hand-written in all where a template is unnatural) | 74 |
-| SAT Math | 20 skills | 30 | 2 (two skills take 60 hand-written instead) | 20 |
-| SAT Reading and Writing | 10 skills | 120, and 150 in Words in Context | none | 10 |
-| **Total** | **128** | **4,150 or more** (85 of them drills) | **about 120**, giving about 11,000 variants | **128** |
+| Program | Skills | Hand-written per skill | Before a release holds the program | Templates per skill | Sheets |
+|---|---:|---:|---:|---:|---:|
+| Cybersecurity | 24 topics | 48, of which 3-4 are the existing drills | 14 | where procedural: 10 ported plus 5 new in total | 24 |
+| Calculus BC | 74 strands | 15 conceptual or graph questions | 3, or 11 without a template | 1 with at least 2 levels (or 40 hand-written in all where a template is unnatural) | 74 |
+| SAT Math | 20 skills | 30 | 5, or 10 without the templates | 2 (two skills take 60 hand-written instead) | 20 |
+| SAT Reading and Writing | 10 skills | 120, and 150 in Words in Context | 60 | none | 10 |
+| **Total** | **128** | **4,150 or more** (85 of them drills) | | **about 120**, giving about 11,000 variants | **128** |
 
 Every sheet holds six worked examples or more: one or two in `worked`, and in `more` at least one easy, one medium and two hard ones.
-`coverage` counts all of this, and `--require-full` fails while a skill is short. `check` does not, so batches can land one after another.
+`coverage` counts all of this, and `--require-full` fails while a skill is short. `check` does not, so batches can land one after another. Release builds run `coverage --require-release`, which fails while a skill of the released programs holds less than the fourth column says, or no sheet. That is the target as it was before C37, so a half-written program stays out and a release does not wait for the deeper pool.
 
 SAT Reading and Writing is the learner's first priority (user, 2026-12-25). Its questions cannot come from templates, so it gets the largest hand-written share and its batches run first.
 
@@ -608,7 +608,7 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C34 | A `prefs` record holds all the goals, and the latest one wins | It holds what changed, and the goals are all of them applied field by field | Of two devices that changed different goals before they met, one lost its change without a word: a date set on the phone undid the program switched off on the desktop. `v` stays 1: the app on `main` could write the old shape, but no released app did |
 | C35 | `evidence` holds `attempt, question, skill, d, ok`, and `d` is a level. Only a change to the fields raises `v` | It also holds `form` and `taken`, and `d` may be null. A new value in a closed list raises `v` as well | The `id` is made from attempt and question, so an evidence record can never be written again with more in it. Attempts do not sync, so `q07` of an attempt out of reach did not say which question it was, and a level that nobody knew stood as medium. `v` stays 1: the app on `main` could write the old shape, but no released app did |
 | C36 | Never-seen items of a level in the order of their hash | Those of a dropped pack before the built-in ones | A pack is written for a weak skill, so its questions should be met soon, and among the 40 variants of a template they could wait for weeks. Levels, spacing and no repeats stand |
-| C37 | 14 hand-written questions for each skill in Cybersecurity, 60 in SAT Reading and Writing, 5 in SAT Math (10 without templates) and 3 in Calculus BC (11). A sheet holds one or two worked examples | 48; 120, and 150 in Words in Context; 30 (60); and 15 (40). A sheet may also hold `more`, a list of worked examples with a level each, and six in all is the target. A Reading and Writing skill holds a quarter of its target at each level once it has reached it | The learner asked for a lot of material on every skill. A sheet stays a five-minute read, and whoever wants more finds it below. A pack without `more` stays valid |
+| C37 | 14 hand-written questions for each skill in Cybersecurity, 60 in SAT Reading and Writing, 5 in SAT Math (10 without templates) and 3 in Calculus BC (11). A sheet holds one or two worked examples | 48; 120, and 150 in Words in Context; 30 (60); and 15 (40). A sheet may also hold `more`, a list of worked examples with a level each, and six in all is the target. A Reading and Writing skill holds a quarter of its target at each level once it has reached it. A release needs what the targets were before (`--require-release`) | The learner asked for a lot of material on every skill. A sheet stays a five-minute read, and whoever wants more finds it below. A pack without `more` stays valid |
 
 **Known limits**
 

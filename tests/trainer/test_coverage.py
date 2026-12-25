@@ -80,6 +80,26 @@ def test_a_sheet_needs_worked_examples_at_each_level(tree: Tree) -> None:
     assert full == f"yes, worked examples 6; gap: {asks}"
 
 
+def test_a_skill_at_the_first_target_can_be_released_and_is_still_short(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(tree.root)
+    for skill, count in (("cy-1-1", 14), (SKILL, 10), ("bc-u3-chain", 11), ("sat-rw-c-01", 60)):
+        tree.write(skill, "sheet.yaml", {"worked": [{}]})
+        tree.items(skill, [make_item(skill, number) for number in range(1, count)])
+        assert cli.main(["coverage", skill, "--require-release"]) == 1
+        lacks = capsys.readouterr().err
+        assert f"{skill}: a release still needs " in lacks and "1 items" in lacks
+        tree.items(skill, [make_item(skill, number) for number in range(1, count + 1)])
+        assert cli.main(["coverage", skill, "--require-release"]) == 0
+        assert "0 of 1 skills are at their targets" in capsys.readouterr().out
+        assert cli.main(["coverage", skill, "--require-full"]) == 1
+        (tree.directory(skill) / "sheet.yaml").unlink()
+        capsys.readouterr()
+        assert cli.main(["coverage", skill, "--require-release"]) == 1
+        assert f"{skill}: a release still needs sheet" in capsys.readouterr().err
+
+
 def test_require_full_fails_on_a_gap(
     tree: Tree, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
