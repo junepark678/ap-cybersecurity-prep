@@ -1046,31 +1046,33 @@ items:
     est_seconds: 45
     tags: {lo: ["5.6.A"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "A dentist’s office has had a decoy file of invented card numbers on its server for a year, and staff also read the server’s log each week. The decoy has raised no alert. A test last week showed that its alert still arrives."}
+      - {type: paragraph, text: "A dentist’s office has had a decoy file of invented card numbers on its server for a year. It has raised no alert. A test last week showed that its alert still arrives, and the weekly log reading has turned up nothing odd all year."}
     stem:
-      - {type: paragraph, text: "What should the office do?"}
+      - {type: paragraph, text: "What should the office make of the quiet year?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Leave the decoy where it is; nothing about it needs fixing"}]
-          feedback: "Nobody should be opening a decoy, so a quiet one that still works is doing its job."
+          content: [{type: paragraph, text: "Nothing is wrong: a working decoy is expected to be quiet"}]
+          feedback: "The alert arrives when tested and nothing else points to an intruder, so the silence is what should happen."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Move the decoy into the folder that staff open each day"}]
-          feedback: "Staff would set it off in ordinary work, and its alerts would soon be ignored."
+          content: [{type: paragraph, text: "The decoy is likely broken, with a year gone and no visit"}]
+          feedback: "The test last week showed that the alert still arrives. A visit is not something a decoy is owed."
+          trap: odd-is-not-attack
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Drop the decoy and give the time to the weekly log reading"}]
-          feedback: "A decoy that nobody has touched is not a useless one. It costs little and would report the first visit."
+          content: [{type: paragraph, text: "No other file on the server was opened or copied that year"}]
+          feedback: "A decoy reports what happens to the decoy. It cannot speak for the other files."
+          trap: detector-blind-spot
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Replace it with a new decoy under a more tempting name"}]
-          feedback: "Quiet is no sign that the name has failed. Nothing shows that anyone has seen it and passed it by."
+          content: [{type: paragraph, text: "Intruders have spotted the decoy and are keeping clear of it"}]
+          feedback: "Nothing on the page shows that any intruder has been there to spot it."
     explanation:
-      - {type: paragraph, text: "Silence is the ordinary state of a decoy that nobody has a reason to open. It was tested, so there is nothing to mend."}
+      - {type: paragraph, text: "A decoy is a file that nobody has a reason to open, so silence is its ordinary state. A test shows whether the silence could be a fault."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1511,7 +1513,7 @@ items:
     passage:
       - {type: paragraph, text: "A museum put a decoy file named payroll_backup on its server and emailed the staff about it, so that nobody would open it by mistake."}
     stem:
-      - {type: paragraph, text: "Whom is the decoy now unlikely to catch?"}
+      - {type: paragraph, text: "Whom will the decoy now most likely miss?"}
     answer:
       kind: choice
       order: shuffle
