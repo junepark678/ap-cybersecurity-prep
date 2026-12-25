@@ -10,6 +10,9 @@
 
   /* Settings. The switch is a choice and not the page's action, so it takes the soft fill and never the accent. */
   .TrainerList > .Program { display: block; padding: 3px 0; }
+  /* On the first page the words come first, so the list closes itself. */
+  .Trainer .Program__ask { margin-bottom: 11px; color: var(--trainer-ink-quiet); }
+  .TrainerList:last-child > .Program:last-child { border-bottom: 1px solid var(--trainer-rule); }
   .Program__switch { display: flex; align-items: center; justify-content: space-between; gap: var(--trainer-space-2); min-height: var(--trainer-touch); cursor: pointer; }
   .Switch { flex: none; position: relative; width: 52px; height: 32px; margin: 0; appearance: none; border: 2px solid var(--trainer-edge-ink); border-radius: 16px;
     background: var(--colour-page); cursor: inherit; }
@@ -18,6 +21,7 @@
   .Switch:checked::before { top: 2px; left: 22px; width: 24px; height: 24px; background: var(--colour-accent); }
   .Program__exam { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-bottom: 8px; color: var(--trainer-ink-quiet); }
   .Program__exam > :first-child { margin-right: auto; }
+  .Program__date { display: flex; align-items: center; gap: 4px; }
   .Program__exam .TrainerList__state { flex-basis: 100%; text-align: right; }
   .Program__exam input, .OwnDevice input { min-height: var(--trainer-touch); padding: 0 12px; border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small);
     background: var(--colour-page); color: var(--colour-ink); }
