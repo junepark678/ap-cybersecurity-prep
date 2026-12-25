@@ -162,8 +162,8 @@ it('releases the Trainer alone only with all the group packs, and checks the fin
   expect(run.status, run.stderr).toBe(0);
   expect(run.stdout).toContain('Trainer bank 23 packs');
   expect(readFileSync(join(dist, 'licences/index.js'), 'utf8')).toContain('{"name":"a-crate","version":"1.0.0","licence":"MIT","texts":');
-  // The version is in the page, and is no development build's.
-  expect(readFileSync(join(dist, 'app.js'), 'utf8')).toMatch(/0\.1\.0(?:-\d+ \([0-9a-f]{7}\)| \(unknown build\))/);
+  // The version in the page names the commit.
+  expect(readFileSync(join(dist, 'app.js'), 'utf8')).toMatch(/0\.1\.0-\d+ \([0-9a-f]{7}\)/);
   expect(list(join(dist, 'trainer/packs'))).toHaveLength(23);
   expectNoMockContent(dist);
 
