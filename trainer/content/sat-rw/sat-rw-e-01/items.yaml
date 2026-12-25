@@ -2895,7 +2895,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A bicycle ticket is free, but each train has only six spaces for bicycles, and none of them can be reserved."}], feedback: "This is a real risk, yet it misses the rule that shuts the bicycle out of the trains arriving near 9.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Your bicycle ticket will be free, and there are six spaces for bicycles on each train of the railway."}], feedback: "It sounds as if nothing stands in the way.", trap: wrong-point}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Folding bicycles, unlike full-size ones, may be taken even on the trains that arrive just before 9 o’clock."}], feedback: "It tells what another kind of bicycle may do and leaves this rider without a plan.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Folding bicycles may be taken on any train, and that includes those that arrive just before 9 o’clock."}], feedback: "It tells what another kind of bicycle may do and says nothing about this rider’s.", trap: wrong-point}
       - {id: d, correct: true, content: [{type: paragraph, text: "Take a train that gets in before 7, because your bicycle is barred from those arriving from then until 9:30."}], feedback: "It works out from the rule what the rider has to do to arrive in time."}
   explanation: [{type: paragraph, text: "With a 9 o’clock deadline, every useful train before 9 that arrives from 7 on is closed to the bicycle, so only an earlier arrival will do."}]
   origin: {kind: authored, author: sonnet-5.6}
