@@ -1,0 +1,247 @@
+schema_version: 1
+skill: sat-rw-e-01
+items:
+- id: sat-rw-e-01-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Honeybees live in colonies that can hold tens of thousands of workers."}
+  - {type: paragraph, text: "• In a honeybee colony, a queen lays the eggs and the workers gather food for the young."}
+  - {type: paragraph, text: "• A mason bee is a kind of solitary bee."}
+  - {type: paragraph, text: "• A female mason bee builds her own nest, stocks it with food and lays her eggs in it."}
+  - {type: paragraph, text: "• Both honeybees and mason bees pollinate fruit trees."}
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference between honeybees and mason bees. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Although they live differently, honeybees and mason bees are alike in that both pollinate fruit trees."}], feedback: "Both bees are named, but the sentence passes over how they differ and stresses something they share."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "In a honeybee colony, laying eggs and gathering food fall to different bees, but a female mason bee does both herself."}], feedback: "This sets shared work against work done alone, and “but” marks the two as different."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A female mason bee builds her own nest, stocks that nest with food and then lays her eggs inside it."}], feedback: "All of this is in the notes, but with no honeybee in the sentence there is nothing for the mason bee to differ from."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A honeybee colony, which can hold tens of thousands of workers, relies on a queen to lay the eggs."}], feedback: "The size of the colony sounds distinctive, but a reader is told nothing about mason bees to set it against."}
+  explanation: [{type: paragraph, text: "A difference needs both bees and a point on which they part. The notes give one in who does the work: many members of a honeybee colony, or a single female mason bee."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A desire path is a trail that forms when people keep walking where no path has been provided."}
+  - {type: paragraph, text: "• Desire paths often cut across corners."}
+  - {type: paragraph, text: "• Some landscape designers wait a year before paving a new site, to see where such trails form."}
+  - {type: paragraph, text: "• At one college, students walking from the library to the bus stop wore a diagonal trail across a lawn."}
+  - {type: paragraph, text: "• The college later paved that trail."}
+  stem: [{type: paragraph, text: "The student wants to give an example of a desire path. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A desire path is a trail that forms when people keep walking over ground where no path has been provided."}], feedback: "This defines the term. A definition says what counts as a desire path without pointing to any one of them."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Some landscape designers, for example, wait a full year before they pave a new site in order to see where desire paths form."}], feedback: "The words “for example” are tempting, but what follows them is an example of a design practice, not of a trail."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "One desire path was the diagonal trail that students walking to a bus stop wore across a college lawn."}], feedback: "This names one particular trail, made by walkers where none had been provided."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Desire paths often cut across corners, and some designers hold off on paving until they can see them."}], feedback: "This speaks of desire paths in general. No particular trail appears in it."}
+  explanation: [{type: paragraph, text: "An example is a single case of the thing. Only the trail across the college lawn is one; the other notes used here define the term or describe what is usual."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A lichen is a partnership between a fungus and an alga or a cyanobacterium."}
+  - {type: paragraph, text: "• The alga or cyanobacterium makes food from sunlight."}
+  - {type: paragraph, text: "• Lichens grow on rocks, bark and bare soil."}
+  - {type: paragraph, text: "• Many lichens grow only a few millimeters a year."}
+  - {type: paragraph, text: "• Scientists sometimes use the size of lichens to estimate how long a rock surface has been exposed."}
+  stem: [{type: paragraph, text: "The student wants to introduce lichens to an audience that has never heard of them. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A lichen, which may grow on rock, bark or soil, is a fungus in partnership with an organism that makes food from sunlight."}], feedback: "A newcomer learns what a lichen is and where one might be seen."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Because many lichens grow only a few millimeters a year, scientists can use their size to estimate how long a rock has been exposed."}], feedback: "This is a striking use of lichens, but it talks about them as if the audience already knew what they were."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Many lichens, on rocks, bark or bare soil alike, grow by only a few millimeters in a whole year."}], feedback: "This describes how lichens behave and never says what kind of thing they are."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Scientists who want to know how long a rock surface has been exposed sometimes turn to lichens."}], feedback: "A newcomer would finish this sentence still not knowing whether a lichen is a tool, a mineral or a living thing."}
+  explanation: [{type: paragraph, text: "People meeting a subject for the first time need to be told what it is before what it does or what it is good for. One sentence supplies that."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• An unglazed clay jar lets water seep slowly through its walls to the outside."}
+  - {type: paragraph, text: "• As that water evaporates, it cools the jar and whatever is inside."}
+  - {type: paragraph, text: "• A glazed jar does not let water through and cools its contents far less."}
+  - {type: paragraph, text: "• People sweat to lose heat."}
+  - {type: paragraph, text: "• Sweat cools the skin as it evaporates."}
+  - {type: paragraph, text: "• Dogs lose much of their heat by panting."}
+  stem: [{type: paragraph, text: "The student wants to emphasize what an unglazed clay jar and a sweating person have in common. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Unlike a glazed jar, an unglazed clay jar lets water seep through its walls, where it can evaporate and cool the contents."}], feedback: "This compares two jars and brings out how they differ. The sweating person is missing."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A sweating person and a panting dog have something in common, since each has a way of losing heat."}], feedback: "This finds a likeness, but between a person and a dog; the jar has dropped out."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Sweat cools a person’s skin, but the water that seeps from an unglazed jar cools what is stored inside."}], feedback: "Both halves involve cooling, yet “but” turns the sentence toward a difference in what gets cooled."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "An unglazed jar and a sweating person are both cooled as water evaporates from an outer surface."}], feedback: "The word “both” ties the jar and the person to one shared process."}
+  explanation: [{type: paragraph, text: "The notes on the jar and the notes on sweating meet at one point: evaporating water carries heat away from a surface. A sentence about what the two share has to state that point for both."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Many callers to a city’s service line hang up before anyone answers."}
+  - {type: paragraph, text: "• A researcher wanted to know whether telling callers their place in line would change this."}
+  - {type: paragraph, text: "• For eight weeks, each call was assigned at random to hear either the caller’s place in line or music alone."}
+  - {type: paragraph, text: "• The average wait was the same for the two groups."}
+  - {type: paragraph, text: "• Of the callers told their place, 22 percent hung up; of those who heard music alone, 35 percent did."}
+  stem: [{type: paragraph, text: "The student wants to present the main finding of the study. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A researcher assigned calls at random for eight weeks to learn whether telling callers their place in line matters."}], feedback: "This gives the question and the method, and stops before saying what was learned."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The study looked into a problem at a city’s service line, where many callers hang up before anyone answers."}], feedback: "This is the background that led to the study, known before any call was assigned."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Though average waits were equal, callers told their place in line hung up less often than those who heard music."}], feedback: "This reports how the two groups differed on the question the researcher asked."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "On average, the callers who were told their place in line waited just as long as the callers who heard music alone."}], feedback: "It sounds like a result, but equal waits only make the comparison fair. The sentence says nothing about who hung up."}
+  explanation: [{type: paragraph, text: "The study asked whether hearing one’s place in line changes hanging up. Its finding is the gap between 22 and 35 percent, with waiting time the same for both groups."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Many pine cones open in dry weather and close in wet weather."}
+  - {type: paragraph, text: "• The movement happens even in cones that are dead."}
+  - {type: paragraph, text: "• Each scale of a cone has an outer layer and an inner layer."}
+  - {type: paragraph, text: "• The fibers in the two layers run in different directions."}
+  - {type: paragraph, text: "• As a scale dries, its outer layer shrinks more than its inner layer, which bends the scale outward."}
+  - {type: paragraph, text: "• Open scales release seeds into dry air, where the seeds can travel farther."}
+  stem: [{type: paragraph, text: "The student wants to explain how a pine cone’s scales open. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "As a scale dries, its outer layer shrinks more than its inner one, and the difference bends the scale outward."}], feedback: "This gives the chain of events that moves the scale: drying, unequal shrinking, bending."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A pine cone’s scales open in dry weather and close in wet weather, and they do so even when the cone is dead."}], feedback: "This tells when the scales open and shows that no living process is needed, but not what moves them."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "By opening when the air is dry, a pine cone’s scales let seeds out at a time when the seeds can travel farther."}], feedback: "This explains what opening is good for. “How” asks what makes the scale move."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Each scale of a pine cone is built of an outer and an inner layer, and the fibers in the two run in different directions."}], feedback: "The structure matters, but the sentence stops at the parts and never says that anything shrinks or bends."}
+  explanation: [{type: paragraph, text: "To explain how something happens is to give its mechanism. Here the outer layer shrinks more than the inner one as it dries, and the scale is pulled into a bend."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A team of ecologists wanted to estimate how far thrushes carry the seeds of berries they eat."}
+  - {type: paragraph, text: "• The team fed captive thrushes berries mixed with small, harmless plastic beads and timed how long the beads took to pass through."}
+  - {type: paragraph, text: "• The team then fitted wild thrushes with tags that recorded their positions every few minutes."}
+  - {type: paragraph, text: "• Combining the two sets of measurements, the team estimated where seeds would be dropped."}
+  - {type: paragraph, text: "• Most seeds were estimated to land more than 100 meters from the parent plant."}
+  stem: [{type: paragraph, text: "The student wants to describe the method the team used to estimate how far thrushes carry seeds. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Using its method, the team estimated that most of the seeds thrushes eat are carried more than 100 meters from the parent plant."}], feedback: "This is what the method produced. The words about method are there, but no step is described."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "The team combined the time beads took to pass through captive thrushes with records of where wild thrushes went."}], feedback: "Both measurements are here, along with the step that joins them into an estimate."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To estimate how far seeds are carried, the team studied thrushes, birds that eat berries and later drop the seeds."}], feedback: "This restates the aim and names the bird, without saying what was done with it."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The plastic beads that the team fed to captive thrushes were small, harmless and mixed in with berries."}], feedback: "This dwells on one detail of the feeding and leaves out what was timed and how distance was worked out."}
+  explanation: [{type: paragraph, text: "An estimate of distance needed two things, how long a seed stays in the bird and where the bird goes in that time. The description of the method has to include both."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Delia Morrow is a sculptor known for large works made of salvaged wood."}
+  - {type: paragraph, text: "• Her early pieces used timbers from demolished barns."}
+  - {type: paragraph, text: "• Low Water (2019) is one of her installations."}
+  - {type: paragraph, text: "• It consists of about 400 old oars hung from a ceiling, their blades all at one height."}
+  - {type: paragraph, text: "• Visitors walk beneath the blades and look up at them as if at the surface of a river."}
+  stem: [{type: paragraph, text: "The student wants to introduce Low Water to an audience already familiar with Morrow. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Delia Morrow, a sculptor known for large works made of salvaged wood, is the artist behind Low Water, a 2019 installation of oars."}], feedback: "This does name the work, but half of it explains who Morrow is, which this audience already knows, and the work itself gets only a few words."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Familiar to many for her large works in salvaged wood, Morrow built her early pieces from the timbers of demolished barns."}], feedback: "The word “familiar” echoes the goal, but the sentence is about Morrow’s early career and never reaches Low Water."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Morrow’s Low Water (2019) hangs some 400 oars with their blades level, so that visitors below seem to gaze up at a river’s surface."}], feedback: "An audience that knows Morrow needs only her name, so the sentence can spend itself on what the new work is and does."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In Low Water, Morrow returns to the barn timbers of her early pieces, hanging them so that visitors look up as if at a river."}], feedback: "This links the work to what the audience may know, but the installation is made of oars, not barn timbers."}
+  explanation: [{type: paragraph, text: "“Already familiar with Morrow” settles what to leave out: her introduction. The goal is then served by describing the installation itself, its 400 oars and what a visitor sees."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A regional archive holds about 90,000 glass photographic plates."}
+  - {type: paragraph, text: "• Staff began scanning the plates at the start of 2011."}
+  - {type: paragraph, text: "• By the end of 2017, they had scanned about 1,200."}
+  - {type: paragraph, text: "• In 2018 the archive bought a second scanner."}
+  - {type: paragraph, text: "• By the end of 2024, the total number scanned had reached about 4,500."}
+  - {type: paragraph, text: "• Each plate is cleaned and scanned by hand, since glass can crack."}
+  stem: [{type: paragraph, text: "The student wants to emphasize that the pace of scanning has increased. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "By the end of 2024, the archive’s staff had scanned about 4,500 plates in all, far more than the 1,200 they had scanned by the end of 2017."}], feedback: "The total is much larger, but a running total grows even when work goes no faster. No rate is compared."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The archive bought a second scanner in 2018, and by the end of 2024 its staff had scanned about 4,500 of its roughly 90,000 plates."}], feedback: "A second scanner suggests faster work, but the sentence gives no earlier figure to show that the pace changed."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The pace of scanning is limited by the need to clean each of the archive’s plates and scan it by hand, since glass can crack."}], feedback: "This mentions pace and explains why it is slow, without saying that it has changed."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Staff scanned about 3,300 plates in the seven years from 2018 through 2024, nearly three times as many as in the seven years before."}], feedback: "Two periods of equal length are set side by side, so the larger number can only mean faster work."}
+  explanation: [{type: paragraph, text: "Pace is an amount per unit of time. Taking 1,200 from 4,500 leaves 3,300 plates for 2018 to 2024, against 1,200 in the equally long stretch from 2011 to 2017."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A study tested whether an app helps secondary students learn vocabulary."}
+  - {type: paragraph, text: "• Students decided for themselves whether to use the app."}
+  - {type: paragraph, text: "• Those who did not use it served as the comparison group."}
+  - {type: paragraph, text: "• All the students took a vocabulary test before and after the study period."}
+  - {type: paragraph, text: "• App users improved more on the test than the comparison group did."}
+  - {type: paragraph, text: "• The app had no measurable effect on reading speed."}
+  stem: [{type: paragraph, text: "The student wants to point out a limitation of the study’s design. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Because students chose whether to use the app, the two groups may have differed in more ways than app use."}], feedback: "This names a weakness in how the groups were formed, which puts the cause of the improvement in doubt."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Although app users improved more on the vocabulary test, the app had no measurable effect on their reading speed."}], feedback: "This is a limit on what the app did. The goal asks about a weakness in how the study was set up."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The study’s design had every student take a vocabulary test both before and after the study period."}], feedback: "This describes part of the design, and testing twice is a strength rather than a limitation."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The study compared students who used the app with students who did not, and the app users improved more."}], feedback: "Two groups are mentioned, but nothing says how they were formed or why the comparison might mislead."}
+  explanation: [{type: paragraph, text: "A design limitation is something about the setup that weakens the conclusion. Students sorted themselves into groups, so those who picked the app might, for instance, have been keener learners to begin with."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
