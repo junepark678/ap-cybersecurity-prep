@@ -113,3 +113,98 @@ def access(q: Printed):
     # A table of who the caller is: the first row that is true decides.
     table = ((caller == owner, 0), (group in groups, 1), (True, 2))
     return _triplet(rights[next(index for applies, index in table if applies)])
+
+
+POLICY = (
+    r".+ gives each account the most that any of its groups allows, and edit includes read\. A "
+    r"deny row for any one of its groups blocks that folder\. With no row there is no access\."
+)
+WORTH = {"read": {"read"}, "edit": {"read", "edit"}}
+
+
+def _policy(q: Printed):
+    """The accounts' groups, the rule rows and the sentences after the policy."""
+    intro, *tail = [block["text"] for block in q.stem if block["type"] == "paragraph"]
+    if not re.fullmatch(POLICY, intro):
+        raise ValueError("unknown rule for combining groups")
+    accounts, rules = [block for block in q.stem if block["type"] == "table"]
+    if accounts["columns"] != ["Account", "Groups"] or rules["columns"] != [
+        "Group",
+        "Folder",
+        "Access",
+    ]:
+        raise ValueError("unknown tables")
+    members = {who: set(held.split(", ")) for who, held in accounts["rows"]}
+    rows = {(group, folder): word for group, folder, word in rules["rows"]}
+    if len(members) != len(accounts["rows"]) or len(rows) != len(rules["rows"]):
+        raise ValueError("an account or a row is listed twice")
+    if set(rows.values()) - {"read", "edit", "deny"}:
+        raise ValueError("unknown access word")
+    return members, rows, tail
+
+
+def _may(rows: dict, groups: set, folder: str) -> set:
+    """The rights left after adding up every allowing row and striking out on a deny."""
+    words = [word for (group, at), word in rows.items() if group in groups and at == folder]
+    if "deny" in words:
+        return set()
+    return set().union(*(WORTH[word] for word in words))
+
+
+def _all(rows: dict, groups: set) -> set:
+    return {(folder, right) for _, folder in rows for right in _may(rows, groups, folder)}
+
+
+def _claimed(word: str) -> set:
+    return {"no access": set(), "read": {"read"}, "edit": {"read", "edit"}}[word]
+
+
+def groups(q: Printed) -> list[str]:
+    members, rows, tail = _policy(q)
+    said, question = tail
+    options = [(identifier, plain_text(content)) for identifier, content in q.options]
+    if question == "Which of these accounts can edit it?":
+        folder = re.fullmatch(r"The folder in question is (\w+)\.", said)[1]
+        if {words for _, words in options} - set(members):
+            raise ValueError("an option is not a listed account")
+        return [i for i, who in options if "edit" in _may(rows, members[who], folder)]
+    if question.startswith("Which line gives that account's access"):
+        asked = r"Work out what (\w+) gets in (\w+) and in (\w+)"
+        if question == "Which line gives that account's access?":
+            who, first, second = re.fullmatch(rf"{asked}\.", said).groups()
+            held = members[who]
+        elif question == "Which line gives that account's access after the change?":
+            added, group, who, first, second = re.fullmatch(
+                rf"(\w+) is then added to (\w+)\. {asked} after that\.", said
+            ).groups()
+            if added != who or group in members[who] or group not in {g for g, _ in rows}:
+                raise ValueError("the change does not fit the tables")
+            held = members[who] | {group}
+        else:
+            raise ValueError(f"unknown question: {question}")
+        right = []
+        for identifier, words in options:
+            word = "(no access|read|edit)"
+            a, b = re.fullmatch(rf"{first}: {word}\. {second}: {word}\.", words).groups()
+            if _claimed(a) == _may(rows, held, first) and _claimed(b) == _may(rows, held, second):
+                right.append(identifier)
+        return right
+    if question != "Which group should the account join?":
+        raise ValueError(f"unknown question: {question}")
+    ((who, held),) = members.items()
+    folder = re.fullmatch(
+        rf"{who} needs to read (\w+)\. Nothing else about the account's access may change\.", said
+    )[1]
+    if (folder, "read") in _all(rows, held):
+        raise ValueError("the account reads it already")
+    goal = _all(rows, held) | {(folder, "read")}
+    listed = {group for group, _ in rows}
+    works = []
+    for identifier, words in options:
+        if words == "No single group does that":
+            continue
+        if words not in listed or words in held:
+            raise ValueError(f"not a group to join: {words}")
+        if _all(rows, held | {words}) == goal:
+            works.append(identifier)
+    return works or [i for i, words in options if words == "No single group does that"]
