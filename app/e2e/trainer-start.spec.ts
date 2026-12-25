@@ -139,6 +139,24 @@ test('the length is a choice of one, by pointer or keyboard, and is saved with t
   await expect(length(page, 10)).toBeChecked();
 });
 
+test('a change that arrives just as Start appears is on it', async ({ page, appUrl }) => {
+  await openTrainer(page, appUrl, 'three-due-two-weak');
+  await tab(page, trainerText.skills).click();
+  await tab(page, trainerText.start).evaluate(element => new Promise<void>(done => {
+    // Runs right after Start is in the page, before the browser draws it.
+    new MutationObserver((_, watch) => {
+      if (!document.querySelector('.TrainerStart')) return;
+      watch.disconnect();
+      const { log } = window.trainer!;
+      const programs = { on: true, exam: null };
+      void log.append({ type: 'prefs', programs: { cy: programs, bc: programs, 'sat-rw': programs, 'sat-math': programs }, minutes: 20, stars: [] });
+      done();
+    }).observe(document.body, { childList: true, subtree: true });
+    (element as HTMLElement).click();
+  }));
+  await expect(length(page, 20)).toBeChecked();
+});
+
 test('an interrupted set continues with one tap, and one left open on the phone is not offered', async ({ page, appUrl }) => {
   await openTrainer(page, appUrl, 'interrupted');
   await button(page, 'Continue, 4 done').click();

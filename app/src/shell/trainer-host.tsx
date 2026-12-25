@@ -8,7 +8,7 @@ import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createSetController, type SetController } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, Prefs, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -104,9 +104,18 @@ function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: 
   const { log, fold, clock } = backend;
   const [version, setVersion] = useState(0);
   const [now, setNow] = useState(clock);
-  useEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
+  // Before the first paint: a change just after it must not be missed.
+  useLayoutEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
   useEffect(() => { const tick = setInterval(() => setNow(clock()), NOW_TICK_MS); return () => clearInterval(tick); }, [clock]);
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
+
+  // The controller also counts the draft's time, which the log does not hold.
+  const [open, setOpen] = useState<OpenSet | null | undefined>(undefined);
+  useLayoutEffect(() => {
+    let here = true;
+    void sets.resumable().catch(() => null).then(found => { if (here) setOpen(found); });
+    return () => { here = false; };
+  }, [sets, version, now]);
 
   // The choice holds for this visit even if it could not be saved.
   const [chosen, setChosen] = useState<number | null>(null);
@@ -120,21 +129,21 @@ function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: 
     const prefs: Prefs = { ...state.prefs, minutes: value };
     log.append({ type: 'prefs', ...prefs }).catch(() => setFailed('lengthFailed'));
   }
-  /** Opens the set that `begin` puts on screen. One at a time, so a second tap opens nothing twice. */
-  async function open(begin: () => Promise<boolean>) {
+  /** Opens the set that `opening` puts on screen. One at a time, so a second tap opens nothing twice. */
+  async function begin(opening: () => Promise<boolean>) {
     if (starting.current) return;
     starting.current = true;
     setFailed(null);
-    const begun = await begin().catch(() => false);
+    const begun = await opening().catch(() => false);
     starting.current = false;
     if (begun) nav.go('set'); else setFailed('startFailed');
   }
   // An answer that could not be saved is tried once more first: no set starts over it.
-  const start = () => open(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
+  const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
   // A set with nothing left to ask ends as it is continued, and the set screen says so.
-  const resume = () => open(async () => await sets.resume() || sets.view().phase === 'ended');
+  const resume = () => begin(async () => await sets.resume() || sets.view().phase === 'ended');
 
-  return <StartScreen state={state} index={index} device={log.dev} now={now} minutes={minutes}
+  return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes}
     notice={failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={start}>{startText[failed]}</Notice> : <SyncNotice sync={backend.sync ?? null} clock={clock} onOpen={() => nav.go('sync')} />}
     onMinutes={choose} onStart={() => { void start(); }} onContinue={() => { void resume(); }} onSettings={() => nav.go('settings')} />;
 }

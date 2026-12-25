@@ -25,7 +25,6 @@ export interface Outlook {
 
 export const SET_MINUTES = [2, 5, 10, 20] as const;
 const DAY = 86_400_000;
-const RESUME_WITHIN = DAY / 2;
 /** The ladder of section 3.8, in days. */
 const LADDER = [0, 1, 3, 7, 14, 30, 60] as const;
 
@@ -78,12 +77,6 @@ export function startWords({ due, weak, fresh, stretch }: Outlook, minutes: numb
   if (holds === null) return null;
   const action = fill(startText.start, { minutes });
   return { action, holds, name: `${action}: ${holds}` };
-}
-
-/** The set this device can continue: its own, touched in the last 12 hours. */
-export function resumable(state: LearnerState, device: string, now: number): OpenSet | null {
-  const open = state.openSets.get(device);
-  return open && now - open.lastT <= RESUME_WITHIN ? open : null;
 }
 
 export function resumeWords({ done }: OpenSet): ActionWords {
