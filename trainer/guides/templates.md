@@ -1,47 +1,60 @@
 # Writing a template
 
-Read [the README](../README.md), [your program guide](other-programs.md), ADR 0010 section 3.4 and the top of `tools/apcy/trainer/template.py`, which holds a complete module. Worked templates: `templates/bc/u3_chain.py` (formulas) and `templates/cy/topic_3_4.py` with `cy/solvers/topic_3_4.py` (tables), both under `tools/apcy/trainer/`.
+Read [the README](../README.md), [your program guide](other-programs.md), ADR 0010 section 3.4 and `tools/apcy/trainer/template.py`'s top. Examples under `tools/apcy/trainer/templates/`: `bc/u3_chain.py` (formulas, tables), `cy/topic_3_4.py` with `cy/solvers/topic_3_4.py`. For SAT: `tests/trainer/samples/sat_math/linear_equation.py`.
 
-## Is it natural?
+## Forms first
 
-Yes when the answer follows from the printed facts by a procedure, and the draw changes what the student has to work out. No when the point is a judgement, when variants would differ in names, or when a solver could only repeat `draw`. A mixed skill is normal: template the procedure and write by hand what it cannot ask (a table, a graph, a justification, a placement).
+List the exam's forms of the skill and give each to a template or a hand-written item, at least two in each level. No form has only one status or sign. Look for a rule that answers a whole level without the mathematics.
 
-The module is `tools/apcy/trainer/templates/<bc|cy|sat_math>/<module>.py`, with `SKILL` and `TEMPLATES`. Nothing registers it. Set `author` to your model.
+Template a form when a procedure gets the answer from the printed facts and the draw changes the work. Write judgements by hand, and what a solver could only check by repeating `draw`. Scope comes from the issue, not the specification.
+
+The module is `templates/<bc|cy|sat_math>/<module>.py` (`u3_chain`, `m_a_04`), with `SKILL` and `TEMPLATES`; nothing registers it. On `Template`, set `author` to your model, `est_seconds` (one number, or one per level) and, in Cybersecurity, `lo=("3.4.B",)` and `code="2.C"`: without them `check` refuses every variant.
 
 ## `draw`
 
-- Use only `rng`. Draw what matters first (which kind of case, which class of answer), then the numbers, or one answer fills the level.
-- Give each level a different demand, not bigger numbers. Chain rule: one layer of a line, one layer of a polynomial, three layers.
-- Set `identity` to what is asked, so that changed names do not count as a new question.
-- Where the draw holds fewer than 40 different questions, set `count`, a number or one per level. Never pad.
-- Raise `Reject` for an ambiguous or trivial draw.
-- Scenarios must be true to a professional. Firewall packets use real port and protocol pairs; a file someone runs is a script, not a PDF.
+- Use only `rng`. Draw what matters first (kind of case, class of answer), then numbers, or one answer fills a level.
+- Each level makes a different demand, relative to the skill: not bigger numbers or a changed constant.
+- Levels, and draws within a level, may ask different kinds of question, choice or typed. Each different question line costs one blind solve.
+- That line is the last paragraph. Keep drawn words and names out: "How many were sold at $8 each?"
+- Set `identity`, what is asked, wherever options are drawn. Where a level holds fewer than 40 different questions, set `count`. Never pad.
+- Raise `Reject` for an ambiguous or trivial draw. It redraws everything, so a family picked at random that rejects often nearly vanishes: loop inside the family.
+- Scenarios must be true to a professional: real port and protocol pairs; a file someone runs is a script, not a PDF.
 
-## Distractors
+## Answers
 
-Name each mistake, write its feedback, and compute the option by making that mistake. Then read the four options without the stem, for every family you draw.
+Choices: `distract.choices(key, mistakes, why=..., rng=rng)`, each mistake `(value, feedback, trap)`. It drops one equal to the key or to another. Without `rng` it takes the first three.
 
-- One-slip options all resemble the key, which is then the majority in each feature. Offer the key, slip one, slip two and both: each feature appears twice.
-- In mathematics the right answer is often the longest, with the largest number. Add slips that lengthen or enlarge (the product rule on a composition, a factor counted twice), and measure how often "take the longest" wins over your variants. In the chain rule pilot it won on 82% of hard variants before this and 55% after, where chance is 25%.
-- A slip that prints as nonsense (`2x/x`) is an option nobody takes. Drop it for that family.
-- Two slips can give the same value in another form, or for one unlucky number. The engine fails the variant; it does not redraw. Compare and `Reject` in `draw`.
-- A trap id must be on the skill's sheet.
+Typed: `Numeric(key, distract.near(key, mistakes), entry="sat")`, or `Short(key, format, near)`.
+
+Work the question as a student would and make the mistake there. A value taken from the generator's own formula can belong to a route nobody takes, and its feedback is then untrue. Read every kind of feedback against that route.
+
+Leave out slips nobody makes or that print as nonsense (`2x/x`). A rare one gets lost: decide before drawing the numbers that this variant shows it. Trap ids come from the skill's sheet.
+
+Where two mistakes give one value in two forms, the engine fails the variant without redrawing: compare and `Reject`.
+
+## The key's shape
+
+In each level and the whole template, the longest option, the shortest, the one with the largest number outside exponents and the one most like the others may each be the key at most n/4 + 3·√(3n)/4 times: 18 of 40, 44 of 120.
+
+Given more than three mistakes and `rng`, `choices` picks three to meet this, so each family needs honest mistakes longer and shorter than the key, with and without a larger number. In maths the key tends to be longest: look for slips that add a term or factor. Options that each change one part of the key leave it most like the rest. If no honest pool passes, ask for a typed answer.
+
+Measure each form alone, also for guesses such as "the sum of two others": averages hide them.
 
 ## `solve`
 
-It sees only the print: stem, passage, options, format. It must reach the key another way and must not import what made it. Differentiate numerically when `draw` used rules; walk the printed rows when `draw` used a helper.
+It sees only `q.stem`, `q.passage`, `q.options` (pairs of id and blocks) and `q.format_hint`. It imports nothing that made them and takes another route: numerical derivatives where `draw` used rules.
 
-Wherever several values or forms could answer, judge every option. Words, formulas and tables: return the list of ids that are right, and the engine demands exactly the key. Do not compute one string and look for it. Numbers may be returned as values. A `solve` that reads words needs a pattern that fails on anything unexpected.
+It refuses what it does not understand: an unknown question line, a line that is not linear, a second solution. Where several forms could answer, judge every option and return the ids that are right; the engine demands exactly the key. Numbers may be returned as values. A read formula raises `ReadError` outside its domain: catch it around the evaluation and count that option wrong. `mathread.read_equation` returns two sides; pass each `.exact()` only its own variables.
 
 ## Printing maths
 
-Build TeX with `mathwrite` (`term`, `power`, `polynomial`), which avoids `1x`, `+ -3` and `x^1`. Join like powers: a student writes `x^5`, not `x^2 x^3`. Put a bracketed factor before a function, `(3 + \sin 2x)^2 \cos 2x`: after one it reads as its argument, and `mathread` refuses it. Use one level of fraction. Cancel what cancels. Check that every option, not only the key, is defined where the solver evaluates it, or that a failure there means "not this one".
+Build TeX with `mathwrite` (`term`, `power`, `polynomial`), which avoids `1x`, `+ -3` and `x^1`. Join like powers (`x^5`, not `x^2 x^3`) and bracket no single term. Put a bracketed factor before a function, `(3 + \sin 2x)^2 \cos 2x`: after one it reads as its argument, and `mathread` refuses it. Use one level of fraction.
 
-## The question line, forms and solves
+Explanations show this variant's working, true for every kind of key.
 
-The last paragraph of the stem is the question. Keep drawn words and names out of it: one blind solve is asked for each level and each different question line (numbers aside). A verb drawn into that line makes three forms of one level. The chain rule template costs 3 solves; a permissions template that draws read, write or execute costs 3 for one level.
+## Hand-written items and sheet
 
-Explanations vary with the key too. A sentence that is true of an attack was once printed under "no sign of these attacks". Read one variant of every kind of key.
+For a computable hand-written answer, set `check: {kind: machine, hook: "sat_math.m_a_04:s05"}` with `CHECKS = {"s05": fn}`. `fn(q)` returns the value or option id (`q.options` is a dict here); it needs no blind solve. Template options and near values count toward a trap's three links. A calculation's worked example shows where each trap bites.
 
 ## Look, then check
 
@@ -49,21 +62,22 @@ Explanations vary with the key too. A sentence that is true of an attack was onc
 uv run python -c 'from apcy.trainer import template as t
 b = t.build("bc-u3-chain", cache=None, processes=1)
 print(*b.failures[:10], sep="\n")
-for i in b.variants["bc-u3-chain"][:6]:
-    print(t.plain_text(i["stem"]), [(o["correct"], t.plain_text(o["content"])) for o in i["answer"].get("options", [])])'
+for level in ("easy", "medium", "hard"):
+    for i in [i for i in b.variants["bc-u3-chain"] if i["difficulty"] == level][:5]:
+        print(t.plain_text(i["stem"]), [(o["correct"], t.plain_text(o["content"])) for o in i["answer"].get("options", [])])'
 uv run apcy trainer check <skill>
 ```
 
-Read at least five variants of each level, then all of one level's options down the page.
+Then read a level's options down the page.
 
 ## Solve, rule, lock
 
-1. `uv run apcy trainer solve-sheet <skill> -o <tmp>/solve.yaml` lists one variant per level and question line, with the hand-written items. A model of another line solves it; `record-solve` takes the answers.
-2. Rule on each disagreement as the README says. If the template was wrong, fix it and solve again: a row binds to the printed question and the key.
-3. `uv run apcy trainer lock <skill>` comes last. It pins version, count and digest, and `check` then refuses silent changes.
+1. `uv run apcy trainer solve-sheet <skill> -o <tmp>/solve.yaml` lists the hand-written items and one variant per level and question line. A model of another line solves it; `record-solve` takes the answers.
+2. Rule on disagreements as the README says. A row binds to the printed question and key.
+3. `uv run apcy trainer lock <skill>` comes last; `check` then refuses silent changes.
 
-Until the lock is on `main`, keep `version` 1 and lock again after a change. Afterwards any change in output needs a higher `version` and new solves.
+Until the lock is on `main`, keep `version` 1 and relock after changes. Afterwards changed output needs a higher `version` and new solves.
 
 ## Cost
 
-Measured on the chain rule pilot (sonnet-5.6, shared and busy machine): the template, 120 variants, about 3 minutes from first line to clean build, including three rounds of fixes; about 8k output tokens and 25k read, estimated from file sizes. With 3 hand-written questions, a graph and the sheet: 8 minutes. Ten firewall questions, a sheet and a script tracing their lists: 4 minutes. `check` for one skill: 6 seconds. Blind solving, review and fixes are not in these figures and have cost more than writing.
+A template took 3 minutes and about 35k tokens to a clean build, a whole skill 8 to 14 minutes (busy machines). Solving, review and fixes cost more.
