@@ -1,0 +1,19 @@
+schema_version: 1
+id: ball
+kind: scatterplot
+scale: 8
+title: Height of a launched ball
+x_label: Time (tenths of a second)
+y_label: Height (decimeters)
+x: {min: 0, max: 8, step: 1}
+y: {min: 0, max: 36, step: 2}
+points:
+  - {x: 0, y: 0}
+  - {x: 1, y: 14}
+  - {x: 2, y: 24}
+  - {x: 3, y: 30}
+  - {x: 4, y: 32}
+  - {x: 5, y: 30}
+  - {x: 6, y: 24}
+  - {x: 7, y: 14}
+  - {x: 8, y: 0}

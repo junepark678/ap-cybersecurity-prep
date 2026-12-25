@@ -24,6 +24,7 @@ from apcy.trainer.template import (
     Printed,
     Reject,
     Template,
+    formulas,
     math,
     paragraph,
     plain_text,
@@ -437,13 +438,13 @@ def _scaled(rng: Random) -> Draft:
         (
             slope * steps_of_x,
             f"This is the change in y, which counts in units of {y_size:,}.",
-            "units-scaled",
+            "per-step",
         ),
         (
             slope * count,
             f"{count:,} was put in as x. One unit of x is {x_size:,} {noun}, and y counts in "
             f"units of {y_size:,}.",
-            "units-scaled",
+            "per-step",
         ),
         (
             (base + slope * steps_of_x) * y_size,
@@ -453,7 +454,7 @@ def _scaled(rng: Random) -> Draft:
         (
             slope * count * y_size,
             f"{count:,} {noun} is {_n(steps_of_x)} units of x, not {count:,} units.",
-            "units-scaled",
+            "per-step",
         ),
     ]
     return Draft(
@@ -1090,6 +1091,186 @@ def solve_models(q: Printed):
         return _solve_input(story, question)
     return _solve_exp_value(story, question)
 
+
+# -- checks of the hand-written questions ------------------------------------------
+
+
+def _plot(q) -> tuple[list[tuple[int, int]], tuple | None]:
+    """The points and the two points of the line, read from the figure's description."""
+    text = q.stem[0]["long_description"]
+    listed, _, line = text.partition("The line of best fit passes through ")
+    pairs = [(int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", listed)]
+    ends = [(int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", line)]
+    return pairs, tuple(ends) if ends else None
+
+
+def _line(ends) -> tuple[Fraction, Fraction]:
+    (x0, y0), (x1, y1) = ends
+    slope = Fraction(y1 - y0, x1 - x0)
+    return slope, y0 - slope * x0
+
+
+def _asked(q, question: str):
+    return _match(question, plain_text(q.stem[-1:]))
+
+
+def _option(q, test) -> str:
+    (found,) = [ident for ident, content in q.options.items() if test(content)]
+    return found
+
+
+def _predicted(q) -> Fraction:
+    """s01: the line through the two described points, at the asked hour."""
+    hours = _asked(
+        q,
+        r"According to the line of best fit, what test score is predicted for a student who "
+        r"studied N hours\?",
+    )[1]
+    slope, start = _line(_plot(q)[1])
+    return slope * int(hours) + start
+
+
+def _meaning(q) -> str:
+    """s02: each statement is tried against the line."""
+    slope, start = map(
+        _f,
+        _match(
+            r"For the players of a team, a line of best fit is \\\(y = ([\d.]+)x \+ (\d+)\\\), "
+            r"where \\\(x\\\) is the number of hours a player practiced and \\\(y\\\) is the "
+            r"number of free throws the player made out of 50\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    _asked(q, r"Which statement best describes what the 1\.5 means\?")
+
+    def true(content) -> bool:
+        text = plain_text(content)
+        if found := re.fullmatch(
+            r"Each additional hour of practice goes with about ([\d.]+) more free throws made\.",
+            text,
+        ):
+            return _f(found[1]) == (start + slope * 4) - (start + slope * 3)
+        if found := re.fullmatch(
+            r"A player who did not practice is predicted to make about ([\d.]+) free throws\.", text
+        ):
+            return _f(found[1]) == start
+        if re.fullmatch(
+            r"Every player who practices one more hour makes exactly [\d.]+ more free throws\.",
+            text,
+        ):
+            return False  # a fitted line says nothing exact about one player
+        raise ValueError(f"unknown statement: {text!r}")
+
+    return _option(q, true)
+
+
+def _fit(q) -> str:
+    """s03: the equation that takes the line's two points."""
+    _asked(
+        q,
+        r"Which equation best describes the line of best fit, where \\\(x\\\) is the time in weeks "
+        r"and \\\(y\\\) is the height in centimeters\?",
+    )
+    ends = _plot(q)[1]
+
+    def through(content) -> bool:
+        expr = mathread.read_expr(formulas(content)[0].removeprefix("y = "))
+        return all(expr.exact(x=Fraction(x)) == y for x, y in ends)
+
+    return _option(q, through)
+
+
+def _above(q) -> Fraction:
+    """s04: every point is compared with the line."""
+    _asked(q, r"How many of the data points lie above the line of best fit\?")
+    points, ends = _plot(q)
+    slope, start = _line(ends)
+    return Fraction(sum(1 for x, y in points if y > slope * x + start))
+
+
+def _difference(q) -> Fraction:
+    """s05: the point at the asked hour, less the line there."""
+    hours = int(
+        _asked(
+            q,
+            r"For the student who studied N hours, what is the actual score minus the score "
+            r"predicted by the line\?",
+        )[1]
+    )
+    points, ends = _plot(q)
+    slope, start = _line(ends)
+    (actual,) = [y for x, y in points if x == hours]
+    return actual - (slope * hours + start)
+
+
+def _curve(q) -> str:
+    """s06: the equation that takes every point."""
+    _asked(
+        q,
+        r"Which equation best models the data, where \\\(x\\\) is the time in tenths of a second "
+        r"and \\\(y\\\) is the height in decimeters\?",
+    )
+    points = _plot(q)[0]
+
+    def through(content) -> bool:
+        expr = mathread.read_expr(formulas(content)[0].removeprefix("y = "))
+        return all(expr.exact(x=Fraction(x)) == y for x, y in points)
+
+    return _option(q, through)
+
+
+def _off_line(q) -> Fraction:
+    """s07: the line is carried from its two points to the asked x."""
+    x0, y0, x1, y1, at, actual = map(
+        int,
+        _match(
+            r"A line of best fit passes through the points \(N, N\) and \(N, N\)\. In the data, "
+            r"the value at \\\(x = N\\\) is N\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    asked = _asked(
+        q,
+        r"What is the actual value minus the value predicted by the line at \\\(x = N\\\)\?",
+    )
+    if int(asked[1]) != at:
+        raise ValueError("another x")
+    slope, start = _line(((x0, y0), (x1, y1)))
+    return actual - (start + slope * at)
+
+
+def _sales(q) -> Fraction:
+    """s08: the line at both years, in dollars."""
+    since, x0, y0, x1, y1 = map(
+        int,
+        _match(
+            r"For a small company, a line of best fit gives yearly sales \\\(y\\\), in thousands "
+            r"of dollars, against \\\(x\\\), the number of years after N\. The line passes through "
+            r"\(N, N\) and \(N, N\)\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    first, second = map(
+        int,
+        _asked(
+            q,
+            r"According to the line, by how many dollars do yearly sales increase from N to N\?",
+        ).groups(),
+    )
+    slope, start = _line(((x0, y0), (x1, y1)))
+    return (start + slope * (second - since)) * 1000 - (start + slope * (first - since)) * 1000
+
+
+CHECKS = {
+    "s01": _predicted,
+    "s02": _meaning,
+    "s03": _fit,
+    "s04": _above,
+    "s05": _difference,
+    "s06": _curve,
+    "s07": _off_line,
+    "s08": _sales,
+}
 
 TEMPLATES = [
     Template(

@@ -1,0 +1,203 @@
+schema_version: 1
+skill: sat-m-pda-04
+items:
+  - id: sat-m-pda-04-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/study.svg
+        sha256: b4633d10de4d3573c42a1dc310f990ddd29b82d1dc51dda487661a04fb9d3070
+        alt: 'Scatterplot of test score against hours studied, with a line of best fit.'
+        long_description: 'The points are (1, 55), (2, 50), (3, 65), (4, 60), (5, 75), (6, 70), (7, 70), (8, 90) and (9, 85). The line of best fit passes through (0, 45) and (10, 95).'
+      - {type: paragraph, text: 'According to the line of best fit, what test score is predicted for a student who studied 7 hours?'}
+    answer:
+      kind: numeric
+      accept: ['80']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '70', feedback: 'This is the score of the student at 7 hours in the data. The question asks what the line predicts.'}
+        - {value: '35', trap: start-and-rate, feedback: 'This takes 5 points for each hour and leaves out the score the line starts at.'}
+        - {value: '75', feedback: 'This is the line at 6 hours.'}
+    explanation:
+      - {type: paragraph, text: 'Go up from 7 hours to the dashed line and read across: 80.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s01'}
+  - id: sat-m-pda-04-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'For the players of a team, a line of best fit is \(y = 1.5x + 22\), where \(x\) is the number of hours a player practiced and \(y\) is the number of free throws the player made out of 50.'}
+      - {type: paragraph, text: 'Which statement best describes what the 1.5 means?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Each additional hour of practice goes with about 1.5 more free throws made.'}], feedback: '1.5 is the slope: the change in the predicted number for each hour.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'A player who did not practice is predicted to make about 1.5 free throws.'}], trap: start-and-rate, feedback: 'That is the value at 0 hours, which is 22.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Each additional hour of practice goes with about 22 more free throws made.'}], trap: start-and-rate, feedback: '22 is the value at 0 hours. It is added once, not for each hour.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Every player who practices one more hour makes exactly 1.5 more free throws.'}], feedback: 'A line of best fit gives a trend. Single players differ from it, and 1.5 of a free throw cannot be made.'}
+    explanation:
+      - {type: paragraph, text: 'The slope is the change in the predicted value for one more unit of x.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s02'}
+  - id: sat-m-pda-04-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/seedlings.svg
+        sha256: e90646565bca556c623393cf2e4a9e080ca06a44d22d76eee776090d287074f6
+        alt: 'Scatterplot of the height of a bean plant against time, with a line of best fit.'
+        long_description: 'Time runs from 0 to 8 weeks and height from 0 to 40 centimeters. The points are (1, 8), (2, 12), (3, 16), (4, 20), (5, 20), (6, 28) and (7, 36). The line of best fit passes through (0, 4) and (8, 36).'
+      - {type: paragraph, text: 'Which equation best describes the line of best fit, where \(x\) is the time in weeks and \(y\) is the height in centimeters?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'y = 4x + 4'}], feedback: 'The line starts at 4 and rises 4 centimeters in each week.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'y = 8x + 4'}], trap: start-and-rate, feedback: '8 is the height at the first data point. The line rises only 4 in each week.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'y = 4x + 8'}], trap: start-and-rate, feedback: '8 is the height at 1 week. The line meets 0 weeks at 4.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'y = 8x + 8'}], trap: start-and-rate, feedback: 'This line starts at 8 and rises 8 a week, far above the points.'}
+    explanation:
+      - {type: paragraph, text: 'The line passes through (0, 4) and (8, 36), so it rises 32 centimeters in 8 weeks.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s03'}
+  - id: sat-m-pda-04-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/cars.svg
+        sha256: 563b09ece4c6b24d8cf4e952f3605e1a3ecfa246ad32ed198b2ccb8e610dd902
+        alt: 'Scatterplot of the price of used scooters against their age, with a line of best fit.'
+        long_description: 'Age runs from 0 to 8 years and price from 0 to 26 hundred dollars. The points are (1, 24), (2, 18), (3, 18), (4, 18), (5, 12), (6, 14) and (7, 8). The line of best fit passes through (0, 24) and (8, 8).'
+      - {type: paragraph, text: 'How many of the data points lie above the line of best fit?'}
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '4', feedback: 'The point at 3 years lies on the line, not above it.'}
+        - {value: '7', feedback: '7 is the number of all the points.'}
+    explanation:
+      - {type: paragraph, text: 'The points at 1, 4 and 6 years are above the line. The one at 3 years is on it, and the other three are below.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s04'}
+  - id: sat-m-pda-04-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/study.svg
+        sha256: b4633d10de4d3573c42a1dc310f990ddd29b82d1dc51dda487661a04fb9d3070
+        alt: 'Scatterplot of test score against hours studied, with a line of best fit.'
+        long_description: 'The points are (1, 55), (2, 50), (3, 65), (4, 60), (5, 75), (6, 70), (7, 70), (8, 90) and (9, 85). The line of best fit passes through (0, 45) and (10, 95).'
+      - {type: paragraph, text: 'For the student who studied 6 hours, what is the actual score minus the score predicted by the line?'}
+    answer:
+      kind: numeric
+      accept: ['-5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '5', trap: direction, feedback: 'This is predicted minus actual. The actual score is below the line, so the difference is negative.'}
+        - {value: '75', feedback: '75 is the predicted score. Subtract it from the actual score of 70.'}
+        - {value: '70', feedback: '70 is the actual score. Subtract the predicted 75 from it.'}
+    explanation:
+      - {type: paragraph, text: 'The point is at 70 and the line is at 75:'}
+      - {type: math-display, tex: '70 - 75 = -5'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s05'}
+  - id: sat-m-pda-04-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/ball.svg
+        sha256: 59b631a4b7d39a69942f0367d3eac6cb5ebb5f0adff2338e1462b009b563e608
+        alt: 'Scatterplot of the height of a launched ball against time.'
+        long_description: 'Time runs from 0 to 8 tenths of a second and height from 0 to 36 decimeters. The points are (0, 0), (1, 14), (2, 24), (3, 30), (4, 32), (5, 30), (6, 24), (7, 14) and (8, 0).'
+      - {type: paragraph, text: 'Which equation best models the data, where \(x\) is the time in tenths of a second and \(y\) is the height in decimeters?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'y = -2(x - 4)^2 + 32'}], feedback: 'The points rise to 32 at x = 4 and fall again, and this gives 0 at x = 0.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'y = 2(x - 4)^2 + 32'}], trap: direction, feedback: 'A positive number before the square makes the curve open upward, with its lowest point at 32.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'y = -2(x + 4)^2 + 32'}], trap: direction, feedback: 'This has its highest point at x = -4, not at x = 4.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'y = -2(x - 32)^2 + 4'}], feedback: 'The two numbers of the highest point are exchanged.'}
+    explanation:
+      - {type: paragraph, text: 'The highest point is (4, 32), and the curve opens downward.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s06'}
+  - id: sat-m-pda-04-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A line of best fit passes through the points (2, 15) and (10, 39). In the data, the value at \(x = 14\) is 49.'}
+      - {type: paragraph, text: 'What is the actual value minus the value predicted by the line at \(x = 14\)?'}
+    answer:
+      kind: numeric
+      accept: ['-2']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2', trap: direction, feedback: 'This is predicted minus actual. The data value is below the line.'}
+        - {value: '10', feedback: '39 is the value of the line at x = 10. The line keeps rising up to x = 14.'}
+        - {value: '-17', trap: start-and-rate, feedback: 'This uses y = 3x + 24. Put x = 2 into the line and it must give 15.'}
+    explanation:
+      - {type: paragraph, text: 'The slope is 24 ÷ 8 = 3, so at x = 14 the line is 4 · 3 = 12 above 39, which is 51:'}
+      - {type: math-display, tex: '49 - 51 = -2'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s07'}
+  - id: sat-m-pda-04-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'For a small company, a line of best fit gives yearly sales \(y\), in thousands of dollars, against \(x\), the number of years after 2015. The line passes through (0, 40) and (8, 76).'}
+      - {type: paragraph, text: 'According to the line, by how many dollars do yearly sales increase from 2018 to 2023?'}
+    answer:
+      kind: numeric
+      accept: ['22500']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '45/2', trap: per-step, feedback: 'This is the increase in thousands of dollars. The question asks for dollars.'}
+        - {value: '4500', trap: per-step, feedback: 'This is the increase for one year, in dollars. From 2018 to 2023 is 5 years.'}
+        - {value: '36000', feedback: 'This is the increase over the 8 years of the two points, from 2015 to 2023.'}
+    explanation:
+      - {type: paragraph, text: 'The line rises 36 in 8 years, 4.5 a year. From 2018 to 2023 is 5 years:'}
+      - {type: math-display, tex: '4.5 \cdot 5 \cdot 1000 = 22{,}500'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_04:s08'}
