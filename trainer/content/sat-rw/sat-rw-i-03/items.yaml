@@ -1,0 +1,226 @@
+schema_version: 1
+skill: sat-rw-i-03
+items:
+  - id: sat-rw-i-03-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A neighborhood seed exchange hands out packets each spring and asks members to bring seed back in autumn. Its organizer believes that members who attend the free seed-saving lesson are more likely to bring some back."}
+      - type: table
+        columns: ["Year", "Attended lesson (% returned)", "No lesson (% returned)"]
+        rows:
+          - ["2021", "64", "31"]
+          - ["2022", "70", "28"]
+          - ["2023", "68", "35"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "In each year, the share returning seed was at least 33 points higher for members who had the lesson than for the rest."}], feedback: "The gaps are 33, 42 and 33 points, so attending members came out well ahead every time."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In each year, the share returning seed was more than twice as high for members who had the lesson as for the rest."}], feedback: "This would favor the belief, but it misreads 2023: twice 35 is 70, and attending members reached only 68."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "For members who had the lesson, the share returning seed rose from 64% in 2021 to 70% in 2022 and was 68% in 2023."}], feedback: "The figures are right, but with no figure for other members they cannot show that the lesson made a return more likely."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "For members who had no lesson, the share returning seed was 35% in 2023, higher than in either of the two years before."}], feedback: "This is true, but it follows only the members without the lesson and so compares nothing with attending."}
+    explanation: [{type: paragraph, text: "The belief compares two groups, so the support must set them side by side and report the figures correctly. In every row the first column beats the second by at least 33 points."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Hermit crabs live in empty snail shells and move to new ones as they grow. A biologist knows that a crab will turn down a shell whose opening is the wrong size. He proposes that weight also enters into the choice, since a crab must drag its home wherever it goes."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The largest crabs on a beach were usually found living in much heavier shells than the smallest crabs were."}], feedback: "This links crabs and weight, but big crabs need big openings, and shells with big openings are heavy anyway."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Crabs that were carrying heavy shells walked more slowly across a tank than crabs that were carrying light ones."}], feedback: "A heavy shell has a cost, which makes this tempting, but walking speed does not show that crabs weigh that cost when choosing."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Given two shells alike except that one had been made heavier with resin, crabs usually moved into the lighter one."}], feedback: "Only weight differs between the two shells, so the preference shows that weight affects the choice."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight whose openings differed in size, crabs usually moved into the one that suited their bodies."}], feedback: "This is a test of choice, but of opening size, which was already known to matter; weight is the same in both shells."}
+    explanation: [{type: paragraph, text: "The proposal is about weight as something separate from fit. A test that changes weight and nothing else, and sees the choice follow it, speaks to exactly that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a short story, the narrator remembers the stepfather who joined the household when the narrator was nine. A reader argues that the man showed his care for the child through what he did rather than what he said."}
+    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the reader’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘You know I think the world of you,’ he told me at breakfast, and then he told me again.”"}], feedback: "The man’s care is plain here, but it comes entirely through words."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "“He never spoke of my fear of the dark stairs; he simply fixed a lamp halfway up and left it burning.”"}], feedback: "He says nothing and acts, and the act answers the child’s fear."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“He spent whole Saturdays polishing his own boots at the kitchen table and would not be spoken to until both of them shone.”"}], feedback: "He is busy doing and not talking, but the work is for himself and shows the child no care."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“My mother always said that he was very fond of me, though I cannot now recall a thing he did to show it.”"}], feedback: "This mentions fondness but says the narrator remembers no act that showed it."}
+    explanation: [{type: paragraph, text: "The argument needs two things at once: care for the child, and care shown by action. Fixing a lamp on the stairs without a word has both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "One spring, the weekly market in a river town moved from the quay to a square up the hill. A local historian blames the water. The quay, she argues, had begun to flood so often that traders would no longer risk their goods there. Stallholders, in her account, had grown tired of spoiled stock. As evidence she points to the town’s account books, which record payment after payment for repairing flood damage at the quay. She adds that the hill square, far above the river, has never been flooded."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the historian’s explanation?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Boat owners went on loading and unloading cargo at the quay for many years after the market had left it."}], feedback: "The quay stayed in use, but boats have to load at the water; that says little about what stallholders were willing to risk."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Some traders complained that fewer customers were willing to climb the hill than had once strolled along the quay."}], feedback: "A drawback of the new site does not show the flooding was not the reason; people accept costs to escape a worse one."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The account books record no payments for flood repairs to the hill square in the years after the market moved there."}], feedback: "A lack of payments sounds like missing evidence, but it agrees with the historian that the square does not flood."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Every payment for flood repairs that she found in the account books was made some years after the market had left the quay."}], feedback: "Repairs made later cannot show that floods were already frequent when the traders decided to leave."}
+    explanation: [{type: paragraph, text: "A cause has to be in place before its effect. The historian’s evidence of frequent flooding is the repair payments, and if they all come after the move, nothing shows the floods that are meant to have driven the traders away."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "An ecologist counted mayfly larvae in stretches of a stream shaded by overhanging trees and in stretches open to the sky. She concludes that the shade matters to the larvae mainly in hot weather."}
+      - type: table
+        columns: ["Season", "Shaded (larvae per sample)", "Open (larvae per sample)"]
+        rows:
+          - ["Spring", "42", "45"]
+          - ["Summer", "38", "14"]
+          - ["Autumn", "30", "27"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the ecologist’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Shaded stretches held more larvae than open ones in all three seasons, and the gap was widest in summer, when the counts were 38 and 14."}], feedback: "The summer figures are right, but spring is not: shaded stretches held 42 to the open stretches’ 45."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The two kinds of stretch held similar numbers in spring and autumn, but in summer shaded ones held 38 per sample and open ones 14."}], feedback: "Shade goes with a large difference in the hot season and only small ones outside it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Open stretches held 45 larvae per sample in spring, the highest figure anywhere in the table, but only 14 in summer, the lowest."}], feedback: "The fall is striking, but without the shaded figure for summer it could be a seasonal drop that happens with or without shade."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Shaded stretches held 42 larvae per sample in spring, more than they held in summer or in autumn, when the count had fallen to 30."}], feedback: "These shaded counts are correct, but with no open stretches to compare they show nothing about what shade does."}
+    explanation: [{type: paragraph, text: "To say shade matters mainly in heat, one needs the gap between shaded and open water in each season. It is 3 larvae in spring and autumn but 24 in summer."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "At an ancient hillside settlement, archaeologists have uncovered a row of deep, stone-lined pits beside the houses. They think the pits were used to store grain through the winter."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the archaeologists’ idea?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Soil from the floors of the pits turns out to hold large numbers of charred barley grains mixed with bits of straw."}], feedback: "Grain left inside the pits is direct evidence of what they held."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The fields on the valley floor below the settlement show signs of having once been planted with barley."}], feedback: "Grain was grown nearby, but nothing here shows that it ever went into these pits."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The pits are all of roughly the same depth, and each is lined with flat stones taken from the same outcrop."}], feedback: "Careful building suggests the pits had a purpose, but it does not say which."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A worn stone for grinding grain was found inside one of the houses that stand closest to the row of pits."}], feedback: "This shows that people ground grain at home, not that they kept it in the pits."}
+    explanation: [{type: paragraph, text: "The idea is about what the pits contained. Barley grains and straw on their floors point to that directly, while the other finds concern only the surroundings or the construction."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A chess coach trained three groups of young players in different ways for a season. Each group mixed beginners with experienced players and spent the same number of hours at it, in two meetings each week after school. He then tested everyone on positions like those met in training and on positions unlike any they had seen. He concludes that what solving puzzles offers, compared with replaying old games, lies mainly in handling the unfamiliar rather than the familiar."}
+      - type: table
+        columns: ["Training", "Familiar positions (% solved)", "Unfamiliar positions (% solved)"]
+        rows:
+          - ["Replaying games", "71", "48"]
+          - ["Solving puzzles", "74", "66"]
+          - ["Practice matches", "80", "50"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the coach’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The puzzle group solved 66% of the unfamiliar positions, well ahead of the 48% and 50% reached by the other two groups."}], feedback: "This shows a lead on unfamiliar positions, but with no familiar scores it cannot show that the advantage lies mainly there."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The puzzle group trailed the replaying group by 6 points on familiar positions but led it by 18 points on unfamiliar ones."}], feedback: "The 6-point difference is between the puzzle and match groups; against the replaying group the puzzle group was 3 points ahead."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The puzzle group solved 74% of familiar positions but only 66% of unfamiliar ones, so familiar ones stayed easier."}], feedback: "This compares one group with itself, while the conclusion is about what puzzles add over replaying games."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The puzzle group led the replaying group by only 3 points on familiar positions but by 18 on unfamiliar ones."}], feedback: "Setting the two gaps side by side shows that nearly all of the extra gain is on unfamiliar positions."}
+    explanation: [{type: paragraph, text: "The word “mainly” asks for two comparisons with replaying games, one for each kind of position. Those gaps are 74 minus 71 and 66 minus 48, and the second is far larger."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A student is writing about a poem set in a field in January. The student argues that its speaker treats winter not as a time when life stops but as a time when life works on out of sight."}
+    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“The snow has shut its ledger on the field; / no green thing there has anything to add.”"}], feedback: "A closed ledger says that everything has stopped, which is the view the student says the speaker does not take."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“Come April, how the whole slope hurries, / its hedges loud, its furrows flecked with green.”"}], feedback: "Life is busy here, but in spring and in plain view, not hidden in winter."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“Down under all that white the roots are counting, / as patient as a clerk who stays up late.”"}], feedback: "Under the snow the roots are at work like someone busy after others have stopped."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“I beat my hands together at the gate / and count the weeks until the ground gives way.”"}], feedback: "The counting here is the speaker’s own waiting, not anything alive working unseen."}
+    explanation: [{type: paragraph, text: "The argument needs activity, concealment and winter. Only the roots counting beneath the snow supply all three."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A town added a bus lane to one of its three main bus routes, and trips on that route then became shorter. A council member claims that the lane is what made them shorter."}
+      - type: table
+        columns: ["Route", "Before (minutes)", "After (minutes)"]
+        rows:
+          - ["A (lane added)", "34", "29"]
+          - ["B (no lane)", "31", "26"]
+          - ["C (no lane)", "40", "35"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the council member’s claim?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but so did trips on Routes B and C, neither of which got a lane."}], feedback: "The same saving appeared without a lane, so something else may explain all three."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but trips on Routes B and C, with no lane, shortened by even more."}], feedback: "This would count against the claim, but each of Routes B and C also saved exactly 5 minutes, not more."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Trips on Route A still took 29 minutes after the lane was added, which was 3 minutes longer than trips on Route B."}], feedback: "Routes can differ in length for many reasons; the claim is about how much Route A changed."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Trips on Route C took longer than trips on the other two routes both before the lane was added and afterward."}], feedback: "This is true, but it says which route is slowest and nothing about what the lane did."}
+    explanation: [{type: paragraph, text: "If the lane were the reason, Route A should have improved more than routes without one. All three dropped by 5 minutes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Late each summer, dead fish wash up on the shore of a shallow lake, showing no sign of injury or disease. Visitors blame boat fuel or a new drain, but tests of the water have found no trace of either. The lake’s manager points instead to the thick mats of algae that spread over parts of the surface. By day, algae give off more oxygen than they use, but after dark they only use it. The manager proposes that on warm, still nights the mats drain so much oxygen from the water that the fish beneath them suffocate."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Over ten years, the summers in which the mats covered most of the lake were also the summers in which the most dead fish washed up."}], feedback: "Algae and deaths rising together fits the idea, but a hot summer could raise both, and nothing here shows oxygen running out."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "On the nights before fish were found dead, oxygen under the mats fell almost to nothing but stayed far higher in open water."}], feedback: "It catches the proposed step: a night-time shortage, under the mats, just before the deaths."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "On sunny summer afternoons, the water just beneath the mats holds more oxygen than the water anywhere else in the lake."}], feedback: "This fits what algae do by day, but the proposal turns on what happens after dark."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In tanks, fish of the kinds found dead soon suffocated when nearly all of the oxygen was taken out of their water."}], feedback: "Lack of oxygen can kill these fish, as expected, but this does not show that the mats cause any such lack in the lake."}
+    explanation: [{type: paragraph, text: "The proposal is a chain: mats, then a drop in oxygen at night, then dead fish. The strongest support observes the middle link where and when the chain says it should occur."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
