@@ -1,0 +1,625 @@
+schema_version: 1
+skill: cy-3-4
+items:
+- id: cy-3-4-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.A
+  passage: null
+  stem:
+  - type: paragraph
+    text: A file-sharing program on a print shop computer sends its traffic out on TCP port 443. Web pages
+      that the computer needs use the same port. The owner wants the program stopped and the pages to
+      keep loading.
+  - type: paragraph
+    text: Which change does that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Deny inbound TCP port 443 to that computer
+      feedback: The program opens its connections from inside, to port 443 outside. This rule does not
+        stop them.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Filter by application on a next-generation firewall
+      feedback: It can tell the two programs apart although they use one port.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Deny outbound TCP port 443 from that computer
+      feedback: This stops the program, and the web pages with it.
+    - id: d
+      correct: false
+      trap: remembers
+      content:
+      - type: paragraph
+        text: Track connection state on a next-generation firewall
+      feedback: Connection state shows which reply answers which request. It does not show which program
+        asked.
+  explanation:
+  - type: paragraph
+    text: A port number does not say which program is using it. Application filtering selects traffic
+      by program.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo:
+    - 3.4.C
+    code: 2.D
+  passage: null
+  stem:
+  - type: paragraph
+    text: A veterinary practice has three segments, for reception, treatment rooms and the back office,
+      each with its own firewall. All traffic to or from the internet also crosses one firewall at the
+      internet connection. A single new rule is to stop any computer in the practice from sending mail
+      straight to outside servers.
+  - type: paragraph
+    text: Where does that rule belong, and in which direction?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Outbound, on the reception segment's firewall
+      feedback: Mail from the treatment rooms and the back office does not cross this firewall.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Inbound, on the back office segment's firewall
+      feedback: This looks at traffic entering one segment. The mail is leaving, and from three segments.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Outbound, on the firewall at the internet connection
+      feedback: Mail to an outside server leaves through this point from any segment.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Inbound, on the firewall at the internet connection
+      feedback: Mail sent from a practice computer is leaving, so the rule is for outbound traffic.
+  explanation:
+  - type: paragraph
+    text: One rule covers three segments where their paths to the internet meet, and it looks at traffic
+      on the way out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A dentist's booking page runs on a server. Anyone may open it on TCP port 443. The office manager's
+      computer, 10.63.41.8, may administer the server on TCP port 22. Nothing else is to reach it.
+  - type: paragraph
+    text: 'The firewall reads the list from the top and stops at the first rule that fits. This is its
+      inbound list for the server:'
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 443 from ALL;
+    - Allow inbound TCP port 22 from 10.63.41.8;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: What does the list need?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: intent-over-order
+      content:
+      - type: paragraph
+        text: The deny rule moved to the top, to be read first
+      feedback: Read first, it would fit every packet, and nothing would get in.
+    - id: b
+      correct: false
+      trap: too-broad
+      content:
+      - type: paragraph
+        text: A rule allowing port 80, placed above rule 3
+      feedback: The page is on port 443, and nothing else is to reach the server.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A narrower source for port 443
+      feedback: Anyone may open the booking page, so a narrower source shuts people out.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: it does what is asked'
+      feedback: Each need has its rule, and the last rule stops the rest.
+  explanation:
+  - type: paragraph
+    text: A request to port 443 fits rule 1. SSH from the manager fits rule 2. Anything else falls to
+      rule 3.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.D
+  passage: null
+  stem:
+  - type: paragraph
+    text: Staff on 10.63.10.0/24 reach a bike shop's stock server on TCP port 443. A backup computer,
+      10.63.30.5, copies files from the server over SSH, TCP port 22, and the nightly copy now fails.
+  - type: paragraph
+    text: 'The firewall reads the list from the top and stops at the first rule that fits. This is its
+      inbound list for the server:'
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 443 from 10.63.10.0/24;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: Which new rule fixes the copy and lets in no more than it needs?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Allow TCP port 22 from 10.63.30.5, above rule 2
+      feedback: It names the one computer and is read before the deny rule.
+    - id: b
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Allow TCP port 22 from 10.63.30.5, below rule 2
+      feedback: Rule 2 fits the backup computer's packet first, so this rule is never reached.
+    - id: c
+      correct: false
+      trap: too-broad
+      content:
+      - type: paragraph
+        text: Allow TCP port 22 from 10.63.30.0/24, above rule 2
+      feedback: The copy works, but 255 other addresses may now try SSH.
+    - id: d
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Allow TCP port 22 from 10.63.30.0/24, below rule 2
+      feedback: It is never reached, and it names far more addresses than the one that needs access.
+  explanation:
+  - type: paragraph
+    text: The rule has to be read before the deny rule, and its source is the single computer that runs
+      the copy.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A museum wants the curator's laptop, 10.63.12.7, to use SSH on the collections server, other
+      office computers to be kept off SSH, and office computers to use its web page on TCP port 443.
+  - type: paragraph
+    text: 'The firewall reads the list from the top and stops at the first rule that fits. This list was
+      added for the server:'
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP ALL from 10.63.12.0/24;
+    - Deny inbound TCP port 22 from 10.63.12.0/24;
+    - Allow inbound TCP port 22 from 10.63.12.7;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: Which computers can now reach TCP port 22 on the server?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Any computer anywhere, inside the office or out
+      feedback: Rule 1 names the office block as its source. Outside computers reach rule 4.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Any computer on 10.63.12.0/24
+      feedback: Rule 1 fits TCP on any port from the office, so rules 2 and 3 are never reached.
+    - id: c
+      correct: false
+      trap: intent-over-order
+      content:
+      - type: paragraph
+        text: The curator's laptop and no other
+      feedback: This is what was wanted. Rule 1 admits the other office computers before rule 2 is read.
+    - id: d
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: No computer, the curator's laptop included
+      feedback: A deny rule has no priority of its own. Rule 1 stands above it and decides first.
+  explanation:
+  - type: paragraph
+    text: Read from the top, rule 1 fits an office computer on port 22 before either later rule is looked
+      at.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.D
+  passage: null
+  stem:
+  - type: paragraph
+    text: At a community center, rule 1 shuts out an infected computer, 10.63.28.66. Administrators' computers
+      in 10.63.28.0 - 10.63.28.127 now need SSH, TCP port 22, and the infected computer is to stay shut
+      out.
+  - type: paragraph
+    text: The firewall reads the list from the top and stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Deny inbound ALL ALL from 10.63.28.66;
+    - Allow inbound TCP port 443 from 10.63.28.0/24;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: The new rule is “Allow inbound TCP port 22 from 10.63.28.0 - 10.63.28.127”. Where can it go?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Anywhere above rule 3
+      feedback: That includes above rule 1, where the infected computer's address fits the new rule first.
+    - id: b
+      correct: false
+      trap: intent-over-order
+      content:
+      - type: paragraph
+        text: 'Nowhere: rule 2 already admits those computers'
+      feedback: Rule 2 is for port 443. SSH uses port 22 and would fall to rule 3.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Between rules 1 and 2
+      feedback: Rule 1 still takes the infected computer first, and the new rule is read before the last
+        one.
+    - id: d
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Above rule 1
+      feedback: The infected computer is inside the new source range, so it would be let in on port 22.
+  explanation:
+  - type: paragraph
+    text: The new source range holds the infected address, so the rule that shuts that address out has
+      to be read earlier.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.B
+  passage: null
+  stem:
+  - type: paragraph
+    text: A workshop laptop, 10.63.16.23, shows signs of infection. On the shop server it is to keep its
+      antivirus updates, TCP port 443, and lose everything else. Other workshop computers are to work
+      as before.
+  - type: paragraph
+    text: 'The firewall reads the list from the top and stops at the first rule that fits. This is the
+      inbound list for the server:'
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 443 from 10.63.16.0/24;
+    - Allow inbound TCP port 445 from 10.63.16.0/24;
+    - Allow inbound TCP port 22 from 10.63.16.0/24;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: Which change, made above rule 1, does this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Deny anything from the laptop, then allow port 443 from it
+      feedback: The deny rule fits the update too, so the allow rule below it is never reached.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Deny TCP port 445 from the laptop
+      feedback: This closes file sharing and leaves the laptop its SSH access by rule 3.
+    - id: c
+      correct: false
+      trap: too-broad
+      content:
+      - type: paragraph
+        text: Deny anything from the workshop's 10.63.16.0/24
+      feedback: This stops the laptop's updates and the work of the other computers too.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Allow port 443 from the laptop, then deny anything else from it
+      feedback: The update is let through first, and each other request from the laptop is stopped.
+  explanation:
+  - type: paragraph
+    text: The one thing to keep is allowed first. A deny rule for the laptop's address then catches what
+      is left, before the workshop rules are read.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A tax office's computers browse through a stateless firewall. Website replies arrive on high
+      ports of the office computers, so the inbound list was written as shown. Then a computer outside
+      sends an unasked connection request to TCP port 3389 on an office computer.
+  - type: paragraph
+    text: The firewall reads the list from the top and stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 1024-65535 from ALL;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: What does the firewall do with that request?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Lets it in: port 3389 is inside the range in rule 1'
+      feedback: The header fits rule 1, and a stateless firewall looks at nothing else.
+    - id: b
+      correct: false
+      trap: remembers
+      content:
+      - type: paragraph
+        text: 'Stops it: no office computer asked for it'
+      feedback: A stateless firewall keeps no record of requests, so it cannot know this.
+    - id: c
+      correct: false
+      trap: intent-over-order
+      content:
+      - type: paragraph
+        text: 'Stops it: rule 1 is there for replies from websites'
+      feedback: That is why the rule was written. The rule itself names a port range and any source.
+    - id: d
+      correct: false
+      trap: remembers
+      content:
+      - type: paragraph
+        text: Lets it in if the office has visited that sender before
+      feedback: A stateless firewall keeps no history of visits. Rule 1 fits any source.
+  explanation:
+  - type: paragraph
+    text: The rule meant for replies also fits a request nobody made. A stateful firewall could tell the
+      two apart.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A library's administrator manages a server from 10.63.20.5 over SSH, TCP port 22. Other staff
+      on 10.63.20.0/24 use its web pages and are to be kept off SSH. The administrator now cannot connect.
+  - type: paragraph
+    text: The firewall reads the list from the top and stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Deny inbound TCP port 22 from 10.63.20.0/24;
+    - Allow inbound TCP port 22 from 10.63.20.5;
+    - Allow inbound TCP ALL from 10.63.20.0/24;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: Which single change lets the administrator in and still keeps other staff off SSH?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Move rule 1 below rule 3
+      feedback: Rule 3 then fits staff SSH before the deny rule is reached.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Swap rules 1 and 2
+      feedback: The one computer is allowed first, and the rest of the block still meets the SSH deny
+        rule.
+    - id: c
+      correct: false
+      trap: too-broad
+      content:
+      - type: paragraph
+        text: Delete rule 1
+      feedback: 'The administrator gets in, but so does other staff: rule 3 fits their SSH too.'
+    - id: d
+      correct: false
+      trap: too-broad
+      content:
+      - type: paragraph
+        text: Move rule 3 to the top
+      feedback: It fits any TCP port from the block, so each staff computer gets SSH.
+  explanation:
+  - type: paragraph
+    text: The allow rule for one computer has to come before the deny rule for its block, and the deny
+      rule has to stay before the broad allow rule.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.C
+  passage: null
+  stem:
+  - type: paragraph
+    text: A college's staff site runs on TCP port 443. People may use it on campus or off, but the reading
+      room kiosks on 10.63.24.0/24 may not, apart from the supervisor's station, 10.63.24.9. A new technician
+      says the first three rules contradict one another.
+  - type: paragraph
+    text: The firewall reads the list from the top and stops at the first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Allow inbound TCP port 443 from 10.63.24.9;
+    - Deny inbound TCP port 443 from 10.63.24.0/24;
+    - Allow inbound TCP port 443 from ALL;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: What should be done?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: intent-over-order
+      content:
+      - type: paragraph
+        text: Delete rule 2 and rely on rule 4 to deny
+      feedback: Rule 3 fits the kiosks before rule 4 is reached, so they would get in.
+    - id: b
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Move rule 3 above rule 2
+      feedback: Kiosk requests would fit the rule for any source first and be allowed.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Leave the list as it is
+      feedback: Each rule takes what the rules above it left, so the three do not clash.
+    - id: d
+      correct: false
+      trap: order-ignored
+      content:
+      - type: paragraph
+        text: Swap rules 1 and 2
+      feedback: The deny rule would then fit the supervisor's station first.
+  explanation:
+  - type: paragraph
+    text: 'Narrow exception, then the block it belongs to, then everyone else: the order gives each case
+      one answer.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
