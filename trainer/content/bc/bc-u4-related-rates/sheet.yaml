@@ -5,7 +5,7 @@ title: Related rates
 minutes: 5
 key_idea:
   - type: paragraph
-    text: 'First write one equation that holds at every moment, not only at the moment asked: Pythagoras, similar triangles, or an area or volume formula.'
+    text: 'First name the rates: which one is given, with its sign, and which one is asked. Then write one equation between those quantities that holds at every moment: Pythagoras, similar triangles, or an area or volume formula.'
   - type: paragraph
     text: 'Keep as few variables as you can. Differentiate both sides with respect to \(t\); every changing quantity brings its own rate. Only then put in the values of the moment.'
   - type: paragraph

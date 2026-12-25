@@ -9,7 +9,7 @@ items:
     passage: null
     stem:
       - type: paragraph
-        text: 'A kite stays 40 meters above the hand that holds its string, which is straight. Let \(x\) be the horizontal distance to the kite and \(s\) the length of string out, both in meters.'
+        text: 'A kite drifts away, staying 40 meters above the hand that holds its straight string. Let \(x\) be the horizontal distance to the kite and \(s\) the length of string out, both in meters.'
       - type: paragraph
         text: 'Which equation holds at the moment when \(x = 30\)?'
     answer:
@@ -28,27 +28,27 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u4_related_rates:s01'}
   - id: bc-u4-related-rates-s02
-    rev: 1
+    rev: 2
     difficulty: easy
-    est_seconds: 40
+    est_seconds: 45
     tags: {lo: [], code: null}
     passage: null
     stem:
       - type: paragraph
-        text: 'The radius \(r\) of a lozenge dissolving in a glass is measured in millimeters, and the time \(t\) in minutes. At \(t = 3\), \(\frac{dr}{dt} = -0.5\).'
+        text: 'A puddle dries in the sun and stays circular, with radius \(r\) and area \(A\). At a certain moment its radius is shrinking by 4 millimeters each minute. You want to know how fast the area is changing then.'
       - type: paragraph
-        text: 'What does this say?'
+        text: 'Which describes what is given and what is asked at that moment?'
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'At 3 minutes the radius is shrinking at 0.5 millimeters per minute.'}], feedback: 'The derivative is a rate at that instant, and its sign says the radius is getting smaller.'}
-        - {id: b, correct: false, trap: rate-sign, content: [{type: paragraph, text: 'At 3 minutes the radius is growing at 0.5 millimeters per minute.'}], feedback: 'A negative rate means the quantity is getting smaller.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'In the first 3 minutes the radius shrinks 0.5 millimeters each minute.'}], feedback: 'The derivative tells the rate at one instant, not the rate over the 3 minutes before it.'}
-        - {id: d, correct: false, content: [{type: paragraph, text: 'At 3 minutes the radius is 0.5 millimeters smaller than at the start.'}], feedback: 'This reads the rate as a change in length. It is a change in length for each minute.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Given \(\frac{dr}{dt} = -4\). Asked: \(\frac{dA}{dt}\).'}], feedback: 'The 4 millimeters each minute is a rate of the radius, negative because it shrinks. The area''s rate is unknown.'}
+        - {id: b, correct: false, trap: rate-sign, content: [{type: paragraph, text: 'Given \(\frac{dr}{dt} = 4\). Asked: \(\frac{dA}{dt}\).'}], feedback: 'The radius is getting smaller, so its rate is negative.'}
+        - {id: c, correct: false, trap: rate-factor-missing, content: [{type: paragraph, text: 'Given \(\frac{dA}{dt} = -4\). Asked: \(\frac{dr}{dt}\).'}], feedback: 'The two rates are swapped. The 4 is measured in millimeters each minute, a change of a length.'}
+        - {id: d, correct: false, trap: numbers-before-rates, content: [{type: paragraph, text: 'Given \(r = -4\). Asked: \(A\).'}], feedback: 'The 4 is not the radius at that moment, and the question asks how fast the area changes, not how large it is.'}
     explanation:
       - type: paragraph
-        text: '\(\frac{dr}{dt}\) is in millimeters per minute. At the instant \(t = 3\) it is \(-0.5\), so the radius is decreasing at 0.5 millimeters per minute.'
+        text: '"Shrinking by 4 millimeters each minute" is \(\frac{dr}{dt} = -4\). "How fast the area is changing" is \(\frac{dA}{dt}\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: bc-u4-related-rates-s03

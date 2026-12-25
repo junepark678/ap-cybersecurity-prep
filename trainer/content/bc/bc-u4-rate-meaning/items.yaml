@@ -1,0 +1,27 @@
+schema_version: 1
+skill: bc-u4-rate-meaning
+items:
+  - id: bc-u4-rate-meaning-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The radius \(r\) of a lozenge dissolving in a glass is measured in millimeters, and the time \(t\) in minutes. At \(t = 3\), \(\frac{dr}{dt} = -0.5\).'
+      - type: paragraph
+        text: 'What does this say?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'At 3 minutes the radius is shrinking at 0.5 millimeters per minute.'}], feedback: 'The derivative is a rate at that instant, and its sign says the radius is getting smaller.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'At 3 minutes the radius is growing at 0.5 millimeters per minute.'}], feedback: 'A negative rate means the quantity is getting smaller.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'In the first 3 minutes the radius shrinks 0.5 millimeters each minute.'}], feedback: 'The derivative tells the rate at one instant, not the rate over the 3 minutes before it.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'At 3 minutes the radius is 0.5 millimeters smaller than at the start.'}], feedback: 'This reads the rate as a change in length. It is a change in length for each minute.'}
+    explanation:
+      - type: paragraph
+        text: '\(\frac{dr}{dt}\) is in millimeters per minute. At the instant \(t = 3\) it is \(-0.5\), so the radius is decreasing at 0.5 millimeters per minute.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

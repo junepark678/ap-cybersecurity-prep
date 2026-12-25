@@ -1,0 +1,563 @@
+"""What the Calculus template modules share. The engine skips a name that starts with ``_``.
+
+To measure the guessing rules of choice families::
+
+    uv run python -m apcy.trainer.templates.bc._shared u4_related_rates _forward _matched
+"""
+
+from __future__ import annotations
+
+import importlib
+import itertools
+import re
+import sys
+from collections.abc import Callable, Sequence
+from fractions import Fraction
+from random import Random
+
+import mpmath
+
+from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer.template import (
+    Choices,
+    Draft,
+    Numeric,
+    Option,
+    Printed,
+    Reject,
+    as_blocks,
+    formulas,
+    math,
+    paragraph,
+    plain_text,
+)
+
+PI = r"\pi"
+INF, MINUS_INF = r"\infty", r"-\infty"
+PLAIN_LENGTH = 16  # the longest typed value the app takes, as ``trainer check`` has it
+
+
+# -- drawing ----------------------------------------------------------------
+
+
+def drawn(families: Sequence[Callable], rng: Random, level: str) -> Draft:
+    """One of the level's forms, redrawn until it gives a question, so a fussy form keeps its
+    share."""
+    family = rng.choice(families)
+    for _ in range(500):
+        try:
+            return family(rng)
+        except Reject:
+            continue
+    raise Reject(f"{level}: {family.__name__} gives nothing")
+
+
+def nonzero(rng: Random, low: int, high: int) -> int:
+    """An integer from ``low`` to ``high`` that is not 0."""
+    return rng.choice([n for n in range(low, high + 1) if n])
+
+
+# -- printing ---------------------------------------------------------------
+
+
+def terminates(value: Fraction) -> bool:
+    """Whether the value has an exact decimal form."""
+    rest = value.denominator
+    for factor in (2, 5):
+        while rest % factor == 0:
+            rest //= factor
+    return rest == 1
+
+
+def decimal(value) -> str:
+    """A number written as a decimal, such as 3, 1.5 or -4; refused if the decimal never ends."""
+    value = Fraction(value)
+    if value.denominator == 1:
+        return str(value.numerator)
+    if not terminates(value):
+        raise Reject("no decimal")
+    return f"{float(value):g}"
+
+
+def bracket(tex: str) -> str:
+    """The formula in tall brackets."""
+    return rf"\left({tex}\right)"
+
+
+def operand(value, show: Callable = mathwrite.number) -> str:
+    """A number that stands after a sign or a factor: bracketed if it is negative."""
+    return bracket(show(value)) if value < 0 else show(value)
+
+
+def tidy(tex: str) -> str:
+    """The formula, or a redraw if it prints something such as ``1x`` or ``+ -``."""
+    if mathwrite.faults(tex):
+        raise Reject("untidy")
+    return tex
+
+
+def poly(*coefficients) -> str:
+    """A polynomial from the highest power down: poly(1, -5, 6) is x^2 - 5x + 6."""
+    top = len(coefficients) - 1
+    return mathwrite.polynomial({top - i: c for i, c in enumerate(coefficients)})
+
+
+def roots(a: int, b: int) -> str:
+    """(x - a)(x - b), multiplied out."""
+    return poly(1, -(a + b), a * b)
+
+
+def factor(a: int) -> str:
+    """The factor x - a, bracketed unless it is just x."""
+    return bracket(mathwrite.shift("x", a)) if a else "x"
+
+
+def frac(top: str, bottom: str) -> str:
+    """A fraction."""
+    return rf"\frac{{{top}}}{{{bottom}}}"
+
+
+def sqrt(tex: str) -> str:
+    """A square root."""
+    return rf"\sqrt{{{tex}}}"
+
+
+def absolute(tex: str) -> str:
+    """An absolute value."""
+    return rf"\left|{tex}\right|"
+
+
+def pi_term(coefficient, power: int) -> str:
+    """``coefficient`` times pi (``power`` 1) or over pi (``power`` -1)."""
+    value = Fraction(coefficient)
+    if power > 0:
+        return mathwrite.term(value, PI)
+    sign = "-" if value < 0 else ""
+    top, bottom = abs(value.numerator), value.denominator
+    return sign + frac(str(top), PI if bottom == 1 else rf"{bottom}{PI}")
+
+
+def counted(value, one: str, many: str) -> str:
+    """A number with its noun: "1 foot" or "3 feet"."""
+    return f"{decimal(value)} {one if value == 1 else many}"
+
+
+def amount(value, unit: str) -> str:
+    """A rate with its unit: "1 meter per minute", "3 meters per minute"."""
+    if abs(Fraction(value)) == 1:
+        head, _, tail = unit.partition(" per ")
+        head = head.replace("feet", "foot")
+        unit = f"{head.removesuffix('s')} per {tail}"
+    return f"{decimal(value)} {unit}"
+
+
+def work(words: str, *lines: str) -> list:
+    """An explanation: a sentence, then display formulas."""
+    return [paragraph(words), *(math(line, display=True) for line in lines)]
+
+
+# -- answers ----------------------------------------------------------------
+
+
+def typed(
+    stem: list,
+    key,
+    mistakes: Sequence[tuple],
+    explanation: list,
+    *,
+    unit: str | None = None,
+    identity: str | None = None,
+) -> Draft:
+    """A typed number whose near values are every slip ``(value, feedback[, trap])``, likeliest
+    first; a key with no exact decimal takes a tolerance."""
+    key = Fraction(key)
+    rows = [(str(Fraction(value)), *rest) for value, *rest in mistakes]
+    rows = [row for row in rows if len(row[0]) <= PLAIN_LENGTH]
+    tolerance = None
+    if not terminates(key):
+        tolerance = "0.001"
+        if any(0 < abs(Fraction(value) - key) <= Fraction(1, 100) for value, *_ in rows):
+            raise Reject("a slip too near the key")
+    return Draft(
+        stem=[paragraph(block) if isinstance(block, str) else block for block in stem],
+        answer=Numeric(
+            str(key),
+            distract.near(str(key), rows, most=len(rows)),
+            tolerance=tolerance,
+            unit=unit,
+        ),
+        explanation=explanation,
+        identity=identity,
+    )
+
+
+def _ties(values: list) -> list[int]:
+    """For each value, how many others are 2, 3 or 4 times it, or that part of it."""
+    ratios = (2, 3, 4, 1 / 2, 1 / 3, 1 / 4)
+    return [
+        sum(
+            any(abs(a - f * b) <= 1e-9 * abs(a) for f in ratios)
+            for j, b in enumerate(values)
+            if j != i and a and b
+        )
+        for i, a in enumerate(values)
+    ]
+
+
+def ranked(rng: Random, key: str, mistakes: Sequence[tuple]) -> list:
+    """Three of the slips ``(tex, feedback, trap)``, picked so that no rule of guessing finds the
+    key: its places by size, length, shared parts, nearness to the average and ties are drawn
+    first. For options that are numbers."""
+    size = mathread.read_expr(key)()
+    seen, below, above = [size], [], []
+    for row in mistakes:
+        value = mathread.read_expr(row[0])()
+        if not any(mathread.close(value, other) for other in seen):
+            seen.append(value)
+            (below if value < size else above).append((value, row))
+    places = [n for n in range(4) if n <= len(below) and 3 - n <= len(above)]
+    if not places:
+        raise Reject("fewer than three different wrong options")
+    place = rng.choice(places)
+    triples = [
+        [*low, *high]
+        for low in itertools.combinations(below, place)
+        for high in itertools.combinations(above, 3 - place)
+    ]
+    rng.shuffle(triples)
+    wanted = [rng.randrange(4) for _ in range(4)]
+
+    def distance(triple: list) -> float:
+        options = [[math(key)], *([math(row[0])] for _, row in triple)]
+        values = [float(size), *(float(value) for value, _ in triple)]
+        mean = sum(values) / 4
+        scores = (
+            distract.lengths(options),
+            distract.sharing(options),
+            [-abs(value - mean) for value in values],
+            _ties(values),
+        )
+        total = 0.0
+        for row, place in zip(scores, wanted):
+            higher = sum(score > row[0] for score in row)
+            total += abs(higher + (sum(score == row[0] for score in row) - 1) / 2 - place)
+        return total
+
+    return [row for _, row in min(triples, key=distance)]
+
+
+def chosen(
+    rng: Random,
+    stem: list,
+    key: str,
+    mistakes: Sequence[tuple],
+    why: str,
+    explanation: list,
+    identity: str | None = None,
+) -> Draft:
+    """A choice among numbers in TeX: the key and three slips picked by ``ranked``."""
+    stem = [paragraph(block) if isinstance(block, str) else block for block in stem]
+    return Draft(
+        stem=stem,
+        answer=distract.choices(key, ranked(rng, key, mistakes), why=why, show=math),
+        explanation=explanation,
+        identity=identity or plain_text(stem),
+    )
+
+
+# -- "which of these best describes this limit" -----------------------------
+
+VALUE = "What is the value of this limit?"
+CONSTANT = (
+    r"For one value of the constant \(k\) this limit is a finite number. With that \(k\), "
+    "what is the limit?"
+)
+DESCRIBES = "Which of these best describes this limit?"
+DEFINED = r"The function \(f\) is defined by the formula below."
+NO_SIDES = "It does not exist: the two sides disagree."
+NO_VALUE = r"It does not exist: \(f({})\) does not match the values nearby."
+
+
+def lim(target: str, body: str) -> str:
+    """The limit of ``body`` as x goes to ``target``."""
+    return rf"\lim_{{x \to {target}}} {body}"
+
+
+def at(point: int, side: int = 0) -> str:
+    """A target such as 3, 3^{+} or 3^{-}."""
+    return f"{point}" + ("" if not side else "^{+}" if side > 0 else "^{-}")
+
+
+def says(tex: str) -> dict:
+    """The option "It equals ...", in words: a bare -\\infty option would fail the engine."""
+    return paragraph(rf"It equals \({tex}\).")
+
+
+def says_number(value) -> dict:
+    """The option that the limit is a number."""
+    return says(mathwrite.number(value))
+
+
+def says_infinite(sign: int) -> dict:
+    """The option that the limit is infinite, with its sign."""
+    return says(INF if sign > 0 else MINUS_INF)
+
+
+def statement(blocks: list, options: Sequence[tuple], explanation: list, identity: str) -> Draft:
+    """A choice among statements ``(content, feedback, is key, trap)`` about a limit."""
+    if len({str(content) for content, *_ in options}) != 4:
+        raise Reject("two options alike")
+    return Draft(
+        stem=[*blocks, paragraph(DESCRIBES)],
+        answer=Choices(tuple(Option(content, fb, key, trap) for content, fb, key, trap in options)),
+        explanation=explanation,
+        identity=identity,
+    )
+
+
+# -- reading print ----------------------------------------------------------
+
+
+def match(pattern: str, text: str) -> re.Match:
+    """``fullmatch``, or a refusal: a solver reads no sentence it does not know."""
+    found = re.fullmatch(pattern, text)
+    if found is None:
+        raise ValueError(f"a sentence this does not know: {text!r}")
+    return found
+
+
+def read_limit(tex: str) -> tuple:
+    """A printed limit as (target, side: -1, 0 or 1, what it is the limit of)."""
+    found = match(r"(?s)\\lim_\{x \\to (-?\\infty|-?\d+)(?:\^\{([+-])\})?\} (.*)", tex)
+    target, side, body = found.groups()
+    target = (
+        mpmath.inf if target == INF else -mpmath.inf if target == MINUS_INF else mpmath.mpf(target)
+    )
+    return target, {"+": 1, "-": -1, None: 0}[side], body
+
+
+def numerator(tex: str) -> str:
+    """The top of a printed fraction."""
+    if not tex.startswith(r"\frac{"):
+        raise ValueError("expected a fraction")
+    depth = 0
+    for i in range(len(r"\frac"), len(tex)):
+        depth += {"{": 1, "}": -1}.get(tex[i], 0)
+        if depth == 0:
+            return tex[len(r"\frac{") : i]
+    raise ValueError("braces do not close")
+
+
+def function_of_x(tex: str, **constants) -> Callable:
+    """A printed formula as a function of x."""
+    expr = mathread.read_expr(tex)
+    return lambda x: expr(x=x, **constants)
+
+
+# -- the limit test ---------------------------------------------------------
+
+
+def one_side(function: Callable, target, side: int) -> tuple:
+    """("inf", sign) where the values keep growing, else ("value", v), from samples on one side.
+
+    Right for quotients of polynomials, roots and absolute values. Oscillation and growth slower
+    than the square root are refused, not judged: a logarithm needs another test.
+    """
+    with mpmath.workdps(200):
+        # Uneven factors: at bare powers of ten x sin x happens to keep one sign and to grow.
+        factors = [mpmath.sqrt(n) for n in (1, 2, 3, 5, 7, 11, 13)]
+        rows = []
+        for k in (20, 30, 40):
+            if mpmath.isinf(target):
+                sign = 1 if target > 0 else -1
+                points = [sign * f * mpmath.mpf(10) ** k for f in factors]
+            else:
+                points = [target + side * f * mpmath.mpf(10) ** -k for f in factors]
+            rows.append([function(x) for x in points])
+    signs = {mpmath.sign(value) for row in rows for value in row}
+    growing = all(
+        min(map(abs, late)) > 10**5 * max(map(abs, early)) for early, late in zip(rows, rows[1:])
+    )
+    if growing and min(map(abs, rows[-1])) > 10**15 and len(signs) == 1:
+        return "inf", int(signs.pop())
+    return "value", mathread.limit(function, target, side)
+
+
+def limit_of(function: Callable, target, side: int = 0) -> tuple:
+    """The limit: ("value", v), ("inf", sign), or ("none",) where the two sides disagree."""
+    if mpmath.isinf(target) or side:
+        return one_side(function, target, side)
+    below, above = one_side(function, target, -1), one_side(function, target, 1)
+    if below[0] != above[0]:
+        return ("none",)
+    if below[0] == "inf":
+        return below if below[1] == above[1] else ("none",)
+    return below if mathread.close(below[1], above[1]) else ("none",)
+
+
+def rate_of(function: Callable) -> mpmath.mpf:
+    """The derivative at time 0 of a quantity written as a function of time."""
+    return mathread.derivative(function, 0)
+
+
+def typed_limit(
+    tex: str, key, mistakes: Sequence[tuple], explanation: list, question: str = VALUE
+) -> Draft:
+    """A typed finite limit: the formula, the question line and every slip."""
+    stem = [math(tidy(tex), display=True), question]
+    return typed(stem, key, mistakes, explanation)
+
+
+def solve_value(q: Printed) -> mpmath.mpf:
+    """Solver for a typed two-sided limit under ``VALUE`` or ``CONSTANT``."""
+    (tex,) = formulas(q.stem[:-1])
+    question = plain_text([q.stem[-1]])
+    target, side, body = read_limit(tex)
+    if side:
+        raise ValueError("this asks only two-sided limits")
+    constants = {}
+    if question == CONSTANT:
+        top = mathread.read_expr(numerator(body))
+        at_zero, at_one = top(x=target, k=0), top(x=target, k=1)
+        k = -at_zero / (at_one - at_zero)
+        if not mathread.close(top(x=target, k=k), 0):
+            raise ValueError("no constant makes the top vanish")
+        constants["k"] = k
+    elif question != VALUE:
+        raise ValueError("a question this does not know")
+    kind, *value = limit_of(function_of_x(body, **constants), target)
+    if kind != "value":
+        raise ValueError("no finite limit")
+    return value[0]
+
+
+def solve_statement(q: Printed) -> list[str]:
+    """Solver for ``statement``: the options that are true of the printed limit."""
+    if plain_text([q.stem[-1]]) != DESCRIBES:
+        raise ValueError("a question this does not know")
+    found = formulas(q.stem[:-1])
+    if len(found) == 1:
+        target, side, body = read_limit(found[0])
+        function = function_of_x(body)
+    else:
+        defined, asked = found[-2], found[-1]
+        if plain_text([q.stem[0]]) != DEFINED:
+            raise ValueError("an introduction this does not know")
+        target, side, body = read_limit(asked)
+        if body != "f(x)":
+            raise ValueError("a limit of something else")
+        _, _, expr = mathread.read_function(defined)
+
+        def function(x):
+            return expr(x=x)
+
+    truth = limit_of(function, target, side)
+    right = []
+    for identifier, content in q.options:
+        text = plain_text(content)
+        stated = re.fullmatch(r"It equals \\\((.*)\\\)\.", text)
+        if stated is None:
+            if text == NO_SIDES:
+                holds = truth == ("none",)
+            else:
+                match(
+                    r"It does not exist: \\\(f\(-?\d+\)\\\) does not match the values nearby\.",
+                    text,
+                )
+                holds = False  # a limit does not depend on the value at the point
+        elif stated[1] in (INF, MINUS_INF):
+            holds = truth == ("inf", 1 if stated[1] == INF else -1)
+        else:
+            value = mathread.read_expr(stated[1])()
+            holds = truth[0] == "value" and mathread.close(value, truth[1])
+        if holds:
+            right.append(identifier)
+    return right
+
+
+# -- guessing ---------------------------------------------------------------
+
+PLACES = ("smallest", "second smallest", "second largest", "largest")
+
+
+def _number(content) -> float | None:
+    blocks = as_blocks(content)
+    tex = blocks[0].get("tex")
+    if tex is None:
+        stated = re.fullmatch(r"It equals \\\((.*)\\\)\.", str(blocks[0].get("text", "")))
+        tex = stated[1] if stated else None
+    if tex is None or "infty" in tex:
+        return None
+    try:
+        return float(mathread.read_expr(tex)())
+    except ValueError:
+        return None
+
+
+def _guesses(options: list) -> dict[str, list[int]]:
+    """The options each rule of guessing would pick; an empty list where it picks none."""
+    contents = [as_blocks(option.content) for option in options]
+    picks = {}
+    for name, score in distract.RULES:
+        scores = score(contents)
+        picks[name] = [i for i, s in enumerate(scores) if s == max(scores)]
+    values = [_number(option.content) for option in options]
+    known = [i for i, v in enumerate(values) if v is not None]
+    if len(known) == 4:
+        ordered = sorted(known, key=values.__getitem__)
+        picks.update({name: [ordered[n]] for n, name in enumerate(PLACES)})
+        mean = sum(values) / 4
+        near = min(abs(v - mean) for v in values)
+        picks["nearest the average"] = [
+            i for i in known if abs(values[i] - mean) <= near * 1.000001
+        ]
+
+    def same(a: float, b: float) -> bool:
+        return abs(a - b) <= 1e-9 * max(1, abs(a), abs(b))
+
+    ties = _ties(values) if len(known) == 4 else [0] * 4
+    picks["tied to most by a factor of 2, 3 or 4"] = [
+        i for i in range(4) if max(ties) and ties[i] == max(ties)
+    ]
+    picks["its negative is there"] = [
+        i for i in known if values[i] and any(same(values[j], -values[i]) for j in known)
+    ]
+    picks["the sum of two others"] = [
+        i
+        for i in known
+        if any(
+            same(values[i], values[j] + values[k])
+            for j, k in itertools.combinations([n for n in known if n != i], 2)
+        )
+    ]
+    for name, negative in (("the only negative", True), ("the only positive", False)):
+        lone = [i for i in known if values[i] and (values[i] < 0) == negative]
+        picks[name] = lone if len(lone) == 1 else []
+    return picks
+
+
+def measure(family: Callable, draws: int = 800) -> dict[str, float]:
+    """The percent of one choice family's draws that each rule of guessing wins."""
+    wins, made = {}, 0
+    for seed in range(20 * draws):
+        try:
+            draft = family(Random(seed))
+        except Reject:
+            continue
+        options = list(draft.answer.options)
+        Random(seed).shuffle(options)
+        key = next(i for i, option in enumerate(options) if option.correct)
+        for name, picked in _guesses(options).items():
+            won = 0.25 if not picked else (key in picked) / len(picked)
+            wins[name] = wins.get(name, 0) + won
+        made += 1
+        if made == draws:
+            break
+    return {name: 100 * total / made for name, total in wins.items()}
+
+
+if __name__ == "__main__":
+    module = importlib.import_module(f"apcy.trainer.templates.bc.{sys.argv[1]}")
+    for name in sys.argv[2:]:
+        shares = sorted(measure(getattr(module, name)).items(), key=lambda row: -row[1])
+        print(name, ", ".join(f"{rule} {share:.0f}" for rule, share in shares[:5]))

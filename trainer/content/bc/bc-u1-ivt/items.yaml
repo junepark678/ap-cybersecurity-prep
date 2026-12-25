@@ -145,7 +145,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: 'No, because \(g\) is not continuous on \([1, 3]\).'}], feedback: '\(g\) is undefined at 2 and jumps from large negative to large positive values there.'}
         - {id: b, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: 'Yes, because 0 is between \(g(1)\) and \(g(3)\).'}], feedback: 'A value in between is not enough. The function must be continuous on all of \([1, 3]\).'}
         - {id: c, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: 'Yes, because \(g\) is continuous at 1 and at 3.'}], feedback: 'The ends are not enough. The condition is continuity at every point from 1 to 3, and 2 is in between.'}
-        - {id: d, correct: false, content: [{type: paragraph, text: 'No, because \(g(1)\) and \(g(3)\) are not equal.'}], feedback: 'The theorem does not ask for equal end values. It asks for continuity.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'No, because \(g(1)\) and \(g(3)\) are not equal.'}], feedback: 'Equal end values are a condition of Rolle''s Theorem, not of this one. This one needs continuity.'}
     explanation:
       - type: paragraph
         text: '\(g\) is not defined at \(x = 2\), so it is not continuous on \([1, 3]\) and the theorem does not apply. In fact \(\frac{1}{x - 2}\) is never 0.'
@@ -171,7 +171,7 @@ items:
       near:
         - {value: '4', trap: outside-range, feedback: 'At 4 the left side is already 72, above 40. The interval starts one step earlier.'}
         - {value: '2', trap: outside-range, feedback: 'At 2 and 3 the left side is 12 and 33, both below 40.'}
-        - {value: '13', feedback: 'This treats \(x^{3}\) as \(3x\). Put whole numbers into \(x^{3} + 2x\) and compare each result with 40.'}
+        - {value: '8', feedback: 'This treats \(x^{3}\) as \(3x\). Put whole numbers into \(x^{3} + 2x\) and compare each result with 40.'}
     explanation:
       - type: paragraph
         text: 'Let \(p(x) = x^{3} + 2x\), a polynomial, so it is continuous everywhere. \(p(3) = 33 < 40\) and \(p(4) = 72 > 40\), so \(p(c) = 40\) for some \(c\) in \((3, 4)\).'
@@ -201,8 +201,8 @@ items:
     check: {kind: blind}
   - id: bc-u1-ivt-s09
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 75
     tags: {lo: [], code: null}
     passage: null
     stem:
@@ -284,8 +284,8 @@ items:
     check: {kind: machine, hook: 'bc._u1_ivt:s11'}
   - id: bc-u1-ivt-s12
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: null
     stem:
@@ -326,3 +326,31 @@ items:
         text: 'Move everything to one side and test the ends. For \(h(x) = f(x) - x^{2}\), which is continuous, \(h(1) = 3 > 0\) and \(h(6) = -33 < 0\). The other three differences keep one sign at both ends.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u1_ivt:s13'}
+  - id: bc-u1-ivt-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is twice differentiable for all real \(x\). The table gives some values of its derivative \(f''\).'
+      - type: table
+        columns: ['\(x\)', '1', '4', '6', '9']
+        rows:
+          - ['\(f''(x)\)', '-2', '5', '3', '8']
+      - type: paragraph
+        text: 'Which reasoning shows that \(f''(c) = 0\) for some \(c\) in \((1, 4)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f''''\) exists, so \(f''\) is continuous on \([1, 4]\), and \(f''(1) < 0 < f''(4)\).'}], feedback: 'The theorem is applied to \(f''\), so it is \(f''\) that must be continuous. That \(f''''\) exists gives this.'}
+        - {id: b, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f\) is continuous on \([1, 4]\), and \(f''(1) < 0 < f''(4)\).'}], feedback: 'The values in between are values of \(f''\), so continuity of \(f\) is not the condition needed.'}
+        - {id: c, correct: false, trap: skipped-continuity, content: [{type: paragraph, text: '\(f''\) is defined on \([1, 4]\), and \(f''(1) < 0 < f''(4)\).'}], feedback: 'Being defined is not being continuous. The reason has to give continuity of \(f''\).'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '\(f\) is differentiable, so by the Mean Value Theorem \(f''(c) = 0\) on \((1, 4)\).'}], feedback: 'That would need \(f(1) = f(4)\), and the table says nothing about values of \(f\).'}
+    explanation:
+      - type: paragraph
+        text: 'Since \(f\) is twice differentiable, \(f''\) is differentiable and therefore continuous on \([1, 4]\). The value 0 lies between \(f''(1) = -2\) and \(f''(4) = 5\), so the Intermediate Value Theorem gives a \(c\) in \((1, 4)\) with \(f''(c) = 0\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

@@ -5,7 +5,7 @@ title: Intermediate Value Theorem
 minutes: 4
 key_idea:
   - type: paragraph
-    text: 'First check that \(f\) is continuous on the whole closed interval \([a, b]\), ends included. Differentiable there is enough. Continuous only inside is not.'
+    text: 'First check that \(f\) is continuous on the whole closed interval \([a, b]\), ends included. Differentiable there is enough. Continuous only inside is not. The function needing continuity is the one whose values are used: for \(f''\), know that \(f''''\) exists.'
   - type: paragraph
     text: 'Then look at the value \(k\) that is wanted. If \(k\) is strictly between \(f(a)\) and \(f(b)\), then \(f(c) = k\) for at least one \(c\) in \((a, b)\). For \(f(x) = g(x)\), use \(h = f - g\) and the value 0.'
   - type: paragraph
@@ -56,5 +56,5 @@ traps:
   - id: wrong-level
     wrong: 'Look for a change of sign of \(f\) when the question is about \(f(x) = k\) or \(f(x) = g(x)\).'
     right: 'Compare with \(k\), or test the difference of the two sides.'
-checks: [bc-u1-ivt-s05, bc-u1-ivt-s09]
+checks: [bc-u1-ivt-s05, bc-u1-ivt-s13]
 see_also: []

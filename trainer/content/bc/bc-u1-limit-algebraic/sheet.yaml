@@ -7,9 +7,9 @@ key_idea:
   - type: paragraph
     text: 'Substitute first. A number over a nonzero number is the limit. \(\frac{0}{0}\) decides nothing: factor and cancel, use the conjugate, or combine fractions.'
   - type: paragraph
-    text: 'A nonzero number over 0 means growth without bound: find the sign on each side. With \(|u|\) or a piecewise rule, do each side separately.'
+    text: 'A nonzero number over 0 means growth without bound: find the sign on each side. If the sides agree, write \(\infty\) or \(-\infty\), which says more than "does not exist".'
   - type: paragraph
-    text: 'As \(x\) goes to infinity, compare the highest powers. Remember \(\sqrt{x^{2}} = |x|\), which is \(-x\) for negative \(x\).'
+    text: 'With \(|u|\) or a rule in pieces, write what the formula is on each side and take each side by itself.'
 worked:
   - prompt:
       - type: paragraph
@@ -26,27 +26,29 @@ worked:
     answer: [{type: paragraph, text: 'The limit at 2 is \(\frac{3}{4}\). There is none at \(-2\).'}]
   - prompt:
       - type: math-display
-        tex: '\lim_{x \to -\infty} \left(\sqrt{x^{2} + 4x} + x\right)'
+        tex: '\lim_{x \to -1} \frac{\sqrt{x + 5} - 2}{x^{2} + x}'
     steps:
-      - do: [{type: paragraph, text: 'This is a large positive number plus a large negative one. Multiply and divide by \(\sqrt{x^{2} + 4x} - x\).'}]
-        why: '\(\infty - \infty\) is not 0, and the conjugate removes the difference.'
-      - do: [{type: math-display, tex: '\frac{4x}{\sqrt{x^{2} + 4x} - x}'}]
-        why: 'The squares cancel on top.'
-      - do: [{type: paragraph, text: 'Far to the left \(\sqrt{x^{2} + 4x}\) behaves like \(|x| = -x\), so the bottom behaves like \(-2x\).'}]
-        why: 'Taking the root as \(x\) would leave a bottom of 0: the sign matters.'
-    answer: [{type: math-display, tex: '\frac{4x}{-2x} = -2'}]
+      - do: [{type: paragraph, text: 'Substituting gives \(\frac{0}{0}\).'}]
+        why: 'So the formula has to be rewritten before \(-1\) can go in.'
+      - do: [{type: paragraph, text: 'Multiply top and bottom by \(\sqrt{x + 5} + 2\). The top becomes \(x + 1\).'}]
+        why: 'The squares remove the root from the part that vanishes.'
+      - do: [{type: paragraph, text: 'Factor the bottom, \(x^{2} + x = x(x + 1)\), and cancel \(x + 1\).'}]
+        why: 'The factor that made both parts 0 is gone.'
+      - do: [{type: math-display, tex: '\frac{1}{x\left(\sqrt{x + 5} + 2\right)} \to \frac{1}{(-1)(4)}'}]
+        why: 'Every factor that is left stays in the bottom, the conjugate too.'
+    answer: [{type: math-display, tex: '-\frac{1}{4}'}]
 traps:
   - id: zero-over-zero
     wrong: 'Read \(\frac{0}{0}\) as 0, as 1 or as no limit.'
     right: 'It decides nothing. Factor, use the conjugate or combine fractions first.'
   - id: lost-sign
-    wrong: 'Take \(\sqrt{x^{2}}\) as \(x\) or \(|u|\) as \(u\), or miss the sign of a factor on one side.'
+    wrong: 'Take \(|u|\) as \(u\), or miss the sign of a factor on one side.'
     right: 'Write down the sign of each factor on the side in question.'
   - id: one-side
     wrong: 'Answer from one side only, or from the value at the point.'
     right: 'Work out each side that is asked for. The value at the point does not change a limit.'
-  - id: wrong-comparison
-    wrong: 'Use leading coefficients when degrees differ or far from infinity, or call \(\infty - \infty\) zero.'
-    right: 'Compare degrees only at infinity, and use the conjugate on a difference.'
+  - id: terms-not-factors
+    wrong: 'Compare single terms, such as leading coefficients or constants, as \(x\) approaches a number.'
+    right: 'Factor first. Only a factor of the whole top and the whole bottom cancels.'
 checks: [bc-u1-limit-algebraic-s01, bc-u1-limit-algebraic-s02]
 see_also: []
