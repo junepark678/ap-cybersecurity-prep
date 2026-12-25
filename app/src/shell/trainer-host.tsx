@@ -47,8 +47,9 @@ export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome
   const root = useRef<HTMLDivElement>(null);
   const arrived = useRef(!!onHome);
 
-  useEffect(() => bindBack(nav), [nav]);
-  useEffect(() => nav.subscribe(() => { arrived.current = true; setPlace(nav.place()); }), [nav]);
+  // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
+  useLayoutEffect(() => bindBack(nav), [nav]);
+  useLayoutEffect(() => nav.subscribe(() => { arrived.current = true; setPlace(nav.place()); }), [nav]);
   useEffect(() => {
     const title = document.title;
     document.title = trainerText.area;
