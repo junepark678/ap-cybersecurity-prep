@@ -1,0 +1,49 @@
+schema_version: 1
+id: third
+kind: geometry
+title: Three segments that touch a circle
+scale: 17
+points:
+- id: P
+  x: '-13.2405'
+  y: '0'
+  label: P
+- id: A
+  x: '-2.3648'
+  y: '5.0714'
+  label: A
+- id: B
+  x: '-2.3648'
+  y: '-5.0714'
+  label: B
+- id: C
+  x: '-5.0049'
+  y: '3.8404'
+  label: C
+- id: D
+  x: '-6.2563'
+  y: '-3.2568'
+  label: D
+- id: E
+  x: '-5.5107'
+  y: '0.9717'
+  label: E
+- id: Z
+  x: 0
+  y: 0
+segments:
+- from: P
+  to: C
+- from: C
+  to: A
+- from: P
+  to: D
+- from: D
+  to: B
+- from: C
+  to: E
+- from: E
+  to: D
+circles:
+- center: Z
+  radius: '5.5957'

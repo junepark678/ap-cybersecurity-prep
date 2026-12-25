@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408.22" height="278.25" viewBox="0 0 408.22 278.25" role="img" font-family="sans-serif" font-size="14">
+<title>Three segments that touch a circle</title>
+<rect width="408.22" height="278.25" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="17" data-xmin="-13.2405" data-ymax="5.5957">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Three segments that touch a circle</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="Z" cx="269.09" cy="143.13" r="95.13"/>
+<line class="segment" data-from="P" data-to="C" x1="44" y1="143.13" x2="184.01" y2="77.84"/>
+<line class="segment" data-from="C" data-to="A" x1="184.01" y1="77.84" x2="228.89" y2="56.91"/>
+<line class="segment" data-from="P" data-to="D" x1="44" y1="143.13" x2="162.73" y2="198.49"/>
+<line class="segment" data-from="D" data-to="B" x1="162.73" y1="198.49" x2="228.89" y2="229.34"/>
+<line class="segment" data-from="C" data-to="E" x1="184.01" y1="77.84" x2="175.41" y2="126.61"/>
+<line class="segment" data-from="E" data-to="D" x1="175.41" y1="126.61" x2="162.73" y2="198.49"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="44" cy="143.13" r="3"/>
+<circle class="vertex" data-id="A" cx="228.89" cy="56.91" r="3"/>
+<circle class="vertex" data-id="B" cx="228.89" cy="229.34" r="3"/>
+<circle class="vertex" data-id="C" cx="184.01" cy="77.84" r="3"/>
+<circle class="vertex" data-id="D" cx="162.73" cy="198.49" r="3"/>
+<circle class="vertex" data-id="E" cx="175.41" cy="126.61" r="3"/>
+<text class="point-label" data-id="P" x="30.01" y="148.5">P</text>
+<text class="point-label" data-id="A" x="239.72" y="53.04">A</text>
+<text class="point-label" data-id="B" x="235.06" y="246.91">B</text>
+<text class="point-label" data-id="C" x="183.84" y="68.84">C</text>
+<text class="point-label" data-id="D" x="157.85" y="216.62">D</text>
+<text class="point-label" data-id="E" x="167.15" y="120.3">E</text>
+</g>
+</g>
+</svg>

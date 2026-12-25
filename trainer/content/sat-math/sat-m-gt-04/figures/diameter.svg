@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="368" viewBox="0 0 368 368" role="img" font-family="sans-serif" font-size="14">
+<title>Circle with diameter AB</title>
+<rect width="368" height="368" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="28" data-xmin="-5" data-ymax="5">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Circle with diameter AB</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="O" cx="184" cy="188" r="140"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="188" x2="324" y2="188"/>
+<line class="segment" data-from="A" data-to="C" x1="44" y1="188" x2="231.88" y2="56.44"/>
+<line class="segment" data-from="B" data-to="C" x1="324" y1="188" x2="231.88" y2="56.44"/>
+<path class="angle-arc" data-at="A" data-from="B" data-to="C" d="M 64 188 A 20 20 0 0 0 60.38 176.53"/>
+<path class="angle-arc" data-at="B" data-from="C" data-to="A" d="M 312.53 171.62 A 20 20 0 0 0 304 188"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="O" cx="184" cy="188" r="3"/>
+<circle class="vertex" data-id="A" cx="44" cy="188" r="3"/>
+<circle class="vertex" data-id="B" cx="324" cy="188" r="3"/>
+<circle class="vertex" data-id="C" cx="231.88" cy="56.44" r="3"/>
+<text class="point-label" data-id="O" x="179.21" y="206.16">O</text>
+<text class="point-label" data-id="A" x="30.32" y="195.96">A</text>
+<text class="point-label" data-id="B" x="337.56" y="196.48">B</text>
+<text class="point-label" data-id="C" x="236.67" y="48.29">C</text>
+<text class="angle-label" data-at="A" data-from="B" data-to="C" x="78.33" y="182.17">35°</text>
+<text class="angle-label" data-at="B" data-from="C" data-to="A" x="292.07" y="176.38">x°</text>
+</g>
+</g>
+</svg>

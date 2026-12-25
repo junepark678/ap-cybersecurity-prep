@@ -19,11 +19,13 @@ from fractions import Fraction
 from random import Random
 
 from apcy.trainer import distract
+from apcy.trainer.mathread import read_expr
 from apcy.trainer.template import (
     Draft,
     Printed,
     Reject,
     Template,
+    formulas,
     math,
     paragraph,
     plain_text,
@@ -34,6 +36,7 @@ from apcy.trainer.templates.sat_math._measure import (
     drawn,
     exact,
     exact_options,
+    says,
     typed,
     walk,
 )
@@ -887,6 +890,394 @@ def _area(q: Printed) -> str:
     return str(exact(radius * radius))
 
 
+def _dot(radius: float, degrees: float) -> tuple[float, float]:
+    return radius * _m.cos(_m.radians(degrees)), radius * _m.sin(_m.radians(degrees))
+
+
+def _between(vertex, one, two) -> float:
+    """The angle in degrees at ``vertex`` between the rays to two points."""
+    ax, ay, bx, by = one[0] - vertex[0], one[1] - vertex[1], two[0] - vertex[0], two[1] - vertex[1]
+    return _m.degrees(abs(_m.atan2(ax * by - ay * bx, ax * bx + ay * by)))
+
+
+def _choose(q: Printed, holds) -> str:
+    (found,) = [ident for ident, content in q.options.items() if holds(content)]
+    return found
+
+
+def _outside_touch(q: Printed) -> Fraction:
+    """s10: the second radius is grown until the circles just meet."""
+    first, apart = says(
+        q,
+        "Two circles touch at one point, each outside the other. A circle with center A has a "
+        "radius labeled #. A segment joins the centers A and B and is labeled #.",
+        "In the figure, the circles with centers \\(A\\) and \\(B\\) touch at exactly one point. "
+        "What is the radius of the circle with center \\(B\\)?",
+    )
+    return exact(walk(lambda b: float(first) + b - float(apart), 0.0, float(apart)))
+
+
+def _radians_of(q: Printed) -> Fraction:
+    """s11: the angle is turned until its arc, measured in small chords, is long enough."""
+    arc, radius = says(
+        q,
+        "An arc of length # lies on a circle of radius #.",
+        "What is the measure, in radians, of the central angle of the arc?",
+    )
+
+    def length(angle: float) -> float:
+        return 100_000 * 2 * float(radius) * _m.sin(angle / 200_000)
+
+    return exact(walk(lambda t: length(t) - float(arc), 0.0, 2 * _m.pi))
+
+
+def _touching_line(q: Printed) -> str:
+    """s12: a line y = v touches the circle when its closest point to the center is on it."""
+    first, second = (block["text"] for block in q.stem)
+    equation = _match(r"In the \\\(xy\\\)-plane, a circle has equation \\\((.+?)\\\)\.", first)[1]
+    if second != "Which of these lines touches the circle at exactly one point?":
+        raise ValueError("another question")
+    f, (h, _, _) = _surface(equation), _read_circle(equation)
+
+    def holds(content) -> bool:
+        height = int(_match(r"y = (-?\d+)", formulas(content)[0])[1])
+        return abs(f(h, height)) < 1e-6
+
+    return _choose(q, holds)
+
+
+def _base_angle(q: Printed) -> Fraction:
+    """s13: the two radii are drawn and the angle at A measured."""
+    (at_o,) = says(
+        q,
+        "A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn. "
+        "The angle at O is labeled #° and the angle at A is labeled x°.",
+        "In the figure, \\(O\\) is the center of the circle. What is the value of \\(x\\)?",
+    )
+    a, b = _dot(1, 270 - float(at_o) / 2), _dot(1, 270 + float(at_o) / 2)
+    return exact(_between(a, (0.0, 0.0), b))
+
+
+def _rolled(q: Printed) -> Fraction:
+    """s14: the rim of the wheel as a polygon of many short sides, turn by turn."""
+    across, turns = says(
+        q,
+        "A wheel with a diameter of # centimeters rolls along the ground without slipping and "
+        "makes # full turns.",
+        "The distance it travels is \\(k\\pi\\) centimeters. What is the value of \\(k\\)?",
+    )
+    sides = 10_000_000
+    one = sides * float(across) * _m.sin(_m.pi / sides)
+    return exact(sum(one for _ in range(int(turns))) / _m.pi)
+
+
+def _rightmost(q: Printed) -> Fraction:
+    """s15: walk right from the center to the circle."""
+    first, second = (block["text"] for block in q.stem)
+    equation = _match(r"In the \\\(xy\\\)-plane, a circle has equation \\\((.+?)\\\)\.", first)[1]
+    if second != "What is the greatest \\(x\\)-coordinate of any point on the circle?":
+        raise ValueError("another question")
+    h, k, _ = _read_circle(equation)
+    f = _surface(equation)
+    return exact(walk(lambda x: f(x, k), h, h + 1000.0))
+
+
+def _semicircle(q: Printed) -> Fraction:
+    """s16: C is where the ray from A meets the circle; the angle at B is measured there."""
+    (at_a,) = says(
+        q,
+        "A circle has center O. Segment AB passes through O and joins two points of the circle. "
+        "Point C is on the circle, and segments AC and BC are drawn. The angle at A is labeled #° "
+        "and the angle at B is labeled x°.",
+        "In the figure, \\(AB\\) is a diameter of the circle with center \\(O\\), and \\(C\\) is "
+        "on the circle. What is the value of \\(x\\)?",
+    )
+    a, b = (-1.0, 0.0), (1.0, 0.0)
+    ux, uy = _dot(1, float(at_a))
+    far = walk(lambda t: (a[0] + t * ux) ** 2 + (t * uy) ** 2 - 1, 0.1, 3.0)
+    c = (a[0] + far * ux, far * uy)
+    return exact(_between(b, a, c))
+
+
+def _two_tangents(q: Printed) -> Fraction:
+    """s17: the points of contact are where the unit circle meets the circle on OP."""
+    (at_p,) = says(
+        q,
+        "A circle has center O. From point P outside the circle, segments PA and PB touch the "
+        "circle at A and at B. Segments OA and OB are drawn. The angle at P between PA and PB is "
+        "labeled #° and the angle at O between OA and OB is labeled x°.",
+        "In the figure, \\(PA\\) and \\(PB\\) are tangent to the circle with center \\(O\\) at "
+        "\\(A\\) and \\(B\\). What is the value of \\(x\\)?",
+    )
+    far = 1 / _m.sin(_m.radians(float(at_p) / 2))
+    x = -1 / far  # where x^2 + y^2 = 1 meets (x + far/2)^2 + y^2 = (far/2)^2
+    y = _m.sqrt(1 - x * x)
+    return exact(_between((0.0, 0.0), (x, y), (x, -y)))
+
+
+def _tangent_length(q: Printed) -> Fraction:
+    """s18: P is slid along the tangent line until it is as far from O as printed."""
+    radius, apart = says(
+        q,
+        "A circle has center O. Segment PT runs from a point P outside the circle to a point T on "
+        "it and touches the circle only at T. Segment OT is labeled #, segment OP is labeled # and "
+        "segment PT is labeled x.",
+        "In the figure, \\(PT\\) is tangent to the circle with center \\(O\\) at \\(T\\). What "
+        "is the value of \\(x\\)?",
+    )
+    return exact(walk(lambda t: _m.hypot(t, float(radius)) - float(apart), 0.0, float(apart)))
+
+
+def _short_arc(q: Printed) -> Fraction:
+    """s19: the chord is widened until the angle at the top of the circle is the printed one."""
+    radius, at_c = says(
+        q,
+        "A circle has center O, and points A, B and C lie on it, with C on the longer arc between "
+        "A and B. Segments OA, OB, CA and CB are drawn. Segment OA is labeled # and the angle at "
+        "C is labeled #°.",
+        "In the figure, \\(O\\) is the center of the circle. The length of the shorter arc "
+        "\\(AB\\) is \\(k\\pi\\). What is the value of \\(k\\)?",
+    )
+    top = (0.0, 1.0)
+
+    def seen(half: float) -> float:
+        return _between(top, _dot(1, 270 - half), _dot(1, 270 + half))
+
+    half = walk(lambda h: seen(h) - float(at_c), 0.01, 179.0)
+    return exact(float(radius) * _m.radians(2 * half) / _m.pi)
+
+
+def _axis_circle(q: Printed) -> str:
+    """s20: the lowest point of each circle is found."""
+    h, k = says(
+        q,
+        "In the \\(xy\\)-plane, a circle has center \\((#, #)\\) and is tangent to the "
+        "\\(x\\)-axis.",
+        "Which equation represents the circle?",
+    )
+
+    def holds(content) -> bool:
+        at_h, at_k, radius = _read_circle(formulas(content)[0])
+        lowest = at_k - radius
+        return abs(at_h - h) < 1e-9 and abs(at_k - k) < 1e-9 and abs(lowest) < 1e-6
+
+    return _choose(q, holds)
+
+
+def _around_square(q: Printed) -> Fraction:
+    """s21: the center of the circle through three corners, from two perpendicular bisectors."""
+    (side,) = says(
+        q,
+        "Square ABCD has its four corners on a circle. Side AB is labeled #.",
+        "In the figure, the corners of square \\(ABCD\\) lie on a circle. The area of the circle "
+        "is \\(k\\pi\\). What is the value of \\(k\\)?",
+    )
+    b, c = (side, Fraction(0)), (side, side)
+    x = b[0] / 2  # the bisector of AB
+    y = c[1] / 2  # the bisector of BC
+    return x * x + y * y
+
+
+def _scaled_sector(q: Printed) -> str:
+    """s22: both sectors are measured."""
+    angle, factor = says(
+        q,
+        "A sector of a circle has a central angle of \\(#^\\circ\\). The radius of the circle is "
+        "multiplied by #, and the angle stays the same.",
+        "Which statement describes the new sector?",
+    )
+    share = float(angle) / 360
+
+    def arc(r: float) -> float:
+        return share * 2 * _m.pi * r
+
+    def area(r: float) -> float:
+        return share * _m.pi * r * r
+
+    def holds(content) -> bool:
+        times = _match(
+            r"Its arc is (\d+) times as long, and its area is (\d+) times as large\.",
+            plain_text(content),
+        )
+        return (
+            abs(arc(float(factor)) / arc(1) - int(times[1])) < 1e-9
+            and abs(area(float(factor)) / area(1) - int(times[2])) < 1e-9
+        )
+
+    return _choose(q, holds)
+
+
+def _cut_off(q: Printed) -> Fraction:
+    """s23: a figure with another third tangent is built and its triangle walked round."""
+    (length,) = says(
+        q,
+        "From point P, segments PA and PB touch a circle at A and at B. A third segment CD, with "
+        "C on PA and D on PB, touches the circle at E, a point between P and the center.",
+        "In the figure, \\(PA\\), \\(PB\\), and \\(CD\\) are tangent to the circle at \\(A\\), "
+        "\\(B\\), and \\(E\\), and \\(PA = #\\). What is the perimeter of triangle \\(PCD\\)?",
+    )
+    radius = 1.0
+    far = float(length)  # P at (-far, 0) with tangent length far needs r = far tan(half)
+    half = _m.radians(30)
+    radius = far * _m.tan(half)
+    p = (-radius / _m.sin(half), 0.0)
+    a, b = _dot(radius, 180 - 60), _dot(radius, 180 + 60)
+
+    def cut(end, turn: float) -> tuple[float, float]:
+        nx, ny = _dot(1, turn)
+        t = (radius - (p[0] * nx + p[1] * ny)) / ((end[0] - p[0]) * nx + (end[1] - p[1]) * ny)
+        return p[0] + t * (end[0] - p[0]), p[1] + t * (end[1] - p[1])
+
+    c, d = cut(a, 195), cut(b, 195)
+    return exact(_m.dist(p, c) + _m.dist(c, d) + _m.dist(d, p))
+
+
+def _between_chords(q: Printed) -> Fraction:
+    """s24: the chords are placed where their ends lie on the circle."""
+    upper, lower, radius = says(
+        q,
+        "A circle has center O. Chords AB and CD are parallel, with AB above O and CD below O. "
+        "Segment AB is labeled #, segment CD is labeled # and radius OB is labeled #.",
+        "In the figure, chords \\(AB\\) and \\(CD\\) are parallel, and \\(O\\) is the center. "
+        "What is the distance between the two chords?",
+    )
+    r = float(radius)
+    high = walk(lambda y: _m.hypot(float(upper) / 2, y) - r, 0.0, r)
+    low = walk(lambda y: _m.hypot(float(lower) / 2, y) - r, 0.0, r)
+    return exact(high + low)
+
+
+def _short_side(q: Printed) -> Fraction:
+    """s25: the angle at the point of the short arc is measured."""
+    (at_o,) = says(
+        q,
+        "A circle has center O, and points A, B and C lie on it, with C on the shorter arc "
+        "between A and B. Segments OA, OB, CA and CB are drawn. The angle at O is labeled #° and "
+        "the angle at C is labeled x°.",
+        "In the figure, \\(O\\) is the center of the circle, and \\(C\\) is on the shorter arc "
+        "\\(AB\\). What is the value of \\(x\\)?",
+    )
+    a, b = _dot(1, 270 - float(at_o) / 2), _dot(1, 270 + float(at_o) / 2)
+    return exact(_between(_dot(1, 270 + float(at_o) / 7), a, b))
+
+
+def _three_radii(q: Printed) -> Fraction:
+    """s26: the first radius is changed until the other two fill the third side."""
+    ab, bc, ca = says(
+        q,
+        "Circles with centers A, B and C each touch the other two from outside. Segments join the "
+        "centers. Segment AB is labeled #, segment BC is labeled # and segment AC is labeled #.",
+        "In the figure, each of the three circles touches the other two. What is the radius of "
+        "the circle with center \\(A\\)?",
+    )
+    return exact(walk(lambda a: float(ab - bc + ca) - 2 * a, 0.0, float(min(ab, ca))))
+
+
+def _larger_of_two(q: Printed) -> Fraction:
+    """s27: the second root of the distance condition, past its lowest point."""
+    x, y = says(
+        q,
+        "In the \\(xy\\)-plane, two circles in the first quadrant each touch both the "
+        "\\(x\\)-axis and the \\(y\\)-axis and pass through the point \\((#, #)\\).",
+        "What is the radius of the larger of these circles?",
+    )
+
+    def gap(r: float) -> float:
+        return _m.dist((float(x), float(y)), (r, r)) - r
+
+    return exact(walk(gap, float(x + y), 1000.0))
+
+
+def _touches_once(q: Printed) -> str:
+    """s28: points of the first circle are held against each other one."""
+    first, second = (block["text"] for block in q.stem)
+    equation = _match(r"In the \\\(xy\\\)-plane, a circle has equation \\\((.+?)\\\)\.", first)[1]
+    if second != "Which of these circles touches it at exactly one point?":
+        raise ValueError("another question")
+    h, k, radius = _read_circle(equation)
+    around = [
+        (h + radius * _m.cos(i * _m.pi / 180_000), k + radius * _m.sin(i * _m.pi / 180_000))
+        for i in range(360_000)
+    ]
+
+    def holds(content) -> bool:
+        other = _read_circle(formulas(content)[0])
+        gaps = [_m.dist(point, other[:2]) - other[2] for point in around]
+        low, high = min(gaps), max(gaps)
+        return abs(low) < 1e-4 or abs(high) < 1e-4
+
+    return _choose(q, holds)
+
+
+def _cap_area(q: Printed) -> str:
+    """s29: the region is cut into thin triangles."""
+    (radius,) = says(
+        q,
+        "A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn, "
+        "and the angle at O is marked as a right angle. Segment OA is labeled #.",
+        "In the figure, \\(O\\) is the center of the circle and angle \\(AOB\\) is a right angle. "
+        "What is the area of the region between chord \\(AB\\) and the shorter arc \\(AB\\)?",
+    )
+    ring = [_dot(float(radius), 90 * i / 20_000) for i in range(20_001)]
+    area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1])) / 2
+
+    return _choose(q, lambda content: abs(float(read_expr(formulas(content)[0])()) - area) < 1e-4)
+
+
+def _find_constant(q: Printed) -> Fraction:
+    """s30: a point that far from the center of the left side is put into the equation."""
+    first, second = (block["text"] for block in q.stem)
+    left, radius = _match(
+        r"In the \\\(xy\\\)-plane, the circle with equation \\\((.+?) = c\\\), where \\\(c\\\) is "
+        r"a constant, has a radius of (\d+)\.",
+        first,
+    ).groups()
+    if second != "What is the value of \\(c\\)?":
+        raise ValueError("another question")
+    f = _surface(f"{left} = 0")
+    h = -(f(1, 0) - f(-1, 0)) / 4
+    k = -(f(0, 1) - f(0, -1)) / 4
+    return exact(f(h + float(radius), k))
+
+
+def _inside_count(q: Printed) -> Fraction:
+    """s31: every integer height is tried."""
+    first, second = (block["text"] for block in q.stem)
+    equation = _match(r"In the \\\(xy\\\)-plane, a circle has equation \\\((.+?)\\\)\.", first)[1]
+    at = _match(
+        r"For how many integer values of \\\(k\\\) does the point \\\(\((\d+), k\)\\\) lie inside "
+        r"the circle\?",
+        second,
+    )[1]
+    _read_circle(equation)  # refused unless it is a circle's
+    f = _surface(equation)
+    return Fraction(sum(f(int(at), k) < 0 for k in range(-1000, 1001)))
+
+
+def _turned(q: Printed) -> str:
+    """s32: the point is turned in small steps."""
+    start, radius_squared, top, bottom = says(
+        q,
+        "In the \\(xy\\)-plane, the point \\((#, 0)\\) moves counterclockwise along the circle "
+        "\\(x^2 + y^2 = #\\) through an angle of \\(\\frac{#\\pi}{#}\\) radians.",
+        "What are the coordinates of the point where it ends?",
+    )
+    if radius_squared != start * start:
+        raise ValueError("the point is not on the circle")
+    steps = 1000
+    turn = float(top) * _m.pi / float(bottom) / steps
+    point = complex(float(start), 0)
+    for _ in range(steps):
+        point *= complex(_m.cos(turn), _m.sin(turn))
+
+    def holds(content) -> bool:
+        found = _match(r"\((.+?), (.+?)\)", formulas(content)[0])
+        x, y = (float(read_expr(text)()) for text in found.groups())
+        return abs(x - point.real) < 1e-6 and abs(y - point.imag) < 1e-6
+
+    return _choose(q, holds)
+
+
 CHECKS = {
     "s01": asks(
         r"In the figure, \(O\) is the center of the circle. What is the value of \(x\)?",
@@ -916,6 +1307,29 @@ CHECKS = {
         r"What is the value of \(k\)?",
         _area,
     ),
+    "s10": _outside_touch,
+    "s11": _radians_of,
+    "s12": _touching_line,
+    "s13": _base_angle,
+    "s14": _rolled,
+    "s15": _rightmost,
+    "s16": _semicircle,
+    "s17": _two_tangents,
+    "s18": _tangent_length,
+    "s19": _short_arc,
+    "s20": _axis_circle,
+    "s21": _around_square,
+    "s22": _scaled_sector,
+    "s23": _cut_off,
+    "s24": _between_chords,
+    "s25": _short_side,
+    "s26": _three_radii,
+    "s27": _larger_of_two,
+    "s28": _touches_once,
+    "s29": _cap_area,
+    "s30": _find_constant,
+    "s31": _inside_count,
+    "s32": _turned,
 }
 
 
