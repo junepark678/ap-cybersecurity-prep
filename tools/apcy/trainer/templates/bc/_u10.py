@@ -22,6 +22,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from fractions import Fraction
 from math import floor
+from random import Random
 
 import mpmath
 
@@ -32,13 +33,16 @@ from apcy.trainer.template import (
     Option,
     Printed,
     Reject,
+    Template,
     math,
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc._shared import drawn
 
 SUM = r"\sum_{n=1}^{\infty}"
 PLACES_LINE = "Give a fraction or a decimal to three places."
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 
 def series(body: str, first: int = 1) -> str:
@@ -113,12 +117,52 @@ def four(rows: list[tuple]) -> Choices:
     )
 
 
+def templates(
+    typed: dict,
+    choice: dict,
+    solve_typed: Callable,
+    solve_choice: Callable,
+    seconds: dict,
+    places: int = 3,
+) -> list[Template]:
+    """A strand's typed form ``t1`` and choice form ``t2`` from the families of each level."""
+
+    def draw_typed(rng: Random, level: str) -> Draft:
+        return finish(drawn(typed[level], rng, level), places)
+
+    def draw_choice(rng: Random, level: str) -> Draft:
+        return drawn(choice[level], rng, level)
+
+    return [
+        Template(
+            key, 1, ("easy", "medium", "hard"), draw, solve, est_seconds=seconds, author=AUTHOR
+        )
+        for key, draw, solve in (
+            ("t1", draw_typed, solve_typed),
+            ("t2", draw_choice, solve_choice),
+        )
+    ]
+
+
+def named(body: str, first: int = 1) -> str:
+    """An option that is a series. In words, so it is not worked out as a number: many diverge."""
+    return rf"The series \({series(body, first)}\)"
+
+
 def listed(first: int, body: str) -> dict:
     """An option or a stem block that shows a series."""
     return math(series(body, first))
 
 
 # -- reading a question, on the solving side ------------------------------------
+
+
+def read_named(content) -> tuple[int, str]:
+    """A series option as its first index and its term."""
+    found = re.fullmatch(r"The series \\\((.*)\\\)", plain_text(content))
+    if found is None:
+        raise ValueError(f"not a series option: {plain_text(content)!r}")
+    return read_series(found[1])
 
 
 def asked(q: Printed) -> Printed:
