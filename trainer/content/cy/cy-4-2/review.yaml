@@ -89,3 +89,13 @@ reviews:
   note: 'level: medium; identical salted SHA-256 digests normally indicate the same password with the
     same salt; a cryptographic collision is theoretically possible but not a practical competing explanation.'
   ruling: null
+- item: cy-4-2-s10
+  rev: 1
+  hash: b1368238faba6233efcdb2bc13d44bd818683252843e423b87588d82d6381598
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; all configured values meet or exceed the standard, and the leaked password was
+    replaced; no unclear wording or missing fact.'
+  ruling: null
