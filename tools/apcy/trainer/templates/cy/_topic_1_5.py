@@ -88,4 +88,80 @@ def _s22(q) -> str:
     return str(sum(bool(folders(need) - folders(get)) for _, need, get in _table(q)))
 
 
-CHECKS = {"s13": _s13, "s16": _s16, "s19": _s19, "s22": _s22}
+def _minutes(clock: str) -> int:
+    hours, minutes = map(int, clock.split(":"))
+    return hours * 60 + minutes
+
+
+def _s29(q) -> str:
+    """Events left after the hours of reading."""
+    text = _text(q)
+    total = int(re.search(r"log ([\d,]+) events", text)[1].replace(",", ""))
+    each = int(re.search(r"can read (\d+) an hour", text)[1])
+    hours = int(re.search(r"can give (\d+) hours", text)[1])
+    return str(total - each * hours)
+
+
+def _s36(q) -> str:
+    """Minutes between the account being disabled and the copying."""
+    text = _text(q)
+    copying = _minutes(re.search(r"copying records at (\d\d:\d\d)", text)[1])
+    alert = _minutes(re.search(r"alerts at (\d\d:\d\d)", text)[1])
+    read = int(re.search(r"reads the alert (\d+) minutes later", text)[1])
+    act = int(re.search(r"account (\d+) minutes after reading", text)[1])
+    return str(copying - (alert + read + act))
+
+
+def _s37(q) -> str:
+    """The first line of the policy that the finding meets."""
+    case = _text(q).split("anything else.")[-1]
+    sure = int(re.search(r"(\d+)% sure", case)[1])
+    stops = "only checkout computer" in case
+    (lines,) = _lists(q)
+    for line in lines:
+        label, _, condition = line.partition(":")
+        least = re.search(r"at least (\d+)% sure", condition)
+        fits = not least or sure >= int(least[1])
+        if "stops no one’s work" in condition:
+            fits = fits and not stops
+        if fits:
+            starts = {"Block": "Block the computer", "Alert": "Alert the person on call",
+                      "Log": "Log it and do no more"}
+            return _option(q, starts[label])
+    raise ValueError("no line fits")
+
+
+def _s40(q) -> str:
+    """The three records in order after the fast clock is put right."""
+    fast = int(re.search(r"tool’s clock runs (\d+) minutes fast", _text(q))[1])
+    names = {"sign-in": "sign-in", "copying": "copying", "alert": "alert"}
+    events = []
+    for record, shown in _table(q):
+        (name,) = [value for key, value in names.items() if key in record]
+        events.append((_minutes(shown) - (fast if record.startswith("AI tool") else 0), name))
+    order = ", ".join(name for _, name in sorted(events))
+    return _option(q, order[0].upper() + order[1:])
+
+
+def _s43(q) -> str:
+    """Flags left after the shift."""
+    text = _text(q)
+    total = int(re.search(r"record ([\d,]+) events", text)[1].replace(",", ""))
+    rate = re.search(r"flags (\d+) in every ([\d,]+)", text)
+    flags = total // int(rate[2].replace(",", "")) * int(rate[1])
+    each = int(re.search(r"checks (\d+) flags an hour", text)[1])
+    hours = int(re.search(r"works (\d+) hours", text)[1])
+    return str(max(flags - each * hours, 0))
+
+
+CHECKS = {
+    "s13": _s13,
+    "s16": _s16,
+    "s19": _s19,
+    "s22": _s22,
+    "s29": _s29,
+    "s36": _s36,
+    "s37": _s37,
+    "s40": _s40,
+    "s43": _s43,
+}

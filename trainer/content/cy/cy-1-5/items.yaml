@@ -759,8 +759,8 @@ items:
   check: {kind: blind}
 - id: cy-1-5-s18
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.5.A]
     code: 2.C
@@ -1023,5 +1023,939 @@ items:
   explanation:
   - {type: paragraph, text: A programmer reviews a suggested fix before it is applied. A test run is not
       a review.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'An AI tool reviewed the code of a club’s web sign-in page and proposed a
+      limit of five tries a minute on each account. A programmer checked it and applied it. The club’s
+      phone app signs members in through separate code, which the tool was not given.'}
+  stem:
+  - {type: paragraph, text: 'What can someone guessing a member’s password still do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Keep guessing without that limit through the phone app’s sign-in}
+      feedback: The app uses code that was neither reviewed nor changed.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keep guessing without that limit on the web page, one account at a time'}
+      feedback: The web page now limits tries on each account.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Keep guessing without that limit by opening the web page on a phone}
+      feedback: A phone’s browser runs the same web sign-in, with the limit.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Make no more than five tries a minute on an account, by either way in'}
+      feedback: The limit was added to the web page’s code alone.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'A fix changes the code it is applied to. Where the same job is done in another
+      place, that place needs its own review.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'Printing fails from a pharmacy’s front desk computer, 10.61.4.20, which prints
+      through port 9100 on the print server. An AI tool proposes allowing all traffic from 10.61.0.0/16,
+      every address in the building, to the server.'}
+  stem:
+  - {type: paragraph, text: 'Which change should the technician make instead?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Allow 10.61.4.20 to reach port 9100 on the print server}
+      feedback: That is what the desk needs to print.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Allow 10.61.0.0/16 to reach port 9100 on the print server}
+      feedback: The port is right, but each address in the building is let in.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Allow 10.61.4.20 to reach any port on the print server}
+      feedback: The computer is right, but more is open than printing uses.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Allow 10.61.4.20 to reach port 23 on the print server}
+      feedback: The desk prints through port 9100. Port 23 is for remote login.
+  explanation:
+  - {type: paragraph, text: 'A good setting lets through what the work needs and little else: the one
+      computer and the one port.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s26
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A museum’s detection engineer is away for two weeks. An AI tool drafts a
+      new alert rule, and it looks sensible to the office manager.'}
+  stem:
+  - {type: paragraph, text: 'What should happen to the rule?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Keep it out of use until a detection engineer has reviewed it}
+      feedback: The review comes before the rule is put in.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Put it in now, since a rule that sends alerts can do no harm'}
+      feedback: A poor rule can bury real alerts or miss attacks.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Have a programmer approve it in the engineer’s place}
+      feedback: A programmer checks code fixes, not detection rules.
+      trap: wrong-checker
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Put it in now and have it reviewed when the engineer returns}
+      feedback: That applies the rule before it is reviewed.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'A proposed detection rule waits for review by an experienced detection engineer,
+      however sensible it looks to others.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'An AI tool reviews a small firm’s firewall and reports that each open port
+      is in use. The technician compares the list with the firm’s records: port 8080 served a booking
+      system that was retired last month, and only the tool’s own test messages have reached it since.'}
+  stem:
+  - {type: paragraph, text: 'What should the technician do about port 8080?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Close it, since what it served has been retired'}
+      feedback: Nothing that the firm does still needs it.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Leave it, since the review reports that each open port is in use'}
+      feedback: The only traffic on it since last month is the tool’s own.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Leave it until a programmer has read the retired system’s code}
+      feedback: Whether a port stays open is a setting for the technician.
+      trap: wrong-checker
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Move the retired booking system to another port and keep both}
+      feedback: A retired system needs no port at all.
+  explanation:
+  - {type: paragraph, text: 'A tool can count its own traffic or an old record as use. Ask what the port
+      is for now, and close what has no remaining purpose.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: An AI tool reports a serious flaw in a file of a library’s booking code and
+      offers a fix. The programmer finds that the named file is an old copy that the live site never runs.
+      The function that the live site does run has the same flaw.}
+  stem:
+  - {type: paragraph, text: 'What should the programmer do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Mend the function that the live site runs, and test it'}
+      feedback: The flaw is real where the site runs it.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Reject the report, since the file that it names is not run'}
+      feedback: The file is wrong, but the flaw it describes is in the running code.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Apply the offered fix to the named file and close the report}
+      feedback: That changes code that never runs. The live site keeps the flaw.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Delete the old copy, which clears the flawed file, and close'}
+      feedback: Tidying away the old copy leaves the same flaw in the function that runs.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: A report can point at the wrong place and still describe a real fault. Check
+      what is actually running before closing it or applying anything.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s29
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A school’s systems log 50,000 events in a day. Its one technician can read
+      120 an hour and can give 5 hours a day to reading.'}
+  stem:
+  - {type: paragraph, text: 'Without any AI tool, how many of a day’s events go unread?'}
+  answer:
+    kind: numeric
+    accept: ['49400']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '600', feedback: That is how many the technician reads. The question asks for the rest.}
+    - {value: '49880', feedback: That takes away one hour of reading. There are five.}
+    - {value: '50000', feedback: The technician does read some of them.}
+  explanation:
+  - {type: paragraph, text: People cannot closely examine everything that systems record. A trained model
+      can sort the whole set and hand a person the likely hostile ones.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s29'}
+- id: cy-1-5-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: A ferry company’s AI monitoring tool finds the same scam email in 40 staff
+      inboxes. Its records show that 12 of the 40 opened its link and typed their passwords on the page.
+      The rest have not opened it.}
+  stem:
+  - {type: paragraph, text: 'Which corrective action matches what was found?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Remove the email from the inboxes and reset the 12 typed passwords}
+      feedback: It deals with those not yet caught and with those already caught.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Remove the email from the 40 inboxes and leave accounts alone}
+      feedback: The 12 passwords are already in the sender’s hands.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Reset the passwords of the 12 and leave the email where it is}
+      feedback: The other 28 could still open it.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Disconnect the 40 computers and reset each staff password}
+      feedback: Nothing shows a program on any computer, and 28 gave nothing away.
+  explanation:
+  - {type: paragraph, text: 'Match the step to each part of the finding. A message still waiting is removed,
+      and a password already typed into a scam page is replaced.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'A college is setting its AI monitoring tool to block, by itself, any outside
+      address after 10 failed sign-ins in an hour. When students are on campus, they all reach the sign-in
+      page from one shared outside address.'}
+  stem:
+  - {type: paragraph, text: 'What is the chief danger of this setting?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A few students’ typing slips could shut the whole campus out}
+      feedback: Their failures add up under one address, and the block falls on everyone there.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A guesser could try nine passwords an hour and not be blocked}
+      feedback: True of the limit, but it is slow. It does not stop the college’s own work.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A technician would have to read each failed sign-in before it counts}
+      feedback: The tool counts and blocks by itself.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A guesser off campus could shut the students out by failing}
+      feedback: Off campus, a guesser has a different address, so their failures do not count against
+        the campus.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'An automatic block is matched to an address, so ask who else sits behind
+      that address before letting a tool act alone.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s32
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'A food bank plans how it will spot attacks:'}
+  - type: list
+    style: ordered
+    items: [The AI model reads the week’s events each Monday., It picks out the events that are likely
+        to be hostile., It sends each pick to the person on call., That person checks the records and
+        acts.]
+  stem:
+  - {type: paragraph, text: 'Which step most delays the response?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: An attack on Tuesday waits six days to be noticed.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: Sorting is done quickly by the model.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: Sending a pick to someone on call takes little time.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: Checking the records is needed before acting.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'The gain from a trained model is speed: it can judge events as they arrive,
+      so that staff can step in while there is still something to save.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s33
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'An AI monitoring tool at a hotel reports three things at 02:30.'}
+  - type: table
+    columns: [Finding, How sure, 'State at 02:30']
+    rows:
+    - [outside port scan, 95% hostile, firewall refused it]
+    - ['files to the payroll firm, as each Friday', 70% hostile, still going]
+    - ['failed sign-ins, then one success', 60% hostile, the session is open]
+  stem:
+  - {type: paragraph, text: 'Which should the person on call take first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The sign-ins: a guess seems to have worked and someone may be inside'}
+      feedback: A success after failures, with the session still open, is harm under way.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The files: payroll data is leaving while the tool watches it'}
+      feedback: That is the Friday transfer to the payroll firm.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The port scan: the tool is surer of this than of the others'}
+      feedback: It may be hostile, but it was refused.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The sign-ins: guessing is what tends to come before a break-in'}
+      feedback: 'They are first, but the break-in has already happened: one try succeeded.'
+  explanation:
+  - {type: paragraph, text: 'The model’s confidence says how likely it thinks a finding is hostile. What
+      to do first also depends on the records: an open session after guessing is someone inside.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s34
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An AI tool flags a large upload at 02:00 on the last night of the month from
+      a print shop’s accounts computer. The bookkeeper’s written schedule sets a backup from that computer
+      at 02:00 that night, to 203.0.113.66. The upload is going to 203.0.113.67.'}
+  stem:
+  - {type: paragraph, text: 'How should the person on call treat the flag?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'As suspect: the files are going to an address that was not planned'}
+      feedback: The schedule names a different destination.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'As the planned backup: the computer, date and hour match it'}
+      feedback: 'Read the addresses: the upload ends in 67 and the schedule says 66.'
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'As a false alarm: a backup is large, and this one runs at night'}
+      feedback: Size and hour are normal for a backup. The destination is not the planned one.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'As suspect: an upload at 02:00 is outside the shop’s hours'}
+      feedback: It is suspect, but the hour was planned.
+  explanation:
+  - {type: paragraph, text: 'A model can flag ordinary work, so compare each flag with what was planned.
+      Here the time and computer match and the destination does not, and the destination is what decides
+      where the files end up.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: An AI monitoring tool at a garage has raised no alerts this week. The owner
+      says “Then nobody has got in.” The tool was trained to flag behavior unlike the staff’s usual hours
+      and devices.}
+  stem:
+  - {type: paragraph, text: 'What is wrong with the owner’s conclusion?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: An intruder who behaves like the staff could pass without an alert}
+      feedback: A stolen password used at usual hours may look like any other sign-in.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A tool that raises no alerts for a week has stopped working}
+      feedback: A quiet week can be a true one. Silence does not show a fault.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A tool can flag behavior but cannot tell hostile from harmless}
+      feedback: Separating the two is what it is trained to do, though it can be wrong.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A week is too short for any tool to have read the garage’s events}
+      feedback: A model can read events as they arrive.
+  explanation:
+  - {type: paragraph, text: A trained model separates likely hostile events from likely harmless ones.
+      An intruder who looks ordinary can fall on the wrong side.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'An intruder signs in to a clinic’s server at 01:00 and begins copying records
+      at 01:40. The AI tool alerts at 01:02. The person on call reads the alert 20 minutes later and disables
+      the account 5 minutes after reading it.'}
+  stem:
+  - {type: paragraph, text: 'How many minutes before the copying would have started is the account disabled?'}
+  answer:
+    kind: numeric
+    accept: ['13']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '38', feedback: That runs from the alert to the copying. Staff had not yet acted.}
+    - {value: '18', feedback: Five more minutes passed between reading and disabling.}
+    - {value: '27', feedback: That counts from the sign-in to the disabling.}
+  explanation:
+  - {type: paragraph, text: 'Earlier detection buys time to step in, but the time spent reading and acting
+      comes out of it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s36'}
+- id: cy-1-5-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A bookshop’s policy for its AI monitoring tool, read from the top:'}
+  - type: list
+    style: unordered
+    items: ['Block: at least 90% sure, and blocking stops no one’s work.', 'Alert: at least 50% sure.',
+      'Log: anything else.']
+  - {type: paragraph, text: 'At noon on a sale day, the tool is 96% sure that the only checkout computer
+      is talking to a hostile address.'}
+  stem:
+  - {type: paragraph, text: 'What does the policy have the tool do?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Block the computer}
+      feedback: Blocking would stop sales, so the first line does not fit.
+      trap: takes-it-on-trust
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Alert the person on call}
+      feedback: It is sure enough to alert, and blocking would stop work.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Log it and do no more}
+      feedback: It is well over 50% sure.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Block it and then alert}
+      feedback: No line has both steps, and blocking stops the sales.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'Acting alone suits strong evidence where a wrong block costs little. Where
+      work depends on the device, a person weighs it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s37'}
+- id: cy-1-5-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An AI tool warns that karai’s account signed in from another city, “likely
+      taken over”. The office schedule shows karai at a conference in that city this week.'}
+  stem:
+  - {type: paragraph, text: 'What should be checked next?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Phone karai and ask whether that sign-in was theirs}
+      feedback: The schedule shows where karai is, not who signed in.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Close the warning, since the city matches the conference'}
+      feedback: An intruder could be in that city too. The match is not proof.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Email karai’s account and ask whether the sign-in was theirs}
+      feedback: Whoever holds the account could answer the email.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Block sign-ins from that city for each account at the office}
+      feedback: That could shut karai out while at the conference.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'A schedule makes an innocent reading likely without proving it. Confirm with
+      the person, by a route an intruder could not answer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'An AI tool disconnects a toy shop’s office computer from the network. Ten
+      minutes earlier, that computer had sent its file of saved passwords to an outside address.'}
+  stem:
+  - {type: paragraph, text: 'What can the adversary still do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Use the copied passwords elsewhere, though not take more from that PC'}
+      feedback: What left is theirs to try. Nothing more can leave a disconnected computer.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Use the copied passwords, and go on taking files from that PC'}
+      feedback: The computer is off the network, so nothing more can leave it that way.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Take more files from that PC, though not use the copied passwords'}
+      feedback: Disconnecting stops more files leaving. It does nothing to passwords already sent.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Neither use the copied passwords nor take more files from that PC}
+      feedback: The passwords left before the computer was cut off.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: A corrective action stops what has not yet happened. What has already left
+      the computer is still in the adversary’s hands.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Three records of one night at an orchard’s office. The AI tool’s clock runs
+      5 minutes fast, and the other clocks are right.'}
+  - type: table
+    columns: [Record, Time shown]
+    rows:
+    - ['firewall: outside sign-in', '02:01']
+    - ['server: file copying begins', '02:04']
+    - ['AI tool: alert sent', '02:07']
+  stem:
+  - {type: paragraph, text: 'In what order did these happen?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Sign-in, alert, copying'}
+      feedback: The alert was really sent at 02:02.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Sign-in, copying, alert'}
+      feedback: That takes the tool’s 02:07 as true.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Alert, sign-in, copying'}
+      feedback: 02:02 is still after the sign-in at 02:01.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Copying, sign-in, alert'}
+      feedback: The server and firewall clocks are right.
+  explanation:
+  - {type: paragraph, text: Correct each time for its own clock before putting events in order. It can
+      change what the record says about how early the warning came.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s40'}
+- id: cy-1-5-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'Before a museum used an AI tool, an intruder’s deleting of files at 03:00
+      was found when staff arrived at 09:00. With the tool, the person on call is alerted within minutes.'}
+  stem:
+  - {type: paragraph, text: 'What does the earlier warning give the team?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A chance to stop the deleting while some files remain}
+      feedback: Acting within minutes can save what has not yet been deleted.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A sure way to get back the files that were already deleted}
+      feedback: A warning restores nothing.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A sure sign of who the intruder is and why they came}
+      feedback: Noticing activity does not identify a person.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A reason to stop keeping spare copies of the museum’s files}
+      feedback: Copies are still needed for what is lost before anyone acts.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: Finding hostile activity sooner gives a chance to step in before more is lost.
+      It does not do the stepping in.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'An AI tool quarantines a harmful attachment on one worker’s laptop, four
+      minutes after it was opened, and deletes the email from the other 29 inboxes that got it, all still
+      unopened. The manager says “Caught. We’re done.”'}
+  stem:
+  - {type: paragraph, text: 'What still needs checking?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: What the attachment did on that laptop in the four minutes}
+      feedback: It ran before it was stopped, and quarantine does not undo what it did.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The copies of the email still waiting in the other inboxes}
+      feedback: The tool has deleted them.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The risk that the quarantined file goes on running there}
+      feedback: Quarantine keeps the file from running.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The 29 other laptops, which need the same file quarantined'}
+      feedback: Their emails were unopened and are now deleted, so the file did not reach them.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: A corrective step acts where it was applied. Ask where else the same thing
+      went and what it did before it was caught.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'In one day a theater’s systems record 2,000,000 events. An AI tool flags
+      2 in every 10,000 as likely hostile. The analyst checks 40 flags an hour and works 8 hours.'}
+  stem:
+  - {type: paragraph, text: 'How many of the day’s flags are left unchecked at the end of the shift?'}
+  answer:
+    kind: numeric
+    accept: ['80']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '400', feedback: That is the number flagged. The analyst checks some of them.}
+    - {value: '320', feedback: That is the number checked. The question asks for the rest.}
+    - {value: '1999680', feedback: That counts unflagged events too.}
+  explanation:
+  - {type: paragraph, text: 'Sorting cuts millions of events to a few hundred, and the few hundred still
+      need people. Plan for both.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s43'}
+- id: cy-1-5-s44
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'From 2,000,000 events, an AI tool picks out 30 as likely hostile and lists
+      them for the analyst at a marina.'}
+  stem:
+  - {type: paragraph, text: 'How should the analyst treat the 30?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'As leads to check against the records, starting with the worst'}
+      feedback: Some may be ordinary work, and the list says where to look.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'As proven attacks, each to be answered by blocking its source'}
+      feedback: Likely is not proven.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'As the whole story, with the rest of the events proven harmless'}
+      feedback: The model can miss things too.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: As noise to set aside until someone reports that harm was done}
+      feedback: Waiting for harm gives up the early warning.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: A model’s picks are judgments of likelihood. They tell a person where to look
+      first.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s45
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.B]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'A camp office has its AI tool wait for the manager to approve each block
+      before it acts. The manager sleeps from 23:00 to 06:00 and nobody else can approve.'}
+  stem:
+  - {type: paragraph, text: 'What does this rule cost?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A night attack can run for hours before anything is blocked}
+      feedback: Nothing is cut off until the manager wakes.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A wrong block is more likely to fall on a device that staff need}
+      feedback: Approval by a person makes a wrong block less likely.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The tool can no longer pick out hostile events during the night}
+      feedback: It still detects. It is the response that waits.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The manager has to read each of the day’s events before approving}
+      feedback: The manager judges the proposed blocks, not each event.
+  explanation:
+  - {type: paragraph, text: 'A human check guards against a wrong block and adds delay. Decide ahead which
+      strong, low-cost cases the tool may act on alone.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
