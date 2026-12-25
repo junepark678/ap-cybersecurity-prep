@@ -1018,7 +1018,12 @@ def _sign_changes(function, low, high, steps: int):
         if value == 0:
             yield t
         elif previous and previous[1] * value < 0:
-            yield mpmath.findroot(function, (previous[0], t), solver="anderson")
+            try:
+                root = mpmath.findroot(function, (previous[0], t), solver="anderson")
+            except ValueError:
+                root = None  # one point fewer; the others still judge the option
+            if root is not None:
+                yield root
         previous = (t, value) if value else None
 
 
@@ -1078,15 +1083,19 @@ def _solve_expression(q: Printed) -> list[str]:
         raise ValueError("not a relation between x and y")
     points = _curve_points(gap)
     with mpmath.workdps(40):
-        slopes = []
+        judged, slopes = [], []
         for x, y in points:
-            y = mpmath.findroot(lambda t: gap(x=x, y=t), y)
-            fx, fy = _partials(gap, x, y)
+            try:
+                root = mpmath.findroot(lambda t: gap(x=x, y=t), y)
+            except ValueError:
+                continue  # where the curve is near upright, the search gives up
+            fx, fy = _partials(gap, x, root)
+            judged.append((x, y))
             slopes.append(-fx / fy)
     right = []
     for identifier, content in q.options:
         (block,) = content
-        if _agrees(mathread.read_expr(block["tex"]), points, slopes):
+        if _agrees(mathread.read_expr(block["tex"]), judged, slopes):
             right.append(identifier)
     return right
 

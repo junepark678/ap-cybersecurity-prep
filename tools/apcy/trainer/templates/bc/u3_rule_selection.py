@@ -1636,10 +1636,10 @@ def _solve_table(q: Printed) -> Fraction:
     if plain_text([intro]) != TABLE_INTRO:
         raise ValueError("an introduction this does not know")
     definition = re.fullmatch(r"Let \\\(h\(x\) = (.*)\\\)\.", plain_text([q.stem[-2]]))
-    asked = re.fullmatch(r"What is \\\(h'\((\d)\)\\\)\?", plain_text([q.stem[-1]]))
+    question = re.fullmatch(r"What is \\\(h'\((\d)\)\\\)\?", plain_text([q.stem[-1]]))
     polys = table_polynomials(values)
     function = mathread.read_expr(_as_polynomials(definition[1], polys["f"], polys["g"]))
-    slope = mathread.derivative(lambda t: function(x=t), mpmath.mpf(int(asked[1])))
+    slope = mathread.derivative(lambda t: function(x=t), mpmath.mpf(int(question[1])))
     # A table question has a rational answer with a small denominator.
     exact = Fraction(mpmath.nstr(slope, 25)).limit_denominator(1000)
     if not mathread.close(mpmath.mpf(exact.numerator) / exact.denominator, slope):

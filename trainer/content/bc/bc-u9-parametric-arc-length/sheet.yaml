@@ -5,7 +5,7 @@ title: Arc length of a parametric curve
 minutes: 4
 key_idea:
   - type: paragraph
-    text: 'Look first at whether you are given the coordinates or their derivatives. The length is \(\int \sqrt{x''(t)^{2} + y''(t)^{2}}\,dt\), so coordinates must be differentiated and derivatives used as they are.'
+    text: 'Look first at whether you are given the coordinates or their derivatives. The length is \(\int \sqrt{x''(t)^{2} + y''(t)^{2}}\,dt\), so coordinates must be differentiated and derivatives used as they are. The integral counts every pass, so it gives the length of a curve only when the curve is traced once.'
   - type: paragraph
     text: 'Before integrating, try to make the sum under the root a perfect square or a single term. A root of a square is a size, so split the interval where the inside changes sign.'
 worked:

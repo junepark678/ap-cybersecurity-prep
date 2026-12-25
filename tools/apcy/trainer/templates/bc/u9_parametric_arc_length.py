@@ -56,7 +56,7 @@ def _said(tex: str) -> dict:
 def _part(rng: Random) -> tuple:
     """A function of t and its derivative, as TeX and as numbers."""
     kind = rng.choice(("square", "cube", "sin", "cos", "ln", "root"))
-    k = rng.randint(2, 6)
+    k = rng.randint(2, 7)
     if kind == "square":
         return f"t^{{2}} + {k}t", f"2t + {k}", lambda t: t * t + k * t, lambda t: 2 * t + k
     if kind == "cube":
@@ -95,6 +95,13 @@ def _part(rng: Random) -> tuple:
     )
 
 
+def _rises(part: tuple) -> bool:
+    """Whether the function is positive and increasing for t > 0. A curve with such a function as
+    a coordinate, or as a coordinate's derivative, never goes back over itself, so the integral of
+    the speed is its length."""
+    return part[0].startswith((r"\ln", r"\sqrt")) or part[0].startswith("t^{2}")
+
+
 def _apart(integrands: list, a: int, b: int) -> None:
     """Refuse a set in which two of the integrals nearly agree."""
     with mpmath.workdps(12):
@@ -110,6 +117,8 @@ def _e_setup(rng: Random) -> Draft:
     f, g = _part(rng), _part(rng)
     if f[0] == g[0]:
         raise Reject("one function twice")
+    if not (_rises(f) or _rises(g)):
+        raise Reject("the curve may go back over itself")
     a = rng.choice((0, 1, 2))
     b = a + rng.randint(1, 3)
     _apart(
@@ -177,6 +186,9 @@ def _m_curve(rng: Random) -> Draft:
     a = rng.choice((0, 1, 2))
     b = a + rng.randint(1, 3)
     xs, ys = (first, other), (third, fourth)
+    # Every one of the four curves needs one such coordinate.
+    if not (all(map(_rises, xs)) or all(map(_rises, ys))):
+        raise Reject("a curve may go back over itself")
     _apart([lambda t, x=x, y=y: mpmath.hypot(x[3](t), y[3](t)) for x in xs for y in ys], a, b)
     made = []
     for i, x in enumerate(xs):
@@ -254,8 +266,10 @@ def _e_segment(rng: Random) -> Draft:
 
 def _e_circle(rng: Random) -> Draft:
     r, k = rng.randint(2, 9), rng.randint(2, 6)
-    part = rng.choice((Fraction(1, 2), Fraction(1), Fraction(1, 4), Fraction(3, 2), Fraction(2)))
-    key = r * k * part
+    # At most one full turn, so the circle is not gone over twice.
+    turned = rng.choice((Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2)))
+    part = turned / k
+    key = r * turned
     x = rf"{r}\cos {k}t"
     y = rf"{r}\sin {k}t"
     mistakes = [
@@ -462,7 +476,10 @@ def _climb(rate, a, b, pieces: int):
 def _evaluate(tex: str) -> mpmath.mpf:
     found = fit(r"\\int_\{(\d+)\}\^\{(\d+)\} (.*)\\,dt", tex)
     f = _of_t(found[3])
-    return mpmath.quad(f, [int(found[1]), int(found[2])])
+    a, b = int(found[1]), int(found[2])
+    # In short pieces: where one derivative is near 0 and the other small, the integrand has a
+    # sharp dip, which one rule over the whole interval gets wrong by one part in 10,000.
+    return mpmath.quad(f, mpmath.linspace(a, b, 8 * (b - a) + 1))
 
 
 def _solve_which(q: Printed) -> list[str]:
