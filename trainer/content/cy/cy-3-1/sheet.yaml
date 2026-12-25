@@ -63,6 +63,123 @@ worked:
   answer:
   - type: paragraph
     text: Moderate
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A single computer on a youth club’s network sends the club’s web server so many requests that members
+      cannot load the booking page. Which term fits best?
+  - type: paragraph
+    text: 1. Distributed denial of service
+  - type: paragraph
+    text: 2. A smurf attack
+  - type: paragraph
+    text: 3. Denial of service
+  - type: paragraph
+    text: 4. DNS poisoning
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what the members lose: the page does not load.'
+    why: Losing the use of a service is denial of service.
+  - do:
+    - type: paragraph
+      text: Count the sources. One computer sends the requests.
+    why: A distributed attack uses many devices, so choice 1 does not fit.
+  - do:
+    - type: paragraph
+      text: Look for echo requests in a victim’s name, or a changed name record.
+    why: There are neither, so choices 2 and 4 do not fit.
+  answer:
+  - type: paragraph
+    text: 3. Denial of service
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A surveyor’s office finds three wireless boxes. Which one is a rogue access point?
+  - type: paragraph
+    text: 1. One cabled into the office network by a worker who did not ask
+  - type: paragraph
+    text: 2. A cafe’s box next door, heard at the office windows
+  - type: paragraph
+    text: 3. The office’s listed guest box in the hallway
+  - type: paragraph
+    text: 4. A visitor’s phone joined to the guest network
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask which of them lets devices onto the office network.
+    why: A rogue access point is a way into the network that nobody approved.
+  - do:
+    - type: paragraph
+      text: The cafe’s box can be heard but is cabled to the cafe’s network.
+    why: Being in range does not connect it to the office.
+  - do:
+    - type: paragraph
+      text: The listed box was approved, and the phone is a user of a network, not a way into it.
+    why: What is left is the box a worker added without asking.
+  answer:
+  - type: paragraph
+    text: 1. One cabled into the office network by a worker who did not ask
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A yoga studio’s wireless box admits the hardware addresses on its list and no others. An outsider who
+      can hear the radio signal gets on with their own laptop. What did the laptop most likely do?
+  - type: paragraph
+    text: 1. Filled the box’s list with 500 made-up addresses of its own
+  - type: paragraph
+    text: 2. Poisoned the gateway’s table from outside the studio’s network
+  - type: paragraph
+    text: 3. Changed the DNS record that holds the list of addresses
+  - type: paragraph
+    text: 4. Read a listed address off the air and took it as its own
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what the box checks: the hardware address a device presents.'
+    why: Getting past the check means presenting an address on the list.
+  - do:
+    - type: paragraph
+      text: A laptop can set the address it presents, and listed devices announce theirs as they talk.
+    why: Copying one is MAC spoofing.
+  - do:
+    - type: paragraph
+      text: Made-up addresses are not on the list, and ARP and DNS come into play after joining.
+    why: So the first three do not get the laptop past the box.
+  answer:
+  - type: paragraph
+    text: 4. Read a listed address off the air and took it as its own
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'An intruder holds a theater’s web server and its backup server. The web server is now unplugged. Rules:
+      web may open connections to backup; backup may open them to the files server; files may open them to the
+      ticket server. What can the intruder attack next, directly?'
+  - type: paragraph
+    text: 1. The ticket server
+  - type: paragraph
+    text: 2. The files server
+  - type: paragraph
+    text: 3. Nothing, with the web server gone
+  - type: paragraph
+    text: 4. The web server again
+  steps:
+  - do:
+    - type: paragraph
+      text: 'List what the intruder still holds: the backup server.'
+    why: Unplugging web removes that machine, not the hold on the others.
+  - do:
+    - type: paragraph
+      text: 'Read the line that starts at backup: it opens connections to files.'
+    why: An intruder attacks from where they are.
+  - do:
+    - type: paragraph
+      text: The ticket server is reached from files, which the intruder does not yet hold.
+    why: So it is a later step, not a direct one.
+  answer:
+  - type: paragraph
+    text: 2. The files server
 traps:
 - id: wrong-table
   wrong: Naming an attack by its effect and not by what it changes.

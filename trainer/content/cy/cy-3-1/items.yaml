@@ -1264,3 +1264,697 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-1-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: One night’s sign-ins on three office servers. The intruder started from outside.
+  - type: log
+    rows:
+    - n: 1
+      text: '02:31 files: sign-in from backup'
+    - n: 2
+      text: '02:10 web: sign-in from 203.0.113.70'
+    - n: 3
+      text: '02:22 backup: sign-in from web'
+  stem:
+  - type: paragraph
+    text: In what order did the intruder reach the servers?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Web, backup, files
+      feedback: Outside to web at 02:10, web to backup at 02:22, backup to files at 02:31.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Web, files, backup
+      feedback: The file server was signed in to from the backup server, so it came after it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Files, web, backup
+      feedback: That follows the lines as printed. Their times run in another order.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Backup, web, files
+      feedback: The backup server was reached from web, which therefore came first.
+      trap: wrong-side
+  explanation:
+  - type: paragraph
+    text: Each compromised machine is the step to the next. Read the times and the source named on each line.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s22
+- id: cy-3-1-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A library’s switch has this setting on the wall jack that serves a printer:'
+  - type: code
+    variant: code
+    text: "port 4\n  addresses allowed at once: 1\n  which address: any\n  a second address: dropped"
+  stem:
+  - type: paragraph
+    text: Which lets a visitor’s laptop onto the network through that jack?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Unplugging the printer and putting the laptop in its place
+      feedback: With the printer gone, the laptop’s address is the one in use, and any address is accepted.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the jack takes the printer’s address alone
+      feedback: The setting says any address. It limits how many, not which.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A small hub, so that the printer and laptop share the jack
+      feedback: That puts two addresses on the port at once, and the second is dropped.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the port keeps the first address for good
+      feedback: The limit is on addresses in use at once. An unplugged printer is no longer using one.
+  explanation:
+  - type: paragraph
+    text: A count of addresses is not a list of approved devices. One in and one out stays within the limit.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A dance studio’s technician finds a wireless box cabled to port 14. The equipment list reads:'
+  - type: list
+    style: unordered
+    items:
+    - 'port 12: front desk PC'
+    - 'port 14: guest wireless box, on guest network'
+    - 'port 15: not used, switched off'
+  stem:
+  - type: paragraph
+    text: What should the technician do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Leave it: the list has a guest wireless box on port 14'
+      feedback: The box, its port and its network are all on the list, so nothing is unexplained.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Leave it: port 14 is switched off, so the box carries nothing'
+      feedback: The list shows port 15 as switched off, not port 14.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Unplug it: the list has a guest wireless box on port 15'
+      feedback: The list shows port 15 as not used and the box on port 14.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Unplug it: a box on a wall port is a rogue access point'
+      feedback: A rogue access point is one that was not approved. This one is listed.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A wireless box on a wall port is a problem when it is not approved. Check the list before acting.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: Four wall jacks at a clinic. “Open” means any device plugged in gets on the network.
+  - type: code
+    variant: terminal
+    text: 'jack  room            setting
+
+      J1    waiting room    open
+
+      J2    waiting room    switched off
+
+      J3    locked store    open
+
+      J4    staff office    one listed card'
+  stem:
+  - type: paragraph
+    text: Which jack lets a patient in the waiting room onto the network?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: J1
+      feedback: It is within reach and accepts whatever is plugged in.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: J2
+      feedback: A switched-off jack connects nothing.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: J3
+      feedback: It is open, but a patient cannot get into the locked store.
+      trap: wrong-side
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: J4
+      feedback: A patient’s device is not the listed card, and the jack is in the staff office.
+  explanation:
+  - type: paragraph
+    text: A port is a way in for someone who can reach it and is let on by it. Both are needed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s25
+- id: cy-3-1-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A bike shop wants to fix first the Wi-Fi that lets someone in the street reach its tills with the least
+      effort.
+  - type: list
+    style: unordered
+    items:
+    - 'Staff: sign-in needed; tills on it; heard in street'
+    - 'Guest: no sign-in; no path to tills; heard in street'
+    - 'Workshop: no sign-in; tills on it; heard indoors'
+    - 'Stock: no sign-in; tills on it; heard in street'
+  stem:
+  - type: paragraph
+    text: Which network should it fix first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff
+      feedback: The signal and the tills are there, but a stranger has to get past the sign-in.
+      trap: wrong-side
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Guest
+      feedback: Anyone can join from the street, but it gives no path to the tills.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Workshop
+      feedback: It asks for nothing and holds the tills, but the street cannot hear it.
+      trap: wrong-side
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Stock
+      feedback: It can be heard outside, lets anyone join and has the tills on it.
+  explanation:
+  - type: paragraph
+    text: 'Three things have to line up: the stranger hears the network, can join it, and finds the tills there.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s26
+- id: cy-3-1-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: An office has no firewall. Its router records these packets arriving from the internet. 10.63.6.20 is
+      the office’s own file server.
+  - type: log
+    rows:
+    - n: 1
+      text: 22:01 in from internet, src 10.63.6.20
+    - n: 2
+      text: 22:01 in from internet, src 10.63.6.20
+    - n: 3
+      text: 22:02 in from internet, src 10.63.6.20
+  stem:
+  - type: paragraph
+    text: What do these lines show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Someone outside is sending packets under the server’s address
+      feedback: The packets come in from the internet and claim to be from a machine that is inside.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The file server is sending data out to someone on the internet
+      feedback: These lines are packets arriving, not leaving.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone outside is pinging each machine in turn to map the office
+      feedback: One address is named, as the sender. No machine after machine is being tried.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone inside has changed the gateway’s table for the server
+      feedback: No table is shown, and the packets come from the internet side.
+      trap: wrong-table
+  explanation:
+  - type: paragraph
+    text: A firewall would refuse packets from outside that claim an inside address. Without one, an outsider
+      can pose as a trusted machine.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A cafe’s card orders cross its Wi-Fi with no protection but the Wi-Fi’s own encryption. A neighbor in
+      range of the signal has defeated that encryption.
+  stem:
+  - type: paragraph
+    text: What is now at risk for the orders?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The neighbor can read them and change them on the way
+      feedback: With the only protection gone, the data can be intercepted, taken or altered.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The neighbor can read them but has no way to change them
+      feedback: Defeating wireless encryption opens the traffic to tampering too.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the cafe’s firewall still faces the internet
+      feedback: The neighbor comes in by radio and does not cross the internet firewall.
+      trap: wrong-side
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the neighbor is not inside the cafe
+      feedback: The signal reaches the neighbor, which is all a radio attack needs.
+      trap: wrong-side
+  explanation:
+  - type: paragraph
+    text: Wireless encryption was the only thing between the orders and anyone in range.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A theater’s secured space is its offices, stage, dressing rooms, lobby and locked scenery yard. A public
+      footpath crosses the courtyard.
+  - type: list
+    style: unordered
+    items:
+    - 'AP 1 is heard in: offices, scenery yard'
+    - 'AP 2 is heard in: lobby, stage'
+    - 'AP 3 is heard in: offices, courtyard'
+    - 'AP 4 is heard in: stage, dressing rooms'
+  stem:
+  - type: paragraph
+    text: Which access point lets someone outside the secured space try to listen in?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: AP 1
+      feedback: The scenery yard is locked and counts as secured space.
+      trap: wrong-side
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: AP 2
+      feedback: The lobby and stage are both inside the secured space.
+      trap: wrong-side
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: AP 3
+      feedback: Its signal reaches the courtyard, where the public walks.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: AP 4
+      feedback: Both places it reaches are secured space.
+  explanation:
+  - type: paragraph
+    text: Compare each signal’s reach with the list of secured places. Being part of the building does not make
+      the courtyard secured.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s29
+- id: cy-3-1-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A garden center’s firewall refuses connections from the internet. A worker’s laptop picked up malware
+      at home that spreads by itself. It is now plugged in at a staff desk.
+  stem:
+  - type: paragraph
+    text: What can the malware reach from there?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its neighbors on the LAN, with no firewall between them
+      feedback: The laptop is already inside, so its traffic to nearby machines does not cross the firewall.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the firewall refuses connections from outside
+      feedback: The malware did not come through the firewall and does not start outside.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the laptop was infected at home and not at work
+      feedback: Where it was infected does not matter once it is on the network.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The machines that the firewall leaves open to the internet
+      feedback: The firewall refuses connections from the internet, and the laptop sits beside the staff machines.
+      trap: wrong-side
+  explanation:
+  - type: paragraph
+    text: A firewall at the edge guards the crossing. A compromised device inside is a stepping stone to the rest.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s31
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A visitor plugs a laptop into a jack in a nursery’s meeting room. It gets an address and lists the shared
+      files at once.
+  stem:
+  - type: paragraph
+    text: Which weakness let this happen?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The jack takes any device without checking it
+      feedback: A live port with no check of the device gives whoever plugs in a place on the network.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The firewall lets file requests in from the internet
+      feedback: The laptop was plugged in inside, so nothing came from the internet.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The Wi-Fi signal reaches past the meeting room wall
+      feedback: The visitor used a cable.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The DNS server holds a false record for the files
+      feedback: No name led anyone to the wrong place.
+      trap: wrong-table
+  explanation:
+  - type: paragraph
+    text: Plugging in was enough. Port security or a disabled jack would have stopped it there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A community center sets a meeting room port to allow one hardware address at a time. Visiting speakers
+      plug a small unmanaged switch into it, with a laptop and a projector behind.
+  stem:
+  - type: paragraph
+    text: What will the setting cost the speakers?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: One of their two devices will be refused
+      feedback: The port sees two hardware addresses arriving through the small switch and allows one.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Both devices will be refused, as the small switch is unknown
+      feedback: The setting counts addresses. It holds no list of approved equipment.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither is refused, as the small switch counts as one device
+      feedback: The port sees the laptop’s and the projector’s own addresses.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The next room’s port refuses devices while theirs are on
+      feedback: The limit is counted port by port, so other ports are not affected.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A limit that stops floods of made-up addresses also counts honest extra devices.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A print shop wants nobody to be able to add a wireless box of their own to its staff network. Its plan:'
+  - type: list
+    style: ordered
+    items:
+    - Switch off the wall ports nothing uses
+    - Leave the waiting area port live on the staff network
+    - Set each used port to its listed device
+    - Check the ports against the list monthly
+  stem:
+  - type: paragraph
+    text: Which step defeats the aim?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: An unused port that is off cannot take a box.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: Anyone waiting can plug a box into a live port that leads to the staff network.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A port held to its listed device refuses a box.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: A regular check finds what was added. It does not let anything in.
+  explanation:
+  - type: paragraph
+    text: One open port within public reach is enough for someone to add a radio link onto the network.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
