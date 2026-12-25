@@ -170,31 +170,37 @@ def _whole(rng: Random) -> Draft:
         else f"How many {things} are there in all?"
     )
     key = total - part if asked_not else total
-    slips = [
-        (
-            Fraction(part * percent, 100),
-            f"This takes {percent}% of {part}. {part} is already the part; the {percent}% is of "
-            "all of them.",
-            "wrong-base",
-        ),
-        (
-            part + Fraction(part * (100 - percent), 100),
-            f"The rest is {100 - percent}% of all the {things}, not {100 - percent}% of {part}.",
-            "wrong-base",
-        ),
-        (
-            total if asked_not else total - part,
-            f"This is the number of all the {things}. Take away the {part} that are {kind}."
-            if asked_not
-            else f"This is the number that are not {kind}. The {part} belong in the total too.",
-            "wrong-base",
-        ),
-        (
-            part + 100 - percent,
-            f"The percents were counted as {things}. Each percent is one hundredth of the total.",
-            "percent-as-number",
-        ),
-    ]
+    of_part = (
+        Fraction(part * (100 - percent), 100),
+        f"The rest is {100 - percent}% of all the {things}, not {100 - percent}% of {part}.",
+        "wrong-base",
+    )
+    left_out = (
+        total if asked_not else total - part,
+        f"This is the number of all the {things}. Take away the {part} that are {kind}."
+        if asked_not
+        else f"This is the number that are not {kind}. The {part} belong in the total too.",
+        "wrong-base",
+    )
+    counted = (
+        100 - percent if asked_not else part + 100 - percent,
+        f"The percents were counted as {things}. Each percent is one hundredth of the total.",
+        "percent-as-number",
+    )
+    if asked_not:
+        slips = [left_out, of_part, counted]
+    else:
+        slips = [
+            (
+                Fraction(part * percent, 100),
+                f"This takes {percent}% of {part}. {part} is already the part; the {percent}% is "
+                "of all of them.",
+                "wrong-base",
+            ),
+            (part + of_part[0], of_part[1], of_part[2]),
+            left_out,
+            counted,
+        ]
     steps = [
         paragraph(f"{part} is {percent}% of all the {things}, so divide to find them all:"),
         math(rf"{part} \div {_d(Fraction(percent, 100))} = {total}", display=True),
@@ -357,8 +363,8 @@ def _greater_back(rng: Random) -> Draft:
         ),
         (
             total - total * Fraction(percent - 100, 100),
-            f"This takes {percent - 100}% off {total}. The {percent}% is an increase on the smaller "
-            "number, which you do not know yet.",
+            f"This takes {percent - 100}% off {total}. The increase of {percent}% is taken of the "
+            "smaller number, which you do not know yet.",
             "wrong-base",
         ),
         (
