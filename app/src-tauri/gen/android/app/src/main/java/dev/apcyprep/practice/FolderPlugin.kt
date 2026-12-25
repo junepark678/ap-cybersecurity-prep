@@ -25,6 +25,8 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.concurrent.Executors
 
+/** Android's own provider. Its document ids are paths, such as `primary:Documents/apcy-sync`. */
+private const val STORAGE = "com.android.externalstorage.documents"
 private const val GRANT = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
 
 @InvokeArg
@@ -43,6 +45,12 @@ class OpenArgs {
   lateinit var tree: String
   lateinit var id: String
   lateinit var mode: String
+}
+
+@InvokeArg
+class OpenAtArgs {
+  lateinit var tree: String
+  lateinit var path: String
 }
 
 @InvokeArg
@@ -109,7 +117,7 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
 
   /** The folder's path on its storage for Android's own provider, such as `Documents/apcy-sync`; its name elsewhere. */
   private fun label(tree: Uri): String {
-    if (tree.authority == "com.android.externalstorage.documents") {
+    if (tree.authority == STORAGE) {
       val path = DocumentsContract.getTreeDocumentId(tree).substringAfter(':')
       if (path.isNotEmpty()) return path
     }
@@ -216,13 +224,30 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
   }
 
   /** Detaches a descriptor, which the caller then owns. */
+  private fun descriptor(uri: Uri, mode: String): JSObject {
+    val descriptor = resolver.openFileDescriptor(uri, mode)
+      ?: throw FileNotFoundException("the provider opened nothing")
+    return JSObject().put("fd", descriptor.detachFd())
+  }
+
   @Command
   fun open(invoke: Invoke) {
     val args = invoke.parseArgs(OpenArgs::class.java)
+    answer(invoke) { descriptor(document(Uri.parse(args.tree), args.id), args.mode) }
+  }
+
+  /** The file that is at a path below the tree now, for reading. Without an `fd` the provider's ids are not paths. */
+  @Command
+  fun openAt(invoke: Invoke) {
+    val args = invoke.parseArgs(OpenAtArgs::class.java)
     answer(invoke) {
-      val descriptor = resolver.openFileDescriptor(document(Uri.parse(args.tree), args.id), args.mode)
-        ?: throw FileNotFoundException("the provider opened nothing")
-      JSObject().put("fd", descriptor.detachFd())
+      val tree = Uri.parse(args.tree)
+      val root = DocumentsContract.getTreeDocumentId(tree)
+      if (tree.authority != STORAGE) {
+        JSObject()
+      } else {
+        descriptor(document(tree, if (root.endsWith(':')) root + args.path else "$root/${args.path}"), "r")
+      }
     }
   }
 

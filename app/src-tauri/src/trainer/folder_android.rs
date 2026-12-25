@@ -29,6 +29,9 @@ pub trait Tree {
     fn children(&self, dir: Option<&str>) -> Result<Vec<Node>>;
     /// A descriptor of a file. `mode` is the provider's: `r`, `wa` or `rw`, none of which asks to truncate.
     fn open(&self, id: &str, mode: &str) -> Result<File>;
+    /// The file that is at `path` now, for reading, when the provider's ids say where a document is. `None` when they do
+    /// not: such an id may follow a file that was moved, so only `children` tells what is at a path.
+    fn open_at(&self, path: &str) -> Result<Option<File>>;
     /// A new file or directory. The provider may give it another name than the one asked for.
     fn create(&self, parent: Option<&str>, name: &str, dir: bool) -> Result<Node>;
     /// Takes back what `create` just made.
@@ -121,7 +124,13 @@ pub fn list_in(tree: &impl Tree) -> Result<Vec<Entry>> {
     Ok(found)
 }
 
+/// Opens the file by its path where the provider can, which saves a query for each directory above it. After anything
+/// else than a file, the queries say what is there. Nothing is remembered between calls, so a file that was replaced,
+/// moved or deleted since it was listed is read as it is now, or missing.
 pub fn read_in(tree: &impl Tree, path: &str, offset: u64, max: u64) -> Result<Chunk> {
+    if let Ok(Some(file)) = tree.open_at(path) {
+        return store::read_file(file, offset, max);
+    }
     let node =
         find(tree, path)?.ok_or_else(|| Failure::new(Code::Missing, "there is no such file"))?;
     store::read_file(tree.open(&node.id, "r")?, offset, max)
@@ -339,6 +348,25 @@ mod android {
             let opened: Opened = self.folder.call("open", args)?;
             // SAFETY: the plugin detached this descriptor, so it is ours alone to use and to close.
             Ok(unsafe { File::from_raw_fd(opened.fd) })
+        }
+
+        fn open_at(&self, path: &str) -> Result<Option<File>> {
+            #[derive(Serialize)]
+            struct Args<'a> {
+                tree: &'a str,
+                path: &'a str,
+            }
+            #[derive(Deserialize)]
+            struct Opened {
+                fd: Option<RawFd>,
+            }
+            let args = Args {
+                tree: &self.uri,
+                path,
+            };
+            let opened: Opened = self.folder.call("openAt", args)?;
+            // SAFETY: as in `open`.
+            Ok(opened.fd.map(|fd| unsafe { File::from_raw_fd(fd) }))
         }
 
         fn create(&self, parent: Option<&str>, name: &str, dir: bool) -> Result<Node> {
