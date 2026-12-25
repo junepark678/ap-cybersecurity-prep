@@ -1128,6 +1128,11 @@ const steps = {
   async 'saf-time'() {
     // The development APK holds unoptimised native code, so the figure that counts is the release APK's.
     const release = options['release-apk'];
+    // A figure taken on a computer this busy says little about the folder.
+    if (loadavg()[0] > 15) {
+      note('load when the step began, so it waited for 15 or less', +loadavg()[0].toFixed(1));
+      await until(() => loadavg()[0] <= 15, 'the load to fall to 15', 3_600_000, 10_000);
+    }
     const devices = [1, 2, 3, 4].map(k => `f${k}`.padEnd(16, '0'));
     const months = Array.from({ length: 24 }, (_, k) => new Date(Date.UTC(2025, k, 1)).toISOString().slice(0, 7));
     const measure = () => phone.page(async devices => {
