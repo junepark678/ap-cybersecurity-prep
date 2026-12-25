@@ -37,10 +37,11 @@
     "cy_figure": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "src", "alt"],
+      "required": ["type", "src", "sha256", "alt"],
       "properties": {
         "type": {"const": "figure"},
         "src": {"type": "string"},
+        "sha256": {"$ref": "versioned-plan.schema.json#/$defs/sha256"},
         "alt": {"$ref": "blocks.schema.json#/$defs/figure/properties/alt"},
         "caption": {"$ref": "blocks.schema.json#/$defs/inline"}
       }

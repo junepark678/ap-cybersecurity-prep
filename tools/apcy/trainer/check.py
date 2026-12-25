@@ -22,6 +22,8 @@ from typing import Any
 
 from apcy import blocks, content_lint, svg_safe
 from apcy.content_text import (
+    CODE,
+    LOG,
     PROSE,
     ContentFile,
     Segment,
@@ -74,9 +76,36 @@ LETTER_REFERENCES = tuple(
         # Unlike A, this keeps the verb.
         r"(?i:\b(?:unlike|like))\s+\(?[A-D]\)?(?=\s*(?:[,;.!?]|$|(?:and|or)\s+[A-D]\b))",
         # The second option runs the clauses together.
-        r"(?i:\b(?:first|second|third|fourth|last)\s+(?:option|choice)s?\b)",
+        r"(?i:\b(?:second|third|fourth)\s+(?:option|choice)s?\b|\b(?:first|last)\s+options?\b)",
+        # The first choice keeps the verb. "Her first choice" and "the first choice of most" pass.
+        r"(?i:(?<!['’]s )(?<!s['’] )(?<!\bmy )(?<!\byour )(?<!\bhis )(?<!\bher )(?<!\bits )"
+        r"(?<!\bour )(?<!\btheir )(?<!\bwhose )\b(?:first|last)\s+choices?\b(?!\s+of\b))",
     )
 )
+# A capital standing alone: not a unit (°C), an abbreviation (D.C.) or part of a word (C-section).
+_ALONE = r"(?<![\w°-])(?<![A-Za-z]['’.]){}(?![\w-]|['’](?!s\b)[A-Za-z]|\.[A-Za-z])"
+# How a question uses a letter as a name. "A" at the start of a sentence is mostly the article.
+LETTER_NAMES = re.compile(
+    "|".join(
+        (
+            _ALONE.format("[BCDbcd]"),
+            r"(?<=[A-Za-z0-9,] )" + _ALONE.format("A"),
+            _ALONE.format("A") + r"(?=\s*(?:$|[,;:.?!)\]=<>+*/^_]|(?:and|or|is|has)\b))",
+            r"(?<=\()a(?=\))",
+        )
+    )
+)
+_OPERATOR = r"[=<>+*/^×÷·±≤≥≠−#|∪∩]"
+# B, C or D alone is an option unless the question uses it. A letter in a formula is not.
+LONE_LETTER = re.compile(
+    rf"(?<!{_OPERATOR})(?<!{_OPERATOR} )(?<! - )(?<!\w\()"
+    + _ALONE.format("[BCD]")
+    + rf"(?!\(| - |\s*{_OPERATOR})"
+)
+NOT_PROSE = ("tex", "id", "from", "to")  # formulas and diagram wiring inside blocks
+TEX_SPAN = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+# "(a) ... (b) ..." labels the parts of a sentence, not options.
+LABELLED_LIST = re.compile(r"\(a\).*\(b\)", re.DOTALL)
 ALL_OR_NONE = re.compile(
     r"\b(?:all|none|both|neither) of the above\b"
     r"|^(?:all|none) of (?:these|the others|the other (?:answers|choices|options))\.?$",
@@ -334,13 +363,65 @@ def _visible(content: Any) -> str:
     )
 
 
-def _references(data_strings: list[tuple[str, str]]) -> Iterator[tuple[str, str]]:
-    for field, text in data_strings:
-        for pattern in LETTER_REFERENCES:
-            if match := pattern.search(text):
-                found = match[0].strip(" .;:!?")
-                yield field, f"refers to an option by letter or position ({found!r}); order changes"
-                break
+def _question_letters(data: dict[str, Any]) -> set[str]:
+    """The letters the passage, the stem or an option uses as a name, in words or in a formula."""
+    found: set[str] = set()
+    question = [data.get("passage"), data.get("stem")]
+    question += [option.get("content") for option in _options(data)]
+    for path, text in all_strings(question):
+        formulas = [text] if path.endswith(".tex") else []
+        formulas += ["".join(span) for span in TEX_SPAN.findall(text)]
+        for tex in formulas:
+            symbols = re.sub(r"\\[A-Za-z]+", " ", tex)
+            found.update(re.findall(r"[A-D]|(?<![A-Za-z])[bcd](?![A-Za-z])", symbols))
+        if not path.endswith(".tex"):
+            found.update(LETTER_NAMES.findall(TEX_SPAN.sub(" ", text)))
+    return found
+
+
+def _without_code(value: Any) -> Any:
+    """A blocks value with its inline code runs blanked."""
+    if isinstance(value, list):
+        return [_without_code(child) for child in value]
+    if isinstance(value, dict):
+        if set(value) == {"code"}:
+            return " "
+        return {key: _without_code(child) for key, child in value.items()}
+    return value
+
+
+def _named_option(text: str, named: set[str]) -> str | None:
+    """The first reference to an option that the question's own letters do not explain."""
+    if LABELLED_LIST.search(text):
+        text = re.sub(r"\([a-d]\)", "", text)
+    for pattern in LETTER_REFERENCES:
+        for match in pattern.finditer(text):
+            letters = set(re.findall(r"(?<![\w'’-])[A-Db-d](?![\w'’-])|(?<=\()a(?=\))", match[0]))
+            if not letters or letters - named:
+                return match[0].strip(" .;:!?")
+    return None
+
+
+def _references(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
+    """Feedback and explanation text of a choice question that names an option."""
+    named = _question_letters(data)
+    explanation = data.get("explanation")
+    shown = list(plain_strings(data))
+    shown += [(s.field, s.text) for s in _block_text(iter([("explanation", explanation)]), "")]
+    found: dict[str, str] = {}
+    for field, text in shown:
+        if reference := _named_option(text, named):
+            found[field] = reference
+    prose = list(plain_strings(data))
+    for s in _block_text(iter([("explanation", _without_code(explanation))]), ""):
+        if s.ctx not in (CODE, LOG) and s.field.rsplit(".", 1)[-1] not in NOT_PROSE:
+            prose.append((s.field, s.text))
+    for field, text in prose:
+        for match in LONE_LETTER.finditer(TEX_SPAN.sub(" ", text)):
+            if match[0] not in named:
+                found.setdefault(field, match[0])
+    for field, reference in found.items():
+        yield field, f"refers to an option by letter or position ({reference!r}); order changes"
 
 
 def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
@@ -467,10 +548,8 @@ def _item_rules(
         if row.get("trap") is not None and row["trap"] not in traps:
             yield "answer", f"trap {row['trap']!r} is not on this skill's sheet.yaml"
     yield from _answer_rules(data)
-    shown = list(plain_strings(data))
-    explanation = iter([("explanation", data.get("explanation"))])
-    shown += [(segment.field, segment.text) for segment in _block_text(explanation, "")]
-    yield from _references(shown)
+    if _answer(data).get("kind") == "choice":
+        yield from _references(data)
     yield from _figures(skill, block_lists(data))
     if skill.program != "cy":
         for field, problem in _tex(block_lists(data), plain_strings(data)):
