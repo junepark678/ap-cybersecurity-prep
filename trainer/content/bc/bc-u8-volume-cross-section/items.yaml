@@ -1,0 +1,333 @@
+schema_version: 1
+skill: bc-u8-volume-cross-section
+items:
+- id: bc-u8-volume-cross-section-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The base of a solid is the region between the graph of \(y = \sqrt{x}\) and the \(x\)-axis for \(0 \le x \le 4\). Its volume is \(\frac{\pi}{8}\int_{0}^{4} x\,dx\).
+  - type: paragraph
+    text: What are its cross sections perpendicular to the \(x\)-axis?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Semicircles with their diameters in the base.
+      feedback: A diameter \(\sqrt{x}\) gives the area \(\frac{\pi}{2}\left(\frac{\sqrt{x}}{2}\right)^{2} = \frac{\pi x}{8}\).
+    - id: b
+      correct: false
+      trap: diameter-as-radius
+      content:
+      - type: paragraph
+        text: Semicircles with their radii in the base.
+      feedback: A radius \(\sqrt{x}\) would give the area \(\frac{\pi x}{2}\).
+    - id: c
+      correct: false
+      trap: diameter-as-radius
+      content:
+      - type: paragraph
+        text: Full circles with their diameters in the base.
+      feedback: A circle with diameter \(\sqrt{x}\) has the area \(\frac{\pi x}{4}\).
+    - id: d
+      correct: false
+      trap: wrong-shape
+      content:
+      - type: paragraph
+        text: Isosceles right triangles with a leg in the base.
+      feedback: Those have the area \(\frac{x}{2}\), with no \(\pi\).
+  explanation:
+  - type: paragraph
+    text: The area \(\frac{\pi x}{8}\) is that of a semicircle whose diameter is the side \(\sqrt{x}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-volume-cross-section-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The base of a solid is the region between the graph of \(y = \sqrt{x}\) and the \(x\)-axis for \(0 \le x \le 6\). Its cross sections perpendicular to the \(x\)-axis are squares. What is its volume?
+  answer:
+    kind: numeric
+    accept:
+    - '18'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '36'
+      feedback: Divide \(x^{2}\) by 2 when you integrate \(x\).
+    - value: '6'
+      trap: side-length
+      feedback: This is the length of the base. Integrate the area of a section, which is \(x\).
+  explanation:
+  - type: paragraph
+    text: Each section has side \(\sqrt{x}\) and area \(x\), so \(V = \int_{0}^{6} x\,dx = 18\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s02
+- id: bc-u8-volume-cross-section-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The areas of the cross sections of a vase, perpendicular to its axis, are measured at the heights in the table.
+  - type: table
+    columns:
+    - \(h\) (cm)
+    - \(A(h)\) (cm²)
+    rows:
+    - - '0'
+      - '5'
+    - - '2'
+      - '9'
+    - - '4'
+      - '12'
+    - - '6'
+      - '8'
+  - type: paragraph
+    text: Use a trapezoidal sum with the three subintervals in the table to estimate the volume of the vase, in cubic centimeters.
+  answer:
+    kind: numeric
+    accept:
+    - '55'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '52'
+      feedback: This is a left Riemann sum. A trapezoid takes the mean of both ends.
+    - value: '34'
+      trap: side-length
+      feedback: This adds the four areas. Each area has to be multiplied by a height.
+    - value: '58'
+      feedback: This is a right Riemann sum. A trapezoid takes the mean of both ends.
+  explanation:
+  - type: paragraph
+    text: The three trapezoids have areas \(2 \cdot 7\), \(2 \cdot 10.5\) and \(2 \cdot 10\), for \(55\) cubic centimeters.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s03
+- id: bc-u8-volume-cross-section-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A solid has volume 24 when its cross sections perpendicular to the \(x\)-axis are squares whose sides run across its base. With the same base, the cross sections are semicircles with their diameters where those sides were. The volume is now \(k\pi\). What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12'
+      trap: diameter-as-radius
+      feedback: The side is the diameter, so halve it for the radius.
+    - value: '6'
+      trap: diameter-as-radius
+      feedback: This is for full circles. A semicircle has half of the area.
+  explanation:
+  - type: paragraph
+    text: Each square has area \(s^{2}\) and each semicircle \(\frac{\pi}{8}s^{2}\), so the volume is \(\frac{\pi}{8} \cdot 24 = 3\pi\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s04
+- id: bc-u8-volume-cross-section-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/triangle.svg
+    sha256: 783afa81939dcc667dab9d0aea586c10ae0a3862fb333fd5c6d516fa50fd9564
+    alt: A shaded triangle under a line in the first quadrant.
+    long_description: The line y = 3 − x meets the y-axis at (0, 3) and the x-axis at (3, 0). The region R is the triangle between the line and the two axes.
+    caption: The region R.
+  - type: paragraph
+    text: The base of a solid is the shaded region \(R\), and its cross sections perpendicular to the \(x\)-axis are squares. What is its volume?
+  answer:
+    kind: numeric
+    accept:
+    - '9'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4.5'
+      trap: side-length
+      feedback: This is the area of \(R\). Integrate the area of a section, the square of its side.
+    - value: '27'
+      trap: side-length
+      feedback: This treats the solid as a prism. The side of the square changes with \(x\).
+  explanation:
+  - type: paragraph
+    text: The side at \(x\) is \(3 - x\), so \(V = \int_{0}^{3} (3 - x)^{2}\,dx = 9\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s05
+- id: bc-u8-volume-cross-section-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The base of a solid is the region under \(y = x\) and above the \(x\)-axis for \(0 \le x \le b\). The sections across the \(x\)-axis are squares, and the solid holds \(72\) cubic units. Find \(b\).
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '216'
+      feedback: This is \(b^{3}\). Take the cube root.
+    - value: '12'
+      trap: side-length
+      feedback: This sets the area of the base equal to 72. Integrate the area of a section, \(x^{2}\).
+  explanation:
+  - type: paragraph
+    text: The volume is \(\int_{0}^{b} x^{2}\,dx = \frac{b^{3}}{3} = 72\), so \(b = 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s06
+- id: bc-u8-volume-cross-section-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The base of a solid is the region bounded by \(y = \sqrt{x}\), the \(x\)-axis and the line \(x = 4\). Its cross sections perpendicular to the \(y\)-axis are squares. Which integral gives its volume?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{2} \left(4 - y^{2}\right)^{2}\,dy\)
+      feedback: Across the \(y\)-axis the side runs from the curve \(x = y^{2}\) to the line \(x = 4\).
+    - id: b
+      correct: false
+      trap: wrong-variable
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{4} \left(\sqrt{x}\right)^{2}\,dx\)
+      feedback: These are sections perpendicular to the \(x\)-axis.
+    - id: c
+      correct: false
+      trap: side-length
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{2} \left(y^{2}\right)^{2}\,dy\)
+      feedback: This side runs from the \(y\)-axis to the curve, which is outside the base.
+    - id: d
+      correct: false
+      trap: wrong-variable
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{4} \left(4 - y^{2}\right)^{2}\,dy\)
+      feedback: The limits are values of \(y\), from 0 to 2.
+  explanation:
+  - type: paragraph
+    text: Each section lies across the base at a height \(y\) between 0 and 2, from \(x = y^{2}\) to \(x = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s07
+- id: bc-u8-volume-cross-section-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The base of a solid is the region enclosed by \(y = x^{2}\) and \(y = 4\). Its cross sections perpendicular to the \(y\)-axis are semicircles with their diameters in the base. The volume is \(k\pi\). What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      trap: diameter-as-radius
+      feedback: The side is the diameter, so halve it for the radius.
+    - value: '8'
+      trap: diameter-as-radius
+      feedback: This is for full circles. A semicircle has half of the area.
+    - value: '1'
+      trap: side-length
+      feedback: The section runs from \(x = -\sqrt{y}\) to \(x = \sqrt{y}\), which is twice \(\sqrt{y}\).
+  explanation:
+  - type: paragraph
+    text: At height \(y\) the diameter is \(2\sqrt{y}\), so the area is \(\frac{\pi}{8}\left(2\sqrt{y}\right)^{2} = \frac{\pi y}{2}\) and \(V = \int_{0}^{4} \frac{\pi y}{2}\,dy = 4\pi\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s08

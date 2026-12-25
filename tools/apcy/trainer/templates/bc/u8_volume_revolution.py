@@ -35,8 +35,9 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import PI, decimal, drawn, match, terminates, typed, work
+from apcy.trainer.templates.bc._shared import PI, drawn, match, terminates, typed, work
 from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, when_asked
+from apcy.trainer.templates.bc._u5_u8_draw import exact_decimal
 
 SKILL = "bc-u8-volume-revolution"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -645,7 +646,7 @@ def _valued(
     )
     if not ends:
         return draft
-    return replace(draft, answer=replace(draft.answer, accept=decimal(key)))
+    return replace(draft, answer=replace(draft.answer, accept=exact_decimal(key)))
 
 
 def _lazy(terms: dict) -> dict:

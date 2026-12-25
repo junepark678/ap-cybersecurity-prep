@@ -1,0 +1,605 @@
+r"""Variants for Calculus BC, ``bc-u8-volume-cross-section``.
+
+``t1`` mixes typed numbers and choices of an integral. Easy: a solid whose cross-section area is
+given; the integral for one of four shapes on the region under a graph. Medium: semicircles on the
+region between a line and a parabola; squares or right triangles on a disk; the integral on a base
+between two graphs or on a disk. Hard: sections across the y-axis; rectangles whose height varies;
+the integral for one of four shapes on sections across the y-axis.
+
+The four options of each choice form are the integrals of four shapes on one base (a square, a
+rectangle of a given height, a semicircle, an isosceles right triangle on a leg), and the stem
+asks for each of them equally often, so the options alone say nothing.
+
+``draw`` integrates polynomials by formula. ``solve`` reads the printed base and shape, finds the
+length of each section numerically and integrates the area of the shape by quadrature.
+"""
+
+from __future__ import annotations
+
+import re
+from fractions import Fraction
+from random import Random
+
+import mpmath
+
+from apcy.trainer import mathread, mathwrite
+from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
+from apcy.trainer.templates.bc._shared import drawn, match, work
+from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
+from apcy.trainer.templates.bc._u5_u8_draw import four, number
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+
+SKILL = "bc-u8-volume-cross-section"
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
+
+SHAPE = "wrong-shape"
+RADIUS = "diameter-as-radius"
+SIDE = "side-length"
+VARIABLE = "wrong-variable"
+
+UNDER = (
+    r"The base of a solid is the region between the graph of \(y = {f}\) and the \(x\)-axis for "
+    r"\(0 \le x \le {b}\)."
+)
+BETWEEN = (
+    r"The base of a solid is the region enclosed by the graphs of \(y = {f}\) and \(y = {g}\)."
+)
+DISK = r"The base of a solid is the disk \(x^{{2}} + y^{{2}} \le {square}\)."
+CORNER = (
+    r"The base of a solid is the region in the first quadrant bounded by the graph of "
+    r"\(y = {f}\), the \(y\)-axis and the line \(y = {c}\)."
+)
+GIVEN = (
+    r"A solid lies between \(x = 0\) and \(x = {b}\). Its cross section at \(x\), perpendicular "
+    r"to the \(x\)-axis, has area \(A(x) = {area}\)."
+)
+SECTIONS = r"Each cross section perpendicular to the \({axis}\)-axis is {shape}."
+SHAPES = {
+    "square": "a square with a side in the base",
+    "rectangle": r"a rectangle of height {h} with a side in the base",
+    "semicircle": "a semicircle with its diameter in the base",
+    "leg": "an isosceles right triangle with a leg in the base",
+    "hypotenuse": "an isosceles right triangle with its hypotenuse in the base",
+    "equilateral": "an equilateral triangle with a side in the base",
+}
+VOLUME = "What is the volume of the solid?"
+PI_VOLUME = r"The volume of the solid is \(k\pi\). What is \(k\)?"
+ROOT_VOLUME = r"The volume of the solid is \(k\sqrt{3}\). What is \(k\)?"
+WHICH = "Which integral gives the volume of the solid?"
+ASKED = ("square", "rectangle", "semicircle", "leg")
+
+
+def _four_shapes(rng: Random, base: str, side: str, low: int, high, var: str, identity: str):
+    """The four integrals on one base, one of them asked."""
+    h = rng.randint(2, 7)
+    body = rf"\left({side}\right)^{{2}}\,d{var}"
+    front = rf"\int_{{{low}}}^{{{high}}}"
+    expressions = (
+        rf"{front} {body}",
+        rf"{front} {h}\left({side}\right)\,d{var}",
+        rf"\frac{{\pi}}{{8}}{front} {body}",
+        rf"\frac{{1}}{{2}}{front} {body}",
+    )
+    told = (
+        "A square of side s has area s squared.",
+        rf"A rectangle of height {h} on a side s has area {h}s.",
+        "A semicircle with diameter s has radius half of s, so its area is pi s squared over 8.",
+        "An isosceles right triangle with legs s has area half of s squared.",
+    )
+    named = ("square", "rectangle", "semicircle", "right triangle")
+    asked = rng.randrange(4)
+    shape = SHAPES[ASKED[asked]].format(h=h)
+    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
+    rows += [
+        (rf"\({expressions[i]}\)", rf"This is the volume for a {named[i]} section.", SHAPE)
+        for i in range(4)
+        if i != asked
+    ]
+    values = [mathread.read_expr(e)() for e in expressions]
+    if any(abs(x - y) < mpmath.mpf("1e-9") for i, x in enumerate(values) for y in values[:i]):
+        raise Reject("two shapes of one volume")
+    return four(
+        [base, SECTIONS.format(axis=var, shape=shape), WHICH],
+        rows,
+        work(told[asked], expressions[asked]),
+        identity=f"{identity} {asked} {h if asked == 1 else ''}",
+    )
+
+
+# -- easy -------------------------------------------------------------------
+
+
+def _e_given(rng: Random) -> Draft:
+    b = rng.randint(2, 6)
+    a2, a1, a0 = rng.choice((0, 3, 6)), rng.choice((0, 2, 4)), rng.randint(1, 9)
+    if not a2 and not a1:
+        a1 = 2
+    area = mathwrite.polynomial({2: a2, 1: a1, 0: a0})
+    at = lambda x: a2 * x * x + a1 * x + a0  # noqa: E731
+    key = Fraction(a2 * b**3, 3) + Fraction(a1 * b**2, 2) + a0 * b
+    slips = [
+        (
+            at(b) - at(0),
+            "This is the change in the area. The volume is the integral of the area.",
+            None,
+        ),
+        (at(b) * b, "This treats the solid as a prism with the last cross section.", None),
+        (
+            a2 * b**3 + a1 * b**2 + a0 * b,
+            "Divide by the new exponent when you integrate.",
+            None,
+        ),
+        (at(b), "This is the area of one cross section.", SIDE),
+    ]
+    return number(
+        [GIVEN.format(b=b, area=area), VOLUME],
+        key,
+        slips,
+        work(
+            "The volume is the integral of the cross-section area.",
+            rf"\int_{{0}}^{{{b}}} \left({area}\right)\,dx = {mathwrite.number(key)}",
+        ),
+        identity=f"given {area} {b}",
+        places=True,
+    )
+
+
+def _under_base(rng: Random) -> tuple:
+    """(statement, side, end, identity) of a region under a graph."""
+    kind = rng.choice(("root", "square", "line"))
+    if kind == "root":
+        c, b = rng.randint(1, 3), rng.randint(2, 9)
+        side = mathwrite.term(c, r"\sqrt{x}")
+    elif kind == "square":
+        c, b = rng.randint(1, 6), rng.randint(1, 3)
+        side = mathwrite.polynomial({2: 1, 0: c})
+    else:
+        c = b = rng.randint(2, 8)
+        side = f"{c} - x"
+    return UNDER.format(f=side, b=b), side, b, f"under {side} {b}"
+
+
+def _e_four(rng: Random) -> Draft:
+    statement, side, b, identity = _under_base(rng)
+    return _four_shapes(rng, statement, side, 0, b, "x", identity)
+
+
+# -- medium -----------------------------------------------------------------
+
+
+def _m_between(rng: Random) -> Draft:
+    """Semicircles or equilateral triangles on the region between y = amx and y = ax^2."""
+    lead, m = rng.randint(1, 4), rng.randint(1, 6)
+    shape = rng.choice(("semicircle", "equilateral"))
+    semi = shape == "semicircle"
+    # the integral of the side squared is lead^2 m^5 / 30
+    squared = Fraction(lead**2 * m**5, 30)
+    factor = Fraction(1, 8) if semi else Fraction(1, 4)
+    key = factor * squared
+    one = mathwrite.term(lead * m, "x")
+    two = mathwrite.term(lead, "x^{2}")
+    slips = [
+        (
+            factor * Fraction(lead**2 * m**5) * (Fraction(1, 3) - Fraction(1, 5)),
+            "The side is the difference of the two graphs, squared, not the difference of the "
+            "squares.",
+            SIDE,
+        ),
+        (squared, "This is the integral of the side squared. Use the area of the shape.", SHAPE),
+    ]
+    if semi:
+        slips[:0] = [
+            (4 * key, "The side in the base is the diameter, so halve it for the radius.", RADIUS),
+            (2 * key, "This is for a full circle. A semicircle has half of its area.", RADIUS),
+        ]
+    else:
+        slips.insert(0, (squared / 2, r"A right triangle has area half of \(s^{2}\).", SHAPE))
+    graphs = rng.sample((one, two), 2)
+    unit = r"\pi" if semi else r"\sqrt{3}"
+    return number(
+        [
+            BETWEEN.format(f=graphs[0], g=graphs[1]),
+            SECTIONS.format(axis="x", shape=SHAPES[shape]),
+            PI_VOLUME if semi else ROOT_VOLUME,
+        ],
+        key,
+        slips,
+        work(
+            "The side of a section is the upper graph less the lower one.",
+            rf"{mathwrite.number(factor)}{unit}\int_{{0}}^{{{m}}} \left({one} - {two}\right)^{{2}}"
+            rf"\,dx = {mathwrite.number(key)}{unit}",
+        ),
+        identity=f"between {lead} {m} {shape}",
+        places=True,
+    )
+
+
+def _m_disk(rng: Random) -> Draft:
+    r = rng.randint(1, 9)
+    shape = rng.choice(("square", "leg", "hypotenuse"))
+    part = {"square": Fraction(1), "leg": Fraction(1, 2), "hypotenuse": Fraction(1, 4)}[shape]
+    key = part * Fraction(16 * r**3, 3)
+    slips = [
+        (key / 4, "The side is the whole chord, from the bottom of the circle to the top.", SIDE),
+        (key / 2, "The disk reaches from -r to r. This is half of it.", SIDE),
+    ]
+    if shape != "square":
+        slips.append((key / part, "This is the volume with square sections.", SHAPE))
+    front = "" if 4 * part == 1 else mathwrite.number(4 * part)
+    return number(
+        [DISK.format(square=r * r), SECTIONS.format(axis="x", shape=SHAPES[shape]), VOLUME],
+        key,
+        slips,
+        work(
+            "The side is the chord of length twice the root of r squared less x squared.",
+            rf"\int_{{-{r}}}^{{{r}}} {front}\left({r * r} - x^{{2}}\right)\,dx = "
+            rf"{mathwrite.number(key)}",
+        ),
+        identity=f"disk {r} {shape}",
+        places=True,
+    )
+
+
+def _m_four(rng: Random) -> Draft:
+    kind = rng.choice(("line", "root", "disk"))
+    if kind == "line":
+        m = rng.randint(2, 7)
+        statement = BETWEEN.format(f=mathwrite.term(m, "x"), g="x^{2}")
+        side, low, high = mathwrite.polynomial({2: -1, 1: m}), 0, m
+    elif kind == "root":
+        c = rng.randint(1, 4)
+        statement = BETWEEN.format(f=mathwrite.term(c, r"\sqrt{x}"), g="x")
+        side, low, high = mathwrite.signed_sum([(c, r"\sqrt{x}"), (-1, "x")]), 0, c * c
+    else:
+        r = rng.randint(2, 7)
+        statement = DISK.format(square=r * r)
+        side, low, high = rf"2\sqrt{{{r * r} - x^{{2}}}}", -r, r
+    return _four_shapes(rng, statement, side, low, high, "x", f"between {kind} {side}")
+
+
+# -- hard -------------------------------------------------------------------
+
+
+def _corner(rng: Random) -> tuple:
+    """(statement, side as a function of y, top, identity) of a region beside the y-axis."""
+    kind = rng.choice(("square", "cube", "line"))
+    if kind == "square":
+        c = rng.choice((1, 4, 9, 16, 25))
+        f, side = "x^{2}", r"\sqrt{y}"
+    elif kind == "cube":
+        c = rng.choice((1, 8, 27))
+        f, side = "x^{3}", r"\sqrt[3]{y}"
+    else:
+        m, c = rng.randint(2, 5), rng.randint(2, 9)
+        f, side = mathwrite.term(m, "x"), rf"\frac{{y}}{{{m}}}"
+    return CORNER.format(f=f, c=c), side, c, f"corner {f} {c}"
+
+
+def _h_across(rng: Random) -> Draft:
+    k = rng.randint(1, 8)
+    c = k * k
+    shape = rng.choice(("square", "leg", "semicircle"))
+    part = {"square": Fraction(1), "leg": Fraction(1, 2), "semicircle": Fraction(1, 8)}[shape]
+    key = part * Fraction(c * c, 2)
+    # sections across the x-axis instead: the side c - x^2 from 0 to k
+    other = part * Fraction(8 * k**5, 15)
+    slips = [
+        (
+            other,
+            r"These are sections across the \(x\)-axis. Across the \(y\)-axis the side runs from "
+            r"the \(y\)-axis to the curve.",
+            VARIABLE,
+        ),
+        (part * Fraction(2 * k**3, 3), "Square the side. This is the integral of the side.", SIDE),
+    ]
+    if shape == "semicircle":
+        slips.insert(0, (4 * key, "The side is the diameter, so the radius is half of it.", RADIUS))
+    question = PI_VOLUME if shape == "semicircle" else VOLUME
+    return number(
+        [CORNER.format(f="x^{2}", c=c), SECTIONS.format(axis="y", shape=SHAPES[shape]), question],
+        key,
+        slips,
+        work(
+            rf"Across the \(y\)-axis the side is \(x = \sqrt{{y}}\), for \(y\) from 0 to {c}.",
+            rf"\int_{{0}}^{{{c}}} y\,dy = {mathwrite.number(Fraction(c * c, 2))}",
+        ),
+        identity=f"across {k} {shape}",
+        places=True,
+    )
+
+
+def _h_height(rng: Random) -> Draft:
+    k = rng.randint(2, 9)
+    lead = rng.randint(1, 3)
+    side = f"{k} - x"
+    height = mathwrite.term(lead, "x")
+    key = lead * Fraction(k**3, 6)
+    slips = [
+        (
+            lead * Fraction(k**2, 2),
+            "The height changes with x and stays inside the integral.",
+            SHAPE,
+        ),
+        (Fraction(k**3, 3), "This squares the side. A rectangle is side times height.", SHAPE),
+        (lead * Fraction(k**3, 2), r"Integrate \(x^{2}\) as \(\frac{x^{3}}{3}\).", None),
+    ]
+    return number(
+        [
+            UNDER.format(f=side, b=k),
+            rf"The cross section at \(x\), perpendicular to the \(x\)-axis, is a rectangle of "
+            rf"height \({height}\) with a side in the base.",
+            VOLUME,
+        ],
+        key,
+        slips,
+        work(
+            "The area of the section is the side times the height.",
+            rf"\int_{{0}}^{{{k}}} {height}\left({side}\right)\,dx = {mathwrite.number(key)}",
+        ),
+        identity=f"height {k} {lead}",
+        places=True,
+    )
+
+
+def _h_four(rng: Random) -> Draft:
+    statement, side, c, identity = _corner(rng)
+    return _four_shapes(rng, statement, side, 0, c, "y", identity)
+
+
+_T1 = {
+    "easy": (_e_given, _e_four),
+    "medium": (_m_between, _m_disk, _m_four),
+    "hard": (_h_across, _h_height, _h_four),
+}
+
+
+def draw(rng: Random, level: str) -> Draft:
+    return drawn(_T1[level], rng, level)
+
+
+# -- solving ------------------------------------------------------------------
+
+_TEX = r"((?:(?!\\\)).)*)"
+_PLACES = " Give a fraction or a decimal to three places."
+
+
+def _base(line: str) -> tuple:
+    """(side of the section as a function of the variable, low, high) of the printed base."""
+    if found := re.fullmatch(
+        r"The base of a solid is the region between the graph of \\\(y = " + _TEX + r"\\\) and "
+        r"the \\\(x\\\)-axis for \\\(0 \\le x \\le (\d+)\\\)\.",
+        line,
+    ):
+        f = function(found[1])
+        return (lambda x: abs(f(x))), mpmath.mpf(0), mpmath.mpf(found[2])
+    if found := re.fullmatch(
+        r"The base of a solid is the region enclosed by the graphs of \\\(y = " + _TEX + r"\\\) "
+        r"and \\\(y = " + _TEX + r"\\\)\.",
+        line,
+    ):
+        f, g = function(found[1]), function(found[2])
+        gap = lambda x: f(x) - g(x)  # noqa: E731
+        points = grid(0, 30, 3000)
+        ends = [x for x, _ in sign_changes(gap, points)]
+        low, high = mpmath.mpf(0), ends[-1]
+        return (lambda x: abs(gap(x))), low, high
+    if found := re.fullmatch(
+        r"The base of a solid is the disk \\\(x\^\{2\} \+ y\^\{2\} \\le (\d+)\\\)\.", line
+    ):
+        r = mpmath.sqrt(int(found[1]))
+        return (lambda x: 2 * mpmath.sqrt(max(r * r - x * x, 0))), -r, r
+    found = match(
+        r"The base of a solid is the region in the first quadrant bounded by the graph of "
+        r"\\\(y = " + _TEX + r"\\\), the \\\(y\\\)-axis and the line \\\(y = (\d+)\\\)\.",
+        line,
+    )
+    f, top = function(found[1]), int(found[2])
+
+    def width(y):
+        low, high = mpmath.mpf(0), mpmath.mpf(max(top, 2))
+        for _ in range(100):
+            middle = (low + high) / 2
+            low, high = (middle, high) if f(middle) < y else (low, middle)
+        return low
+
+    return width, mpmath.mpf(0), mpmath.mpf(top)
+
+
+def _area_of(line: str):
+    """The area of a section from its side, as printed."""
+    if found := re.fullmatch(
+        r"The cross section at \\\(x\\\), perpendicular to the \\\(x\\\)-axis, is a rectangle of "
+        r"height \\\(" + _TEX + r"\\\) with a side in the base\.",
+        line,
+    ):
+        height = function(found[1])
+        return lambda side, at: side * height(at)
+    shape = match(r"Each cross section perpendicular to the \\\([xy]\\\)-axis is (.+)\.", line)[1]
+    if shape == "a square with a side in the base":
+        return lambda side, at: side**2
+    if found := re.fullmatch(r"a rectangle of height (\d+) with a side in the base", shape):
+        return lambda side, at: int(found[1]) * side
+    if shape == "a semicircle with its diameter in the base":
+        return lambda side, at: mpmath.pi * (side / 2) ** 2 / 2
+    if shape == "an isosceles right triangle with a leg in the base":
+        return lambda side, at: side * side / 2
+    if shape == "an equilateral triangle with a side in the base":
+        return lambda side, at: mpmath.sqrt(3) / 4 * side**2
+    if shape == "an isosceles right triangle with its hypotenuse in the base":
+        # legs side / sqrt 2
+        return lambda side, at: (side / mpmath.sqrt(2)) ** 2 / 2
+    raise ValueError(f"an unknown shape: {shape!r}")
+
+
+def _volume(q: Printed):
+    side, low, high = _base(plain_text(q.stem[:1]))
+    area = _area_of(plain_text([q.stem[1]]))
+    return mpmath.quad(lambda t: area(side(t), t), [low, high])
+
+
+def solve(q: Printed):
+    last = plain_text([q.stem[-1]]).removesuffix(_PLACES)
+    if last == "Which integral gives the volume of the solid?":
+        truth = _volume(q)
+        return [
+            identifier
+            for identifier, content in q.options
+            if abs(mathread.read_expr(formulas(content)[0])() - truth) < mpmath.mpf("1e-6")
+        ]
+    if found := re.fullmatch(
+        r"A solid lies between \\\(x = 0\\\) and \\\(x = (\d+)\\\)\. Its cross section at "
+        r"\\\(x\\\), perpendicular to the \\\(x\\\)-axis, has area \\\(A\(x\) = "
+        + _TEX
+        + r"\\\)\.",
+        plain_text(q.stem[:1]),
+    ):
+        value = mpmath.quad(function(found[2]), [0, int(found[1])])
+    else:
+        value = _volume(q)
+        if last == r"The volume of the solid is \(k\pi\). What is \(k\)?":
+            value /= mpmath.pi
+        elif last == r"The volume of the solid is \(k\sqrt{3}\). What is \(k\)?":
+            value /= mpmath.sqrt(3)
+        elif last != "What is the volume of the solid?":
+            raise ValueError("a question this does not know")
+    return Fraction(float(value)).limit_denominator(1000)
+
+
+TEMPLATES = [
+    Template(
+        "t1",
+        1,
+        ("easy", "medium", "hard"),
+        draw,
+        solve,
+        est_seconds={"easy": 60, "medium": 110, "hard": 130},
+        author=AUTHOR,
+    ),
+]
+
+
+# -- machine checks of the hand-written questions ------------------------------
+
+
+def _exact(value) -> Fraction:
+    return Fraction(float(value)).limit_denominator(100)
+
+
+def _of_options(q, truth) -> str:
+    (identifier,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if abs(mathread.read_expr(formulas(content)[0])() - truth) < mpmath.mpf("1e-6")
+    ]
+    return identifier
+
+
+def _s02(q, found) -> Fraction:
+    f = function(found[1])
+    return _exact(mpmath.quad(lambda x: f(x) ** 2, [int(found[2]), int(found[3])]))
+
+
+def _s03(q, found) -> Fraction:
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    points = [(Fraction(h), Fraction(a)) for h, a in rows]
+    return sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
+
+
+def _s04(q, found) -> Fraction:
+    # squares take s^2 and semicircles pi s^2 / 8 of the same s
+    return _exact(int(found[1]) * (mpmath.pi / 2 * mpmath.mpf("0.5") ** 2) / mpmath.pi)
+
+
+def _s05(q, found) -> Fraction:
+    points = drawn_curve(SKILL, q, "f")
+    inside = [(x, max(y, 0)) for x, y in points if -1e-6 <= x <= 3 + 1e-6]
+    total = 0.0
+    for (x0, y0), (x1, y1) in zip(inside, inside[1:]):
+        total += (x1 - x0) * (y0 * y0 + y0 * y1 + y1 * y1) / 3
+    return Fraction(round(total, 1)).limit_denominator(10)
+
+
+def _s06(q, found) -> int:
+    f, volume = function(found[1]), int(found[2])
+    b = mpmath.findroot(lambda b: mpmath.quad(lambda x: f(x) ** 2, [0, b]) - volume, 3)
+    return int(mpmath.nint(b))
+
+
+def _s07(q, found) -> str:
+    f, end = function(found[1]), int(found[2])
+    top = f(end)
+
+    def width(y):
+        low, high = mpmath.mpf(0), mpmath.mpf(end)
+        for _ in range(60):
+            middle = (low + high) / 2
+            low, high = (middle, high) if f(middle) < y else (low, middle)
+        return end - low
+
+    truth = mpmath.quad(lambda y: width(y) ** 2, [0, top])
+    (identifier,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if abs(mathread.read_expr(formulas(content)[0])() - truth) < mpmath.mpf("1e-6")
+    ]
+    return identifier
+
+
+def _s08(q, found) -> Fraction:
+    f, level = function(found[1]), int(found[2])
+    meetings = _meetings(f, level)
+    reach = meetings[-1]
+    # the diameter at height y runs between the two points of the graph
+    half = lambda y: mpmath.findroot(lambda x: f(x) - y, (mpmath.mpf(0), reach), solver="bisect")  # noqa: E731
+    area = lambda y: mpmath.pi * half(y) ** 2 / 2  # noqa: E731
+    return _exact(mpmath.quad(area, [mpmath.mpf("0.000001"), level]) / mpmath.pi)
+
+
+def _meetings(f, level) -> list:
+    return [x for x, _ in sign_changes(lambda x: f(x) - level, grid(-30, 30, 2400))]
+
+
+CHECKS = {
+    "s02": asked(
+        r"The base of a solid is the region between the graph of \(y = §\) and the \(x\)-axis for "
+        r"\(§ \le x \le §\). Its cross sections perpendicular to the \(x\)-axis are squares. What "
+        r"is its volume?",
+        check=_s02,
+    ),
+    "s03": asked(
+        r"The areas of the cross sections of a vase, perpendicular to its axis, are measured at "
+        r"the heights in the table.",
+        r"Use a trapezoidal sum with the three subintervals in the table to estimate the volume "
+        r"of the vase, in cubic centimeters.",
+        check=_s03,
+    ),
+    "s04": asked(
+        r"A solid has volume § when its cross sections perpendicular to the \(x\)-axis are squares "
+        r"whose sides run across its base. With the same base, the cross sections are semicircles "
+        r"with their diameters where those sides were. The volume is now \(k\pi\). What is \(k\)?",
+        check=_s04,
+    ),
+    "s05": asked(
+        r"The base of a solid is the shaded region \(R\), and its cross sections perpendicular to "
+        r"the \(x\)-axis are squares. What is its volume?",
+        check=_s05,
+    ),
+    "s06": asked(
+        r"The base of a solid is the region under \(y = §\) and above the \(x\)-axis for "
+        r"\(0 \le x \le b\). The sections across the \(x\)-axis are squares, and the solid holds "
+        r"\(§\) cubic units. Find \(b\).",
+        check=_s06,
+    ),
+    "s07": asked(
+        r"The base of a solid is the region bounded by \(y = §\), the \(x\)-axis and the line "
+        r"\(x = §\). Its cross sections perpendicular to the \(y\)-axis are squares. Which "
+        r"integral gives its volume?",
+        check=_s07,
+    ),
+    "s08": asked(
+        r"The base of a solid is the region enclosed by \(y = §\) and \(y = §\). Its cross "
+        r"sections perpendicular to the \(y\)-axis are semicircles with their diameters in the "
+        r"base. The volume is \(k\pi\). What is \(k\)?",
+        check=_s08,
+    ),
+}

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from fractions import Fraction
 from random import Random
 
 from apcy.trainer.template import Choices, Draft, Option, Reject, paragraph, plain_text, table
-from apcy.trainer.templates.bc._shared import decimal, terminates, typed
+from apcy.trainer.templates.bc._shared import PLAIN_LENGTH, terminates, typed
 
 TABLE = (
     r"The graph of \(f'\), the derivative of a function \(f\), consists of line segments "
@@ -51,6 +52,14 @@ def four(stem: list, rows: list, explanation: list, identity: str | None = None)
     )
 
 
+def exact_decimal(value: Fraction) -> str:
+    """A terminating value with every digit. ``_shared.decimal`` keeps six significant ones."""
+    text = format(Decimal(value.numerator) / Decimal(value.denominator), "f")
+    if len(text) > PLAIN_LENGTH:
+        raise Reject("too long to type")
+    return text
+
+
 def number(
     stem: list, key, slips: list, explanation: list, identity: str | None = None, places=False
 ) -> Draft:
@@ -63,7 +72,7 @@ def number(
         stem = [*stem[:-1], stem[-1] + THREE_PLACES]
     draft = typed(stem, key, slips, blocks(explanation), identity=identity)
     if terminates(key):
-        draft = replace(draft, answer=replace(draft.answer, accept=decimal(key)))
+        draft = replace(draft, answer=replace(draft.answer, accept=exact_decimal(key)))
     return draft
 
 
