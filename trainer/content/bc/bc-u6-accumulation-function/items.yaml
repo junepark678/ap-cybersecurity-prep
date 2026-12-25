@@ -1,0 +1,225 @@
+schema_version: 1
+skill: bc-u6-accumulation-function
+items:
+  - id: bc-u6-accumulation-function-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/segments.svg
+        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
+        long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'The graph of \(f\) is five straight segments. Let \(g(x) = \int_{0}^{x} f(t)\,dt\).'
+      - type: paragraph
+        text: 'What is \(g(6)\)?'
+    answer:
+      kind: numeric
+      accept: ['-3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '9', trap: area-sign, feedback: 'This counts the area below the axis as positive. There it counts as negative.'}
+        - {value: '0', trap: f-for-g, feedback: 'This is \(f(6)\). The value of \(g\) is the signed area from 0 to 6.'}
+    explanation:
+      - type: paragraph
+        text: 'Add the signed areas: 2 from 0 to 1, then 1 and −1 on either side of 2, then −4 from 3 to 5 and −1 from 5 to 6.'
+      - type: math-display
+        tex: 'g(6) = 2 + 1 - 1 - 4 - 1 = -3'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s01'}
+  - id: bc-u6-accumulation-function-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/segments.svg
+        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
+        long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'An accumulation function starts at 0 here: \(g(x) = \int_{0}^{x} f(t)\,dt\). The input may lie left of the start.'
+      - type: paragraph
+        text: 'Find \(g(-2)\).'
+    answer:
+      kind: numeric
+      accept: ['-4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: lower-limit, feedback: 'The area from \(-2\) to 0 is 4, but \(g(-2)\) runs from 0 back to \(-2\).'}
+        - {value: '2', trap: f-for-g, feedback: 'This is \(f(-2)\). The value of \(g\) is a signed area.'}
+    explanation:
+      - type: paragraph
+        text: 'The integral runs from 0 back to \(-2\), so it is the area there with its sign changed.'
+      - type: math-display
+        tex: 'g(-2) = -\int_{-2}^{0} f(t)\,dt = -4'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s02'}
+  - id: bc-u6-accumulation-function-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/zigzag.svg
+        sha256: 7f0b7d2786565d5215a86567218a4429983ed848aeff6640a3c65f7369ca83f0
+        alt: 'Graph of f, made of four straight segments for x from 0 to 8.'
+        long_description: 'The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (0, 1), (2, 3), (4, −3), (6, 1) and (8, −1).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'Let \(g(x) = \int_{0}^{x} f(t)\,dt\), where the graph of \(f\) is shown.'
+      - type: paragraph
+        text: 'At which of these values of \(x\) is \(g\) greatest on \(0 \le x \le 8\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'x = 3'}], feedback: '\(g\) rises up to 3, and later gains never make up what it loses after 3.'}
+        - {id: b, correct: false, trap: f-for-g, content: [{type: math-inline, tex: 'x = 2'}], feedback: '\(f\) is greatest at 2. \(g\) goes on rising while \(f\) is positive.'}
+        - {id: c, correct: false, trap: area-sign, content: [{type: math-inline, tex: 'x = 7'}], feedback: '\(g\) has a relative maximum at 7, but the area lost from 3 to 5.5 leaves it lower than at 3.'}
+        - {id: d, correct: false, trap: area-sign, content: [{type: math-inline, tex: 'x = 8'}], feedback: 'This would be right if every area added to \(g\). Below the axis it takes away.'}
+    explanation:
+      - type: paragraph
+        text: '\(g\) rises where \(f > 0\). It has relative maxima where \(f\) turns negative, at 3 and at 7.'
+      - type: math-display
+        tex: 'g(3) = \frac{11}{2}, \quad g(7) = \frac{5}{2}, \quad g(8) = 2'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s03'}
+  - id: bc-u6-accumulation-function-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/zigzag.svg
+        sha256: 7f0b7d2786565d5215a86567218a4429983ed848aeff6640a3c65f7369ca83f0
+        alt: 'Graph of f, made of four straight segments for x from 0 to 8.'
+        long_description: 'The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (0, 1), (2, 3), (4, −3), (6, 1) and (8, −1).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'Let \(g(x) = \int_{0}^{x} f(t)\,dt\), where the graph of \(f\) is shown.'
+      - type: paragraph
+        text: 'At which values of \(x\), with \(0 < x < 8\), does the graph of \(g\) have a point of inflection?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(x = 2\), 4 and 6'}], feedback: 'There \(g'' = f\) changes between rising and falling.'}
+        - {id: b, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(x = 3\), 5.5 and 7'}], feedback: 'These are the zeros of \(f\), where \(g\) has its relative extremes.'}
+        - {id: c, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(x = 2\) and 6 only'}], feedback: '\(f\) also turns at 4, from falling to rising, so \(g\) changes concavity there.'}
+        - {id: d, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(x = 4\) only'}], feedback: '\(f\) also turns at 2 and at 6, from rising to falling.'}
+    explanation:
+      - type: paragraph
+        text: '\(g'''' = f''\), so the graph of \(g\) has an inflection point where the slope of \(f\) changes sign.'
+      - type: paragraph
+        text: 'The slope of \(f\) is positive, negative, positive and negative on the four segments.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s04'}
+  - id: bc-u6-accumulation-function-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/segments.svg
+        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
+        long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'With \(f\) as drawn, define \(g(x) = \int_{0}^{x} f(t)\,dt\) and then \(h(x) = g(2x)\).'
+      - type: paragraph
+        text: 'What is \(h''''(1)\)?'
+    answer:
+      kind: numeric
+      accept: ['-8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-4', trap: chain-limit, feedback: 'The chain rule brings a factor 2 each time \(g(2x)\) is differentiated.'}
+        - {value: '-2', trap: chain-limit, feedback: 'This is the slope of \(f\) at 2. Differentiate \(g(2x)\) with the chain rule twice.'}
+        - {value: '0', trap: f-for-g, feedback: 'This is \(f(2)\). Differentiate twice before reading the graph.'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiating twice gives \(h''(x) = 2f(2x)\) and \(h''''(x) = 4f''(2x)\).'
+      - type: math-display
+        tex: 'h''''(1) = 4f''(2) = 4(-2) = -8'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s05'}
+  - id: bc-u6-accumulation-function-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/segments.svg
+        sha256: 6d7b062532d1d9e1980a102be3e8f568942f05d000eda8a7172e83b4c56a7ad1
+        alt: 'Graph of f, made of five straight segments for x from −4 to 6.'
+        long_description: 'The horizontal axis x runs from −4 to 6 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (−4, −2), (−2, 2), (1, 2), (3, −2), (5, −2) and (6, 0).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'The function \(g\) gathers the signed area under this graph from 0, so \(g(x) = \int_{0}^{x} f(t)\,dt\).'
+      - type: paragraph
+        text: 'Which line is tangent to the graph of \(g\) where \(x = 4\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'y = 8 - 2x'}], feedback: '\(g(4) = 0\) and \(g''(4) = f(4) = -2\).'}
+        - {id: b, correct: false, trap: area-sign, content: [{type: math-inline, tex: 'y = 14 - 2x'}], feedback: 'This takes \(g(4) = 6\), with the area below the axis counted as positive.'}
+        - {id: c, correct: false, trap: area-sign, content: [{type: math-inline, tex: 'y = 2x - 8'}], feedback: 'The slope is \(f(4)\), which is negative below the axis.'}
+        - {id: d, correct: false, trap: f-for-g, content: [{type: math-inline, tex: 'y = -2'}], feedback: 'This uses \(f(4)\) as the height. The point is \((4, g(4))\) and the slope is \(f(4)\).'}
+    explanation:
+      - type: paragraph
+        text: 'The line passes through \((4, g(4))\) with slope \(g''(4) = f(4)\).'
+      - type: math-display
+        tex: 'g(4) = 2 + 0 - 2 = 0, \quad y = -2(x - 4)'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s06'}
+  - id: bc-u6-accumulation-function-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is positive and decreasing for all \(x\), and \(g(x) = \int_{0}^{x} f(t)\,dt\).'
+      - type: paragraph
+        text: 'Which must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(g(-1) < 0\), and the graph of \(g\) is concave down.'}], feedback: 'Going left of 0 turns the sign round, and \(g'' = f\) is decreasing.'}
+        - {id: b, correct: false, trap: lower-limit, content: [{type: paragraph, text: '\(g(-1) > 0\), and the graph of \(g\) is concave down.'}], feedback: '\(g(-1)\) is minus the area from \(-1\) to 0.'}
+        - {id: c, correct: false, trap: f-for-g, content: [{type: paragraph, text: '\(g(-1) < 0\), and the graph of \(g\) is concave up.'}], feedback: '\(g'''' = f''\), and \(f\) is decreasing, so \(g\) bends downward.'}
+        - {id: d, correct: false, trap: lower-limit, content: [{type: paragraph, text: '\(g(-1) > 0\), and the graph of \(g\) is concave up.'}], feedback: '\(g(-1)\) is minus an area, and a decreasing \(f\) bends \(g\) downward.'}
+    explanation:
+      - type: paragraph
+        text: '\(g(-1) = -\int_{-1}^{0} f(t)\,dt\), which is negative since \(f > 0\).'
+      - type: paragraph
+        text: '\(g'' = f\) is decreasing, so the graph of \(g\) is concave down.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s07'}
