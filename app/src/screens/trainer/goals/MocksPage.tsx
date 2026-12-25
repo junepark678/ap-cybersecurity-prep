@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fill, programNames, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
 import type { EventLog, Line, Program, TrainerIndex } from '../../../trainer/types';
@@ -39,9 +39,16 @@ export function MocksPage({ mocks, log, lines, index, programs, now, onBack }: {
   </Button> : null;
   const wide = useWide();
 
+  // The button goes away once all is used, and "Try again" as it is pressed. Focus goes to the heading then, not to the document.
+  const root = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (state !== 'idle' && document.activeElement === document.body) root.current?.closest('.TrainerPage')?.querySelector('h1')?.focus({ preventScroll: true });
+  }, [state]);
+
   return <SubPage title={goalsText.mocks} class="GoalsPage" onBack={onBack} action={wide ? null : action}
     notice={found === 'failed' ? <Notice action={trainerText.tryAgain} onAction={read}>{goalsText.mocksFailed}</Notice>
       : state === 'failed' ? <Notice action={trainerText.tryAgain} onAction={() => { void use(); }}>{goalsText.mocksUnsaved}</Notice> : null}>
+    <span ref={root} hidden />
     <div class="GoalsPage__about">
       <p>{goalsText.mocksLead}</p>
       <p class="GoalsPage__quiet">{goalsText.mocksSafe} {fill(goalsText.mocksFor, { programs: names })}</p>
