@@ -41,7 +41,9 @@ export interface Asked { day: number; set: number; position: number; pick: Pick;
 
 export async function practise(learner: Learner, index: TrainerIndex, days: number): Promise<Asked[]> {
   const random = prng(learner.seed);
-  let now = START, ids = 0;
+  let now = START;
+  // Set ids come from a stream of their own, random as in the app: a set's rhythm starts where its id's hash says.
+  const ids = prng(learner.seed * 65_537 + 1);
   const clock = () => now;
   const log = fakeEventLog(clock);
   if (learner.programs) {
@@ -51,7 +53,7 @@ export async function practise(learner: Learner, index: TrainerIndex, days: numb
   for (const event of learner.history ?? []) await log.append(event);
   const controller = createSetController({
     log, store: fakePrivateStore(clock), index, fold: foldLearner, clock,
-    random: bytes => (++ids).toString(16).padStart(bytes * 2, '0')
+    random: bytes => Array.from({ length: bytes }, () => Math.floor(ids() * 256).toString(16).padStart(2, '0')).join('')
   });
   const abilities = new Map(index.skills.map(skill => [skill.id, learner.ability(skill.id, random)]));
   /** Answers the set on screen to its end, telling `record` about each question. */

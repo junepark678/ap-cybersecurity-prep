@@ -1,19 +1,21 @@
 // One set, from start to end: what is on screen, what has been saved and how long the learner has been at it
 // (ADR 0010 sections 2.5, 3.6, 3.8 and 3.9). No DOM and no clock of its own. Grading is the caller's.
 import type { PrivateStore } from '../native/types';
+import { draftFile, type Draft } from './draft';
 import { findItem, nextPick } from './picker';
 import type {
-  AnswerEvent, DoneAnswer, EventLog, FoldLearner, NewEvent, NextPick, OpenSet, Pick, SetPlan, TrainerIndex
+  AnswerEvent, DoneAnswer, EventLog, FoldLearner, LearnerState, NewEvent, OpenSet, Pick, SetPlan, TrainerIndex
 } from './types';
 
-const DRAFT = 'trainer/draft.json';
 /** How long after the last sign of life an interrupted set is offered again. */
 const RESUME_MS = 12 * 60 * 60 * 1000;
+/** The most one step of the clock adds, so that a lid closed with no `hidden` event is not time at work. */
+const STEP_MS = 5 * 60 * 1000;
 /** A set never ends on time before this many questions, so that a slow first one does not make a set of one. */
 const LEAST = 2;
 
 export interface SetDeps {
-  log: EventLog; store: PrivateStore; index: TrainerIndex; fold: FoldLearner; pick?: NextPick;
+  log: EventLog; store: PrivateStore; index: TrainerIndex; fold: FoldLearner;
   /** Epoch milliseconds, whole. */
   clock: () => number;
   /** That many random bytes as lower-case hex. */
@@ -25,7 +27,7 @@ export type EndReason = 'done' | 'time' | 'left';
 export type SetView =
   | { phase: 'idle' }
   | { phase: 'question'; plan: SetPlan; pick: Pick; n: number; text: string }
-  /** `last`: the time is up, and `next` will end the set. */
+  /** `last`: `next` will end the set, because the time is up or nothing is left to ask. */
   | { phase: 'checked'; plan: SetPlan; pick: Pick; n: number; given: string | null; ok: boolean; saved: Saved; last: boolean }
   | { phase: 'ended'; plan: SetPlan; reason: EndReason; answers: readonly DoneAnswer[]; ms: number; saved: Saved };
 
@@ -48,20 +50,11 @@ export interface SetController {
   setHidden(hidden: boolean): Promise<void>;
 }
 
-interface Draft { set: string; item: string; skill: string; why: Pick['why']; text: string; elapsed: number; spent: number; at: number }
+/** The draft of section 3.6 with the time counted so far, which a restart has no other way to know. */
+interface SetDraft extends Draft { elapsed: number; spent: number; at: number }
 
-function readDraft(text: string): Draft | null {
-  try {
-    const draft = JSON.parse(text) as Draft;
-    const strings = [draft.set, draft.item, draft.skill, draft.why, draft.text];
-    const numbers = [draft.elapsed, draft.spent, draft.at];
-    return strings.every(value => typeof value === 'string') && numbers.every(Number.isFinite) ? draft : null;
-  } catch {
-    return null;
-  }
-}
-
-export function createSetController({ log, store, index, fold, clock, random, pick = nextPick }: SetDeps): SetController {
+export function createSetController({ log, store, index, fold, clock, random }: SetDeps): SetController {
+  const drafts = draftFile(store);
   const listeners = new Set<() => void>();
   let view: SetView = { phase: 'idle' };
   let done: DoneAnswer[] = [];
@@ -69,6 +62,12 @@ export function createSetController({ log, store, index, fold, clock, random, pi
   let elapsed = 0, spent = 0, at = clock(), hidden = false, hiddenAt = 0;
   /** The record on screen that is not saved yet. Trying again appends the same object (section 3.6). */
   let pending: NewEvent | null = null;
+  /** The learner as folded when the question on screen was chosen. */
+  let known: LearnerState;
+  /** Whether the time was up when the answer on screen was checked. */
+  let over = false;
+  /** Counts up with every change that makes a draft write still waiting its turn pointless. */
+  let latest = 0;
   let tail: Promise<unknown> = Promise.resolve();
 
   /** One call at a time, so that a second tap finds the state the first one left. */
@@ -86,7 +85,7 @@ export function createSetController({ log, store, index, fold, clock, random, pi
   const tick = (): void => {
     const now = clock();
     if (!hidden && running()) {
-      const passed = Math.max(0, now - at);
+      const passed = Math.min(STEP_MS, Math.max(0, now - at));
       elapsed += passed;
       if (view.phase === 'question') spent += passed;
     }
@@ -96,29 +95,25 @@ export function createSetController({ log, store, index, fold, clock, random, pi
     plan.mode !== 'placement' && answered >= LEAST && elapsed >= plan.minutes * 60_000;
 
   /** The draft is a convenience: without it a restart loses the typed text, and no answer. So a failure is let pass. */
-  async function saveDraft(text?: string): Promise<void> {
+  async function saveDraft(given?: string): Promise<void> {
     const now = running();
     if (!now) return;
     tick();
-    const { item, skill, why } = now.pick;
-    const draft: Draft = {
-      set: now.plan.set, item, skill, why, text: text ?? (now.phase === 'question' ? now.text : now.given ?? ''),
-      elapsed, spent, at: clock()
-    };
-    const json = JSON.stringify(draft).replace(/[\u007f-￿]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-    try { await store.replace(DRAFT, json); } catch { /* see above */ }
+    const text = given ?? (now.phase === 'question' ? now.text : now.given ?? '');
+    const draft: SetDraft = { set: now.plan.set, ...now.pick, given: text || null, elapsed, spent, at: clock() };
+    try { await drafts.save(draft); } catch { /* see above */ }
   }
-  async function draftOf(set: string): Promise<Draft | null> {
+  async function draftOf(set: string): Promise<SetDraft | null> {
     try {
-      const draft = readDraft((await store.read(DRAFT, 0, 65_536)).text);
-      return draft?.set === set ? draft : null;
+      const draft = await drafts.load(log) as SetDraft | null;
+      return draft?.set === set && [draft.elapsed, draft.spent, draft.at].every(Number.isFinite) ? draft : null;
     } catch {
       return null;
     }
   }
 
   /** Active time of a set that is not in memory: what the draft counted, or at least what its answers took. */
-  function storedMs(set: string, draft: Draft | null): number {
+  function storedMs(set: string, draft: SetDraft | null): number {
     let answers = 0;
     for (const line of log.lines()) {
       if (line.type !== 'answer') continue;
@@ -132,12 +127,13 @@ export function createSetController({ log, store, index, fold, clock, random, pi
   async function leave(set: string, ms: number): Promise<void> {
     await log.append({ type: 'set_end', set, reason: 'left', ms });
   }
-  async function openSet(): Promise<{ open: OpenSet; draft: Draft | null } | null> {
+  async function openSet(): Promise<{ open: OpenSet; draft: SetDraft | null } | null> {
     const open = ownOpen();
     if (!open) return null;
     const draft = await draftOf(open.plan.set);
     if (clock() - Math.max(open.lastT, draft?.at ?? 0) <= RESUME_MS) return { open, draft };
-    await leave(open.plan.set, storedMs(open.plan.set, draft));
+    // Where the record cannot be written, the set stays open and the next call tries again.
+    await leave(open.plan.set, storedMs(open.plan.set, draft)).catch(() => undefined);
     return null;
   }
 
@@ -171,9 +167,15 @@ export function createSetController({ log, store, index, fold, clock, random, pi
     await saveDraft();
   }
 
+  /** The question to follow `answered`, with the learner read afresh. */
+  function choose(plan: SetPlan, answered: readonly DoneAnswer[]): Pick | null {
+    known = fold(log.lines(), index);
+    return nextPick(known, index, plan, answered, clock());
+  }
+
+  /** Asks what comes next. The caller has judged the time. */
   async function advance(plan: SetPlan): Promise<void> {
-    if (timeUp(plan, done.length)) return finish(plan, 'time');
-    const next = pick(fold(log.lines(), index), index, plan, done, clock());
+    const next = choose(plan, done);
     return next ? ask(plan, next) : finish(plan, 'done');
   }
 
@@ -188,7 +190,11 @@ export function createSetController({ log, store, index, fold, clock, random, pi
       type: 'answer', set: plan.set, n, item: asked.item, rev: asked.rev, skill: asked.skill, d: item.d, kind, given, ok,
       ms: spent, why: asked.why
     };
-    show({ phase: 'checked', plan, pick: asked, n, given, ok, saved: 'saving', last: timeUp(plan, n) });
+    // Both judged now and not again, so that `next` does what the screen said it would.
+    over = timeUp(plan, n);
+    const answered = { item: asked.item, skill: asked.skill, d: item.d, ok, why: asked.why };
+    const last = over || !nextPick(known, index, plan, [...done, answered], clock());
+    show({ phase: 'checked', plan, pick: asked, n, given, ok, saved: 'saving', last });
     await save();
   }
 
@@ -202,9 +208,9 @@ export function createSetController({ log, store, index, fold, clock, random, pi
     start: choice => queued(async () => {
       if (unsaved()) return false;
       const plan: SetPlan = { set: random(16), ...choice };
-      const state = fold(log.lines(), index);
-      const first = pick(state, index, plan, [], clock());
+      const first = choose(plan, []);
       if (!first) return false;
+      const state = known;
       // This device's open set, whether it is on screen or was left behind, ends here.
       tick();
       const current = running(), left = state.openSets.get(log.dev);
@@ -230,41 +236,53 @@ export function createSetController({ log, store, index, fold, clock, random, pi
       elapsed = storedMs(plan.set, draft);
       // A draft whose question already has an answer is dropped (section 3.6).
       if (draft && !done.some(a => a.item === draft.item)) {
-        const state = fold(log.lines(), index);
-        const item = state.flagged.has(draft.item) ? undefined : findItem(index, draft.skill, draft.item);
+        known = fold(log.lines(), index);
+        const item = known.flagged.has(draft.item) ? undefined : findItem(index, draft.skill, draft.item);
         if (item) {
-          await ask(plan, { item: item.item, rev: item.rev, skill: draft.skill, why: draft.why }, draft.text, draft.spent);
+          const pick = { item: item.item, rev: item.rev, skill: draft.skill, why: draft.why };
+          await ask(plan, pick, draft.given ?? '', draft.spent);
           return true;
         }
       }
-      await advance(plan);
+      if (timeUp(plan, done.length)) await finish(plan, 'time');
+      else await advance(plan);
       return running() !== null;
     }),
 
-    type: text => queued(async () => {
-      if (view.phase !== 'question') return;
+    // The text is on screen at once. Its draft is written in turn, unless a newer one has replaced it by then.
+    type(text) {
+      if (view.phase !== 'question') return Promise.resolve();
       tick();
       show({ ...view, text });
-      await saveDraft();
-    }),
+      const mine = ++latest;
+      return queued(async () => {
+        if (mine === latest && view.phase === 'question') await saveDraft();
+      });
+    },
 
-    check: ({ kind, given, ok }) => queued(async () => {
+    check({ kind, given, ok }) {
       // The log takes 1 to 64 characters; anything else could never be saved.
-      if (given.length >= 1 && given.length <= 64) await answer(kind, given, ok);
-    }),
-    dontKnow: kind => queued(() => answer(kind, null, false)),
+      if (given.length < 1 || given.length > 64) return Promise.resolve();
+      latest++;
+      return queued(() => answer(kind, given, ok));
+    },
+    dontKnow(kind) {
+      latest++;
+      return queued(() => answer(kind, null, false));
+    },
 
     next: () => queued(async () => {
       if (view.phase !== 'checked' || unsaved()) return;
       tick();
-      await advance(view.plan);
+      if (view.last) await finish(view.plan, over ? 'time' : 'done');
+      else await advance(view.plan);
     }),
 
     end: () => queued(async () => {
       const now = running();
       if (!now || unsaved()) return;
       tick();
-      await finish(now.plan, now.phase === 'checked' && timeUp(now.plan, done.length) ? 'time' : 'left');
+      await finish(now.plan, now.phase !== 'checked' || !now.last ? 'left' : over ? 'time' : 'done');
     }),
 
     retry: () => queued(async () => {
@@ -276,6 +294,7 @@ export function createSetController({ log, store, index, fold, clock, random, pi
       const away = hidden && !value ? clock() - hiddenAt : 0;
       if (value && !hidden) hiddenAt = clock();
       hidden = value;
+      if (value) latest++;
       return queued(async () => {
         const now = running();
         if (now && away > RESUME_MS && !unsaved()) await finish(now.plan, 'left');
