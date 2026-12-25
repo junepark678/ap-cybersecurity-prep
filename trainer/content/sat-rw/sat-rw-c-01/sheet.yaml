@@ -15,7 +15,7 @@ worked:
       - type: paragraph
         text: "The new bus timetable was meant to simplify the morning commute. Riders, however, found it so ______ that many began coming to the stop twenty minutes early, just in case."
       - type: paragraph
-        text: "Which choice best completes the text? detailed / confusing / punctual / popular"
+        text: "Which choice best completes the text? detailed / confusing / punctual / simple"
     steps:
       - do: [{type: paragraph, text: "Mark the turn: “however.”"}]
         why: "The timetable did the opposite of what was meant. It did not make things simpler."
@@ -23,7 +23,7 @@ worked:
         why: "People pad their time when they cannot work out when something will happen."
       - do: [{type: paragraph, text: "Say your own word before reading the choices: hard to follow."}]
         why: "A word you chose from the clues is harder to talk yourself out of."
-      - do: [{type: paragraph, text: "Test each choice. “Detailed” and “punctual” belong to timetables, but neither is the opposite of simple in a way that sends riders out early. Nothing shows it was popular."}]
+      - do: [{type: paragraph, text: "Test each choice. “Detailed” and “punctual” belong to timetables, but neither is the opposite of simple in a way that sends riders out early. “Simple” is what was meant to happen, and “however” says it did not."}]
         why: "A word can suit the topic and still not suit the logic."
     answer: [{type: paragraph, text: "confusing"}]
   - prompt:
@@ -48,7 +48,7 @@ traps:
     right: "Ask what the passage says about its subject, not what the subject is."
   - id: wrong-shade
     wrong: "Accepting a word that points the right way but says too much, too little, or with the wrong attitude."
-    right: "Match the strength and the tone. “Unlikely” is not “impossible,” and doubt is not anger. When two are left, pick the one the passage proves, not the stronger word."
+    right: "Match the strength and the tone. “Unlikely” is not “impossible,” and doubt is not anger. When two are left, pick the one the passage proves. Sometimes that is the stronger word."
   - id: half-read
     wrong: "Settling on a word that suits one sentence or a first impression and misses the turn around it."
     right: "Read the whole passage. “But,” “yet,” a colon or the last clause often decides."

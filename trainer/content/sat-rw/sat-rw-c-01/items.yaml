@@ -78,17 +78,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Headphones that cancel noise work by listening to a sound and then playing its mirror image, so that the two waves largely wipe each other out. The catch is that the circuit must first hear what it is going to answer, which makes its reply a fraction of a second late. The drone of an engine changes so little from one instant to the next that a late reply still fits it well. A shout or a dropped plate has already changed by the time the reply arrives. How well the headphones do therefore depends on how ______ a sound is."}]
+  passage: [{type: paragraph, text: "Headphones that cancel noise listen to an incoming sound and play its mirror image, so that where one wave has a crest the other has a trough and the two largely wipe each other out. The circuit, however, needs a moment to hear and to answer. For the slow waves of an engine’s drone, that moment hardly matters. For certain quicker waves, though, what the circuit does is ______. By the time its reply reaches the ear, the incoming wave has moved on by half a cycle, and crest falls on crest."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "predictable"}], feedback: "A late reply works only if the sound is still doing what it was doing a moment earlier."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "loud"}], feedback: "A shout and a dropped plate are loud, so loudness is tempting. The passage explains their failure by how fast they change, and never says an engine is quiet.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "familiar"}], feedback: "An engine drone is a familiar noise, but the circuit learns nothing from hearing it before. It only needs the next instant to resemble the last.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "harsh"}], feedback: "A shout and a crash are harsh to the ear, and a nasty noise might seem harder to block, but the circuit cares only how fast a sound changes.", trap: half-read}
-  explanation: [{type: paragraph, text: "The circuit is always slightly late. That costs little when a sound barely changes and a great deal when it changes suddenly, so success depends on how predictable the sound is."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "counterproductive"}], feedback: "Cancelling needs crest on trough. Crest on crest adds the reply to the noise, so for these waves the circuit works against its own purpose."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "negligible"}], feedback: "Negligible would mean that the circuit hardly changes what reaches the ear. A reply landing crest on crest changes it a good deal, in the wrong direction.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "erratic"}], feedback: "The quicker waves do cause trouble, but not an unpredictable kind: the same delay puts crest on crest every time.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "selective"}], feedback: "The circuit does treat slow and quick waves differently, but the blank is about what it does to the quick ones.", trap: half-read}
+  explanation: [{type: paragraph, text: "The first sentence says that waves cancel when crest meets trough. The last says that for quick waves the late reply lands crest on crest, so the two add up. A noise-cancelling circuit that adds to a noise is counterproductive."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s06
@@ -96,7 +96,7 @@ items:
   difficulty: easy
   est_seconds: 45
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A school cafeteria wanted more students to take fruit with their lunch. Posters about vitamins made no difference, and neither did a talk at assembly. Then a member of the kitchen staff moved the fruit bowl from a corner behind the drinks cooler to the counter beside the register, within arm’s reach of everyone waiting in line. Fruit sales rose by half within a week. No one, it turned out, had needed persuading that fruit was good for them. Taking a piece had simply become more ______."}]
+  passage: [{type: paragraph, text: "A school cafeteria wanted more students to take fruit with their lunch. Posters about vitamins made no difference, and neither did a talk at assembly. Then a member of the kitchen staff moved the fruit bowl from a corner behind the drinks cooler to the counter beside the register, within arm’s reach of everyone waiting in line. Fruit sales rose by half within a week. Taking a piece had simply become more ______. No one, it turned out, had needed persuading that fruit was good for them."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -104,7 +104,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "convenient"}], feedback: "The only change was where the bowl stood, which put fruit within easy reach."}
       - {id: b, correct: false, content: [{type: paragraph, text: "affordable"}], feedback: "The register brings price to mind, but nothing says the fruit got cheaper. It only moved.", trap: topic-match}
-      - {id: c, correct: false, content: [{type: paragraph, text: "persuasive"}], feedback: "“Persuading” is in the sentence before, but that sentence says persuasion was not what was missing.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "persuasive"}], feedback: "“Persuading” is in the next sentence, but that sentence says persuasion was not what had been missing.", trap: half-read}
       - {id: d, correct: false, content: [{type: paragraph, text: "nutritious"}], feedback: "The posters were about health, but moving a bowl does not change what is in the fruit.", trap: topic-match}
   explanation: [{type: paragraph, text: "Messages changed nothing and a shorter reach changed a lot. What the move altered was how easy it was to take fruit: it became convenient."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -132,7 +132,7 @@ items:
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Some frogs that live where winters are severe can survive being partly frozen. As ice begins to form under the skin, the liver floods the blood with sugar. The sugar helps the cells hold on to their water and keeps them from freezing through, so that ice builds up mainly in the spaces between them, where it does less harm. A frog in this state may show no heartbeat for weeks and still hop away in spring. Its trick, in short, is to ______ the ice that it cannot keep out."}]
+  passage: [{type: paragraph, text: "Some frogs that live where winters are severe can survive being partly frozen. Their trick is to ______ the ice that they cannot keep out. As ice begins to form under the skin, the liver floods the blood with sugar. The sugar helps the cells hold on to their water and keeps them from freezing through, so that ice builds up mainly in the spaces between them, where it does less harm. A frog in this state may show no heartbeat for weeks and still hop away in spring."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -150,17 +150,17 @@ items:
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "I asked the framer whether he could trim my grandfather’s old travel poster to fit a smaller frame, and his answer was a flat no. He did not offer to think about it or suggest another size; he simply said that he never cuts an original and went back to work."}]
+  passage: [{type: paragraph, text: "I asked the framer whether my grandfather’s old travel poster could be saved. It had spent thirty years rolled up in a closet, and he doubted that it would ever lie flat again without a month under weights."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “flat” most nearly mean?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "level"}], feedback: "A poster and a frame are flat in this sense, but the word describes the framer’s “no,” not an object.", trap: usual-meaning}
-      - {id: b, correct: true, content: [{type: paragraph, text: "outright"}], feedback: "He offered no maybe and no alternative, so the refusal was complete and direct."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "dull"}], feedback: "A voice can be flat, meaning dull, but the second sentence is about how firm the answer was, not how it sounded.", trap: usual-meaning}
-      - {id: d, correct: false, content: [{type: paragraph, text: "deflated"}], feedback: "The narrator may well have felt deflated, and a tire can be flat, but the word describes the framer’s firm answer, not a mood.", trap: half-read}
-  explanation: [{type: paragraph, text: "The second sentence explains the kind of “no” this was: no thinking it over and no other suggestion. A flat refusal is an outright one."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "outright"}], feedback: "A flat refusal is an outright one, but nothing is being refused here. The word describes how the paper will lie.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "level"}], feedback: "Rolled paper curls, and the weights are meant to press it until it lies level."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "dull"}], feedback: "A drink or a voice can be flat in this sense, but the sentence is about the shape of the paper, not its liveliness.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "fixed"}], feedback: "A flat fee is a fixed one, but the framer is not talking about fastening the poster or setting a price.", trap: half-read}
+  explanation: [{type: paragraph, text: "A poster rolled for years keeps its curl, and weights would press it down. Here flat has its ordinary meaning, level."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s10
@@ -168,7 +168,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Scientists once treated the faint tremors beneath Mount Ysolde as background noise, too weak and irregular to mean anything. Instruments installed last year have shown that the tremors cluster in the hours before gas escapes from the summit. Signals once dismissed as ______ may in fact carry a warning."}]
+  passage: [{type: paragraph, text: "Scientists once treated the faint tremors beneath Mount Ysolde as background noise, too weak and irregular to mean anything. Instruments installed last year have shown that the tremors cluster in the hours before gas escapes from the summit. Signals once dismissed as ______ may in fact carry a warning. The observatory now keeps watch on them day and night."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -204,7 +204,7 @@ items:
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A dental office tried two text messages on patients due for checkups. One warned that missed appointments would be billed. The other just repeated the day and hour and added a button for choosing a different time. People who got the second message missed fewer appointments, and many pressed the button on the very morning of the visit. Some of them, it appears, had known for days that they could not come. What had kept them from saying so earlier was that changing an appointment had seemed ______."}]
+  passage: [{type: paragraph, text: "A dental office tried two text messages, each sent on the morning of a checkup. One warned that missed appointments would be billed. The other just repeated the hour and added a button that did what a call to the front desk had always done: move the visit to another day. People who got the second message missed fewer appointments, and many pressed the button within minutes. Some of them, it appears, had known for days that they could not come. What had kept them from saying so earlier was that changing an appointment had seemed ______."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -212,9 +212,9 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "troublesome"}], feedback: "A single button made people do what they had put off, so the effort of changing was the obstacle."}
       - {id: b, correct: false, content: [{type: paragraph, text: "expensive"}], feedback: "The first message is about a bill, but that bill was for missing a visit, not for moving one.", trap: topic-match}
-      - {id: c, correct: false, content: [{type: paragraph, text: "forbidden"}], feedback: "Patients were allowed to change before. The button made it easier, not newly permitted.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "forbidden"}], feedback: "A call to the front desk had always moved a visit, so changing was allowed all along. The button made it easier, not newly permitted.", trap: wrong-shade}
       - {id: d, correct: false, content: [{type: paragraph, text: "pointless"}], feedback: "This suggests they did not care, but they pressed the button readily once it was there.", trap: half-read}
-  explanation: [{type: paragraph, text: "The one new thing in the second message was an easy way to move the visit, and people used it at once. Before that, changing had seemed troublesome."}]
+  explanation: [{type: paragraph, text: "The button did nothing that a phone call had not done; all it changed was the effort. Some who pressed it within minutes had known for days, so what had held them back was that changing seemed troublesome."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s13
@@ -276,7 +276,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A glassblower I know says that beginners usually want to control molten glass completely, gripping the pipe hard and correcting every sag at once. Her advice is to be more ______: let the glass move, watch where its own weight takes it, and step in only when needed."}]
+  passage: [{type: paragraph, text: "A glassblower I know says that beginners usually want to control molten glass completely, gripping the pipe hard and correcting every sag at once. Her advice is to be more ______. Let the glass move, she says, watch where its own weight takes it, and step in only when needed."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -286,7 +286,7 @@ items:
       - {id: b, correct: false, content: [{type: paragraph, text: "exact"}], feedback: "Exactness suits the subject of craft, but correcting every sag at once is the habit she advises against.", trap: topic-match}
       - {id: c, correct: true, content: [{type: paragraph, text: "patient"}], feedback: "Letting the glass move and waiting to see what it does takes patience."}
       - {id: d, correct: false, content: [{type: paragraph, text: "fearful"}], feedback: "Holding back can look like fear, but she describes watching calmly and then stepping in.", trap: wrong-shade}
-  explanation: [{type: paragraph, text: "The colon explains the advice: let it move, watch, and act only when needed. That is waiting before acting, which is being patient."}]
+  explanation: [{type: paragraph, text: "The last sentence spells out the advice: let it move, watch, and act only when needed. That is waiting before acting, which is being patient."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s17
@@ -348,7 +348,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A wet cloth hung in the sun is dry within hours. A cushion of bog moss behaves differently. Its leaves are full of large hollow cells that ______ water, so that the cushion can stay damp for days after the rain has stopped."}]
+  passage: [{type: paragraph, text: "A wet cloth hung in the sun is dry within hours. A cushion of bog moss behaves differently. Its leaves are full of large hollow cells that ______ water, so that the cushion can stay damp for days after the rain has stopped. Press one two days after a shower and your fingers still come away wet."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -366,17 +366,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The founders of a mutual aid society voted to admit “any person of good character,” a phrase later praised as remarkably open. The minutes of the following year complicate that praise. Good character, it turns out, had to be vouched for by two current members, so that the door the first vote seemed to open was in practice ______ by those already inside."}]
+  passage: [{type: paragraph, text: "The founders of a mutual aid society voted to admit “any person of good character,” a phrase later praised as remarkably open. The minutes of the following year complicate that praise. Good character, it turns out, had to be vouched for by two current members. The door that the first vote seemed to open was thus in practice ______ by those already inside. Over the next decade the society did take in some forty newcomers, most of them cousins or neighbors of the members who spoke for them."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "held open"}], feedback: "Members could vouch for friends, but the sentence sets what happened “in practice” against how open the rule seemed.", trap: half-read}
-      - {id: b, correct: false, content: [{type: paragraph, text: "sealed"}], feedback: "A newcomer with two members’ support could still join, so the door was controlled, not shut for good.", trap: wrong-shade}
+      - {id: a, correct: false, content: [{type: paragraph, text: "ignored"}], feedback: "The members did not disregard their own vote. They used the condition about vouching to decide who came under it.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "sealed"}], feedback: "Some forty newcomers got in over ten years, so the door was controlled, not shut.", trap: wrong-shade}
       - {id: c, correct: false, content: [{type: paragraph, text: "admired"}], feedback: "The praise for the open phrase comes from later readers, and it is exactly what this sentence complicates.", trap: half-read}
       - {id: d, correct: true, content: [{type: paragraph, text: "guarded"}], feedback: "Current members decided who got through, like keepers standing at a door."}
-  explanation: [{type: paragraph, text: "The rule let insiders decide who counted as having good character. The door was not closed, but someone controlled it: it was guarded."}]
+  explanation: [{type: paragraph, text: "Two members had to vouch for anyone who joined, and those who got in were mostly the members’ own relatives and neighbors. Insiders did not close the door; they chose who passed: it was guarded."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s22
@@ -492,7 +492,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Uncle Ray liked to describe himself as a man with no use for ceremony. He said so while seating us by age at his birthday dinner, and again while ruling that the toasts be given in a fixed order. I have never met anyone whose account of himself was so ______ his conduct."}]
+  passage: [{type: paragraph, text: "Uncle Ray liked to describe himself as a man with no use for ceremony. I have never met anyone whose account of himself was so ______ his conduct. He made the claim while seating us by age at his birthday dinner, and he made it again while ruling that the toasts be given in a fixed order."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -588,7 +588,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "accuses"}], feedback: "To tax someone with a fault is to accuse them of it, but a hill makes no charges of that kind.", trap: usual-meaning}
+      - {id: a, correct: false, content: [{type: paragraph, text: "accuses"}], feedback: "To tax someone with a fault is to accuse them of it, but a hill makes no charges of that kind.", trap: half-read}
       - {id: b, correct: false, content: [{type: paragraph, text: "assesses"}], feedback: "Officials assess what is owed when they tax, and the talk of paying points that way, but the hill is wearing the rider out, not working out a sum.", trap: half-read}
       - {id: c, correct: true, content: [{type: paragraph, text: "strains"}], feedback: "The climb is hard on the writer, most of all when arriving fresh matters."}
       - {id: d, correct: false, content: [{type: paragraph, text: "bills"}], feedback: "“Free” and “cheap” bring money to mind, but no payment in money is made to a hill.", trap: usual-meaning}
@@ -600,23 +600,23 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "In the last stanza of a poem, the speaker addresses a childhood house that has just been sold. Every verb there is an instruction for closing up, such as shut the gate or drain the pipes. A speaker who can still keep so exact a list has not stopped feeling, but the feeling is being ______."}]
+  passage: [{type: paragraph, text: "A widely repeated claim holds that nothing shared by many households has ever lasted more than a few generations without an owner or a government to police it. The irrigation channel of one mountain village ______ that claim. Sixty households have drawn their water from it for three hundred years. It has no owner, and no official has ever inspected it. The households take turns by the hour and mend the banks together each spring, and a family that opens its gate early finds that no neighbor will lend it a mule that season."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "indulged"}], feedback: "A farewell to a childhood home might be expected to pour out grief, but this speaker keeps to a list of chores.", trap: half-read}
-      - {id: b, correct: true, content: [{type: paragraph, text: "contained"}], feedback: "The speaker still feels but holds it in, keeping to small practical instructions."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "extinguished"}], feedback: "The sentence says the speaker “has not stopped feeling,” so the feeling has not gone out.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "invented"}], feedback: "A poem can imagine feelings, but nothing here suggests this one is made up.", trap: topic-match}
-  explanation: [{type: paragraph, text: "Grief is present but not poured out: the speaker channels it into a careful list. Feeling that is held in is contained."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "complicates"}], feedback: "A claim about what has never happened is not merely made more complicated by a case where it did happen. One such case makes it false.", trap: wrong-shade}
+      - {id: b, correct: true, content: [{type: paragraph, text: "refutes"}], feedback: "The claim allows no exceptions, and the channel is one: shared for three centuries with neither an owner nor a government."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "corroborates"}], feedback: "The withheld mule is a kind of policing, which can look like support. But the claim asks for an owner or a government, and these neighbors are neither.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "sidesteps"}], feedback: "The village is not a special case that the claim leaves out. Many households share the channel, which is just what the claim is about.", trap: half-read}
+  explanation: [{type: paragraph, text: "The claim says that no such thing has ever lasted without an owner or a government. The channel has lasted three hundred years with neither, and a single case is enough to refute a claim of that kind."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s35
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Nothing in the town charter sanctioned the Thursday night market. The charter named two market days, both in daylight, and was silent about any other. Yet for forty years officials bought their suppers at the lamp-lit stalls and fined no one, until a new magistrate, reading the charter strictly, treated its silence as a ban."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “sanctioned” most nearly mean?"}]
@@ -870,17 +870,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A community garden hands out its plots each March to whoever is waiting at the gate when it opens at nine on the first weekday of the month. The committee likes the method, which asks no questions and cannot be accused of favoring anyone’s friends. Over five years, however, nearly every plot has gone to retired people and others with free weekday mornings, while those who work fixed shifts have seldom reached the gate in time. A rule can treat all who turn up in exactly the same way and still be ______ in whom it serves."}]
+  passage: [{type: paragraph, text: "In one town, poorer households paid far more than richer ones to heat their drafty homes, and the council offered a rebate on insulation to close the gap. Three winters later, the scheme has ______ it. The rebate is generous and no applicant has been refused, but it is paid only after the work is done and the builder’s bill settled, so the households that claim it are mostly those with money to spare. Their fuel use has dropped sharply. The rebates themselves are funded by a charge added to every household’s fuel bill."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "lopsided"}], feedback: "The benefits have gone steadily to one kind of applicant."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "random"}], feedback: "Giving plots to whoever is at the gate sounds like a lottery, but chance would not favor the same kind of person for five years.", trap: wrong-shade}
-      - {id: c, correct: false, content: [{type: paragraph, text: "deliberate"}], feedback: "The pattern is steady, but nothing says anyone intended it. The committee chose the method because it favors no one’s friends.", trap: half-read}
-      - {id: d, correct: false, content: [{type: paragraph, text: "impartial"}], feedback: "That describes how the rule treats people at the gate. “And still” asks for something that cuts against it.", trap: half-read}
-  explanation: [{type: paragraph, text: "The sentence sets equal treatment against unequal results. The plots go mostly to people with free mornings, so in whom it serves the rule is lopsided."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "widened"}], feedback: "Households with money to spare now pay less, and everyone else pays what they did plus the new charge. The two have moved further apart."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "preserved"}], feedback: "Poorer households got no insulation, so it can seem that nothing changed for them. Their bills now carry the charge, while the richer households’ bills have fallen.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "narrowed"}], feedback: "Narrowing was the aim, and fuel use did drop. But it dropped for the households that were already paying less.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "reversed"}], feedback: "The scheme did work against its purpose, but to reverse the gap would be to leave the poorer households paying less than the richer ones.", trap: half-read}
+  explanation: [{type: paragraph, text: "The rebate reaches mostly households that can pay a builder first, which are the ones that already paid less to stay warm. Their costs fall, while the charge raises everyone’s bill, including the bills of those who got nothing. The gap has widened."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s50
@@ -903,20 +903,20 @@ items:
   check: {kind: blind}
 - id: sat-rw-c-01-s51
   rev: 1
-  difficulty: easy
-  est_seconds: 35
+  difficulty: hard
+  est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "I have run our radio club for years and have never had an afternoon like it. The instructions in this kit were so ______ that even the youngest members, none of whom had ever soldered before, finished their sets without once asking me for help."}]
+  passage: [{type: paragraph, text: "Botanists studying one mountain range hold that wind, not cold, is what keeps the pines near its ridges so stunted. A colleague’s discovery of pines three times the usual height, growing just below one of those ridges, ______ that view. The tall trees stand in a narrow cleft that is, if anything, colder than the open slope around it, since frost collects there and the sun reaches it late. What the cleft does offer the trees is shelter from moving air."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "technical"}], feedback: "Soldering is technical work, but very technical instructions would have sent beginners looking for help.", trap: topic-match}
-      - {id: b, correct: false, content: [{type: paragraph, text: "lengthy"}], feedback: "Long instructions are not thereby easy. What the sentence reports is that no one needed help.", trap: half-read}
-      - {id: c, correct: true, content: [{type: paragraph, text: "clear"}], feedback: "Beginners succeeded quickly and unaided, so the instructions were easy to follow."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "strict"}], feedback: "Strict rules might keep members in line, but that would not teach a beginner to solder.", trap: wrong-shade}
-  explanation: [{type: paragraph, text: "The result after “so … that” shows the quality: first-timers finished without help, which instructions that are clear make possible."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "undermines"}], feedback: "Tall pines near a ridge look at first like a counterexample. But they grow where the wind cannot reach, which is where the view would expect tall trees.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "complicates"}], feedback: "A find that fits the view exactly adds no difficulty to it. The cleft separates wind from cold, and the trees side with wind.", trap: wrong-shade}
+      - {id: c, correct: true, content: [{type: paragraph, text: "corroborates"}], feedback: "The trees are colder than their neighbors yet far taller, and what they are spared is wind."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "supplants"}], feedback: "Shelter may sound like a new explanation, but shelter is only the absence of wind. It is the same explanation.", trap: half-read}
+  explanation: [{type: paragraph, text: "If cold stunted the pines, those in the frosty cleft should be the smallest of all. They are unusually tall, and the one thing they lack is wind, which is what the botanists’ view would predict."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s52
@@ -942,17 +942,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Suppose a forecaster announces a seventy percent chance of rain and the day stays dry. The statement never promised rain. It said, in effect, that of many days like this one, about seven in ten would be wet, which leaves three that would not. In fact a forecaster whose seventy percent days turned out wet every single time would be getting something wrong. To judge the figure, one has to collect a long run of such days and count. Taken by itself, then, one dry afternoon is ______ the forecast."}]
+  passage: [{type: paragraph, text: "Each morning for a hundred days, a forecaster in one valley town announced a seventy percent chance of rain, and on every one of those days it rained. Such a record suggests that the forecaster was ______. A figure of seventy percent is a statement about frequency: of many days so described, about seven in ten should be wet and three dry. Had the forecaster announced ninety-five percent instead, the same hundred days would have matched the words far more closely."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "compatible with"}], feedback: "A forecast of seven wet days in ten allows for this day to be one of the other three."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "a refutation of"}], feedback: "Rain was the likelier outcome, so a dry day can feel like a failure. A figure of seven in ten already leaves room for it.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "proof of"}], feedback: "Some such days ought to be dry, as the passage says, but one of them cannot show that the figure was right.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "the basis of"}], feedback: "Forecasts rest on records of past days, but this afternoon comes after the forecast was made.", trap: topic-match}
-  explanation: [{type: paragraph, text: "The forecast itself expects dry days some of the time, and only a long run can test the figure. A single dry afternoon is therefore compatible with it."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "underconfident"}], feedback: "Rain came on ten days in ten while the forecast promised seven. The forecaster claimed less certainty than the facts supported."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "overconfident"}], feedback: "A run with no dry day can sound bold. Overconfidence would mean rain on fewer days than the figure promised, not more.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "infallible"}], feedback: "It rained every time, but the forecast never said that it would. It said seven in ten, and that was wrong.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "inconsistent"}], feedback: "The forecaster said the same thing each day and got the same weather. The mismatch is between the figure and the record.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "Seventy percent promises some dry days. A hundred wet days out of a hundred show that rain was more likely than the figure said, so the forecaster was underconfident."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s54
@@ -960,17 +960,17 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The museum found a bright way out of a difficulty. Its largest carpet was too heavy to hang without tearing, so staff laid it flat beneath a low walkway, where visitors could look down on it as the people who once owned it did."}]
+  passage: [{type: paragraph, text: "The museum’s largest carpet spent eighty years rolled in a dark storeroom. When staff unrolled it last month, the reds were still bright, far brighter than those of the smaller carpets that had hung all that time beside the windows."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “bright” most nearly mean?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "shining"}], feedback: "A bright lamp shines, but the word describes a solution, not a light.", trap: usual-meaning}
-      - {id: b, correct: true, content: [{type: paragraph, text: "clever"}], feedback: "Laying the carpet down solved the problem of its weight and showed it well."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "cheerful"}], feedback: "A bright voice is a cheerful one, but the sentence is about getting out of a difficulty.", trap: usual-meaning}
-      - {id: d, correct: false, content: [{type: paragraph, text: "colorful"}], feedback: "A fine carpet may well be bright in color, but the word is applied to the museum’s way out.", trap: topic-match}
-  explanation: [{type: paragraph, text: "The next sentence gives the difficulty and the answer to it. A bright way out of a difficulty is a clever one."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "clever"}], feedback: "A bright student is a clever one, but the word describes the reds in a carpet.", trap: half-read}
+      - {id: b, correct: true, content: [{type: paragraph, text: "vivid"}], feedback: "The reds kept their strength in the dark, while those by the windows lost some of theirs."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "sunny"}], feedback: "The windows bring sunshine to mind, but the reds that stayed bright are the ones that were kept in the dark.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "hopeful"}], feedback: "A bright future is a hopeful one, but nothing here is about what lies ahead.", trap: half-read}
+  explanation: [{type: paragraph, text: "The reds are compared with those of carpets that hung in the light and faded. Bright here has its ordinary meaning: strong in color, or vivid."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s55
@@ -978,7 +978,7 @@ items:
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A lighting designer sets the angle and strength of every lamp while the stage is still bare, working from the script and a model of the set. She does not trust those settings, though, until the cast has walked through the play in costume. A white dress throws light back into the audience’s eyes, a dark coat swallows it, and an actor who stands a step left of the chalk mark has half a face in shadow. The bare-stage plan is therefore only a ______."}]
+  passage: [{type: paragraph, text: "A lighting designer sets the angle and strength of every lamp while the stage is still bare, working from the script and a model of the set. What she has at that point is only a ______. She does not trust those settings until the cast has walked through the play in costume. A white dress throws light back into the audience’s eyes, a dark coat swallows it, and an actor who stands a step left of the chalk mark has half a face in shadow."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
