@@ -1223,16 +1223,16 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "Rust flakes away from iron as it forms, baring fresh metal underneath, so an unprotected iron rail can be eaten right through in time, until little of it is left. Aluminum also reacts with air, and it does so far more readily than iron, coating any freshly cut surface within moments. ______ that coating of oxide clings tightly, as a thin, hard skin that shuts the air out from the metal below."}
+  - {type: paragraph, text: "Rust flakes away from iron as it forms, baring fresh metal underneath, so an unprotected iron rail can be eaten right through in time, until little of it is left to hold a train. Aluminum also reacts with air, and it does so far more readily than iron does. ______ an aluminum window frame can stand out in the rain for decades, because the oxide that forms on it clings tightly, as a thin, hard skin that shuts the air out from the metal below."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "A quicker reaction sounds like quicker ruin, and the clinging skin shows otherwise."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "“Also” invites this, but the clinging skin is what makes aluminum unlike iron.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "The skin is not further evidence that aluminum is at risk; it is what saves the metal.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A skin that stops the air is no instance of reacting more readily than iron.", trap: same-topic}
+      - {id: a, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "A quicker reaction sounds like quicker ruin, and the long life of the frame shows otherwise."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "“Also” invites this, but the frame that lasts is what makes aluminum unlike iron.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "A long-lasting frame is not one more sign that aluminum is as open to attack as iron.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A frame that survives for decades is no instance of a metal reacting readily with air.", trap: same-topic}
   explanation: [{type: paragraph, text: "Iron is destroyed because its rust comes off. A metal that reacts even more readily might be expected to fare worse, but its oxide stays put, which reverses the expectation."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1318,17 +1318,17 @@ items:
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "The novel told entirely in letters suits a mystery well. Each writer knows only a part of what happened and may be wrong about that part, so the reader is kept guessing along with them, weighing one account against another and suspecting each in turn. ______ the date at the head of every letter lets an alert reader catch a writer who mentions news that could not yet have reached them."}
+  - {type: paragraph, text: "A novel told in letters can bring its reader unusually close to the characters, because each of them writes in the first person, often late at night and while the events of the day are still raw, with no narrator standing by to explain or to judge. ______ the form can show how differently two people saw the very same afternoon, simply by printing their letters side by side."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "What is more,"}], feedback: "A second way the form serves a mystery is added to the first."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Catching a slip by its date is not a case of writers knowing only part of the story.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Dates on letters do not follow from the writers’ limited knowledge.", trap: looks-cause}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Dates that expose a liar help the mystery, so nothing here cuts against the first claim.", trap: looks-contrast}
-  explanation: [{type: paragraph, text: "The passage claims that letters suit a mystery, gives one reason and then another of a different kind."}]
+      - {id: a, correct: true, content: [{type: paragraph, text: "What is more,"}], feedback: "A second strength of the form is added to the first."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Setting two accounts side by side is not a case of a reader being brought close by the first person.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The closeness that first-person writing gives does not cause two accounts to differ.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Showing two views is another thing the form does well, so nothing here cuts against the first claim.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "The passage praises the form for one effect, gives the reason for it and then names a different effect."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s71
@@ -1470,17 +1470,17 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "Cleaning the painted face of an old clock goes in a set order. The restorer first lifts loose dirt with a soft brush and then fixes any flaking paint in place, working under a magnifying lens with a brush a few hairs wide. This second stage can take weeks, since every tiny flake must dry before its neighbor is touched. ______ when nothing is left that could come away, the whole face is gently wiped with damp swabs."}
+  - {type: paragraph, text: "Cleaning the painted face of an old clock goes in a set order. The restorer first lifts loose dirt with a soft brush and then fixes any flaking paint in place, working under a magnifying lens with a brush a few hairs wide. This second stage can take weeks, and it is far the slowest part of the whole job. ______ when nothing is left that could come away, the whole face is gently wiped with damp swabs."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "Slow drying explains why the second stage is long, not why the face is wiped.", trap: far-sentence}
+      - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "That the second stage is slow is no reason for wiping the face.", trap: far-sentence}
       - {id: b, correct: true, content: [{type: paragraph, text: "Finally,"}], feedback: "The wiping is the last stage of the order announced at the start."}
       - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Wiping the face does not restate that flakes dry one at a time.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The wiping waits until nothing can come away, so it does not happen alongside the fixing.", trap: same-topic}
-  explanation: [{type: paragraph, text: "The passage counts off stages: brushing, fixing and then wiping. The remark about weeks of drying only fills out the second."}]
+  explanation: [{type: paragraph, text: "The passage counts off stages: brushing, fixing and then wiping. The remark about how long the middle one takes only fills it out."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s79
@@ -1590,7 +1590,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The fact that lights differ does not cause blue light to be worse.", trap: looks-cause}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Otherwise,"}], feedback: "The sentence does not say what would happen if lights did not differ."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "Blue light is not offered in place of the earlier claim; it spells out part of it.", trap: looks-contrast}
       - {id: c, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "The finding agrees that lights differ, so nothing runs against it.", trap: looks-contrast}
       - {id: d, correct: true, content: [{type: paragraph, text: "In particular,"}], feedback: "After the general point that lights differ, one difference is singled out."}
@@ -1755,7 +1755,7 @@ items:
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "To a potter whose works stood beside the new canal, the barges had one plain merit: a single horse could draw a load that would once have needed dozens of carts, so clay came in and pots went out far more cheaply than before. ______ the water carried them so smoothly that cups and plates, which used to crack by the crate on rutted roads, now usually arrived whole."}
+  - {type: paragraph, text: "To a potter whose works stood beside the new canal, the barges had an obvious merit: a single horse could draw a load that would once have needed dozens of carts, so clay came in and pots went out far more cheaply than before. ______ the water carried them so smoothly that cups and plates, which used to crack by the crate on rutted roads, now usually arrived whole."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
@@ -1926,14 +1926,14 @@ items:
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "Warm air can carry far more water vapor than cold air can. This is why a breeze on a hot afternoon dries a line of wet laundry so quickly, drawing moisture out of the cloth and bearing it away before it can settle again. On a damp, chilly morning the same line of washing may hang for hours and stay heavy. ______ air that is cooled has to give some of its water up, as anyone can see from the beads that gather on the outside of a cold glass."}
+  - {type: paragraph, text: "Warm air can carry far more water vapor than cold air can, a fact that anyone who hangs out washing learns without being told. A breeze on a hot afternoon dries a line of wet shirts in an hour or two, drawing moisture out of the cloth and bearing it away before it can settle again. ______ air that is cooled has to give some of its water up, as anyone can see from the beads that gather on the outside of a cold glass."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "The beads on the glass are not one more reason that laundry dries.", trap: same-topic}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A cooled glass shedding water is not an instance of warm air drying laundry.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "In short,"}], feedback: "The beads on the glass bring in a new case and do not sum up the drying of shirts.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A cooled glass shedding water is not an instance of warm air drying shirts.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Conversely,"}], feedback: "The second case runs the principle the other way: cooling releases what warmth can hold."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The glass shows the reverse process, not a like one.", trap: looks-contrast}
   explanation: [{type: paragraph, text: "First warmth takes water up, then cold forces it out: one rule seen from both ends."}]
@@ -1953,7 +1953,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Deadening sound is not a case of being soft to stand on.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "Quietness does not replace softness."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "Comfort underfoot is not what draws libraries to a quiet floor.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "Being quiet is another point in cork’s favor, not something true in spite of its softness.", trap: looks-contrast}
       - {id: d, correct: true, content: [{type: paragraph, text: "Furthermore,"}], feedback: "A second good quality is added to the first."}
   explanation: [{type: paragraph, text: "Two separate merits of the same material are listed in turn."}]
   origin: {kind: authored, author: sonnet-5.6}

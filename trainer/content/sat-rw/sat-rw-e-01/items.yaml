@@ -1650,7 +1650,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "The town council sets the budget for street furniture, including benches that cost about 900 dollars each."}], feedback: "This says who pays and how much, but gives the council no reason to pay.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Of the 22 stops on Route 4, only 3 have benches, and each added bench would cost about 900 dollars."}], feedback: "The count is a start, but with no riders or waits the council learns nothing about why it matters.", trap: half-goal}
       - {id: c, correct: false, content: [{type: paragraph, text: "Route 4, which many riders over 65 use to reach a clinic, has buses that come once every 30 minutes."}], feedback: "Riders and waits are here, yet the sentence never says that there is nowhere to sit.", trap: half-goal}
-      - {id: d, correct: true, content: [{type: paragraph, text: "Many older riders bound for the clinic must stand at 19 of 22 stops for a bus that is half an hour apart."}], feedback: "It shows who suffers, why the wait matters and how widespread the lack is."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Older riders bound for the clinic have nowhere to sit at 19 of 22 stops while waiting up to half an hour."}], feedback: "It shows who suffers, why the wait matters and how widespread the lack is."}
   explanation: [{type: paragraph, text: "To persuade, the sentence has to put a need in front of the people who can meet it: older riders, long gaps and very few places to sit."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1873,7 +1873,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Both historians accept that Cold Fell, which was still paying tax in 1340, stood empty by the year 1390."}], feedback: "This is what they agree on, not where they part.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "One historian holds that ruined harvests emptied Cold Fell, and tree rings do show poor seasons in the 1310s."}], feedback: "Only one view appears, with evidence added in its support.", trap: half-goal}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Cold Fell’s people may well have left for better pay in town, though one historian blames ruined harvests instead."}], feedback: "Both views are here, but one is called likely and the other is tucked in after “though.”", trap: wrong-strength}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Although one historian blames ruined harvests, another argues, more simply, that Cold Fell’s people left for better pay."}], feedback: "Both views are here, but the first is tucked into an opening clause and the second is praised as the simpler one.", trap: wrong-strength}
       - {id: d, correct: true, content: [{type: paragraph, text: "Why was Cold Fell deserted? One historian points to ruined harvests, another to better pay in the valley towns."}], feedback: "Each view is given once, in matching form."}
   explanation: [{type: paragraph, text: "Fairness here means two explanations given equal standing, with no evidence or “may well” tipping the scale."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2120,7 +2120,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "A later start would mean new bus schedules, but it would suit the later body clocks of teenagers."}], feedback: "It concedes a cost and offers theory, with nothing on how much students would sleep.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "A nearby school that moved its start to 8:30 went on to record fewer students arriving late."}], feedback: "A good result from the same trial, but punctuality is not the thing the board doubts.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "When a nearby school moved its start to 8:30, its students slept 40 minutes longer on school nights."}], feedback: "It is direct evidence that students given a later start did sleep more."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Teenagers’ body clocks tend to run later than adults’ do, so a 7:30 start comes uncomfortably early for many of them."}], feedback: "This explains why students might need the change, not whether they would use it to sleep.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Teenagers’ body clocks tend to run later than adults’ do, which means that a 7:30 start comes early for many of them."}], feedback: "This explains why students might need the change, not whether they would use it to sleep.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The board’s doubt is about what students would actually do, so observed sleep answers it where a fact about body clocks cannot."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2361,7 +2361,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Cattle leave many droppings on pasture, where flies can breed and some beetles roll the dung into balls."}], feedback: "The setting and a habit are given, and no benefit from the beetles is stated.", trap: half-goal}
-      - {id: b, correct: true, content: [{type: paragraph, text: "By burying what cattle drop, these beetles enrich a pasture and leave flies less to breed in."}], feedback: "It gives two gains that a farmer would care about."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "By burying what cattle drop, dung beetles enrich a pasture and leave flies less to breed in."}], feedback: "It gives two gains that a farmer would care about."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Some dung beetles can roll balls of cattle droppings that weigh many times as much as the beetles do."}], feedback: "A feat of strength is interesting but gives the farmer no reason to protect them.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "Dung beetles bury the droppings that cattle leave on pasture, and some first shape them into balls."}], feedback: "It says what the beetles do but not what good that does.", trap: half-goal}
   explanation: [{type: paragraph, text: "A farmer is persuaded by effects on the land and the herd’s surroundings: fertile soil and fewer flies."}]
@@ -2579,7 +2579,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A single sensor, however often it reports, measures the moisture at only one spot in a field of 30 hectares."}], feedback: "This is a fair worry, but it does not say why the error would be toward too much water.", trap: half-goal}
-      - {id: b, correct: true, content: [{type: paragraph, text: "The sensor’s sand dries out early, so water meant for it also goes to clay hollows that are still damp."}], feedback: "It joins where the sensor sits to what happens elsewhere when it sets the timing."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "The sand around the sensor dries first, so the whole field is watered while its clay hollows are still damp."}], feedback: "It joins where the sensor sits to what happens elsewhere when it sets the timing."}
       - {id: c, correct: false, content: [{type: paragraph, text: "The field has both sandy patches and clay hollows, and clay holds on to water much longer than sand does."}], feedback: "The soils are contrasted, but the sensor and the watering never enter.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Each hour the sensor sends a reading from the sandy patch near the house, and the farmer waters when it is dry."}], feedback: "This describes the routine without saying what goes wrong with it.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "Too much water arises because the signal to water comes from the soil that dries first and is applied to soil that dries later."}]
@@ -2602,7 +2602,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "A fishing club wants the dam gone so fish can get upstream; owners of homes on its pond, which would drain, want it kept."}], feedback: "Each side is named with what it wants and why that matters to it."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "A fishing club wants the dam gone so fish can get upstream; people with homes on its pond, which would drain without it, want it kept."}], feedback: "Each side is named with what it wants and why that matters to it."}
       - {id: b, correct: false, content: [{type: paragraph, text: "A fishing club wants to remove a dam on the Tallis that makes no power, so that fish can reach their spawning grounds."}], feedback: "Only the club’s side is heard, with a point in its favor added.", trap: half-goal}
       - {id: c, correct: false, content: [{type: paragraph, text: "The county will decide next year what to do with a small dam on the Tallis that needs costly repairs and makes no power."}], feedback: "It says that a decision is coming but not who disagrees or over what.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "People with homes on the pond want the dam kept, although it no longer makes power and would be costly to repair."}], feedback: "Only the owners are heard, and “although” counts against them.", trap: half-goal}
@@ -2748,7 +2748,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "“First Stars” is the shortest of the three shows, and groups must book it at least two weeks ahead."}], feedback: "The right show is named, but nothing tells the teacher that it suits seven-year-olds.", trap: wrong-point}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Groups must book two weeks ahead, whether they choose “First Stars,” “Moon Walk” or “Deep Sky.”"}], feedback: "All three shows are named and a rule is given, but none is picked for this class.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "Choose “First Stars,” a 25-minute show that is designed for children from five to eight years old."}], feedback: "It names a show and shows that it fits the age."}
       - {id: c, correct: false, content: [{type: paragraph, text: "“Moon Walk,” which runs for just 30 minutes, is meant for children from nine to eleven years old."}], feedback: "A short show for children, but for older ones than these.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "The planetarium’s three shows are meant for different ages, and groups must book two weeks ahead."}], feedback: "The teacher is left to find out which show fits.", trap: half-goal}
@@ -2797,7 +2797,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "Studying how rainfall changes takes long records, and no other in this valley goes back before 1970."}], feedback: "It joins what scientists need with what only this record has."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "Reaching back to 1902, long before any other in the valley, this record gives scientists the long view they need."}], feedback: "It joins what scientists need with what only this record has."}
       - {id: b, correct: false, content: [{type: paragraph, text: "The family’s entries, which note how much rain fell on each day, are all kept in a set of notebooks."}], feedback: "How the record is stored does not give it value.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "A family on a hill farm has been writing down each day’s rainfall in notebooks ever since 1902."}], feedback: "It describes the record without saying why a scientist should care.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Scientists who wish to study how rainfall changes need records that cover long stretches of time."}], feedback: "The need is stated, but the family’s record is not mentioned.", trap: half-goal}
@@ -2917,7 +2917,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A built-in induction range, by contrast with other appliances, must be wired in by an electrician."}], feedback: "It describes the thing the renter cannot do and not what the portable one offers.", trap: wrong-point}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A built-in induction range has to be wired into the kitchen by an electrician before it can be used."}], feedback: "It describes the thing the renter cannot do and not what the portable one offers.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "You can simply set it on the counter and plug it in, with no installation and nothing to alter."}], feedback: "It answers the renter’s one restriction."}
       - {id: c, correct: false, content: [{type: paragraph, text: "The glass surface of an induction cooktop stays much cooler during use than a gas flame does."}], feedback: "A point about safety, not about leaving the kitchen as it is.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "A portable induction cooktop will heat only those pans to which an ordinary magnet will stick."}], feedback: "This is a condition of using it and says nothing about the kitchen.", trap: wrong-point}
