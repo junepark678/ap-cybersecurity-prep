@@ -48,3 +48,104 @@ traps:
     right: 'Swapping limits changes the sign, and a moving lower limit is subtracted.'
 checks: [bc-u6-accumulation-function-s03, bc-u6-accumulation-function-s08]
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Let \(g(x) = \int_{2}^{x} 6t\,dt\). What is \(g(0)\)?
+  - type: paragraph
+    text: 1. \(-12\)
+  - type: paragraph
+    text: 2. \(12\)
+  - type: paragraph
+    text: 3. \(0\)
+  - type: paragraph
+    text: 4. \(-2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The limits run from 2 down to 0, so turn them round and change the sign.
+    why: The integral upward from 0 to 2 is the one you can read as an area.
+  - do:
+    - type: paragraph
+      text: \(g(0) = -\int_{0}^{2} 6t\,dt = -12\).
+    why: The area is 12, above the axis, and it is counted backward.
+  answer:
+  - type: paragraph
+    text: 1. \(-12\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is continuous and \(g(x) = \int_{0}^{x} f(t)\,dt\). It is known that \(g(2) = 6\) and \(g(5) = 3\). Which must be true?
+  - type: paragraph
+    text: 1. \(f(2)\) is positive.
+  - type: paragraph
+    text: 2. \(f\) is negative somewhere between 2 and 5.
+  - type: paragraph
+    text: 3. \(f(5)\) is positive, since \(g(5)\) is positive.
+  - type: paragraph
+    text: 4. \(f\) is positive for all \(x\) from 0 to 2.
+  steps:
+  - do:
+    - type: paragraph
+      text: The change \(g(5) - g(2) = -3\) is the integral of \(f\) from 2 to 5.
+    why: Two values of g give the signed area between them.
+  - do:
+    - type: paragraph
+      text: A negative integral needs \(f < 0\) somewhere there.
+    why: If f were never negative on the interval, the integral could not be.
+  - do:
+    - type: paragraph
+      text: The other three speak of single points or of a whole interval.
+    why: Values of g give totals only, not heights of f.
+  answer:
+  - type: paragraph
+    text: 2. \(f\) is negative somewhere between 2 and 5.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(g(x) = \int_{x}^{4} (t^{2} - 9)\,dt\). At what value of \(x\) does \(g\) have a relative maximum?
+  - type: paragraph
+    text: 1. \(x = -3\)
+  - type: paragraph
+    text: 2. \(x = 0\)
+  - type: paragraph
+    text: 3. \(x = 3\)
+  - type: paragraph
+    text: 4. \(x = 4\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(x\) is the lower limit, so \(g'(x) = -(x^{2} - 9) = 9 - x^{2}\).
+    why: A moving lower limit brings a minus sign. Without it the maximum and the minimum change places.
+  - do:
+    - type: paragraph
+      text: \(g'\) changes from positive to negative at \(x = 3\).
+    why: That is where g stops rising and starts falling.
+  answer:
+  - type: paragraph
+    text: 3. \(x = 3\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(g(x) = \int_{0}^{x} (3t^{2} - 12)\,dt\). At which of these \(x\) is \(g\) greatest on \(0 \le x \le 5\)?
+  - type: paragraph
+    text: 1. \(x = 0\)
+  - type: paragraph
+    text: 2. \(x = 2\)
+  - type: paragraph
+    text: 3. \(x = 4\)
+  - type: paragraph
+    text: 4. \(x = 5\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g'(x) = 3x^{2} - 12\) changes from negative to positive at 2.
+    why: So 2 gives a minimum, not the greatest value. Look at the ends.
+  - do:
+    - type: paragraph
+      text: \(g(0) = 0\) and \(g(5) = 125 - 60 = 65\).
+    why: g falls to -16 at 2 and then climbs far above its start.
+  answer:
+  - type: paragraph
+    text: 4. \(x = 5\)

@@ -29,7 +29,7 @@ from apcy.trainer.template import (
     table,
 )
 from apcy.trainer.templates.bc._shared import drawn, nonzero, operand, typed, work
-from apcy.trainer.templates.bc._u6 import read_graph, unread, when_asked
+from apcy.trainer.templates.bc._u6 import graph_area, read_graph, unread, when_asked
 
 SKILL = "bc-u6-accumulation-function"
 AUTHOR = "sonnet-5.6"
@@ -1199,6 +1199,71 @@ def _as_defined(check: Callable, *lines: str) -> Callable:
     return read
 
 
+def _check_slope_of_g(q) -> mpmath.mpf:
+    """The slope of the printed graph of g where the last line asks for f."""
+    g, _ = read_graph(SKILL, q.stem[0])
+    at = int(re.search(r"f\((\d+)\)", plain_text(q.stem[-1:]))[1])
+    step = mpmath.mpf(1) / 1000
+    return (g(at + step) - g(at - step)) / (2 * step)
+
+
+def _check_order(q) -> str:
+    """g by area, its derivatives by differences, against every printed order."""
+    f, _, g = _g_of(q)
+    step = mpmath.mpf(1) / 1000
+    value = {
+        "g(9)": g(9),
+        "g'(9)": f(9),
+        "g''(9)": (f(9 + step) - f(9 - step)) / (2 * step),
+    }
+    right = []
+    for name, content in q.options.items():
+        first, second, third = (value[part] for part in content[0]["tex"].split(" < "))
+        if first < second < third:
+            right.append(name)
+    return _one(right)
+
+
+def _check_between(q) -> mpmath.mpf:
+    """g - h at a few points, which must agree."""
+    f, xs = read_graph(SKILL, q.stem[0])
+    found = [graph_area(f, xs, 0, x) - graph_area(f, xs, 4, x) for x in (0, 3, 7, 10)]
+    if any(not mathread.close(found[0], value) for value in found):
+        raise ValueError("the difference is not constant")
+    return found[0]
+
+
+def _check_zero_count(q) -> int:
+    """Zeros of g at or between quarter steps."""
+    f, xs = read_graph(SKILL, q.stem[0])
+    values = [graph_area(f, xs, 2, mpmath.mpf(n) / 4) for n in range(41)]
+    flat = [abs(value) < mpmath.mpf("1e-9") for value in values]
+    crossings = sum(
+        values[i] * values[i + 1] < 0 and not flat[i] and not flat[i + 1] for i in range(40)
+    )
+    return sum(flat) + crossings
+
+
+def _check_composed(q) -> mpmath.mpf:
+    """g(f(x) + 4) differenced at 5."""
+    f, _, g = _g_of(q)
+    with mpmath.workdps(50):
+        step = mpmath.mpf("1e-12")
+        value = (g(f(5 + step) + 4) - g(f(5 - step) + 4)) / (2 * step)
+    return mpmath.nint(value * 10**6) / 10**6
+
+
+def _check_never_positive(q) -> str:
+    f, xs = read_graph(SKILL, q.stem[0])
+    right = []
+    for name, content in q.options.items():
+        start = int(content[0]["tex"].removeprefix("a = "))
+        if all(graph_area(f, xs, start, mpmath.mpf(n) / 4) <= 1e-9 for n in range(41)):
+            right.append(name)
+    return _one(right)
+
+
+G_FROM_0 = r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\)."
 G_SHOWN = r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\), where the graph of \(f\) is shown."
 
 CHECKS = {
@@ -1241,5 +1306,29 @@ CHECKS = {
         r"What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)? "
         "Give a fraction or a decimal to three places.",
         _as_defined(_s08, r"g(x) = \int_{0}^{x} f(t)\,dt", "h(x) = g(x) - x"),
+    ),
+    "s09": when_asked(
+        r"What is \(f(5)\)?",
+        _check_slope_of_g,
+        r"The graph of \(g\) is shown, where \(g(x) = \int_{1}^{x} f(t)\,dt\).",
+    ),
+    "s11": when_asked("Which of these orders is correct?", _check_order, G_FROM_0),
+    "s12": when_asked(
+        r"For every \(x\) from 0 to 10, what is \(g(x) - h(x)\)?",
+        _check_between,
+        r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{4}^{x} f(t)\,dt\).",
+    ),
+    "s14": when_asked(
+        r"For how many values of \(x\) with \(0 \le x \le 10\) is \(g(x) = 0\)?",
+        _check_zero_count,
+        r"Let \(g(x) = \int_{2}^{x} f(t)\,dt\).",
+    ),
+    "s15": when_asked(
+        r"What is \(k'(5)\)?", _as_defined(_check_composed, "k(x) = g(f(x) + 4)"), G_FROM_0
+    ),
+    "s16": when_asked(
+        r"For which of these values of \(a\) is \(g(x) \le 0\) for every \(x\) from 0 to 10?",
+        _check_never_positive,
+        r"For a constant \(a\) from 0 to 10, let \(g(x) = \int_{a}^{x} f(t)\,dt\).",
     ),
 }
