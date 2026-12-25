@@ -1,0 +1,183 @@
+schema_version: 1
+skill: sat-rw-s-01
+items:
+  - id: sat-rw-s-01-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Rafael Herrera has written six novels about people who work at night. Libraries in his home city tend to keep all six on their shelves, but among readers elsewhere his ______ by far the best known."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "novel, Late Frost, is"}], feedback: "A title can feel like an aside, but these commas would mean that Herrera wrote only one novel, and the text says six."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "novel, Late Frost is"}], feedback: "A pause before a title is tempting, but this lone comma separates “his novel” and its title from each other and leaves the verb with no clear subject."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "novel Late Frost is"}], feedback: "With six novels, the title is what says which one is meant, so it sits in the sentence with no commas."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "novel Late Frost, is"}], feedback: "The long subject invites a breath before the verb, but no comma may stand between a subject and its verb."}
+    explanation: [{type: paragraph, text: "A name or title that is needed to identify which one is meant takes no commas. Herrera has six novels, so “Late Frost” cannot be dropped as extra information."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Over the past forty years the glacier at the head of the valley has lost almost half of its ______ a cold, milky lake where solid ice once stood."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "length, leaving"}], feedback: "A comma attaches the closing phrase, which tells what the loss has caused, to the complete sentence before it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "length leaving"}], feedback: "The thought runs straight on, but without a comma the phrase crowds into “half of its length” instead of describing the result of the whole loss."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "length; leaving"}], feedback: "A semicolon needs a complete sentence on each side, and the words from “leaving” onward have no subject or main verb."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "length. Leaving"}], feedback: "This makes the description of the lake a sentence of its own, but it has no subject or main verb and so is only a fragment."}
+    explanation: [{type: paragraph, text: "A phrase added after a complete sentence to show its result is joined to it by a comma. It cannot stand alone or follow a semicolon."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A bird count is only as useful as the notes that come with it. Beside every tally, careful volunteers record two things that memory soon ______ the weather and the exact spot where they stood."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "loses; the"}], feedback: "A semicolon is a strong stop between two complete sentences, but “the weather and the exact spot” is only a pair of nouns."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "loses. The"}], feedback: "Stopping here leaves the two things the volunteers record stranded as a fragment with no verb of its own."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "loses the"}], feedback: "Run together, the words seem to say that memory loses the weather, and nothing marks where the announcement ends and the list begins."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "loses: the"}], feedback: "The words before the mark form a complete sentence that promises two things, and the colon delivers them."}
+    explanation: [{type: paragraph, text: "A colon can follow a complete sentence to introduce what that sentence has announced. Here the announcement is “two things,” and the list names them."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The curators had planned to hang the old quilt from a rod along its top edge, as most quilts in the museum are ______ century-old threads proved too weak to carry the weight."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "hung, the"}], feedback: "A comma can seem enough after a long first half, but two complete sentences joined by a comma alone make a comma splice."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "hung, but the"}], feedback: "Two complete sentences are joined correctly, with a comma and then “but” to mark the change of plan."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "hung but, the"}], feedback: "The pause has landed after “but.” The comma belongs before a conjunction that joins two sentences, not after it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "hung, however, the"}], feedback: "“However” shows the right contrast but is not a conjunction, so commas around it cannot join two sentences."}
+    explanation: [{type: paragraph, text: "To join two complete sentences with a word such as “and” or “but,” put a comma before that word. Each half here has its own subject and verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Neema Joshi, who spent a decade repairing radios, televisions, and record players before ever studying ______ now builds instruments from discarded circuit boards and performs with them in local schools."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "music,"}], feedback: "This comma closes the description that the comma after “Joshi” opened, so the name can meet its verbs."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "music"}], feedback: "After so many commas one more may seem too many, but without it the description that began after “Joshi” never ends."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "music;"}], feedback: "The long description feels like a finished thought, but a semicolon cannot close what a comma opened, and what follows has no subject."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "music—"}], feedback: "A dash can close an interruption only when a dash opened it, and this one was opened by a comma."}
+    explanation: [{type: paragraph, text: "Extra information between a subject and its verb is set off by a matching pair of marks. The first mark is a comma, so the second must be one too."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Although the seeds of some desert shrubs can lie in dry sand for years without losing the ability to ______ do so only after a rain heavy enough to wash a growth-blocking chemical out of their coats."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "sprout. They"}], feedback: "The first part is long enough to feel like a sentence, but “Although” leaves it unfinished, so a period makes it a fragment."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "sprout; they"}], feedback: "A semicolon needs a complete sentence before it, and a clause that begins with “Although” cannot stand alone."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "sprout, they"}], feedback: "The comma marks where the opening “Although” clause ends and the main statement begins."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "sprout they"}], feedback: "With no mark, the reader runs past the point where the long opening clause hands over to the main one."}
+    explanation: [{type: paragraph, text: "A clause that opens a sentence with a word such as “although” cannot stand alone, and a comma separates it from the main clause that follows."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Many visitors take the thin pale stripes in the canyon wall for yearly layers, one stripe for each winter. The stripes are not ______ single one may have settled during one afternoon’s flood or built up over several centuries."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "annual; however, a"}], feedback: "This moves “however” to the second clause, as though the range of times cut against the stripes not being annual. It supports that point."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "annual, however, a"}], feedback: "Commas around “however” sound natural, but they leave two complete sentences joined by nothing stronger than a comma."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "annual however, a"}], feedback: "This treats “however” as part of the first clause without setting it off, then splices the two sentences with a comma."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "annual, however; a"}], feedback: "“However” stays with the clause that contradicts the visitors, and the semicolon then lets the next clause explain why."}
+    explanation: [{type: paragraph, text: "“However” belongs to the clause that makes the contrast, and a semicolon or period must separate the two complete sentences. The contrast with the visitors is in “not annual.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In the oldest part of town, where the lanes were laid out before anyone there owned a cart, the houses lean so close that neighbors can hand a dish from window to ______ the newer quarter, which was planned around wagons, two loaded vehicles can pass with room to spare."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "window, in"}], feedback: "With commas all around, one more looks right, but this one is asked to join two complete sentences and cannot."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "window; in"}], feedback: "A semicolon marks the one place where the sentence about the old part ends and the sentence about the newer quarter begins."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "window in"}], feedback: "“Window in the newer quarter” can be read as one phrase for a moment, but then the two statements collide with no mark at all."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "window, however, in"}], feedback: "The two places do differ, but “however” set between commas is not a conjunction and leaves a comma splice."}
+    explanation: [{type: paragraph, text: "Two complete sentences can be joined by a semicolon, even when each already has commas inside it. The first ends at “from window to window.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The three languages spoken in the upper valley—one of them by fewer than two hundred people, nearly all of whom are over sixty and live in a single ______ share a way of counting that linguists have found in no neighboring language."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "village, share"}], feedback: "The interruption is full of commas, so another seems to fit, but a comma cannot close what a dash opened."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "village share"}], feedback: "Without a closing mark, “share” seems to belong to the village or its people, and the interruption never ends."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "village; share"}], feedback: "A semicolon would need a complete sentence after it, and “share a way of counting” has no subject of its own."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "village—share"}], feedback: "The second dash closes the interruption that the first one opened and brings the reader back to “languages ... share.”"}
+    explanation: [{type: paragraph, text: "An interruption that opens with a dash must close with a dash. Removing what lies between the two leaves the main sentence: the three languages share a way of counting."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The discovery that certain ground-nesting bees can find their burrows again by memorizing the positions of landmarks as small as a ______ researchers to ask how much information a brain smaller than a grain of rice can store."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "pebble, has led"}], feedback: "The subject is long enough that a pause seems due, but a comma may not separate a subject from its verb."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "pebble; has led"}], feedback: "The words up to “pebble” sound like a full statement, but they only name the discovery, so no sentence has ended."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "pebble has led"}], feedback: "Everything before “has” is one long subject, so it runs into its verb with no mark."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "pebble—has led"}], feedback: "A dash can seem to gather up a long subject, but a single dash here cuts the subject off from its verb."}
+    explanation: [{type: paragraph, text: "No punctuation comes between a subject and its verb, however long the subject is. Here the subject runs from “The discovery” through “pebble,” and the verb is “has led.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

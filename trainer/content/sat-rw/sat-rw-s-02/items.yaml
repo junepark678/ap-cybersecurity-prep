@@ -1,0 +1,183 @@
+schema_version: 1
+skill: sat-rw-s-02
+items:
+  - id: sat-rw-s-02-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In 1923 a schoolteacher in a mining town began keeping a record of the weather. Every morning for the next thirty years, the teacher ______ the temperature in a green ledger before class began."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "enters"}], feedback: "A daily habit often takes the present, but this one belongs to the years after 1923, and the first sentence is in the past."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "entered"}], feedback: "The simple past fits a habit that ran for thirty years starting in 1923."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "will enter"}], feedback: "Looking forward from 1923 can suggest the future, but the sentence reports what happened, not what is still to come."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "has entered"}], feedback: "This form reaches up to the present, while the thirty years that began in 1923 are over."}
+    explanation: [{type: paragraph, text: "A verb’s tense must match the time the sentence describes. The years that followed 1923 are finished, so the verb is in the simple past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two neighboring bakeries buy their flour from one small mill that a single family has run for generations. When the ______ old waterwheel cracked last spring, neither bakery could fill its shelves."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "family’s"}], feedback: "One family owns the waterwheel, and an apostrophe followed by s shows it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "families"}], feedback: "This is the plural with no sign of ownership, and the text speaks of a single family."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "families’"}], feedback: "This shows ownership by several families, perhaps with the two bakeries in mind, but one family runs the mill."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "family"}], feedback: "The word sounds almost right before “old waterwheel,” but without an apostrophe it cannot show that the wheel belongs to the family."}
+    explanation: [{type: paragraph, text: "A singular noun shows ownership by adding an apostrophe and s. “A single family” tells you there is only one owner."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Before a rebound book leaves the workshop, its binder still has several jobs to do: to trim the pages, to press the covers flat, and ______ the title onto the spine."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "stamping"}], feedback: "Each job is an activity, so an -ing word can seem natural, but it breaks the pattern of “to trim” and “to press.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "stamps"}], feedback: "This reads as something the binder does, but the list is made of jobs written with “to,” not of the binder’s actions."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "to stamp"}], feedback: "It repeats the “to” form of the two jobs before it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will stamp"}], feedback: "The job is still ahead, which suggests the future, but a full verb cannot sit in a list of “to” phrases."}
+    explanation: [{type: paragraph, text: "Items in a series take the same grammatical form. The first two are “to” plus a verb, so the third is too."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Far below the reach of sunlight, some female anglerfish, hanging almost motionless in the dark, ______ prey with glowing lures that dangle just above their mouths."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "attracting"}], feedback: "It seems to match “hanging,” but then the sentence has two descriptions and no main verb."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "to attract"}], feedback: "This states a purpose, and a purpose cannot serve as the verb of “some female anglerfish.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "having attracted"}], feedback: "This sounds like a step before some later action, but no main verb ever arrives."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "attract"}], feedback: "This gives the subject, “some female anglerfish,” the main verb that the sentence still lacks."}
+    explanation: [{type: paragraph, text: "Every sentence needs a main verb. “Hanging” only describes the fish, and an -ing or “to” form cannot be the main verb on its own."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The wire in some dental braces, unlike the steel in paper clips and coat hangers, can be bent sharply and will still spring back to ______ original curve once it is released."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The curve belongs to one thing, the wire, and “its” is the possessive for a single thing."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "Paper clips and coat hangers are close and plural, but the curve that returns is the wire’s, as “once it is released” confirms."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "The apostrophe looks possessive, but “it’s” means “it is” or “it has.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its’"}], feedback: "An apostrophe at the end can look like a mark of ownership, but the possessive “its” takes none, and “its’” is not a word."}
+    explanation: [{type: paragraph, text: "A pronoun agrees in number with the noun it stands for. The noun is “the wire,” which is singular, and its possessive form has no apostrophe."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Spoonbills and herons both hunt by wading in shallow water, but they catch food in different ways, partly because the bill of a spoonbill is far wider at the tip than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a heron"}], feedback: "This sounds like everyday speech, but it compares the width of a spoonbill’s bill with a whole bird."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a heron is"}], feedback: "Adding a verb makes a full clause, but the clause still sets a bill against a bird."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "that of a heron"}], feedback: "“That” stands for “the bill,” so one bill is compared with another."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "those of a heron"}], feedback: "This rightly compares bills with a bill, but “those” is plural while “the bill” is singular."}
+    explanation: [{type: paragraph, text: "A comparison must set like against like. Here a spoonbill’s bill is measured against a heron’s bill, which “that of a heron” names."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Kofi Boateng, a marine biologist, ______ the same stretch of reef every month since 2015, and the pictures now show which corals recover fastest after a heat wave."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "photographs"}], feedback: "A monthly habit suggests the simple present, but “since 2015” looks back over years of work."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "has photographed"}], feedback: "The work began in 2015 and reaches the present, which is what “has” plus the past participle expresses."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had photographed"}], feedback: "This places the work before some past moment, but the pictures show their results “now.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have photographed"}], feedback: "This looks back from a point in the future, and the sentence speaks from the present."}
+    explanation: [{type: paragraph, text: "An action that started in the past and continues up to now takes the present perfect. “Since 2015” gives the start and “now” gives the other end."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The sequence of moves that an orb-weaving spider makes while building its web, from the first bridge line between two twigs to the tight spirals that will trap its meals, ______ to be largely inherited rather than learned."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "appear"}], feedback: "“Moves,” “twigs,” “spirals” and “meals” fill the reader’s ear with plurals, but none of them is the subject."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "appearing"}], feedback: "After a long aside an -ing form can slip by, but it leaves the sentence with no main verb."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have appeared"}], feedback: "This sounds right for behavior observed over time, but “have” needs a plural subject and “sequence” is singular."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "appears"}], feedback: "The subject is “sequence,” a singular noun, however many plural things come between it and the verb."}
+    explanation: [{type: paragraph, text: "A verb agrees with its subject, not with a nearer noun. Set the long description aside and what remains is “The sequence of moves appears to be largely inherited.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When the archaeologists finally cleared away the fallen beams, they found that against the north wall of the kitchen, under a crust of ash, ______, still sealed with wax, three clay storage jars."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "was"}], feedback: "“Crust,” “wall” and “kitchen” come first and are singular, but each belongs to a phrase saying where. The jars are the subject."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "were"}], feedback: "The subject, “three clay storage jars,” comes after the verb and is plural."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has been"}], feedback: "This is singular, and it also reaches up to the present when the sentence tells what was found in the past."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "being"}], feedback: "An -ing form may seem to fit a description of a scene, but the clause after “that” needs a full verb."}
+    explanation: [{type: paragraph, text: "When the subject follows the verb, the verb still agrees with it. Read the clause in the usual order: three clay storage jars were against the north wall."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Noura Rahman wrote a handbook of home remedies that few people outside one farming valley have ever heard of. Begun as a private list of which plants had eased which complaints, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Rahman’s handbook was later copied by neighbors for their own use."}], feedback: "What was begun as a list is the handbook, and the handbook is the subject that follows the comma."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Rahman’s neighbors later copied the handbook for their own use."}], feedback: "The sentence opens with Rahman’s name, but its subject is “neighbors,” who were never begun as a list."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Rahman later allowed neighbors to copy the handbook for their own use."}], feedback: "Rahman wrote the list, so starting with the author feels natural, but a person cannot be “begun as a private list.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon copies of the handbook in many nearby houses."}], feedback: "The handbook is mentioned, but “there” takes the subject’s place, so the opening phrase has nothing to describe."}
+    explanation: [{type: paragraph, text: "A descriptive phrase that opens a sentence must be followed at once by the thing it describes. Only a handbook can have been begun as a list."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
