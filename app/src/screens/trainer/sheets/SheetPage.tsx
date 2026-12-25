@@ -8,6 +8,7 @@ import type { TrainerIndex, TrainerSheet } from '../../../trainer/types';
 import { Button } from '../layout';
 import { NoSheet, SheetBody } from './SheetBody';
 import type { OpenSheet } from './memory';
+import { MoreExamples } from './MoreExamples';
 import { SubPage } from '../skills/SubPage';
 import { useSheet, type ReadPack } from './view';
 
@@ -36,7 +37,8 @@ export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBac
     action={trap === undefined ? <Button variant="primary" onClick={onPractise}>{skillsText.practise}</Button>
       : <Button variant="primary" onClick={onBack}>{sheetText.toQuestion}</Button>}>
     {about && listed ? <p class="SheetPage__about">{fill(sheetText.about, { group: about.group_title, program: programNames[about.program], minutes: listed.minutes })}</p> : null}
-    {sheet ? <SheetBody sheet={sheet} kept={kept} clock={clock} trap={trap} onRead={trap === undefined ? ms => onRead(sheet, ms) : undefined}>
+    {sheet ? <SheetBody sheet={sheet} kept={kept} clock={clock} trap={trap} onRead={trap === undefined ? ms => onRead(sheet, ms) : undefined}
+      after={trap === undefined ? <MoreExamples sheet={sheet} kept={kept} /> : null}>
       {trap === undefined ? <Checks now={asOf => checks(sheet, asOf)} clock={clock} onChecks={() => onChecks(sheet)} /> : null}
     </SheetBody> : <NoSheet {...loaded} />}
   </SubPage>;
