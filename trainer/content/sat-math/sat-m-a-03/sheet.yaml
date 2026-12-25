@@ -1,0 +1,46 @@
+schema_version: 1
+skill: sat-m-a-03
+rev: 1
+title: Linear equations in two variables
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked. For an intercept, set the other variable to 0. For a point, put both numbers in. For a slope, solve for y: the number beside x is the slope. In ax + by = c that is -a/b.'
+  - type: paragraph
+    text: 'Parallel lines share a slope. Perpendicular slopes are negative reciprocals. In a story, each term is a rate times an amount, so keep every term in one unit.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the line through \((6, 1)\) that is perpendicular to \(2x - 5y = 10\).'
+    steps:
+      - do: [{type: paragraph, text: 'Solve for y: \(y = \frac{2}{5}x - 2\), so the given slope is \(\frac{2}{5}\).'}]
+        why: 'The slope shows only when y stands alone.'
+      - do: [{type: paragraph, text: 'Turn it upside down and change the sign: \(-\frac{5}{2}\).'}]
+        why: 'Perpendicular slopes multiply to -1.'
+      - do: [{type: paragraph, text: 'Use the point: \(1 = -\frac{5}{2} \cdot 6 + b\), so \(b = 16\).'}]
+        why: 'The point must make the new equation true.'
+    answer: [{type: paragraph, text: '\(y = -\frac{5}{2}x + 16\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'A runner covers 6 meters each second and a walker 2 meters each second. Together their times cover 3 kilometers: \(x\) seconds running and \(y\) walking. Write the equation.'
+    steps:
+      - do: [{type: paragraph, text: 'Change the total to meters: 3 kilometers is 3000 meters.'}]
+        why: 'The rates are in meters, so the total has to be too.'
+      - do: [{type: paragraph, text: 'Add rate times time for each: \(6x\) and \(2y\).'}]
+        why: 'Each term is a distance.'
+    answer: [{type: paragraph, text: '\(6x + 2y = 3000\)'}]
+traps:
+  - id: wrong-variable
+    wrong: 'Exchange x with y, a price with the other price, or one intercept with the other.'
+    right: 'Say what each letter counts. A point is (x, y) in that order.'
+  - id: lost-sign
+    wrong: 'Move a term or read a slope and lose the minus sign.'
+    right: 'Check against the graph: does the line rise or fall?'
+  - id: upside-down
+    wrong: 'Divide change in x by change in y, or forget to turn a perpendicular slope.'
+    right: 'Slope is change in y over change in x.'
+  - id: partial-step
+    wrong: 'Stop before dividing, leave out a fixed part or keep two different units.'
+    right: 'Finish the solving, and check units and every number in the story.'
+checks: [sat-m-a-03-s03, sat-m-a-03-s04]
+see_also: []

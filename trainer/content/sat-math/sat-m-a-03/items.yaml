@@ -1,0 +1,135 @@
+schema_version: 1
+skill: sat-m-a-03
+items:
+  - id: sat-m-a-03-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A baker has 200 ounces of dough. Each large loaf takes 16 ounces and each small loaf takes 8 ounces. The equation below describes using all of the dough for \(x\) large loaves and \(y\) small loaves.'
+      - {type: math-display, tex: '16x + 8y = 200'}
+      - type: paragraph
+        text: 'What does it mean that the point \((9, 7)\) lies on the graph of this equation?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '9 large loaves and 7 small loaves use all of the dough.'}], feedback: 'The first number is x, the large loaves, and the second is y, the small loaves.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: '7 large loaves and 9 small loaves use all of the dough.'}], trap: wrong-variable, feedback: 'x counts large loaves and is the first number of the point.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'A large loaf takes 9 ounces and a small loaf takes 7 ounces.'}], trap: wrong-variable, feedback: 'The sizes are 16 and 8, printed in the equation. The point gives numbers of loaves.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '9 ounces go into large loaves and 7 ounces into small loaves.'}], trap: partial-step, feedback: 'The ounces used are 16 times 9 and 8 times 7. The point itself counts loaves.'}
+    explanation:
+      - type: paragraph
+        text: 'A point on the graph is a pair that makes the equation true: \(16 \cdot 9 + 8 \cdot 7 = 200\). So it is a number of each kind of loaf that uses all the dough.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-03-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/line.svg
+        sha256: e7852917fd7f2c67a7656c7ba51f642c677bbde7299689774fdda9ec63c79bc5
+        alt: 'A straight line in the xy-plane that falls from left to right.'
+        long_description: 'The horizontal axis runs from −2 to 7 and the vertical axis from −2 to 6. A straight line falls from upper left to lower right. It crosses the y-axis at (0, 3) and the x-axis at (4, 0).'
+        caption: 'The graph of a linear equation.'
+      - type: paragraph
+        text: 'Which equation has this graph?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '3x + 4y = 12'}], feedback: 'At x = 0 this gives y = 3, and at y = 0 it gives x = 4, as in the graph.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '4x + 3y = 12'}], trap: wrong-variable, feedback: 'This line crosses the x-axis at 3 and the y-axis at 4, the other way round.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '3x - 4y = 12'}], trap: lost-sign, feedback: 'This line rises from left to right and crosses the y-axis below zero.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '4x + 3y = 9'}], trap: upside-down, feedback: 'This line crosses the y-axis at 3 but has a slope of -4/3, steeper than the graph.'}
+    explanation:
+      - type: paragraph
+        text: 'Test the two crossings. Only \(3x + 4y = 12\) is true at both \((0, 3)\) and \((4, 0)\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s02'}
+  - id: sat-m-a-03-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In the xy-plane, a line passes through the points \((2, 5)\) and \((6, -3)\).'
+      - type: paragraph
+        text: 'What is the x-coordinate of the point where the line crosses the x-axis?'
+    answer:
+      kind: numeric
+      accept: ['9/2', '4.5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '9', trap: wrong-variable, feedback: 'This is where the line crosses the y-axis. The x-axis is where y is 0.'}
+        - {value: '12', trap: upside-down, feedback: 'The slope is the change in y over the change in x, which is -2, not -1/2.'}
+        - {value: '-9/2', trap: lost-sign, feedback: 'The line falls, and it is still above the x-axis at x = 2, so it crosses to the right of 2.'}
+    explanation:
+      - type: paragraph
+        text: 'The slope is \(-2\): y drops 8 while x gains 4. From \((2, 5)\), y reaches 0 after x gains \(\frac{5}{2}\).'
+      - {type: math-display, tex: 'x = 2 + \frac{5}{2} = \frac{9}{2}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s03'}
+  - id: sat-m-a-03-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The point \((r, s)\) lies on the graph of \(3x + 2y = 12\) in the xy-plane.'
+      - type: paragraph
+        text: 'Which point must also lie on this graph?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(r + 2, s - 3)'}], feedback: 'The two changes add 6 to 3x and take 6 from 2y, so the total stays 12.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(r + 3, s - 2)'}], trap: upside-down, feedback: 'This adds 9 and takes away 4, so the left side becomes 17.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(r + 2, s + 3)'}], trap: lost-sign, feedback: 'Both changes raise the left side, to 24. On a falling line y drops when x rises.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(r - 2, s - 3)'}], trap: lost-sign, feedback: 'Both changes lower the left side, to 0. When x drops, y has to rise.'}
+    explanation:
+      - type: paragraph
+        text: 'The slope of the line is \(-\frac{3}{2}\). So every step of 2 to the right goes with a step of 3 down, from any point on it.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s04'}
+  - id: sat-m-a-03-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Lena has only nickels and dimes, worth 230 cents in all. Exactly 14 of the coins are dimes.'
+      - type: paragraph
+        text: 'How many nickels does Lena have?'
+    answer:
+      kind: numeric
+      accept: ['18']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '90', trap: partial-step, feedback: 'This is the number of cents in the nickels. Each nickel is 5 cents, so divide by 5.'}
+        - {value: '16', trap: wrong-variable, feedback: 'This takes the 14 coins to be nickels. They are the dimes, worth 10 cents each.'}
+        - {value: '74', trap: lost-sign, feedback: 'The value of the dimes is part of the 230 cents, so it is subtracted.'}
+    explanation:
+      - type: paragraph
+        text: 'With \(n\) nickels and \(d\) dimes, \(5n + 10d = 230\). Put in \(d = 14\).'
+      - {type: math-display, tex: '5n + 140 = 230'}
+      - {type: math-display, tex: 'n = 18'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s05'}
