@@ -238,7 +238,7 @@ answer:
   near: [{value: "rwxrwx---", feedback: "..."}]
 ```
 
-Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`;
+Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`, and a figure in them also carries the drawing's `sha256`;
 BC and SAT use the block set of `versioned-plan.schema.json` with the closed TeX subset. Answers in terms of pi, e or a root are choices, never typed. Every question can be worked
 without the app's calculator, because the phone does not have it in this release.
 
@@ -250,6 +250,8 @@ Variant ids are `<skill>-t<k><e|m|h>-<001..064>`, for example `bc-u3-chain-t1m-0
 
 `review.yaml` rows: `{item, rev, hash, author, solver, given, agrees, note, ruling: null | {by, verdict: keep|fix|drop, why}}`. The gate needs a row at the current hash for each `blind` item, with a solver
 model line different from the author's, and a ruling wherever `agrees` is false.
+
+The `hash` in a review row covers what the solver is asked and the key (the passage, the stem, the options with which one is correct, or the accepted answers with their tolerance, entry rule, unit, normalization and format) and leaves out feedback, explanation, traps and near answers, so correcting those costs no new solve, while `lock.json` keeps its own hash of everything the learner reads.
 
 `withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope, void: true | false}`. A template variant can be withdrawn alone.
 
@@ -333,7 +335,7 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 - **Reset.** An answer or evidence record in scope stops counting when `seq <= upto[dev]`. `upto` is the highest `seq` held from each device when the learner pressed Reset. Records with a higher `seq` go on counting. One with a lower `seq` that arrives later is covered as well, since it was made before the reset. The time of the reset plays no part, so a fast clock cannot make a reset discard later answers [C1].
 - **One answer per showing.** A second answer to the same item in one set is kept but not counted. A set is continued only on the device that started it, because two devices would be handed the same next question. After a change of device id an interrupted set is not offered again; its answers stand.
 - **Unknown.** A valid envelope with an unknown `type` or a higher `v` is stored verbatim, ignored by the model, and shown as "made by a newer app version". It counts among `lines` and in `newer`.
-- **Torn or bad lines.** A last line without `\n` is ignored until complete. Any other unreadable line is skipped and counted in `bad`, and the rest of the file is still read. Unreadable means: over 4096 bytes, not ASCII, not a JSON object, an invalid envelope, or a known type of version 1 that does not match the schema. The log checks a record against the schema before writing it, so it never writes such a line itself.
+- **Torn or bad lines.** A last line without `\n` is ignored until complete. Any other unreadable line is skipped and counted in `bad`, and the rest of the file is still read. Unreadable means: over 4096 bytes, not ASCII, holds a control character, not a JSON object, an invalid envelope, or a known type of version 1 that does not match the schema. The log checks a record against the schema before writing it, so it never writes such a line itself.
 - **Appending.** The private log is only ever appended to. When the log opens a file that does not end in `\n`, it appends `\n` before anything else [C4]. A fragment then becomes one bad line, and a line that lacked only its newline becomes valid. The next `seq` is one more than the highest `seq` read under this device id.
 - **Failed write.** `append` rejects and the record is not shown as saved. "Try again" continues the same record under the same `id`: the log reads the end of the file, finishes if the line is there, otherwise ends the fragment and writes the line [C4]. After `size-mismatch` it reads what another process added and rebuilds the line with the next `seq`.
 - **Draft.** On start, a draft whose set and item already have an answer in the log is dropped [C10].
@@ -396,7 +398,7 @@ Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,
 
 - **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
-- **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text.
+- **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text. When fsync fails, `append` truncates the file back to its old size before it returns the error, so a retry writes fresh bytes.
 - **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
 - **Errors.** `missing`: no such file, or no folder. `no-permission`: the system refused or withdrew access. `read-only`: reading works, writing does not. `no-space`: the disk is full. `bad-path`: outside the patterns. `io`: everything else.
 
