@@ -12,10 +12,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "It explains why birds mistake a window for a stretch of open sky."}], feedback: "The sky is in the passage, but the reflection that fools birds is explained in the first sentence. This one is about dots added to the glass."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It describes a drawback of a remedy that the text has already introduced."}], feedback: "No remedy comes before this sentence, only a danger, and “helps a great deal” reports a benefit, not a drawback."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "It explains why birds mistake a window for a stretch of open sky."}], feedback: "The sky is in the passage, but the reflection that fools birds is explained in the first sentence. This one is about dots added to the glass.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It describes a drawback of a remedy that the text has already introduced."}], feedback: "No remedy comes before this sentence, only a danger, and “helps a great deal” reports a benefit, not a drawback.", trap: topic-echo}
       - {id: c, correct: true, content: [{type: paragraph, text: "It offers a remedy for the trouble described in the sentence before it."}], feedback: "Birds hit the glass, and the dots are something that can be done about it."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It states a problem that the sentence after it goes on to solve."}], feedback: "The order is reversed: the problem comes first, and the sentence after the dots shows how they work."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It states a problem that the sentence after it goes on to solve."}], feedback: "The order is reversed: the problem comes first, and the sentence after the dots shows how they work.", trap: wrong-part}
   explanation: [{type: paragraph, text: "The opening sentence sets out a danger and its cause. “Helps a great deal” signals that what follows is an answer to it, and the last sentence shows the answer working."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -30,10 +30,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "It starts with the lamps of today and works back to the earlier ways of lighting them."}], feedback: "All three periods are here, but the order runs the other way: oil comes first and today comes last."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "It starts with the lamps of today and works back to the earlier ways of lighting them."}], feedback: "All three periods are here, but the order runs the other way: oil comes first and today comes last.", trap: wrong-step}
       - {id: b, correct: true, content: [{type: paragraph, text: "It traces how one evening task changed in stages until no one was needed to do it."}], feedback: "Ladder, then pole, then lamps that switch themselves on."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "It follows the lamps through three periods and then argues that the first way was best."}], feedback: "The closing line can sound wistful, but it only states what happens today. No method is praised or recommended."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It describes an evening chore that, step by step, came to need more and more people."}], feedback: "Each step runs toward less labor, ending with “no one walks the route at all.”"}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It follows the lamps through three periods and then argues that the first way was best."}], feedback: "The closing line can sound wistful, but it only states what happens today. No method is praised or recommended.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It describes an evening chore that, step by step, came to need more and more people."}], feedback: "Each step runs toward less labor, ending with “no one walks the route at all.”", trap: wrong-step}
   explanation: [{type: paragraph, text: "“First,” “when gas arrived” and “today” mark three periods in order. In the last one the job that the first two describe has disappeared."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -48,9 +48,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "To complain that a demanding cook handed out plenty of blame and no credit"}], feedback: "The first sentences can sound like a grievance, but the second helping is credit, and the narrator eagerly watches for it."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "To explain how the narrator learned to make the dishes the cook enjoyed"}], feedback: "The narrator learned where to stand to watch. Nothing is said about the narrator cooking anything."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To describe how a kitchen tasted each of its dishes before serving them"}], feedback: "The clean spoon suggests tasting, but it comes out only for good dishes, and the text is about what that reveals of one cook."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "To complain that a demanding cook handed out plenty of blame and no credit"}], feedback: "The first sentences can sound like a grievance, but the second helping is credit, and the narrator eagerly watches for it.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To explain how the narrator learned to make the dishes the cook enjoyed"}], feedback: "The narrator learned where to stand to watch. Nothing is said about the narrator cooking anything.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To describe how a kitchen tasted each of its dishes before serving them"}], feedback: "The clean spoon suggests tasting, but it comes out only for good dishes, and the text is about what that reveals of one cook.", trap: topic-echo}
       - {id: d, correct: true, content: [{type: paragraph, text: "To show how a cook who never praised a dish still let her approval slip out"}], feedback: "She says nothing about a good dish, then goes back for more when she thinks no one can see."}
   explanation: [{type: paragraph, text: "The cook’s words cover only failures. Her liking for a dish shows in what she does afterward, and the narrator’s choice of sink confirms that this was the sign worth catching."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -67,9 +67,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "It shows that riders are told of the short way, which makes their taking the long one revealing."}], feedback: "They read the sign and ride anyway, so something stronger than the facts is guiding them."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that riders take the train only because they have no idea how close the stations are."}], feedback: "Ignorance would explain the choice, but these riders “stop, read it” and then take the train."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "It accounts for the map’s placing of the two stations at opposite ends of a long line."}], feedback: "The passage says how the map shows the stations, never why it was drawn that way. The sign concerns walking."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It casts doubt on the opening claim, since riders are perfectly free to walk if they wish."}], feedback: "Riders are free to walk, but they usually do what the map suggests, which supports the opening claim."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that riders take the train only because they have no idea how close the stations are."}], feedback: "Ignorance would explain the choice, but these riders “stop, read it” and then take the train.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It accounts for the map’s placing of the two stations at opposite ends of a long line."}], feedback: "The passage says how the map shows the stations, never why it was drawn that way. The sign concerns walking.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It casts doubt on the opening claim, since riders are perfectly free to walk if they wish."}], feedback: "Riders are free to walk, but they usually do what the map suggests, which supports the opening claim.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The claim is that a remembered map can beat the real layout. For the example to prove it, riders must have the true distance in front of them, and this sentence puts it there."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -84,10 +84,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "It asks a question about something observed, reports a test, and finds that the matter is still open."}], feedback: "The last sentence settles the question: the cone needs no help from the tree."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It gives an explanation of something observed, reports a test, and finds that the test bears it out."}], feedback: "The test comes after a question with two possible answers. Neither is put forward before the result."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "It asks a question about something observed, reports a test, and finds that the matter is still open."}], feedback: "The last sentence settles the question: the cone needs no help from the tree.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It gives an explanation of something observed, reports a test, and finds that the test bears it out."}], feedback: "The test comes after a question with two possible answers. Neither is put forward before the result.", trap: wrong-step}
       - {id: c, correct: true, content: [{type: paragraph, text: "It raises a question about something observed, reports a test, and answers it from the result."}], feedback: "Tree or cone is asked, dead cones are wetted and dried, and the cone is the answer."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It asks a question about something observed, weighs two earlier studies, and answers from them."}], feedback: "Two possibilities are named, but they are settled by the student’s own test, not by earlier studies."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It asks a question about something observed, weighs two earlier studies, and answers from them."}], feedback: "Two possibilities are named, but they are settled by the student’s own test, not by earlier studies.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The second sentence is a question, the next three describe what was done and what happened, and the last draws the conclusion."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -102,10 +102,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "To portray the mounting anger of travelers whose bus has been too long in coming"}], feedback: "People watch the clock, but no one complains, and the trouble that follows is met with help."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "To portray the mounting anger of travelers whose bus has been too long in coming"}], feedback: "People watch the clock, but no one complains, and the trouble that follows is met with help.", trap: topic-echo}
       - {id: b, correct: true, content: [{type: paragraph, text: "To show how a small mishap breaks down the reserve among a roomful of strangers"}], feedback: "Silent strangers end up crawling, chasing and talking because of some spilled oranges."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To suggest that the strangers had been longing all afternoon for someone to talk to"}], feedback: "They are friendly at the end, but earlier each was “careful not to notice the others,” with no sign of wishing otherwise."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how one careless traveler inconveniences everyone else in the room"}], feedback: "The sack splits, yet nobody seems put out. They join in and then offer advice."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To suggest that the strangers had been longing all afternoon for someone to talk to"}], feedback: "They are friendly at the end, but earlier each was “careful not to notice the others,” with no sign of wishing otherwise.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how one careless traveler inconveniences everyone else in the room"}], feedback: "The sack splits, yet nobody seems put out. They join in and then offer advice.", trap: topic-echo}
   explanation: [{type: paragraph, text: "The text first stresses how apart everyone keeps, then lets an accident happen, and ends with talk coming from all sides. The change is the point."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -120,9 +120,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "The first reason for a custom, the end of that reason, and the slow loss of the custom itself"}], feedback: "The reason does end, but “the bands are still there” and some growers guard them more strictly than before."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "The first reason for a custom, proof that it was never sound, and a better one found later"}], feedback: "The danger of the scythe was real until tractors removed it. The text never calls the old reason mistaken."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A dispute over how a custom began, the end of the old reason, and a new one that keeps it going"}], feedback: "The origin is stated as fact after “because.” No one in the text argues about it."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "The first reason for a custom, the end of that reason, and the slow loss of the custom itself"}], feedback: "The reason does end, but “the bands are still there” and some growers guard them more strictly than before.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The first reason for a custom, proof that it was never sound, and a better one found later"}], feedback: "The danger of the scythe was real until tractors removed it. The text never calls the old reason mistaken.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A dispute over how a custom began, the end of the old reason, and a new one that keeps it going"}], feedback: "The origin is stated as fact after “because.” No one in the text argues about it.", trap: wrong-step}
       - {id: d, correct: true, content: [{type: paragraph, text: "The first reason for a custom, the end of that reason, and a new one that keeps the custom going"}], feedback: "Safety with a scythe, then tractors, then banks that survive the floods."}
   explanation: [{type: paragraph, text: "The grass began as a margin of safety. Machinery made that need disappear, but the roots turned out to protect the banks, so the practice goes on for a different purpose."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -139,9 +139,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "It accepts what gardeners have observed while leaving its cause open to question."}], feedback: "Fewer whiteflies is granted. Whether the smell is the reason is what the rest of the text questions."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It endorses the gardeners’ explanation before a possible weakness in it is raised."}], feedback: "What gardeners “report” is fewer whiteflies. The smell is what they “credit,” and the text never agrees to that."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "It hints that gardeners may have overstated how few whiteflies they have seen."}], feedback: "“Probably” leaves a little room, but the sentence leans toward trusting the reports, and no later line questions the count."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "It announces the conclusion that the rest of the text sets out to defend."}], feedback: "The text goes on to ask what causes the result and how to find out. It offers no defense of the reports."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It endorses the gardeners’ explanation before a possible weakness in it is raised."}], feedback: "What gardeners “report” is fewer whiteflies. The smell is what they “credit,” and the text never agrees to that.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It hints that gardeners may have overstated how few whiteflies they have seen."}], feedback: "“Probably” leaves a little room, but the sentence leans toward trusting the reports, and no later line questions the count.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It announces the conclusion that the rest of the text sets out to defend."}], feedback: "The text goes on to ask what causes the result and how to find out. It offers no defense of the reports.", trap: wrong-part}
   explanation: [{type: paragraph, text: "The argument separates two things: whether gardeners see a difference and why. This sentence concedes the first so that everything after it can concern the second."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -156,10 +156,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "A problem; a fix that wins back the worst offenders but no others; a second that keeps a penalty and ends the hiding"}], feedback: "This reverses who responded. The slightly late came back, while those owing large sums stayed away."}
-      - {id: b, correct: true, content: [{type: paragraph, text: "A problem; a fix that wins some back but drives others off; a second that keeps a penalty and ends the hiding"}], feedback: "The fee recovers the slightly late and loses the deeply indebted. The new rule still costs something, with no bill to dodge."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A problem; a fix that wins some back but drives others off; a second that ends the hiding by dropping all penalties"}], feedback: "Wiping out debts sounds like letting go, but a late borrower still loses “the next loan.”"}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A problem; two fixes tried side by side, one of which drives members off; a decision to keep the other one"}], feedback: "The rule came after the fee had shown its flaw. “So the committee” makes it an answer to that flaw, not a rival trial."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "A problem, a fix that wholly backfires, and a second that still costs latecomers"}], feedback: "The fee did some good: tools a week or two overdue “soon started coming back.”", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A problem, a fix that partly backfires, and a second that still costs latecomers"}], feedback: "The fee recovers the slightly late and loses the deeply indebted. The new rule still costs something, with no bill to dodge."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A problem, a fix that partly backfires, and a second that costs latecomers nothing"}], feedback: "Wiping out debts sounds like letting go, but a late borrower still loses “the next loan.”", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A problem, two fixes tried side by side, and a choice of the one that backfires less"}], feedback: "The rule came after the fee had shown its flaw. “So the committee” makes it an answer to that flaw, not a rival trial.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The fee has a mixed result, and both halves matter. The rule that follows removes what kept debtors away while still giving every borrower a reason to return things."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -174,10 +174,190 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "To explain how the narrator came to see that a parent’s habit was really a source of calm"}], feedback: "Calm is what the narrator “should like to report,” and it holds on most mornings, but the last sentence takes back part of it."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "To admit that the narrator has picked up a parent’s fears despite trying hard not to"}], feedback: "The unsteady hand may echo a parent’s worry, but nothing shows the narrator ever resisted the habit."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "To explain how the narrator came to see that a parent’s habit was really a source of calm"}], feedback: "Calm is what the narrator “should like to report,” and it holds on most mornings, but the last sentence takes back part of it.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To admit that the narrator has picked up a parent’s fears despite trying hard not to"}], feedback: "The unsteady hand may echo a parent’s worry, but nothing shows the narrator ever resisted the habit.", trap: overreach}
       - {id: c, correct: true, content: [{type: paragraph, text: "To revisit a childhood judgment and allow that there was some truth in it"}], feedback: "The child saw fear. The adult mostly finds calm, yet grants that the child had noticed something real."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "To describe the careful method by which a parent kept a household running"}], feedback: "The mother’s method takes one sentence. The text then moves to the narrator’s own lists and what they show."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe the careful method by which a parent kept a household running"}], feedback: "The mother’s method takes one sentence. The text then moves to the narrator’s own lists and what they show.", trap: wrong-part}
   explanation: [{type: paragraph, text: "An early verdict is set against adult experience. “Most mornings” keeps it from being confirmed outright, and “on to something” keeps it from being dismissed."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A beaver dam looks as though it should leave the stream below with less water. Over a dry summer, the opposite can happen. The pond behind the dam holds back the spring flood and spreads it across the valley floor, where much of it soaks into the soil instead of racing downstream. Through the hottest months this stored water seeps slowly back into the channel. A stream with a chain of such ponds may therefore go on flowing after its neighbors have shrunk to rows of puddles. The effect depends on the ground, however. Where the valley is bare rock, there is little soil to fill, and a dam stores hardly more than the pond itself holds."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "An expectation is overturned, a mechanism explains why, and the effect is then denied"}], feedback: "The bare rock can sound like a retraction, but it names one kind of ground. On soil the effect stands.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "An expectation is overturned, two streams are compared, and the effect is then denied"}], feedback: "The neighboring streams show what the ponds achieve; no two streams are studied side by side, and nothing is denied.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "An expectation is confirmed, a mechanism explains why, and the effect is then limited"}], feedback: "A dam does look like a way to lose water, but the second sentence says “the opposite can happen.”", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "An expectation is overturned, a mechanism explains why, and the effect is then limited"}], feedback: "First the surprise, then water stored in the soil and returned, then the ground on which that fails."}
+  explanation: [{type: paragraph, text: "“The opposite can happen” upsets the first impression. The pond, the soil and the slow seepage account for it, and “however” brings in the case where the account does not apply."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In several old building trades, a newly trained worker was expected to spend some years on the road before settling down. One rule of the journey was strict: until those years were over, the traveler was not to come near home. The rule had a purpose. A young carpenter who could slip back to familiar masters and familiar habits would have had little reason to learn anyone else’s methods."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that builders today should spend years working far from home"}], feedback: "The custom is described in the past tense and nothing is recommended to anyone now.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To describe the methods that young carpenters picked up on the road"}], feedback: "Other methods are mentioned, but not one of them is described.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To complain that an old custom unfairly kept workers from their families"}], feedback: "Being kept from home is given a reason, not protested.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To explain what a strict rule of an old custom was meant to achieve"}], feedback: "The rule is stated, and then the text says what staying away made a young worker do."}
+  explanation: [{type: paragraph, text: "Everything leads to the reason for staying away: a worker who could not retreat to old habits had to take up new ones."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Visitors to the sculptor’s studio soon notice that her figures are finished on one side only. The faces are smooth down to the eyelids, while the backs still carry every bite of the chisel. She is often asked whether she simply ran out of time. She did not. A figure that rises out of rough stone, she holds, lets the viewer watch it in the act of arriving."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “She is often asked” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It states the sculptor’s own reason for leaving one side of each figure rough"}], feedback: "Her reason comes in the last sentence. This one reports a question put to her.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It adds a further detail showing how the faces and backs of the figures differ"}], feedback: "That contrast is drawn in the sentence before. This one asks why it exists.", trap: wrong-part}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It raises a likely guess about the rough backs so that the text can set it aside"}], feedback: "Lack of time is the obvious explanation. “She did not” removes it and clears the way for hers."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It shows that visitors feel let down once they walk round behind a figure"}], feedback: "Asking whether she ran out of time shows puzzlement. No one is said to be disappointed.", trap: overreach}
+  explanation: [{type: paragraph, text: "The sentence voices an explanation only to have it denied at once, which leaves room for the sculptor’s account."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A store with five tills can have shoppers form five short lines or one long line that feeds whichever till comes free. Where people are able to switch lines as they please, both arrangements get through about the same number of customers in an hour, since a till seldom stands idle in either. The difference lies in how the waiting is shared. With separate lines, one troublesome payment can hold up everyone behind it while people who arrived later stroll past on either side. The single line, discouraging as it looks from the door, serves people in very nearly the order in which they came. What it chiefly removes is the chance of waiting far longer than someone who walked in beside you."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that a single line gets far more shoppers through the tills in an hour"}], feedback: "The second sentence says both arrangements serve “about the same number.”", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To show that two layouts of similar speed differ in how the waiting is shared out"}], feedback: "The text grants that the hourly total is about equal, then turns to who waits how long."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To explain why shoppers so often pick the slowest of the several lines on offer"}], feedback: "A slow payment is mentioned, but nothing is said about how people choose a line.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To describe how one troublesome payment can hold up a whole line of shoppers"}], feedback: "That is one sentence’s illustration of the unevenness, not the point of all six.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The comparison first sets speed aside as roughly equal and then finds the real contrast: one layout can leave a few people waiting much longer than the rest."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Oil and water do not mix, which is why plain water tends to slide off a mechanic’s greasy hands. A soap molecule has two unlike ends: one is drawn to oil and the other to water. With enough soap, the molecules crowd around each droplet of grease, oily ends inward. The droplet now presents a surface that water can take hold of and rinse away."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A soap molecule has” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It gives the feature of soap that the process described next depends on"}], feedback: "Without the two different ends there would be no way for molecules to coat a droplet and still meet the water."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It states the difficulty that soap is later shown to overcome"}], feedback: "The difficulty, that oil and water do not mix, is in the sentence before.", trap: wrong-part}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It reports the final result of washing a greasy surface with soap"}], feedback: "The result, grease rinsed away, comes in the last sentence.", trap: wrong-part}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It compares soap with water to show which of them removes grease better"}], feedback: "Water is named as what one end is drawn to. No contest between the two is set up.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The first sentence sets the problem, and the two-ended molecule is the fact from which the coating and rinsing follow."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A paved road found under a field might have been laid when the nearby fort was built, or a century earlier by traders carrying salt. Coins lying on its surface are no guide, since people go on dropping coins on a road long after it is built. Coins sealed beneath paving are another matter. They reached the ground before the stones covered them, so a road can be no older than what lies under it. The diggers therefore lifted the stones at three widely spaced points that showed no sign of repair. At each they found a coin struck after work on the fort had begun. Salt traders may well have come this way."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “Salt traders may well have come this way” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It allows for the earlier travelers while conceding nothing about the paving’s date"}], feedback: "People may have passed a century before, but coins from the fort’s time lie under the stones, so the stones came later."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It acknowledges that the earlier of the two dates for the paving may yet be right"}], feedback: "The sentence speaks of people passing, not of stones being laid. Coins beneath the paving show it is not a century older than the fort.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It withdraws the conclusion that the coins beneath the road had pointed to"}], feedback: "Nothing is taken back, since a route can be traveled long before anyone paves it.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It suggests that the salt traders were the ones who left the coins the diggers found"}], feedback: "Those coins were struck after the fort was begun, about a century after the salt traders.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The coins settle when the stones were laid: not before the fort. A closing remark about who traveled the route can therefore grant them their journeys and nothing more."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For three summers the old climber had meant to reach the north ridge, and three times the weather had turned her back within sight of it. This year her knees began to protest on the walk in. She stopped at the last hut, borrowed the keeper’s field glasses and spent the afternoon following the ridge rock by rock, naming each hold aloud as her eyes came to it."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To warn that older climbers run into danger when they ignore painful knees"}], feedback: "She does stop when her knees protest, but no danger follows and no warning is given.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To describe the route that a climber followed to the top of a difficult ridge"}], feedback: "Only her eyes follow the ridge. She goes no farther than the last hut.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To portray a climber’s bitterness at the weather that has so often beaten her"}], feedback: "The three failures are reported calmly, and the afternoon she spends is absorbed, not sour.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To show a climber taking in a goal in another way when she may not reach it"}], feedback: "Stopped short of the ridge, she goes over it with the glasses, hold by hold."}
+  explanation: [{type: paragraph, text: "The goal is set out, two obstacles stand in the way, and the last sentence shows what she does with the ridge instead of climbing it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Some contractors now give their crews a paid lunch at one long table instead of letting them scatter to their trucks. Their reason is safety: people who know one another, they argue, are quicker to speak up when a ladder looks badly set. Skeptics answer that friendship can work the other way, since it is awkward to correct someone you like. That happens. Still, the awkwardness of correcting a friend is a familiar thing that a crew can be trained to get past. Warning a stranger means first guessing how the stranger will take it, and on a busy site that guess is often what keeps a person silent. A shared lunch will not make speaking up easy, but it takes away one reason for not doing it."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “That happens” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It grants the skeptics’ point and thereby leaves the two sides evenly matched"}], feedback: "Stopping here would give a draw, but the next sentences rank the two obstacles and find a stranger’s silence worse.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It reports that contractors have seen friends on their own crews stay silent"}], feedback: "The voice here is the author’s, speaking generally. No contractor reports anything of the kind.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It grants that the skeptics’ worry is real before arguing that it weighs less"}], feedback: "The author accepts that friends may hold back, and “Still” opens the case that this is the smaller obstacle."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It restates the reason contractors give for paying for a shared lunch"}], feedback: "Their reason, that familiar people speak up sooner, is given earlier. This sentence accepts an objection to it.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "The short sentence yields one point so that the rest can dispute how much it matters, setting a friend’s awkwardness against the doubt about how a stranger will react."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Why does a metal bench feel so much colder than a wooden one on the same winter morning? Leave a thermometer against each and the two will read alike. What differs is how fast each one draws heat from you. Metal carries it away from your body quickly and wood only slowly, and what you feel is that loss, not the temperature of the bench."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A question is posed, an obvious cause is ruled out, and the matter is left open"}], feedback: "The last two sentences give a definite answer: metal draws heat faster.", trap: wrong-step}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A question is posed, an obvious cause is ruled out, and the actual cause is given"}], feedback: "Asked why, the text shows the temperatures match and then names the rate at which heat leaves you."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A common belief is stated, an obvious cause is ruled out, and the actual cause is given"}], feedback: "The text opens by asking, not by asserting anything that people believe.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A question is posed, an obvious cause is confirmed, and an example of it is added"}], feedback: "The thermometers “read alike,” so a colder bench is ruled out rather than confirmed.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "A puzzle opens the text, a simple check disposes of the first explanation one might try, and the difference in how fast heat flows solves it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In one river town, the public clock was once moved from local sun time to the time kept in the capital. A plaque beneath it credits the railway, which could hardly run to a different clock at every station, and railways did press many towns into that change. This town’s station, however, opened six years after the clock was reset, and at the time of the reset no line to it had even been surveyed. Its telegraph office had opened that very spring. The operators there were already quoting capital time to grain merchants, who could lose a sale by mistaking the hour at which an offer closed. No one in town had more to gain from the new time than they did."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A credited cause is reported, checked against dates, and given a share with another"}], feedback: "Railways pressing “many towns” invites a compromise, but no line here had even been surveyed when the clock moved.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A credited cause is reported, checked against dates, and replaced by another"}], feedback: "The railway is named, shown to be years too late, and passed over for the telegraph office."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A credited cause is reported, checked against dates, and ruled out with no successor"}], feedback: "The last sentences supply another cause: the telegraph office and its merchants.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Two rival plaques are reported, checked against dates, and each is given a share"}], feedback: "There is a single plaque. The telegraph explanation is the author’s own.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The plaque’s reason is sound for many places, which is why it needs testing here. The timing defeats it, and the telegraph office fits the spring in which the change was made."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
