@@ -1801,3 +1801,183 @@ items:
     explanation: [{type: paragraph, text: "The main sentence is “Tiny sacs of color lie just under the skin.” The description of them is set off at both ends by dashes."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-01-s101
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Builders in dry country have long worked with sun-baked mud, and not only because it is cheap. The thick walls of such a house, which soak up heat all through a blazing afternoon and give it slowly back after sunset, when the open ground outside is fast turning ______ hold the rooms within far steadier than the air around them."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "cold, keep"}], feedback: "A comma closes the long aside that began with “which,” and the subject, “The thick walls,” gets its verb."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cold keep"}], feedback: "Without the closing comma, the aside never ends, and the outdoors seems to be “turning cold” and keeping something.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "cold; keep"}], feedback: "A semicolon leaves “The thick walls” without a verb and “keep” without a subject.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "cold—keep"}], feedback: "The aside opened with a comma after “house,” so a dash cannot close it.", trap: broken-pair}
+    explanation: [{type: paragraph, text: "The subject, “walls,” waits through everything about heat, sunset, and open ground. The aside that holds it all began with a comma and must end with one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s102
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A flat map cannot show a round world without stretching something. On one familiar kind of map, lands far from the equator are drawn much too large (an island near a pole can look as big as a ______ a student should not judge the size of a country there by eye."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "continent) so"}], feedback: "The parenthesis is closed, but the two sentences joined by “so” still need their comma."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "continent, so"}], feedback: "The parenthesis opened before “an island” is never closed.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "continent, so)"}], feedback: "The parenthesis now closes after “so,” which drags the joining word into the aside."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "continent), so"}], feedback: "The aside is closed, and a comma with “so” then joins the two complete sentences."}
+    explanation: [{type: paragraph, text: "Close the aside where the example of the island ends. Outside it, a comma comes before “so.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s103
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "People who hunt for meteorites favor certain fields of bare blue ice, for three reasons: a dark stone shows up there from far off, especially one still wearing its black, melted ______ the ice, creeping up against buried mountains, gathers in stones that fell over a very wide area; and the dry wind, scouring the surface a little lower each year, leaves them lying on top."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "crust, the"}], feedback: "A comma cannot be told apart from the commas inside each reason, and the next break in the list is a semicolon."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "crust: the"}], feedback: "A colon would make the creeping ice an explanation of the crust, but it is the second reason.", trap: stray-mark}
+        - {id: c, correct: true, content: [{type: paragraph, text: "crust; the"}], feedback: "The three reasons have commas inside them, so semicolons divide one from the next."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "crust the"}], feedback: "Run together, the first reason and the second have no boundary at all.", trap: weak-join}
+    explanation: [{type: paragraph, text: "The sentence announces three reasons and divides the second from the third with a semicolon. The same mark divides the first from the second."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s104
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In warm, salty water, a sunken wooden ship is soon riddled by shipworms, which are in fact small clams with a taste for timber. Some colder seas are too nearly fresh for them. Lying for centuries on the floor of one of these, out of reach of anything that might bore into the ______ many an old hull standing almost as it sank."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "planks, has left"}], feedback: "The phrase is long and seems to introduce something, but it is itself the subject, so no comma follows it.", trap: stray-mark}
+        - {id: b, correct: true, content: [{type: paragraph, text: "planks has left"}], feedback: "The subject is the whole phrase beginning “Lying,” and its verb follows with no mark."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "planks; has left"}], feedback: "No sentence has ended: the words before the semicolon are a subject still waiting for its verb.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "planks. This has left"}], feedback: "The period leaves the long “Lying” phrase as a fragment with no verb.", trap: false-stop}
+    explanation: [{type: paragraph, text: "Ask what has left the hull standing: lying there, away from shipworms. That phrase is the subject, and a subject takes no mark before its verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s105
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A restorer of old windows handles more than glass. Before loosening any piece of a panel, the restorer records its condition with simple aids such ______ lamp held behind the pane, a soft brush, and sheets of tracing paper laid over the lead lines."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "as: a"}], feedback: "A colon needs a complete sentence before it, and “such as” leaves the sentence waiting for its examples.", trap: stray-mark}
+        - {id: b, correct: false, content: [{type: paragraph, text: "as, a"}], feedback: "A comma separates “such as” from the very things it introduces.", trap: stray-mark}
+        - {id: c, correct: true, content: [{type: paragraph, text: "as a"}], feedback: "“Such as” leads straight into its examples with nothing between."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "as—a"}], feedback: "A dash splits “such as” from its examples, though no aside begins here.", trap: stray-mark}
+    explanation: [{type: paragraph, text: "The examples complete the phrase “such as,” so no mark comes between them, even though a list follows."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s106
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Young sunflowers follow the sun, swinging from east to west by day and back again by night, because first one side of the stem and then the other grows faster. Once the great yellow heads are fully open and the stems have nearly finished ______ the swinging dies away, and most heads stay facing east."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "lengthening; the"}], feedback: "A semicolon needs a complete sentence before it, and a clause that opens with “Once” is not one.", trap: false-stop}
+        - {id: b, correct: true, content: [{type: paragraph, text: "lengthening, the"}], feedback: "The words from “Once” to “lengthening” set the time, and a comma leads from them to the main clause."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "lengthening. The"}], feedback: "The “Once” clause would be left as a fragment.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "lengthening the"}], feedback: "With no mark, the stems seem to have finished “lengthening the swinging.”"}
+    explanation: [{type: paragraph, text: "“Once” holds the first half open until the main clause arrives. A comma marks where that happens."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s107
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A cargo ship sailing empty fills tanks with seawater to keep itself steady, then pumps the water out where it takes on its load. The tanks carry more than ______ larvae, seeds, and tiny drifting animals make the voyage too, and some take hold in a harbor where nothing is used to them."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "water, larvae"}], feedback: "A comma cannot join the two complete sentences, and it makes the larvae look like part of a list with water.", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "water larvae"}], feedback: "Run together, the tanks seem to carry more than something called “water larvae.”", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "water, which larvae"}], feedback: "“Which” turns the rest into a description of water, and the sentence no longer says what else is carried.", trap: weak-join}
+        - {id: d, correct: true, content: [{type: paragraph, text: "water: larvae"}], feedback: "The first statement is complete and raises a question, what else is carried, which the colon answers."}
+    explanation: [{type: paragraph, text: "What follows the blank explains “more than water.” A colon after a complete sentence brings in that explanation."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s108
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A sea cucumber has no shell and cannot flee, yet it is not helpless. Much of what it throws at an attacker or sheds in its ______ white threads, loops of gut, in some species even the organs it breathes with—it can grow again in a matter of weeks."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "panic—sticky"}], feedback: "The dash opens the list of things thrown or shed, and the second dash closes it before “it can grow.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "panic: sticky"}], feedback: "A list follows, so a colon is tempting, but the list is closed by a dash and must be opened by one.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "panic, sticky"}], feedback: "A comma cannot open an aside that a dash closes, and the list already has commas of its own.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "panic (sticky"}], feedback: "A parenthesis opened here is never closed: a dash stands where its partner should be.", trap: broken-pair}
+    explanation: [{type: paragraph, text: "Look ahead to the dash after “breathes with.” It ends an aside, so the aside must begin with a dash too."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s109
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The blades of a wind turbine are built to flex through twenty years of storms, and that toughness makes them hard to get rid of. Their fibers are locked in a resin that will not ______ once it has set, no amount of gentle heating lets it be poured and shaped again."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "melt. Once"}], feedback: "“Once it has set” opens the second sentence, which says what cannot be done with hardened resin."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "melt once"}], feedback: "This reads smoothly as “will not melt once it has set,” but then the rest of the sentence is jammed on with only a comma.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "melt, once"}], feedback: "A comma alone cannot join the sentence about the resin to the one about heating.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "melt, thus once"}], feedback: "“Thus” cannot join two sentences after a comma.", trap: weak-join}
+    explanation: [{type: paragraph, text: "The comma after “set” shows that “once it has set” leads into what follows. A new sentence therefore begins at “Once.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s110
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Braille books would be far bulkier if every word were spelled out letter by letter. Most do not spell out every ______ a k standing alone means “knowledge,” and a b standing alone means “but.”"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "word, for instance;"}], feedback: "This makes the failure to spell words out an instance of something else, and leaves the letters unannounced.", trap: weak-join}
+        - {id: b, correct: true, content: [{type: paragraph, text: "word; for instance,"}], feedback: "The two lone letters are instances of the shortening, so “for instance” opens the clause that gives them."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "word, for instance,"}], feedback: "Commas around “for instance” cannot join two complete sentences.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "word for instance,"}], feedback: "With only the comma after “instance,” two sentences are joined by a comma alone.", trap: weak-join}
+    explanation: [{type: paragraph, text: "The general statement comes first and the examples second. “For instance” goes with the examples, after the semicolon."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
