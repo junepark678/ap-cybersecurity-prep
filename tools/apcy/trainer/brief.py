@@ -1,8 +1,9 @@
 """`apcy trainer brief FOLDER -o FILE`: what to write next, from the sync folder's reports.
 
-Each device writes `reports/<device>.json` (ADR 0010 section 2.9). The brief joins them for whoever
-writes a pack: the weak skills, the missed questions with their traps, and the goals. It holds a
-real learner's results, so it is never written inside a git checkout.
+Each device writes `reports/<device>.json` (ADR 0010 section 2.9) over the answers of every device
+it has synced with, so the brief is made from the one with the latest answer. It tells whoever
+writes a pack the weak skills, the missed questions with their traps, and the goals. It holds a real
+learner's results, so it is never written inside a git checkout.
 """
 
 from __future__ import annotations
@@ -58,24 +59,6 @@ def _latest(report: dict[str, Any]) -> int:
     return max((row["last"] for row in report["skills"]), default=0)
 
 
-def join(reports: list[dict[str, Any]]) -> dict[str, Any]:
-    """Devices that sync say nearly the same. For each skill and question the latest word counts."""
-    skills: dict[str, dict[str, Any]] = {}
-    missed: dict[str, dict[str, Any]] = {}
-    for report in reports:
-        for row in report["skills"]:
-            if row["skill"] not in skills or row["last"] > skills[row["skill"]]["last"]:
-                skills[row["skill"]] = row
-        for row in report["missed"]:
-            if row["item"] not in missed or row["t"] > missed[row["item"]]["t"]:
-                missed[row["item"]] = row
-    return {
-        "goals": max(reports, key=_latest)["goals"],
-        "skills": sorted(skills.values(), key=lambda row: (row["strength"], row["skill"])),
-        "missed": sorted(missed.values(), key=lambda row: (-row["t"], row["item"])),
-    }
-
-
 def _traps(root: Path, program: str, skill: str) -> dict[str, dict[str, Any]]:
     path = root / CONTENT / program / skill / "sheet.yaml"
     if not path.is_file():
@@ -83,18 +66,19 @@ def _traps(root: Path, program: str, skill: str) -> dict[str, dict[str, Any]]:
     return {trap["id"]: trap for trap in read_yaml(path).get("traps", [])}
 
 
-def render(root: Path, joined: dict[str, Any], count: int) -> str:
+def render(root: Path, report: dict[str, Any], count: int) -> str:
     rows = {row["id"]: row for row in load_json(root / SKILLS)["skills"]}
 
     def title(skill: str) -> str:
         return rows[skill]["title"] if skill in rows else "a skill this repository does not have"
 
-    goals = joined["goals"]
+    goals = report["goals"]
+    source = "one device report" if count == 1 else f"the latest of {count} device reports"
     lines = [
         "# Brief for new Trainer questions",
         "",
-        f"From {count} device report{'s' if count > 1 else ''}. This file holds a real learner's "
-        "results: keep it out of every repository, issue and message.",
+        f"From {source}. This file holds a real learner's results: keep it out of every "
+        "repository, issue and message.",
         "",
         "## Goals",
         "",
@@ -108,7 +92,7 @@ def render(root: Path, joined: dict[str, Any], count: int) -> str:
     if goals["stars"]:
         lines.append(f"- Starred: {', '.join(f'`{s}` {title(s)}' for s in goals['stars'])}")
     lines += ["", "## Skills, weakest first", ""]
-    if joined["skills"]:
+    if report["skills"]:
         lines += [
             "| skill | title | strength | standing | answers | wrong |",
             "|---|---|---|---|---|---|",
@@ -116,13 +100,13 @@ def render(root: Path, joined: dict[str, Any], count: int) -> str:
         lines += [
             f"| `{r['skill']}` | {title(r['skill'])} | {r['strength']:.2f} | {r['band']} "
             f"| {r['n']} | {r['misses']} |"
-            for r in joined["skills"]
+            for r in sorted(report["skills"], key=lambda row: (row["strength"], row["skill"]))
         ]
     else:
         lines.append("Nothing has been answered yet.")
     lines += ["", "## Missed questions, latest first", ""]
     traps: dict[str, dict[str, dict[str, Any]]] = {}
-    for row in joined["missed"]:
+    for row in report["missed"]:
         skill = row["skill"]
         line = f"- `{row['item']}` rev {row['rev']}, `{skill}` {title(skill)}"
         if row["trap"] and skill in rows:
@@ -133,7 +117,7 @@ def render(root: Path, joined: dict[str, Any], count: int) -> str:
             if trap:
                 line += f": {trap['wrong']} Instead: {trap['right']}"
         lines.append(line)
-    if not joined["missed"]:
+    if not report["missed"]:
         lines.append("None.")
     lines += [
         "",
@@ -166,6 +150,12 @@ def run(root: Path, folder: Path, output: Path) -> int:
             file=sys.stderr,
         )
         return 1
-    output.write_text(render(root, join(reports), len(reports)), encoding="utf-8")
+    latest = max(reports, key=_latest)
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(render(root, latest, len(reports)), encoding="utf-8")
+    except OSError as error:
+        print(f"Not written: {output}: {error.strerror}", file=sys.stderr)
+        return 1
     print(f"Brief written to {output}")
     return 0

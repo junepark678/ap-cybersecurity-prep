@@ -70,30 +70,39 @@ def put_items(source: Path, items: list[dict[str, Any]]) -> None:
 
 
 def test_from_a_report_to_the_pack_the_app_loads(
-    repo: Tree, source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    repo: Tree,
+    source: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.chdir(repo.root)
     folder = tmp_path / "apcy-sync"
     write_report(folder, "00000000000000a1", REPORT)
+    # Each report covers the merged log, so one behind the other adds nothing to it.
     write_report(folder, "00000000000000a2", {**REPORT, "skills": [], "missed": []})
     # A conflict copy is not a report.
     (folder / "reports/00000000000000a1.sync-conflict-20261225-101010-ABCDEFG.json").write_text("x")
     written = tmp_path / "brief.md"
     assert main(["brief", str(folder), "-o", str(written)]) == 0
     text = written.read_text(encoding="utf-8")
-    assert "From 2 device reports." in text
+    assert "From the latest of 2 device reports." in text
     assert "Cybersecurity (`cy`), exam on 2027-05-10" in text
     assert "Calculus BC" not in text
     assert text.index("| `cy-1-1` |") < text.index("| `cy-1-2` |")  # weakest first
     assert "`cy-1-1-s02` rev 1" in text
     assert f"trap `pressure-mixed`: {TRAP['wrong']} Instead: {TRAP['right']}" in text
 
-    output = tmp_path / "sample.json"
+    output = tmp_path / "not/yet/sample.json"
     assert main(["pack", str(source), "-o", str(output)]) == 1
     assert not output.exists()
     assert repo.solve("cy-1-1", source=source) == []
     assert main(["pack", str(source), "-o", str(output)]) == 0
     assert output.read_bytes() == (SAMPLE / "sample.json").read_bytes()
+    (tmp_path / "file").write_text("x")
+    capsys.readouterr()
+    assert main(["pack", str(source), "-o", str(tmp_path / "file/sample.json")]) == 1
+    assert capsys.readouterr().err.startswith("Not written: ")
 
 
 @pytest.mark.parametrize("marker", ["directory", "file"])

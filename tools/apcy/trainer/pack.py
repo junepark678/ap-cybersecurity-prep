@@ -184,12 +184,17 @@ def run(root: Path, source: Path, output: Path) -> int:
                 file=sys.stderr,
             )
         return 1
-    # Renamed into place, so that a synced folder never holds half of it.
-    with tempfile.NamedTemporaryFile(
-        "w", dir=output.parent, prefix=".", suffix=".tmp", delete=False, encoding="ascii"
-    ) as out:
-        out.write(text)
-    os.replace(out.name, output)
-    os.chmod(output, 0o644)
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        # Renamed into place, so that a synced folder never holds half of it.
+        with tempfile.NamedTemporaryFile(
+            "w", dir=output.parent, prefix=".", suffix=".tmp", delete=False, encoding="ascii"
+        ) as out:
+            out.write(text)
+        os.replace(out.name, output)
+        os.chmod(output, 0o644)
+    except OSError as error:
+        print(f"Not written: {output}: {error.strerror}", file=sys.stderr)
+        return 1
     print(f"Pack written to {output}: {len(json.loads(text)['items'])} questions")
     return 0
