@@ -1112,7 +1112,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "A plural pronoun has nothing to stand for: “sap” is one mass, and it is what goes into the pot."}
         - {id: b, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The thing being boiled is “sap,” a singular noun that no one owns here, so “it” fits."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and no noun follows the blank for the sap to own."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "these"}], feedback: "“These” is plural, and “sap” is one mass."}
         - {id: d, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is plural and is a subject form, but the blank needs the thing the maker boils."}
     explanation: [{type: paragraph, text: "The pronoun stands for “sap,” which is singular, and it receives the action of “boils.”"}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1149,7 +1149,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "lie"}], feedback: "The subject is “Most of its nerve cells,” which is plural and needs a main verb."}
         - {id: b, correct: false, content: [{type: paragraph, text: "lies"}], feedback: "The verb seems to follow “brain,” but that word sits inside the description of how many there are.", trap: nearest-noun}
         - {id: c, correct: false, content: [{type: paragraph, text: "lying"}], feedback: "With an “-ing” form, the cells are described and never get a main verb.", trap: missing-verb}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to lie"}], feedback: "A “to” form cannot serve as the main verb of the clause.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "is lying"}], feedback: "“Is” is singular, and the subject is “Most of its nerve cells.”", trap: nearest-noun}
     explanation: [{type: paragraph, text: "Skip the description between the commas: “Most of its nerve cells lie in the eight arms.” The clause needs a full, plural verb."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1293,7 +1293,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "The stand of bamboo is a singular noun in view, but what the rats eat is what has fallen from it."}
         - {id: b, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a subject form, while this word follows “on.”"}
         - {id: c, correct: true, content: [{type: paragraph, text: "them"}], feedback: "The rats gorge on the seeds, the things that reach the ground in such numbers, and “them” stands for that plural."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and no noun follows for anyone to own."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” is singular and shows ownership, and no noun follows for anything to own."}
     explanation: [{type: paragraph, text: "What draws the rats is the seeds, so many of which reach the ground. A plural noun after “on” is replaced by “them.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1527,7 +1527,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "ripple"}], feedback: "“Curtains” is plural and needs a main verb, and this is one."}
         - {id: b, correct: false, content: [{type: paragraph, text: "ripples"}], feedback: "The verb seems to follow “light,” but the subject is “curtains.”", trap: nearest-noun}
         - {id: c, correct: false, content: [{type: paragraph, text: "rippling"}], feedback: "With an “-ing” form, the curtains are described and never do anything.", trap: missing-verb}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to ripple"}], feedback: "A “to” form cannot be the sentence’s main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "is rippling"}], feedback: "“Is” is singular, but the subject is “curtains.”", trap: nearest-noun}
     explanation: [{type: paragraph, text: "The subject is “curtains of green light,” headed by “curtains,” and the sentence still needs its verb."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1831,7 +1831,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "Nothing plural has air above it here: the sentence speaks of one “dark plowed field.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and no noun follows for the field to own."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "these"}], feedback: "“These” is plural, while the thing with air above it is one field."}
         - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a plural subject form, and the word after “above” cannot be either."}
         - {id: d, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The air is above the field, one thing, and “it” stands for it."}
     explanation: [{type: paragraph, text: "The pronoun follows “above” and stands for “a dark plowed field,” which is singular."}]
@@ -1995,7 +1995,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "them"}], feedback: "The water is inside the “tunnels,” a plural."}
         - {id: b, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“Hill” is singular and close by, but the water runs in the tunnels.", trap: nearest-noun}
         - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a subject form, and this word follows “in.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and no noun follows it here."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” is singular and shows ownership, and neither fits after “in” here."}
     explanation: [{type: paragraph, text: "The pronoun stands for the tunnels and follows “in,” so it is plural and takes the object form."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2103,7 +2103,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“The heap” or “the temperature” may come to mind, but neither can go with “themselves.”", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Them” is an object form, and this word must do the producing."}
         - {id: c, correct: true, content: [{type: paragraph, text: "they"}], feedback: "The warmth was produced by “the first kinds” of bacteria, a plural, and the word is the subject of “produced.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and “themselves” is not a thing to be owned."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership and is singular, while “themselves” calls for several doers."}
     explanation: [{type: paragraph, text: "The word is the subject of “produced” and matches “themselves”: it stands for the bacteria."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2156,7 +2156,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "becomes"}], feedback: "The verb seems to follow “it” or “strength,” but the fibers are what grow shorter.", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "becoming"}], feedback: "An “-ing” form leaves “the fibers” with no main verb.", trap: missing-verb}
-        - {id: c, correct: false, content: [{type: paragraph, text: "to become"}], feedback: "A “to” form cannot be the main verb of the clause.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is becoming"}], feedback: "“Is” is singular, and the fibers that grow shorter are plural.", trap: nearest-noun}
         - {id: d, correct: true, content: [{type: paragraph, text: "become"}], feedback: "The subject is “the fibers,” plural, and this is its main verb."}
     explanation: [{type: paragraph, text: "“That give it strength” only says which fibers. The fibers still need a verb, and it is plural."}]
     origin: {kind: authored, author: sonnet-5.6}
