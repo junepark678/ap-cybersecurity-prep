@@ -1,0 +1,183 @@
+schema_version: 1
+skill: sat-rw-i-01
+items:
+  - id: sat-rw-i-01-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Some sandpipers hunt in mud that they cannot see into. The tip of the bill is crowded with tiny pits that hold pressure sensors. When the bird presses its bill into wet mud, water is pushed through the spaces between the grains, and a buried clam nearby blocks its path. The sandpiper feels the difference and digs toward a meal it has neither seen nor touched."}]
+    stem: [{type: paragraph, text: "According to the text, how does a sandpiper find a clam that its bill has not touched?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "By spotting the small pits that the clam leaves on top of the mud"}], feedback: "The pits in the text are on the bird’s bill, not on the mud, and the bird cannot see into the mud."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "By feeling the clam shift its shell as the bill pushes in nearby"}], feedback: "A moving clam would be a natural thing to feel, but the text never says the clam moves. What the bird senses is water that cannot get past it."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "By sensing how the clam changes the water pressure in the mud"}], feedback: "The clam blocks the water that the bill pushes away, and the sensors in the bill pick up the difference."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "By forcing water out of the mud until the clam’s shell shows"}], feedback: "Water is pushed through the mud, but nothing is uncovered. The bird digs only after it has sensed the clam."}
+    explanation: [{type: paragraph, text: "The bill pushes water into the gaps in the mud. A clam is an obstacle to that water, so the pressure near it differs, and the sensors at the tip of the bill register this before any contact."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A parks office took away most of the litter bins along a forest trail and braced for a mess. Instead, the trail grew cleaner. Walkers who found no bin carried their wrappers home. Gone, too, were the heaped bins that had seemed to invite people to balance one more cup on top, where the next gust would take it."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Removing bins from a trail left it with less litter rather than more."}], feedback: "The office expected a mess, the trail grew cleaner, and the other sentences say why."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Overfull bins encourage people to add trash that the wind then scatters."}], feedback: "This is one of the two reasons given for the cleaner trail. It leaves out the change that the reasons explain."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A parks office removed bins in order to make walkers carry trash home."}], feedback: "Walkers did carry wrappers home, but the office “braced for a mess,” so that was not its aim."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Walkers on forest trails drop less litter when bins are emptied often."}], feedback: "Heaped bins may suggest that emptying them would help, but the text describes taking bins away, not emptying them."}
+    explanation: [{type: paragraph, text: "The news is in the second sentence: a change expected to bring more litter brought less. The last two sentences give two causes for that one result."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When a market town put up its first public clock, its keeper reset it by the sun each noon. Towns to the east and west did likewise, so their clocks did not agree. Few people minded until the railway came. A timetable drawn up by one town’s clock could bring travelers in another to the platform after their train had left, and the company soon asked every station to keep a single time."}]
+    stem: [{type: paragraph, text: "According to the text, why did the railway company ask every station to keep a single time?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Town clock keepers often failed to set their clocks correctly at noon."}], feedback: "The clocks disagreed, but not through carelessness. Each was set by the sun where it stood."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Differences between town clocks could make travelers miss trains."}], feedback: "A traveler going by a different clock could reach the platform too late."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "People in the towns had long complained that their clocks disagreed."}], feedback: "Disagreeing clocks sound like a cause for complaint, but the text says few people minded before the railway."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Trains were reaching the stations later than the company had promised."}], feedback: "Someone arrives too late in the text, but it is the travelers, after the train has already left."}
+    explanation: [{type: paragraph, text: "Each town’s clock was right by its own noon, which mattered little until one timetable had to serve several towns. The company’s request answers the risk of missed trains."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The summer we moved to the valley, I hated the freight train that rumbled through it at two each morning. I lay awake resenting it before it came and long after it had gone. By February I was still waking at two. Now, though, it was on the nights when the train ran late that I could not settle, and I did not drop off again until I had heard it go by."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The narrator in time learned to sleep through a train that used to wake them."}], feedback: "Getting used to a noise usually means sleeping through it, but the narrator was “still waking at two.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The narrator was kept awake on winter nights when the train was not on time."}], feedback: "This is true of the later nights, but it drops the change from hating the train to needing it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The narrator went on resenting the train for waking the household each night."}], feedback: "That describes the summer. “Now, though” marks that things had changed."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "A noise the narrator once resented became one the narrator waited to hear."}], feedback: "In summer the train was hated; by winter the narrator could not sleep until it had passed."}
+    explanation: [{type: paragraph, text: "The narrator wakes at the same hour in both seasons; what differs is the feeling. A late train now keeps the narrator up, so its sound has become something awaited."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A year after one company let half of its staff work from home, a survey asked every one of them about the people they worked with. Those now working remotely reported knowing their own teammates as well as office employees did, and they traded about as many messages with them. Where they lagged was in contact with people in other departments: the sort of acquaintance that is picked up in hallways and lunch lines and is seldom arranged on purpose."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Remote employees know their own teammates about as well as office staff do."}], feedback: "This is true, but it is only the half where the two groups matched. The text goes on to say where remote staff lagged."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Home working may weaken ties across departments more than ties within teams."}], feedback: "Remote staff matched office staff on teammates and fell behind on other departments."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "People who work from home gradually lose touch with most of their colleagues."}], feedback: "Some contact was thinner, but not with teammates, whom remote staff knew as well as office staff did."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Companies can rebuild lost ties by arranging for departments to meet often."}], feedback: "The text says such acquaintance is seldom arranged, and it proposes no remedy."}
+    explanation: [{type: paragraph, text: "The survey splits working ties into two kinds. One held steady and one shrank, so a fair summary has to keep both and say which is which."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A river crossing flat ground seldom runs straight for long. Water rounding a bend moves faster along the outer side, where it eats into the bank, and slower along the inner side, where it drops sand. The bend therefore swings wider year by year, until its two ends come close together. Then, often during a flood, the river breaks through the narrow neck of dry land and takes the shorter way, leaving the old loop behind as a curved lake."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "The flow that widens a river bend can in time cut that bend off as a lake."}], feedback: "This covers the whole chain, from the uneven flow to the loop left behind."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Water rounding a bend wears away the outer bank and drops sand on the inner."}], feedback: "This is the first stage. The text goes on to show where that wearing leads."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Curved lakes on flat ground are formed when floods fill hollows in the land."}], feedback: "A flood does often finish the job, but the lake is an old stretch of the river, not a hollow that filled."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A river crossing flat ground grows straighter and straighter as it ages."}], feedback: "Taking the shorter way straightens one spot, but the text says such a river seldom stays straight for long."}
+    explanation: [{type: paragraph, text: "Each sentence adds a step: uneven speed, a widening bend, a thin neck, a breakthrough. The main idea has to join the cause at the start to the lake at the end."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "My father repairs things that are not worth repairing. As a child I put this down to stinginess; later, earning money of my own and replacing whatever broke, I thought it a poor use of his evenings. Last month I watched him spend two hours on a toaster that could have been replaced for the price of a takeout dinner. He hummed the whole time. I would still have bought a new one. But I can no longer call those two hours wasted."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The narrator now regrets throwing away things that could have been mended."}], feedback: "The narrator’s view softens, but there is no regret: “I would still have bought a new one.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The narrator admires the father’s patience but still calls the hours wasted."}], feedback: "“I would still have bought a new one” can sound like the old judgment, but the last sentence withdraws it."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The narrator now sees worth in the repairs without wishing to copy them."}], feedback: "“No longer call those two hours wasted” grants the worth, and “would still have bought a new one” keeps the difference."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The narrator has learned that the father’s repairs do save money after all."}], feedback: "Money explains the narrator’s childhood guess, but the toaster was cheap to replace. The humming is what changes the narrator’s mind."}
+    explanation: [{type: paragraph, text: "The last two sentences pull in different directions on purpose. The narrator’s own choice is unchanged, while the verdict on the father’s evening has changed."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "People hoping to tame floods have lately taken an interest in beavers. In a small upland stream the interest is well placed: behind a string of dams, storm water spreads out and soaks into the ground, and the peak reaches the village below hours later and lower. Yet ponds can take in only what they have room for. After weeks of rain they are already full, and water spills over the dams almost as fast as it arrives. A town that builds its flood plans around beavers is counting on the weather to leave the ponds some space."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Beaver dams make a storm’s flood peak reach a village later and lower."}], feedback: "This is the benefit alone. From “Yet” on, the text says when it largely disappears."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Beaver dams can soften floods, but only on streams high up in the hills."}], feedback: "The example is an upland stream, but the limit the text draws is how full the ponds are, not where the stream lies."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Towns should drop beavers from flood plans, as dams give way in heavy rain."}], feedback: "The last sentence sounds like a warning, but the dams do not give way; water spills over them. The text asks for caution, not removal."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Beaver dams can soften floods, but less so once their ponds have filled."}], feedback: "This keeps both the benefit and the limit that “Yet” introduces."}
+    explanation: [{type: paragraph, text: "The text grants what the dams do and then sets a condition on it: the ponds need spare room. The closing sentence repeats that condition as a caution to planners."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A school district gave every pupil a free city bus pass in the hope of cutting lateness. Lateness hardly changed, since most latecomers lived close enough to walk. What did change came after the last bell. Attendance at clubs rose, chiefly among pupils from the far edge of the district, who until then had had to leave at once to catch the only free school bus home. Whether that gain repays the cost of the passes is something the attendance figures cannot say."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The passes did little for lateness but raised club attendance evenly."}], feedback: "Both halves seem to match, but the rise came “chiefly” among pupils from the far edge of the district."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The passes did little for lateness but helped far-off pupils join clubs."}], feedback: "This gives both results and keeps the gain where the text puts it, “chiefly” among pupils who live far away."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The passes proved worth their cost even though lateness hardly changed."}], feedback: "A welcome side effect invites this verdict, but the last sentence says the figures cannot settle it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The pupils who came late to school mostly lived near enough to walk there."}], feedback: "This is why lateness did not change, a detail on the way to the larger result."}
+    explanation: [{type: paragraph, text: "The passes missed their aim and did something else for one group in particular. The text stops short of judging whether that was worth the money."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The envelope arrived two days after her brother died. Solveig knows more or less what is in it, for he had told her his news by telephone that week and said that he was putting it on paper too. Every other letter he sent her she has reread until the creases gave way. This one she moves from the table to the shelf and back. When a friend offers to sit with her while she opens it, she answers that there is no hurry: a letter can be new only once, and he will not be sending another."}]
+    stem: [{type: paragraph, text: "According to the text, why has Solveig left the envelope sealed?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "She wants to keep in reserve something from him that she has not read."}], feedback: "Once opened, the letter stops being new, and no other will follow it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "She has already heard his news and expects the letter to add nothing."}], feedback: "She does know the news, but someone who expected nothing from the letter would not guard its newness."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "She is waiting until she feels strong enough to face what he wrote."}], feedback: "The friend’s offer treats opening it as an ordeal. Her answer is about the letter being new only once, not about her strength."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "She fears that it holds worse news than he would give by telephone."}], feedback: "Unopened mail after a death can suggest dread, but she knows what he had to tell, and her answer speaks of newness, not fear."}
+    explanation: [{type: paragraph, text: "Her reply gives the reason indirectly. She can read it for the first time only once, and it is the last first reading of his words that she will have."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
