@@ -9,10 +9,10 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: A dental receptionist is about to paste this draft for one patient into a public chatbot to smooth the wording. The practice has no agreement on what the chatbot keeps.}
+  - {type: paragraph, text: This draft for one patient is about to go into a public chatbot to have its wording smoothed. The dental practice has no agreement on what the chatbot keeps.}
   - type: list
     style: ordered
-    items: ['Hello, we look forward to seeing you next week.', Please take your blood thinner as usual before the extraction., Our front door has moved to Mill Lane., We take card payments at the desk.]
+    items: ['Hello, we look forward to seeing you next week.', Please take your blood thinner as usual before the extraction., Our front door has moved to Orchard Road., We take card payments at the desk.]
   stem:
   - {type: paragraph, text: 'Which line should come out before the draft is pasted?'}
   answer:
@@ -93,7 +93,7 @@ items:
     lo: [1.4.A]
     code: 1.B
   passage:
-  - {type: paragraph, text: A cinema’s website chatbot answers visitors’ questions. The manager checks what it can read and what its instructions tell it to withhold.}
+  - {type: paragraph, text: Visitors to a cinema’s website can question a chatbot. The manager checks what it can read and what its instructions tell it to withhold.}
   - type: table
     columns: [Data, Can read it, Told to withhold]
     rows:
@@ -139,7 +139,7 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A sailing club’s treasurer gets a video call from the chair, who asks for money to go to a new account today. Face and voice match. The chair’s phone was stolen on Monday and is still missing. In spring the two agreed a secret word and wrote it nowhere.'}
+  - {type: paragraph, text: 'On a video call, the chair of a sailing club asks the treasurer to send money to a new account today. Face and voice match. The chair’s phone was stolen on Monday and is still missing. In spring the two agreed a secret word and wrote it nowhere.'}
   stem:
   - {type: paragraph, text: 'What should the treasurer rely on to check who is calling?'}
   answer:
@@ -180,7 +180,7 @@ items:
     lo: [1.4.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A butcher’s assistant takes a video call from “the owner”, who asks for the safe code. Face and voice look right. The owner, who posts many short videos online, later says they made no call.'}
+  - {type: paragraph, text: 'On a video call “the owner” of a butcher’s asks an assistant for the safe code. Face and voice look right. The real owner, who posts many short videos online, later says they made no call.'}
   stem:
   - {type: paragraph, text: 'How was the call most likely made?'}
   answer:
@@ -222,7 +222,7 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A shop manager’s accounts can each be reached by phone, as below.'}
+  - {type: paragraph, text: Here is how each of a plumber’s accounts can be reached by phone.}
   - type: table
     columns: [Account, To get in by phone]
     rows:
@@ -268,7 +268,7 @@ items:
     lo: [1.4.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: An AI assistant states four things about a town library. None of them is true today.}
+  - {type: paragraph, text: Four things an AI assistant says about a town library are not true today.}
   - type: table
     columns: [Claim, Where it appears, 'Once true?']
     rows:
@@ -315,14 +315,14 @@ items:
   est_seconds: 65
   tags:
     lo: [1.4.A]
-    code: 1.B
+    code: 3.C
   passage:
-  - {type: paragraph, text: 'A user who does not work for a town pool pastes code copied from its booking site into a coding assistant, then asks:'}
+  - {type: paragraph, text: 'The developer of a town pool’s booking site pastes its code into a coding assistant the pool pays for, then asks:'}
   - type: list
     style: ordered
-    items: [“List the weak spots in this code.”, '“Which of them would show other people’s bookings?”', '“Why does that one happen?”']
+    items: [“List the weak spots in this code.”, '“Which of them would show other people’s bookings?”', '“How do I close that one?”']
   stem:
-  - {type: paragraph, text: 'What is the assistant being used for?'}
+  - {type: paragraph, text: 'What should the manager who reads this log make of it?'}
   answer:
     kind: choice
     order: shuffle
@@ -330,28 +330,28 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Writing malware to run on the pool’s site}
-      feedback: No request asks for any program to be written.
+      - {type: paragraph, text: 'An attack: someone is hunting for a way into the site'}
+      feedback: The person asking is responsible for the site and wants the flaw closed.
       trap: wrong-use
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Reworking malware so that it goes unnoticed}
-      feedback: No malware appears, and nothing is being changed.
+      - {type: paragraph, text: 'Malware: a program to run on the site is being written'}
+      feedback: No request asks for a program to be written.
       trap: wrong-use
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Gathering public facts about the pool’s staff}
-      feedback: The questions are about code, not people.
+      - {type: paragraph, text: 'A leak: customers’ bookings have been given to the tool'}
+      feedback: Code was pasted, not anyone’s bookings.
       trap: wrong-use
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Finding flaws in another organization’s code}
-      feedback: Each request looks for a weakness in the pasted code and what it would expose.
+      - {type: paragraph, text: 'Ordinary work: the developer is checking their own code'}
+      feedback: The code is the pool’s, the tool is one it chose, and the last request asks how to close the flaw.
   explanation:
-  - {type: paragraph, text: AI coding assistants can point out weaknesses quickly. The same help serves a developer fixing their own code and an outsider looking for a way in.}
+  - {type: paragraph, text: AI coding assistants find weaknesses quickly. An adversary uses that against other people’s code; here the same help is defending the developer’s own.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s09
@@ -362,7 +362,7 @@ items:
     lo: [1.4.A]
     code: 1.B
   passage:
-  - {type: paragraph, text: A clinic’s scanner caught a malicious program on Monday. On Friday a version that does the same job passes the scan. Investigators obtain the attacker’s chat with an AI coding assistant from the days between.}
+  - {type: paragraph, text: On Monday a clinic’s scanner caught a malicious program. On Friday a version that does the same job passes the scan. Investigators obtain the attacker’s chat with an AI coding assistant from the days between.}
   stem:
   - {type: paragraph, text: 'What did the assistant most likely help with?'}
   answer:
@@ -403,7 +403,7 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A museum volunteer asks a chatbot whether a spray is safe to use near old photographs. It says yes, confidently. The volunteer can check against:'}
+  - {type: paragraph, text: 'Is this spray safe to use near old photographs? A chatbot tells a museum volunteer yes, confidently. The volunteer can check against:'}
   - type: list
     style: ordered
     items: [A second chatbot’s answer to the same question, A much-liked post on a hobby forum, A conservation institute’s published guidance, The AI summary above a page of search results]

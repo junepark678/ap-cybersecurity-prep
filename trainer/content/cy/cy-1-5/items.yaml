@@ -9,7 +9,7 @@ items:
     lo: [1.5.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: An AI tool examining a college’s timetable app reports a flaw that lets one student change another’s classes. It also writes a code change that it says will close the flaw.}
+  - {type: paragraph, text: 'While examining a college’s timetable app, an AI tool reports a flaw that lets one student change another’s classes. It also writes a code change that it says will close the flaw.'}
   stem:
   - {type: paragraph, text: 'Who should review that change before it is applied?'}
   answer:
@@ -50,7 +50,7 @@ items:
     lo: [1.5.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'An AI tool looked over a youth club’s file server and suggested three firewall changes. Coaches on the sports hall network, 10.61.20.0/24, save training plans to a shared folder on the server daily. The office network is 10.61.10.0/24.'}
+  - {type: paragraph, text: 'Three firewall changes for a youth club’s file server come from an AI tool. Coaches on the sports hall network, 10.61.20.0/24, save training plans to a shared folder on the server daily. The office network is 10.61.10.0/24.'}
   - type: list
     style: ordered
     items: [Block unencrypted remote login (Telnet) from every address, Allow file sharing from 10.61.10.0/24 and block it from elsewhere, 'Turn off unencrypted HTTP on the server’s web page, leaving HTTPS on']
@@ -78,7 +78,7 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Apply the three as written, since the tool read the current settings'}
+      - {type: paragraph, text: Apply the three changes just as the tool wrote them}
       feedback: Settings do not say who needs what. That is why a technician checks suggestions before they take effect.
       trap: takes-it-on-trust
   explanation:
@@ -93,7 +93,7 @@ items:
     lo: [1.5.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'An AI monitoring tool at a clinic sees one sign on four devices: patient files going to an unknown address. The clinic is choosing which of them the tool may cut off without asking anyone.'}
+  - {type: paragraph, text: 'Patient files are going to an unknown address from four devices at a clinic. An AI monitoring tool sees the same sign on each, and the clinic is choosing which of them it may cut off without asking anyone.'}
   - type: table
     columns: [Device, Needed this morning for]
     rows:
@@ -195,7 +195,7 @@ items:
     lo: [1.5.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: An AI tool hands a small office four pieces of output.}
+  - {type: paragraph, text: 'Four pieces of output from an AI tool at a small office:'}
   - type: list
     style: ordered
     items: [“Turn off remote login on the office router.”, “Change line 14 so the form limits how much text it accepts.”, “Alert when one account fails 10 sign-ins in a minute.”, '“Last night brought 40 alerts, and two look urgent.”']
@@ -285,7 +285,7 @@ items:
     lo: [1.5.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: A café’s booking app crashes when a booking has no owner. Users should be able to delete their own bookings and no others. An AI tool offers four changes.}
+  - {type: paragraph, text: Bookings with no owner crash a café’s app. Users should be able to delete their own bookings and no others. An AI tool offers four changes.}
   - {type: code, text: "now:\n  if owner_of(b)[\"id\"] == me:\n    delete(b)\n1:\n  delete(b)\n2:\n  if owner_of(b) and owner_of(b)[\"id\"] == me:\n    delete(b)\n3:\n  if not owner_of(b) or owner_of(b)[\"id\"] == me:\n    delete(b)\n4:\n  if owner_of(b):\n    delete(b)"}
   stem:
   - {type: paragraph, text: 'Which change should the programmer accept?'}
@@ -369,7 +369,7 @@ items:
     lo: [1.5.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: A shop’s AI monitoring tool made these entries overnight.}
+  - {type: paragraph, text: 'Overnight entries from an AI monitoring tool at a bowling alley:'}
   - type: table
     columns: [Finding, What the tool did]
     rows:
@@ -461,7 +461,7 @@ items:
     lo: [1.5.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'An AI tool summarizes an incident:'}
+  - {type: paragraph, text: 'An incident summary written by an AI tool, followed by the log behind it:'}
   - type: list
     style: ordered
     items: [Three sign-ins for karai failed from 10.61.8.50., The next try from that address succeeded., The tool then blocked that address., The block ended the intruder’s access.]

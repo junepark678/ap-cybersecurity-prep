@@ -9,7 +9,7 @@ items:
     lo: [2.1.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A text reaches the staff of a riding stable: “I’m running the first-aid course again. Three places are left at the reduced price. Reply with your staff ID number to hold one.”'}
+  - {type: paragraph, text: “I’m running the first-aid course again. Three places are left at the reduced price. Reply with your staff ID number to hold one.” This text reaches the staff of a riding stable.}
   stem:
   - {type: paragraph, text: 'Which tactic is the sender mainly using?'}
   answer:
@@ -96,7 +96,7 @@ items:
     lo: [2.1.F]
     code: 2.A
   passage:
-  - {type: paragraph, text: A real estate office lists its security controls for an insurer. A new hire has labeled each one with a type and a function.}
+  - {type: paragraph, text: 'For an insurer, a real estate office lists its security controls. A new hire has labeled each one with a type and a function.'}
   - type: list
     style: ordered
     items: ['Monthly check of who holds door badges: technical, detective', 'Camera over the front entrance: physical, preventative', 'Fix installed for a flaw found in the router: technical, corrective', 'Encryption on the office laptops: managerial, preventative']
@@ -141,7 +141,7 @@ items:
     lo: [2.1.D]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A crew that lives by fraud, and has skilled members, has picked an arts festival. The festival compares two flaws.'}
+  - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud, with skilled members, has picked it. The festival compares two flaws.'}
   - type: table
     columns: [Flaw in, To exploit it, Lets them change]
     rows:
@@ -233,7 +233,7 @@ items:
     lo: [2.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: A parts supplier records two attacks.}
+  - {type: paragraph, text: 'Two attacks on a parts supplier:'}
   - type: list
     style: ordered
     items: ['A teenager ran a tool copied from a video, broke the order page and bragged about it online.', A criminal network working across borders locked the servers for ransom and sold stolen designs.]
@@ -278,7 +278,7 @@ items:
     lo: [2.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: A water company reports two incidents.}
+  - {type: paragraph, text: 'Two incidents at a water company:'}
   - type: list
     style: ordered
     items: [A group angry about new prices puts slogans on the company’s home page. Water supply is untouched., 'A second group, driven by a political cause, tries to seize the pump controls and cut off the town.']
@@ -368,7 +368,7 @@ items:
     lo: [2.1.D]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A tennis club’s public notice page has a flaw, and the steps for using it are posted online. Pranksters often deface club pages for fun. Undoing the damage means retyping two notices, a ten-minute job.'}
+  - {type: paragraph, text: 'Steps for using a flaw in a tennis club’s public notice page are posted online. Pranksters often deface club pages for fun. Undoing the damage means retyping two notices, a ten-minute job.'}
   stem:
   - {type: paragraph, text: 'Which rating do these facts support?'}
   answer:
@@ -410,7 +410,7 @@ items:
     lo: [2.1.E]
     code: 2.C
   passage:
-  - {type: paragraph, text: A sports club weighs two risks.}
+  - {type: paragraph, text: Two risks are on a sports club’s agenda.}
   - type: list
     style: ordered
     items: ['A scratched lobby screen: about $50 of loss a year. The one fix is a cover costing $900 a year.', 'Theft of card numbers from its raffle page: about $6,000 a year. The raffle raises $400 a year, no control the club can afford lowers the figure much, and no insurer will cover it.']
@@ -455,7 +455,7 @@ items:
     lo: [2.1.F]
     code: 2.A
   passage:
-  - {type: paragraph, text: A shop owner is sorting controls for a staff handout.}
+  - {type: paragraph, text: 'For a staff handout, the owner of a wine bar is sorting controls.'}
   stem:
   - {type: paragraph, text: 'Which control is both physical and preventative?'}
   answer:
@@ -465,13 +465,13 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: A camera covering the shop door}
+      - {type: paragraph, text: A camera covering the front door}
       feedback: It is physical, but the course files cameras as detective.
       trap: type-for-function
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A firewall on the shop’s router}
+      - {type: paragraph, text: A firewall on the office router}
       feedback: It prevents, but it is a technical control.
       trap: type-for-function
     - id: c
@@ -483,7 +483,7 @@ items:
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Bollards in front of the shop door}
+      - {type: paragraph, text: Bollards in front of the front door}
       feedback: They are solid objects that stop a vehicle from reaching the door.
   explanation:
   - {type: paragraph, text: 'Both labels must fit: what the control is made of, and whether it stops, spots or puts right.'}
@@ -497,7 +497,7 @@ items:
     lo: [2.1.G]
     code: 2.B
   passage:
-  - {type: paragraph, text: A charity’s records room has a lock on the door and a locked cabinet inside. A volunteer who had been given both keys read private files for three weeks before anyone noticed.}
+  - {type: paragraph, text: Private files in a charity’s records room were read for three weeks before anyone noticed. The reader was a volunteer who had been given keys to both the door and the locked cabinet inside.}
   stem:
   - {type: paragraph, text: 'Which addition fills the gap this shows?'}
   answer:

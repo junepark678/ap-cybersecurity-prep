@@ -92,7 +92,7 @@ items:
     lo: [2.3.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A water testing lab’s sample room has a card reader. Footage shows staff often holding the door for whoever is behind them, including a visitor with no badge.'}
+  - {type: paragraph, text: 'Footage from a water testing lab shows staff often holding the sample room door for whoever is behind them, including a visitor with no badge. The door has a card reader.'}
   stem:
   - {type: paragraph, text: 'Which change best stops a second person getting through on one badge?'}
   answer:
@@ -142,7 +142,7 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Keep things as they are, since the generator outlasts the cut'}
+      - {type: paragraph, text: Keep the present setup and rely on the generator}
       feedback: The battery is empty after 10 minutes and the generator may take 15, which can leave the server off for 5.
       trap: power-kit
     - id: b
@@ -174,7 +174,7 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A delivery firm lost three things this year: a laptop left on a café table, a tablet left on a van seat and a phone left on a customer’s counter.'}
+  - {type: paragraph, text: 'Gone this year from a delivery firm: a laptop left on a café table, a tablet left on a van seat and a phone left on a customer’s counter.'}
   stem:
   - {type: paragraph, text: 'Which training topic answers all three?'}
   answer:
@@ -258,7 +258,7 @@ items:
     lo: [2.3.A]
     code: 2.D
   passage:
-  - {type: paragraph, text: A night cleaner reports that names and account numbers can be read from papers left on office desks.}
+  - {type: paragraph, text: '“I can read names and account numbers off the papers on your desks,” a night cleaner tells the office manager.'}
   stem:
   - {type: paragraph, text: 'Which line should the workstation policy gain?'}
   answer:
@@ -422,7 +422,7 @@ items:
     lo: [2.3.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A clinic has $1,000. Its rule is to close the most severe weaknesses first, using fixes that work.'}
+  - {type: paragraph, text: 'Budget at a clinic: $1,000. Its rule is to close the most severe weaknesses first, using fixes that work.'}
   - type: table
     columns: [Fix, Cost, Weakness and rating]
     rows:

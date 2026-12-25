@@ -9,7 +9,7 @@ items:
     lo: [2.2.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A dance studio’s log shows Farah Qureshi’s badge opening the back door at 23:40. Farah was at home, and the badge was on their key ring all evening.'}
+  - {type: paragraph, text: 'At 23:40, a dance studio’s log shows, Farah Qureshi’s badge opened the back door. Farah was at home, and the badge was on their key ring all evening.'}
   stem:
   - {type: paragraph, text: 'Which attack best explains the entry?'}
   answer:
@@ -172,7 +172,7 @@ items:
     lo: [2.2.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A rival learns a salon’s supplier prices from torn sheets in its outside bin, and its door code by filming the keypad from a parked car.'}
+  - {type: paragraph, text: Torn sheets in a salon’s outside bin give a rival its supplier prices. Filming the keypad from a parked car gives them the door code.}
   stem:
   - {type: paragraph, text: 'Which two attacks are these, in that order?'}
   answer:
@@ -258,7 +258,7 @@ items:
     lo: [2.2.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A visitor to a garden center photographs a list of members’ addresses left on the counter, puts it back where it was and leaves.'}
+  - {type: paragraph, text: 'On the counter of a garden center lies a list of members’ addresses. A visitor photographs it, puts it back and leaves.'}
   stem:
   - {type: paragraph, text: 'Which form of compromise is this?'}
   answer:
@@ -297,7 +297,7 @@ items:
     lo: [2.2.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: A records office’s fuse box stands open beside the road where delivery trucks back up. A truck could clip it and cut the office’s power.}
+  - {type: paragraph, text: 'Beside the road where delivery trucks back up, a records office’s fuse box stands open. A truck could clip it and cut the office’s power.'}
   stem:
   - {type: paragraph, text: 'Which of these is the vulnerability?'}
   answer:
@@ -336,7 +336,7 @@ items:
     lo: [2.2.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'An intruder at an accountant’s office switches off one breaker. Staff laptops still show full Wi-Fi, but the shared files will not open. The card reader still takes payments.'}
+  - {type: paragraph, text: 'One breaker has been switched off by an intruder at an accountant’s. Staff laptops still show full Wi-Fi, but the shared files will not open. The card reader still takes payments.'}
   - type: table
     columns: [Breaker, Feeds]
     rows:
@@ -382,7 +382,7 @@ items:
     lo: [2.2.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: A walk round a hired hall during a public event finds four things.}
+  - {type: paragraph, text: 'During a public event, a walk round the hired hall finds four things.'}
   - type: table
     columns: [Finding, What and where]
     rows:

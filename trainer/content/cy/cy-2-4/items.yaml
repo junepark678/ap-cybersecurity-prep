@@ -88,7 +88,7 @@ items:
     lo: [2.4.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'A bike shop keeps losing small parts. The owner wants footage showing who carries stock out through the one public exit, from a camera that is hard to tamper with.'}
+  - {type: paragraph, text: 'Small parts keep going missing from a bike shop. The owner wants footage showing who carries stock out through the one public exit, from a camera that is hard to tamper with.'}
   - type: table
     columns: [Position, Where it sits and looks]
     rows:
@@ -227,7 +227,7 @@ items:
     lo: [2.4.A]
     code: 3.A
   passage:
-  - {type: paragraph, text: A worker at a florist’s sees a stranger opening boxes in the staff-only stockroom.}
+  - {type: paragraph, text: 'In a florist’s staff-only stockroom, a worker comes across a stranger opening boxes.'}
   stem:
   - {type: paragraph, text: 'What should the worker do?'}
   answer:
@@ -267,7 +267,7 @@ items:
     lo: [2.4.A]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'A medicine store is locked and empty at night, and the one guard spends most of the night in another building.'}
+  - {type: paragraph, text: 'At night a medicine store is locked and empty, and the one guard spends most of the night in another building.'}
   stem:
   - {type: paragraph, text: 'Which fitting would tell the guard that someone is inside?'}
   answer:
@@ -308,7 +308,7 @@ items:
     lo: [2.4.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A records room has three ways in: the office door, a hatch from the loading area and a door to the rear stairs. The plan puts an access control vestibule at the office door and a lock on the stairs door.'}
+  - {type: paragraph, text: 'Three ways lead into a records room: the office door, a hatch from the loading area and a door to the rear stairs. The plan puts an access control vestibule at the office door and a lock on the stairs door.'}
   stem:
   - {type: paragraph, text: 'What has the plan left out?'}
   answer:
@@ -347,7 +347,7 @@ items:
     lo: [2.4.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: An office has money for one motion sensor. It should protect something sensitive without raising false alarms overnight.}
+  - {type: paragraph, text: 'With money for one motion sensor, an office wants to protect something sensitive without raising false alarms overnight.'}
   - type: table
     columns: [Room, Contents and night use]
     rows:
@@ -399,7 +399,7 @@ items:
     rows:
     - ['1', a cat walking along a shelf]
     - ['2', a blind moving in a draft]
-    - ['3', 'a second person, not booked in']
+    - ['3', a person nobody booked in]
     - ['4', the cleaner mopping the floor]
   stem:
   - {type: paragraph, text: 'Which alert needs a response now?'}
@@ -442,7 +442,7 @@ items:
     lo: [2.4.C]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A laptop vanished from a studio office between 13:10 and 13:20. A yard camera shows a laptop bag being carried off at 13:16, and the yard is reached through the store room.'}
+  - {type: paragraph, text: 'Between 13:10 and 13:20 a laptop vanished from a studio office. A yard camera shows a laptop bag being carried off at 13:16, and the yard is reached through the store room.'}
   - type: log
     rows:
     - {n: 1, text: '13:02 store-door  badge=sberg'}

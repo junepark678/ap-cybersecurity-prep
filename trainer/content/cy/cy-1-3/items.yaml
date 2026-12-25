@@ -49,7 +49,7 @@ items:
     lo: [1.3.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: A museum’s IT worker keeps a list of the access points they installed. A scan turns up these four.}
+  - {type: paragraph, text: 'Four access points show up in a scan at a museum, where the IT worker keeps a list of the ones they installed.'}
   - type: table
     columns: [Entry, Network name, Strongest at, On the list]
     rows:
@@ -97,7 +97,7 @@ items:
     lo: [1.3.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A ferry passenger joins a Wi-Fi network with no encryption. The sites use HTTPS, but the phone sends name lookups unencrypted and has no VPN. Someone nearby is capturing the traffic, and the passenger wants their gambling debts kept private.'}
+  - {type: paragraph, text: 'On a ferry, a passenger joins Wi-Fi with no encryption. The sites use HTTPS, but the phone sends name lookups unencrypted and has no VPN. Someone nearby is capturing the traffic, and the passenger wants their gambling debts kept private.'}
   stem:
   - {type: paragraph, text: 'Which visit would tell that person about the debts?'}
   answer:
@@ -137,7 +137,7 @@ items:
     lo: [1.3.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A former customer of a garden center bought a ready-made attack kit online and aimed it at the center’s booking page. When a new filter began blocking it, they rewrote part of the kit so that it got through again. Then they sent a message: pay, and it stops.'}
+  - {type: paragraph, text: 'Investigators trace an attack on a garden center’s booking page to a former customer, who had bought a ready-made kit online. When a new filter began blocking it, they rewrote part of the kit so that it got through again. Then they sent a message: pay, and it stops.'}
   stem:
   - {type: paragraph, text: 'How should this adversary be classified?'}
   answer:
@@ -263,7 +263,7 @@ items:
     lo: [1.3.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: A café owner collects four complaints.}
+  - {type: paragraph, text: Four complaints reach a café owner.}
   - type: list
     style: ordered
     items: ['One old laptop drops its Wi-Fi in the far storeroom, where the signal is weak.', 'The till, the laptop and the wired phone all lose the internet for an hour.', Every Wi-Fi device drops while a certain van is parked outside; the wired till keeps working., A phone lists a second network with the café’s name that the owner did not set up.]
@@ -307,7 +307,7 @@ items:
     lo: [1.3.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A guest joins a network named like the guesthouse’s Wi-Fi. A page says “Sign in with your email to continue”, and they type their email address and password. Each site they visit afterward uses HTTPS. The network turns out to be an evil twin.'}
+  - {type: paragraph, text: 'At a guesthouse, a guest joins a network named like the house Wi-Fi. A page says “Sign in with your email to continue”, and they type their email address and password. Each site they visit afterward uses HTTPS. The network turns out to be an evil twin.'}
   stem:
   - {type: paragraph, text: 'What does its operator now hold?'}
   answer:
@@ -347,7 +347,7 @@ items:
     lo: [1.3.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A sign at a hostel desk reads “Guest Wi-Fi: HarborHostel_5”. A traveler’s phone lists several networks with similar names.'}
+  - {type: paragraph, text: '“Guest Wi-Fi: HarborHostel_5,” reads the sign at a hostel desk. A traveler’s phone lists several networks with similar names.'}
   stem:
   - {type: paragraph, text: 'Which one should the traveler join?'}
   answer:
@@ -386,7 +386,7 @@ items:
     lo: [1.3.C]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A worker’s laptop on train Wi-Fi has a company VPN set to carry the work app and nothing else. In an ordinary browser, which sends lookups unencrypted, the worker then looks up a health website.'}
+  - {type: paragraph, text: 'On a train, a worker’s laptop uses a company VPN set to carry the work app and nothing else. In an ordinary browser, which sends lookups unencrypted, the worker then looks up a health website.'}
   stem:
   - {type: paragraph, text: 'Who can see that this site was looked up?'}
   answer:
@@ -427,7 +427,7 @@ items:
     lo: [1.3.C]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A sales rep on open station Wi-Fi has two tasks: update a work file and book a fertility clinic. A company rule sends work files through the company VPN, which logs each site. The rep wants the booking kept from the employer and has a paid VPN that they trust.'}
+  - {type: paragraph, text: 'Station Wi-Fi with no encryption. A sales rep on it has two tasks: update a work file and book a fertility clinic. A company rule sends work files through the company VPN, which logs each site. The rep wants the booking kept from the employer and has a paid VPN that they trust.'}
   stem:
   - {type: paragraph, text: 'Which plan fits?'}
   answer:

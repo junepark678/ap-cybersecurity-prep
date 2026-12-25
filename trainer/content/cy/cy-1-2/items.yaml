@@ -9,7 +9,7 @@ items:
     lo: [1.2.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A community center’s rule says a passphrase may use no word drawn from the owner’s own life. Its bookings clerk has a dog named Biscuit, lives on Juniper Street, grows dahlias and goes kayaking on weekends.'}
+  - {type: paragraph, text: 'Passphrase rule at a community center: no word drawn from the owner’s own life. The bookings clerk has a dog named Biscuit, lives on Juniper Street, grows dahlias and goes kayaking on weekends.'}
   stem:
   - {type: paragraph, text: 'Which new passphrase follows the rule?'}
   answer:
@@ -49,7 +49,7 @@ items:
     lo: [1.2.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A bookshop’s sign-in log for one day. Staff work from 09:00 to 18:00 on shop devices, which appear by name.'}
+  - {type: paragraph, text: 'One day’s sign-in log from a bookshop. Staff work from 09:00 to 18:00 on shop devices, which appear by name.'}
   - type: log
     rows:
     - {n: 1, text: '09:02:11 FAIL user=mosei from=office-ws'}
@@ -103,7 +103,7 @@ items:
     lo: [1.2.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A swim coach’s public posts mention their dog Pickle, their own wedding in 2014, a neighbor’s cat called Rosie, a pool that opened in 1987, a café called Biscuit tried last week and a late bus on route 58.'}
+  - {type: paragraph, text: 'Public posts by a swim coach mention their dog Pickle, their own wedding in 2014, a neighbor’s cat called Rosie, a pool that opened in 1987, a café called Biscuit tried last week and a late bus on route 58.'}
   stem:
   - {type: paragraph, text: 'Which guess best fits the way people usually build a password?'}
   answer:
@@ -184,7 +184,7 @@ items:
     lo: [1.2.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: A pet store’s system reports 40 failed sign-ins on one account within a minute.}
+  - {type: paragraph, text: 'Within a single minute, a pet store’s system reports 40 failed sign-ins on one account.'}
   stem:
   - {type: paragraph, text: 'Which added fact would most support that someone is guessing the password?'}
   answer:
@@ -271,7 +271,7 @@ items:
     lo: [1.2.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: A cinema’s sign-in log for one evening. Staff devices appear by name.}
+  - {type: paragraph, text: 'One evening’s sign-in log at a cinema, where staff devices appear by name.'}
   - type: log
     rows:
     - {n: 1, text: '22:10:01 FAIL user=mosei from=10.61.7.20'}
@@ -322,7 +322,7 @@ items:
     lo: [1.2.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A tutor has thirty online accounts and uses one password for all of them, saying that nobody could remember thirty.'}
+  - {type: paragraph, text: '“Nobody could remember thirty passwords,” says a tutor, who uses one for all thirty online accounts.'}
   stem:
   - {type: paragraph, text: 'Which change fits that problem best?'}
   answer:
@@ -362,7 +362,7 @@ items:
     lo: [1.2.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: An old leak shows that a hardware store worker used shop-Mar26! and later shop-Jun26!. The worker replaces the password every three months and has done so twice since the June one.}
+  - {type: paragraph, text: 'Leaked passwords: shop-Mar26! and, later, shop-Jun26!. The hardware store worker who used them changes it every three months and has done so twice since the June one.'}
   stem:
   - {type: paragraph, text: 'Which guess would an adversary do well to try first?'}
   answer:
@@ -403,7 +403,7 @@ items:
     lo: [1.2.C]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A gym manager uses one password for four accounts, and it has just leaked.'}
+  - {type: paragraph, text: The one password a gym manager uses for four accounts has just leaked.}
   - type: table
     columns: [Account, Sign-in code goes to]
     rows:
@@ -450,7 +450,7 @@ items:
     lo: [1.2.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A restaurant’s rule: 12 or more characters, nothing from your own life, and a separate password per account. The chef’s dog is Rosie, the host grew up on Mill Lane, the baker loves dahlias and a waiter’s daughter is Ivy.'}
+  - {type: paragraph, text: 'Password rule at a restaurant: 12 or more characters, nothing from your own life, and a separate one per account. The chef’s dog is Rosie, the host grew up on Mill Lane, the baker loves dahlias and a waiter’s daughter is Ivy.'}
   - type: table
     columns: [Who, Password]
     rows:

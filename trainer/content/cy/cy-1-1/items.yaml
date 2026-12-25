@@ -50,7 +50,7 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A florist’s assistant follows a link in a text to a page that looks like the wholesaler’s sign-in. It asks them to confirm who they are with their first school and their pet’s name. They type both, the page says “Service unavailable”, and they close it. Nothing downloads.'}
+  - {type: paragraph, text: 'After following a link in a text, a florist’s assistant lands on what looks like the wholesaler’s sign-in. It asks them to confirm who they are with their first school and their pet’s name. They type both, the page says “Service unavailable”, and they close it. Nothing downloads.'}
   stem:
   - {type: paragraph, text: 'What does whoever runs the page now most likely have?'}
   answer:
@@ -180,7 +180,7 @@ items:
     lo: [1.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A hairdresser pays a supplier from a text without phoning first. Afterward they say, “I usually ring to check, but it said the lower price ended in ten minutes.”'}
+  - {type: paragraph, text: '“I usually ring to check,” says a hairdresser who paid a supplier from a text, “but it said the lower price ended in ten minutes.”'}
   stem:
   - {type: paragraph, text: 'Why did the message work?'}
   answer:
@@ -220,7 +220,7 @@ items:
     lo: [1.1.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: A travel agency has twice paid fake invoices carrying a line such as “Pay within 30 minutes or lose the booking.” The owner wants one office rule that takes the force out of that line.}
+  - {type: paragraph, text: “Pay within 30 minutes or lose the booking.” A travel agency has twice paid fake invoices carrying that line. The owner wants one office rule that takes the force out of it.}
   stem:
   - {type: paragraph, text: 'Which rule does that best?'}
   answer:
@@ -344,7 +344,7 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: A front desk worker at a clinic opens a file from a stranger and clicks ‘Enable content’. Anti-malware then reports a tool that copies passwords saved in the browser.}
+  - {type: paragraph, text: 'Anti-malware at a clinic reports a tool that copies passwords saved in the browser. It came in a file from a stranger, opened by a front desk worker who clicked ‘Enable content’.'}
   - type: table
     columns: [Sign-in, Where the password is kept]
     rows:
@@ -390,7 +390,7 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A caller talks a food bank volunteer into reading out a sign-in code at 14:02. At 14:03 a stranger signs in. At 14:30 the volunteer changes the password. The service signs every device out when a password changes.'}
+  - {type: paragraph, text: 'At 14:02 a caller talks a food bank volunteer into reading out a sign-in code. At 14:03 a stranger signs in. At 14:30 the volunteer changes the password. The service signs every device out when a password changes.'}
   stem:
   - {type: paragraph, text: 'What is still left to do?'}
   answer:
@@ -430,7 +430,7 @@ items:
     lo: [1.1.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A shop worker types their email password into a copy of the sign-in page. The page then asks for the code the real service has just texted. The worker grows doubtful and closes it. The same password opens the shop’s supplier portal, which asks for no code.'}
+  - {type: paragraph, text: 'The sign-in page was a copy. A catering worker typed their email password into it, then grew doubtful and closed it when it asked for the code the real service had just texted. The same password opens the worker’s supplier portal, which asks for no code.'}
   stem:
   - {type: paragraph, text: 'What can whoever runs the page do now?'}
   answer:
