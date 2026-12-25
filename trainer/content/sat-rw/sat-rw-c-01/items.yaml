@@ -2040,7 +2040,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The mechanic told me that my old van would certainly pass its yearly test, and then she added a single ______. She had not been able to see the top of the fuel tank, where rust likes to begin, and no inspector would see it either unless he took the tank out."}]
+  passage: [{type: paragraph, text: "The mechanic told me cheerfully that my old van would certainly pass its yearly test, wiped her hands, and then added a single ______. She had not been able to see the top of the fuel tank, which is where rust on a van of that age likes to begin, and no inspector would see it either unless somebody first took the whole tank out, which is not part of the test."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2058,7 +2058,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "When a new bakery opened by the river, the millers’ guild told the magistrates that its oven was a danger to the whole street, and asked for the fire to be put out. The complaint was a ______. Three older ovens stood closer to timber houses than this one did, and the guild had never objected to any of them. It dropped the matter in the week that the baker agreed to buy his flour from guild mills."}]
+  passage: [{type: paragraph, text: "When a new bakery opened beside the river landing, the millers’ guild hurried to tell the magistrates that its oven was a danger to the whole street, and asked for the fire to be put out. The complaint was a ______. Three older ovens stood closer to timber houses than this one did, and the guild had never objected to any of them. It dropped the matter, without a word of explanation, in the very week that the baker agreed to buy his flour from guild mills."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2094,7 +2094,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The town describes its new pool as open to all, and it is true that the doors are never locked against anyone. An hour’s swim, however, costs what a cleaner earns in half a morning. For a family of five from the flats across the road the price is ______, and their children still swim in the canal."}]
+  passage: [{type: paragraph, text: "The town’s leaflets describe the new pool as open to all, and it is perfectly true that nobody is turned away at the door for who they are or where they come from. An hour’s swim, however, costs what a cleaner earns in half a morning. For a family of five from the flats across the road the price is ______, and their children still swim in the canal."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2112,7 +2112,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one case the council announced in March that it had listened carefully to worries about cost and would excuse pensioners from the new parking charge. The charge itself was not made public until late April, and in March the residents’ letters were all about the library roof."}]
+  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one market town, for instance, the council announced early in March that it had listened very carefully to worries about cost and would therefore excuse all pensioners from its new charge for parking near the market. Nothing about the charge was made public until the last week of April, and the letters that residents sent in during March were almost all about the leaking library roof."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2130,7 +2130,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Our only ground for saying that the two valley villages traded with each other is a single shard, found in the upper one, from a pot made in the lower. The shard is genuine, and the source of its clay is not in doubt. Yet a pot can cross a ridge in a bride’s baggage as easily as in a peddler’s pack. As proof of trade, then, the shard is ______."}]
+  passage: [{type: paragraph, text: "Our only ground for saying that the two valley villages traded with each other is a single shard, found in the upper one, from a pot made in the lower. The shard is genuine, and the source of its clay is not in doubt. Yet a pot can cross a ridge in a bride’s baggage as easily as in a peddler’s pack, and it may have sat for two generations on her family’s shelf before it broke. As proof of trade, then, the shard is ______."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2148,7 +2148,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "At the end of a long staff meeting Delia floated the notion of closing the branch library on Mondays. She said it lightly, watched the faces, and by the second frown had moved on to the matter of the broken radiator. She has been surprised since to hear colleagues say that she wants the Monday closing, and has told two of them that she does not yet know what she thinks."}]
+  passage: [{type: paragraph, text: "Near the end of a long staff meeting, when most of the coffee was gone, Delia floated the notion of closing the branch library on Mondays to save on heating. She said it lightly, watched the faces, and by the second frown had moved on to the matter of the broken radiator. She has been surprised since to hear colleagues say that she wants the Monday closing, and has told two of them that she does not yet know what she thinks."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “floated” most nearly mean?"}]
   answer:
     kind: choice
