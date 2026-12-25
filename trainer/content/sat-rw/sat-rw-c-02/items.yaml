@@ -1734,7 +1734,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "At noon in August our tree-lined streets are several degrees cooler than the bare ones, and those who would plant every road in the city have that figure ready. On still evenings, however, a closed canopy can hold warm air and exhaust down near the pavement, when an open street would be losing both to the sky. Nobody should give up the shade on that account. It is a reason to leave gaps."}]
+  passage: [{type: paragraph, text: "At noon in August our tree-lined streets are several degrees cooler than the bare ones, and those who would plant every road in the city have that figure ready. On still summer evenings, however, a canopy that closes over the whole street can hold warm air and exhaust down near the pavement, when an open street would be losing both to the sky. Nobody should give up the shade on that account. It is a reason to leave gaps."}]
   stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Nobody should give” in the text as a whole?"}]
   answer:
     kind: choice
@@ -1770,7 +1770,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "For a year I thought my colleague’s desk a disgrace. It is a disgrace. Folders slump against folders, and a sandwich has been known to surface. But when the auditor asked for a receipt from June, she reached into the third heap from the left and had it at once, while I, with my labeled drawers, was still reading labels. I shall not be taking up her method. I have merely stopped offering her mine."}]
+  passage: [{type: paragraph, text: "For a year I thought my colleague’s desk a disgrace. It is a disgrace. Folders slump against folders, last year’s calendar props up this year’s, and a sandwich has been known to surface. But when the auditor asked for a receipt from June, she reached into the third heap from the left and had it at once, while I, with my labeled drawers, was still reading labels. I shall not be taking up her method. I have merely stopped offering her mine."}]
   stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
   answer:
     kind: choice
@@ -1788,7 +1788,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Every stall in the old market once weighed with its own stones, and a buyer who suspected a light one had no way to prove it. The town then fixed an iron pound in the market hall, against which any stone could be tried. Cheating did not stop, since a seller can rest a thumb on the pan. But one kind of cheating could now be shown to anybody, and the quarrels that remained were about thumbs."}]
+  passage: [{type: paragraph, text: "Every stall in the old market once weighed with its own stones, and a buyer who suspected a light one had no way to prove it. At last the town fixed an iron pound to a chain in the market hall, against which anyone could try any stone on any day. Cheating did not stop, since a seller can rest a thumb on the pan. But one kind of cheating could now be shown to anybody, and the quarrels that remained were about thumbs."}]
   stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
   answer:
     kind: choice
@@ -1860,7 +1860,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The new lift at the Station Hotel stood empty for a month. Guests looked at the iron cage, looked at the cables and took the stairs. The manager had already posted an engineer’s certificate, to no effect. He now hung a long mirror at the back of the cage and set a velvet bench beneath it. People stepped in to see about their hats, someone shut the gate, and by summer the stairs were quiet."}]
+  passage: [{type: paragraph, text: "The new lift at the Station Hotel stood empty for a month. Guests looked at the iron cage, looked at the cables and took the stairs. The manager had already framed an engineer’s certificate and hung it beside the door, to no effect whatever. He now hung a long mirror at the back of the cage and set a velvet bench beneath it. People stepped in to see about their hats, someone shut the gate, and by summer the stairs were quiet."}]
   stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
   answer:
     kind: choice
@@ -1878,7 +1878,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A fox keeps warm with fur, which holds a layer of still air against the skin. A seal that dives deep cannot rely on that, since the water presses the air out of its coat; it is wrapped in thick fat instead. A newborn seal pup, lying on the ice before it can swim and before it has much fat, wears a woolly white coat for a few weeks and sheds it as the fat builds up."}]
+  passage: [{type: paragraph, text: "On a winter shore a fox keeps warm with its fur, which holds a deep layer of still air against the skin. A seal that dives deep cannot rely on that, since the water presses the air out of its coat; it is wrapped in thick fat instead. A newborn seal pup, lying on the ice before it can swim and before it has much fat, wears a woolly white coat for a few weeks and sheds it as the fat builds up."}]
   stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
   answer:
     kind: choice
@@ -2130,7 +2130,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Eighty years ago the town straightened its stream so that floodwater would hurry past the mill. It did hurry, straight into the cellars of the village below. Engineers are now putting the bends back, to general applause downstream. The owner of the mill asks where the water will go. He has a point. A bend holds back a flood by letting it spread over low ground, and some of the lowest ground is his."}]
+  passage: [{type: paragraph, text: "Eighty years ago the town straightened its stream so that floodwater would hurry past the mill. It did hurry, straight into the cellars of the village below. Engineers are now digging the old bends back into the fields above, to general applause from the people downstream. The owner of the mill asks where the water will go. He has a point. A bend holds back a flood by letting it spread over low ground, and some of the lowest ground is his."}]
   stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
   answer:
     kind: choice
@@ -2148,7 +2148,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "We praise a nurse or a teacher for never letting a bad day show. I have come to have doubts about the praise. A colleague who never shows strain is hard to help, because nobody can tell which week to take the late duty off her hands. Calm of that kind is a gift to the people she serves. It is not always one to the people who work beside her, or to herself."}]
+  passage: [{type: paragraph, text: "We praise a nurse or a teacher for never letting a bad day show. I have come to have doubts about the praise. A colleague who never shows strain is hard to help, because nobody around her can tell which week would be a good one to take the late duty off her hands. Calm of that kind is a gift to the people she serves. It is not always one to the people who work beside her, or to herself."}]
   stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
   answer:
     kind: choice
