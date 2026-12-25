@@ -15,7 +15,7 @@ import './trainer-boundary';
 // is a restart. Only the choice of questions is the test's (`trainer-set-picker.ts`).
 const hex = (bytes: number) => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
-const set = { failure: null as NativeError | null, delay: 0, appends: 0, packDelay: 0, packFails: false };
+const set = { failure: null as NativeError | null, delay: 0, appends: 0, packDelay: 0, packFails: false, packLacks: null as string | null };
 window.trainerSet = set;
 const wait = (ms: number) => ms ? new Promise(done => { setTimeout(done, ms); }) : Promise.resolve();
 
@@ -38,7 +38,8 @@ render(<TrainerHost nav={nav} open={async () => {
   const pack = async (group: string) => {
     await wait(set.packDelay);
     if (set.packFails) throw new Error('refused');
-    return packWithTestItems(index, await loader.pack(group));
+    const pack = packWithTestItems(index, await loader.pack(group));
+    return { ...pack, items: pack.items.filter(({ id }) => id !== set.packLacks) };
   };
   return { index, sets, pack, log, fold: foldLearner, clock: Date.now };
 }} />, document.getElementById('app')!);

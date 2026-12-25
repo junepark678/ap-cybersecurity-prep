@@ -184,6 +184,18 @@ for (const [width, height] of SIZES) {
   });
 }
 
+/** An on-screen keyboard of that height: `over` the page it only shrinks what is seen of the window, beside it the window itself. */
+async function openKeyboard(page: Page, height: number, over: boolean) {
+  await field(page).click();
+  const { width, height: whole } = page.viewportSize()!;
+  if (!over) return page.setViewportSize({ width, height: whole - height });
+  return page.evaluate(covered => {
+    const seen = window.visualViewport!;
+    Object.defineProperty(seen, 'height', { configurable: true, get: () => innerHeight - covered });
+    seen.dispatchEvent(new Event('resize'));
+  }, height);
+}
+
 test('every kind of question can be read and answered at 360x640 with the keyboard open, laid over the page or not', async ({ page, appUrl, shot }) => {
   test.setTimeout(90_000);
   const KEYBOARD = 290;
@@ -191,15 +203,7 @@ test('every kind of question can be read and answered at 360x640 with the keyboa
     for (const [item, answer] of [[NUMERIC, '3/2'], [SAT, '5'], [SHORT, 'password spraying'], [NETWORK_PATH, 'x'], [PLAN_FIGURE, '2'], [UNIT, '4']] as const) {
       await page.setViewportSize({ width: 360, height: 640 });
       await open(page, appUrl, [item]);
-      await field(page).click();
-      if (over) {
-        // A keyboard over the page leaves the window as it is and shrinks only what is seen of it.
-        await page.evaluate(height => {
-          const seen = window.visualViewport!;
-          Object.defineProperty(seen, 'height', { configurable: true, get: () => innerHeight - height });
-          seen.dispatchEvent(new Event('resize'));
-        }, KEYBOARD);
-      } else await page.setViewportSize({ width: 360, height: 640 - KEYBOARD });
+      await openKeyboard(page, KEYBOARD, over);
       const free = 640 - KEYBOARD;
       for (const control of [field(page), check(page)]) {
         const box = await measure(control);
@@ -220,6 +224,32 @@ test('every kind of question can be read and answered at 360x640 with the keyboa
     }
   }
 });
+
+for (const [width, height, keyboard] of [[360, 640, 290], [412, 915, 300]] as const)
+  test(`the keyboard hides neither what can be typed nor the correction at ${width}x${height}`, async ({ page, appUrl, shot }) => {
+    for (const over of [true, false]) for (const item of [NUMERIC, UNIT, PLAN_FIGURE]) {
+      const at = `${item} ${over ? 'over' : 'beside'}`;
+      await page.setViewportSize({ width, height });
+      await open(page, appUrl, [item]);
+      await openKeyboard(page, keyboard, over);
+      const inView = async (selector: string) => {
+        await expect.poll(() => shows(page, selector), `${selector} ${at}`).toBe(1);
+        expect(await shows(page, '.TrainerEntry__field'), `the field ${at}`).toBe(1);
+        const buttons = await measure(check(page));
+        expect(buttons.y + buttons.height, at).toBeLessThanOrEqual(height - keyboard);
+      };
+      await inView('.TrainerEntry__help');
+      await field(page).pressSequentially('1 1/2');
+      await check(page).click();
+      await expect(page.locator('.TrainerEntry .TrainerSet__problem')).toHaveText(setText.notANumber);
+      await inView('.TrainerEntry .TrainerSet__problem');
+      await shot(`correction-${over ? 'over' : 'beside'}-${item}-${width}x${height}`, 'viewport');
+      // Scrolled away, it comes back with the next Check.
+      await page.locator('.TrainerPage').evaluate(element => element.scrollTo({ top: 0, behavior: 'instant' }));
+      await check(page).click();
+      await inView('.TrainerEntry .TrainerSet__problem');
+    }
+  });
 
 test('the wide parts of a question scroll inside their own boxes, and formulas and figures are drawn', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 360, height: 640 });
@@ -319,6 +349,9 @@ test('text that is no number asks for a correction and is not a miss', async ({ 
     await expect(field(page)).toBeEditable();
   }
   await expect(field(page)).toBeFocused();
+  await field(page).fill('1.5000000000000000');
+  await check(page).click();
+  await expect(page.locator('.TrainerEntry [role="status"]')).toHaveText(fill(setText.tooLong, { limit: 16 }));
   expect(await records(page, 'answer')).toEqual([]);
   await field(page).fill(' 6/4 ');
   await expect(field(page)).not.toHaveAttribute('aria-invalid', 'true');
@@ -355,12 +388,52 @@ test('options keep their order and the entry comes back after a reload, and the 
   await expect(field(page)).toHaveValue('password spr');
 });
 
+test('a set with a recent draft can be continued, however old its last answer is', async ({ page, appUrl }) => {
+  await page.clock.install();
+  await open(page, appUrl, [CHOICE, SHORT]);
+  await option(page, 'a').click();
+  await check(page).click();
+  await expect(announcer(page)).toHaveText(setText.right);
+  await page.reload();
+  await page.clock.fastForward('11:30:00');
+  await resume(page);
+  await expect(heading(page, 2)).toBeFocused();
+  await field(page).fill('password spr');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('apcy:trainer:trainer/draft.json'))).toContain('password spr');
+  await page.reload();
+  await page.clock.fastForward('01:00:00');
+  await expect(page.getByRole('button', { name: 'Continue, 1 done' })).toBeVisible();
+  await resume(page);
+  await expect(field(page)).toHaveValue('password spr');
+
+  // Left alone for longer than the 12 hours, it is closed and no longer offered, also on a Start that stays open.
+  await button(page, setText.leave).click();
+  await expect(page.getByRole('button', { name: 'Continue, 1 done' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Continue, 1 done' })).toBeVisible();
+  await page.clock.fastForward('12:01:00');
+  await expect(page.getByRole('button', { name: /^Continue/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Start 5 minutes/ })).toBeVisible();
+  expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'left' })]);
+});
+
+test('focus goes on to the next button when "I don’t know" has been used', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE, SHORT]);
+  await button(page, setText.dontKnow).click();
+  await expect(announcer(page)).toHaveText(setText.notKnown);
+  await expect(next(page)).toBeFocused();
+  await settle(page);
+  await page.keyboard.press('Enter');
+  await expect(heading(page, 2)).toBeFocused();
+});
+
 test('the answer is stored before the verdict, and a double tap or a held Enter records one answer', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE, LONG, SHORT, FORMULA]);
   await page.evaluate(() => { window.trainerSet!.delay = 2500; });
   await option(page, 'b').click();
   await check(page).dblclick();
   await expect(next(page), 'a slow save is named').toHaveText(setText.saving);
+  await expect(button(page, setText.dontKnow)).toHaveAttribute('aria-disabled', 'true');
   await expect(page.locator('.TrainerVerdict')).toHaveCount(0);
   expect(await records(page, 'answer')).toEqual([]);
   await expect(page.locator('.TrainerVerdict')).toBeVisible();
@@ -433,6 +506,7 @@ test('an answer that is not saved says so until a retry succeeds; Next waits and
   await breakStore(page, null);
   await button(page, trainerText.tryAgain).click();
   await expect(notice).toBeEmpty();
+  await expect(next(page), 'focus does not go with the notice').toBeFocused();
   expect(await records(page, 'answer')).toHaveLength(1);
   await settle(page);
   await next(page).click();
@@ -546,6 +620,21 @@ test('a pack that does not load is explained and can be tried again', async ({ p
   await expect(option(page, 'a')).toBeVisible();
 });
 
+test('a question that its pack does not hold is named as missing, and the way out is there', async ({ page, appUrl, shot }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
+  await page.goto(`${appUrl}?ask=${CHOICE}`);
+  await page.evaluate(item => { window.trainerSet!.packLacks = item; }, CHOICE);
+  await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
+  await expect(page.getByText(setText.missing)).toBeVisible();
+  await expect(button(page, trainerText.tryAgain)).toHaveCount(0);
+  await expectFits(page);
+  await shot('missing-360x640', 'viewport');
+  await settle(page);
+  await next(page).click();
+  await expect(page.getByRole('button', { name: /^Start 5 minutes/ })).toBeVisible();
+});
+
 test('a passage stands beside its question on a wide window and scrolls by itself when it is long', async ({ page, appUrl }) => {
   for (const [width, height] of [[960, 540], [1440, 900], [915, 412]] as const) {
     await page.setViewportSize({ width, height });
@@ -592,12 +681,16 @@ test('the button says Finish once the time is up, and the set ends there', async
   await expect(page.getByRole('button', { name: /^Continue/ })).toHaveCount(0);
 });
 
-test('the reason for a question is one short label beside its number', async ({ page, appUrl }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  for (const why of Object.keys(reasonText) as (keyof typeof reasonText)[]) {
+test('the reason for a question is one short label beside its number', async ({ page, appUrl, shot }) => {
+  test.setTimeout(60_000);
+  for (const width of [320, 360, 412]) for (const why of Object.keys(reasonText) as (keyof typeof reasonText)[]) {
+    await page.setViewportSize({ width, height: width === 412 ? 915 : 640 });
     await open(page, appUrl, [CHOICE], why);
+    // The longest heading a set of 20 minutes comes to.
+    await heading(page, 1).evaluate(title => { title.firstChild!.textContent = 'Question 20'; });
     await expect(page.locator('.TrainerPage__trailing')).toContainText(reasonText[why]);
-    expect((await measure(page.locator('.TrainerPage__header'))).height, why).toBeLessThan(70);
+    expect((await measure(page.locator('.TrainerPage__header'))).height, `${why} at ${width}`).toBeLessThan(70);
+    if (width !== 320 && why === 'retry') await shot(`reason-${width}`, 'viewport');
     await expectFits(page);
   }
 });

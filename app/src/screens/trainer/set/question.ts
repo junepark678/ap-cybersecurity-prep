@@ -1,3 +1,6 @@
+import { fill } from '../../../text/trainer';
+import { setText } from '../../../text/trainer-set';
+import { PLAIN_LIMIT } from '../../../trainer/grade';
 import { fnv1a } from '../../../trainer/hash';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 
@@ -36,6 +39,13 @@ export function createItems(index: TrainerIndex, pack: (group: string) => Promis
       loaded.set(id, await pack(id));
     },
   };
+}
+
+/** What to correct in an entry that was not taken as a number. */
+export function numberProblem(entry: 'plain' | 'sat', text: string): string {
+  const number = text.replace(/\u2212/g, '-');
+  const limit = entry === 'plain' ? PLAIN_LIMIT : number.startsWith('-') ? 6 : 5;
+  return number.length > limit && /^-?(?:\d+\.?\d*|\.\d+|\d+\/\d+)$/.test(number) ? fill(setText.tooLong, { limit }) : setText.notANumber;
 }
 
 /** The key as the shortcuts read it. While a Korean layout is on, a letter is known only by its physical key. */

@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import type { TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
-import { createItems, optionOrder, shortcut } from './question';
+import { setText } from '../../../text/trainer-set';
+import { createItems, numberProblem, optionOrder, shortcut } from './question';
 
 const registry: Record<string, unknown> = {};
 for (const file of ['index', 'packs/cy-u1', 'packs/cy-u3'])
@@ -53,6 +54,15 @@ describe('the questions at hand', () => {
     await items.load(pick);
     expect(items.ready({ ...pick, rev: 9 })).toBeNull();
   });
+});
+
+it('says of a number that it is too long, and of anything else that it is no number', () => {
+  for (const text of ['1.5000000000000000', '-1.500000000000000', '\u22121.500000000000000', '10000000000/3000000000'])
+    expect(numberProblem('plain', text), text).toBe('This number is too long. Use at most 16 characters.');
+  expect(numberProblem('sat', '3.14159')).toBe('This number is too long. Use at most 5 characters.');
+  expect(numberProblem('sat', '-3.14159')).toBe('This number is too long. Use at most 6 characters.');
+  for (const text of ['1 1/2', '3/', '1.5.0', 'one and a half, or 3/2', '1,500,000,000,000,000']) for (const entry of ['plain', 'sat'] as const)
+    expect(numberProblem(entry, text), text).toBe(setText.notANumber);
 });
 
 it('reads a shortcut by its letter, or by its place on the keyboard where the layout types none', () => {

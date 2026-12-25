@@ -7,7 +7,7 @@ declare global {
   interface Window {
     trainer?: { nav: TrainerNav; log: FakeEventLog; control: { refuseToOpen: boolean } };
     /** What the set harness (#532) lets a test break: private writes, and loading a pack. */
-    trainerSet?: { failure: NativeError | null; delay: number; appends: number; packDelay: number; packFails: boolean };
+    trainerSet?: { failure: NativeError | null; delay: number; appends: number; packDelay: number; packFails: boolean; packLacks: string | null };
   }
 }
 

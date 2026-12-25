@@ -56,7 +56,7 @@ export function useKeyboardRoom(inside: RefObject<HTMLElement | null>): void {
       page.style.setProperty('--room-above', open ? `${seen.offsetTop}px` : '0px');
       page.style.setProperty('--room-below', open ? `${Math.max(0, covered - seen.offsetTop)}px` : '0px');
       const field = document.activeElement;
-      if (event?.type === 'resize' && seen.scale <= 1.01 && field instanceof HTMLInputElement && page.contains(field)) reveal(field.closest('form') ?? field, field, false);
+      if (event?.type === 'resize' && seen.scale <= 1.01 && field instanceof HTMLInputElement && page.contains(field)) revealEntry(field, false);
     };
     fit();
     seen.addEventListener('resize', fit);
@@ -84,9 +84,9 @@ export function useScrollStop(box: RefObject<HTMLElement | null>, content: unkno
 
 const MARGIN = 16;
 
-/** Scrolls the page by the least that shows everything from `first` to the end of `last`, or `last` where that is too tall. */
-export function reveal(first: Element, last: Element, smooth = true): void {
-  const page = pageOf(first);
+/** Scrolls the page by the least that shows everything from the first of `starts` to the end of `last`, or from the next one where that is too tall. */
+export function reveal(starts: readonly Element[], last: Element, smooth = true): void {
+  const page = pageOf(last);
   if (!page) return;
   const action = page.querySelector('.TrainerPage__action');
   const view = page.getBoundingClientRect();
@@ -94,12 +94,19 @@ export function reveal(first: Element, last: Element, smooth = true): void {
   const floor = action && getComputedStyle(action).position === 'sticky' ? action.getBoundingClientRect().height : 0;
   const end = last.getBoundingClientRect().bottom + MARGIN;
   const room = view.height - floor;
-  const tops = [first, last].map(element => element.getBoundingClientRect().top - MARGIN);
-  const top = tops.find(start => end - start <= room) ?? tops[1];
+  const tops = [...starts, last].map(element => element.getBoundingClientRect().top - MARGIN);
+  const top = tops.find(start => end - start <= room) ?? tops[tops.length - 1];
   const shift = revealShift(top, end - top, view.top, view.top + room);
   if (!shift) return;
   const still = !smooth || matchMedia('(prefers-reduced-motion: reduce)').matches;
   page.scrollBy({ top: shift, behavior: still ? 'instant' : 'smooth' });
+}
+
+/** Shows the field down to what is said about it: the correction, or else the line on what can be typed. */
+export function revealEntry(field: HTMLElement, smooth = true): void {
+  const form = field.closest('form');
+  const words = form?.querySelector('.TrainerSet__problem:not(:empty)') ?? form?.querySelector('.TrainerEntry__help');
+  reveal([form ?? field, field], words ?? field, smooth);
 }
 
 /**

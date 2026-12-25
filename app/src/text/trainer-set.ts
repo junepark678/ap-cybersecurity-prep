@@ -14,11 +14,14 @@ export const setText = {
   loading: 'Loading the question…',
   loadFailed: 'This question could not be loaded. Your progress is safe.',
 
+  missing: 'This question is not in this version of the app. Leave, and start a new set.',
+
   formatPlain: 'A whole number, a decimal or a fraction, such as 12, -0.5 or 3/4.',
   formatSat: 'A whole number, a decimal or a fraction, such as 12, -0.5 or 3/4. Up to 5 characters, or 6 with a minus sign.',
   chooseFirst: 'Choose an answer first.',
   typeFirst: 'Type an answer first.',
   notANumber: 'This cannot be read as a number. Use only digits and one point or slash, with a minus sign in front if you need it.',
+  tooLong: 'This number is too long. Use at most {limit} characters.',
 
   right: 'Right',
   wrong: 'Wrong',
@@ -51,7 +54,7 @@ export const setText = {
   done: 'Done',
 } as const;
 
-/** Why a question was picked, in a word or two. */
+/** Why a question was picked, in two or three words. */
 export const reasonText = {
-  due: 'Due', weak: 'Weak', new: 'New', retry: 'Second try', stretch: 'Stretch', chosen: 'Your choice', placement: 'Placement',
+  due: 'Due for review', weak: 'Weak spot', new: 'New skill', retry: 'Same skill again', stretch: 'Stretch', chosen: 'Your choice', placement: 'Placement',
 } as const;

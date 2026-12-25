@@ -80,7 +80,7 @@ A decayed success rate per skill, plus a seven-step spacing ladder. Both use onl
   whole unit, not from zero.
 - **Spacing** answers "when should you see this again?" Being right on time moves the skill up the ladder 0, 1, 3, 7, 14, 30, 60 days. A miss moves it down two steps.
 - **The next question** comes from a fixed rhythm of weak, due, new and stretch slots, never the same skill twice running except for a retry a few questions after a miss.
-- The learner sees the reason on every question: "Due for review", "Weak spot", "New skill", "Trying again", "Stretch".
+- The learner sees the reason on every question: "Due for review", "Weak spot", "New skill", "Same skill again", "Stretch".
 
 **No FSRS.** It models recall of one fixed card and its default weights are fitted to flashcards. Here each showing is a different question on a skill, there is
 one learner and no training data, and its output cannot be explained in a sentence. The log keeps every answer with its time, so another model can replace this one later by re-reading the log.
