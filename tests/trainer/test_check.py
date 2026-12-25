@@ -299,10 +299,25 @@ def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
     tree.items(skill, items)
     _, report = check(tree.root, [skill])
     text = "\n".join(report.problems)
-    assert "only 0 of 20 items are easy" in text
+    assert "are easy" not in text
+    assert any("easy 0, medium 20, hard 0 so far" in line for line in report.warnings)
     assert "the key is the longest option in 20 of 20 items (limit 35%)" in text
     assert f"near-duplicate of {skill}-s0" in text
     assert any("name 'Mira Tanaka' appears" in line for line in report.warnings)
+
+
+@pytest.mark.parametrize(
+    ("easy", "medium", "hard", "short"),
+    [(15, 15, 30, None), (15, 15, 45, None), (14, 16, 30, "only 14 items are easy")],
+)
+def test_a_skill_at_its_target_holds_a_quarter_of_it_at_each_level(
+    tree: Tree, easy: int, medium: int, hard: int, short: str | None
+) -> None:
+    skill = "sat-rw-i-01"
+    levels = ["easy"] * easy + ["medium"] * medium + ["hard"] * hard
+    tree.items(skill, [make_item(skill, n, difficulty=d) for n, d in enumerate(levels, 1)])
+    found = [line for line in check(tree.root, [skill])[1].problems if "items are" in line]
+    assert [short in line for line in found] == [True] if short else found == []
 
 
 # -- the near-duplicate rule, against the real mock sources --------------------------------------

@@ -20,15 +20,15 @@ def test_counts_by_level_and_the_gap(tree: Tree) -> None:
     first = lines(tree, SKILL)[0]
     assert first == (
         f"{SKILL}: hand-written 2 (easy 0, medium 1, hard 1), templates 0, sheet no; "
-        "gap: 3 items and 2 templates (or 13 items alone), sheet"
+        "gap: 3 items and 2 templates (or 8 items alone), sheet"
     )
 
 
-def test_targets_differ_by_program_and_words_in_context(tree: Tree) -> None:
+def test_targets_differ_by_program(tree: Tree) -> None:
     text = "\n".join(lines(tree, "cy-1-1", "bc-u3-chain", "sat-rw-c-01", "sat-rw-i-01"))
     assert "cy-1-1: hand-written 0" in text and "gap: 14 items, sheet" in text
     assert "gap: 3 items and 1 template (or 11 items alone), sheet" in text
-    assert "90 items" in text and "60 items" in text
+    assert text.count("gap: 60 items, sheet") == 2  # Words in Context too
 
 
 def test_templates_satisfy_their_share(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:

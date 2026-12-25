@@ -87,7 +87,8 @@ PLAIN_LENGTH = 16
 FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
-LEVEL_SHARE_PERCENT = 25
+RW_TARGET = 60  # hand-written questions for each Reading and Writing skill (ADR 0010 section 2.8)
+LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
 LONGEST_KEY_PERCENT = 35
 # The repository's own limit for Cybersecurity keys, counted over a unit as for the drills.
 CYBER_LONGEST_KEY_PERCENT = content_lint.KEY_LONGEST_LIMIT_PERCENT
@@ -538,6 +539,28 @@ def option_stats(items: list[Item]) -> dict[str, Any]:
     }
 
 
+def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
+    """A skill at its target holds a quarter of the target at each level; what it has beyond that
+    is free. Short of the target, a lopsided start is only noted."""
+    total, levels = stats["total"], stats["levels"]
+    need = -(-RW_TARGET * LEVEL_SHARE_PERCENT // 100)
+    if total >= RW_TARGET:
+        for level in ("easy", "medium", "hard"):
+            if levels[level] < need:
+                report.add(
+                    f"{skill.path}/items.yaml",
+                    f"only {levels[level]} items are {level}; a skill with {RW_TARGET} or more "
+                    f"needs at least {need} of each level",
+                )
+    elif total >= STATS_MINIMUM and any(
+        levels[level] * 100 < total * LEVEL_SHARE_PERCENT for level in ("easy", "medium", "hard")
+    ):
+        report.warnings.append(
+            f"{skill.id}: easy {levels['easy']}, medium {levels['medium']}, hard {levels['hard']} "
+            f"so far; each level needs {need} once the skill has {RW_TARGET}"
+        )
+
+
 def _balance(bank: Bank, skill: Skill, report: Report) -> None:
     path = f"{skill.path}/items.yaml"
     if skill.program == "cy":
@@ -558,15 +581,7 @@ def _balance(bank: Bank, skill: Skill, report: Report) -> None:
     if skill.program != "sat-rw":
         return
     stats = option_stats(skill.of("authored"))
-    if stats["total"] >= STATS_MINIMUM:
-        for level in ("easy", "medium", "hard"):
-            count = stats["levels"][level]
-            if count * 100 < stats["total"] * LEVEL_SHARE_PERCENT:
-                report.add(
-                    path,
-                    f"only {count} of {stats['total']} items are {level} "
-                    f"(at least {LEVEL_SHARE_PERCENT}% each)",
-                )
+    _level_shares(skill, stats, report)
     if stats["choices"] >= STATS_MINIMUM:
         if stats["longest"] * 100 > stats["choices"] * LONGEST_KEY_PERCENT:
             report.add(
