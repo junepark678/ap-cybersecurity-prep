@@ -35,6 +35,7 @@ from apcy.trainer.templates.bc._shared import (
     graph_value,
     match,
     nonzero,
+    operand,
     poly,
     segments,
     tidy,
@@ -183,7 +184,7 @@ def _average_table(rng: Random) -> Draft:
         mistakes,
         work(
             "Only the values at the two ends of the interval count.",
-            rf"\frac{{{values[j]} - {values[i]}}}{{{b} - {a}}} = {mathwrite.number(key)}",
+            rf"\frac{{{values[j]} - {operand(values[i])}}}{{{b} - {a}}} = {mathwrite.number(key)}",
         ),
     )
 
@@ -244,7 +245,7 @@ def _estimate(rng: Random) -> Draft:
         mistakes,
         work(
             "Take the average rate over the smallest interval in the table around the time.",
-            rf"\frac{{{values[i + 1]} - {values[i]}}}{{{times[i + 1]} - {times[i]}}} = "
+            rf"\frac{{{values[i + 1]} - {operand(values[i])}}}{{{times[i + 1]} - {times[i]}}} = "
             rf"{mathwrite.number(key)}",
         ),
     )
