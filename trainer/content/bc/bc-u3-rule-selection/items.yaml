@@ -1,0 +1,197 @@
+schema_version: 1
+skill: bc-u3-rule-selection
+items:
+  - id: bc-u3-rule-selection-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 30
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Each function is differentiated as it is written, without rewriting it first.'
+      - type: paragraph
+        text: 'For which of these functions is the product rule applied first?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: 'f(x) = x^{2}\sin\left(3x\right)'}]
+          feedback: 'The last step in working out a value is multiplying \(x^{2}\) by \(\sin\left(3x\right)\).'
+        - id: b
+          correct: false
+          trap: composite-or-product
+          content: [{type: math-display, tex: 'f(x) = \sin\left(3x^{2}\right)'}]
+          feedback: 'The sine is applied to \(3x^{2}\): one function is inside the other, so the chain rule comes first.'
+        - id: c
+          correct: false
+          trap: inner-rule-first
+          content: [{type: math-display, tex: 'f(x) = \left(x^{2}\sin x\right)^{3}'}]
+          feedback: 'The last step is cubing, so the chain rule comes first. The product rule is used inside it.'
+        - id: d
+          correct: false
+          content: [{type: math-display, tex: 'f(x) = \frac{x^{2}}{\sin\left(3x\right)}'}]
+          feedback: 'The last step is a division, so the quotient rule comes first.'
+    explanation:
+      - type: paragraph
+        text: 'Ask what would be done last to work out one value of \(f\). That step names the rule.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_rule_selection:s01'}
+  - id: bc-u3-rule-selection-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function below is defined for \(x > 0\).'
+      - type: math-display
+        tex: 'y = \ln\left(\frac{x^{2}}{\left(x + 1\right)^{3}}\right)'
+      - type: paragraph
+        text: 'Which of these is a correct way to write it before differentiating?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: 'y = 2\ln x - 3\ln\left(x + 1\right)'}]
+          feedback: 'A quotient inside a logarithm becomes a difference, and each exponent comes down in front.'
+        - id: b
+          correct: false
+          content: [{type: math-display, tex: 'y = 2\ln x - \ln\left(3x + 3\right)'}]
+          feedback: 'The exponent 3 multiplies the whole logarithm. It does not go inside the argument.'
+        - id: c
+          correct: false
+          content: [{type: math-display, tex: 'y = \frac{2\ln x}{3\ln\left(x + 1\right)}'}]
+          feedback: 'The logarithm of a quotient is a difference of logarithms, not a quotient of them.'
+        - id: d
+          correct: false
+          content: [{type: math-display, tex: 'y = \frac{2\ln x}{\ln\left(3x + 3\right)}'}]
+          feedback: 'Two laws are off: a quotient gives a difference, and the exponent 3 multiplies the logarithm.'
+    explanation:
+      - type: paragraph
+        text: 'Rewritten this way, the derivative is two short terms, with no quotient rule at all.'
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{2}{x} - \frac{3}{x + 1}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_rule_selection:s02'}
+  - id: bc-u3-rule-selection-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Two functions that can be differentiated, \(f\) and \(g\), take the values shown below. Two new functions are built from them.'
+      - type: table
+        columns: ['\(x\)', '\(f(x)\)', '\(f''(x)\)', '\(g(x)\)', '\(g''(x)\)']
+        rows:
+          - ['1', '4', '-3', '2', '5']
+          - ['2', '5', '2', '3', '-4']
+          - ['3', '-1', '6', '1', '7']
+          - ['4', '2', '1', '4', '-1']
+      - type: paragraph
+        text: 'The new functions are \(h(x) = f\left(x\right)g\left(x\right)\) and \(k(x) = f\left(g\left(x\right)\right)\).'
+      - type: paragraph
+        text: 'What is \(h''(2) - k''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['10']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-6', trap: rule-shape, feedback: 'For \(k\) the derivative of \(f\) is needed at \(g(2) = 3\), not at 2.'}
+        - {value: '-20', trap: skipped-second-rule, feedback: 'The factor \(g''(2)\) of the chain rule is missing from \(k''(2)\).'}
+        - {value: '16', trap: composite-or-product, feedback: 'The derivative of a product is not the product of the derivatives. Use both terms for \(h\).'}
+        - {value: '-38', feedback: 'This adds the two derivatives. The question asks for \(h''(2)\) minus \(k''(2)\).'}
+    explanation:
+      - type: paragraph
+        text: 'The two functions call for different rules: \(h\) is a product and \(k\) is a composite.'
+      - type: math-display
+        tex: 'h''(2) = f''(2)g(2) + f(2)g''(2) = (2)(3) + (5)(-4) = -14'
+      - type: math-display
+        tex: 'k''(2) = f''(g(2))g''(2) = f''(3)g''(2) = (6)(-4) = -24'
+      - type: math-display
+        tex: 'h''(2) - k''(2) = -14 - (-24) = 10'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_rule_selection:s03'}
+  - id: bc-u3-rule-selection-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is differentiable, with \(f(2) = 3\). Let \(h(x) = \left(x f\left(x\right)\right)^{2}\), and suppose that \(h''(2) = 60\).'
+      - type: paragraph
+        text: 'What is \(f''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['1']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '5', trap: composite-or-product, feedback: 'The derivative of \(x f(x)\) is \(f(x) + x f''(x)\), not \(1 \cdot f''(x)\).'}
+        - {value: '57/2', trap: skipped-second-rule, feedback: 'The square needs the chain rule: \(2x f(x)\) comes in front of the derivative of the product.'}
+        - {value: '7/2', trap: rule-shape, feedback: 'The derivative of a square brings down the 2.'}
+        - {value: '5/2', trap: rule-shape, feedback: 'The term \(f(x)\) of the product rule is missing from the derivative of \(x f(x)\).'}
+    explanation:
+      - type: paragraph
+        text: 'The last step is squaring, so the chain rule comes first, and the product rule gives the derivative of the inside.'
+      - type: math-display
+        tex: 'h''(x) = 2x f(x)\left(f(x) + x f''(x)\right)'
+      - type: math-display
+        tex: '60 = 12\left(3 + 2f''(2)\right), \quad f''(2) = 1'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_rule_selection:s04'}
+  - id: bc-u3-rule-selection-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The functions \(f\) and \(g\) are differentiable, and \(h(x) = \left(f(x)g(x)\right)^{3}\). A student writes the line below.'
+      - type: math-display
+        tex: 'h''(x) = 3\left(f''(x)g(x) + f(x)g''(x)\right)^{2}'
+      - type: paragraph
+        text: 'Which of these describes a correct way to find \(h''(x)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'Differentiate the cube at \(fg\), then multiply by the derivative of \(fg\).'}]
+          feedback: 'The cube is the outer function and \(fg\) is inside it, so the inside stays in the cube’s derivative.'
+        - id: b
+          correct: false
+          trap: rule-shape
+          content: [{type: paragraph, text: 'Differentiate the cube at the derivative of \(fg\), then multiply by \(fg\).'}]
+          feedback: 'The two places are exchanged: the outer derivative is taken at the inside itself.'
+        - id: c
+          correct: false
+          trap: skipped-second-rule
+          content: [{type: paragraph, text: 'Differentiate the cube at \(fg\), with no further factor.'}]
+          feedback: 'The chain rule also needs the derivative of the inside, here a product.'
+        - id: d
+          correct: false
+          trap: inner-rule-first
+          content: [{type: paragraph, text: 'Differentiate the cube at the derivative of \(fg\), with no further factor.'}]
+          feedback: 'This is what the student did: the product was differentiated first and put inside the cube’s derivative.'
+    explanation:
+      - type: paragraph
+        text: 'The last step in working out \(h\) is cubing, so the chain rule comes first.'
+      - type: math-display
+        tex: 'h''(x) = 3\left(f(x)g(x)\right)^{2}\left(f''(x)g(x) + f(x)g''(x)\right)'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
