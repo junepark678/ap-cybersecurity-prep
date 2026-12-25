@@ -34,6 +34,8 @@ export type Review =
   /** It is `v1` or a device's directory in it, or it holds the right folder. */
   | { kind: 'inside'; label: string | null }
   | { kind: 'above'; label: string | null; nested: string }
+  /** Syncthing keeps it for itself in the folder `shared`. */
+  | { kind: 'own'; label: string; shared: string }
   | { kind: 'unreadable'; label: string | null };
 
 export interface SyncView {
@@ -80,6 +82,8 @@ export interface SyncSetupOptions<F extends Folder> {
 const codeOf = (error: unknown): unknown => (error as { code?: unknown } | null)?.code;
 /** The last part of a path, or of Android's `primary:Documents/apcy-sync/v1`. */
 const INSIDE = /(?:^|[/:])(?:v1|[0-9a-f]{16})\/?$/;
+/** What Syncthing keeps for itself in a shared folder, or something in there, after the path of that folder. */
+const OWN = /^(?:(.*?)\/)?\.st(?:folder|versions)(?:\/|$)/;
 /** How much a file may grow between being listed and being read. */
 const GROWTH = 1 << 16;
 /** These carry the `t` of what they replace, which another device's fast clock may have set. */
@@ -103,6 +107,15 @@ export function holdings(lines: readonly Line[]): Holding[] {
     }
   }
   return [...found.values()].sort((a, b) => b.answers - a.answers || (a.dev < b.dev ? -1 : 1));
+}
+
+/**
+ * The devices to name in a list: without those that have no answers while another one of the same name has some. A
+ * copied profile leaves such ids behind. This device is always named.
+ */
+export function listed<D extends { dev: string; name: string | null; lastAnswer: number | null }>(devices: readonly D[], own: string): D[] {
+  const answered = new Set(devices.filter(({ lastAnswer }) => lastAnswer !== null).map(({ name }) => name));
+  return devices.filter(({ dev, name, lastAnswer }) => dev === own || lastAnswer !== null || name === null || !answered.has(name));
 }
 
 export function openSyncSetup<F extends Folder>({ log, store, folder, platform, clock, createSync }: SyncSetupOptions<F>): SyncSetup {
@@ -231,6 +244,9 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     try {
       const found = await folder.status();
       label = found.label;
+      const own = OWN.exec(label ?? '');
+      // With no path before it there is only the name that the steps give the shared folder.
+      if (own) return show({ review: { kind: 'own', label: own.input, shared: own[1]?.split('/').pop() || 'apcy-sync' } });
       if (found.state !== 'ready') return await use();
       const files = (await folder.list()).filter(({ path }) => path.startsWith('v1/'));
       if (!files.length) {
@@ -257,10 +273,12 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
 
   /**
    * The app may have been killed with the question on screen, and the folder left that nobody agreed to: none of its
-   * devices is known here, or it has none, as one of the wrong level.
+   * devices is known here, or it has none, as one of the wrong level. Nobody can agree to one of Syncthing's own.
    */
   async function neverAgreed(): Promise<boolean> {
-    if ((await folder.status()).state !== 'ready') return false;
+    const { state, label } = await folder.status();
+    if (OWN.test(label ?? '')) return true;
+    if (state !== 'ready') return false;
     const devices = new Set((await folder.list()).flatMap(({ path }) => /^v1\/([0-9a-f]{16})\//.exec(path)?.[1] ?? []));
     return !devices.has(log.dev) && !log.stored().some(({ dev }) => devices.has(dev));
   }

@@ -5,7 +5,7 @@ import { syncText } from '../../../text/trainer-sync';
 import type { DeviceDescription, DeviceLog } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
 import { details, messages, when, type Message } from './messages';
-import { holdings, type Holding, type Review, type SyncSetup, type SyncView } from './setup';
+import { holdings, listed, type Holding, type Review, type SyncSetup, type SyncView } from './setup';
 import { useSync } from './SyncNotice';
 import './Sync.css';
 
@@ -112,12 +112,13 @@ function Reviewed({ review, sync, busy, choosing, now, trailing, notice }: {
     {review.kind === 'holds' ? <>
       <p>{review.devices.some(({ answers }) => answers) ? syncText.reviewLead : syncText.reviewEmpty}</p>
       {review.devices.length ? <Section id="found" title={syncText.reviewDevices}><ul class="TrainerList">
-        {review.devices.map(device => <li key={device.dev}>
+        {listed(review.devices, sync.log.dev).map(device => <li key={device.dev}>
           <span>{device.dev === sync.log.dev ? syncText.thisDevice : device.name ?? syncText.unnamed}</span>
           <span class="TrainerList__state">{answersOf(device.answers)}{device.lastAnswer === null ? null : <><br />{fill(syncText.lastAnswer, { when: when(device.lastAnswer, now) })}</>}</span>
         </li>)}
       </ul></Section> : null}
-    </> : <p><Words>{review.kind === 'inside' ? syncText.insideText : review.kind === 'above' ? fill(syncText.aboveText, { nested: review.nested }) : syncText.unreadableText}</Words></p>}
+    </> : <p><Words>{review.kind === 'inside' ? syncText.insideText : review.kind === 'above' ? fill(syncText.aboveText, { nested: review.nested })
+      : review.kind === 'own' ? fill(syncText.ownText, { shared: review.shared }) : syncText.unreadableText}</Words></p>}
   </Page>;
 }
 
@@ -128,7 +129,7 @@ function Devices({ view, log, now }: { view: SyncView; log: DeviceLog; now: numb
   return <Section id="devices" title={syncText.devices}>
     <ul class="TrainerList">
       <OwnDevice name={own?.name ?? ''} log={log}>{row(own?.lastAnswer ?? null)}</OwnDevice>
-      {others.map(({ dev, name, lastAnswer }) => <li key={dev}><span>{name ?? syncText.unnamed}</span>{row(lastAnswer)}</li>)}
+      {listed(own ? [own, ...others] : others, log.dev).filter(({ dev }) => dev !== log.dev).map(({ dev, name, lastAnswer }) => <li key={dev}><span>{name ?? syncText.unnamed}</span>{row(lastAnswer)}</li>)}
     </ul>
     {view.pass?.passedAt && !others.length ? <p class="TrainerSync__quiet">{syncText.noOthers}</p> : null}
   </Section>;

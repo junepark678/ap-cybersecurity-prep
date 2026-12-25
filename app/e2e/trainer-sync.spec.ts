@@ -279,6 +279,8 @@ test('the wrong level and an unreadable folder are explained, and nothing is wri
     ['inside-device', { label: 'primary:Documents/apcy-sync/v1/a1a1a1a1a1a1a1a1' }, syncText.wrongTitle, 'Choose the folder that contains v1'],
     // The bridge does not give `nested` yet (section 3.7 has no such field). This is what the page says once it does.
     ['above', { label: '/home/learner/Documents', nested: 'apcy-sync' }, syncText.wrongTitle, 'Choose apcy-sync instead'],
+    ['own', { label: '/home/learner/Documents/apcy-sync/.stfolder' }, syncText.wrongTitle, 'Choose apcy-sync instead'],
+    ['own-inside', { label: 'Documents/apcy-sync/.stversions/v1' }, syncText.wrongTitle, 'Choose apcy-sync instead'],
   ] as const;
   for (const [name, found, title, words] of cases) {
     await openSync(page, appUrl, 'off');
@@ -297,7 +299,7 @@ test('the wrong level and an unreadable folder are explained, and nothing is wri
     await expect(body(page)).toContainText(words);
     await pass(page);
     expect(await folderFiles(page)).toEqual([]);
-    if (name !== 'inside-device') await shots(page, shot, `review-${name}`);
+    if (!['inside-device', 'own-inside'].includes(name)) await shots(page, shot, `review-${name}`);
     // The right one, chosen from here, is used.
     await page.evaluate(() => { Object.assign(window.sync!, { label: 'Documents/apcy-sync', nested: null }); });
     await button(page, syncText.chooseAnother).click();
@@ -362,6 +364,36 @@ test('Details says what is wrong and when it last worked', async ({ page, appUrl
   await shots(page, shot, 'details');
   await button(page, syncText.hideDetails).click();
   await expect(body(page)).not.toContainText(syncDetails.safe);
+});
+
+test('a device without answers is not listed beside one of the same name that has some, unless it is this one', async ({ page, appUrl, shot }) => {
+  const at = Date.UTC(2026, 11, 25, 8);
+  const add = (name: string, seed: number, count: number) => page.evaluate(args => window.sync!.other(...args), [name, seed, count, at] as [string, number, number, number]);
+  await openSync(page, appUrl, 'ready');
+  const mine = (await records(page, 'device'))[0].name;
+  // Two names that a copied profile left behind, and a new device with a name of its own.
+  await add('Pixel', 21, 0);
+  await add(mine, 22, 0);
+  await add('Tablet', 23, 0);
+  await pass(page);
+  const rows = page.locator('#trainer-sync-devices ~ ul > li');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0)).toContainText(`${mine}${syncText.thisDevice}Last answer`);
+  await expect(rows.filter({ hasText: 'Pixel' })).toContainText('Last answer');
+  await expect(rows.filter({ hasText: 'Tablet' })).toContainText(syncText.noAnswers);
+  await shots(page, shot, 'devices');
+
+  // This device stays, without answers of its own beside the one it was copied from. So it does before the folder is in use.
+  await openSync(page, appUrl, 'off');
+  await add(mine, 24, 5);
+  await add(mine, 25, 0);
+  await button(page, syncText.chooseFolder).click();
+  await expect(page.getByRole('listitem')).toHaveCount(1);
+  await expect(page.getByRole('listitem')).toContainText('5 answers');
+  await button(page, syncText.useFolder).click();
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText(`${syncText.thisDevice}${syncText.noAnswers}`);
+  await expect(rows.nth(1)).toContainText('Last answer');
 });
 
 test('several things at once are all said, one record is one record, and a folder chosen again is used', async ({ page, appUrl, shot }) => {

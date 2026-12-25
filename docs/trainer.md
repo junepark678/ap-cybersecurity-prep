@@ -99,12 +99,14 @@ Syncthing first, then point the Trainer at the folder.
 - **Phone:** install **Syncthing-Fork** (from F-Droid, or from the releases
   page of its project) or **BasicSync** (from its releases page). The older app
   named only “Syncthing” is no longer maintained. Open the one you installed and
-  allow what it asks for: access to all files, notifications and running in the
-  background.
+  allow what it asks for: access to all files, notifications, running in the
+  background and, on Android 17, the local network.
 
 The words on Syncthing's buttons differ a little between these.
 
 ### Connect the two Syncthings
+
+Each of the two has to be added in the other. Until then no folder can be shared.
 
 1. On the computer's Syncthing page, open **Actions** and **Show ID**. You see
    a long code and a square QR code.
@@ -120,12 +122,20 @@ Both devices need to be on the same network, or both online.
 2. On the computer's Syncthing page, **Add Folder**. Give it that folder as its
    path. Under **Sharing**, tick the phone. Under **Advanced**, the folder type
    is **Send & Receive**. Save.
-3. The phone app says that the computer wants to share a folder. Accept it. For
-   its path, choose `Documents/apcy-sync` on the phone, making the folder if it
-   is not there. The type is **Send & Receive** here too.
-4. Let Syncthing run in the background: in Android's settings for the Syncthing
-   app, set its battery use to **Unrestricted**. The words differ between
-   phones. Without this, Android may stop it and nothing arrives.
+3. On the phone, pull down the notifications. Syncthing-Fork says there that the
+   computer wants to share a folder. Its **Folders** page does not show the
+   offer. Press **Accept**.
+4. For **Directory**, choose `Documents/apcy-sync` on the phone, making the
+   folder if it is not there. The type is **Send & Receive** here too. Save.
+
+### Keep Syncthing running on the phone
+
+1. In the settings of Syncthing-Fork, under **Behaviour**, turn on
+   **Autostart**. Without it, nothing is copied after the phone restarts until
+   you open the app once.
+2. In Android's settings for the Syncthing app, set its battery use to
+   **Unrestricted**. The words differ between phones. Without this, Android may
+   stop it and nothing arrives.
 
 ### Point the Trainer at the folder
 
@@ -281,6 +291,7 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | It already holds progress. If you use it, that progress is added to yours. | Press **Use this folder**. |
 | It holds files from another device, but no answers yet. If you use it, new ones are added to yours. | Press **Use this folder**. |
 | This folder is inside the sync folder. Choose the folder that contains `v1`, not `v1` or a folder in it. | Choose `apcy-sync` itself. |
+| This folder belongs to Syncthing itself. Choose `…` instead. | Choose the folder it names, usually `apcy-sync`. |
 | The sync folder is inside this one. Choose `…` instead. | Choose the folder it names. |
 | Nothing in it was used or changed. Choose it again, or choose another. | Check the folder's permissions, then choose again. |
 | The name could not be saved. The old one is still in use. | Try **Rename** again. |
@@ -329,7 +340,8 @@ Other troubles:
 
 - **Nothing arrives on the other device.** Open Syncthing on both. The folder
   must be shared with the other device, be **Send & Receive** on both, and show
-  no error. On the phone, check the battery setting above. Then check that both
+  no error. On the phone, check
+  [the settings that keep it running](#keep-syncthing-running-on-the-phone). Then check that both
   Trainers name the same folder under **Location** on **Sync**.
 - **The other device is missing older answers**, or you emptied the folder.
   Press **Write everything I have** on the device that has them. If the folder
