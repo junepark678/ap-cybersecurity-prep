@@ -1,0 +1,59 @@
+schema_version: 1
+skill: bc-u6-algebraic-prep
+rev: 1
+title: Algebraic preparation before integrating
+minutes: 5
+key_idea:
+- type: paragraph
+  text: First ask whether the top is a multiple of the derivative of the bottom or of the inside. If it is, substitute and rewrite nothing.
+- type: paragraph
+  text: 'If not, look at degrees and at the bottom. A top at least as high as the bottom: divide. One term in the bottom: split the top over it.'
+- type: paragraph
+  text: 'A quadratic bottom that does not factor: complete the square, which leads to arctangent, or under a root to arcsine.'
+- type: paragraph
+  text: Split a fraction over its top, never over its bottom.
+worked:
+- prompt:
+  - type: paragraph
+    text: Find \(\int \frac{x^{3} + 2}{x^{2}}\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Split into \(x + 2x^{-2}\).
+    why: One term in the bottom lets every term of the top sit over it.
+  - do:
+    - type: paragraph
+      text: Integrate to \(\frac{x^{2}}{2} - \frac{2}{x} + C\).
+    why: Now each term is a power.
+  answer:
+  - type: paragraph
+    text: \(\frac{x^{2}}{2} - \frac{2}{x} + C\)
+- prompt:
+  - type: paragraph
+    text: Find \(\int \frac{dx}{x^{2} - 6x + 13}\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Write the bottom as \((x - 3)^{2} + 4\).
+    why: It has no real roots, so it does not factor.
+  - do:
+    - type: paragraph
+      text: Use \(\int \frac{du}{u^{2} + a^{2}} = \frac{1}{a}\arctan\frac{u}{a}\) with \(a = 2\).
+    why: This is the form completing the square is for.
+  answer:
+  - type: paragraph
+    text: \(\frac{1}{2}\arctan\frac{x - 3}{2} + C\)
+traps:
+- id: bad-algebra
+  wrong: Split a fraction over its bottom, pass a root or power over a sum, or divide one integral by another.
+  right: Test the rewritten form with one number before you integrate.
+- id: wrong-method
+  wrong: 'Start a technique that does not fit the shape: substitution with no derivative present, or partial fractions on a bottom with no real roots.'
+  right: Check for the derivative first, then degrees, then whether the bottom factors.
+- id: lost-constant
+  wrong: Drop or misplace the factor in front, such as the \(\frac{1}{a}\) of the arctangent.
+  right: 'Differentiate your answer: it must give the integrand, factor and all.'
+checks:
+- bc-u6-algebraic-prep-s03
+- bc-u6-algebraic-prep-s04
+see_also: []

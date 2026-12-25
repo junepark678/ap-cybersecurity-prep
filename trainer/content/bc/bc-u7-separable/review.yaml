@@ -1,0 +1,95 @@
+schema_version: 1
+skill: bc-u7-separable
+reviews:
+- item: bc-u7-separable-t2m-038
+  rev: 1
+  hash: 0ac4054ef1de6b92fad725b7a61b23ecbb5de3de0ac5b25819d98673fe04b73d
+  author: sonnet-5.6
+  solver: luna
+  given: '-7.393'
+  agrees: true
+  note: 'level: medium; y + 8 decays as e^(-x/2), and y(0) + 8 = 1, so y(1) = -8 + e^(-1/2) = -7.393.'
+  ruling: null
+- item: bc-u7-separable-t2m-020
+  rev: 1
+  hash: 3ce6cd5401f91dfef75ea639055de982363faaf823456a8660216a31b89e945e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; integrate 3y^2 dy = (2x + 6)dx to get y^3 = x^2 + 6x + C; using (-1, 2) gives
+    C = 13.'
+  ruling: null
+- item: bc-u7-separable-t2h-007
+  rev: 1
+  hash: 2587d65f32ea9c7e48204f49231f05172cad2b62b6cafcb5bd6c25c2b12e27db
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; y + 3 = Ce^(5x) and y(0) = -9 gives C = -6, so y = -3 - 6e^(5x).'
+  ruling: null
+- item: bc-u7-separable-t2e-022
+  rev: 1
+  hash: 2f12ba2a96367b00cf2abcb787aeb9034bcef8a1d01e77eb65a52a2d4e2ccac8
+  author: sonnet-5.6
+  solver: luna
+  given: -3/4
+  agrees: true
+  note: 'level: medium; integrating y^-2 dy=dx gives -1/y=x+1/3, hence y(1)=-3/4; no ambiguity.'
+  ruling: null
+- item: bc-u7-separable-t2m-007
+  rev: 1
+  hash: 7d834b9c436af1f0af5e1cf835e4bb295da8e50cec5c470ecb1fb79e9b9d9d20
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; separation gives d(ln|y|)=2x dx and thus y=Ce^(x^2); no ambiguity.'
+  ruling: null
+- item: bc-u7-separable-t1m-022
+  rev: 1
+  hash: d77e5272ef9cb37edd0a1f49d5d36756244705a367c0cbbabb997ce1c03d1e85
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; integrating y''/y=3 cos(x) and applying y(0)=-6 gives y=-6e^(3 sin(x)); no ambiguity.'
+  ruling: null
+- item: bc-u7-separable-t1e-019
+  rev: 1
+  hash: f87546f5868d497e2cdfde604cbb2cc04c1ade2b8187efcdc5bc04a6088d2233
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; y^2=2x^2+25 and y(0)=5 selects the positive square root; no ambiguity.'
+  ruling: null
+- item: bc-u7-separable-t2h-032
+  rev: 1
+  hash: 1b2f657e41c70d7855d60be0d0b752a867796349e5f039b58af74c54642ca24b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; integrating dy/(y+1)=4x dx yields y=Ce^(2x^2)-1; no ambiguity.'
+  ruling: null
+- item: bc-u7-separable-s02
+  rev: 1
+  hash: d583f4bd9ce587c983850a1cd0912c8e23215d522ede9d1b0b462f055d16c316
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the integration constant after exponentiating step 2 is multiplicative, so step
+    3 is the first error; no ambiguity.'
+  ruling: null
+- item: bc-u7-separable-t1h-040
+  rev: 1
+  hash: 18b3c4f305f0257a1760ac1fc7ecd3ae4963915e9fc8722ae8b1b7ad252d10d2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; integrating gives -1/(y-4)=-x^2+3x+5, hence y=4+1/(x^2-3x-5); no ambiguity.'
+  ruling: null

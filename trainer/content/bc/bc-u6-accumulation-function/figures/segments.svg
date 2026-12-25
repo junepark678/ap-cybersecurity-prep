@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="294" viewBox="0 0 434 294" role="img" font-family="sans-serif" font-size="13">
+<title>A graph of f made of straight segments</title>
+<rect width="434" height="294" fill="#ffffff"/>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.8">
+<line x1="44" y1="24" x2="44" y2="264"/>
+<line x1="80" y1="24" x2="80" y2="264"/>
+<line x1="116" y1="24" x2="116" y2="264"/>
+<line x1="152" y1="24" x2="152" y2="264"/>
+<line x1="188" y1="24" x2="188" y2="264"/>
+<line x1="224" y1="24" x2="224" y2="264"/>
+<line x1="260" y1="24" x2="260" y2="264"/>
+<line x1="296" y1="24" x2="296" y2="264"/>
+<line x1="332" y1="24" x2="332" y2="264"/>
+<line x1="368" y1="24" x2="368" y2="264"/>
+<line x1="404" y1="24" x2="404" y2="264"/>
+<line x1="44" y1="264" x2="404" y2="264"/>
+<line x1="44" y1="224" x2="404" y2="224"/>
+<line x1="44" y1="184" x2="404" y2="184"/>
+<line x1="44" y1="144" x2="404" y2="144"/>
+<line x1="44" y1="104" x2="404" y2="104"/>
+<line x1="44" y1="64" x2="404" y2="64"/>
+<line x1="44" y1="24" x2="404" y2="24"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="44" y1="144" x2="416" y2="144"/>
+<line x1="188" y1="268" x2="188" y2="18"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="44" y="161">−4</text>
+<text x="91" y="161">−3</text>
+<text x="116" y="161">−2</text>
+<text x="152" y="161">−1</text>
+<text x="224" y="161">1</text>
+<text x="251" y="161">2</text>
+<text x="296" y="161">3</text>
+<text x="332" y="161">4</text>
+<text x="368" y="161">5</text>
+<text x="404" y="161">6</text>
+<text x="35" y="268" text-anchor="end">−3</text>
+<text x="35" y="228" text-anchor="end">−2</text>
+<text x="35" y="188" text-anchor="end">−1</text>
+<text x="35" y="108" text-anchor="end">1</text>
+<text x="35" y="68" text-anchor="end">2</text>
+<text x="35" y="28" text-anchor="end">3</text>
+<text x="180" y="161" text-anchor="end">0</text>
+</g>
+<text x="420" y="139" font-style="italic" fill="#111111">x</text>
+<polyline class="curve" points="44,224 116,64 224,64 296,224 368,224 404,144" fill="none" stroke="#111111" stroke-width="2.4"/>
+<circle class="mark" cx="44" cy="224" r="3.6" fill="#111111"/>
+<circle class="mark" cx="116" cy="64" r="3.6" fill="#111111"/>
+<circle class="mark" cx="224" cy="64" r="3.6" fill="#111111"/>
+<circle class="mark" cx="296" cy="224" r="3.6" fill="#111111"/>
+<circle class="mark" cx="368" cy="224" r="3.6" fill="#111111"/>
+<circle class="mark" cx="404" cy="144" r="3.6" fill="#111111"/>
+<text x="364" y="16" fill="#111111" font-style="italic">y = f(x)</text>
+</svg>

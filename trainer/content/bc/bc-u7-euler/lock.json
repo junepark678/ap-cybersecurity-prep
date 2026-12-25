@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u7-euler-s01": {
+   "hash": "40fe2d8c829e36cf69e118d4751156d1b167d68b5ae772950fb7e87420e30be1",
+   "rev": 1
+  },
+  "bc-u7-euler-s02": {
+   "hash": "7949f1967c8d79128c3deb35ff593486833b397bae7b69558f06c9528292da8d",
+   "rev": 1
+  },
+  "bc-u7-euler-s03": {
+   "hash": "086865a75ca41990e0d58ce71dda5dc76c4abce3087d282a1c537736aaaaf1e6",
+   "rev": 1
+  },
+  "bc-u7-euler-s04": {
+   "hash": "34b36de1be999f84cd13b2813de55c53e7c37f786af5b96a265daa0efbbdb844",
+   "rev": 1
+  },
+  "bc-u7-euler-s05": {
+   "hash": "b2c0682e232754720b9295dd19c5d81503411101d0f3635598ef34c1b5ee80ba",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u7-euler",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "21da389477d47d2db11d5b5cb3b8cffe8e05a5ef5c3920cd5fba8cb83c84147b",
+   "version": 1
+  },
+  "t2": {
+   "count": 16,
+   "digest": "debd4cb48e9a211d6c6cf0c385f8a9d0ace2e539332727b0a35d7adb361175a2",
+   "version": 1
+  }
+ }
+}

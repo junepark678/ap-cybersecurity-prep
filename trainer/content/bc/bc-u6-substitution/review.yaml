@@ -1,0 +1,80 @@
+schema_version: 1
+skill: bc-u6-substitution
+reviews:
+- item: bc-u6-substitution-t1m-017
+  rev: 1
+  hash: be9d2cd2589389e4e45350db6db670f25d2e32c88814b5d25f921f5c71712ee8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; u=x^2/4 has du=x/2 dx, so 3x dx=6du; no ambiguity.'
+  ruling: null
+- item: bc-u6-substitution-t2m-038
+  rev: 1
+  hash: 8b4a1548e336131735953465c36d96b778b5e85cb63a1f930bbccb1218a83e2c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; x dx=2du and the bounds map from 2,4 to -2,1; no ambiguity.'
+  ruling: null
+- item: bc-u6-substitution-t2h-002
+  rev: 1
+  hash: a5bc3450a2d376875e6c9c052defe22d01fa57d559cb46fd8185e9a6187a9fd4
+  author: sonnet-5.6
+  solver: luna
+  given: 128/5
+  agrees: false
+  note: 'level: hard; with u=x-5, integrate 6(u+5)u^4 from -2 to 0; no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver set up the right integral and slipped in the last step. From -2 to 0, u to the fifth
+      plus 5 times u to the fourth gives 64/3, and 6 times that is 128.
+- item: bc-u6-substitution-t2e-014
+  rev: 1
+  hash: 8f74c885c2d0f32fa04e6c495b8c0b87173ae02665aab9c4042a6f4f6135bf59
+  author: sonnet-5.6
+  solver: luna
+  given: 62/5
+  agrees: true
+  note: 'level: medium; u=x/2+1 gives 2 times the integral of u^4 from 1 to 2; no ambiguity.'
+  ruling: null
+- item: bc-u6-substitution-t1e-019
+  rev: 1
+  hash: 9f8fc556184f7731b49df3b6f3260c5bfebefae2b327fc497fdea7a6d0fafea1
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; 14 divided by the inner derivative 2 and power increment 7 gives coefficient 1;
+    no ambiguity.'
+  ruling: null
+- item: bc-u6-substitution-t1h-001
+  rev: 1
+  hash: 4927bcb57f40979f0603b0809adbea44998e30de76d9e5ec1150e48ea599b5ee
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; u=sin x reduces the integral to 3 times the derivative form of arctan u; no ambiguity.'
+  ruling: null
+- item: bc-u6-substitution-t2e-003
+  rev: 1
+  hash: a1f77ae7192ca57c484d0eca4c8af4d81d73b2895336aa17b3e0c83a77f8fe7b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; dx=du/3 changes coefficient 9 to 3 and bounds 1,2 to 1,4; no ambiguity.'
+  ruling: null
+- item: bc-u6-substitution-t2m-002
+  rev: 1
+  hash: cabb11ff8aeee4095d63c7a4171f505e3b117a8ead991edfb5bd3a9d183482bc
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; u=ln x changes bounds to 0 and 4, giving integral of u from 0 to 4; no ambiguity.'
+  ruling: null

@@ -1,0 +1,268 @@
+schema_version: 1
+skill: bc-u6-accumulation-function
+reviews:
+- item: bc-u6-accumulation-function-t1h-035
+  rev: 1
+  hash: 038e94751a2c1531074352e035c66fbb60eaa96c4fbe01a609c3b7391d4f2a75
+  author: sonnet-5.6
+  solver: luna
+  given: 7/16
+  agrees: true
+  note: 'level: medium; quotient rule gives (4f(4)-g(4))/16, with g(4)=9; the table specifies linear interpolation.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1h-001
+  rev: 1
+  hash: cfeeee7426138a318db90ffa36d4946b183e41a643108457359c3f8615dd8df0
+  author: sonnet-5.6
+  solver: luna
+  given: 51/7
+  agrees: true
+  note: 'level: medium; apply Leibniz rule at x=2: 12/(14)·12 - 12/(12)·3; no domain issue at the bounds.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1h-023
+  rev: 1
+  hash: 21f153969fc9392a074248a7a01972295410061360eef465aa9f3b7d1b527472
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; trapezoid areas accumulate to g(4)=9, then f is negative until x=8; linear interpolation
+    is specified.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1h-024
+  rev: 1
+  hash: 712801ad1def4238c7cc4b503153773144cea181060f94455856e6d0c6fe8f59
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: medium; trapezoid areas accumulate to g(10)=-7, the least endpoint value; linear interpolation
+    is specified.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-001
+  rev: 1
+  hash: 3ea31ccf6c0aeaa194f25f5ce9edf52f9c51605ae3efa5f0ee8c30406cdbfaeb
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; compare the signed areas on either side of 3; unknown magnitudes prevent deciding
+    the least.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2m-024
+  rev: 1
+  hash: e6981ab4655e62ec19a57404d3b1df6844d65f0fbf30996fa2cadd28910b8c2a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; g prime changes from positive to negative at -5, while the root at 1 does not
+    change sign.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-025
+  rev: 1
+  hash: 07d3d305cddd17594246813f224bc8eb8a5b46f7e9203f53f4cccc55ce1491d6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; g prime is positive throughout the listed range, so g(2) is greatest.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2h-022
+  rev: 1
+  hash: 970c0b410767128c39e4281bc0ec87776bbf230751b70a597394114effd80b38
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; g prime equals 16 minus x squared, positive between -4 and 4.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-004
+  rev: 1
+  hash: 1a4fa8df563d980c3d560f02562ae9fe7771bf8f21d33b1af3f07b7ca6ec0902
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; g prime is (x+4)(2-x), positive on -4 < x < 2.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1m-038
+  rev: 1
+  hash: 1f03b5767bbf847295e89cdcdec61cc8f9bb8a8cf7f57fc54b88cde4eec0b76f
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; the trapezoid areas from 1 to 3 total -4, and reversing the bounds gives g(1)=4.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2m-004
+  rev: 1
+  hash: 6d9b4117afa2697046b718bd5c22a6c599e5cbefade6e6a123e403edef3a80c2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; differentiating the lower limit gives g prime=(x+6)(x-2), negative between -6 and
+    2.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2m-028
+  rev: 1
+  hash: 70c8283b9abc72a488d6ce0ea0054b3d5211cd6bce25a3966b3e0fccd4b05697
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; g prime changes from negative to positive at 5, giving a relative minimum.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2m-037
+  rev: 1
+  hash: a721b2b98032b24d3952cd162267b246bc529bd65141e36363cee8809f4635da
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; g double prime is 12 minus 2x, negative when x > 6.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-022
+  rev: 1
+  hash: ab642e1b9bae1290e5248b6e987ba164f84cac48a2f7c4dcb05a81f5ed202164
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium; g decreases from -5 to -3 and increases from -3 to -1, so g(-5) is least.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver took g to fall first. The first sign in the table is positive, so g rises from -5
+      to -3 and falls after it. The least value is at one of the two ends, and only the areas would tell
+      which.
+- item: bc-u6-accumulation-function-t2h-039
+  rev: 1
+  hash: 3d1d9a0c3aa0b6e2d6396311947404f8adb5f56de0e30227c65eab2f7d7137f4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; g prime is positive on (-5,1) and g double prime is negative for x > -2, intersecting
+    at (-2,1).'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-006
+  rev: 1
+  hash: 5c7cecdcc095043eee4f16c1ce33af366b098662383ab3a355e99ee0259de6ad
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; g double prime is 2x minus 6, negative for x < 3.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-031
+  rev: 1
+  hash: c3ba78dff130c30ce70b4c5d8db18a78b6143ae25529634115e1a1425bc24662
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; g prime is (x-1)(9-x), negative outside the roots 1 and 9.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2h-040
+  rev: 1
+  hash: 4bc0694c0793e552fba0a07436c6f4f27f6db1a04a9de2c5a12cd17caae0e40e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; g prime is negative for x < 1 and g double prime is positive for x < 3, so both
+    hold for x < 1.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1m-016
+  rev: 1
+  hash: 3f74f5fa09a82c92cd5371b7302ce9295f5808d7b5b5e37ed2cd9bd4ecb085ec
+  author: sonnet-5.6
+  solver: luna
+  given: '27'
+  agrees: true
+  note: 'level: medium; chain rule gives g prime(3)=3 times sqrt(3(3)+72)=27.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-029
+  rev: 1
+  hash: fac994546eb396196323f6aea7e67832dacd570a3e3730e73bf322da5b7d92e9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; with f negative, g decreases as x increases, making g(1) greatest.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1e-033
+  rev: 1
+  hash: e30c89d8af4b9170b844f9d5b3be3053d32888eb283103b9e494d1387a14dbb4
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: easy; the fundamental theorem gives g prime(4)=4 sqrt(16+33)=28.'
+  ruling: null
+- item: bc-u6-accumulation-function-t1e-024
+  rev: 1
+  hash: 02ca3e9d849db7f62780d4d547d8bb90dc9ae421d30c22b6cd52e7fdd3c0749b
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: medium; trapezoid areas on [0,2] total 1 and on [2,4] total 0, so g(4)=1.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2h-003
+  rev: 1
+  hash: 2b2f86bd4f7017ce54ed135c8920874f6dc75b1088770e8465578bdf2f59c0f1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; g prime=x squared minus 16 is negative for -4 < x < 4.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2m-031
+  rev: 1
+  hash: 8fec94c1957ef405c7db2b9b3408064be9508d5f867d8878c97d74e9a8ee2baf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the lower limit makes g prime=9-x squared, positive between -3 and 3.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2h-019
+  rev: 1
+  hash: db203f78b9dd7aa52ed1dd292e6eadfc15505b20b750be14fca91c22bd9f600e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; g prime=x(4-x) is negative for x > 4, and g double prime=4-2x is also negative
+    there.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2h-016
+  rev: 1
+  hash: 012c25a7c36c0b5f9961a95c89cb3e5f266fe0179f7790ce33f83bb7c48b1755
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; g prime=x(x-6) is positive for x > 6, where g double prime=2x-6 is positive too.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2m-011
+  rev: 1
+  hash: 6ce36fea68a0a015c87e8bedf4a07220ec8aede0cca7413a85b64c9ae0d9e079
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; g double prime=2-2x, positive for x < 1.'
+  ruling: null
+- item: bc-u6-accumulation-function-t2e-014
+  rev: 1
+  hash: 552861973ba5aa809f4d1207c11adb94dd008c216b8aaa8751e901d4e7754a73
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; g double prime=-2x, positive for x < 0.'
+  ruling: null

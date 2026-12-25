@@ -1,0 +1,338 @@
+schema_version: 1
+skill: bc-u6-riemann
+reviews:
+- item: bc-u6-riemann-s03
+  rev: 1
+  hash: 26e42b1ca837b0b764a91405a10da33a75c65caaf5ce3b591826f51be17ed960
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; endpoint values determine T, but continuity and four samples do not determine
+    concavity or the integral’s relation to T.'
+  ruling: null
+- item: bc-u6-riemann-t2m-012
+  rev: 1
+  hash: c80f18b2d5758590d040a3b03638de2570dc2f30283cf5d932fac3b41af1ee44
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; use right endpoints 5 and 9 with widths 2 and 4; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-018
+  rev: 1
+  hash: d3b5439cd9643f90acdf8881e3d8848a041978d2a8106775c935f2052795f336
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; width is 1/2 and right endpoints are 7/2, 4, 9/2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-032
+  rev: 1
+  hash: b1545d0caaaa766f487240f548111451b9fb1f2744fc9621608f8da761d49b48
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; width 2 times the left endpoint values at 1, 3, and 5; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1e-009
+  rev: 1
+  hash: 0f1989b2f73a41e5021d825ca26f0b983c80f2543f1aecc23027939e31fc175d
+  author: sonnet-5.6
+  solver: luna
+  given: '66'
+  agrees: false
+  note: 'level: medium; width 3 times the right values 9, 4, and 9; no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver left out the last height. The right ends have the heights 9, 4, 9 and 2, and 3 times
+      24 is 72.
+- item: bc-u6-riemann-t2e-002
+  rev: 1
+  hash: 06c0d33acdb86df162deff0beda84b9a61fe506c0715e1d2006ab2deb019da2a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; width 1/2 and left endpoints 4, 9/2, and 5; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2m-008
+  rev: 1
+  hash: 360073d0f2caa9d279a915b9501af32ea92e6725cd119723d002fd34c2a64d29
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; for an increasing function the left rectangles lie below the curve; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-004
+  rev: 1
+  hash: 4d578cd34863d09187a9657fdac492faba3b9f552119a78dae915ea6443e3ed7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; width 2 times left endpoint values at 2, 4, and 6; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-s02
+  rev: 1
+  hash: 683cf37382e636fc118f57f84638314117e3fce95fcbe48c75eaabf37afbedbc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; width 5 samples at 0, 5, 10 form a left sum over 0 to 15; quantity is liters.'
+  ruling: null
+- item: bc-u6-riemann-t2e-019
+  rev: 1
+  hash: 9d0dfe5b1a104be5f9bd9f968fe2e26175691f3d132ec48e38dca1f6509de58a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; width 2 and right endpoints 6, 8, 10; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2h-003
+  rev: 1
+  hash: add252a740291ad7997b71b0a708881e208df5c9c57fa076a2b85d4a3f52bb16
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; increasing makes the right sum high and concave up makes trapezoids high; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2h-004
+  rev: 1
+  hash: 9177e425e45cfe835bed1dd1237bbd08537120eeadb7360c57ffb6f5da97a146
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium; increasing gives L below I below R, and concave up gives I below T; no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's own note puts I below T, as the key does. The order in the answer is the other one.
+- item: bc-u6-riemann-t1e-014
+  rev: 1
+  hash: 01a34daaf2779cb694b5a105f574fe6f84041cdff953087e9456a314cdd64d2c
+  author: sonnet-5.6
+  solver: luna
+  given: '300'
+  agrees: true
+  note: 'level: medium; width 3 times f(3)+f(6)=23+77; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1e-007
+  rev: 1
+  hash: f0025abf267523315a597c24bff795c2fea7b8305a438e0c4fc19b937ac50777
+  author: sonnet-5.6
+  solver: luna
+  given: '76'
+  agrees: true
+  note: 'level: medium; width 2 times left values 2+10+11+15; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1h-016
+  rev: 1
+  hash: 467f32cfc4620163ce42433b5ab50109af2e72f84aacf6ab0ac8da506ea02371
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; right minus left telescopes to width 1/2 times f(4)-f(0)=18; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-027
+  rev: 1
+  hash: 562df3a6d7c63298d1485f8675f5cb6bb105869a744cbaf1e37bbbfe0607d52b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; width 1/2 and right reciprocal values 2/7, 1/4, 2/9; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-007
+  rev: 1
+  hash: 006d1a7316c384062bf47cdb52742edaccc01c8ffc99165f5d705e222adc825a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; width 3 times left log values at 4, 7, 10; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1m-017
+  rev: 1
+  hash: 4ea5792d78acea033a46a34d2592566a6127feacb6952e26a5db18361549cf5b
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: medium; midpoint values are f(-1)=14 and f(1)=11, multiplied by width 2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2h-011
+  rev: 1
+  hash: 61ebc7708105f9b3e4515f748767fbdc8ce07e2f0cb20a1cecffddcde464565e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; increasing puts L below I and concave up puts midpoint sum below I; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1m-024
+  rev: 1
+  hash: da4e0bcafdae15e507392bb559b2eceb3fb240a57482bae44f88551907e0af6d
+  author: sonnet-5.6
+  solver: luna
+  given: 213/2
+  agrees: false
+  note: 'level: medium; add widths 4, 5, 4 times adjacent endpoint averages; no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: An adding slip of the solver. The three trapezoids are 20, 37.5 and 48, together 105.5.
+- item: bc-u6-riemann-t2e-024
+  rev: 1
+  hash: 12a5b216125b6710a317bc7aa3315ec1819200ff639408ed352e9be8898dbb6a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; right endpoints 3, 5, 7 each carry width 2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1h-027
+  rev: 1
+  hash: b876ada4a97177b41a3185ee1d61975c8d949b9851b7680092e780792036724a
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: hard; set trapezoid total 28+(7+k)+3( k+10)/2 equal to 115/2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-003
+  rev: 1
+  hash: 8a8b6c532cd6cba67ea7c9452effbe9ed2aad23bb85326e093aa381cb548e59d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; left endpoints 3, 7/2, 4 each have width 1/2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2h-006
+  rev: 1
+  hash: 40f448018ab96457eadd56e68ee358d5d983bd0a15f5cb8dce9a47f86a9b226e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; decreasing gives R below I and concave down gives T below I; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-010
+  rev: 1
+  hash: 7ee31ba0509c26cb0b360d8f8bcede765e825333fa1f330051c6b8617aedd6d2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; right endpoints 9/2, 5, 11/2 use width 1/2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2m-007
+  rev: 1
+  hash: 837b286ae6fc1405895abfd5e902bf2275aab73cfb6eef04981484b2b88f0af3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a decreasing function puts the left rectangles above its graph; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-005
+  rev: 1
+  hash: efc35a33bfc9a6c141955161f0892d09e91ce06380c4830d06b18b1d2d3272c5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: easy; the sampled x values 7, 12, 18 are the three subinterval midpoints; no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver miscounted the table. With three subintervals of width 6 from 3, the right ends are
+      9, 15 and 21, whose values are 7, 6 and 11.
+- item: bc-u6-riemann-t2e-008
+  rev: 1
+  hash: 85e0c967ab806d3f0b04fb3b590062b167e13c747b924e6952b589e5b053893d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium; width 3 times right values at 7, 10, 13; no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's own note multiplies by the width 3, as the key does. The answer picked is the one
+      without it.
+- item: bc-u6-riemann-t2e-036
+  rev: 1
+  hash: ada0292d35077806d9e56cff28641e7e83a3191c667a52ccc4aae09a82abf4aa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; left endpoints 3, 7/2, 4 each have width 1/2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2m-016
+  rev: 1
+  hash: 1ef557baf2058a3d1facec5f077d07a69001787194720ed69bb8e2b2dcf35353
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; concave up makes the midpoint rectangles lie below the integral; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-020
+  rev: 1
+  hash: ded82d84f066faf73614e44670d2c47ba14670c392b98a3a5ca15e57099738d6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; endpoint weights 1 and 5 plus doubled interior values 11 and 12 identify trapezoids;
+    no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1e-030
+  rev: 1
+  hash: 165306cc1c43910ce8d18ac45dce74465c5a16f70a417c46dcd2e0cd18712727
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; width 1 times left values f(0)+f(1)+f(2)+f(3)=1+2+5+10; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2h-001
+  rev: 1
+  hash: ab9030abd0725026bc3d6938652bcec5692f529d23c83534b6a67af261d42dc6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; decreasing gives R below I and concave down gives trapezoids below I; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t2e-017
+  rev: 1
+  hash: 973222d760ee450972b7e2cdc6e48dd3045d1f72a9ecda4e79893e22d751d382
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; right endpoints 7/2, 4, 9/2 each use width 1/2; no ambiguity.'
+  ruling: null
+- item: bc-u6-riemann-t1m-008
+  rev: 1
+  hash: 3b5ee4f0b49d5125fa798ddd4a766033312be378eececbb9b61c5cf3203d5765
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: medium; midpoint values at 4, 6, 8 are 9, 1, 15, with width 2; no ambiguity.'
+  ruling: null
