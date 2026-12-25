@@ -82,6 +82,7 @@ def _s19(q) -> str:
 
 def _s22(q) -> str:
     """People whose proposed folders miss one that the job needs."""
+
     def folders(cell):
         return {part.strip() for part in cell.split(",")}
 
@@ -125,8 +126,11 @@ def _s37(q) -> str:
         if "stops no one’s work" in condition:
             fits = fits and not stops
         if fits:
-            starts = {"Block": "Block the computer", "Alert": "Alert the person on call",
-                      "Log": "Log it and do no more"}
+            starts = {
+                "Block": "Block the computer",
+                "Alert": "Alert the person on call",
+                "Log": "Log it and do no more",
+            }
             return _option(q, starts[label])
     raise ValueError("no line fits")
 

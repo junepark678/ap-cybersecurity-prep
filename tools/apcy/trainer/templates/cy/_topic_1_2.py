@@ -176,8 +176,11 @@ def _s31(q) -> str:
             stages.append(lambda password: "dog, born" in password)
         else:
             longest = _COUNTS[re.search(r"up to (\w+) characters", stage)[1]]
-            stages.append(lambda password, longest=longest: len(password.split()[0]) <= longest
-                          and "random" in password)
+            stages.append(
+                lambda password, longest=longest: (
+                    len(password.split()[0]) <= longest and "random" in password
+                )
+            )
     (rows,) = _tables(q)
     falls = {}
     for account, password in rows:

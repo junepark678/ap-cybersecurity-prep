@@ -890,47 +890,43 @@ items:
   difficulty: easy
   est_seconds: 40
   tags:
-    lo: [1.4.A]
-    code: 1.A
+    lo: [1.4.B]
+    code: 2.A
   passage:
-  - {type: paragraph, text: Four things happen at a swim school.}
-  - type: list
-    style: ordered
-    items: [A faultless email in French asks for a refund., A prompt gets the chatbot to print a parent’s
-        address., A video call shows a computer-made likeness of the head coach., Dozens of new pages
-        give a false date for the gala.]
+  - {type: paragraph, text: A swim club’s chatbot learned from web pages. Pages that someone planted now
+      lead it to give wrong dates for the club’s meets.}
   stem:
-  - {type: paragraph, text: 'Which one uses a digital avatar?'}
+  - {type: paragraph, text: 'Which change best fixes the dates that it gives?'}
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Event 1}
-      feedback: Written text has no likeness of a person.
-      trap: wrong-use
+      - {type: paragraph, text: Have it take dates from the calendar the club secretary keeps}
+      feedback: The dates then come from people with direct knowledge.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Event 2}
-      feedback: This draws data out of a model.
+      - {type: paragraph, text: Train it again on a much larger collection of web pages}
+      feedback: The planted pages can be in the larger collection too.
       trap: wrong-use
     - id: c
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: Event 3}
-      feedback: A made likeness stands in for the coach on screen.
+      - {type: paragraph, text: Tell it to sound less sure whenever it states a meet date}
+      feedback: A softer tone leaves the date wrong.
+      trap: seems-genuine
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Event 4}
-      feedback: This plants false claims.
+      - {type: paragraph, text: Have each visitor type the date they expect before it answers}
+      feedback: A visitor who asks for a date is not a source for it.
       trap: wrong-use
   explanation:
-  - {type: paragraph, text: 'A digital avatar is a computer-made representation of a person, built from
-      their pictures and recordings, that can appear to speak as them.'}
+  - {type: paragraph, text: A model may repeat what planted pages say. Take facts that matter from a reliable
+      record kept by people who know them.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s22
@@ -1695,16 +1691,15 @@ items:
     lo: [1.4.B]
     code: 2.D
   passage:
-  - {type: paragraph, text: 'An optician’s staff check each draft against these rules before pasting it
-      into a chatbot, using the first that fits.'}
+  - {type: paragraph, text: 'An optician’s staff rate each draft before it may go into a chatbot, using
+      the first line that fits.'}
   - type: list
     style: ordered
-    items: ['It holds a password or card number: do not paste it.', 'It names a person with health or
-        money details: take the name out first.', 'It holds nothing but words already public: paste it.',
-      'Anything else: ask the manager.']
+    items: ['High: it holds a password or card number.', 'Medium: it names a person with health or money
+        details.', 'Low: it holds nothing but words already public.', 'Unrated: anything else.']
   - {type: paragraph, text: 'The draft reads: “Mr. Okafor owes $80 for lenses, please word a polite reminder.”'}
   stem:
-  - {type: paragraph, text: 'Which rule applies?'}
+  - {type: paragraph, text: 'How is the draft rated?'}
   answer:
     kind: choice
     order: fixed
@@ -1712,24 +1707,24 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Rule 1}
+      - {type: paragraph, text: High}
       feedback: The draft holds no password or card number.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: Rule 2}
+      - {type: paragraph, text: Medium}
       feedback: It names a person together with a sum that they owe.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Rule 3}
+      - {type: paragraph, text: Low}
       feedback: A debt is not public.
       trap: wrong-use
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Rule 4}
-      feedback: An earlier rule fits.
+      - {type: paragraph, text: Unrated}
+      feedback: An earlier line fits.
   explanation:
   - {type: paragraph, text: 'A name tied to money is personal information. The wording help does not need
       the name, so take it out and add it back afterward.'}

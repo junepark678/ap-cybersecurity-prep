@@ -510,42 +510,45 @@ items:
   difficulty: easy
   est_seconds: 40
   tags:
-    lo: [1.5.A]
-    code: 2.A
+    lo: [1.5.B]
+    code: 3.D
   passage:
-  - {type: paragraph, text: An AI tool reviews a swim club’s file server and suggests taking away the
-      volunteers’ right to edit the donor folder.}
+  - {type: paragraph, text: A hotel rates each flag from its AI tool by the first line that fits.}
+  - type: list
+    style: ordered
+    items: ['High: the tool is at least 80% sure and the device holds card data.', 'Medium: the tool is
+        at least 80% sure.', 'Low: anything else.']
+  - {type: paragraph, text: 'A flag on the lobby screen, which holds no card data, is 92% sure.'}
   stem:
-  - {type: paragraph, text: 'Who should check this before it is applied?'}
+  - {type: paragraph, text: 'How is the flag rated?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: A security technician}
-      feedback: Access settings are a technician’s to judge.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: A programmer}
-      feedback: No application code is being changed.
-      trap: wrong-checker
+      - {type: paragraph, text: High}
+      feedback: The tool is sure enough, but the screen holds no card data.
+      trap: takes-it-on-trust
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Medium}
+      feedback: 92% meets the second line, and no card data rules out the first.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A detection engineer}
-      feedback: Nothing here sets up an alert.
-      trap: wrong-checker
+      - {type: paragraph, text: Low}
+      feedback: An earlier line fits.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The volunteers’ lead}
-      feedback: The lead can say what volunteers need, but does not judge security settings.
+      - {type: paragraph, text: 'Unrated, until a person has checked it'}
+      feedback: The lines rate a flag as it arrives.
   explanation:
-  - {type: paragraph, text: 'The suggestion changes who may do what on a server, which is part of its
-      security configuration. A security technician checks such changes.'}
+  - {type: paragraph, text: Read the lines from the top and check each part of a line. A high certainty
+      alone does not meet a line that also asks about the device.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s13
@@ -1764,40 +1767,42 @@ items:
     lo: [1.5.B]
     code: 3.C
   passage:
-  - {type: paragraph, text: 'Before a museum used an AI tool, an intruder’s deleting of files at 03:00
-      was found when staff arrived at 09:00. With the tool, the person on call is alerted within minutes.'}
+  - {type: paragraph, text: These are four things that a garage’s AI monitoring tool did last week.}
+  - type: list
+    style: ordered
+    items: [It flagged a sign-in that turned out to be an intruder’s., It flagged an upload that the bookkeeper
+        had planned., It stayed quiet while an intruder copied files., It stayed quiet during the planned
+        nightly backup.]
   stem:
-  - {type: paragraph, text: 'What does the earlier warning give the team?'}
+  - {type: paragraph, text: 'Which line is a false alarm?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: A chance to stop the deleting while some files remain}
-      feedback: Acting within minutes can save what has not yet been deleted.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: A sure way to get back the files that were already deleted}
-      feedback: A warning restores nothing.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Line 1}
+      feedback: 'The flag was right: there was an intruder.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: Ordinary planned work was flagged as hostile.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A sure sign of who the intruder is and why they came}
-      feedback: Noticing activity does not identify a person.
+      - {type: paragraph, text: Line 3}
+      feedback: That is an attack it missed, not a false alarm.
       trap: takes-it-on-trust
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A reason to stop keeping spare copies of the museum’s files}
-      feedback: Copies are still needed for what is lost before anyone acts.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Line 4}
+      feedback: Nothing was wrong and nothing was flagged.
   explanation:
-  - {type: paragraph, text: Finding hostile activity sooner gives a chance to step in before more is lost.
-      It does not do the stepping in.}
+  - {type: paragraph, text: 'A false alarm flags harmless activity. A missed attack is hostile activity
+      that raises nothing. A team checks for both, since fixing one can add to the other.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s42

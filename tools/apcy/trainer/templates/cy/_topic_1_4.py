@@ -42,8 +42,11 @@ def _s17(q) -> str:
 def _s22(q) -> str:
     """The three records in date order."""
     (records,) = _lists(q)
-    names = {"a caller with": "copied-voice call", "a tool reads": "staff look-up",
-             "a “survey” caller": "voice sample"}
+    names = {
+        "a caller with": "copied-voice call",
+        "a tool reads": "staff look-up",
+        "a “survey” caller": "voice sample",
+    }
     dated = []
     for record in records:
         day = int(re.match(r"June (\d+):", record)[1])
@@ -118,13 +121,13 @@ def _s38(q) -> str:
 
 
 def _s39(q) -> str:
-    """The first of the optician's rules that the draft meets."""
+    """The rating on the first of the optician's lines that the draft meets."""
     draft = re.search(r"The draft reads: “(.*?)”", _text(q))[1]
     named = bool(re.search(r"\b(Mr|Mrs|Ms)\.", draft))
     details = bool(re.search(r"\$|\bowes\b|\btest\b|\bprescription\b", draft))
     secret = bool(re.search(r"\b(password|card number)\b", draft))
     (rules,) = _lists(q)
-    for number, rule in enumerate(rules, 1):
+    for rule in rules:
         if "password or card number" in rule:
             fits = secret
         elif "names a person" in rule:
@@ -132,10 +135,10 @@ def _s39(q) -> str:
         elif "already public" in rule:
             fits = not named and not secret and not details
         else:
-            fits = rule.startswith("Anything else")
+            fits = "anything else" in rule
         if fits:
-            return _option(q, f"Rule {number}")
-    raise ValueError("no rule fits")
+            return _label(q, rule.partition(":")[0])
+    raise ValueError("no line fits")
 
 
 CHECKS = {

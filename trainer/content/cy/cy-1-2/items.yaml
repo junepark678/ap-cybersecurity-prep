@@ -1840,21 +1840,22 @@ items:
     - [email, tr-Mill-77]
     - [booking, tr-Mill-78]
     - [fuel card, walrus-lamp-otter]
-    - [bank, Tr-Mill-77]
+    - [bank, tr-Mill-77!]
     - [website, tr-Mill-77]
     - [radio, q8Z!vv2Lm0]
+    - [tickets, Tr-Mill-77]
   stem:
   - {type: paragraph, text: 'How many logins does the owner have to change?'}
   answer:
     kind: numeric
-    accept: ['4']
+    accept: ['5']
     tolerance: null
     entry: plain
     unit: null
     near:
     - {value: '2', feedback: 'Email and website use it exactly, but small changes of it count too.'}
-    - {value: '3', feedback: Both the booking and the bank passwords are small changes of it.}
-    - {value: '6', feedback: The fuel card and radio passwords are not changes of the leaked one.}
+    - {value: '4', feedback: 'Booking, bank and tickets each differ from it by one small change.'}
+    - {value: '7', feedback: The fuel card and radio passwords are not changes of the leaked one.}
   explanation:
   - {type: paragraph, text: 'A leaked password puts its close relatives at risk too, because a tool tries
       small changes to what it already has. Each login then needs a password unlike the others.'}

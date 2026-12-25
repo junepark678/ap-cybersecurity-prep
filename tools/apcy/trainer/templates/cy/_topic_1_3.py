@@ -85,8 +85,12 @@ def _s24(q) -> str:
     """The spots in order of reading, the one nearest zero first."""
     if "closer to zero is stronger" not in _text(q):
         raise ValueError("the passage no longer says which reading is stronger")
-    short = {"parking lot bench": "bench", "back alley": "alley", "bus stop": "bus stop",
-             "café across the street": "café"}
+    short = {
+        "parking lot bench": "bench",
+        "back alley": "alley",
+        "bus stop": "bus stop",
+        "café across the street": "café",
+    }
     spots = sorted(_table(q), key=lambda row: abs(int(row[2])))
     order = ", ".join(short[row[0]] for row in spots)
     order = order[0].upper() + order[1:]

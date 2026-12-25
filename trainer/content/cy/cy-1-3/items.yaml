@@ -610,9 +610,9 @@ items:
       laptop.'}
   - type: list
     style: ordered
-    items: [A receipt for a ready-made attack tool., 'A list of the office’s staff, copied from its website.',
-      'A note: “Stopped working after their update. Waiting for the seller to fix it.”', A diary of the
-        hours when the office is closed.]
+    items: ['A note: “Stopped working after their update. Waiting for the seller to fix it.”', A receipt
+        for a ready-made attack tool., 'A list of the office’s staff, copied from its website.', A diary
+        of the hours when the office is closed.]
   stem:
   - {type: paragraph, text: 'Which item is the strongest evidence that the intruder is in the low-skilled
       group?'}
@@ -621,21 +621,21 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: Item 1}
-      feedback: A skilled person may also buy a tool. One purchase shows little.
-      trap: one-clue
+      feedback: The tool failed and the intruder could only wait for its maker.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: Item 2}
-      feedback: Gathering names says nothing about making or changing tools.
+      feedback: A skilled person may also buy a tool. One purchase shows little.
+      trap: one-clue
     - id: c
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: Item 3}
-      feedback: The tool failed and the intruder could only wait for its maker.
+      feedback: Gathering names says nothing about making or changing tools.
     - id: d
       correct: false
       content:
@@ -819,43 +819,44 @@ items:
   difficulty: easy
   est_seconds: 40
   tags:
-    lo: [1.3.A]
-    code: 1.A
+    lo: [1.3.C]
+    code: 2.A
   passage:
-  - {type: paragraph, text: Four intruders at a community pool wrote these.}
-  - type: list
-    style: ordered
-    items: [“Now the whole town will know my name.”, “That is for firing my sister.”, “Vote down the new
-        pool tax.”, “Send 500 and you get your members’ list back.”]
+  - {type: paragraph, text: 'A bakery’s office tablet sends supplier orders to an old site over http,
+      across the bakery’s own Wi-Fi. The Wi-Fi has no password and no encryption, and it reaches the flats
+      next door.'}
   stem:
-  - {type: paragraph, text: 'Which intruder is acting from greed?'}
+  - {type: paragraph, text: 'Which change stops a neighbor from reading the orders over the air?'}
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Intruder 1}
-      feedback: This wants to be known, which is recognition.
+      - {type: paragraph, text: 'Turn on Wi-Fi encryption, with a password that the staff hold'}
+      feedback: The link is then protected from people who lack the password.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Intruder 2}
-      feedback: This settles a score, which is revenge.
+      - {type: paragraph, text: Give the network a name that does not mention the bakery}
+      feedback: A new name leaves the traffic as readable as before.
+      trap: one-sign
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Intruder 3}
-      feedback: This pushes a political aim.
+      - {type: paragraph, text: 'Move the access point to the middle of the shop, off the wall'}
+      feedback: It may still reach next door, and what it carries stays readable.
+      trap: one-sign
     - id: d
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: Intruder 4}
-      feedback: This asks for money.
+      - {type: paragraph, text: Clear the tablet’s browsing history at closing time each day}
+      feedback: That tidies the tablet. The orders have already crossed the air.
+      trap: hides-everything
   explanation:
-  - {type: paragraph, text: 'Greed seeks a gain, usually money. The other notes want attention, payback
-      or a change in a public rule.'}
+  - {type: paragraph, text: 'On Wi-Fi with no encryption the link itself gives no privacy, and the old
+      site adds none. Encrypting the Wi-Fi protects that link, though not the rest of the way.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s21
