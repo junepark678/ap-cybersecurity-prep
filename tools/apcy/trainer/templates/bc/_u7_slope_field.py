@@ -279,6 +279,69 @@ def _flat_then_slope(q) -> mpmath.mpf:
     return expr(x=int(asked[1]), y=int(asked[2]), k=k)
 
 
+def _classify(q) -> str:
+    """What the solution through the printed point does there, from two steps to each side."""
+    said = plain_text(q.stem[:1])
+    f = _function(re.search(r"\\\(\\frac\{dy\}\{dx\} = (.*?)\\\)", said)[1])
+    x, y = re.search(r"\\\(f\((-?\d+)\) = (-?\d+)\\\)", said).groups()
+    x, y = int(x), int(y)
+    h = 1e-3
+    left, right = _step(f, x, y, -h), _step(f, x, y, h)
+    flat = abs(f(x, y)) < 1e-9
+    if flat and left < y > right:
+        verdict = "A relative maximum"
+    elif flat and left > y < right:
+        verdict = "A relative minimum"
+    elif flat:
+        verdict = "No extreme, although the slope is 0 there"
+    else:
+        verdict = "No extreme, because the slope is not 0 there"
+    return _one([name for name, content in q.options.items() if content[0]["text"] == verdict])
+
+
+def _field_only(q) -> str:
+    """The curve through the origin that runs with the segments, read between them."""
+    drawn = _field(q.stem[0])
+    if "passes through \\((0, 0)\\)." not in plain_text(q.stem[1:2]):
+        raise ValueError("a start this does not know")
+    slopes = {point: math.tan(math.radians(angle)) for point, angle in drawn.items()}
+
+    def between(x, y) -> float:
+        """The slope at a point, from the four segments around it."""
+        i, j = min(math.floor(x), 2), min(math.floor(y), 2)
+        a, b = x - i, y - j
+        low = (1 - a) * slopes[i, j] + a * slopes[i + 1, j]
+        high = (1 - a) * slopes[i, j + 1] + a * slopes[i + 1, j + 1]
+        return (1 - b) * low + b * high
+
+    right = []
+    for name, content in q.options.items():
+        curve = _function(_tex(content).removeprefix("y = "))
+        off = []
+        for n in range(-25, 16):
+            x = n / 10
+            y = curve(x)
+            if -3 <= y <= 3:
+                rate = mathread.derivative(lambda t, curve=curve: curve(t), mpmath.mpf(x))
+                off.append(abs(_angle(rate) - _angle(between(x, float(y)))))
+        if abs(curve(0)) < 1e-9 and max(off) < 3:
+            right.append(name)
+    return _one(right)
+
+
+def _falling_concave_up(q) -> str:
+    """The point from which the solution falls and bends upward, found by stepping."""
+    f = _stem_equation(q)
+    h = 1e-3
+    right = []
+    for name, content in q.options.items():
+        x, y = map(int, re.findall(r"-?\d+", _tex(content)))
+        left, after = _step(f, x, y, -h), _step(f, x, y, h)
+        if after < left and after - 2 * y + left > 0:
+            right.append(name)
+    return _one(right)
+
+
 CHECKS = {
     "s01": _slope_at,
     "s02": _which,
@@ -298,4 +361,10 @@ CHECKS = {
     "s12": _falling,
     "s13": _flat_then_slope,
     "s14": _which,
+    "s15": when_asked(r"What does \(f\) have at \(x = 2\)?", _classify),
+    "s16": when_asked("Which of these can be that solution?", _field_only),
+    "s17": when_asked(
+        "At which point is the solution through it both decreasing and concave up?",
+        _falling_concave_up,
+    ),
 }

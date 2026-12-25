@@ -247,7 +247,7 @@ items:
     check: {kind: machine, hook: 'bc._u7_slope_field:s08'}
   - id: bc-u7-slope-field-s09
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
     passage: null
@@ -354,7 +354,7 @@ items:
     check: {kind: machine, hook: 'bc._u7_slope_field:s12'}
   - id: bc-u7-slope-field-s13
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: null
@@ -382,7 +382,7 @@ items:
     check: {kind: machine, hook: 'bc._u7_slope_field:s13'}
   - id: bc-u7-slope-field-s14
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: null
@@ -408,3 +408,89 @@ items:
         text: 'Each row has one slope. It is 0 at \(y = -1\) and positive on both sides, so the factor \(y + 1\) is squared.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u7_slope_field:s14'}
+  - id: bc-u7-slope-field-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(y = f(x)\) be the solution of \(\frac{dy}{dx} = y\left(x^{2} - 4\right)\) with \(f(2) = -3\).'
+      - type: paragraph
+        text: 'What does \(f\) have at \(x = 2\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'A relative maximum'}], feedback: '\(f''(2) = 0\), and \(f''''(2) = 4y = -12\) is negative.'}
+        - {id: b, correct: false, trap: sign-region, content: [{type: paragraph, text: 'A relative minimum'}], feedback: '\(x^{2} - 4\) does turn from negative to positive at 2, but \(y\) is negative there, so the slope turns from positive to negative.'}
+        - {id: c, correct: false, trap: xy-swap, content: [{type: paragraph, text: 'No extreme, because the slope is not 0 there'}], feedback: 'Putting \(x = -3\) and \(y = 2\) gives a slope of 10. Here \(x = 2\) and \(y = -3\), and the slope is 0.'}
+        - {id: d, correct: false, trap: one-feature, content: [{type: paragraph, text: 'No extreme, although the slope is 0 there'}], feedback: 'This comes from \(f'''' = \frac{dy}{dx}\left(x^{2} - 4\right)\), which leaves out the term \(2xy\). In full, \(f''''(2) = -12\).'}
+    explanation:
+      - type: paragraph
+        text: 'The slope at \((2, -3)\) is 0. Differentiate the equation once more, by the product rule.'
+      - type: math-display
+        tex: '\frac{d^{2}y}{dx^{2}} = \frac{dy}{dx}\left(x^{2} - 4\right) + 2xy = 0 + 2(2)(-3) = -12'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u7_slope_field:s15'}
+  - id: bc-u7-slope-field-s16
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/field-g.svg
+        sha256: 705e3448a5ce6fb8a8fa7ab7af7e8bf0852a02cdc6ba7536c1f78d68dfc38d59
+        alt: 'A slope field at the points with whole coordinates from −3 to 3.'
+        long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 6, 5, 4, 3, 2, 1, 0; at y = 2: 5, 4, 3, 2, 1, 0, −1; at y = 1: 4, 3, 2, 1, 0, −1, −2; at y = 0: 3, 2, 1, 0, −1, −2, −3; at y = −1: 2, 1, 0, −1, −2, −3, −4; at y = −2: 1, 0, −1, −2, −3, −4, −5; at y = −3: 0, −1, −2, −3, −4, −5, −6.'
+        caption: 'A slope field.'
+      - type: paragraph
+        text: 'The equation of this slope field is not given. A solution passes through \((0, 0)\).'
+      - type: paragraph
+        text: 'Which of these can be that solution?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'y = x + 1 - e^{x}'}], feedback: 'It is flat at \((0, 0)\), rises on the left and falls on the right, as the segments do.'}
+        - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: 'y = e^{x} - x - 1'}], feedback: 'To the right of \((0, 0)\) the segments below the line \(y = x\) fall, but this curve rises.'}
+        - {id: c, correct: false, trap: follow-point, content: [{type: math-inline, tex: 'y = -\frac{x^{2}}{2}'}], feedback: 'At \((-2, -2)\) the segment is flat, but this curve goes through there with slope 2.'}
+        - {id: d, correct: false, trap: one-feature, content: [{type: math-inline, tex: 'y = x'}], feedback: 'On the line \(y = x\) every segment is flat, so the line, with slope 1, cannot follow them.'}
+    explanation:
+      - type: paragraph
+        text: 'Start at \((0, 0)\), where the segment is flat, and follow the segments both ways. To the left the curve climbs to the point, and to the right it falls away faster and faster.'
+      - type: math-display
+        tex: 'y = x + 1 - e^{x}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u7_slope_field:s16'}
+  - id: bc-u7-slope-field-s17
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Solutions of \(\frac{dy}{dx} = y^{2} - x\) pass through each of the points below.'
+      - type: paragraph
+        text: 'At which point is the solution through it both decreasing and concave up?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(4, -1)'}], feedback: 'There \(\frac{dy}{dx} = -3\) and \(\frac{d^{2}y}{dx^{2}} = 2y\frac{dy}{dx} - 1 = 5\).'}
+        - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: '(4, 1)'}], feedback: 'It decreases there, but \(2y\frac{dy}{dx} - 1 = -7\), so it is concave down.'}
+        - {id: c, correct: false, trap: sign-region, content: [{type: math-inline, tex: '(0, 2)'}], feedback: 'There \(\frac{dy}{dx} = 4\) is positive, so the solution increases.'}
+        - {id: d, correct: false, trap: xy-swap, content: [{type: math-inline, tex: '(0, -2)'}], feedback: 'There \(\frac{dy}{dx} = 4\) is positive: \(y^{2}\) is 4 and \(x\) is 0.'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiate the equation once more, remembering that \(y\) depends on \(x\).'
+      - type: math-display
+        tex: '\frac{d^{2}y}{dx^{2}} = 2y\frac{dy}{dx} - 1'
+      - type: math-display
+        tex: '(4, -1): \quad \frac{dy}{dx} = -3 < 0, \quad \frac{d^{2}y}{dx^{2}} = 5 > 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u7_slope_field:s17'}
