@@ -1,6 +1,6 @@
 # Writing Trainer content
 
-Read this file and one program guide: [guides/sat-rw.md](guides/sat-rw.md) or [guides/other-programs.md](guides/other-programs.md).
+Read this file and one program guide: [guides/sat-rw.md](guides/sat-rw.md) or [guides/other-programs.md](guides/other-programs.md). To write a question template, read [guides/templates.md](guides/templates.md) too.
 
 Contracts: `docs/decisions/0010-trainer.md`, sections 2.8 and 3.1 to 3.3. Fields: `schemas/trainer-item.schema.json` and `trainer-sheet.schema.json`. Skill ids and titles: `trainer/skills.json`. Worked pilot: `content/sat-rw/sat-rw-c-01/`.
 
