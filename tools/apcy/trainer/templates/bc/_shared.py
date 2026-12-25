@@ -223,10 +223,16 @@ def _ties(values: list) -> list[int]:
     ]
 
 
-def ranked(rng: Random, key: str, mistakes: Sequence[tuple]) -> list:
+def ranked(
+    rng: Random, key: str, mistakes: Sequence[tuple], prefer: Callable | None = None
+) -> list:
     """Three of the slips ``(tex, feedback, trap)``, picked so that no rule of guessing finds the
     key: its places by size, length, shared parts, nearness to the average and ties are drawn
-    first. For options that are numbers."""
+    first. For options that are numbers.
+
+    ``prefer`` takes the place of the draw by size: it gets the four values and the four
+    formulas, the key's first, and gives a rank, or None to refuse the set. Only the sets of the
+    lowest rank are then compared."""
     size = mathread.read_expr(key)()
     seen, below, above = [size], [], []
     for row in mistakes:
@@ -234,15 +240,31 @@ def ranked(rng: Random, key: str, mistakes: Sequence[tuple]) -> list:
         if not any(mathread.close(value, other) for other in seen):
             seen.append(value)
             (below if value < size else above).append((value, row))
+
+    def around(place: int) -> list:
+        """The threes with ``place`` wrong values below the key."""
+        return [
+            [*low, *high]
+            for low in itertools.combinations(below, place)
+            for high in itertools.combinations(above, 3 - place)
+        ]
+
+    def rank(triple: list):
+        values = [float(size), *(float(value) for value, _ in triple)]
+        return prefer(values, [key, *(row[0] for _, row in triple)])
+
     places = [n for n in range(4) if n <= len(below) and 3 - n <= len(above)]
     if not places:
         raise Reject("fewer than three different wrong options")
-    place = rng.choice(places)
-    triples = [
-        [*low, *high]
-        for low in itertools.combinations(below, place)
-        for high in itertools.combinations(above, 3 - place)
-    ]
+    if prefer is None:
+        triples = around(rng.choice(places))
+    else:
+        found = [(rank(triple), triple) for place in places for triple in around(place)]
+        found = [(at, triple) for at, triple in found if at is not None]
+        if not found:
+            raise Reject("no three slips are wanted")
+        best = min(at for at, _ in found)
+        triples = [triple for at, triple in found if at == best]
     rng.shuffle(triples)
     wanted = [rng.randrange(4) for _ in range(4)]
 
@@ -273,12 +295,13 @@ def chosen(
     why: str,
     explanation: list,
     identity: str | None = None,
+    prefer: Callable | None = None,
 ) -> Draft:
     """A choice among numbers in TeX: the key and three slips picked by ``ranked``."""
     stem = [paragraph(block) if isinstance(block, str) else block for block in stem]
     return Draft(
         stem=stem,
-        answer=distract.choices(key, ranked(rng, key, mistakes), why=why, show=math),
+        answer=distract.choices(key, ranked(rng, key, mistakes, prefer), why=why, show=math),
         explanation=explanation,
         identity=identity or plain_text(stem),
     )
@@ -666,7 +689,8 @@ def _number(content) -> float | None:
     if tex is None or "infty" in tex:
         return None
     try:
-        return float(mathread.read_expr(tex)())
+        expr = mathread.read_expr(tex)
+        return None if expr.variables else float(expr())
     except ValueError:
         return None
 
@@ -714,7 +738,11 @@ def _guesses(options: list) -> dict[str, list[int]]:
 
 
 def measure(family: Callable, draws: int = 800) -> dict[str, float]:
-    """The percent of one choice family's draws that each rule of guessing wins."""
+    """The percent of one choice family's draws that each rule of guessing wins.
+
+    An option that holds a variable, such as a derivative in x, has no value. The rules about
+    values pick nothing in such a draw, which counts as a blind guess, and the rules about length
+    and shared parts still measure it."""
     wins, made = {}, 0
     for seed in range(20 * draws):
         try:

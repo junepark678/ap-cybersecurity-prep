@@ -426,8 +426,8 @@ def _read_line(rng: Random) -> Draft:
 
 def _parallel(rng: Random) -> Draft:
     c = nonzero(rng, -9, 9)
-    x0 = rng.choice((2, 3, 4, 5))
     if rng.random() < 0.5:
+        x0 = rng.randint(2, 9)  # the positive one of two
         p = rng.choice((1, 2))
         q = -nonzero(rng, 1, 12)
         m = 3 * p * x0 * x0 + q
@@ -440,6 +440,7 @@ def _parallel(rng: Random) -> Draft:
         ]
         step = rf"{3 * p}x^{{2}} - {-q} = {m}"
     else:
+        x0 = rng.choice([n for n in range(-9, 13) if abs(n) > 1])
         p = rng.choice((-3, -2, 2, 3, 4))
         q = nonzero(rng, -9, 9)
         m = 2 * p * x0 + q

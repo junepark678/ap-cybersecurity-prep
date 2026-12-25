@@ -770,6 +770,9 @@ def _quotient_range(q: Printed) -> list[str]:
     level = -_number(found[2]) if found[1] == "+" else _number(found[2])
     bound = mathread.read_expr(found[3])
     a = target
+    under = match(r"\\frac\{f\(x\) [+-] \d+\}\{(.*)\}", body)[1]
+    if not mathread.close(mathread.read_expr(under)(x=a), 0):
+        raise ValueError("the bottom does not vanish where the limit is taken")
 
     def functions():
         yield lambda x: level + bound(x=x)

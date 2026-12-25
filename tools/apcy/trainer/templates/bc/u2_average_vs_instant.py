@@ -359,9 +359,8 @@ def _square(first: tuple, second: tuple, show, why: str) -> Choices:
 
 
 def _expression(rng: Random) -> Draft:
-    a, b = _interval(rng)
-    if b - a == 2:
-        raise Reject("the width is 2")
+    a = rng.randint(-5, 6)
+    b = a + rng.choice((3, 4, 5, 6, 7))  # not 2, the number of values
 
     def show(sign: str, bottom: int) -> dict:
         return math(rf"\frac{{f({b}) {sign} f({a})}}{{{bottom}}}")
@@ -729,14 +728,14 @@ def _solve_t2(q: Printed) -> list[str]:
     with mpmath.workdps(mathread.DPS):
         found = re.fullmatch(
             r"Which expression gives the average rate of change of \\\(f\\\) on "
-            r"\\\(\[(\d+), (\d+)\]\\\)\?",
+            r"\\\(\[(-?\d+), (-?\d+)\]\\\)\?",
             question,
         )
         if found:
             a, b = int(found[1]), int(found[2])
 
-            def f(x):
-                return mpmath.sin(x) + mpmath.mpf(x) ** 3 / 7
+            def f(x):  # no symmetry and not 0 at 0, so no two expressions agree by chance
+                return mpmath.sin(x) + mpmath.mpf(x) ** 3 / 7 + mpmath.exp(mpmath.mpf(x) / 5)
 
             def df(x):
                 return mpmath.diff(f, x)
@@ -836,9 +835,9 @@ def _solve_t2(q: Printed) -> list[str]:
 
 def _written(tex: str, f, df) -> mpmath.mpf:
     """A printed expression in f(n) and f'(n), with a particular f."""
-    text = re.sub(r"f'\((\d+)\)", lambda m: rf"D_{{{m[1]}}}", tex)
-    text = re.sub(r"f\((\d+)\)", lambda m: rf"F_{{{m[1]}}}", text)
-    found = match(r"\\frac\{([FD])_\{(\d+)\} ([+-]) ([FD])_\{(\d+)\}\}\{(\d+)\}", text)
+    text = re.sub(r"f'\((-?\d+)\)", lambda m: rf"D_{{{m[1]}}}", tex)
+    text = re.sub(r"f\((-?\d+)\)", lambda m: rf"F_{{{m[1]}}}", text)
+    found = match(r"\\frac\{([FD])_\{(-?\d+)\} ([+-]) ([FD])_\{(-?\d+)\}\}\{(\d+)\}", text)
     first, i, sign, second, j, bottom = found.groups()
     value = {"F": f, "D": df}
     one, two = value[first](int(i)), value[second](int(j))

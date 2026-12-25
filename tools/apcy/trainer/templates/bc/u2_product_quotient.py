@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from fractions import Fraction
+from math import isqrt
 from random import Random
 
 import mpmath
@@ -67,6 +68,9 @@ TANGENT_SUM = (
 )
 TANGENT_AT = "At which value of \\(x\\) does the graph of this function have a horizontal tangent?"
 VALUE_AT = r"What is \(h'({})\)?"
+TWO_TANGENTS = (
+    r"At which two values of \(x\) does the graph of this function have a horizontal tangent?"
+)
 
 
 # -- t1: values at a point ----------------------------------------------------
@@ -368,9 +372,9 @@ def _product(rng: Random) -> Draft:
 
     def build(power: str, trig: str) -> str:
         first = rf"{power} {name}"
-        if trig.startswith("-"):
-            return rf"{first} - {factor} {trig[1:]}"
-        return rf"{first} + {factor} {trig}"
+        sign, rest = ("-", trig[1:]) if trig.startswith("-") else ("+", trig)
+        joint = r" \cdot " if rest.startswith("x ") else " "  # not x^{3} x
+        return rf"{first} {sign} {factor}{joint}{rest}"
 
     why = r"Differentiate one factor at a time and add: \(u'v + uv'\)."
     answer = _square(
@@ -488,60 +492,79 @@ def _exp_quotient(rng: Random) -> Draft:
     )
 
 
-def _three_functions(rng: Random) -> Draft:
-    """A product over x, or a quotient times x: two rules at once, on unnamed functions."""
-    n = rng.choice((1, 2, 3))
-    power = "x" if n == 1 else f"x^{{{n}}}"
-    down = "1" if n == 1 else mathwrite.term(n, mathwrite.power("x", n - 1))
-    over = rng.random() < 0.5
-    good_inner = r"(f'(x) g(x) + f(x) g'(x))"
-    bad_inner = r"(f'(x) g(x) - f(x) g'(x))"
-    both = r"f(x) g(x)"
-    under = rf"x^{{{2 * n}}}"
+# (m, n) with m * n a square: how far below (or above) the pole the two zeros of a top lie
+SPLITS = ((1, 4), (1, 9), (2, 8), (1, 16), (2, 18), (3, 12), (4, 9))
 
-    def build(inner: str, sign: str) -> str:
-        first = rf"{power} {inner}"
-        second = both if down == "1" else rf"{down} {both}"
-        if over:
-            return frac(rf"{first} {sign} {second}", under)
-        return rf"{second} {sign} {first}"
 
-    if over:
-        formula = rf"h(x) = {frac(both, power)}"
-        good, bad = "-", "+"
-        why = r"The quotient rule on the outside, the product rule for the top."
-        sign_said = ("The quotient rule subtracts its second term.", ORDER)
+def _both(one, other) -> dict:
+    low, high = sorted((Fraction(one), Fraction(other)))
+    return paragraph(rf"\(x = {mathwrite.number(low)}\) and \(x = {mathwrite.number(high)}\)")
+
+
+def _quotient_tangents(rng: Random) -> Draft:
+    """Both horizontal tangents of a quadratic over a linear function, x = pole +- root."""
+    m, n = rng.choice(SPLITS)
+    side, root = rng.choice((1, -1)), isqrt(m * n)
+    pole = rng.choice((-1, 1)) * (root + rng.randint(2, 7))  # so both answers lie well off 0
+    first, second = pole - side * m, pole - side * n  # the zeros of the top
+    low, high = pole - root, pole + root
+    top = poly(1, -(first + second), first * second)
+    under = mathwrite.linear(1, -pole)
+    formula = tidy(rf"f(x) = {frac(top, under)}")
+    middle = Fraction(first + second, 2)
+    zeros = (
+        (first, second),
+        r"Those are the zeros of \(f\). A horizontal tangent needs \(f'(x) = 0\).",
+        None,
+    )
+    slips = [
+        zeros,
+        (
+            (middle, pole),
+            r"That sets only \(u'v\) to 0. The rule also subtracts \(uv'\), and \(f\) has "
+            "no value where the bottom is 0.",
+            PRODUCTS,
+        ),
+        (
+            (pole - root * root, pole + root * root),
+            rf"Take the square root: \(({under})^{{2}} = {root * root}\).",
+            None,
+        ),
+        (
+            (-root, root),
+            rf"From \(({under})^{{2}} = {root * root}\), add back \({pole}\): these are the "
+            "values of the bracket.",
+            None,
+        ),
+    ]
+    if rng.random() < 0.3:
+        # Two pairs of opposites, so that a pair and its opposite do not point at the key.
+        chosen = [
+            ((-low, -high), "Check the signs of the two solutions.", None),
+            zeros,
+            (
+                (-first, -second),
+                r"Those are the zeros of \(f\) with their signs changed. A horizontal tangent "
+                r"needs \(f'(x) = 0\).",
+                None,
+            ),
+        ]
     else:
-        formula = rf"h(x) = {power} {both}"
-        good, bad = "+", "-"
-        why = r"The product rule twice: once for the power and once for \(fg\)."
-        sign_said = ("The product rule adds its terms.", ORDER)
-    options = []
-    for i, inner in enumerate((good_inner, bad_inner)):
-        for j, sign in enumerate((good, bad)):
-            said, traps = [], []
-            if i:
-                said.append(r"Inside, \(fg\) is a product: its two terms are added.")
-                traps.append(PRODUCTS)
-            if j:
-                said.append(sign_said[0])
-                traps.append(sign_said[1])
-            options.append(
-                Option(
-                    math(build(inner, sign)),
-                    " ".join(said) or why,
-                    not said,
-                    (traps or [None])[0],
-                )
-            )
+        chosen = rng.sample(slips, 3)
+    options = [Option(_both(low, high), "Both make the derivative 0.", True, None)]
+    for pair, feedback, trap in chosen:
+        options.append(Option(_both(*pair), feedback, False, trap))
+    if len({option.content["text"] for option in options}) != 4:
+        raise Reject("two options alike")
+    bend = poly(1, -2 * pole, pole * pole - root * root)
     return Draft(
-        stem=[
-            paragraph(r"The functions \(f\) and \(g\) are differentiable."),
-            math(formula, display=True),
-            paragraph(WHICH),
-        ],
+        stem=[math(formula, display=True), paragraph(TWO_TANGENTS)],
         answer=Choices(tuple(options)),
-        explanation=work(why, rf"h'(x) = {build(good_inner, good)}"),
+        explanation=work(
+            "By the quotient rule, the top of the derivative is the quadratic below.",
+            rf"f'(x) = {frac(bend, rf'({under})^{{2}}')}",
+            rf"{bend} = 0 \quad \Rightarrow \quad x = {low}, \; {high}",
+        ),
         identity=formula,
     )
 
@@ -693,12 +716,32 @@ def _stand_in(tex: str) -> str:
 POSITIVE = (0.37, 0.81, 1.23, 1.9, 2.6, 3.4, 4.7, 5.3, 6.1, 7.7)
 
 
+def _level_pairs(q: Printed, body: str) -> list[str]:
+    """The options that name two places where the printed function is level."""
+    expr = mathread.read_expr(body)
+    right = []
+    with mpmath.workdps(80):
+        for identifier, content in q.options:
+            found = match(r"\\\(x = (.*)\\\) and \\\(x = (.*)\\\)", plain_text(content))
+            places = [mathread.read_expr(tex)() for tex in found.groups()]
+            try:
+                slopes = [mpmath.diff(lambda x: expr(x=x), place) for place in places]
+            except (ZeroDivisionError, ValueError):
+                continue
+            level = all(abs(slope) < mpmath.mpf(10) ** -40 for slope in slopes)
+            if level and places[0] != places[1]:
+                right.append(identifier)
+    return right
+
+
 def _solve_t2(q: Printed) -> list[str]:
     question = plain_text([q.stem[-1]])
     definition = formulas([q.stem[-2]])[0]
     name, _, body = definition.partition(" = ")
     if name not in ("f(x)", "h(x)"):
         raise ValueError("a definition this does not know")
+    if question == TWO_TANGENTS:
+        return _level_pairs(q, body)
     if question == TANGENT_AT:
         expr = mathread.read_expr(body)
         right = []
@@ -735,7 +778,7 @@ FAMILIES = {
     "t2": {
         "easy": (_product, _linear_quotient),
         "medium": (_trig_sum, _exp_quotient),
-        "hard": (_three_functions, _log_tangent),
+        "hard": (_quotient_tangents, _log_tangent),
     },
 }
 

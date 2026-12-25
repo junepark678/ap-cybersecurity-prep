@@ -12,15 +12,16 @@ derivative assumes the quantity is differentiable at the moment asked, which the
 
 from __future__ import annotations
 
+import itertools
 import re
 from fractions import Fraction
-from math import isqrt
+from math import isclose, isqrt
 from random import Random
 
 import mpmath
 
-from apcy.trainer import mathread, mathwrite
-from apcy.trainer.template import Draft, Printed, Reject, Template, paragraph, plain_text
+from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer.template import Draft, Printed, Reject, Template, math, paragraph, plain_text
 from apcy.trainer.templates.bc._shared import (
     PI,
     amount,
@@ -28,6 +29,7 @@ from apcy.trainer.templates.bc._shared import (
     counted,
     decimal,
     drawn,
+    frac,
     match,
     operand,
     pi_term,
@@ -899,6 +901,62 @@ def _draw_typed(rng: Random, level: str) -> Draft:
 
 # -- t2: answers in pi ------------------------------------------------------
 
+# Slips often give twice, a quarter of or one over another option, and a guesser who sees such a
+# pair can pick from it. So the way the key stands among the pairs is drawn first.
+FACTORS = (2, 3, 4, 8, 9, 16)
+STANDS = {"apart from a pair": 4, "no pair": 2, "smaller": 2, "larger": 2}
+
+
+def _pairs(values: list) -> list[tuple]:
+    """The options that one factor, or being reciprocals, ties: (kind, larger, smaller)."""
+    found = []
+    for (i, a), (j, b) in itertools.permutations(enumerate(values), 2):
+        found += [(f, i, j) for f in FACTORS if isclose(a, f * b)]
+        if a > b and isclose(a * b, 1):
+            found.append(("reciprocal", i, j))
+    return found
+
+
+def _stand(values: list) -> str | None:
+    """How the key, ``values[0]``, stands among the pairs. None where they would give it away: it
+    is in a pair that no pair of wrong options matches, or larger in one and smaller in another."""
+    pairs = _pairs(values)
+    keyed = [pair for pair in pairs if 0 in pair[1:]]
+    others = [pair for pair in pairs if 0 not in pair[1:]]
+    if not keyed:
+        return "apart from a pair" if others else "no pair"
+    sides = {"larger" if larger == 0 else "smaller" for _, larger, _ in keyed}
+    if len(sides) > 1 or any(kind not in {other[0] for other in others} for kind, _, _ in keyed):
+        return None
+    return sides.pop()
+
+
+def _paired(rng: Random, stem: list, key: str, mistakes, why: str, explanation: list, **more):
+    """``chosen``, with three things drawn before the slips: whether the key may be the option
+    that shares most with the others, its place in the order of size and its place among the
+    pairs. Where the slips cannot give all three, the last drawn gives way first."""
+    top = rng.random() < 0.12
+    shared_order = {top: 0, not top: 1}
+    place_order = {place: i for i, place in enumerate(rng.sample(range(4), 4))}
+    stands = sorted(STANDS, key=lambda name: -(rng.random() ** (1 / STANDS[name])))
+    stand_order = {stand: i for i, stand in enumerate(stands)}
+
+    def prefer(values: list, formulas: list) -> tuple | None:
+        stand = _stand(values)
+        if stand is None:
+            return None
+        shared = distract.sharing([[math(tex)] for tex in formulas])
+        place = sum(value < values[0] for value in values)
+        return place_order[place], shared_order[shared[0] == max(shared)], stand_order[stand]
+
+    return chosen(rng, stem, key, mistakes, why, explanation, prefer=prefer, **more)
+
+
+ADDED = "This adds the rate to the radius. The rate multiplies the derivative instead."
+LATER = "This is the {} one second later, not how fast it changes."
+LATER_GAIN = "This is how much the {} grows in the next second, not its rate at this moment."
+MISSING_RADIUS = r"The radius at that moment is missing from \({}\)."
+
 
 def _forward(rng: Random) -> Draft:
     """The rate of an area or volume from the rate of the radius."""
@@ -938,6 +996,10 @@ def _forward(rng: Random) -> Draft:
             ),
             (pi_term(r * v, 1), r"The 2 of \(2\pi r\) is missing.", SHAPE),
             (pi_term(2 * r * r * v, 1), r"The power drops by one: \(r^{2}\) gives \(2r\).", SHAPE),
+            (pi_term(2 * r * v + v * v, 1), LATER_GAIN.format("area"), FROZEN),
+            (pi_term((r + v) ** 2, 1), LATER.format("area"), FROZEN),
+            (pi_term(2 * (r + v), 1), ADDED, CHAIN),
+            (pi_term(2 * v, 1), MISSING_RADIUS.format(r"2\pi r"), SHAPE),
         ]
     elif shape == "sphere":
         intro = f"The radius of a spherical soap bubble grows at {v} millimeters per second."
@@ -973,6 +1035,14 @@ def _forward(rng: Random) -> Draft:
                 r"The power drops by one: \(r^{3}\) gives \(3r^{2}\).",
                 SHAPE,
             ),
+            (
+                pi_term(Fraction(4 * ((r + v) ** 3 - r**3), 3), 1),
+                LATER_GAIN.format("volume"),
+                FROZEN,
+            ),
+            (pi_term(4 * (r + v) ** 2, 1), ADDED, CHAIN),
+            (pi_term(4 * v * v, 1), "The rate was put where the radius goes.", FROZEN),
+            (pi_term(4 * v, 1), MISSING_RADIUS.format(r"4\pi r^{2}"), SHAPE),
         ]
     else:
         intro = f"The radius of a spherical balloon grows at {v} centimeters per second."
@@ -1003,8 +1073,12 @@ def _forward(rng: Random) -> Draft:
                 SHAPE,
             ),
             (pi_term(8 * r * r * v, 1), r"The power drops by one: \(r^{2}\) gives \(2r\).", SHAPE),
+            (pi_term(4 * (2 * r * v + v * v), 1), LATER_GAIN.format("surface area"), FROZEN),
+            (pi_term(4 * (r + v) ** 2, 1), LATER.format("surface area"), FROZEN),
+            (pi_term(8 * (r + v), 1), ADDED, CHAIN),
+            (pi_term(8 * v, 1), MISSING_RADIUS.format(r"8\pi r"), SHAPE),
         ]
-    return chosen(
+    return _paired(
         rng,
         [
             intro,
@@ -1105,6 +1179,21 @@ def _reverse(rng: Random) -> Draft:
                 "This divides by the side wall of the bin. The grain rises over its base.",
                 SHAPE,
             ),
+            (
+                pi_term(Fraction(q, tall * tall), -1),
+                "This squares the height of the bin. The area of the base uses its radius.",
+                SHAPE,
+            ),
+            (
+                pi_term(Fraction(q, 2 * r * r), -1),
+                r"The volume is \(\pi r^{2}h\): there is no 2 in it.",
+                SHAPE,
+            ),
+            (
+                pi_term(Fraction(q, r * tall), -1),
+                "This multiplies the radius by the height. The base's area squares the radius.",
+                SHAPE,
+            ),
         ]
     else:
         reason = "The area rate is the circumference times the radius rate."
@@ -1142,9 +1231,19 @@ def _reverse(rng: Random) -> Draft:
             ),
             (str(Fraction(q, 2 * r)), r"The \(\pi\) of \(2\pi r\) is missing.", SHAPE),
             (str(Fraction(q, r)), r"This divides by the radius alone: \(2\pi\) is missing.", SHAPE),
+            (
+                pi_term(Fraction(q, 4 * r), -1),
+                r"The derivative of \(r^{2}\) is \(2r\): the 2 was taken twice.",
+                SHAPE,
+            ),
+            (
+                pi_term(Fraction(q, 4 * r * r), -1),
+                "This uses the surface of a sphere. The blot is a flat circle.",
+                SHAPE,
+            ),
         ]
     words = f"At what rate, in {unit}, is the {asked}?"
-    return chosen(
+    return _paired(
         rng,
         [intro, words],
         key,
@@ -1160,6 +1259,11 @@ def _reverse(rng: Random) -> Draft:
         ],
         identity=f"{shape} {r} {q}",  # the height of the bin does not matter
     )
+
+
+UNSQUARED = "The area of the liquid's surface squares its radius."
+RIM = "This divides by the rim of the liquid's surface, not by its area."
+AS_DEEP = "This takes the radius of the surface to be as long as the liquid is deep."
 
 
 def _cone_pi(rng: Random) -> Draft:
@@ -1232,6 +1336,9 @@ def _cone_pi(rng: Random) -> Draft:
                 "The 3 from the power rule is missing. It cancels the one third.",
                 CHAIN,
             ),
+            (pi_term(q / radius, -1), UNSQUARED, SHAPE),
+            (pi_term(q / (2 * radius), -1), RIM, SHAPE),
+            (pi_term(Fraction(q, deep**2), -1), AS_DEEP, SHAPE),
         ]
         why = "The volume rate is the area of the liquid's surface times the depth rate, and the "
         why += f"radius follows the depth. The result is in {unit}."
@@ -1274,6 +1381,9 @@ def _cone_pi(rng: Random) -> Draft:
                 "The volume rate was multiplied by the surface area. It divides.",
                 SHAPE,
             ),
+            (pi_term(q / radius, -1), UNSQUARED, SHAPE),
+            (pi_term(q / (2 * radius), -1), RIM, SHAPE),
+            (pi_term(Fraction(q, deep**2), -1), AS_DEEP, SHAPE),
         ]
         why = "The volume rate is the area of the liquid's surface times the depth rate, in "
         why += f"{unit}."
@@ -1284,7 +1394,7 @@ def _cone_pi(rng: Random) -> Draft:
         f"{wide} {length} at the top. {pours if fills else drains} at {q} {small} per {per}.",
         f"At what rate, in {unit}, {asked} when the depth is {deep} {length}?",
     ]
-    return chosen(
+    return _paired(
         rng,
         stem,
         key,
@@ -1344,6 +1454,16 @@ def _matched(rng: Random) -> Draft:
             ),
             (pi_term(Fraction(2, k), 1), "The equation was solved upside down.", SHAPE),
             (over(1, rf"{2 * k}\pi"), "The two rates were compared the wrong way round.", CHAIN),
+            (
+                pi_term(Fraction(k, 4), -1),
+                r"The derivative of \(r^{2}\) is \(2r\): the 2 was taken twice.",
+                SHAPE,
+            ),
+            (
+                root(over(Fraction(k, 2), PI)),
+                r"The power drops by one: \(\pi r^{2}\) gives \(2\pi r\), not \(2\pi r^{2}\).",
+                SHAPE,
+            ),
         ]
     elif shape == "surface":
         k = rng.choice((8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80))
@@ -1374,6 +1494,16 @@ def _matched(rng: Random) -> Draft:
             (pi_term(Fraction(k, 8), 1), r"\(\pi\) belongs below: it divides with the 8.", SHAPE),
             (pi_term(Fraction(8, k), 1), "The equation was solved upside down.", SHAPE),
             (over(1, rf"{8 * k}\pi"), "The two rates were compared the wrong way round.", CHAIN),
+            (
+                pi_term(Fraction(k, 16), -1),
+                r"The derivative of \(r^{2}\) is \(2r\): the 2 was taken twice.",
+                SHAPE,
+            ),
+            (
+                root(over(Fraction(k, 8), PI)),
+                r"The power drops by one: \(4\pi r^{2}\) gives \(8\pi r\), not \(8\pi r^{2}\).",
+                SHAPE,
+            ),
         ]
     else:
         k = 4 * rng.randint(2, 30)
@@ -1420,6 +1550,19 @@ def _matched(rng: Random) -> Draft:
                 SHAPE,
             ),
             (
+                root(pi_term(Fraction(k, 8), -1)),
+                r"The derivative of \(\frac{4}{3}\pi r^{3}\) is \(4\pi r^{2}\), not "
+                r"\(8\pi r^{2}\).",
+                SHAPE,
+            ),
+            (
+                pi_term(Fraction(isqrt(k // 4), 2), -1)
+                if isqrt(k // 4) ** 2 == k // 4
+                else frac(root(str(k // 4)), r"2\pi"),
+                r"The square root covers the whole fraction, the \(4\pi\) too.",
+                SHAPE,
+            ),
+            (
                 root(over(1, rf"{4 * k}\pi")),
                 "The two rates were compared the wrong way round.",
                 CHAIN,
@@ -1429,7 +1572,7 @@ def _matched(rng: Random) -> Draft:
         f"{intro} At one moment its {size}, in {squared}, is increasing {k} times as fast as its "
         f"radius, in {long}."
     )
-    return chosen(
+    return _paired(
         rng,
         [first, f"What is the radius at that moment, in {long}?"],
         key,

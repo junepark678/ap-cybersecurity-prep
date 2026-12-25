@@ -107,34 +107,38 @@ def _equal_degrees(rng: Random) -> Draft:
     )
 
 
-def _lower_degree(rng: Random) -> Draft:
-    p, r = nonzero(rng, -9, 9), rng.choice((1, 2, 4, 5))
+def _times_out(rng: Random) -> Draft:
+    """Equal degrees that show only after the top is multiplied out."""
+    p, r = nonzero(rng, -9, 9), rng.choice((2, 3, 4, 5))
     q, s = nonzero(rng, -9, 9), nonzero(rng, -9, 9)
-    low = rng.choice((0, 1, 2))
-    high = low + rng.choice((1, 2))
-    top = mathwrite.polynomial({low: p, 0: q}) if low else str(p)
-    bottom = mathwrite.polynomial({high: r, 0: s})
+    outer, inner = rng.choice((1, 2)), rng.choice((1, 2))
+    degree = outer + inner
+    power = mathwrite.power("x", outer)
+    top = rf"{power}({mathwrite.polynomial({inner: p, 0: q})})"
+    bottom = mathwrite.polynomial({degree: r, 0: s})
+    target = rng.choice((r"\infty", r"-\infty"))
+    key = Fraction(p, r)
     mistakes = [
         (
-            Fraction(p, r),
-            "The ratio of leading coefficients needs equal degrees. Here the bottom "
-            "has the higher one.",
+            0,
+            "Multiply out the top first: its highest power is the same as the bottom's.",
             COMPARE,
         ),
         (
-            Fraction(q if low else p, s),
-            "These are the constant terms. Far out, the highest powers decide.",
+            Fraction(q, s),
+            "These are the numbers without the highest power. Far out, the highest powers decide.",
             COMPARE,
         ),
-        (1, r"\(\frac{\infty}{\infty}\) is not 1. Compare how fast the two parts grow.", COMPARE),
+        (Fraction(r, p), "The quotient is upside down: the top's coefficient goes on top."),
     ]
-    target = rng.choice((r"\infty", r"-\infty"))
     return typed_limit(
         lim(target, frac(top, bottom)),
-        0,
+        key,
         mistakes,
         work(
-            "The bottom has the higher degree, so it outgrows the top and the quotient goes to 0."
+            "Multiplied out, both have the same degree, so the leading coefficients decide.",
+            rf"\frac{{{mathwrite.term(p, mathwrite.power('x', degree))}}}"
+            rf"{{{mathwrite.term(r, mathwrite.power('x', degree))}}} = {mathwrite.number(key)}",
         ),
     )
 
@@ -696,6 +700,11 @@ def _log_power(rng: Random) -> Draft:
     return _question(formula, ASK_ALL, answer, work(why))
 
 
+def _two_ended(rng: Random) -> Draft:
+    """A level of its own at each end: two forms, so that the logarithm has half the level."""
+    return drawn((_two_exponentials, _two_roots), rng, "hard")
+
+
 # -- solvers ------------------------------------------------------------------
 
 
@@ -839,14 +848,14 @@ def _solve_choice(q: Printed) -> list[str]:
 
 FAMILIES = {
     "t1": {
-        "easy": (_equal_degrees, _lower_degree),
+        "easy": (_equal_degrees, _times_out),
         "medium": (_exp_end, _product_top),
         "hard": (_root_far, _root_constant),
     },
     "t2": {
         "easy": (_level, _walls),
         "medium": (_degrees, _cancelled),
-        "hard": (_two_exponentials, _two_roots, _log_power),
+        "hard": (_two_ended, _log_power),
     },
 }
 

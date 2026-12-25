@@ -144,7 +144,7 @@ items:
     text: A particle moves along a line. The graph shows its velocity \(v\), in meters per second, at time \(t\) seconds for \(0 \le t \le 8\).
   - type: figure
     src: figures/velocity.svg
-    sha256: c58db545827c594d9c1aa1566e14854ce796484ae45eb7183f20dbd8b7e658b7
+    sha256: 6953cf7e4e4e7b351109c32d6f9c1cd7e286ad65cfc10abf45ad2a57f8f9f04e
     alt: 'Graph of v made of straight segments: level, falling below zero, level, then rising.'
     long_description: 'The graph of v is made of straight segments: from (0, 3) to (2, 3), closed at its left end; from (2, 3) to (5, −3); from (5, −3) to (6, −3); from (6, −3) to (8, 1), closed at its right end.'
     caption: Velocity against time.

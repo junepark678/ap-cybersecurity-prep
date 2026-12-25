@@ -84,11 +84,11 @@ def _ask(formula: str, point: str, key, mistakes: list, explanation: list) -> Dr
 
 
 def _negative_power(rng: Random) -> Draft:
-    n = rng.choice((1, 2, 3))
-    k = nonzero(rng, -9, 9)
-    m = rng.choice((2, 4, 6, 8, -2, -4, -6))
-    r = rng.choice((1, 2, 3))
+    # At 4 the top is a multiple of 4^n, so that the slope has a small bottom.
+    r, n = rng.choice(((1, 1), (1, 2), (1, 3), (2, 1), (2, 2)))
     a = r * r
+    k = nonzero(rng, -9, 9) if a == 1 else rng.choice((-2, -1, 1, 2)) * a**n
+    m = rng.choice((2, 4, 6, 8, -2, -4, -6))
     formula = _sum(
         ("-" if k < 0 else "") + frac(str(abs(k)), "x" if n == 1 else f"x^{{{n}}}"),
         _times(m, r"\sqrt{x}"),
@@ -289,6 +289,8 @@ def _rewrite(rng: Random) -> Draft:
             ),
         ]
         rewritten = _sum(_times(k, r"x^{\frac{5}{2}}"), _times(c, r"x^{\frac{1}{2}}"))
+    if key.denominator > 8 or abs(key.numerator) > 200:
+        raise Reject("a slope that is slow to type")
     return _ask(
         formula,
         str(a),

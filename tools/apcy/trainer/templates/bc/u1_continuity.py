@@ -36,6 +36,7 @@ from apcy.trainer.templates.bc._shared import (
     frac,
     graph_side,
     graph_value,
+    holds,
     limit_of,
     match,
     nonzero,
@@ -814,7 +815,11 @@ def _kind_at(function, point: int) -> str:
 
 def _read_definition(tex: str):
     if r"\begin{cases}" in tex:
-        return by_cases(read_cases(tex)[1])
+        rows = read_cases(tex)[1]
+        for joint in _joints(rows):
+            if sum(holds(condition, mpmath.mpf(joint)) for _, condition in rows) > 1:
+                raise ValueError("two rows give a value at one point")
+        return by_cases(rows)
     _, _, expr = mathread.read_function(tex)
     return lambda x: expr(x=x)
 
@@ -874,7 +879,7 @@ def _solve_kinds(q: Printed) -> list[str]:
         question,
     )
     if found:
-        f, g = (by_cases(read_cases(tex)[1]) for tex in texts)
+        f, g = (_read_definition(tex) for tex in texts)
         point = int(found[1])
         case = (
             _kind_at(lambda x: f(x) + g(x), point) == "continuous",

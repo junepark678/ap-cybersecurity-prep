@@ -724,7 +724,7 @@ def _solve_described(q: Printed) -> list[str]:
     _centers(q.stem, a, plain_text([q.stem[0]]))
     if body == "f(x)":
         value = tables["f"].__getitem__
-    elif body == frac("f(x)", "g(x)"):
+    elif body == r"\frac{f(x)}{g(x)}":
         value = lambda x: tables["f"][x] / tables["g"][x]  # noqa: E731
     else:
         shift = Fraction(

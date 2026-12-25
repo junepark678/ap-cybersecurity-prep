@@ -22,15 +22,15 @@ worked:
     answer: [{type: paragraph, text: '\(y - 4 = 10(x - 2)\)'}]
   - prompt:
       - type: paragraph
-        text: 'The line \(y - 1 = \frac{1}{6}(x - 9)\) is drawn where \(x = 9\). What is it to the graph of \(g(x) = \sqrt{x} - 2\)?'
+        text: 'Is the line \(y - 1 = \frac{1}{6}(x - 9)\) tangent to the graph of \(g(x) = \sqrt{x} - 2\) at \(x = 9\)?'
     steps:
       - do: [{type: paragraph, text: '\(g(9) = 1\), so the line meets the graph at \((9, 1)\).'}]
         why: 'First check the point.'
       - do: [{type: paragraph, text: '\(g''(x) = \frac{1}{2\sqrt{x}}\), so \(g''(9) = \frac{1}{6}\).'}]
         why: 'Then check the slope.'
-      - do: [{type: paragraph, text: 'Both match, so it is the tangent line. The perpendicular line there is \(y - 1 = -6(x - 9)\).'}]
+      - do: [{type: paragraph, text: 'Both match, so it is tangent. The perpendicular line there is \(y - 1 = -6(x - 9)\).'}]
         why: 'A perpendicular slope is the negative reciprocal.'
-    answer: [{type: paragraph, text: 'The tangent line.'}]
+    answer: [{type: paragraph, text: 'Yes, it is the tangent line.'}]
 traps:
   - id: wrong-slope
     wrong: 'Use \(f(a)\) as the slope, or slip while differentiating.'
