@@ -9,6 +9,8 @@
   .GoalsPage__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--trainer-space-2); }
   .GoalsPage__done:empty { display: none; }
   .GoalsPage .Hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Higher up in a low window, where all of it then has room. */
+  .ResetAsk { --dialog-top: clamp(8px, calc(100vh - 27rem), 38vh); }
   .ResetAsk p + p { margin-top: var(--trainer-space-1); }
   .StarRow[aria-pressed="true"] .Icon { color: var(--colour-ink); }
 

@@ -62,7 +62,7 @@ export function ResetPage({ index, history, prepare, onBack }: {
     </> : <p>{goalsText.resetNone}</p>}
     {asking === null ? null : <Dialog class="TrainerAsk ResetAsk" title={asking === 'all' ? goalsText.resetAskAll : fill(goalsText.resetAsk, { skill: name })}
       closeLabel={goalsText.resetNo} onClose={() => setAsking(null)}
-      actions={<><Button onClick={confirm}>{goalsText.resetYes}</Button><Button onClick={() => setAsking(null)}>{goalsText.resetNo}</Button></>}>
+      actions={<><Button onClick={confirm}>{goalsText.resetYes}</Button><Button focusFirst onClick={() => setAsking(null)}>{goalsText.resetNo}</Button></>}>
       <p>{fill(asking === 'all' ? goalsText.resetWill : goalsText.resetWillSkill, { what: standingWords(about) })}</p>
       <p>{goalsText.resetKeeps}{about.mocks ? ` ${goalsText.resetMocks}` : ''}</p>
     </Dialog>}
