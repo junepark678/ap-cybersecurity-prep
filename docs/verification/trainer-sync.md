@@ -29,7 +29,7 @@ d91023a726205c1aa7f4177980a442afa96bad934ba5c75e7e5cb5a1658588c8  Practice_Exam-
 - SHA-256 `5ee9ade8aff01e666a8629996804c428b647503792e670457929f16a8256fb6c`, the same as the release's published digest.
 - Signer certificate SHA-256 `d374b8de5057013143c7d1515a015598c2df403be8160cae01a58c227e6e86aa`, the key F-Droid accepts for this app.
 
-The script installs it, gives it its permissions and taps through its first start. It reads the API key once as root (the emulator allows that) and then uses the REST API over an adb port forward. The phone reaches the desktop node at `10.0.2.2`. Discovery, relays, NAT traversal, upgrades and reports are off on every node. The APK is not in the repository.
+The script installs it, gives it its permissions and taps through its first start. It reads the API key once as root (the emulator allows that) and then uses the REST API over an adb port forward. The phone reaches the desktop node at `10.0.2.2`. Syncthing-Fork runs with its own defaults from its first start until the script's first settings change, so until then it may look for peers and relays on the network. After that change, and on the desktop nodes from the start, discovery, relays, NAT traversal, upgrades and reports are off. The APK is not in the repository.
 
 ## How the answers are made
 
@@ -65,7 +65,7 @@ Strengths and due dates are computed from the two private logs with the app's ow
 
 **concurrent.** 100 answers on each side at once. The two agreed 52 s after the last one. No conflict copy. Syncthing kept old versions in `.stversions`, which the apps do not read.
 
-**kill-apps.** Each app was killed 0, 10, 25, 50, 100 and 200 ms after Check, and twice after the verdict. On the phone one answer (10 ms) was not yet saved, and the entry was still there. The other 15 kills kept the answer.
+**kill-apps.** Each app was killed at least 0, 10, 25, 50, 100 and 200 ms after Check (the kill itself takes time), and twice after the verdict. On the phone one answer (10 ms) was not yet saved, and the entry was still there. The other 15 kills kept the answer.
 
 **kill-syncthing.** Phone to desktop, the desktop's Syncthing was killed with `.syncthing.2026-12.jsonl.tmp` on disk. Desktop to phone, Syncthing-Fork was force-stopped with the same. Neither app took a line from the temporary file. After the restart all 4000 lines arrived and no temporary file was left. The counts include the two long months.
 
@@ -102,7 +102,7 @@ The step puts 24 months from 4 devices (96 files) into the folder, then lists th
 | Development APK | 150 kB | 14 MB | 3.88 s (3.63 to 4.38) | 82 ms | 3.83 s | 13 |
 | Development APK | 600 kB | 58 MB | 6.93 s (6.50 to 7.17) | 67 ms | 6.88 s | 12 |
 
-The release figures are the ones to judge. An earlier run at load 6 to 8 gave 2.22 s and 2.33 s, also over the limit. 600 kB is the decision record's month at 100 answers a day.
+The release figures are the ones to judge. 600 kB is the decision record's month at 100 answers a day.
 
 The folder API showed a file changed by another program in 80 to 96 ms, including the time to ask.
 
@@ -126,6 +126,16 @@ These are wrong or missing in the set-up steps of the Sync page:
 
 Whether Android refuses `Android/data` and `Android/obb` was not checked. BasicSync was not tried. The offer and the picker were looked at once, outside the proof script.
 
+### Messages that differ from the decision record
+
+Compared with the table in section 3.7 of `docs/decisions/0010-trainer.md`:
+
+- Access withdrawn on the phone: the app says "Your progress is safe on this device." where the table ends "Your progress is safe."
+- No permission on the desktop: the app says "This app may not open the sync folder. Your progress is safe on this device." with "Choose folder". The table has one row for no permission, with the Android words and "Allow again".
+- Wrong clock: the words are the table's. The line on Start also has a "Look at it" button, where the table gives no action.
+
+No step produced the messages for a gap, a newer version or an unsaved answer. For the last, the app's words also differ from the table's.
+
 ## Other things seen
 
 - A copied desktop profile: both installations took a new id. The device list then shows the computer's name three times, two of them "No answers yet". The decision record allows this.
@@ -148,24 +158,44 @@ Now every wait on the phone has a limit. If the emulator process dies during the
 
 The `reboot` result above is from a plain `adb reboot`. The start-again path was tried once, by changing `adb reboot` to `adb emu kill` in a copy of the step (run C, load 27). It passed with the same checks.
 
+## Checks added after these runs
+
+The committed script checks more than runs A to C did. No result above rests on it yet.
+
+- `kill-apps` compares each app's own answers again after the next start and Continue.
+- "Nothing doubled" counts the stored lines. The old check compared merged records, which cannot show a double. In runs A to C each step's log had as many lines as records.
+- `offline` reads "On this device" on both Sync pages, and needs rows on the Skills pages.
+- On the desktop, the processes to kill are found before Check is pressed, not after the delay.
+
 ## Which run each result is from
 
 | Run | When | Steps | Script |
 | --- | --- | --- | --- |
 | A | 2026-12-25 evening | `offline`, `concurrent`, `kill-apps`, `kill-syncthing` | Hung at `reboot` after the emulator crash and was stopped by hand. Its last container was removed by hand |
-| B | 2026-12-26 night | `reboot` to `saf-time` | The same steps, with the time limits and the start-again path added |
+| B | 2026-12-26 night | `reboot` to `saf-time` | With the time limits and the start-again path, which run A did not have |
 | C | 2026-12-26 night | `reboot` | As B, with the emulator killed instead of rebooted |
 
 ## How to repeat it
 
-Needs `node`, `podman`, `syncthing`, `sha256sum`, `flock`, `timeout`, the Android SDK, the desktop smoke kit and image that `tools/desktop-linux.sh` builds, `app/node_modules` (`pnpm install --frozen-lockfile`), and a running `apcy_` emulator.
+Needs `node`, `podman`, Syncthing 2.x, `sha256sum`, `flock`, `timeout`, the Android SDK, the desktop smoke kit and image that `tools/desktop-linux.sh` builds, `app/node_modules` (`pnpm install --frozen-lockfile`), and a running `apcy_` emulator that allows `adb root` (an image without Google Play).
 
 ```bash
 ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]
 ```
 
-`BUILDS` holds `app-x86_64-dev.apk`, `Practice_Exam-dev-x86_64.AppImage` and, for the release timing, one `trainer-*-x86_64.apk`. Without a step name all steps run, in about 75 minutes. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go.
+`BUILDS` holds `app-x86_64-dev.apk` (`tools/android.sh dev`), `Practice_Exam-dev-x86_64.AppImage` (`tools/desktop-linux.sh`) and, for the release timing, one signed `trainer-*-x86_64.apk` (the release build of `tools/android.sh`). Without a step name all steps run, in about 75 minutes. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go.
 
 The run holds the emulator lock. At the end it removes the app, Syncthing-Fork and the folder from the emulator, stops its nodes and containers, sets the clock back and deletes its scratch directory. It does not use the user's own Syncthing or profile.
 
 Every wait on the phone has a limit, and a step that meets one fails and says what did not answer.
+
+### Stopping a run
+
+Send the script INT, TERM or HUP (Ctrl-C in a terminal). It passes the signal on, the step ends at its next wait, which can take some minutes, and the run cleans up.
+
+A run that was killed outright cleans up nothing. Then:
+
+1. Stop its `node` process, and the `syncthing` processes whose `--home` is inside the run's folder.
+2. `podman rm -f` the containers named `apcy-sync-…`.
+3. On the emulator, uninstall `dev.apcyprep.practice` and `com.github.catfriend1.syncthingfork`, delete `/sdcard/Documents/apcy-sync`, and run `settings put global auto_time 1` (the `clock` step moves the clock).
+4. Delete the `scratch` directory in the run's folder.

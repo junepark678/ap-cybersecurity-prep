@@ -37,6 +37,7 @@ const serial = process.env.ANDROID_SERIAL;
 for (const name of ['apk', 'appdir', 'kit', 'syncthing-apk', 'scratch', 'out']) assert.ok(options[name], `--${name} is needed`);
 const scratch = resolve(options.scratch), out = resolve(options.out), image = options.image ?? 'localhost/apcy-matrix-fedora45:1';
 for (const dir of [scratch, out]) mkdirSync(dir, { recursive: true });
+const tmpWas = process.env.TMPDIR;
 process.env.TMPDIR = scratch;
 
 const FORK = 'com.github.catfriend1.syncthingfork';
@@ -45,6 +46,9 @@ const FOLDER = 'apcy';
 const tag = `apcy-sync-${randomBytes(4).toString('hex')}`;
 const report = { steps: {}, environment: {} };
 let current = null;
+let stopping = null, cleaning = null;
+/** Ends a step after a signal. Cleanup runs only once the step is over, so it never takes the phone from under one. */
+const goOn = () => { if (stopping && !cleaning) throw new Error(`stopped by ${stopping}`); };
 
 /** A number or a fact of the running step, printed and kept in the report. */
 function note(name, value) {
@@ -55,6 +59,7 @@ function note(name, value) {
 async function until(test, what, within = 30_000, every = 200) {
   const end = Date.now() + within;
   for (;;) {
+    goOn();
     const value = await test();
     if (value) return value;
     if (Date.now() > end) throw new Error(`timed out waiting for ${what}`);
@@ -263,8 +268,10 @@ async function rebootEmulator() {
   }
   if (down < 3) return 'adb reboot';
   const log = openSync(join(out, 'emulator.log'), 'a');
+  // It outlives this run, so it must not write into the scratch directory, which the run deletes.
+  const { TMPDIR: _scratch, ...outside } = process.env;
   spawn(join(sdk, 'emulator/emulator'), ['-avd', AVD, '-port', serial.slice('emulator-'.length), '-no-audio', '-no-window', '-no-metrics', '-gpu', 'auto', '-no-boot-anim', '-no-snapshot'],
-    { detached: true, stdio: ['ignore', log, log], env: { ...process.env, ANDROID_HOME: sdk } }).unref();
+    { detached: true, stdio: ['ignore', log, log], env: { ...outside, ...(tmpWas === undefined ? {} : { TMPDIR: tmpWas }), ANDROID_HOME: sdk } }).unref();
   await until(booted, 'the emulator, started again after it died, to boot (its output is in emulator.log)', 300_000, 2000);
   return 'the emulator process died during adb reboot and was started again on the same disk, without a snapshot: a power-off and start';
 }
@@ -274,6 +281,7 @@ class Phone extends Page {
   /** As the app itself, which the debug build allows. */
   own = command => sh(`run-as ${PACKAGE} sh -c ${quoted(command)}`);
   async page(body, ...args) {
+    goOn();
     const page = await within(connect(serial), 60_000, 'the devtools socket of the Trainer on the phone');
     try { return await within(page.evaluate(inPage(body, args)), 240_000, 'the Trainer\'s page on the phone'); } finally { page.close(); }
   }
@@ -509,20 +517,25 @@ class Desktop extends Page {
     containers.delete(this.container);
     this.container = null;
   }
-  /** SIGKILL to the app and its web processes, which carry this profile's token. */
-  kill() {
-    const pids = processesWithToken(this.profile.token).filter(({ cmdline }) => /practice-exam|WebKit(Web|Network)Process/.test(cmdline.join(' '))).map(({ pid }) => pid);
+  /** The app and its web processes, which carry this profile's token. */
+  pids() {
+    return processesWithToken(this.profile.token).filter(({ cmdline }) => /practice-exam|WebKit(Web|Network)Process/.test(cmdline.join(' '))).map(({ pid }) => pid);
+  }
+  /** SIGKILL to them. */
+  kill(pids = this.pids()) {
     assert.ok(pids.length, 'the app is running');
     for (const pid of pids) try { process.kill(pid, 'SIGKILL'); } catch { /* gone already */ }
   }
   async killNow() { this.kill(); }
   async killAfterCheck(delay) {
+    const pids = this.pids();
     await this.page(async () => { const check = await until(() => find(/^Check$/), 'Check'); setTimeout(() => check.click(), 50); });
     await sleep(50 + delay);
-    this.kill();
+    this.kill(pids);
   }
   async relaunch() { await this.stop(); await this.start(); }
   async page(body, ...args) {
+    goOn();
     const result = await this.client.executeAsync(`const done = arguments[arguments.length - 1];
       ${inPage(body, args)}.then(value => done({ value }), error => done({ failed: String(error.message ?? error) + ' ' + error.stack }));`, [], { timeoutMs: 200_000 });
     if (result.failed) throw new Error(result.failed);
@@ -631,7 +644,7 @@ async function compare(sides = [desktop, phone]) {
     assert.deepEqual(logs[k].records.map(({ raw }) => raw), logs[0].records.map(({ raw }) => raw), `${sides[k].name} holds the same records`);
     assert.deepEqual(skillsOf(logs[k], indexes[k]), skills, `strengths and due dates on ${sides[k].name}`);
   }
-  for (const { records } of logs) assert.equal(new Set(idsOf(records)).size, records.length);
+  for (const [k, { lines, records }] of logs.entries()) assert.equal(lines.length, records.length, `${sides[k].name} stores no record twice`);
   note('skills with answers, strength and due date equal', skills.filter(({ n }) => n).length);
   return logs;
 }
@@ -639,8 +652,11 @@ async function compare(sides = [desktop, phone]) {
 /** The answers of `ids` are each in every log once, and no file of the folder holds a line twice. */
 function noneLostOrDoubled(ids, sides = [desktop, phone]) {
   for (const side of sides) {
-    const held = side.log().answers.map(({ id }) => id);
+    // The stored lines: `records` and `answers` are merged by id, so they could not show one twice.
+    const { lines, records } = side.log();
+    const held = lines.filter(({ type }) => type === 'answer').map(({ id }) => id);
     assert.equal(new Set(held).size, held.length, `${side.name} holds no answer twice`);
+    assert.equal(lines.length, records.length, `${side.name} stores no record twice`);
     assert.deepEqual(ids.filter(id => !held.includes(id)), [], `${side.name} holds every answer`);
     const folder = side.node ?? phone;
     for (const name of Object.keys(folder.files())) {
@@ -649,24 +665,30 @@ function noneLostOrDoubled(ids, sides = [desktop, phone]) {
     }
   }
 }
-const ownAnswers = side => side.log().answers.filter(({ dev }) => dev === side.log().dev).map(({ id }) => id);
+/** The ids of the answers a side made itself, whatever it has imported meanwhile. */
+const ownAnswers = side => {
+  const { dev, answers } = side.log();
+  return answers.filter(answer => answer.dev === dev).map(({ id }) => id);
+};
 const conflictCopies = folder => folder.everyName().filter(name => name.includes('.sync-conflict-') && !name.startsWith('.stversions'));
 
 /** Kills the app with a chosen entry, `delay` ms after Check, or once the verdict shows. Returns whether it was saved. */
 async function killAround(side, delay, turn) {
   const entry = await side.page(async turn => enter(turn), turn);
-  const before = side.log().answers.length;
+  const before = ownAnswers(side);
   if (delay === 'verdict') {
     await side.page(async () => { await press(/^Check$/); await until(explained, 'the verdict'); });
     await side.killNow();
   } else await side.killAfterCheck(delay);
-  const after = side.log().answers;
-  assert.ok(after.length === before + 1 || (delay !== 'verdict' && after.length === before), `${side.name}, ${delay}: ${before} answers before, ${after.length} after`);
-  const saved = after.length > before;
+  const after = ownAnswers(side);
+  assert.ok(after.length === before.length + 1 || (delay !== 'verdict' && after.length === before.length), `${side.name}, ${delay}: ${before.length} answers before, ${after.length} after`);
+  assert.deepEqual(after.slice(0, before.length), before, `${side.name}, ${delay}: the earlier answers are kept`);
+  const saved = after.length > before.length;
   if (!saved) assert.equal(side.draft().given, entry, 'the entry of the unchecked question is kept');
   await side.relaunch();
   await side.go('Start');
-  await side.page(async () => press(/^Continue, /));
+  await side.page(async () => { await press(/^Continue, /); await until(() => /^Question \d/.test(heading()), 'the set to go on'); });
+  assert.deepEqual(ownAnswers(side), after, `${side.name}, ${delay}: the same answers after the next start`);
   return saved;
 }
 
@@ -730,6 +752,18 @@ const steps = {
     await phone.shot('offline-phone-after');
     await desktop.shot('offline-desktop-after');
     await compare();
+    // The Skills rows show a band and "Due", which could match without any merge: the count of the Sync page cannot.
+    for (const [name, side] of [['desktop', desktop], ['phone', phone]]) {
+      await side.go('sync');
+      const held = side.log().lines.filter(({ type }) => type === 'answer').length;
+      assert.equal(held, 400);
+      const shown = await until(async () => {
+        const text = await side.page(() => [...document.querySelectorAll('.TrainerSync__facts li')]
+          .find(row => row.firstElementChild.textContent === 'On this device')?.lastElementChild.textContent ?? null);
+        return text && Number(text.replace(/\D/g, '')) === held && text;
+      }, `${side.name}'s Sync page to count ${held} answers`, 30_000, 500);
+      note(`${name}'s Sync page, On this device`, shown);
+    }
     const rows = {};
     for (const [name, side] of [['desktop', desktop], ['phone', phone]]) {
       await side.go('Skills');
@@ -737,6 +771,7 @@ const steps = {
     }
     await phone.shot('offline-phone-skills');
     await desktop.shot('offline-desktop-skills');
+    assert.ok(rows.phone.length && rows.desktop.length, 'the Skills pages list skills');
     assert.deepEqual(rows.phone, rows.desktop, 'the Skills pages show the same');
     note('Skills rows equal on both screens', rows.phone.length);
   },
@@ -765,7 +800,7 @@ const steps = {
       await side.answer(3);
       const outcome = {};
       for (const [turn, delay] of [0, 10, 25, 50, 100, 200, 'verdict', 'verdict'].entries()) outcome[`${turn}: ${delay}`] = await killAround(side, delay, turn) ? 'saved' : 'not saved, entry kept';
-      note(`${side.name}, killed at ms after Check`, outcome);
+      note(`${side.name}, killed at least this many ms after Check`, outcome);
       // The set goes on after all of it.
       await side.answer(1);
     }
@@ -1164,10 +1199,8 @@ for (const name of names) assert.ok(steps[name], `no step ${name}: ${Object.keys
 
 const realBefore = appFoldersIn(realDataRoot());
 const clockWas = sh('settings get global auto_time').trim();
-let cleaned = false;
-async function cleanup() {
-  if (cleaned) return;
-  cleaned = true;
+const cleanup = () => cleaning ??= cleanUp();
+async function cleanUp() {
   const problems = [];
   const attempt = async work => { try { await work(); } catch (error) { problems.push(String(error.message)); } };
   for (const one of [desktop, ...extras]) await attempt(async () => { await one?.stop(); if (one?.node !== nodeA) await one?.node.kill(); });
@@ -1193,7 +1226,10 @@ async function cleanup() {
   console.log(`${clean ? 'PASS' : 'FAIL'} cleanup ${JSON.stringify(report.cleanup)}`);
   if (!clean) process.exitCode = 1;
 }
-for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { void cleanup().finally(() => process.exit(1)); });
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => {
+  console.log(`${signal}: stopping at the next wait, then cleaning up`);
+  stopping ??= signal;
+});
 
 let failed = 0;
 try {
@@ -1206,6 +1242,7 @@ try {
   nodeA = await new Node('a').init();
   await fork.install();
   for (const name of names) {
+    if (stopping) break;
     current = report.steps[name] = {};
     const start = Date.now();
     console.log(`STEP ${name}`);
@@ -1230,4 +1267,4 @@ try {
   await cleanup();
   writeFileSync(join(out, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
 }
-process.exit(failed || process.exitCode ? 1 : 0);
+process.exit(failed || stopping || process.exitCode ? 1 : 0);
