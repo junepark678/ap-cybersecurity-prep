@@ -272,7 +272,8 @@ export function mountTrainer(element: HTMLElement): void {
   async function open(): Promise<TrainerBackend> {
     const backend = await openForWindow();
     // The system closed the app during a set, which the learner never left. It is on screen again, question and entry.
-    if (again && await backend.sets?.resume()) nav.go('set');
+    // One with nothing left to ask has ended with that, and the set screen leads to its end, as from Continue.
+    if (again && (await backend.sets?.resume() || backend.sets?.view().phase === 'ended')) nav.go('set');
     again = false;
     // Start asks for the set to continue, too, and is drawn after that.
     if (phone) void Promise.resolve(backend.sets?.resumable()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => phone.ready())));
