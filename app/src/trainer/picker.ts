@@ -89,8 +89,9 @@ function chooseItem(
     // Among the unseen, those of a dropped pack first: they were written for a weak skill, to be met soon (C36).
     const source = sourceOf(entry.item);
     if (source === null) return [0, 0, 0, 0];
-    // Then not the template of the skill's latest question, and of the rest the source met least (C38).
-    return [0, 1, Number(source !== 'written' && source === latest), met.get(source) ?? 0];
+    // Then not the template of the skill's latest question, of the rest the source met least, the written ones on a tie (C38).
+    const template = source !== 'written';
+    return [0, 1, Number(template && source === latest), met.get(source) ?? 0, Number(template)];
   });
 }
 

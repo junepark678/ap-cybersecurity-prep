@@ -226,12 +226,12 @@ describe('difficulty and item', () => {
 
 describe('written and template questions', () => {
   const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${A}-${prefix}${String(i + 1).padStart(prefix.length > 1 ? 3 : 2, '0')}`);
-  // Twelve written questions, two of them drills, and two templates of 64 variants, all of the level asked.
+  // Twelve written questions, two of them drills, and two templates of 40 variants, all of the level asked.
   const written = [...ids('s', 10), ...ids('d', 2)];
   const index: TrainerIndex = {
     ...only(A), pools: {
       [A]: [...written.map(id => ({ id, rev: 1, d: 'm' as const, s: 60 })),
-        ...['t1m', 't2m'].map(key => ({ id: `${A}-${key}`, rev: 1, d: 'm' as const, s: 60, n: 64 }))]
+        ...['t1m', 't2m'].map(key => ({ id: `${A}-${key}`, rev: 1, d: 'm' as const, s: 60, n: 40 }))]
     }
   };
   const source = (item: string) => /-(t\d)m-/.exec(item)?.[1] ?? 'written';
@@ -252,9 +252,10 @@ describe('written and template questions', () => {
   };
   const twice = (list: string[]) => list.filter((from, i) => from !== 'written' && from === list[i - 1]);
 
-  it('gives the written ones, as one source, the share of one template, and no template twice in a row', () => {
+  it('begins with a written one, gives them the share of one template, and no template twice in a row', () => {
     for (let offset = 0; offset < 10; offset++) {
       const list = sources(learner(), 30, setAt(offset));
+      expect(list[0]).toBe('written');
       expect(['written', 't1', 't2'].map(from => list.filter(one => one === from).length)).toEqual([10, 10, 10]);
       expect(twice(list)).toEqual([]);
     }
@@ -272,7 +273,7 @@ describe('written and template questions', () => {
     const list = sources(learner(...written), 6);
     expect(list.filter(from => from === 'written')).toEqual([]);
     expect(twice(list)).toEqual([]);
-    const state = learner(...written, ...Array.from({ length: 64 }, (_, i) => `${A}-t2m-${String(i + 1).padStart(3, '0')}`));
+    const state = learner(...written, ...Array.from({ length: 40 }, (_, i) => `${A}-t2m-${String(i + 1).padStart(3, '0')}`));
     expect(sources(state, 3)).toEqual(['t1', 't1', 't1']);
   });
   it('chooses the same from the same history, in whatever order it is held', () => {
@@ -291,7 +292,7 @@ describe('flagged and voided items', () => {
     const state = fakeLearner(index);
     for (const item of ofA) state.flagged.add(item);
     expect(ask(state, index)!.skill).toBe(B);
-    const voided = { ...index, voids: Array.from({ length: 64 }, (_, i) => ({ id: `${B}-t1m-${String(i + 1).padStart(3, '0')}`, revs: 'all' as const })) };
+    const voided = { ...index, voids: Array.from({ length: 40 }, (_, i) => ({ id: `${B}-t1m-${String(i + 1).padStart(3, '0')}`, revs: 'all' as const })) };
     expect(ask(state, voided)).toBeNull();
     expect(ask(fakeLearner(index), voided)!.skill).toBe(A);
   });
@@ -301,7 +302,7 @@ describe('flagged and voided items', () => {
   });
   it('never shows an item twice in a set', () => {
     const items = play(fakeLearner(index), index, 100).map(pick => pick.item);
-    expect([items.length, new Set(items).size]).toEqual([67, 67]);
+    expect([items.length, new Set(items).size]).toEqual([43, 43]);
   });
 });
 
@@ -384,7 +385,7 @@ it('picks in under 20 ms with the full index and 100,000 answers folded', () => 
 }, 60_000);
 
 describe('the questions of a dropped pack', () => {
-  // A template skill: 64 variants of one level, and so never short of unseen ones.
+  // A template skill: 40 variants of one level, and so never short of unseen ones.
   const template = supply({ [A]: { templates: 1, levels: ['e'] } });
   const packed = (...ids: string[]): TrainerIndex =>
     ({ ...template, pools: { [A]: [...template.pools[A], ...ids.map(id => ({ id, rev: 1, d: 'e' as const, s: 30 }))] } });

@@ -80,7 +80,7 @@ describe.runIf(process.env.APCY_SIM_REPORT)('the report run', () => {
     const report = `# Trainer simulation report (TE1.3, #530)
 
 Synthetic learners only. Written by \`report.test.ts\`; every run is seeded. The fold is \`model.ts\` of TE1.2 (#529).
-The index is synthetic, sized as ADR 0010 section 2.8 says.
+The index is synthetic, sized to the raised targets of ADR 0010 section 2.8 (C37).
 
 A learner of ability a answers a medium question right with chance a, an easy one a + 0.15, a hard one a - 0.15. Every
 answer closes a small share of the gap to certainty. A question takes 30 to 90 seconds and its feedback 10. These
@@ -128,8 +128,8 @@ first. The retry and the due slot can still bring a skill back.
 
 ## Written and template questions
 
-One program on, ten minutes a day for 200 days, ability 0.45-0.75, three learners a row. Calculus has 3 written questions
-and 2 template levels a skill here, SAT Math 5 and 6, the others only written ones. "Twice" counts one template twice in a
+One program on, ten minutes a day for 200 days, ability 0.45-0.75, three learners a row. A Calculus skill has 15 written
+questions here and a SAT Math one 30, a third at each level, and both have two templates. The others have written ones only. "Twice" counts one template twice in a
 row on a skill while another source had an unseen question at the level.
 
 ${table(['Program', 'Written, first 30 on a skill', 'Longest run of one template there', 'Twice', 'Weak slot, first six weeks', 'Due slot, first six weeks'], sources)}

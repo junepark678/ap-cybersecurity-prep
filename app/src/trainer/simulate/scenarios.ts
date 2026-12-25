@@ -16,7 +16,7 @@ export const SPREAD: [number, number] = [0.25, 0.95];
 const FLOOR: Record<Program, number> = { cy: 0.45, bc: 0.35, 'sat-rw': 0.45, 'sat-math': 0.45 };
 
 export const LEARNERS: { name: string; what: string; index: TrainerIndex; learner: Learner }[] = [
-  { name: 'steady, SAT RW only', what: 'only SAT RW on, 60 items a skill; ability 0.45-0.75; 10 minutes a day', index: rw,
+  { name: 'steady, SAT RW only', what: 'only SAT RW on, 120 items a skill; ability 0.45-0.75; 10 minutes a day', index: rw,
     learner: { seed: 1, ability: uniform(0.45, 0.75), learns: 0.01, sets: () => [10], programs: rwOnly } },
   { name: 'strong', what: 'all four on, full content; ability 0.75-0.9; two 5-minute sets a day', index: full,
     learner: { seed: 3, ability: uniform(0.75, 0.9), learns: 0.02, sets: () => [5, 5] } },

@@ -1,7 +1,7 @@
 # Trainer simulation report (TE1.3, #530)
 
 Synthetic learners only. Written by `report.test.ts`; every run is seeded. The fold is `model.ts` of TE1.2 (#529).
-The index is synthetic, sized as ADR 0010 section 2.8 says.
+The index is synthetic, sized to the raised targets of ADR 0010 section 2.8 (C37).
 
 A learner of ability a answers a medium question right with chance a, an easy one a + 0.15, a hard one a - 0.15. Every
 answer closes a small share of the gap to certainty. A question takes 30 to 90 seconds and its feedback 10. These
@@ -20,7 +20,7 @@ learners never forget, skip or quit, so the report says nothing about whether th
 
 ## The learners
 
-- **steady, SAT RW only**: only SAT RW on, 60 items a skill; ability 0.45-0.75; 10 minutes a day.
+- **steady, SAT RW only**: only SAT RW on, 120 items a skill; ability 0.45-0.75; 10 minutes a day.
 - **strong**: all four on, full content; ability 0.75-0.9; two 5-minute sets a day.
 - **struggling**: all four on, full content; ability 0.25-0.45; one 5-minute set a day.
 - **irregular**: all four on, SAT RW exam on 2027-03-06; a 20-minute set on one day in five.
@@ -31,9 +31,9 @@ learners never forget, skip or quit, so the report says nothing about whether th
 | Learner | Sets | Questions | Twice in a set | Three running | Retries given/due | Stretch | Skills on | Not asked in 6 weeks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | steady, SAT RW only | 200 | 1848 | 0 | 0 | 287/287 | 733 | 10 | 0 |
-| strong | 400 | 2003 | 0 | 0 | 196/196 | 430 | 128 | 57 |
-| struggling | 200 | 993 | 0 | 0 | 206/206 | 2 | 128 | 90 |
-| irregular | 42 | 755 | 0 | 0 | 177/177 | 26 | 128 | 97 |
+| strong | 400 | 2003 | 0 | 0 | 204/204 | 438 | 128 | 56 |
+| struggling | 200 | 993 | 0 | 0 | 206/206 | 3 | 128 | 90 |
+| irregular | 42 | 755 | 0 | 0 | 183/183 | 24 | 128 | 96 |
 | weak in 4 of 30 | 200 | 1843 | 0 | 0 | 299/299 | 636 | 30 | 0 |
 
 "Three running" counts within a set; across the end of a set and the start of the next it happened
@@ -43,10 +43,10 @@ learners never forget, skip or quit, so the report says nothing about whether th
 
 | Learner | Repeats | Unseen in the skill: missed item, 3 days or more | Missed, under 3 days | Answered right | Unseen only in another skill |
 | --- | --- | --- | --- | --- | --- |
-| steady, SAT RW only | 177 | 158 | 0 | 0 | 19 |
-| strong | 69 | 68 | 0 | 0 | 1 |
-| struggling | 57 | 57 | 0 | 0 | 0 |
-| irregular | 16 | 15 | 0 | 0 | 1 |
+| steady, SAT RW only | 0 | 0 | 0 | 0 | 0 |
+| strong | 0 | 0 | 0 | 0 | 0 |
+| struggling | 3 | 3 | 0 | 0 | 0 |
+| irregular | 0 | 0 | 0 | 0 | 0 |
 | weak in 4 of 30 | 0 | 0 | 0 | 0 | 0 |
 
 The third column is by design: the level the item came from had no unseen item left but held a missed one 3 days old,
@@ -59,23 +59,23 @@ Ten-minute sets with only SAT RW on, 20 learners a row, six weeks each, the abil
 | Learner | Sets with one skill three times or more | Sets with three skills filling 80% or more |
 | --- | --- | --- |
 | steady | 52% | 12% |
-| struggling | 37% | 7% |
+| struggling | 37% | 8% |
 
 Two questions on a skill in one set cost it nothing in the weak slot; from the third on, the other weak skills come
 first. The retry and the due slot can still bring a skill back.
 
 ## Written and template questions
 
-One program on, ten minutes a day for 200 days, ability 0.45-0.75, three learners a row. Calculus has 3 written questions
-and 2 template levels a skill here, SAT Math 5 and 6, the others only written ones. "Twice" counts one template twice in a
+One program on, ten minutes a day for 200 days, ability 0.45-0.75, three learners a row. A Calculus skill has 15 written
+questions here and a SAT Math one 30, a third at each level, and both have two templates. The others have written ones only. "Twice" counts one template twice in a
 row on a skill while another source had an unseen question at the level.
 
 | Program | Written, first 30 on a skill | Longest run of one template there | Twice | Weak slot, first six weeks | Due slot, first six weeks |
 | --- | --- | --- | --- | --- | --- |
-| cy | 100% | 0 | 0 | 42% | 24% |
-| bc | 25% | 27 | 0 | 32% | 24% |
+| cy | 100% | 0 | 0 | 41% | 24% |
+| bc | 34% | 1 | 0 | 31% | 24% |
 | sat-rw | 100% | 0 | 0 | 44% | 22% |
-| sat-math | 15% | 1 | 0 | 42% | 24% |
+| sat-math | 33% | 1 | 0 | 42% | 24% |
 
 ## All four programs, full content
 
@@ -85,14 +85,14 @@ row, one set a day.
 | Learner | Minutes a day | Questions | Not asked | of cy | of bc | of sat-rw | of sat-math |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | steady | 5 | 208 | 90 | 18 | 61 | 0 | 11 |
-| steady | 10 | 383 | 74 | 10 | 60 | 0 | 4 |
-| steady | 20 | 748 | 44 | 0 | 44 | 0 | 0 |
+| steady | 10 | 383 | 69 | 9 | 58 | 0 | 2 |
+| steady | 20 | 748 | 39 | 0 | 39 | 0 | 0 |
 | strong | 5 | 208 | 84 | 14 | 61 | 0 | 9 |
-| strong | 10 | 383 | 62 | 10 | 50 | 0 | 2 |
-| strong | 20 | 748 | 37 | 0 | 37 | 0 | 0 |
+| strong | 10 | 383 | 61 | 6 | 54 | 0 | 1 |
+| strong | 20 | 748 | 31 | 0 | 31 | 0 | 0 |
 | struggling | 5 | 208 | 92 | 15 | 63 | 3 | 11 |
-| struggling | 10 | 383 | 72 | 10 | 59 | 0 | 3 |
-| struggling | 20 | 748 | 41 | 2 | 39 | 0 | 0 |
+| struggling | 10 | 383 | 72 | 6 | 59 | 0 | 7 |
+| struggling | 20 | 748 | 41 | 0 | 41 | 0 | 0 |
 
 **Cause.** Rule 2 gives each program the same share of the questions, however many skills it has, and rule 3 gives new
 skills two places in ten. Calculus has 74 skills.
