@@ -898,7 +898,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Sign in to the clerk’s email with the password the page collected
+        text: Sign in to the clerk’s email, as it takes the same password
       feedback: The email still takes that password. Only the payroll one was changed.
     - id: b
       correct: false
@@ -1400,7 +1400,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: 'Leave it: the list has a guest wireless box on port 14'
+        text: Leave it, since the list has that box on port 14
       feedback: The box, its port and its network are all on the list, so nothing is unexplained.
     - id: b
       correct: false
