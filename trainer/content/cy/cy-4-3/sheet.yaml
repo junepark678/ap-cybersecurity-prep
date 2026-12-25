@@ -1,0 +1,71 @@
+schema_version: 1
+skill: cy-4-3
+rev: 1
+title: Protecting Devices
+minutes: 5
+key_idea:
+- type: paragraph
+  text: Find the exact words of the rule and test each fact against them. For a weakness, ask which change
+    removes it. In a rule list, start at the top and stop at the first match.
+- type: paragraph
+  text: Acceptable use says what may be done and attached. A password policy sets length, age and history.
+    A software installation policy says which programs and who installs. Anti-malware matches signatures
+    and quarantines. A patch fixes the flawed program itself. A host firewall’s rule list (ACL) filters
+    inbound and outbound traffic on one computer.
+worked:
+- prompt:
+  - type: paragraph
+    text: 'A rule says staff may charge phones from wall chargers and may not connect them to office computers.
+      Which breaks it: a phone on a wall charger, a phone cabled to a PC to charge, or a work mouse plugged
+      into a PC?'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Find what the rule forbids: a phone connected to a computer.'
+    why: The purpose of the cable does not change that.
+  - do:
+    - type: paragraph
+      text: The wall charger is what the rule permits.
+    why: No computer is involved.
+  - do:
+    - type: paragraph
+      text: A work mouse is not a phone.
+    why: The rule says nothing about it.
+  answer:
+  - type: paragraph
+    text: The phone cabled to a PC to charge
+- prompt:
+  - type: paragraph
+    text: 'Inbound rules, first match decides: 1 allow TCP 3389 from 10.64.5.10; 2 deny all. Outbound:
+      allow all. Can 10.64.9.9 connect to the PC on 3389, and can the PC connect to 10.64.9.9 on 443?'
+  steps:
+  - do:
+    - type: paragraph
+      text: The first connection is inbound, from 10.64.9.9.
+    why: Rule 1 names another source, so rule 2 denies it.
+  - do:
+    - type: paragraph
+      text: The second is outbound, started by the PC.
+    why: The inbound rules do not apply to it.
+  - do:
+    - type: paragraph
+      text: The outbound rule allows it.
+    why: Who opens a connection decides which list is read.
+  answer:
+  - type: paragraph
+    text: The first is refused and the second is allowed
+traps:
+- id: wrong-fix
+  wrong: Choosing a change that leaves the weakness as it was.
+  right: Name the weakness, then ask what the change does to it.
+- id: first-match
+  wrong: Reading a rule list as a whole.
+  right: Read downward and stop at the first rule that fits the connection.
+- id: half-rule
+  wrong: Meeting one condition of a rule and missing the other.
+  right: List each condition before judging.
+checks:
+- cy-4-3-s07
+- cy-4-3-s09
+- cy-4-3-s10
+see_also: []

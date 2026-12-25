@@ -1,0 +1,635 @@
+schema_version: 1
+skill: cy-3-5
+items:
+- id: cy-3-5-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A school finds a device it does not own using the name of its guest Wi-Fi. A technician carries
+      a laptop through the building and notes how strong that device’s signal is in nine rooms.
+  stem:
+  - type: paragraph
+    text: What can these readings show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Which phones have joined the device so far
+      feedback: Signal strength tells how near the device is. Which phones joined it is a separate record.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Where in the building the device is
+      feedback: The signal grows stronger nearer the device, so readings from several places narrow down
+        where it is.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Who brought the device into the building
+      feedback: A reading says nothing about the person who left the device there.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: What people typed while joined to the device
+      feedback: The readings measure a signal. They do not capture what passed through the device.
+  explanation:
+  - type: paragraph
+    text: 'This is signal triangulation: comparing one transmitter’s strength from several places. Once
+      the evil twin is found, it can be switched off.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: log
+    rows:
+    - n: 1
+      text: 19:02 6 failures, report-job, 10.63.5.20
+    - n: 2
+      text: 19:17 6 failures, report-job, 10.63.5.20
+    - n: 3
+      text: 19:21 success, report-job, 10.63.5.20
+  - type: paragraph
+    text: 'A SIEM raised an alert on these sign-ins to a freight firm’s database. The reporting program
+      runs on 10.63.5.20 and signs in as report-job. Change record: at 19:00 an administrator changed
+      that password; at 19:20 the program was given the new one.'
+  - type: paragraph
+    text: 'Procedure: close an alert when a recorded change explains what it shows, and otherwise escalate
+      it.'
+  stem:
+  - type: paragraph
+    text: What should the analyst do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Close it: the password change explains what it shows'
+      feedback: The program failed while it still had the old password and succeeded a minute after it
+        got the new one.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Close it: failed sign-ins by a program are ordinary'
+      feedback: Repeated failures can be guessing, whoever the account belongs to. The change record is
+        what clears these.
+      trap: half-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Escalate it: success after repeated failures is a break-in'
+      feedback: It can be one. Here a recorded change accounts for both the failures and the success.
+      trap: loud-not-odd
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Escalate it: the change record leaves the success unexplained'
+      feedback: 'Read the whole change record: the program got the new password at 19:20, a minute before
+        the success.'
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: The SIEM links events and raises the alert, but it does not decide. The analyst lines the source
+      and times up with what was changed and follows the procedure.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: Two weeks of a clinic’s traffic became the baseline for its new anomaly-based detection. A ward
+      computer, it now turns out, was secretly sending files out during those weeks, and still is.
+  stem:
+  - type: paragraph
+    text: What will the detector most likely do with that sending?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Pass it, until its list of signatures is next updated
+      feedback: Anomaly detection does not work from a list of signatures. It compares traffic with its
+        baseline.
+      trap: wrong-method
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Pass it, because it is part of the recorded baseline
+      feedback: The detector was taught that this traffic is normal, so it sees no departure.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Flag it, because it matches a known attack signature
+      feedback: Matching known patterns is signature-based detection, which this is not.
+      trap: wrong-method
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Flag it, because it departs from the baseline of normal traffic
+      feedback: 'It does not depart: the sending was going on while the baseline was recorded.'
+      trap: wrong-method
+  explanation:
+  - type: paragraph
+    text: A baseline has to be recorded while systems are known to be clean. One taken during a compromise
+      teaches the detector to accept the harm.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A winery’s analyst reviews one morning’s traffic. Each log line gives the time, then what the
+      monitor recognized. Expected:'
+  - type: list
+    style: unordered
+    items:
+    - '01:00: syslog-63 copies itself to the backup server, 10.63.8.5'
+    - '09:00 to 10:00: a vulnerability scan from lab-pc-14'
+    - cellar-sensor sends readings to its maker, 203.0.113.70, over HTTPS
+    - 'any device: name lookups on int-dns'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:02 SSH syslog-63 > 10.63.8.5:22 38 GB
+    - n: 2
+      text: 09:14 scan lab-pc-14 > 240 hosts
+    - n: 3
+      text: 11:40 SSH cellar-sensor > 203.0.113.70:443
+    - n: 4
+      text: 11:52 DNS lobby-kiosk > int-dns:53
+  stem:
+  - type: paragraph
+    text: Which source should the analyst investigate?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: syslog-63
+      feedback: 38 GB is large, but it is the expected backup, at its time and to the backup server.
+      trap: loud-not-odd
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: lab-pc-14
+      feedback: Probing 240 hosts would be alarming at another time. This is the approved scan, inside
+        its hours.
+      trap: loud-not-odd
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: cellar-sensor
+      feedback: The address and port are the usual ones, but the program is SSH, not HTTPS. An application
+        on a port that does not match it is an indicator of compromise.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: lobby-kiosk
+      feedback: A lookup sent to int-dns is expected from any device.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: Set each line against what was expected. The loudest two are approved work. The quiet one matches
+      on destination and port and differs in the program using them.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A print shop wants to be warned of suspicious network traffic, with nothing blocked automatically,
+      because a wrong block would stop card payments. It also wants one place that sets switch, firewall
+      and server records side by side.
+  stem:
+  - type: paragraph
+    text: Which two tools meet both wishes?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A NIPS and a SIEM
+      feedback: The SIEM fits. A NIPS is the tool that blocks what it suspects, which the shop does not
+        want.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A NIDS and a SIEM
+      feedback: A NIDS watches traffic and alerts without stopping it. A SIEM brings records from many
+        sources together.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A NIDS and a firewall
+      feedback: The NIDS fits. A firewall filters traffic and keeps its own log, but it does not gather
+        the others.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A NIPS and a firewall
+      feedback: Both of these can stop traffic, and neither lines up records from several sources.
+  explanation:
+  - type: paragraph
+    text: 'Choose by what each tool does with what it sees: warn, block, filter or connect the records.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A water company’s new detector sends its night operator hundreds of alerts, nearly all harmless.
+      By the third week, the log shows 40 alerts closed within two minutes, without any being opened.
+  stem:
+  - type: paragraph
+    text: What risk does this record point to?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: An intruder shaping traffic to stay below the threshold
+      feedback: That can happen, but nothing here shows anyone adjusting what they send.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The detector starting to block harmless work on its own
+      feedback: The record shows alerts being closed. It shows nothing being blocked.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The detector’s baseline learning to treat attacks as normal
+      feedback: Closing an alert does not change what the detector learned as normal.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A real attack being dismissed along with the noise
+      feedback: An operator who expects each alert to be false stops looking, so a true one can pass.
+  explanation:
+  - type: paragraph
+    text: This is alert fatigue. A method that raises many false alarms has a cost in attention as well
+      as money.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A zoo’s AI detector scores each event and alerts when the score is at or above the threshold.
+      Six past events:'
+  - type: table
+    columns:
+    - Event
+    - Score
+    - Found to be
+    rows:
+    - - A
+      - 92%
+      - attack
+    - - B
+      - 81%
+      - harmless
+    - - C
+      - 70%
+      - attack
+    - - D
+      - 66%
+      - harmless
+    - - E
+      - 58%
+      - harmless
+    - - F
+      - 45%
+      - harmless
+  stem:
+  - type: paragraph
+    text: Which threshold catches both attacks with the fewest false alarms?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 90%
+      feedback: A alerts, but C, an attack at 70, is missed.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 80%
+      feedback: This raises an alert for harmless B and still misses C.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 70%
+      feedback: C scores exactly 70, so it alerts, and A does too. B is the single false alarm.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 60%
+      feedback: 'Both attacks alert, and so do harmless B and D: two false alarms.'
+  explanation:
+  - type: paragraph
+    text: Lowering the threshold catches more attacks and raises more false alarms. The best one here
+      sits at the lowest-scoring attack.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: The Wi-Fi in a sewing factory’s break area drops for a few minutes at noon. A frequency survey
+      shows strong noise on its channel just while an old microwave oven runs. Wired machines are unaffected.
+  stem:
+  - type: paragraph
+    text: What does this evidence support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Interference from the oven, not an attack
+      feedback: The noise is on the right channel at the right times and comes and goes with the oven.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Jamming aimed at the break area’s network
+      feedback: Jamming is also noise, but here it follows the oven. Look for an accidental source first.
+      trap: loud-not-odd
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: An evil twin drawing devices away at noon
+      feedback: An evil twin is a copy of the network name. It does not put noise on the channel.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A failing access point that needs replacing
+      feedback: A failing box would not rise and fall with the oven, or show up as noise in a survey.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: An outage in one area with noise on its frequencies points to interference. Whether anyone meant
+      it takes further evidence, and here there is an everyday source.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: 'A homeowners association changed its detector last month. Before, each alert named a known
+      attack pattern. Since the change, running costs and false alarms are up. This week’s alerts:'
+  - type: log
+    rows:
+    - n: 1
+      text: 'Mon pattern match: KeyGrab sample'
+    - n: 2
+      text: 'Tue unusual: uploads 40x normal'
+    - n: 3
+      text: 'Wed unusual: sign-ins at new hour'
+    - n: 4
+      text: 'Thu pattern match: DropBot sample'
+  stem:
+  - type: paragraph
+    text: What change was made?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Anomaly checks replaced the signature matching
+      feedback: Alerts that name a known pattern are still arriving, so signature matching is still running.
+      trap: wrong-method
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The signature collection was brought up to date
+      feedback: New signatures add names to match. They do not produce alerts about unusual volume or
+        hours.
+      trap: wrong-method
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The threshold for signature alerts was raised
+      feedback: A higher bar would give fewer alerts, not a new kind of alert.
+      trap: wrong-method
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Anomaly checks were added to signature matching
+      feedback: 'Known patterns are still matched by name, and there are now alerts for departures from
+        normal: a hybrid.'
+  explanation:
+  - type: paragraph
+    text: Read the two kinds of alert. Together with the higher cost and extra false alarms, they show
+      both methods running.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A convention center opens its doors at 09:00, and about 1,900 visitors’ phones join the hall
+      Wi-Fi. A switch reports how many hardware addresses it has learned on four ports:'
+  - type: table
+    columns:
+    - Port and its use
+    - 09:00
+    - 09:05
+    rows:
+    - - '3: link to hall Wi-Fi'
+      - '57'
+      - 1,940
+    - - '9: ticket printer'
+      - '1'
+      - 1,210
+    - - '16: desk phone and PC'
+      - '2'
+      - '2'
+    - - '24: link to floor 2'
+      - '203'
+      - '207'
+  stem:
+  - type: paragraph
+    text: Which port shows the pattern of MAC flooding?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 3
+      feedback: It has the biggest count and the biggest jump, and the visitors’ phones that joined at
+        09:00 account for both.
+      trap: loud-not-odd
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Port 9
+      feedback: One printer has one address of its own. The other 1,209 are what a flood of made-up addresses
+        looks like.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 16
+      feedback: A phone and a computer give two addresses, and the count did not move.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 24
+      feedback: It carries a whole floor, so a count of about 200 is no surprise, and it grew by four.
+      trap: loud-not-odd
+  explanation:
+  - type: paragraph
+    text: Judge each count against what is behind the port. A jump can have an ordinary cause, such as
+      doors opening. A single device has no reason to show a thousand addresses.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
