@@ -40,7 +40,7 @@ worked:
 traps:
   - id: nearest-noun
     wrong: "Matching the verb or pronoun to the closest noun, often a plural tucked inside a description."
-    right: "Ask who or what does the action or owns the thing, then skip everything between."
+    right: "Ask who or what does the action or owns the thing, then skip everything between. After “there,” and sometimes after an opening place phrase, the subject comes after the verb."
   - id: wrong-time
     wrong: "Choosing a tense that ignores a time word, such as “since” or “by 2040,” or the other verbs."
     right: "Underline the time clues first. Ask whether the action is over, still going on, or yet to come."

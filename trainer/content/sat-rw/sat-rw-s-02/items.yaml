@@ -129,8 +129,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s08
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The sequence of moves that an orb-weaving spider makes while building its web, from the first bridge line between two twigs to the tight spirals that will trap its meals, ______ to be largely inherited rather than learned."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -336,8 +336,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "sister’s"}], feedback: "Two sisters own the initials, so the apostrophe follows the plural s."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "sisters"}], feedback: "Which sister? Two have just been introduced."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "sister’s"}], feedback: "The apostrophe is placed for one owner. Which sister? Two have just been introduced, and each has initials."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "sisters"}], feedback: "The plural is right for two sisters, but with no apostrophe nothing shows that the initials are theirs."}
         - {id: c, correct: false, content: [{type: paragraph, text: "sisters’s"}], feedback: "A plural that already ends in s takes an apostrophe alone, with no second s."}
         - {id: d, correct: true, content: [{type: paragraph, text: "sisters’"}], feedback: "Two sisters have initials, so the apostrophe follows the plural s."}
     explanation: [{type: paragraph, text: "To show that something belongs to more than one person, put the apostrophe after the plural ending."}]
@@ -363,8 +363,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s21
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When a team from the town council asks commuters these days why they take the bus, there ______, behind the usual talk of fuel costs, parking fees, and the trouble of finding a space near the clinic on market days, one answer that surprises the planners: they enjoy half an hour in which nothing has to be done."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -510,17 +510,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Twice a month, a van fitted with shelves ______ the villages at the top of the valley, bringing large-print novels, picture books, and a librarian who remembers what everyone likes."}]
+    passage: [{type: paragraph, text: "Twice a month, a van fitted with shelves climbs to the villages at the top of the valley ______ large-print novels, picture books, and a librarian who remembers what everyone likes."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "visit"}], feedback: "“Shelves” is the nearest plural, inside the phrase that describes “a van.”", trap: nearest-noun}
-        - {id: b, correct: false, content: [{type: paragraph, text: "visiting"}], feedback: "A van and its cargo are described and never do anything.", trap: missing-verb}
-        - {id: c, correct: false, content: [{type: paragraph, text: "to visit"}], feedback: "A purpose is not an action, so the sentence would have no main verb.", trap: missing-verb}
-        - {id: d, correct: true, content: [{type: paragraph, text: "visits"}], feedback: "It gives “a van” its main verb, in the singular."}
-    explanation: [{type: paragraph, text: "Ask what the van does. “Bringing” only adds detail, so the answer must be a full verb that agrees with “a van.”"}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "brings"}], feedback: "It agrees with “a van,” which makes it tempting. “Climbs” is already the main verb, and nothing joins a second one to it.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "bring"}], feedback: "“Villages” and “shelves” are plural and close. Neither is the subject, and the sentence has its verb already.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "brought"}], feedback: "A past form turns a visit that still happens twice a month into a finished one, and it would still be a second verb with no “and.”", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "to bring"}], feedback: "“Climbs” is already the main verb. The “to” form gives the purpose of the trip without adding a second one."}
+    explanation: [{type: paragraph, text: "Find the main verb first: “a van … climbs.” The blank cannot hold another full verb, so it takes the form that states the purpose."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s30
@@ -579,8 +579,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s33
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Seven laboratories around the world agreed to pool their measurements of ocean acidity, something that none of them had done before. Each sent its files to a shared server, and within a year a graduate student, working alone through the combined records during a winter when the rest of the group was at sea, noticed a pattern that had been invisible in any of the ______ own results."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -615,8 +615,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s35
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A robot built to pick strawberries has sensors in each fingertip, and they send their readings to a controller. This controller, a chip no larger than a coin that sits between the sensors in the soft fingers and the main computer on the tractor, does not wait for instructions from the grower or the computer but makes ______ own decision about how hard to squeeze each berry."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -759,8 +759,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s43
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Gardeners often guess at what their soil lacks and spend money correcting the wrong thing. A proper test takes only three steps: digging small samples from several spots, mixing them thoroughly in a clean bucket so that no single patch decides the result, and ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -948,17 +948,17 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "these rumbles can tell another family where water is."}], feedback: "The rumbles are what is too deep to hear, and they open the clause."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "elephants use such rumbles to tell another family where water is."}], feedback: "The elephants make the calls, and an elephant is hardly too deep for people to hear.", trap: lost-subject}
-        - {id: c, correct: false, content: [{type: paragraph, text: "another family can learn from such rumbles where water is."}], feedback: "A distant herd receives the message and cannot be the thing that is pitched low.", trap: lost-subject}
-        - {id: d, correct: false, content: [{type: paragraph, text: "there is a way for another family to learn where water is."}], feedback: "Nothing after the comma names the sound that the opening describes.", trap: lost-subject}
+        - {id: a, correct: true, content: [{type: paragraph, text: "these rumbles keep separated families in touch with one another."}], feedback: "The rumbles are what is too deep to hear, and they open the clause."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "elephants use such rumbles to keep in touch with separated families."}], feedback: "The elephants make the calls, and an elephant is hardly too deep for people to hear.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "separated families can keep in touch by means of such rumbles."}], feedback: "The families hear the calls and cannot be the thing that is too deep to hear.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there is a way for separated families to keep in touch."}], feedback: "Nothing after the comma names the sound that the opening describes.", trap: lost-subject}
     explanation: [{type: paragraph, text: "“Too deep” and “strong enough” describe a sound, so the sound has to be the subject."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s54
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Members of the neighborhood tool library agree to clean whatever they borrow before they bring it back, and nearly all of them keep ______ word."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -1002,7 +1002,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Cranes,” “boxes” and “folds” are plural and recent, but nobody is folding those to fit a rocket.", trap: nearest-noun}
+        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Cameras, batteries, and radios” are the nearest plurals and “folds” is not far back, but none of these is creased into a packet. The antenna is.", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and nothing follows for it to own."}
         - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is the form for whoever does an action, while this word receives it."}
         - {id: d, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The thing creased into a packet is the antenna, named as the subject of the sentence before."}
@@ -1032,17 +1032,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The Moretti sisters, carvers of wooden puppets who learned the craft at their grandfather’s bench, ______ each head from a single block of lime wood, so that no seam shows under the stage lights."}]
+    passage: [{type: paragraph, text: "The Moretti sisters make wooden puppets as their grandfather taught them at his bench, ______ each head from a single block of lime wood so that no seam shows under the stage lights."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "carves"}], feedback: "“Bench” and “grandfather” are singular words inside the description, not the subject.", trap: nearest-noun}
-        - {id: b, correct: false, content: [{type: paragraph, text: "carving"}], feedback: "The description already calls them carvers, and an -ing word only extends it.", trap: missing-verb}
-        - {id: c, correct: true, content: [{type: paragraph, text: "carve"}], feedback: "This is the verb that “The Moretti sisters” have been waiting for, in the plural."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to carve"}], feedback: "This gives the sisters an aim but no action.", trap: missing-verb}
-    explanation: [{type: paragraph, text: "Set aside the description between the commas. What remains needs a verb: “The Moretti sisters carve each head.”"}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "carves"}], feedback: "“Grandfather” and “bench” are singular and close, but he is not carving here, and a second full verb would still need “and.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "carve"}], feedback: "It matches “sisters,” which is its pull. With no “and” before it, a second full verb has nothing to join it to “make.”", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "carving"}], feedback: "The sentence already has its main verb, “make.” The -ing form adds how the sisters work without starting a second statement."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "carved"}], feedback: "The grandfather’s teaching is past, which suggests a past form. The sisters work this way now, and a second full verb would need “and.”", trap: wrong-time}
+    explanation: [{type: paragraph, text: "Count the main verbs: “make” already serves “The Moretti sisters.” What follows the comma only describes how they work, so it takes the -ing form."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s59
@@ -1065,8 +1065,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-02-s60
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A grafted tree can bear several kinds of apple at once. To keep track of them, the grower ties a tag to each branch showing the ______ name and the year it was joined to the trunk."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]

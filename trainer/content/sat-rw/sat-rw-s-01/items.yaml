@@ -231,7 +231,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "reason: paint"}], feedback: "The first clause promises a reason, and the colon points ahead to the sentence that gives it."}
         - {id: b, correct: false, content: [{type: paragraph, text: "reason, paint"}], feedback: "The explanation follows so smoothly that a comma can feel sufficient. It is a whole sentence, though, and a comma cannot attach it.", trap: weak-join}
         - {id: c, correct: false, content: [{type: paragraph, text: "reason paint"}], feedback: "Nothing marks the end of the promise, so “reason paint” reads for a moment like a kind of paint.", trap: weak-join}
-        - {id: d, correct: false, content: [{type: paragraph, text: "reason, which paint"}], feedback: "“Which” appears to tie the reason to what follows, but the clause after it is already complete and gives “which” no job.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "reason, which paint"}], feedback: "“Which” appears to tie the reason to what follows, but the clause after it is already complete and gives “which” no job."}
     explanation: [{type: paragraph, text: "After a complete sentence, a colon may introduce another that explains it. “For a simple reason” raises the question that the words about daylight answer."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -291,8 +291,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-01-s17
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Much of what a tree takes from the soil it does not collect alone. Beneath a healthy forest, the threads of certain fungi, fine white filaments that wrap around the tips of roots and push into gaps far too narrow for a root to enter, sometimes linking one tree to ______ trade minerals from the ground for sugars made in the leaves."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -327,8 +327,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-01-s19
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Census returns were often copied into ledgers by hand, and the copies did not keep everything. Comparing the two sets of pages for one district, a historian found that the clerks who filled the ledgers had again and again ______ occupations of married women who ran shops, took in sewing, or let rooms to lodgers, although the householders had written those occupations down."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -597,8 +597,8 @@ items:
     check: {kind: blind}
   - id: sat-rw-s-01-s34
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Every Tuesday, whatever the weather, a dozen retired volunteers meet children at the branch library for an hour of reading aloud, the quietest and, to judge by the length of the waiting list that has been growing since early spring, the most popular program that the library ______ the volunteers have lately begun to ask whether a second afternoon could be added."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
@@ -690,7 +690,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The last chapter of the novel is short and cruel. At the bottom of a drawer that nobody in the family had dared to open since the old man’s death, beneath a decade of receipts, the dead batteries, a ring of keys that fit no lock in the house, and a single leather glove, ______ that would have settled the whole quarrel twenty years earlier."}]
+    passage: [{type: paragraph, text: "The last chapter of the novel is short and cruel. At the bottom of a drawer that nobody in the family had dared to open since the old man’s death, beneath a decade of receipts, dead batteries, a ring of keys that fit no lock in the house, and a single leather glove, ______ that would have settled the whole quarrel twenty years earlier."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -852,7 +852,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A local sculptor has made three bronze horses for the city’s parks. Children have a clear favorite, and they will walk past the other two to reach the ______ and scramble onto its back."}]
+    passage: [{type: paragraph, text: "A local sculptor has made three bronze horses for the city’s parks. Children climb on all three, but only the ______ has had its back rubbed bright by years of small hands."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -897,7 +897,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "sermons, is"}], feedback: "So long a subject leaves the reader wanting a breath. The verb may not be cut off from it.", trap: stray-mark}
         - {id: b, correct: true, content: [{type: paragraph, text: "sermons is"}], feedback: "The whole clause starting with “That” is the subject, and it goes straight into “is.”"}
         - {id: c, correct: false, content: [{type: paragraph, text: "sermons; is"}], feedback: "The words before this mark contain a subject and verb, yet “That” turns them into one large noun that still needs its own verb.", trap: stray-mark}
-        - {id: d, correct: false, content: [{type: paragraph, text: "sermons—is"}], feedback: "One dash does not set anything off here; it only splits the subject from the verb.", trap: stray-mark}
+        - {id: d, correct: false, content: [{type: paragraph, text: "sermons. Is"}], feedback: "The words up to “sermons” hold a subject and a verb and so feel finished. “That” makes them one large noun, and “Is no reason” cannot begin a sentence.", trap: false-stop}
     explanation: [{type: paragraph, text: "“That a box … sermons” looks like a sentence but works as a single noun, the subject of “is.” No mark goes between a subject and its verb."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1058,7 +1058,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "listed, the"}], feedback: "A comma cannot come between a verb and its object.", trap: stray-mark}
         - {id: b, correct: false, content: [{type: paragraph, text: "listed: the"}], feedback: "A list follows, but a colon needs a complete sentence before it, and “she listed” still lacks its object.", trap: stray-mark}
-        - {id: c, correct: false, content: [{type: paragraph, text: "listed; the"}], feedback: "The semicolon ends the sentence before we learn what was listed.", trap: stray-mark}
+        - {id: c, correct: false, content: [{type: paragraph, text: "listed. The"}], feedback: "A period ends the sentence before it says what she listed and leaves the three things as a fragment.", trap: false-stop}
         - {id: d, correct: true, content: [{type: paragraph, text: "listed the"}], feedback: "The verb goes directly to what she listed."}
     explanation: [{type: paragraph, text: "“She listed” needs something to complete it, and the three things are that something. Nothing separates a verb from its object, even when the object is a list."}]
     origin: {kind: authored, author: sonnet-5.6}

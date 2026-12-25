@@ -9,7 +9,7 @@ key_idea:
   - type: paragraph
     text: "Two that can need a period, a semicolon, a colon that explains, or a comma with a word such as and, but or so. “However” and “therefore” cannot join them, and belong with the clause that makes the turn."
   - type: paragraph
-    text: "If one side cannot, use a comma, a matched pair around an aside, a colon before what was announced, or nothing. Nothing separates a subject from its verb, a verb from its object, or words that say which one is meant."
+    text: "If one side cannot, use a comma, a matched pair around an aside, a colon after a complete sentence, before what it announced, or nothing. Nothing separates a subject from its verb, a verb from its object, or words that say which one is meant."
 worked:
   - prompt:
       - type: paragraph
@@ -49,6 +49,6 @@ traps:
     right: "Find where the aside starts and stops. Both ends take the same mark: two commas, two dashes or two parentheses."
   - id: false-stop
     wrong: "Putting a period or semicolon beside words that cannot stand alone, such as a long “although” clause or an -ing phrase."
-    right: "Length is not completeness. Look for a subject and a main verb that no opening word holds open."
+    right: "Length is not completeness. Look for a subject and a main verb that no opening word holds open. One exception: when the items of a list have commas inside them, semicolons separate the items."
 checks: [sat-rw-s-01-s07, sat-rw-s-01-s29, sat-rw-s-01-s50]
 see_also: []
