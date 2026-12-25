@@ -1193,7 +1193,27 @@ def _judge_literal(q: Printed) -> list[str]:
     return [ident for ident, content in q.options if fits(content)]
 
 
+SOLVE_LINES = (
+    r"How far from the start, in kilometers, does the second one catch up with the first?",
+    r"How far from the start, in miles, does the second one catch up with the first?",
+    r"How long is the longer piece?",
+    r"How long is the shorter piece?",
+    r"How many minutes after the second one leaves does it catch up with the first?",
+    r"If this equation is true, what is the value of \(~x + #\)?",
+    r"If this equation is true, what is the value of \(~x - #\)?",
+    r"What is the largest of the three integers?",
+    r"What is the middle of the three integers?",
+    r"What is the value of \(k\)?",
+    r"What is the value of \(x + #\)?",
+    r"What is the value of \(x - #\)?",
+    r"What value of \(x\) satisfies this equation?",
+    r"Which equation represents this situation?",
+    r"Which expression is equal to \(x\)?",
+)
+
+
 def solve_solve(q: Printed):
+    c.whole_question(q, SOLVE_LINES)
     asked = c.question(q)
     equations = formulas(q.stem[:1])
     if asked == SOLVE:
@@ -1242,7 +1262,19 @@ def _judge_pairs(q: Printed, tex: str, status: str) -> list[str]:
     return right
 
 
+SPECIAL_LINES = (
+    r"How many solutions does this equation have?",
+    r"If the equation has infinitely many solutions, what is the value of \(k\)?",
+    r"If the equation has no solution, what is the value of \(k\)?",
+    r"In this equation, \(k\) is a constant and the solution is \(x = #\). What is the value "
+    r"of \(k\)?",
+    r"Which values of \(a\) and \(b\) give the equation infinitely many solutions?",
+    r"Which values of \(a\) and \(b\) give the equation no solution?",
+)
+
+
 def solve_special(q: Printed):
+    c.whole_question(q, SPECIAL_LINES)
     asked = c.question(q)
     (tex,) = formulas(q.stem[:1])
     given = (

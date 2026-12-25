@@ -749,6 +749,9 @@ TRADES = (
 )
 
 
+TRADE = "By how much must the other number decrease?"
+
+
 def _trade(rng: Random) -> Draft:
     opening, firsts, seconds, sizes, scale, ordered, most, widest = rng.choice(TRADES)
     a, b = rng.sample(range(sizes[0], sizes[1] + 1), 2)
@@ -766,9 +769,9 @@ def _trade(rng: Random) -> Draft:
         stem=[
             paragraph(opening.format(total=total, a=a, b=b)),
             paragraph(
-                f"If the number of {firsts} is increased by {more}, by how much must the number "
-                f"of {seconds} decrease?"
+                f"The number of {firsts} is increased by {more}, and the total stays the same."
             ),
+            paragraph(TRADE),
         ],
         answer=c.typed(
             fewer,
@@ -1122,7 +1125,21 @@ def _solve_unknown(q: Printed) -> Fraction:
     return c.only([c.root(lambda k: (k - b) - m * (a - k))])
 
 
+GRAPH_LINES = (
+    r"What is the slope of the graph of this equation in the xy-plane?",
+    r"What is the value of \(k\)?",
+    r"What is the value of \(x\) when \(y = #\)?",
+    r"What is the value of \(y\) when \(x = #\)?",
+    r"What is the x-coordinate of the x-intercept of the new line?",
+    r"What is the y-coordinate of the y-intercept of line \(k\)?",
+    r"Which equation defines this line?",
+    r"Which equation represents this situation?",
+    r"Which point \((x, y)\) lies on the graph of this equation?",
+)
+
+
 def solve_graph(q: Printed):
+    c.whole_question(q, GRAPH_LINES)
     asked = c.question(q)
     text = q.stem[-1]["text"]
     spans = formulas(q.stem)
@@ -1218,10 +1235,10 @@ def _solve_trade(q: Printed) -> Fraction:
     numbers = [int(n) for n in re.findall(r"\d+", opening)]
     total, a, b = numbers
     found = re.fullmatch(
-        r"If the number of .+ is increased by (\d+), by how much must the number of .+ decrease\?",
-        asked,
+        r"The number of .+ is increased by (\d+), and the total stays the same\.",
+        q.stem[1]["text"],
     )
-    if not found:
+    if not found or asked != TRADE:
         raise ValueError(f"unknown question: {asked}")
     more = int(found[1])
 
@@ -1283,7 +1300,26 @@ def _solve_times(q: Printed) -> Fraction:
     return found
 
 
+STORY_LINES = (
+    r"By how much must the other number decrease?",
+    r"How many large banners does it order?",
+    r"How many large jugs are filled?",
+    r"How many long rails are cut?",
+    r"How many melons does Kofi buy?",
+    r"How many pages does it print?",
+    r"How many posters does it print?",
+    r"How many sacks of flour does the baker buy?",
+    r"How many short rails are cut?",
+    r"How many small jugs are filled?",
+    r"What does that part represent?",
+    r"What is the value of \(k\)?",
+    r"What is the x-coordinate of the x-intercept of the graph of this equation?",
+    r"What is the y-coordinate of the y-intercept of the graph of this equation?",
+)
+
+
 def solve_story(q: Printed):
+    c.whole_question(q, STORY_LINES)
     text = q.stem[-1]["text"]
     spans = formulas(q.stem)
     if found := re.fullmatch(
@@ -1296,7 +1332,7 @@ def solve_story(q: Printed):
         return -k / (a if found[1] == "x" else b)
     if text == "What does that part represent?":
         return _judge_meaning(q)
-    if text.startswith("If the number of "):
+    if text == TRADE:
         return _solve_trade(q)
     if q.stem[1]["type"] == "paragraph" and "There are " in q.stem[1]["text"]:
         return _solve_units(q)

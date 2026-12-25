@@ -376,10 +376,11 @@ def _change(rng: Random) -> Draft:
     word = "increase" if m > 0 else "decrease"
     return Draft(
         stem=[
+            paragraph(_defined(_rule("f", m, b))),
             paragraph(
-                rf"{_defined(_rule('f', m, b))} When the value of \(x\) increases by {d}, by how "
-                rf"much does the value of \(f(x)\) {word}?"
-            )
+                rf"When the value of \(x\) increases by {d}, by how much does the value of "
+                rf"\(f(x)\) {word}?"
+            ),
         ],
         answer=c.typed(
             key,
@@ -682,10 +683,14 @@ def _amounts(rng: Random) -> tuple:
     return story.format(s=s, r=r), unit, way, later.format(v=v), s, r, n, v
 
 
+AMOUNT_THEN = "What is the amount at that time?"
+HOW_LONG = "How long does that take, counted in the unit of time used above?"
+
+
 def _story_after(rng: Random) -> Draft:
     story, unit, way, _, s, r, n, v = _amounts(rng)
     return Draft(
-        stem=[paragraph(story), paragraph(f"How many are there after {n} {unit}?")],
+        stem=[paragraph(f"{story} Consider the time {n} {unit} later."), paragraph(AMOUNT_THEN)],
         answer=c.typed(
             v,
             [
@@ -742,7 +747,7 @@ def _story_when(rng: Random) -> Draft:
         stem=[
             paragraph(story),
             paragraph(later),
-            paragraph(f"After how many {unit} is that?"),
+            paragraph(HOW_LONG),
         ],
         answer=c.typed(
             n,
@@ -987,7 +992,18 @@ def _judge_table(q: Printed) -> list[str]:
     return right
 
 
+RULE_LINES = (
+    r"What is the value of \(f(#)\)?",
+    r"For what value of \(x\) is \(f(x) = #\)?",
+    r"Which equation defines \(f\)?",
+    r"Which equation defines this function?",
+    r"When the value of \(x\) increases by #, by how much does the value of \(f(x)\) increase?",
+    r"When the value of \(x\) increases by #, by how much does the value of \(f(x)\) decrease?",
+)
+
+
 def solve_rule(q: Printed):
+    c.whole_question(q, RULE_LINES)
     asked = c.question(q)
     spans = formulas(q.stem)
     if asked == "Which equation defines this function?":
@@ -1079,17 +1095,19 @@ def _points(q: Printed, rule: Callable, axis: str) -> list[str]:
 def _count(q: Printed) -> Fraction:
     """The story played forward one unit of time at a step."""
     opening, asked = q.stem[0]["text"], q.stem[-1]["text"]
-    start, rate = map(int, re.findall(r"\d+", opening))
+    start, rate = map(int, re.findall(r"\d+", opening)[:2])
     way = {"ships": -1, "takes out": -1, "gains": 1, "prints": 1}
     (step,) = [sign * rate for words, sign in way.items() if words in opening]
-    if found := re.fullmatch(r"How many are there after (\d+) (hours|minutes)\?", asked):
-        unit = found[2]
+    if asked == AMOUNT_THEN:
+        times, unit = re.search(
+            r" Consider the time (\d+) (hours|minutes) later\.$", opening
+        ).groups()
         amount = start
-        for _ in range(int(found[1])):
+        for _ in range(int(times)):
             amount += step
         answer = Fraction(amount)
-    elif found := re.fullmatch(r"After how many (hours|minutes) is that\?", asked):
-        unit = found[1]
+    elif asked == HOW_LONG:
+        (unit,) = [name for name in ("hours", "minutes") if f"each {name[:-1]}" in opening]
         (value,) = map(int, re.findall(r"\d+", q.stem[1]["text"]))
         (time,) = [t for t in range(500) if start + step * t == value]
         answer = Fraction(time)
@@ -1134,7 +1152,26 @@ def _judge_step(q: Printed) -> list[str]:
     return right
 
 
+READING_LINES = (
+    r"For what value of \(x\) is \(f(x) = g(x)\)?",
+    r"How long does that take, counted in the unit of time used above?",
+    r"In the xy-plane, the graph of \(y = f(x)\) crosses the x-axis at \((a, #)\). What is "
+    r"the value of \(a\)?",
+    r"In the xy-plane, what is the x-intercept of the graph of \(y = f(x)\)?",
+    r"In the xy-plane, what is the y-intercept of the graph of \(y = f(x)\)?",
+    r"In this context, what does \(C(#) = #\) mean?",
+    r"In this context, what does \(D(#) = #\) mean?",
+    r"In this context, what does \(L(#) = #\) mean?",
+    r"In this context, what does \(P(#) = #\) mean?",
+    r"What is the amount at that time?",
+    r"What is the best interpretation of the number # in this function?",
+    r"What is the y-coordinate of the y-intercept of the graph of \(y = g(x)\)?",
+    r"Which equation defines \(f\)?",
+)
+
+
 def solve_reading(q: Printed):
+    c.whole_question(q, READING_LINES)
     text = q.stem[-1]["text"]
     spans = formulas(q.stem)
     if text.startswith(("What is the best interpretation", "In this context")):
@@ -1146,7 +1183,7 @@ def solve_reading(q: Printed):
         return _points(q, _function(spans[1]), found[1])
     if "crosses the x-axis at" in text:
         return c.only([c.root(_function(spans[1]))])
-    if text.startswith(("After how many", "How many")):
+    if text in (AMOUNT_THEN, HOW_LONG):
         return _count(q)
     if "intercept of the graph" in text:
         return _solve_shifted(q)

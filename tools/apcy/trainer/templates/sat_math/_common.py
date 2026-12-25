@@ -174,6 +174,17 @@ def question(q: Printed) -> str:
     return plain_text(q.stem[-1:])
 
 
+def whole_question(q: Printed, lines: Sequence[str]) -> None:
+    """Refuse a last paragraph that is not one of ``lines`` from end to end. In a line, ``#`` stands
+    for a number and ``~`` for the coefficient of a letter, which may be left out."""
+    text = q.stem[-1].get("text", "")
+    for line in lines:
+        pattern = re.escape(line).replace(r"\#", r"-?\d+").replace(r"\~", r"-?\d*")
+        if re.fullmatch(pattern, text):
+            return
+    raise ValueError(f"unknown question: {text!r}")
+
+
 def words(q: Printed, index: int, pattern: str) -> tuple[str, ...]:
     """The groups of a paragraph that must match the pattern whole."""
     found = re.fullmatch(pattern, q.stem[index]["text"])

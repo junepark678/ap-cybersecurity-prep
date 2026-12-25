@@ -694,6 +694,10 @@ def _system_point(rng: Random) -> Draft:
 # -- t2, medium --------------------------------------------------------------------
 
 
+GREATEST = "What is the greatest value that number can have?"
+LEAST = "What is the least value that number can have?"
+
+
 def _most_items(rng: Random) -> Draft:
     story, v, counted, upper, fixed_in, each_in, limit_in = rng.choice(LIMITS)
     fixed, each = rng.randint(*fixed_in), rng.randint(*each_in)
@@ -703,12 +707,14 @@ def _most_items(rng: Random) -> Draft:
         raise Reject("an edge between two counts")
     key = arithmetic.floor(edge) if upper else arithmetic.ceil(edge)
     away = 1 if upper else -1
-    word = "maximum" if upper else "minimum"
     none = Fraction(limit, each)
     return Draft(
         stem=[
-            paragraph(story.format(fixed=fixed, each=each, limit=limit)),
-            paragraph(f"What is the {word} number of {counted}?"),
+            paragraph(
+                f"{story.format(fixed=fixed, each=each, limit=limit)} Consider the number of "
+                f"{counted}."
+            ),
+            paragraph(GREATEST if upper else LEAST),
         ],
         answer=c.typed(
             key,
@@ -880,9 +886,10 @@ def _most_of_two(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(
-                f"{story.format(p=p, q=q)}. The total is at most ${budget}, and there are {rule}."
+                f"{story.format(p=p, q=q)}. The total is at most ${budget}, and there are {rule}. "
+                f"Consider the number of {firsts}."
             ),
-            paragraph(f"What is the greatest possible number of {firsts}?"),
+            paragraph(GREATEST),
         ],
         answer=c.typed(key, slips),
         explanation=[
@@ -999,7 +1006,25 @@ def _integers(tex: str) -> list[int]:
     return [n for n in range(-300, 301) if c.holds(tex, x=n)]
 
 
+SOLVE_LINES = (
+    r"How many integers \(x\) satisfy this inequality?",
+    r"What is the greatest integer value of \(~x + #\) if \(x\) satisfies this inequality?",
+    r"What is the greatest integer value of \(~x - #\) if \(x\) satisfies this inequality?",
+    r"What is the greatest integer value of \(x\) that satisfies this inequality?",
+    r"What is the greatest possible value of \(k\)?",
+    r"What is the least integer value of \(~x + #\) if \(x\) satisfies this inequality?",
+    r"What is the least integer value of \(~x - #\) if \(x\) satisfies this inequality?",
+    r"What is the least integer value of \(x\) that satisfies this inequality?",
+    r"What is the least possible value of \(k\)?",
+    r"What is the value of \(a\)?",
+    r"Which of these describes all solutions to this inequality?",
+    r"Which of these describes all values of \(k\) for which the system has no solution?",
+    r"Which of these values of \(x\) is a solution to this inequality?",
+)
+
+
 def solve_solve(q: Printed):
+    c.whole_question(q, SOLVE_LINES)
     asked = c.question(q)
     text = q.stem[-1]["text"]
     spans = formulas(q.stem)
@@ -1114,8 +1139,7 @@ def _judge_limit(q: Printed) -> list[str]:
 def _solve_most(q: Printed) -> Fraction:
     story = q.stem[0]["text"]
     limit, fixed, each = [int(n) for n in re.findall(r"\d+", story)]
-    found = re.fullmatch(r"What is the (maximum|minimum) number of [\w ]+\?", q.stem[-1]["text"])
-    if found[1] == "maximum":
+    if q.stem[-1]["text"] == GREATEST:
         return Fraction(max(n for n in range(1000) if fixed + each * n <= limit))
     return Fraction(min(n for n in range(1000) if fixed + each * n >= limit))
 
@@ -1171,18 +1195,29 @@ def _solve_mix(q: Printed) -> Fraction:
     return Fraction(max(fits))
 
 
+MODEL_LINES = (
+    r"How many integer values of \(k\) are possible?",
+    r"What is the greatest value that number can have?",
+    r"What is the least possible value of \(k\)?",
+    r"What is the least value that number can have?",
+    r"Which inequality represents this situation?",
+    r"Which point \((x, y)\) is a solution to this system of inequalities?",
+    r"Which system of inequalities represents this situation?",
+)
+
+
 def solve_model(q: Printed):
+    c.whole_question(q, MODEL_LINES)
     text = q.stem[-1]["text"]
     if text == "Which inequality represents this situation?":
         return _judge_limit(q)
     if text.startswith("Which point"):
         return _on_system(q)
-    if re.fullmatch(r"What is the (maximum|minimum) number of [\w ]+\?", text):
-        return _solve_most(q)
+    if text in (GREATEST, LEAST):
+        two_kinds = "The total is at most $" in q.stem[0]["text"]
+        return _solve_mix(q) if two_kinds else _solve_most(q)
     if text == "Which system of inequalities represents this situation?":
         return _judge_two(q)
-    if text.startswith("What is the greatest possible number of "):
-        return _solve_mix(q)
     if text in (
         r"How many integer values of \(k\) are possible?",
         r"What is the least possible value of \(k\)?",

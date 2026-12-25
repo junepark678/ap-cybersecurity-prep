@@ -1117,7 +1117,21 @@ def _exchanged_count(q: Printed) -> Fraction:
     return Fraction(sum(found))
 
 
+SOLVE_LINES = (
+    r"For every real number \(r\), which point is a solution to the system?",
+    r"How many were sold altogether?",
+    r"How many were sold at $# each?",
+    r"What is the value of \(k\)?",
+    r"What is the value of \(x + y\) in the solution to this system?",
+    r"What is the value of \(x - y\) in the solution to this system?",
+    r"What is the value of \(x\) in the solution to this system?",
+    r"What is the value of \(y\) in the solution to this system?",
+    r"Which system of equations models the two purchases?",
+)
+
+
 def solve_solve(q: Printed):
+    common.whole_question(q, SOLVE_LINES)
     question = plain_text(q.stem[-1:])
     if question == "Which system of equations models the two purchases?":
         return _judge_models(q)
@@ -1196,7 +1210,21 @@ def _solve_related(q: Printed) -> Fraction:
     return Fraction(a)
 
 
+SPECIAL_LINES = (
+    r"For which value of \(k\) does the system have infinitely many solutions?",
+    r"For which value of \(k\) does the system have no solution?",
+    r"How many solutions does this system have?",
+    r"If the system has infinitely many solutions, what is the value of \(k\)?",
+    r"If the system has no solution, what is the value of \(k\)?",
+    r"What is the value of \(a\)?",
+    r"What is the value of \(d\)?",
+    r"Which equation, together with the one above, makes a system with infinitely many solutions?",
+    r"Which equation, together with the one above, makes a system with no solution?",
+)
+
+
 def solve_special(q: Printed):
+    common.whole_question(q, SPECIAL_LINES)
     question = plain_text(q.stem[-1:])
     for status, line in PARTNER.items():
         if question == line:
