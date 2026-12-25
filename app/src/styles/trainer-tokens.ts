@@ -26,6 +26,10 @@
  * own icon and its word, which forced colours keep. Text on every soft colour has a contrast of at least 4.5:1:
  * `--colour-ink` on any of them, and the right and wrong colours each on its own. `trainer-tokens.test.ts` checks it.
  *
+ * Bands. How well a skill goes is always a word with its own shape (`BandMark` in `screens/trainer/skills`): a block that
+ * tips, a half-filled block, a full block, and a small ring for New, which is not a low score. The three `--trainer-band-*`
+ * colours fill the shapes only. The word beside them stays in an ink.
+ *
  * Spacing. `--trainer-space-1` inside a control, `-2` between related things, `-3` between groups and `-4` before a new
  * part of the page. Separate things with space first, then a rule. Do not add boxes, shadows or motion.
  *
@@ -46,6 +50,9 @@ export const TRAINER_TOKENS: TrainerToken[] = [
   { name: '--trainer-right', value: '#1a6a3c', note: 'Mark and outline of a right answer' },
   { name: '--trainer-right-soft', value: '#e0f2e7', note: 'Ground of a right answer' },
   { name: '--trainer-wrong-soft', value: '#fbe7e9', note: 'Ground of a wrong answer, with --colour-danger for its mark' },
+  { name: '--trainer-band-shaky', value: '#b4530a', note: 'Shape of the band Shaky' },
+  { name: '--trainer-band-building', value: '#75630c', note: 'Shape of the band Building' },
+  { name: '--trainer-band-solid', value: '#12606b', note: 'Shape of the band Solid' },
   { name: '--trainer-rule', value: '#ced7e0', note: 'Rules between rows and regions' },
   { name: '--trainer-edge-ink', value: '#6b7785', note: 'Outline of a control' },
   { name: '--trainer-ink-quiet', value: '#4f5b69', note: 'State words and supporting text' },

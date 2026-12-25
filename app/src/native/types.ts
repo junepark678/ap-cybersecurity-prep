@@ -35,7 +35,13 @@ export interface PrivateStore {
 
 export type FolderState = 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only';
 export interface SyncFolder extends PrivateStore {
-  status(): Promise<{ state: FolderState; label: string | null }>;
+  /**
+   * `label` names the folder for the learner and ends in the folder's own name, as `Documents/apcy-sync` does: that is
+   * how a choice of `v1` itself, or of a device's directory in it, is noticed. `nested` is the name of a folder directly
+   * inside this one that holds `v1/`, when this one does not. Where a bridge leaves it out, a folder one level too high
+   * looks like an empty one.
+   */
+  status(): Promise<{ state: FolderState; label: string | null; nested?: string | null }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }

@@ -19,5 +19,26 @@
  },
  "schema_version": 1,
  "skill": "cy-5-2",
- "templates": {}
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "589bf43732b531f12ed0ad7b56665d40f6ff7159a9a8e9d20b9b0353dddb7b1c",
+   "version": 1
+  },
+  "t2": {
+   "count": 80,
+   "digest": "b6babe33bf18dee09201a2e2c96209937cf44af0b184450add8d8a0fbc622fbd",
+   "version": 1
+  },
+  "t3": {
+   "count": 120,
+   "digest": "839df9d5e840b8248b7181f5d1ed515b9230a856cf07eb266b3a9234a4541e33",
+   "version": 1
+  },
+  "t4": {
+   "count": 120,
+   "digest": "c74b7407ca259b7bb276055c1f492a16a56b79a9f1e52ecd19d708ac4b418efc",
+   "version": 1
+  }
+ }
 }

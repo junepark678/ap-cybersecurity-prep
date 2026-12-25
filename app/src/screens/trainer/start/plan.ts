@@ -1,4 +1,5 @@
 import type { LearnerState, OpenSet, PoolEntry, Program, Skill, SkillState, TrainerIndex } from '../../../trainer/types';
+import { programsWithQuestions } from '../../../trainer/picker';
 import { fill } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
 
@@ -25,7 +26,6 @@ export interface Outlook {
 
 export const SET_MINUTES = [2, 5, 10, 20] as const;
 const DAY = 86_400_000;
-const RESUME_WITHIN = DAY / 2;
 /** The ladder of section 3.8, in days. */
 const LADDER = [0, 1, 3, 7, 14, 30, 60] as const;
 
@@ -80,20 +80,14 @@ export function startWords({ due, weak, fresh, stretch }: Outlook, minutes: numb
   return { action, holds, name: `${action}: ${holds}` };
 }
 
-/** The set this device can continue: its own, touched in the last 12 hours. */
-export function resumable(state: LearnerState, device: string, now: number): OpenSet | null {
-  const open = state.openSets.get(device);
-  return open && now - open.lastT <= RESUME_WITHIN ? open : null;
-}
-
 export function resumeWords({ done }: OpenSet): ActionWords {
   const holds = done.length ? fill(startText.done, { count: done.length }) : startText.noneDone;
   return { action: startText.resume, holds, name: `${startText.resume}, ${holds}` };
 }
 
 /** What is said in place of the Start button's words when there is nothing to ask. */
-export const emptyWords = ({ prefs }: LearnerState): string =>
-  Object.values(prefs.programs).some(({ on }) => on) ? startText.nothingToAsk : startText.noProgram;
+export const emptyWords = ({ prefs }: LearnerState, index: TrainerIndex): string =>
+  programsWithQuestions(index).some(id => prefs.programs[id].on) ? startText.nothingToAsk : startText.noProgram;
 
 /** What is said when nothing is due, or nothing has been answered. Null when skills are due: the list says it. */
 export function leadWords({ due, weak, untouched, nextDue }: Outlook, now: number): string | null {

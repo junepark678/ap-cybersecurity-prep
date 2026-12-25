@@ -19,7 +19,7 @@ function makeRoot(t) {
   const root = mkdtempSync(join(tmpdir(), 'apcy-android-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const files = ['src-tauri/tauri.conf.json', 'src-tauri/tauri.android.conf.json', 'src-tauri/build.rs',
-    'src-tauri/capabilities/android.json', ...PROJECT_FILES.map(file => `${project}/${file}`)];
+    'src-tauri/capabilities/android.json', 'src-tauri/capabilities/main.json', ...PROJECT_FILES.map(file => `${project}/${file}`)];
   for (const file of files) cpSync(join(appDir, file), join(root, file));
   cpSync(join(appDir, 'scripts/android/stub'), join(root, 'scripts/android/stub'), { recursive: true });
   return root;
@@ -69,6 +69,10 @@ const seeds = [
   ['an extra stub file', r => put(r, 'scripts/android/stub/exam.js', ''), 'must hold exactly'],
   ['an undeclared command', r => edit(r, 'src-tauri/build.rs', '"shell_info",', ''), 'COMMANDS must declare shell_info'],
   ['the command granted beyond Android', r => edit(r, 'src-tauri/capabilities/android.json', '"platforms": ["android"],', ''), 'capabilities/android.json: must be exactly'],
+  ['an undeclared Trainer command', r => edit(r, 'src-tauri/build.rs', '"trainer_folder_pick",', ''), 'COMMANDS must declare trainer_folder_pick'],
+  ['a Trainer command the phone is not granted', r => edit(r, 'src-tauri/capabilities/main.json', '"allow-trainer-folder-pick",', ''), 'must grant every Trainer command'],
+  ['the Trainer commands kept from the phone', r => edit(r, 'src-tauri/capabilities/main.json', '"windows": ["main"],', '"windows": ["main"], "platforms": ["linux"],'), 'must grant every Trainer command'],
+  ['the folder plugin gone', r => rmSync(join(r, project, 'app/src/main/java/dev/apcyprep/practice/FolderPlugin.kt')), 'FolderPlugin.kt: missing'],
   ['app files left out of the transfer exclusions', r => edit(r, `${project}/app/src/main/res/xml/data_extraction_rules.xml`, '<device-transfer>\n        <exclude domain="root" />\n        <exclude domain="file" />', '<device-transfer>\n        <exclude domain="root" />'), 'device-transfer must exclude'],
   ['a weaker stub policy', r => edit(r, 'scripts/android/stub/index.html', "connect-src 'none'", "connect-src 'self'"), 'policy meta tag differs'],
 ];

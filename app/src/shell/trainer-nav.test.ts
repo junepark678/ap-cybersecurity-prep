@@ -15,6 +15,41 @@ describe('the Trainer history', () => {
     expect(nav.back()).toBe(false);
   });
 
+  it('goes back from Sync to Settings, or to Start when its notice opened it', () => {
+    const nav = createTrainerNav();
+    nav.go('settings');
+    nav.go('sync');
+    nav.back();
+    expect(nav.place()).toBe('settings');
+    nav.go('start');
+    nav.go('sync');
+    nav.back();
+    expect(nav.place()).toBe('start');
+  });
+
+  it('goes back page by page, and makes a set and its end one stop', () => {
+    const nav = createTrainerNav();
+    nav.go('skills');
+    nav.go('skill/bc-u3-chain');
+    nav.go('set');
+    nav.go('summary/one');
+    nav.go('answer/7');
+    nav.back();
+    expect(nav.place()).toBe('summary/one');
+    // Another set from the end of the first.
+    nav.go('set');
+    nav.go('summary/two');
+    nav.back();
+    expect(nav.place()).toBe('skill/bc-u3-chain');
+    nav.back();
+    expect(nav.place()).toBe('skills');
+    // A destination starts over.
+    nav.go('skill/bc-u3-chain');
+    nav.go('sheets');
+    nav.back();
+    expect(nav.place()).toBe('start');
+  });
+
   it('leaves for Home once from Start, where there is a Home', () => {
     let left = 0;
     const nav = createTrainerNav(() => { left += 1; });
@@ -36,5 +71,21 @@ describe('the Trainer history', () => {
     stop();
     nav.back();
     expect(seen).toEqual(['skills']);
+  });
+
+  it('asks whoever guards the place before each step back, until the guard is taken away', () => {
+    const nav = createTrainerNav();
+    nav.go('set');
+    let asked = 0;
+    const stop = nav.intercept(() => { asked += 1; return asked < 3; });
+    expect([nav.back(), nav.back()]).toEqual([true, true]);
+    expect(nav.place()).toBe('set');
+    expect(nav.back(), 'the guard lets it pass').toBe(true);
+    expect(nav.place()).toBe('start');
+
+    nav.go('set');
+    stop();
+    nav.back();
+    expect([asked, nav.place()]).toEqual([3, 'start']);
   });
 });

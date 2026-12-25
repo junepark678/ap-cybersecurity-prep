@@ -573,6 +573,30 @@ describe('the device', () => {
     expect(ofType(await open(store, { clock: () => NOW - DAY, describe: async () => ({ ...DEVICE, tz: 'Asia/Seoul' }) }), 'device')).toHaveLength(2);
   });
 
+  it('takes another name in a new record, keeps it when it opens again, and carries it over to a new id', async () => {
+    const store = fakePrivateStore();
+    const names = (log: EventLog) => ofType(log, 'device').map(line => [line.dev === log.dev, line.seq, (JSON.parse(line.raw) as DeviceDescription).name]);
+    const log = await open(store);
+    await log.rename('Study laptop');
+    await log.rename('Study laptop');
+    expect(names(log)).toEqual([[true, 1, 'Test laptop'], [true, 2, 'Study laptop']]);
+    // What the system calls the device does not matter any more.
+    const again = await open(store, { describe: async () => ({ ...DEVICE, name: 'localhost' }), seed: 2 });
+    expect(names(again)).toHaveLength(2);
+    await again.rotateDevice();
+    expect(names(again).filter(([own]) => own)).toEqual([[true, 1, 'Study laptop']]);
+  });
+
+  it('says so when another name could not be written, and writes it on the next try', async () => {
+    const { store, tear } = faulty();
+    const log = await open(store);
+    tear(0, 'no-space');
+    await expect(log.rename('Study laptop')).rejects.toMatchObject({ code: 'no-space' });
+    expect(ofType(log, 'device')).toHaveLength(1);
+    await log.rename('Study laptop');
+    expect(ofType(log, 'device').map(line => line.seq)).toEqual([1, 2]);
+  });
+
   it.each(['', '{"v":1,"dev":"a1', '{"v":2,"dev":"a1a1a1a1a1a1a1a1"}', 'null'])('takes a new id when device.json reads %j', async text => {
     const store = fakePrivateStore();
     const first = await open(store);

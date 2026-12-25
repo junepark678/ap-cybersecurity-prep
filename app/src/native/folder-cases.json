@@ -1,0 +1,148 @@
+{
+  "device": "a1a1a1a1a1a1a1a1",
+  "cases": [
+    {
+      "name": "an empty folder is ready and holds nothing",
+      "steps": [
+        { "status": { "state": "ready", "nested": null } },
+        { "call": "folder_list", "paths": [] },
+        { "call": "folder_read", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "offset": 0, "max": 100 }, "error": "missing" },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 4 }, "error": "size-mismatch" },
+        { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 4 }, "error": "size-mismatch" },
+        { "file": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "content": null }
+      ]
+    },
+    {
+      "name": "append creates the file and then adds to its end",
+      "steps": [
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 0 }, "returns": 4 },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "again\n", "expectedSize": 0 }, "error": "size-mismatch" },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "again\n", "expectedSize": 3 }, "error": "size-mismatch" },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "two\n", "expectedSize": 4 }, "returns": 8 },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "", "expectedSize": 8 }, "returns": 8 },
+        { "file": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "content": "one\ntwo\n" },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2027-01.jsonl", "text": "", "expectedSize": 0 }, "returns": 0 },
+        { "file": "v1/a1a1a1a1a1a1a1a1/2027-01.jsonl", "content": "" }
+      ]
+    },
+    {
+      "name": "replace puts the text in place of the whole file",
+      "steps": [
+        { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/carry-b2b2b2b2b2b2b2b2.jsonl", "text": "one\ntwo\n", "expectedSize": 0 } },
+        { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/carry-b2b2b2b2b2b2b2b2.jsonl", "text": "new\n", "expectedSize": 0 }, "error": "size-mismatch" },
+        { "file": "v1/a1a1a1a1a1a1a1a1/carry-b2b2b2b2b2b2b2b2.jsonl", "content": "one\ntwo\n" },
+        { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/carry-b2b2b2b2b2b2b2b2.jsonl", "text": "new\n", "expectedSize": 8 } },
+        { "file": "v1/a1a1a1a1a1a1a1a1/carry-b2b2b2b2b2b2b2b2.jsonl", "content": "new\n" },
+        { "call": "folder_replace", "args": { "path": "reports/a1a1a1a1a1a1a1a1.json", "text": "{}\n" } },
+        { "call": "folder_replace", "args": { "path": "reports/a1a1a1a1a1a1a1a1.json", "text": "" } },
+        { "file": "reports/a1a1a1a1a1a1a1a1.json", "content": "" }
+      ]
+    },
+    {
+      "name": "list shows logs, conflict copies, packs and reports, and no other name",
+      "files": {
+        "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": "b\n",
+        "v1/b2b2b2b2b2b2b2b2/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl": "b\n",
+        "v1/a1a1a1a1a1a1a1a1/2026-12 (1).jsonl": "kept\n",
+        "v1/a1a1a1a1a1a1a1a1/.syncthing.2026-12.jsonl.tmp": "x",
+        "v1/a1a1a1a1a1a1a1a1/~syncthing~2026-12.jsonl.tmp": "x",
+        "v1/a1a1a1a1a1a1a1a1/notes.txt": "x",
+        "packs/own.json": "{}",
+        "packs/own.sync-conflict-20261225-013015-K7PQ2MX.json": "{}",
+        "reports/b2b2b2b2b2b2b2b2.json": "{}",
+        "app/trainer-1.apk": "x",
+        ".stversions/v1/b2b2b2b2b2b2b2b2/2026-11.jsonl": "old\n"
+      },
+      "steps": [
+        {
+          "call": "folder_list",
+          "paths": [
+            "packs/own.json",
+            "reports/b2b2b2b2b2b2b2b2.json",
+            "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl",
+            "v1/b2b2b2b2b2b2b2b2/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl"
+          ]
+        },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 0 }, "returns": 4 },
+        { "file": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "content": "one\n" },
+        { "file": "v1/a1a1a1a1a1a1a1a1/2026-12 (1).jsonl", "content": "kept\n" },
+        { "call": "folder_read", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12 (1).jsonl", "offset": 0, "max": 100 }, "error": "bad-path" }
+      ]
+    },
+    {
+      "name": "read gives a slice, says whether it is the end, and one character for each byte",
+      "files": { "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": "one\ntwo\n", "v1/b2b2b2b2b2b2b2b2/2026-11.jsonl": "é\n" },
+      "steps": [
+        { "call": "folder_read", "args": { "path": "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl", "offset": 0, "max": 100 }, "read": { "text": "one\ntwo\n", "eof": true } },
+        { "call": "folder_read", "args": { "path": "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl", "offset": 0, "max": 8 }, "read": { "text": "one\ntwo\n", "eof": true } },
+        { "call": "folder_read", "args": { "path": "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl", "offset": 4, "max": 3 }, "read": { "text": "two", "eof": false } },
+        { "call": "folder_read", "args": { "path": "v1/b2b2b2b2b2b2b2b2/2026-11.jsonl", "offset": 0, "max": 100 }, "read": { "text": "��\n", "eof": true } }
+      ]
+    },
+    {
+      "name": "writes outside this device's own names are refused",
+      "files": { "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": "b\n" },
+      "steps": [
+        { "call": "folder_append", "args": { "path": "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl", "text": "x", "expectedSize": 2 }, "error": "bad-path" },
+        { "call": "folder_replace", "args": { "path": "reports/b2b2b2b2b2b2b2b2.json", "text": "x" }, "error": "bad-path" },
+        { "call": "folder_replace", "args": { "path": "packs/own.json", "text": "x" }, "error": "bad-path" },
+        { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/../b2b2b2b2b2b2b2b2/2026-12.jsonl", "text": "x" }, "error": "bad-path" },
+        { "call": "folder_read", "args": { "path": "../sync-folder", "offset": 0, "max": 100 }, "error": "bad-path" },
+        { "file": "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl", "content": "b\n" }
+      ]
+    },
+    {
+      "name": "a folder one level too high is named",
+      "files": { "later/v1/x": "", "apcy-sync/v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": "b\n" },
+      "dirs": [".stversions/v1", "aaa"],
+      "steps": [
+        { "status": { "state": "ready", "nested": "apcy-sync" } },
+        { "call": "folder_list", "paths": [] }
+      ]
+    },
+    {
+      "name": "a hidden folder's v1 is not what the learner meant",
+      "dirs": [".stversions/v1", "aaa/bbb/v1"],
+      "steps": [{ "status": { "state": "ready", "nested": null } }]
+    },
+    {
+      "name": "a folder that holds v1 is the one, whatever lies below",
+      "dirs": ["v1", "apcy-sync/v1"],
+      "steps": [{ "status": { "state": "ready", "nested": null } }]
+    },
+    {
+      "name": "the private store appends, reads and replaces",
+      "steps": [
+        { "call": "private_append", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "text": "one\n", "expectedSize": 0 }, "returns": 4 },
+        { "call": "private_append", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "text": "two\n", "expectedSize": 0 }, "error": "size-mismatch" },
+        { "call": "private_append", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "text": "two\n", "expectedSize": 4 }, "returns": 8 },
+        { "call": "private_read", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "offset": 0, "max": 100 }, "read": { "text": "one\ntwo\n", "eof": true } },
+        { "call": "private_replace", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "text": "new\n", "expectedSize": 8 } },
+        { "call": "private_read", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "offset": 0, "max": 100 }, "read": { "text": "new\n", "eof": true } },
+        { "call": "private_list", "paths": ["trainer/device.json", "trainer/seen/c3c3c3c3c3c3c3c3.jsonl"] },
+        { "call": "private_read", "args": { "path": "sync-folder", "offset": 0, "max": 100 }, "error": "bad-path" }
+      ]
+    },
+    {
+      "name": "a folder that is gone is missing, and the private store is untouched",
+      "folder": "gone",
+      "steps": [
+        { "status": { "state": "missing", "nested": null } },
+        { "call": "folder_list", "error": "missing" },
+        { "call": "folder_read", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "offset": 0, "max": 100 }, "error": "missing" },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 0 }, "error": "missing" },
+        { "call": "folder_replace", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n" }, "error": "missing" },
+        { "call": "private_append", "args": { "path": "trainer/own/2026-12.jsonl", "text": "one\n", "expectedSize": 0 }, "returns": 4 }
+      ]
+    },
+    {
+      "name": "with no folder every file call is missing",
+      "folder": "none",
+      "steps": [
+        { "status": { "state": "off", "nested": null } },
+        { "call": "folder_list", "error": "missing" },
+        { "call": "folder_append", "args": { "path": "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl", "text": "one\n", "expectedSize": 0 }, "error": "missing" }
+      ]
+    }
+  ]
+}

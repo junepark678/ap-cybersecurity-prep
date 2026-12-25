@@ -106,26 +106,4 @@ export function questionModel(state: Readonly<EngineState>, questions: QuestionP
   };
 }
 
-/** Keys that move focus inside the choice group, and the keys that choose the focused choice (DEC-33). */
-export type GroupKey = 'ArrowDown' | 'ArrowRight' | 'ArrowUp' | 'ArrowLeft' | 'Home' | 'End';
-const MOVES: Record<GroupKey, (index: number, count: number) => number> = {
-  ArrowDown: (index, count) => (index + 1) % count,
-  ArrowRight: (index, count) => (index + 1) % count,
-  ArrowUp: (index, count) => (index - 1 + count) % count,
-  ArrowLeft: (index, count) => (index - 1 + count) % count,
-  Home: () => 0,
-  End: (_, count) => count - 1,
-};
-
-/**
- * Where a key moves focus in the choice group, wrapping at either end, or null when the key does not move it. Moving
- * never changes the answer: Space or Enter chooses, so reading the choices with the arrow keys cannot change a
- * stored answer by accident.
- */
-export function moveFocus(key: string, index: number, count: number): number | null {
-  return Object.prototype.hasOwnProperty.call(MOVES, key) ? MOVES[key as GroupKey](index, count) : null;
-}
-
-/** Space and Enter choose the focused choice; a second press on the selected choice clears it (DEC-33). */
-export const isChooseKey = (event: Pick<KeyboardEvent, 'key' | 'code'>): boolean =>
-  event.key === ' ' || event.key === 'Enter' || event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter';
+export { isChooseKey, moveFocus } from '../../components/choice-box';

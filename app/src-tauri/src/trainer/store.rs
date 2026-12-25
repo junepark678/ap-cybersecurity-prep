@@ -1,5 +1,6 @@
 //! Text files under one root directory, as `PrivateStore` of `app/src/native/types.ts` describes them. The private
-//! store on every platform, and the sync folder on Linux, are this.
+//! store on every platform, and the sync folder on Linux, are this. Android's sync folder reads and appends with
+//! `read_file` and `append_file` on the descriptors its provider gives.
 //!
 //! Callers have checked each path against `paths`. Nothing below the root is followed if it is a symlink: every
 //! component is opened with `O_NOFOLLOW` from a handle on the directory above it (`/proc/self/fd/<n>/<name>`, which
@@ -36,6 +37,7 @@ const ELOOP: i32 = 40;
 const TEMPORARY: &str = ".syncthing.apcy-";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[cfg_attr(test, derive(serde::Deserialize))]
 #[serde(rename_all = "kebab-case")]
 pub enum Code {
     SizeMismatch,
@@ -253,7 +255,11 @@ fn walk(at: &Dir, prefix: &str, dir: fn(&str) -> bool, visit: &mut Visit<'_>) ->
 /// character still stands for one byte.
 pub fn read(root: &Path, path: &str, offset: u64, max: u64) -> Result<Chunk> {
     let (dir, name) = parent(Dir::root(root)?, path, false)?;
-    let mut file = dir.file(name, OpenOptions::new().read(true))?;
+    read_file(dir.file(name, OpenOptions::new().read(true))?, offset, max)
+}
+
+/// `read` of an open file.
+pub fn read_file(mut file: File, offset: u64, max: u64) -> Result<Chunk> {
     file.seek(SeekFrom::Start(offset))?;
     let mut bytes = Vec::new();
     file.take(max.saturating_add(1)).read_to_end(&mut bytes)?;
@@ -268,7 +274,7 @@ pub fn read(root: &Path, path: &str, offset: u64, max: u64) -> Result<Chunk> {
     Ok(Chunk { text, eof })
 }
 
-fn mismatch() -> Failure {
+pub fn mismatch() -> Failure {
     Failure::new(Code::SizeMismatch, "the file has another size")
 }
 
@@ -299,19 +305,31 @@ fn append_synced(
     let mut file = dir.file(name, OpenOptions::new().append(true).create(creating))?;
     // A second instance of the app shares the private store: it waits here until this append is done.
     file.lock()?;
+    append_file(&mut file, text, expected, |file| {
+        sync(file)?;
+        if creating || text.is_empty() {
+            sync(&dir.0)
+        } else {
+            Ok(())
+        }
+    })
+}
+
+/// Writes `text` at the end of an open file of `expected` bytes and makes it durable with `sync`. After a failure the
+/// file is cut back to `expected` bytes.
+pub fn append_file(
+    file: &mut File,
+    text: &[u8],
+    expected: u64,
+    sync: impl Fn(&File) -> io::Result<()>,
+) -> Result<u64> {
     if file.metadata()?.len() != expected {
         return Err(mismatch());
     }
-    let written = file
-        .write_all(text)
-        .and_then(|()| sync(&file))
-        .and_then(|()| {
-            if creating || text.is_empty() {
-                sync(&dir.0)
-            } else {
-                Ok(())
-            }
-        });
+    // A descriptor opened for appending writes at the end whatever this says. One from a provider that ignores append
+    // mode writes there too.
+    file.seek(SeekFrom::Start(expected))?;
+    let written = file.write_all(text).and_then(|()| sync(file));
     if let Err(error) = written {
         // The first failure is the one to report, whether or not the cut works.
         let _ = file.set_len(expected).and_then(|()| file.sync_all());

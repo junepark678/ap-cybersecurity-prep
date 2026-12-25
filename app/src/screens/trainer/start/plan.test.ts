@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { DEVICE, LEARNERS, NOW, type LearnerName } from '../../../testing/trainer-learners';
 import type { LearnerState, TrainerIndex } from '../../../trainer/types';
-import { emptyWords, leadWords, outlook, resumable, resumeWords, startWords } from './plan';
+import { emptyWords, leadWords, outlook, resumeWords, startWords } from './plan';
 
 const registry: Record<string, unknown> = {};
 runInNewContext(readFileSync(resolve(import.meta.dirname, '../../../../e2e/fixtures/trainer/compiled/index.js'), 'utf8'), { self: { APCY_DATA: registry } });
@@ -44,7 +44,15 @@ describe('what the Start button says', () => {
     ['all-flagged', 'There are no questions for the programs that are switched on.'],
   ])('has nothing to start for %s, and the page says why', (name, words) => {
     expect(button(learner(name))).toBeUndefined();
-    expect(emptyWords(learner(name))).toBe(words);
+    expect(emptyWords(learner(name), index)).toBe(words);
+  });
+
+  it('says that no program is on when only programs without a question in this copy are', () => {
+    const state = learner('brand-new'), some = { ...index, pools: { 'sat-rw-c-01': index.pools['sat-rw-c-01'] } };
+    expect(button(state, 5, some)).toBe('Start 5 minutes: new skills');
+    state.prefs.programs['sat-rw'].on = false;
+    expect(button(state, 5, some)).toBeUndefined();
+    expect(emptyWords(state, some)).toBe('No program is switched on.');
   });
 });
 
@@ -90,12 +98,9 @@ describe('the sentence above the skills', () => {
 });
 
 describe('continuing a set', () => {
-  it('offers this device its own set for 12 hours, and never one left open on the phone', () => {
-    const open = resumable(learner('interrupted'), DEVICE, NOW)!;
+  it('says how far the set got', () => {
+    const open = learner('interrupted').openSets.get(DEVICE)!;
     expect(resumeWords(open).name).toBe('Continue, 4 done');
     expect(resumeWords({ ...open, done: [] }).name).toBe('Continue, none done yet');
-    expect(resumable(learner('interrupted'), DEVICE, open.lastT + DAY / 2)).not.toBeNull();
-    expect(resumable(learner('interrupted'), DEVICE, open.lastT + DAY / 2 + 1)).toBeNull();
-    expect(resumable(learner('open-on-phone'), DEVICE, NOW)).toBeNull();
   });
 });

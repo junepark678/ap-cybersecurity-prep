@@ -13,12 +13,13 @@ export function serializeAttempt(snapshot: AttemptSnapshot, revision: number | n
   return JSON.stringify({ format, version: 1, revision, examId, examHash, snapshot, results });
 }
 
-export function downloadAttempt(json: string) {
+/** `name` is what a browser calls the file. The desktop shell takes the marked link and names the file itself. */
+export function downloadAttempt(json: string, name = 'practice-attempt.json') {
   const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
   try {
     const link = document.createElement('a');
     link.href = url + '#attempt-export';
-    link.download = 'practice-attempt.json';
+    link.download = name;
     link.click();
   } finally {
     // The host may consume the URL after the click returns.

@@ -1,11 +1,14 @@
-import type { Destination } from '../screens/trainer';
+import type { Destination, ProgressPlace } from '../screens/trainer';
 
-/** Where the Trainer is: one of its destinations, or the running set. */
-export type Place = Destination | 'set';
+/** Where the Trainer is: one of its destinations, a page opened from one, the Sync page or the running set. */
+export type Place = Destination | ProgressPlace | 'sync' | 'set';
+const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'settings'];
+/** A set and its end are one stop: Back never leads into a set that is over, nor to the end of an earlier one. */
+const isSitting = (place: Place): boolean => place === 'set' || place.startsWith('summary/');
 
 /**
  * The Trainer's own history. `back` is the one way back for the browser, Android's Back (#543) and Escape: from the
- * set to where it was opened, from a destination to Start, and from Start out to Home where there is one.
+ * set or a page to where it was opened, from a destination to Start, and from Start out to Home where there is one.
  */
 export interface TrainerNav {
   place(): Place;
@@ -13,27 +16,32 @@ export interface TrainerNav {
   /** False when there is nothing left to go back to, so the system may close the app. */
   back(): boolean;
   canGoBack(): boolean;
+  /** Asks `handler` before each step back; true means it dealt with it and the Trainer stays. Returns how to take it away. */
+  intercept(handler: () => boolean): () => void;
   subscribe(listener: () => void): () => void;
 }
 
 export function createTrainerNav(leave?: () => void): TrainerNav {
   let trail: Place[] = [];
   let left = false;
+  let guard: (() => boolean) | null = null;
   const listeners = new Set<() => void>();
   const move = (next: Place[]) => { trail = next; for (const listener of [...listeners]) listener(); };
   const nav: TrainerNav = {
     place: () => trail[trail.length - 1] ?? 'start',
     go(place) {
       if (place === nav.place()) return;
-      move(place === 'start' ? [] : place === 'set' ? [...trail, place] : [place]);
+      move(place === 'start' ? [] : DESTINATIONS.includes(place) ? [place] : [...isSitting(place) ? trail.filter(at => !isSitting(at)) : trail, place]);
     },
     back() {
+      if (guard?.()) return true;
       if (trail.length) move(trail.slice(0, -1));
       else if (nav.canGoBack()) { left = true; leave!(); }
       else return false;
       return true;
     },
     canGoBack: () => trail.length > 0 || (!!leave && !left),
+    intercept(handler) { guard = handler; return () => { if (guard === handler) guard = null; }; },
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
   };
   return nav;
