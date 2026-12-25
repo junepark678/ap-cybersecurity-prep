@@ -1479,7 +1479,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "“Whale-road,” which appears in Old English poetry, is a well-known kenning for the sea."}], feedback: "It offers a case of the term, but a reader who does not know what a kenning is still has no definition.", trap: kind-mixup}
       - {id: b, correct: true, content: [{type: paragraph, text: "A kenning is a two-part phrase that names a thing by way of something linked to it, as “whale-road” does the sea."}], feedback: "The reader gets the meaning of the term first and then a case of it."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Modern translators of Old English poetry differ over whether to keep its kennings or to spell them out."}], feedback: "This is about a choice translators face and takes for granted that the reader knows what a kenning is.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Modern translators of Old English poetry differ over whether to keep its kennings or to spell out what each one means."}], feedback: "This is about a choice translators face and takes for granted that the reader knows what a kenning is.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "A kenning is a figure of speech that turns up often in the work of poets who wrote in Old English."}], feedback: "It begins like a definition, yet a reader still learns nothing about how a kenning works.", trap: half-goal}
   explanation: [{type: paragraph, text: "A reader new to the word needs to be told what sort of thing it names. A general description plus one case does that; a case, a dispute or a remark about how often it was used does not."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1771,7 +1771,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "Some plants, among them many oaks and the avocado, are beyond this method, since drying kills their seeds."}], feedback: "It names plants that fall outside the method and says why."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "Some plants, among them many oaks and the avocado, are beyond this method: drying kills their seeds."}], feedback: "It names plants that fall outside the method and says why."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Many oaks, as well as the avocado, can be preserved as growing trees or as tissue in a laboratory."}], feedback: "The same plants appear, but the sentence says how to keep them, not what drying and freezing cannot do.", trap: kind-mixup}
       - {id: c, correct: false, content: [{type: paragraph, text: "Seeds of most grain crops survive being dried and frozen, so they can be sprouted decades later on."}], feedback: "“Most grain crops” hints that something is left out, but the sentence reports a success.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "A large seed bank brings a chore with it: its stored seeds must be tested now and then."}], feedback: "Testing is a chore the method brings, not a restriction on the kinds of plant it can keep.", trap: wrong-point}
@@ -2435,7 +2435,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Since wind can carry pollen a long way, a grain found in a lake’s mud may come from a plant that grew far off."}], feedback: "This is a real limit, but on where a plant grew, not on which species it was.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Pollen trapped in the dated layers of a core of lake mud shows what plants were growing long ago."}], feedback: "This describes what the method offers and no shortcoming.", trap: wrong-point}
-      - {id: c, correct: true, content: [{type: paragraph, text: "Because many wild grasses shed nearly identical pollen, a core may not reveal which of them grew near a lake."}], feedback: "It names a case where different species cannot be separated."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Many wild grasses shed nearly identical pollen, which can leave a core unable to show which of them grew there."}], feedback: "It names a case where different species cannot be separated."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Pine pollen and oak pollen are easy to tell apart, so a core can show which of these trees once grew."}], feedback: "It reports a success in telling plants apart.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The goal is about telling species apart, so the answer is the group whose grains look alike."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2823,7 +2823,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A few species that separated only recently share almost the same stretch of DNA and are hard to tell apart."}], feedback: "This is a limit of the method, but it would remain even with a complete library.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Even a single leg can be enough for barcoding to name an insect that is already held in the library."}], feedback: "This stresses what the method can do.", trap: wrong-point}
-      - {id: c, correct: true, content: [{type: paragraph, text: "Many tropical insects are not yet in the library, so their DNA can be read and still not matched to a name."}], feedback: "It names what is missing and what cannot be done as a result."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Many tropical insects are not yet in the library, and their DNA, though readable, cannot be matched to a name."}], feedback: "It names what is missing and what cannot be done as a result."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Barcoding relies on a library: a short stretch of DNA is compared with earlier readings to name a species."}], feedback: "It shows that the method leans on the library and does not say that anything is missing.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "The goal fixes the source of the limit. Only the missing species are a gap in the library."}]
   origin: {kind: authored, author: sonnet-5.6}
