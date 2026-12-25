@@ -1010,9 +1010,9 @@ items:
     lo: [2.4.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'A guard at a plant nursery starts rounds at times picked by dice, and the route turns back before the far corner behind the sheds. Twice, plants have been taken from that corner.'}
+  - {type: paragraph, text: 'A guard at a plant nursery starts rounds at times picked by dice, and the route turns back before the far corner behind the sheds. Twice, plants have been taken from that corner. A colleague says, “Make the times even less regular.”'}
   stem:
-  - {type: paragraph, text: 'What change answers the thefts?'}
+  - {type: paragraph, text: 'What is wrong with the colleague’s advice?'}
   answer:
     kind: choice
     order: shuffle
@@ -1020,24 +1020,24 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Take the route round the far corner'}
-      feedback: 'The round never reaches the place the plants are taken from.'
+      - {type: paragraph, text: 'The route, and not the timing, leaves that corner open'}
+      feedback: 'However the rounds are timed, they never reach the place the plants are taken from.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Vary the times at which rounds start'}
-      feedback: 'The times are picked by dice already.'
+      - {type: paragraph, text: 'The rounds are still easy to predict from the clock'}
+      feedback: 'The times are picked by dice.'
       trap: more-than-shown
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Ask the guard to walk each round slowly'}
-      feedback: 'A slower walk on the same route still misses the corner.'
+      - {type: paragraph, text: 'A patrol is unable to protect a corner far from the gate'}
+      feedback: 'Patrols suit outdoor areas. This one only needs to go there.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Post the guard at the front gate instead'}
-      feedback: 'A fixed post at the gate cannot see the far corner.'
+      - {type: paragraph, text: 'Nothing: less regular times would cover the corner'}
+      feedback: 'A round at any time still turns back before it.'
   explanation:
   - {type: paragraph, text: 'A patrol has to cover the places at risk as well as being hard to predict.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1094,9 +1094,9 @@ items:
     lo: [2.4.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'A camera faces a shop’s glass front door from the back wall. In the afternoon sun, people coming in show up as dark shapes.'}
+  - {type: paragraph, text: 'A camera faces a shop’s glass front door from the back wall. In the afternoon sun, people coming in show up as dark shapes. A colleague says, “Add a second camera right beside it.”'}
   stem:
-  - {type: paragraph, text: 'What should the owner change?'}
+  - {type: paragraph, text: 'What is wrong with the colleague’s idea?'}
   answer:
     kind: choice
     order: shuffle
@@ -1104,26 +1104,28 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Place it beside the door, facing inward'}
-      feedback: 'With the daylight behind the camera, faces are lit rather than outlined against the glass.'
+      - {type: paragraph, text: 'A camera in that spot would face the same glare'}
+      feedback: 'The trouble is the angle into the daylight, which a neighbor camera shares.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Keep it there and record for more days'}
-      feedback: 'Longer storage keeps more dark shapes.'
+      - {type: paragraph, text: 'Two cameras would fill the recorder in half the time'}
+      feedback: 'Storage is not the trouble with these images.'
       trap: recorded-not-seen
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Raise it to the ceiling above the same wall'}
-      feedback: 'It would still face into the glare.'
+      - {type: paragraph, text: 'A second camera would be easier for a visitor to reach'}
+      feedback: 'Nothing says the back wall is within reach.'
+      trap: more-than-shown
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Add a second camera next to the first one'}
-      feedback: 'A second camera in that spot sees the same glare.'
+      - {type: paragraph, text: 'Nothing: a second view would bring the faces out'}
+      feedback: 'Both views would have the bright door behind the people.'
+      trap: more-than-shown
   explanation:
-  - {type: paragraph, text: 'A camera’s angle decides whether its footage can be used.'}
+  - {type: paragraph, text: 'A camera’s angle decides whether its footage can be used. Move the view, do not copy it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s27
@@ -1304,18 +1306,18 @@ items:
   check: {kind: blind}
 - id: cy-2-4-s31
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [2.4.B]
     code: 3.B
   passage:
   - type: excerpt
-    title: 'Repair request'
+    title: 'Camera notes'
     body:
-    - {type: paragraph, text: 'Parcels keep leaving from the lobby desk. Our one camera sits just behind the desk and shows faces and hands clearly, but nothing past it, so we cannot say which of three doors a parcel leaves by.'}
+    - {type: paragraph, text: 'Lobby: one camera, just behind the parcel desk, pointed down at the desk top. It shows faces and hands clearly. The lobby’s three doors are behind the camera.'}
   stem:
-  - {type: paragraph, text: 'Which change answers this need?'}
+  - {type: paragraph, text: 'Which question can this footage not settle?'}
   answer:
     kind: choice
     order: shuffle
@@ -1323,25 +1325,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Add a wide view that takes in the floor and the doors'}
-      feedback: 'The close view gives detail. What is missing is coverage of the route out.'
+      - {type: paragraph, text: 'Which of the doors a parcel was taken out by'}
+      feedback: 'The doors are outside the view.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Add a second close view of faces and hands at the desk'}
-      feedback: 'That detail is already recorded.'
+      - {type: paragraph, text: 'What the hands at the desk were holding'}
+      feedback: 'Hands at the desk are shown clearly.'
       trap: more-than-shown
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Move the one camera closer to the parcels on the desk'}
-      feedback: 'A closer view shows even less of the way out.'
+      - {type: paragraph, text: 'Whose face was at the desk at a given time'}
+      feedback: 'Faces at the desk are shown clearly.'
+      trap: more-than-shown
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Keep the one view and save its footage for longer'}
-      feedback: 'More days of the desk still show no doors.'
-      trap: recorded-not-seen
+      - {type: paragraph, text: 'When a parcel was lifted off the desk top'}
+      feedback: 'The desk top is in view throughout.'
   explanation:
   - {type: paragraph, text: 'Coverage and detail answer different questions. Check which one is missing.'}
   origin: {kind: authored, author: sonnet-5.6}
