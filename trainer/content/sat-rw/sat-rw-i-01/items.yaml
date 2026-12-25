@@ -1111,7 +1111,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Mira strikes the triangle only four times in the slow movement."}], feedback: "This is true and it is why friends think her job easy, but the text goes on to what the silences demand.", trap: part-only}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Playing the triangle is harder than playing any other part in an orchestra."}], feedback: "The text shows the part is not easy. It compares it with no other part.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The triangle has few notes, but it is harder to play than any other part."}], feedback: "The text shows the part is not easy. It compares it with no other part.", trap: too-far}
         - {id: c, correct: true, content: [{type: paragraph, text: "The triangle part asks for steady attention, although it has few notes."}], feedback: "Four strokes are few, yet the counting and the exposed first stroke allow no drifting."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Friends think that Mira has the easiest seat in the town orchestra."}], feedback: "This is the view the text starts from and then answers with her counting.", trap: first-view}
     explanation: [{type: paragraph, text: "The friends’ idea that the seat is easy is answered by what Mira has to do while she is silent."}]
@@ -1146,8 +1146,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Asking volunteers to choose an hour cut the sign-up list to less than half its length."}], feedback: "The list did shrink, but the text turns on “however” to say the shelves are now filled.", trap: part-only}
-        - {id: b, correct: true, content: [{type: paragraph, text: "Asking for a set hour shrank the volunteer list but brought in more reliable help."}], feedback: "This keeps the cost and the gain: a shorter list, and volunteers who turn up."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Choosing an hour cut the list by more than half, but staff have come to prefer it."}], feedback: "The list did shrink, but “some staff miss the old one,” and the shelves are what the text turns to.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Asking for a set hour has traded a long list of names for help that actually arrives."}], feedback: "This keeps the cost and the gain: a shorter list, and volunteers who turn up."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Some staff regret the change because a shorter list looks worse in their reports."}], feedback: "This is one reaction along the way, not what the text reports as the result.", trap: part-only}
         - {id: d, correct: false, content: [{type: paragraph, text: "Volunteers will help a charity only if they are made to promise a fixed time."}], feedback: "Under the old form a handful did come. One food bank’s experience cannot show this about all volunteers.", trap: too-far}
     explanation: [{type: paragraph, text: "The loss (a shorter list) and the gain (people who actually come) both belong in the answer, and the final sentence gives the gain the last word."}]
@@ -1166,8 +1166,8 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "By lowering its temperature a hummingbird saves much of the energy it would use."}], feedback: "True, but it stops before “The saving has a price.”", trap: part-only}
         - {id: b, correct: false, content: [{type: paragraph, text: "A torpid hummingbird must shiver for many minutes before it is able to fly again."}], feedback: "This is one detail of the danger and leaves out why the bird enters torpor at all.", trap: part-only}
-        - {id: c, correct: true, content: [{type: paragraph, text: "Torpor helps a hummingbird last the night but leaves it open to attack for a time."}], feedback: "It joins the energy saved with the price paid while the bird warms up."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Torpor is more likely to get hummingbirds killed than to keep them alive at night."}], feedback: "A risk is described, but the text never weighs it as greater than the benefit.", trap: too-far}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A hummingbird pays for the energy that torpor saves with a spell of being easy prey."}], feedback: "It joins the energy saved with the price paid while the bird warms up."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Torpor saves energy, but it gets more hummingbirds killed than it keeps alive."}], feedback: "A risk is described, but the text never weighs it as greater than the benefit.", trap: too-far}
     explanation: [{type: paragraph, text: "The text gives a benefit and then, with “The saving has a price,” a risk. The main idea needs both."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1218,7 +1218,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Customers who praise a single line are fooled into thinking that it has helped."}], feedback: "They are wrong about the minutes, but the last sentence says they are right that something is better.", trap: part-only}
+        - {id: a, correct: false, content: [{type: paragraph, text: "A single line may feel shorter to customers, but nothing about their wait is better."}], feedback: "They are wrong about the minutes, but the last sentence says they are right that something has improved.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "A single line stops later arrivals from being served before earlier ones."}], feedback: "This is the particular change the text names. The point is what it shows about waiting.", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "A single line is the fairest way there is for a bank to serve its customers."}], feedback: "One source of unfairness is removed. No other arrangement is compared with it for fairness.", trap: too-far}
         - {id: d, correct: true, content: [{type: paragraph, text: "A single line can improve a wait without making the average one any shorter."}], feedback: "The minutes are much the same, yet “something has improved.”"}
@@ -1230,7 +1230,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Campers beside a lake often remark that voices from the far shore come through far more clearly at night, and they put it down to the quiet. There is something in that. But sound also travels faster in warm air than in cool. On a still evening the water chills the air just above it while the air higher up stays warm, so that sound setting off upward is bent back down toward the surface instead of escaping into the sky. On a windy night, when the layers are stirred together, the far voices fade."}]
+    passage: [{type: paragraph, text: "Campers beside a lake often remark that voices from the far shore come through far more clearly at night, and they put it down to the quiet. There is something in that. But sound also travels faster in warm air than in cool. On a still evening the water chills the air just above it while the air higher up stays warm, so that sound setting off upward is bent back down toward the surface instead of escaping into the sky. On a night when a breeze too faint to be heard stirs the layers together, the far voices fade."}]
     stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
     answer:
       kind: choice
@@ -1239,8 +1239,8 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Voices carry over a lake at night chiefly because the world around it has gone quiet."}], feedback: "This is the campers’ explanation. The text allows “something in that” and then gives another cause.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "The water of a lake cools the air above it, so that warmer air lies on top at dusk."}], feedback: "This is one step in the explanation and does not mention voices or what follows for them.", trap: part-only}
         - {id: c, correct: true, content: [{type: paragraph, text: "Still layers of air, along with the quiet, help voices carry over a lake at night."}], feedback: "It keeps the campers’ reason and adds the one the text goes on to explain."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Sound over water is always bent downward, which is why lakes carry voices so well."}], feedback: "It happens on still evenings; wind stirs the layers and the voices fade.", trap: too-far}
-    explanation: [{type: paragraph, text: "Quiet is granted some part, but the warm and cool layers, which wind destroys, do more of the work than the campers suppose."}]
+        - {id: d, correct: false, content: [{type: paragraph, text: "Sound over water is always bent downward, which is why lakes carry voices so well."}], feedback: "It happens on still evenings; a breeze stirs the layers and the voices fade.", trap: too-far}
+    explanation: [{type: paragraph, text: "Quiet is granted some part, but a breeze too faint to hear still spoils the effect, so the layers of air matter too."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s70
@@ -1308,7 +1308,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "The sign on the envelope had already given her the news"}], feedback: "She “learned what she needed” from the mark, without opening or paying."}
+        - {id: a, correct: true, content: [{type: paragraph, text: "The sign on the outside of the envelope had already given her the news"}], feedback: "She “learned what she needed” from the mark, without opening or paying."}
         - {id: b, correct: false, content: [{type: paragraph, text: "She could not spare the money to hear from her son at all"}], feedback: "The trick saves postage, but she does hear from him, through the sign."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The sign showed that the letter was meant for a neighbor"}], feedback: "The signs were agreed at home and carry her son’s news.", trap: outside-text}
         - {id: d, correct: false, content: [{type: paragraph, text: "Her son had asked her to send back whatever he wrote to her"}], feedback: "What they agreed was a set of signs. No request to return letters is mentioned.", trap: outside-text}
@@ -1326,10 +1326,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Ferdie has taken up many pursuits and abandoned each of them within weeks."}], feedback: "This is the record the family goes by. The narrator goes on to read it differently.", trap: part-only}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Ferdie starts each pursuit eagerly, but he lacks the patience to see one through."}], feedback: "This is the family’s way of seeing it, which the narrator drops after “But.”", trap: first-view}
         - {id: b, correct: true, content: [{type: paragraph, text: "What looks like Ferdie’s failure to finish is really a taste for beginnings."}], feedback: "This is the narrator’s final account: the beginning is the part he likes."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Ferdie’s family holds his unfinished projects against him, as they have reason to."}], feedback: "The narrator “used to” side with them, then says he is not failing.", trap: first-view}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Ferdie would finish what he starts if his family showed more interest in it."}], feedback: "The family counts things against him, but nothing says their interest would change him.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Ferdie would finish what he starts if his family seemed more interested in it."}], feedback: "The family counts things against him, but nothing says their interest would change him.", trap: outside-text}
     explanation: [{type: paragraph, text: "The narrator drops the family’s view after “But” and offers another: starting is what Ferdie enjoys."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1398,10 +1398,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "Archerfish may be born spitting, but good aim is something they build up."}], feedback: "It separates the act, which the young already perform, from the aim, which improves."}
+        - {id: a, correct: true, content: [{type: paragraph, text: "An archerfish’s spit may be inborn; its good aim is something the fish builds up."}], feedback: "It separates the act, which the young already perform, from the aim, which improves."}
         - {id: b, correct: false, content: [{type: paragraph, text: "An archerfish must learn to spit by watching other fish that already can."}], feedback: "Watching helps the aim, but “even young fish spit.”", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "Archerfish have to correct for the way light bends at the surface of water."}], feedback: "This is the difficulty the fish faces, not what the text concludes about how it copes.", trap: part-only}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Archerfish are born able to allow for the bending of light when they spit."}], feedback: "This is the tempting view. Shots that go wide at first count against it.", trap: first-view}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Archerfish practice their spitting, but they are born allowing for bent light."}], feedback: "This is the tempting view. Shots that go wide at first count against it.", trap: first-view}
     explanation: [{type: paragraph, text: "Young fish can spit, but their accuracy grows through practice and watching, so only part of the skill comes ready-made."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1417,8 +1417,8 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The signal towers could carry a message far faster than a rider on horseback could."}], feedback: "True, but the text goes on to what speed did not solve.", trap: part-only}
-        - {id: b, correct: true, content: [{type: paragraph, text: "The towers were very fast, but weather kept them from replacing couriers."}], feedback: "It keeps the advantage, the limit and the outcome."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The towers proved too unreliable to be of much use in sending urgent orders."}], feedback: "Urgent orders “often went by both,” so the towers were still used.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Because they needed clear air, the fast towers never did replace the couriers."}], feedback: "It keeps the advantage, the limit and the outcome."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The towers were faster than any rider, but too unreliable for urgent orders."}], feedback: "Urgent orders “often went by both,” so the towers were still used.", trap: too-far}
         - {id: d, correct: false, content: [{type: paragraph, text: "Ministers who saw the towers at work expected them to take the place of couriers."}], feedback: "This was the hope before “Yet.” The couriers were kept.", trap: first-view}
     explanation: [{type: paragraph, text: "The towers’ speed and their dependence on clear air explain why both systems were used together."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1542,7 +1542,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The two sisters disagree about whether to sort buttons by their worth or their past."}], feedback: "They do differ at first. The ending shows the sister moving toward the narrator.", trap: first-view}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The two sisters disagree about whether to sort buttons by material or by memory."}], feedback: "They do differ at first. The ending shows the sister moving toward the narrator.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "The narrator wins the argument, and the sister agrees to keep every button."}], feedback: "One button is saved, and nothing is said about the rest.", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "Sorting their mother’s buttons took the two sisters far longer than expected."}], feedback: "It did, but the late hours matter for what happened during them.", trap: part-only}
         - {id: d, correct: true, content: [{type: paragraph, text: "The sister, set on sorting briskly, proves to be attached to a button herself."}], feedback: "A cheap one, due to be thrown away, goes into her pocket."}
@@ -1563,7 +1563,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "A slime mold can work out the shortest way between meals without any brain."}], feedback: "Its route is short, but another run may give a longer web, so the shortest is not assured.", trap: too-far}
         - {id: b, correct: false, content: [{type: paragraph, text: "A slime mold first spreads everywhere and then withdraws from the dead ends."}], feedback: "This is the first stage of the process, not what the whole text shows.", trap: part-only}
         - {id: c, correct: true, content: [{type: paragraph, text: "With no brain, a slime mold finds good routes, if not always the best."}], feedback: "It credits the feat and keeps the limit in the last sentence."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "A slime mold’s webs show that road planners should copy the way it works."}], feedback: "The likeness to roads is noted, but no advice to planners follows.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A slime mold has no brain, yet road planners would do well to copy its webs."}], feedback: "The likeness to roads is noted, but no advice to planners follows.", trap: outside-text}
     explanation: [{type: paragraph, text: "The mold’s networks are impressive for something with no brain, but a second run can give a longer web, so it does not always find the best."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1580,7 +1580,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The tale that bricked windows were made to avoid a tax turns out to be a myth."}], feedback: "The tax was real and the accounts record owners bricking up lights.", trap: too-far}
         - {id: b, correct: false, content: [{type: paragraph, text: "Owners bricked up windows in order to pay a lower rate of window tax."}], feedback: "This is the part of the story that holds, with the builders’ windows left out.", trap: part-only}
-        - {id: c, correct: true, content: [{type: paragraph, text: "Not every bricked window is a sign of the tax, though some certainly are."}], feedback: "It denies the guide’s “every” and keeps the text’s “Some do.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The window tax accounts for some bricked windows and by no means for all."}], feedback: "It denies the guide’s “every” and keeps the text’s “Some do.”"}
         - {id: d, correct: false, content: [{type: paragraph, text: "Builders left blind windows in new houses to keep their fronts evenly spaced."}], feedback: "This is the other origin only, and drops the windows that the tax did produce.", trap: part-only}
     explanation: [{type: paragraph, text: "The tax story is true of some windows and false of others that look the same."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1599,7 +1599,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Customers tip more when a café lets them say what they think."}], feedback: "This is the owner’s first conclusion, and by the sixth week it no longer fits.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Tips rose in the first week as customers voted for cats or for dogs."}], feedback: "True of the first week; the text goes on to show the rise fading.", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "Changing the labels on tip jars is a lasting way for a café to earn more."}], feedback: "The coins came back only “for a while.”", trap: too-far}
-        - {id: d, correct: true, content: [{type: paragraph, text: "A question on the tip jar raised tips only while it was still fresh."}], feedback: "Takings fell back under the old question and rose for a while with a new one."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "A question on the tip jar lifted tips for just as long as it stayed new."}], feedback: "Takings fell back under the old question and rose for a while with a new one."}
     explanation: [{type: paragraph, text: "The rise faded while the voting stayed, then returned with a new question, so what mattered was newness."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1616,8 +1616,8 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Dorota will not wait for any passenger, since she has been written up for it before."}], feedback: "This takes her own words as the whole story and misses the slow bend and the mirror.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Dorota slows down on the days when the old presser’s shift is running late."}], feedback: "She does, but this leaves out the rule she claims to be keeping.", trap: part-only}
-        - {id: c, correct: true, content: [{type: paragraph, text: "Dorota keeps to the letter of the rule while quietly making room for one rider."}], feedback: "She never waits at the stop, yet the delays fall where the presser needs them."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Dorota openly breaks a rule that she thinks unfair to people who work late."}], feedback: "Nothing she does is open: she says that rules are rules and blames her mirror.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Dorota follows the rule to the letter and still finds a quiet way to serve a rider."}], feedback: "She never waits at the stop, yet the delays fall where the presser needs them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Dorota says that rules are rules, but she openly breaks one that she finds unfair."}], feedback: "Nothing she does is open: she says that rules are rules and blames her mirror.", trap: outside-text}
     explanation: [{type: paragraph, text: "Her words say she follows the rule; the slow bend on the presser’s days and the mirror show how she helps him without stopping to wait."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1741,9 +1741,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Holding the meeting on foot cut its usual length from forty minutes to twelve."}], feedback: "This is the gain alone, before “though.”", trap: part-only}
-        - {id: b, correct: false, content: [{type: paragraph, text: "A manager has concluded that standing meetings were a bad idea for her firm."}], feedback: "She has not brought the chairs back except on Fridays.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Standing meetings save time, but the manager has judged them a mistake."}], feedback: "She has not brought the chairs back except on Fridays.", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "The quieter staff at the firm tend to speak only when a meeting is well along."}], feedback: "This is her guess about one cause, not the main point.", trap: part-only}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Standing meetings save time but may suit some business less well."}], feedback: "The manager keeps them on most days and sits down for plans."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "What standing meetings gain in time they may lose on matters that need talk."}], feedback: "The manager keeps them on most days and sits down for plans."}
     explanation: [{type: paragraph, text: "Short meetings are kept for ordinary mornings and dropped for planning, so their worth depends on what is being decided."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1776,10 +1776,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "In crowded towns, fire crews likely fought blazes their insurers did not cover."}], feedback: "The ledgers and the risk of spread point this way, for town streets."}
+        - {id: a, correct: true, content: [{type: paragraph, text: "Town fire crews likely did fight fires at houses their own firms had not insured."}], feedback: "The ledgers and the risk of spread point this way, for town streets."}
         - {id: b, correct: false, content: [{type: paragraph, text: "Insurers’ crews put out every fire that they reached, whether it was covered or not."}], feedback: "The claim is for towns, and the lone house in a field is left open.", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "Insurers marked the houses they covered with plaques and kept crews to protect them."}], feedback: "This is the background to the story that the text goes on to question.", trap: part-only}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The plaques were of no use, since no crew ever looked for one before it began work."}], feedback: "The text never says that crews ignored plaques, only that fire in town spreads.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The plaques showed who had paid, but no crew looked for one before it began work."}], feedback: "The text never says that crews ignored plaques, only that fire in town spreads.", trap: outside-text}
     explanation: [{type: paragraph, text: "The writer doubts the story for towns, on the evidence of payments and the spread of fire, and leaves lone houses open."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1815,7 +1815,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Adults who share a house will do what needs doing when no rota tells them to."}], feedback: "This was the theory, and it held only for about a week.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Priya notices mess in the kitchen sooner than the other three housemates do."}], feedback: "This explains who ended up cleaning but leaves out the rota.", trap: part-only}
         - {id: c, correct: true, content: [{type: paragraph, text: "Without a rota, the cleaning fell to one housemate, who seems set on restoring one."}], feedback: "Priya has done nearly all of it and is now “drawing columns.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "A written rota is the one fair way for people who live together to share work."}], feedback: "One household’s trouble cannot show this about all shared living.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A written rota seems to be the one fair way for people in a house to share work."}], feedback: "One household’s trouble cannot show this about all shared living.", trap: too-far}
     explanation: [{type: paragraph, text: "The experiment failed for one person in particular, and the ruler and columns show a rota on the way back."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1850,7 +1850,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "A rim that is harmless when dry may win the plant more ants once it turns slick."}], feedback: "The fed ant brings a crowd, and the crowd falls when the damp comes."}
         - {id: b, correct: false, content: [{type: paragraph, text: "Ants can walk about safely on a pitcher plant’s rim so long as the air is dry."}], feedback: "True, but it stops at the point where the text asks why that is no waste.", trap: part-only}
-        - {id: c, correct: false, content: [{type: paragraph, text: "A pitcher plant wastes many chances to catch ants whenever its rim is dry."}], feedback: "This is what it “looks like”; the sentences after “But” answer it.", trap: first-view}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The rim catches ants when wet, but a dry rim is a chance that the plant wastes."}], feedback: "This is what it “looks like”; the sentences after “But” answer it.", trap: first-view}
         - {id: d, correct: false, content: [{type: paragraph, text: "A pitcher plant’s rim turns slick when the plant senses a crowd of ants."}], feedback: "Rain and evening damp make the rim slick. The plant senses nothing in this account.", trap: outside-text}
     explanation: [{type: paragraph, text: "Ants let go in dry hours bring others, who are caught when the rim turns wet."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1902,10 +1902,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "Explaining delays has calmed patients, though it has not made their waits any shorter."}], feedback: "Complaints fell by half while the waits “have not improved.”"}
+        - {id: a, correct: true, content: [{type: paragraph, text: "Explaining delays has calmed patients without making their waits any shorter."}], feedback: "Complaints fell by half while the waits “have not improved.”"}
         - {id: b, correct: false, content: [{type: paragraph, text: "The clinic has found that its patients wait as long now as they did before spring."}], feedback: "This is one finding, which the text sets against the fall in complaints.", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "Patients no longer mind a wait once they are told why their doctor is late."}], feedback: "Complaints are down by more than half, not gone, and a few still leave.", trap: too-far}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The new board has cut the number of patients who give up and go home."}], feedback: "A few still leave; no fall in their number is reported.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The waits are as long as before, but the board has stopped patients from leaving."}], feedback: "A few still leave; no fall in their number is reported.", trap: outside-text}
     explanation: [{type: paragraph, text: "The board changed how patients feel about waiting and left the length of the wait as it was."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1976,8 +1976,8 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Signing households up automatically brought a tenfold rise in their use of leak alerts."}], feedback: "This is the report’s reading; the share opened fell to very low.", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "Households that once asked for leak alerts opened them far more often than most do now."}], feedback: "True, and it is evidence for the main point, but it is not the whole of it.", trap: part-only}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Automatic sign-up has done nothing to help households find and mend their leaks."}], feedback: "Prompt repairs have grown “a little,” which is more than nothing.", trap: too-far}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Signing people up by default swelled the list far more than it changed what they did."}], feedback: "Membership rose tenfold while alerts went unopened and repairs barely rose."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Automatic sign-up raised membership, but it has done nothing at all for repairs."}], feedback: "Prompt repairs have grown “a little,” which is more than nothing.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Default sign-up swelled the list and left what most people did almost as it was."}], feedback: "Membership rose tenfold while alerts went unopened and repairs barely rose."}
     explanation: [{type: paragraph, text: "The list grew because staying took no action; opening and repairing, which do, hardly followed."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2085,7 +2085,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "The city passed five laws in one century to limit who might wear fur."}], feedback: "This is the fact from which the text draws its point.", trap: part-only}
         - {id: b, correct: true, content: [{type: paragraph, text: "The law’s repeated renewal suggests that many people kept on breaking it."}], feedback: "Higher fines and longer lists point to collars still trimmed with fur."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Laws about what people could wear were better obeyed as the fines rose higher."}], feedback: "Nothing shows obedience rising; the laws kept having to be renewed.", trap: outside-text}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Tradesmen in the city gave up wearing fur once the law had forbidden it."}], feedback: "This is what one law alone “might” suggest, and the text rejects that picture.", trap: first-view}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Tradesmen in the city seem to have given up fur once the law had forbidden it."}], feedback: "This is what one law alone “might” suggest, and the text rejects that picture.", trap: first-view}
     explanation: [{type: paragraph, text: "A law that worked would not need to be passed again with stiffer penalties and more items."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2120,8 +2120,8 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Hearing the paper read aloud let people who could not read learn of distant events."}], feedback: "This is the “window” view, which the text qualifies after “however.”", trap: first-view}
         - {id: b, correct: false, content: [{type: paragraph, text: "The reader gave more time to murders than to prices or to the doings of parliament."}], feedback: "This shows how she chose, without what the reading did for the village.", trap: part-only}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Villagers were badly misled about public affairs by a reader who cut what mattered."}], feedback: "They heard less than the whole, but nothing says that what they heard was false.", trap: too-far}
-        - {id: d, correct: true, content: [{type: paragraph, text: "Listeners got news of the world, but only as one reader chose to pass it on."}], feedback: "It keeps the reach and the filter."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The readings opened a window on the world, but the reader badly misled her hearers."}], feedback: "They heard less than the whole, but nothing says that what they heard was false.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The news that reached listeners was the news that one reader chose to pass on."}], feedback: "It keeps the reach and the filter."}
     explanation: [{type: paragraph, text: "Listeners did gain news of the wider world, but an hour and one reader’s tastes decided which news."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2136,7 +2136,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Letting people choose their food cut the waste that came with identical boxes."}], feedback: "This is the gain alone and leaves out the costs that the text calls serious.", trap: part-only}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Choice has cut the waste, but the trouble it makes for late comers is ignored."}], feedback: "The gain is real, but the board means to hold back stock for the afternoon, so the trouble is not ignored.", trap: part-only}
         - {id: b, correct: false, content: [{type: paragraph, text: "Choosing from shelves is slower and leaves late comers with poorer pickings."}], feedback: "These are the costs alone, before “Yet.”", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "A food pantry ought always to let people choose, since boxed food goes to waste."}], feedback: "One pantry’s decision is reported; no rule for all pantries is offered.", trap: too-far}
         - {id: d, correct: true, content: [{type: paragraph, text: "Choosing brought real problems, but its gains were thought worth keeping it for."}], feedback: "It holds the costs, the gains and the decision."}
@@ -2155,7 +2155,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "A new skill has spoiled some music for Ines, yet she may not wish to lose it."}], feedback: "It holds the cost and the question that the ending hands back to her."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Ines has come to regret learning a skill that has spoiled her favorite music."}], feedback: "She complains, but whether she would give the skill up is left as a question.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Ines can now hear a string that is out, but she wishes that she never had learned."}], feedback: "She complains, but whether she would give the skill up is left as a question.", trap: first-view}
         - {id: c, correct: false, content: [{type: paragraph, text: "It took Ines about three months to learn to hear when two strings are out of tune."}], feedback: "This is the background to her complaint.", trap: part-only}
         - {id: d, correct: false, content: [{type: paragraph, text: "Ines’s teacher would gladly lose the sharp hearing that has bothered him for so long."}], feedback: "He will not say so, and turns the question back to her.", trap: outside-text}
     explanation: [{type: paragraph, text: "Her complaint is real, but the teacher’s returned question leaves open that she values the new hearing even so."}]

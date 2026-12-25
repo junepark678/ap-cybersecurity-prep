@@ -1164,10 +1164,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "belonged to a storm that will pass directly over her house."}], feedback: "Two distances do not give a path. A storm can come nearer and then go by to one side.", trap: one-step-further}
+        - {id: a, correct: false, content: [{type: paragraph, text: "came from a storm that is sure to pass right over her house."}], feedback: "Two distances do not give a path. A storm can come nearer and then go by to one side.", trap: one-step-further}
         - {id: b, correct: true, content: [{type: paragraph, text: "was about half as far from her as the first stroke had been."}], feedback: "Twelve seconds is about four kilometers and six is about two."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was about twice as far from her as the first stroke had been."}], feedback: "A shorter wait means less ground for the sound to cover, not more.", trap: reverses}
-        - {id: d, correct: false, content: [{type: paragraph, text: "was a weaker one, so that its sound died away much sooner."}], feedback: "The count measures when the sound arrived, and nothing connects that with its strength.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "came down twice as far off as the first one had come down."}], feedback: "A shorter wait means less ground for the sound to cover, not more.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "came from a weaker storm than the one behind the first flash."}], feedback: "The count measures when the sound arrived, and nothing connects that with the storm’s strength.", trap: plausible-guess}
     explanation: [{type: paragraph, text: "Each gap measures a distance, so half the gap means half the distance."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1202,7 +1202,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "more pupils now go without lunch although they are at school."}], feedback: "The cafeteria serves a lunch to every pupil present.", trap: reverses}
         - {id: b, correct: false, content: [{type: paragraph, text: "the head teacher has counted some absent pupils as present."}], feedback: "Both accounts are taken to be right, and a smaller roll fits them without any miscount.", trap: plausible-guess}
-        - {id: c, correct: false, content: [{type: paragraph, text: "attendance has in truth fallen, whatever the share may say."}], feedback: "Fewer are present, but attendance here is a share of the roll, which the report says rose.", trap: keeps-old-answer}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the head teacher has mistaken a fall in attendance for a rise."}], feedback: "Fewer are present, but attendance here is a share of the roll, and both accounts are right.", trap: keeps-old-answer}
         - {id: d, correct: true, content: [{type: paragraph, text: "the school has fewer pupils on its roll than it had last year."}], feedback: "A higher share present and fewer pupils present require a smaller roll."}
     explanation: [{type: paragraph, text: "A larger share of a number can still be fewer pupils, but only if the number itself has shrunk."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1248,15 +1248,15 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A dramatist left three full drafts of one play. In the first, the heroine’s mother is alive at the final curtain; in the second and third, she has died before the play begins. A loose page, on the yellow paper of the first draft and unlike the paper of the others, has the heroine speak of “the year we buried Mother.” If the page was written for this play, it suggests that ______"}]
+    passage: [{type: paragraph, text: "A dramatist left three full drafts of one play, all in her own hand and none of them dated. In the first, the heroine’s mother is alive at the final curtain; in the second and third, she has died before the play begins. A loose page, on the yellow paper of the first draft and unlike the paper of the others, has the heroine speak of “the year we buried Mother.” If the page was written for this play, it suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "the page is a cast-off part of the first draft, as the kind of paper shows."}], feedback: "In the first draft the mother is alive at the end, so nobody there can recall burying her.", trap: keeps-old-answer}
-        - {id: b, correct: false, content: [{type: paragraph, text: "the drafts are wrongly numbered, and the mother was dead in the earliest."}], feedback: "The paper of one loose page gives no step to reordering three whole drafts.", trap: plausible-guess}
-        - {id: c, correct: false, content: [{type: paragraph, text: "the mother’s death was the first thing the dramatist settled about the play."}], feedback: "The first draft keeps her alive to the end.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the first draft was in truth the last of the three to be written."}], feedback: "The paper of one loose page gives no step to reordering three whole drafts.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the first draft was written with the mother’s early death already in mind."}], feedback: "In the first draft the mother is alive at the final curtain.", trap: reverses}
         - {id: d, correct: true, content: [{type: paragraph, text: "the mother was already being written out while the yellow paper was still in use."}], feedback: "A speech about her burial, on that paper, puts the change of plan before the paper ran out."}
     explanation: [{type: paragraph, text: "The words fit only the later story, while the paper is that of the first draft, so the story changed before that paper was given up."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1320,17 +1320,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Theo’s program for the evening lists Marianne as the queen, with no note of any change. At the door, ushers were handing out a printed slip headed “Tonight,” which named an understudy in the part. An usher tells him that a slip is run off only when a change is known before the doors open, and that the programs were printed a month ago. It follows that ______"}]
+    passage: [{type: paragraph, text: "Theo’s program for the evening lists Marianne as the queen, with no note of any change. At the door, ushers were handing out a printed slip headed “Tonight,” which named an understudy in the part. An usher tells him that each evening’s program is printed that morning with the players then expected, and that a slip is run off only for a change that arises later but before the doors open. It follows that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Marianne was taken ill during the first act and replaced at very short notice."}], feedback: "A slip handed out at the door was printed before the play began.", trap: reverses}
-        - {id: b, correct: false, content: [{type: paragraph, text: "the theater has planned all month to give Marianne this evening off."}], feedback: "Programs naming her give no step to a plan to replace her, and point the other way.", trap: plausible-guess}
-        - {id: c, correct: true, content: [{type: paragraph, text: "the change was learned of after the programs were printed and before the doors opened."}], feedback: "The programs still name Marianne, and a slip means the news came before the audience did."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "the understudy has played the queen on most evenings of the run so far."}], feedback: "The slip and program concern tonight only.", trap: plausible-guess}
-    explanation: [{type: paragraph, text: "The slip fixes the latest time the change was known, and the programs fix a time when it apparently was not."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "Marianne was taken ill during the first act and replaced at very short notice."}], feedback: "The slip was in the ushers’ hands before the play began.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Marianne had arranged some weeks before to have this evening off."}], feedback: "A program printed that morning names her, so she was still expected then.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "news of the change came in between the morning’s printing and the opening of the doors."}], feedback: "She was still expected when the program was printed, and a slip means the change was known before the doors opened."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the understudy has played the queen on most evenings of the run so far."}], feedback: "The slip and the program concern tonight only.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The program fixes a time when she was still expected, and the slip fixes the latest time the change can have arisen."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s75
@@ -1356,7 +1356,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A painted view of a town square shows the fountain that was set up there in 1660. It does not show the clock tower, which was finished in 1671 and is so tall that, once built, it could not have been hidden from the spot where the painter stood. The other parts of the view are exact down to the shop signs. If the painter put in what was there to be seen, the view records the square ______"}]
+    passage: [{type: paragraph, text: "A painted view of a town square shows the fountain that was set up there in 1660. It does not show the clock tower, which was finished in 1671 and is so tall that, once built, it could not have been hidden from the spot where the painter stood. The painter’s name is lost and the canvas bears no date, but the other parts of the view are exact down to the shop signs. If the painter put in what was there to be seen, the view records the square ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1392,7 +1392,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A dog barks furiously when a recording of a doorbell is played through a speaker in the hall. It is played again every few minutes all afternoon, and by the twentieth time she lies still with her eyes open. One might suppose that she has barked herself hoarse or is simply worn out. But when a neighbor then raps on the door, she is up at once and barking as loudly as at the start. This suggests that ______"}]
+    passage: [{type: paragraph, text: "A dog barks furiously when a recording of a doorbell is played through a speaker in the hall. It is played again every few minutes all afternoon, and by the twentieth time she lies still with her eyes open. The knock that interests her owner comes less than a minute after the last of these. One might suppose that she has barked herself hoarse or is simply worn out. But when a neighbor then raps on the door, she is up at once and barking as loudly as at the start. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1418,7 +1418,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "buried the pot before the change, while pure pennies were still the only kind."}], feedback: "The token in the pot did not exist until ten years after the change.", trap: keeps-old-answer}
         - {id: b, correct: true, content: [{type: paragraph, text: "picked out the older coins from among the many poorer ones then in use."}], feedback: "Filled ten years or more after the change, yet holding only pure coins: someone chose them."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "lived in a district where the new coins had not yet come into any use."}], feedback: "New coins far outnumbered old ones; nothing marks this district as an exception.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "buried the pot before the new coins had reached that part of the land."}], feedback: "New coins far outnumbered old ones; nothing marks this district as an exception.", trap: plausible-guess}
         - {id: d, correct: false, content: [{type: paragraph, text: "had melted down the newer pennies in order to get the silver out of them."}], feedback: "The pot holds old coins and a token. Nothing leads to what happened to other coins.", trap: plausible-guess}
     explanation: [{type: paragraph, text: "The token dates the filling to a time when poor coins were common, so three hundred pure ones are unlikely to be chance."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1428,7 +1428,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A parcel firm received a fifth more complaints this year than last. Over the same year it delivered twice as many parcels. It also added a button to its tracking page that lets a customer complain in a few seconds, where before it took a letter or a long wait on the telephone, and nothing else about how complaints are counted has changed. These facts suggest that, parcel for parcel, the firm’s service ______"}]
+    passage: [{type: paragraph, text: "A parcel firm received a fifth more complaints this year than last. Over the same year it delivered twice as many parcels, at the same prices and to the same towns. It also added a button to its tracking page that lets a customer complain in a few seconds, where before it took a letter or a long wait on the telephone, and nothing else about how complaints are counted has changed. These facts suggest that, parcel for parcel, the firm’s service ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1500,7 +1500,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A young trout adds one fine ring a day to a small stone in its ear, beginning on the day it hatches. A biologist netted such a fish on June 20 and counted sixty rings on the stone. The eggs of this trout do not hatch in water below a certain warmth, which the stream first reached that year on April 1 and did not fall below again. The rings therefore show that the fish ______"}]
+    passage: [{type: paragraph, text: "A young trout adds one fine ring a day to a small stone in its ear, beginning on the day it hatches. A biologist who had never seen it before netted such a fish on June 20 and counted sixty rings on the stone. The eggs of this trout do not hatch in water below a certain warmth, which the stream first reached that year on April 1 and did not fall below again. The rings therefore show that the fish ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1509,7 +1509,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "hatched on April 1, the very first day that the water was warm enough."}], feedback: "Warm water allows hatching from April 1; the rings put this fish’s hatching later.", trap: one-step-further}
         - {id: b, correct: false, content: [{type: paragraph, text: "hatched before the stream had grown warm enough for its eggs."}], feedback: "Sixty days before June 20 falls after April 1.", trap: reverses}
         - {id: c, correct: true, content: [{type: paragraph, text: "hatched about three weeks after the stream first grew warm enough."}], feedback: "Sixty rings reach back to about April 21, well after April 1."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "was older than sixty days, as some rings form before it hatches."}], feedback: "The first ring is added on the day of hatching.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was already some weeks old on April 1, when the stream grew warm."}], feedback: "The rings start on the day of hatching and reach back only to late April.", trap: reverses}
     explanation: [{type: paragraph, text: "Counting sixty days back from June 20 gives late April, some three weeks after the water was warm enough."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1608,7 +1608,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 1888. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 1890. The two had exchanged verses since they were students. Whatever else passed between them, it follows that ______"}]
+    passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 1888. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 1890. The two had exchanged verses since they were students, and neither of them ever wrote a word about where the line came from. Whatever else passed between them, it follows that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1617,7 +1617,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "Ruta copied the line onto that page out of Hallam’s printed book."}], feedback: "Ruta could have had the words by heart or made them first. The dates do not show a source.", trap: one-step-further}
         - {id: b, correct: false, content: [{type: paragraph, text: "Ruta had made up the line before Hallam ever thought of using it."}], feedback: "Nothing about the notebook or their habit of exchange shows who was first.", trap: plausible-guess}
         - {id: c, correct: true, content: [{type: paragraph, text: "that page of the notebook was not where Hallam found the line."}], feedback: "The page did not yet have the words on it when Hallam’s book appeared."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "each of the two friends arrived at the line without the other."}], feedback: "They exchanged verses, and a later copy gives no step to two separate inventions.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Ruta and Hallam each arrived at the line without the other."}], feedback: "They exchanged verses, and a later copy gives no step to two separate inventions.", trap: one-step-further}
     explanation: [{type: paragraph, text: "The notebook page was written after March 1890, two years after the book was out."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1680,7 +1680,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Under the rules of one guild, no boy could be bound as an apprentice before his twelfth birthday, every apprentice then served seven full years, and only a man who had finished those years could be admitted as a master. The guild’s roll, which records admissions but no births, shows Anders admitted as a master in 1540. A neighbor’s letter calls him a slow starter, but gives no date. If the rules were kept in his case, Anders ______"}]
+    passage: [{type: paragraph, text: "Under the rules of one guild, no boy could be bound as an apprentice before his twelfth birthday, every apprentice then served seven full years, and only a man who had finished those years could be admitted as a master. The guild’s roll, which records admissions but no births, shows Anders admitted as a master in 1540. A neighbor’s letter calls him a slow starter, but gives no date and does not say at what age he was bound. If the rules were kept in his case, Anders ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1723,7 +1723,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "took home either three or four books apiece in the course of the month."}], feedback: "About three and a third is their average, not what each one took.", trap: one-step-further}
-        - {id: b, correct: true, content: [{type: paragraph, text: "took home fewer books than the average of twelve that she began with."}], feedback: "To give even half of the ninety twelve books each would need more than 300."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "borrowed fewer than the twelve that she had been planning around."}], feedback: "To give even half of the ninety twelve books each would need more than 300."}
         - {id: c, correct: false, content: [{type: paragraph, text: "had no young children and so did not borrow any picture books at all."}], feedback: "The heavy borrowers were mostly parents; nothing says the others were not.", trap: plausible-guess}
         - {id: d, correct: false, content: [{type: paragraph, text: "came into the library less often than the ten heavy borrowers did."}], feedback: "Fewer books need not mean fewer visits.", trap: one-step-further}
     explanation: [{type: paragraph, text: "Ninety people share 300 books, so only a minority of them can have had twelve or more."}]
@@ -1758,7 +1758,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "how near and loud a caller is counts for nothing beside pitch."}], feedback: "One distance was tried. A much farther or fainter low call might lose.", trap: one-step-further}
+        - {id: a, correct: false, content: [{type: paragraph, text: "a low call wins however near or loud the other one may be."}], feedback: "One distance was tried. A much farther or fainter low call might lose.", trap: one-step-further}
         - {id: b, correct: false, content: [{type: paragraph, text: "a low call is attractive because it carries farther than a high one."}], feedback: "She chose it at a set distance; nothing tests how far it carries.", trap: plausible-guess}
         - {id: c, correct: false, content: [{type: paragraph, text: "the size of a male matters more than anything about how he sounds."}], feedback: "Only sounds were played. Pitch stood for size, and no male was seen.", trap: one-step-further}
         - {id: d, correct: true, content: [{type: paragraph, text: "a deeper pitch can count for more with her than a nearer, louder call."}], feedback: "The same difference in distance was outweighed once the farther call was lower."}
@@ -1814,7 +1814,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "has at last grown willing to be heard by the other people at home."}], feedback: "She cannot yet have heard Noor, so the playing shows no new willingness.", trap: plausible-guess}
         - {id: b, correct: false, content: [{type: paragraph, text: "is practicing for a performance that she has not told anyone about."}], feedback: "Nothing leads from the sound of the violin to why she is playing it.", trap: plausible-guess}
-        - {id: c, correct: true, content: [{type: paragraph, text: "does not know that anyone is about to be there to hear her."}], feedback: "Playing means she believes the flat is empty, so Noor’s coming is unknown to her."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "believes that for the moment she has the place to herself."}], feedback: "Playing means she believes the flat is empty, so Noor’s coming is unknown to her."}
         - {id: d, correct: false, content: [{type: paragraph, text: "heard Noor’s step on the stairs and began to play for her benefit."}], feedback: "If she knew that someone was coming, the case would stay shut.", trap: reverses}
     explanation: [{type: paragraph, text: "The sister plays only when she thinks herself alone, and she is playing."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1860,7 +1860,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The nectar of one meadow flower lies at the bottom of a narrow tube 15 millimeters long. A certain bumblebee’s tongue reaches 9 millimeters, and its head and body are far too broad to enter the tube. Yet observers see these bees visit the flowers again and again and leave with nectar, and many of the flowers have a small ragged hole near the base of the tube. This suggests that the bees ______"}]
+    passage: [{type: paragraph, text: "The nectar of one meadow flower lies at the bottom of a narrow tube 15 millimeters long. A certain bumblebee’s tongue reaches 9 millimeters, and its head and body are far too broad to enter the tube. Yet observers see these bees visit the flowers again and again and leave with nectar, and many of the flowers have a small ragged hole near the base of the tube. The petals cannot be forced apart without tearing, and no torn petals are found. This suggests that the bees ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1902,7 +1902,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "it is still raining at noon or has only just stopped."}], feedback: "The facts reach back to eight o’clock and say nothing of the hours since.", trap: one-step-further}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Marek will need the bus home, as the rain is sure to last."}], feedback: "The facts reach back to eight o’clock and say nothing of the hours since.", trap: one-step-further}
         - {id: b, correct: true, content: [{type: paragraph, text: "it was raining at the time when Marek left the house that morning."}], feedback: "Each “only” leads one step back: bicycle at home, bus, rain at eight."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Marek takes the bus every time that it is raining as he sets out."}], feedback: "He takes it only in rain, which does not mean in every rain.", trap: one-step-further}
         - {id: d, correct: false, content: [{type: paragraph, text: "Marek has walked to work because the bicycle needs a repair."}], feedback: "He leaves it only on days when he takes the bus.", trap: reverses}
@@ -1914,7 +1914,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Two matching thermometers hang side by side in the shade of an open yard and agree all morning. At noon a gardener moves one of them a few steps into full sun, where the same brisk breeze that crosses the shade keeps the air well mixed. Within minutes the moved one reads six degrees higher than the other, which has not changed at all. This suggests that the reading in the sun ______"}]
+    passage: [{type: paragraph, text: "Two matching glass thermometers, each with a dark liquid in a thin tube, hang side by side in the shade of an open yard and agree all morning. At noon a gardener moves one of them a few steps into full sun, where the same brisk breeze that crosses the shade keeps the air well mixed. Within minutes the moved one reads six degrees higher than the other, which has not changed at all. This suggests that the reading in the sun ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1950,7 +1950,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A novelist told every interviewer that she never read what critics wrote about her. One critic, in a small journal with few readers, complained that the sea captain in her second novel was never once seen at sea. In the revised edition two years later there was one new chapter and no other change: the captain in a gale. Her papers hold no earlier draft of such a scene. This suggests that ______"}]
+    passage: [{type: paragraph, text: "A novelist told every interviewer that she never read what critics wrote about her. One critic, in a small journal with few readers, complained that the sea captain in her second novel was never once seen at sea. In the revised edition two years later there was one new chapter and no other change: the captain in a gale. Her papers hold no earlier draft of such a scene, and none of her other books was ever altered after it appeared. This suggests that ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -1992,8 +1992,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "be harder than at home, since thin air lets water boil more fiercely."}], feedback: "Fiercer boiling makes the water no hotter, and here it boils cooler.", trap: reverses}
-        - {id: b, correct: false, content: [{type: paragraph, text: "cook just as at home, so long as the flame under the pot is turned up."}], feedback: "Boiling water grows no hotter however hard it is driven.", trap: reverses}
+        - {id: a, correct: false, content: [{type: paragraph, text: "be harder than at home, if the flame is high enough to boil it fiercely."}], feedback: "Fiercer boiling makes the water no hotter, and up here it boils cooler.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cook just as at home, so long as the flame is turned up high enough."}], feedback: "Boiling water grows no hotter however hard it is driven.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "fail to cook at all, however long she leaves it sitting in the pot."}], feedback: "Slower cooking is not no cooking; nothing takes the step that far.", trap: one-step-further}
         - {id: d, correct: true, content: [{type: paragraph, text: "be less cooked than the eggs that she boils for herself at home."}], feedback: "Cooler boiling water cooks more slowly, and the time is unchanged."}
     explanation: [{type: paragraph, text: "The mountain water is cooler, so in the same time the egg gets less cooking."}]
@@ -2065,9 +2065,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "written about two months before the one dated in April."}], feedback: "That is the order under a year that begins in January, which was not the rule there.", trap: reverses}
-        - {id: b, correct: false, content: [{type: paragraph, text: "written a year and ten months after the one dated in April."}], feedback: "Both carry 1720 by the local count, so no extra year lies between them.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "misdated, since both letters cannot belong to the year 1720."}], feedback: "Both are stated to be correctly dated, and the year 1720 ran from one March to the next.", trap: reverses}
         - {id: c, correct: true, content: [{type: paragraph, text: "written about ten months after the one that is dated in April."}], feedback: "The year 1720 ran from March 25 into the following March, so its February came after its April."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "addressed to someone who counted the years from January."}], feedback: "The merchant dated in the usual way of the place, and nothing concerns the reader.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "misdated, since February must come before April in any year."}], feedback: "That holds when a year begins in January, but here it began in March.", trap: keeps-old-answer}
     explanation: [{type: paragraph, text: "In that calendar April 1720 came near the start of the year 1720 and February 1720 near its end."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2076,16 +2076,16 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Without her glasses Hesper cannot make out the hands of the clock across the room, and her glasses are lying on the seat of her car. From her armchair, where she has sat for an hour without getting up or speaking to anyone, she announces correctly that it is twenty past four. She has looked at no other clock since morning. If her answer was not a lucky guess, ______"}]
+    passage: [{type: paragraph, text: "Without her glasses Hesper cannot make out the hands of the clock across the room, and her glasses have been lying on the seat of her car since breakfast. From her armchair, where she has sat for an hour without getting up or speaking to anyone, she announces correctly that it is twenty past four. She has no watch, and it is now the afternoon. If her answer was not a lucky guess, ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "her eyes are in truth far better than she has been letting on."}], feedback: "The passage states that she cannot make out the hands without glasses.", trap: reverses}
-        - {id: b, correct: true, content: [{type: paragraph, text: "something other than the sight of that clock told her the time."}], feedback: "Without glasses the clock is unreadable to her, so the knowledge came from elsewhere."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "something other than reading that clock had given her the time."}], feedback: "Without glasses the clock is unreadable to her, so the knowledge came from elsewhere."}
         - {id: c, correct: false, content: [{type: paragraph, text: "she must have heard a church bell strike just before she spoke."}], feedback: "A sound could tell her, but so could a radio or a habit of the house. Nothing picks a bell.", trap: one-step-further}
-        - {id: d, correct: false, content: [{type: paragraph, text: "she saw the clock clearly before she left her glasses in the car."}], feedback: "She has sat an hour since, and an earlier look gives no step to the exact time now.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "she read the clock carefully just before leaving her glasses in the car."}], feedback: "The glasses have been in the car since breakfast, and a look that long ago cannot give the exact time now.", trap: plausible-guess}
     explanation: [{type: paragraph, text: "She cannot read that clock from the chair, so a correct time must have reached her by another route."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2094,7 +2094,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A researcher keeps lizards of one kind in four tanks: a cool room with pale ground, a cool room with dark ground, a warm room with pale ground and a warm room with dark ground. In the cool room the lizards turn equally dark, whatever lies under them. In the warm room those on pale ground turn pale and those on dark ground stay dark. These results suggest that the color of the ground ______"}]
+    passage: [{type: paragraph, text: "A researcher keeps lizards of one kind in four tanks: a cool room with pale ground, a cool room with dark ground, a warm room with pale ground and a warm room with dark ground. Each lizard is given several days to settle before its shade is recorded. In the cool room the lizards turn equally dark, whatever lies under them. In the warm room those on pale ground turn pale and those on dark ground stay dark. These results suggest that the color of the ground ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
