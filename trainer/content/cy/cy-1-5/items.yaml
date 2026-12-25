@@ -558,8 +558,8 @@ items:
     lo: [1.5.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: A theater’s AI tool hands over five outputs. A security technician checks
-      each proposed change to a setting.}
+  - {type: paragraph, text: 'A theater’s AI tool hands over five outputs. A programmer checks each change
+      to program code, and a security technician checks each change to a setting.'}
   - type: list
     style: ordered
     items: [Add a firewall rule that closes port 23 on the office router., Change the seat page’s code
@@ -574,7 +574,7 @@ items:
     entry: plain
     unit: null
     near:
-    - {value: '4', feedback: The report of refused payments says what happened. It changes no setting.}
+    - {value: '4', feedback: 'The seat page’s code goes to the programmer, and the report changes nothing.'}
     - {value: '2', feedback: 'The firewall rule, the folder access and the remote login are each settings.'}
     - {value: '1', feedback: That counts the change to program code. The question asks for the settings.}
     - {value: '5', feedback: One output changes program code and one is a report.}
