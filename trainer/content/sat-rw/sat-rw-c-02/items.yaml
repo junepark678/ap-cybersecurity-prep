@@ -1400,7 +1400,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It introduces the conclusion that a town ought to charge for every space it has"}], feedback: "The text asks for spaces that turn over and sets no price on any of them.", trap: overreach}
       - {id: b, correct: false, content: [{type: paragraph, text: "It casts doubt on whether a passing driver would really stop for a loaf of bread"}], feedback: "The sentence about the loaf comes after and supports the favor.", trap: wrong-part}
-      - {id: c, correct: true, content: [{type: paragraph, text: "It says neither yes nor no to the supposed favor before showing what it rests on"}], feedback: "The author neither accepts nor denies it yet, and then gives the case for and the condition."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It leaves the claimed favor undecided before showing what that favor rests on"}], feedback: "The author neither accepts nor denies it yet, and then gives the case for and the condition."}
       - {id: d, correct: false, content: [{type: paragraph, text: "It accepts that free parking helps shopkeepers and so closes that part of the question"}], feedback: "The text goes on to show a way in which free spaces drive buyers off.", trap: overreach}
   explanation: [{type: paragraph, text: "“It may be” holds the claim open. The loaf shows when it is true and “But” shows when it is not."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1446,7 +1446,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A loaf that goes hard has not mainly dried out. Even one shut tightly in a bag turns firm, because its starch slowly settles back into a stiffer, more orderly form. Warming a slice loosens the starch again for a little while, which is why day-old bread comes back to life in the toaster."}]
+  passage: [{type: paragraph, text: "A loaf shut tightly in a bag loses hardly any water, yet within a few days it turns firm, because its starch slowly settles back into a stiffer, more orderly form. Warming a slice loosens the starch again for a little while, which is why day-old bread comes back to life in the toaster."}]
   stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
   answer:
     kind: choice
@@ -1454,9 +1454,9 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "To show how a toaster may give a slice of old bread its crisp brown surface"}], feedback: "The toaster is there for its warmth, and nothing is said about browning.", trap: topic-echo}
       - {id: b, correct: true, content: [{type: paragraph, text: "To explain what makes bread turn firm and why heat can undo it for a time"}], feedback: "The first two sentences give the cause and the last shows the reversal."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To recommend shutting bread tightly in a bag so that it will stay soft longer"}], feedback: "The bagged loaf turns firm too; that is how drying is ruled out.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To recommend shutting bread tightly in a bag so that it will stay soft longer"}], feedback: "The loaf in a bag turns firm all the same.", trap: overreach}
       - {id: d, correct: false, content: [{type: paragraph, text: "To compare how quickly loaves of several different kinds lose their water"}], feedback: "No kinds of bread are compared.", trap: wrong-step}
-  explanation: [{type: paragraph, text: "A common guess is set aside, the real cause is given and a familiar effect follows from it."}]
+  explanation: [{type: paragraph, text: "The text gives a puzzle, its cause and a familiar effect that follows from the cause."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s82
@@ -1635,7 +1635,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "To describe how a village came to build an oven that all its households share"}], feedback: "The oven is shared, but nothing is said of how it came to be built.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "To explain why bread baked in a brick oven tastes better than bread made at home"}], feedback: "No bread is compared with any other.", trap: topic-echo}
       - {id: c, correct: false, content: [{type: paragraph, text: "To complain about bakers who leave their ash behind for others to sweep out"}], feedback: "Ash is mentioned in an instruction, and nobody is blamed for it.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "To tell those who share an oven what they should do to leave it fit for others"}], feedback: "The steps run from sweeping before to shutting up and tidying after."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To tell people who share an oven how they should use it and leave it for others"}], feedback: "The steps run from sweeping before to shutting up and tidying after."}
   explanation: [{type: paragraph, text: "Every sentence is a direction to the next person who uses the oven."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1824,7 +1824,7 @@ items:
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The yellow of an autumn leaf is not made in autumn. It has been in the leaf all summer, hidden under a much larger amount of green. As the days shorten, the tree stops replacing the green, which soon breaks down, and the yellow that was there all along at last shows through."}]
+  passage: [{type: paragraph, text: "Where does the yellow of an autumn leaf come from? It has been in the leaf all summer, hidden under a much larger amount of green. As the days shorten, the tree stops replacing the green, which soon breaks down, and the yellow that was there all along at last shows through."}]
   stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
   answer:
     kind: choice
@@ -1832,9 +1832,9 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "To explain where the yellow of autumn leaves comes from"}], feedback: "It was there from summer and appears when the green goes."}
       - {id: b, correct: false, content: [{type: paragraph, text: "To argue that autumn leaves are more beautiful than the green leaves of summer"}], feedback: "The colors are explained, and neither is preferred.", trap: topic-echo}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To describe how a tree makes new yellow coloring as the days grow shorter"}], feedback: "The first sentence says that the yellow is not made then.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To describe how a tree makes new yellow coloring as the days grow shorter"}], feedback: "The yellow has been in the leaf since summer, so nothing new is made.", trap: overreach}
       - {id: d, correct: false, content: [{type: paragraph, text: "To compare the trees that turn yellow with those that stay green all year"}], feedback: "No second kind of tree appears.", trap: topic-echo}
-  explanation: [{type: paragraph, text: "The first sentence removes a mistake and the other two give the true source."}]
+  explanation: [{type: paragraph, text: "A question opens the text and the other two sentences answer it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s103
@@ -2155,7 +2155,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "To reject an unruffled manner as something that does no good to anyone at work"}], feedback: "“A gift to the people she serves” is good done.", trap: overreach}
-      - {id: b, correct: true, content: [{type: paragraph, text: "To argue that a much praised quality can carry a price for those who are close"}], feedback: "The calm is granted to be good for some and costly for others."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To argue that a quality we praise can carry a price that the praise leaves out"}], feedback: "The calm is granted to be good for some and costly for others."}
       - {id: c, correct: false, content: [{type: paragraph, text: "To urge staff to take over late duties from one another without waiting to be asked"}], feedback: "The late duty shows why hidden strain is hard to help with.", trap: wrong-part}
       - {id: d, correct: false, content: [{type: paragraph, text: "To argue that nurses and teachers ought to let those they serve see their bad days"}], feedback: "The calm is called “a gift” to the people served.", trap: wrong-step}
   explanation: [{type: paragraph, text: "The doubt is stated early, but the last two sentences limit it: the praise is half right."}]
