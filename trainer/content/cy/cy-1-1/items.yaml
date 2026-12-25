@@ -629,7 +629,7 @@ items:
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Save an invented answer in a password manager}
+      - {type: paragraph, text: Store an invented answer in a password manager}
       feedback: Nobody can look up a made-up answer, and the worker does not have to remember it.
   explanation:
   - {type: paragraph, text: 'A challenge answer is only as private as the fact behind it. The site takes
@@ -703,7 +703,7 @@ items:
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Scanning it follows a link, perhaps to a copied page'}
+      - {type: paragraph, text: 'Scanning the code follows a link, perhaps to a copied page'}
       feedback: A QR code is a web address in picture form, whoever stuck it there.
     - id: c
       correct: false
@@ -1124,7 +1124,7 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: '“It’s just email,” says a photo studio assistant who typed that password
+  - {type: paragraph, text: '“It’s just email,” says a photo studio assistant who typed the email password
       on a copied sign-in page. “Bookings and payments have their own passwords.” Both of those accounts
       send password resets to the inbox.'}
   stem:
@@ -1141,7 +1141,7 @@ items:
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: The inbox can be used to reset the other two accounts}
+      - {type: paragraph, text: The inbox can be used to get resets for the other two accounts}
       feedback: Whoever is in the inbox can ask each account for a reset and receive the link.
     - id: c
       correct: false
@@ -1355,7 +1355,7 @@ items:
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: The manager backs a clerk who pauses a payment to check}
+      - {type: paragraph, text: The manager promises to back a clerk who pauses a payment to check}
       feedback: The clerk no longer risks blame for the pause the threat tries to prevent.
     - id: c
       correct: false
@@ -1407,7 +1407,7 @@ items:
     - id: c
       correct: true
       content:
-      - {type: paragraph, text: Each kind of pressure raised the number of clicks}
+      - {type: paragraph, text: Each kind of pressure raised the clicks above the plain notice}
       feedback: 12, 15 and 31 are all well above the 4 for the plain notice.
     - id: d
       correct: false
@@ -1446,7 +1446,6 @@ items:
       content:
       - {type: paragraph, text: 'As urgency, and wait a day before acting on it'}
       feedback: The date is the real due date of the member’s own loan, so waiting risks missing it.
-      trap: pressure-mixed
     - id: c
       correct: false
       content:
@@ -1502,7 +1501,6 @@ items:
       content:
       - {type: paragraph, text: The receptionist’s}
       feedback: The ten minutes belong to the sender’s story. Nobody acted on the text.
-      trap: pressure-mixed
     - id: d
       correct: false
       content:
@@ -1541,7 +1539,6 @@ items:
       content:
       - {type: paragraph, text: Sign in again with the password they collected}
       feedback: The password was changed at 14:20, so the collected one no longer works.
-      trap: password-only
     - id: b
       correct: false
       content:
