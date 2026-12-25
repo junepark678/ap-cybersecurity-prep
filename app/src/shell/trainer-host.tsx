@@ -1,8 +1,11 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
-import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, wholeList, type SyncSetup } from '../screens/trainer';
+import { nativeBridge, type NativeBridge } from '../native';
+import type { DeviceHost, PrivateStore } from '../native/types';
+import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, wholeList, type SyncSetup } from '../screens/trainer';
 import { downloadAttempt } from '../storage/files';
+import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
@@ -21,6 +24,8 @@ export interface TrainerBackend {
   log: EventLog;
   /** From `openSyncSetup`, whose `log` is then the one above. None in a browser, which has no sync folder. */
   sync?: SyncSetup;
+  /** The device the app runs on. None in a browser. */
+  device?: DeviceHost;
   fold: FoldLearner;
   clock(): number;
 }
@@ -29,11 +34,14 @@ const NOW_TICK_MS = 60_000;
 
 const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
+const timeZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
 /**
- * Opens the bank, the log and the set over them. The browser keeps the log in its own storage; the app's store comes
- * with #537. A fault in the index other than there being none rejects.
+ * Opens the bank, the log and the set over them. Inside the app the log is in the app's own files and sync runs over
+ * it; a browser keeps the log in its storage and has no sync folder. The app never falls back to the browser's storage:
+ * a store that does not open rejects, as does a fault in the index other than there being none.
  */
-export async function openBackend(loader: TrainerPackLoader, storage: Storage): Promise<TrainerBackend> {
+export async function openBackend(loader: TrainerPackLoader, native: NativeBridge | null, storage: Storage): Promise<TrainerBackend> {
   let index: TrainerIndex | null = null;
   try {
     const read = await loader.index();
@@ -42,20 +50,29 @@ export async function openBackend(loader: TrainerPackLoader, storage: Storage): 
     // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
     if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
   }
-  const store = webPrivateStore(storage);
-  const log = await openEventLog(store, Date.now, randomHex, async () =>
-    ({ name: 'Browser', platform: 'web', app: '0.1.0', tz: Intl.DateTimeFormat().resolvedOptions().timeZone }));
-  const sets = index && createSetController({ log, store, index, fold: foldLearner, clock: Date.now, random: randomHex });
-  return { index, sets, pack: loader.pack, log, fold: foldLearner, clock: Date.now };
+  const clock = Date.now;
+  const over = (store: PrivateStore, log: EventLog): TrainerBackend => ({
+    index, pack: loader.pack, log, fold: foldLearner, clock,
+    sets: index && createSetController({ log, store, index, fold: foldLearner, clock, random: randomHex }),
+  });
+  if (!native) {
+    const store = webPrivateStore(storage);
+    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: '0.1.0', tz: timeZone() })));
+  }
+  const { store, folder, device } = native;
+  const { name, platform, app } = await device.info();
+  const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app, tz: timeZone() }));
+  const sync = openSyncSetup({ log, store, folder, platform, clock, createSync });
+  return { ...over(store, sync.log), sync, device };
 }
 
 let opened: Promise<TrainerBackend> | undefined;
 /**
- * One log and one running set for the window, however often the Trainer is opened, so that an answer that could not be
- * saved yet outlives a visit to Home. What failed to open is opened anew when asked again.
+ * One log, one sync and one running set for the window, however often the Trainer is opened: an answer that could not be
+ * saved yet outlives a visit to Home, and sync goes on there. What failed to open is opened anew when asked again.
  */
 function openForWindow(): Promise<TrainerBackend> {
-  opened ??= openBackend(createTrainerPackLoader(), localStorage);
+  opened ??= openBackend(createTrainerPackLoader(), nativeBridge(), localStorage);
   opened.catch(() => { opened = undefined; });
   return opened;
 }
@@ -102,8 +119,11 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
       : place === 'start' || place === 'set' ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} />
-        : <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)}
-          onEnd={set => nav.go(`summary/${set}`)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+        : <>
+          {backend.device ? <Awake device={backend.device} /> : null}
+          <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)}
+            onEnd={set => nav.go(`summary/${set}`)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+        </>
       : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
@@ -111,6 +131,18 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
           pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={onHome && downloadAttempt} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
+}
+
+/** Keeps the screen on while a question is open and in view. Where that cannot be had, the screen goes off as it always does. */
+function Awake({ device }: { device: DeviceHost }) {
+  useEffect(() => {
+    const keep = (on: boolean) => { void device.keepAwake(on).catch(() => {}); };
+    const read = () => keep(!document.hidden);
+    read();
+    document.addEventListener('visibilitychange', read);
+    return () => { document.removeEventListener('visibilitychange', read); keep(false); };
+  }, [device]);
+  return null;
 }
 
 /** Begins a set from a skill's page or the end of another set. */
