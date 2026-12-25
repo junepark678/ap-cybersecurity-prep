@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u1-limit-algebraic
+rev: 1
+title: Limits of algebraic expressions
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Substitute first. A number over a nonzero number is the limit. \(\frac{0}{0}\) decides nothing: factor and cancel, use the conjugate, or combine fractions.'
+  - type: paragraph
+    text: 'A nonzero number over 0 means growth without bound: find the sign on each side. With \(|u|\) or a piecewise rule, do each side separately.'
+  - type: paragraph
+    text: 'As \(x\) goes to infinity, compare the highest powers. Remember \(\sqrt{x^{2}} = |x|\), which is \(-x\) for negative \(x\).'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Let \(g(x) = \frac{x^{2} - x - 2}{x^{2} - 4}\). Find the limit of \(g\) as \(x\) goes to 2 and as \(x\) goes to \(-2\).'
+    steps:
+      - do: [{type: paragraph, text: 'At 2, substituting gives \(\frac{0}{0}\). Factor: \(g(x) = \frac{(x - 2)(x + 1)}{(x - 2)(x + 2)}\).'}]
+        why: 'Both parts vanish at 2, so both have the factor \(x - 2\).'
+      - do: [{type: paragraph, text: 'Cancel to \(\frac{x + 1}{x + 2}\) and put in 2: \(\frac{3}{4}\).'}]
+        why: 'The limit uses values near 2, where cancelling is allowed.'
+      - do: [{type: paragraph, text: 'At \(-2\) the top of \(\frac{x + 1}{x + 2}\) approaches \(-1\) and the bottom 0.'}]
+        why: 'A nonzero number over 0 grows without bound.'
+      - do: [{type: paragraph, text: 'Just right of \(-2\) the bottom is positive, so \(g\) goes to \(-\infty\). Just left it goes to \(\infty\).'}]
+        why: 'The two sides differ, so there is no limit at \(-2\).'
+    answer: [{type: paragraph, text: 'The limit at 2 is \(\frac{3}{4}\). There is none at \(-2\).'}]
+  - prompt:
+      - type: math-display
+        tex: '\lim_{x \to -\infty} \left(\sqrt{x^{2} + 4x} + x\right)'
+    steps:
+      - do: [{type: paragraph, text: 'This is a large positive number plus a large negative one. Multiply and divide by \(\sqrt{x^{2} + 4x} - x\).'}]
+        why: '\(\infty - \infty\) is not 0, and the conjugate removes the difference.'
+      - do: [{type: math-display, tex: '\frac{4x}{\sqrt{x^{2} + 4x} - x}'}]
+        why: 'The squares cancel on top.'
+      - do: [{type: paragraph, text: 'Far to the left \(\sqrt{x^{2} + 4x}\) behaves like \(|x| = -x\), so the bottom behaves like \(-2x\).'}]
+        why: 'Taking the root as \(x\) would leave a bottom of 0: the sign matters.'
+    answer: [{type: math-display, tex: '\frac{4x}{-2x} = -2'}]
+traps:
+  - id: zero-over-zero
+    wrong: 'Read \(\frac{0}{0}\) as 0, as 1 or as no limit.'
+    right: 'It decides nothing. Factor, use the conjugate or combine fractions first.'
+  - id: lost-sign
+    wrong: 'Take \(\sqrt{x^{2}}\) as \(x\) or \(|u|\) as \(u\), or miss the sign of a factor on one side.'
+    right: 'Write down the sign of each factor on the side in question.'
+  - id: one-side
+    wrong: 'Answer from one side only, or from the value at the point.'
+    right: 'Work out each side that is asked for. The value at the point does not change a limit.'
+  - id: wrong-comparison
+    wrong: 'Use leading coefficients when degrees differ or far from infinity, or call \(\infty - \infty\) zero.'
+    right: 'Compare degrees only at infinity, and use the conjugate on a difference.'
+checks: [bc-u1-limit-algebraic-s01, bc-u1-limit-algebraic-s02]
+see_also: []
