@@ -1621,3 +1621,183 @@ items:
     explanation: [{type: paragraph, text: "Her words say she follows the rule; the slow bend on the presser’s days and the mirror show how she helps him without stopping to wait."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-01-s91
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Before machines could make cold, ice was cut from northern ponds in January, packed in sawdust in the holds of ships and sold months later in hot cities. Sawdust was cheap waste from the mills, and it held still air between the blocks and the warm timbers. A good part of each cargo melted on the way, but what arrived was worth enough to pay for the rest."}]
+    stem: [{type: paragraph, text: "According to the text, why was the ice packed in sawdust?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It soaked up the meltwater and so kept the holds of the ships dry"}], feedback: "Sawdust does soak up water, but the text gives the still air as its use.", trap: outside-text}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It drew warmth out of the blocks and so made them colder than before"}], feedback: "Nothing here cools the ice. The packing only slows the warmth reaching it.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It kept a layer of still air around the ice, which slowed the melting"}], feedback: "The sawdust “held still air between the blocks and the warm timbers.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It stopped the heavy blocks from sliding about while at sea"}], feedback: "Packing might steady a load, but no sliding is mentioned.", trap: outside-text}
+    explanation: [{type: paragraph, text: "Still air carries little heat, and sawdust, which cost little, kept such air around the ice."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s92
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When the new college lawns were laid, the planners put in no paths at all. They waited through one winter and then looked at where the grass had been worn to mud. Students had cut a diagonal from the library to the dining hall and curved around a low wet corner. In spring the planners paved what they saw, and little new wearing has appeared since."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Students cut a diagonal across the new lawns between two college buildings."}], feedback: "This is one worn line among those the planners saw, not the point of the account.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Letting walkers show where paths were needed proved a sound plan."}], feedback: "Paving followed the worn lines, and little new wear has appeared."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Planners should never draw a path before the ground has been walked on."}], feedback: "One success at one college cannot make this a rule.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The paving was put off for a winter because the ground was too wet to work."}], feedback: "One corner was wet, but the planners waited in order to watch where people walked.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The planners let use show the routes, and the grass has since been left alone, which shows the method worked."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s93
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Dew is heaviest after clear nights. Through the night the grass sends heat out toward the sky. A cloud cover sends much of that heat back, but under a bare sky it is simply lost, and the blades grow colder than the air around them. Moisture in that air then settles on them as drops."}]
+    stem: [{type: paragraph, text: "According to the text, why does more dew form on a clear night than on a cloudy one?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Clouds soak up the moisture that would otherwise come down onto the grass"}], feedback: "Clouds hold water, but what they do here is send heat back.", trap: outside-text}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The air on a clear night holds much more water than the air under clouds"}], feedback: "The text compares how cold the grass gets, not how much water the air holds.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Grass gives off more moisture of its own when there are no clouds above"}], feedback: "The drops come from the air; the grass gives off heat."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "With no cloud to send heat back, the grass grows colder and gathers more moisture"}], feedback: "Under a bare sky the heat is “simply lost,” and the cold blades collect drops."}
+    explanation: [{type: paragraph, text: "Without cloud to send heat back, the blades cool further, and moisture gathers on cold surfaces."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s94
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Nell went to bed proud of the first skirt seam she had ever sewn, crooked in only one place, her aunt having called it very fair work. In the morning it ran as straight as a ruled line. She might have believed that cloth settles overnight, as her aunt solemnly assured her it does, except that she had sewn the seam with blue thread, the last on the spool, and the thread now in it was navy."}]
+    stem: [{type: paragraph, text: "Based on the text, how can Nell tell that her aunt sewed the seam again?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Her aunt praised the crooked seam more warmly than it could really deserve"}], feedback: "“Very fair work” is kind, but praise given at night says nothing about the morning."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "She knows well that cloth will not straighten itself during the night"}], feedback: "She “might have believed” the story, so knowing about cloth is not what gave it away.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The thread in it is not the one that she used"}], feedback: "Nell used the last of the blue, and the seam now holds navy."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The spool of blue thread that she had used up was full again by morning"}], feedback: "The blue was the last on the spool. What changed is the thread in the seam."}
+    explanation: [{type: paragraph, text: "Her own thread had run out, so stitches in another color cannot be hers."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s95
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Asked in court when a boundary stone had been moved, the villagers seldom gave a year. One said it was the summer the church roof was leaded; another, two harvests before the great flood; a third, when her eldest was still carried. The judges did not treat this as ignorance. By asking a few neighbors what else had happened, they could set the events in order and often fix a date more firmly than one person’s memory of a number would have done."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Remembered events could give judges a sound way to date what happened."}], feedback: "Neighbors’ events could be set in order, often more firmly than a recalled year."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Villagers in court seldom knew the year in which a thing had happened to them."}], feedback: "They seldom gave a year, but the judges “did not treat this as ignorance.”", trap: first-view}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Judges asked several neighbors what else had happened around the same time."}], feedback: "This is the method, without what it achieved.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Memories tied to events are always more exact than any date set down in writing."}], feedback: "The comparison is with one person’s memory of a number, not with written records.", trap: too-far}
+    explanation: [{type: paragraph, text: "The witnesses’ way of dating looks vague, but comparing events gave the judges something they could check."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s96
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In winter an arctic ground squirrel lets its body cool below the freezing point of water without turning to ice. It does not stay that way until spring. Every two or three weeks it shivers itself back to normal warmth, remains so for most of a day, then cools again. These bouts burn a large part of the fat it stored in autumn, so they are unlikely to be idle. Several uses have been proposed, among them that the brain needs a warm spell for repairs, but none has been settled."}]
+    stem: [{type: paragraph, text: "According to the text, what is still unsettled about the arctic ground squirrel?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Whether it can cool below the freezing point without turning to ice"}], feedback: "The text states this as something it does."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Whether the warm spells draw much on the fat it stored in autumn"}], feedback: "They “burn a large part” of that fat."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "How long it stays warm each time before cooling down again"}], feedback: "It stays warm “for most of a day.”"}
+        - {id: d, correct: true, content: [{type: paragraph, text: "What use it gets from its costly spells of warming up during the winter"}], feedback: "Several uses have been proposed, “but none has been settled.”"}
+    explanation: [{type: paragraph, text: "The cycle itself is described as fact; only the reason for the warm spells is open."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s97
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A design firm began holding its morning meeting on foot, in a corridor with nowhere to sit. Meetings that had run to forty minutes now end in twelve, and staff are glad to have the time back. The project manager has noticed, though, that more of what is settled in the corridor gets reopened by lunch. Quieter people, she suspects, used to speak around minute twenty. She has not brought back the chairs, but on Fridays, when plans are made, the meeting now sits down."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Holding the meeting on foot cut its usual length from forty minutes to twelve."}], feedback: "This is the gain alone, before “though.”", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A manager has concluded that standing meetings were a bad idea for her firm."}], feedback: "She has not brought the chairs back except on Fridays.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The quieter staff at the firm tend to speak only when a meeting is well along."}], feedback: "This is her guess about one cause, not the main point.", trap: part-only}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Standing meetings save time but may suit some business less well."}], feedback: "The manager keeps them on most days and sits down for plans."}
+    explanation: [{type: paragraph, text: "Short meetings are kept for ordinary mornings and dropped for planning, so their worth depends on what is being decided."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s98
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Old Matthias is teaching the boy from next door to graft pear trees, though the boy’s family will move away at the end of the summer and pears grafted now will not fruit for five years. Matthias knows both things. He is particular about the angle of the cut and impatient with sloppy binding, as though something depended on it. When the boy asked who would pick the pears, Matthias said that whoever was hungry would, and showed him again how to seal the wound. The boy has begun practicing on willow, which grows, he has noticed, almost everywhere."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Matthias is a strict teacher who will not put up with careless work from the boy."}], feedback: "He is strict, but the text frames that strictness with the move and the slow fruit.", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Matthias hopes that the boy’s family will stay long enough to see the pears ripen."}], feedback: "He knows they will move, and nothing shows him hoping otherwise.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Matthias teaches grafting chiefly so that hungry neighbors will have pears to pick."}], feedback: "His answer about the hungry brushes the question aside; his care goes to how the boy works.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "What Matthias cares about is that the boy takes the skill away with him."}], feedback: "He insists on the craft though the fruit will come after the boy has gone."}
+    explanation: [{type: paragraph, text: "Neither of them expects to share the fruit, so the care Matthias takes is for a skill that will travel, and the willow shows the boy taking it up."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s99
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Insurance companies once nailed metal plaques to the houses they covered and kept fire crews of their own. It is often told that a crew arriving at a burning house with no plaque, or with a rival’s, would fold its arms and watch. The story is hard to square with the companies’ own books. Fire in a crowded street does not respect who has paid whom, and the ledgers show crews being paid for work at uninsured addresses beside insured ones. Whatever a crew may once have done at a lone house in a field, in town it had good reason to put water on nearly any flame."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "In crowded towns, fire crews likely fought blazes their insurers did not cover."}], feedback: "The ledgers and the risk of spread point this way, for town streets."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Insurers’ crews put out every fire that they reached, whether it was covered or not."}], feedback: "The claim is for towns, and the lone house in a field is left open.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Insurers marked the houses they covered with plaques and kept crews to protect them."}], feedback: "This is the background to the story that the text goes on to question.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The plaques were of no use, since no crew ever looked for one before it began work."}], feedback: "The text never says that crews ignored plaques, only that fire in town spreads.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The writer doubts the story for towns, on the evidence of payments and the spread of fire, and leaves lone houses open."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s100
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "At the Saturday market, pitches near the bus stop sell far more than those by the back fence, and for years they went to whoever had traded longest. The organizers now draw lots each week. Veterans grumble, but most find that their regular customers follow them to the fence. It is the first-year traders, with no regulars to follow them, who feel the change: on a lucky week they are seen by hundreds who would never have walked to the back, and some of those come looking for them the week after."}]
+    stem: [{type: paragraph, text: "According to the text, what does the weekly draw mainly do for newer traders?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It has brought their weekly takings level with those of older traders"}], feedback: "Better pitches now and then are described, not equal takings.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It lets them hold on to their regular customers even from the back fence"}], feedback: "This is what veterans find; first-year traders have no regulars."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It gives each of them a place by the bus stop at some time in the first year"}], feedback: "A weekly draw gives a chance, with no promise about when or whether.", trap: outside-text}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It sometimes puts them before buyers who then seek them out again"}], feedback: "On a lucky week they are seen by many, and some return to find them."}
+    explanation: [{type: paragraph, text: "A good pitch brings them passing trade, and part of it becomes custom that follows them."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
