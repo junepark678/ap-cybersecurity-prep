@@ -1,6 +1,5 @@
 import { useLayoutEffect, useMemo, useRef } from 'preact/hooks';
 import { Icon } from '../../../components';
-import { useRadioFocus } from '../../../components/focus';
 import { classes } from '../../../components/state';
 import { programNames, trainerText } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
@@ -10,6 +9,7 @@ import { programsWithQuestions } from '../../../trainer/picker';
 import { Button, Page } from '../layout';
 import { BandMark } from './BandMark';
 import { arrange, dueWords } from './model';
+import { ProgramFilter } from './ProgramFilter';
 import { inView } from './view';
 
 const BANDS: readonly Band[] = ['shaky', 'building', 'solid', 'new'];
@@ -35,7 +35,6 @@ export interface SkillListProps {
  * open: when answers arrive, a row changes its words and never its place, so nothing moves under the finger.
  */
 export function SkillList({ state, index, now, program, left, onProgram, onLeave, onSettings }: SkillListProps) {
-  const radios = useRadioFocus();
   const list = useRef<HTMLDivElement>(null);
   const page = () => list.current?.closest('.TrainerPage');
   const groups = useMemo(() => arrange(index, state), []);
@@ -70,13 +69,7 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
     action={<Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button>}><p>{startText.noProgram}</p></Page>;
   return <Page title={trainerText.skills} class="SkillsPage" trailing={<Button onClick={() => leave(null)}>{skillsText.activity}</Button>}>
     <div class="SkillsPage__about">
-      {on.length > 1 ? <fieldset class="ProgramFilter" {...radios}>
-        <legend>{skillsText.program}</legend>
-        {[null, ...on].map(id => <label key={id ?? ''} class="ProgramFilter__option">
-          <input type="radio" name={FILTER_GROUP} checked={id === chosen} onChange={() => onProgram(id)} />
-          <span>{id ? programNames[id] : skillsText.allPrograms}</span>
-        </label>)}
-      </fieldset> : null}
+      {on.length > 1 ? <ProgramFilter name={FILTER_GROUP} programs={on} chosen={chosen} onChoose={onProgram} /> : null}
       {practised ? <ul class="BandCounts" aria-label={skillsText.overview}>
         {BANDS.map(band => <li key={band}><BandMark band={band} /><strong>{counts[band]}</strong> {bandNames[band]}</li>)}
       </ul> : <p>{skillsText.allNew}</p>}

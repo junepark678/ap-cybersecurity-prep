@@ -1,4 +1,4 @@
-import type { PoolEntry, TrainerIndex, TrainerItem, TrainerPack } from '../../src/trainer/types';
+import type { PoolEntry, TrainerIndex, TrainerItem, TrainerPack, TrainerSheet } from '../../src/trainer/types';
 
 /** Synthetic questions that are longer and wider than those of `x-fxtrainer` (#532). Written for these tests only. */
 const PASSAGE = [
@@ -66,7 +66,22 @@ const entry = ({ id, rev }: TrainerItem): PoolEntry => ({ id, rev, d: 'm', s: 60
 export const withTestItems = (index: TrainerIndex): TrainerIndex => ({
   ...index, pools: Object.fromEntries(Object.entries(index.pools).map(([skill, pool]) => [skill, [...pool, ...ITEMS.filter(item => item.skill === skill).map(entry)]])),
 });
+/** A list as long as it will get: a sheet for every skill there is. Those that are not in a pack open as missing. */
+export const withAllSheets = (index: TrainerIndex): TrainerIndex => ({
+  ...index, sheets: index.skills.map(({ id, title }, k) => index.sheets.find(({ skill }) => skill === id) ?? { skill: id, rev: 1, title, minutes: 4 + k % 4 }),
+});
+
+const WIDE = 'h(x)=\\sqrt{x^{4}+3x^{2}+1}\\cdot\\sin(5x^{3})+\\frac{x^{5}+2x^{3}+7x}{x^{2}+1}-\\frac{x^{5}+2x^{3}+7x}{x^{2}+1}+\\cos(5x^{3})-\\cos(5x^{3})';
+/** The sheet of `bc-u3-implicit` has a formula wider than a phone in every part that can hold one (#533). */
+const withWideFormulas = (sheet: TrainerSheet): TrainerSheet => {
+  if (sheet.skill !== 'bc-u3-implicit') return sheet;
+  const display = { type: 'math-display', tex: WIDE };
+  const [first, ...others] = sheet.worked, [step, ...steps] = first.steps;
+  const example = { ...first, prompt: [...first.prompt, display], steps: [{ ...step, do: [...step.do, display] }, ...steps], answer: [display] };
+  return { ...sheet, key_idea: [...sheet.key_idea, display], worked: [example, ...others] } as unknown as TrainerSheet;
+};
+
 export const packWithTestItems = (index: TrainerIndex, pack: TrainerPack): TrainerPack => {
   const skills = index.packs.find(({ id }) => id === pack.id)!.skills;
-  return { ...pack, items: [...pack.items, ...ITEMS.filter(({ skill }) => skills.includes(skill))] as TrainerPack['items'] };
+  return { ...pack, sheets: pack.sheets.map(withWideFormulas), items: [...pack.items, ...ITEMS.filter(({ skill }) => skills.includes(skill))] as TrainerPack['items'] };
 };

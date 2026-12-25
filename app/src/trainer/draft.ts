@@ -8,17 +8,19 @@ import type { EventLog, Pick } from './types';
 
 const PATH = 'trainer/draft.json';
 
-export interface Draft extends Pick {
+/** `item` is null while the set shows no question: a focus session at a sheet, or asking whether to go on (#533). */
+export type Draft = {
   set: string;
   /** The option chosen or the text typed; null while there is neither. */
   given: string | null;
-}
+} & (Pick | { item: null });
 
 function parse(text: string): Draft | null {
   try {
-    const value = JSON.parse(text) as Partial<Draft> | null;
-    if (value && [value.set, value.item, value.skill, value.why].every(field => typeof field === 'string')
-      && Number.isInteger(value.rev) && (value.given === null || typeof value.given === 'string')) return value as Draft;
+    const value = JSON.parse(text) as Partial<Pick & Draft> | null;
+    const asked = value && [value.item, value.skill, value.why].every(field => typeof field === 'string') && Number.isInteger(value.rev);
+    if (value && (asked || value.item === null) && typeof value.set === 'string'
+      && (value.given === null || typeof value.given === 'string')) return value as Draft;
   } catch { /* Empty, or cut off by a kill during the write. */ }
   return null;
 }

@@ -49,6 +49,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `more.svg` | More: opens the menu of further tools and options. |
 | `move.svg` | Move panel: drags a floating panel by its title bar, or moves it with the arrow keys. |
 | `paste.svg` | Paste: inserts the clipboard text at the caret. |
+| `pause.svg` | Pause: stops the clock of a focus session and covers the page until the learner goes on. |
 | `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
 | `plus.svg` | Add: adds a new empty entry, such as a calculator expression. |
 | `redo.svg` | Redo: reapplies the change that was undone. |

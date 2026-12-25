@@ -26,16 +26,27 @@ export interface StartScreenProps {
 const LISTED = 5;
 const LENGTH_GROUP = 'trainer-set-length';
 
-function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
+export function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
   return <button type="button" class="SetButton" aria-label={words.name} onClick={onClick}>
     <span class="SetButton__action">{words.action}</span>
     <span class="SetButton__holds">{words.holds}</span>
   </button>;
 }
 
+/** The lengths under the button that will use the chosen one. */
+export function SetLengths({ values, minutes, onMinutes, label }: { values: readonly number[]; minutes: number; onMinutes: (minutes: number) => void; label: string }) {
+  const radios = useRadioFocus();
+  return <fieldset class="SetLengths" {...radios}>
+    <legend>{label}</legend>
+    {values.map(value => <label key={value} class="SetLengths__option">
+      <input type="radio" name={LENGTH_GROUP} value={value} checked={value === minutes} onChange={() => onMinutes(value)} />
+      <span>{fill(startText.minutes, { minutes: value })}</span>
+    </label>)}
+  </fieldset>;
+}
+
 /** Start: one tap begins a set of the remembered length, or goes on with the interrupted one. */
 export function StartScreen({ state, index, open, now, minutes, notice, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
-  const radios = useRadioFocus();
   const view = outlook(state, index, now);
   const start = startWords(view, minutes);
   const lead = start ? leadWords(view, now) : emptyWords(state, index);
@@ -47,13 +58,7 @@ export function StartScreen({ state, index, open, now, minutes, notice, onMinute
     {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open)} onClick={onContinue} /></div> : null}
     {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
       <SetButton words={start} onClick={onStart} />
-      <fieldset class="SetLengths" {...radios}>
-        <legend>{startText.length}</legend>
-        {SET_MINUTES.map(value => <label key={value} class="SetLengths__option">
-          <input type="radio" name={LENGTH_GROUP} value={value} checked={value === minutes} onChange={() => onMinutes(value)} />
-          <span>{fill(startText.minutes, { minutes: value })}</span>
-        </label>)}
-      </fieldset>
+      <SetLengths values={SET_MINUTES} minutes={minutes} onMinutes={onMinutes} label={startText.length} />
     </div> : <Button variant={open ? 'quiet' : 'primary'} onClick={onSettings}>{startText.openSettings}</Button>}
   </>}>
     {lead ? <p>{lead}</p> : null}

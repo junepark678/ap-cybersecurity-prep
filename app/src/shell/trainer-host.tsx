@@ -3,17 +3,17 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, wholeList, type SyncSetup } from '../screens/trainer';
+import { Button, createSheetMemory, FocusScreen, isInSet, isProgress, isSheetPlace, leaveSheets, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, useSetClock, wholeList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { programsWithQuestions } from '../trainer/picker';
-import { createSetController, type SetController } from '../trainer/set';
+import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, SetPlan, TrainerIndex } from '../trainer/types';
-import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
+import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
 export interface TrainerBackend {
@@ -91,14 +91,16 @@ export function TrainerHost({ onHome, saveFile, open = openForWindow, nav: given
   const root = useRef<HTMLDivElement>(null);
   const arrived = useRef(!!onHome);
   const list = useRef(wholeList());
+  const [memory] = useState(createSheetMemory);
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
   useLayoutEffect(() => bindBack(nav), [nav]);
   useLayoutEffect(() => nav.subscribe(() => {
     arrived.current = true;
     const at = nav.place();
-    // The list of skills is as it was left for whoever comes back to it, also after a set. Another destination ends that.
-    if (!isProgress(at) && at !== 'set') list.current.left = wholeList().left;
+    // The lists of skills and of sheets are as they were left for whoever comes back to them, also after a set. Another destination ends that.
+    if (isDestination(at) && at !== 'skills') list.current.left = wholeList().left;
+    if (isDestination(at) && at !== 'sheets') leaveSheets(memory);
     setPlace(at);
   }), [nav]);
   useEffect(() => {
@@ -116,27 +118,33 @@ export function TrainerHost({ onHome, saveFile, open = openForWindow, nav: given
   }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  const at = place === 'set' ? null : place === 'sync' ? 'settings' : isProgress(place) ? sectionOf(place) : place;
+  const at = place === 'set' || isInSet(place) ? null : place === 'sync' ? 'settings' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
   return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
-      : place === 'start' || place === 'set' ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+      : place === 'start' || place === 'set' || isSheetPlace(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} />
         : <>
-          {backend.device ? <Awake device={backend.device} /> : null}
-          <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)}
-            onEnd={set => nav.go(`summary/${set}`)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+          {backend.device && staysOn(place) ? <Awake device={backend.device} /> : null}
+          {place === 'set' ? <Running key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} memory={memory} /> : <>
+            {isInSet(place) ? <SetClock sets={backend.sets} /> : null}
+            <Sheets index={backend.index} log={backend.log} sets={backend.sets} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
+              startSet={(choice, steps) => startSet(backend.sets!, nav, choice, steps)} />
+          </>}
         </>
       : place === 'settings' ? <SettingsScreen programs={backend.index ? programsWithQuestions(backend.index) : []} log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={backend.index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
-          pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={saveFile} />
-      : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
+          pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={saveFile} openSheet={skill => nav.go(`sheet/${skill}`)} />
+      : null}
   </TrainerLayout>;
 }
 
-/** Keeps the screen on while a question is open and in view. Where that cannot be had, the screen goes off as it always does. */
+/** Where the learner reads or thinks for longer than a screen waits: a question, a focus session and a sheet. */
+const staysOn = (place: Place): boolean => place === 'set' || isInSet(place) || place.startsWith('sheet/');
+
+/** Keeps the screen on while such a page is open and in view. Where that cannot be had, the screen goes off as it always does. */
 function Awake({ device }: { device: DeviceHost }) {
   useEffect(() => {
     const keep = (on: boolean) => { void device.keepAwake(on).catch(() => {}); };
@@ -148,10 +156,29 @@ function Awake({ device }: { device: DeviceHost }) {
   return null;
 }
 
-/** Begins a set from a skill's page or the end of another set. */
-async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan, 'set'>): Promise<void> {
+/** Reading about the trap of a question is time at its set. */
+function SetClock({ sets }: { sets: SetController }) {
+  useSetClock(sets);
+  return null;
+}
+
+/** The set on screen: a focus session, or any other. */
+function Running({ backend, index, sets, nav, memory }: { backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; memory: SheetMemory }) {
+  const { log, pack, clock } = backend;
+  const view = sets.view();
+  const props = {
+    sets, index, pack, onFlag: log.append.bind(log), onEnd: (set: string) => nav.go(`summary/${set}`), onLeave: () => { nav.back(); }, intercept: nav.intercept,
+    onTrap: (skill: string, trap: string) => nav.go(`trap/${skill}/${trap}`),
+  };
+  return view.phase !== 'idle' && view.plan.mode === 'focus'
+    ? <FocusScreen {...props} memory={memory} clock={clock} onRead={({ skill, rev }, ms) => log.append({ type: 'sheet', skill, rev, ms })} />
+    : <SetScreen {...props} />;
+}
+
+/** Begins a set in place of any open one, from a skill, a sheet or the end of another set. */
+async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]): Promise<void> {
   await sets.retry();
-  if (!await sets.start(choice)) throw new Error('no set was started');
+  if (!await sets.start(choice, steps)) throw new Error('no set was started');
   nav.go('set');
 }
 

@@ -8,7 +8,7 @@ import { openEventLog } from '../../src/trainer/log';
 import { foldLearner } from '../../src/trainer/model';
 import { createSetController } from '../../src/trainer/set';
 import { webPrivateStore } from '../../src/trainer/store-web';
-import { packWithTestItems, withTestItems } from './trainer-set-bank';
+import { packWithTestItems, withAllSheets, withTestItems } from './trainer-set-bank';
 import './trainer-boundary';
 
 // The Trainer over its real log, model, set controller and question packs, kept in the browser's storage, so a reload
@@ -33,7 +33,9 @@ render(<TrainerHost nav={nav} open={async () => {
   };
   const log = await openEventLog(store, Date.now, hex, async () => ({ name: 'Test', platform: 'web', app: '0.1.0', tz: 'UTC' }));
   const loader = createTrainerPackLoader();
-  const index = withTestItems(await loader.index());
+  const bank = withTestItems(await loader.index());
+  const index = new URLSearchParams(location.search).has('all') ? withAllSheets(bank) : bank;
+  window.trainerRun = { nav, log, strength: skill => foldLearner(log.lines(), index).skills.get(skill)!.strength };
   const sets = createSetController({ log, store, index, fold: foldLearner, clock: Date.now, random: hex });
   const pack = async (group: string) => {
     await wait(set.packDelay);

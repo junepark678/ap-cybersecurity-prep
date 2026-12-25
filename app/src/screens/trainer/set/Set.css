@@ -93,7 +93,7 @@
   /* The buttons stay at the bottom in every window that has room, so that Next comes up where Check was. */
   .TrainerSet .TrainerPage__action { max-width: none; padding: var(--trainer-space-1) 0 calc(var(--under) + var(--trainer-inset-bottom)); }
   .TrainerSet .TrainerPage__action > :is([role='alert'], .TrainerSet__problem):not(:empty) { margin-bottom: 10px; }
-  .TrainerSet__buttons { display: flex; gap: 12px; }
+  .TrainerSet__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
   .TrainerSet__buttons .TrainerButton { min-height: 60px; }
   .TrainerSet__buttons .TrainerButton--quiet { flex: none; padding: 8px 16px; border-radius: var(--trainer-radius); }
   .TrainerSet__buttons .TrainerButton--primary { flex: 1; width: auto; max-width: none; }
