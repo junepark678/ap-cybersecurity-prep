@@ -80,23 +80,23 @@ more:
       - {type: paragraph, text: "Do not run it. Download it again from the maker and compare, and report it if it still differs."}
   - level: hard
     prompt:
-      - {type: paragraph, text: "A sports league’s audit log shows the account of a coach copying members.csv to a USB drive at 21:10. The decoy stayed quiet, and the nightly digest of members.csv matches. Which reading fits?"}
-      - {type: paragraph, text: "1. A copy was made, and the quiet checks do not count against it."}
-      - {type: paragraph, text: "2. No data left, because the digest matches."}
-      - {type: paragraph, text: "3. No intruder was there, because the decoy is quiet."}
-      - {type: paragraph, text: "4. The coach took the data, because the log names the account."}
+      - {type: paragraph, text: "A file server’s audit log records writes made through the shared folder, and nothing else. It shows no write to prices.csv since Monday. The file’s nightly digest matched on Tuesday and differed on Wednesday. Which reading fits?"}
+      - {type: paragraph, text: "1. The file changed by a route the log does not record."}
+      - {type: paragraph, text: "2. The file did not change, as the log holds no write."}
+      - {type: paragraph, text: "3. The digest tool is broken, as the two records clash."}
+      - {type: paragraph, text: "4. An intruder changed it, as an honest write gets logged."}
     steps:
       - do:
-          - {type: paragraph, text: "Take the digest first and say what it measures."}
-        why: "It measures contents. Copying leaves them as they were."
+          - {type: paragraph, text: "Say what each source measures."}
+        why: "The digest measures the contents. The log records one way of changing them."
       - do:
-          - {type: paragraph, text: "Take the decoy next."}
-        why: "Whoever goes straight to members.csv never touches it."
+          - {type: paragraph, text: "Ask what the log leaves out."}
+        why: "A program running on the server can write to the file without going through the shared folder."
       - do:
-          - {type: paragraph, text: "Read the log for no more than it says."}
-        why: "It records an account and an action. It does not show who was typing, or whether the copy was allowed."
+          - {type: paragraph, text: "Keep the open question open."}
+        why: "Neither record says who made the change or whether it was approved."
     answer:
-      - {type: paragraph, text: "The account made a copy. Whether that was allowed, and who did it, are the next things to find out."}
+      - {type: paragraph, text: "The contents changed by some other route. Find what else can write to the file, and check for an approved job."}
   - level: hard
     prompt:
       - {type: paragraph, text: "A live alert fires when one account opens more than 50 files in a minute. A weekly report lists each account’s daily total. An intruder with a stolen account opens 40 files a minute for three hours. What happens?"}

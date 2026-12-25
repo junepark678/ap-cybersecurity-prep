@@ -88,20 +88,23 @@ more:
       - {type: paragraph, text: "The first set has one safeguard for each state."}
   - level: hard
     prompt:
-      - {type: paragraph, text: "A cryptography policy approves AES-256 for backups. A new backup tool that a clinic wants offers AES-128 and nothing stronger. What should the clinic do?"}
-      - {type: paragraph, text: "1. Use the tool, since AES-128 is still a strong cipher."}
-      - {type: paragraph, text: "2. Use the tool, and keep its password extra long."}
-      - {type: paragraph, text: "3. Use the tool for the backups that are least sensitive."}
-      - {type: paragraph, text: "4. Hold the tool back unless the policy is changed first."}
+      - {type: paragraph, text: "A clinic’s server has an encrypted drive and is running. An intruder signs in with a clerk’s stolen password and copies a chart the clerk may read. Which statement fits?"}
+      - {type: paragraph, text: "1. The drive encryption should have refused the copy."}
+      - {type: paragraph, text: "2. The copy is unreadable, as it came off an encrypted drive."}
+      - {type: paragraph, text: "3. The chart was taken in transit, so link encryption was missing."}
+      - {type: paragraph, text: "4. Drive encryption does not limit a signed-in account."}
     steps:
       - do:
-          - {type: paragraph, text: "Read what the policy assigns: AES-256 for backups."}
-        why: "It names an algorithm for this use, with no exception for low-value backups."
+          - {type: paragraph, text: "Say what drive encryption stands against."}
+        why: "Someone who has the drive and reads it outside the running system."
       - do:
-          - {type: paragraph, text: "Ask who may change that."}
-        why: "The policy’s owners, by changing the policy. A buyer or a technician may not."
+          - {type: paragraph, text: "Ask how the intruder got the chart."}
+        why: "Through the system, as the clerk. The system decrypts for an account it has let in."
+      - do:
+          - {type: paragraph, text: "Ask what would have limited this."}
+        why: "Stronger sign-in, and permissions no wider than the clerk’s work."
     answer:
-      - {type: paragraph, text: "The fourth. A strong cipher can still be outside the policy."}
+      - {type: paragraph, text: "The fourth. Stored data was taken by an account allowed to open it."}
 traps:
   - id: wrong-triplet
     wrong: "Judging a file by a triplet that is not the deciding one, or stopping before checking them all."

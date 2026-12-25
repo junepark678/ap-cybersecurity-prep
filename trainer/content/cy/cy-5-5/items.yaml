@@ -417,35 +417,42 @@ items:
 
   - id: cy-5-5-s12
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A camera maker is choosing how new cameras come out of the box."}
+      - {type: paragraph, text: "Four routers, as they come out of the box:"}
+      - type: table
+        columns: ["Router", "Password", "Remote admin"]
+        rows:
+          - ["A", "same on each", "off"]
+          - ["B", "random on each", "on"]
+          - ["C", "same on each", "on"]
+          - ["D", "random on each", "off"]
     stem:
-      - {type: paragraph, text: "Which choice is secure by default?"}
+      - {type: paragraph, text: "Pick the router that is secure by default on both counts."}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
-          correct: true
-          content: [{type: paragraph, text: "Each camera has its own random password"}]
-          feedback: "An owner who changes nothing is not open to a password that others know."
+          correct: false
+          content: [{type: paragraph, text: "Router A"}]
+          feedback: "Remote admin is off, but one shared password opens each unit."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Cameras share a password that is printed online"}]
-          feedback: "Anyone can look it up, and owners who change nothing are exposed."
+          content: [{type: paragraph, text: "Router B"}]
+          feedback: "The password is good, but remote administration starts open."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Each camera has the same password on its label"}]
-          feedback: "A label on each unit does not make the password differ. Whoever knows one knows them all."
+          content: [{type: paragraph, text: "Router C"}]
+          feedback: "Both settings start unprotected."
         - id: d
-          correct: false
-          content: [{type: paragraph, text: "A guide explains how to set a strong password"}]
-          feedback: "Advice does not protect the owner who never reads it."
+          correct: true
+          content: [{type: paragraph, text: "Router D"}]
+          feedback: "Each unit has its own password, and remote administration waits to be turned on."
     explanation:
-      - {type: paragraph, text: "Judge a default by what happens to the customer who never changes it."}
+      - {type: paragraph, text: "A secure default protects the owner who changes nothing."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -453,33 +460,40 @@ items:
     rev: 1
     difficulty: easy
     est_seconds: 45
-    tags: {lo: ["5.5.A"], code: "2.A"}
+    tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A clinic buys software that keeps no record of sign-ins until an administrator finds the setting and turns it on."}
+      - {type: paragraph, text: "Where a site uses each value a visitor types:"}
+      - type: list
+        style: unordered
+        items:
+          - "f1: used in a database query"
+          - "f2: shown on a page others read"
+          - "f3: used as the name of a file to open"
+          - "f4: used as the subject of an email"
     stem:
-      - {type: paragraph, text: "What would a secure default do instead?"}
+      - {type: paragraph, text: "For which value is directory traversal the worry?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Add a page that explains how to turn it on"}]
-          feedback: "The record stays off for customers who do not act."
+          content: [{type: paragraph, text: "f1"}]
+          feedback: "A query value calls for protection against SQL injection."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Charge a fee for keeping sign-in records"}]
-          feedback: "That puts a protection further out of reach."
+          content: [{type: paragraph, text: "f2"}]
+          feedback: "Text on a page calls for protection against cross-site scripting."
         - id: c
-          correct: false
-          content: [{type: paragraph, text: "Ask users to report strange sign-ins to staff"}]
-          feedback: "People cannot report what they do not see."
-        - id: d
           correct: true
-          content: [{type: paragraph, text: "Record sign-ins from the first start"}]
-          feedback: "The evidence exists from day one, without anyone having to find the switch."
+          content: [{type: paragraph, text: "f3"}]
+          feedback: "A typed name that selects a file can carry ../ steps."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "f4"}]
+          feedback: "A subject line opens no file."
     explanation:
-      - {type: paragraph, text: "Protective settings belong on at first use."}
+      - {type: paragraph, text: "Match the defense to where the value goes."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -487,36 +501,33 @@ items:
     rev: 1
     difficulty: easy
     est_seconds: 45
-    tags: {lo: ["5.5.B"], code: "2.A"}
+    tags: {lo: ["5.5.B"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A booking form passes this note into a database command:"}
-      - type: code
-        text: |-
-          window seat; please
+      - {type: paragraph, text: "A code field removes spaces, then accepts exactly two letters followed by three digits."}
     stem:
-      - {type: paragraph, text: "Which character in it could be read as ending a command?"}
+      - {type: paragraph, text: "Which entry gets through?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The letter w"}]
-          feedback: "Ordinary letters are data."
+          content: [{type: paragraph, text: [{code: "ABC 12"}]}]
+          feedback: "It becomes ABC12, with three letters."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The letter p"}]
-          feedback: "Ordinary letters are data."
+          content: [{type: paragraph, text: [{code: "AB 1234"}]}]
+          feedback: "It becomes AB1234, with four digits."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The semicolon"}]
-          feedback: "In many database commands a semicolon separates one statement from the next."
+          content: [{type: paragraph, text: [{code: "AB 12 3"}]}]
+          feedback: "With the spaces gone it reads AB123: two letters, three digits."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The space after seat"}]
-          feedback: "A space separates words and does not end a statement."
+          content: [{type: paragraph, text: [{code: "A1 B23"}]}]
+          feedback: "It becomes A1B23, where the second character is a digit."
     explanation:
-      - {type: paragraph, text: "A semicolon is one of the control characters the course names, along with quote marks."}
+      - {type: paragraph, text: "Apply the cleaning first, then test what is left against the rule."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -556,69 +567,76 @@ items:
 
   - id: cy-5-5-s16
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A form for booking a visit asks for a date. A visitor types 2026-02-30."}
+      - {type: paragraph, text: "A booking form takes a real date, today or later. Today is 2026-06-10."}
     stem:
-      - {type: paragraph, text: "What should the program do?"}
+      - {type: paragraph, text: "Which entry should the form accept?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Refuse it and ask for a real date"}]
-          feedback: "The text has the right shape, but that day does not exist, so it does not fit what the field expects."
+          content: [{type: paragraph, text: [{code: "2026-06-10"}]}]
+          feedback: "It is a real date, and today counts."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Accept it: it has the right shape"}]
-          feedback: "Shape alone does not make a value valid."
+          content: [{type: paragraph, text: [{code: "2026-06-09"}]}]
+          feedback: "A real date, but yesterday."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Change it to 2026-02-28 and accept it"}]
-          feedback: "The program would be guessing which day the visitor meant."
+          content: [{type: paragraph, text: [{code: "2026-06-31"}]}]
+          feedback: "June has 30 days, so the date does not exist."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Remove the dashes and then accept it"}]
-          feedback: "Removing punctuation does not make the day exist."
+          content: [{type: paragraph, text: [{code: "2026-05-31"}]}]
+          feedback: "A real date, but past."
     explanation:
-      - {type: paragraph, text: "Validation checks that the value makes sense for the field, not merely its shape."}
+      - {type: paragraph, text: "A value can have the right shape and still fail: test that it exists and that it is in range."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-5-s17
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A team adds a file-sharing feature to a product a year after its first release."}
+      - {type: paragraph, text: "A team added four features this year."}
+      - type: list
+        style: unordered
+        items:
+          - "Feature A: tested by the team, before release"
+          - "Feature B: tested by the team, after release"
+          - "Feature C: not tested yet"
+          - "Feature D: tested by a customer, after release"
     stem:
-      - {type: paragraph, text: "What does secure by design ask of the team?"}
+      - {type: paragraph, text: "Which was built the way secure by design asks?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
-          correct: false
-          content: [{type: paragraph, text: "Rely on the tests done at the first release"}]
-          feedback: "Those did not cover a feature that did not exist."
+          correct: true
+          content: [{type: paragraph, text: "Feature A"}]
+          feedback: "The maker checked it before customers had it."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Wait for customers to report any problems"}]
-          feedback: "That moves the testing onto the people at risk."
+          content: [{type: paragraph, text: "Feature B"}]
+          feedback: "The testing came after customers were already exposed."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Leave sharing on so that it gets used early"}]
-          feedback: "Early use of an untested feature raises the risk."
+          content: [{type: paragraph, text: "Feature C"}]
+          feedback: "It has not been tested."
         - id: d
-          correct: true
-          content: [{type: paragraph, text: "Test its access checks before it ships"}]
-          feedback: "Protection is built in and checked at each change, not just for the first release."
+          correct: false
+          content: [{type: paragraph, text: "Feature D"}]
+          feedback: "The maker left the testing to a customer, after release."
     explanation:
-      - {type: paragraph, text: "Secure by design follows the product through its changes."}
+      - {type: paragraph, text: "Secure by design puts the maker’s protection in before the product ships."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -628,66 +646,76 @@ items:
     est_seconds: 45
     tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A site rejects posts that contain script tags, to keep other visitors’ browsers from running them."}
+      - type: code
+        text: |-
+          if "../" in name:
+              refuse()
+      - {type: paragraph, text: "These two lines come from a site’s code."}
     stem:
-      - {type: paragraph, text: "Which attack does this address?"}
+      - {type: paragraph, text: "Name the attack they are meant to stop."}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Directory traversal"}]
-          feedback: "That uses ../ in a file path."
+          content: [{type: paragraph, text: "Cross-site scripting"}]
+          feedback: "That is met by showing typed text as text."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Buffer overflow"}]
-          feedback: "That comes from input longer than its memory space."
+          content: [{type: paragraph, text: "SQL injection"}]
+          feedback: "That is met by passing values apart from the command."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Cross-site scripting"}]
-          feedback: "A script tag in saved text is the way stored XSS reaches other visitors."
+          content: [{type: paragraph, text: "Directory traversal"}]
+          feedback: "The ../ steps are how a file name climbs out of its folder."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "SQL injection"}]
-          feedback: "That aims at a database command."
+          content: [{type: paragraph, text: "Buffer overflow"}]
+          feedback: "That is met with a length check."
     explanation:
-      - {type: paragraph, text: "Match the check to what would go wrong where the value is used."}
+      - {type: paragraph, text: "What a check looks for tells which attack it is aimed at."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-5-s19
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A company releases a smart lock and announces that no security updates will be made after sale."}
+      - {type: paragraph, text: "A lock maker’s year, in four facts."}
+      - type: list
+        style: unordered
+        items:
+          - "Locks ship with remote unlock switched on"
+          - "Each flaw is announced with its date"
+          - "Fixes stop a year after sale"
+          - "No person is named to answer for security"
     stem:
-      - {type: paragraph, text: "Which principle does this break?"}
+      - {type: paragraph, text: "In which respect does the maker do well?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Least privilege, which limits what users do"}]
-          feedback: "The problem is the missing upkeep, not anyone’s rights."
+          content: [{type: paragraph, text: "Protection for the product’s whole life"}]
+          feedback: "Fixes end after a year, while locks stay on doors."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Secure by design, which includes upkeep"}]
-          feedback: "Protection has to be built in and maintained through the life of the product."
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "Customers hear of each flaw and when it was found."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Secure by default, which sets the start state"}]
-          feedback: "Updates after sale are not a starting setting."
-          trap: design-or-default
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "Remote unlock starts on."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Input validation, which checks what is typed"}]
-          feedback: "No input is involved."
+          content: [{type: paragraph, text: "Accountability through a named leader"}]
+          feedback: "No person is named."
     explanation:
-      - {type: paragraph, text: "Secure by design covers planning, building and continuing maintenance."}
+      - {type: paragraph, text: "Judge each practice on its own evidence. Doing one well does not carry the others."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -728,70 +756,83 @@ items:
 
   - id: cy-5-5-s21
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.5.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A backup app asks at first start, “Encrypt your backups?” with “No” already selected."}
+      - {type: paragraph, text: "A backup app shows four dialogs at first start, each with an answer already ticked. Many users click straight through."}
+      - type: table
+        columns: ["Dialog", "Question", "Ticked"]
+        rows:
+          - ["1", "Encrypt backups?", "No"]
+          - ["2", "Share publicly?", "No"]
+          - ["3", "Require a password?", "Yes"]
+          - ["4", "Allow remote help?", "Yes"]
     stem:
-      - {type: paragraph, text: "What is the fair judgment?"}
+      - {type: paragraph, text: "Which dialogs leave such a user less protected?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Secure by default, as encryption is offered at first start"}]
-          feedback: "An offer is not the active setting."
+          content: [{type: paragraph, text: "Dialogs 2 and 3"}]
+          feedback: "These start with sharing off and a password required."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Secure by default, as the user can choose Yes"}]
-          feedback: "A choice the user must make to be safe is not a safe start."
+          content: [{type: paragraph, text: "Dialogs 1 and 2"}]
+          feedback: "A ticked No protects in dialog 2, where the question offers sharing."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Not secure by default, as it asks a question"}]
-          feedback: "Asking is fine if the protective answer is the preselected one."
+          content: [{type: paragraph, text: "Dialogs 3 and 4"}]
+          feedback: "A ticked Yes protects in dialog 3, where the question offers a password."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "Not secure by default, as a click-through stores plain copies"}]
-          feedback: "Most people accept what is preselected, so the start state is unprotected."
+          content: [{type: paragraph, text: "Dialogs 1 and 4"}]
+          feedback: "Clicking through stores plain copies and lets an outsider in to help."
     explanation:
-      - {type: paragraph, text: "Look at what happens if the person just presses Next."}
+      - {type: paragraph, text: "Read each question with its ticked answer. Neither Yes nor No is safe by itself."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-5-s22
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A vendor has fixed six SQL injection flaws in one product over a year, each when a customer reported it."}
+      - {type: paragraph, text: "A vendor fixed four flaws this year, each after a customer reported it."}
+      - type: list
+        style: unordered
+        items:
+          - "Reviews page: text run as markup"
+          - "Sign-in page: text pasted into a query"
+          - "Search page: text pasted into a query"
+          - "Orders page: text pasted into a query"
     stem:
-      - {type: paragraph, text: "Which next step is closest to secure by design?"}
+      - {type: paragraph, text: "Which one design change would have prevented the most of them?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Offer customers a filter that blocks known attack words"}]
-          feedback: "A list of bad words misses new forms and leaves the queries as they are."
+          content: [{type: paragraph, text: "Check requested file names against a list"}]
+          feedback: "None of the four involves a file name."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Publish a list of the six fixed flaws on the site"}]
-          feedback: "That informs customers. It does not prevent the seventh."
-          trap: design-or-default
+          content: [{type: paragraph, text: "Limit the length of each field"}]
+          feedback: "None of the four is a matter of length."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Change how the product builds its queries, so input stays data"}]
-          feedback: "That removes the class of flaw, not one instance at a time."
+          content: [{type: paragraph, text: "Pass values apart from commands in the database layer"}]
+          feedback: "Three of the four come from text pasted into a query."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Answer each new report within a day of getting it"}]
-          feedback: "Speed helps customers, and the next flaw is still waiting."
+          content: [{type: paragraph, text: "Show typed text as text in the page framework"}]
+          feedback: "That addresses the one markup flaw."
     explanation:
-      - {type: paragraph, text: "Secure by design takes the pattern behind reports and removes it in the product."}
+      - {type: paragraph, text: "Secure by design removes a whole kind of flaw. Count which kind is costing the most."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -801,31 +842,38 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A vendor’s notice reads: “A flaw in version 4 let outsiders read saved notes. It is fixed in version 5. We will post more on Friday.”"}
+      - {type: paragraph, text: "A flaw in version 4 let outsiders read saved notes. Four draft notices to customers, each naming the versions:"}
+      - type: table
+        columns: ["Draft", "Says what to do", "Sent"]
+        rows:
+          - ["A", "no", "the same day"]
+          - ["B", "yes", "the same day"]
+          - ["C", "yes", "90 days later"]
+          - ["D", "no", "90 days later"]
     stem:
-      - {type: paragraph, text: "What does a customer most need that is missing?"}
+      - {type: paragraph, text: "Pick the draft that fits radical transparency."}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A promise that the product has no other flaws"}]
-          feedback: "No vendor can make that promise."
+          content: [{type: paragraph, text: "Draft A"}]
+          feedback: "Prompt, but customers cannot tell how to protect themselves."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "What to do now if they still run version 4"}]
-          feedback: "A transparent notice tells people the action open to them, not just that a flaw existed."
+          content: [{type: paragraph, text: "Draft B"}]
+          feedback: "It is prompt and tells customers what to do."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The names of the engineers who fixed the flaw"}]
-          feedback: "Who fixed it does not change what a customer should do."
+          content: [{type: paragraph, text: "Draft C"}]
+          feedback: "Useful, but customers stayed exposed for three months without knowing."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The full source code of the part that failed"}]
-          feedback: "Publishing code is not what customers need to protect themselves."
+          content: [{type: paragraph, text: "Draft D"}]
+          feedback: "It is both late and no help."
     explanation:
-      - {type: paragraph, text: "A useful notice says what happened, who is affected, what to do now and when to expect more."}
+      - {type: paragraph, text: "Security news helps when it arrives in time to act on and says how."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -835,65 +883,77 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A maker changes its thermostat so remote access is off until an owner turns it on. Installers used to set up new units from the office."}
+      - {type: paragraph, text: "A maker’s thermostat will now ship with remote access off until the owner turns it on. The night schedule is sent down from the maker’s servers."}
+      - type: table
+        columns: ["Use", "Needs remote access"]
+        rows:
+          - ["phone app at home", "no"]
+          - ["night schedule", "yes"]
+          - ["wall panel", "no"]
+          - ["installer’s office setup", "yes"]
     stem:
-      - {type: paragraph, text: "What will the change break?"}
+      - {type: paragraph, text: "What stops working on a new unit left as shipped?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Installers reaching a new unit before someone on site turns it on"}]
-          feedback: "With the safe default, the first setup needs a step at the unit."
+          content: [{type: paragraph, text: "The night schedule and the office setup"}]
+          feedback: "Both reach the unit from outside, which is now off."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Owners changing the temperature on the unit’s own panel"}]
-          feedback: "The panel does not use remote access."
+          content: [{type: paragraph, text: "The phone app at home and the office setup"}]
+          feedback: "The app at home needs no remote access."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The night schedule that runs before owners wake"}]
-          feedback: "The schedule runs on the unit itself."
+          content: [{type: paragraph, text: "The wall panel and the night schedule"}]
+          feedback: "The panel is on the unit itself."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The maker’s ability to publish security news"}]
-          feedback: "Telling customers is unrelated to the setting."
+          content: [{type: paragraph, text: "The phone app at home and the night schedule"}]
+          feedback: "The app at home keeps working."
     explanation:
-      - {type: paragraph, text: "A secure default can cost some convenience. Plan the replacement route before the change."}
+      - {type: paragraph, text: "A safer default can switch off things people use. List them before the change."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-5-s25
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 45
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "In a shop’s new inventory product, each account created for staff starts with administrator rights unless someone lowers them."}
+      - {type: paragraph, text: "A shop’s new system makes accounts with this code."}
+      - type: code
+        text: |-
+          def add_user(name, role="viewer"):
+              accounts.save(name, role)
+      - {type: paragraph, text: "A manager means to add a cashier, and types add_user(\"sam\")."}
     stem:
-      - {type: paragraph, text: "What would the secure default be?"}
+      - {type: paragraph, text: "What rights does Sam get?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Start accounts as administrators and log their actions"}]
-          feedback: "Logging records harm. It does not stop the account from doing it."
+          content: [{type: paragraph, text: "Those of a cashier"}]
+          feedback: "Nothing passes the role cashier to the code."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Start accounts as administrators and warn the owner"}]
-          feedback: "A warning that is ignored leaves the rights in place."
+          content: [{type: paragraph, text: "Those of an administrator"}]
+          feedback: "The code names viewer as the default, not admin."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Let each new user choose their own access level"}]
-          feedback: "A user can choose the widest level."
+          content: [{type: paragraph, text: "Those of the manager who added Sam"}]
+          feedback: "The code does not look at who is typing."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "Start each account with the least access its work needs"}]
-          feedback: "A new account that nobody adjusts then has little power to abuse."
+          content: [{type: paragraph, text: "Those of a viewer"}]
+          feedback: "No role was given, so the default is used, and the default is viewer."
     explanation:
-      - {type: paragraph, text: "A default is what happens when nobody acts, so it should be the safe case."}
+      - {type: paragraph, text: "A default is what happens when nobody chooses, so the least powerful role is a safe one to set."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -903,101 +963,119 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A release goes to customers with a test account that the developers used, still enabled and with a password in the manual."}
+      - {type: paragraph, text: "A team’s summary of its release 2.0:"}
+      - type: code
+        text: |-
+          sharing: off at first start
+          import:  never tested
+          notices: flaws posted with dates
+          owner:   a named security lead
     stem:
-      - {type: paragraph, text: "Which principle did the process fail?"}
+      - {type: paragraph, text: "Which principle does the release still fall short of?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Input validation, which sends back bad typed text"}]
-          feedback: "No input check would remove an account."
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "Flaws are posted with their dates."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Accountability, which covers naming a release leader"}]
-          feedback: "Naming a leader is separate from removing the account."
+          content: [{type: paragraph, text: "Accountable leadership"}]
+          feedback: "A security lead is named."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Secure by design, which covers review before release"}]
-          feedback: "Test leftovers should be found and removed as part of building the product."
+          content: [{type: paragraph, text: "Secure by design"}]
+          feedback: "A feature shipped without being tested for its flaws."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Radical transparency, which covers sharing security news"}]
-          feedback: "Nothing has been hidden from customers here."
-          trap: design-or-default
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "Sharing starts off."
     explanation:
-      - {type: paragraph, text: "Building securely includes checking what ships."}
+      - {type: paragraph, text: "Each principle has its own evidence. Look for the line that is missing its work."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-5-s27
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 45
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A service offers multifactor sign-in and login records to customers who buy its higher plan."}
+      - {type: paragraph, text: "A service’s two plans, as a new customer first finds them:"}
+      - type: table
+        columns: ["Protection", "Basic", "Plus"]
+        rows:
+          - ["sign-in records", "on", "on"]
+          - ["multifactor sign-in", "on", "on"]
+          - ["security updates", "off", "on"]
+          - ["encrypted storage", "on", "on"]
     stem:
-      - {type: paragraph, text: "What does this mean for secure by default?"}
+      - {type: paragraph, text: "Which protection does a basic customer start without?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "It is met: buyers may turn them on"}]
-          feedback: "Then it depends on the buyer acting and paying."
+          content: [{type: paragraph, text: "Encrypted storage"}]
+          feedback: "It is on in both plans."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Customers on the basic plan start without those protections"}]
-          feedback: "A protection that must be bought is not active at first use for those customers."
+          content: [{type: paragraph, text: "Security updates"}]
+          feedback: "That row differs between the plans."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Customers on the basic plan are safer, as fewer features run"}]
-          feedback: "Fewer features do not mean the sign-in is protected."
+          content: [{type: paragraph, text: "Multifactor sign-in"}]
+          feedback: "It is on in both plans."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "It is met: the protections exist to buy"}]
-          feedback: "Availability for a price is not an active setting."
+          content: [{type: paragraph, text: "Sign-in records"}]
+          feedback: "They are on in both plans."
     explanation:
-      - {type: paragraph, text: "Secure by default is about what every customer gets without doing or paying more."}
+      - {type: paragraph, text: "A protection that must be bought is not on by default for those who have not bought it."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-5-s28
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "An order page checks each entry with a script in the browser. The server saves whatever arrives."}
+      - {type: paragraph, text: "A shop’s form removes punctuation, letters and spaces from some fields. One day’s results:"}
+      - type: table
+        columns: ["Field", "Typed", "Saved"]
+        rows:
+          - ["count", "1.5", "15"]
+          - ["phone", "555-0199 x15", "555019915"]
+          - ["house no.", "12/4", "124"]
+          - ["price", "$40", "40"]
     stem:
-      - {type: paragraph, text: "What can still reach the server?"}
+      - {type: paragraph, text: "In which field did the cleaning keep the meaning?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Any value, sent without using the page"}]
-          feedback: "A request can be made without the browser’s check, so the server has to check for itself."
+          content: [{type: paragraph, text: "The price"}]
+          feedback: "The dollar sign says what kind of number it is, which the field already knows."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Values that the page’s script has approved"}]
-          feedback: "Other values can arrive too."
+          content: [{type: paragraph, text: "The phone number"}]
+          feedback: "The extension has run into the number, which now dials differently or not at all."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Values from customers with older browsers"}]
-          feedback: "Who can skip the check does not depend on browser age."
+          content: [{type: paragraph, text: "The house number"}]
+          feedback: "Flat 4 of number 12 has become number 124."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Harmless values: the script runs before sending"}]
-          feedback: "A sender need not run the script."
-          trap: check-in-wrong-place
+          content: [{type: paragraph, text: "The count"}]
+          feedback: "One and a half has become fifteen."
     explanation:
-      - {type: paragraph, text: "A browser check helps honest users. The server’s check is the one that protects."}
+      - {type: paragraph, text: "Removing a character is safe when it carried no meaning. Otherwise refuse the entry and ask again."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1041,31 +1119,41 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A sign-up form refuses a bad entry and shows it back in the error message as part of the page."}
+      - {type: paragraph, text: "A form refuses a bad quantity, held in qty. Four ways to report it were drafted."}
+      - type: code
+        text: |-
+          # 1
+          page.add_text("Bad: " + qty)
+          # 2
+          page.add_html("Bad value")
+          # 3
+          page.add_html("Bad: " + qty)
+          # 4
+          log.write("Bad: " + qty)
     stem:
-      - {type: paragraph, text: "What risk does this add?"}
+      - {type: paragraph, text: "Which draft lets a script typed as qty run in the browser?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The form would stop checking the next entry"}]
-          feedback: "Showing a message does not switch checks off."
+          content: [{type: paragraph, text: "Draft 1"}]
+          feedback: "The words are added as text, so a tag shows on the screen."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The server’s files would become readable"}]
-          feedback: "Echoing text on a page does not open files."
+          content: [{type: paragraph, text: "Draft 2"}]
+          feedback: "It adds markup, but none of it comes from the visitor."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Markup in the refused entry would run in the browser"}]
-          feedback: "Rejecting a value and then echoing it as markup still hands the browser the attacker’s text."
+          content: [{type: paragraph, text: "Draft 3"}]
+          feedback: "The refused value is added as markup."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The refused entry would reach the database anyway"}]
-          feedback: "A refused value is not saved."
+          content: [{type: paragraph, text: "Draft 4"}]
+          feedback: "A line in a log is not a page."
     explanation:
-      - {type: paragraph, text: "A refused value is still untrusted. Show a plain message, or show the value as text."}
+      - {type: paragraph, text: "A refused value is still untrusted. Show a fixed message, or show the value as text."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1179,7 +1267,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A comment filter removes the lowercase text <script> and nothing else."}
+      - {type: paragraph, text: "A comment filter removes the lowercase text <script> and nothing else. Browsers read a tag’s name the same in capitals and small letters."}
     stem:
       - {type: paragraph, text: "Which comment still carries a script tag after filtering?"}
     answer:
@@ -1200,7 +1288,7 @@ items:
           feedback: "The browser reads tag names without regard to case, and the filter looks for one spelling."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "<script> written twice over"}]
+          content: [{type: paragraph, text: "<script> at the start and again at the end"}]
           feedback: "The filter removes each lowercase copy."
     explanation:
       - {type: paragraph, text: "A filter that matches one spelling misses the others. Show comments as text instead."}
@@ -1327,32 +1415,37 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A program removes semicolons from a search term and then pastes it between single quotes into a query."}
+      - {type: paragraph, text: "This database takes double quotes around a text value. A search page runs:"}
+      - type: code
+        text: |-
+          term = term.replace("'", "")
+          sql = ("SELECT * FROM books "
+                 'WHERE title="' + term + '"')
     stem:
-      - {type: paragraph, text: "What is still wrong?"}
+      - {type: paragraph, text: "Which typed term can still change the query?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The term should be checked for < and > too"}]
-          feedback: "Angle brackets matter on a page. This value goes to a database."
-          trap: wrong-characters
+          content: [{type: paragraph, text: [{code: "x; x; x"}]}]
+          feedback: "Inside the quotes a semicolon is part of the value."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The removal should happen after the query runs"}]
-          feedback: "After the query runs it is too late."
+          content: [{type: paragraph, text: [{code: "<b>x</b>"}]}]
+          feedback: "Tags matter on a page. They do not end a quoted value."
+          trap: wrong-characters
         - id: c
           correct: true
-          content: [{type: paragraph, text: "A quote in the term can end the value early"}]
-          feedback: "Semicolons are gone, but a quote closes the text the program opened, so the rest is read as command."
+          content: [{type: paragraph, text: [{code: "x\" OR \"1\"=\"1"}]}]
+          feedback: "The code removes single quotes, but the value sits between double ones."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Semicolons should be changed to commas instead"}]
-          feedback: "Removing them already deals with that character."
+          content: [{type: paragraph, text: [{code: "x' OR '1'='1"}]}]
+          feedback: "The single quotes are removed, and nothing in what is left ends the value."
     explanation:
-      - {type: paragraph, text: "Pasting input into a command is the fault. Bind it as a value instead."}
+      - {type: paragraph, text: "The character to fear is the one that ends the value where it is pasted. Binding the value removes the question."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1434,36 +1527,40 @@ items:
 
   - id: cy-5-5-s41
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A clinic’s form takes a patient’s preferred name. The program writes it into a database query and later shows it on a staff page."}
+      - {type: paragraph, text: "A clinic’s staff page handles a patient’s preferred name like this."}
+      - type: code
+        text: |-
+          db.run("... WHERE name = ?", [name])
+          page.add_html("Welcome " + name)
     stem:
-      - {type: paragraph, text: "What protection does the name need?"}
+      - {type: paragraph, text: "What protection is still missing?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A bound value in the query, which covers the page"}]
-          feedback: "Binding stops it changing the query. The page can still run a tag."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "Binding the name in the database query"}]
+          feedback: "The first line already passes it apart from the command."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Text display on the page, which covers the query"}]
-          feedback: "The query is built before the page is shown."
+          content: [{type: paragraph, text: "Removing apostrophes from the name"}]
+          feedback: "That damages real names and does nothing about tags."
+          trap: wrong-characters
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Removing apostrophes before it is used anywhere"}]
-          feedback: "That alters real names and leaves the page open to tags."
+          content: [{type: paragraph, text: "Checking the name against a fixed list"}]
+          feedback: "Names cannot be listed in advance."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "Both a bound value in the query and text display"}]
-          feedback: "The database and the page each read input their own way, so each needs its own protection."
+          content: [{type: paragraph, text: "Showing the name as text on the page"}]
+          feedback: "The second line adds it as markup, so a tag in it would run."
     explanation:
-      - {type: paragraph, text: "A value with two destinations needs two protections."}
+      - {type: paragraph, text: "Each place a value goes needs its own protection."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1508,7 +1605,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A program’s rule for a phone number: remove spaces and dashes, then require ten digits. A customer types 302-55 501 44."}
+      - {type: paragraph, text: "A program’s rule for a phone number: remove spaces, then require three digits, a dash and seven digits. A customer types 302 -555 0144."}
     stem:
       - {type: paragraph, text: "What is saved?"}
     answer:
@@ -1517,29 +1614,29 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "302-5550144"}]
-          feedback: "Spaces and dashes are both removed."
+          content: [{type: paragraph, text: "Nothing: the entry is refused"}]
+          feedback: "After removing the spaces the value fits the rule."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "3025550144"}]
-          feedback: "After the allowed characters are removed, ten digits remain."
+          content: [{type: paragraph, text: [{code: "302-5550144"}]}]
+          feedback: "The spaces go and the dash stays, which is the shape the rule asks for."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "No number: the dashes are rejected"}]
-          feedback: "The rule says to remove dashes before checking."
+          content: [{type: paragraph, text: [{code: "3025550144"}]}]
+          feedback: "The rule removes spaces, not the dash."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "302-55 501 44"}]
-          feedback: "The stored value is the cleaned one."
+          content: [{type: paragraph, text: [{code: "302 -555 0144"}]}]
+          feedback: "What is saved is the value after the spaces are removed."
     explanation:
-      - {type: paragraph, text: "Sanitizing changes the value that is used, and the check applies to the changed value."}
+      - {type: paragraph, text: "Work through the rule in order, changing just what it says to change."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: "cy._topic_5_5:s43"}
 
   - id: cy-5-5-s44
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
       - {type: paragraph, text: "A router maker fixes a flaw in remote access. So that no one’s setup breaks, the update leaves the fix switched off until an owner turns it on."}

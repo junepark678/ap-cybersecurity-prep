@@ -68,12 +68,12 @@ def _s40(q) -> str:
 
 def _s43(q) -> str:
     text = plain_text(q.passage)
-    if "remove spaces and dashes, then require ten digits" not in text:
+    if "remove spaces, then require three digits, a dash and seven digits" not in text:
         raise ValueError("unknown rule")
     typed = re.search(r"A customer types ([\d -]*\d)\.", text)[1]
-    kept = typed.replace(" ", "").replace("-", "")
-    if len(kept) != 10:
-        raise ValueError(f"{kept} is not ten digits")
+    kept = typed.replace(" ", "")
+    if not re.fullmatch(r"\d{3}-\d{7}", kept):
+        raise ValueError(f"{kept} does not fit the rule")
     return _only([i for i, option in _options(q).items() if option == kept])
 
 

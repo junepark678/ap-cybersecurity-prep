@@ -486,34 +486,41 @@ items:
   - id: cy-5-6-s14
     rev: 1
     difficulty: easy
-    est_seconds: 40
+    est_seconds: 45
     tags: {lo: ["5.6.B"], code: "3.A"}
     passage:
-      - {type: paragraph, text: "A home care agency keeps a round sheet with each client’s address, door code and medicines. Nurses cannot make their visits without it."}
+      - {type: paragraph, text: "A home care agency’s nurses work from these four sheets."}
+      - type: table
+        columns: ["Sheet", "Holds", "Rounds need it"]
+        rows:
+          - ["1", "client door codes", "yes"]
+          - ["2", "bus timetable", "yes"]
+          - ["3", "old sick notes", "no"]
+          - ["4", "staff lunch orders", "no"]
     stem:
-      - {type: paragraph, text: "In choosing how closely to watch the sheet, which description fits it?"}
+      - {type: paragraph, text: "Which sheet is critical but not sensitive?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
-          correct: true
-          content: [{type: paragraph, text: "Sensitive and critical"}]
-          feedback: "Exposure would harm the clients, and without the sheet the visits stop."
-        - id: b
           correct: false
-          content: [{type: paragraph, text: "Sensitive, but not critical"}]
-          feedback: "The door codes and medicines make it sensitive. The visits also depend on it, which makes it critical."
+          content: [{type: paragraph, text: "Sheet 1"}]
+          feedback: "The rounds depend on it, and door codes also do harm in the wrong hands: it is both."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Sheet 2"}]
+          feedback: "The rounds depend on it, and a public timetable harms nobody by being seen."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Critical, but not sensitive"}]
-          feedback: "The visits do depend on it. Door codes and medicines also do harm in the wrong hands."
+          content: [{type: paragraph, text: "Sheet 3"}]
+          feedback: "Sick notes are sensitive, and the rounds go on without them."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Neither sensitive nor critical"}]
-          feedback: "The clients could be harmed by its exposure and by its loss."
+          content: [{type: paragraph, text: "Sheet 4"}]
+          feedback: "The rounds go on without it, and it exposes little."
     explanation:
-      - {type: paragraph, text: "Sensitivity is about the harm done by exposure, and criticality about how much work depends on a thing. Here both are high, so the sheet earns close watching."}
+      - {type: paragraph, text: "Sensitivity is about the harm done by exposure, and criticality about how much work depends on a thing."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -769,6 +776,7 @@ items:
                   now   A9C41F…20BE77
           rates   list  7b02de…c5513a
                   now   7B02DE…C5513B
+      - {type: paragraph, text: "Capital and small letters stand for the same hexadecimal digit."}
     stem:
       - {type: paragraph, text: "Which file has changed?"}
     answer:
@@ -1255,40 +1263,46 @@ items:
   - id: cy-5-6-s34
     rev: 1
     difficulty: medium
-    est_seconds: 70
+    est_seconds: 65
     tags: {lo: ["5.6.B"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "A company plans this data loss prevention (DLP) rule:"}
+      - {type: paragraph, text: "A company’s data loss prevention (DLP) rule, and four transfers:"}
       - type: code
         text: |-
-          block: outgoing files that hold a
-                 full bank account number
-          exceptions: none
-      - {type: paragraph, text: "Each Friday payroll sends the bank a pay file with staff members’ full account numbers. Pay stubs emailed to staff show the last four digits."}
+          block: outgoing files holding a
+                 full account number
+          allow: files sent to the bank
+      - type: table
+        columns: ["Transfer", "Numbers", "Goes"]
+        rows:
+          - ["1", "full", "out to the bank"]
+          - ["2", "full", "out to an auditor"]
+          - ["3", "last four", "out to staff"]
+          - ["4", "full", "in from the bank"]
     stem:
-      - {type: paragraph, text: "What would the rule break?"}
+      - {type: paragraph, text: "Which transfer does the rule stop?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
-          correct: true
-          content: [{type: paragraph, text: "The Friday pay file is stopped on its way to the bank"}]
-          feedback: "It is an outgoing file with full account numbers, and the rule has no exception."
-        - id: b
           correct: false
-          content: [{type: paragraph, text: "The pay stubs emailed to staff fail to reach their inboxes"}]
-          feedback: "A stub shows four digits, not a full account number, so the rule does not apply to it."
+          content: [{type: paragraph, text: "Transfer 1"}]
+          feedback: "It holds full numbers, but it goes to the bank, which the rule allows."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Transfer 2"}]
+          feedback: "It goes out with full numbers to someone other than the bank."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Payroll staff can no longer open the pay file at their desks"}]
-          feedback: "The rule blocks sending. Opening a file on a desk computer sends nothing out."
+          content: [{type: paragraph, text: "Transfer 3"}]
+          feedback: "Four digits are not a full account number."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Statements coming in from the bank are turned away"}]
-          feedback: "The rule applies to outgoing files. Statements arrive from outside."
+          content: [{type: paragraph, text: "Transfer 4"}]
+          feedback: "The rule applies to outgoing files."
     explanation:
-      - {type: paragraph, text: "A blocking rule stops proper transfers along with improper ones. This one needs an exception for the bank before it is switched on."}
+      - {type: paragraph, text: "Read what the rule matches, which way the file travels and what the exception covers."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1298,7 +1312,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.C"], code: "3.C"}
     passage:
-      - {type: paragraph, text: "A nursery school’s server keeps each log entry for 7 days and then deletes it. The director reads the log on the first of each month to spot odd openings of children’s records."}
+      - {type: paragraph, text: "A preschool’s server keeps each log entry for 7 days and then deletes it. The director reads the log on the first of each month to spot odd openings of children’s records."}
     stem:
       - {type: paragraph, text: "Which change lets that reading cover the whole month?"}
     answer:
@@ -1461,10 +1475,10 @@ items:
       - type: table
         columns: ["Data set", "Law", "Work stops in"]
         rows:
-          - ["Supply orders", "no", "1 hour"]
-          - ["Staff pay file", "yes", "3 weeks"]
-          - ["Patient charts", "yes", "4 hours"]
-          - ["Newsletter list", "no", "a month"]
+          - ["Set 1", "no", "1 hour"]
+          - ["Set 2", "yes", "3 weeks"]
+          - ["Set 3", "yes", "4 hours"]
+          - ["Set 4", "no", "a month"]
     stem:
       - {type: paragraph, text: "Which set gets the live alerts?"}
     answer:
@@ -1473,19 +1487,19 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Supply orders"}]
-          feedback: "Losing them would stop work first, but no law covers them, and the rule looks at that first."
+          content: [{type: paragraph, text: "Set 1"}]
+          feedback: "Losing it would stop work first, but no law covers it, and the rule looks at that first."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Staff pay file"}]
-          feedback: "A law covers it, but losing the patient charts would stop work far sooner."
+          content: [{type: paragraph, text: "Set 2"}]
+          feedback: "A law covers it, but losing set 3 would stop work far sooner."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Patient charts"}]
-          feedback: "A law covers them, and among the covered sets they would stop work soonest."
+          content: [{type: paragraph, text: "Set 3"}]
+          feedback: "A law covers it, and among the covered sets it would stop work soonest."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Newsletter list"}]
+          content: [{type: paragraph, text: "Set 4"}]
           feedback: "No law covers it, and the clinic could do without it for a month."
     explanation:
       - {type: paragraph, text: "Apply the rule in its order: narrow to what a law covers, then compare how soon work would stop."}
@@ -1494,35 +1508,42 @@ items:
 
   - id: cy-5-6-s40
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: easy
+    est_seconds: 45
     tags: {lo: ["5.6.C"], code: "3.C"}
     passage:
-      - {type: paragraph, text: "A museum put a decoy file named payroll_backup on its server and emailed the staff about it, so that nobody would open it by mistake."}
+      - {type: paragraph, text: "A museum put a decoy file on its server. An email told some people which file it was."}
+      - type: table
+        columns: ["Person", "Gets in", "Got the email"]
+        rows:
+          - ["1", "through a web flaw", "no"]
+          - ["2", "new temp account", "no"]
+          - ["3", "a clerk’s own login", "yes"]
+          - ["4", "an unlocked PC", "no"]
     stem:
-      - {type: paragraph, text: "Whom will the decoy now most likely miss?"}
+      - {type: paragraph, text: "Whom is the decoy most likely to miss?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
-          correct: true
-          content: [{type: paragraph, text: "A curious employee who reads other people’s records"}]
-          feedback: "That person had the email, knows which file to leave alone and can open the others unreported."
+          correct: false
+          content: [{type: paragraph, text: "Person 1"}]
+          feedback: "This outsider has not been told, so the file looks real."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "An intruder who came in through a flaw in the website"}]
-          feedback: "An outsider on the server has not been told, so the file looks real."
+          content: [{type: paragraph, text: "Person 2"}]
+          feedback: "The temp never saw the email and has no reason to avoid the file."
         - id: c
-          correct: false
-          content: [{type: paragraph, text: "A contractor who joined after that email was sent"}]
-          feedback: "The contractor never saw the email and has no reason to avoid the file."
+          correct: true
+          content: [{type: paragraph, text: "Person 3"}]
+          feedback: "The clerk knows which file to leave alone and can open the others unreported."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A visitor who finds a staff computer left signed in"}]
-          feedback: "A visitor has not seen the email and may well open a file with such a name."
+          content: [{type: paragraph, text: "Person 4"}]
+          feedback: "The visitor has not seen the email, whichever PC is used."
     explanation:
-      - {type: paragraph, text: "A decoy works while the person browsing believes it is real. Telling the staff ends that belief for insiders who might misuse their access."}
+      - {type: paragraph, text: "A decoy works while the person browsing believes it is real."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1646,38 +1667,39 @@ items:
   - id: cy-5-6-s44
     rev: 1
     difficulty: medium
-    est_seconds: 70
+    est_seconds: 65
     tags: {lo: ["5.6.E"], code: "3.D"}
     passage:
-      - {type: paragraph, text: "A hardware store’s site prints a search term back on the results page as part of the page, and saves nothing that is typed. aeze clicked a link in an email that led to the search."}
+      - {type: paragraph, text: "A coding club’s forum saves each field and shows it to other members. Display names are shown as markup. Code samples and topic titles are shown as text."}
       - type: log
         rows:
-          - {n: 1, text: "14:02 aeze /search?q=<script>[omitted]"}
-          - {n: 2, text: "14:05 srao /search?q=drill"}
-          - {n: 3, text: "14:09 mgreco /search?q=paint"}
+          - {n: 1, text: "16:02 aeze   sample <script>[cut]"}
+          - {n: 2, text: "16:05 srao   name   <script>[cut]"}
+          - {n: 3, text: "16:09 mgreco title  <script>[cut]"}
+          - {n: 4, text: "16:11 jreyes sample <b>hi</b>"}
     stem:
-      - {type: paragraph, text: "Who was exposed to the script?"}
+      - {type: paragraph, text: "Which entry puts other members at risk?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
-          correct: true
-          content: [{type: paragraph, text: "aeze"}]
-          feedback: "The script travelled in aeze’s own request and came back on the page shown to aeze."
-        - id: b
           correct: false
-          content: [{type: paragraph, text: "aeze, srao and mgreco"}]
-          feedback: "Nothing was saved, so the later searches did not carry the script."
+          content: [{type: paragraph, text: "The 16:02 entry"}]
+          feedback: "A script tag in a code sample is shown as text, which is what the field is for."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The 16:05 entry"}]
+          feedback: "Display names are treated as markup, so a saved tag runs for those who see the name."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "srao and mgreco"}]
-          feedback: "Their searches held their own words. The site keeps nothing that aeze sent."
+          content: [{type: paragraph, text: "The 16:09 entry"}]
+          feedback: "Titles are shown as text, so the tag appears on screen and does not run."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Nobody, since nothing was saved on the site"}]
-          feedback: "A script need not be saved. The results page printed it back to the person who sent it."
+          content: [{type: paragraph, text: "The 16:11 entry"}]
+          feedback: "A bold tag in a code sample is shown as text."
     explanation:
-      - {type: paragraph, text: "This is a reflected script: it goes out in a link and comes back in the answer to that one request. A stored one would wait on the site for later visitors."}
+      - {type: paragraph, text: "A script tag in a log is a clue. Whether it can run depends on how the field is shown."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

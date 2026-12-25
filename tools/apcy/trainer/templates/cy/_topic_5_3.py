@@ -2,7 +2,8 @@
 
 This file's name starts with ``_`` so that the engine does not read it as a template. Each check
 reads the printed question and works the answer out from it: the parts of an ``openssl enc``
-command, a count of branches that need a key of their own, and where each backup's password is.
+command, a count of the private conversations between offices, and which quarter's password
+made each file.
 """
 
 from __future__ import annotations
@@ -60,27 +61,34 @@ def _s20(q) -> str:
 
 
 def _s24(q) -> int:
-    """One key for each branch that may not read the others."""
+    """One key for each branch with head office, and one for the two that write to each other."""
     text = plain_text(q.passage)
-    if not re.search(r"No branch may be able to read another", text):
-        raise ValueError("the branches are not kept apart")
-    return WORDS[re.search(r"with (\w+) branches", text)[1]]
-
-
-def _s27(q) -> str:
-    """The one thing besides direction and file names in which the two lines differ."""
-    first, second = _commands(q)
-    ciphers = [next(w for w in c if w.startswith("-aes-")) for c in (first, second)]
-    if ciphers[0] == ciphers[1]:
-        raise ValueError("the ciphers match")
-    return _option(q, r"different cipher")
+    for rule in (
+        "No branch may be able to read what another branch exchanges with head office",
+        "Two of the branches also exchange files with each other",
+        "head office must not read those",
+    ):
+        if rule not in text:
+            raise ValueError(f"missing: {rule}")
+    return WORDS[re.search(r"with (\w+) branches", text)[1]] + 1
 
 
 def _s35(q) -> str:
-    """The backup whose password did not travel with it."""
+    """The file made in the quarter whose password the finder learned."""
+    text = plain_text(q.passage)
+    months = "January February March April May June July August September October November December"
+    number = {name: n for n, name in enumerate(months.split())}
+    quarters = re.findall(r"(\w+) for (\w+) to (\w+)", text)
+    used = {
+        month: word
+        for word, first, last in quarters
+        for month, n in number.items()
+        if number[first] <= n <= number[last]
+    }
+    learned = re.search(r"learns the password (\w+)\.", text)[1]
     rows = _block(q, "table")["rows"]
-    apart = _only([row[0] for row in rows if row[2] == "sent separately"])
-    return _option(q, rf"^Drive {apart}$")
+    name = _only([file for file, made in rows if used[made.split()[0]] == learned])
+    return _option(q, rf"^{name}$")
 
 
-CHECKS = {"s11": _s11, "s19": _s19, "s20": _s20, "s24": _s24, "s27": _s27, "s35": _s35}
+CHECKS = {"s11": _s11, "s19": _s19, "s20": _s20, "s24": _s24, "s35": _s35}

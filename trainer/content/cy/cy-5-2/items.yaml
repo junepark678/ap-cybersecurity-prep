@@ -506,31 +506,38 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A vet’s office encrypts the drives of its computers. It now sends X-ray images to a specialist across the internet."}
+      - {type: paragraph, text: "A vet’s office shares X-ray images with a specialist. What protects each copy:"}
+      - type: list
+        style: unordered
+        items:
+          - "Office computer’s drive: not encrypted"
+          - "Courier’s USB stick: encrypted"
+          - "Link to the specialist: encrypted"
+          - "Specialist’s drive: encrypted"
     stem:
-      - {type: paragraph, text: "What protects the images while they are on the way?"}
+      - {type: paragraph, text: "Which copy has no encryption protecting it?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The encryption on the office computers’ drives"}]
-          feedback: "That protects what is stored on those drives. It does not cover what is sent out."
+          content: [{type: paragraph, text: "The copy on the courier’s stick"}]
+          feedback: "The stick is encrypted."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "A permission on the folder the images came from"}]
-          feedback: "A folder permission controls opening on that computer, not interception on the way."
+          content: [{type: paragraph, text: "The copy on its way over the link"}]
+          feedback: "The link it travels over is encrypted."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A screen lock on the computer that sends them"}]
-          feedback: "A screen lock guards an unattended screen. It does nothing to the data on the network."
+          content: [{type: paragraph, text: "The copy on the specialist’s drive"}]
+          feedback: "That drive is encrypted."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "Encrypting the connection used to send them"}]
-          feedback: "Data in transit needs protection that travels with it, so an interception gives unreadable content."
+          content: [{type: paragraph, text: "The copy on the office computer"}]
+          feedback: "That drive stores the images as they are."
     explanation:
-      - {type: paragraph, text: "Data at rest, in transit and in use are exposed in different places, and each needs its own safeguard."}
+      - {type: paragraph, text: "Check each place the data sits or moves. Protection at one does not follow it to the next."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -570,77 +577,82 @@ items:
 
   - id: cy-5-2-s15
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.2.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A museum keeps encrypted backup tapes in an unlocked garden shed with a leaking roof. The key is stored elsewhere."}
+      - {type: paragraph, text: "A museum’s record of its collection exists in three encrypted sets."}
+      - type: list
+        style: unordered
+        items:
+          - "Tapes: brought up to date last week, in a shed with a leaking roof"
+          - "Drive 1: last brought up to date in 2019, in the office safe"
+          - "Drive 2: last brought up to date in 2023, in a director’s home"
     stem:
-      - {type: paragraph, text: "What is still at risk?"}
+      - {type: paragraph, text: "If the shed floods, what could the museum lose for good?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Little, with the tapes and the key kept apart"}]
-          feedback: "Separating the key protects secrecy. The museum still needs the tapes to exist."
+          content: [{type: paragraph, text: "Nothing, with two drives kept elsewhere"}]
+          feedback: "Neither drive has been brought up to date since 2023."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "The tapes can be ruined or carried off and lost"}]
-          feedback: "Encryption hides the contents. It does not keep water or thieves away from the tapes."
+          content: [{type: paragraph, text: "The entries made since 2023"}]
+          feedback: "The tapes hold the one copy of them, and water can ruin tapes, encrypted or not."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A thief can read the collection records on them"}]
-          feedback: "Without the key, the contents stay unreadable."
+          content: [{type: paragraph, text: "The entries made since 2019"}]
+          feedback: "Drive 2 holds what was added up to 2023."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A visitor can change single records on a tape"}]
-          feedback: "Changing records on an encrypted tape without the key is not what the shed invites."
+          content: [{type: paragraph, text: "The secrecy of what is on the tapes"}]
+          feedback: "Encryption keeps a finder from reading them, and a leak reveals nothing."
     explanation:
-      - {type: paragraph, text: "Data at rest needs protection from theft and damage as well as from reading."}
+      - {type: paragraph, text: "Encryption protects secrecy. Whether the data survives depends on where it is stored and what other copies hold."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-2-s16
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: easy
+    est_seconds: 45
     tags: {lo: ["5.2.A"], code: "2.D"}
     passage:
       - {type: paragraph, text: "An accounting firm’s handling rules:"}
       - type: table
         columns: ["Label", "Email outside", "Print"]
         rows:
-          - ["Restricted", "encrypted", "not allowed"]
-          - ["Internal", "encrypted", "allowed"]
+          - ["Restricted", "encrypted", "allowed"]
+          - ["Internal", "encrypted", "not allowed"]
           - ["Public", "plain is fine", "allowed"]
-      - {type: paragraph, text: "Four things happen in one week."}
     stem:
-      - {type: paragraph, text: "Which of them breaks the rules?"}
+      - {type: paragraph, text: "Which of these breaks the rules?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "A Restricted payroll file is printed for a meeting"}]
-          feedback: "Printing is not allowed for Restricted files, whatever the reason."
+          content: [{type: paragraph, text: "An Internal memo is printed for a meeting"}]
+          feedback: "The table does not allow printing Internal files."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "An Internal plan is printed for a meeting"}]
-          feedback: "Printing is allowed for Internal files."
+          content: [{type: paragraph, text: "A Restricted plan is printed for the board"}]
+          feedback: "It sounds risky, but the table allows printing Restricted files."
+          trap: gut-over-rule
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A Public flyer is emailed to a printer in plain form"}]
-          feedback: "Public files may be sent plain."
+          content: [{type: paragraph, text: "A Restricted file is emailed out encrypted"}]
+          feedback: "Encrypted email is the permitted way."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A Restricted file is emailed out encrypted"}]
-          feedback: "Email outside is allowed for Restricted files when encrypted."
-          trap: gut-over-rule
+          content: [{type: paragraph, text: "A Public flyer is emailed out in plain form"}]
+          feedback: "The table says plain is fine for Public."
     explanation:
-      - {type: paragraph, text: "Read across the row for the file’s label, then down the column for what was done with it."}
+      - {type: paragraph, text: "A label means what the rule says it means. Read the row before judging."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -650,65 +662,78 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A payroll record is open on a clerk’s screen. Clerks look up records all day, and the office wants changes made by the HR officer alone."}
+      - {type: paragraph, text: "An office wants salaries changed by its HR officer and by no other role. The payroll screen now grants this:"}
+      - type: table
+        columns: ["Role", "See salary", "Edit salary"]
+        rows:
+          - ["reception", "no", "yes"]
+          - ["clerk", "yes", "no"]
+          - ["HR officer", "yes", "yes"]
+          - ["intern", "no", "no"]
     stem:
-      - {type: paragraph, text: "Which safeguard does that?"}
+      - {type: paragraph, text: "Which single entry has to change?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Encryption of the drive that stores the records"}]
-          feedback: "Once the record is open it is decrypted. The drive’s encryption does not limit edits."
+          content: [{type: paragraph, text: "The clerk’s “See salary”"}]
+          feedback: "The office limits changes. The clerk’s viewing is not at issue."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Encryption of the link between desk and server"}]
-          feedback: "That protects the record on the way, not what a clerk does with it."
+          content: [{type: paragraph, text: "The HR officer’s “Edit salary”"}]
+          feedback: "HR is the role that should edit."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A screen filter that narrows the viewing angle"}]
-          feedback: "A filter limits who can see the screen. The clerk at it can still type."
+          content: [{type: paragraph, text: "The intern’s “See salary”"}]
+          feedback: "The intern cannot edit, so the entry has no part in the request."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "A permission that lets the HR officer alone edit"}]
-          feedback: "Data in use is being handled by someone, so permissions decide who may view it and who may change it."
+          content: [{type: paragraph, text: "Reception’s “Edit salary”"}]
+          feedback: "Reception can change a figure it cannot even see, which the office does not want."
     explanation:
-      - {type: paragraph, text: "Viewing and editing are separate rights, and data in use is protected by limiting each."}
+      - {type: paragraph, text: "Data in use is protected by what each account may see and may change, field by field."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-2-s18
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.2.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A nurse sends a patient file over an encrypted connection, and picks the wrong clinic from the address list."}
+      - {type: paragraph, text: "A nurse meant to send a file to Eastside eye clinic. The send record:"}
+      - type: code
+        text: |-
+          to:   Northside dental
+          link: encrypted
+          file: AES-256, before sending
+          pass: held by Eastside eye clinic
     stem:
-      - {type: paragraph, text: "What happens to the file?"}
+      - {type: paragraph, text: "Who can read the file’s contents as a result of the mistake?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "It is blocked at the wrong clinic’s end"}]
-          feedback: "Encryption has no knowledge of whom the sender meant."
+          content: [{type: paragraph, text: "Neither, as the file did not leave the nurse’s PC"}]
+          feedback: "The send record shows it went to the dental clinic."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Its copy at the wrong clinic is erased on arrival"}]
-          feedback: "Nothing in an encrypted link erases what it delivers."
+          content: [{type: paragraph, text: "The dental clinic and anyone who listened"}]
+          feedback: "Two layers were in place, and neither party has the file’s password."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The wrong clinic receives it and can read it"}]
-          feedback: "Encryption in transit keeps out those listening on the way. Whoever is at the other end receives it readable."
+          content: [{type: paragraph, text: "Neither the dental clinic nor a listener"}]
+          feedback: "The link unwraps at the dental clinic, but the file inside is still encrypted under a password it lacks."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "It arrives scrambled and cannot be opened"}]
-          feedback: "The link decrypts the file for the party it connects to."
+          content: [{type: paragraph, text: "The dental clinic, as the link decrypts there"}]
+          feedback: "The link’s encryption comes off, not the file’s own."
     explanation:
-      - {type: paragraph, text: "Protection in transit covers the journey, not the choice of destination."}
+      - {type: paragraph, text: "Encryption in transit ends at whoever receives. A second layer on the file stays until its own key is used."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -718,65 +743,79 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A network cable carrying payroll data runs between two buildings through a basement that other tenants use."}
+      - {type: paragraph, text: "Four payroll links run through a basement that other tenants can enter."}
+      - type: table
+        columns: ["Link", "Encrypted", "Cable"]
+        rows:
+          - ["1", "no", "bare"]
+          - ["2", "no", "in steel pipe"]
+          - ["3", "yes", "bare"]
+          - ["4", "yes", "in steel pipe"]
     stem:
-      - {type: paragraph, text: "Which pair of safeguards covers the data in transit?"}
+      - {type: paragraph, text: "Which link could a tenant cut but not read?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A folder permission on each end and a sensitivity label"}]
-          feedback: "Permissions and labels do not stop anyone tapping a line."
+          content: [{type: paragraph, text: "Link 1"}]
+          feedback: "Its cable can be cut, and what it carries can also be read."
         - id: b
-          correct: true
-          content: [{type: paragraph, text: "A locked conduit for the cable and encryption on the link"}]
-          feedback: "One keeps people off the channel and the other keeps intercepted content unreadable."
-        - id: c
           correct: false
-          content: [{type: paragraph, text: "Disk encryption at each end and a nightly backup copy"}]
-          feedback: "Both act on stored data, not on data crossing the basement."
+          content: [{type: paragraph, text: "Link 2"}]
+          feedback: "The pipe stands in the way of cutting, and the data is not encrypted."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Link 3"}]
+          feedback: "Encryption hides what is sent, and nothing shields the cable."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A screen lock at each end and a long sign-in password"}]
-          feedback: "These control who uses the computers, not who reaches the cable."
+          content: [{type: paragraph, text: "Link 4"}]
+          feedback: "The data is hidden and the pipe shields the cable."
     explanation:
-      - {type: paragraph, text: "In transit, protect the channel itself where you can, and protect the content in case the channel fails."}
+      - {type: paragraph, text: "Data in transit needs both: encryption against reading and physical protection of the link."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-2-s20
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.2.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A counseling office encrypts its drives and its network links. Malware on a counselor’s computer copies each record as the counselor reads it."}
+      - {type: paragraph, text: "Four things happen at a counseling office in one morning."}
+      - type: list
+        style: ordered
+        items:
+          - "A visitor photographs an open record"
+          - "A drive left on a bus is read"
+          - "Traffic is captured on the office Wi-Fi"
+          - "A file is copied off a server’s disk"
     stem:
-      - {type: paragraph, text: "In which state is the record being taken?"}
+      - {type: paragraph, text: "Which takes data while it is in use?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "In use, as the counselor reads it decrypted"}]
-          feedback: "The malware takes it at the moment it is readable on the computer."
+          content: [{type: paragraph, text: "Event 1"}]
+          feedback: "A record open on a screen is being worked with."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "At rest, straight from the encrypted drive"}]
-          feedback: "Copied from the drive it would be scrambled. The malware waits for the readable form."
+          content: [{type: paragraph, text: "Event 2"}]
+          feedback: "A stored drive is data at rest."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "In transit, as it crosses the encrypted link"}]
-          feedback: "On the link it is scrambled, and the malware sits on the computer."
+          content: [{type: paragraph, text: "Event 3"}]
+          feedback: "Data crossing the network is in transit."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "At rest, from the server’s stored backup"}]
-          feedback: "Nothing says the malware reaches a backup."
+          content: [{type: paragraph, text: "Event 4"}]
+          feedback: "A file on a disk is data at rest."
     explanation:
-      - {type: paragraph, text: "Encryption at rest and in transit ends where the data is opened. A compromised computer sees what its user sees."}
+      - {type: paragraph, text: "Ask what state the data is in at the moment it is taken."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -786,31 +825,38 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A community pool keeps four spreadsheets."}
+      - {type: paragraph, text: "A community pool keeps four kinds of record."}
+      - type: list
+        style: ordered
+        items:
+          - "Online swim sign-ups by children under 13"
+          - "Card numbers taken at the snack bar"
+          - "Lifeguards’ home addresses"
+          - "The clinic nurse’s bills to insurers"
     stem:
-      - {type: paragraph, text: "Which one holds personally identifiable information (PII)?"}
+      - {type: paragraph, text: "Which record does PCI DSS govern?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Visitor counts for each hour of the day"}]
-          feedback: "A count identifies nobody."
+          content: [{type: paragraph, text: "Record 1"}]
+          feedback: "Children’s online sign-ups point to COPPA."
         - id: b
-          correct: false
-          content: [{type: paragraph, text: "Chlorine readings taken at both pools"}]
-          feedback: "Water readings are about the pool, not about people."
+          correct: true
+          content: [{type: paragraph, text: "Record 2"}]
+          feedback: "Card data taken for a payment is what the card industry’s standard covers."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Ticket prices for adults and children"}]
-          feedback: "A price list names no one."
+          content: [{type: paragraph, text: "Record 3"}]
+          feedback: "Home addresses are personal information, not card data."
         - id: d
-          correct: true
-          content: [{type: paragraph, text: "Lifeguards’ names and home addresses"}]
-          feedback: "A name with an address identifies a particular person."
+          correct: false
+          content: [{type: paragraph, text: "Record 4"}]
+          feedback: "A health bill is protected health information."
     explanation:
-      - {type: paragraph, text: "PII is data that can identify a person: a name, contact details, a birth date and the like."}
+      - {type: paragraph, text: "Name the kind of data first. The obligation follows from it."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -884,8 +930,8 @@ items:
 
   - id: cy-5-2-s24
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.2.B"], code: "2.C"}
     passage:
       - {type: paragraph, text: "A shop’s cryptography policy sets RSA keys at 2,048 bits or more and 4,096 bits or fewer. Four systems are set up as shown."}
@@ -925,43 +971,42 @@ items:
 
   - id: cy-5-2-s25
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.2.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A hospital’s cryptography policy assigns algorithms by use:"}
-      - type: list
-        style: unordered
-        items:
-          - "Stored files: AES-256"
-          - "Links between sites: AES-128 or AES-256"
-          - "Exchanging keys with partners: RSA, 3,072 bits"
-      - {type: paragraph, text: "Four settings are in place."}
+      - {type: paragraph, text: "A hospital’s policy: keys are made by the key tool and kept in the key vault. A spare copy may also go in the locked safe, and nowhere else."}
+      - type: table
+        columns: ["Key", "Made by", "Kept in"]
+        rows:
+          - ["1", "key tool", "vault"]
+          - ["2", "key tool", "vault and safe"]
+          - ["3", "key tool", "safe and vault"]
+          - ["4", "key tool", "vault and a laptop"]
     stem:
-      - {type: paragraph, text: "Which setting breaks the policy?"}
+      - {type: paragraph, text: "Which key breaks the storage rule?"}
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A link between two clinics under AES-128"}]
-          feedback: "Links may use either size."
-          trap: gut-over-rule
+          content: [{type: paragraph, text: "Key 1"}]
+          feedback: "The vault is where the policy puts it."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "A link to the lab site under AES-256"}]
-          feedback: "Links may use AES-256."
+          content: [{type: paragraph, text: "Key 2"}]
+          feedback: "A spare in the safe is allowed."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A partner exchange using RSA at 3,072 bits"}]
-          feedback: "This is the algorithm and size set for partner exchanges."
+          content: [{type: paragraph, text: "Key 3"}]
+          feedback: "This is the vault with a spare in the safe."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "Stored scans kept under AES-128"}]
-          feedback: "AES-128 is approved for links, not for stored files, which need AES-256."
+          content: [{type: paragraph, text: "Key 4"}]
+          feedback: "A laptop is not a place the policy allows, even beside a copy in the vault."
     explanation:
-      - {type: paragraph, text: "Approval is per use. An algorithm that is fine for one job can be out of policy for another."}
+      - {type: paragraph, text: "A storage rule covers every copy, not just the one in the right place."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1012,31 +1057,38 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A policy says web assessments use the company’s approved scanner with its saved checklist. A contractor used a scanner of their own and reported no flaws."}
+      - {type: paragraph, text: "A policy says web assessments use the approved scanner with its saved checklist. The report of the last one:"}
+      - type: code
+        text: |-
+          tool:      approved scanner
+          checklist: saved checklist
+          run by:    outside contractor
+          result:    no flaws
     stem:
-      - {type: paragraph, text: "What should the company conclude?"}
+      - {type: paragraph, text: "Does the assessment meet the policy?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The policy is met if the contractor signs the report"}]
-          feedback: "A signature does not change which method was used."
+          content: [{type: paragraph, text: "No: a report with no flaws is a failed test"}]
+          feedback: "A clean result is a result."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "The assessment the policy calls for is still to be done"}]
-          feedback: "The method is part of the requirement, so a different tool and no checklist do not meet it."
+          content: [{type: paragraph, text: "Yes: the named tool and checklist were used"}]
+          feedback: "Those are the two things the policy asks for."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The site has passed: a scanner found nothing"}]
-          feedback: "A clean result from another method does not show what the required checks would find."
+          content: [{type: paragraph, text: "Yes: a report that finds no flaws passes"}]
+          feedback: "The policy asks for a tool and a checklist. What the result says is not what makes it met."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The site has failed: an unapproved tool was used"}]
-          feedback: "The tool breaks the procedure. It is not a flaw in the site."
+          content: [{type: paragraph, text: "No: the company’s own staff have to run it"}]
+          feedback: "The policy says nothing about who runs it."
+          trap: gut-over-rule
     explanation:
-      - {type: paragraph, text: "A web application security policy can prescribe tools and frameworks as well as dates."}
+      - {type: paragraph, text: "Judge against what the policy says, not against what it might have said."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1046,14 +1098,14 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A policy gives each web flaw a fixing time from the day it is found: high 7 days, moderate 30, low 90. Four flaws were all found on May 1."}
+      - {type: paragraph, text: "A policy gives each web flaw a fixing time from the day it is found: high 5 days, moderate 21, low 60. Four flaws were all found on May 1."}
       - type: table
         columns: ["Flaw", "Rating", "Fixed"]
         rows:
-          - ["login page", "high", "May 12"]
-          - ["search box", "moderate", "May 29"]
-          - ["site map", "low", "July 20"]
-          - ["cart", "high", "May 6"]
+          - ["Flaw 1", "high", "May 5"]
+          - ["Flaw 2", "moderate", "May 24"]
+          - ["Flaw 3", "low", "June 20"]
+          - ["Flaw 4", "high", "May 6"]
     stem:
       - {type: paragraph, text: "Which fix came too late?"}
     answer:
@@ -1061,22 +1113,22 @@ items:
       order: fixed
       options:
         - id: a
-          correct: true
-          content: [{type: paragraph, text: "login page"}]
-          feedback: "High flaws had until May 8, and this one was fixed on May 12."
-        - id: b
           correct: false
-          content: [{type: paragraph, text: "search box"}]
-          feedback: "Moderate flaws had until May 31."
+          content: [{type: paragraph, text: "Flaw 1"}]
+          feedback: "May 5 is inside the 5 days."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Flaw 2"}]
+          feedback: "Moderate flaws had until May 22, and this one was fixed on May 24."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "site map"}]
-          feedback: "Low flaws had until late July, so July 20 is in time."
+          content: [{type: paragraph, text: "Flaw 3"}]
+          feedback: "Low flaws had until June 30, so June 20 is in time."
           trap: gut-over-rule
         - id: d
           correct: false
-          content: [{type: paragraph, text: "cart"}]
-          feedback: "May 6 is inside the 7 days."
+          content: [{type: paragraph, text: "Flaw 4"}]
+          feedback: "May 6 is the fifth day, still in time."
     explanation:
       - {type: paragraph, text: "Lateness is measured against the time the rating allows, not by which fix took longest."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1090,7 +1142,7 @@ items:
     passage:
       - {type: paragraph, text: "A cryptography policy reads, in full: “Staff may use any algorithm, with a key of 256 bits or longer.”"}
     stem:
-      - {type: paragraph, text: "What has it failed to set?"}
+      - {type: paragraph, text: "Which part of a cryptography policy’s job has it left undone?"}
     answer:
       kind: choice
       order: shuffle
@@ -1167,7 +1219,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A rule tied to the member’s job title"}]
           feedback: "Access by job is role-based. Here owners decide."
-          trap: model-by-clue
         - id: b
           correct: true
           content: [{type: paragraph, text: "rtanabe, as the owner of the copy"}]
@@ -1180,7 +1231,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "An administrator who assigns levels"}]
           feedback: "Assigned levels belong to mandatory access control."
-          trap: model-by-clue
     explanation:
       - {type: paragraph, text: "Discretionary control follows ownership of each object, so what a reader copies can spread further."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1294,7 +1344,14 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.C"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A temporary worker is hired for two weeks to type supplier invoices into the finance system."}
+      - {type: paragraph, text: "A temporary worker is hired for two weeks to type supplier invoices into a finance system with these roles."}
+      - type: list
+        style: unordered
+        items:
+          - "Role A: read finance records"
+          - "Role B: add invoices"
+          - "Role C: add and pay invoices"
+          - "Role D: add finance accounts"
     stem:
       - {type: paragraph, text: "Which grant follows least privilege?"}
     answer:
@@ -1303,22 +1360,22 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Entering invoices, with no end date set"}]
-          feedback: "The right would outlive the work."
+          content: [{type: paragraph, text: "Role D, for two weeks"}]
+          feedback: "Managing accounts is not part of the task."
         - id: b
-          correct: true
-          content: [{type: paragraph, text: "Entering invoices, ending after two weeks"}]
-          feedback: "It covers the task and no more, and it ends when the work does."
-        - id: c
           correct: false
-          content: [{type: paragraph, text: "The finance manager’s role for two weeks"}]
-          feedback: "That role carries far more than typing invoices."
+          content: [{type: paragraph, text: "Role A, for two weeks"}]
+          feedback: "Reading alone does not let the worker type anything in."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Role B, for two weeks"}]
+          feedback: "It allows the task and ends with the contract."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Reading the finance records for two weeks"}]
-          feedback: "Entering invoices does not require reading the whole of finance."
+          content: [{type: paragraph, text: "Role C, for two weeks"}]
+          feedback: "Paying invoices goes past typing them in."
     explanation:
-      - {type: paragraph, text: "Least privilege limits both what a subject may do and how long they need it."}
+      - {type: paragraph, text: "Give the rights the task needs, for as long as it lasts."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1347,7 +1404,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A security level for each usher and object"}]
           feedback: "Levels belong to mandatory access control."
-          trap: model-by-clue
         - id: d
           correct: false
           content: [{type: paragraph, text: "The hours during which each file may be read"}]
@@ -1363,31 +1419,38 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A studio uses role-based access control. An editor moves to another company, and the other editors keep their work."}
+      - {type: paragraph, text: "A studio grants access to its project files by role and in no other way. An editor, lpark, left on Friday. Monday’s role list:"}
+      - type: table
+        columns: ["Account", "Role"]
+        rows:
+          - ["aeze", "editor"]
+          - ["lpark", "none"]
+          - ["rtanabe", "editor"]
+          - ["tnkosi", "viewer"]
     stem:
-      - {type: paragraph, text: "What change removes this person’s access?"}
+      - {type: paragraph, text: "What still has to change so that lpark cannot open project files?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Remove write access from the editor role"}]
-          feedback: "That would change what each editor can do."
+          content: [{type: paragraph, text: "The editor role, which needs its write access removed"}]
+          feedback: "That would stop aeze and rtanabe from working. lpark no longer holds the role."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Delete the files this editor had worked on"}]
-          feedback: "The work is kept. Only access has to end."
+          content: [{type: paragraph, text: "Nothing: lpark has left, so the account is no use"}]
+          feedback: "Leaving does not by itself take away what an account can do."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Raise the security level of each project file"}]
+          content: [{type: paragraph, text: "Each project file, which needs a higher security level"}]
           feedback: "Levels are not how this studio grants access."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "Take the editor role away from the account"}]
-          feedback: "The account’s access came from the role. Removing the assignment ends it and leaves colleagues unaffected."
+          content: [{type: paragraph, text: "Nothing: lpark holds no role, so no access is left"}]
+          feedback: "Access comes from roles alone here, and the list shows none for this account."
     explanation:
-      - {type: paragraph, text: "Change the person’s assignment, not the role that others share."}
+      - {type: paragraph, text: "Under role-based access, taking the role from the account ends what the role gave."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1431,73 +1494,71 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.D"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A program file at a radio station is listed below. Members of the group engineers report that they can open and copy it, and cannot run it."}
-      - type: code
-        text: |-
-          -rwxr----- 1 aeze engineers mixer
+      - {type: paragraph, text: "A setup note says to give a program file mode 754."}
     stem:
-      - {type: paragraph, text: "Which change lets them run it?"}
+      - {type: paragraph, text: "Which listing shows that mode?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "chmod u+x mixer"}]
-          feedback: "The owner already has execute."
-          trap: wrong-triplet
+          content: [{type: paragraph, text: [{code: "-r-xr-xr--"}]}]
+          feedback: "That is 554. The owner’s 7 includes write."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "chmod g+x mixer"}]
-          feedback: "Running a binary needs execute. This adds it for the group and nothing else."
+          content: [{type: paragraph, text: [{code: "-rwxr-xr--"}]}]
+          feedback: "7 is rwx for the owner, 5 is r-x for the group, 4 is r for others."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "chmod g+w mixer"}]
-          feedback: "Write lets the group change the program. It does not let them run it."
+          content: [{type: paragraph, text: [{code: "-rwxr--r-x"}]}]
+          feedback: "That is 745: the last two digits are swapped."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "chmod o+x mixer"}]
-          feedback: "That is the others class. The engineers are matched by the group triplet."
-          trap: wrong-triplet
+          content: [{type: paragraph, text: [{code: "-rwxrw-r--"}]}]
+          feedback: "That is 764. A 5 is read and execute, not read and write."
     explanation:
-      - {type: paragraph, text: "Read, write and execute are separate. A binary needs x for the class that is to run it."}
+      - {type: paragraph, text: "Each digit is a class: read 4, write 2, execute 1."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
   - id: cy-5-2-s40
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.2.D"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A listing shows the mode below. A user who is not the owner and not in the group read the file yesterday, with an ordinary account."}
+      - {type: paragraph, text: "srao belongs to the group payroll, and mgreco does not. A technician types:"}
       - type: code
         text: |-
-          -rw-r-----+ 1 rtanabe audit ledger
+          $ ls -l prices
+          -rw-r----- 1 jreyes payroll prices
+          $ chmod 604 prices
     stem:
-      - {type: paragraph, text: "What should be checked next?"}
+      - {type: paragraph, text: "Who can read prices afterward?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "The file’s access control list, with getfacl"}]
-          feedback: "The trailing plus says there are added entries that the nine characters do not show."
+          content: [{type: paragraph, text: "jreyes and mgreco, and not srao"}]
+          feedback: "srao is held to the group triplet, now empty. mgreco is one of the others, who may read."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The others triplet again, with ls -l"}]
-          feedback: "Others have no permission here, and another listing shows the same."
+          content: [{type: paragraph, text: "jreyes, srao and mgreco"}]
+          feedback: "Others may read, but a group member is judged by the group triplet, not by that one."
+          trap: wrong-triplet
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Whether the owner’s password has been shared"}]
-          feedback: "The listing already points to an entry that could explain it."
+          content: [{type: paragraph, text: "jreyes and srao, and not mgreco"}]
+          feedback: "That was the case before the command. 604 moved read from the group to others."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Whether chmod was run with a symbolic mode"}]
-          feedback: "The way a mode was written does not change what it allows."
+          content: [{type: paragraph, text: "jreyes and no one else"}]
+          feedback: "The last digit, 4, gives others read."
     explanation:
-      - {type: paragraph, text: "A plus after the mode means the standard bits are not the whole story."}
+      - {type: paragraph, text: "One triplet applies to each caller, even when a later one grants more."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1523,7 +1584,7 @@ items:
           feedback: "600 keeps read and write for the owner."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The outsiders’ changes, which would carry on"}]
+          content: [{type: paragraph, text: "The plan itself: others could still change the report"}]
           feedback: "600 gives others nothing, so that part of the plan works."
         - id: c
           correct: false
@@ -1540,35 +1601,42 @@ items:
 
   - id: cy-5-2-s42
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 90
     tags: {lo: ["5.2.D"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A volunteer could not open a shared price list. Someone ran chmod 777 on it, and now the volunteer can."}
+      - {type: paragraph, text: "A volunteer, rtanabe, has to read a price list."}
+      - type: code
+        text: |-
+          $ id -Gn rtanabe
+          rtanabe helpers
+          $ ls -l prices
+          -rw-r----- 1 jreyes shop prices
     stem:
-      - {type: paragraph, text: "What did the fix also do?"}
+      - {type: paragraph, text: "Which command does that and grants the least?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Let others read it while keeping edits to the owner"}]
-          feedback: "The last 7 includes write for others."
+          content: [{type: paragraph, text: [{code: "chmod 777 prices"}]}]
+          feedback: "This works and also lets any account change and run the file."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "No more than give the volunteer a way to open it"}]
-          feedback: "Opening needs read. This also gave write and execute to all three classes."
+          content: [{type: paragraph, text: [{code: "chmod u+r prices"}]}]
+          feedback: "That is the owner’s triplet, and jreyes owns the file."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Let any account on the system change the list"}]
-          feedback: "777 gives read, write and execute to the owner, the group and others."
+          content: [{type: paragraph, text: [{code: "chmod o+r prices"}]}]
+          feedback: "rtanabe is neither the owner nor in shop, so the others triplet is the one that applies."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Let the group read it, and no other class change"}]
-          feedback: "The command set all three classes, not the group alone."
+          content: [{type: paragraph, text: [{code: "chmod g+r prices"}]}]
+          feedback: "The group shop can read already, and rtanabe is not in it."
+          trap: wrong-triplet
     explanation:
-      - {type: paragraph, text: "Fix the one missing permission for the one class that needs it."}
+      - {type: paragraph, text: "Find which triplet applies to the person, then change that one."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1578,31 +1646,31 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.D"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A technician runs chmod a+x on a file whose mode was -rw-r-----. A colleague says it added execute for others, and nothing for the owner or group."}
+      - {type: paragraph, text: "A technician runs chmod a+x on a compiled program whose mode was -rw-r-----. A colleague says its owner, its group and everyone else can now run it."}
     stem:
-      - {type: paragraph, text: "What did the command add?"}
+      - {type: paragraph, text: "Is the colleague right?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Execute for the classes that could read"}]
+          content: [{type: paragraph, text: "No: execute is added where read was already set"}]
           feedback: "a+x does not look at who has read. Others could not read and still gain x."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Execute for the owner, the group and others"}]
-          feedback: "The letter a stands for all three classes."
+          content: [{type: paragraph, text: "Yes: a adds execute for u, g and o alike"}]
+          feedback: "The letter a stands for u, g and o together. The mode is now -rwxr-x--x."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Execute for others, as the colleague says"}]
-          feedback: "Others are o. The a means u, g and o together."
+          content: [{type: paragraph, text: "Yes: a+x adds read as well, which running needs"}]
+          feedback: "a+x adds execute and changes nothing else."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Execute for the administrator alone"}]
-          feedback: "a does not stand for the administrator."
+          content: [{type: paragraph, text: "No: others gain it, and u and g need their own commands"}]
+          feedback: "Others are o. The a means u, g and o together."
     explanation:
-      - {type: paragraph, text: "u, g, o and a name the classes: owner, group, others and all of them."}
+      - {type: paragraph, text: "u is the owner, g the group, o others, and a all three."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1612,7 +1680,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.D"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "An auditor finds that srao read the file below yesterday. srao is not its owner and not in the payroll group, and the file was not copied or changed before that."}
+      - {type: paragraph, text: "An auditor finds that srao read the file below yesterday. srao is not its owner and not in the payroll group, and the listing was the same then."}
       - type: code
         text: |-
           -rw-r----- 1 jreyes payroll rates
@@ -1624,13 +1692,12 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "srao signed in with an administrator account"}]
+          content: [{type: paragraph, text: "srao’s account is an administrator"}]
           feedback: "An administrator can override the settings, and nothing else in the listing lets srao read."
         - id: b
           correct: false
           content: [{type: paragraph, text: "The others class is allowed to read the file"}]
           feedback: "The last three characters are dashes, so others have no permission."
-          trap: wrong-triplet
         - id: c
           correct: false
           content: [{type: paragraph, text: "An access control list entry names srao"}]

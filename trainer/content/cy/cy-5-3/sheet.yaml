@@ -46,20 +46,23 @@ more:
       - {type: paragraph, text: "The second: 16 possible keys against 8."}
   - level: medium
     prompt:
-      - {type: paragraph, text: "Which command encrypts the file plan with AES-192 and leaves plan as it was?"}
-      - {type: paragraph, text: "1. openssl enc -aes-192-cbc -e -in plan -out plan-aes"}
-      - {type: paragraph, text: "2. openssl enc -aes-192-cbc -d -in plan -out plan-aes"}
-      - {type: paragraph, text: "3. openssl enc -aes-192-cbc -e -in plan-aes -out plan"}
-      - {type: paragraph, text: "4. openssl enc -aes-128-cbc -e -in plan -out plan-192"}
+      - {type: paragraph, text: "The file menu-aes opens with the password Elm7. From today it should open with Oak3 and not with Elm7. What does that?"}
+      - {type: paragraph, text: "1. Decrypt it with Elm7, then encrypt the result with Oak3."}
+      - {type: paragraph, text: "2. Decrypt it with Oak3, then encrypt the result with Elm7."}
+      - {type: paragraph, text: "3. Encrypt menu-aes with Oak3, so that Oak3 opens it."}
+      - {type: paragraph, text: "4. Rename menu-aes, and give readers the new password."}
     steps:
       - do:
-          - {type: paragraph, text: "Fix the direction and the cipher: -e and -aes-192-cbc."}
-        why: "A name such as plan-192 does not set the key length."
+          - {type: paragraph, text: "Ask what the file’s bytes depend on."}
+        why: "On the password that was used when they were written. A new name leaves them alone."
       - do:
-          - {type: paragraph, text: "Check what is read and written."}
-        why: "-in must be plan, and -out a new name."
+          - {type: paragraph, text: "Ask what writes bytes that Oak3 opens."}
+        why: "Encrypting the readable menu under Oak3."
+      - do:
+          - {type: paragraph, text: "Test the third choice."}
+        why: "It adds a layer, so a reader would need Oak3 and then Elm7."
     answer:
-      - {type: paragraph, text: "The first. The tool will ask for a password."}
+      - {type: paragraph, text: "The first. Then remove the readable copy and the old ciphertext."}
   - level: medium
     prompt:
       - {type: paragraph, text: "A florist and a new supplier have never met and share no secret. The supplier must send the florist something private today. Which kind of encryption suits this?"}

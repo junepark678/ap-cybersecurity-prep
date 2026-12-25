@@ -2,8 +2,8 @@
 
 The topic's templates are in topic_5_4.py; this file's name starts with ``_`` so that the engine
 does not read it as another one. Each check reads the printed question and works the answer out
-from it: pairs for a set of recipients, search time from key lengths and speeds, ciphertext
-length, and which key file the printed commands leave able to decrypt.
+from it: pairs for a set of recipients, search time from key lengths and speeds, and
+ciphertext length.
 """
 
 from __future__ import annotations
@@ -71,18 +71,4 @@ def _s37(q) -> int:
     return bits // 8
 
 
-def _s44(q) -> str:
-    """The private key file that the public key in the encryption line came from."""
-    text = _block(q, "code")["text"].replace("\\\n", " ")
-    lines = [line.split() for line in text.splitlines()]
-
-    def after(words: list[str], flag: str) -> str:
-        return words[words.index(flag) + 1]
-
-    exports = {after(w, "-out"): after(w, "-in") for w in lines if "-pubout" in w}
-    encrypt = _only([w for w in lines if "-encrypt" in w])
-    source = exports[after(encrypt, "-inkey")]
-    return _option(q, rf"^{re.escape(source)}$")
-
-
-CHECKS = {"s25": _s25, "s27": _s27, "s30": _s30, "s32": _s32, "s37": _s37, "s44": _s44}
+CHECKS = {"s25": _s25, "s27": _s27, "s30": _s30, "s32": _s32, "s37": _s37}

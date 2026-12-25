@@ -89,20 +89,23 @@ more:
       - {type: paragraph, text: "The fourth: one, the clinic’s."}
   - level: hard
     prompt:
-      - {type: paragraph, text: "A thief copied a shop’s private key on Monday. On Tuesday the shop made a new pair and published it. On Wednesday a client encrypted an order with the old public key saved in the client’s folder. Who can read it?"}
-      - {type: paragraph, text: "1. The shop with its new private key, and no one else."}
-      - {type: paragraph, text: "2. No one, as the old pair was retired."}
-      - {type: paragraph, text: "3. The thief, and the shop if it kept the old key."}
-      - {type: paragraph, text: "4. The client, who made the ciphertext."}
+      - {type: paragraph, text: "A clinic deleted its only private key by mistake. Its public key is still on the website, and patients have sent encrypted forms to it. Which statement fits?"}
+      - {type: paragraph, text: "1. The old forms can be opened with the public key."}
+      - {type: paragraph, text: "2. The private key can be worked out again from the public one."}
+      - {type: paragraph, text: "3. The old forms stay closed, and a new pair is needed now."}
+      - {type: paragraph, text: "4. Nothing is lost, as the patients hold the public key."}
     steps:
       - do:
-          - {type: paragraph, text: "Find which pair the ciphertext belongs to: the old one."}
-        why: "Retiring a pair changes nothing about what its public key produces."
+          - {type: paragraph, text: "Ask which key opens the forms."}
+        why: "The private key that was deleted, and no other."
       - do:
-          - {type: paragraph, text: "Find who holds the old private key."}
-        why: "The thief has a copy. The shop has it if it was not deleted."
+          - {type: paragraph, text: "Ask whether the public key can rebuild it."}
+        why: "No. The pair is safe to publish half of just because it cannot."
+      - do:
+          - {type: paragraph, text: "Decide what to do next."}
+        why: "Make a new pair, publish the new public key and ask for the forms again."
     answer:
-      - {type: paragraph, text: "The third. Senders need to switch to the new public key for a new pair to help."}
+      - {type: paragraph, text: "The third. Keep a protected spare of the new private key."}
 traps:
   - id: wrong-half
     wrong: "Reaching for a key or a step that belongs to the other person."
