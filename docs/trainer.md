@@ -47,9 +47,10 @@ You need Android 8 or newer. You do not need Google services or an app store.
 1. Copy the APK file to the phone, for example into `Download` with a USB
    cable. The file for a phone ends in `-arm64.apk`.
 2. Open the file on the phone, in the files app.
-3. Android says that this app may not install unknown apps. Follow the button
-   to its settings and allow it. Then go back.
-4. Press **Install**. Android may warn that the app is from an unknown source.
+3. Android may say that this app may not install unknown apps. Then follow the
+   button to its settings, allow it and go back. It may also warn you about
+   unknown apps: press **Continue**.
+4. Press **Install**.
 5. Open **Trainer**. You see the first page.
 
 ## Do your first set
@@ -99,8 +100,11 @@ Syncthing first, then point the Trainer at the folder.
 - **Phone:** install **Syncthing-Fork** (from F-Droid, or from the releases
   page of its project) or **BasicSync** (from its releases page). The older app
   named only “Syncthing” is no longer maintained. Open the one you installed and
-  allow what it asks for: access to all files, notifications and running in the
-  background.
+  allow what it asks for: access to all files, notifications, the local network
+  and running in the background. It does not need your location.
+  BasicSync asks for access to files only once it has a folder. After you add
+  the folder below, go back to BasicSync's first page and press **Allow local
+  storage access**. Until then it copies nothing.
 
 The words on Syncthing's buttons differ a little between these.
 
@@ -108,7 +112,8 @@ The words on Syncthing's buttons differ a little between these.
 
 1. On the computer's Syncthing page, open **Actions** and **Show ID**. You see
    a long code and a square QR code.
-2. In the phone app, add a device and scan that code. Save it.
+2. In the phone app, add a device and scan that code. Save it. In BasicSync,
+   press **Open web UI** first, then **Add Remote Device** and the camera.
 3. After a moment the computer's page says that a new device wants to connect.
    Accept it and save.
 
@@ -117,12 +122,13 @@ Both devices need to be on the same network, or both online.
 ### Make and share the folder
 
 1. On the computer, make the folder `Documents/apcy-sync`.
-2. On the computer's Syncthing page, **Add Folder**. Give it that folder as its
-   path. Under **Sharing**, tick the phone. Under **Advanced**, the folder type
-   is **Send & Receive**. Save.
+2. On the computer's Syncthing page, **Add Folder**. Type `apcy-sync` as its
+   label and give it that folder as its path. Under **Sharing**, tick the
+   phone. Under **Advanced**, the folder type is **Send & Receive**. Save.
 3. The phone app says that the computer wants to share a folder. Accept it. For
    its path, choose `Documents/apcy-sync` on the phone, making the folder if it
-   is not there. The type is **Send & Receive** here too.
+   is not there. The type is **Send & Receive** here too. If the app says that
+   the folder label must not be empty, type `apcy-sync` there.
 4. Let Syncthing run in the background: in Android's settings for the Syncthing
    app, set its battery use to **Unrestricted**. The words differ between
    phones. Without this, Android may stop it and nothing arrives.
@@ -171,7 +177,8 @@ You keep your progress: it is stored apart from the two files.
 **Computer:** close the app. Put the new AppImage where the old one was, allow
 it to run, and open it. Delete the old file.
 
-**Phone:** open the new APK and press **Update**.
+**Phone:** open the new APK and press **Update**. Android may warn you about
+unknown apps first: press **Continue**. Delete the old APK.
 
 **Never uninstall the app to get an update.** Uninstalling deletes the progress
 on the phone. If Android says the app was not installed, stop, and ask the
@@ -262,8 +269,8 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |
 | Some progress from … has not arrived (1 record). Syncthing may still be copying. | The same as above. |
 | You chose a sync folder. It is not in use yet. | Press **Look at it**, then **Use this folder**, **Choose another** or **Do not sync**. |
-| The sync folder is not there. Your progress is safe on this device. | If the folder still exists, press **Choose folder** and pick it again. If it was deleted, make it again. Then, in Syncthing on this device, remove the folder and accept it again when the other device offers it, with the same path. Until you do, Syncthing says “folder marker missing” and copies nothing. Then press **Choose folder**: the Trainer fills it again. |
-| Android withdrew access to the folder. Your progress is safe on this device. | Press **Allow again** and pick `apcy-sync`. |
+| The sync folder is not there. Your progress is safe on this device. | If the folder still exists, press **Choose folder** and pick it again. If it was deleted, make it again. Then, in Syncthing on this device, remove the folder and accept it again when the other device offers it, with the same path. If no offer comes within a minute, restart Syncthing on this device: on the computer **Actions**, **Restart**; in Syncthing-Fork **Exit**, then open it again. Until you do, Syncthing says “folder marker missing” and copies nothing. Then press **Choose folder**: the Trainer fills it again. |
+| Android withdrew access to the folder. Your progress is safe on this device. | Press **Allow again** and pick `apcy-sync`. If `apcy-sync` is no longer there, it was deleted: follow the row **The sync folder is not there** above, with **Allow again** in place of **Choose folder**. |
 | This app may not open the sync folder. Your progress is safe on this device. | Check that your user may read and change the folder, then press **Choose folder**. |
 | Could not write to the folder. Will try again. | Press **Details** and see the lines below. |
 | Progress from the folder could not be saved on this device. Will try again. | Free some space on this device. Press **Details** for more. |
@@ -364,9 +371,9 @@ To remove everything:
 
 1. In Syncthing, remove the folder on both devices. This leaves the files where
    they are.
-2. Delete `Documents/apcy-sync` on the computer and on the phone. If you turned
-   on file versioning in Syncthing, its old copies are inside that folder and go
-   with it.
+2. Delete `Documents/apcy-sync` on the computer and on the phone. If
+   Syncthing kept old versions of files, as Syncthing-Fork does unless you turn
+   it off, they are inside that folder and go with it.
 3. On the computer, close the app. Delete the AppImage and run:
 
    ```sh
