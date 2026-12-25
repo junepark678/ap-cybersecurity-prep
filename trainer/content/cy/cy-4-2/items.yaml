@@ -1241,3 +1241,634 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-2-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A school resets first any account that an intruder could open today with what is already out.
+      It has four cases:'
+  - type: list
+    style: ordered
+    items:
+    - A password sprayed at once failed, and the account has no second check
+    - A leaked password is reused here, and sign-in also needs an issued token
+    - A leaked password is reused here, and sign-in asks for nothing else
+    - A salted hash of a long random password was copied from a server
+  stem:
+  - type: paragraph
+    text: Which case is reset first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Case 1
+      feedback: The guess was wrong, so nothing that is out opens it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Case 2
+      feedback: The password alone is not enough, and the token is not out.
+      trap: count-prompts
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Case 3
+      feedback: The pair is already public and nothing else is asked.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Case 4
+      feedback: The copy holds no password, and a long random one is not guessed.
+      trap: where-checked
+  explanation:
+  - type: paragraph
+    text: An account opens today when what the intruder has satisfies every check that it asks for.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A rowing club locks an account for an hour after three failed sign-ins and logs each try. Someone
+      who knows the treasurer’s username keeps sending wrong passwords to it.
+  stem:
+  - type: paragraph
+    text: What is this setting costing the club here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The failed tries go unlogged for as long as the lock lasts
+      feedback: The club logs each try.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The typist can sign in as soon as the hour of lock is over
+      feedback: The lock ending gives the typist no password.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The treasurer is kept out by another person’s wrong typing
+      feedback: Each burst of three locks the real user out for an hour.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The treasurer’s password expires after the third wrong try
+      feedback: A lockout suspends sign-in. It does not expire anything.
+      trap: wrong-setting
+  explanation:
+  - type: paragraph
+    text: A lockout cannot tell whose failures it counts, so someone who knows a username can use it against
+      its owner.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A newsroom’s sign-in locks an account after five failures. Four ways of attacking are drawn
+      up:'
+  - type: list
+    style: ordered
+    items:
+    - One common password tried on each of 500 accounts
+    - A copied file of hashes, guessed at on a laptop
+    - Each account tried once with its password from a leak
+    - A thousand likely words tried on the editor’s account
+  stem:
+  - type: paragraph
+    text: Which of them does the lockout stop early?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Attack 1
+      feedback: Each account sees one failure, far below the limit.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Attack 2
+      feedback: The guesses never reach the sign-in, so nothing counts them.
+      trap: where-checked
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Attack 3
+      feedback: A correct pair is not a failure, and each account gets one try.
+      trap: wrong-setting
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Attack 4
+      feedback: Failures pile up on one account, which locks at the fifth.
+  explanation:
+  - type: paragraph
+    text: A lockout counts failures against one account at the live service. The other three never build
+      up that count.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A thief has a table built for MD5, covering passwords of up to eight small letters. A copied
+      file holds these four records:'
+  - type: table
+    columns:
+    - User
+    - Stored as
+    - Password made of
+    rows:
+    - - abanks
+      - MD5, salted
+      - 7 small letters
+    - - blohse
+      - MD5, unsalted
+      - 10 small letters
+    - - clund
+      - MD5, unsalted
+      - 6 small letters
+    - - dpillai
+      - SHA-256, unsalted
+      - 5 small letters
+  stem:
+  - type: paragraph
+    text: Whose password can the table give directly?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: abanks
+      feedback: The salt means the table’s entries do not match this record.
+      trap: salt-mix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: blohse
+      feedback: Ten letters is beyond the eight that the table covers.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: clund
+      feedback: 'MD5, no salt and six letters: all inside what the table covers.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: dpillai
+      feedback: The table was built for MD5, not for SHA-256.
+  explanation:
+  - type: paragraph
+    text: A rainbow table works where the function matches, nothing was added to the password and the
+      password is one the table covers.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_2:s26
+- id: cy-4-2-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A kennel writes a plan against password spraying on its booking sign-in:'
+  - type: list
+    style: ordered
+    items:
+    - Alert when one address fails on many accounts
+    - Salt each of the stored password hashes
+    - Require a second factor at staff sign-in
+    - Refuse the commonest passwords when one is set
+  stem:
+  - type: paragraph
+    text: Which step does nothing against the spraying?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Spraying shows up as failures spread over accounts.
+      trap: wrong-setting
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: Salt matters when stored hashes are copied. Spraying uses the sign-in.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A guessed password would not be enough by itself.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: A spray relies on common passwords, which would no longer be in use.
+      trap: wrong-setting
+  explanation:
+  - type: paragraph
+    text: Spraying is an online attack with a common guess. Salting protects a copy of the stored records.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A leak notice lists a cafe worker’s email address from another shop’s site. The worker used
+      a different password there. The cafe’s sign-in also asks for a phone code. Today’s log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:55 sbenami ok, usual phone
+    - n: 2
+      text: 08:55 code accepted, usual phone
+  stem:
+  - type: paragraph
+    text: What should the cafe do about the account?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Reset the password, since the email address is in a leak
+      feedback: The leaked password is not the one used at the cafe.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Lock the account, since that leaked pair would let an intruder in
+      feedback: The pair does not work here, and a code is asked as well.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: a leak at another shop cannot touch a cafe account'
+      feedback: A leak elsewhere matters where the password is shared.
+      trap: where-checked
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing more: the password that leaked is not used here'
+      feedback: The cafe password differs, a second factor is in place and the sign-in is the worker’s
+        own.
+  explanation:
+  - type: paragraph
+    text: Stuffing needs a pair that works here. A different password and a second factor leave this leak
+      with nothing to open.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A warehouse lets a worker in when their issued badge is read at the door while the GPS in their
+      work phone shows the phone inside the yard. A worker without both is turned away.
+  stem:
+  - type: paragraph
+    text: Which two kinds of factor does the door check?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Knowledge and biometric
+      feedback: Nothing is typed, and no trait of the body is read.
+      trap: count-prompts
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Biometric and location
+      feedback: The badge is an object. No trait of the body is read.
+      trap: count-prompts
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Possession twice over
+      feedback: The GPS test asks where the phone is, which is a location check.
+      trap: count-prompts
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Possession and location
+      feedback: The badge shows what is held and the GPS shows where.
+  explanation:
+  - type: paragraph
+    text: Ask what each check tests. A location that decides entry counts as its own factor.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A call center adds a voice check to sign-in. It compares each worker’s speech with a recording
+      made last summer. In the first winter week many workers have heavy colds.
+  stem:
+  - type: paragraph
+    text: What cost is the check likely to bring this week?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Strangers with colds are let in as any worker they name
+      feedback: A cold changes a voice away from its own recording. It does not turn it into another.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Workers are turned away because their voices sound different
+      feedback: A biometric comparison can reject the right person.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The voice check becomes a second knowledge factor
+      feedback: It still tests a personal trait, however it sounds.
+      trap: count-prompts
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The recordings turn into passwords that have to be reset
+      feedback: A recording of a trait is not a secret that the worker remembers.
+  explanation:
+  - type: paragraph
+    text: Biometrics are hard to imitate and the comparison can still be wrong, here against the rightful
+      user.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A bottling hall wants two different kinds of factor at a floor terminal. Workers may not carry
+      cards or phones inside, keep their gloves on there, and the hall is very loud.
+  stem:
+  - type: paragraph
+    text: Which design works for them?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A PIN, then a fingerprint on a reader
+      feedback: Their gloves stay on, so a finger cannot be read.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A PIN, then a tap of an issued badge
+      feedback: Cards may not be carried inside.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A PIN, then a phrase spoken to the terminal
+      feedback: The hall is too loud to compare a voice.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A PIN, then a camera that checks the face
+      feedback: Knowledge and biometric, with nothing to carry, touch or say.
+  explanation:
+  - type: paragraph
+    text: Each constraint removes one second factor. The one left has to be a different kind from the
+      PIN.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s32
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A law office counts its public IP address as a location factor. The offices, the staff canteen
+      and the guest Wi-Fi all go out to the internet through that one address.
+  stem:
+  - type: paragraph
+    text: What does a sign-in that passes this check show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A member of staff was at their own desk
+      feedback: The canteen and guest Wi-Fi share the address.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The person signing in holds an office-issued device
+      feedback: An address says nothing about who owns the device.
+      trap: count-prompts
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: It came through the office’s connection, from someone
+      feedback: That is as far as a shared address can go.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The person signing in typed the right knowledge factor
+      feedback: The address is a separate check from whatever was typed.
+      trap: count-prompts
+  explanation:
+  - type: paragraph
+    text: A shared address can stand for many people. It narrows where, not who.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: At a gym’s front desk, typing a member number opens that member’s record so that classes can
+      be booked. The desk asks for nothing else.
+  stem:
+  - type: paragraph
+    text: What is the desk missing?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A second member number for each person
+      feedback: Another number claimed in the same way proves no more.
+      trap: count-prompts
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A longer member number that is harder to type
+      feedback: Length does not turn a claim into a check.
+      trap: wrong-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A record of which member numbers were typed
+      feedback: A log shows what was claimed, not by whom.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Proof that the person typing is that member
+      feedback: The number claims an identity and nothing tests the claim.
+  explanation:
+  - type: paragraph
+    text: Naming an account says who you claim to be. Authentication asks for evidence.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
