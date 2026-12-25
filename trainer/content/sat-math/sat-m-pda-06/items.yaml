@@ -69,7 +69,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'The mean mass of all the orchard’s apples is plausibly from 176 to 188 grams.'}], feedback: 'The margin belongs to the mean of the whole orchard, 6 grams each way from 182.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The mean mass of the orchard’s apples is plausibly from 176 to 188 grams.'}], feedback: 'The margin belongs to the mean of the whole orchard, 6 grams each way from 182.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'The mass of any one apple in the orchard is plausibly from 176 to 188 grams.'}], trap: wrong-subject, feedback: 'The margin is about the mean. Single apples vary far more than the mean does.'}
         - {id: c, correct: false, content: [{type: paragraph, text: 'The mean mass of the orchard’s apples is exactly 182 grams.'}], trap: exact-value, feedback: '182 grams is the mean of 150 apples. The orchard’s mean may differ, which is why there is a margin.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'The mean mass of the 150 apples weighed is plausibly from 176 to 188 grams.'}], trap: wrong-subject, feedback: 'The mean of the apples weighed is known: it is 182 grams. The margin is about the whole orchard.'}
@@ -95,7 +95,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: 'Surveying a larger random sample of the city’s adults'}], feedback: 'More people chosen at random pin down the city’s percent more closely.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'Surveying a smaller random sample of the city’s adults'}], feedback: 'Fewer people leave more to chance, so the margin grows.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'Asking the same sample more questions about recycling'}], feedback: 'More questions do not add people, and the margin depends on how many were sampled.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Asking the same sample of adults more questions about recycling'}], feedback: 'More questions do not add people, and the margin depends on how many were sampled.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'Surveying any adults who choose to reply to a notice'}], feedback: 'People who choose to reply are not a random sample, so the usual margin does not apply.'}
     explanation:
       - type: paragraph

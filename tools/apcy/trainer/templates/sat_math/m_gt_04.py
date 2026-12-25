@@ -401,37 +401,73 @@ def _arc(rng: Random) -> Draft:
     if key == 1 or key.denominator > 9 or key >= 100:
         raise Reject("a short answer")
     given, wide = _given(rng, r)
+    radians = rng.random() < 0.5
+    turned = _pi(Fraction(angle, 180))
+    measured = rf"\({turned}\) radians" if radians else rf"\({angle}^\circ\)"
     story = (
-        rf"A circle has {given}. An arc of the circle has a central angle of \({angle}^\circ\), "
+        rf"A circle has {given}. An arc of the circle has a central angle of {measured}, "
         r"and the length of the arc is \(k\pi\)."
     )
-    slips = [
-        (
-            Fraction(r * r * angle, 360),
-            "This is the area of the sector, which takes the radius squared.",
-            "circle-measure-mixed",
-        ),
-        (
-            2 * r,
-            "This is the whole circumference. The arc is only a part of it.",
-            "circle-measure-mixed",
-        ),
-        (
-            Fraction(r * angle, 360),
-            "The circumference is 2 pi times the radius, not pi times the radius.",
-            "radius-mixed",
-        ),
-    ]
+    sector = (
+        Fraction(r * r * angle, 360),
+        "This is the area of the sector, which takes the radius squared.",
+        "circle-measure-mixed",
+    )
+    whole = (
+        2 * r,
+        "This is the whole circumference. The arc is only a part of it.",
+        "circle-measure-mixed",
+    )
+    if radians:
+        slips = [
+            (
+                2 * key,
+                "With the angle in radians the arc is the radius times the angle. Nothing else "
+                "is multiplied by 2.",
+                "angle-rule",
+            ),
+            (
+                key / 2,
+                "Half the radius times the angle is not the arc. With the angle in radians the "
+                "arc is the radius times the angle.",
+                "circle-measure-mixed",
+            ),
+            (
+                Fraction(r * angle, 180 * 180),
+                "This divides the radians by 360, which counts degrees. A whole turn is 2 pi "
+                "radians.",
+                "angle-rule",
+            ),
+            sector,
+            whole,
+        ]
+        steps = [
+            paragraph("With the angle in radians, the arc is the radius times the angle:"),
+            math(rf"{r} \cdot {turned} = {_pi(key)}", display=True),
+        ]
+    else:
+        slips = [
+            sector,
+            whole,
+            (
+                Fraction(r * angle, 360),
+                "The circumference is 2 pi times the radius, not pi times the radius.",
+                "radius-mixed",
+            ),
+        ]
+        steps = [
+            paragraph(f"The arc is {angle} out of 360 parts of the circumference:"),
+            math(rf"\frac{{{angle}}}{{360}} \cdot 2\pi \cdot {r} = {_d(key)}\pi", display=True),
+        ]
     if wide:
         slips.insert(0, (2 * key, "The diameter was used where the radius goes.", "radius-mixed"))
+        if radians:
+            del slips[1]  # the same value
     return Draft(
         stem=[paragraph(story), paragraph(r"What is the value of \(k\)?")],
         answer=typed(key, slips),
-        explanation=[
-            paragraph(f"The arc is {angle} out of 360 parts of the circumference:"),
-            math(rf"\frac{{{angle}}}{{360}} \cdot 2\pi \cdot {r} = {_d(key)}\pi", display=True),
-        ],
-        identity=f"arc {r} {angle} {wide}",
+        explanation=steps,
+        identity=f"arc {r} {angle} {wide} {radians}",
     )
 
 
@@ -675,13 +711,23 @@ def _solve_degrees(story: str, question: str) -> Fraction:
 def _solve_part(story: str, question: str) -> Fraction:
     if question != r"What is the value of \(k\)?":
         raise ValueError("another question")
-    kind, size, noun, angle, thing = _match(
+    found = _match(
         r"A circle has (radius|diameter) N\. (An arc|A sector) of the circle has a central angle "
-        r"of \\\(N\^\\circ\\\), and the (length|area) of the (?:arc|sector) is \\\(k\\pi\\\)\.",
+        r"of (\\\(N\^\\circ\\\)|\\\([^()]+\\\) radians), and the (length|area) of the "
+        r"(?:arc|sector) is \\\(k\\pi\\\)\.",
         story,
-    ).groups()
+    )
+    kind, size, noun = found[1], found[2], found[3]
+    angle, thing = found.groups()[3], found.groups()[-1]
     radius = int(size) / (2 if kind == "diameter" else 1)
-    theta = _m.radians(int(angle))
+    if degrees := re.fullmatch(r"\\\((\d+)\^\\circ\\\)", angle):
+        theta = _m.radians(int(degrees[1]))
+    else:
+        turned = re.fullmatch(r"\\\((?:\\frac\{(\d*)\\pi\}\{(\d+)\}|(\d*)\\pi)\\\) radians", angle)
+        if not turned:
+            raise ValueError(f"unknown angle: {angle!r}")
+        top, under, bare = turned.groups()
+        theta = _m.pi * (int(top or 1) / int(under) if under else int(bare or 1))
     if (noun, thing) == ("An arc", "length"):
         return exact(radius * theta / _m.pi)
     if (noun, thing) == ("A sector", "area"):

@@ -140,7 +140,7 @@ TRENDS = (
         "height, in centimeters,",
     ),
     (
-        "The table shows the mass of a puppy in several weeks.",
+        "The table shows the mass of a calf in several weeks.",
         "Week",
         "Mass (kg)",
         "week",
@@ -162,12 +162,21 @@ TRENDS = (
     ),
 )
 
+# For each table, by its second column: the rates it could have, and the lowest and highest start.
+RATES = {
+    "Height (cm)": ((2, 3, 4, 5), (3, 30)),
+    "Mass (kg)": ((4, 5, 6, 7), (30, 45)),
+    "Depth (cm)": ((3, 4, 5, 6, 7, 8), (5, 40)),
+    "Cost ($)": ((8, 9, 12, 15, 18), (10, 40)),
+}
+
 
 def _table_rate(rng: Random) -> Draft:
     text, x_name, y_name, unit, quantity = rng.choice(TRENDS)
     step = rng.choice((2, 3, 4, 5))
-    rate = rng.choice((2, 3, 4, 5, 6, 7, 8, 12))
-    start = rng.randint(3, 40)
+    rates, (low, high) = RATES[y_name]
+    rate = rng.choice(rates)
+    start = rng.randint(low, high)
     first = rng.choice((0, 0, 2, 4))
     rows = [(first + i * step, start + rate * (first + i * step)) for i in range(4)]
     if start == rate:
@@ -212,29 +221,29 @@ def _table_rate(rng: Random) -> Draft:
 # -- t1, medium: the kind of model, and the equation, that fit a table ----------------
 
 
-def _table_values(rng: Random, shape: str, way: str) -> tuple:
-    up = way == "increasing"
-    if shape == "linear":
-        step = rng.randint(3, 40)
-        start = rng.randint(4, 60) if up else rng.randint(3 * step + 5, 3 * step + 90)
-        values = [start + (step if up else -step) * x for x in range(4)]
-        return values, start, Fraction(step if up else -step)
-    factor = rng.choice((Fraction(2), Fraction(3), Fraction(3, 2)) if up
-                        else (Fraction(1, 2), Fraction(1, 4), Fraction(3, 4)))  # fmt: skip
-    start = rng.randint(2, 9) * factor.denominator**3
-    values = [start * factor**x for x in range(4)]
-    if any(v.denominator != 1 for v in values):
-        raise Reject("whole numbers")
-    return [int(v) for v in values], start, factor
-
-
 def _four_rows(values) -> dict:
     return table(["\\(x\\)", "\\(y\\)"], [[str(x), _n(v)] for x, v in enumerate(values)])
 
 
+# Factors near 1, so that two rows look much like a line's.
+NEAR = {
+    "increasing": (Fraction(11, 10), Fraction(6, 5)),
+    "decreasing": (Fraction(9, 10), Fraction(4, 5)),
+}
+
+
 def _table_kind(rng: Random) -> Draft:
+    # A line and a power from the same start with the same first step: the third row decides.
     shape, way = rng.choice(KINDS)
-    values, _, change = _table_values(rng, shape, way)
+    factor = rng.choice(NEAR[way])
+    start = rng.randint(1, 8) * factor.denominator**3
+    step = int(start * (factor - 1))
+    if shape == "linear":
+        values = [start + step * x for x in range(4)]
+    else:
+        values = [int(start * factor**x) for x in range(4)]
+    gaps = [_n(abs(b - a)) for a, b in zip(values, values[1:], strict=False)]
+    listed = f"{gaps[0]}, {gaps[1]} and {gaps[2]}"
     story = "The table shows four values of a quantity \\(y\\) at equal steps of \\(x\\)."
     question = "Which kind of function fits these values?"
 
@@ -242,29 +251,32 @@ def _table_kind(rng: Random) -> Draft:
         parts = []
         if s != shape:
             parts.append(
-                f"Each value differs from the one before by the same amount, {abs(change)}."
+                f"The first two rows could fit either kind. Every difference is {gaps[0]}, so "
+                "the same amount is added or taken away each time."
                 if shape == "linear"
-                else "The differences change from row to row, but each value is the one before "
-                "times the same number."
+                else f"The first two rows could fit either kind. The differences are {listed}, "
+                "so they are not equal."
             )
         if w != way:
             parts.append(f"The values {'rise' if way == 'increasing' else 'fall'}.")
         return " ".join(parts)
 
     key, wrong = _kind_options(shape, way, note)
-    how = (
-        f"each step {'adds' if change > 0 else 'takes away'} {_d(abs(change))}"
-        if shape == "linear"
-        else f"each step multiplies by {_d(change)}"
-    )
+    if shape == "linear":
+        how = f"The differences are {listed}: they are equal"
+    else:
+        how = (
+            f"The differences are {listed}, which are not equal, and each value is "
+            f"{_d(factor)} times the one before"
+        )
     return Draft(
         stem=[paragraph(story), _four_rows(values), paragraph(question)],
         answer=distract.choices(
             key,
             wrong,
-            why="Check the difference and then the ratio of neighboring values.",
+            why="Check every difference, and then the ratios of neighboring values.",
         ),
-        explanation=[paragraph(f"Here {how}, so the function is {key[0].lower()}{key[1:]}.")],
+        explanation=[paragraph(f"{how}. So the function is {key[0].lower()}{key[1:]}.")],
         identity=f"kind {values}",
     )
 
@@ -531,12 +543,12 @@ MODELS = (
         True,
     ),
     (
-        "The equation \\(C = {b} + {m}n\\) models the cost \\(C\\), in dollars, of an order of "
-        "\\(n\\) printed shirts.",
+        "The equation \\(C = {b} + {m}n\\) models the cost \\(C\\), in dollars, of renting a "
+        "kayak for \\(n\\) hours.",
         "C",
         "n",
         "cost, in dollars,",
-        "for how many shirts",
+        "for how many hours",
         True,
     ),
     (
@@ -551,11 +563,21 @@ MODELS = (
 )
 
 
+# For each model, by its output letter: the rates it could have, and the lowest and highest
+# start (of a falling model, the number of steps it could last).
+RANGES = {
+    "h": ((2, 3, 4, 5, 6, 7, 8), (5, 40)),
+    "C": ((8, 10, 12, 15, 18), (10, 40)),
+    "V": ((3, 4, 6, 8, 12, 15, 18, 25), (16, 40)),
+}
+
+
 def _model(rng: Random) -> tuple:
     row = rng.choice(MODELS)
     rises = row[5]
-    slope = rng.choice((3, 4, 6, 8, 12, 15, 18, 25))
-    base = rng.randint(12, 90) if rises else slope * rng.randint(16, 40)
+    rates, (low, high) = RANGES[row[1]]
+    slope = rng.choice(rates)
+    base = rng.randint(low, high) * (1 if rises else slope)
     at = rng.randint(3, 12)
     value = base + slope * at if rises else base - slope * at
     return row, row[0].format(b=base, m=slope), base, slope, at, value

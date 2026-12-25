@@ -221,7 +221,7 @@ def _ratio(rng: Random) -> Draft:
             ]
         else:
             key = second
-            question = "How many are there of the other kind?"
+            question = f"How many {two} are in the {place}?"
             slips += [
                 (total, f"This counts all the {both}, both kinds.", "part-not-whole"),
                 (
@@ -687,7 +687,7 @@ def _one_fact(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(f"{text.format(f'{_n(given)} {unit}')} (1 {big} = {f:,} {small})"),
-            paragraph("What is this measurement in the other unit?"),
+            paragraph(f"What is this measurement in {goal}?"),
         ],
         answer=typed(key, slips, minimum=1),
         explanation=[
@@ -742,7 +742,7 @@ def _per_unit(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(f"{text.format(f'{given:,}', one)} (1 {big} = {f} {smalls})"),
-            paragraph("What is this rate in the other unit?"),
+            paragraph(f"What is this rate in {counted} per {goal}?"),
         ],
         answer=typed(key, slips, minimum=1),
         explanation=[
@@ -937,7 +937,7 @@ def _powers(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(f"{text} {_n(given)} {unit}. (1 {big} = {f} {smalls})"),
-            paragraph(f"What is this {measure} in the other unit?"),
+            paragraph(f"What is this {measure} in {word} {smalls if down else bigs}?"),
         ],
         answer=typed(key, slips),
         explanation=[
@@ -1236,7 +1236,8 @@ def _solve_ratio(story: str, question: str) -> Fraction:
         "How many are there in the two groups together?": first + second,
     }
     if what != together:
-        answers["How many are there of the other kind?"] = second if what == one else first
+        other = two if what == one else one
+        answers[f"How many {other} are in the {place}?"] = second if what == one else first
     return Fraction(answers[question])
 
 
@@ -1495,21 +1496,27 @@ def solve_units(q: Printed):
     story, question = q.stem[0]["text"], plain_text(q.stem[-1:])
     text, facts = _split_facts(story)
     size = _sizes(facts)
-    if question == "What is this rate in the other unit?":
-        given, one = _match(
+    if found := re.fullmatch(r"What is this rate in ([a-z]+) per ([a-z]+)\?", question):
+        given, counted, one = _match(
             r"(?:Ribbon costs|Cider costs|Copper wire has a mass of|A tap drips) N "
-            r"(?:dollars|grams|milliliters) per ([a-z]+)\.",
+            r"(dollars|grams|milliliters) per ([a-z]+)\.",
             text,
         ).groups()
-        (goal,) = [name for name in _named(facts) if size[name] != size[one]]
+        wanted, goal = found.groups()
+        _alike(facts, (one, goal))
+        if wanted != counted or size[goal] == size[one]:
+            raise ValueError("another rate")
         return _f(given) * size[goal] / size[one]
     if question == "Which expression gives the rate in the units wanted?":
         return _solve_express(text, facts)
-    if question == "What is this measurement in the other unit?":
+    if found := re.fullmatch(r"What is this measurement in ([a-z]+)\?", question):
         given, unit = _match(
             r"A [a-z ]+? (?:is|has a mass of|weighs|holds) N ([a-z]+)(?: of cider| long)?\.", text
         ).groups()
-        (other,) = [name for name in _named(facts) if size[name] != size[unit]]
+        other = found[1]
+        _alike(facts, (unit, other))
+        if size[other] == size[unit]:
+            raise ValueError("the same unit")
         return _f(given) * size[unit] / size[other]
     if found := re.fullmatch(r"What is this speed in ([a-z]+) per ([a-z]+)\?", question):
         given, length, time = _match(r"A [a-z]+ moves at N ([a-z]+) per ([a-z]+)\.", text).groups()
@@ -1521,13 +1528,16 @@ def solve_units(q: Printed):
         goal, per = found.groups()
         _alike(facts, (volume, goal), (time, per))
         return _f(given) * size[volume] / size[time] * size[per] / size[goal]
-    if found := re.fullmatch(r"What is this (area|volume) in the other unit\?", question):
+    if found := re.fullmatch(r"What is this (area|volume) in (square|cubic) ([a-z]+)\?", question):
         word, power = {"area": ("square", 2), "volume": ("cubic", 3)}[found[1]]
         article = {"area": "an", "volume": "a"}[found[1]]
         given, unit = _match(
             rf"A [a-z ]+ has {article} {found[1]} of N {word} ([a-z]+)\.", text
         ).groups()
-        (other,) = [name for name in _named(facts) if size[name] != size[unit]]
+        other = found[3]
+        _alike(facts, (unit, other))
+        if found[2] != word or size[other] == size[unit]:
+            raise ValueError("another unit asked")
         return _f(given) * size[unit] ** power / size[other] ** power
     if found := re.fullmatch(
         r"What is the cost, in dollars, of the (carpet|tile) that covers the (floor|wall) "

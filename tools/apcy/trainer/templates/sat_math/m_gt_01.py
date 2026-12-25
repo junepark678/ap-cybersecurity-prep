@@ -389,10 +389,21 @@ def draw_flat(rng: Random, level: str) -> Draft:
 # -- t2, easy: a box or a cylinder ---------------------------------------------------
 
 
+# Each thing in its own unit, with the lengths, widths and heights it could have.
+BOXES = {
+    "fish tank": ("inches", (16, 48), (8, 18), (10, 24)),
+    "shipping carton": ("centimeters", (20, 40), (15, 30), (10, 25)),
+    "planter": ("inches", (12, 36), (6, 12), (6, 14)),
+    "drawer": ("inches", (14, 30), (10, 18), (3, 9)),
+}
+
+
 def _box(rng: Random) -> Draft:
-    thing = rng.choice(("fish tank", "shipping carton", "planter", "drawer"))
-    unit = rng.choice(("inches", "centimeters"))
-    a, b, c = rng.randint(4, 30), rng.randint(3, 20), rng.randint(3, 16)
+    thing = rng.choice(tuple(BOXES))
+    unit, long, wide, high = BOXES[thing]
+    a, b, c = rng.randint(*long), rng.randint(*wide), rng.randint(*high)
+    if b > a:
+        raise Reject("a length at least the width")
     story = (
         f"A {thing} shaped like a rectangular box is {a} {unit} long, {b} {unit} wide, and {c} "
         f"{unit} high."
@@ -420,10 +431,18 @@ def _box(rng: Random) -> Draft:
     )
 
 
+CANS = {
+    "can": ("centimeters", (3, 6), (8, 18)),
+    "grain silo": ("feet", (6, 15), (20, 60)),
+    "vase": ("centimeters", (4, 9), (18, 40)),
+    "drum": ("inches", (9, 12), (20, 36)),
+}
+
+
 def _cylinder(rng: Random) -> Draft:
-    thing = rng.choice(("can", "grain silo", "vase", "drum"))
-    unit = rng.choice(("inches", "centimeters", "feet"))
-    r, h = rng.randint(2, 9), rng.randint(3, 20)
+    thing = rng.choice(tuple(CANS))
+    unit, radii, heights = CANS[thing]
+    r, h = rng.randint(*radii), rng.randint(*heights)
     wide = rng.random() < 0.5
     given = f"a diameter of {2 * r}" if wide else f"a radius of {r}"
     story = (
@@ -490,7 +509,8 @@ def _edge(rng: Random) -> Draft:
         ]
         ident = f"cube {s}"
     else:
-        a, b, c = rng.randint(4, 12), rng.randint(3, 9), rng.randint(2, 15)
+        a = rng.randint(4, 12)
+        b, c = rng.randint(3, min(a, 9)), rng.randint(2, 15)
         total = 2 * (a * b + a * c + b * c)
         unit = rng.choice(("inches", "centimeters"))
         story = (
@@ -612,11 +632,18 @@ MEASURES = (
 )
 
 
+ROUND = {
+    "pipe": ("inches", (3, 9), (24, 96)),
+    "storage tank": ("feet", (4, 9), (8, 20)),
+    "post": ("inches", (3, 6), (36, 96)),
+    "tin": ("centimeters", (3, 9), (5, 20)),
+}
+
+
 def _which_expression(rng: Random) -> Draft:
-    thing = rng.choice(("pipe", "storage tank", "post", "tin"))
-    unit = rng.choice(("inches", "centimeters", "feet"))
-    r = rng.randint(3, 9)
-    h = rng.randint(3, 20)
+    thing = rng.choice(tuple(ROUND))
+    unit, radii, heights = ROUND[thing]
+    r, h = rng.randint(*radii), rng.randint(*heights)
     if h in (r, 2) or 2 * h == r:
         raise Reject("lengths that differ")
     wanted = rng.choice(MEASURES)
@@ -737,7 +764,7 @@ def _packed(rng: Random) -> Draft:
     sides = [edge * rng.randint(2, 6) + rng.randint(0, edge - 1) for _ in range(3)]
     if sum(1 for s in sides if s % edge) < 2:
         raise Reject("some space left over")
-    a, b, c = sides
+    a, b, c = max(sides[:2]), min(sides[:2]), sides[2]
     key = (a // edge) * (b // edge) * (c // edge)
     ratio = a * b * c // edge**3
     if ratio == key or key >= 1000:

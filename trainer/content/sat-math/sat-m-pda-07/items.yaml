@@ -98,9 +98,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'Among adults of the county, more coffee goes with less sleep, but no cause is shown.'}], feedback: 'The sample was random, so the link holds for the county. Nobody was told how much coffee to drink.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Among the county’s adults, more coffee goes with less sleep; no cause is shown.'}], feedback: 'The sample was random, so the link holds for the county. Nobody was told how much coffee to drink.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'Among adults of the county, drinking more coffee is what makes people sleep less.'}], trap: cause-claimed, feedback: 'People chose their own coffee. Those who sleep little may drink more because they are tired.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'Among adults everywhere, drinking more coffee goes with getting less sleep each night.'}], trap: overgeneralized, feedback: 'Only adults of this county could be picked.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Among adults everywhere, not only in this county, more coffee goes with less sleep each night.'}], trap: overgeneralized, feedback: 'Only adults of this county could be picked.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'The link between coffee and sleep holds only for the 900 adults who were asked.'}], trap: randomness-mixed, feedback: 'A random sample can speak for the group it came from.'}
     explanation:
       - {type: paragraph, text: 'Random selection lets the link apply to the county. Without random assignment, no cause is shown.'}
@@ -119,9 +119,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'Among the students compared, being in the club goes with higher grades.'}], feedback: 'Students chose for themselves and were not picked at random, so only the link among them is shown.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Among these 90 students, being in the club goes with higher grades.'}], feedback: 'Students chose for themselves and were not picked at random, so only the link among them is shown.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'Joining the club raises the grades of the students at the school.'}], trap: cause-claimed, feedback: 'Students who join may already study more. No chance assigned them to the club.'}
-        - {id: c, correct: false, content: [{type: paragraph, text: 'Being in the club goes with higher grades for all students at the school.'}], trap: overgeneralized, feedback: 'The 90 students were not a random sample of the school.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Being in the club goes with higher grades for every student who attends the school.'}], trap: overgeneralized, feedback: 'The 90 students were not a random sample of the school.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'Joining the club raised the grades of these 45 members.'}], trap: cause-claimed, feedback: 'Even for these students, their own choice to join may explain the difference.'}
     explanation:
       - {type: paragraph, text: 'With no random selection and no random assignment, the study shows a link among the students compared.'}
@@ -266,7 +266,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'Among adults of the country, more screen time goes with more frequent eye strain.'}], feedback: 'A random sample carries the link to the country’s adults. It says nothing about cause.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'For the country’s adults, more screen time goes with more frequent eye strain.'}], feedback: 'A random sample carries the link to the country’s adults. It says nothing about cause.'}
         - {id: b, correct: false, content: [{type: paragraph, text: 'Because the sample is so large, screen time must be the cause of the eye strain.'}], trap: size-fixes, feedback: 'A large sample makes the link more precise. It does not turn a survey into an experiment.'}
         - {id: c, correct: false, content: [{type: paragraph, text: 'Cutting screen time would reduce eye strain for adults of the country.'}], trap: cause-claimed, feedback: 'This is a claim of cause, and nobody’s screen time was assigned.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'The link cannot be applied to adults who were not asked.'}], trap: randomness-mixed, feedback: 'A random sample is meant to speak for those not asked.'}
