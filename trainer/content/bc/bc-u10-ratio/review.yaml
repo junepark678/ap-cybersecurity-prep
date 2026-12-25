@@ -1,0 +1,167 @@
+schema_version: 1
+skill: bc-u10-ratio
+reviews:
+- item: bc-u10-ratio-s01
+  rev: 1
+  hash: f11c909bd91a7aaab4c1d9dbf70e3dee1970fad361765ba468c2fd18d6a424ff
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; ratio limit is below 1, so absolute convergence follows; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-s03
+  rev: 1
+  hash: 998bab535b3be2e1e808ba80aa17b27da1f781e519a4454ad3e9254d4f91dc68
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: hard; the squared terms give ratio limit k/9, so k must be 1 through 8; asks for the count
+    of positive integers.'
+  ruling: null
+- item: bc-u10-ratio-t1e-014
+  rev: 1
+  hash: 3e877953650cfc17a57aa174b168c7d3fa83880ac6a66113e397d5d7c3a1a2bf
+  author: sonnet-5.6
+  solver: luna
+  given: 1/6
+  agrees: true
+  note: 'level: medium; adjacent linear factors tend to ratio 1 while the exponential denominator contributes
+    1/6; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t1e-021
+  rev: 1
+  hash: 0bed9319c325327c9f110b123b91458becfe56839fa4769b9a9a625c813fb6bb
+  author: sonnet-5.6
+  solver: luna
+  given: 3/2
+  agrees: true
+  note: 'level: medium; the factor 3/2 remains and (n+2)/(n+3) tends to 1; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t1h-038
+  rev: 1
+  hash: 2e31e362b34ad16b13bd57ddf61cedbecbb4d780cd86a755f03d993195943dfe
+  author: sonnet-5.6
+  solver: luna
+  given: '26'
+  agrees: true
+  note: 'level: hard; factorial ratio tends to k/27, and convergence needs a limit strictly below 1; no
+    unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t1h-022
+  rev: 1
+  hash: 3e4d7df3cb69c792f4d85efd05b21e08e2f8ae6bb08af337e86ea212cc68290e
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; the ratio behaves as 256 n^(4-k)/547, so k=4 is the first integer giving a limit
+    below 1; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t1m-036
+  rev: 1
+  hash: 3d2629e099880dbd082ff9bbbd2c11e11c2b83af49fca940523f754e39315745
+  author: sonnet-5.6
+  solver: luna
+  given: 27/56
+  agrees: true
+  note: 'level: medium; the factorial factors leave 27/4 and the exponential contributes division by 14;
+    no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t1m-005
+  rev: 1
+  hash: 948c899c61270119a56264a2357af9e1ea6392e81b2a86e965ff53f7b13e52c6
+  author: sonnet-5.6
+  solver: luna
+  given: 4/5
+  agrees: true
+  note: 'level: medium; the central binomial coefficient ratio tends to 4 and the denominator contributes
+    5; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2e-006
+  rev: 1
+  hash: 2a3ac3e66dc9a1e50c6d495bedb31951e562dd816f61a8ebeef494417b00eabb
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; shifting n gives factorial ratio n+2 and exponential ratio 1/9; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2e-032
+  rev: 1
+  hash: 64ee8241a350443cf54191b4e7502916e8bbdd48ac07ee99ba3d229c44a0f728
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; adjacent terms have ratio tending to 1/2, which is below 1; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2h-025
+  rev: 1
+  hash: e7514961363aaeb504d63f2bfccce9bbf85e34bab416896bf2830061271eacc7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; in A the factorial and exponential factors cancel to ratio limit 1, so the ratio
+    test is inconclusive; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2h-010
+  rev: 1
+  hash: 444d1bb16a2ca80f471541eaf4d3e09138942ca79e43ab272e36695221170e21
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the ratio limit is 1/(2c), which is below 1 exactly when c>1/2; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2h-013
+  rev: 1
+  hash: 2ef5586af2b9924c22235f78d56c4e800b9eff870bc84c7d805425f1c9655d3f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; ratio limit is c/2, so the test proves divergence for c>2; at c=2 it cannot decide,
+    as the wording specifies.'
+  ruling: null
+- item: bc-u10-ratio-t2m-023
+  rev: 1
+  hash: 099cd1d61c2c0335a412f25c9a3a22a1fd1c6ff2cfacfef3698f4cdcec1ae71a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; D has ratio limit 4/5, while A has limit 1 and B and C exceed 1; no unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2m-004
+  rev: 1
+  hash: af6385ff17fe5cead95d30f493ecac26d6723cf6ef13d8577098132619d47748
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; C has ratio limit 4, which is above 1, while D tends to 0 and A and B to 1; no
+    unclear wording.'
+  ruling: null
+- item: bc-u10-ratio-t2m-003
+  rev: 1
+  hash: 32514e791276a311a0d84f3cdd753be0958b978b0a4c801f5364137fa3c0dfdb
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; shifting the factorial by two factors gives denominator (2n+7)(2n+8); no unclear
+    wording.'
+  ruling: null
+- item: bc-u10-ratio-t2m-017
+  rev: 1
+  hash: ded247e170f77d95bf77f1f7b8e54632aadb4d2054aa14406ff13486b04932f9
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the recurrence ratio tends to 4/3, which exceeds 1 and proves divergence; positive
+    terms meet the ratio test condition.'
+  ruling: null
