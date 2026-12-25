@@ -100,3 +100,271 @@ reviews:
   note: 'level: medium; changing to a password known only to the remaining two makes future shared-key
     files inaccessible to the departed center; no unclear wording or missing fact.'
   ruling: null
+- item: cy-5-3-s13
+  rev: 1
+  hash: a3790554f58a07b52e8cfe7508cb93f04b5204c690b1bfb17ceee40614588134
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; AES-256 has the largest listed key size and keyspace; no issue.'
+  ruling: null
+- item: cy-5-3-s14
+  rev: 1
+  hash: 66ba3d70c61c46d45926081ec8c85057bf4fef4467fc3daacd8ff275fc13eb72
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; t remains readable and q is decrypted from f with the same password; f is ciphertext.'
+  ruling: null
+- item: cy-5-3-s15
+  rev: 1
+  hash: ac4c4d40f9dcbc56ae322c281b6a85b203821d8ca51328700753f8555b5cbdc5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the minutes require AES-192 encryption; no issue.'
+  ruling: null
+- item: cy-5-3-s17
+  rev: 1
+  hash: 7634e51c1d6d76b89fab1996241fb430bb6c2f1d1a13d276751bf8debe9fef0a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; only menu displays unreadable bytes in the text editor; no issue.'
+  ruling: null
+- item: cy-5-3-s18
+  rev: 1
+  hash: edbc6b3ee89ca4f50cb8f6053848ecfc8556e2ada122b378b321add73dbf88aa
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the traveler’s own phone makes no shared copy; no issue.'
+  ruling: null
+- item: cy-5-3-s22
+  rev: 1
+  hash: 74ec909b12a8c8691f6d12dabf1722f7a53987f9aae24852be2c4434205dfe96
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; reading requires both the file and the symmetric key, held by auditor and backup
+    service; no issue.'
+  ruling: null
+- item: cy-5-3-s23
+  rev: 1
+  hash: 2cbe1789aeb8d2ac47442bdfdbed4f3e5396403a821485af8d3cde3683efa8c3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; AES is a block cipher with 16-byte blocks, independent of video size; a suitable
+    mode can support streaming.'
+  ruling: null
+- item: cy-5-3-s25
+  rev: 1
+  hash: 5c94e14535062900bcac82762a72d1c8ab63426f641576fb1c35c96b50f41c85
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; command 1 encrypts the ledger and its output can be decrypted with the key; no issue.'
+  ruling: null
+- item: cy-5-3-s27
+  rev: 1
+  hash: cce3cb8cff08e626baef0c757b1ac2b01b509996d2f7728696a9c85568c6d5d9
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; f1 remains a readable source file after the encrypted copy is made; no issue.'
+  ruling: null
+- item: cy-5-3-s29
+  rev: 1
+  hash: 49f4c261376ddb8a730c8ad12ef8e30235ca5a0b544f36e41cd31a01ded431a3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the administrator can bypass permissions but cannot decrypt the encrypted files
+    whose passwords only the counselor knows.'
+  ruling: null
+- item: cy-5-3-s31
+  rev: 1
+  hash: 460804ad19b4d2343be2afff42ff32cc28f565865aa2a34a3124dd43220f4aac
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the May printout can restore some older member-list information; no issue.'
+  ruling: null
+- item: cy-5-3-s32
+  rev: 1
+  hash: 26740aeecb5db26e11c26fa342052d1ef94fe1339bcc69c4194d585f440c4ea5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; command 1 exposes the encryption password in scrollback, letting the next user
+    decrypt that file; no issue.'
+  ruling: null
+- item: cy-5-3-s33
+  rev: 1
+  hash: 6aa0617b6a6398ab670091153a78e3040983d6f15980f62fc80f561b83f5e36f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; Rao and Dale share Kite4, so Dale can decrypt Rao’s report; no issue.'
+  ruling: null
+- item: cy-5-3-s37
+  rev: 1
+  hash: 23738e040ceb8fcc855f8132445f4c0dd57ee949dc3e60ac1c1a391a19e73b62
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the 02:00 decrypt operation writes payroll plaintext to tmp7; no issue.'
+  ruling: null
+- item: cy-5-3-s39
+  rev: 1
+  hash: c23b3f3cce20774018e9844c2722f7ca4f9efe724f1dddbcb420ad342b0c91db
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the shown -e command encrypts report-aes again; the stem says the goal is to recover
+    the report, which would require -d.'
+  ruling: null
+- item: cy-5-3-s40
+  rev: 1
+  hash: 56995de6c65a4d0f01f53a63a4e071b1da5b4fbff10ba6e3f7322928cb873af7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; only offer 4 encrypts before upload and keeps the key with the law firm; no issue.'
+  ruling: null
+- item: cy-5-3-s41
+  rev: 1
+  hash: f2c79bd02b72010826daec1c99d2520cd7405f64f75f34359632cd420707800d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; -e encrypts claims-new and overwrites the existing claims-aes; no issue.'
+  ruling: null
+- item: cy-5-3-s43
+  rev: 1
+  hash: 1c2486fbb004dd42fae9e43264adacc530612d5013af9abe4a188610dc45254e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; two nested encryptions require the principal’s and deputy’s passwords to recover
+    the papers; no issue.'
+  ruling: null
+- item: cy-5-3-s12
+  rev: 1
+  hash: bb6fc2457b60fc749cf108fcd1637f87002a5e88ff67f448ab968d92c5aa90d7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; related keys are a key pair.'
+  ruling: null
+- item: cy-5-3-s16
+  rev: 1
+  hash: 6517f0f4a5cc7d85be940f7ea453401f6e0e4cdde7fa31041f809c48129e48ed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the van laptop drive stores data at rest.'
+  ruling: null
+- item: cy-5-3-s21
+  rev: 1
+  hash: 3bf22ce45b4a09afd4b53c8b9ed7f70267d68d404c12190c73d0ad5c9875afb5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; one secret symmetric key supports private encrypt/decrypt by the diarist.'
+  ruling: null
+- item: cy-5-3-s26
+  rev: 1
+  hash: cc3f7f56d38d06c466e7a0d1d6d31cc4f1072483ae57898c1289307b0d3d1137
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; AES-256 uses more rounds than AES-128, increasing per-block work.'
+  ruling: null
+- item: cy-5-3-s28
+  rev: 1
+  hash: bc9251332517c78c9f19f6abe9dc8c962f6c1081c735a4fbcb38c2f1987c3ee4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; matching digest addresses transfer integrity, leaving password/cipher parameters
+    to check.'
+  ruling: null
+- item: cy-5-3-s30
+  rev: 1
+  hash: d89cfeab551fbb342c4dbfd6c5cfe790815e59cddf0cf750ba0d1a140967d56c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the filename reveals the topic even when contents are encrypted.'
+  ruling: null
+- item: cy-5-3-s34
+  rev: 1
+  hash: 5d73e1e9053bb271c12aef8cc679ac893cb5d6d39271cff7069b065fcfa6a365
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; write access can let an intruder corrupt or delete ciphertext.'
+  ruling: null
+- item: cy-5-3-s36
+  rev: 1
+  hash: 0f5cd6a8012315a4d29fea66ea11b3f6c133c41cb0c0ec1a9f91f556052c5b4a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; deleting the original before verifying successful recovery risks losing the list.'
+  ruling: null
+- item: cy-5-3-s38
+  rev: 1
+  hash: f8aa8b790b98b2e823ede3fb2dfe20ab17d5e798c11ca8c6cd652b88108ab691
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; encryption uses -pbkdf2 but decryption omits it, changing password-based key derivation.'
+  ruling: null
+- item: cy-5-3-s42
+  rev: 1
+  hash: 7a02d1879ba745b71104aa81170987fedc9163e97208fa2350101e16e136efc3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; encrypt, send, share password separately, then decrypt.'
+  ruling: null
+- item: cy-5-3-s44
+  rev: 1
+  hash: 141e2bbf866d2a61a8a5b8ee330258302416c3df9b6e01ce5c90c825124ac8c2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the nightly program cannot read password-encrypted data without its secret.'
+  ruling: null

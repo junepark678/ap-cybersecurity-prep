@@ -23,6 +23,99 @@ worked:
         why: "Nothing here shows either; the program’s error record would be the next thing to read."
     answer:
       - {type: paragraph, text: "A likely buffer overflow attempt at 14:02 that appears to have crashed the service. No evidence yet of code running or data taken."}
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "The minutes file has vanished from a tenants’ association’s shared folder. Which record can name the account that removed it, and when?"}
+      - {type: paragraph, text: "1. The list of SHA-256 digests."}
+      - {type: paragraph, text: "2. The file server’s audit log."}
+      - {type: paragraph, text: "3. A decoy file kept in the same folder."}
+      - {type: paragraph, text: "4. The newest backup of the folder."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Say what is asked: who did something, and when."}
+        why: "That is accounting, which works from recorded actions."
+      - do:
+          - {type: paragraph, text: "Ask what each of the other three holds."}
+        why: "A digest and a backup hold contents. A decoy reports what happens to the decoy."
+    answer:
+      - {type: paragraph, text: "The audit log, if it was set to record deletions."}
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A school runs a spare server dressed up as a records server, with invented data on it. Nothing is meant to connect to it. At 12:30 it logs a sign-in attempt from a library PC. Which statement fits?"}
+      - {type: paragraph, text: "1. Whoever sat at that PC is an attacker."}
+      - {type: paragraph, text: "2. Student records have left the school."}
+      - {type: paragraph, text: "3. Something on that PC tried the server, so look into it now."}
+      - {type: paragraph, text: "4. It can be ignored, as the data there is invented."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Recognize the server as a decoy system, a honeypot."}
+        why: "No ordinary work leads there, so any visit is worth a look, however little it holds."
+      - do:
+          - {type: paragraph, text: "Ask what the entry names."}
+        why: "It names a PC and a time. A person, a program or malware could have sent the attempt."
+      - do:
+          - {type: paragraph, text: "Ask what it says about the real records."}
+        why: "Nothing. The server that was tried holds invented data."
+    answer:
+      - {type: paragraph, text: "Something on the library PC tried the decoy. Check that PC now, without naming a culprit."}
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A volunteer downloads a label printer driver. The maker’s site lists a SHA-256 digest beginning 9f27. The download’s SHA-256 digest begins 3c81. What comes next?"}
+      - {type: paragraph, text: "1. Run it, and watch the computer for a day."}
+      - {type: paragraph, text: "2. Run it if the file size matches the site."}
+      - {type: paragraph, text: "3. Record 3c81 as the value to expect."}
+      - {type: paragraph, text: "4. Hold it back, download it again and compare again."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Check that both values use the same algorithm."}
+        why: "Both are SHA-256, so they can be compared."
+      - do:
+          - {type: paragraph, text: "Read the mismatch."}
+        why: "The file is not the one the maker listed. It may be damaged or replaced, and the digest cannot say which."
+      - do:
+          - {type: paragraph, text: "Do the check before anything runs."}
+        why: "Watching afterwards, or matching the size, does nothing to keep a changed program from running."
+    answer:
+      - {type: paragraph, text: "Do not run it. Download it again from the maker and compare, and report it if it still differs."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A file server’s audit log records writes made through the shared folder, and nothing else. It shows no write to prices.csv since Monday. The file’s nightly digest matched on Tuesday and differed on Wednesday. Which reading fits?"}
+      - {type: paragraph, text: "1. The file changed by a route the log does not record."}
+      - {type: paragraph, text: "2. The file did not change, as the log holds no write."}
+      - {type: paragraph, text: "3. The digest tool is broken, as the two records clash."}
+      - {type: paragraph, text: "4. An intruder changed it, as an honest write gets logged."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Say what each source measures."}
+        why: "The digest measures the contents. The log records one way of changing them."
+      - do:
+          - {type: paragraph, text: "Ask what the log leaves out."}
+        why: "A program running on the server can write to the file without going through the shared folder."
+      - do:
+          - {type: paragraph, text: "Keep the open question open."}
+        why: "Neither record says who made the change or whether it was approved."
+    answer:
+      - {type: paragraph, text: "The contents changed by some other route. Find what else can write to the file, and check for an approved job."}
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A live alert fires when one account opens more than 50 files in a minute. A weekly report lists each account’s daily total. An intruder with a stolen account opens 40 files a minute for three hours. What happens?"}
+      - {type: paragraph, text: "1. The alert fires once the running total passes 50."}
+      - {type: paragraph, text: "2. No alert fires, and the weekly report can show it afterwards."}
+      - {type: paragraph, text: "3. Nothing records it, because the rate stays under the limit."}
+      - {type: paragraph, text: "4. The alert fires late, when the weekly report is made."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Compare the rate with the rule."}
+        why: "The rule counts within one minute, and 40 is under 50 in each of them."
+      - do:
+          - {type: paragraph, text: "Ask what else measures the same activity."}
+        why: "The daily total reaches 7,200, which a reader can set against the account’s habit."
+      - do:
+          - {type: paragraph, text: "Name the timing of each."}
+        why: "The alert would have been real-time and missed this, a false negative. The report only looks back."
+    answer:
+      - {type: paragraph, text: "The live alert misses it. The weekly report can reveal it, though possibly days too late."}
 traps:
   - id: odd-is-not-attack
     wrong: "Treating anything unusual, refused or changed as an attack."

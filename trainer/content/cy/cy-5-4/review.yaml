@@ -280,3 +280,272 @@ reviews:
   agrees: true
   note: 'level: easy; each of 145 bits has two choices, giving 2^145 keys; exact count is 2^145.'
   ruling: null
+- item: cy-5-4-s12
+  rev: 1
+  hash: a04c46ebd0343b0205e6d68091918c3e4d6186d565d915c0a4c95dfce93b11f0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; certificate names the buyer’s firm and is signed by the trusted authority.'
+  ruling: null
+- item: cy-5-4-s13
+  rev: 1
+  hash: 811337a38da73b84d4e7ec6275bc4091844df608d71f07d7aaa6c3b56d36a628
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the service account alone has access to the private key.'
+  ruling: null
+- item: cy-5-4-s14
+  rev: 1
+  hash: 011c48cfd4c94660eff11d0f5950bb9056289c7e2bb77d9f79ab0c03fd759786
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; to send confidentially, use the hospital recipient’s public key (k2).'
+  ruling: null
+- item: cy-5-4-s15
+  rev: 1
+  hash: c51395fd0e8b2c670fbc6a23b664b304a4cc2f22fbd2032dab3025b6c133c7c7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; ECC is the asymmetric family.'
+  ruling: null
+- item: cy-5-4-s16
+  rev: 1
+  hash: 73e4c36ffae6ce18dc100b6b12408e454e082d8f0792bc8148c778ea98306255
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; desk.pem contains the public key.'
+  ruling: null
+- item: cy-5-4-s17
+  rev: 1
+  hash: b0ac0e7e05d6418718f83557f7bf9b6ba580b813dc77b055c483308396e1fdd1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; genrsa’s 3072 argument is a bit count.'
+  ruling: null
+- item: cy-5-4-s18
+  rev: 1
+  hash: 71d36576979a708714c895918b3f9255ea54aba479f18b9ee692c495907948bc
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; m3 is the public half extracted from m2.'
+  ruling: null
+- item: cy-5-4-s20
+  rev: 1
+  hash: 1a668348e9fe03c32f10ebb2412d87c16ae0477a158fbc8046467d865f87ff45
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; each of four recipients needs a key pair to receive encrypted files.'
+  ruling: null
+- item: cy-5-4-s21
+  rev: 1
+  hash: 28721de77a989d5e87f9b61048572d32e3fc6d671f806878344e88303cedff46
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a phone number already on the contract independently confirmed the key.'
+  ruling: null
+- item: cy-5-4-s23
+  rev: 1
+  hash: 8a8ff73e1555baa943d0168dc953743365692e987a460f040697c267d9bf5f92
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; increasing key length from 128 to 192 bits expands the search space.'
+  ruling: null
+- item: cy-5-4-s24
+  rev: 1
+  hash: 5a83121880cd0a6c42b0ef0f799ecf447de07304b00bdf1a7a99facc12a04570
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; a 20-bit keyspace has only 1,048,576 distinct keys, fewer than run 4 tries.'
+  ruling: null
+- item: cy-5-4-s26
+  rev: 1
+  hash: da45634c0faab5378f4023b3ce02fa70a0cf8cb0f8b2230043ee143fdf6264c2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the intruder copied the private keys for pairs B and C, so can read messages 2
+    and 3.'
+  ruling: null
+- item: cy-5-4-s29
+  rev: 1
+  hash: d1c3c96543e22144a890d52789ba571097866d747ecdf14452fda93fc1cc284e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; all 1,048,576 candidates were tried without opening the file, so the stated 20-bit
+    key search did not find its key. Strictly, a damaged file or incorrect candidate list could also explain
+    the log.'
+  ruling: null
+- item: cy-5-4-s31
+  rev: 1
+  hash: a0aed03f893181c1a78b33d3769d09f1782b26200bc43de7eac13e991c7e5cbe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a 64-bit increase multiplies the number of keys by 2^64.'
+  ruling: null
+- item: cy-5-4-s34
+  rev: 1
+  hash: f3b61156c302a3bc9384c37e5a922539f6e08dd702296cd2ccaefa1676c25e48
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; RSA can encrypt only a small plaintext, and 40 bytes fits a 3,072-bit modulus with
+    ordinary padding. Padding is not specified, though common schemes allow this size.'
+  ruling: null
+- item: cy-5-4-s36
+  rev: 1
+  hash: c8b0f4e5f691ebe57a6f13e6ddbe0180508a8ae73cb2dd2b55846ca1a83d2698
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Ana creates the key pair and decrypts with her private key.'
+  ruling: null
+- item: cy-5-4-s39
+  rev: 1
+  hash: 291ae6329eaec3621c0a9e32d234b742b4a49b29bb46288fa696296065704999
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; anyone with the published public key can encrypt something the office private
+    key will decrypt.'
+  ruling: null
+- item: cy-5-4-s40
+  rev: 1
+  hash: 807667a28150509cd987b42615ad9eaa2ab7d657381ee55ce23879550dad1be5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Raj’s copied private key decrypts messages encrypted with Raj’s public key (1
+    and 3).'
+  ruling: null
+- item: cy-5-4-s41
+  rev: 1
+  hash: a00d59bbf39fdc8520bb152309aa401444bfca33677c634239ad4d4aea0eda05
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; under the stated model C-public decrypts C-private encryption, and clerk, boss,
+    and auditor hold it.'
+  ruling: null
+- item: cy-5-4-s43
+  rev: 1
+  hash: 7edd3bfc3da4db37914c16623815924e23953f9a5752604a2376f504c94dbaf8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; copies of both the private key and public key survive off the failed drive.'
+  ruling: null
+- item: cy-5-4-s44
+  rev: 1
+  hash: 1af052c63ac681f0adc7d0ec81eb997ead8b8c5817b95a4072394d1433856101
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; openssl rsa writes a private key by default unless public-key output is requested.'
+  ruling: null
+- item: cy-5-4-s11
+  rev: 1
+  hash: e843e6296600b6add71db7347be0975daf3656e41849d8362a654a45585f0c76
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; public key distribution avoids a pre-shared secret.'
+  ruling: null
+- item: cy-5-4-s19
+  rev: 1
+  hash: 74293afcc23c1c1aa164fc1f74ca6237133734f15a7ef1539b5d913f9f78b724
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; trying keys one by one without a shortcut is brute force.'
+  ruling: null
+- item: cy-5-4-s22
+  rev: 1
+  hash: 0cec83c784e9c37770f6a88571f6e04fecdec74ce2e797454d0ee163198da80a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; each copy of the same matching private key can decrypt the messages.'
+  ruling: null
+- item: cy-5-4-s28
+  rev: 1
+  hash: b49dbbfe800b0206fc92b9008521e6e29e169bb6eb1dd5f2c0dd7fffb14bab53
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; with the private key copied, no key search is needed.'
+  ruling: null
+- item: cy-5-4-s33
+  rev: 1
+  hash: 98db29a2cee06bb5c34908a1a9cb12b31ce1a38712e93ca5eea5f60dd5cb3cef
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; decryption requires the private key corresponding to the public key used for encryption.'
+  ruling: null
+- item: cy-5-4-s35
+  rev: 1
+  hash: 6a69e97f6708ff37d45a0b6058e79639c9cae7261429fc0bb41da3f49340ffc0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; -pubin tells pkeyutl to parse the input key as a public key.'
+  ruling: null
+- item: cy-5-4-s38
+  rev: 1
+  hash: 299f9a68ce3739949052bb0c15028bf8a6e187f611a2d7c8f509dd267ce29077
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; each auditor needs ciphertext encrypted to their own public key.'
+  ruling: null
+- item: cy-5-4-s42
+  rev: 1
+  hash: a9bfd3aa3c2df678e319f510677a6d64d09a7d5182639d0eac4f9c4b561360d2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; -inkey names the public key and -in names the plaintext memo, but the command has
+    them reversed.'
+  ruling: null
