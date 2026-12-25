@@ -14,6 +14,7 @@ COMMIT = "0123456789" * 4
 LINUX = f"desktop-{COMMIT}-Linux-x86_64"
 NOTICES = "THIRD-PARTY-LICENSES.txt"
 IMAGE = "Practice_Exam-release-x86_64.AppImage"
+ROOT = Path(__file__).resolve().parents[1]
 PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c02"
     "0000000b4944415478da6364f80f00010501012718e3660000000049454e44ae426082"
@@ -300,6 +301,40 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
     )
     checksums(folder)
     assert evidence / "appimage-page.json" in desktop_files(desktop, COMMIT)
+
+
+@pytest.mark.parametrize(
+    ("programs", "lacking"),
+    [
+        (None, None),
+        ({"sat-rw"}, None),
+        (None, "trainer/packs/bc-u3.js"),
+        ({"sat-rw"}, "trainer/packs/sat-rw-s.js"),
+        (set(), None),
+    ],
+)
+def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacking):
+    folder = desktop / LINUX
+    path = folder / "verification.json"
+    data = json.loads(path.read_bytes())
+    skills = json.loads((ROOT / "trainer/skills.json").read_bytes())["skills"]
+    names = {
+        f"trainer/packs/{skill['group']}.js"
+        for skill in skills
+        if programs is None or skill["program"] in programs
+    }
+    names |= {"trainer/index.js", "trainer/figures/cy-3-4/network.svg"}
+    for name in names - {lacking}:
+        data["embeddedAssets"][name] = digest(name.encode())
+    write(path, data)
+    expected = json.loads((folder / "evidence/expected-page.json").read_bytes())
+    write_embedding(folder, expected, data["embeddedAssets"])
+    checksums(folder)
+    if lacking or programs == set():
+        with pytest.raises(ValueError, match="Trainer bank"):
+            desktop_files(desktop, COMMIT)
+    else:
+        assert desktop_files(desktop, COMMIT)
 
 
 def test_mixed_versioned_catalogue_and_program_capture(desktop: Path):

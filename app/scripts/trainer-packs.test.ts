@@ -1,0 +1,209 @@
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative, resolve } from 'node:path';
+import { afterAll, expect, it } from 'vitest';
+import { trainerScript } from '../src/content/trainer-script.ts';
+import { bankSizes, FIXTURE_BANK } from './trainer-packs.mjs';
+
+const app = resolve(import.meta.dirname, '..');
+const repo = resolve(app, '..');
+const temporary = mkdtempSync(join(tmpdir(), 'trainer build-'));
+afterAll(() => rmSync(temporary, { recursive: true, force: true }));
+
+interface Skill { id: string; program: string; group: string }
+const skills: Skill[] = JSON.parse(readFileSync(join(repo, 'trainer/skills.json'), 'utf8')).skills;
+const groups = [...new Set(skills.map(skill => skill.group))];
+
+const put = (file: string, text: string) => {
+  mkdirSync(resolve(file, '..'), { recursive: true });
+  writeFileSync(file, text);
+};
+const list = (root: string) => readdirSync(root, { recursive: true, withFileTypes: true })
+  .filter(file => file.isFile()).map(file => relative(root, join(file.parentPath, file.name)).replace(/\\/g, '/')).sort();
+
+const programs = [...new Set(skills.map(skill => skill.program))];
+const groupsOf = (of: string[]) => [...new Set(skills.filter(skill => of.includes(skill.program)).map(skill => skill.group))];
+
+interface BankOptions { of?: string[]; onePerGroup?: boolean; without?: string; noSheet?: string; stem?: string }
+
+/**
+ * A made-up bank in the compiler's form for the programs `of`: one question and a sheet for each of their skills, or
+ * with `onePerGroup` for the first skill of each group only, which still gives every group its pack.
+ */
+function bank(name: string, { of = programs, onePerGroup = false, without = '', noSheet = '', stem = 'Type 1.' }: BankOptions = {}) {
+  const root = join(temporary, name);
+  const pools: Record<string, unknown[]> = {};
+  const sheets: unknown[] = [];
+  const packs = groupsOf(of).filter(group => group !== without).map(group => {
+    const members = skills.filter(skill => skill.group === group);
+    const items = (onePerGroup ? members.slice(0, 1) : members).map(skill => {
+      pools[skill.id] = [{ id: `${skill.id}-s01`, rev: 1, d: 'e', s: 30 }];
+      if (skill.id !== noSheet) sheets.push({ skill: skill.id, rev: 1, title: 'Sheet', minutes: 3 });
+      return {
+        skill: skill.id, id: `${skill.id}-s01`, rev: 1, difficulty: 'easy', est_seconds: 30,
+        tags: skill.program === 'cy' ? { lo: ['1.1.A'], code: '1.A' } : { lo: [], code: null }, passage: null,
+        stem: [{ type: 'paragraph', text: stem }],
+        answer: { kind: 'numeric', accept: ['1'], tolerance: null, entry: 'plain', unit: null, near: [] },
+        explanation: [{ type: 'paragraph', text: 'It is 1.' }],
+        origin: { kind: 'authored', author: 'synthetic' }, check: { kind: 'blind' },
+      };
+    });
+    const text = trainerScript(`trainer/pack/${group}`, { format: 1, id: group, sheets: [], items });
+    put(join(root, 'packs', `${group}.js`), text);
+    return { id: group, program: members[0].program, file: `packs/${group}.js`,
+      hash: createHash('sha256').update(text).digest('hex'), skills: items.map(item => item.skill) };
+  });
+  put(join(root, 'index.js'), trainerScript('trainer/index',
+    { format: 1, content_version: '00000000', skills: skills.filter(skill => of.includes(skill.program)), packs, pools, sheets, voids: [] }));
+  return root;
+}
+
+// A developer's own APCY_TRAINER_BANK must not reach these builds.
+const environment = (more: Record<string, string> = {}) => ({ ...process.env, APCY_TRAINER_BANK: undefined, ...more });
+
+function node(code: string, more?: Record<string, string>) {
+  return spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd: app, encoding: 'utf8', env: environment(more) });
+}
+/** The real builder. No exam is loaded for the Trainer alone, and a refusal comes before any is. */
+function release(root: string | undefined, output: string,
+  { of = programs, trainerOnly = true, env }: { of?: string[]; trainerOnly?: boolean; env?: Record<string, string> } = {}) {
+  return node(`import { buildApp } from './scripts/build-app.mjs';
+    await buildApp({ release: true, trainerOnly: ${trainerOnly}, releasePrograms: ${JSON.stringify(of)},
+      releaseTrainerRoot: ${JSON.stringify(root)}, output: ${JSON.stringify(output)},
+      loadExams: () => { throw new Error('exams were loaded'); } });`, env);
+}
+const check = (...args: string[]) =>
+  spawnSync(process.execPath, [join(app, 'scripts/check-release-content.mjs'), ...args], { encoding: 'utf8' });
+
+/** Every question and stimulus id of every mock form, legacy and versioned. */
+function mockIds() {
+  const ids = new Set<string>();
+  for (const root of [join(repo, 'exams'), join(repo, 'items')]) {
+    for (const name of list(root).filter(name => !name.startsWith('fixtures/') && /\.(?:json|ya?ml)$/.test(name))) {
+      for (const [id] of readFileSync(join(root, name), 'utf8').matchAll(/\b(?:exam|bc|sat)-[1-5](?:-[a-z0-9]+)*-[qs]\d{2}\b/g)) ids.add(id);
+    }
+  }
+  return ids;
+}
+
+const development = (dist: string, more: Record<string, string> = {}) => spawnSync(process.execPath,
+  ['scripts/build.mjs', '--trainer-only'],
+  { cwd: app, encoding: 'utf8', env: environment({ APCY_BUILD_OUT: dist, UV_BIN: 'no-python-here', ...more }) });
+
+/** A Trainer-only tree holds the page, its bank and nothing from a mock. */
+function expectNoMockContent(dist: string) {
+  const names = list(dist);
+  expect(names.filter(name => !name.startsWith('fonts/') && !name.startsWith('trainer/')))
+    .toEqual(['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'index.html']);
+  const ids = mockIds();
+  for (const prefix of ['exam-1-q', 'bc-1-mcq-a-q', 'sat-1-m1-q']) expect([...ids].some(id => id.startsWith(prefix))).toBe(true);
+  expect(ids.size).toBeGreaterThan(1000);
+  for (const name of names) {
+    const text = readFileSync(join(dist, name), 'latin1');
+    expect([...ids].filter(id => text.includes(id)), name).toEqual([]);
+    expect(text, name).not.toMatch(/(?:exam|bc|sat)-[1-5]\/(?:plan|questions|answers)\b/);
+  }
+  expect(readFileSync(join(dist, 'app.js'), 'utf8')).not.toMatch(/exam_hash|section1/);
+}
+
+it('builds the Trainer alone for development from the fixture bank, with no exam code or data', () => {
+  const dist = join(temporary, 'dev');
+  const run = development(dist);
+  expect(run.status, run.stderr).toBe(0);
+  expect(list(join(dist, 'trainer'))).toEqual(list(FIXTURE_BANK));
+  expectNoMockContent(dist);
+}, 60_000);
+
+it('takes the bank APCY_TRAINER_BANK names in a development build, one program being enough', () => {
+  const early = bank('early', { of: ['sat-rw'] });
+  const dist = join(temporary, 'early build');
+  const run = development(dist, { APCY_TRAINER_BANK: early });
+  expect(run.status, run.stderr).toBe(0);
+  expect(list(join(dist, 'trainer'))).toEqual(list(early));
+  const mock = development(dist, { APCY_TRAINER_BANK: bank('early mock', { of: ['sat-rw'], stem: 'See sat-1-m1-q01.' }) });
+  expect(mock.status).not.toBe(0);
+  expect(mock.stderr).toMatch(/holds the mock exam id sat-1-m1-q01/);
+}, 60_000);
+
+it('gives APCY_TRAINER_BANK no say in a release', () => {
+  const complete = bank('for release', { of: ['sat-rw'] });
+  const without = release(undefined, join(temporary, 'env only'), { of: ['sat-rw'], env: { APCY_TRAINER_BANK: complete } });
+  expect(without.status).not.toBe(0);
+  expect(without.stderr).toMatch(/needs a compiled bank/);
+  const given = release(complete, join(temporary, 'env ignored'), { of: ['sat-rw'], env: { APCY_TRAINER_BANK: FIXTURE_BANK } });
+  expect(given.status, given.stderr).toBe(0);
+}, 60_000);
+
+it('releases one finished program alone and refuses packs of any other', () => {
+  const dist = join(temporary, 'one program');
+  const run = release(bank('rw', { of: ['sat-rw'] }), dist, { of: ['sat-rw'] });
+  expect(run.status, run.stderr).toBe(0);
+  expect(list(join(dist, 'trainer/packs'))).toEqual(groupsOf(['sat-rw']).map(group => `${group}.js`).sort());
+  expect(check('--trainer-only', '--programs=sat-rw', dist).status).toBe(0);
+  expect(check('--trainer-only', '--programs=sat-rw,sat-math', dist).stderr).toMatch(/missing sat-m-a/);
+}, 60_000);
+
+it('releases the Trainer alone only with all the group packs, and checks the finished tree', () => {
+  expect(groups).toHaveLength(23);
+  const dist = join(temporary, 'release');
+  const run = release(bank('complete'), dist);
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout).toContain('Trainer bank 23 packs');
+  expect(list(join(dist, 'trainer/packs'))).toHaveLength(23);
+  expectNoMockContent(dist);
+
+  const refused = (args: string[], message: RegExp) => {
+    const result = check(...args);
+    expect(result.status, result.stdout).toBe(1);
+    expect(result.stderr).toMatch(message);
+  };
+  const all = `--programs=${programs}`;
+  expect(check('--trainer-only', all, dist).status).toBe(0);
+  put(join(dist, 'exams/catalog.js'), '');
+  refused(['--trainer-only', all, dist], /not part of a Trainer-only release: exams\/catalog\.js/);
+  rmSync(join(dist, 'exams'), { recursive: true });
+  const pack = join(dist, 'trainer/packs/bc-u3.js');
+  const text = readFileSync(pack, 'utf8');
+  put(pack, text.replace('It is 1.', 'It is 2.'));
+  refused([all, dist], /bc-u3\.js does not have the hash in the index/);
+  put(pack, text);
+  put(join(dist, 'trainer/packs/extra.js'), text);
+  refused([all, dist], /packs\/extra\.js is not in the index/);
+  rmSync(join(dist, 'trainer/packs/extra.js'));
+  rmSync(pack);
+  refused([all, dist], /packs\/bc-u3\.js is missing/);
+  rmSync(join(dist, 'trainer'), { recursive: true });
+  refused(['--trainer-only', dist], /lacks the Trainer bank/);
+}, 60_000);
+
+it.each<[string, () => string | undefined, RegExp, string[]?]>([
+  ['no compiled bank', () => undefined, /needs a compiled bank/],
+  ['no finished program', () => bank('unfinished'), /needs a finished program/, []],
+  ['a group without its pack', () => bank('short', { without: 'sat-rw-s' }), /all 23 group packs; missing sat-rw-s/],
+  ['one question for each group', () => bank('thin', { onePerGroup: true }), /questions and a sheet for every skill; 105 lack/],
+  ['a skill without its sheet', () => bank('sheetless', { of: ['sat-rw'], noSheet: 'sat-rw-i-01' }),
+    /every skill; 1 lack one or both: sat-rw-i-01/, ['sat-rw']],
+  ['a pack of an unfinished program', () => bank('more'), /pack cy-u1 is not part of a release of sat-rw/, ['sat-rw']],
+  ['a mock question id in it', () => bank('mock', { stem: 'This is bc-1-mcq-a-q05.' }), /holds the mock exam id bc-1-mcq-a-q05/],
+  ['the fixture in it', () => bank('fixture', { stem: 'Ask fx-trainer.' }), /fixture content in packs\//],
+  ['the fixture bank itself', () => FIXTURE_BANK, /all 23 group packs/],
+])('refuses a release with %s, before writing anything', (_name, root, message, of) => {
+  const dist = join(temporary, 'refused');
+  const run = release(root(), dist, { of });
+  expect(run.status).not.toBe(0);
+  expect(run.stderr).toMatch(message);
+  expect(existsSync(dist)).toBe(false);
+}, 60_000);
+
+it('asks the same of a desktop release once that carries the Trainer', () => {
+  const run = release(undefined, join(temporary, 'desktop'), { trainerOnly: false });
+  expect(run.status).not.toBe(0);
+  expect(run.stderr).toMatch(/needs a compiled bank/);
+}, 60_000);
+
+it('refuses a bank over its size limits', () => {
+  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3.js', Buffer.alloc(4_000_001)]]);
+  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 4000001 bytes is over/);
+});

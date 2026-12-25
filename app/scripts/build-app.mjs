@@ -3,17 +3,37 @@ import { checkFonts, readManifest } from './fonts.mjs';
 import { execFileSync } from 'node:child_process';
 import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
+import { bankSizes, FIXTURE_BANK, readBank, RELEASE_PROGRAMS, writeBank } from './trainer-packs.mjs';
 
-export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], releasePlansRoot, isolatedTestRunner = false, includeFixturePlans = true, output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
+export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], releasePlansRoot, isolatedTestRunner = false, includeFixturePlans = true,
+  trainerOnly = false, releaseTrainerRoot, releasePrograms = isolatedTestRunner ? [] : RELEASE_PROGRAMS,
+  output = process.env.APCY_BUILD_OUT ?? (trainerOnly ? 'dist-trainer' : 'dist') }) {
   // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
   const dist = resolve(output);
   // ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
   // WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
   const fonts = checkFonts(readManifest().manifest, { release });
   for (const problem of fonts.problems) console.warn(`build: font warning: ${problem}`);
+  // The Trainer's bank is read and checked before anything is written too. A development build takes the fixture's, or
+  // the compiled bank APCY_TRAINER_BANK names. A release takes the compiled bank of the finished programs, and the
+  // desktop release none while there is no such program.
+  if (release && trainerOnly && !releasePrograms.length)
+    throw new Error('a Trainer-only release needs a finished program: RELEASE_PROGRAMS in scripts/trainer-packs.mjs is empty');
+  let bank;
+  if (!release || trainerOnly || releasePrograms.length) {
+    let root = process.env.APCY_TRAINER_BANK ?? FIXTURE_BANK;
+    if (release) {
+      root = typeof releaseTrainerRoot === 'function' ? releaseTrainerRoot() : releaseTrainerRoot;
+      if (!root) throw new Error('this release carries the Trainer and needs a compiled bank');
+    }
+    bank = await readBank(root, { complete: release, programs: releasePrograms });
+    const sizes = bankSizes(bank);
+    console.log(`build: Trainer bank ${sizes.packs} packs, ${sizes.raw} bytes, largest pack ${sizes.pack}, index ${sizes.index}, ${sizes.embedded} compressed`);
+  }
+  if (trainerOnly) return buildTrainer({ release, releasePrograms, bank, fonts, dist });
   if (release) execFileSync(process.execPath, [resolve(import.meta.dirname, 'calculator-qualification-budget.mjs')], {
     cwd: resolve(import.meta.dirname, '..'), stdio: 'inherit',
   });
@@ -39,19 +59,17 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   const indexHtml = shellHtml(process.cwd());
   await writeFile(htmlPath, indexHtml);
 
-  // Font files are not bundled: app.css names them by a URL relative to itself, and they are copied below.
-  const bundle = (entry, outfile) => build({
-    define: { ...define, __APCY_RELEASE__: JSON.stringify(release) }, metafile: release,
-    entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
-    outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
-  });
-  for (const { from, to } of fonts.copies) {
-    await mkdir(dirname(resolve(dist, to)), { recursive: true });
-    await copyFile(from, resolve(dist, to));
-  }
+  define.__APCY_RELEASE__ = JSON.stringify(release);
+  const bundle = bundler(dist, define, release);
+  await copyFonts(fonts, dist);
+  if (bank) await writeBank(bank, resolve(dist, 'trainer'));
 
   // The primitive gallery (#73) is a development page: built only without --release.
   if (!release) {
+    // The Trainer on its own, over the bank in dist/trainer/ (#526).
+    const trainerHtml = await readFile('index-trainer.html', 'utf8');
+    await writeFile(resolve(dist, 'gallery-trainer.html'), trainerHtml.replace('"app.css"', '"gallery-trainer.css"').replace('"app.js"', '"gallery-trainer.js"'));
+    await bundle('src/main-trainer.tsx', 'gallery-trainer.js');
     const galleryHtml = await readFile('gallery.html', 'utf8');
     const policy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i.exec(html)?.[1];
     if (!policy(galleryHtml) || policy(galleryHtml) !== policy(indexHtml)) throw new Error('gallery.html must carry the same Content-Security-Policy meta as index.html');
@@ -153,6 +171,29 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   for (const plan of dropped) console.warn(`build: plan ${plan.id} left out of the release catalogue: profile ${plan.profile} is not release-allowlisted`);
   await writeFile(resolve(dist, 'exams/catalog.js'), catalogueScript({ schema_version: 1, exams }, plans));
 
+  const noticeText = await writeNotices(dist, release);
+  // Give Help the very same text even under file://, where a separate fetch cannot be relied on.
+  define.__LICENCE_NOTICES__ = JSON.stringify(noticeText);
+  const main = await bundle('src/main.tsx', 'app.js');
+  if (release) await checkRelease(dist, main, bank ? [`--programs=${releasePrograms}`] : [], `${exams.length + plans.length} exams`);
+}
+
+// Font files are not bundled: app.css names them by a URL relative to itself, and they are copied by copyFonts.
+function bundler(dist, define, metafile, plugins = []) {
+  return (entry, outfile) => build({
+    define, metafile, plugins, entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
+    outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
+  });
+}
+
+async function copyFonts(fonts, dist) {
+  for (const { from, to } of fonts.copies) {
+    await mkdir(dirname(resolve(dist, to)), { recursive: true });
+    await copyFile(from, resolve(dist, to));
+  }
+}
+
+async function writeNotices(dist, release) {
   const allowedLicences = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD']);
   const { createRequire } = await import('node:module');
   const { existsSync, realpathSync } = await import('node:fs');
@@ -191,22 +232,53 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     if (!rust.trim()) throw new Error('Empty Rust notices');
     notices.push(rust);
   }
-  // Give Help the very same text even under file://, where a separate fetch cannot be relied on.
   const noticeText = `Third-party software included in app.js.\n${notices.join('\n')}`;
   await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), noticeText);
-  define.__LICENCE_NOTICES__ = JSON.stringify(noticeText);
-  const main = await bundle('src/main.tsx', 'app.js');
-  if (release) {
-    // Minification can erase the names of harness functions. Check imports too.
-    for (const name of Object.keys(main.metafile.inputs)) {
-      if (/(?:^|\/)(?:e2e|testing|fixtures|gallery)(?:\/|\.)|\.(?:test|spec)\.[jt]sx?$/.test(name))
-        throw new Error(`development input in release: ${name}`);
-    }
-    execFileSync(process.execPath, [resolve(import.meta.dirname, 'check-release-content.mjs'), dist], { stdio: 'inherit' });
-    let bytes = 0;
-    for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
-      if (file.isFile()) bytes += (await stat(resolve(file.parentPath, file.name))).size;
-    }
-    console.log(`build: release dist/ ${bytes} bytes, ${exams.length + plans.length} exams`);
+  return noticeText;
+}
+
+async function checkRelease(dist, main, options, holds) {
+  // Minification can erase the names of harness functions. Check imports too.
+  for (const name of Object.keys(main.metafile.inputs)) {
+    if (/(?:^|\/)(?:e2e|testing|fixtures|gallery)(?:\/|\.)|\.(?:test|spec)\.[jt]sx?$/.test(name))
+      throw new Error(`development input in release: ${name}`);
   }
+  execFileSync(process.execPath, [resolve(import.meta.dirname, 'check-release-content.mjs'), ...options, dist], { stdio: 'inherit' });
+  let bytes = 0;
+  for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
+    if (file.isFile()) bytes += (await stat(resolve(file.parentPath, file.name))).size;
+  }
+  console.log(`build: release ${basename(dist)}/ ${bytes} bytes, ${holds}`);
+}
+
+// The exam engine, its storage, content and screens: none of it belongs in the Trainer alone.
+const EXAM_CODE = /^src\/(?:engine|storage|annotations|shell\/app|content\/(?:exam-catalogue|semantic|plan-catalogue|generated\/profiles)|screens\/(?!trainer\/))/;
+
+// `--trainer-only` (#526): the Android build's content. No exam code, form, answer file, figure or catalogue.
+async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
+  const trainerHtml = await readFile('index-trainer.html', 'utf8');
+  const policy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i.exec(html)?.[1];
+  if (policy(trainerHtml) !== policy(shellHtml(process.cwd()))) throw new Error('index-trainer.html must carry the same Content-Security-Policy meta as index.html');
+
+  await rm(dist, { recursive: true, force: true });
+  await mkdir(dist, { recursive: true });
+  await writeFile(resolve(dist, 'index.html'), trainerHtml);
+  await copyFonts(fonts, dist);
+  await writeBank(bank, resolve(dist, 'trainer'));
+  await writeNotices(dist, release);
+  // The generated validators are one file that a bundler cannot take apart, so this build makes the Trainer's alone.
+  // Anything that reached for an exam validator would then fail to build.
+  const { generateValidators } = await import('./gen.mjs');
+  const trainerValidators = { name: 'trainer-validators', setup: ({ onLoad }) => {
+    onLoad({ filter: /[\\/]content[\\/]generated[\\/]validators\.js$/ },
+      async () => ({ contents: await generateValidators(name => name.startsWith('validateTrainer')), loader: 'js' }));
+  } };
+  const main = await bundler(dist, { __APCY_RELEASE__: JSON.stringify(release) }, true, [trainerValidators])('src/main-trainer.tsx', 'app.js');
+  // What is left in the bundle after tree shaking: nothing of the exam engine, its storage or its screens.
+  for (const output of Object.values(main.metafile.outputs)) {
+    for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {
+      if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);
+    }
+  }
+  if (release) await checkRelease(dist, main, ['--trainer-only', `--programs=${releasePrograms}`], `${bank.index.packs.length} packs`);
 }

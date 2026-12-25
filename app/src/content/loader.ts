@@ -12,7 +12,10 @@ import { t } from '../text/catalogue';
 import { SCHEMA_VERSION } from './generated/info';
 import { validateExamPackageShape, validateExamQuestionsShape } from './generated/validators';
 import { semanticProblems, type Problem } from './semantic';
+import { browserScriptEnvironment, type ScriptEnvironment } from './script-env';
 import type { CatalogueEntry, ExamAnswers, ExamPackage, ExamQuestions } from './types';
+
+export { browserScriptEnvironment, type ScriptEnvironment };
 
 /** The envelope layout written by the build; bumped only when the envelope itself changes. */
 export const ENVELOPE_FORMAT = 1;
@@ -38,30 +41,6 @@ export class ExamDataError extends Error {
 // ---------------------------------------------------------------------------------------------
 // Getting a registration into the page
 // ---------------------------------------------------------------------------------------------
-
-/** The two things loading needs from the page, so tests can supply both without a DOM. */
-export interface ScriptEnvironment {
-  /** Inject a classic script; resolves when it fires `load` and rejects when it fires `error`. */
-  inject(path: string): Promise<void>;
-  /** The object data scripts register on (`APCY_DATA`). */
-  registry: Record<string, unknown>;
-}
-
-export function browserScriptEnvironment(
-  doc: Document = document, win: { APCY_DATA?: Record<string, unknown> } = window
-): ScriptEnvironment {
-  const registry = (win.APCY_DATA ??= {});
-  return {
-    registry,
-    inject: (path) => new Promise<void>((resolve, reject) => {
-      const script = doc.createElement('script');
-      script.src = path;
-      script.onload = () => { script.remove(); resolve(); };
-      script.onerror = () => { script.remove(); reject(new Error(path)); };
-      doc.head.append(script);
-    })
-  };
-}
 
 const has = (registry: Record<string, unknown>, key: string): boolean => Object.prototype.hasOwnProperty.call(registry, key);
 

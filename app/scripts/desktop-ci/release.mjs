@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
@@ -82,6 +82,10 @@ export async function checkCatalogue(dist, ids, { packages, figures, releasePlan
   assert.deepEqual(Object.keys(examFiles).sort(), [...files.keys()].sort(), 'missing release files');
   const hashes = { 'app.js': sha256(readFileSync(join(dist, 'app.js'))) };
   for (const [name, hash] of Object.entries(examFiles)) hashes['exams/' + name] = hash;
+  // The Trainer's scripts and figures are embedded too where the release carries it (#526).
+  if (existsSync(join(dist, 'trainer'))) {
+    for (const [name, hash] of Object.entries(await walk(join(dist, 'trainer'), () => {}))) hashes['trainer/' + name] = hash;
+  }
   return { catalogue, planCatalogue: expectedPlans, hashes };
 }
 

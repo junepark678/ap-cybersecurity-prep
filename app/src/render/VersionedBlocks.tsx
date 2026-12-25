@@ -15,7 +15,7 @@ import {
 } from './dom-contract';
 import { markClass, paintRuns, runProps, stopProps } from './highlights';
 import { mathElement, mathLayout } from './math';
-import type { HighlightStop, Run } from './plan';
+import { TRAINER_FIGURES, trainerFigureUrl, type HighlightStop, type Run } from './plan';
 import { planVersioned, TRAILING_PUNCTUATION, visitVersionedRuns, type PlannedVBlock, type PlannedVFigure } from './versioned-plan';
 import './Blocks.css';
 import './Math.css';
@@ -236,6 +236,8 @@ const FIGURE_SRC = /^figures\/[a-z0-9][a-z0-9._-]*\.svg$/;
  * digest the block names; the figure is then shown as its fallback box.
  */
 export function versionedFigureUrl(source: FigureSource | undefined, figure: { src: string; sha256: string }): string | null {
+  // The Trainer's build checks each figure file against its digest, and the pack's hash covers the digest.
+  if (source?.directory === TRAINER_FIGURES) return trainerFigureUrl(figure.src);
   if (!source || !FIGURE_DIRECTORY.test(source.directory) || !FIGURE_SRC.test(figure.src)) return null;
   const listed = Object.prototype.hasOwnProperty.call(source.inventory, figure.src) && source.inventory[figure.src] === figure.sha256;
   return listed ? `${source.directory}/${figure.src}` : null;

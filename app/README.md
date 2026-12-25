@@ -50,6 +50,21 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 `pnpm build:release` builds the release variant. It fails before writing anything unless every type role resolves to a vendored WOFF2 face whose bytes match `src/assets/fonts/fonts.json` (ADR 0002 section 6). It also leaves out the gallery and the development fixtures. `APCY_BUILD_OUT=<dir>` writes either build somewhere other than `dist/`.
 
+## Trainer bank (#526)
+
+Every build can carry the Trainer's compiled bank in `trainer/` ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.5). Development builds take the committed output of the `fxtrainer` fixture, need no Python, and add `gallery-trainer.html`, the Trainer on its own. `APCY_TRAINER_BANK=<dir>` gives a development build another bank that `apcy trainer compile -o <dir>` wrote; a release ignores it. `node scripts/build.mjs --trainer-only` writes `dist-trainer/`, the Trainer without exam code or data.
+
+A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others. While that list is empty, the desktop release, on the web and in the AppImage, carries no Trainer, and `--release --trainer-only` is refused. The change that lands a program's last content adds its name. A release then runs `apcy trainer compile --program` and `apcy trainer coverage --require-full` for the listed programs, and refuses a bank that lacks one of their group packs, or questions or a sheet for one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
+
+| Size | Limit in bytes |
+|---|---|
+| All files | 40,000,000 |
+| Largest pack | 4,000,000 |
+| Index | 1,000,000 |
+| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 |
+
+Load time, measured on 2026-12-25 in Chromium 160 with 4x CPU throttling, on a synthetic bank of 19,956 items whose largest pack had 3,807,197 bytes, at a host load average of 38 to 58: `loader.pack` (script load, parse and hash) took a median of 200 ms and 208 ms in two sets of 7 runs, 259 ms at most. The target is 300 ms. No test times it.
+
 ## Release exam packaging (#96)
 
 The orchestrator maintains [released.yaml](../exams/released.yaml). It lists `exam-1` through `exam-5` in Home order. Run `pnpm install --frozen-lockfile` and `pnpm build:release` with the prerequisites below in place, then open `dist/index.html` in Chromium to test the release locally. Home lists **Practice Exam 1** through **Practice Exam 5**.

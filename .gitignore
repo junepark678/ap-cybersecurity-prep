@@ -1,5 +1,6 @@
 build/
 app/dist/
+app/dist-trainer/
 node_modules/
 *.pdf
 .DS_Store
