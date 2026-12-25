@@ -5,6 +5,9 @@ numerically and solves the equations continuity demands, which are linear in the
 compares the two one-sided limits with the value at the point, or, for a set of continuity, asks
 at points inside and outside each option whether the formula can be evaluated: the formulas used
 are continuous wherever they are defined.
+
+Two forms marked hard are medium, since more steps are not harder: ``_both_pieces`` and
+``_domain``. The other family of each level is the hard one; do not count these two as hard.
 """
 
 from __future__ import annotations

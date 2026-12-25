@@ -3,6 +3,9 @@
 A solver takes velocity and acceleration as numeric derivatives of the printed position, finds
 turning points by sampling the velocity on a fine grid and bisecting, and reads the direction and
 the change of speed from the speed just before and just after the moment.
+
+``_rest_acceleration`` is marked hard and is medium: two known steps in a row. The other family of
+its level is the hard one.
 """
 
 from __future__ import annotations

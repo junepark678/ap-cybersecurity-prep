@@ -4,6 +4,9 @@ The solvers read only the printed tables and formulas. For each side they evalua
 expression row by row and extend the trend of the two entries nearest the point to the point
 itself; values that keep growing manyfold are unbounded. This reads the estimate a table offers,
 which is all these questions ask: a table proves no limit.
+
+``_two_combinations`` is marked hard and is medium: it takes more steps, not a harder idea. The
+other family of its level is the hard one.
 """
 
 from __future__ import annotations

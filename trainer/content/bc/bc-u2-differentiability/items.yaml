@@ -230,7 +230,7 @@ items:
     hook: bc._u2_differentiability:s05
 - id: bc-u2-differentiability-s06
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 80
   tags:
     lo: []
@@ -387,7 +387,7 @@ items:
     hook: bc._u2_differentiability:s08
 - id: bc-u2-differentiability-s09
   rev: 1
-  difficulty: medium
+  difficulty: hard
   est_seconds: 90
   tags:
     lo: []

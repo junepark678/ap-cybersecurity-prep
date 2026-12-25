@@ -4,6 +4,9 @@ An average rate is solved from the printed values: the change over the printed i
 its width. An instantaneous rate comes from a numeric derivative of the printed formula, and an
 estimate from a table takes the nearest entries on both sides of the time. A choice among
 expressions in an unnamed f is solved with a particular f written in.
+
+``_exceeds`` is marked hard and is medium: it asks for two rates and their difference, which is
+more steps and no harder idea. The other family of its level is the hard one.
 """
 
 from __future__ import annotations

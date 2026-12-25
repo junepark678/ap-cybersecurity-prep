@@ -3,6 +3,9 @@
 A limit is solved by sampling the printed quotient at two depths near the point, at 200 digits, and
 never by differentiating it. That relies on the limit existing, which holds for these quotients of
 smooth functions. A choice among limits is solved by sampling the top and bottom of each.
+
+``_tangent_cubed`` is marked hard and is medium: the rule is only used a third time. The other
+family of its level is the hard one.
 """
 
 from __future__ import annotations

@@ -3,6 +3,9 @@
 A typed slope is solved by a numeric derivative of the printed formula at the printed point, and a
 missing constant from two such derivatives, since the slope is linear in it. A formula answer is
 solved by comparing each option with the numeric derivative at positive points.
+
+``_find_constant`` is marked hard and is medium at most: one derivative and one linear equation. A
+blind solver found it easy. ``_rewrite`` is the hard form of its level.
 """
 
 from __future__ import annotations

@@ -4,6 +4,9 @@ An estimate is solved with a numeric derivative of the printed formula. Whether 
 never read from the sign of a second derivative: the solver compares the estimate with the true
 value, computed from the formula or, from a printed derivative, by numeric integration. Where only
 a sign is printed, it compares with one function that has that sign.
+
+``_cubic_shape`` is marked easy and is medium. ``_nearest_row`` is marked hard, and a blind solver
+found it easy: do not count it as hard, ``_differential`` is the hard form of that level.
 """
 
 from __future__ import annotations

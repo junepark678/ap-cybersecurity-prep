@@ -44,5 +44,5 @@ traps:
   - id: by-appearance
     wrong: 'Decide from the look of the formula: an absolute value, a power or two pieces.'
     right: 'Test the point itself: an absolute value can be smooth, and a smooth piece can meet badly.'
-checks: [bc-u2-differentiability-s05, bc-u2-differentiability-s06]
+checks: [bc-u2-differentiability-s05, bc-u2-differentiability-s09]
 see_also: []

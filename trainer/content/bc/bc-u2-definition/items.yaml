@@ -31,7 +31,7 @@ items:
     check: {kind: machine, hook: 'bc.u2_definition:s01'}
   - id: bc-u2-definition-s02
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: null
