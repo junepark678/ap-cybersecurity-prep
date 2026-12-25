@@ -10,7 +10,7 @@ key_idea:
   - {type: paragraph, text: "In openssl enc -aes-128-cbc, -e encrypts, -d decrypts, -in reads, -out writes and -k gives the password."}
 worked:
   - prompt:
-      - {type: paragraph, text: "A tutor encrypted a 100-byte file of marks with AES-256, using openssl and the password Pine7Key, and saved it as marks-aes. How many blocks does the data fill, and what command writes the marks to marks-back?"}
+      - {type: paragraph, text: "A tutor encrypted a 100-byte file of quiz scores with AES-256, using openssl and the password Pine7Key, and saved it as quiz-aes. How many blocks does the data fill, and what command writes the scores to quiz-back?"}
     steps:
       - do:
           - {type: paragraph, text: "Divide by the block size, 16 bytes: 100 ÷ 16 = 6.25."}
@@ -20,13 +20,13 @@ worked:
         why: "Decryption needs what encryption used, run in the other direction."
       - do:
           - {type: paragraph, text: "Name a new output file."}
-        why: "Writing to marks-back leaves marks-aes in place if something goes wrong."
+        why: "Writing to quiz-back leaves quiz-aes in place if something goes wrong."
     answer:
       - {type: paragraph, text: "7 blocks."}
       - type: code
         text: |-
           openssl enc -aes-256-cbc -d \
-            -in marks-aes -k Pine7Key -out marks-back
+            -in quiz-aes -k Pine7Key -out quiz-back
 traps:
   - id: longer-key-cure
     wrong: "Reaching for a longer key when the password is weak, shared too widely or stored with the file."

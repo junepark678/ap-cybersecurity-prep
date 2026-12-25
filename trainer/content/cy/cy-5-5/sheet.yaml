@@ -6,7 +6,7 @@ minutes: 6
 key_idea:
   - {type: paragraph, text: "For input, ask where the value will be used, and check it where each request arrives, on the server, after any cleaning. A check in the browser can be skipped."}
   - {type: paragraph, text: "Input validation tests a value; input sanitization removes risky characters; rejection sends it back. Control characters such as single quotes, double quotes and semicolons can upset a program. Defend against SQL injection, XSS and directory traversal: pass values apart from commands, show text as text, allow listed files."}
-  - {type: paragraph, text: "Secure by design builds protection in from the start: the vendor takes responsibility for customers, shares security news promptly and appoints leaders. Secure by default: protection is on at first use."}
+  - {type: paragraph, text: "Secure by design builds protection in from the start: the vendor takes responsibility for customers, practices radical transparency (prompt security news) and appoints leaders. Secure by default: protection is on at first use."}
 worked:
   - prompt:
       - {type: paragraph, text: "A door lock company ships its app with guest unlocking off. A customer reports a flaw. The company fixes it in a quiet update and tells no one. Which of these practices does the story show, and which does it break?"}
@@ -22,6 +22,20 @@ worked:
         why: "Secure by design asks for openness and accountability about security news."
     answer:
       - {type: paragraph, text: "Shown: a secure default and a fix. Broken: telling customers promptly."}
+  - prompt:
+      - {type: paragraph, text: "A library card form refuses the name O’Neil because of the apostrophe. Each name goes into a database command. Should the form go on refusing it, drop the apostrophe, or do something else?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Ask what belongs in the field. An apostrophe is a normal part of a name."}
+        why: "Refusing it is safe, but it turns away people whose names are right."
+      - do:
+          - {type: paragraph, text: "Try dropping it. ONeil is saved."}
+        why: "That is sanitization. The command is safe, and the record is wrong."
+      - do:
+          - {type: paragraph, text: "Look at where the name is used. Pass it to the database as a value, apart from the command."}
+        why: "The apostrophe is then part of the name and cannot end or change the command."
+    answer:
+      - {type: paragraph, text: "Accept O’Neil as typed and pass it as a value, apart from the command."}
 traps:
   - id: check-in-wrong-place
     wrong: "Trusting a check that a value can get around or that runs before the value changes."
@@ -32,5 +46,5 @@ traps:
   - id: design-or-default
     wrong: "Mixing up how a product is built, how it starts and what its maker tells customers."
     right: "Design shapes how it works; a default is the starting setting; transparency is what gets said."
-checks: [cy-5-5-s04, cy-5-5-s09, cy-5-5-s10]
+checks: [cy-5-5-s07, cy-5-5-s04, cy-5-5-s09]
 see_also: []

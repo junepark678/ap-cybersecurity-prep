@@ -164,10 +164,10 @@ items:
       - type: log
         rows:
           - {n: 1, text: "10:04 seat=14 accepted"}
-          - {n: 2, text: "10:06 seat tokens=[', OR, 1=1, --] refused"}
+          - {n: 2, text: "10:06 seat=[', FROM, WHERE] accepted"}
           - {n: 3, text: "10:09 seat=140 refused"}
-          - {n: 4, text: "10:12 seat=[fourteen] rejected"}
-      - {type: paragraph, text: "This log is from a booking form’s seat field, which takes a number. For one entry it lists the pieces found in the typed text."}
+          - {n: 4, text: "10:12 seat=fourteen refused"}
+      - {type: paragraph, text: "This log is from a booking form’s seat field, which is meant to take a number. Square brackets list the pieces found in a longer text."}
     stem:
       - {type: paragraph, text: "Which entry is a sign of SQL injection?"}
     answer:
@@ -178,11 +178,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Entry 1"}]
           feedback: "A plain seat number, as the field expects."
-          trap: odd-is-not-attack
         - id: b
           correct: true
           content: [{type: paragraph, text: "Entry 2"}]
-          feedback: "A quote, the word OR, an always-true comparison and two dashes have no place in a number."
+          feedback: "A quote, FROM and WHERE are pieces of a database command. They have no place in a number, although the form took them."
         - id: c
           correct: false
           content: [{type: paragraph, text: "Entry 3"}]
@@ -194,7 +193,7 @@ items:
           feedback: "A word where a number belongs is likely a typing slip. Nothing in it could act as a command."
           trap: odd-is-not-attack
     explanation:
-      - {type: paragraph, text: "Look for pieces of a database command in a field meant for data. Being refused is not the clue; what was typed is."}
+      - {type: paragraph, text: "Look for pieces of a database command in a field meant for data. Whether the form took it is not the clue; what was typed is."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -204,7 +203,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.B"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "Match times are listed on a sports club’s public page. A wrong time would do little harm if fixed the next day, and retyping takes five minutes. A script already compares the page’s digest each night and emails the secretary about any change."}
+      - {type: paragraph, text: "Game times are listed on a sports club’s public page. A wrong time would do little harm if fixed the next day, and retyping takes five minutes. A script already compares the page’s digest each night and emails the secretary about any change."}
     stem:
       - {type: paragraph, text: "What should the club do about monitoring this page?"}
     answer:
@@ -240,7 +239,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.B"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "Two sets of rules bind a physiotherapy practice. For patient charts, HIPAA: be able to tell which person opened one, and when, and review that record. For card payments, PCI DSS: check the payment program for changes at least weekly."}
+      - {type: paragraph, text: "Two sets of rules bind an eye clinic. For patient charts, HIPAA: be able to tell which person opened one, and when, and review that record. For card payments, PCI DSS: check the payment program for changes at least weekly."}
       - {type: paragraph, text: "Staff open charts through one shared account, desk. Openings are logged with the time and reviewed each Friday. The payment program’s digest is compared nightly."}
     stem:
       - {type: paragraph, text: "Which duty is not being met?"}
@@ -284,17 +283,17 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Change payroll, then put it back by 5 p.m."}]
+          content: [{type: paragraph, text: "Change payroll, then put it back at 5 p.m."}]
           feedback: "By 02:00 the file matches its digest again, and the decoy was never touched."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Change the decoy, then put it back by 5 p.m."}]
+          content: [{type: paragraph, text: "Change the decoy, then put it back at 5 p.m."}]
           feedback: "Writing to the decoy raises an alert at once. Undoing the change does not undo the alert."
           trap: detector-blind-spot
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Change payroll and leave it that way"}]
-          feedback: "The 02:00 comparison finds a digest that differs."
+          content: [{type: paragraph, text: "Change payroll, then put it back at 5 a.m."}]
+          feedback: "At 02:00 the change is still there, so the digests differ. Undoing it three hours later is too late."
           trap: detector-blind-spot
         - id: d
           correct: false
@@ -321,8 +320,8 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Use SHA-512 digests in place of SHA-256"}]
-          feedback: "A longer digest does not stop the saved list from being rewritten."
+          content: [{type: paragraph, text: "Keep a second copy of the list in the web folder"}]
+          feedback: "The website’s account can write to every file there, so both copies can be rewritten."
           trap: detector-blind-spot
         - id: b
           correct: false
@@ -362,7 +361,7 @@ items:
           feedback: "An intruder who opens it gets real card numbers. A decoy holds invented data."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "“rota”: invented names, in the folder staff open daily"}]
+          content: [{type: paragraph, text: "“payroll”: invented pay rates, in the folder staff open daily"}]
           feedback: "Staff would set off the alert in ordinary work, and it would soon be ignored."
         - id: c
           correct: true
@@ -370,8 +369,8 @@ items:
           feedback: "It looks worth opening, loses nothing and has no reason to be touched."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "“menu”: invented snack prices, in an unused folder"}]
-          feedback: "Nothing about it would draw an intruder to open it."
+          content: [{type: paragraph, text: "“menu”: the real snack prices, in an unused folder"}]
+          feedback: "Snack prices, real or invented, would not draw an intruder to open the file."
     explanation:
       - {type: paragraph, text: "A good decoy is tempting to an intruder, harmless to lose and useless to anyone doing their job."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -386,7 +385,7 @@ items:
       - type: log
         rows:
           - {n: 1, text: "09:58 GET /reviews user=aeze"}
-          - {n: 2, text: "10:02 POST /review <script>[omitted] saved"}
+          - {n: 2, text: "10:02 POST <script>[omitted] saved"}
           - {n: 3, text: "10:05 GET /reviews user=srao"}
           - {n: 4, text: "10:12 GET /reviews user=mgreco"}
           - {n: 5, text: "10:20 review deleted by admin"}

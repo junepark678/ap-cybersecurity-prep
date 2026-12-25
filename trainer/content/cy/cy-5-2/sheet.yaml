@@ -7,7 +7,7 @@ key_idea:
   - {type: paragraph, text: "Data: is it stored (at rest), moving (in transit) or open (in use)? Why was it collected? For a card payment: PCI (PCI DSS). For care or its bill: PHI (HIPAA). Otherwise, if it identifies someone: PII (Privacy Act; COPPA under 13)."}
   - {type: paragraph, text: "Policy: algorithms and keys are cryptography; tests and repair deadlines are web application security."}
   - {type: paragraph, text: "Model: what decided? The job: role-based. The object’s owner: discretionary. Assigned levels: mandatory (Bell-LaPadula: no read up, no write down). A condition: rule-based. Give least privilege."}
-  - {type: paragraph, text: "Linux: one triplet applies to a caller: owner, else group, else others. r=4, w=2, x=1. chmod g+r adds, g-r removes. A listing ending in +: run getfacl."}
+  - {type: paragraph, text: "Linux: one triplet applies to a caller: owner, else group, else others. r=4, w=2, x=1. chmod g+r adds, g-r removes. A listing ending in +: run getfacl; the mask caps named users and groups."}
 worked:
   - prompt:
       - {type: paragraph, text: "Three records: a dental office’s bill to a patient for a filling, the card number and expiry date a gift shop took for a sale, and a club’s list of members’ birthdays. Which is PII, which PHI and which PCI?"}

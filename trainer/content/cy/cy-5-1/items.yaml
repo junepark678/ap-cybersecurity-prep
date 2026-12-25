@@ -242,8 +242,8 @@ items:
           trap: whose-rights
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Change the password to lock the volunteer out"}]
-          feedback: "Whoever is signed in to a standard account can usually change that account’s own password."
+          content: [{type: paragraph, text: "Send messages from the volunteer’s email address"}]
+          feedback: "The standard account already reached the volunteer’s email, so whoever signed in to it could send from there."
           trap: whose-rights
     explanation:
       - {type: paragraph, text: "A taken-over account gives the intruder what that account may do. Raising it to administrator raises what a stolen password is worth."}
@@ -329,13 +329,13 @@ items:
     est_seconds: 90
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "An overlong booking entry at a cinema kiosk makes the ticket program run an intruder’s code. The program runs under its own account, ticketapp, even while a manager is signed in. The rights:"}
+      - {type: paragraph, text: "An overlong booking entry at a movie theater’s kiosk makes the ticket program run an intruder’s code. The program runs under its own account, ticketapp. A manager is signed in at the kiosk. The rights:"}
       - type: table
         columns: ["File", "ticketapp", "manager"]
         rows:
           - ["prices", "read", "change"]
           - ["sales", "change", "read"]
-          - ["staff rota", "none", "change"]
+          - ["staff schedule", "none", "change"]
           - ["settings", "read", "change"]
     stem:
       - {type: paragraph, text: "What can the intruder’s code alter?"}
@@ -350,8 +350,8 @@ items:
           trap: whose-rights
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The staff rota file"}]
-          feedback: "The manager may change the rota. ticketapp, and so the code inside it, has no access to it."
+          content: [{type: paragraph, text: "The staff schedule file"}]
+          feedback: "The manager may change the schedule. ticketapp, and so the code inside it, has no access to it."
           trap: whose-rights
         - id: c
           correct: false
@@ -373,10 +373,10 @@ items:
     est_seconds: 40
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "“A script ran on your parcel page,” a visitor tells the post office. The page repeats the tracking number from the web address. Staff find no script in any saved comment, and the log shows:"}
+      - {type: paragraph, text: "“A script ran on your package page,” a visitor tells the post office. The page repeats the tracking number from the web address. Staff find no script in any saved comment, and the log shows:"}
       - type: log
         rows:
-          - {n: 1, text: "09:03 GET /track?no=<script>[omitted] 200"}
+          - {n: 1, text: "09:03 GET /pkg?n=<script>[omitted] 200"}
     stem:
       - {type: paragraph, text: "What kind of attack does this point to?"}
     answer:
@@ -391,7 +391,7 @@ items:
         - id: b
           correct: true
           content: [{type: paragraph, text: "Reflected cross-site scripting (Type I)"}]
-          feedback: "The script travelled in the address, and the page sent it straight back to the visitor’s browser."
+          feedback: "The script traveled in the address, and the page sent it straight back to the visitor’s browser."
         - id: c
           correct: false
           content: [{type: paragraph, text: "SQL injection through the number"}]
@@ -413,7 +413,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.1.C"], code: "1.C"}
     passage:
-      - {type: paragraph, text: "The rule a physiotherapy practice rates its findings by:"}
+      - {type: paragraph, text: "The rule a physical therapy office rates its findings by:"}
       - type: list
         style: unordered
         items:

@@ -70,7 +70,7 @@ items:
           content: [{type: paragraph, text: "Neither can until the client approves the key"}]
           feedback: "The key was chosen when the file was encrypted. Approving a key afterward changes nothing."
     explanation:
-      - {type: paragraph, text: "Whoever holds the private half of the key used is the real recipient. So a new public key needs checking through a route already trusted."}
+      - {type: paragraph, text: "Whoever holds the private half of the key used is the real recipient. So a new public key needs a check: a call to a number already on file, or a digital certificate that ties the key to its owner."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: cy-5-4-s03
@@ -117,33 +117,34 @@ items:
     rev: 1
     difficulty: medium
     est_seconds: 70
-    tags: {lo: ["5.4.A"], code: "2.C"}
+    tags: {lo: ["5.4.C"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A hardware store posts its public key on its website, and suppliers encrypt price lists with it. A new list, decrypted with the store’s private key, comes out as a readable price list. Its prices are far below the usual ones."}
+      - {type: paragraph, text: "A hardware store posts its public key on its website, and suppliers encrypt price lists with it. A new list decrypts without trouble, but its prices are far too low, and the supplier says it sent no list."}
     stem:
-      - {type: paragraph, text: "What does the successful decryption show?"}
+      - {type: paragraph, text: "What should come with this supplier’s lists, so that a false one stands out?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The usual supplier wrote the list"}]
-          feedback: "The public key is on the website, so a stranger can encrypt a list that decrypts just as well."
+          content: [{type: paragraph, text: "A digital certificate for the store’s public key"}]
+          feedback: "It would help suppliers trust the store’s key. It does not show who wrote a list sent to the store."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The supplier’s list arrived without changes"}]
-          feedback: "A list a stranger put in its place would decrypt too. Nothing here was compared with what the supplier wrote."
+          content: [{type: paragraph, text: "A second layer of encryption with the store’s public key"}]
+          feedback: "A stranger can add a second layer as easily as the first. Encryption hides the list and does not name the sender."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The store’s public key encrypted the list"}]
-          feedback: "A private key undoes what its public partner did. Anyone can use that partner, so the sender is still unknown."
+          content: [{type: paragraph, text: "The supplier’s digital signature on each list"}]
+          feedback: "A signature helps the store check who signed a list and whether it changed. A stranger cannot sign as the supplier."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The store’s private key is still secret"}]
-          feedback: "The key works for the store whether or not someone else has a copy. Working is not the same as secret."
+          content: [{type: paragraph, text: "The supplier’s private key, for the store to compare"}]
+          feedback: "Once it is sent, the key is no longer the supplier’s alone, and whoever gets it can pose as the supplier."
+          trap: wrong-half
     explanation:
-      - {type: paragraph, text: "Encrypting for a recipient protects confidentiality. Showing who sent a file takes something else, such as a digital signature made with the sender’s private key."}
+      - {type: paragraph, text: "Decrypting shows that the store’s public key was used, and anyone can use it. A digital signature is evidence of who signed a file and of whether it changed afterward."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -166,9 +167,9 @@ items:
           # line 4
           openssl pkeyutl -decrypt \
             -inkey desk.pem -in wrapped -out plain
-      - {type: paragraph, text: "A supplier made this key pair. A pharmacist has share.pem and a note to send to that supplier."}
+      - {type: paragraph, text: "A supplier ran lines 1 and 2 and handed out share.pem. Later every copy of share.pem is lost. desk.pem is safe."}
     stem:
-      - {type: paragraph, text: "What does the pharmacist run?"}
+      - {type: paragraph, text: "What does the supplier run to get share.pem back?"}
     answer:
       kind: choice
       order: fixed
@@ -176,24 +177,22 @@ items:
         - id: a
           correct: false
           content: [{type: paragraph, text: "Line 1"}]
-          feedback: "genrsa makes a new pair. The supplier, as recipient, has done that already."
-          trap: wrong-half
+          feedback: "genrsa makes a different pair and would write over desk.pem. The old pair is still good."
         - id: b
-          correct: false
-          content: [{type: paragraph, text: "Line 2"}]
-          feedback: "This takes the public key out of desk.pem, the private key file, which the supplier keeps."
-          trap: wrong-half
-        - id: c
           correct: true
+          content: [{type: paragraph, text: "Line 2"}]
+          feedback: "-pubout takes the public key out of desk.pem, so the same share.pem can be written again."
+        - id: c
+          correct: false
           content: [{type: paragraph, text: "Line 3"}]
-          feedback: "-encrypt with -pubin uses the supplier’s public key in share.pem on the note."
+          feedback: "This is a sender’s step, and it reads share.pem, the file that is missing."
+          trap: wrong-half
         - id: d
           correct: false
           content: [{type: paragraph, text: "Line 4"}]
-          feedback: "Decrypting needs desk.pem, the private key. That is the recipient’s step."
-          trap: wrong-half
+          feedback: "This uses desk.pem to turn an encrypted note back into a readable one. It writes no key."
     explanation:
-      - {type: paragraph, text: "The sender’s one job is to encrypt with the recipient’s public key. Making the pair and decrypting belong to the recipient."}
+      - {type: paragraph, text: "The private key file holds what is needed to write the public key again. It does not work the other way around, so desk.pem is the file to guard."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -344,7 +343,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A manager wants a clerk to send the staff rota. Both can use one shared folder, but each can read only their own private key. These lines run in order, and line 6 does not give back the rota."}
+      - {type: paragraph, text: "A manager wants a clerk to send a short note of Friday’s shifts. Both can use one shared folder, but each can read only their own private key. These lines run in order, and line 6 does not give back the note."}
       - type: code
         text: |-
           # line 1, manager
@@ -359,12 +358,12 @@ items:
             -out share.pem
           # line 5, clerk
           openssl pkeyutl -encrypt -pubin \
-            -inkey share.pem -in rota -out msg
+            -inkey share.pem -in shifts -out msg
           # line 6, manager
           openssl pkeyutl -decrypt \
-            -inkey manager.pem -in msg -out rota
+            -inkey manager.pem -in msg -out shifts
     stem:
-      - {type: paragraph, text: "Which line, changed, would let the manager read the rota?"}
+      - {type: paragraph, text: "Which line, changed, would let the manager read the note?"}
     answer:
       kind: choice
       order: fixed

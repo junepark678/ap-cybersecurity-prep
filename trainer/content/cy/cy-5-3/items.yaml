@@ -233,7 +233,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A cold-store sensor produces 2 bytes of readings a minute. Its cipher encrypts 16 bytes at a time, and the sensor sends each result as soon as it exists. A message leaves every 8 minutes."}
+      - {type: paragraph, text: "A cold-storage sensor produces 2 bytes of readings a minute. Its cipher encrypts 16 bytes at a time, and the sensor sends each result as soon as it exists. A message leaves every 8 minutes."}
     stem:
       - {type: paragraph, text: "What explains the 8-minute wait?"}
     answer:
@@ -278,7 +278,7 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A 256-bit key made from the old password"}]
+          content: [{type: paragraph, text: "The same password with AES-256 in place of AES-128"}]
           feedback: "The center that left knows that password, so it can make the longer key too."
           trap: longer-key-cure
         - id: b
@@ -291,8 +291,8 @@ items:
           feedback: "The third center can still reach the network, so it can pick up the files and use the password."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A note asking the third to delete the password"}]
-          feedback: "Nothing shows whether it was done, and a copy or a memory of it may remain."
+          content: [{type: paragraph, text: "The present password, once the third has left"}]
+          feedback: "Leaving the group does not take the password away. The third center can still make the key."
     explanation:
       - {type: paragraph, text: "A shared key protects data from whoever does not have it. When someone should no longer have access, the others need a secret that person never had."}
     origin: {kind: authored, author: sonnet-5.6}

@@ -158,7 +158,7 @@ items:
     est_seconds: 40
     tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A ferry company’s booking program puts each seat note into a database command. It is meant to reject notes that hold control characters."}
+      - {type: paragraph, text: "A ferry company’s booking program puts each seat note into a database command. It is meant to reject notes that hold control characters: punctuation that quotes a value or ends a command."}
     stem:
       - {type: paragraph, text: "What should it reject?"}
     answer:
@@ -182,10 +182,10 @@ items:
         - id: d
           correct: false
           content: [{type: paragraph, text: "Aisle seat. Near the door"}]
-          feedback: "A full stop separates sentences in a note and nothing more here."
+          feedback: "A period separates sentences in a note and nothing more here."
           trap: wrong-characters
     explanation:
-      - {type: paragraph, text: "Control characters are the ones a program itself uses around or between values, such as quote marks and the semicolon."}
+      - {type: paragraph, text: "Control characters are the ones a program itself uses around input or between commands, such as quote marks and the semicolon."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 

@@ -255,11 +255,11 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Each file’s owner grants and removes access, file by file"}]
-          feedback: "That is a change for every file, made by several owners, and one can easily be missed."
+          content: [{type: paragraph, text: "Each file’s owner decides who may open that file"}]
+          feedback: "The move would then take a change for every file, made by several owners, and one can easily be missed."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Each job is a role, and the person’s role is swapped"}]
+          content: [{type: paragraph, text: "Each job is a role, and each person is given one"}]
           feedback: "Rights hang on the role, so moving the person between roles changes all of them at once."
         - id: c
           correct: false
@@ -320,22 +320,22 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.D"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "The mask is the most that a named user, a named group or the owning group can be granted. It does not limit the owner."}
+      - {type: paragraph, text: "Linux uses the first entry that fits an account: the owner’s, then a named user’s, then the groups’. The mask caps named users and groups."}
       - type: code
         text: |-
           $ getfacl -E catalog
           # file: catalog
           # owner: vocampo
           # group: curators
-          user::rw-
-          user:aeze:rw-
-          group::rw-
+          user::r--
+          user:aeze:r--
+          group::r--
           group:helpers:rw-
-          mask::r--
+          mask::rw-
           other::---
-      - {type: paragraph, text: "cbrandt is in curators, and rtanabe is in helpers."}
+      - {type: paragraph, text: "cbrandt is in curators. aeze and rtanabe are both in helpers."}
     stem:
-      - {type: paragraph, text: "Who can save a change to catalog?"}
+      - {type: paragraph, text: "With these entries, who can save a change to catalog?"}
     answer:
       kind: choice
       order: shuffle
@@ -343,24 +343,24 @@ items:
         - id: a
           correct: false
           content: [{type: paragraph, text: "aeze"}]
-          feedback: "aeze’s own entry says rw-, but it is a named user, and the mask holds it to r--."
+          feedback: "aeze is in helpers, but has an entry by name. That one fits first, and it says r--."
           trap: wrong-triplet
         - id: b
           correct: false
           content: [{type: paragraph, text: "cbrandt"}]
-          feedback: "curators is the owning group. Its rw- is capped by the mask at r--."
+          feedback: "curators is the owning group, and its entry says r--. The mask is a limit and adds nothing."
           trap: wrong-triplet
         - id: c
-          correct: false
-          content: [{type: paragraph, text: "rtanabe"}]
-          feedback: "helpers is a named group, so the mask caps its rw- at r--."
-          trap: wrong-triplet
-        - id: d
           correct: true
+          content: [{type: paragraph, text: "rtanabe"}]
+          feedback: "rtanabe is not the owner and is not named, so the entry for helpers applies. It says rw-, and the mask lets that through."
+        - id: d
+          correct: false
           content: [{type: paragraph, text: "vocampo"}]
-          feedback: "vocampo owns the file. The owner’s rw- is not limited by the mask."
+          feedback: "The owner’s entry fits first, and here it says r--. An owner does not get write access without a w."
+          trap: wrong-triplet
     explanation:
-      - {type: paragraph, text: "Three entries show rw-, and each falls under the mask. The owner’s entry is the one the mask leaves alone."}
+      - {type: paragraph, text: "Stop at the first entry that fits each account, then hold it against the mask. Two people belong to helpers, but one of them has an entry of their own."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -411,15 +411,15 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A community center’s handling rule:"}
+      - {type: paragraph, text: "A walk-in clinic’s labels, strictest first:"}
       - type: list
         style: unordered
         items:
-          - "PCI (card data): encrypted, named staff"
-          - "Internal (instructors’ phones): any staff"
-          - "Public (class times): may be posted"
-          - "A file takes the strictest label in it"
-      - {type: paragraph, text: "A spreadsheet holds class times, instructors’ phone numbers and members’ card numbers. Copy A has the card column hidden from view. Copy B has that column deleted."}
+          - "PCI: encrypted, billing staff"
+          - "PHI: encrypted, care and billing staff"
+          - "Internal: any staff"
+          - "A file takes the strictest label that fits any part of it"
+      - {type: paragraph, text: "A spreadsheet holds patients’ names, diagnoses and card numbers. Copy A has the card column hidden from view. Copy B has that column deleted."}
     stem:
       - {type: paragraph, text: "How must each copy be handled?"}
     answer:
@@ -428,21 +428,22 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A as internal, B as internal"}]
-          feedback: "A hidden column is still in the file and can be shown again."
+          content: [{type: paragraph, text: "A as PHI, B as PHI"}]
+          feedback: "A hidden column is still in the file and can be shown again, so the card numbers still set the label of A."
           trap: gut-over-rule
         - id: b
           correct: false
-          content: [{type: paragraph, text: "A as PCI, B as PCI"}]
-          feedback: "B no longer holds a card number. A label follows what is in a file, not where the file came from."
+          content: [{type: paragraph, text: "A as PCI, B as internal"}]
+          feedback: "With the cards gone, B still ties patients to their diagnoses, and that is PHI."
+          trap: gut-over-rule
         - id: c
           correct: true
-          content: [{type: paragraph, text: "A as PCI, B as internal"}]
-          feedback: "Hiding leaves the card numbers in A. Deleting removes them from B, where the staff phones set the label."
+          content: [{type: paragraph, text: "A as PCI, B as PHI"}]
+          feedback: "Hiding leaves the card numbers in A. Deleting takes them out of B, where the diagnoses set the label."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A as internal, B as public"}]
-          feedback: "This forgets the phone numbers, which stay in both copies, and treats hiding as deleting."
+          content: [{type: paragraph, text: "A as PHI, B as internal"}]
+          feedback: "This treats hiding as deleting and overlooks the diagnoses, which stay in both copies."
           trap: gut-over-rule
     explanation:
       - {type: paragraph, text: "Label a file by what it contains, not by what shows on screen, and take the strictest label among those things."}
@@ -459,19 +460,19 @@ items:
       - type: list
         style: unordered
         items:
-          - "Cipher: AES, with keys of 128 to 256 bits"
-          - "Keys are made by the approved key tool"
-          - "Keys are stored in the key vault"
-      - {type: paragraph, text: "Four keys are in use:"}
+          - "Data at rest: AES, 128 to 256 bits"
+          - "Data in transit: AES, 256 bits"
+          - "Keys are made by the key tool and kept in the key vault"
+      - {type: paragraph, text: "Four keys are in use, all made by the tool and kept in the vault:"}
       - type: list
         style: ordered
         items:
-          - "AES-128, made by the tool, kept in the vault"
-          - "AES-256, made up and typed in by the manager, kept in the vault"
-          - "AES-192, made by the tool, kept in the vault"
-          - "AES-256, made by the tool, kept in the vault since 2020"
+          - "AES-128, for the backup drive in the safe"
+          - "AES-192, for sending orders to the warehouse"
+          - "AES-256, for the link between the two stores"
+          - "AES-256, made in 2020, for the customer list on the office computer"
     stem:
-      - {type: paragraph, text: "Which key’s handling breaks the policy?"}
+      - {type: paragraph, text: "Which key breaks the policy?"}
     answer:
       kind: choice
       order: fixed
@@ -479,22 +480,22 @@ items:
         - id: a
           correct: false
           content: [{type: paragraph, text: "Key 1"}]
-          feedback: "128 bits is the smallest of the three, but it is within the policy’s limits."
+          feedback: "128 bits is the smallest of the four, but a backup drive holds data at rest, where the policy allows it."
           trap: gut-over-rule
         - id: b
           correct: true
           content: [{type: paragraph, text: "Key 2"}]
-          feedback: "The length and the storage pass. The key was not made by the approved tool."
+          feedback: "Orders on their way to the warehouse are data in transit, and the policy asks for 256 bits there. For a stored file, 192 would do."
         - id: c
           correct: false
           content: [{type: paragraph, text: "Key 3"}]
-          feedback: "192 bits lies between the two limits, and the other two lines are met."
+          feedback: "A link carries data in transit, and this key has the 256 bits the policy asks for."
         - id: d
           correct: false
           content: [{type: paragraph, text: "Key 4"}]
-          feedback: "An old key may be worth replacing, but the policy shown sets no age limit."
+          feedback: "An old key may be worth replacing, but the policy shown sets no age limit. The length is right for a stored list."
           trap: gut-over-rule
     explanation:
-      - {type: paragraph, text: "Check each key against every line: length, how it was made and where it is kept. A strong length does not excuse the other two."}
+      - {type: paragraph, text: "Name the state of the data first, then read the line for that state. One key length can pass for a stored file and fail for a message on its way."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

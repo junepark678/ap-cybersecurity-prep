@@ -6,8 +6,8 @@ minutes: 6
 key_idea:
   - {type: paragraph, text: "To name an attack, follow the text someone supplies. Into a database command: SQL injection. Onto a page as script: XSS, reflected (Type I, carried by the request) or stored (Type II, saved). Into a file path with ../: directory traversal, climbing toward the root directory. Past a memory buffer: buffer overflow."}
   - {type: paragraph, text: "Input validation checks a value before use."}
-  - {type: paragraph, text: "To name harm: disclosed is confidentiality, altered is integrity, unusable is availability. An intruder, or injected code, gets the rights of the account it uses; an administrator has far more than a standard user. An unencrypted drive can be read elsewhere."}
-  - {type: paragraph, text: "To rate risk, weigh sensitivity, likelihood and safeguards: high, moderate or low."}
+  - {type: paragraph, text: "To name harm: disclosed is confidentiality, altered is integrity, unusable is availability. An intruder, or injected code, gets the rights of the account it uses; an administrator’s reach furthest. An unencrypted drive can be read elsewhere."}
+  - {type: paragraph, text: "To rate risk: sensitive data likely to be breached is high; sensitive data with loose access or weak encryption, moderate; less sensitive data, low."}
 worked:
   - prompt:
       - {type: paragraph, text: "A tool library’s site puts search words straight into a database command. It saves reviews and shows them to each visitor as page content. A stranger uses the search box to change return dates. Name each weakness and the property that was harmed."}
@@ -24,16 +24,16 @@ worked:
     answer:
       - {type: paragraph, text: "Search: SQL injection. Reviews: stored XSS. Harmed so far: the integrity of the return dates."}
   - prompt:
-      - {type: paragraph, text: "A club’s server shares the folder /srv/club/site/maps. A request asks for ../../../[omitted]. Which folder does it reach, and is that the root directory?"}
+      - {type: paragraph, text: "A club’s server shares the folder /srv/club/site/maps. A request asks for ../../members/[omitted]. Which folder does it reach, and should the server answer?"}
     steps:
       - do:
-          - {type: paragraph, text: "Take one ../ at a time: maps to site, site to club, club to srv."}
-        why: "Each ../ climbs exactly one folder."
+          - {type: paragraph, text: "Climb one folder for each ../: maps to site, then site to club."}
+        why: "Each ../ climbs exactly one folder. More of them would end at the root directory."
       - do:
-          - {type: paragraph, text: "Compare /srv with the root, /."}
-        why: "One more step would be needed to arrive at the root."
+          - {type: paragraph, text: "Now go down into the folder that is named: members."}
+        why: "What follows the last ../ is read from where the climb ended, which is outside maps."
     answer:
-      - {type: paragraph, text: "It reaches /srv, one level short of the root directory."}
+      - {type: paragraph, text: "It reaches /srv/club/members. The server should refuse, because that folder is not inside the one it shares."}
 traps:
   - id: wrong-route
     wrong: "Matching an attack or a fix to the wrong place the text goes."
