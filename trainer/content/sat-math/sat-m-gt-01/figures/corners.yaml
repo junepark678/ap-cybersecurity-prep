@@ -1,0 +1,21 @@
+schema_version: 1
+id: corners
+kind: scatterplot
+title: Three corners of a triangle
+x_label: x
+y_label: y
+x:
+  min: 0
+  max: 8
+  step: 1
+y:
+  min: 0
+  max: 8
+  step: 1
+points:
+- x: 1
+  y: 1
+- x: 7
+  y: 2
+- x: 3
+  y: 6

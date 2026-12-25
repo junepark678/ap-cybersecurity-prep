@@ -1,0 +1,40 @@
+schema_version: 1
+id: ring
+kind: geometry
+title: A circle inside a square
+scale: 28
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 10
+  y: 0
+  label: B
+- id: C
+  x: 10
+  y: 10
+  label: C
+- id: D
+  x: 0
+  y: 10
+  label: D
+- id: O
+  x: 5
+  y: 5
+  label: O
+segments:
+- from: A
+  to: B
+  label: '10'
+  side: right
+- from: B
+  to: C
+- from: C
+  to: D
+- from: D
+  to: A
+circles:
+- center: O
+  radius: 5

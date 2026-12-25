@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="422" viewBox="0 0 310 422" role="img" font-family="sans-serif" font-size="12">
+<title>Water in a tank</title>
+<rect width="310" height="422" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="10" data-left="62" data-top="40" data-scale="32" data-count="4" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Water in a tank</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="360" x2="286" y2="360"/>
+<line x1="62" y1="328" x2="286" y2="328"/>
+<line x1="62" y1="296" x2="286" y2="296"/>
+<line x1="62" y1="264" x2="286" y2="264"/>
+<line x1="62" y1="232" x2="286" y2="232"/>
+<line x1="62" y1="200" x2="286" y2="200"/>
+<line x1="62" y1="168" x2="286" y2="168"/>
+<line x1="62" y1="136" x2="286" y2="136"/>
+<line x1="62" y1="104" x2="286" y2="104"/>
+<line x1="62" y1="72" x2="286" y2="72"/>
+<line x1="62" y1="40" x2="286" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="360" x2="286" y2="360"/>
+<line x1="62" y1="40" x2="62" y2="360"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="364">0</text>
+<text x="54" y="332">1</text>
+<text x="54" y="300">2</text>
+<text x="54" y="268">3</text>
+<text x="54" y="236">4</text>
+<text x="54" y="204">5</text>
+<text x="54" y="172">6</text>
+<text x="54" y="140">7</text>
+<text x="54" y="108">8</text>
+<text x="54" y="76">9</text>
+<text x="54" y="44">10</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="378">0</text>
+<text x="146" y="378">5</text>
+<text x="202" y="378">10</text>
+<text x="258" y="378">15</text>
+</g>
+<polyline class="series" data-series="s0" fill="none" stroke="#111111" stroke-width="2.2" points="90,360 146,264 202,168 258,72"/>
+<circle class="mark" data-series="s0" data-category="0" data-value="0" cx="90" cy="360" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="5" data-value="3" cx="146" cy="264" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="10" data-value="6" cx="202" cy="168" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="s0" data-category="15" data-value="9" cx="258" cy="72" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="x-title" x="174" y="404" text-anchor="middle" fill="#111111">Depth of water (cm)</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Volume of water (liters)</text>
+</g>
+</svg>
