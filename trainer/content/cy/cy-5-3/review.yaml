@@ -1,0 +1,82 @@
+schema_version: 1
+skill: cy-5-3
+reviews:
+- item: cy-5-3-s01
+  rev: 1
+  hash: c672a18a0d5fddc20ae3b70e26e7aab4cbe0379d9a2a33a7e70f34ac3d2bdd0f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a shared key is symmetric and encrypting each bit as produced describes a stream
+    cipher; no unclear wording.'
+  ruling: null
+- item: cy-5-3-s02
+  rev: 1
+  hash: b133ca54e65272ebe1b0d0bb9ae38c0a7e294d6d39c2e3b276391e5138a28b3b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; losing an encrypted removable copy does not remove the office copy or reveal the
+    random password; no stated loss of confidentiality or availability.'
+  ruling: null
+- item: cy-5-3-s03
+  rev: 1
+  hash: 79dfaf6255cca431ac2ce9625ee7a8a4770b51a2f72be9c147441ecc65a80e0f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; undo the outer AES-128 layer with Oak4Stone first, then AES-256 with Tide7Lamp;
+    no unclear wording.'
+  ruling: null
+- item: cy-5-3-s04
+  rev: 1
+  hash: 31deb0fd34fa80326507b806671a04fefae592da5fd851925af7329718ed32df
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the pet-name space is 200 times 76 years, fewer than the random-digit and random-letter
+    spaces; no unclear wording.'
+  ruling: null
+- item: cy-5-3-s05
+  rev: 1
+  hash: be1800fea42c8ef4c753dfdf9305a03a3c8420af79819bf37fb221dabfa399c7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; encrypt roster to the distinct output roster-aes, preserving the input; no unclear
+    wording.'
+  ruling: null
+- item: cy-5-3-s06
+  rev: 1
+  hash: 1e676417e395bf4162bb9f65436eb6221bc5a884096c076640de62cce8df0ac5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; AES-256 has a larger keyspace than AES-128; no unclear wording.'
+  ruling: null
+- item: cy-5-3-s09
+  rev: 1
+  hash: 226de2a21aa8cebe2a5f7af7c734bef9b70f2aaf06dd9a99a8aca1877146970b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the cp command copies both orders-aes and the backup script to the drive, and the
+    script contains the decryption password; no plaintext orders copy is specified.'
+  ruling: null
+- item: cy-5-3-s10
+  rev: 1
+  hash: 49b23118bb78eed77f1258f2f98e52a80b15071655b55140c30c6c77b35eb782
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; attempt 2 uses AES-256 decryption with the exact password and packed input; no
+    unclear wording.'
+  ruling: null

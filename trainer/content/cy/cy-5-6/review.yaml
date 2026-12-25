@@ -1,0 +1,41 @@
+schema_version: 1
+skill: cy-5-6
+reviews:
+- item: cy-5-6-s01
+  rev: 1
+  hash: 1a7662f59938d3c69b25466ca79c5efb25dd5ae8089368ebde788f725ace1555
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; PowerShell provides Get-FileHash with the SHA256 algorithm.'
+  ruling: null
+- item: cy-5-6-s02
+  rev: 1
+  hash: 0aaa888e36cefce72e5c03bf0b3654e58aeb76bf0735f5808339ae01cfb0007f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the manager’s authorized changes account for every difference, so the current
+    digest becomes the new baseline.'
+  ruling: null
+- item: cy-5-6-s03
+  rev: 1
+  hash: 5237b74ecd52f1741018be90365fb035c5dad20a809b233458e54943958bbc25
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; traversal plus status 200 shows the outside file was sent.'
+  ruling: null
+- item: cy-5-6-s04
+  rev: 1
+  hash: 8ef9f5e2106f9855fc659315666caea303921cd902f147f6ac643a7b9df6abb1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the 2015 forms are outside the approved 2011 and 2026 records, while the other
+    times are within the expanded schedule.'
+  ruling: null
