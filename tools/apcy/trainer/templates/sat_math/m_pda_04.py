@@ -196,6 +196,10 @@ def _table_rate(rng: Random) -> Draft:
 # -- t1, medium: the kind of model, and the equation, that fit a table ----------------
 
 
+RISING = (Fraction(3), Fraction(3, 2))
+FALLING = (Fraction(1, 2), Fraction(1, 4), Fraction(3, 4))
+
+
 def _table_values(rng: Random, shape: str, way: str) -> tuple:
     up = way == "increasing"
     if shape == "linear":
@@ -254,10 +258,18 @@ def _table_kind(rng: Random) -> Draft:
 
 
 def _table_model(rng: Random) -> Draft:
+    # Both kinds of table are built from the same starts and first ratios, so the four options
+    # alone cannot tell which kind was drawn: a first ratio of 53 to 19 would mean a line.
     shape, way = rng.choice(KINDS)
-    values, start, change = _table_values(rng, shape, way)
-    if start == abs(change):
-        raise Reject("a start that differs from the change")
+    first = rng.choice(RISING if way == "increasing" else FALLING)
+    start = rng.randint(2, 9) * first.denominator**3
+    step = start * (first - 1)
+    powers = [start * first**x for x in range(4)]
+    values = [start + step * x for x in range(4)] if shape == "linear" else powers
+    if any(v.denominator != 1 for v in values):
+        raise Reject("whole numbers")
+    values = [int(v) for v in values]
+    change = step if shape == "linear" else first
     story = "The table shows four values of \\(x\\) and \\(y\\)."
     question = "Which equation fits all four rows?"
     # A fixed 2 by 2: a sum or a power, with the two numbers in their places or swapped. The
