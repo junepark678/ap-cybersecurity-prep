@@ -1,11 +1,12 @@
 r"""Variants for Calculus BC, ``bc-u7-exponential-model``.
 
-``t1`` chooses an expression, always from the answers to four related questions on the same
-numbers: the rate constant or the formula from two values (easy), the time to reach a value or
-what is left after a time from a half-life (medium), cooling toward the temperature around, or a
-model that levels off (hard). ``t2`` types a number: after whole half-lives or doublings (easy),
-two or three equal periods on (medium), the start from two later values, or two periods on when
-the change is proportional to the distance from a level (hard).
+``t1`` chooses an expression or types three decimals: the rate constant or the formula from two
+values (easy), the time to reach a value, or what is left or grown after a time (medium), the time
+to cool to a temperature, or a model that levels off (hard). A chosen set is closed: its four
+stems differ in two things and print the same numbers, so every wrong option is one that a slip
+in reading gives. ``t2`` types a number: after whole half-lives or doublings (easy), two or three
+equal periods on (medium), the rate at the start from two later values, or two periods on when the
+change is proportional to the distance from a level (hard).
 
 ``draw`` works with ratios. ``solve`` finds the rate constant numerically from the two facts in
 the printed question and then evaluates the model.
@@ -31,7 +32,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import typed, work
+from apcy.trainer.templates.bc._shared import decimal, typed, work
 from apcy.trainer.templates.bc._u6 import by_level, options, unread, when_asked
 
 SKILL = "bc-u7-exponential-model"
@@ -44,9 +45,11 @@ LINEAR = "linear-growth"
 
 K_ASKED = r"Which is the constant \(k\) in \(\frac{dN}{dt} = kN\)?"
 FORMULA_ASKED = r"Which gives \(N\) at time \(t\)?"
-TIME_ASKED = r"Which is the number of days until \(y = %d\)?"
+TIME_ASKED = r"After how many days is \(y = %d\)? Give a decimal to three places."
 LEFT_ASKED = r"Which is the mass, in milligrams, after %d days?"
-COOL_ASKED = "Which is the number of minutes from the start until it reads %d degrees?"
+COOL_ASKED = (
+    "After how many minutes from the start does it read %d degrees? Give a decimal to three places."
+)
 MODEL_ASKED = r"Which is \(y\) at time \(t\)?"
 
 
@@ -57,16 +60,19 @@ def _ratio(value: Fraction) -> str:
     return rf"\left(\frac{{{value.numerator}}}{{{value.denominator}}}\right)"
 
 
-def _four(rng: Random, cases: list, why: str, trap: str, note: str) -> Draft:
-    """``cases`` holds four (stem blocks, answer, what the answer fits): one stem is shown, and
-    the other three answers are the wrong options."""
+def _four(rng: Random, cases: list, note: str) -> Draft:
+    """``cases`` holds four (stem blocks, answer, two sides) in the order 00, 01, 10, 11 of two
+    things that the stems differ in: one stem is shown, and the other three answers are the wrong
+    options. A side is (how the shown stem reads in that thing, the trap of reading it the other
+    way)."""
     at = rng.randrange(4)
-    stem, key, _ = cases[at]
-    wrong = [
-        (answer, f"That fits {fits}. {why}", trap)
-        for n, (_, answer, fits) in enumerate(cases)
-        if n != at
-    ]
+    stem, key, sides = cases[at]
+    wrong = []
+    for n, (_, answer, _) in enumerate(cases):
+        differs = [i for i, bit in enumerate((2, 1)) if (n ^ at) & bit]
+        if differs:
+            said = " ".join(sides[i][0] for i in differs)
+            wrong.append((answer, said, sides[differs[0]][1]))
     return options(
         stem,
         key,
@@ -78,55 +84,67 @@ def _four(rng: Random, cases: list, why: str, trap: str, note: str) -> Draft:
 
 
 def _two_values(rng: Random) -> tuple:
-    """(T, the four pairs of values at 0 and at T): up and down between one start and two ends."""
+    """(a, b): two counts of cells with a ratio that is not 1."""
     base = rng.choice((100, 200, 300, 400, 500, 600, 800, 900))
-    first, second = rng.sample(
-        (Fraction(3, 2), Fraction(2), Fraction(5, 2), Fraction(3), Fraction(4), Fraction(5)), 2
+    other = base * rng.choice(
+        (Fraction(3, 2), Fraction(2), Fraction(5, 2), Fraction(3), Fraction(4), Fraction(5))
     )
-    one, two = base * first, base * second
-    if one.denominator != 1 or two.denominator != 1:
+    if other.denominator != 1:
         raise Reject("a whole number of cells")
-    span = rng.choice((3, 4, 5, 6, 8, 10, 12))
-    pairs = [(base, int(one)), (int(one), base), (base, int(two)), (int(two), base)]
-    return span, pairs
+    return base, int(other)
 
 
-def _cells(start: int, end: int, span: int, question: str) -> list:
+def _cells(story: str, question: str) -> list:
     return [
         paragraph(
-            rf"The number \(N\) of cells in a dish changes at a rate proportional to \(N\). It "
-            rf"is {start} at \(t = 0\) and {end} at \(t = {span}\), with \(t\) in hours."
+            r"The number \(N\) of cells in a dish changes at a rate proportional to \(N\). "
+            rf"{story}, with \(t\) in hours."
         ),
         paragraph(question),
     ]
 
 
 def _rate_from(rng: Random) -> Draft:
-    span, pairs = _two_values(rng)
-    cases = [
-        (
-            _cells(a, b, span, K_ASKED),
-            rf"\frac{{\ln {_ratio(Fraction(b, a))}}}{{{span}}}",
-            f"{a} cells at the start and {b} later",
-        )
-        for a, b in pairs
-    ]
-    note = "From N = N(0) e^(kt), k is the natural log of the later value over the first, per hour."
-    return _four(rng, cases, "Set up N(0) e^(kT) with the values as printed.", RATIO, note)
+    one, two = _two_values(rng)
+    early, late = rng.choice((1, 2, 3)), rng.choice((5, 6, 7, 8))
+    cases = []
+    for a, b in ((one, two), (two, one)):
+        for first in (-early, early):
+            span = late - first
+            moved = "add" if first < 0 else "take the difference"
+            sides = (
+                (f"The later count, {b}, goes over the earlier one, {a}.", RATIO),
+                (
+                    f"From t = {first} to t = {late} is {span} hours: {moved}.",
+                    SCALE,
+                ),
+            )
+            story = rf"It is {a} at \(t = {first}\) and {b} at \(t = {late}\)"
+            answer = rf"\frac{{\ln {_ratio(Fraction(b, a))}}}{{{span}}}"
+            cases.append((_cells(story, K_ASKED), answer, sides))
+    note = "k is the natural log of the later value over the earlier one, over the time between."
+    return _four(rng, cases, note)
 
 
 def _formula_from(rng: Random) -> Draft:
-    span, pairs = _two_values(rng)
-    cases = [
-        (
-            _cells(a, b, span, FORMULA_ASKED),
-            rf"{a}\left({_plain(Fraction(b, a))}\right)^{{t/{span}}}",
-            f"{a} cells at the start and {b} later",
-        )
-        for a, b in pairs
-    ]
-    note = "Start from the value at 0 and multiply by the whole ratio once in every span."
-    return _four(rng, cases, "Check the values at t = 0 and at the later time.", RATIO, note)
+    one, two = _two_values(rng)
+    span = rng.choice((3, 4, 5, 6, 8, 10, 12))
+    cases = []
+    for now, other in ((one, two), (two, one)):
+        for then in (span, -span):
+            if then > 0:
+                story = rf"It is {now} at \(t = 0\) and {other} at \(t = {span}\)"
+                ratio = Fraction(other, now)
+                moved = f"From t = 0 to t = {span} it goes from {now} to {other}."
+            else:
+                story = rf"It is {now} at \(t = 0\), and it was {other} at \(t = -{span}\)"
+                ratio = Fraction(now, other)
+                moved = f"From t = -{span} to t = 0 it goes from {other} to {now}."
+            sides = ((f"The value at t = 0 is {now}.", RATIO), (moved, SCALE))
+            answer = rf"{now}\left({_plain(ratio)}\right)^{{t/{span}}}"
+            cases.append((_cells(story, FORMULA_ASKED), answer, sides))
+    note = "Start from the value at 0 and multiply by the ratio of one span once in every span."
+    return _four(rng, cases, note)
 
 
 def _plain(value: Fraction) -> str:
@@ -139,26 +157,40 @@ def _plain(value: Fraction) -> str:
 # -- t1 medium --------------------------------------------------------------
 
 
+def _rounded(
+    text: str, question: str, value: float, mistakes: list, words: str, line: str
+) -> Draft:
+    """A typed logarithm to three places. The answer is stored to four."""
+    key = Fraction(f"{value:.4f}")
+    near = [(Fraction(f"{found:.4f}"), feedback, trap) for found, feedback, trap in mistakes]
+    if any(abs(found - key) <= Fraction(1, 50) for found, _, _ in near) or not 0 < key < 1000:
+        raise Reject("a slip too near the key")
+    stem = [paragraph(text), paragraph(question)]
+    draft = typed(stem, key, near, work(words, line), identity=f"{text} {question}")
+    answer = replace(draft.answer, accept=decimal(key), tolerance="0.001")
+    return replace(draft, answer=answer)
+
+
 def _time_to(rng: Random) -> Draft:
     start = rng.choice((10, 20, 30, 40, 50, 60))
-    first, second = rng.sample((3, 4, 5, 6, 8, 12), 2)
-    one, two = rng.sample((2, 3, 4, 5, 6, 8), 2)
-    if len({round(log(t) / p, 9) for t in (first, second) for p in (one, two)}) != 4:
-        raise Reject("two of the times are one number")
-    cases = []
-    for pace in (one, two):
-        for times in (first, second):
-            stem = [
-                paragraph(
-                    rf"A quantity satisfies \(\frac{{dy}}{{dt}} = {_hundredth(pace)}y\) with "
-                    rf"\(y(0) = {start}\), where \(t\) is in days."
-                ),
-                paragraph(TIME_ASKED % (start * times)),
-            ]
-            fits = f"a rate of {_hundredth(pace)} and a target of {start * times}"
-            cases.append((stem, rf"\frac{{\ln {times}}}{{{_hundredth(pace)}}}", fits))
-    note = "Solve y(0) e^(kt) = the target: divide by the start, take the log, divide by k."
-    return _four(rng, cases, "Divide the target by the start, then by the rate.", SCALE, note)
+    times = rng.choice((3, 4, 5, 6, 8, 12))
+    pace = rng.choice((2, 3, 4, 5, 6, 8))
+    k, target = pace / 100, start * times
+    wrong = [
+        (log(target) / k, "Divide by the start before you take the logarithm.", RATIO),
+        ((times - 1) / k, "This grows by the same amount each day.", LINEAR),
+        (k * log(times), "Divide the logarithm by the rate.", SCALE),
+        (times / k, "Take the logarithm of the ratio.", RATIO),
+    ]
+    return _rounded(
+        rf"A quantity satisfies \(\frac{{dy}}{{dt}} = {_hundredth(pace)}y\) with "
+        rf"\(y(0) = {start}\), where \(t\) is in days.",
+        TIME_ASKED % target,
+        log(times) / k,
+        wrong,
+        "Solve y(0) e^(kt) = the target: divide by the start, take the log, divide by k.",
+        rf"t = \frac{{\ln {times}}}{{{_hundredth(pace)}}} \approx {log(times) / k:.3f}",
+    )
 
 
 def _hundredth(n: int) -> str:
@@ -167,70 +199,80 @@ def _hundredth(n: int) -> str:
 
 def _power(top: int, bottom: int) -> str:
     value = Fraction(top, bottom)
-    if value == 1:
-        raise Reject("one half-life exactly")
     return str(value.numerator) if value.denominator == 1 else _plain(value)
 
 
 def _left_after(rng: Random) -> Draft:
     mass = rng.choice((40, 60, 80, 120, 200, 240, 300))
-    first, second = rng.sample((3, 4, 5, 6, 8, 9, 10, 12, 15), 2)
-    one, two = rng.sample((14, 16, 18, 20, 24, 30, 36, 40, 45), 2)
-    if len({Fraction(t, h) for t in (one, two) for h in (first, second)}) != 4:
-        raise Reject("two of the counts of half-lives are one number")
+    short, long = rng.choice((3, 4, 5, 6, 8, 9, 10, 12, 15)), rng.choice((16, 18, 20, 24, 30, 36))
     cases = []
-    for half in (first, second):
-        for days in (one, two):
-            stem = [
-                paragraph(rf"A radioactive sample of {mass} mg has a half-life of {half} days."),
-                paragraph(LEFT_ASKED % days),
-            ]
-            answer = rf"{mass}\left(\frac{{1}}{{2}}\right)^{{{_power(days, half)}}}"
-            cases.append((stem, answer, f"a half-life of {half} days and a wait of {days} days"))
-    note = "The mass is halved once for every half-life that fits into the time."
-    return _four(rng, cases, "Count the half-lives: the time over the half-life.", SCALE, note)
+    for factor, verb in ((r"\frac{1}{2}", "half-life of"), ("2", "doubling time of")):
+        for period, days in ((short, long), (long, short)):
+            if verb == "half-life of":
+                story = rf"A radioactive sample of {mass} mg has a half-life of {period} days."
+                turned = "A half-life halves the mass."
+            else:
+                story = rf"A culture with a mass of {mass} mg has a doubling time of {period} days."
+                turned = "A doubling time doubles the mass."
+            sides = (
+                (turned, RATIO),
+                (f"The number of periods is the time, {days}, over one period, {period}.", SCALE),
+            )
+            answer = rf"{mass}\left({factor}\right)^{{{_power(days, period)}}}"
+            cases.append(([paragraph(story), paragraph(LEFT_ASKED % days)], answer, sides))
+    note = "Multiply by the factor once for every period that fits into the time."
+    return _four(rng, cases, note)
 
 
 # -- t1 hard ----------------------------------------------------------------
 
 
 def _cooling(rng: Random) -> Draft:
-    hot = rng.choice((80, 84, 90, 100))
-    then = rng.choice((50, 52, 60, 68))
-    low, lower = rng.sample((25, 28, 30, 35, 40, 44), 2)
+    around = rng.choice((15, 18, 20, 22, 25))
+    hot = rng.choice((80, 84, 90, 95, 100))
+    then = rng.choice((50, 52, 55, 60, 65, 68))
+    target = rng.choice((28, 30, 32, 35, 40, 44))
     span = rng.choice((4, 5, 6, 8, 10, 12, 15))
-    cases = []
-    for around in (0, 20):
-        for target in (low, lower):
-            first = Fraction(then - around, hot - around)
-            last = Fraction(target - around, hot - around)
-            stem = [
-                paragraph(
-                    rf"A metal bar is left in a place held at {around} degrees. It cools at a "
-                    rf"rate proportional to the difference between its temperature and {around} "
-                    rf"degrees. It reads {hot} degrees at the start and {then} degrees after "
-                    rf"{span} minutes."
-                ),
-                paragraph(COOL_ASKED % target),
-            ]
-            answer = rf"\frac{{{span}\ln {_ratio(last)}}}{{\ln {_ratio(first)}}}"
-            fits = f"surroundings at {around} degrees and a reading of {target}"
-            cases.append((stem, answer, fits))
-    note = "The difference from the surroundings, not the temperature, decays exponentially."
-    return _four(rng, cases, "Work with the differences from the surroundings.", LEVEL, note)
+    first = (then - around) / (hot - around)
+    last = (target - around) / (hot - around)
+    wrong = [
+        (
+            span * log(target / hot) / log(then / hot),
+            "The temperature itself does not decay: its difference from the surroundings does.",
+            LEVEL,
+        ),
+        (span * (hot - target) / (hot - then), "Cooling slows down: it is not linear.", LINEAR),
+        (
+            span * log(first) / log(last),
+            "The two logarithms are the other way up: the target takes longer.",
+            SCALE,
+        ),
+    ]
+    value = span * log(last) / log(first)
+    return _rounded(
+        f"A metal bar is left in a place held at {around} degrees. It cools at a rate "
+        f"proportional to the difference between its temperature and {around} degrees. It reads "
+        f"{hot} degrees at the start and {then} degrees after {span} minutes.",
+        COOL_ASKED % target,
+        value,
+        wrong,
+        "The difference from the surroundings, not the temperature, decays exponentially.",
+        rf"t = {span} \cdot \frac{{\ln {_ratio(Fraction(target - around, hot - around))}}}"
+        rf"{{\ln {_ratio(Fraction(then - around, hot - around))}}} \approx {value:.3f}",
+    )
 
 
 def _levels_off(rng: Random) -> Draft:
     level = rng.choice((20, 30, 40, 50, 60))
-    one, two = rng.sample((2, 5, 8, 12, 70, 85, 90, 95), 2)
+    gap = rng.choice((2, 5, 8, 12, 15))
     k = rng.choice((2, 3, 4, 5, 6, 8))
     cases = []
-    for start in (one, two):
-        for toward in (True, False):
+    for toward in (True, False):
+        for sign in (1, -1):
             change = rf"{level} - y" if toward else rf"y - {level}"
-            gap = start - level
-            joint = "+" if gap > 0 else "-"
+            start = level + sign * gap
             exponent = f"{'-' if toward else ''}{_hundredth(k)}t"
+            joint = "+" if sign > 0 else "-"
             stem = [
                 paragraph(
                     rf"A quantity satisfies \(\frac{{dy}}{{dt}} = {_hundredth(k)}\left({change}"
@@ -238,10 +280,14 @@ def _levels_off(rng: Random) -> Draft:
                 ),
                 paragraph(MODEL_ASKED),
             ]
-            fits = rf"\(\frac{{dy}}{{dt}} = {_hundredth(k)}\left({change}\right)\) from {start}"
-            cases.append((stem, rf"{level} {joint} {abs(gap)}e^{{{exponent}}}", fits))
+            moves = "shrinks" if toward else "grows"
+            sides = (
+                (f"Here the distance from {level} {moves}.", LEVEL),
+                (f"At t = 0 the formula must give {start}.", LEVEL),
+            )
+            cases.append((stem, rf"{level} {joint} {gap}e^{{{exponent}}}", sides))
     note = "The distance from the level is exponential: it shrinks or grows as the sign says."
-    return _four(rng, cases, "Check the value at 0 and which way it moves.", LEVEL, note)
+    return _four(rng, cases, note)
 
 
 T1 = {
@@ -349,7 +395,7 @@ def _two_on(rng: Random, periods: int) -> Draft:
         key,
         wrong,
         "Each span of the same length multiplies by the same ratio.",
-        rf"{start} \cdot \left({_plain(ratio)}\right)^{{{periods}}} = {float(key):g}",
+        rf"{start} \cdot \left({_plain(ratio)}\right)^{{{periods}}} = {decimal(key)}",
     )
 
 
@@ -361,7 +407,7 @@ def _thrice(rng: Random) -> Draft:
     return _two_on(rng, 3)
 
 
-def _back(rng: Random) -> Draft:
+def _rate_at_start(rng: Random) -> Draft:
     ratio = rng.choice(
         (
             Fraction(3, 2),
@@ -380,20 +426,38 @@ def _back(rng: Random) -> Draft:
     one, two = start * ratio, start * ratio**2
     if one.denominator != 1 or two.denominator != 1:
         raise Reject("whole later values")
+    k = log(ratio) / span
     wrong = [
-        (2 * one - two, "Equal times multiply by the same factor, so go back by dividing.", LINEAR),
-        (two / ratio**3, "Count the periods back to 0.", SCALE),
-        (one * ratio, "Going back divides by the ratio.", RATIO),
+        (
+            float(two - one) / span,
+            "This is the average rate between the two times, not the rate at t = 0.",
+            LINEAR,
+        ),
+        (float(one) * k, f"This is the rate at t = {span}.", SCALE),
+        (float(one - start) / span, "This is the average rate over the first span.", LINEAR),
+        (k, "This is k. The rate is k times the value at t = 0.", RATIO),
     ]
-    return _typed(
-        rf"A quantity changes at a rate proportional to its size. It is {one} at "
-        rf"\(t = {span}\) and {two} at \(t = {2 * span}\).",
-        r"What was it at \(t = 0\)?",
-        start,
-        wrong,
-        "Divide by the ratio of one span.",
-        rf"{one} \div {_plain(ratio)} = {start}",
+    key = Fraction(f"{float(start) * k:.4f}")
+    near = [(Fraction(f"{found:.4f}"), said, trap) for found, said, trap in wrong]
+    if any(abs(found - key) <= Fraction(1, 50) for found, _, _ in near):
+        raise Reject("a slip too near the key")
+    text = (
+        rf"A quantity \(y\) changes at a rate proportional to \(y\). It is {one} at "
+        rf"\(t = {span}\) and {two} at \(t = {2 * span}\)."
     )
+    question = r"What is \(\frac{dy}{dt}\) at \(t = 0\)? Give a decimal to three places."
+    draft = typed(
+        [paragraph(text), paragraph(question)],
+        key,
+        near,
+        work(
+            "Go back one span for the value at 0, then multiply it by k.",
+            rf"y(0) = {start}, \quad k = \frac{{\ln {_ratio(ratio)}}}{{{span}}}, \quad "
+            rf"k \, y(0) \approx {float(start) * k:.3f}",
+        ),
+        identity=f"{text} {question}",
+    )
+    return replace(draft, answer=replace(draft.answer, accept=decimal(key), tolerance="0.001"))
 
 
 def _toward(rng: Random) -> Draft:
@@ -429,7 +493,7 @@ def _toward(rng: Random) -> Draft:
 T2 = {
     "easy": (_halved, _doubled),
     "medium": (_twice, _thrice),
-    "hard": (_back, _toward),
+    "hard": (_rate_at_start, _toward),
 }
 
 
@@ -463,19 +527,19 @@ def _numbers(text: str) -> list:
     return [int(found) for found in re.findall(r"(?<![\w.])\d+", text)]
 
 
-def solve_choice_form(q: Printed) -> list[str]:
+def solve_choice_form(q: Printed):
     story, question = plain_text(q.stem[:1]), plain_text(q.stem[-1:])
     texts = {name: content[0]["tex"] for name, content in q.options}
     with mpmath.workdps(40):
         cells = re.fullmatch(
             r"The number \\\(N\\\) of cells in a dish changes at a rate proportional to "
-            r"\\\(N\\\)\. It is (\d+) at \\\(t = 0\\\) and (\d+) at \\\(t = (\d+)\\\), with "
-            r"\\\(t\\\) in hours\.",
+            r"\\\(N\\\)\. It (?:is|was) (\d+) at \\\(t = (-?\d+)\\\)(?:,)? and (?:it was )?(\d+) "
+            r"at \\\(t = (-?\d+)\\\), with \\\(t\\\) in hours\.",
             story,
         )
         if cells:
-            start, then, span = map(int, cells.groups())
-            k = _rate(start, then, span)
+            first, when, second, then_when = map(int, cells.groups())
+            k = _rate(first, second, then_when - when)
             if question == K_ASKED:
                 right = [n for n, t in texts.items() if abs(_value_of(t) - k) < 1e-12]
             elif question == FORMULA_ASKED:
@@ -484,7 +548,7 @@ def solve_choice_form(q: Printed) -> list[str]:
                     n
                     for n, t in texts.items()
                     if all(
-                        abs(_value_of(t, t=x) - start * mpmath.exp(k * x)) < 1e-9 * start
+                        abs(_value_of(t, t=x) - first * mpmath.exp(k * (x - when))) < 1e-9 * first
                         for x in at
                     )
                 ]
@@ -495,21 +559,25 @@ def solve_choice_form(q: Printed) -> list[str]:
             r"\\\(y\(0\) = (\d+)\\\), where \\\(t\\\) is in days\.",
             story,
         ):
-            asked = re.fullmatch(r"Which is the number of days until \\\(y = (\d+)\\\)\?", question)
+            asked = re.fullmatch(
+                r"After how many days is \\\(y = (\d+)\\\)\? Give a decimal to three places\.",
+                question,
+            )
             k, start = mpmath.mpf(found[1]), int(found[2])
             goal = int(asked[1])
-            time = mpmath.findroot(
+            return mpmath.findroot(
                 lambda t: start * mpmath.exp(k * t) - goal, mpmath.log(goal / start) / k * 1.1
             )
-            right = [n for n, t in texts.items() if abs(_value_of(t) - time) < 1e-9]
         elif found := re.fullmatch(
-            r"A radioactive sample of (\d+) mg has a half-life of (\d+) days\.", story
+            r"A (?:radioactive sample of|culture with a mass of) (\d+) mg has a "
+            r"(half-life|doubling time) of (\d+) days\.",
+            story,
         ):
             asked = re.fullmatch(r"Which is the mass, in milligrams, after (\d+) days\?", question)
-            mass, half = int(found[1]), int(found[2])
-            k = _rate(2, 1, half)
+            mass, period = int(found[1]), int(found[3])
+            k = _rate(2, 1, period) if found[2] == "half-life" else _rate(1, 2, period)
             left = mass * mpmath.exp(k * int(asked[1]))
-            right = [n for n, t in texts.items() if abs(_value_of(t) - left) < 1e-9]
+            right = [n for n, t in texts.items() if abs(_value_of(t) - left) < 1e-9 * left]
         elif found := re.fullmatch(
             r"A metal bar is left in a place held at (\d+) degrees\. It cools at a rate "
             r"proportional to the difference between its temperature and \1 degrees\. It reads "
@@ -517,14 +585,14 @@ def solve_choice_form(q: Printed) -> list[str]:
             story,
         ):
             asked = re.fullmatch(
-                r"Which is the number of minutes from the start until it reads (\d+) degrees\?",
+                r"After how many minutes from the start does it read (\d+) degrees\? "
+                r"Give a decimal to three places\.",
                 question,
             )
             around, start, then, span = map(int, found.groups())
             k = _rate(start, then, span, around)
             goal = mpmath.mpf(int(asked[1]) - around) / (start - around)
-            time = mpmath.findroot(lambda t: mpmath.exp(k * t) - goal, mpmath.log(goal) / k * 1.1)
-            right = [n for n, t in texts.items() if abs(_value_of(t) - time) < 1e-9]
+            return mpmath.findroot(lambda t: mpmath.exp(k * t) - goal, mpmath.log(goal) / k * 1.1)
         elif found := re.fullmatch(
             r"A quantity satisfies \\\(\\frac\{dy\}\{dt\} = (\d+\.\d+)\\left\((\d+ - y|y - \d+)"
             r"\\right\)\\\) with \\\(y\(0\) = (\d+)\\\)\.",
@@ -574,15 +642,28 @@ def solve_value_form(q: Printed):
             k = _rate(1, 2, int(found[1]))
             return _round(int(found[2]) * mpmath.exp(k * int(asked[1])))
         if found := re.fullmatch(
+            r"A quantity \\\(y\\\) changes at a rate proportional to \\\(y\\\)\. It is (\d+) at "
+            r"\\\(t = (\d+)\\\) and (\d+) at \\\(t = (\d+)\\\)\.",
+            story,
+        ):
+            one, first, two, second = map(int, found.groups())
+            if question != (
+                r"What is \(\frac{dy}{dt}\) at \(t = 0\)? Give a decimal to three places."
+            ):
+                raise ValueError("a question this does not know")
+            k = _rate(one, two, second - first)
+
+            def path(t):
+                return one * mpmath.exp(k * (t - first))
+
+            return mathread.derivative(path, 0)
+        if found := re.fullmatch(
             r"A quantity changes at a rate proportional to its size\. It is (\d+) at "
             r"\\\(t = (\d+)\\\) and (\d+) at \\\(t = (\d+)\\\)\.",
             story,
         ):
             one, first, two, second = map(int, found.groups())
-            if question == r"What was it at \(t = 0\)?":
-                goal = 0
-            else:
-                goal = int(re.fullmatch(r"What is it at \\\(t = (\d+)\\\)\?", question)[1])
+            goal = int(re.fullmatch(r"What is it at \\\(t = (\d+)\\\)\?", question)[1])
             k = _rate(one, two, second - first)
             return _round(one * mpmath.exp(k * (goal - first)))
         if found := re.fullmatch(

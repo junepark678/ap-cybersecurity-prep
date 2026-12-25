@@ -19,7 +19,7 @@ items:
     - {id: a, correct: true, content: [{type: paragraph, text: At each moment the sample loses mass at a rate of 0.05 of its mass per day.}], feedback: '0.05 is the rate divided by the mass: \(\frac{1}{M}\frac{dM}{dt} = -0.05\).'}
     - {id: b, correct: false, trap: linear-growth, content: [{type: paragraph, text: The sample loses 0.05 milligrams each day.}], feedback: 'The rate is \(0.05M\), so it depends on how much is left.'}
     - {id: c, correct: false, trap: linear-growth, content: [{type: paragraph, text: The sample loses 5 milligrams each day.}], feedback: 'That would be \(\frac{dM}{dt} = -5\), a straight-line decrease.'}
-    - {id: d, correct: false, trap: linear-growth, content: [{type: paragraph, text: The sample is all gone after 20 days.}], feedback: Only a fixed loss of 0.05 of the first mass would do that. Here the loss shrinks with the mass.}
+    - {id: d, correct: false, trap: linear-growth, content: [{type: paragraph, text: Each day the sample loses 0.05 of the mass it had at the start.}], feedback: 'That is the same loss every day, and the sample would be gone after 20 days. Here the loss shrinks with the mass.'}
   explanation:
   - type: paragraph
     text: The constant of an exponential model is a rate relative to what is there.
