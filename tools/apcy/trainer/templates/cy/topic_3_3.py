@@ -9,6 +9,8 @@ solvers/topic_3_3.py works from the printed addresses and rows and judges every 
 
 from __future__ import annotations
 
+import ipaddress
+import re
 from random import Random
 from typing import NamedTuple
 
@@ -719,3 +721,112 @@ TEMPLATES = [
         author=AUTHOR,
     )
 ]
+
+
+# -- checks for the hand-written questions ----------------------------------------
+# Each reads the rule and the facts asked about from the page and returns the answer: an option's
+# id, or the value of a number question.
+
+
+def _words(printed, place="passage"):
+    return " ".join(b["text"] for b in getattr(printed, place) if b["type"] == "paragraph")
+
+
+def _cells(printed):
+    (block,) = [b for b in printed.passage if b["type"] == "table"]
+    return block["rows"]
+
+
+def _option(printed, words):
+    (found,) = [key for key, content in printed.options.items() if content[0]["text"] == words]
+    return found
+
+
+def _quarter(printed):
+    block, parts = re.search(r"splits ([\d./]+) into (\w+) equal", _words(printed)).groups()
+    return str(
+        ipaddress.ip_network(block).num_addresses // {"two": 2, "four": 4, "eight": 8}[parts]
+    )
+
+
+def _over_limit(printed):
+    (found,) = [port for port, limit, seen in _cells(printed) if int(seen) > int(limit)]
+    return _option(printed, f"Port {found}")
+
+
+def _lower_range(printed):
+    first, last = re.search(r"lab A gets \.(\d+) to \.(\d+)", _words(printed)).groups()
+    (found,) = [
+        key
+        for key, content in printed.options.items()
+        if int(first) <= int(content[0]["text"].rsplit(".", 1)[1]) <= int(last)
+    ]
+    return found
+
+
+def _neighbors(printed):
+    """The other devices in the segment of the one the worm takes over."""
+    taken = re.search(r"takes over the (.+?)\.", _words(printed)).group(1)
+    segment = dict(_cells(printed))
+    return str(sum(held == segment[taken] for held in segment.values()) - 1)
+
+
+def _overlap(printed):
+    spans = [(name, int(a[1:]), int(b[1:])) for name, a, b in _cells(printed)]
+    ((one, other),) = [
+        (a[0], b[0]) for i, a in enumerate(spans) for b in spans[i + 1 :] if a[2] >= b[1]
+    ]
+    return _option(printed, f"{one.capitalize()} and {other}")
+
+
+def _exposure(printed):
+    """Zones from the widest set of people who may connect to the narrowest."""
+
+    def size(who):
+        if who == "anyone on the internet":
+            return float("inf")
+        return sum(int(n) for n in re.findall(r"\d+", who))
+
+    order = sorted(_cells(printed), key=lambda row: -size(row[1]))
+    sizes = [size(who) for _, who in order]
+    if len(set(sizes)) != len(sizes):
+        raise ValueError("two zones are as exposed as each other")
+    return _option(printed, ", ".join(zone for zone, _ in order).capitalize())
+
+
+def _shared_range(printed):
+    """Listed devices in the range of 64 that holds the intruder's."""
+    text = _words(printed)
+    size = int(re.search(r"into ranges of (\d+)", text).group(1))
+    held = int(re.search(r"holds the device at \.(\d+)", text).group(1))
+    return str(sum(int(last[1:]) // size == held // size for _, last in _cells(printed)))
+
+
+def _unlisted(printed):
+    """The log entry that no rule allows."""
+    text = _words(printed)
+    rules = re.findall(r"(any host|dmz-web|staff) to (dmz-web|the database) on (\d+)", text)
+    (record,) = [b for b in printed.passage if b["type"] == "log"]
+    fits = []
+    for number, row in enumerate(record["rows"], 1):
+        source, target, port = re.fullmatch(r"(.+?) > (\S+) (\d+)", row["text"]).groups()
+        source = "staff" if source == "staff PC" else source
+        target = "the database" if target == "database" else target
+        if not any(
+            rule in (source, "any host") and to == target and at == port for rule, to, at in rules
+        ):
+            fits.append(number)
+    (found,) = fits
+    return _option(printed, f"Entry {found}")
+
+
+CHECKS = {
+    "s14": _quarter,
+    "s17": _over_limit,
+    "s19": _lower_range,
+    "s21": _neighbors,
+    "s23": _overlap,
+    "s26": _exposure,
+    "s40": _shared_range,
+    "s42": _unlisted,
+}

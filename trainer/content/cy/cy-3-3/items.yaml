@@ -691,3 +691,709 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-3-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A technician sets ports 1 to 12 of one switch into one logical group and ports 13 to 24 into another.
+      Frames do not pass between the groups on the switch.
+  stem:
+  - type: paragraph
+    text: What has the technician made?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Two VLANs
+      feedback: A VLAN is a logical group formed on switching equipment.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Two subnets
+      feedback: A subnet is a range of IP addresses. No addresses were set here.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Two screened subnets
+      feedback: A screened subnet is a zone for public services, set off by a firewall.
+      trap: mixed-tools
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Two port security limits
+      feedback: Port security caps the addresses on a port. It does not group ports.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: Grouping switch ports logically is a VLAN. Dividing addresses is subnetting.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A council’s design note says, “The public web server goes in the DMZ.”
+  stem:
+  - type: paragraph
+    text: Which is another name for that DMZ?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A screened subnet
+      feedback: The two names describe the same zone between the public and the inside.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A private internal network
+      feedback: The internal network is what the DMZ is kept apart from.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A staff VLAN
+      feedback: A staff VLAN groups workers’ ports. It is not where outsiders connect.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A port security zone
+      feedback: Port security is a limit on a switch port, not a zone.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: 'DMZ and screened subnet name one pattern: a filtered zone for services outsiders need.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A technician splits 10.63.20.0/24 into four equal ranges of addresses.
+  stem:
+  - type: paragraph
+    text: How many addresses does each range cover?
+  answer:
+    kind: numeric
+    accept:
+    - '64'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '256'
+      feedback: That is the whole /24. It is shared among four ranges.
+    - value: '4'
+      feedback: That is the number of ranges.
+    - value: '128'
+      feedback: That would give two ranges, not four.
+  explanation:
+  - type: paragraph
+    text: A /24 has 256 addresses, and a quarter of 256 is 64.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s14
+- id: cy-3-3-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A hotel runs these four systems. Guests book rooms from home on one of them.
+  stem:
+  - type: paragraph
+    text: Which belongs in the screened subnet?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The booking web page
+      feedback: People on the internet have to reach it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The staff rota file server
+      feedback: Staff use it from inside.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The records of guests’ passports
+      feedback: It is sensitive and no one outside needs to reach it.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The door lock controller
+      feedback: Nothing on the internet needs to open a connection to it.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: The screened subnet is for what outsiders connect to.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A theater puts a ticket kiosk in its lobby, where any passer-by can use it unwatched. It needs the public
+      ticket page.
+  stem:
+  - type: paragraph
+    text: Where on the network should it go?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: In a public-facing segment, as strangers handle it
+      feedback: Anyone may tamper with it, so it should sit apart from what it has no need to reach.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: In the staff VLAN, since the theater owns it
+      feedback: Ownership does not make it safe. Passers-by handle it.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: In the payments segment, since it sells tickets
+      feedback: It needs the public ticket page, not the payment systems themselves.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: In the records segment, where rules are strictest
+      feedback: That would put a machine anyone can touch next to the most sensitive data.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: Place a device by who can get at it and what it has to reach.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A switch uses port security. A frame from an address past a port’s limit is dropped.
+  - type: table
+    columns:
+    - Port
+    - Limit
+    - Addresses seen
+    rows:
+    - - '1'
+      - '1'
+      - '1'
+    - - '2'
+      - '2'
+      - '2'
+    - - '3'
+      - '1'
+      - '4'
+    - - '4'
+      - '3'
+      - '2'
+  stem:
+  - type: paragraph
+    text: On which port are frames being dropped?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 1
+      feedback: One address against a limit of one is within it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 2
+      feedback: Two addresses against a limit of two is within it.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Port 3
+      feedback: Four addresses have been seen and the limit is one.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 4
+      feedback: Two addresses against a limit of three leaves room for one more.
+  explanation:
+  - type: paragraph
+    text: Compare the addresses seen with the limit on the same port.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s17
+- id: cy-3-3-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A print shop divides its network into segments with filtering between them. A worm lands on one design
+      PC.
+  stem:
+  - type: paragraph
+    text: How does the division help?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It keeps the worm from reaching the other segments
+      feedback: Traffic that would carry the worm across is stopped at the boundary.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It removes the worm from the design PC that has it
+      feedback: A boundary does not clean an infected machine.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It encrypts the files that the worm tries to read
+      feedback: Segmentation controls where traffic goes. It encrypts nothing.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It keeps the worm from reaching the PC’s neighbors
+      feedback: Machines in one segment reach each other without crossing a boundary.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: A segment limits how far a breach spreads.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A school splits 10.63.40.0/24: lab A gets .0 to .127 and lab B gets .128 to .255.'
+  stem:
+  - type: paragraph
+    text: Which device is in lab A’s range?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Scanner, 10.63.40.90
+      feedback: 90 is between 0 and 127.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Printer, 10.63.40.128
+      feedback: 128 is the first address of lab B.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Tablet, 10.63.40.200
+      feedback: 200 is in the upper half.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Projector, 10.63.40.140
+      feedback: 140 is past 127.
+  explanation:
+  - type: paragraph
+    text: Compare the last number with where each range starts and ends.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s19
+- id: cy-3-3-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A clinic has a screened subnet and an internal network.
+  stem:
+  - type: paragraph
+    text: How does the protection of the two usually compare?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The screened subnet is the more exposed of the two
+      feedback: It accepts connections from the public, so it is kept apart from the inside.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The internal network is the more exposed of the two
+      feedback: The public does not connect to it directly.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both are equally exposed, as each sits behind a firewall
+      feedback: A firewall can apply very different rules to each.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither is exposed, as each has its own address range
+      feedback: An address range protects nothing without rules, and the public reaches the screened subnet.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: Zones get different rules. The one that serves outsiders ranks lower in protection.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A library’s flat network is split into two segments with nothing passing between them. A worm then takes
+      over the returns PC.
+  - type: table
+    columns:
+    - Device
+    - New segment
+    rows:
+    - - returns PC
+      - desk
+    - - loans server
+      - desk
+    - - label printer
+      - desk
+    - - catalog kiosk
+      - public
+    - - study PC
+      - public
+    - - visitor access point
+      - public
+  stem:
+  - type: paragraph
+    text: How many of the other listed devices can the worm still reach?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: That is the count on the flat network, before the split.
+    - value: '3'
+      feedback: That counts the returns PC itself, or the public devices, which it cannot reach.
+    - value: '0'
+      feedback: Devices in one segment still reach each other.
+  explanation:
+  - type: paragraph
+    text: Only the devices sharing the desk segment are still within reach.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s21
+- id: cy-3-3-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: Port security on a desk port is set to allow 1000 addresses. A laptop on that port sends frames under
+      900 made-up addresses.
+  stem:
+  - type: paragraph
+    text: What does the setting do about them?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It lets them in, since 900 is within the limit
+      feedback: The cap is not reached, so nothing is refused and the table still fills.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It drops the frames after the first, as made-up
+      feedback: Port security counts addresses. It does not tell real from made-up.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It drops the frames, since a desk has one computer
+      feedback: The switch applies the number it was given, not what a desk usually holds.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It moves the laptop to another VLAN by itself
+      feedback: A limit on addresses does not change a port’s VLAN.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: A limit protects as much as its number does. Set it from the devices that really share the port.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A firm plans ranges inside 10.63.20.0/24, one for each group:'
+  - type: table
+    columns:
+    - Group
+    - First
+    - Last
+    rows:
+    - - staff
+      - '.0'
+      - '.63'
+    - - guests
+      - '.64'
+      - '.127'
+    - - cameras
+      - '.96'
+      - '.159'
+    - - labs
+      - '.160'
+      - '.255'
+  stem:
+  - type: paragraph
+    text: Which two ranges overlap?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff and guests
+      feedback: Staff ends at .63 and guests start at .64.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Guests and cameras
+      feedback: Addresses .96 to .127 are in both.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Cameras and labs
+      feedback: Cameras end at .159 and labs start at .160.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff and cameras
+      feedback: Staff ends at .63, well before .96.
+  explanation:
+  - type: paragraph
+    text: Each range should start after the one before it ends.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s23
+- id: cy-3-3-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: To save a firewall zone, an archery club proposes to move its public website server onto the internal
+      network with the members’ database.
+  stem:
+  - type: paragraph
+    text: What would the move put at risk?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: An intruder on the website would sit beside the database
+      feedback: Nothing would filter traffic between a server the public reaches and the records.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The website would become unreachable to the public
+      feedback: It can still be published from the inside. The harm is to what is next to it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The database would start to answer requests from the public
+      feedback: The move places the two together. It does not publish the database.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The database’s addresses would change to public ones
+      feedback: Moving a server into the network does not give its neighbors new addresses.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: A public service is the likeliest to be attacked, so what it can reach matters.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
