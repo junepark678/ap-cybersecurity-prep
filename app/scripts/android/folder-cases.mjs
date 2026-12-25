@@ -8,7 +8,9 @@
 // open it and pick FOLDER first (trainer_folder_pick). Everything in FOLDER
 // and the app's own trainer directory is deleted for each case, so FOLDER must
 // lie in another folder and be named apcy-cases or apcy-test, with or without
-// more after it. Exit 0 when every case passes.
+// more after it. Run it a second time over '/sdcard/Documents/apcy-cases Prüfung':
+// the space and the letter outside ASCII go into the id that the app makes to
+// open a file by its path. Exit 0 when every case passes.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -19,7 +21,7 @@ import { isDeepStrictEqual } from 'node:util';
 export const PACKAGE = 'dev.apcyprep.practice';
 const quote = text => `'${text.replaceAll("'", "'\\''")}'`;
 /** A folder the run may empty: below another one, and named as a test's. */
-const TEST_FOLDER = /^\/sdcard\/(?:[^/]+\/)+apcy-(?:cases|test)(?:-[a-z0-9-]+)?$/;
+const TEST_FOLDER = /^\/sdcard\/(?:[^/]+\/)+apcy-(?:cases|test)(?:-[a-z0-9-]+)?(?: \p{L}+)?$/u;
 
 /** The emulator `ANDROID_SERIAL` names, and the running app's page. */
 export async function connect(serial = process.env.ANDROID_SERIAL) {
@@ -97,7 +99,7 @@ async function run(folder) {
         at = `step ${index}`;
         if (step.status) {
           const { value, error } = await invoke('trainer_folder_status');
-          expect({ state: value?.state, nested: value?.nested, error }, { ...step.status, error: undefined });
+          expect({ state: value?.state, nested: value?.nested, marker: value?.marker, error }, { marker: false, ...step.status, error: undefined });
           expect(value?.label?.endsWith(name) ?? false, test.folder !== 'none');
         } else if ('file' in step) {
           const there = sh(`[ -f ${inside(step.file)} ] && echo yes || echo no`).trim() === 'yes';

@@ -1,0 +1,46 @@
+{
+ "items": {
+  "bc-u10-comparison-s01": {
+   "hash": "e0ba09522d4094bbd3475f45c2685fc73028b268f78e1b30bf939f734dcfe4b3",
+   "rev": 1
+  },
+  "bc-u10-comparison-s02": {
+   "hash": "c9eb41978a232fcfcad16513b7ef30ebcddba76c20e17e446e59fd1d96fba361",
+   "rev": 1
+  },
+  "bc-u10-comparison-s03": {
+   "hash": "08c0bcf294d10b75ee7a4d11d2d446f53916b711b71673e9548492c2670a93f2",
+   "rev": 1
+  },
+  "bc-u10-comparison-s04": {
+   "hash": "a51c5246bb155968e5d621dded8f87f8215de6e2f4a65a7a9cd4db3a662880a7",
+   "rev": 1
+  },
+  "bc-u10-comparison-s05": {
+   "hash": "f7c34c4b129d1d5456e07494d5dd6c0fdba8d78dff8c26f64c0c990423396d6e",
+   "rev": 1
+  },
+  "bc-u10-comparison-s06": {
+   "hash": "c5e343d89b1705f66978386136f90b3716b9099453060f5a7db47cd4be2202ce",
+   "rev": 1
+  },
+  "bc-u10-comparison-s07": {
+   "hash": "917ace334c9bae4aad66df4b14712f60169feff48479a76d534d16a0a042d574",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-comparison",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "ce25aeb5b72fe6a9ca550b97bce3cab32da08ba6c92c745539b094b76a3c9742",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "af0717c46454f77e8ad5236f266ce9d3012c3232e68f02f48cc699fc26321bd0",
+   "version": 1
+  }
+ }
+}

@@ -6,9 +6,9 @@ Read [the README](../README.md) first.
 
 | Program | Skills | Hand-written | Templates | Sheet |
 |---|---:|---|---|---|
-| Cybersecurity | 24 | 14 (the 3 or 4 topic drills count) | only where procedural | 1 |
-| Calculus BC | 74 | 3, concept or graph | 1 with 2+ levels, else 11 hand-written in all | 1 |
-| SAT Math | 20 | 5 | 2, else 10 hand-written in all | 1 |
+| Cybersecurity | 24 | 48 (the 3 or 4 topic drills count) | only where procedural | 1 |
+| Calculus BC | 74 | 15, concept or graph | 1 with 2+ levels, else 40 hand-written in all | 1 |
+| SAT Math | 20 | 30 | 2, else 60 hand-written in all | 1 |
 
 ## Difficulty
 

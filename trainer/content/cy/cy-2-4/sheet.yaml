@@ -31,6 +31,74 @@ worked:
     why: If it is that worker, they have no permission to enter.
   answer:
   - {type: paragraph, text: Someone checks who is at the door and acts on what they find}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'A community pool wants someone at its side gate who can stop a stranger, question them and turn them back on the spot. Which method does that?'}
+  - {type: paragraph, text: '1. A camera that records the side gate'}
+  - {type: paragraph, text: '2. A security guard posted at the gate'}
+  - {type: paragraph, text: '3. A motion sensor that sends an alert from the gate'}
+  - {type: paragraph, text: '4. A sensor that times how long the gate is open'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'List what is asked of it.'}
+    why: 'Stop, question and turn back, all at the moment.'
+  - do:
+    - {type: paragraph, text: 'Test each method against the list.'}
+    why: 'A recording keeps pictures and a sensor sends a signal. Neither stands in the way or asks anything. A guard does.'
+  answer:
+  - {type: paragraph, text: '2. A security guard posted at the gate'}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A records room has a front door used by staff and a back door to a loading dock. The office has one camera and wants footage of anyone who leaves with a box by either door. Where should it go?'}
+  - {type: paragraph, text: '1. Above the front door, facing the desks outside'}
+  - {type: paragraph, text: '2. Above the back door, facing down its frame'}
+  - {type: paragraph, text: '3. In the hall outside the front door, facing that door'}
+  - {type: paragraph, text: '4. Inside the room, high in a corner that takes in both doors'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'List the ways a box can leave.'}
+    why: 'By the front door or the back door, so a view of one door is not enough.'
+  - do:
+    - {type: paragraph, text: 'Check what each view would show and who can reach the camera.'}
+    why: 'A high corner that takes in both doors shows either way out and is hard to disturb.'
+  answer:
+  - {type: paragraph, text: '4. Inside the room, high in a corner that takes in both doors'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A lab logs each badge in and out. At 18:00 the log shows badge 9 still inside. The camera shows that at 17:10 the holders of badges 7 and 9 left together while only badge 7 was read. Which statement do these records support?'}
+  - {type: paragraph, text: 1. The holder of badge 9 left at 17:10 without a read}
+  - {type: paragraph, text: 2. The holder of badge 9 is still in the lab}
+  - {type: paragraph, text: 3. Badge 7 was used by the holder of badge 9}
+  - {type: paragraph, text: 4. The reader failed to record anyone leaving}
+  steps:
+  - do:
+    - {type: paragraph, text: Say what the log counts.}
+    why: It counts badge reads, not people. A person who leaves behind another adds no line.
+  - do:
+    - {type: paragraph, text: Put the camera beside it.}
+    why: It shows both people going out on one read, so the log is out of date about one of them.
+  answer:
+  - {type: paragraph, text: 1. The holder of badge 9 left at 17:10 without a read}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A depot is shut from 20:00 to 06:00. Its gate is locked then, and nobody passes it. It has one night guard, one motion sensor and one recording camera for three places: the gate, the empty parts room and the long back fence. The camera can take in the whole gate, but not the length of the fence. Which plan follows the course’s advice on placement?'}
+  - {type: paragraph, text: '1. Guard at the gate, sensor along the fence, camera in the parts room'}
+  - {type: paragraph, text: '2. Guard in the parts room, sensor at the gate, camera along the fence'}
+  - {type: paragraph, text: '3. Guard on rounds along the fence, sensor in the parts room, camera at the gate'}
+  - {type: paragraph, text: '4. Guard at the gate, sensor in the parts room, camera along the fence'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Place the sensor where nothing should move.'}
+    why: 'The parts room is empty all night, so any movement there matters. Along the fence, animals and weather would set off false alarms.'
+  - do:
+    - {type: paragraph, text: 'Put the guard on a round along the long boundary.'}
+    why: 'A fixed post suits a spot that people have to pass through. Nobody passes the gate at night, and the camera cannot cover the fence.'
+  - do:
+    - {type: paragraph, text: 'Give the camera what it can take in.'}
+    why: 'Its view holds the whole gate and not the length of the fence, and a gate, as the site’s entry and exit, is the usual place for one.'
+  answer:
+  - {type: paragraph, text: '3. Guard on rounds along the fence, sensor in the parts room, camera at the gate'}
 traps:
 - {id: recorded-not-seen, wrong: Treating a recording or a later report as a warning., right: 'Ask who learns of it, and when.'}
 - {id: more-than-shown, wrong: Reading more into an alarm or a log row than it records., right: 'Say what was detected, then check what caused it and whether it fits the rest of the facts.'}

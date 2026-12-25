@@ -83,8 +83,9 @@ for (const platform of ['linux', 'android'] as const) {
     await way(page, trainerText.settings).click();
     await setting(page, syncText.title).click();
     const steps = page.locator('.TrainerSync ol > li');
-    await expect(steps).toHaveCount(5);
-    for (const [n, does] of [/^Install /, /^Connect the two\. .*Show ID.*scan the code.*accept the phone/, /make the folder.*share it with the phone.*accept it/, /Send & Receive/, /^Press Choose folder here/].entries())
+    await expect(steps).toHaveCount(6);
+    for (const [n, does] of [/^Install .*access to all files.*Android 17, the local network/, /^Connect the two: each has to be added in the other\. .*Show ID.*scan the code.*accept the phone/,
+      /make the folder.*Send & Receive.*share it with the phone/, /accept the folder.*in a notification.*Send & Receive/, /^Keep Syncthing running.*Autostart.*Unrestricted.*after each restart/, /^Press Choose folder here/].entries())
       await expect(steps.nth(n)).toHaveText(does);
     await look(page, shot, `setup-${platform}`);
     await look(page, shot, `setup-${platform}-steps`, () => steps.nth(1).evaluate(element => element.scrollIntoView()));

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u10-integral-p-s01": {
+   "hash": "058ac2ee6dbbca018ca12ead47ff09f4c6266e17df27c78be34ffa51e54f57e8",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s02": {
+   "hash": "623f99da27629edc76b3ef2027d1e865b68e75191535e8fd45e3b5349118f470",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s03": {
+   "hash": "97afa6a719b1e007848abebcecab98fd5bad9d2dff6732294a0d4d1fbd767ccd",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s04": {
+   "hash": "9ce4e8a246c56331701823ad1f0c669bfc9b14e14938a8d96e0a3c5c7dcbf7ae",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s05": {
+   "hash": "cfb4d71dfd2667d835825039830bd1bd6cef636d9befff1d9a8f6e3f55c79628",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-integral-p",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "dbe84fc6dafaf2d98c8c6fb4427d90d44271000bceb2b9be03dfc49b38de0d5b",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "46931e9733a1c11e8a81e66a894114eb92218d3814d503b156e2de88775be76c",
+   "version": 1
+  }
+ }
+}

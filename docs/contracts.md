@@ -1202,7 +1202,7 @@ A file of items has `schema_version`, `skill` and `items`. A compiled item carri
 
 `near` lists wrong values that get their own `feedback`. A `trap` names a trap on the skill's sheet. Feedback never names an option by letter, and option content never says all or none of the above. A letter that the passage, the stem or an option uses as a name is free; a lone B, C or D is otherwise refused.
 
-A sheet has `skill`, `rev`, `title`, `minutes`, `key_idea`, `worked` (each with `prompt`, `steps` of `do` and `why`, and `answer`), `traps` (`id`, `wrong`, `right`), `checks` (hand-written items of the skill) and `see_also` (skills).
+A sheet has `skill`, `rev`, `title`, `minutes`, `key_idea`, `worked` (each with `prompt`, `steps` of `do` and `why`, and `answer`), `traps` (`id`, `wrong`, `right`), `checks` (hand-written items of the skill) and `see_also` (skills). It may also have `more`, a list of further worked examples with the same three fields and a `level` each: `easy`, `medium` or `hard`.
 
 A figure's `src` is `figures/<name>.svg` in authored files and `figures/<skill>/<name>.svg` in a compiled pack. Every figure carries the drawing's `sha256`.
 

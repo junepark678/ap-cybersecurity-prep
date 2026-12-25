@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u10-series-basics-s01": {
+   "hash": "e5040d9eb000f2d6228f5f30a45dc79f4cd717fb28fce7bceaee415760c82fef",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s02": {
+   "hash": "5a7b8a9dd77d397b860d70cbaabfe6cbabea228b26d6ff890fada67862c3aeff",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s03": {
+   "hash": "13578c6d476b1c3b9ca02bb16b1f99455a90157e36d4998ff1c08555a7bbce51",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s04": {
+   "hash": "bce025534ab780bbddf6543b0b155e332243e53a4bc32f7a457acfa44594ca75",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-series-basics",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "acd598f7ba645b78bb914c7914d5bb1663c8140b3b67df564e795f9e00ac310e",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "2d98c16b4cf5f571e993d632a2339e86e5ca4721a318981fff5b63def576207a",
+   "version": 1
+  }
+ }
+}

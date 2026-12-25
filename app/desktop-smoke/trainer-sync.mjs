@@ -278,8 +278,8 @@ async function rebootEmulator() {
 
 class Phone extends Page {
   name = 'the phone';
-  /** As the app itself, which the debug build allows. */
-  own = command => sh(`run-as ${PACKAGE} sh -c ${quoted(command)}`);
+  /** In the app's private folder, as root, which this emulator allows. So a release build can be tested too. */
+  own = command => sh(`su 0 sh -c ${quoted(`cd /data/data/${PACKAGE} && ${command}`)}`);
   async page(body, ...args) {
     goOn();
     const page = await within(connect(serial), 60_000, 'the devtools socket of the Trainer on the phone');
@@ -298,7 +298,7 @@ class Phone extends Page {
   async killAfterCheck(delay) {
     const { box: [left, top, right, bottom] } = await device.find('Check');
     const pid = device.pid();
-    sh(`input tap ${(left + right) >> 1} ${(top + bottom) >> 1}; sleep ${(delay / 1000).toFixed(3)}; run-as ${PACKAGE} kill -9 ${pid}`);
+    sh(`input tap ${(left + right) >> 1} ${(top + bottom) >> 1}; sleep ${(delay / 1000).toFixed(3)}; su 0 kill -9 ${pid}`);
     await until(() => device.pid() !== pid, 'the app to be gone');
   }
   async relaunch() { await sleep(1000); await this.launch(); }
@@ -434,13 +434,7 @@ class Fork extends Syncthing {
     }
     await device.find('FOLDERS', { within: 60_000 });
     // Its API key is in its private files, which only root reads on this emulator.
-    adb(['root']);
-    await sleep(2000);
-    adb(['wait-for-device']);
-    const config = sh(`cat /data/data/${FORK}/files/config.xml`);
-    adb(['unroot']);
-    await sleep(2000);
-    adb(['wait-for-device']);
+    const config = sh(`su 0 cat /data/data/${FORK}/files/config.xml`);
     this.key = /<apikey>([^<]+)</.exec(config)[1];
     this.gui = await freePort();
     await this.connect();
@@ -501,6 +495,8 @@ class Desktop extends Page {
       for i in $(seq 200); do [ -S /tmp/.X11-unix/X${this.display.slice(1)} ] && break; sleep 0.1; done
       export DISPLAY=${this.display}; exec dbus-run-session -- /kit/webdriver --port=${this.port} --host=127.0.0.1`;
     await run('podman', ['run', '-d', '--rm', '--pull=never', '--name', this.container, '--network=host', '--userns=keep-id',
+      // The app takes the host's name as the device's, and this computer's own is not for a report.
+      '--hostname', 'computer',
       '--security-opt', 'label=disable', '-v', `${this.profile.root}:${this.seen}`, '-v', `${this.node.dir}:/sync-root`,
       '-v', `${resolve(options.appdir)}:/app:ro`, '-v', `${resolve(options.kit)}:/kit:ro`, ...env, image, 'bash', '-c', script]);
     containers.add(this.container);

@@ -1,0 +1,317 @@
+schema_version: 1
+skill: bc-u10-taylor-polynomial
+reviews:
+- item: bc-u10-taylor-polynomial-t1m-013
+  rev: 1
+  hash: acc528349a9283307209affda38b27cef85d6d1daccd3481c055903fbbb2eb6f
+  author: sonnet-5.6
+  solver: luna
+  given: 3/4
+  agrees: true
+  note: 'level: medium; with h = 5.5-6 = -0.5, the cubic Taylor estimate is 2 + 3h + (-6)h^2/2 + (-48)h^3/6
+    = 3/4.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2e-007
+  rev: 1
+  hash: 2ad295f0d465a32e848a87d4708ba1c1acade52d28c041dd9d2ae48dde182c92
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the polynomial is f(5)+f''(5)(x-5)+f''''(5)(x-5)^2/2 = 8+7(x-5)+2(x-5)^2, option
+    D.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2e-025
+  rev: 1
+  hash: 5ded3ecb66f85638de609d04bf44028e2a18ef96e118c8ae92403fa0ea75e5fa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the polynomial is f(-3)+f''(-3)(x+3)+f''''(-3)(x+3)^2/2 = 9-2(x+3)+3(x+3)^2, option
+    C.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-s02
+  rev: 1
+  hash: c235ce88a9177d4d1454c573ce00f7a90b6490cf778549078db3de1a0eac9d5d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; slope is negative and curvature is positive near x=1.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-016
+  rev: 1
+  hash: f9fe10454e01e732b31c4c38a046f3b4ee192c4f43127b75db69f230ab04f11e
+  author: sonnet-5.6
+  solver: luna
+  given: 1/6
+  agrees: true
+  note: 'level: easy; cubic coefficient is the third derivative at 4 divided by 3!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-040
+  rev: 1
+  hash: 7c4e216b019570f406c31c702140f02f29cd7b5be76b91a333185b2b64e4dafa
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; multiply the cubic coefficient 5/2 by 3!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-036
+  rev: 1
+  hash: 3e98f1a0406bca254a1fdc61b53ba9e59454e429731eddd95033c095302cc249
+  author: sonnet-5.6
+  solver: luna
+  given: '-22'
+  agrees: true
+  note: 'level: easy; multiply the cubic coefficient -11/3 by 3!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-003
+  rev: 1
+  hash: a57c70df4e37259a2e0fc85ce298f8f7a11ba2bf9c49530175e7422cbbf15fa9
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: easy; quadratic coefficient 1 equals f''''(2)/2!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-001
+  rev: 1
+  hash: 81986a9adb986f6325fac6f488b7d945b2516824205f0f34256947f7c59cd95a
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; multiply the quadratic coefficient 6 by 2!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-037
+  rev: 1
+  hash: d0c94573964a30025a882bd9c080dbbae192d8aa80e82eabf9319269f161f498
+  author: sonnet-5.6
+  solver: luna
+  given: '-10'
+  agrees: true
+  note: 'level: easy; quadratic coefficient is f''''(-1)/2! = -20/2.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1e-025
+  rev: 1
+  hash: c8e7906b684b7e7ae20db3a8fbced0f87b1350c46e510c1e47f5d967902f3474
+  author: sonnet-5.6
+  solver: luna
+  given: 17/2
+  agrees: true
+  note: 'level: easy; divide f''''(2)=17 by 2!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1h-017
+  rev: 1
+  hash: b48119428c236cf1e8c5a76d0e1056ae1e73aa8462bb79c191ac18c1ac4a5a7c
+  author: sonnet-5.6
+  solver: luna
+  given: -9/2
+  agrees: true
+  note: 'level: hard; product rule gives g''''(0) is f''''-4f''+4f=-9, then divide by 2!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1h-005
+  rev: 1
+  hash: 199777b784e184f0ba3c2b62f0286b2b499ddfc848fcfc35e9aacd4a6cb1e599
+  author: sonnet-5.6
+  solver: luna
+  given: '1.445'
+  agrees: true
+  note: 'level: hard; second derivative is 4-3 times the first derivative 5, giving -11, so 1+5(0.1)-11(0.1)^2/2=1.445.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1h-033
+  rev: 1
+  hash: 907749c4f22a834902654a4e15515d93f071cb9f1400bb1f379676ed673c6360
+  author: sonnet-5.6
+  solver: luna
+  given: '11.12'
+  agrees: true
+  note: 'level: hard; f''''(-1)=2(4)(20)-4=156, giving 4+20(0.2)+78(0.2)^2=11.12.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-001
+  rev: 1
+  hash: 2dd2b0d6be064d2d9611401acae523cd39436ba86aa58b7fb42a7808a9b1e026
+  author: sonnet-5.6
+  solver: luna
+  given: 1/3
+  agrees: true
+  note: 'level: easy; f''''(-2)=2!/3^2=2/3, and the quadratic coefficient is half of that.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-007
+  rev: 1
+  hash: bb50bd85cc1b2464d300ce6f59349a84738ffa0f19391b6f777e139a12bfa529
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; subtract 9-6(0.5)=6, leaving 0.625= f''''(5)(0.5)^2/2.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-038
+  rev: 1
+  hash: 3f9aa92c4de46a5f3e6791b2b6d8911b6708a08ef12af5e43de2b47a1abdfabb
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; -6.28-(-7+7(0.1))=0.02= f''''(-1)(0.1)^2/2.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-033
+  rev: 1
+  hash: cf9c68624dfce8a3b8c9679ca55f7186f75856b16a1428a54a30b7a4cb2efcfb
+  author: sonnet-5.6
+  solver: luna
+  given: -1/100
+  agrees: true
+  note: 'level: easy; f''''(-2)=-2!/(5^2·2^2)=-1/50, then divide by 2!.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-015
+  rev: 1
+  hash: 72f32d2cedbd010899c283a920a6d0ae2d73c98bb68675895d8a9fdd90222cf4
+  author: sonnet-5.6
+  solver: luna
+  given: 3/4
+  agrees: true
+  note: 'level: easy; f''''(1)=3!/2^2=3/2, and the quadratic coefficient is half.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-004
+  rev: 1
+  hash: e9d64c9875a81976b2373328b340717cbcaa3187c41a92ee73d174fa3a16de05
+  author: sonnet-5.6
+  solver: luna
+  given: '0.75'
+  agrees: true
+  note: 'level: medium; evaluate -3+(-6)(-0.5)+6(-0.5)^2/2.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-034
+  rev: 1
+  hash: 2fac7f2e5ba9725be8fe52ab675f72e893887e517d6726977a76fa5ad7ed6bf0
+  author: sonnet-5.6
+  solver: luna
+  given: '9.56'
+  agrees: true
+  note: 'level: medium; substitute h=-0.1 into 9-5h+6h^2.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-020
+  rev: 1
+  hash: d297998053a01ecb8ff251b174f9b6b2802a863e6b57e7116a6fec97b7a789e2
+  author: sonnet-5.6
+  solver: luna
+  given: '5.25'
+  agrees: true
+  note: 'level: medium; substitute h=-0.1 into 5-2h+5h^2.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t1m-022
+  rev: 1
+  hash: 1db4b7340c6c94b422c8b5d274e6a7b5ce94857c24c8377c0bb92c9905e1e250
+  author: sonnet-5.6
+  solver: luna
+  given: '3.08'
+  agrees: false
+  note: 'level: medium; evaluate 2+4(0.2)+3(0.2)^2+5(0.2)^3.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's own expression, 2 + 4(0.2) + 3(0.2)^2 + 5(0.2)^3, is 2 + 0.8 + 0.12 + 0.04 = 2.96.
+      It added wrongly.
+- item: bc-u10-taylor-polynomial-t2e-013
+  rev: 1
+  hash: 36cd02ccc59e9b7aea1adbd48d2c741fd785996f93a8e9fc32cf5a700601b9cb
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; h=2.7-3=-0.3 and f''''/2=2, so select the matching expression.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2e-008
+  rev: 1
+  hash: 836f97b2134f80f64aa342e94485d31c086cf2e24dc200ead53c1f68b17c05b5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; h=-0.1 and f''''/2=-12, so the quadratic term is -12(-0.1)^2.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The step from -4 to -4.1 is -0.1 and half of -24 is -12, as the solver's note says. It marked
+      the letter of another option.
+- item: bc-u10-taylor-polynomial-t2h-032
+  rev: 1
+  hash: 8287fc4611f2c00faa9c869f52faab4691e56d2c5cc6ca9a2275cf8dbed1e26d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; g''''=f''''/f-(f''''/f)^2=44-36=8, so the quadratic coefficient is 4.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2h-012
+  rev: 1
+  hash: f3f99bcdde342c8090d4d550806d6c44606d38c6e1f66fcbc67414a56cfb593b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; g''''=12-(-2)^2=8, giving quadratic coefficient 4.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2h-025
+  rev: 1
+  hash: fd55f22b4de306c89c80a74e3ceb401595e7489207bcbf269888a2774c23e970
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; differentiating the ODE gives second derivative 42 and third derivative -126; divide
+    by the Taylor factorials.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2h-016
+  rev: 1
+  hash: dfda0ff7c875210953a67aba4f58e58c114898a6b54d100accd0fef581b6630e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; ODE gives first derivative -4, second derivative 9, and third derivative -18; divide
+    by factorials.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2m-006
+  rev: 1
+  hash: 981c7b6e89243a0196bc138984bd83d10271247a35e1191084de94b9f7b330c4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f''''(3)=-1/4, so its Taylor coefficient is -1/8.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2m-022
+  rev: 1
+  hash: 07848cd0e28ae3fcf83221d43b93bf3c900972f9259277b5af33cc6eccd39d33
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f''''(-1)=1/4, giving second-order coefficient 1/8.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2m-032
+  rev: 1
+  hash: 33e0bce36fae30aec5002c9405ff2d1dad69929886db7ef3b9fae95a7f7a0d5b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; n=1,2,3 derivatives yield coefficients 1/3, 2/9, and 1/9 about x=4.'
+  ruling: null
+- item: bc-u10-taylor-polynomial-t2m-024
+  rev: 1
+  hash: e624e358b03885600e8fd3fdcb70d868f4313ea26133a63ba24c107bdf0e13eb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: hard; use the same derivatives 1/3, 2/9, and 1/9 with center -4, hence powers of x+4.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The coefficients are n/3^n, which are 1/3, 2/9 and 1/9, in powers of x + 4. The solver's note
+      says the same and its letter stands for another option.

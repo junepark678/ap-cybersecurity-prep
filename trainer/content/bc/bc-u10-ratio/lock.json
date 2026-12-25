@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u10-ratio-s01": {
+   "hash": "adbc07a89704bdd031a544c8f68719fe421ff31e75d468e7d8e6a6e9908ca42c",
+   "rev": 1
+  },
+  "bc-u10-ratio-s02": {
+   "hash": "2928af64b9656b328a1eb6922d9f2bb982a204e57630ec86f01354f16153f059",
+   "rev": 1
+  },
+  "bc-u10-ratio-s03": {
+   "hash": "384888ffcf7b2220edda41ccc5cd906ee6d258a80d0317d43a008e7be0c1af06",
+   "rev": 1
+  },
+  "bc-u10-ratio-s04": {
+   "hash": "4045876a5fc08da18279aac430ebb69f1ddfdb129e8e9386727a95624907ae86",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-ratio",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "04f7d08df562944221c1e2e91ae5ad9a75340acb701c263a5eae19012c077b6c",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "9978a6f8df42a4c143e5ac4bc281bd01162053d0c5f2e24d16c8bf12849d43f3",
+   "version": 1
+  }
+ }
+}

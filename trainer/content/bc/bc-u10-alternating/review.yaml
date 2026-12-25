@@ -1,0 +1,151 @@
+schema_version: 1
+skill: bc-u10-alternating
+reviews:
+- item: bc-u10-alternating-t1e-033
+  rev: 1
+  hash: b485fd36c0eadaa81e236123d3a69a1469f981d428d3108640048b010c38d0d2
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: easy; b_(n+1)/b_n = 32/(n+1), which is less than 1 exactly when n > 31, so the least positive
+    integer N is 32.'
+  ruling: null
+- item: bc-u10-alternating-t1h-011
+  rev: 1
+  hash: d6e9589d14949bfe076ad41721281c0a2afe0d1e0b68ceadc836ddc739197618
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; the alternating-series test decides convergence because n^p/sqrt(n^21+7) tends
+    to zero when p - 21/2 < 0 and is eventually decreasing; this holds through p = 10, while p >= 11 gives
+    terms that do not tend to zero.'
+  ruling: null
+- item: bc-u10-alternating-t1h-026
+  rev: 1
+  hash: 21165b61d5cbfff199fc502cf532de0f64849eb3511abecb63d311ed84dd1aab
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; the alternating-series test applies once the magnitude is eventually decreasing
+    and tends to zero; its asymptotic power is n^(2-p/4), so the terms tend to zero only for p > 8, making
+    9 the least eligible integer.'
+  ruling: null
+- item: bc-u10-alternating-t1m-009
+  rev: 1
+  hash: be3f838f5202e429d125a5def650aef22f1c7db9785024245fa7d828a1db8222
+  author: sonnet-5.6
+  solver: luna
+  given: 3/2
+  agrees: true
+  note: 'level: medium; the term must tend to zero, forcing k = lim (6n+9)/sqrt(16n^2+1) = 3/2; with this
+    value the remaining magnitude is positive, tends to zero, and is eventually decreasing, so the alternating-series
+    test decides convergence.'
+  ruling: null
+- item: bc-u10-alternating-t1m-002
+  rev: 1
+  hash: f12ae5aab79cb37eb26deb8f47dd5f4b8f1f8998c374bef93980523ab9371a09
+  author: sonnet-5.6
+  solver: luna
+  given: 8/9
+  agrees: true
+  note: 'level: medium; terms can tend to zero only when k = lim (8n^2+1)/(9n^2+4) = 8/9; then the difference
+    has order 1/n^2 and tends monotonically to zero eventually, so the alternating-series test decides
+    convergence.'
+  ruling: null
+- item: bc-u10-alternating-t1m-014
+  rev: 1
+  hash: d59011112dd69aff0bf2f2bdcb626adc138230ed5ecd1038080a2554a4a54906
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: hard; cross multiplication reduces b_(n+1) < b_n to n^2 + 29n - 272 > 0, which first holds
+    at integer n = 8.'
+  ruling: null
+- item: bc-u10-alternating-t2e-025
+  rev: 1
+  hash: a6f096e921614a9e7aa67ddc9bc271d95926545a1877150f7498a56f16b5df00
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; option B has decreasing magnitude 8/sqrt(5n+7) tending to zero, so the alternating
+    series converges; the other terms fail to tend to zero.'
+  ruling: null
+- item: bc-u10-alternating-t2e-032
+  rev: 1
+  hash: 6fb8fc0916c24be5dc1081902c4612e67990e50c8ac9721117908fc7b36eb000
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; option D''s terms grow like 2n and fail the term-to-zero condition; the other choices
+    have decreasing magnitudes tending to zero.'
+  ruling: null
+- item: bc-u10-alternating-t2h-024
+  rev: 1
+  hash: 7ac56f397d04e667678f355b730e4ba66f2b5a872069a14d4fc76d56a41bb606
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the term magnitude behaves as n^(2-7p), so p=2/7 is the largest listed value for
+    which terms fail to tend to zero.'
+  ruling: null
+- item: bc-u10-alternating-t2h-005
+  rev: 1
+  hash: d17e8d057df300e6ab172aa5e50ccd848f708d3060dc0efed8d078b073046d97
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; magnitude behaves as n^(2-3p) and tends to zero once p>2/3, making 1 the least listed
+    value; no unclear wording.'
+  ruling: null
+- item: bc-u10-alternating-t2h-010
+  rev: 1
+  hash: d61984a280f7a84c7806caf727a20b57bcd5a22189f895058f65b22c3ac3eef8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; option D has decreasing magnitude asymptotic to (5/ n^(2/3)) and tending to zero;
+    options A, B, and C fail the term-to-zero condition or stay bounded away from zero.'
+  ruling: null
+- item: bc-u10-alternating-t2h-007
+  rev: 1
+  hash: cd27eed7ec629387034de1ae41bf8369a446dad6327c1471558c331f7b3a8367
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: hard; option B''s terms tend to zero and its magnitudes decrease,
+    so it converges; option C also diverges because its magnitudes tend to 2, so both choices fit.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Only the term with e to the 8/n^(5/3) plus 1 keeps a size near 2. In the other three the size
+      goes to 0 and falls in the end, 1 - cos(2/n^(2/3)) like 2/n^(4/3), so they converge.
+- item: bc-u10-alternating-t2m-018
+  rev: 1
+  hash: 6445385525d04db5486bcbc5e9d7273006034cb2ad871f51e9f3c33116788634
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; option D is alternating with absolute magnitude bounded by a constant times 1/n^2,
+    so it converges; the other terms do not tend to zero or form a divergent harmonic series.'
+  ruling: null
+- item: bc-u10-alternating-t2m-033
+  rev: 1
+  hash: d29d2ca50e1b7e3057b6a6a1e0edcc4bc5218b64d45397158b4f46481f9ea415
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; option A''s cosine factor is 1 and its terms tend to 3, so the series diverges by
+    the term test; the remaining positive series converge.'
+  ruling: null

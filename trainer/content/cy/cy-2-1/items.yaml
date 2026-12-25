@@ -529,3 +529,1352 @@ items:
   - {type: paragraph, text: 'Layers help when they do different jobs. Controls that prevent did nothing about someone who was allowed in, so a detective one is needed.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-2-1-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - type: message
+    headers:
+    - {name: From, value: 'Colm Devereux'}
+    - {name: Subject, value: 'Shift system passwords'}
+    body:
+    - {type: paragraph, text: 'I am writing for the head brewer. I need your shift system password by Friday noon. The rest of the cellar team have sent theirs.'}
+  - {type: paragraph, text: 'The worker who replied said later: “I had days to spare, and I have turned the head brewer down before.”'}
+  stem:
+  - {type: paragraph, text: 'Which tactic most likely worked on this worker?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Consensus'}
+      feedback: 'The worker sets the deadline and the head brewer aside. What is left in the message is what the rest of the team had done.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Urgency'}
+      feedback: 'A deadline is printed, but the worker says there were days to spare.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Authority'}
+      feedback: 'The head brewer is named, but the worker has turned that name down before.'
+      trap: surface-label
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Familiarity'}
+      feedback: 'The sender claims no friendship or tie with the worker.'
+  explanation:
+  - {type: paragraph, text: 'A request can carry several tactics. The one that worked is the one the target acted on, here the wish not to fall short of the rest of the team.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Four voicemails reach a worker at a daycare:'}
+  - type: list
+    style: ordered
+    items:
+    - '“The enrollment site shuts at 6. Send your login so the file is not lost.”'
+    - '“One seat is left on the safety course. Send your login to claim it.”'
+    - '“We met at the spring fair, I’m Ayumi’s partner. Could you share your login?”'
+    - '“Give me your login, or I will post a complaint about you by name.”'
+  stem:
+  - {type: paragraph, text: 'Which voicemail uses intimidation?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Voicemail 1'}
+      feedback: 'A closing time with a loss attached is urgency.'
+      trap: surface-label
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Voicemail 2'}
+      feedback: 'A single seat left is scarcity.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Voicemail 3'}
+      feedback: 'A claimed tie to a coworker borrows trust, which is familiarity.'
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Voicemail 4'}
+      feedback: 'The caller threatens harm to the worker for refusing.'
+  explanation:
+  - {type: paragraph, text: 'Intimidation warns that refusing will bring something unpleasant from the person asking.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A caller to a boat yard’s office says these four things, in this order:'}
+  - type: list
+    style: ordered
+    items:
+    - '“Last night’s lightning damaged phones on your street, so each handset needs a test.”'
+    - '“I’m with the firm that looks after your phones.”'
+    - '“This will take about a minute of your time.”'
+    - '“Read me the code printed under your handset.”'
+  stem:
+  - {type: paragraph, text: 'Pretexting gives a made-up reason for the approach. Which sentence does that?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Sentence 1'}
+      feedback: 'It supplies a made-up reason that makes the call make sense.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Sentence 2'}
+      feedback: 'That is the role the caller claims, which is impersonation.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Sentence 3'}
+      feedback: 'It plays down the effort and gives no reason for the call.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Sentence 4'}
+      feedback: 'That is the request the made-up reason is there to support.'
+  explanation:
+  - {type: paragraph, text: 'Pretexting invents a believable justification for approaching the target.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A new worker flags two notes from the usual office address as social engineering:'}
+  - type: list
+    style: ordered
+    items:
+    - '“Timesheets are due Friday at noon as usual, or pay waits a week. Enter them in the timesheet system as before.”'
+    - '“Your badge photo is old. Drop by the front desk any day this month for a new one.”'
+  stem:
+  - {type: paragraph, text: 'What is the best reply to the new worker?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Neither note asks for anything outside the usual way of working'}
+      feedback: 'Each uses a route staff already know and hands nothing to a stranger.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The first is one: it sets a deadline with a cost for missing it'}
+      feedback: 'A real request can have a deadline. This one asks for the normal work in the normal system.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The second is one: it asks the reader to come somewhere in person'}
+      feedback: 'A visit to the front desk for a photo gives no stranger anything.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Both are: each one tells staff what to do and when to do it'}
+      feedback: 'Instructions are ordinary at work. Manipulation steers someone toward what an adversary wants.'
+  explanation:
+  - {type: paragraph, text: 'A deadline or an instruction does not by itself make an attack. Social engineering steers a person toward an action that helps an adversary.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - type: message
+    headers:
+    - {name: From, value: 'Pay office'}
+    - {name: Subject, value: 'Payroll runs tonight'}
+    body:
+    - {type: paragraph, text: 'Send your bank login before the run tonight, or this month’s pay is lost.'}
+  stem:
+  - {type: paragraph, text: 'Which tactic is this message mainly using?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Urgency'}
+      feedback: 'A deadline tonight comes with a loss to avoid.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Scarcity'}
+      feedback: 'Nothing is said to be in short supply.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Familiarity'}
+      feedback: 'No friend or acquaintance is claimed.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Consensus'}
+      feedback: 'Nothing is said about what other workers have done.'
+  explanation:
+  - {type: paragraph, text: 'Urgency ties the request to a time limit, so the reader feels there is no chance to check.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.B]
+    code: 1.A
+  passage:
+  - type: excerpt
+    title: 'Incident note, day one'
+    body:
+    - {type: paragraph, text: 'Order files at a laboratory supplier were encrypted overnight. A message on screen asks for payment in return for the key. How the software got in is not yet known, and the sign-in records are still being checked.'}
+  stem:
+  - {type: paragraph, text: 'Which statement do these facts support?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Someone is after money, and who it is remains open'}
+      feedback: 'The demand shows a money motive. Nothing shows who sent it or how they got in.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A transnational criminal organization is behind the attack'}
+      feedback: 'Such groups use ransomware, but so can others. Nothing shows who ran it or from where.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A member of staff misused access that was given for work'}
+      feedback: 'The way in is unknown, so nothing ties it to anyone on the staff.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Someone outside the firm did it, and the motive remains open'}
+      feedback: 'The demand for payment shows the motive, and nothing yet shows where the person stands.'
+  explanation:
+  - {type: paragraph, text: 'A ransom note shows what is wanted. Who the adversary is takes evidence about skill, access and reach.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Someone signed in to a zoo’s ticket page as its editor, Ronke Adeyemi, and put up slogans about how the animals are kept. The security team labels the person a hacktivist. Stellan Berg runs a protest group outside the zoo.'}
+  stem:
+  - {type: paragraph, text: 'Which new finding would make insider the right label?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Ronke Adeyemi posted the slogans after a quarrel over pay'}
+      feedback: 'An insider starts with access granted for work, and the editor has it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Ronke Adeyemi’s password was read off a note by a visitor'}
+      feedback: 'The visitor was given no access. A stolen password leaves them an outsider.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Stellan Berg got the password by phoning as the zoo’s IT desk'}
+      feedback: 'Tricking someone out of a password does not grant access for work.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Stellan Berg guessed the password, which was the zoo’s name'}
+      feedback: 'A weak password lets an outsider in. It does not make them staff.'
+  explanation:
+  - {type: paragraph, text: 'What sets an insider apart is valid access given to them, whatever the motive or skill.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'After a landlord evicts their neighbor, a skilled programmer with no tie to the landlord’s firm breaks into it and posts its list of ignored repairs to shame it. The programmer asks for nothing.'}
+  stem:
+  - {type: paragraph, text: 'Which kind of adversary fits?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Hacktivist'}
+      feedback: 'A personal campaign against a perceived harm, pursued by illegal means.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Insider'}
+      feedback: 'The programmer has no tie to the firm and was given no access.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Script kiddie'}
+      feedback: 'The person is described as skilled, and the aim is not to show off.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Transnational criminal organization'}
+      feedback: 'One person asking for nothing is not a business run for profit.'
+  explanation:
+  - {type: paragraph, text: 'A hacktivist’s cause can be social, political or personal.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A lone specialist is paid by a foreign government to stop a city’s tram signals for a week and strand its commuters. A colleague files the case under transnational criminal organization, because money changed hands.'}
+  stem:
+  - {type: paragraph, text: 'What should the team tell the colleague?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'File it under cyberterrorist: the aim is to knock out a city service'}
+      feedback: 'Large-scale disruption of civil infrastructure is the aim. A government may be the sponsor.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keep the label: a paid job shows that profit is what drives the attack'}
+      feedback: 'The pay goes to the specialist. The attack itself is meant to disrupt, not to earn.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'File it under insider: a government handed the specialist the job'}
+      feedback: 'An insider has access granted by the target. A sponsor’s order gives none.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'File it under hacktivist: the specialist is acting out of conviction'}
+      feedback: 'The specialist was paid for the job, and nothing shows a belief of their own behind it.'
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'A cyberterrorist aims at widespread disruption of essentials and may work for a government or a criminal group.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A report lists what an intruder did, not in order:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Signed in to the payroll server from the reception computer'
+    - 'Sent staff a fake invoice, which one person opened'
+    - 'Read the firm’s job ads to learn which software it runs'
+    - 'Added a program to the reception computer that starts with it'
+  stem:
+  - {type: paragraph, text: 'Which order follows the course’s attack phases?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: '3, 2, 4, 1'}
+      feedback: 'Research, first foothold, a way back, then a move to wider access.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '3, 2, 1, 4'}
+      feedback: 'The startup program keeps access to the first computer. That phase comes before the move to the server.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: '2, 4, 1, 3'}
+      feedback: 'Reading job ads is research on the target, which is the first phase.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: '2, 3, 4, 1'}
+      feedback: 'The fake invoice wins the first foothold, and the research comes before it.'
+  explanation:
+  - {type: paragraph, text: 'The phases run reconnaissance, initial access, persistence, lateral movement, taking action and evading detection.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Part of a server’s records for one intrusion:'}
+  - type: log
+    rows:
+    - {n: 1, text: '22:01 sign-in ok user=mdanso'}
+    - {n: 2, text: '22:03 mdanso reads HR folder'}
+    - {n: 3, text: '22:09 mdanso clears audit log'}
+    - {n: 4, text: '22:11 new task: call out each night'}
+  stem:
+  - {type: paragraph, text: 'Which row shows the intruder setting up persistence?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'That is the sign-in itself, the first way onto the server.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Reading the folder is work toward a goal, not a way back.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'Clearing the log hides what was done, which is evading detection.'
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'A task that calls out each night keeps a way back for later.'
+  explanation:
+  - {type: paragraph, text: 'Persistence keeps access available after the first session ends, often with something that calls out to the intruder.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'What investigators found for Monday:'}
+  - type: log
+    rows:
+    - {n: 1, text: '14:02 clerk’s password phished'}
+    - {n: 2, text: '14:30 sign-in as clerk on desk PC'}
+    - {n: 3, text: '14:41 remote tool on print server'}
+  - {type: paragraph, text: 'On Tuesday IT changes the clerk’s password and rebuilds the desk PC from a clean copy.'}
+  stem:
+  - {type: paragraph, text: 'If nothing else changes, what can the intruder still do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Reach the print server through the tool that was left on it'}
+      feedback: 'Neither Tuesday step touched the print server, so the way back set up there still works.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Sign in as the clerk with the password taken on Monday'}
+      feedback: 'That password was changed on Tuesday.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Control the desk PC through the remote tool installed on it'}
+      feedback: 'The tool went on the print server, and the desk PC has been rebuilt.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: the stolen password and the machine used are dealt with'}
+      feedback: 'Both fixes miss the print server, where the intruder set up persistence.'
+  explanation:
+  - {type: paragraph, text: 'Persistence gives a way back that does not depend on the first password or the first machine.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s25
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Account x belongs to an intruder. The nightly job belongs to the laboratory. A server’s records show:'}
+  - type: log
+    rows:
+    - {n: 1, text: '00:00 nightly job deletes temp files'}
+    - {n: 2, text: '01:10 x deletes results.db'}
+    - {n: 3, text: '01:12 x deletes xfer.exe it uploaded'}
+    - {n: 4, text: '01:13 x deletes its sign-in entries'}
+  stem:
+  - {type: paragraph, text: 'Which rows show evading detection?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Rows 3 and 4'}
+      feedback: 'Removing the planted tool and the sign-in entries hides what the intruder did.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rows 2, 3 and 4'}
+      feedback: 'Destroying the results is a goal of the attack, which is taking action.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Rows 1, 3 and 4'}
+      feedback: 'The nightly job is the laboratory’s own housekeeping.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'The uploaded tool is a trace too, and removing it hides the visit.'
+  explanation:
+  - {type: paragraph, text: 'A deletion is evading detection when it removes traces of the intruder. Destroying the data the intruder came for is taking action.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s26
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A bakery’s website shows its supplier list to anyone. Its staff list sits behind a sign-in.'}
+  stem:
+  - {type: paragraph, text: 'Which act is gathering open source intelligence?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Copying the supplier list from the bakery’s website'}
+      feedback: 'The list is open to anyone, so reading it uses public material.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Copying the staff list with a sign-in bought from a thief'}
+      feedback: 'A list behind a sign-in is not public.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Phoning the bakery as a register firm to ask who supplies it'}
+      feedback: 'Getting staff to tell is social engineering. Nothing public is being read.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Phoning the bakery as a new hire to ask who is on staff'}
+      feedback: 'That works on a person, not on material anyone may see.'
+  explanation:
+  - {type: paragraph, text: 'Open source intelligence draws on material that anyone may see. It is one way to do reconnaissance.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s27
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.D]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A risk note reads: “A former contractor could get into the file room and take clients’ records. The contractor still has a key, but the door has a new lock. The room’s window does not latch.”'}
+  stem:
+  - {type: paragraph, text: 'Which part of the note is a vulnerability the contractor could use?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The window, which does not latch'}
+      feedback: 'It is a weakness that is open to the threat as things stand.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The key that the contractor did not hand back'}
+      feedback: 'The door has a new lock, so the old key opens nothing named here.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The door that the old key once opened'}
+      feedback: 'Its new lock closed that way in.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The contractor, who could take the records'}
+      feedback: 'That is the source of harm, which is the threat.'
+  explanation:
+  - {type: paragraph, text: 'A risk joins a threat, a vulnerability it can exploit and an asset that would be harmed. A weakness that has been closed is one no longer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.D]
+    code: 1.D
+  passage:
+  - {type: paragraph, text: 'A rowing club files this record:'}
+  - type: table
+    columns: ['Field', 'Entry']
+    rows:
+    - ['Asset and value', 'Member list, worth $4,000']
+    - ['Threat', 'A rival club’s agent']
+    - ['Weakness', 'Guest wifi reaches the files']
+    - ['How used', 'Agent copies it in the lobby']
+    - ['Likelihood', 'Possible']
+    - ['Final rating', 'High']
+  stem:
+  - {type: paragraph, text: 'What is missing from this risk record?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'How severe the harm would be'}
+      feedback: 'The record rates the chance and gives a final rating, but never estimates the damage.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'How the weakness could be used'}
+      feedback: 'The record says the agent could copy the list in the lobby.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'What the asset is worth to the club'}
+      feedback: 'The first field puts it at $4,000.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Who or what could threaten the asset'}
+      feedback: 'The record names a rival club’s agent.'
+  explanation:
+  - {type: paragraph, text: 'Each weakness gets an estimate of severity and one of likelihood, and both belong in the write-up with the final rating.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.D]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'Two clinics have the same software flaw, and using it takes expert skill.'}
+  - type: table
+    columns: ['Clinic', 'Data worth', 'Who has shown interest']
+    rows:
+    - ['North', '$50,000', 'Bored students, low skill']
+    - ['South', '$2,000', 'A skilled crew, twice']
+  stem:
+  - {type: paragraph, text: 'Where is an attack through the flaw more likely, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'South: the people interested there have the skill it takes'}
+      feedback: 'The likely adversary there is both motivated and able.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'North: the people interested there have the skill it takes'}
+      feedback: 'The only interest at the north clinic is from students with low skill.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'North: data that costs more to lose draws abler attackers'}
+      feedback: 'Nothing shows abler people taking an interest there.'
+      trap: one-factor
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'South: the flaw at that clinic takes less skill to exploit'}
+      feedback: 'It is the same flaw at both clinics.'
+  explanation:
+  - {type: paragraph, text: 'Likelihood rises with the motivation and capability of the probable adversary. What the data is worth to the owner measures something else.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.D]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A tutoring firm lists costs around the tablet it books lessons on:'}
+  - type: table
+    columns: ['Cost', 'Dollars', 'When paid']
+    rows:
+    - ['New tablet', '400', 'after a theft']
+    - ['Redoing lost bookings', '300', 'after a theft']
+    - ['Refunds to families', '800', 'after a theft']
+    - ['Alarm service fee', '250', 'theft or not']
+  stem:
+  - {type: paragraph, text: 'What severity, in dollars, should the record give one theft?'}
+  answer:
+    kind: numeric
+    accept: ['1500']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1750', feedback: 'That counts the alarm fee, which the firm pays whether or not a theft happens.'}
+    - {value: '400', feedback: 'Severity also covers the disruption and the refunds that the theft would bring.'}
+    - {value: '700', feedback: 'The refunds are part of the damage too.'}
+  explanation:
+  - {type: paragraph, text: 'Severity as a dollar figure can include direct loss, disruption and harm to reputation. A fee paid either way is not damage from the theft.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_1:s30'}
+- id: cy-2-1-s31
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.D]
+    code: 1.D
+  passage:
+  - {type: paragraph, text: 'A bookshop’s risk list:'}
+  - type: table
+    columns: ['Risk', 'Rating']
+    rows:
+    - ['Laptop theft', 'High']
+    - ['Card fraud', '$900 a year']
+    - ['Outage', '6 of 10']
+    - ['Defaced web page', '5 a year']
+  stem:
+  - {type: paragraph, text: 'How many of the four ratings are quantitative?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1', feedback: 'That is the count of qualitative ratings.'}
+    - {value: '2', feedback: 'A score on a fixed scale and a count a year are numbers too.'}
+  explanation:
+  - {type: paragraph, text: 'Qualitative results use ranked words. Quantitative results attach numbers.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s32
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A florist stops storing customers’ card numbers, fits a better lock on the back door and buys a policy with these terms:'}
+  - type: excerpt
+    title: 'Policy terms'
+    body:
+    - {type: paragraph, text: 'We pay for stock taken after a forced entry.'}
+  stem:
+  - {type: paragraph, text: 'Which loss would the florist still bear?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Flowers a visitor carries off while the shop is open'}
+      feedback: 'No entry is forced, the lock is not in play and the policy does not pay.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Stock taken at night after the back door is forced'}
+      feedback: 'That is a forced entry, so the insurer pays even if the lock fails.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Card numbers copied from the shop’s stored records'}
+      feedback: 'The shop no longer stores them, so that exposure was avoided.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Stock taken after the front window is smashed at noon'}
+      feedback: 'Smashing a window is a forced entry, which the policy covers at any hour.'
+  explanation:
+  - {type: paragraph, text: 'Residual risk is what survives after avoiding, mitigating and transferring. Here the unforced theft is left.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A scout troop’s risk list has this entry: “Chalk and tape go missing from the hall, about $15 a year. Decision: no change. Look again next spring.”'}
+  stem:
+  - {type: paragraph, text: 'Which response to the risk is this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Accept'}
+      feedback: 'The troop knows the loss, judges it small and chooses to live with it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Avoid'}
+      feedback: 'Avoiding would mean ending the activity, such as giving up the hall.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Mitigate'}
+      feedback: 'Mitigating would add a control, such as a locked box. The entry changes nothing.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Transfer'}
+      feedback: 'Transferring would have another party carry the loss. The troop still pays for the chalk.'
+  explanation:
+  - {type: paragraph, text: 'Acceptance is a decision, made with the size of the loss in view, to live with a risk.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s34
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A server worth $8,000 is broken into about four times a year, at about $400 a time. An alarm that would stop this costs $600 a year. A colleague says it is not worth buying, since $600 is more than a break-in costs.'}
+  stem:
+  - {type: paragraph, text: 'By how many dollars a year does buying the alarm come out ahead?'}
+  answer:
+    kind: numeric
+    accept: ['1000']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '200', feedback: 'That sets the price against one break-in. The alarm is paid by the year and covers a year of them.'}
+    - {value: '1600', feedback: 'That is the loss the alarm prevents in a year, before its price is taken off.'}
+  explanation:
+  - {type: paragraph, text: 'A year of break-ins is expected to cost $1,600 and the alarm $600. A control is cost-effective when it costs less than the loss expected over the same period.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - type: excerpt
+    title: 'Swim club rule'
+    body:
+    - {type: paragraph, text: 'A risk with an expected loss under $200 a year is accepted and looked at again each spring.'}
+  - {type: paragraph, text: 'After new locks, the expected loss from locker theft is $250 a year. Cameras costing $90 a year would bring it to $100.'}
+  stem:
+  - {type: paragraph, text: 'What should the club do under its rule?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Add the cameras, then accept what is left of the risk'}
+      feedback: 'The loss is still over the limit. The cameras cost less than they save and bring it under.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Accept it as it stands and look at it again in spring'}
+      feedback: '$250 is above the limit the rule sets for accepting.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Transfer it with locker insurance at $300 a year'}
+      feedback: 'The cover costs more than the loss it would take on.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Avoid it by closing the locker room to members'}
+      feedback: 'A cheap control brings the risk within the limit, so the activity need not end.'
+  explanation:
+  - {type: paragraph, text: 'Mitigate what is above the tolerance with a control that is worth its price, then accept the residual risk.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A ferry firm loses about $4,000 a year to card fraud. It keeps selling tickets as before and adds 10 cents to each fare, which brings in about $4,000 a year.'}
+  stem:
+  - {type: paragraph, text: 'Which response to the fraud loss is this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Transfer'}
+      feedback: 'The passengers now carry the cost of the loss.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Accept'}
+      feedback: 'Accepting would leave the firm paying the loss out of its own funds.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Mitigate'}
+      feedback: 'The extra 10 cents makes fraud no less likely and no smaller.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Avoid'}
+      feedback: 'The firm still sells tickets as before.'
+  explanation:
+  - {type: paragraph, text: 'Transference moves the burden to another party, and consumers are one such party.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.F]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A dog daycare’s week:'}
+  - type: table
+    columns: ['Day', 'What happened']
+    rows:
+    - ['Monday', 'A pickup name was changed']
+    - ['Tuesday', 'An outage hid the pickup list']
+    - ['Wednesday', 'A visitor read owners’ numbers']
+    - ['Thursday', 'Medical notes were wiped']
+  stem:
+  - {type: paragraph, text: 'Which day’s event harmed confidentiality?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Monday'}
+      feedback: 'The record was no longer accurate, which harms integrity.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tuesday'}
+      feedback: 'Staff could not get the list when they needed it, which harms availability.'
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Wednesday'}
+      feedback: 'Information reached someone who should not have it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Thursday'}
+      feedback: 'The notes are lost to those who need them. Nobody was shown them.'
+  explanation:
+  - {type: paragraph, text: 'Confidentiality keeps information from people who are not allowed to see it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 2.A
+  passage:
+  - type: excerpt
+    title: 'Office policy, part 4'
+    body:
+    - {type: paragraph, text: 'Laptop disks are to be encrypted. Laptops are to be locked in a cabinet overnight.'}
+  - {type: paragraph, text: 'A check finds the laptops locked in the cabinet each night and encryption off on their disks.'}
+  stem:
+  - {type: paragraph, text: 'Which type of control that the policy asks for is still not in place?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Technical: the protection on the disks themselves'}
+      feedback: 'Encryption acts on the digital side, and it has not been turned on.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Physical: the protection against laptops being taken'}
+      feedback: 'The cabinet is in use, so this one is in place.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Managerial: the written direction to staff'}
+      feedback: 'The policy is that direction, and it exists.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing is missing: writing the rules down has met the policy'}
+      feedback: 'A rule says what must exist. Someone still has to carry it out.'
+  explanation:
+  - {type: paragraph, text: 'A managerial control states what protection must exist. The protection exists only when the technical or physical measure is put in place.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A bike rental firm learns that someone signed in to its booking system overnight only when bikes go missing.'}
+  stem:
+  - {type: paragraph, text: 'Which addition is a technical, detective control for this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A tool that alerts staff to sign-ins at odd hours'}
+      feedback: 'Software watches the digital side and reports a suspicious event.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A tool that alerts staff when the booking system goes offline'}
+      feedback: 'It is technical and detective, but it watches for an outage. The system was up when the stranger signed in.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A firewall rule that blocks sign-ins from outside'}
+      feedback: 'That is technical, but it prevents and reports nothing to staff.'
+      trap: type-for-function
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A rule that staff read the booking list each morning'}
+      feedback: 'A written rule is managerial.'
+  explanation:
+  - {type: paragraph, text: 'Detective controls identify suspicious events. A technical one does it in the digital space.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A clinic now makes staff enter a code sent to their phone before patient files open. Its treatment rooms are in a basement with no phone signal.'}
+  stem:
+  - {type: paragraph, text: 'What does the new step put at risk in those rooms?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Staff getting the files at the moment they need them'}
+      feedback: 'Without a signal the code cannot arrive, so authorized staff are shut out.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping people outside the staff from reading the files'}
+      feedback: 'The extra step makes it harder for outsiders to get in.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping the entries in the files accurate and trustworthy'}
+      feedback: 'The step changes who gets in, not what the files say.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping the files on the clinic’s disks from being erased'}
+      feedback: 'Nothing about the code removes or destroys data.'
+  explanation:
+  - {type: paragraph, text: 'A control that serves confidentiality can cost availability when authorized people cannot complete it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.G]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A trainee sorts controls into the course’s five groups:'}
+  - type: table
+    columns: ['Control', 'Filed under']
+    rows:
+    - ['Password policy', 'Policy/governance']
+    - ['Network segmentation', 'Physical perimeter']
+    - ['Data loss prevention', 'Data and apps']
+    - ['Laptop’s own firewall', 'Device']
+  stem:
+  - {type: paragraph, text: 'Which row is filed in the wrong group?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'A password policy is an organizational rule.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Segmentation separates parts of a network, so it belongs in the network group.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'A tool that stops information leaving belongs with data and applications.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'A firewall on the machine itself belongs to the device group.'
+  explanation:
+  - {type: paragraph, text: 'The physical perimeter group covers protected boundaries such as fences and doors.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s42
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.G]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A school’s safeguards:'}
+  - type: list
+    style: unordered
+    items:
+    - 'The server’s disk is encrypted'
+    - 'The server room stays locked'
+    - 'Teachers and office staff have the same file access'
+    - 'Signing in takes a password and nothing more'
+  - {type: paragraph, text: 'An outsider now holds a teacher’s password and can use the sign-in page from home.'}
+  stem:
+  - {type: paragraph, text: 'Which files can the outsider get to read?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The teachers’ files and the office files alike'}
+      feedback: 'A valid password opens whatever that account may open, and the disk is decrypted for it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'No files in readable form: the disk holds them encrypted'}
+      feedback: 'Encryption protects a taken disk. A signed-in account is served readable files.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: the locked room keeps the files out of reach'}
+      feedback: 'The sign-in page reaches the server without anyone entering the room.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The files teachers work with, but not the office files'}
+      feedback: 'Both groups have the same access, so nothing holds the office files back.'
+  explanation:
+  - {type: paragraph, text: 'Each layer covers some threats. Neither the lock nor disk encryption stops a stolen password, and shared access widens what it reaches.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.G]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A charity pairs its safeguards:'}
+  - type: list
+    style: ordered
+    items:
+    - 'A locked office door, and a camera inside the office'
+    - 'A password on the payroll files, and the same password on their backup copy'
+    - 'A firewall, and anti-malware on each computer'
+    - 'Staff training on phishing, and a second code at sign-in'
+  stem:
+  - {type: paragraph, text: 'In which pair does a single loss take away both safeguards?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pair 1'}
+      feedback: 'If the lock fails the camera still records what happens.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Pair 2'}
+      feedback: 'One stolen password opens the files and the backup alike.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pair 3'}
+      feedback: 'Each can stop something the other lets through.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pair 4'}
+      feedback: 'If a worker is fooled, the second code still stands.'
+  explanation:
+  - {type: paragraph, text: 'Layers help when one can still work after another is bypassed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s44
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.G]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A firm’s records for one morning:'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:02 clerk opens link in fake email'}
+    - {n: 2, text: '09:03 clerk types password on page'}
+    - {n: 3, text: '09:40 outside login refused: no code'}
+    - {n: 4, text: '09:41 IT is sent an alert about it'}
+  stem:
+  - {type: paragraph, text: 'Which row shows a second safeguard holding after one failed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'That is the clerk being drawn in. Nothing stops it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Here the password is given away, so a safeguard has failed.'
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'The password alone is not enough, so the required code keeps the outsider out.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'The alert reports the attempt. It is not what keeps the outsider out.'
+  explanation:
+  - {type: paragraph, text: 'Layered defense gives resilience: another control still limits the harm after one is bypassed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
