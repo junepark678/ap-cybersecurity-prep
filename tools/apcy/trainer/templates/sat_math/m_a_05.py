@@ -404,7 +404,7 @@ def _strip(rng: Random) -> Draft:
             math(lines[0], display=True),
             math(lines[1], display=True),
             paragraph(r"In this system of inequalities, \(k\) is a constant."),
-            paragraph(r"Which of these describes all values of \(k\) with no solution?"),
+            paragraph(r"For which values of \(k\) does the system have no solution?"),
         ],
         answer=Choices(
             (
@@ -879,7 +879,7 @@ def solve_solve(q: Printed):
         y = int(re.search(r"The point \\\(\(k, (-?\d+)\)\\\)", q.stem[-2]["text"])[1])
         fits = [k for k in range(-300, 301) if c.holds(tex, x=k, y=y)]
         return Fraction(min(fits) if found[1] == "least" else max(fits))
-    if text == r"Which of these describes all values of \(k\) with no solution?":
+    if text == r"For which values of \(k\) does the system have no solution?":
         return _judge_strip(q)
     raise ValueError(f"unknown question: {asked}")
 
