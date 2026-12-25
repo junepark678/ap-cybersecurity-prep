@@ -602,3 +602,728 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-4-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A help desk keeps remote desktop switched off on helpdesk-ws. Updates arrive on Tuesday nights
+      and restart the computer. Anything else needs a ticket.
+  - type: log
+    rows:
+    - n: 1
+      text: Tue 23:40 patch-server adds update
+    - n: 2
+      text: Tue 23:52 computer restarts
+    - n: 3
+      text: 'Wed 08:10 ticket 512: clund, driver'
+    - n: 4
+      text: 'Wed 11:26 clund: remote desktop on'
+  stem:
+  - type: paragraph
+    text: Which line is the indicator to follow up?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: The patch server delivers updates, and Tuesday night is when they come.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: A late restart looks odd, but it is what a Tuesday update does here.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: The driver came with a ticket, so somebody had asked for it.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: This service is kept off. A change to that setting is a host-based indicator until someone
+        explains it.
+  explanation:
+  - type: paragraph
+    text: Compare each entry with what is expected. Updates, their restart and ticketed installs are expected.
+      Turning on a service that is kept off is not.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A technician’s notes on vet-db, the records computer at a vet clinic:'
+  - type: list
+    style: ordered
+    items:
+    - A task nobody set up copies the database to a shared folder each night
+    - The operating system is five months behind on its patches
+    - A remote support tool was added last week under the software maker’s ticket
+    - The administrator account still has the password it came with
+  stem:
+  - type: paragraph
+    text: Which finding suggests that someone may already have got in?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: Something is running that no one arranged, and it moves the data. That is an indicator
+        of compromise.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: Missing patches are a weakness somebody could use, not a trace of anyone using it.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: New software, but the ticket shows that it was asked for.
+      trap: stands-out
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: It makes getting in easy. Nothing in the note shows that anyone has.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A weakness is a way in. An indicator is a trace that something has been done. The task nobody
+      set up is the trace here.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A courier’s drivers use older depot-laptop units on battery all day. Since anomaly analysis
+      was added, the batteries run out around 2 p.m., and rounds end at 5 p.m.
+  stem:
+  - type: paragraph
+    text: What is this detection costing the firm?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Working time, as drivers wait while each parcel is scanned
+      feedback: Nothing says the scans slow each delivery. The batteries are what fail.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Working time, as the laptops stop before the rounds end
+      feedback: The extra processing drains the battery three hours early.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Money, as each laptop’s licence now costs more
+      feedback: No price is given. The loss described is in battery life.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Coverage, as known malware now goes unflagged
+      feedback: Nothing says the older checks stopped. The problem is what the new one uses.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A detector spends the computer’s own power. On a battery device that can end the working day
+      early.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: An academy laptop keeps the last 7 days of its system log and discards older entries. On the
+      15th a teacher finds a program they think arrived around the 3rd. A colleague searches the log,
+      finds no install and says none happened then.
+  stem:
+  - type: paragraph
+    text: What has the colleague got wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as installs are logged and the log shows no such entry
+      feedback: It records them for 7 days here. Whatever happened on the 3rd has been discarded.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An install is noted in the authentication log instead
+      feedback: The authentication log holds sign-ins. An install is a system event.
+      trap: wrong-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The log reaches back far enough, so the program is older
+      feedback: It keeps 7 days, and the 3rd is 12 days before the search.
+      trap: more-than-shown
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The 3rd is further back than the laptop’s log now reaches
+      feedback: Entries from that day are gone, so their absence shows nothing.
+  explanation:
+  - type: paragraph
+    text: Before reading an empty search as an answer, check that the record covers the time in question.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'Two records from a print shop’s computer. First, its system log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 10:09:02 blohse opens invoice.exe
+    - n: 2
+      text: 10:09:04 invoice.exe adds sign-in task
+  - type: paragraph
+    text: 'Then its quarantine.log:'
+  - type: log
+    rows:
+    - n: 1
+      text: '10:14:30 invoice.exe: signature match'
+    - n: 2
+      text: 10:14:31 invoice.exe quarantined
+  stem:
+  - type: paragraph
+    text: What can the shop say from these records?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The file is quarantined, so the task it added went with it
+      feedback: The quarantine entry moves one file. Nothing says the task was removed.
+      trap: more-than-shown
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: It ran for five minutes, so what it changed needs checking
+      feedback: It started at 10:09 and was held at 10:14, and it had already added a task.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It ran for five minutes, so it was caught by its behavior
+      feedback: The record says a signature matched. It was not flagged for how it behaved.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It was caught within minutes, so it can have done no harm
+      feedback: Five minutes is time to act, and the program used some of it to add a task.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: Put the two records on one timeline. Quarantine dealt with the file, but the program had already
+      been running and had changed what starts at sign-in.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A surgery’s records clerk, nkarimi, starts work at desk-4 at about nine each morning. An account
+      locks after five failed sign-ins. Today’s entries for nkarimi:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:58 nkarimi failed desk-4
+    - n: 2
+      text: 08:58 nkarimi ok desk-4
+  stem:
+  - type: paragraph
+    text: What should the help desk do about these entries?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Ask nkarimi to stop work until the desk has been checked
+      feedback: One failure and then success at their own desk gives no reason to stop them working.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Reset the password, as the failure may have been a guess
+      feedback: The success came from their desk seconds later, the usual shape of a typing slip.
+      trap: more-than-shown
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: one slip, then success at their own desk'
+      feedback: The time, place and count all fit the user’s ordinary start of the day.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: the lockout has already stopped these tries'
+      feedback: Nothing was locked. One failure is short of five, and the next try got in.
+  explanation:
+  - type: paragraph
+    text: A single failure followed at once by success from the usual desk, at the usual time, is normal
+      use.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A community power cooperative can add anomaly detection to one more computer. It wants the one
+      that matters most to running turbines or keeping member data, and that can still take it.
+  - type: table
+    columns:
+    - Computer
+    - Job
+    - Now
+    rows:
+    - - Turbine controller
+      - runs turbines
+      - no room
+    - - Records server
+      - member data
+      - hybrid
+    - - Monitoring PC
+      - watches turbines
+      - signature
+    - - Visitor laptop
+      - public slides
+      - signature
+  stem:
+  - type: paragraph
+    text: Which should get it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The turbine controller
+      feedback: It matters most to the turbines, but it has no room for another program.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The records server
+      feedback: It holds sensitive data, but hybrid already includes anomaly detection.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The visitor laptop
+      feedback: It could take it, but public slides are not what the cooperative depends on.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The monitoring PC
+      feedback: It watches the turbines, runs signatures alone and is not out of room.
+  explanation:
+  - type: paragraph
+    text: Keep the computers that matter, then drop the one with no room and the one already covered.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_4_4:s17
+- id: cy-4-4-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A school’s front office computer logged this. Some nights the patch server installs updates,
+      and an update may stop a service for a while.
+  - type: log
+    rows:
+    - n: 1
+      text: Tue 01:12 firewall service stopped
+    - n: 2
+      text: Tue 01:19 firewall service started
+  stem:
+  - type: paragraph
+    text: Which check best settles whether an update caused the stop?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the firewall service is running on the computer now
+      feedback: The log shows it started again at 01:19, whatever stopped it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Which staff account was last to sign in on Monday afternoon
+      feedback: A sign-in hours earlier does not show what stopped a service at 01:12.
+      trap: wrong-record
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: What the patch server installed on this computer that night
+      feedback: An update at about 01:12 would explain the stop, and none would leave it open.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Which rules the firewall holds, compared with the approved list
+      feedback: Worth doing if rules changed, but it does not show why the service stopped.
+      trap: wrong-record
+  explanation:
+  - type: paragraph
+    text: A possible explanation is tested in the record of the thing that would have caused it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A surgery’s sign-in service blocks any address after 5 failures and has no limit for accounts.
+      Last night 60 addresses each tried one password on the manager’s account, once each, within ten
+      minutes.
+  stem:
+  - type: paragraph
+    text: Which added alert would have noticed this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: One address failing on many accounts within minutes
+      feedback: Each address tried once, on the same account, so this alert stays quiet.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: One address reaching its limit of five failures
+      feedback: No address got past one failure, so none reached five.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: One account failing many times within minutes
+      feedback: It counts by account, which is where these tries gather.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: One account failing and then signing in from one address
+      feedback: No success is described, and the tries came from 60 addresses.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A limit counted per address misses one try from each of many addresses. Counting by account
+      brings the attempts together.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A market office’s new detector spent two weeks learning what its computer usually does. Yesterday
+      it flagged a program that began sending large amounts of data at night. No known malware matched
+      it.
+  stem:
+  - type: paragraph
+    text: Which kind of detection raised this flag?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Signature-based detection
+      feedback: Signatures match known malware, and nothing known matched this.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Anomaly-based detection
+      feedback: It learned what is usual and reported a departure from it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A host firewall rule
+      feedback: A rule allows or blocks traffic by what it names. It learns nothing.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: An account lockout setting
+      feedback: It counts failed sign-ins. No sign-in is involved here.
+  explanation:
+  - type: paragraph
+    text: Learning a baseline and flagging what differs from it is anomaly detection.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A gallery protects its office computers as below. A ransomware strain first recorded on the
+      9th arrives as an email attachment on the 20th.
+  - type: list
+    style: ordered
+    items:
+    - The signature list updates on the 1st of each month
+    - Each file is checked against the list as it opens
+    - A match is quarantined at once
+    - The alert goes to the manager’s phone
+  stem:
+  - type: paragraph
+    text: Which step lets the strain through?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: The list was last updated on the 1st, before the strain was recorded on the 9th.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: Checking on opening is prompt. It can only find what the list holds.
+      trap: stands-out
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: Quarantine works once something matches, and nothing does here.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Who is told matters after a match, and no match is made.
+  explanation:
+  - type: paragraph
+    text: A signature detector knows what its list knows. With monthly updates, a strain recorded after
+      the last one has no entry.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s22
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: clund changed their password yesterday afternoon. Their phone is on the office Wi-Fi as 10.64.7.44
+      and checks mail every 15 minutes. A colleague says someone is slowly guessing the password.
+  - type: log
+    rows:
+    - n: 1
+      text: 09:00 clund failed 10.64.7.44
+    - n: 2
+      text: 09:15 clund failed 10.64.7.44
+    - n: 3
+      text: 09:30 clund failed 10.64.7.44
+    - n: 4
+      text: 09:41 clund ok 10.64.3.9 (desk)
+  stem:
+  - type: paragraph
+    text: What has the colleague missed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The desk sign-in shows that a guess has now succeeded
+      feedback: 10.64.3.9 is clund’s desk. Nothing ties that success to the phone’s failures.
+      trap: more-than-shown
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The tries fit a phone still sending the old password
+      feedback: The source is clund’s phone, the gap is its mail interval, and the password changed yesterday.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The tries fit clund mistyping the new password
+      feedback: They arrive exactly at the mail interval, which is the phone at work and not typing.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as evenly spaced failures are how guessing looks
+      feedback: Spacing alone fits a device too, and this one is clund’s own phone.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: 'Three facts meet: the address is the phone’s, the tries come at its checking interval, and
+      the password changed yesterday. Update the phone and watch for the failures to stop.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

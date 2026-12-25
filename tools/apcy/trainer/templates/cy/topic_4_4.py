@@ -13,7 +13,15 @@ from types import SimpleNamespace
 from apcy.drills.files import USERS
 from apcy.drills.records import RECORDS
 from apcy.trainer import distract
-from apcy.trainer.template import Draft, Numeric, Template, bullets, log, paragraph
+from apcy.trainer.template import (
+    Draft,
+    Numeric,
+    Template,
+    bullets,
+    log,
+    paragraph,
+    plain_text,
+)
 from apcy.trainer.templates.cy._drill import drawn, local, ranked
 from apcy.trainer.templates.cy.solvers import topic_4_4 as solvers
 from apcy.verify.helpers import logs
@@ -204,3 +212,34 @@ TEMPLATES = [
         author=AUTHOR,
     )
 ]
+
+
+# Machine checks of the hand-written questions whose answer follows a printed rule. Each reads the
+# printed question and works the rule through by itself.
+
+
+def _blocks(q, kind: str) -> list[dict]:
+    return [block for block in q.passage if block["type"] == kind]
+
+
+def _option(q, pattern: str) -> str:
+    """The one option whose text matches."""
+    found = [i for i, content in q.options.items() if re.search(pattern, plain_text(content))]
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} options match {pattern!r}")
+    return found[0]
+
+
+def _s17(q) -> str:
+    """The one computer that does a job asked for, has room and lacks anomaly analysis."""
+    wanted = re.search(r"running (\w+) or keeping (\w+ \w+)", plain_text(q.passage)).groups()
+    (table,) = _blocks(q, "table")
+    (name,) = [
+        computer
+        for computer, job, now in table["rows"]
+        if any(word in job for word in wanted) and now == "signature"
+    ]
+    return _option(q, rf"(?i)^The {re.escape(name)}$")
+
+
+CHECKS = {"s17": _s17}
