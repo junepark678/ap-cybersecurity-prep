@@ -1,0 +1,1136 @@
+r"""Linear equations in one variable.
+
+``t1`` solves: a two-step equation, an expression built on one, or the model of a fee (easy);
+brackets, fractions, a repeated bracket, or two pieces in words (medium); a constant tied to the
+solution of another equation, three integers, or x in terms of a constant (hard). ``t2`` is about
+constants and the number of solutions: a constant from the solution and plain counting (easy),
+counting after brackets and one constant (medium), and a constant that shows only after collecting
+terms, or a pair of constants (hard).
+
+``draw`` starts from the solution or from the status. The solvers read the print: every side is
+evaluated at chosen points to get the linear equation back, the status comes from its two
+coefficients, and word problems are settled by trying whole numbers.
+"""
+
+from __future__ import annotations
+
+import re
+from fractions import Fraction
+from functools import partial
+from random import Random
+
+from apcy.trainer import mathread, mathwrite
+from apcy.trainer.template import (
+    Choices,
+    Draft,
+    Option,
+    Printed,
+    Reject,
+    Template,
+    formulas,
+    math,
+    paragraph,
+)
+from apcy.trainer.templates.sat_math import _common as c
+
+SKILL = "sat-m-a-01"
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
+
+SOLVE = r"What value of \(x\) satisfies this equation?"
+
+
+def _bracket(p: int, var: str = "x") -> str:
+    return rf"\left({mathwrite.linear(1, p, var)}\right)"
+
+
+# -- t1, easy ----------------------------------------------------------------------
+
+
+def _two_step(rng: Random) -> Draft:
+    a, x, b = rng.randint(2, 9), c.nonzero(rng, -9, 12), c.nonzero(rng, -15, 15)
+    right = a * x + b
+    if not right or abs(right) > 90 or x == b:
+        raise Reject("plain numbers")
+    return Draft(
+        stem=[c.equation(mathwrite.linear(a, b), str(right)), paragraph(SOLVE)],
+        answer=c.typed(
+            x,
+            [
+                (
+                    Fraction(right + b, a),
+                    "The constant changed sides without changing its sign.",
+                    "lost-sign",
+                ),
+                (right - b, f"This is {a}x. Divide by {a}.", "other-quantity"),
+                (
+                    Fraction(right, a) - b,
+                    f"Only the right side was divided by {a} before the constant was moved.",
+                    "partial-step",
+                ),
+            ],
+        ),
+        explanation=[
+            math(f"{a}x = {right} - {c.paren(b)} = {right - b}", display=True),
+            math(f"x = {x}", display=True),
+        ],
+    )
+
+
+def _built(rng: Random) -> Draft:
+    """An expression that follows from the equation without solving it."""
+    a, b, right = rng.randint(2, 7), c.nonzero(rng, -12, 12), c.nonzero(rng, -30, 40)
+    x = Fraction(right - b, a)
+    if not x or right == b:
+        raise Reject("a solution that is not zero")
+    if rng.random() < 0.5:
+        k = rng.choice((2, 3, 4))
+        asked, key = mathwrite.linear(k * a, k * b), k * right
+        slips = [
+            (x, "This is x. The question asks for the value of the expression.", "other-quantity"),
+            (right, f"The expression is {k} times the left side, so multiply by {k}."),
+            (
+                k * (right - b) + b,
+                f"Only the x term was multiplied by {k}, not the constant.",
+                "partial-step",
+            ),
+        ]
+        why = [
+            paragraph(f"The expression is {k} times the left side of the equation:"),
+            math(rf"{asked} = {k}\left({mathwrite.linear(a, b)}\right) = {key}", display=True),
+        ]
+    else:
+        d = c.nonzero(rng, -12, 12)
+        if d == b or abs(right - b + d) > 90:
+            raise Reject("another constant")
+        asked, key = mathwrite.linear(a, d), right - b + d
+        slips = [
+            (x, "This is x. The question asks for the value of the expression.", "other-quantity"),
+            (right - b, f"This is {a}x alone. The expression has a constant too."),
+            (
+                right + d,
+                "The first constant was not taken away before the new one was added.",
+                "lost-sign",
+            ),
+        ]
+        why = [
+            paragraph(f"The equation gives {a}x without finding x:"),
+            math(f"{a}x = {right - b}", display=True),
+            math(f"{asked} = {right - b} + {c.paren(d)} = {key}", display=True),
+        ]
+    return Draft(
+        stem=[
+            c.equation(mathwrite.linear(a, b), str(right)),
+            paragraph(rf"If this equation is true, what is the value of \({asked}\)?"),
+        ],
+        answer=c.typed(key, slips),
+        explanation=why,
+    )
+
+
+# (who charges, the fixed charge, the rate, what is counted, the letter, the range of the fixed
+# charge, the range of the repeating one). Either number may be the larger.
+FEES = (
+    ("A plumber", "a visit fee", "for each hour of work", "hours of work", "h", (25, 95), (30, 90)),
+    ("A gym", "a joining fee", "for each month", "months", "m", (10, 60), (15, 50)),
+    ("A tutor", "a booking fee", "for each lesson", "lessons", "n", (10, 60), (25, 55)),
+    ("A print shop", "a setup fee", "for each poster", "posters", "p", (5, 30), (3, 25)),
+    ("A boat rental", "a dock fee", "for each hour", "hours", "t", (5, 40), (10, 35)),
+)
+
+
+def _fee_model(rng: Random) -> Draft:
+    who, fee, rate, counted, v, flat, repeated = rng.choice(FEES)
+    fixed, each, n = rng.randint(*flat), rng.randint(*repeated), rng.randint(2, 12)
+    if each == fixed:
+        raise Reject("two different charges")
+    total = fixed + each * n
+
+    def option(coefficient: int, constant: int) -> list:
+        return c.shown(f"{mathwrite.linear(coefficient, constant, v)} = {total}")
+
+    return Draft(
+        stem=[
+            paragraph(
+                f"{who} charges {fee} of ${fixed} plus ${each} {rate}. One customer paid "
+                f"${total} in all."
+            ),
+            paragraph(rf"Let \({v}\) be the number of {counted}."),
+            paragraph(rf"Which equation can be used to find \({v}\)?"),
+        ],
+        answer=Choices(
+            (
+                Option(
+                    option(each, fixed),
+                    "The charge that repeats multiplies the variable, and the fee is added once.",
+                    True,
+                ),
+                Option(
+                    option(fixed, each),
+                    f"Here ${fixed} is charged again and again. It is charged once.",
+                ),
+                Option(
+                    option(each, -fixed),
+                    "The fee is part of what the customer paid, so it is added, not taken off.",
+                    trap="lost-sign",
+                ),
+                Option(
+                    c.shown(rf"\left({each} + {fixed}\right){v} = {total}"),
+                    f"This charges both amounts again and again. ${fixed} is paid only once.",
+                    trap="partial-step",
+                ),
+            )
+        ),
+        explanation=[
+            paragraph(f"The repeating charge is ${each}, and ${fixed} is paid once:"),
+            math(f"{each}{v} + {fixed} = {total}", display=True),
+        ],
+        identity=f"fee {fixed} {each} {total} {v}",
+    )
+
+
+# -- t1, medium --------------------------------------------------------------------
+
+
+def _brackets(rng: Random) -> Draft:
+    a, x, p = rng.randint(2, 6), c.nonzero(rng, -9, 9), c.nonzero(rng, -9, 9)
+    m = c.nonzero(rng, -5, 9)
+    d = a * (x + p) - m * x
+    if abs(m) == a or not d or abs(d) > 60:
+        raise Reject("x on both sides")
+    n = a - m
+    moved = d - a * p
+    scaled = mathwrite.linear(a, a * p)
+    steps = [
+        paragraph("Multiply out the bracket, then gather x on one side and numbers on the other:"),
+        math(f"{scaled} = {mathwrite.linear(m, d)}", display=True),
+        math(f"{mathwrite.term(n, 'x')} = {moved}", display=True),
+    ]
+    if n != 1:
+        steps.append(math(f"x = {x}", display=True))
+    return Draft(
+        stem=[
+            c.equation(mathwrite.term(a, mathwrite.linear(1, p)), mathwrite.linear(m, d)),
+            paragraph(SOLVE),
+        ],
+        answer=c.typed(
+            x,
+            [
+                (
+                    Fraction(d - p, n),
+                    f"Only x was multiplied by {a}. The number in the bracket is too.",
+                    "partial-step",
+                ),
+                (
+                    Fraction(d + a * p, n),
+                    "A number moved across the equals sign and kept its sign.",
+                    "lost-sign",
+                ),
+                (
+                    Fraction(moved, a + m),
+                    "The x term moved across and kept its sign.",
+                    "lost-sign",
+                ),
+            ],
+        ),
+        explanation=steps,
+    )
+
+
+def _fraction_pair(rng: Random) -> Draft:
+    m, n = rng.sample((2, 3, 4, 5, 6), 2)
+    x, t = c.nonzero(rng, -12, 20), c.nonzero(rng, -6, 6)
+    p, q = m * t - x, n * t - x
+    if not p or not q or max(abs(p), abs(q)) > 15:
+        raise Reject("plain numerators")
+
+    def over(constant: int, below: int) -> str:
+        return rf"\frac{{{mathwrite.linear(1, constant)}}}{{{below}}}"
+
+    moved = m * q - n * p
+    steps = [
+        paragraph(rf"Multiply both sides by \({m * n}\), which clears both denominators:"),
+        math(f"{n}{_bracket(p)} = {m}{_bracket(q)}", display=True),
+        math(f"{mathwrite.term(n - m, 'x')} = {moved}", display=True),
+    ]
+    if n - m != 1:
+        steps.append(math(f"x = {x}", display=True))
+    return Draft(
+        stem=[c.equation(over(p, m), over(q, n)), paragraph(SOLVE)],
+        answer=c.typed(
+            x,
+            [
+                (
+                    Fraction(n * q - m * p, m - n),
+                    "Each numerator was multiplied by its own denominator, not the other one.",
+                    "partial-step",
+                ),
+                (
+                    Fraction(q - p, n - m),
+                    "Only x in each numerator was multiplied, not the number beside it.",
+                    "partial-step",
+                ),
+                (-x, "The size is right and the sign is not.", "lost-sign"),
+            ],
+        ),
+        explanation=steps,
+    )
+
+
+def _repeated_bracket(rng: Random) -> Draft:
+    """a(x - p) with b(x - p): the bracket itself is asked."""
+    p, t = c.nonzero(rng, -9, 9), c.nonzero(rng, -12, 12)
+    a, b = rng.randint(2, 9), rng.randint(2, 9)
+    sign = rng.choice((1, -1))
+    n = a + sign * b
+    if n < 2 or a == b or not t - p or abs(n * t) > 90:
+        raise Reject("two bracket terms that combine")
+    bracket = _bracket(-p)
+    joined = f"{a}{bracket} {'+' if sign > 0 else '-'} {b}{bracket}"
+    asked = mathwrite.linear(1, -p)
+    return Draft(
+        stem=[
+            c.equation(joined, str(n * t)),
+            paragraph(rf"What is the value of \({asked}\)?"),
+        ],
+        answer=c.typed(
+            t,
+            [
+                (t + p, "This is x. The question asks for the bracket.", "other-quantity"),
+                (
+                    Fraction(n * t, a - sign * b),
+                    f"The two bracket terms were {'subtracted' if sign > 0 else 'added'}, "
+                    "against the sign between them.",
+                    "lost-sign",
+                ),
+                (
+                    Fraction(n * t, a),
+                    "Only the first bracket term was counted.",
+                    "partial-step",
+                ),
+            ],
+        ),
+        explanation=[
+            paragraph("Treat the bracket as one unknown and combine the two terms:"),
+            math(f"{n}{bracket} = {n * t}", display=True),
+            math(f"{asked} = {t}", display=True),
+        ],
+    )
+
+
+# The opening sentence, with the total in it.
+PIECES = (
+    "A ribbon {total} inches long is cut into two pieces.",
+    "A board {total} feet long is sawed into two pieces.",
+    "A hose {total} meters long is cut into two pieces.",
+    "A rope {total} yards long is cut into two pieces.",
+)
+
+
+def _pieces(rng: Random) -> Draft:
+    opening = rng.choice(PIECES)
+    k, short, extra = rng.randint(2, 4), rng.randint(5, 24), rng.randint(2, 15)
+    long = k * short + extra
+    total = short + long
+    longer = rng.random() < 0.5
+    key, other = (long, short) if longer else (short, long)
+    slips = [
+        (
+            other,
+            f"This is the {'shorter' if longer else 'longer'} piece.",
+            "other-quantity",
+        )
+    ]
+    once = Fraction(total - extra, 2)
+    turned = Fraction(total + extra, k + 1)
+    bare = Fraction(total, k + 1)
+    slips += [
+        (
+            once + extra if longer else once,
+            f"The longer piece was taken as {extra} more than the shorter, so {k} was never used.",
+            "partial-step",
+        ),
+        (
+            k * turned - extra if longer else turned,
+            "The extra length went the wrong way: the longer piece has more, not less.",
+            "lost-sign",
+        ),
+        (
+            k * bare + extra if longer else bare,
+            "The extra length was left out of the sum of the two pieces.",
+            "partial-step",
+        ),
+    ]
+    return Draft(
+        stem=[
+            paragraph(
+                f"{opening.format(total=total)} The longer piece is {extra} more than "
+                f"{'twice' if k == 2 else f'{k} times'} as long as the shorter piece."
+            ),
+            paragraph(f"How long is the {'longer' if longer else 'shorter'} piece?"),
+        ],
+        answer=c.typed(key, slips),
+        explanation=[
+            paragraph(rf"With \(s\) for the shorter piece, the longer is \({k}s + {extra}\):"),
+            math(f"s + {k}s + {extra} = {total}", display=True),
+            math(f"s = {short}", display=True),
+            *([paragraph(f"So the longer piece is {total} - {short} = {long}.")] if longer else []),
+        ],
+        identity=f"pieces {total} {k} {extra} {longer}",
+    )
+
+
+# -- t1, hard ----------------------------------------------------------------------
+
+
+def _shared(rng: Random) -> Draft:
+    """The second solution stands a given distance from the first."""
+    m, p, n = rng.randint(2, 7), c.nonzero(rng, -8, 9), c.nonzero(rng, -12, 12)
+    more = rng.random() < 0.5
+    h = rng.randint(2, 6)
+    other = p + h if more else p - h
+    mirrored = p - h if more else p + h
+    k, b = rng.randint(2, 9), c.nonzero(rng, -12, 12)
+    right = k * other + b
+    if not other or not mirrored or abs(right) > 99 or abs(m * p + n) > 90:
+        raise Reject("two usable solutions")
+    relation = "more" if more else "less"
+    return Draft(
+        stem=[
+            c.equation(mathwrite.linear(m, n), str(m * p + n)),
+            c.equation(f"kx {'-' if b < 0 else '+'} {abs(b)}", str(right)),
+            paragraph(
+                rf"In the second equation, \(k\) is a constant. Its solution is {h} {relation} "
+                "than the solution to the first equation."
+            ),
+            paragraph(r"What is the value of \(k\)?"),
+        ],
+        answer=c.typed(
+            k,
+            [
+                (
+                    Fraction(right - b, p),
+                    "This uses the solution of the first equation itself.",
+                    "other-quantity",
+                ),
+                (
+                    Fraction(right - b, mirrored),
+                    f"The solution was taken as {h} {'less' if more else 'more'}, the other way.",
+                    "lost-sign",
+                ),
+                (
+                    Fraction(right + b, other),
+                    "The constant changed sides without changing its sign.",
+                    "lost-sign",
+                ),
+            ],
+        ),
+        explanation=[
+            paragraph(
+                rf"The first equation gives \(x = {p}\), so the second has the solution "
+                rf"\(x = {other}\). Put it in:"
+            ),
+            math(f"{mathwrite.term(other, 'k')} = {right - b}", display=True),
+            math(f"k = {k}", display=True),
+        ],
+    )
+
+
+def _integers(rng: Random) -> Draft:
+    step = rng.choice((1, 2))
+    kind = "integers" if step == 1 else rng.choice(("even integers", "odd integers"))
+    times = rng.randint(3, 6)
+    n = rng.randint(4, 40)
+    if step == 2 and n % 2 != (kind == "odd integers"):
+        n += 1
+    over = (times - 2) * n - 3 * step
+    largest = rng.random() < 0.5
+    key = n + (2 if largest else 1) * step
+    place = 2 if largest else 1
+    if over < 1 or over > 99:
+        raise Reject("a smallest integer that is larger than the rest")
+    swapped = 3 - step  # 2 for plain integers, 1 for even or odd ones
+    by_swapped = Fraction(over + 3 * swapped, times - 2) + place * swapped
+    turned = Fraction(3 * step - over, times - 2) + place * step
+    return Draft(
+        stem=[
+            paragraph(
+                f"Three consecutive {kind} are written from smallest to largest. When the "
+                f"smallest is multiplied by {times}, the result is {over} more than the sum of the "
+                "other two."
+            ),
+            paragraph(f"What is the {'largest' if largest else 'middle'} of the three integers?"),
+        ],
+        answer=c.typed(
+            key,
+            [
+                (n, "This is the smallest of the three.", "other-quantity"),
+                (
+                    by_swapped,
+                    f"Neighbors here differ by {step}, not by {swapped}.",
+                    "partial-step",
+                ),
+                (
+                    turned,
+                    f"The {over} was put on the wrong side: the multiple of the smallest is the "
+                    "larger amount.",
+                    "lost-sign",
+                ),
+            ],
+        ),
+        explanation=[
+            paragraph(
+                rf"Call the smallest \(n\). The others are \(n + {step}\) and \(n + {2 * step}\):"
+            ),
+            math(f"{times}n = 2n + {3 * step} + {over}", display=True),
+            math(f"n = {n}", display=True),
+            paragraph(f"The {'largest' if largest else 'middle'} one is {key}."),
+        ],
+        identity=f"integers {kind} {times} {over} {largest}",
+    )
+
+
+def _literal(rng: Random) -> Draft:
+    """k(x - a) = bx + d solved for x. Each wrong option turns one sign."""
+    a, b = c.nonzero(rng, -7, 7), c.nonzero(rng, -9, 9)
+    d = rng.randint(2, 30)
+    if abs(a) == 1 or d == abs(a):
+        raise Reject("numbers that stay apart")
+
+    def top(sign: int) -> str:
+        coefficient = sign * a
+        return f"{d} {'-' if coefficient < 0 else '+'} {abs(coefficient)}k"
+
+    def bottom(sign: int) -> str:
+        return mathwrite.linear(1, -sign * b, "k")
+
+    def option(numerator: int, denominator: int) -> list:
+        return c.shown(rf"\frac{{{top(numerator)}}}{{{bottom(denominator)}}}")
+
+    right = f"{mathwrite.term(b, 'x')} {'-' if d < 0 else '+'} {abs(d)}"
+    sided = "When the number left of the equals sign changes sides, its sign changes."
+    under = "When the x term changes sides, its sign changes."
+    return Draft(
+        stem=[
+            c.equation(rf"k{_bracket(-a)}", right),
+            paragraph(rf"In this equation, \(k\) is a constant greater than {abs(b)}."),
+            paragraph(r"Which expression is equal to \(x\)?"),
+        ],
+        answer=Choices(
+            (
+                Option(
+                    option(1, 1),
+                    "Multiply out, gather x on the left and divide by what multiplies it.",
+                    True,
+                ),
+                Option(option(-1, 1), sided, trap="lost-sign"),
+                Option(option(1, -1), under, trap="lost-sign"),
+                Option(option(-1, -1), f"{sided} {under}", trap="lost-sign"),
+            )
+        ),
+        explanation=[
+            paragraph("Multiply out, then gather the x terms on one side:"),
+            math(
+                f"kx {'-' if a > 0 else '+'} {abs(a)}k = {right}",
+                display=True,
+            ),
+            math(rf"\left({bottom(1)}\right)x = {top(1)}", display=True),
+            paragraph(rf"Divide both sides by \({bottom(1)}\), which is positive."),
+        ],
+        identity=f"literal {a} {b} {d}",
+    )
+
+
+FAMILIES = {
+    "easy": (_two_step, _built, _fee_model),
+    "medium": (_brackets, _fraction_pair, _repeated_bracket, _pieces),
+    "hard": (_shared, _integers, _literal),
+}
+
+
+def draw_solve(rng: Random, level: str) -> Draft:
+    return c.drawn(FAMILIES[level], rng)
+
+
+# -- t2: constants and the number of solutions --------------------------------------
+
+HOW_MANY = "How many solutions does this equation have?"
+ASKED = {
+    "none": r"If the equation has no solution, what is the value of \(k\)?",
+    "many": r"If the equation has infinitely many solutions, what is the value of \(k\)?",
+}
+
+
+def _given_solution(rng: Random) -> Draft:
+    s = c.nonzero(rng, -9, 9)
+    k = c.nonzero(rng, -9, 9)
+    if abs(s) == 1 or abs(k) == 1 or abs(s) == abs(k):
+        raise Reject("numbers that stay apart")
+    if rng.random() < 0.5:  # the constant multiplies x
+        b = c.nonzero(rng, -20, 20)
+        right = k * s + b
+        if k < 0 or abs(right) > 99 or right == b:
+            raise Reject("plain numbers")
+        stem = c.equation(f"kx {'-' if b < 0 else '+'} {abs(b)}", str(right))
+        slips = [
+            (
+                Fraction(right + b, s),
+                "The constant changed sides without changing its sign.",
+                "lost-sign",
+            ),
+            ((right - b) * s, f"k times {s} is {right - b}, so divide by {s}, not multiply."),
+            (right - b, f"This is k times {s}. Divide by {s}.", "partial-step"),
+        ]
+        why = [math(f"{mathwrite.term(s, 'k')} = {right - b}", display=True)]
+    else:  # the constant is added
+        a, m = rng.randint(2, 9), c.nonzero(rng, -9, 9)
+        d = a * s + k - m * s
+        if a == m or not d or abs(d) > 60:
+            raise Reject("x on both sides")
+        stem = c.equation(f"{a}x + k", mathwrite.linear(m, d))
+        slips = [
+            (
+                m * s + d + a * s,
+                f"The {a * s} changed sides without changing its sign.",
+                "lost-sign",
+            ),
+            (m * s + d, f"This is the right side. k is what {a * s} still needs to reach it."),
+            (
+                d - a * s,
+                f"The {mathwrite.term(m, 'x')} on the right was left out.",
+                "partial-step",
+            ),
+        ]
+        why = [math(f"{a * s} + k = {m * s + d}", display=True)]
+    return Draft(
+        stem=[
+            stem,
+            paragraph(
+                rf"In this equation, \(k\) is a constant and the solution is \(x = {s}\). "
+                r"What is the value of \(k\)?"
+            ),
+        ],
+        answer=c.typed(k, slips),
+        explanation=[
+            paragraph("A solution makes the equation true, so put it in for x:"),
+            *why,
+            math(f"k = {k}", display=True),
+        ],
+    )
+
+
+VERDICT = {
+    "none": "The x terms match and the numbers differ, so there is no solution.",
+    "one": "The x terms differ, so there is exactly one solution.",
+    "many": "Both sides are the same, so every value of x works.",
+}
+
+
+def _count_feedback(status: str) -> dict[str, str]:
+    return {
+        "none": {
+            "none": "The x terms cancel and the two numbers differ, so nothing fits.",
+            "one": "Exactly one value needs different amounts of x on the two sides.",
+            "many": "The x terms match, but the numbers do not.",
+        },
+        "one": {
+            "none": "The sides have different amounts of x, so they can be made equal.",
+            "one": "The sides have different amounts of x, so one value makes them equal.",
+            "many": "Only some value of x balances the sides, not every value.",
+        },
+        "many": {
+            "none": "Both sides are the same, so every value of x works.",
+            "one": "The x terms cancel completely, so no single value is picked out.",
+            "many": "Both sides are the same expression.",
+        },
+    }[status]
+
+
+def _plain_count(status: str, rng: Random) -> Draft:
+    """px + b + qx against one x term and a number, in either order."""
+    p, q, b = c.nonzero(rng, -7, 9), c.nonzero(rng, -7, 9), c.nonzero(rng, -12, 12)
+    a = p + q
+    if abs(a) < 2:
+        raise Reject("a coefficient that shows")
+    coefficient, number = a, b
+    if status == "none":
+        number = rng.choice((-b, b + c.nonzero(rng, -6, 6)))
+    elif status == "one":
+        coefficient = rng.choice((p, q, -a, a + rng.choice((-1, 1))))
+        number = rng.choice((b, -b))
+    if not coefficient or not number or (status == "none" and number == b):
+        raise Reject("a right side with both terms")
+    if status == "one" and coefficient == a:
+        raise Reject("a different coefficient")
+    left = f"{mathwrite.linear(p, b)} {'-' if q < 0 else '+'} {mathwrite.term(abs(q), 'x')}"
+    if rng.random() < 0.5:
+        right = mathwrite.linear(coefficient, number)
+    else:
+        right = (
+            f"{number} {'-' if coefficient < 0 else '+'} {mathwrite.term(abs(coefficient), 'x')}"
+        )
+    return Draft(
+        stem=[c.equation(left, right), paragraph(HOW_MANY)],
+        answer=c.how_many(status, _count_feedback(status), "early-match"),
+        explanation=[
+            paragraph("Combine the x terms on the left, then compare the two sides:"),
+            math(f"{mathwrite.linear(a, b)} = {right}", display=True),
+            paragraph(VERDICT[status]),
+        ],
+    )
+
+
+def _bracket_count(status: str, rng: Random) -> Draft:
+    a, p, q = rng.randint(2, 7), c.nonzero(rng, -7, 7), c.nonzero(rng, -9, 9)
+    m = rng.choice((1, 2, 3, -1, -2))
+    total = a + m
+    constant = a * p + q
+    if total in (0, 1) or not constant:
+        raise Reject("terms that combine")
+    left = (
+        f"{a}{_bracket(p)} {'-' if m < 0 else '+'} {mathwrite.term(abs(m), 'x')} "
+        f"{'-' if q < 0 else '+'} {abs(q)}"
+    )
+    if status == "many":
+        coefficient, number = total, constant
+    elif status == "none":
+        coefficient = total
+        number = rng.choice((p + q, constant + c.nonzero(rng, -6, 6)))
+    else:
+        coefficient, number = rng.choice((a, a - m, -total)), rng.choice((constant, p + q))
+    if not coefficient or not number or (status == "none" and number == constant):
+        raise Reject("a right side with both terms")
+    if status == "one" and coefficient == total:
+        raise Reject("a different coefficient")
+    reduced = mathwrite.linear(total, constant)
+    return Draft(
+        stem=[c.equation(left, mathwrite.linear(coefficient, number)), paragraph(HOW_MANY)],
+        answer=c.how_many(status, _count_feedback(status), "early-match"),
+        explanation=[
+            paragraph("Multiply out the left side and combine like terms:"),
+            math(f"{reduced} = {mathwrite.linear(coefficient, number)}", display=True),
+            paragraph(VERDICT[status]),
+        ],
+    )
+
+
+def _one_constant(asked: str, rng: Random) -> Draft:
+    a, p = rng.randint(2, 7), c.nonzero(rng, -7, 7)
+    if abs(p) == 1 or abs(p) == a:
+        raise Reject("numbers that stay apart")
+    left = f"{a}{_bracket(p)}"
+    whole = mathwrite.linear(a, a * p)
+    if asked == "many" and rng.random() < 0.5:  # the constant stands for the number
+        key = a * p
+        right = f"{a}x + k"
+        slips = [
+            (p, f"The {a} multiplies the number in the bracket too.", "partial-step"),
+            (a + p, "Multiply the two numbers. Adding them is another operation."),
+            (-key, "The size is right and the sign is not.", "lost-sign"),
+        ]
+        why = [
+            paragraph("Infinitely many solutions means the two sides are the same:"),
+            math(f"{whole} = {a}x + k", display=True),
+            math(f"k = {key}", display=True),
+        ]
+    else:  # the constant stands for the coefficient of x
+        q = a * p if asked == "many" else a * p + c.nonzero(rng, -9, 9)
+        if not q or abs(q) == a:
+            raise Reject("a number on the right")
+        key = a
+        right = f"kx {'-' if q < 0 else '+'} {abs(q)}"
+        slips = [
+            (q, "This is the number on the right. k must match the x terms.", "early-match"),
+            (a * p, "This matches k with a number. It must match the x term.", "early-match"),
+            (-a, "The size is right and the sign is not.", "lost-sign"),
+        ]
+        why = [
+            paragraph(f"Multiply out the left side: {whole}."),
+            paragraph(
+                rf"The x terms on both sides must be equal, so \(k = {a}\). "
+                + (
+                    "The numbers are equal too, so every x works."
+                    if asked == "many"
+                    else f"The numbers {a * p} and {q} differ, so no x works."
+                )
+            ),
+        ]
+    return Draft(
+        stem=[
+            c.equation(left, right),
+            paragraph(r"In this equation, \(k\) is a constant."),
+            paragraph(ASKED[asked]),
+        ],
+        answer=c.typed(key, slips),
+        explanation=why,
+    )
+
+
+def _collect_first(asked: str, rng: Random) -> Draft:
+    """k(x - p) + mx = nx + q: k is matched only after the x terms are collected."""
+    m, n = c.nonzero(rng, -8, 8), c.nonzero(rng, -9, 9)
+    p = c.nonzero(rng, -7, 7)
+    k = n - m
+    if not k or abs(k) == abs(n) or abs(p) == 1 or abs(k) == 1:
+        raise Reject("a constant that is not on show")
+    matched = -p * k
+    q = matched if asked == "many" else matched + c.nonzero(rng, -12, 12)
+    if not q or abs(q) > 60:
+        raise Reject("plain numbers")
+    left = f"k{_bracket(-p)} {'-' if m < 0 else '+'} {mathwrite.term(abs(m), 'x')}"
+    collected = mathwrite.linear(1, m, "k")
+    slips = [
+        (
+            n,
+            "This matches k with the other x term before the left side is collected.",
+            "early-match",
+        ),
+        (n + m, f"The {mathwrite.term(m, 'x')} changed sides without its sign.", "lost-sign"),
+        (-k, "The size is right and the sign is not.", "lost-sign"),
+    ]
+    return Draft(
+        stem=[
+            c.equation(left, mathwrite.linear(n, q)),
+            paragraph(r"In this equation, \(k\) is a constant."),
+            paragraph(ASKED[asked]),
+        ],
+        answer=c.typed(k, slips),
+        explanation=[
+            paragraph(
+                rf"On the left the x terms add up to \(\left({collected}\right)x\). "
+                "For no solution or for infinitely many, that must match the right side:"
+            ),
+            math(f"{collected} = {n}", display=True),
+            math(f"k = {k}", display=True),
+            paragraph(
+                f"The numbers then agree, {matched} on each side, so every x works."
+                if asked == "many"
+                else f"The numbers then differ, {matched} and {q}, so no x works."
+            ),
+        ],
+    )
+
+
+def _two_constants(asked: str, rng: Random) -> Draft:
+    """ax + q = m(x + b) + tx: which pair (a, b) gives the status."""
+    m, t = rng.randint(3, 7), rng.choice((1, 2, -1, -2))
+    b = c.nonzero(rng, -7, 7)
+    a = m + t
+    if a < 2 or abs(b) == 1:
+        raise Reject("plain constants")
+    q = m * b
+    fitting, other = b, b + c.nonzero(rng, -4, 4)
+    wrong = m  # the x term outside the bracket left out
+    if not other or wrong == a:
+        raise Reject("four different pairs")
+    left = f"ax {'-' if q < 0 else '+'} {abs(q)}"
+    right = rf"{m}\left(x + b\right) {'-' if t < 0 else '+'} {mathwrite.term(abs(t), 'x')}"
+
+    def pair(first: int, second: int) -> str:
+        return rf"\(a = {first}\) and \(b = {second}\)"
+
+    keyed = fitting if asked == "many" else other
+    unkeyed = other if asked == "many" else fitting
+    numbers = (
+        f"The x terms match, but {m}b then equals {q}: every x works."
+        if asked == "none"
+        else f"The x terms match, but {m}b then differs from {q}: no x works."
+    )
+    missed = "The x term outside the bracket was left out, so the x terms do not match."
+    return Draft(
+        stem=[
+            c.equation(left, right),
+            paragraph(r"In this equation, \(a\) and \(b\) are constants."),
+            paragraph(
+                r"Which values of \(a\) and \(b\) give the equation "
+                + ("no solution?" if asked == "none" else "infinitely many solutions?")
+            ),
+        ],
+        answer=Choices(
+            (
+                Option(
+                    pair(a, keyed), "The x terms match, and the numbers do what is asked.", True
+                ),
+                Option(pair(a, unkeyed), numbers, trap="early-match"),
+                Option(pair(wrong, keyed), missed, trap="partial-step"),
+                Option(pair(wrong, unkeyed), missed, trap="partial-step"),
+            )
+        ),
+        explanation=[
+            paragraph("Multiply out the right side and combine its x terms:"),
+            math(f"{left} = {mathwrite.term(a, 'x')} + {m}b", display=True),
+            paragraph(
+                rf"Different x terms would give exactly one solution, so \(a = {a}\). "
+                rf"Then every x works when "
+                rf"\({m}b = {q}\), that is \(b = {b}\). "
+                r"Any other \(b\) leaves no solution."
+            ),
+        ],
+        identity=f"pair {m} {t} {q} {asked}",
+    )
+
+
+SPECIAL = {
+    "easy": (
+        _given_solution,
+        *(partial(_plain_count, status) for status in ("none", "one", "many")),
+    ),
+    "medium": (
+        *(partial(_bracket_count, status) for status in ("none", "one", "many")),
+        partial(_one_constant, "none"),
+        partial(_one_constant, "many"),
+    ),
+    "hard": tuple(
+        partial(family, asked) for family in (_collect_first, _two_constants) for asked in ASKED
+    ),
+}
+
+
+def draw_special(rng: Random, level: str) -> Draft:
+    # The first easy family stands against the three counting ones together.
+    if level == "easy":
+        first = rng.random() < 0.5
+        return c.drawn(SPECIAL["easy"][:1] if first else SPECIAL["easy"][1:], rng)
+    return c.drawn(SPECIAL[level], rng)
+
+
+# -- solvers ----------------------------------------------------------------------
+
+
+def _status(tex: str, **fixed) -> str:
+    found = c.solve_one(tex, **fixed)
+    return found if isinstance(found, str) else "one"
+
+
+def _expression(tex: str, x: Fraction) -> Fraction:
+    return c.value(mathread.read_expr(tex), x=x)
+
+
+def _judge_fee(q: Printed) -> list[str]:
+    _, _, fixed, each, _, total = c.words(
+        q,
+        0,
+        r"(A [a-z ]+) charges (a [a-z ]+) of \$(\d+) plus \$(\d+) (for [a-z ]+)\. "
+        r"One customer paid \$(\d+) in all\.",
+    )
+    fixed, each, total = int(fixed), int(each), int(total)
+    (count,) = [n for n in range(1000) if fixed + each * n == total]
+    right = []
+    for ident, content in q.options:
+        ((left, side),) = [mathread.read_equation(tex) for tex in formulas(content)]
+        (name,) = left.variables
+        a, b = c.linear_form(left, side, (name,))
+        # The same equation up to a multiple, which a mere common solution is not.
+        if a * (fixed - total) == b * each and a * count + b == 0:
+            right.append(ident)
+    return right
+
+
+def _solve_shared(q: Printed) -> Fraction:
+    first, second = formulas(q.stem[:2])
+    p = c.only([c.solve_one(first)])
+    (h, relation) = c.words(
+        q,
+        2,
+        r"In the second equation, \\\(k\\\) is a constant\. Its solution is (\d+) (more|less) than "
+        r"the solution to the first equation\.",
+    )
+    x = p + (int(h) if relation == "more" else -int(h))
+    left, right = mathread.read_equation(second)
+    k = c.root(lambda k: c.value(left, x=x, k=k) - c.value(right, x=x, k=k))
+    return c.only([k])
+
+
+def _solve_pieces(q: Printed) -> Fraction:
+    found = c.words(
+        q,
+        0,
+        r"A [a-z]+ (\d+) [a-z]+ long is [a-z]+ into two pieces\. "
+        r"The longer piece is (\d+) more than (twice|\d+ times) as long as the shorter piece\.",
+    )
+    total, extra = int(found[0]), int(found[1])
+    times = 2 if found[2] == "twice" else int(found[2].split()[0])
+    ((short, long),) = [(s, total - s) for s in range(1, total) if total - s == times * s + extra]
+    asked = re.fullmatch(r"How long is the (longer|shorter) piece\?", c.question(q))[1]
+    return Fraction(long if asked == "longer" else short)
+
+
+def _solve_integers(q: Printed) -> Fraction:
+    kind, times, over = c.words(
+        q,
+        0,
+        r"Three consecutive (integers|even integers|odd integers) are written from smallest to "
+        r"largest\. When the smallest is multiplied by (\d+), "
+        r"the result is (\d+) more than the sum of the other two\.",
+    )
+    step = 1 if kind == "integers" else 2
+    fits = [
+        n
+        for n in range(-200, 201)
+        if (kind == "integers" or n % 2 == (kind == "odd integers"))
+        and int(times) * n == (n + step) + (n + 2 * step) + int(over)
+    ]
+    (n,) = fits
+    asked = re.fullmatch(r"What is the (largest|middle) of the three integers\?", c.question(q))[1]
+    return Fraction(n + (2 if asked == "largest" else 1) * step)
+
+
+def _judge_literal(q: Printed) -> list[str]:
+    (equation,) = formulas(q.stem[:1])
+    (bound,) = c.words(q, 1, r"In this equation, \\\(k\\\) is a constant greater than (\d+)\.")
+    values = [int(bound) + n for n in (1, 2, 5, 11)]
+
+    def fits(content) -> bool:
+        (tex,) = formulas(content)
+        option = mathread.read_expr(tex)
+        return all(c.value(option, k=k) == c.solve_one(equation, k=k) for k in values)
+
+    return [ident for ident, content in q.options if fits(content)]
+
+
+def solve_solve(q: Printed):
+    asked = c.question(q)
+    equations = formulas(q.stem[:1])
+    if asked == SOLVE:
+        return c.only([c.solve_one(equations[0])])
+    if found := re.fullmatch(
+        r"If this equation is true, what is the value of \\\((.+)\\\)\?", asked
+    ):
+        return _expression(found[1], c.only([c.solve_one(equations[0])]))
+    if re.fullmatch(r"Which equation can be used to find \\\([a-z]\\\)\?", asked):
+        return _judge_fee(q)
+    if found := re.fullmatch(r"What is the value of \\\((x [+-] \d+)\\\)\?", asked):
+        return _expression(found[1], c.only([c.solve_one(equations[0])]))
+    if asked.startswith("How long"):
+        return _solve_pieces(q)
+    if asked == r"What is the value of \(k\)?":
+        return _solve_shared(q)
+    if asked.endswith("of the three integers?"):
+        return _solve_integers(q)
+    if asked == r"Which expression is equal to \(x\)?":
+        return _judge_literal(q)
+    raise ValueError(f"unknown question: {asked}")
+
+
+def _solve_constant(tex: str, status: str) -> Fraction:
+    """The k that gives the status: tried at each root of the x coefficient and the number."""
+    left, right = mathread.read_equation(tex)
+
+    def part(index: int):
+        return lambda k: c.linear_form(left, right, ("x",), k=k)[index]
+
+    roots = {c.root(part(0)), c.root(part(1))} - {None}
+    return c.only([k for k in roots if _status(tex, k=k) == status])
+
+
+def _judge_pairs(q: Printed, tex: str, status: str) -> list[str]:
+    right = []
+    for ident, content in q.options:
+        values = {}
+        for span in formulas(content):
+            name, number = span.split(" = ")
+            values[name] = Fraction(number)
+        if _status(tex, **values) == status:
+            right.append(ident)
+    return right
+
+
+def solve_special(q: Printed):
+    asked = c.question(q)
+    (tex,) = formulas(q.stem[:1])
+    given = (
+        r"In this equation, \\\(k\\\) is a constant and the solution is \\\(x = (-?\d+)\\\)\. "
+        r"What is the value of \\\(k\\\)\?"
+    )
+    if found := re.fullmatch(given, asked):
+        left, right = mathread.read_equation(tex)
+        x = Fraction(found[1])
+        return c.only([c.root(lambda k: c.value(left, x=x, k=k) - c.value(right, x=x, k=k))])
+    if asked == HOW_MANY:
+        words = c.COUNTS[_status(tex)]
+        return [ident for ident, content in q.options if content[0]["text"] == words]
+    for status, line in ASKED.items():
+        if asked == line:
+            return _solve_constant(tex, status)
+    wanted = {"no solution?": "none", "infinitely many solutions?": "many"}
+    found = re.fullmatch(r"Which values of \\\(a\\\) and \\\(b\\\) give the equation (.+)", asked)
+    return _judge_pairs(q, tex, wanted[found[1]])
+
+
+TEMPLATES = [
+    Template(
+        "t1",
+        1,
+        ("easy", "medium", "hard"),
+        draw_solve,
+        solve_solve,
+        est_seconds=75,
+        author=AUTHOR,
+    ),
+    Template(
+        "t2",
+        1,
+        ("easy", "medium", "hard"),
+        draw_special,
+        solve_special,
+        est_seconds=75,
+        author=AUTHOR,
+    ),
+]
+
+
+# -- machine checks of the hand-written questions ------------------------------------
+
+
+def _guests(q) -> Fraction:
+    fee, each, off, paid = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
+    (guests,) = [n for n in range(1000) if fee + each * n - off == paid]
+    return Fraction(guests)
+
+
+def _none_of_four(q) -> str:
+    options = q.options.items()
+    (found,) = [ident for ident, content in options if _status(*formulas(content)) == "none"]
+    return found
+
+
+def _always(q) -> str:
+    """Each statement about ax - 3a = 4x - 12, tried over many values of a."""
+    (tex,) = formulas(q.stem[:1])
+    left, right = mathread.read_equation(tex)
+    constants = range(-20, 21)
+
+    def holds(x: int) -> bool:
+        return all(c.value(left, a=a, x=x) == c.value(right, a=a, x=x) for a in constants)
+
+    def true(text: str) -> bool:
+        if found := re.fullmatch(r"\\\(x = (-?\d+)\\\) is a solution for every .+", text):
+            if not text.endswith(r"for every value of \(a\)."):
+                raise ValueError(f"unknown statement: {text}")
+            return holds(int(found[1]))
+        if text == r"There is exactly one solution for every value of \(a\).":
+            return all(_status(tex, a=a) == "one" for a in constants)
+        if found := re.fullmatch(r"There is no solution when \\\(a = (-?\d+)\\\)\.", text):
+            return _status(tex, a=int(found[1])) == "none"
+        raise ValueError(f"unknown statement: {text}")
+
+    (found,) = [ident for ident, content in q.options.items() if true(content[0]["text"])]
+    return found
+
+
+def _twice(q) -> Fraction:
+    """A number described in words: tried over the whole numbers."""
+    top, bottom, less, result = map(
+        int,
+        re.fullmatch(
+            r"When \\\(\\frac\{(\d+)\}\{(\d+)\}\\\) of a number is decreased by (\d+), "
+            r"the result is (\d+)\.",
+            q.stem[0]["text"],
+        ).groups(),
+    )
+    if q.stem[-1]["text"] != "What is twice the number?":
+        raise ValueError("another quantity is asked")
+    (number,) = [n for n in range(-500, 500) if Fraction(top, bottom) * n - less == result]
+    return Fraction(2 * number)
+
+
+CHECKS = {"s02": _guests, "s03": _none_of_four, "s04": _always, "s05": _twice}
