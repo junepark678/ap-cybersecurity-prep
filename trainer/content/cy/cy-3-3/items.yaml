@@ -2437,8 +2437,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: That the database answers dmz-web
-      feedback: The connection worked, so it answered.
+        text: That dmz-web is refused on port 5432
+      feedback: The rule allows that port, and the test connected to it.
   explanation:
   - type: paragraph
     text: A rule that should be narrow is tested by trying what it should refuse.
@@ -2488,8 +2488,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: An infected guest tablet tries to sign in to an office PC
-      feedback: The attempt has to cross from guest to office, which is not allowed.
+        text: An office PC’s worm scans for the guests’ phones
+      feedback: Office PCs reach the internet and the file server, so the scan does not cross to guests.
   explanation:
   - type: paragraph
     text: A boundary stops traffic that has to cross it. It does little against harm along a path the rules allow.

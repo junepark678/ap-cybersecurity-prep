@@ -2268,8 +2268,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The segment firewall is already blocking the attack
-      feedback: The traffic does not pass through it.
+        text: The PC beside it does not receive the attack
+      feedback: The two are neighbors, so the traffic passes between them without crossing a firewall.
   explanation:
   - type: paragraph
     text: A firewall can filter only what crosses it.
