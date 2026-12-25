@@ -1,0 +1,56 @@
+schema_version: 1
+skill: sat-rw-c-01
+rev: 1
+title: Words in Context
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: "The passage decides the word. Find what pins it down: a restatement after a colon, an example, a contrast (but, yet, instead) or a result (so, therefore)."
+  - type: paragraph
+    text: "Before you look at the choices, say in plain words what the blank has to mean. Then test each choice against that clue, not against the topic."
+  - type: paragraph
+    text: "When you are asked what a familiar word means, cover it, supply your own word, and only then compare."
+worked:
+  - prompt:
+      - type: paragraph
+        text: "The new bus timetable was meant to simplify the morning commute. Riders, however, found it so ______ that many began coming to the stop twenty minutes early, just in case."
+      - type: paragraph
+        text: "Which choice best completes the text? detailed / confusing / punctual / popular"
+    steps:
+      - do: [{type: paragraph, text: "Mark the turn: “however.”"}]
+        why: "The timetable did the opposite of what was meant. It did not make things simpler."
+      - do: [{type: paragraph, text: "Find the result: riders come early “just in case.”"}]
+        why: "People pad their time when they cannot work out when something will happen."
+      - do: [{type: paragraph, text: "Say your own word before reading the choices: hard to follow."}]
+        why: "A word you chose from the clues is harder to talk yourself out of."
+      - do: [{type: paragraph, text: "Test each choice. “Detailed” and “punctual” belong to timetables, but neither is the opposite of simple in a way that sends riders out early. Nothing shows it was popular."}]
+        why: "A word can suit the topic and still not suit the logic."
+    answer: [{type: paragraph, text: "confusing"}]
+  - prompt:
+      - type: paragraph
+        text: "The editor’s changes were slight, but they were not idle: each one removed a word the author had used twice in a sentence."
+      - type: paragraph
+        text: "As used in the text, “idle” most nearly means: lazy / pointless / unemployed / calm"
+    steps:
+      - do: [{type: paragraph, text: "Cover “idle” and read: the changes were slight, but they were not ______."}]
+        why: "“But” says the changes mattered in spite of being small."
+      - do: [{type: paragraph, text: "Read past the colon: every change fixed a repetition."}]
+        why: "The part after the colon shows what “not idle” looks like: each change had a purpose."
+      - do: [{type: paragraph, text: "Supply “without purpose,” then compare. “Lazy” and “unemployed” describe an idle person, not an idle change."}]
+        why: "The everyday meanings are offered first because they come to mind first."
+    answer: [{type: paragraph, text: "pointless"}]
+traps:
+  - id: usual-meaning
+    wrong: "Taking the everyday meaning of a familiar word, such as reading a “sharp” rise as a pointed one."
+    right: "Cover the word and ask what this sentence needs. Common words often have a second meaning."
+  - id: topic-match
+    wrong: "Picking a word because it belongs to the subject: a money word in a passage about a bank."
+    right: "Ask what the passage says about its subject, not what the subject is."
+  - id: wrong-shade
+    wrong: "Accepting a word that points the right way but says too much, too little, or with the wrong attitude."
+    right: "Match the strength and the tone. “Unlikely” is not “impossible,” and doubt is not anger."
+  - id: half-read
+    wrong: "Settling on a word that suits one sentence or a first impression and misses the turn around it."
+    right: "Read the whole passage. “But,” “yet,” a colon or the last clause often decides."
+checks: [sat-rw-c-01-s20, sat-rw-c-01-s27, sat-rw-c-01-s15]
+see_also: []
