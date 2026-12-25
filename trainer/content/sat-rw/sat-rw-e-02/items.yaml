@@ -130,7 +130,7 @@ items:
       - {id: a, correct: true, content: [{type: paragraph, text: "Moreover,"}], feedback: "This marks addition: cleaner water is a second benefit, listed after calmer shores."}
       - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but oysters filter water because they are feeding, not because the reef breaks waves.", trap: looks-cause}
       - {id: c, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "This replaces one idea with another, yet the reef breaks waves and its oysters clean water as well.", trap: looks-contrast}
-      - {id: d, correct: false, content: [{type: paragraph, text: "To illustrate,"}], feedback: "Cleaning water is a second service of the reef, not a case of breaking up waves.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Cleaning water is a different service from breaking waves, so this sentence cannot be the one before said again.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first sentence promises value beyond food, and two separate benefits follow. The second of them is joined to the first by addition."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -326,8 +326,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s18
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A cactus’s spines do more than one job, and which job matters most depends on the species and on where it grows. Against a grazing animal they are armor, stopping a mouth before it reaches the wet flesh. On some species they also crowd so thickly over the growing tip that they form a woolly cap, holding a layer of still air against the skin. ______ on a cold, clear night that cap can keep the tip several degrees warmer than the air around it."}
@@ -453,7 +453,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Copying the lists is not an example of sheets getting stained; it is the next thing she did.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "Conversely,"}], feedback: "Stained sheets and clean forms differ, but the sentence tells what the enumerator did next, not an opposite case.", trap: looks-contrast}
       - {id: c, correct: true, content: [{type: paragraph, text: "Subsequently,"}], feedback: "The copying comes after the round that dirtied the sheets."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would press the point about creased sheets harder, but copying them is a new step.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In short,"}], feedback: "“Every line” may sound like a summing up, but the copying is a new step, not the stained sheets described briefly.", trap: same-topic}
   explanation: [{type: paragraph, text: "First the walk, then the damaged sheets, then the fair copy. The blank carries the story to its later stage."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -516,8 +516,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s28
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Gardeners in this dry valley learn early that the soil decides how to water. Newcomers who put every bed on one schedule soon pay for it with a row of dead beans. In the sandy beds on the ridge, water sinks fast and is soon gone, so plants need small amounts often; a long soaking mostly drains past their roots. ______ in the heavy clay beside the creek, water creeps downward and lingers, so plants do better with a thorough soaking followed by several dry days."}
@@ -585,8 +585,8 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "As a result,"}], feedback: "Wear at every stop adds up, so replacement follows."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Still,"}], feedback: "Slowing the wheel is the pads’ job, but wearing out is not something that happens in spite of the rubbing; it happens because of it.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Replacing pads is not one example of a stop rubbing away rubber; it is the upshot of many stops.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The wearing and the replacing are not two separate events running side by side."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "Replacement does come later, but the sentence says what is always true of daily use, not what happened next."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Daily wear is not a second case beside the wear at each stop. It is that wear added up.", trap: same-topic}
   explanation: [{type: paragraph, text: "Each stop removes some rubber. A pad has only so much, so daily use leads to a new pad."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -596,7 +596,7 @@ items:
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "This season the puppet theatre has replaced its wooden benches with cushioned seats. ______ it has raised the back three rows so that children sitting there can see the stage."}
+  - {type: paragraph, text: "This season the puppet theater has replaced its wooden benches with cushioned seats. ______ it has raised the back three rows so that children sitting there can see the stage."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
@@ -706,8 +706,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s38
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Two methods of counting forest birds tend to err in opposite directions. In thick forest, birds are seldom seen, so both methods rest on other evidence. A listener standing at a fixed point records the talkative species faithfully but can miss a silent one entirely, even where it is common near the ground. ______ a net strung low between trees takes silent birds and noisy ones alike, yet it may never catch a talkative species that keeps to the treetops. Neither tally, taken alone, describes the forest."}
@@ -881,7 +881,7 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "The inspector found only one thing about the house that cannot wait: the roof. Loose porch steps and peeling paint on the windows can be left until spring. Most of it is sound, with years of wear left in the slates, and the gutters were cleared this spring. The trouble is confined to places where the roof meets something else. ______ the strip of lead around the chimney has lifted, and water is getting in behind it."}
+  - {type: paragraph, text: "The inspector found only one thing about the house that cannot wait: the roof. Loose porch steps and peeling paint on the windows can be left until spring. Most of the roof is sound, with years of wear left in the slates, and its gutters were cleared last month. The trouble is confined to places where the roof meets something else. ______ the strip of lead around the chimney has lifted, and water is getting in behind it."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
@@ -900,17 +900,17 @@ items:
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "Owners put coin machines on a town’s market square so that nobody would have to stand beside them. The town’s old rule for such machines said that a machine that failed to deliver had to return the money. When owners asked to be excused if a customer had fed in a bent coin, the council refused. A seller who chooses to work without a clerk, it answered, takes on the clerk’s duty to hand money back when no sale is made. ______ a sale that fails at the machine is the owner’s loss to make good, whoever or whatever caused it."}
+  - {type: paragraph, text: "Owners put coin machines on a town’s market square so that nobody would have to stand beside them. The town’s old rule for such machines said that a machine that failed to deliver had to return the money. When owners asked to be excused if a customer had fed in a bent coin, the council refused. A seller who chooses to work without a clerk, it answered, takes on the clerk’s duty to hand money back when no sale is made. ______ when a machine keeps a customer’s coin and delivers nothing, its owner must hand the money back, just as a clerk would have."}
   stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "Put differently,"}], feedback: "The last sentence states the council’s answer again in broader and plainer words."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "Put differently,"}], feedback: "The last sentence states the council’s answer again, in the plain terms of a coin and a machine."}
       - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "A turn would suit the owners’ request and the refusal. The last sentence sides fully with the answer just given.", trap: far-sentence}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "Bearing the loss may sound like an extra burden, but it is the clerk’s duty said another way.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "Handing the money back may sound like a further demand, but it is the clerk’s duty said another way.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The rule is old, but the sentence does not move to a time before the council answered."}
-  explanation: [{type: paragraph, text: "Taking on a clerk’s duty to repay and bearing the loss of a failed sale are one idea. Saying it a second time in new words is restatement."}]
+  explanation: [{type: paragraph, text: "Taking on the clerk’s duty to repay and handing back a coin when nothing is delivered are one idea. Saying it a second time in new words is restatement."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s49
@@ -925,7 +925,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "The weak effect of the voice does not cause difference to help; the two are rival explanations.", trap: looks-cause}
+      - {id: a, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Difference may look like a second aid beside the voice, but the voice alone has just been set aside, so there is nothing to add to.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A spoken word standing out is no example of the voice doing little.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences are about what aids memory, but one says no to an answer and the other says yes to a different one.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "Instead,"}], feedback: "One explanation is set aside and another put in its place."}
@@ -1067,8 +1067,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s57
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "At this neighborhood’s summer potluck, no one is told what to bring. Some years there are five salads and no bread, and people shrug and enjoy the salads. ______ when the hosts of the winter gathering find that only two guests have stayed to wash up, they simply hand round towels and take their time."}
@@ -1105,8 +1105,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-02-s59
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Several countries have stopped making their smallest coin because each one cost more to produce than it was worth. When a coin is withdrawn, shoppers often fear that prices will creep upward. The usual rule rounds a cash total to the nearest five cents, down as often as up, and studies of past withdrawals have generally found tiny effects on prices. The fear is mostly misplaced. ______ it is not wholly so, since a seller who knows the rule can set prices so that a common purchase rounds upward."}
@@ -1116,7 +1116,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The fear being mostly misplaced is no reason for part of it to be right.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would strengthen “mostly misplaced,” while the sentence takes something away from it.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would strengthen “mostly misplaced,” while the sentence takes something away from it.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "Furthermore,"}], feedback: "The exception does not add to the case that the fear is misplaced.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "The verdict just given is kept, but a limit is put on it."}
   explanation: [{type: paragraph, text: "“Mostly” leaves room, and the next sentence uses it. Admitting a remaining case after a general verdict is concession."}]
@@ -1134,7 +1134,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Going to rest” sounds like a setback, but it describes what the flower avoids, which supports the sentence before.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "Daylight is set against dark, but the daytime blossom is only imagined. The flower does not open then in place of opening at night.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "A daytime blossom is not a second case like the night one; it is imagined to show why night suits the plant.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "Eventually,"}], feedback: "Night and morning follow each other, but the sentence imagines a different blossom, not a later time."}
       - {id: d, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The point that the flower suits night feeders is driven home by imagining the alternative."}

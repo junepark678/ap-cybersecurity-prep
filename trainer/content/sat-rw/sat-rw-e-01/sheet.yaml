@@ -13,17 +13,17 @@ key_idea:
 worked:
   - prompt:
       - type: paragraph
-        text: "Notes: The blades of a push mower are turned by its wheels. A petrol mower has an engine that spins its blade. A push mower is quieter. Both kinds can leave clippings on the lawn."
+        text: "Notes: The blades of a push mower are turned by its wheels. A gasoline mower has an engine that spins its blade. A push mower is quieter. Both kinds can leave clippings on the lawn."
       - type: paragraph
         text: "The student wants to emphasize a difference in how the two mowers are powered. Which choice does this?"
       - type: paragraph
-        text: "1. A push mower is quieter to use than a petrol mower is."
+        text: "1. A push mower is quieter to use than a gasoline mower is."
       - type: paragraph
-        text: "2. A push mower’s wheels turn its blades, but a petrol mower’s blade is spun by an engine."
+        text: "2. A push mower’s wheels turn its blades, but a gasoline mower’s blade is spun by an engine."
       - type: paragraph
-        text: "3. Push mowers and petrol mowers alike can leave clippings on a lawn."
+        text: "3. Push mowers and gasoline mowers alike can leave clippings on a lawn."
       - type: paragraph
-        text: "4. A petrol mower has an engine, and that engine spins the blade that cuts the grass."
+        text: "4. A gasoline mower has an engine, and that engine spins the blade that cuts the grass."
     steps:
       - do: [{type: paragraph, text: "Name what the goal needs: both mowers, a difference, and power."}]
         why: "Three demands give three quick tests."

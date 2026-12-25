@@ -362,7 +362,7 @@ items:
       - {id: b, correct: false, content: [{type: paragraph, text: "A siphon must first be filled with liquid, and its outlet must sit below the surface of the liquid in the tank."}], feedback: "These are the conditions for starting one, not what keeps the liquid moving.", trap: kind-mixup}
       - {id: c, correct: false, content: [{type: paragraph, text: "Gardeners use siphons, tubes that can drain a tank over its rim, to empty their rain barrels."}], feedback: "This says what siphons are for. “Why” asks what drives them.", trap: kind-mixup}
       - {id: d, correct: false, content: [{type: paragraph, text: "A siphon’s flow will stop if air manages to collect at the top of the tube that carries the liquid."}], feedback: "This explains how the flow can fail, which is the reverse of what is asked.", trap: wrong-point}
-  explanation: [{type: paragraph, text: "To explain why something continues is to name its cause. Here the heavier column on one side of the rim keeps drawing the balance that way."}]
+  explanation: [{type: paragraph, text: "To explain why something continues is to name its cause. Here the heavier column on the outlet side keeps pulling liquid over the rim."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s16
@@ -401,17 +401,18 @@ items:
   - {type: paragraph, text: "• Researchers drilled thin cores from the barn’s beams."}
   - {type: paragraph, text: "• They matched the pattern of wide and narrow rings in each core against a dated record from old trees in the valley."}
   - {type: paragraph, text: "• The last ring under the bark on one beam matched the year 1788."}
+  - {type: paragraph, text: "• If the outer rings have been trimmed from a beam, its last ring shows only the earliest year of felling."}
   - {type: paragraph, text: "• They concluded that this tree was felled in 1788 or early 1789."}
-  stem: [{type: paragraph, text: "The student wants to describe how the researchers found out when the barn’s timber was cut down. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why the researchers could date the felling itself, not just give the earliest year possible. Which choice most effectively uses information from the notes to accomplish this goal?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "They drilled cores from the barn’s beams and counted the rings in them, one ring for each year of growth."}], feedback: "Counting rings shows how many years a tree grew, not which years; the notes describe matching patterns to a dated record.", trap: wrong-strength}
-      - {id: b, correct: false, content: [{type: paragraph, text: "They found that the tree used for one beam was felled either in 1788 or at the start of 1789."}], feedback: "This is what the researchers concluded. “How” asks what they did to reach it.", trap: kind-mixup}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A tree’s rings are wide in good seasons and narrow in poor ones, which makes them a record of the past."}], feedback: "This is the principle the method rests on, with nothing about what the researchers did.", trap: kind-mixup}
-      - {id: d, correct: true, content: [{type: paragraph, text: "They took cores from the beams and matched their ring patterns to a dated record from trees in the valley."}], feedback: "It gives both steps, and the dated record is what turns rings into calendar years."}
-  explanation: [{type: paragraph, text: "A count of rings has no fixed starting year. Lining the pattern up with a record whose years are known is what fixed the date of the last ring."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "Counting the rings in a beam’s core, one for each year of growth, showed that the tree was felled in 1788."}], feedback: "Counting tells how many years a tree grew, not which years they were.", trap: wrong-strength}
+      - {id: b, correct: false, content: [{type: paragraph, text: "When a beam’s outer rings have been trimmed away, its rings show only the earliest possible felling year."}], feedback: "This echoes “earliest year” but describes the case the researchers did not face on the dated beam.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Matching a beam’s ring pattern to a dated record from old valley trees gave its rings calendar years."}], feedback: "Matching is how rings got years, but a trimmed beam could be matched too. It does not show the last ring was the tree’s last.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "The ring just under one beam’s bark was the tree’s last, so its match to 1788 dates the felling."}], feedback: "It gives the reason: with bark still there, no later rings are missing."}
+  explanation: [{type: paragraph, text: "A match to the dated record gives any ring its year. Only a ring known to be the tree’s last gives the year of felling, and the bark shows that nothing was cut away."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s18
@@ -464,8 +465,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-01-s20
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
@@ -480,7 +481,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "One quilt was pieced from a family’s worn-out work clothes, whereas the other was made from brand-new silk."}], feedback: "A sharp contrast, but of materials. What a quilt is made of is not why it was made.", trap: wrong-point}
-      - {id: b, correct: true, content: [{type: paragraph, text: "One quilt was made to keep a family warm, and the other to raise money for a school."}], feedback: "Each quilt is given the reason it was made, and the two reasons differ."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "One quilt was made to keep a family warm, while the other was made to raise money for a school."}], feedback: "Each quilt is given the reason it was made, and the two reasons differ."}
       - {id: c, correct: false, content: [{type: paragraph, text: "One quilt spent decades in daily service on a bed, while the other has never once been slept under."}], feedback: "This contrasts what later happened to them, which hints at purpose without stating why the second was sewn.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "The second quilt, sewn from new silk, was made to be raffled so that money could be raised for a school."}], feedback: "A purpose is stated, for one quilt only, so no difference is shown.", trap: half-goal}
   explanation: [{type: paragraph, text: "Purpose means what each maker set out to do. Only the sentence that gives warmth for one and fundraising for the other compares them on that."}]
@@ -625,9 +626,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "In the dance called “the heron,” the dancers pause on one leg, as the bird does."}], feedback: "One dance, its name and the movement the name points to."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "One dance, “the heron,” gets its name from the way its dancers pause on one leg."}], feedback: "One dance, its name and the movement the name points to."}
       - {id: b, correct: false, content: [{type: paragraph, text: "The line dances of the region have names that describe the movements that the dancers make."}], feedback: "This is the general rule, and no dance is named to show it.", trap: kind-mixup}
-      - {id: c, correct: false, content: [{type: paragraph, text: "The region’s line dances are usually led by the oldest dancer present."}], feedback: "This says when and how the dances happen, not what any name describes.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The region’s line dances are usually led by the oldest dancer present."}], feedback: "This says who leads the dances, not what any name describes.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "At weddings in the region, the line dances include pauses and also circles made by the dancers."}], feedback: "Movements are mentioned, but they are not tied to the name of any dance.", trap: half-goal}
   explanation: [{type: paragraph, text: "To illustrate the rule about names, a sentence has to take one name and show the movement that matches it."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -644,16 +645,17 @@ items:
   - {type: paragraph, text: "• The team wanted to find out whether ozone levels above a valley change after summer thunderstorms."}
   - {type: paragraph, text: "• They flew the sensor before and after 20 storms."}
   - {type: paragraph, text: "• After most of the storms, ozone near the ground was higher."}
-  stem: [{type: paragraph, text: "The student wants to state the aim of the research team’s flights. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  - {type: paragraph, text: "• At greater heights, readings before and after the storms were much the same."}
+  stem: [{type: paragraph, text: "The student wants to report the rise in ozone while making clear that it did not reach every height measured. Which choice most effectively uses information from the notes to accomplish this goal?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "The team set out to show that summer thunderstorms raise the level of ozone near the ground in a valley."}], feedback: "This turns the result into the goal. The team asked whether levels change, not to prove that they rise.", trap: wrong-strength}
-      - {id: b, correct: false, content: [{type: paragraph, text: "The team aimed to fly an ozone sensor on balloons both before and after each of 20 summer thunderstorms."}], feedback: "The flights were how the team pursued its question, not the question itself.", trap: kind-mixup}
-      - {id: c, correct: false, content: [{type: paragraph, text: "After most of the 20 storms that the team studied, ozone near the ground was higher than it had been."}], feedback: "This is what the flights found, which could not be known when they were planned.", trap: kind-mixup}
-      - {id: d, correct: true, content: [{type: paragraph, text: "The team set out to learn whether ozone above a valley changes after summer thunderstorms."}], feedback: "An aim is a question still open when the work begins, and “whether” keeps it open."}
-  explanation: [{type: paragraph, text: "The note saying what the team wanted to find out gives the purpose. The method and the result each belong to a later stage of the work."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "Balloon flights before and after 20 storms showed that ozone levels above the valley rise after them."}], feedback: "This stretches a rise near the ground to all the air above the valley.", trap: wrong-strength}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Readings at greater heights were much the same before and after the 20 storms that the team studied."}], feedback: "This covers the heights that did not change and never reports a rise.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "After most of the 20 storms, balloon flights recorded higher ozone in the air close to the ground."}], feedback: "It says where the rise was recorded but not what happened elsewhere, so a reader may suppose ozone rose higher up too.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Ozone near the ground rose after most of the storms, while readings higher up stayed much the same."}], feedback: "The rise and the place where it did not appear are both stated."}
+  explanation: [{type: paragraph, text: "Saying where something happened is not the same as saying where it did not. The goal asks for the rise and for the heights it did not reach."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s28
@@ -699,7 +701,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Medrano’s first quartet, which draws on folk songs, was written 43 years before her last quartet."}], feedback: "Two differences are hinted at, in date and material, and neither concerns how the works are divided.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Medrano’s quartets were written 43 years apart, but both were premiered by student ensembles."}], feedback: "A difference in date gives way to something the works share, and neither concerns their structure.", trap: wrong-point}
-      - {id: c, correct: true, content: [{type: paragraph, text: "Medrano’s first quartet is in four separate movements, but her last is in just one."}], feedback: "It compares the two works on how each is divided."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Medrano’s first quartet is in four separate movements, while her last is in just one."}], feedback: "It compares the two works on how each is divided."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Medrano’s first quartet follows the traditional plan, which calls for four separate movements."}], feedback: "The structure of one quartet is given, with nothing about the other.", trap: half-goal}
   explanation: [{type: paragraph, text: "Structure here means the division into movements: four against one. A sentence needs both numbers to show the contrast."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -716,7 +718,7 @@ items:
   - {type: paragraph, text: "• Yeasts and then bacteria feed on the sugar in the pulp, producing heat and acid."}
   - {type: paragraph, text: "• The heat and acid kill the seed."}
   - {type: paragraph, text: "• The dead seed’s own enzymes then break proteins into compounds that become chocolate flavor during roasting."}
-  - {type: paragraph, text: "• Afterward, the seeds are dried so that they can be stored and shipped."}
+  - {type: paragraph, text: "• After fermentation, the seeds are dried so that they can be stored and shipped before roasting."}
   stem: [{type: paragraph, text: "The student wants to explain how fermentation helps to produce chocolate flavor. Which choice most effectively uses information from the notes to accomplish this goal?"}]
   answer:
     kind: choice
@@ -817,16 +819,16 @@ items:
   - {type: paragraph, text: "• Plan A would cover twelve streets and Plan B five."}
   - {type: paragraph, text: "• Each total includes the cost of watering the trees for two years."}
   - {type: paragraph, text: "• Residents have asked for more shade near schools and bus stops."}
-  stem: [{type: paragraph, text: "The student wants to emphasize how the two plans differ in cost per tree. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out, for residents who want shade soon, a drawback of the plan that would reach more streets. Which choice most effectively uses information from the notes to accomplish this goal?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Plan A would cost 120,000 dollars, a third more than the 90,000 dollars that Plan B would cost."}], feedback: "This compares the totals, and the dearer plan overall is the cheaper one per tree.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Plan A would plant 400 saplings, 250 more than the 150 larger trees of Plan B."}], feedback: "A difference is worked out, but it is in the number of trees. No price per tree appears.", trap: wrong-point}
-      - {id: c, correct: true, content: [{type: paragraph, text: "A tree would cost 300 dollars under Plan A and 600 dollars, twice as much, under Plan B."}], feedback: "Each total has been divided by its number of trees, which gives the comparison asked for."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Plan B’s larger trees would give shade sooner, though its 90,000 dollars would reach only five streets."}], feedback: "This weighs speed of shade against reach, neither of which is a cost per tree.", trap: wrong-point}
-  explanation: [{type: paragraph, text: "120,000 divided by 400 is 300, and 90,000 divided by 150 is 600. The plan with the smaller budget has the costlier trees."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "Plan A would reach seven more streets than Plan B, but it would also cost 30,000 dollars more in all."}], feedback: "A real drawback of the wider plan, but it is about money, and these residents are waiting for shade.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Plan B’s larger trees would give shade sooner, but its 90,000 dollars would cover only five streets."}], feedback: "Shade and streets both appear, but the drawback named belongs to the plan that reaches fewer streets.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Plan A would reach more streets, but its saplings would be slower than Plan B’s trees to give shade."}], feedback: "It names the wider plan and the cost of choosing it that matters to people who want shade soon."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Plan A’s saplings would cost 300 dollars a tree, half of what each of Plan B’s larger trees would cost."}], feedback: "A lower price per tree counts in favor of Plan A, so it is no drawback.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "Plan A reaches twelve streets to Plan B’s five. For someone who wants shade soon, what counts against it is that saplings take longer to give it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s35
@@ -932,7 +934,7 @@ items:
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
   - {type: paragraph, text: "• A town library stopped charging late fees at the start of 2022."}
-  - {type: paragraph, text: "• Some staff had predicted that late returns would then soar."}
+  - {type: paragraph, text: "• Some staff had predicted that borrowers would then be far more likely to return items late."}
   - {type: paragraph, text: "• In 2021, borrowers returned 9,000 items late, out of 60,000 loans."}
   - {type: paragraph, text: "• In 2023, they returned 10,500 items late, out of 75,000 loans."}
   stem: [{type: paragraph, text: "The student wants to use the figures to test the staff’s prediction. Which choice most effectively uses information from the notes to accomplish this goal?"}]
@@ -940,11 +942,11 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "The prediction came true, since late returns climbed by 1,500, from 9,000 in 2021 to 10,500 in 2023."}], feedback: "The count rose because there were more loans. Borrowers were no more likely to be late.", trap: wrong-strength}
+      - {id: a, correct: false, content: [{type: paragraph, text: "The prediction came true, since late returns climbed by 1,500, from 9,000 in 2021 to 10,500 in 2023."}], feedback: "More items came back late because more were borrowed. That does not show that borrowers were more likely to be late.", trap: wrong-strength}
       - {id: b, correct: false, content: [{type: paragraph, text: "The prediction failed, since total loans rose by a quarter, from 60,000 in 2021 to 75,000 in 2023."}], feedback: "The verdict is right and the evidence is not: the number of loans says nothing about lateness.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "The prediction failed: the share of loans returned late slipped from 15 percent to 14 percent."}], feedback: "Because borrowing rose, only the share shows whether borrowers became more likely to be late."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Some staff predicted that late returns would soar once the library stopped charging fees in 2022."}], feedback: "This states the prediction and does not test it against anything.", trap: kind-mixup}
-  explanation: [{type: paragraph, text: "9,000 of 60,000 is 15 percent, and 10,500 of 75,000 is 14 percent. The rate did not soar; it edged down."}]
+      - {id: d, correct: false, content: [{type: paragraph, text: "Some staff predicted that borrowers would be far more likely to be late once fees stopped in 2022."}], feedback: "This states the prediction and does not test it against anything.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "9,000 of 60,000 is 15 percent, and 10,500 of 75,000 is 14 percent. The rate did not rise sharply; it edged down."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s40
@@ -966,7 +968,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Diamond kites and box kites alike fly by catching the wind."}], feedback: "This is something the two have in common.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "A diamond kite is built on a very simple frame made of two sticks that cross each other."}], feedback: "This describes one kite, with no box kite to contrast with it.", trap: half-goal}
-      - {id: c, correct: true, content: [{type: paragraph, text: "A diamond kite usually needs a tail to stay steady, but a box kite does not."}], feedback: "The two kites are compared on the same point and come out differently."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "A diamond kite usually needs a tail to stay steady, while a box kite does not."}], feedback: "The two kites are compared on the same point and come out differently."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A box kite is open at both ends, but it can still hold steady in the air without any tail."}], feedback: "The point of difference is half here: nothing says that the diamond kite is otherwise.", trap: half-goal}
   explanation: [{type: paragraph, text: "Contrast needs both sides. The tail gives a single question on which one kite says yes and the other no."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1229,7 +1231,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Males of both species flash, and females of their own kind answer."}], feedback: "This is something the two species share.", trap: wrong-point}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Males of both species flash, and females answer the males of their own kind."}], feedback: "This is something the two species share.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "One species of firefly flashes once every few seconds, while another flashes in quick pairs."}], feedback: "Each species gets its own pattern, and “while” holds the two apart."}
       - {id: c, correct: false, content: [{type: paragraph, text: "One species of firefly produces a single short flash, but then waits a few seconds before the next."}], feedback: "The “but” holds apart two moments of one pattern. No second species appears.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Fireflies, beetles that make their own light, have males that flash in patterns that vary by species."}], feedback: "It says patterns differ but shows neither of the two.", trap: kind-mixup}
@@ -1262,8 +1264,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-01-s53
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
@@ -1360,8 +1362,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-01-s57
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
@@ -1385,8 +1387,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-e-01-s58
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
