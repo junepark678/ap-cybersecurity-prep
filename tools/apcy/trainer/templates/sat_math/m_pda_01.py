@@ -63,9 +63,9 @@ def _rate(rng: Random) -> Draft:
     first, later = rng.sample(range(3, 13), 2)
     total, wanted = per * first, per * later
     story = f"{who} {does} {total} {things} in {first} minutes at a constant rate."
-    noun = things.split()[0]
+    noun, verb = things.split()[0], does.removesuffix("s")
     if rng.random() < 0.5:
-        question = f"At this rate, what is the total after {later} minutes?"
+        question = f"At this rate, how many {things} does it {verb} in {later} minutes?"
         slips = [
             (
                 total + later - first,
@@ -99,7 +99,7 @@ def _rate(rng: Random) -> Draft:
         ]
         identity = f"forward {per} {first} {later}"
     else:
-        question = f"At this rate, how many minutes does it take to reach a total of {wanted}?"
+        question = f"At this rate, how many minutes does it take to {verb} {wanted} {things}?"
         slips = [
             (
                 first + wanted - total,
@@ -1183,19 +1183,23 @@ _f = number
 
 
 def _solve_rate(story: str, question: str) -> Fraction:
-    _, total, _, first = _match(
+    found = _match(
         r"A [a-z ]+? (moves|fills|prints|bakes) N ([a-z ]+?) in N minutes at a constant rate\.",
         story,
-    ).groups()
+    )
+    does, total, things, first = found.groups()
     total, first = _f(total), _f(first)
+    verb, things = does.removesuffix("s"), re.escape(things)
     forward = re.fullmatch(
-        rf"At this rate, what is the total after ({_NUMBER}) minutes\?", question
+        rf"At this rate, how many {things} does it {verb} in ({_NUMBER}) minutes\?", question
     )
     if forward:
         return total * _f(forward[1]) / first  # total : first = x : later
-    wanted = _match(
-        r"At this rate, how many minutes does it take to reach a total of N\?", question
+    wanted = re.fullmatch(
+        rf"At this rate, how many minutes does it take to {verb} ({_NUMBER}) {things}\?", question
     )
+    if not wanted:
+        raise ValueError(f"unknown question: {question!r}")
     return first * _f(wanted[1]) / total
 
 
