@@ -1,22 +1,32 @@
 # Reading and Writing
 
-Read [the README](../README.md) first. The learner aims for a high score and practises on a phone in sets of 2 to 10 minutes.
+Read [the README](../README.md) first. The learner practises on a phone.
 
 ## The set
 
-Each skill's target is 60 hand-written items, no templates and one sheet. From 60 items `check` requires at least 15 of each level; from 20 it lets the key be the single longest option in at most 35%.
+Each skill has 60 hand-written items and one sheet. From 60 items `check` requires at least 15 of each level; from 20 it lets the key be the single longest option in at most 35%.
 
-Passages run 25 to 150 words and give a careful reader everything needed. Long passages are the learner's biggest gap: in `i-01`, `i-02`, `i-03`, `c-01`, `c-02` and `c-03`, at least 14 of every 60 run 80 to 150 words, most of them science or social science. Blocks are paragraphs, tables, figures and inline or display maths; there are no lists. Underlining does not exist: point at a sentence by quoting its first words.
+Passages run 25 to 150 words. Long passages are the biggest gap: in `i-01`, `i-02`, `i-03`, `c-01`, `c-02` and `c-03`, at least 14 of every 60 run 80 to 150 words, most of them science or social science. Blocks are paragraphs, tables, figures and inline or display maths; there are no lists. Underlining does not exist: point at a sentence by quoting its first words.
 
-Decide the clue first, then the passage, then the key. Each example takes the first stem listed unless it says otherwise; ✔ marks the key. None may reappear as an item.
+Decide the clue first, then the passage, then the key. Examples take the first stem unless they say otherwise; ✔ marks the key. Never reuse them as items.
 
 ## Variety, per 60 items
 
 - At most 2 passages end "less A than ___" or "not so much A as ___".
 - No other argument move more than twice. Common ones: independent witnesses against copies; a silent document read as motive; an old record vindicated; "does not show X, it shows Y"; words against behavior; "dismissed as X, better understood as Y"; "critics say, yet"; "does not dispute, but"; a confounded statistic; a case that proves nothing either way. In `c-02` a structure may repeat up to four times. The limit on confounded statistics does not apply to `i-03`.
-- At most half the blanks stand in the last sentence.
+- In `c-01`, at most half the blanks stand in the last sentence.
 - At most 4 passages reread an old document and at most 5 are set on a harbor or coast.
 - Do not default to lists of three, "long assumed", "Critics praise", invented occupation-and-surname people, or "received view, then correction".
+
+## Hard items in the reading skills
+
+The `i` and `c` skills and `e-01`; not `s-01`, `s-02` or `e-02`.
+
+- The sentence in question, read alone, leaves two options standing; what separates them stands elsewhere.
+- Never rule the rival out in so many words ("this does not show that ...", "no one had claimed ...").
+- In about one hard item of three the stronger or broader claim is right, not the milder, hedged or middle one.
+- Two opposites with one between them point to the middle one: use that at most twice per 60.
+- Academic words are fine (tentative, corroborate, mitigate) if all four share the register. A rare word alone is not hard.
 
 ## `i-01` Central ideas and details
 
@@ -61,13 +71,13 @@ The key must follow from the text and must not be stated in it. If you can under
 - Traffic is heaviest in the late afternoon. Tempts: about traffic. Fails: says nothing about singing.
 - Among equally busy streets, robins start earlier under brighter lights. Tempts: the right kind of comparison. Fails: supports the rival.
 
-A table question adds the block to the passage:
+A table block:
 
 ```yaml
 - {type: table, columns: ["Street", "Cars an hour", "First song"], rows: [["Ash", "40", "5:40"], ["Mill", "310", "4:55"]]}
 ```
 
-For "The data bear the claim out: ______" the key is "robins on busier Mill Street began 45 minutes earlier". One wrong option per table question may misread the table ("Ash began first"); the others are true of it and do not bear on the claim ("Mill carries 310 cars an hour").
+For "The data bear the claim out: ______" the key is "busier Mill Street began 45 minutes earlier". One wrong option may misread the table ("Ash began first"); the others are true but beside the claim.
 
 **Levels:** easy, a direct finding; medium, two values compared; hard, a rival cause must be held fixed.
 
@@ -84,7 +94,7 @@ For "The data bear the claim out: ______" the key is "robins on busier Mill Stre
 - hungrier. Tempts: cats stir at dusk. Fails: no food appears.
 - tamer. Tempts: a nervous pet settling. Fails: nothing about people.
 
-**Levels:** easy, a restatement or plain contrast; medium, a turn or a second sense; hard, two words point the right way and strength or scope decides. In one hard item of three, the stronger or broader word is the key.
+**Levels:** easy, a restatement or plain contrast; medium, a turn or a second sense; hard, two words point the right way and strength or scope decides.
 
 **Cover:** restatement, example, contrast, result, ruled-out extreme, irony, second sense. The pilot filled this skill's 60; a later batch adds 30.
 
@@ -137,6 +147,8 @@ Goal: emphasize a difference between tide mills and river mills.
 - A tide mill's pond fills at high tide and empties through a wheel. Tempts: accurate. Fails: no comparison.
 - Tide mills and river mills are both driven by water. Tempts: compares them. Fails: a likeness.
 - With water stored in its pond, a tide mill can run at any hour, unlike a river mill. Tempts: a pond suggests constant supply. Fails: contradicts the notes.
+
+Options may run to about 130 characters.
 
 **Levels:** easy, one note meets the goal; medium, two notes combine; hard, two accurate sentences, one of which fits the goal's audience or emphasis.
 
