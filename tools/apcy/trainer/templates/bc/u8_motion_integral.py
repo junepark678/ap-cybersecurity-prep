@@ -132,7 +132,7 @@ def _e_position(rng: Random) -> Draft:
             rf"x({b}) = {start} + {_integral(a, b, _plain(mathwrite.polynomial(terms, 't')))} = "
             rf"{mathwrite.number(key)}",
         ),
-        identity=f"position {lead} {mid} {last} {a} {b} {start}",
+        identity=f"position {lead} {mid} {last} {a} {b}",
         places=True,
     )
 
@@ -275,7 +275,7 @@ def _m_four(rng: Random) -> Draft:
         [MOVES.format(shown) + " " + AT.format(known, known, start), question],
         rows,
         work(told[asked], expressions[asked]),
-        identity=f"later {shown} {low} {high} {start} {asked} {known}",
+        identity=f"later {shown} {low} {high} {asked} {known == low}",
     )
 
 
@@ -310,7 +310,7 @@ def _h_accel(rng: Random) -> Draft:
             rf"v(t) = {mathwrite.polynomial({2: Fraction(lead, 2), 1: last, 0: speed}, 't')}",
             rf"x({end}) = {mathwrite.number(key)}",
         ),
-        identity=f"accel {lead} {last} {speed} {start} {end}",
+        identity=f"accel {lead} {last} {speed} {end}",
         places=True,
     )
 

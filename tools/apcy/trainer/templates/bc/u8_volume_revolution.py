@@ -321,7 +321,7 @@ def _four(
     )
 
 
-def _disk(rng: Random, bound: Graph, inverse: Graph, h: int, end: int) -> Draft:
+def _disk(rng: Random, bound: Graph, inverse: Graph, h: int, end: int, form: str) -> Draft:
     """A graph through the origin, up to (end, h). The solids are the region under it and the
     region left of it, each turned about each axis."""
     asked = rng.choice((("under", "x"), ("under", "y"), ("left", "y"), ("left", "x")))
@@ -379,7 +379,7 @@ def _disk(rng: Random, bound: Graph, inverse: Graph, h: int, end: int) -> Draft:
         asked,
         why,
         [*work(steps, options[asked][0])],
-        f"disk {part} {axis} {bound.tex} {end}",
+        f"disk {part} {axis} {form}",
     )
 
 
@@ -402,7 +402,8 @@ def _disk_power(rng: Random) -> Draft:
         bound = _graph(rf"\frac{{x^{{{n}}}}}{{{p}}}", (n, Fraction(1, p)))
         under, height = f"{p}y", end**n // p
     inverse = _graph(rf"\sqrt[{n}]{{{under}}}", (Fraction(1, n), 1))
-    return _disk(rng, bound, inverse, height, end)
+    # a number in front only scales the solid, so it is not part of the question's identity
+    return _disk(rng, bound, inverse, height, end, f"power {n} {end}")
 
 
 # k times the cube root of x up to x = root^3: (k, root), higher than wide and then wider than high
@@ -417,15 +418,15 @@ def _disk_flat(rng: Random) -> Draft:
         k, root = rng.choice(_CUBE_ROOT_TALL if tall else _CUBE_ROOT_WIDE)
         bound = _graph(mathwrite.term(k, r"\sqrt[3]{x}"), (Fraction(1, 3), k))
         inverse = _graph("y^{3}" if k == 1 else rf"\frac{{y^{{3}}}}{{{k**3}}}", (3, 1))
-        return _disk(rng, bound, inverse, k * root, root**3)
+        return _disk(rng, bound, inverse, k * root, root**3, f"cube root {root}")
     k, j = rng.choice((2, 3, 4, 5)), rng.randint(1, 3)
     if tall:
         bound = _graph(mathwrite.term(k, "x"), (1, k))
         inverse = _graph(rf"\frac{{y}}{{{k}}}", (1, Fraction(1, k)))
-        return _disk(rng, bound, inverse, k * j, j)
+        return _disk(rng, bound, inverse, k * j, j, f"line {j}")
     bound = _graph(rf"\frac{{x}}{{{k}}}", (1, Fraction(1, k)))
     inverse = _graph(mathwrite.term(k, "y"), (1, k))
-    return _disk(rng, bound, inverse, j, k * j)
+    return _disk(rng, bound, inverse, j, k * j, f"wide line {k * j} {j}")
 
 
 def _about(r: Region, name: str, at: int) -> str:
@@ -671,15 +672,19 @@ def _value_disk_x(rng: Random) -> Draft:
     if kind == "square":
         c, b = rng.randint(1, 4), rng.choice((1, 2, 3))
         top = _graph(rf"x^{{2}} + {c}", (2, 1), (0, c))
+        form = f"square {c}"
     elif kind == "root":
         k, b = rng.randint(1, 4), rng.randint(2, 6)
         top = _graph(mathwrite.term(k, r"\sqrt{x}"), (Fraction(1, 2), k))
+        form = "root"
     elif kind == "line":
         m, c, b = rng.randint(1, 3), rng.randint(1, 4), rng.choice((1, 2, 3))
         top = _graph(mathwrite.linear(m, c), (1, m), (0, c))
+        form = f"line {Fraction(c, m)}"
     else:
         k, b = rng.randint(1, 4), rng.choice((1, 2))
         top = _graph(mathwrite.term(k, "x^{3}"), (3, k))
+        form = "cube"
     a = 0
     if kind in ("square", "line"):
         words = (
@@ -721,7 +726,7 @@ def _value_disk_x(rng: Random) -> Draft:
         mistakes,
         "Disks across the x-axis, with the height of the graph as radius.",
         _integral(a, b, _squared(top.tex)),
-        f"disk x value {top.tex} {b}",
+        f"disk x value {form} {b}",
     )
 
 
@@ -730,26 +735,26 @@ def _plain_value(terms: dict, x) -> Fraction:
 
 
 def _cap(rng: Random) -> tuple:
-    """The region left of a rising graph: (graph in x, x as a graph in y, height, xh, words)."""
+    """The region left of a rising graph: (graph, its inverse, height, end, words, identity)."""
     kind = rng.choice(("square", "cube", "root", "line"))
     if kind == "square":
-        h = rng.choice((4, 9, 16, 25))
+        h = rng.choice((4, 9, 16, 25, 36))
         bound = _graph("x^{2}", (2, 1))
         inverse = _graph(r"\sqrt{y}", (Fraction(1, 2), 1))
         end = _root(h, 2)
     elif kind == "cube":
-        h = rng.choice((8, 27, 64))
+        h = rng.choice((1, 8, 27, 64))
         bound = _graph("x^{3}", (3, 1))
         inverse = _graph(r"\sqrt[3]{y}", (Fraction(1, 3), 1))
         end = _root(h, 3)
     elif kind == "root":
-        h = rng.choice((2, 3, 4, 5))
+        h = rng.choice((2, 3, 4, 5, 6, 7))
         bound = _graph(r"\sqrt{x}", (Fraction(1, 2), 1))
         inverse = _graph("y^{2}", (2, 1))
         end = h * h
     else:
         k = rng.choice((2, 3, 4))
-        end = rng.randint(1, 4)
+        end = rng.randint(1, 6)
         h = k * end
         bound = _graph(mathwrite.term(k, "x"), (1, k))
         inverse = _graph(rf"\frac{{y}}{{{k}}}", (1, Fraction(1, k)))
@@ -757,11 +762,13 @@ def _cap(rng: Random) -> tuple:
         rf"Let \(R\) be the region in the first quadrant bounded by the graph of "
         rf"\(y = {bound.tex}\), the line \(y = {h}\), and the \(y\)-axis."
     )
-    return bound, inverse, h, end, words
+    # a line's slope only scales the solid, so lines are told apart by their right end alone
+    form = f"line {end}" if kind == "line" else f"{bound.tex} {h}"
+    return bound, inverse, h, end, words, form
 
 
 def _value_disk_y(rng: Random) -> Draft:
-    bound, inverse, h, end, words = _cap(rng)
+    bound, inverse, h, end, words, form = _cap(rng)
     square = _times(inverse.terms, inverse.terms)
     key = _exact(square, 0, h)
     about_x = _safe(_rings(_number(h), bound), 0, end)
@@ -796,7 +803,7 @@ def _value_disk_y(rng: Random) -> Draft:
         mistakes,
         rf"Disks across the y-axis, with radius \(x = {inverse.tex}\).",
         _integral(0, h, _squared(inverse.tex), "y"),
-        f"disk y value {bound.tex} {h}",
+        f"disk y value {form}",
     )
 
 

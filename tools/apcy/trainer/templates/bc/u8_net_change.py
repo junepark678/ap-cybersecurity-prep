@@ -194,7 +194,7 @@ def _e_four(rng: Random) -> Draft:
         rows,
         asked,
         step,
-        f"one {shown} {end} {start} {into} {asked}",
+        f"one {shown} {end} {into} {asked}",
     )
 
 
@@ -324,7 +324,7 @@ def _m_four(rng: Random) -> Draft:
         rows,
         asked,
         step,
-        f"four {r} {s} {end} {start} {asked}",
+        f"four {r} {s} {end} {asked}",
     )
 
 
@@ -363,7 +363,7 @@ def _h_when(rng: Random) -> Draft:
             rf"A(0) = {start},\quad A({turn}) = {mathwrite.number(start + at[turn])},\quad "
             rf"A({end}) = {mathwrite.number(start + at[end])}",
         ),
-        identity=f"when {k} {turn} {end} {kind}",
+        identity=f"when {k > 0} {turn} {end} {kind}",
     )
 
 
@@ -411,7 +411,7 @@ def _h_four(rng: Random) -> Draft:
         rows,
         asked,
         step,
-        f"later {r} {s} {p} {q} {known} {asked} {time}",
+        f"later {r} {s} {p} {q} {asked} {time}",
     )
 
 

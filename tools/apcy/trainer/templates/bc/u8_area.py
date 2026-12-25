@@ -160,7 +160,7 @@ def _m_two(rng: Random) -> Draft:
             rf"x = {r} \text{{ and }} x = {s}",
             rf"\text{{area}} = {mathwrite.number(key)}",
         ),
-        identity=f"two {r} {s} {times}",
+        identity=f"two {r} {s}",
         places=True,
     )
 

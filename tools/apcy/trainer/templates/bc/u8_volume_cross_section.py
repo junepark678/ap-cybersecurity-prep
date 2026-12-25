@@ -225,12 +225,74 @@ def _e_four(rng: Random) -> Draft:
 # -- medium -----------------------------------------------------------------
 
 
+def _enclosed_base(kind: str, n: int) -> tuple:
+    """(statement lines, side and end across x, side and end across y) of one region between two
+    graphs through the origin, whose size ``n`` sets."""
+    if kind == "line":
+        return (
+            (mathwrite.term(n, "x"), "x^{2}"),
+            mathwrite.polynomial({2: -1, 1: n}),
+            n,
+            rf"\sqrt{{y}} - \frac{{y}}{{{n}}}",
+            n * n,
+        )
+    if kind == "root":
+        return (
+            (mathwrite.term(n, r"\sqrt{x}"), "x"),
+            mathwrite.signed_sum([(n, r"\sqrt{x}"), (-1, "x")]),
+            n * n,
+            rf"y - \frac{{y^{{2}}}}{{{n * n}}}",
+            n * n,
+        )
+    return (
+        (f"{n * n}x", "x^{3}"),
+        rf"{n * n}x - x^{{3}}",
+        n,
+        rf"\sqrt[3]{{y}} - \frac{{y}}{{{n * n}}}",
+        n**3,
+    )
+
+
+SIZES = {"line": (2, 3, 4, 5, 6), "root": (2, 3, 4), "cube": (2, 3)}
+FIRST_QUADRANT = (
+    r"The base of a solid is the region in the first quadrant enclosed by the graphs of "
+    r"\(y = {f}\) and \(y = {g}\)."
+)
+
+
+def _measures(kind: str, n: int, axis: str) -> tuple:
+    """Across ``axis``: the integrals of the side squared, of the side, and of the difference of
+    the squares of the two graphs."""
+    x = axis == "x"
+    if kind == "line":
+        return (
+            Fraction(n ** (5 if x else 4), 30),
+            Fraction(n**3, 6),
+            Fraction(2 * n**5, 15) if x else Fraction(n**4, 6),
+        )
+    if kind == "root":
+        return (
+            Fraction(n**6, 30),
+            Fraction(n**4, 6),
+            Fraction(n**6, 6) if x else Fraction(2 * n**6, 15),
+        )
+    return (
+        Fraction(8 * n ** (7 if x else 5), 105),
+        Fraction(n**4, 4),
+        Fraction(4 * n**7, 21) if x else Fraction(4 * n**5, 15),
+    )
+
+
 def _m_between(rng: Random) -> Draft:
-    """One of four shapes on the region between y = amx and y = ax^2."""
-    lead, m = rng.randint(1, 4), rng.randint(1, 6)
+    """One of four shapes on a region between two graphs, cut across either axis."""
+    kind = rng.choice(tuple(SIZES))
+    n = rng.choice(SIZES[kind])
     shape = rng.choice(("semicircle", "equilateral", "square", "leg"))
-    # the integral of the side squared is lead^2 m^5 / 30, that of the side lead m^3 / 6
-    squared, plain = Fraction(lead**2 * m**5, 30), Fraction(lead * m**3, 6)
+    axis = rng.choice("xy")
+    other = "y" if axis == "x" else "x"
+    graphs, *sides = _enclosed_base(kind, n)
+    side, end = sides[:2] if axis == "x" else sides[2:]
+    squared, plain, difference = _measures(kind, n, axis)
     factor = {
         "semicircle": Fraction(1, 8),
         "equilateral": Fraction(1, 4),
@@ -240,48 +302,50 @@ def _m_between(rng: Random) -> Draft:
     key = factor * squared
     if key < Fraction(1, 10):
         raise Reject("too small for a typed decimal")
-    one = mathwrite.term(lead * m, "x")
-    two = mathwrite.term(lead, "x^{2}")
-    difference = (
-        factor * Fraction(lead**2 * m**5) * (Fraction(1, 3) - Fraction(1, 5)),
+    squares = (
+        factor * difference,
         "The side is the difference of the two graphs, squared, not the difference of the squares.",
         SIDE,
     )
-    unsquared = (factor * plain, "The area of a section uses the side squared.", SIDE)
     if shape == "semicircle":
         slips = [
             (4 * key, "The side in the base is the diameter, so halve it for the radius.", RADIUS),
             (2 * key, "This is for a full circle. A semicircle has half of its area.", RADIUS),
-            difference,
+            squares,
         ]
     elif shape == "equilateral":
-        slips = [(squared / 2, r"A right triangle has area half of \(s^{2}\).", SHAPE), difference]
+        slips = [(squared / 2, r"A right triangle has area half of \(s^{2}\).", SHAPE), squares]
     elif shape == "leg":
-        slips = [(squared, r"A right triangle has half of \(s^{2}\).", SHAPE), difference]
+        slips = [(squared, r"A right triangle has half of \(s^{2}\).", SHAPE), squares]
     else:
-        slips = [difference]
-    slips.append(unsquared)
-    graphs = rng.sample((one, two), 2)
+        slips = [squares]
+    across = factor * _measures(kind, n, other)[0]
+    if across != key:
+        slips.append(
+            (across, rf"This is for sections perpendicular to the \({other}\)-axis.", VARIABLE)
+        )
+    slips.append((factor * plain, "The area of a section uses the side squared.", SIDE))
+    if kind == "cube":
+        statement = FIRST_QUADRANT.format(f=graphs[0], g=graphs[1])
+    else:
+        one, two = rng.sample(graphs, 2)
+        statement = BETWEEN.format(f=one, g=two)
     unit, question = {
         "semicircle": (r"\pi", PI_VOLUME),
         "equilateral": (r"\sqrt{3}", ROOT_VOLUME),
     }.get(shape, ("", VOLUME))
     front = "" if factor == 1 else mathwrite.number(factor)
     return number(
-        [
-            BETWEEN.format(f=graphs[0], g=graphs[1]),
-            SECTIONS.format(axis="x", shape=SHAPES[shape]),
-            question,
-        ],
+        [statement, SECTIONS.format(axis=axis, shape=SHAPES[shape]), question],
         key,
         slips,
         work(
-            "The side of a section is the upper graph less the lower one, and they cross at "
-            rf"\(x = 0\) and \(x = {m}\).",
-            rf"{front}{unit}\int_{{0}}^{{{m}}} \left({one} - {two}\right)^{{2}}"
-            rf"\,dx = {mathwrite.number(key)}{unit}",
+            rf"Across the \({axis}\)-axis the side of a section is \(s = {side}\), for "
+            rf"\({axis}\) from 0 to {end}.",
+            rf"{front}\int_{{0}}^{{{end}}} \left({side}\right)^{{2}}\,d{axis} = "
+            rf"{mathwrite.number(key)}{unit}",
         ),
-        identity=f"between {m} {shape}",
+        identity=f"between {kind} {shape} {axis}",
         places=True,
     )
 
@@ -313,36 +377,11 @@ def _m_disk(rng: Random) -> Draft:
 
 
 def _m_four(rng: Random) -> Draft:
-    kind = rng.choice(("line", "root", "cube"))
-    if kind == "line":
-        m = rng.randint(2, 6)
-        base = (
-            BETWEEN.format(f=mathwrite.term(m, "x"), g="x^{2}"),
-            mathwrite.polynomial({2: -1, 1: m}),
-            m,
-            rf"\sqrt{{y}} - \frac{{y}}{{{m}}}",
-            m * m,
-        )
-    elif kind == "root":
-        c = rng.randint(2, 4)
-        base = (
-            BETWEEN.format(f=mathwrite.term(c, r"\sqrt{x}"), g="x"),
-            mathwrite.signed_sum([(c, r"\sqrt{x}"), (-1, "x")]),
-            c * c,
-            rf"y - \frac{{y^{{2}}}}{{{c * c}}}",
-            c * c,
-        )
-    else:
-        a = rng.choice((2, 3))
-        base = (
-            rf"The base of a solid is the region in the first quadrant enclosed by the graphs "
-            rf"of \(y = {a * a}x\) and \(y = x^{{3}}\).",
-            rf"{a * a}x - x^{{3}}",
-            a,
-            rf"\sqrt[3]{{y}} - \frac{{y}}{{{a * a}}}",
-            a**3,
-        )
-    return _four_shapes(rng, (f"between {kind}", *base))
+    kind = rng.choice(tuple(SIZES))
+    n = rng.choice(SIZES[kind])
+    graphs, *sides = _enclosed_base(kind, n)
+    form = FIRST_QUADRANT if kind == "cube" else BETWEEN
+    return _four_shapes(rng, (f"between {kind}", form.format(f=graphs[0], g=graphs[1]), *sides))
 
 
 # -- hard -------------------------------------------------------------------
@@ -421,9 +460,9 @@ def _h_across(rng: Random) -> Draft:
 
 
 def _h_height(rng: Random) -> Draft:
-    k, j = rng.randint(2, 7), rng.randint(0, 3)
+    k, j = rng.randint(2, 7), rng.randint(1, 4)
     side = f"{k} - x"
-    height = "x" if not j else f"x + {j}"
+    height = f"x + {j}"
     key = Fraction(j * k * k, 2) + Fraction(k**3, 6)
     slips = [
         (
@@ -438,7 +477,7 @@ def _h_height(rng: Random) -> Draft:
             SHAPE,
         ),
     ]
-    factor = height if not j else rf"\left({height}\right)"
+    factor = rf"\left({height}\right)"
     return number(
         [
             UNDER.format(f=side, b=k),

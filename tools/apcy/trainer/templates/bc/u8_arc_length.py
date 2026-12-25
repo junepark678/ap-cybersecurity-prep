@@ -104,7 +104,7 @@ def _chain(rng: Random, var: str, chain: tuple, start: int, a: int, b: int, iden
             step + " The length is the integral of the root of 1 plus its square.",
             expressions[asked],
         ),
-        identity=f"{identity} {var} {a} {b} {asked}",
+        identity=f"{identity} {a} {b} {asked}",
     )
 
 
@@ -284,7 +284,7 @@ def _h_perfect(rng: Random) -> Draft:
             "1 plus the slope squared is the square of a sum, so the root comes out.",
             rf"\text{{length}} = {mathwrite.number(key)}",
         ),
-        identity=f"square {which} {var} {a} {b}",
+        identity=f"square {which} {a} {b}",
         places=True,
     )
 

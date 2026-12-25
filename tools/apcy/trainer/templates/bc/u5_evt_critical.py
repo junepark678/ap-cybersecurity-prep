@@ -17,6 +17,7 @@ for the sets it tests each number that the options name against the domain.
 
 from __future__ import annotations
 
+import math
 import re
 from fractions import Fraction
 from random import Random
@@ -155,6 +156,13 @@ def _extreme_draft(rng: Random, coefficients, points, shown: str, identity: str)
     )
 
 
+def _shape(coefficients: tuple) -> tuple:
+    """The coefficients of x^3, x^2 and x without a common factor: a multiple of a cubic has the
+    same critical points."""
+    common = math.gcd(*coefficients[:3]) or 1
+    return tuple(c // common for c in coefficients[:3])
+
+
 # -- easy -------------------------------------------------------------------
 
 
@@ -179,7 +187,7 @@ def _e_critical(rng: Random) -> Draft:
             r"Solve \(f'(x) = 0\).",
             rf"f'(x) = {derived} = {3 * a}{factor(p)}{factor(q)}",
         ),
-        identity=f"critical {coefficients[:3]} {word}",
+        identity=f"critical {_shape(coefficients)} {word}",
     )
 
 
@@ -354,7 +362,7 @@ def _h_range(rng: Random) -> Draft:
             "Compare the values at the critical points inside the interval and at the two ends.",
             rf"\({listed}\), so \(M - m = {top} - {_taken(bottom)} = {key}\).",
         ],
-        identity=f"range {coefficients[:3]} {low} {high}",
+        identity=f"range {_shape(coefficients)} {low} {high}",
     )
 
 
