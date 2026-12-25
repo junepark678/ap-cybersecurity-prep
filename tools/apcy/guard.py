@@ -31,10 +31,23 @@ EXTRACTED_TEXT_NAMES = {
     "ap-cybersecurity-ced.txt",
 }
 APP_MARKS = re.compile(r"College Board|Bluebook|Advanced Placement|AP\s*®", re.IGNORECASE)
+_ANDROID = ("app", "src-tauri", "gen", "android")
+_ANDROID_MAIN = (*_ANDROID, "app", "src", "main")
+# Build output only. The rest of gen/android is committed (#541) and scanned.
 SKIPPED_PATHS = {
     ("app", "src-tauri", "target"),
-    ("app", "src-tauri", "gen"),
+    ("app", "src-tauri", "gen", "schemas"),
     ("app", "src-tauri", "icons"),
+    (*_ANDROID, ".gradle"),
+    (*_ANDROID, ".kotlin"),
+    (*_ANDROID, ".tauri"),
+    (*_ANDROID, "build"),
+    (*_ANDROID, "buildSrc", ".gradle"),
+    (*_ANDROID, "buildSrc", ".kotlin"),
+    (*_ANDROID, "buildSrc", "build"),
+    (*_ANDROID, "app", "build"),
+    (*_ANDROID_MAIN, "jniLibs"),
+    (*_ANDROID_MAIN, "java", "dev", "apcyprep", "practice", "generated"),
 }
 
 
@@ -43,7 +56,8 @@ def violations(root: Path) -> list[str]:
     found: list[str] = []
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
-        if len(relative.parts) > 3 and relative.parts[:3] in SKIPPED_PATHS:
+        parts = relative.parts
+        if any(len(parts) > len(skip) and parts[: len(skip)] == skip for skip in SKIPPED_PATHS):
             continue
         ignored = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "node_modules"}
         if any(part in ignored for part in relative.parts):

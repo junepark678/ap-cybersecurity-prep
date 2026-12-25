@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light only, like the desktop window. -->
+    <style name="Theme.Trainer" parent="Theme.Material3.Light.NoActionBar" />
+</resources>

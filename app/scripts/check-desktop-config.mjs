@@ -166,7 +166,9 @@ function checkCapabilities(dir, errors) {
     return;
   }
   const names = readdirSync(dir).sort();
-  if (names.length !== 1 || names[0] !== 'main.json') {
+  // android.json applies to Android only; check-android-config.mjs pins all of it.
+  const desktop = names.filter((name) => name !== 'android.json');
+  if (desktop.length !== 1 || desktop[0] !== 'main.json') {
     errors.push(`capabilities/ must hold exactly main.json, found [${names.join(', ')}]`);
     if (!names.includes('main.json')) return;
   }
@@ -236,7 +238,8 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
   for (const file of existsSync(tauriDir) ? readdirSync(tauriDir) : []) {
-    if (['tauri.conf.json', 'tauri.dev.conf.json'].includes(file)) continue;
+    // The Android overlay is checked by check-android-config.mjs.
+    if (['tauri.conf.json', 'tauri.dev.conf.json', 'tauri.android.conf.json'].includes(file)) continue;
     if (/^tauri(?:\..+)?\.conf\.json5?$/i.test(file) || /^tauri(?:\..+)?\.toml$/i.test(file)) {
       errors.push(`${file}: unexpected Tauri configuration override`);
     }

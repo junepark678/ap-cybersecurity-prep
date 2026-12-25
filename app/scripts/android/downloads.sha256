@@ -1,0 +1,12 @@
+ca0eaac8f992635a4a74c2927e2e76d788f18b8ba52c668ddc7f675fe6265d48  https://dl.google.com/android/repository/android-ndk-r29-beta3-linux.zip
+37607369a28c5b640b3a7998868d45898ebcb777565a0e85f9acf36f29631d2e  https://dl.google.com/android/repository/platform-36_r02.zip
+5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b  https://dl.google.com/android/repository/build-tools_r36_linux.zip
+214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1  https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip
+971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b  https://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6  https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.xz
+55813b04f78ed8baf7ab572cf998ab7707399a1a64cf53accb231455108d05e9  https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.29.0.tgz
+e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e  https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz
+f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638  https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz
+27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1  https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz
+d9daf1a486f35c2fa586ec6404c523bdbb45fc5de4bb491a7e5f8c0f6b798e64  https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-aarch64-linux-android.tar.xz
+2d102317b894f02d8624bec3905b17d7b6025e689b1cd8f697fa1eaedd7e84b5  https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-linux-android.tar.xz

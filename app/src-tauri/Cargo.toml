@@ -6,6 +6,11 @@ edition = "2021"
 rust-version = "1.100"
 publish = false
 
+# Android loads the shell as a shared library; the desktop binary links it.
+[lib]
+name = "practice_exam_lib"
+crate-type = ["cdylib", "rlib"]
+
 [build-dependencies]
 tauri-build = { version = "=2.8.1", features = [] }
 

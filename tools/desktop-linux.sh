@@ -256,7 +256,7 @@ step_test() {
     cargo test --release --locked --offline
     # Root writes into a read-only directory anyway, so the publish-failure tests
     # run once more as nobody, where they must not skip.
-    bin=$(cargo test --release --locked --offline --no-run 2>&1 | sed -n "s/^ *Executable .*(\(.*\))\$/\1/p")
+    bin=$(cargo test --release --locked --offline --lib --no-run 2>&1 | sed -n "s/^ *Executable .*(\(.*\))\$/\1/p")
     su -s /bin/sh nobody -c "APCY_UNPRIVILEGED=1 exec \"\$0\" --exact \
       print::tests::a_failed_publish_keeps_the_staged_pdf \
       export::tests::a_finished_export_that_cannot_be_published_is_kept" "$bin"
