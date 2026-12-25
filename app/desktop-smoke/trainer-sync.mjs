@@ -426,13 +426,7 @@ class Fork extends Syncthing {
     }
     await device.find('FOLDERS', { within: 60_000 });
     // Its API key is in its private files, which only root reads on this emulator.
-    adb(['root']);
-    await sleep(2000);
-    adb(['wait-for-device']);
-    const config = sh(`cat /data/data/${FORK}/files/config.xml`);
-    adb(['unroot']);
-    await sleep(2000);
-    adb(['wait-for-device']);
+    const config = sh(`su 0 cat /data/data/${FORK}/files/config.xml`);
     this.key = /<apikey>([^<]+)</.exec(config)[1];
     this.gui = await freePort();
     await this.connect();

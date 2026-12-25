@@ -52,7 +52,7 @@ async function other(name: string, seed: number, count: number, last: number): P
 
 const control: SyncControl = {
   store, folder,
-  label: platform === 'android' ? 'Documents/apcy-sync' : '/home/learner/Documents/apcy-sync', nested: null, chooser: 'picked', chooserOpen: 0, settle: null,
+  label: platform === 'android' ? 'Documents/apcy-sync' : '/home/learner/Documents/apcy-sync', nested: null, marker: true, chooser: 'picked', chooserOpen: 0, settle: null,
   answer: async (n = 900) => { await control.log().append(answer(n)); },
   other, answerOf: answer,
   tick(ms) { now += ms; },
@@ -64,7 +64,7 @@ window.sync = control;
 
 const chosen = {
   ...folder,
-  async status() { return { ...await folder.status(), ...(control.nested ? { nested: control.nested } : {}), label: (await folder.status()).label && control.label }; },
+  async status() { return { ...await folder.status(), ...(control.nested ? { nested: control.nested } : {}), marker: control.marker, label: (await folder.status()).label && control.label }; },
   async pick() {
     control.chooserOpen++;
     if (control.chooser === 'refuse') throw nativeFailure('io');

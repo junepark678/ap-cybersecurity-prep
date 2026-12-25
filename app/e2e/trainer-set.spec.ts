@@ -133,6 +133,11 @@ for (const [width, height] of SIZES) {
     await check(page).click();
     await expect(page.getByText(setText.chooseFirst)).toBeVisible();
     await picture('10-nothing-chosen');
+    await button(page, setText.dontKnow).click();
+    await expect(page.locator('.TrainerVerdict')).toContainText(setText.notKnown);
+    await expect(page.getByText(setText.chooseFirst)).toHaveCount(0);
+    await picture('10-then-not-known');
+    await open(page, appUrl, [CHOICE]);
     await option(page, 'c').click();
     await breakStore(page, 'no-space');
     await check(page).click();

@@ -9,7 +9,7 @@ use std::fs::File;
 use std::io::Write;
 
 use super::store::{self, Chunk, Code, Entry, Failure, Result};
-use super::{nested, paths, FolderState, Status};
+use super::{look, paths, FolderState, Status};
 
 /// One document in a directory of the tree.
 #[derive(Clone, Debug, serde::Deserialize)]
@@ -195,19 +195,20 @@ fn dirs(tree: &impl Tree, dir: Option<&str>) -> Vec<(String, String)> {
 /// The status of a chosen folder, whose `state` the plugin has found.
 pub fn status_in(tree: &impl Tree, state: FolderState, label: String) -> Status {
     let readable = matches!(state, FolderState::Ready | FolderState::ReadOnly);
+    let top = if readable {
+        dirs(tree, None)
+    } else {
+        Vec::new()
+    };
+    let (nested, marker) = look(top, |id| {
+        let below = dirs(tree, Some(id)).into_iter();
+        below.map(|(name, _)| name).collect()
+    });
     Status {
         state,
         label: Some(label),
-        nested: readable
-            .then(|| {
-                nested(dirs(tree, None), |id| {
-                    dirs(tree, Some(id))
-                        .into_iter()
-                        .map(|(name, _)| name)
-                        .collect()
-                })
-            })
-            .flatten(),
+        nested,
+        marker,
     }
 }
 
@@ -436,6 +437,7 @@ mod android {
                 state: FolderState::Off,
                 label: None,
                 nested: None,
+                marker: false,
             });
         };
         let found: Found = folder.call("stat", Args { tree: &uri })?;

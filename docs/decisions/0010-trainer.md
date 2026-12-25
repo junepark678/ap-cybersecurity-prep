@@ -391,7 +391,7 @@ export interface PrivateStore {
   replace(path: string, text: string, expectedSize?: number): Promise<void>;   // temp, fsync, rename
 }
 export interface SyncFolder extends PrivateStore {
-  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null }>;
+  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null; marker?: boolean }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }
@@ -402,7 +402,7 @@ export interface DeviceHost { info(): Promise<DeviceInfo>; keepAwake(on: boolean
 Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,pick,forget,list,read,append,replace}`, `trainer_device_info`, `trainer_keep_awake(on)`.
 
 - **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
-- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. A label with `.stfolder` or `.stversions` in its path is a folder that Syncthing keeps for itself. Each is explained, and nothing is written there [C30].
+- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Before any progress is there, it is a folder that holds Syncthing's `.stfolder`, when the chosen one holds neither. A label with `.stfolder` or `.stversions` in its path is a folder that Syncthing keeps for itself. Each is explained, and nothing is written there [C30]. `marker` is whether the chosen folder holds a `.stfolder`. A folder without one and without a file of another device is in use, but nothing seems to copy it, and the page says that instead of "Up to date" [C37]. On Android a grant that is gone is `missing` when the folder can be seen to be gone as well: the system's files app takes the grant back when it deletes a folder [C37].
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
 - **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text. When fsync fails, `append` truncates the file back to its old size before it returns the error, so a retry writes fresh bytes.
 - **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
@@ -442,8 +442,9 @@ What the learner sees (one line on Start when attention is needed, all of it und
 | `off` | Progress stays on this device. | Choose folder |
 | `ready` | Up to date. Last answers from Pixel: today, 10:14. | none |
 | gap in `seq` | Some progress from Pixel has not arrived (3 records). Syncthing may still be copying. | none |
+| `ready`, no marker and no file of another device | Syncthing does not seem to sync this folder yet. | none |
 | `missing` | The sync folder is not there. Your progress is safe on this device. | Choose folder |
-| `no-permission` | Android withdrew access to the folder. Your progress is safe. | Allow again |
+| `no-permission` | Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device. | Allow again |
 | `read-only`, `no-space`, `io` | Could not write to the folder. Will try again. | Details |
 | newer version | Another device uses a newer Trainer. Its new records are kept but not counted here. | none |
 | clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | none |
@@ -605,6 +606,7 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C34 | A `prefs` record holds all the goals, and the latest one wins | It holds what changed, and the goals are all of them applied field by field | Of two devices that changed different goals before they met, one lost its change without a word: a date set on the phone undid the program switched off on the desktop. `v` stays 1: the app on `main` could write the old shape, but no released app did |
 | C35 | `evidence` holds `attempt, question, skill, d, ok`, and `d` is a level. Only a change to the fields raises `v` | It also holds `form` and `taken`, and `d` may be null. A new value in a closed list raises `v` as well | The `id` is made from attempt and question, so an evidence record can never be written again with more in it. Attempts do not sync, so `q07` of an attempt out of reach did not say which question it was, and a level that nobody knew stood as medium. `v` stays 1: the app on `main` could write the old shape, but no released app did |
 | C36 | Never-seen items of a level in the order of their hash | Those of a dropped pack before the built-in ones | A pack is written for a weak skill, so its questions should be met soon, and among the 40 variants of a template they could wait for weeks. Levels, spacing and no repeats stand |
+| C37 | A folder deleted in Android's files app was `no-permission`, and any folder that could be written was "Up to date" | It is `missing` where that can be seen, and `marker` tells whether Syncthing keeps the folder | A learner deleted the folder on the phone, was told that access had been withdrawn, chose a new one, and read "Up to date" while Syncthing had stopped on its missing marker and copied nothing |
 
 **Known limits**
 

@@ -66,6 +66,8 @@ struct Args {
 struct WantStatus {
     state: FolderState,
     nested: Option<String>,
+    #[serde(default)]
+    marker: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -233,6 +235,7 @@ impl Folder for Android {
                 state: FolderState::Off,
                 label: None,
                 nested: None,
+                marker: false,
             });
         };
         let state = if tree.root.is_dir() {
@@ -336,6 +339,7 @@ fn run(platform: &str, open: impl Fn(&Path, Option<&Path>) -> Box<dyn Folder>) {
                 let status = folder.status().unwrap();
                 assert_eq!(status.state, want.state, "{context}");
                 assert_eq!(status.nested, want.nested, "{context}");
+                assert_eq!(status.marker, want.marker, "{context}");
                 let labelled = status
                     .label
                     .is_some_and(|label| label.ends_with("apcy-cases"));

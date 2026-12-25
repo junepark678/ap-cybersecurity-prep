@@ -169,7 +169,11 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
     else if (!locked) check();
     else if (shown && !unsaved) void sets.next();
   }
-  const dontKnow = () => { if (item && !locked && !early()) void sets.dontKnow(item.answer.kind); };
+  const dontKnow = () => {
+    if (!item || locked || early()) return;
+    setProblem(null);
+    void sets.dontKnow(item.answer.kind);
+  };
 
   const onKey = useRef<(event: KeyboardEvent) => void>(() => {});
   onKey.current = event => {

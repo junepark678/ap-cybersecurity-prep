@@ -43,19 +43,37 @@ pub struct Status {
     pub state: FolderState,
     pub label: Option<String>,
     pub nested: Option<String>,
+    /// Syncthing keeps this folder: it holds the `.stfolder` that Syncthing makes in each of its own.
+    pub marker: bool,
 }
 
+const MARKER: &str = ".stfolder";
+/// The name that the steps give the shared folder.
+const USUAL: &str = "apcy-sync";
+
 /// The directory directly inside the chosen one that holds `v1/`, when the chosen one does not: the learner chose one
-/// level too high (ADR 0010 C30). `top` are the directories of the chosen one, each with whatever `inside` needs to give
+/// level too high (ADR 0010 C30). Before any progress is there, it is one that Syncthing keeps while it does not keep
+/// the chosen one. The second value is `Status::marker`. `top` are the directories of the chosen one, each with whatever `inside` needs to give
 /// the names of those below it. Hidden ones, such as Syncthing's `.stversions`, are passed over.
-fn nested<T>(mut top: Vec<(String, T)>, inside: impl Fn(&T) -> Vec<String>) -> Option<String> {
-    if top.iter().any(|(name, _)| name == "v1") {
-        return None;
+fn look<T>(top: Vec<(String, T)>, inside: impl Fn(&T) -> Vec<String>) -> (Option<String>, bool) {
+    let has = |wanted: &str| top.iter().any(|(name, _)| name == wanted);
+    let marker = has(MARKER);
+    if has("v1") {
+        return (None, marker);
     }
-    top.sort_by(|a, b| a.0.cmp(&b.0));
-    top.into_iter()
-        .find(|(name, dir)| !name.starts_with('.') && inside(dir).iter().any(|below| below == "v1"))
-        .map(|(name, _)| name)
+    let mut below: Vec<_> = top
+        .iter()
+        .filter(|(name, _)| !name.starts_with('.'))
+        .map(|(name, dir)| (name, inside(dir)))
+        .collect();
+    // Someone who shares other folders too is sent to the usual one first.
+    below.sort_by_key(|(name, _)| (*name != USUAL, *name));
+    let with = |wanted: &str| {
+        let mut found = below.iter();
+        found.find(|(_, names)| names.iter().any(|name| name == wanted))
+    };
+    let found = with("v1").or_else(|| if marker { None } else { with(MARKER) });
+    (found.map(|(name, _)| name.to_string()), marker)
 }
 
 /// A writer holds its store's lock from the size check to the last byte. The two stores have a lock each, so that a

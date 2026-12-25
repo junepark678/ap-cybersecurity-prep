@@ -10,13 +10,13 @@ type PrivateStore = Parameters<OpenEventLog>[0];
 export type FolderState = 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only';
 /** `SyncFolder` of `native/types.ts`. */
 export interface Folder extends PrivateStore {
-  status(): Promise<{ state: FolderState; label: string | null; nested?: string | null }>;
+  status(): Promise<{ state: FolderState; label: string | null; nested?: string | null; marker?: boolean }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }
 /** `SyncState` of `sync/state.ts`. */
 export interface PassState {
-  folder: FolderState; label: string | null; error: string | null; passedAt: number | null;
+  folder: FolderState; label: string | null; error: string | null; passedAt: number | null; unsynced: boolean;
   devices: { dev: string; name: string | null; lastAnswer: number | null; gap: number }[]; newer: number;
 }
 /** `Sync` of `sync/engine.ts`. */

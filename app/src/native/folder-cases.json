@@ -112,6 +112,16 @@
       "steps": [{ "status": { "state": "ready", "nested": null } }]
     },
     {
+      "name": "before any progress has arrived, a folder one level too high shows by Syncthing's marker below it",
+      "dirs": ["Notes/.stfolder", "aaa", "apcy-sync/.stfolder"],
+      "steps": [{ "status": { "state": "ready", "nested": "apcy-sync" } }]
+    },
+    {
+      "name": "a folder that Syncthing keeps is the one, though another of its folders lies below",
+      "dirs": [".stfolder", "Notes/.stfolder"],
+      "steps": [{ "status": { "state": "ready", "nested": null, "marker": true } }]
+    },
+    {
       "name": "the private store appends, reads and replaces",
       "steps": [
         { "call": "private_append", "args": { "path": "trainer/seen/c3c3c3c3c3c3c3c3.jsonl", "text": "one\n", "expectedSize": 0 }, "returns": 4 },

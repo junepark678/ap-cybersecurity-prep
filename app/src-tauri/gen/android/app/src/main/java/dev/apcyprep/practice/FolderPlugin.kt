@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.Settings
@@ -21,6 +22,7 @@ import app.tauri.plugin.Invoke
 import app.tauri.plugin.JSArray
 import app.tauri.plugin.JSObject
 import app.tauri.plugin.Plugin
+import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.concurrent.Executors
@@ -124,6 +126,19 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
     return nameOf(document(tree, null)) ?: DocumentsContract.getTreeDocumentId(tree)
   }
 
+  /**
+   * Whether a folder without a grant was deleted, as far as can be told. Android takes the grant back when its own
+   * files app deletes the folder. An app may see that a folder is there without a grant; where it does not see the one
+   * above either, or on another storage, this says nothing.
+   */
+  @Suppress("DEPRECATION")
+  private fun gone(tree: Uri): Boolean {
+    val id = DocumentsContract.getTreeDocumentId(tree)
+    if (tree.authority != STORAGE || !id.startsWith("primary:")) return false
+    val folder = File(Environment.getExternalStorageDirectory(), id.substringAfter(':'))
+    return !folder.exists() && folder.parentFile?.exists() == true
+  }
+
   private fun releaseAllBut(keep: Uri?) {
     for (held in resolver.persistedUriPermissions) {
       if (held.uri == keep) continue
@@ -172,7 +187,7 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
       val tree = Uri.parse(args.tree)
       val held = resolver.persistedUriPermissions.firstOrNull { it.uri == tree }
       val state = if (held == null || !held.isReadPermission) {
-        "no-permission"
+        if (gone(tree)) "missing" else "no-permission"
       } else {
         val flags = try {
           row(document(tree, null), Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS) {

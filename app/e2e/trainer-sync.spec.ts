@@ -105,6 +105,7 @@ const STATES: Record<string, Case> = {
   off: { from: 'off', says: syncStates.off.words, button: syncText.chooseFolder, short: syncStates.off.short, onStart: false },
   ready: { from: 'ready', says: 'Up to date. Last answers from Pixel: today, 8:14 AM.', short: syncStates.ready.short, onStart: false },
   'ready-alone': { from: 'alone', says: syncStates.ready.words, short: syncStates.ready.short, onStart: false },
+  unsynced: { from: 'alone', make: async page => { await page.evaluate(() => { window.sync!.marker = false; }); await pass(page); }, says: syncStates.unsynced.words, short: syncStates.unsynced.short, onStart: false },
   waiting: { from: 'ready', make: page => page.evaluate(() => window.sync!.answer()), says: syncStates.waiting.words, short: syncStates.waiting.short, onStart: false },
   gap: { from: 'gap', says: fill(syncStates.gap.words, { ...PIXEL, count: 3 }), short: syncStates.gap.short, onStart: false },
   missing: { from: 'ready', make: setFolder('missing'), says: syncStates.missing.words, button: syncStates.missing.action, short: syncStates.missing.short, onStart: true },
@@ -277,7 +278,6 @@ test('the wrong level and an unreadable folder are explained, and nothing is wri
   const cases = [
     ['inside', { label: '/home/learner/Documents/apcy-sync/v1' }, syncText.wrongTitle, 'Choose the folder that contains v1'],
     ['inside-device', { label: 'primary:Documents/apcy-sync/v1/a1a1a1a1a1a1a1a1' }, syncText.wrongTitle, 'Choose the folder that contains v1'],
-    // The bridge does not give `nested` yet (section 3.7 has no such field). This is what the page says once it does.
     ['above', { label: '/home/learner/Documents', nested: 'apcy-sync' }, syncText.wrongTitle, 'Choose apcy-sync instead'],
     ['own', { label: '/home/learner/Documents/apcy-sync/.stfolder' }, syncText.wrongTitle, 'Choose apcy-sync instead'],
     ['own-inside', { label: 'Documents/apcy-sync/.stversions/v1' }, syncText.wrongTitle, 'Choose apcy-sync instead'],
@@ -364,6 +364,30 @@ test('Details says what is wrong and when it last worked', async ({ page, appUrl
   await shots(page, shot, 'details');
   await button(page, syncText.hideDetails).click();
   await expect(body(page)).not.toContainText(syncDetails.safe);
+});
+
+test('a folder that was deleted and made again is not called up to date until Syncthing has it', async ({ page, appUrl }) => {
+  for (const platform of ['linux', 'android']) for (const back of ['the marker', 'a file of another device']) {
+    await openSync(page, appUrl, 'ready', `&platform=${platform}`);
+    await page.evaluate(() => { window.sync!.folder.files.clear(); window.sync!.folder.setState('missing'); });
+    await pass(page);
+    await expect(notice(page)).toContainText(syncStates.missing.words);
+    await page.evaluate(() => { window.sync!.marker = false; });
+    await button(page, syncText.chooseFolder).click();
+    const state = page.locator('.TrainerSync__state');
+    await expect(state).toHaveText(`${syncStates.unsynced.words}${syncText.unsyncedHow}`);
+    await expect(notice(page)).toBeEmpty();
+    // It keeps no answer out of the folder.
+    await page.evaluate(() => window.sync!.answer());
+    await pass(page);
+    await expect(state).toContainText(syncStates.unsynced.words);
+    expect((await folderFiles(page)).some(([, text]) => text.includes('"type":"answer"'))).toBe(true);
+    if (back === 'the marker') await page.evaluate(() => { window.sync!.marker = true; });
+    else await page.evaluate(at => window.sync!.other('Tablet', 9, 1, at), Date.UTC(2026, 11, 25, 8));
+    await pass(page);
+    await expect(state).toContainText('Up to date.');
+    await expect(state).not.toContainText(syncStates.unsynced.words);
+  }
 });
 
 test('a device without answers is not listed beside one of the same name that has some, unless it is this one', async ({ page, appUrl, shot }) => {

@@ -97,7 +97,7 @@ async function run(folder) {
         at = `step ${index}`;
         if (step.status) {
           const { value, error } = await invoke('trainer_folder_status');
-          expect({ state: value?.state, nested: value?.nested, error }, { ...step.status, error: undefined });
+          expect({ state: value?.state, nested: value?.nested, marker: value?.marker, error }, { marker: false, ...step.status, error: undefined });
           expect(value?.label?.endsWith(name) ?? false, test.folder !== 'none');
         } else if ('file' in step) {
           const there = sh(`[ -f ${inside(step.file)} ] && echo yes || echo no`).trim() === 'yes';

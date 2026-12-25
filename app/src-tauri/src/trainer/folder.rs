@@ -10,7 +10,7 @@ use std::io;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 
-use super::{nested, paths, store, FolderState as State, Status};
+use super::{look, paths, store, FolderState as State, Status};
 use gtk::gio::{self, prelude::FileExt};
 use store::{Chunk, Code, Entry, Failure, Result};
 
@@ -82,14 +82,19 @@ pub fn status(data: &Path) -> Result<Status> {
             state: State::Off,
             label: None,
             nested: None,
+            marker: false,
         },
-        Some(folder) => Status {
-            state: state_of(&folder),
-            label: Some(folder.display().to_string()),
-            nested: nested(dirs(&folder), |dir| {
+        Some(folder) => {
+            let (nested, marker) = look(dirs(&folder), |dir| {
                 dirs(dir).into_iter().map(|(name, _)| name).collect()
-            }),
-        },
+            });
+            Status {
+                state: state_of(&folder),
+                label: Some(folder.display().to_string()),
+                nested,
+                marker,
+            }
+        }
     })
 }
 
