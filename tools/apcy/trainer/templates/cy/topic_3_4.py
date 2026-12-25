@@ -8,6 +8,7 @@ moves that change nothing, which the drill itself leaves out.
 
 from __future__ import annotations
 
+import ipaddress
 import re
 from random import Random
 
@@ -316,3 +317,333 @@ TEMPLATES = [
     ),
     _template("t2", ("medium", "hard"), rule_order, solvers.rule_order, 100, "rule-swap"),
 ]
+
+
+# -- checks for the hand-written questions ----------------------------------------
+# Each reads the rules and the facts asked about from the page and returns the answer: an option's
+# id, or the value of a number question.
+
+_RULE = re.compile(
+    r"(Allow|Deny) (inbound|outbound) (TCP|UDP|ALL) (?:port )?(\d+|ALL) from (.+?);?"
+)
+
+
+def _page(printed, place="passage"):
+    return " ".join(b["text"] for b in getattr(printed, place) if b["type"] == "paragraph")
+
+
+def _lists(printed):
+    return [[_RULE.fullmatch(item) for item in b["items"]] for b in _blocks_of(printed, "list")]
+
+
+def _blocks_of(printed, kind):
+    return [b for b in printed.passage if b["type"] == kind]
+
+
+def _code(printed):
+    (block,) = _blocks_of(printed, "code")
+    return _RULE.fullmatch(block["text"].replace("\n", " "))
+
+
+def _list(printed):
+    (rules,) = _lists(printed)
+    return [rule.groups() for rule in rules]
+
+
+def _within(address: str, source: str) -> bool:
+    if source == "ALL":
+        return True
+    host = ipaddress.ip_address(address)
+    if " - " in source:
+        first, last = (ipaddress.ip_address(end) for end in source.split(" - "))
+        return first <= host <= last
+    return host in ipaddress.ip_network(source)
+
+
+def _first(rules, direction, protocol, port, source):
+    """The number and action of the first rule that fits, or None."""
+    for number, (action, way, carried, at, held) in enumerate(rules, 1):
+        if way == direction and carried in (protocol, "ALL") and at in (str(port), "ALL"):
+            if _within(source, held):
+                return number, action
+    return None
+
+
+def _option(printed, words):
+    (found,) = [key for key, content in printed.options.items() if content[0]["text"] == words]
+    return found
+
+
+def _rule_option(printed):
+    """The offered rule that says what the requirement asks."""
+    block, port = re.search(
+        r"on ([\d./]+) are not to use SSH, TCP port (\d+)", _page(printed)
+    ).groups()
+    return _option(printed, f"Deny inbound TCP port {port} from {block};")
+
+
+def _packet(text):
+    way, protocol, port, source = re.search(
+        r"(inbound|outbound) (TCP|UDP) port (\d+) from ([\d.]+\d)", text
+    ).groups()
+    return way, protocol, port, source
+
+
+def _deciding(printed):
+    number, _ = _first(_list(printed), *_packet(_page(printed)))
+    return _option(printed, f"Rule {number}")
+
+
+def _default(printed):
+    hit = _first(_list(printed), *_packet(_page(printed)))
+    if hit is None:
+        return _option(printed, "Denies it by the default")
+    return _option(printed, f"Allows it under rule {hit[0]}")
+
+
+def _outward(printed):
+    text = _page(printed)
+    source = re.search(r"computer, ([\d.]+\d),", text).group(1)
+    port = re.search(r"out on TCP port (\d+)", text).group(1)
+    number, action = _first(_list(printed), "outbound", "TCP", port, source)
+    return _option(printed, f"Rule {number} {'allows' if action == 'Allow' else 'denies'} it")
+
+
+def _dead_rule(printed):
+    """The rule whose every packet an earlier rule already fits."""
+    rules = _list(printed)
+
+    def covers(early, late):
+        _, way, carried, at, held = early
+        _, way2, carried2, at2, held2 = late
+        wide = ipaddress.ip_network(held)
+        return (
+            way == way2
+            and carried in (carried2, "ALL")
+            and at in (at2, "ALL")
+            and ipaddress.ip_network(held2).subnet_of(wide)
+        )
+
+    (found,) = [
+        number
+        for number, rule in enumerate(rules, 1)
+        if any(covers(early, rule) for early in rules[: number - 1])
+    ]
+    return _option(printed, f"Rule {found}")
+
+
+def _crossed(printed):
+    """The firewalls of the segment left and the segment entered."""
+    (block,) = _blocks_of(printed, "list")
+    wall = {}
+    for item in block["items"]:
+        name, where = item.split(": ", 1)
+        wall[where.removesuffix(" segment")] = name
+    start, end = re.search(
+        r"request from a (\w+) phone to the (\w+) server", _page(printed, "stem")
+    ).groups()
+    return _option(printed, f"{wall[start]} and {wall[end]}")
+
+
+def _left_out(printed):
+    source = re.search(r"written ([\d./]+)\.$", _page(printed)).group(1).rstrip(".")
+    (found,) = [
+        key for key, content in printed.options.items() if not _within(content[0]["text"], source)
+    ]
+    return found
+
+
+def _new_first(printed):
+    """What a deny added at the top takes from the one address allowed SSH."""
+    added = _RULE.fullmatch(_page(printed).split("“")[1].split("”")[0])
+    rules = [added.groups(), *_list(printed)]
+    admin = re.fullmatch(r"[\d.]+", _list(printed)[0][4]).group()
+    if _first(rules, "inbound", "TCP", 22, admin)[1] == "Deny":
+        return _option(printed, f"It takes SSH away from {admin}")
+    return _option(printed, f"It leaves {admin} its SSH through rule 1")
+
+
+def _lookups(printed):
+    rules = _list(printed)
+    block = re.search(r"computers on ([\d./]+) send", _page(printed)).group(1)
+    protocol, port = re.search(r"by (\w+) to port (\d+)", _page(printed)).groups()
+    host = str(ipaddress.ip_network(block)[9])
+    number, action = _first(rules, "inbound", protocol, port, host)
+    if action != "Deny":
+        raise ValueError("the lookups are not refused")
+    return _option(
+        printed, f"Rule 1 names {rules[0][2]}, so {protocol} lookups fall to rule {number}"
+    )
+
+
+def _wrong_field(printed):
+    action, way, _, port, source = _code(printed).groups()
+    wanted_source, wanted_port = re.search(
+        r"PC, ([\d.]+\d), is to view a recorder on TCP port (\d+)", _page(printed)
+    ).groups()
+    fields = {
+        "The action": action != "Allow",
+        "The direction": way != "inbound",
+        "The port": port != wanted_port,
+        "The source": source != wanted_source,
+    }
+    (found,) = [words for words, wrong in fields.items() if wrong]
+    return _option(printed, found)
+
+
+def _already(printed):
+    port = re.search(r"refuse Telnet, TCP port (\d+)", _page(printed)).group(1)
+    rules = _list(printed)
+    number, action = _first(rules, "inbound", "TCP", port, "192.0.2.1")
+    if action != "Deny":
+        raise ValueError("the port is not refused yet")
+    return _option(printed, f"Nothing: rule {number} already refuses port {port}")
+
+
+def _reply(printed):
+    """The packet that is the recorded connection turned round."""
+    (record,) = _blocks_of(printed, "log")
+    inside, out, host, port = re.fullmatch(
+        r"open: (\.\d+) port (\d+) > (\.\d+) port (\d+)", record["rows"][0]["text"]
+    ).groups()
+    wanted = f"from {host} port {port} to {inside} port {out}"
+    (block,) = _blocks_of(printed, "list")
+    return _option(printed, f"Packet {block['items'].index(wanted) + 1}")
+
+
+def _denied(printed):
+    rules = _list(printed)
+    (packets,) = _blocks_of(printed, "table")
+    count = 0
+    for _, carried, source in packets["rows"]:
+        protocol, port = carried.split()
+        hit = _first(rules, "inbound", protocol, port, source)
+        count += hit is None or hit[1] == "Deny"
+    return str(count)
+
+
+def _unexplained(printed):
+    rules = _list(printed)
+    (record,) = _blocks_of(printed, "log")
+    odd = []
+    for number, row in enumerate(record["rows"], 1):
+        protocol, port, source, did = re.fullmatch(
+            r"(\w+) (\d+) from ([\d.]+) +(\w+)", row["text"]
+        ).groups()
+        action = _first(rules, "inbound", protocol, port, source)[1]
+        if (action == "Allow") != (did == "allowed"):
+            odd.append(number)
+    (found,) = odd
+    return _option(printed, f"Entry {found}")
+
+
+def _stops_at(printed):
+    text = _page(printed)
+    source = re.search(r"office PC, ([\d.]+\d),", text).group(1)
+    port = re.search(r"on TCP port (\d+)", text).group(1)
+    outward, inward = [[r.groups() for r in rules] for rules in _lists(printed)]
+    for name, rules, way in (("Office", outward, "outbound"), ("Server", inward, "inbound")):
+        number, action = _first(rules, way, "TCP", port, source)
+        if action == "Deny":
+            return _option(printed, f"{name} firewall, rule {number}")
+    raise ValueError("nothing stops the request")
+
+
+def _ordering(printed):
+    """The offered order under which each kind of sender gets what the requirement says."""
+    text = _page(printed)
+    low, high = re.search(r"admins on ([\d.]+\d) - ([\d.]+\d)", text).groups()
+    lost = re.search(r"lost laptop, ([\d.]+\d)\.", text).group(1)
+    block = re.search(r"Others on ([\d./]+) may not", text).group(1)
+    stem = low.rsplit(".", 1)[0]
+    sources = {".0 - .63": f"{low} - {high}", ".9": lost, "the /24": block}
+    lines = {}
+    (listed,) = _blocks_of(printed, "list")
+    for item in listed["items"]:
+        name, action, port, source = re.fullmatch(
+            r"(\w): (Allow|Deny) TCP (\d+|ALL) from (.+)", item
+        ).groups()
+        source = sources.get(source, source.replace(".0 - .", f"{stem}.0 - {stem}."))
+        lines[name] = (action, "inbound", "TCP", port, source)
+    admins = range(int(low.rsplit(".", 1)[1]), int(high.rsplit(".", 1)[1]) + 1)
+
+    def meets(order):
+        rules = [lines[name] for name in order.split(", ")]
+        for last in range(256):
+            host = f"{stem}.{last}"
+            for port in (22, 80):
+                hit = _first(rules, "inbound", "TCP", port, host)
+                allowed = hit is not None and hit[1] == "Allow"
+                wanted = port != 22 or (last in admins and host != lost)
+                if allowed != wanted:
+                    return False
+        return True
+
+    (found,) = [k for k, c in printed.options.items() if meets(c[0]["text"])]
+    return found
+
+
+def _extra(printed):
+    low, high, block = re.search(
+        r"admit ([\d.]+\d) - ([\d.]+\d)\. .+ as ([\d./]+\d)\.", _page(printed)
+    ).groups()
+    intended = int(ipaddress.ip_address(high)) - int(ipaddress.ip_address(low)) + 1
+    return str(ipaddress.ip_network(block).num_addresses - intended)
+
+
+def _asked(words: str):
+    """A test or an attempt, as the port and the source."""
+    kind, source = re.fullmatch(r"(?:A |An )?(.+?) from ([\d.]+)", words).groups()
+    port = {"web request": 443, "SSH request": 22}.get(kind) or int(kind.split()[-1])
+    return port, source
+
+
+def _shows_fault(printed):
+    rules = _list(printed)
+    kept = re.search(r"keep ([\d.]+\d) off the web page", _page(printed)).group(1)
+    block = ipaddress.ip_network(rules[0][4])
+    found = []
+    for key, content in printed.options.items():
+        port, source = _asked(content[0]["text"])
+        wanted = port == 443 and source != kept and ipaddress.ip_address(source) in block
+        if (_first(rules, "inbound", "TCP", port, source)[1] == "Allow") != wanted:
+            found.append(key)
+    (only,) = found
+    return only
+
+
+def _still_in(printed):
+    rules = _list(printed)
+    blocked = re.search(r"attacker at ([\d.]+\d)\.", _page(printed)).group(1)
+    other = re.search(r"also use ([\d.]+\d)\.", _page(printed)).group(1)
+    found = []
+    for key, content in printed.options.items():
+        port, source = _asked(content[0]["text"])
+        assert source in (blocked, other)
+        if _first(rules, "inbound", "TCP", port, source)[1] == "Allow":
+            found.append(key)
+    (only,) = found
+    return only
+
+
+CHECKS = {
+    "s19": _rule_option,
+    "s22": _deciding,
+    "s23": _default,
+    "s24": _outward,
+    "s25": _dead_rule,
+    "s27": _crossed,
+    "s29": _left_out,
+    "s30": _new_first,
+    "s31": _lookups,
+    "s32": _wrong_field,
+    "s33": _already,
+    "s34": _reply,
+    "s36": _denied,
+    "s37": _unexplained,
+    "s39": _stops_at,
+    "s41": _ordering,
+    "s42": _extra,
+    "s43": _shows_fault,
+    "s44": _still_in,
+}

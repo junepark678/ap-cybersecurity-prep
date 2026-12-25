@@ -622,3 +622,632 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-4-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A gallery wants its firewall to admit a reply from outside only when it matches a request that someone
+      inside has made.
+  stem:
+  - type: paragraph
+    text: Which is the least advanced firewall type that can do this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A stateful firewall
+      feedback: It keeps a record of connections and can check a reply against it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A stateless firewall
+      feedback: It reads one packet’s header and remembers no request.
+      trap: remembers
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A next-generation firewall
+      feedback: It can do this, but it is not the least advanced that can.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A switch with port security
+      feedback: That counts hardware addresses on a port. It tracks no connections.
+  explanation:
+  - type: paragraph
+    text: Matching a reply to a request needs connection state, which stateful filtering adds.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A supplier’s leaflet says its firewall is stateful.
+  stem:
+  - type: paragraph
+    text: Which other name means the same?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Dynamic packet filtering
+      feedback: It filters packets using the state of connections.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Deep packet inspection
+      feedback: That is a next-generation feature that looks past the basic headers.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Application filtering
+      feedback: That selects traffic by program, a next-generation feature.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Intrusion prevention
+      feedback: That acts against detected attacks, a next-generation feature.
+  explanation:
+  - type: paragraph
+    text: Stateful filtering is also called dynamic packet filtering.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A school wants one firewall that filters by address and port, tracks connections and also steps in against
+      attacks it detects.
+  stem:
+  - type: paragraph
+    text: Which type does it need?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A next-generation firewall
+      feedback: It keeps the older filtering and adds intrusion prevention.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A stateful firewall
+      feedback: It tracks connections but does not add intrusion prevention.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A stateless firewall
+      feedback: It neither tracks connections nor acts against attacks.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Two stateless firewalls
+      feedback: A second one reads the same headers and still tracks nothing.
+  explanation:
+  - type: paragraph
+    text: Acting against detected attacks is what goes beyond stateful filtering here.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A small dentist’s office has no separate firewall box. Its router runs software that allows or denies
+      traffic crossing to the internet.
+  stem:
+  - type: paragraph
+    text: Does the office have a firewall?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Yes: firewall software can run on a router'
+      feedback: What matters is that software filters the crossing.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'No: a firewall has to be its own appliance'
+      feedback: It can be a dedicated appliance or part of another device.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'No: a router forwards packets and cannot filter'
+      feedback: This router is filtering with its software.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Yes: a device with ports is a firewall'
+      feedback: Ports alone filter nothing. The filtering software does.
+  explanation:
+  - type: paragraph
+    text: A firewall is what decides which traffic may cross, wherever that software runs.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A PC in the office segment asks a website on the internet for a page.
+  stem:
+  - type: paragraph
+    text: Seen from the office segment’s firewall, which way is the request going?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Outbound
+      feedback: It is leaving the segment that the firewall protects.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Inbound
+      feedback: The reply that comes back would be inbound.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both at once
+      feedback: The request is a message in one direction. The reply is another.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither, as it is a request
+      feedback: A request still crosses the boundary in one direction.
+  explanation:
+  - type: paragraph
+    text: 'Name the protected area first: leaving it is outbound.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.A
+  passage:
+  - type: code
+    variant: code
+    text: 'Deny inbound TCP port 22 from
+
+      10.63.41.0/24;'
+  stem:
+  - type: paragraph
+    text: Which part of this rule is its action?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The word inbound
+      feedback: That is the direction.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The word Deny
+      feedback: The action says what happens to traffic that matches.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: TCP port 22
+      feedback: 'That is part of the criterion: what the traffic must be.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 10.63.41.0/24
+      feedback: That is the source the traffic must come from.
+  explanation:
+  - type: paragraph
+    text: A rule reads as action, direction, protocol and port, then source.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.C
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A school adds a new segment for its door cameras. It already has a firewall on the internet link and
+      one for the staff segment.
+  stem:
+  - type: paragraph
+    text: What does firewall placement advice call for?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A firewall for the camera segment, with its own rules
+      feedback: Each segment gets a boundary that can be set to its needs.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The staff segment’s rules copied onto the camera cables
+      feedback: Rules act at a firewall, and cameras have other needs than staff.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The internet firewall alone, as it guards the whole school
+      feedback: Traffic between segments inside need not cross it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: No firewall, as cameras hold no files that need guarding
+      feedback: A segment’s services and risks decide its rules, and a camera can be attacked.
+  explanation:
+  - type: paragraph
+    text: Every segment is given a firewall for what enters and leaves it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.C
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A print shop wants a firewall wherever its data leaves for the public internet or comes in from it.
+  stem:
+  - type: paragraph
+    text: Which link fits that description?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The cable from a desk PC to the switch
+      feedback: That stays inside the internal network.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The line from the shop’s router to the provider
+      feedback: Data crosses it on the way out and in.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The cable from the printer to the switch
+      feedback: Print jobs on it do not leave the network.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The link between the shop’s two switches
+      feedback: Both switches are inside the network.
+  explanation:
+  - type: paragraph
+    text: Ingress and egress happen where the internal network meets the outside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.4.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: Computers on 10.63.27.0/24 are not to use SSH, TCP port 22, on a server. The rule goes on the server’s
+      inbound list.
+  stem:
+  - type: paragraph
+    text: Which rule does this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Deny inbound TCP port 22 from 10.63.27.0/24;
+      feedback: It denies the SSH connections from that block.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow inbound TCP port 22 from 10.63.27.0/24;
+      feedback: Its action lets in what was to be stopped.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Deny inbound TCP port 443 from 10.63.27.0/24;
+      feedback: Port 443 is not SSH.
+      trap: too-broad
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow inbound TCP port 443 from 10.63.27.0/24;
+      feedback: It allows a port that is not SSH and refuses nothing.
+  explanation:
+  - type: paragraph
+    text: 'Check each field against the requirement: action, direction, port and source.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s19
+- id: cy-3-4-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A known attack arrives inside ordinary requests on TCP port 443 to a public web server. The page has
+      to stay open to the public.
+  stem:
+  - type: paragraph
+    text: Which firewall ability helps?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Intrusion prevention that inspects the requests
+      feedback: It can act against the attack while other requests pass.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A stateless rule that denies TCP port 443
+      feedback: That closes the page to the public too.
+      trap: too-broad
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Stateful tracking of each connection made
+      feedback: The attack travels on a properly made connection.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A rule allowing port 443 from one block
+      feedback: The public comes from anywhere, so this shuts most of them out.
+      trap: too-broad
+  explanation:
+  - type: paragraph
+    text: A header and a connection record cannot tell a harmful request from a harmless one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A shop’s stateless firewall has these two lists. A clerk opens a web page.
+  - type: list
+    style: unordered
+    items:
+    - 'Outbound: Allow TCP port 443 from the office'
+    - 'Inbound: Deny ALL from ALL'
+  stem:
+  - type: paragraph
+    text: What happens?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The request leaves and the reply is dropped
+      feedback: The inbound list denies the reply, and nothing records that it was asked for.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The page loads, as the reply answers a request
+      feedback: A stateless firewall does not remember the request.
+      trap: remembers
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The request is dropped on its way out
+      feedback: The outbound list allows it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The page loads, as replies count as outbound
+      feedback: A reply is coming in, so the inbound list judges it.
+  explanation:
+  - type: paragraph
+    text: Without connection state, replies need a rule of their own.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-4-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.4.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A firewall stops at the first rule that fits. A packet arrives: inbound TCP port 22 from 10.63.110.5.'
+  - type: list
+    style: ordered
+    items:
+    - Deny inbound TCP port 22 from 10.63.10.0/24;
+    - Allow inbound TCP port 22 from 10.63.11.0/24;
+    - Allow inbound UDP port 53 from ALL;
+    - Deny inbound ALL ALL from ALL;
+  stem:
+  - type: paragraph
+    text: Which rule decides it?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: 110 is not 10, so the source is outside rule 1’s block.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: 110 is not 11, so the source is outside rule 2’s block.
+      trap: intent-over-order
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: Rule 3 is for UDP port 53.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: The packet misses the first three and fits the last.
+  explanation:
+  - type: paragraph
+    text: A /24 keeps all three leading numbers fixed. 10.63.110.x is in neither block.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_4:s22
