@@ -368,7 +368,13 @@ def _product(rng: Random) -> Draft:
         ),
     }[wave]
     good_power = mathwrite.term(k * n, mathwrite.power("x", n - 1))
-    bad_power = mathwrite.term(k, mathwrite.power("x", n - 1))
+    # Either half of the power rule is missed, so that the larger coefficient is not the key's.
+    if rng.random() < 0.5:
+        bad_power = mathwrite.term(k, mathwrite.power("x", n - 1))
+        slip = "The power rule brings the exponent down."
+    else:
+        bad_power = mathwrite.term(k * n, mathwrite.power("x", n))
+        slip = "The power rule also lowers the exponent by 1."
 
     def build(power: str, trig: str) -> str:
         first = rf"{power} {name}"
@@ -378,7 +384,7 @@ def _product(rng: Random) -> Draft:
 
     why = r"Differentiate one factor at a time and add: \(u'v + uv'\)."
     answer = _square(
-        (good_power, bad_power, "The power rule brings the exponent down.", FACTOR),
+        (good_power, bad_power, slip, FACTOR),
         (right, wrong, said, FACTOR),
         build,
         why,
