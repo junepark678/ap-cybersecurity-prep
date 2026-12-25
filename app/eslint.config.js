@@ -26,6 +26,12 @@ export default [{
     ]
   }
 }, {
+  // The native bridge is the one place that may call Tauri, and only through its core module (ADR 0010 section 3.10).
+  files: ['src/native/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
+  rules: {
+    'no-restricted-imports': ['error', { patterns: [{ regex: '^@tauri-apps/(?!api/core$)' }, { regex: '^preact/compat(?:/|$)' }] }]
+  }
+}, {
   // The engine and its contracts are UI-free and clock-injected (ADR 0001 sections 6 and 12):
   // no browser globals, no wall clock and no randomness of their own.
   files: ['src/{engine,contracts}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
