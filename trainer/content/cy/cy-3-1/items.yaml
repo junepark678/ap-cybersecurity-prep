@@ -710,3 +710,557 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-1-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: An attacker sends 500 echo requests a second to a school’s broadcast address, each naming the office
+      server as the sender. The gateway passes them on, and 40 devices answer each one.
+  stem:
+  - type: paragraph
+    text: How many echo replies reach the office server each second?
+  answer:
+    kind: numeric
+    accept:
+    - '20000'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '500'
+      feedback: That counts the attacker’s requests. Each of them is answered by 40 devices.
+    - value: '540'
+      feedback: That adds the devices to the requests. Each request draws 40 replies.
+    - value: '12.5'
+      feedback: That shares the requests out among the devices. Every device answers every request.
+  explanation:
+  - type: paragraph
+    text: Every request sent to the broadcast address is answered by each device, so 500 requests become 20,000
+      replies, all aimed at the named sender.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s12
+- id: cy-3-1-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A laptop has poisoned the gateway’s table so that traffic for the office printer comes to the laptop
+      instead. It keeps the print jobs and passes nothing on.
+  stem:
+  - type: paragraph
+    text: What do staff find?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Jobs do not print: they stop at the laptop'
+      feedback: The gateway delivers them to the laptop, and nothing carries them further.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Jobs print with changes: the gateway edits them on the way'
+      feedback: The gateway delivers them to the laptop, and nothing reaches the printer to be printed.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Jobs print as usual: the laptop takes a copy of each'
+      feedback: That would need the laptop to forward the jobs. It passes nothing on.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Jobs do not print: they stop at the gateway'
+      feedback: The gateway believes its changed table, so it delivers the jobs on to the laptop.
+      trap: wrong-table
+  explanation:
+  - type: paragraph
+    text: Ask where the traffic ends up. It ends at the laptop, so the printer’s users lose the service.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A bakery’s equipment list, and its gateway’s table this morning:'
+  - type: code
+    variant: terminal
+    text: 'device      IP    card
+
+      till        .20   ...1a
+
+      scale       .31   ...2b
+
+      office PC   .32   ...3c
+
+      camera      .40   ...4d'
+  - type: code
+    variant: terminal
+    text: 'gateway table
+
+      .20   ...3c
+
+      .31   ...2b
+
+      .32   ...3c
+
+      .40   ...4d'
+  stem:
+  - type: paragraph
+    text: Replies meant for the till now reach which device?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The till
+      feedback: The table no longer pairs .20 with the till’s own card, 1a.
+      trap: wrong-table
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The scale
+      feedback: The scale’s line is unchanged and uses 2b, which stands against .31.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The office PC
+      feedback: The gateway pairs .20 with 3c, which is the office PC’s card.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The camera
+      feedback: 4d stands against .40 alone.
+  explanation:
+  - type: paragraph
+    text: Follow the till’s address to the card the gateway now holds for it, then find whose card that is.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s14
+- id: cy-3-1-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: Last week an office’s DNS server held a false address for the payroll site, and a clerk signed in on
+      the page it led to. Since yesterday the server has had the true address again.
+  stem:
+  - type: paragraph
+    text: What can the attacker still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Sign in as the clerk with the password the page collected
+      feedback: The password was typed into the imitation, and correcting the record does not take it back.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Send the clerk’s next visit to the imitation page again
+      feedback: The server now gives the true address.
+      trap: wrong-table
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the pay records as they cross the office network
+      feedback: Nothing places the attacker on the path. The false record sent one visit elsewhere.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing more, since the name now leads to the real site
+      feedback: Fixing the record stops new visits going astray. It does not recover what was typed.
+  explanation:
+  - type: paragraph
+    text: The poisoned record was the way to get the password. Once collected, the password works until it is
+      changed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A museum’s web server is buried under echo replies from devices on the museum’s visitor network. The
+      requests arrive through the gateway, addressed to that network’s broadcast address.
+  stem:
+  - type: paragraph
+    text: Which change stops those devices from being drawn in?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Set the gateway to drop requests sent to the broadcast address
+      feedback: With the requests stopped at the gateway, the devices are never asked to answer.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Set the gateway to drop requests sent by the web server
+      feedback: The server sent none. The requests merely carry its address as sender.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Set the switch to accept one hardware address on each port
+      feedback: That limits made-up addresses at a port. These requests go to a broadcast address.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Set the gateway to drop records sent by unknown DNS servers
+      feedback: No name record is involved in pings and their replies.
+      trap: wrong-table
+  explanation:
+  - type: paragraph
+    text: A smurf attack needs the gateway to hand one request to every device. Stop that step and the replies
+      do not happen.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: On a college’s wired PCs, the library system’s own address opens an imitation sign-in page. Each PC
+      gets 10.63.6.20 for its name, which is correct. Traffic to the system goes through the gateway, whose table
+      gives 10.63.6.20 the card of a laptop in a study room.
+  stem:
+  - type: paragraph
+    text: Which attack explains this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: ARP poisoning
+      feedback: The gateway pairs the server’s address with the laptop’s card, so it delivers there.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: DNS poisoning
+      feedback: The name gives the right address. The traffic goes astray when that address is delivered.
+      trap: wrong-table
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: MAC flooding
+      feedback: That fills a switch with made-up addresses. One entry was changed here.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A smurf attack
+      feedback: That buries a victim in ping replies. Nothing here is flooded.
+  explanation:
+  - type: paragraph
+    text: An imitation page does not prove a false name record. The name is answered correctly, so look one step
+      later, at where the address is delivered.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A flooded switch is sending a theater’s traffic out of every port, and someone at a desk is recording
+      it. Ticket sales cross the network encrypted. Lighting cues cross it as plain text.
+  stem:
+  - type: paragraph
+    text: What can that person read?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The cues; the sales are copied too but stay unreadable
+      feedback: Both kinds of frame reach the desk. Only the unencrypted cues can be read.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The sales; the cues are copied too but stay unreadable
+      feedback: The sales are the encrypted traffic. The cues cross as plain text.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both, since a flooded switch strips the encryption off
+      feedback: A switch passes frames on as they are. It does not decrypt them.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither, since a switch sends each frame to one port
+      feedback: That is normal switching. This switch is flooded and sends out of every port.
+  explanation:
+  - type: paragraph
+    text: Flooding changes who receives frames, not what protects their contents.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'An intruder’s laptop changed one entry in a clinic gateway’s table: the reception PC’s address now
+      goes to the laptop, which passes everything on. The PC’s own table is untouched. A colleague says, “The
+      laptop sees all that the PC sends to the internet.”'
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The PC’s table is unchanged, so what it sends goes straight to the gateway
+      feedback: Only the gateway was misled, so only traffic the gateway sends toward the PC is diverted.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The gateway’s table is unchanged, so what the PC sends goes straight to it
+      feedback: The gateway’s entry for the PC is the one that was changed.
+      trap: wrong-table
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The switch floods its frames, so the laptop has a copy of them anyway
+      feedback: Nothing says the switch is flooded.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The laptop passes everything on, so it cannot read any of it
+      feedback: Passing traffic on is how an on-path device gets to see what it receives.
+  explanation:
+  - type: paragraph
+    text: Ask which table was changed and which way the traffic it steers is going. The gateway’s table steers
+      what comes to the PC, not what leaves it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A false DNS record sent four staff to an imitation of the mail sign-in page. What the page’s server
+      recorded was recovered:'
+  - type: log
+    rows:
+    - n: 1
+      text: sdahl    opened page
+    - n: 2
+      text: tvarga   opened page, sent form
+    - n: 3
+      text: miyer    opened page, closed it
+    - n: 4
+      text: cbrodie  opened page, sent form
+  stem:
+  - type: paragraph
+    text: Whose passwords does this record show the page collected?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: tvarga’s and cbrodie’s
+      feedback: A password reaches the page when the form is sent, and those two sent it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: sdahl’s and cbrodie’s
+      feedback: sdahl opened the page, and no form from them is recorded.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Those of each of the four
+      feedback: Being led to the page is not the same as typing into it.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: tvarga’s and miyer’s
+      feedback: miyer closed the page without sending. The fourth line shows cbrodie sending.
+  explanation:
+  - type: paragraph
+    text: The redirect brought them to the page. What was harvested is what was sent from it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A school’s switch now lets each port use one hardware address at a time and drops frames from any other.
+      A laptop on port 7 is under an intruder’s control.
+  stem:
+  - type: paragraph
+    text: Which can the laptop still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Claim the printer’s IP address, using its own hardware address
+      feedback: That is ARP poisoning. It needs no second hardware address, so the limit does not touch it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Claim the printer’s hardware address while keeping its own in use
+      feedback: That puts two hardware addresses on port 7, and the second is dropped.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Claim 500 hardware addresses, using the printer’s IP address
+      feedback: The port accepts one. The other 499 are dropped.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Claim the printer’s IP address, using 500 hardware addresses
+      feedback: The claim itself is possible, but the port drops the extra hardware addresses.
+      trap: wrong-table
+  explanation:
+  - type: paragraph
+    text: A limit on hardware addresses stops flooding. It does not check which IP address a device says it has.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
