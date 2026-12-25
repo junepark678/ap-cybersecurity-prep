@@ -4,7 +4,6 @@ import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } fro
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
 import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, wholeList, type SyncSetup } from '../screens/trainer';
-import { downloadAttempt } from '../storage/files';
 import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
@@ -80,9 +79,12 @@ function openForWindow(): Promise<TrainerBackend> {
 
 /**
  * The Trainer: its history, its learner's state and the screen for the place it is at. `onHome` is given where the
- * exam app surrounds it; the phone app has none, and there it does not take focus as it opens.
+ * exam app surrounds it; the phone app has none, and there it does not take focus as it opens. `saveFile` saves a text
+ * as a file: the exam app's way to do so, which the Trainer alone does not have.
  */
-export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHome?: () => void; open?: () => Promise<TrainerBackend>; nav?: TrainerNav }) {
+export function TrainerHost({ onHome, saveFile, open = openForWindow, nav: given }: {
+  onHome?: () => void; saveFile?: (text: string, name: string) => void; open?: () => Promise<TrainerBackend>; nav?: TrainerNav;
+}) {
   const [nav] = useState(() => given ?? createTrainerNav(onHome));
   const [place, setPlace] = useState(nav.place);
   const [backend, setBackend] = useState<TrainerBackend | 'opening' | 'failed'>('opening');
@@ -129,7 +131,7 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={backend.index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
-          pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={onHome && downloadAttempt} />
+          pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={saveFile} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
 }
