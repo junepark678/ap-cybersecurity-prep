@@ -140,3 +140,538 @@ items:
     tex: 60 = k \cdot 600 \cdot \frac{1}{2} \Rightarrow k = 0.2
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u7_logistic:s05'}
+- id: bc-u7-logistic-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these is a logistic differential equation for a population \(P > 0\) that has a carrying capacity?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 3P - \frac{P^{2}}{200}
+      feedback: 'This is \(3P\left(1 - \frac{P}{600}\right)\): growth that stops at 600.'
+    - id: b
+      correct: false
+      trap: capacity-form
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 3P + \frac{P^{2}}{200}
+      feedback: The square term is added, so growth speeds up and never stops.
+    - id: c
+      correct: false
+      trap: capacity-form
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 3P - \frac{P}{200}
+      feedback: 'Both terms have \(P\), so this is \(kP\): exponential growth with no capacity.'
+    - id: d
+      correct: false
+      trap: capacity-form
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 3P + \frac{P}{200}
+      feedback: 'This is \(kP\) with a larger \(k\): exponential growth.'
+  explanation:
+  - type: paragraph
+    text: A logistic right side is \(aP - bP^{2}\) with \(a\) and \(b\) positive.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s06
+- id: bc-u7-logistic-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A population that grows logistically is growing fastest when it has 350 members.
+  - type: paragraph
+    text: What is its carrying capacity?
+  answer:
+    kind: numeric
+    accept:
+    - '700'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '175'
+      trap: half-capacity
+      feedback: Growth is fastest at half of the capacity, so the capacity is twice 350, not half of it.
+    - value: '350'
+      trap: half-capacity
+      feedback: This is the size at which growth is fastest. The population goes on growing past it.
+  explanation:
+  - type: paragraph
+    text: Logistic growth is fastest at \(\frac{M}{2}\), so \(M = 2 \cdot 350 = 700\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s07
+- id: bc-u7-logistic-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - &id001
+    type: figure
+    src: figures/rate-of-size.svg
+    sha256: 9035c5278201eaf7d8e47f541db98108353b185e692a8774ebc5090e695dad67
+    alt: Graph of dP/dt against P, a parabola that opens downward, for P from 0 to 800.
+    long_description: The horizontal axis is the size P, from 0 to 800, and the vertical axis is dP/dt, from −60 to 40. The curve rises from 0 at P = 0 to its top, 30, at P = 300, comes back to 0 at P = 600 and goes on down below the axis, to about −53 at P = 800.
+    caption: dP/dt as a function of P.
+  - type: paragraph
+    text: The graph shows \(\frac{dP}{dt}\) against \(P\) for a population.
+  - type: paragraph
+    text: For which sizes is the population decreasing?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: P > 600
+      feedback: There \(\frac{dP}{dt}\) is negative.
+    - id: b
+      correct: false
+      trap: half-capacity
+      content:
+      - type: math-inline
+        tex: P > 300
+      feedback: Past 300 the rate \(\frac{dP}{dt}\) falls, but it stays positive up to 600, so \(P\) still grows.
+    - id: c
+      correct: false
+      trap: sign-region
+      content:
+      - type: math-inline
+        tex: 0 < P < 600
+      feedback: There \(\frac{dP}{dt}\) is positive, so the population grows.
+    - id: d
+      correct: false
+      trap: sign-region
+      content:
+      - type: math-inline
+        tex: 0 < P < 300
+      feedback: There \(\frac{dP}{dt}\) is positive and rising.
+  explanation:
+  - type: paragraph
+    text: \(P\) decreases where its rate is below the axis, which is for \(P > 600\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s08
+- id: bc-u7-logistic-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/size-of-time.svg
+    sha256: 23c2533513c1cbbba8bee8093c6f604a31624ce4f9412d688b1d5ef247da1e88
+    alt: Graph of P against t for t from 0 to 10, an S-shaped rising curve.
+    long_description: The curve starts at (0, 100), rises more and more steeply until P is about 300, near t = 2, then less and less steeply, and levels off just below 600.
+    caption: A solution P(t).
+  - type: paragraph
+    text: The graph shows a solution \(P\) of a differential equation.
+  - type: paragraph
+    text: Which equation can it be?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 0.8P\left(1 - \frac{P}{600}\right)
+      feedback: It levels off at 600 and is steepest at 300.
+    - id: b
+      correct: false
+      trap: half-capacity
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 0.8P\left(1 - \frac{P}{300}\right)
+      feedback: 300 is where the graph is steepest. It levels off at twice that.
+    - id: c
+      correct: false
+      trap: capacity-form
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 0.8\left(600 - P\right)
+      feedback: This levels off at 600, but its rate only falls, so it has no part that steepens.
+    - id: d
+      correct: false
+      trap: half-capacity
+      content:
+      - type: math-inline
+        tex: \frac{dP}{dt} = 0.8\left(300 - P\right)
+      feedback: This levels off at 300 and is steepest at the start.
+  explanation:
+  - type: paragraph
+    text: The curve steepens and then flattens, so the equation is logistic. Its capacity is the level that the curve nears, 600.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s09
+- id: bc-u7-logistic-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \frac{dP}{dt} = 0.3P\left(1 - \frac{P}{400}\right), \quad P(0) = 50
+  - type: paragraph
+    text: Which explains why the graph of \(P\) has a point of inflection at some \(t > 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(P\) rises from 50 toward 400, so it passes 200, where \(\frac{dP}{dt}\) stops rising and starts falling.
+      feedback: A point of inflection is where the rate changes from rising to falling, and this solution gets there.
+    - id: b
+      correct: false
+      trap: half-capacity
+      content:
+      - type: paragraph
+        text: \(\frac{dP}{dt}\) is 0 when \(P = 400\), so the graph changes its bend there.
+      feedback: 400 is the level that \(P\) nears and never reaches.
+    - id: c
+      correct: false
+      trap: sign-region
+      content:
+      - type: paragraph
+        text: \(\frac{dP}{dt}\) is positive for every \(t\), so \(P\) must change from concave up to concave down.
+      feedback: A function can rise for all time and bend one way only.
+    - id: d
+      correct: false
+      trap: sign-region
+      content:
+      - type: paragraph
+        text: \(\frac{dP}{dt}\) is greatest when \(P = 200\), so every solution has a point of inflection.
+      feedback: A solution that starts above 200 never has \(P = 200\).
+  explanation:
+  - type: paragraph
+    text: The rate is greatest at \(P = 200\), and \(P\) passes 200 on its way from 50 to 400.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-logistic-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \frac{dP}{dt} = P\left(0.6 - 0.002P\right)
+  - type: paragraph
+    text: At \(P = 60\) the population grows at a certain rate.
+  - type: paragraph
+    text: At what other size does it grow at the same rate?
+  answer:
+    kind: numeric
+    accept:
+    - '240'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '150'
+      trap: half-capacity
+      feedback: This is the size at which growth is fastest. The other size lies as far above it as 60 lies below.
+    - value: '300'
+      trap: capacity-form
+      feedback: At the capacity the rate is 0.
+  explanation:
+  - type: paragraph
+    text: The right side is a parabola with zeros 0 and 300, so it takes equal values at \(P\) and \(300 - P\).
+  - type: math-display
+    tex: 300 - 60 = 240
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s11
+- id: bc-u7-logistic-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \frac{dP}{dt} = 0.5P\left(1 - \frac{P}{1000}\right), \quad P(0) = 200
+  - type: paragraph
+    text: The greatest rate at which \(P\) grows is how many times its rate at \(t = 0\)?
+  - type: paragraph
+    text: Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '1.5625'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2.5'
+      trap: half-capacity
+      feedback: This compares the sizes, 500 and 200. Compare the rates at those sizes.
+    - value: '0.64'
+      feedback: This is the first rate divided by the greatest one.
+    - value: '125'
+      feedback: This is the greatest rate itself. Divide it by the rate at the start, 80.
+  explanation:
+  - type: paragraph
+    text: The rate at the start is \(0.5 \cdot 200 \cdot 0.8 = 80\). The greatest, at \(P = 500\), is \(0.5 \cdot 500 \cdot 0.5 = 125\).
+  - type: math-display
+    tex: \frac{125}{80} = 1.5625
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s12
+- id: bc-u7-logistic-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A population grows logistically. The table gives its rate of growth at two sizes.
+  - type: table
+    columns:
+    - \(P\)
+    - \(100\)
+    - \(400\)
+    rows:
+    - - \(\frac{dP}{dt}\)
+      - \(80\)
+      - \(200\)
+  - type: paragraph
+    text: What is the carrying capacity?
+  answer:
+    kind: numeric
+    accept:
+    - '900'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '500'
+      trap: half-capacity
+      feedback: This takes 100 and 400 as mirror images about half the capacity. Their rates differ, so they are not.
+    - value: '450'
+      trap: half-capacity
+      feedback: This is where growth is fastest. Growth stops at twice that.
+  explanation:
+  - type: paragraph
+    text: Put both rows into \(\frac{dP}{dt} = kP(M - P)\) and divide by \(P\).
+  - type: math-display
+    tex: 0.8 = k(M - 100), \quad 0.5 = k(M - 400)
+  - type: paragraph
+    text: Subtracting gives \(0.3 = 300k\), so \(k = 0.001\) and \(M = 900\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s13
+- id: bc-u7-logistic-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - *id001
+  - type: paragraph
+    text: The graph shows \(\frac{dP}{dt}\) against \(P\), and \(P(0) = 400\).
+  - type: paragraph
+    text: Which shows that the graph of \(P\) against \(t\) is concave down for all \(t > 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(P\) rises from 400 toward 600, and on that stretch \(\frac{dP}{dt}\) falls as \(P\) grows.
+      feedback: A rising population with a falling rate of growth has a graph that bends downward.
+    - id: b
+      correct: false
+      trap: sign-region
+      content:
+      - type: paragraph
+        text: \(P\) rises from 400 toward 600, and on that stretch \(\frac{dP}{dt}\) is positive.
+      feedback: A positive rate shows that \(P\) rises, not how it bends.
+    - id: c
+      correct: false
+      trap: capacity-form
+      content:
+      - type: paragraph
+        text: \(P\) stays below 600, and \(\frac{dP}{dt}\) is 0 only at \(P = 0\) and \(P = 600\).
+      feedback: This bounds the population. It does not say whether its rate rises or falls.
+    - id: d
+      correct: false
+      trap: sign-region
+      content:
+      - type: paragraph
+        text: \(P\) levels off at 600, and it starts at a size below that level.
+      feedback: A graph can approach a level from below and still bend upward at first, as from \(P = 100\).
+  explanation:
+  - type: paragraph
+    text: 'Concave down means that \(\frac{dP}{dt}\) decreases as \(t\) grows: \(P\) increases, and past 300 the rate falls as \(P\) increases.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-logistic-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: In a town of 1200, the number \(P\) of people who use a new bus line satisfies \(\frac{dP}{dt} = 0.0005P\left(1200 - P\right)\).
+  - type: paragraph
+    text: Let \(U\) be the number who do not use it yet. Which equation does \(U\) satisfy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dU}{dt} = -0.0005U\left(1200 - U\right)
+      feedback: \(\frac{dU}{dt} = -\frac{dP}{dt}\), with \(P = 1200 - U\).
+    - id: b
+      correct: false
+      trap: sign-region
+      content:
+      - type: math-inline
+        tex: \frac{dU}{dt} = 0.0005U\left(1200 - U\right)
+      feedback: \(U\) falls as \(P\) rises, so \(\frac{dU}{dt} = -\frac{dP}{dt}\).
+    - id: c
+      correct: false
+      trap: capacity-form
+      content:
+      - type: math-inline
+        tex: \frac{dU}{dt} = -0.0005\left(1200 - U\right)\left(2400 - U\right)
+      feedback: Since \(P = 1200 - U\), the factor \(1200 - P\) is \(U\), not \(2400 - U\).
+    - id: d
+      correct: false
+      trap: capacity-form
+      content:
+      - type: math-inline
+        tex: \frac{dU}{dt} = 0.0005\left(1200 - U\right)\left(2400 - U\right)
+      feedback: \(1200 - P\) is \(U\), and \(\frac{dU}{dt}\) is \(-\frac{dP}{dt}\).
+  explanation:
+  - type: paragraph
+    text: Put \(P = 1200 - U\) into the right side and change the sign.
+  - type: math-display
+    tex: \frac{dU}{dt} = -0.0005\left(1200 - U\right)U
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s15
+- id: bc-u7-logistic-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \frac{dP}{dt} = P\left(2 - \frac{P}{50}\right)
+  - type: paragraph
+    text: What is \(\frac{d^{2}P}{dt^{2}}\) when \(P = 20\)?
+  answer:
+    kind: numeric
+    accept:
+    - '38.4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1.2'
+      trap: capacity-form
+      feedback: This is the slope of the right side. The chain rule multiplies it by \(\frac{dP}{dt} = 32\).
+    - value: '32'
+      feedback: This is \(\frac{dP}{dt}\). Differentiate once more.
+    - value: '51.2'
+      feedback: This differentiates only the first factor, giving \(\left(2 - \frac{P}{50}\right)\frac{dP}{dt}\). The product has two terms.
+  explanation:
+  - type: paragraph
+    text: Differentiate with respect to \(t\), so every \(P\) brings \(\frac{dP}{dt}\).
+  - type: math-display
+    tex: \frac{d^{2}P}{dt^{2}} = \left(2 - \frac{P}{25}\right)\frac{dP}{dt} = 1.2 \cdot 32 = 38.4
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_logistic:s16

@@ -61,3 +61,100 @@ checks:
 - bc-u7-logistic-s04
 - bc-u7-logistic-s05
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A population satisfies \(\frac{dP}{dt} = 0.5P\left(1 - \frac{P}{80}\right)\). How fast does it grow when \(P = 20\)?
+  - type: paragraph
+    text: 1. \(10\)
+  - type: paragraph
+    text: 2. \(20\)
+  - type: paragraph
+    text: 3. \(7.5\)
+  - type: paragraph
+    text: 4. \(0.75\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Put 20 into both places: \(0.5 \cdot 20 \cdot \left(1 - \frac{20}{80}\right)\).'
+    why: The rate depends on the size now, so no solving is needed.
+  - do:
+    - type: paragraph
+      text: \(10 \cdot 0.75 = 7.5\).
+    why: The bracket is the share of the capacity still free.
+  answer:
+  - type: paragraph
+    text: 3. \(7.5\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Two populations follow one logistic equation with \(M = 400\). \(A\) starts at 100 and \(B\) starts at 500. Which describes their graphs for \(t > 0\)?
+  - type: paragraph
+    text: 1. \(A\) rises and has an inflection point; \(B\) falls and has none
+  - type: paragraph
+    text: 2. Both move toward 400, and each has an inflection point
+  - type: paragraph
+    text: 3. \(A\) rises and has no inflection point; \(B\) falls and has one
+  - type: paragraph
+    text: 4. \(A\) rises and \(B\) falls, and neither has an inflection point
+  steps:
+  - do:
+    - type: paragraph
+      text: From 100 the population rises through 200, half of the capacity.
+    why: The rate is greatest there, so the bend changes.
+  - do:
+    - type: paragraph
+      text: From 500 it falls toward 400 and never reaches 200.
+    why: Above the capacity the graph only flattens.
+  answer:
+  - type: paragraph
+    text: 1. \(A\) rises and has an inflection point; \(B\) falls and has none
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Model \(A\) is \(\frac{dP}{dt} = 0.2P\left(1 - \frac{P}{2000}\right)\) and model \(B\) is \(\frac{dP}{dt} = 0.0002P\left(2000 - P\right)\). How do their rates compare for \(0 < P < 2000\)?
+  - type: paragraph
+    text: 1. \(A\) is faster at every size
+  - type: paragraph
+    text: 2. \(B\) is faster at every size
+  - type: paragraph
+    text: 3. They are equal at every size
+  - type: paragraph
+    text: 4. \(A\) is faster below 1000, \(B\) above
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Write both in one form: \(B = 0.4P\left(1 - \frac{P}{2000}\right)\).'
+    why: The two numbers in front do not mean the same thing until the forms match.
+  - do:
+    - type: paragraph
+      text: \(0.4\) is twice \(0.2\).
+    why: Capacity and shape agree, so only the constant differs.
+  answer:
+  - type: paragraph
+    text: 2. \(B\) is faster at every size
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A population has \(M = 120\) and \(P(0) = 30\). How many times after \(t = 0\) does \(\frac{dP}{dt}\) take again the value that it had at \(t = 0\)?
+  - type: paragraph
+    text: 1. Never
+  - type: paragraph
+    text: 2. Twice
+  - type: paragraph
+    text: 3. Three times
+  - type: paragraph
+    text: 4. Once
+  steps:
+  - do:
+    - type: paragraph
+      text: The rate \(kP(120 - P)\) is the same at \(P = 30\) and \(P = 90\).
+    why: The parabola is symmetric about 60.
+  - do:
+    - type: paragraph
+      text: \(P\) rises all the time, so it passes 90 exactly once and never comes back to 30.
+    why: A rising quantity takes each size once.
+  answer:
+  - type: paragraph
+    text: 4. Once
