@@ -1958,3 +1958,685 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-1-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A hotel rates findings by this rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: easy to exploit, with serious harm'
+    - 'Moderate: one of those two, or it mainly lets someone learn about systems'
+    - 'Low: hard to exploit, with little harm'
+  - type: paragraph
+    text: 'Scanner: “Door panel uses the maker’s password. Severity: Low.” Site note: the panel is on the guest
+      Wi-Fi and unlocks the bedrooms.'
+  stem:
+  - type: paragraph
+    text: How should the hotel rate it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'High: a guest can get at it, and it opens bedrooms'
+      feedback: A maker’s password is easy to use from the guest Wi-Fi, and an opened bedroom is serious.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Low: the scanner report gives it that severity'
+      feedback: A scanner does not know what the panel controls or who can reach it here.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Moderate: it tells a guest which bedrooms the hotel has'
+      feedback: The panel unlocks bedrooms. That is far more than learning about them.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Low: a maker’s password is hard for a guest to find'
+      feedback: Makers’ passwords are published, so this is easy to use.
+  explanation:
+  - type: paragraph
+    text: A scanner’s severity is a starting point. Local facts, who can reach it and what it does, settle the
+      rating.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: Two flaws at a marina would each open the boat store. Using the first takes an expert with special radio
+      gear and a night at the door. A free phone app uses the second from the cafe.
+  stem:
+  - type: paragraph
+    text: Which is more likely to be used, and why?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'The second: it takes little skill or effort'
+      feedback: Anyone with a phone can do it from a comfortable seat.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'The first: it is used at night, when the marina is quiet'
+      feedback: The hour does not make up for needing an expert and special gear.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'The second: it gives away more than the first'
+      feedback: Both open the same store, so the harm is alike.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Neither: both open the same store'
+      feedback: Equal harm does not make equal likelihood. The work needed differs greatly.
+  explanation:
+  - type: paragraph
+    text: Likelihood rises as the skill and effort an attack needs fall.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A pizza shop rates findings by this rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: easy to exploit, with serious harm'
+    - 'Moderate: one of those two, or it mainly lets someone learn about systems'
+    - 'Low: hard to exploit, with little harm'
+  - type: paragraph
+    text: 'Guests on Wi-Fi could change the menu board’s prices: High. Now its settings open to the staff network
+      alone, though guests can still see its model and software version.'
+  stem:
+  - type: paragraph
+    text: How does the finding rate now?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Moderate: guests can still learn about the board'
+      feedback: The harm of changed prices is gone, and what is left is information about a system.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'High: guests still reach the board over the same Wi-Fi'
+      feedback: Reaching it to read its version is not reaching its settings.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Low: the settings are shut, so nothing is left for a guest'
+      feedback: The model and version are still on show.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'High: a shop that had prices changed keeps that rating'
+      feedback: A rating describes the weakness as it is now. Nothing says any price was changed.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: Rate what remains after the fix. Information about a system, with no way to change it, is the middle
+      level.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A laptop between a school and its bank keeps a copy of each fee invoice, holds the invoice until the
+      next day, and then passes it on unchanged.
+  stem:
+  - type: paragraph
+    text: Which security goals suffer?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Confidentiality and availability
+      feedback: Someone unapproved has a copy, and the bank cannot get it in time.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Confidentiality and integrity
+      feedback: The invoice arrives unchanged, so integrity holds.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Integrity and availability
+      feedback: Nothing is altered, and a copy was taken.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Integrity, not confidentiality
+      feedback: The invoice is unchanged, and the laptop kept a copy of it.
+  explanation:
+  - type: paragraph
+    text: 'Take each thing the laptop does: copying, delaying, and not changing.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s38
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A gym rates findings by this rule, using local facts:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: easy to exploit, with serious harm'
+    - 'Moderate: one of those two, or it mainly lets someone learn about systems'
+    - 'Low: hard to exploit, with little harm'
+  - type: table
+    columns:
+    - Finding
+    - Scanner
+    - What it takes and gives
+    rows:
+    - - J
+      - Low
+      - 'easy: lists devices'
+    - - K
+      - Medium
+      - 'easy: alters payments'
+    - - L
+      - Critical
+      - 'hard: blanks a clock'
+  stem:
+  - type: paragraph
+    text: Which order runs from highest local rating to lowest?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: K, J, L
+      feedback: K is easy and serious, J gives information, and L is hard and slight.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: L, K, J
+      feedback: That follows the scanner’s labels and leaves the local rule aside.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: K, L, J
+      feedback: L is hard to use and does little, which puts it below J.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: J, K, L
+      feedback: Altering payments is serious and easy, so K is above J.
+  explanation:
+  - type: paragraph
+    text: Rate each finding by the rule before ordering. The scanner’s Critical belongs to the least of the three
+      here.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A bookshop’s rule: fix first what a guest can reach, and among those the highest severity. Guests can
+      reach the booking screen and the printer, and nothing else.'
+  - type: code
+    variant: terminal
+    text: 'device          severity
+
+      stock server    Critical
+
+      till            High
+
+      booking screen  Medium
+
+      printer         Low'
+  stem:
+  - type: paragraph
+    text: Which device’s finding comes first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The stock server’s
+      feedback: It is the most severe, but a guest cannot reach it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The till’s
+      feedback: It is High, but a guest cannot reach it.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The booking screen’s
+      feedback: Guests reach it, and Medium is the higher of the two they reach.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The printer’s
+      feedback: Guests reach it, but its Low ranks under the booking screen’s Medium.
+  explanation:
+  - type: paragraph
+    text: 'Apply the rule in its order: who can reach the device first, severity second.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_1:s39
+- id: cy-3-1-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A youth hostel’s scanner report is empty. The scan ran on Tuesday from the office, against the office
+      PCs. The guest network is separate and was not included. The manager says, “So our Wi-Fi is sound.”
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The scan covered the office PCs and not the guest network
+      feedback: A scanner reports on what it was pointed at. Nothing on the guest side was examined.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The scan ran on a Sunday, when the office PCs were off
+      feedback: It ran on Tuesday.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The scan covered the guest network and not the office PCs
+      feedback: 'That is the wrong way round: the office PCs were scanned.'
+      trap: wrong-side
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The scan found flaws in the Wi-Fi boxes and left them out
+      feedback: The boxes were not included, so nothing was found on them.
+  explanation:
+  - type: paragraph
+    text: Read what a scan covered before reading what it found.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A winery rates findings by this rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: easy to exploit, with serious harm'
+    - 'Moderate: one of those two, or it mainly lets someone learn about systems'
+    - 'Low: hard to exploit, with little harm'
+  - type: paragraph
+    text: Changing its tank temperatures needs the cellar key, a cable into the controller and knowledge of the
+      maker’s system. Done, it would spoil a year’s wine.
+  stem:
+  - type: paragraph
+    text: How is it rated under this rule?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Moderate: the harm is serious, but the work is hard'
+      feedback: One of the rule’s two conditions for High is met and the other is not.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'High: a whole year’s wine would be lost'
+      feedback: The harm is serious, but High also needs the weakness to be easy to use.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Low: the work is hard, and the harm stays in one cellar'
+      feedback: It is hard, but Low also needs little harm, and a year’s wine is not little.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'High: the controller has a port that takes a cable'
+      feedback: The port is behind a locked door and using it takes knowledge, so it is not easy.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: Check ease and harm separately. Here they point different ways, which the rule puts in the middle.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s42
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A flaw in a dental practice’s records server would expose every patient file. Using it takes an expert
+      several weeks of work inside the locked server room.
+  stem:
+  - type: paragraph
+    text: What is low here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The likelihood of its use
+      feedback: It needs rare skill, time and access to a locked room.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The harm its use would do
+      feedback: Exposing every patient file is serious harm.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both likelihood and harm
+      feedback: The harm would be great even if the chance is small.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither likelihood nor harm
+      feedback: Weeks of expert work in a locked room make use unlikely.
+  explanation:
+  - type: paragraph
+    text: Likelihood asks how probable the use is. Harm asks what follows if it happens.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A cinema’s scanner report says to switch off an old protocol on its ticket server. The door scanners
+      can use nothing else until they are replaced in spring.
+  stem:
+  - type: paragraph
+    text: What would following that advice today break?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The door scanners lose their link to the ticket server
+      feedback: They depend on the old protocol until they are replaced.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The office PCs lose their link to the ticket server
+      feedback: Nothing says the office PCs use the old protocol.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The office PCs lose their link to the door scanners
+      feedback: The protocol in question is on the ticket server’s link with the scanners.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since the scanners are due to be replaced
+      feedback: Replacement is in spring. The advice would be followed today.
+  explanation:
+  - type: paragraph
+    text: A recommended fix can have a price. See what still depends on the thing being removed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A scanner reports that a post office’s own counter camera may still accept the maker’s password. The
+      report says the scanner did not try to sign in.
+  stem:
+  - type: paragraph
+    text: The manager approves a test. Which would settle the doubt?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Trying the maker’s password on that camera
+      feedback: Only an attempt to sign in shows whether the password is accepted.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Running the same scan on the camera again
+      feedback: The same scan would again stop short of signing in.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Checking that the camera’s picture still arrives
+      feedback: A working picture says nothing about which password it takes.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Reading the maker’s password off the label on that camera
+      feedback: The label shows the password it had when new, not whether it still takes it.
+  explanation:
+  - type: paragraph
+    text: A scanner report can flag what it has not confirmed. Choose the check that tests the very thing in doubt.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s45
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: Monday’s scanner report says a furniture store’s switch accepts Telnet. The change record shows Telnet
+      switched off on Tuesday, and a test today finds its port closed.
+  stem:
+  - type: paragraph
+    text: What remains to be done about that finding?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Record it as fixed: today’s test finds the port closed'
+      feedback: The change and the test together show the report has been overtaken.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Switch Telnet off: Monday’s report says it is accepted'
+      feedback: It was switched off the day after that report.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Block the switch: Telnet came back on after Tuesday'
+      feedback: Today’s test finds the port closed.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Leave it open: a finding stands until the next full scan'
+      feedback: A finding can be closed on evidence that it is fixed, and today’s test is that evidence.
+  explanation:
+  - type: paragraph
+    text: A report describes the day it was made. Set it against what has changed since.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
