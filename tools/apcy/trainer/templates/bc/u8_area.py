@@ -26,7 +26,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
 
 SKILL = "bc-u8-area"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -557,7 +557,7 @@ def _s07(q, found) -> int:
     a, b = int(found[2]), int(found[3])
     half = mpmath.quad(f, [a, b]) / 2
     h = mpmath.findroot(lambda h: mpmath.quad(f, [a, h]) - half, a + 1)
-    return int(mpmath.nint(h))
+    return settled(h)
 
 
 def _s08(q, found) -> Fraction:

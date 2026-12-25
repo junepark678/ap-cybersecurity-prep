@@ -27,7 +27,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
 
 SKILL = "bc-u8-volume-cross-section"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -522,7 +522,7 @@ def _s05(q, found) -> Fraction:
 def _s06(q, found) -> int:
     f, volume = function(found[1]), int(found[2])
     b = mpmath.findroot(lambda b: mpmath.quad(lambda x: f(x) ** 2, [0, b]) - volume, 3)
-    return int(mpmath.nint(b))
+    return settled(b)
 
 
 def _s07(q, found) -> str:

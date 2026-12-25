@@ -28,7 +28,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, nonzero, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
 
 SKILL = "bc-u5-implicit-behavior"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -450,7 +450,7 @@ def solve(q: Printed):
         (point,) = [
             p for p in _tangent_points(_curve(q), True) if QUADRANTS[_sides(*p)] == found[1]
         ]
-        return int(mpmath.nint(point[1]))
+        return settled(point[1])
     if found := re.fullmatch(
         r"At how many points of the curve is the tangent line (horizontal|vertical)\?", last
     ):
@@ -490,7 +490,7 @@ def solve(q: Printed):
     along = lambda y: (-(w + v * y) / u, y)  # noqa: E731
     points = [along(y) for y, _ in sign_changes(lambda y: curve(*along(y)), grid(-60, 60, 1200))]
     (point,) = [p for p in points if QUADRANTS[_sides(*p)] == found[1]]
-    return int(mpmath.nint(point[1]))
+    return settled(point[1])
 
 
 TEMPLATES = [
@@ -518,7 +518,7 @@ def _equation(tex: str):
 def _s03(q, found) -> int:
     curve = _equation(found[1])
     (x, _), *_ = _tangent_points(curve, True)
-    return int(mpmath.nint(x))
+    return settled(x)
 
 
 def _s05(q, found) -> int:
@@ -545,7 +545,7 @@ def _s07(q, found) -> int:
 
 def _s08(q, found) -> int:
     curve = _equation(found[1])
-    return int(mpmath.nint(max(y for _, y in _tangent_points(curve, True))))
+    return settled(max(y for _, y in _tangent_points(curve, True)))
 
 
 CHECKS = {

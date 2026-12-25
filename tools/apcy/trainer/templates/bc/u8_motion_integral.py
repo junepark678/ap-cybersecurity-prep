@@ -28,7 +28,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, nonzero, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
 
 SKILL = "bc-u8-motion-integral"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -545,14 +545,21 @@ def _s04(q, found) -> Fraction:
 
 def _s05(q, found) -> int:
     v = function(found[1], "t")
-    return int(mpmath.nint(mpmath.findroot(lambda t: mpmath.quad(v, [0, t]), 10)))
+    return settled(mpmath.findroot(lambda t: mpmath.quad(v, [0, t]), 10))
 
 
 def _s07(q, found) -> int:
     v, a, b = function(found[1], "t"), int(found[2]), int(found[3])
     times = [mpmath.mpf(a), mpmath.mpf(b)]
     times += [t for t, _ in sign_changes(v, grid(a, b, 400))]
-    return int(mpmath.nint(min(times, key=lambda t: mpmath.quad(v, [a, t]))))
+    return settled(min(times, key=lambda t: mpmath.quad(v, [a, t])))
+
+
+def _s08(q, found) -> Fraction:
+    turn, again, end, out, back = (int(found[i]) for i in range(1, 6))
+    if (turn, again, end) != (2, 2, 5) or out <= 0 or back >= 0:
+        raise ValueError("the integrals do not fit the intervals where v has one sign")
+    return Fraction(out - back, end)
 
 
 GRAPH = (
@@ -595,6 +602,6 @@ CHECKS = {
         r"A particle moves along a line with velocity \(v(t)\), positive for \(0 < t < §\) and "
         r"negative for \(§ < t < §\), where \(\int_{0}^{2} v(t)\,dt = §\) and "
         r"\(\int_{2}^{5} v(t)\,dt = §\). What is its average speed for \(0 \le t \le 5\)?",
-        check=lambda q, found: Fraction(int(found[4]) + abs(int(found[5])), 5),
+        check=_s08,
     ),
 }

@@ -38,6 +38,7 @@ from apcy.trainer.template import (
 from apcy.trainer.templates.bc._shared import PI, drawn, match, terminates, typed, work
 from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, when_asked
 from apcy.trainer.templates.bc._u5_u8_draw import exact_decimal
+from apcy.trainer.templates.bc._u5_u8_read import settled
 
 SKILL = "bc-u8-volume-revolution"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -1169,7 +1170,7 @@ def _s01(q, found):
     low, high = sorted((one(x), two(x)))
     if low < 0:
         raise ValueError("not a washer about the x-axis")
-    return int(mpmath.nint((low + high) * (high - low)))
+    return settled((low + high) * (high - low))
 
 
 def _s02(q, found):
@@ -1218,7 +1219,7 @@ def _s07(q, found) -> int:
     """Disks out to where the rest is too small to count."""
     top, start = _function(found[1]), int(found[2])
     volume = mpmath.quad(lambda x: mpmath.pi * top(x) ** 2, [start, mpmath.inf])
-    return int(mpmath.nint(volume / mpmath.pi))
+    return settled(volume / mpmath.pi)
 
 
 CHECKS = {

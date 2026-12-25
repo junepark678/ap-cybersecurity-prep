@@ -10,6 +10,7 @@ import mpmath
 
 from apcy.trainer import mathread
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve, when_asked
+from apcy.trainer.templates.bc._u5_u8_read import settled
 
 SKILL = "bc-u5-mvt"
 _TEX = r"((?:(?!\\\)).)*)"
@@ -124,7 +125,7 @@ def _s15(q, found):
         raise ValueError("the pieces do not meet inside the interval")
     a = mpmath.diff(left, join)
     b = left(mpmath.mpf(join)) - a * join
-    return int(mpmath.nint(a * end + b))
+    return settled(a * end + b)
 
 
 def _s17(q, found) -> int:

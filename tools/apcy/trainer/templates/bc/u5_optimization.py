@@ -27,6 +27,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
+from apcy.trainer.templates.bc._u5_u8_read import settled
 
 SKILL = "bc-u5-optimization"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -482,7 +483,7 @@ def _best(quantity, low, high, greatest: bool = True) -> tuple:
 
 
 def _rounded(value) -> Fraction:
-    return Fraction(int(mpmath.nint(value * 3000)), 3000)
+    return Fraction(settled(value * 3000), 3000)
 
 
 def _matching(q: Printed, truth) -> list[str]:
@@ -608,19 +609,19 @@ def _s02(q, found) -> int:
     pens = {"two": 2, "three": 3, "four": 4}[found[1]]
     fence = int(found[2])
     x, _ = _best(lambda x: x * (fence - (pens + 1) * x) / 2, 0, fence / (pens + 1))
-    return int(mpmath.nint(x))
+    return settled(x)
 
 
 def _s04(q, found) -> int:
     volume = int(found[1])
     r, _ = _best(lambda r: mpmath.pi * r**2 + 2 * mpmath.pi * r * (volume / r**2), "0.1", 40, False)
-    return int(mpmath.nint(r))
+    return settled(r)
 
 
 def _s06(q, found) -> int:
     curve, height = mathread.read_expr(found[1]), mathread.read_expr(found[2])()
     x, _ = _best(lambda x: x**2 + (curve(x=x) - height) ** 2, "0.1", 10, False)
-    return int(mpmath.nint(x))
+    return settled(x)
 
 
 def _s07(q, found) -> Fraction:
@@ -632,7 +633,7 @@ def _s07(q, found) -> Fraction:
 def _s08(q, found) -> int:
     product = int(found[1])
     _, value = _best(lambda x: x + product / x, "0.1", 200, False)
-    return int(mpmath.nint(value))
+    return settled(value)
 
 
 CHECKS = {

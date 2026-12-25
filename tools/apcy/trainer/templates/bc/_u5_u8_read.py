@@ -3,6 +3,8 @@ imports this."""
 
 from __future__ import annotations
 
+from fractions import Fraction
+
 import mpmath
 
 from apcy.trainer import mathread
@@ -10,6 +12,12 @@ from apcy.trainer.template import formulas, plain_text
 from apcy.trainer.templates.bc._shared import match
 
 _PIECE = r"\((-\\infty|[^(),]+), (\\infty|[^(),]+)\)"
+
+
+def settled(value) -> Fraction:
+    """A number found by numbers, as the simplest fraction near it. It is never rounded to a
+    whole number, so that a changed question does not fall back on the old key."""
+    return Fraction(float(value)).limit_denominator(1000)
 
 
 def function(tex: str, var: str = "x"):

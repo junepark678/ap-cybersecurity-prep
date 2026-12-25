@@ -26,7 +26,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, nonzero, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, settled, sign_changes
 
 SKILL = "bc-u8-net-change"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -537,7 +537,7 @@ def solve(q: Printed):
     times = [mpmath.mpf(0), mpmath.mpf(end), *(t for t, _ in sign_changes(net, points))]
     pick = min if found[2] == "least" else max
     best = pick(times, key=lambda t: mpmath.quad(net, [0, t]))
-    return Fraction(int(mpmath.nint(best)))
+    return settled(best)
 
 
 TEMPLATES = [
@@ -623,7 +623,7 @@ def _s07(q, found) -> Fraction:
 def _s08(q, found) -> int:
     held, into, out = int(found[1]), int(found[2]), function(found[3], "t")
     amount = lambda t: held + mpmath.quad(lambda u: into - out(u), [0, t])  # noqa: E731
-    return int(mpmath.nint(mpmath.findroot(amount, 20)))
+    return settled(mpmath.findroot(amount, 20))
 
 
 CHECKS = {

@@ -28,7 +28,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, factor, match, nonzero, poly, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, settled, sign_changes
 
 SKILL = "bc-u5-evt-critical"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -439,7 +439,7 @@ def solve(q: Printed):
             plain_text([q.stem[0]]),
         )
         f = function(found[1])
-        return int(mpmath.nint(int(found[5]) - _extreme(f, int(found[3]), int(found[4]), found[2])))
+        return settled(int(found[5]) - _extreme(f, int(found[3]), int(found[4]), found[2]))
     text = plain_text([q.stem[0]])
     f = function(match(_FUNCTION, text)[1])
     if last == r"What is \(M - m\)?":
@@ -454,10 +454,10 @@ def solve(q: Printed):
         )
     if found := re.fullmatch(r"What is the (greatest|least) critical point of \\\(f\\\)\?", last):
         zeros = [x for x, _ in sign_changes(lambda x: mpmath.diff(f, x), grid(-20, 20, 800))]
-        return int(mpmath.nint(max(zeros) if found[1] == "greatest" else min(zeros)))
+        return settled(max(zeros) if found[1] == "greatest" else min(zeros))
     found = match(_VALUE, last)
     value = _extreme(f, int(found[2]), int(found[3]), found[1])
-    return int(mpmath.nint(value))
+    return settled(value)
 
 
 TEMPLATES = [

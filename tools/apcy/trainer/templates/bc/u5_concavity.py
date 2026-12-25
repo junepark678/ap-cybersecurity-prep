@@ -51,6 +51,7 @@ from apcy.trainer.templates.bc._u5_u8_read import (
     exactly,
     function,
     grid,
+    settled,
     sign_changes,
 )
 
@@ -573,7 +574,7 @@ def solve(q: Printed):
         match(re.escape(plain_text([paragraph(TABLE)])), plain_text(q.stem[:1]))
         want = -1 if found[1] == "up" else 1
         (x,) = [x for x, way in sign_changes(_slopes(q), grid(0, 8, 160)) if way == want]
-        return int(mpmath.nint(x))
+        return settled(x)
     if last == plain_text([paragraph(AS_POWER)]):
         f = function(match(_POSITIVE_X, text)[1])
         ((t, _),) = sign_changes(lambda t: mpmath.diff(f, mpmath.exp(t), 2), grid(-7, 7, 280))
@@ -595,7 +596,7 @@ def solve(q: Printed):
         by_a, by_b = miss(1, 0) - base, miss(0, 1) - base
         system = mpmath.matrix([[by_a[0], by_b[0]], [by_a[1], by_b[1]]])
         b = mpmath.lu_solve(system, -base)[1]
-        return int(mpmath.nint(b))
+        return settled(b)
     raise ValueError(f"an unknown question: {last!r}")
 
 

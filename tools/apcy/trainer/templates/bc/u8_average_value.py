@@ -26,7 +26,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, nonzero, poly, work
 from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function, sign_changes
+from apcy.trainer.templates.bc._u5_u8_read import function, settled, sign_changes
 
 SKILL = "bc-u8-average-value"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -412,7 +412,7 @@ def solve(q: Printed):
             mpmath.mpf("30"),
             tol=mpmath.mpf("1e-20"),
         )
-        return int(mpmath.nint(b))
+        return settled(b)
     if found := re.fullmatch(
         r"What is the value of \\\(\\int_\{(-?\d+)\}\^\{(-?\d+)\} \\left\(f\(x\) ([+-]) "
         r"(\d+)\\right\)\\,dx\\\)\?",
@@ -428,7 +428,7 @@ def solve(q: Printed):
             raise ValueError("another interval")
         c = int(found[4]) * (1 if found[3] == "+" else -1)
         average = int(given[3])
-        return int(mpmath.nint(mpmath.quad(lambda x: average + c, [a, b])))
+        return settled(mpmath.quad(lambda x: average + c, [a, b]))
     found = match(
         r"For what value of \\\(c\\\) in \\\(\((-?\d+), (-?\d+)\)\\\) is \\\(f\(c\)\\\) equal to "
         r"the average value of \\\(f\\\) on " + _PAIR + r"\?",
@@ -441,7 +441,7 @@ def solve(q: Printed):
     average = _quantity(f, r"average value of \(f\)", a, b)
     points = [a + (b - a) * (i + mpmath.mpf("0.37")) / 600 for i in range(600)]
     ((c, _),) = sign_changes(lambda x: f(x) - average, points)
-    return int(mpmath.nint(c))
+    return settled(c)
 
 
 TEMPLATES = [

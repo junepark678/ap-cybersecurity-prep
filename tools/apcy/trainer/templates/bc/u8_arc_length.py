@@ -26,7 +26,7 @@ from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, pl
 from apcy.trainer.templates.bc._shared import drawn, match, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
-from apcy.trainer.templates.bc._u5_u8_read import function
+from apcy.trainer.templates.bc._u5_u8_read import function, settled
 
 SKILL = "bc-u8-arc-length"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -461,7 +461,7 @@ def _s06(q, found) -> int:
     squared = function(found[2])
     start = int(found[1])
     slope = lambda x: mpmath.sqrt(squared(x) - 1)  # noqa: E731
-    return int(mpmath.nint(start + mpmath.quad(slope, [0, int(found[3])])))
+    return settled(start + mpmath.quad(slope, [0, int(found[3])]))
 
 
 def _s07(q, found) -> str:
