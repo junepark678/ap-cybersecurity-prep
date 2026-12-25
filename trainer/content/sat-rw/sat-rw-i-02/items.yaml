@@ -1104,7 +1104,7 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "When Ottoline lets herself in, the house is silent and her brother’s note says only “Gone out.” The kettle, though, is still too hot to touch. Their old kettle cools enough to be held within half an hour of boiling, and apart from Ottoline only her brother has a key. Ottoline can reasonably conclude that her brother ______"}]
+    passage: [{type: paragraph, text: "When Maren lets herself in, the house is silent and her brother’s note says only “Gone out.” The kettle, though, is still too hot to touch. Their old kettle cools enough to be held within half an hour of boiling, and apart from Maren only her brother has a key. Maren can reasonably conclude that her brother ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
