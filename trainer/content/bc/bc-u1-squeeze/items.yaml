@@ -1,0 +1,134 @@
+schema_version: 1
+skill: bc-u1-squeeze
+items:
+  - id: bc-u1-squeeze-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(g\) satisfies \(|g(x)| \le 9\) for all real \(x\).'
+      - type: math-display
+        tex: '\lim_{x \to 0} \left(x^{2} g(x) + 4\right)'
+      - type: paragraph
+        text: 'What is the value of this limit?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '13', feedback: '\(g(x)\) stays at most 9, but it is multiplied by \(x^{2}\), which goes to 0.', trap: oscillation-misjudged}
+        - {value: '9', feedback: 'That is the bound on \(g\), not the limit of the sum.', trap: bounds-do-not-meet}
+        - {value: '0', feedback: 'The product goes to 0; the 4 stays.'}
+    explanation:
+      - type: paragraph
+        text: 'Nothing is known about \(g\) except its size, and that is enough: \(x^{2} g(x)\) lies between \(-9x^{2}\) and \(9x^{2}\). Both go to 0, so the sum goes to 4.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_squeeze:s01'}
+  - id: bc-u1-squeeze-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A picture of the unit circle shows that \(\cos x \le \frac{\sin x}{x} \le 1\) for \(0 < x < \frac{\pi}{2}\).'
+      - type: paragraph
+        text: 'Which fact shows that the same inequality holds for \(-\frac{\pi}{2} < x < 0\), so that the two-sided limit follows?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Neither \(\cos x\) nor \(\frac{\sin x}{x}\) changes when \(x\) is replaced by \(-x\).'}], feedback: 'Both are even, so every value on the left is a value on the right.'}
+        - {id: b, correct: false, trap: argument-not-matched, content: [{type: paragraph, text: 'Both \(\sin x\) and \(x\) change sign when \(x\) is replaced by \(-x\), so the inequality reverses.'}], feedback: 'The two sign changes cancel in the quotient, so nothing reverses.'}
+        - {id: c, correct: false, trap: bounds-do-not-meet, content: [{type: paragraph, text: 'Both bounds have the value 1 at \(x = 0\).'}], feedback: 'That is why the limit is 1, but it says nothing about the inequality for negative \(x\).'}
+        - {id: d, correct: false, trap: quotient-taken-as-one, content: [{type: paragraph, text: 'For negative \(x\) near 0, \(\sin x\) and \(x\) are nearly equal.'}], feedback: 'That is what the limit claims. It cannot be used to prove it.'}
+    explanation:
+      - type: paragraph
+        text: '\(\cos(-x) = \cos x\) and \(\frac{\sin(-x)}{-x} = \frac{\sin x}{x}\). So the inequality on the right side of 0 gives it on the left side too, and the squeeze theorem gives the two-sided limit 1.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-squeeze-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: '\lim_{x \to 0} \frac{1 - \cos(1 - \cos(x))}{x^{4}}'
+      - type: paragraph
+        text: 'What is the value of this limit?'
+    answer:
+      kind: numeric
+      accept: ['1/8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1/2', feedback: 'With \(u = 1 - \cos x\) the quotient over \(u^{2}\) gives \(\frac{1}{2}\), but \(u^{2}\) over \(x^{4}\) is \(\frac{1}{4}\), not 1.', trap: argument-not-matched}
+        - {value: '1/4', feedback: 'That is the limit of \(\frac{u^{2}}{x^{4}}\). The outer \(1 - \cos u\) brings another \(\frac{1}{2}\).', trap: argument-not-matched}
+        - {value: '0', feedback: 'The top is as small as \(x^{4}\), not smaller.', trap: quotient-taken-as-one}
+        - {value: '1', feedback: 'Neither \(1 - \cos\) is replaced by its angle.', trap: quotient-taken-as-one}
+    explanation:
+      - type: paragraph
+        text: 'Put \(u = 1 - \cos x\), which goes to 0. Then the quotient is a product of two limits.'
+      - type: math-display
+        tex: '\frac{1 - \cos u}{u^{2}} \cdot \left(\frac{1 - \cos x}{x^{2}}\right)^{2} \to \frac{1}{2} \cdot \frac{1}{4} = \frac{1}{8}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_squeeze:s03'}
+  - id: bc-u1-squeeze-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which facts are enough to conclude that \(\lim_{x \to 2} f(x) = 5\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(g(x) \le f(x) \le h(x)\) for all \(x \ne 2\), and both \(g\) and \(h\) have limit 5 at 2.'}], feedback: 'These are the two things the squeeze theorem asks for. The value at 2 does not matter.'}
+        - {id: b, correct: false, trap: bounds-do-not-meet, content: [{type: paragraph, text: '\(g(x) \le f(x) \le h(x)\) for all \(x\), and \(g(2) = h(2) = 5\).'}], feedback: 'The values at 2 say nothing about the limits of \(g\) and \(h\): either may jump there.'}
+        - {id: c, correct: false, trap: bounds-do-not-meet, content: [{type: paragraph, text: '\(f(x) \le h(x)\) for all \(x \ne 2\), and \(h\) has limit 5 at 2.'}], feedback: 'One bound leaves \(f\) free to fall far below 5.'}
+        - {id: d, correct: false, trap: oscillation-misjudged, content: [{type: paragraph, text: '\(4 \le f(x) \le 6\) for all \(x \ne 2\).'}], feedback: 'Bounds that do not close in let \(f\) swing between them.'}
+    explanation:
+      - type: paragraph
+        text: 'The theorem needs a lower and an upper bound near the point, not at it, and the two bounds must have the same limit there.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-squeeze-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: '\lim_{x \to 0} \frac{1 - \cos(k x)}{x \sin(2x)}'
+      - type: paragraph
+        text: 'For what positive number \(k\) does this limit equal \(9\)?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '36', feedback: 'That is \(k^{2}\). Take the root.', trap: argument-not-matched}
+        - {value: '18', feedback: 'The whole angle \(kx\) is squared: \(1 - \cos kx\) behaves like \(\frac{k^{2}x^{2}}{2}\).', trap: argument-not-matched}
+        - {value: '3', feedback: 'The bottom behaves like \(2x^{2}\), so the limit is \(\frac{k^{2}}{4}\).', trap: quotient-taken-as-one}
+    explanation:
+      - type: paragraph
+        text: 'The top behaves like \(\frac{k^{2}x^{2}}{2}\) and the bottom like \(2x^{2}\).'
+      - type: math-display
+        tex: '\frac{k^{2}}{4} = 9 \quad \Rightarrow \quad k = 6'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_squeeze:s05'}
