@@ -1533,6 +1533,59 @@ def _longest_third(q) -> Fraction:
     return Fraction(max(third for third in range(1, one + two + 2) if closes(third)))
 
 
+def _enough(q) -> str:
+    """s08: for each option, triangles DEC that satisfy it are built at several angles at E, and
+    the option is kept only if every one of them has AEB's shape."""
+    ae, be = map(
+        int,
+        _read(
+            q,
+            r"Two segments, AD and BC, cross at point E\. Segment AB joins their upper ends and "
+            r"segment CD joins their lower ends, so there are two triangles that meet only at E\. "
+            r"AE is labeled (\d+) and BE is labeled (\d+)\.",
+            r"In the figure, segments \\\(AD\\\) and \\\(BC\\\) intersect at \\\(E\\\)\. Which "
+            r"additional information is enough to prove that triangle \\\(AEB\\\) is similar to "
+            r"triangle \\\(DEC\\\)\?",
+        ),
+    )
+    grid = [0.5 * step for step in range(1, 61)]
+    one = r"\\\((AB|CD|DE|CE) = (\d+)\\\)"
+
+    def proves(content) -> bool:
+        match = re.fullmatch(f"{one} and {one}", plain_text(content))
+        if not match:
+            raise ValueError(f"unknown option: {plain_text(content)!r}")
+        given = {match[1]: int(match[2]), match[3]: int(match[4])}
+        if "AB" in given:
+            angles = [math.acos((ae**2 + be**2 - given["AB"] ** 2) / (2 * ae * be))]
+        else:
+            angles = [math.radians(d) for d in (20, 40, 60, 80, 100, 130)]
+        built = []
+        for angle in angles:
+            for ce in [given["CE"]] if "CE" in given else grid:
+                if "DE" in given:
+                    lengths = [given["DE"]]
+                elif "CD" in given:
+                    under = given["CD"] ** 2 - (ce * math.sin(angle)) ** 2
+                    middle = ce * math.cos(angle)
+                    roots = (
+                        [middle - math.sqrt(under), middle + math.sqrt(under)] if under >= 0 else []
+                    )
+                    lengths = [root for root in roots if root > 0]
+                else:
+                    lengths = grid
+                for de in lengths:
+                    if "CD" in given:
+                        third = math.sqrt(de * de + ce * ce - 2 * de * ce * math.cos(angle))
+                        if abs(third - given["CD"]) > 1e-6:
+                            continue
+                    built.append((de, ce))
+        return bool(built) and all(abs(de * be - ce * ae) < 1e-6 for de, ce in built)
+
+    (found,) = [ident for ident, content in q.options.items() if proves(content)]
+    return found
+
+
 CHECKS = {
     "s01": _same_side,
     "s02": _base_side,
@@ -1540,6 +1593,7 @@ CHECKS = {
     "s05": _crossing_point,
     "s06": _matched,
     "s07": _longest_third,
+    "s08": _enough,
 }
 
 TEMPLATES = [

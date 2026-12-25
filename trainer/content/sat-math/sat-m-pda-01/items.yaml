@@ -173,3 +173,30 @@ items:
       - {type: math-display, tex: '9y \cdot \frac{2}{500} = \frac{9y}{250}'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_01:s06'}
+  - id: sat-m-pda-01-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A bakery keeps the ratio of flour to water in its dough at 7 to 4, by weight. For one order it uses 40% less flour than in its usual batch.'
+      - type: paragraph
+        text: 'The water in the order must be how many times the water in the usual batch?'
+    answer:
+      kind: numeric
+      accept: ['3/5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2/5', trap: part-not-whole, feedback: 'This is the part taken away. 40% less flour leaves 60% of it, and the water shrinks in the same way.'}
+        - {value: '12/35', feedback: 'The ratio of 4 to 7 was multiplied in too. Both batches already have that ratio, so it does not change the factor.'}
+        - {value: '5/3', trap: wrong-way, feedback: 'This is the usual batch compared with the order. The order uses less water, so the number is below 1.'}
+    explanation:
+      - type: paragraph
+        text: 'The ratio stays, so water is multiplied by the same number as flour. 40% less flour leaves 60%:'
+      - {type: math-display, tex: '1 - 0.4 = 0.6'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s07'}

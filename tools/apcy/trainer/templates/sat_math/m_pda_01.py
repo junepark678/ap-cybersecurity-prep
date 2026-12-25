@@ -1643,11 +1643,11 @@ def _seed(q) -> str:
 
 def _kept(q) -> Fraction:
     """s07: the water that keeps the ratio, for two sizes of the usual batch."""
-    flour, water, times = map(
+    flour, water, less = map(
         int,
         _match(
             r"A bakery keeps the ratio of flour to water in its dough at N to N, by weight\. For "
-            r"one order it uses N times as much flour as in its usual batch\.",
+            r"one order it uses N% less flour than in its usual batch\.",
             q.stem[0]["text"],
         ).groups(),
     )
@@ -1657,9 +1657,9 @@ def _kept(q) -> Fraction:
     )
     found = set()
     for usual in (10, 35):
-        water_before = Fraction(usual * water, flour)
-        water_after = Fraction(times * usual * water, flour)
-        found.add(water_after / water_before)
+        before = Fraction(usual * water, flour)
+        after = Fraction((usual - usual * Fraction(less, 100)) * water, flour)
+        found.add(after / before)
     (answer,) = found
     return answer
 

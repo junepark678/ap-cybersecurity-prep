@@ -195,3 +195,31 @@ items:
         text: 'Each side of a triangle is shorter than the other two together, so the third side is less than 7 + 12 = 19. The greatest whole number below 19 is 18.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_02:s07'}
+  - id: sat-m-gt-02-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/crossing.svg
+        sha256: 905ed7dc1ac5d6dc571b1870c9aa4dc3aba2ae79f0a140131169038fcf039063
+        alt: 'Segments AD and BC cross at point E, forming two triangles. The figure is not drawn to scale.'
+        long_description: 'Two segments, AD and BC, cross at point E. Segment AB joins their upper ends and segment CD joins their lower ends, so there are two triangles that meet only at E. AE is labeled 4 and BE is labeled 6.'
+      - type: paragraph
+        text: 'In the figure, segments \(AD\) and \(BC\) intersect at \(E\). Which additional information is enough to prove that triangle \(AEB\) is similar to triangle \(DEC\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(DE = 8\) and \(CE = 12\)'}], feedback: 'DE is twice AE and CE is twice BE, and the angles between those sides are opposite angles, so they are equal.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: '\(DE = 6\) and \(CE = 8\)'}], trap: scale-misused, feedback: 'Each side is 2 longer than its partner. Similar triangles need one ratio, and 6 to 4 is not 8 to 6.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: '\(AB = 5\) and \(CD = 10\)'}], feedback: 'AB and CD are across from the angle at E. That compares one pair of sides only, and the angle is not between them and another matched pair.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '\(CE = 12\) and \(CD = 10\)'}], feedback: 'CE can be compared with BE, but nothing says how long DE is. The angle at E needs both sides beside it.'}
+    explanation:
+      - type: paragraph
+        text: 'The angles at E are opposite angles, so they are equal. That leaves the two sides beside them: DE must be to AE as CE is to BE.'
+      - {type: math-display, tex: '\frac{8}{4} = \frac{12}{6} = 2'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s08'}
