@@ -31,7 +31,7 @@ export const asciiJson = (value: unknown): string =>
   JSON.stringify(value).replace(/[\u007f-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
 const counts = (n: unknown): boolean => Number.isInteger(n) && (n as number) >= 1;
-const isNewer = (line: Line): boolean => line.v > 1 || !TYPES.has(line.type);
+export const isNewer = (line: Line): boolean => line.v > 1 || !TYPES.has(line.type);
 
 /** The line without its `\n`, or null when it cannot be read. */
 function readLine(raw: string): Line | null {
