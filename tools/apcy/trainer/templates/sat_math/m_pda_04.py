@@ -1330,11 +1330,16 @@ def _sales(q) -> Fraction:
     return (start + slope * (second - since)) * 1000 - (start + slope * (first - since)) * 1000
 
 
-def _cloud(points: int, line: bool = True) -> str:
+def _axes(x: str, y: str) -> str:
+    """How the description of a graph names its two axes."""
+    return f"Horizontal axis: {x}. Vertical axis: {y}. "
+
+
+def _cloud(points: int, x: str, y: str, line: bool = True) -> str:
     """The description of a scatterplot of so many points, with or without its line."""
     listed = ", ".join(["(#, #)"] * (points - 1)) + " and (#, #)"
     drawn_line = " The dashed line passes through (#, #) and (#, #)." if line else ""
-    return f"The points are {listed}.{drawn_line}"
+    return _axes(x, y) + f"The points are {listed}.{drawn_line}"
 
 
 def _two(numbers: list[Fraction]) -> list[tuple[Fraction, Fraction]]:
@@ -1361,7 +1366,7 @@ def _association(q) -> str:
     """s09: a line and a power are both fitted, and the closer one names the shape."""
     numbers = says(
         q,
-        _cloud(9, line=False),
+        _cloud(9, "Outdoor temperature (°C)", "Cups sold", line=False),
         "Which best describes the association between the temperature and the number of cups sold?",
     )
     pairs = _two(numbers)
@@ -1379,39 +1384,49 @@ def _greatest_rise(q) -> Fraction:
     """s10: each reading is taken from the next one."""
     readings = says(
         q,
-        "Temperature by time of day (7 a.m. to 5 p.m.): 7: #; 9: #; 11: #; 1: #; 3: #; 5: #.",
+        _axes("Time of day (7 a.m. to 5 p.m.)", "Temperature (°C)")
+        + "Temperature by time of day (7 a.m. to 5 p.m.): 7: #; 9: #; 11: #; 1: #; 3: #; 5: #.",
         "What was the greatest rise in temperature, in degrees Celsius, from one reading to the "
         "next?",
     )[-6:]
     return max(b - a for a, b in zip(readings, readings[1:], strict=False))
 
 
-def _candle_claim(q) -> str:
+def _soap_claim(q) -> str:
     """s11: each claim is tried against the line."""
-    numbers = says(q, _cloud(7), "Which statement does the line of best fit support?")
-    _, slope, start = _through(numbers, 7)
+    numbers = says(
+        q,
+        _cloud(6, "Days of use", "Mass of a bar (grams)"),
+        "Which statement does the line of best fit support?",
+    )
+    _, slope, start = _through(numbers, 6)
+    days = {"second": 2, "fourth": 4, "sixth": 6, "eighth": 8, "tenth": 10}
+
+    def mass(day: int) -> Fraction:
+        return start + slope * day
 
     def true(content) -> bool:
         text = plain_text(content)
-        if found := re.fullmatch(r"A candle was about (\d+) cm tall before it was lit\.", text):
-            return int(found[1]) == start
-        found = re.fullmatch(r"A candle burns down by about (\d+) cm each hour\.", text)
+        if found := re.fullmatch(
+            r"A bar that had never been used had a mass of about (\d+) grams\.", text
+        ):
+            return mass(0) == int(found[1])
+        if found := re.fullmatch(r"Each day of use takes about (\d+) grams off a bar\.", text):
+            return mass(3) - mass(4) == int(found[1])
+        if found := re.fullmatch(
+            r"After about (\d+) days of use, nothing is left of a bar\.", text
+        ):
+            return mass(int(found[1])) == 0
+        found = re.fullmatch(r"By the (\w+) day of use, a bar has lost about (\d+) grams\.", text)
         if not found:
             raise ValueError(f"unknown statement: {text!r}")
-        return int(found[1]) == -slope
+        return mass(0) - mass(days[found[1]]) == int(found[2])
 
     return _option(q, true)
 
 
-def _nearest_equation(q) -> str:
-    """s12: the option whose squared gaps to the points add to least."""
-    numbers = says(
-        q,
-        _cloud(7, line=False),
-        "Which equation best models the data, where \\(x\\) is the number of pages in hundreds "
-        "and \\(y\\) is the mass in grams?",
-    )
-    pairs = _two(numbers)
+def _closest(q, pairs) -> str:
+    """The option whose squared gaps to the points add to least."""
 
     def gap(content) -> Fraction:
         expr = mathread.read_expr(formulas(content)[0].removeprefix("y = "))
@@ -1421,6 +1436,17 @@ def _nearest_equation(q) -> str:
     if gap(ranked[0][1]) == gap(ranked[1][1]):
         raise ValueError("two equations fit alike")
     return ranked[0][0]
+
+
+def _nearest_equation(q) -> str:
+    """s12: the equation that lies nearest to the points."""
+    numbers = says(
+        q,
+        _cloud(7, "Pages (hundreds)", "Mass (grams)", line=False),
+        "Which equation best models the data, where \\(x\\) is the number of pages in hundreds "
+        "and \\(y\\) is the mass in grams?",
+    )
+    return _closest(q, _two(numbers))
 
 
 def _bounce(q) -> Fraction:
@@ -1445,9 +1471,9 @@ def _age_at(q) -> Fraction:
     """s14: the line is halved until it reaches the asked length."""
     numbers = says(
         q,
-        _cloud(7),
-        "According to the line of best fit, at what age, in years, is a fish predicted to be # "
-        "centimeters long?",
+        _cloud(7, "Age (weeks)", "Height (cm)"),
+        "According to the line of best fit, at what age, in weeks, is a sunflower predicted to be "
+        "# centimeters tall?",
     )
     _, slope, start = _through(numbers[:-1], 7)
     length = float(numbers[-1])
@@ -1458,7 +1484,7 @@ def _far(q) -> Fraction:
     """s15: the distance of every point from the line."""
     numbers = says(
         q,
-        _cloud(9),
+        _cloud(9, "Distance (km)", "Time (minutes)"),
         "For how many of the deliveries does the actual time differ from the time the line "
         "predicts by more than # minutes?",
     )
@@ -1490,7 +1516,7 @@ def _runs_out(q) -> Fraction:
     """s17: the line is followed past the window."""
     numbers = says(
         q,
-        _cloud(7),
+        _cloud(7, "Flight time (minutes)", "Battery left (percent)"),
         "If the drone keeps following the line of best fit, after how many minutes of flight is "
         "the battery predicted to reach # percent?",
     )
@@ -1502,7 +1528,7 @@ def _daily_fall(q) -> Fraction:
     """s18: the line one day later."""
     numbers = says(
         q,
-        _cloud(6),
+        _cloud(6, "Time (days)", "Depth (cm)"),
         "According to the line of best fit, by about how many centimeters does the depth fall "
         "each day?",
     )
@@ -1510,21 +1536,22 @@ def _daily_fall(q) -> Fraction:
     return (start + slope * 3) - (start + slope * 4)
 
 
-def _doubling(q) -> str:
-    """s19: the equation that takes every point."""
+def _boil_time(q) -> str:
+    """s19: the line at the asked amount, and the option nearest to it."""
     numbers = says(
         q,
-        _cloud(5, line=False),
-        "Which equation models the data, where \\(x\\) is the time in weeks and \\(y\\) is the "
-        "number of lily pads?",
+        _cloud(8, "Water (cups)", "Time to boil (seconds)"),
+        "According to the line of best fit, the predicted time to boil # cups of water, in "
+        "seconds, is closest to which of the following?",
     )
-    pairs = _two(numbers)
+    _, slope, start = _through(numbers[:-1], 8)
+    seconds = start + slope * numbers[-1]
 
-    def through(content) -> bool:
-        expr = mathread.read_expr(formulas(content)[0].removeprefix("y = "))
-        return all(expr.exact(x=x) == y for x, y in pairs)
+    def gap(content) -> Fraction:
+        return abs(Fraction(plain_text(content)) - seconds)
 
-    return _option(q, through)
+    ranked = sorted(q.options.items(), key=lambda row: gap(row[1]))
+    return ranked[0][0]
 
 
 def _sold_out(q) -> str:
@@ -1565,37 +1592,22 @@ def _largest_gap(q) -> Fraction:
     return max(abs(length - (start + each * count)) for count, length in _two(numbers[2:]))
 
 
-def _moss(q) -> str:
-    """s22: the model is run forward and each statement held against it."""
-    first, factor, months = says(
+def _oil_line(q) -> str:
+    """s22: the equation that lies nearest to the measured days."""
+    numbers = says(
         q,
-        "The function \\(A(t) = #(#)^{\\frac{t}{#}}\\) models the area, in square centimeters, "
-        "of a patch of moss \\(t\\) months after it was first measured.",
-        "Which statement describes how the model says the area changes?",
+        _cloud(8, "Outdoor temperature (°C)", "Oil used in a day (liters)"),
+        "Which equation could be the equation of the line of best fit, where \\(x\\) is the "
+        "temperature and \\(y\\) is the number of liters?",
     )
-
-    def area(t: float) -> float:
-        return float(first) * float(factor) ** (t / float(months))
-
-    def true(content) -> bool:
-        found = re.fullmatch(
-            r"It increases by (\d+)% (?:every (\d+) months|(three) times each month)\.",
-            plain_text(content),
-        )
-        if not found:
-            raise ValueError(f"unknown statement: {plain_text(content)!r}")
-        grown = 1 + int(found[1]) / 100
-        span, times = (float(found[2]), 1) if found[2] else (1.0, 3)
-        return all(abs(area(t + span) / area(t) - grown**times) < 1e-9 for t in (0.0, 1.0, 5.0))
-
-    return _option(q, true)
+    return _closest(q, _through(numbers, 8)[0])
 
 
 def _first_wrong(q) -> str:
     """s23: each step is held against the figure and the steps before."""
     numbers = says(
         q,
-        _cloud(6),
+        _cloud(6, "Days with rain", "Umbrellas sold"),
         "A student predicts the sales for a month with # days of rain from the line of best fit.",
         "Step 1: The line rises by # umbrellas for each day with rain.",
         "Step 2: The line starts at # umbrellas for # days with rain.",
@@ -1666,16 +1678,21 @@ def _undone(q) -> Fraction:
 
 
 def _factor_read(q) -> Fraction:
-    """s27: the factor that, used over the hours between the two points, gives the second."""
-    x0, y0, x1, y1 = says(
+    """s27: the factor that, used over the days between two points, gives the second; the third
+    point has to agree."""
+    x0, y0, x1, y1, x2, y2 = says(
         q,
-        "The horizontal axis runs from -1 to 5 and the vertical axis from -1 to 10. A curve "
-        "starts at (#, #), passes through (#, #) and keeps falling above the horizontal axis.",
-        "The amount is multiplied by the same number \\(b\\) each hour. What is the value of "
-        "\\(b\\)?",
+        _axes("time in days", "mass in grams")
+        + "The horizontal axis runs from 0 to 5 and the vertical axis from 0 to 10. A curve "
+        "starts at (#, #), passes through (#, #) and (#, #), and keeps falling above the "
+        "horizontal axis.",
+        "The mass is multiplied by the same number \\(b\\) each day. What is the value of \\(b\\)?",
     )
-    hours = float(x1 - x0)
-    return exact(walk(lambda b: float(y0) * b**hours - float(y1), 0.0, 100.0))
+    days = float(x2 - x0)
+    factor = exact(walk(lambda b: float(y0) * b**days - float(y2), 0.0, 100.0))
+    if y0 * factor ** int(x1 - x0) != y1:
+        raise ValueError("the points are not on one curve of this kind")
+    return factor
 
 
 COUNTS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
@@ -1685,7 +1702,7 @@ def _tree_claim(q) -> str:
     """s28: each claim is read against the points and the line."""
     numbers = says(
         q,
-        "Age is in decades and trunk width in centimeters. " + _cloud(6),
+        _cloud(6, "Age (decades)", "Trunk width (cm)"),
         "Which statement is true according to the graph?",
     )
     trees, slope, start = _through(numbers, 6)
@@ -1715,6 +1732,53 @@ def _tree_claim(q) -> str:
     return _option(q, true)
 
 
+def _levels_off(q) -> str:
+    """s32: k + a·b^x is fitted to the points, b by search and k and a by least squares."""
+    numbers = says(
+        q,
+        _cloud(7, "Time (tens of minutes)", "Temperature (°C)", line=False),
+        "The data can be modeled by \\(y = k + a \\cdot b^x\\), where \\(a\\), \\(b\\) and "
+        "\\(k\\) are constants and \\(b\\) is positive. Which of the following must be true?",
+    )
+    pairs = _two(numbers)
+
+    def fit(b: float) -> tuple[float, float, float]:
+        moved = [(b ** float(x), y) for x, y in pairs]
+        a, k = _least_squares(moved)
+        return sum((float(y) - k - a * u) ** 2 for u, y in moved), a, k
+
+    tries = [i / 100 for i in range(5, 400) if i != 100]
+    b = min(tries, key=lambda value: fit(value)[0])
+    _, a, k = fit(b)
+    found = {"a": a, "b": b, "k": k}
+
+    def true(content) -> bool:
+        name, sign, bound = formulas(content)[0].split()
+        if sign not in ("<", ">"):
+            raise ValueError(f"unknown claim: {sign!r}")
+        return found[name] < float(bound) if sign == "<" else found[name] > float(bound)
+
+    return _option(q, true)
+
+
+def _lichen_growth(q) -> Fraction:
+    """s33: the line's growth is added up year by year."""
+    slope, start, first, last = says(
+        q,
+        "A line of best fit for the width \\(y\\), in millimeters, of a patch of lichen \\(x\\) "
+        "years after a rock is exposed has equation \\(y = #x + #\\).",
+        "According to this equation, by how many millimeters is the width predicted to grow from "
+        "year # to year #?",
+    )
+    return sum(
+        (
+            (start + slope * (year + 1)) - (start + slope * year)
+            for year in range(int(first), int(last))
+        ),
+        Fraction(0),
+    )
+
+
 def _overtakes(q) -> Fraction:
     """s29: both games are run forward week by week."""
     numbers = says(
@@ -1740,7 +1804,9 @@ def _overtakes(q) -> Fraction:
 def _curved(q) -> str:
     """s30: the shape of the points decides, not the line."""
     numbers = says(
-        q, _cloud(9), "Which statement best describes how well the line models the data?"
+        q,
+        _cloud(9, "Speed (tens of km/h)", "Distance per liter (km)"),
+        "Which statement best describes how well the line models the data?",
     )
     points, _, _ = _through(numbers, 9)
     values = [y for _, y in sorted(points)]
@@ -1769,7 +1835,7 @@ def _percent_more(q) -> Fraction:
     """s31: the line at both counts, and the second as parts of the first."""
     numbers = says(
         q,
-        _cloud(6),
+        _cloud(6, "Number of panels", "Energy (kilowatt-hours)"),
         "According to the line of best fit, by what percent is the predicted energy for # panels "
         "greater than for # panels?",
     )
@@ -1789,7 +1855,7 @@ CHECKS = {
     "s08": _sales,
     "s09": _association,
     "s10": _greatest_rise,
-    "s11": _candle_claim,
+    "s11": _soap_claim,
     "s12": _nearest_equation,
     "s13": _bounce,
     "s14": _age_at,
@@ -1797,10 +1863,10 @@ CHECKS = {
     "s16": _copied_wrong,
     "s17": _runs_out,
     "s18": _daily_fall,
-    "s19": _doubling,
+    "s19": _boil_time,
     "s20": _sold_out,
     "s21": _largest_gap,
-    "s22": _moss,
+    "s22": _oil_line,
     "s23": _first_wrong,
     "s24": _cooling,
     "s25": _nearer,
@@ -1810,6 +1876,8 @@ CHECKS = {
     "s29": _overtakes,
     "s30": _curved,
     "s31": _percent_more,
+    "s32": _levels_off,
+    "s33": _lichen_growth,
 }
 
 TEMPLATES = [

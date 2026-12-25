@@ -215,7 +215,7 @@ items:
       src: figures/cider.svg
       sha256: f27cc57d69d079a33bc741f1dcc887f7afa811e4f3b8831ebb5d9252a6ed07f6
       alt: Scatterplot of the cups of hot cider sold against the outdoor temperature.
-      long_description: The points are (2, 70), (4, 60), (6, 60), (8, 50), (10, 40), (12, 40), (14, 30), (16, 20) and (18, 10).
+      long_description: 'Horizontal axis: Outdoor temperature (°C). Vertical axis: Cups sold. The points are (2, 70), (4, 60), (6, 60), (8, 50), (10, 40), (12, 40), (14, 30), (16, 20) and (18, 10).'
     - type: paragraph
       text: Which best describes the association between the temperature and the number of cups sold?
     answer:
@@ -270,7 +270,7 @@ items:
       src: figures/greenhouse.svg
       sha256: bcc5768010c3eb23fe4f8c734b9894f1547b8b85e350b5ce627f42a02886783c
       alt: Line graph of the temperature in a greenhouse at six times of one day.
-      long_description: 'Temperature by time of day (7 a.m. to 5 p.m.): 7: 12; 9: 16; 11: 24; 1: 30; 3: 28; 5: 18.'
+      long_description: 'Horizontal axis: Time of day (7 a.m. to 5 p.m.). Vertical axis: Temperature (°C). Temperature by time of day (7 a.m. to 5 p.m.): 7: 12; 9: 16; 11: 24; 1: 30; 3: 28; 5: 18.'
     - type: paragraph
       text: What was the greatest rise in temperature, in degrees Celsius, from one reading to the next?
     answer:
@@ -308,10 +308,10 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/candles.svg
-      sha256: ec37967b1f7f0b8dd398b5f658f0f659f2a882999a14a70f5a8a99b4ab24e36b
-      alt: Scatterplot of the height of several candles against how long each has burned, with a line of best fit.
-      long_description: The points are (1, 22), (2, 22), (3, 16), (4, 18), (5, 14), (6, 12) and (7, 10). The dashed line passes through (1, 22) and (8, 8).
+      src: figures/soap.svg
+      sha256: a45b5a274346cd7948f0c622dfe0b6670f1049865b4efd8b17f95bd2835b1948
+      alt: Scatterplot of the mass of bars of soap against the days they have been used, with a line of best fit.
+      long_description: 'Horizontal axis: Days of use. Vertical axis: Mass of a bar (grams). The points are (2, 90), (4, 70), (6, 80), (8, 60), (10, 40) and (12, 40). The dashed line passes through (2, 90) and (14, 30).'
     - type: paragraph
       text: Which statement does the line of best fit support?
     answer:
@@ -322,30 +322,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: A candle was about 24 cm tall before it was lit.
-        feedback: At 0 hours the line is at 24.
+          text: A bar that had never been used had a mass of about 100 grams.
+        feedback: At 0 days of use the line is at 100.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: A candle was about 22 cm tall before it was lit.
-        feedback: 22 is the height of a candle after 1 hour. At 0 hours the line is higher.
+          text: Each day of use takes about 10 grams off a bar.
+        trap: per-step
+        feedback: 10 grams is the fall from one mark on the day axis to the next, which is 2 days.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: A candle burns down by about 4 cm each hour.
-        trap: per-step
-        feedback: 4 is the drop over 2 hours. In one hour the line falls 2.
+          text: After about 12 days of use, nothing is left of a bar.
+        feedback: 12 days is where the points end. The line is still at 40 grams there.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: A candle burns down by about 22 cm each hour.
-        feedback: 22 is the height of the candle that burned for 1 hour, not a change in one hour.
+          text: By the sixth day of use, a bar has lost about 20 grams.
+        feedback: This counts the loss from 90, the first point. The line starts at 100 and is at 70 on day 6.
     explanation:
     - type: paragraph
-      text: The line starts at 24 and falls 2 cm in each hour, so a new candle was about 24 cm tall.
+      text: The line starts at 100 grams and falls 5 grams a day, so a bar that had not been used was about 100 grams.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -365,7 +365,7 @@ items:
       src: figures/paperbacks.svg
       sha256: 14481ce03bffb3a149fac0a1b7fc04a3a2f3a278423ad0c3d852000beb4f5ace
       alt: Scatterplot of the mass of paperback books against their number of pages.
-      long_description: The points are (1, 150), (2, 200), (3, 200), (4, 300), (5, 350), (6, 450) and (7, 450).
+      long_description: 'Horizontal axis: Pages (hundreds). Vertical axis: Mass (grams). The points are (1, 150), (2, 200), (3, 200), (4, 300), (5, 350), (6, 450) and (7, 450).'
     - type: paragraph
       text: Which equation best models the data, where \(x\) is the number of pages in hundreds and \(y\) is the mass in grams?
     answer:
@@ -382,22 +382,23 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: y = 0.5x + 150
-        trap: per-step
-        feedback: Here x counts hundreds of pages, so each unit adds about 50 grams, not half a gram. 150 grams is the first book, not the start.
+          tex: y = 50x
+        trap: start-and-rate
+        feedback: 'This leaves out the start: it gives 50 grams for the first book, which has a mass of 150.'
       - id: c
-        correct: false
-        content:
-        - type: math-inline
-          tex: y = 50x + 150
-        feedback: 150 grams is the mass of the first book, which already has 100 pages.
-      - id: d
         correct: false
         content:
         - type: math-inline
           tex: y = 0.5x + 100
         trap: per-step
-        feedback: This adds half a gram for each unit of x, but one unit of x is 100 pages.
+        feedback: Here x counts hundreds of pages, so each unit adds about 50 grams, not half a gram.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 0.5x
+        trap: per-step
+        feedback: This adds half a gram for each hundred pages and leaves out the start.
     explanation:
     - type: paragraph
       text: From 100 to 700 pages the mass rises by about 300 grams, or 50 grams for each hundred pages. Going back one hundred pages from the first book gives about 100 grams at 0.
@@ -469,12 +470,12 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/fish.svg
-      sha256: aefd7b60f0cff161c217aab91cbbb6aeb3741ce25a7528e065d53f931da5a043
-      alt: Scatterplot of the length of fish against their age, with a line of best fit.
-      long_description: The points are (1, 10), (2, 25), (3, 25), (4, 35), (5, 45), (6, 50) and (7, 60). The dashed line passes through (2, 20) and (7, 60).
+      src: figures/sunflowers.svg
+      sha256: 446d7a2a505e9457464d9c9fd483f95a03598c9e7cd7235f6d5e544abab50125
+      alt: Scatterplot of the height of sunflowers against their age, with a line of best fit.
+      long_description: 'Horizontal axis: Age (weeks). Vertical axis: Height (cm). The points are (1, 10), (2, 25), (3, 25), (4, 35), (5, 45), (6, 50) and (7, 60). The dashed line passes through (2, 20) and (7, 60).'
     - type: paragraph
-      text: According to the line of best fit, at what age, in years, is a fish predicted to be 40 centimeters long?
+      text: According to the line of best fit, at what age, in weeks, is a sunflower predicted to be 40 centimeters tall?
     answer:
       kind: numeric
       accept:
@@ -486,12 +487,12 @@ items:
       near:
       - value: '5'
         trap: start-and-rate
-        feedback: This divides 40 by the 8 centimeters of a year and forgets that the line starts above 0.
+        feedback: This divides 40 by the 8 centimeters of a week and forgets that the line starts above 0.
       - value: '324'
-        feedback: This is the length the line gives at 40 years. Here 40 is a length, and the age is asked.
+        feedback: This is the height the line gives at 40 weeks. Here 40 is a height, and the age is asked.
     explanation:
     - type: paragraph
-      text: Go across from 40 to the dashed line and then down. It meets the line halfway between 4 and 5 years.
+      text: Go across from 40 to the dashed line and then down. It meets the line halfway between 4 and 5 weeks.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -509,9 +510,9 @@ items:
     stem:
     - type: figure
       src: figures/deliveries.svg
-      sha256: fc14ee90f1f2e5e5cb1bfd8f72e07b1f966b1759e462b6c13ce572e76a9d9006
+      sha256: 21f162b449146d9e02226e2b505bc1b93b11197356a840c90c7cb84b3fbb7c2f
       alt: Scatterplot of delivery time against distance, with a line of best fit.
-      long_description: The points are (0, 20), (1, 12), (2, 20), (3, 28), (4, 16), (5, 28), (6, 40), (7, 32) and (8, 32). The dashed line passes through (1, 12) and (8, 40).
+      long_description: 'Horizontal axis: Distance (km). Vertical axis: Time (minutes). The points are (1, 20), (2, 12), (3, 20), (4, 28), (5, 16), (6, 28), (7, 40), (8, 32) and (9, 32). The dashed line passes through (1, 8) and (9, 40).'
     - type: paragraph
       text: For how many of the deliveries does the actual time differ from the time the line predicts by more than 4 minutes?
     answer:
@@ -528,7 +529,7 @@ items:
         feedback: This counts the far points above the line only. A point far below it differs too.
     explanation:
     - type: paragraph
-      text: The points at 0, 3 and 6 kilometers are far above the line, by 12, 8 and 8 minutes, and those at 4 and 8 kilometers are 8 minutes below. No other point is more than 4 minutes away, so there are 5.
+      text: The points at 1, 4 and 7 kilometers are far above the line, by 12, 8 and 8 minutes, and those at 5 and 9 kilometers are 8 minutes below. No other point is more than 4 minutes away, so there are 5.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -599,7 +600,7 @@ items:
       src: figures/drone.svg
       sha256: 03480ffe78fc092e0b4d9328c56438c8f55f066e89f9b6f03689c79ee186a13a
       alt: Scatterplot of the battery left in a drone against flight time, with a line of best fit.
-      long_description: The points are (2, 90), (4, 80), (6, 80), (8, 70), (10, 60), (12, 50) and (14, 50). The dashed line passes through (10, 60) and (20, 20).
+      long_description: 'Horizontal axis: Flight time (minutes). Vertical axis: Battery left (percent). The points are (2, 90), (4, 80), (6, 80), (8, 70), (10, 60), (12, 50) and (14, 50). The dashed line passes through (10, 60) and (20, 20).'
     - type: paragraph
       text: If the drone keeps following the line of best fit, after how many minutes of flight is the battery predicted to reach 0 percent?
     answer:
@@ -638,7 +639,7 @@ items:
       src: figures/snowpack.svg
       sha256: f66ffc1025fa5435a96796968f61572ba3b14ac8ed47c4abd501352403420970
       alt: Scatterplot of snow depth against time, with a line of best fit.
-      long_description: The points are (2, 90), (4, 70), (6, 60), (8, 40), (10, 30) and (12, 20). The dashed line passes through (2, 86) and (10, 30).
+      long_description: 'Horizontal axis: Time (days). Vertical axis: Depth (cm). The points are (2, 90), (4, 70), (6, 60), (8, 40), (10, 30) and (12, 20). The dashed line passes through (2, 86) and (10, 30).'
     - type: paragraph
       text: According to the line of best fit, by about how many centimeters does the depth fall each day?
     answer:
@@ -671,53 +672,53 @@ items:
       hook: sat_math.m_pda_04:s18
   - id: sat-m-pda-04-s19
     rev: 1
-    difficulty: medium
-    est_seconds: 70
+    difficulty: easy
+    est_seconds: 50
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: figure
-      src: figures/lilies.svg
-      sha256: 3dd9ee6a7e404b8c15ac9eac05fa1aa4ccba2d41bfcedae1d92d6187f09b5eb7
-      alt: Scatterplot of the number of lily pads on a pond against time.
-      long_description: The points are (0, 10), (1, 20), (2, 40), (3, 80) and (4, 160).
+      src: figures/kettle.svg
+      sha256: 14dc0358f1e05b631803d1e9d9659c43b0c40ff94a1273b615d0596067f4f523
+      alt: Scatterplot of the time a kettle takes to boil against the amount of water, with a line of best fit.
+      long_description: 'Horizontal axis: Water (cups). Vertical axis: Time to boil (seconds). The points are (1, 80), (2, 100), (3, 160), (4, 180), (5, 280), (6, 260), (7, 300) and (8, 360). The dashed line passes through (1, 70) and (8, 350).'
     - type: paragraph
-      text: Which equation models the data, where \(x\) is the time in weeks and \(y\) is the number of lily pads?
+      text: According to the line of best fit, the predicted time to boil 5 cups of water, in seconds, is closest to which of the following?
     answer:
       kind: choice
-      order: shuffle
+      order: fixed
       options:
       - id: a
         correct: true
         content:
-        - type: math-inline
-          tex: y = 10(2)^x
-        feedback: There are 10 pads at the start, and the number doubles each week.
+        - type: paragraph
+          text: '230'
+        feedback: Above 5 cups the line is halfway between 220 and 240.
       - id: b
         correct: false
         content:
-        - type: math-inline
-          tex: y = 10 + 10x
-        trap: kind-mixed
-        feedback: 'This fits weeks 0 and 1 only. After that the gaps grow: 20, 40 and then 80.'
+        - type: paragraph
+          text: '200'
+        trap: start-and-rate
+        feedback: This is 5 times the 40 seconds that each cup adds. The line does not start at 0.
       - id: c
         correct: false
         content:
-        - type: math-inline
-          tex: y = 2(10)^x
-        trap: start-and-rate
-        feedback: 'The start and the factor are exchanged: this gives 2 pads at week 0.'
+        - type: paragraph
+          text: '280'
+        feedback: This is the measured point at 5 cups. The question asks for the line.
       - id: d
         correct: false
         content:
-        - type: math-inline
-          tex: y = 10x^2 + 10
-        feedback: This also fits weeks 0 and 1, but at week 2 it gives 50 and the graph shows 40.
+        - type: paragraph
+          text: '350'
+        trap: start-and-rate
+        feedback: This is 5 times 70, the time for 1 cup, which counts the starting 30 seconds five times.
     explanation:
     - type: paragraph
-      text: At week 0 there are 10 pads, and each week has twice as many as the week before.
+      text: Go up from 5 cups to the dashed line, not to the point. The line is at about 230 seconds there.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -831,16 +832,19 @@ items:
   - id: sat-m-pda-04-s22
     rev: 1
     difficulty: medium
-    est_seconds: 70
+    est_seconds: 75
     tags:
       lo: []
       code: null
     passage: null
     stem:
+    - type: figure
+      src: figures/heating.svg
+      sha256: 94d6d0daa4a6fe28f49d271db90586bfb22d7446190ef0eba8955583ddb2fd26
+      alt: Scatterplot of the heating oil a house uses in a day against the outdoor temperature, with a line of best fit.
+      long_description: 'Horizontal axis: Outdoor temperature (°C). Vertical axis: Oil used in a day (liters). The points are (2, 35), (4, 35), (6, 25), (8, 25), (10, 20), (12, 15), (14, 15) and (16, 5). The dashed line passes through (2, 36) and (10, 20).'
     - type: paragraph
-      text: The function \(A(t) = 40(1.5)^{\frac{t}{3}}\) models the area, in square centimeters, of a patch of moss \(t\) months after it was first measured.
-    - type: paragraph
-      text: Which statement describes how the model says the area changes?
+      text: Which equation could be the equation of the line of best fit, where \(x\) is the temperature and \(y\) is the number of liters?
     answer:
       kind: choice
       order: shuffle
@@ -848,32 +852,33 @@ items:
       - id: a
         correct: true
         content:
-        - type: paragraph
-          text: It increases by 50% every 3 months.
-        feedback: The exponent goes up by 1 each 3 months, and each time the area is multiplied by 1.5.
+        - type: math-inline
+          tex: y = -2x + 40
+        feedback: The line starts at 40 and falls 4 liters for each 2 degrees.
       - id: b
         correct: false
         content:
-        - type: paragraph
-          text: It increases by 150% every 3 months.
-        feedback: A factor of 1.5 keeps the area and adds half of it, so the increase is 50 percent.
+        - type: math-inline
+          tex: y = -4x + 40
+        trap: per-step
+        feedback: 4 liters is the fall from one mark to the next, which is 2 degrees.
       - id: c
         correct: false
         content:
-        - type: paragraph
-          text: It increases by 50% three times each month.
+        - type: math-inline
+          tex: y = -4x + 10
         trap: per-step
-        feedback: 'The exponent is t over 3, not 3t: one change takes 3 months.'
+        feedback: This takes the fall over 2 degrees for the fall over 1, and starts at the low end of the line.
       - id: d
         correct: false
         content:
-        - type: paragraph
-          text: It increases by 150% three times each month.
-        trap: per-step
-        feedback: One change takes 3 months, and a factor of 1.5 is an increase of 50 percent.
+        - type: math-inline
+          tex: y = 2x + 10
+        trap: direction
+        feedback: This line rises. Less oil is used as it gets warmer.
     explanation:
     - type: paragraph
-      text: When \(t\) grows by 3, the exponent grows by 1 and the area is multiplied by 1.5, an increase of 50%.
+      text: At 0 degrees the line is at 40. It falls to 20 at 10 degrees, which is 2 liters for each degree.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -893,7 +898,7 @@ items:
       src: figures/umbrellas.svg
       sha256: f79a1aa2a96ffa4fe52006f19c7d4fa1671d95255c19d83d8f9d3e502bacb842
       alt: Scatterplot of umbrellas sold in a month against days with rain, with a line of best fit.
-      long_description: The points are (2, 30), (4, 50), (6, 40), (8, 60), (10, 70) and (12, 80). The dashed line passes through (2, 30) and (12, 80).
+      long_description: 'Horizontal axis: Days with rain. Vertical axis: Umbrellas sold. The points are (2, 30), (4, 50), (6, 40), (8, 60), (10, 70) and (12, 80). The dashed line passes through (2, 30) and (12, 80).'
     - type: paragraph
       text: A student predicts the sales for a month with 12 days of rain from the line of best fit.
     - type: paragraph
@@ -1093,13 +1098,13 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/medicine.svg
-      sha256: 5a502c50490c4b1b35bec55e1895c74cb1d8185219c504cca326536d8e9a35df
+      src: figures/radioactive.svg
+      sha256: 298bdb62347a58b884134d611696a2eaa8530a15221c9868f198afe50f089392
       alt: A curve that starts on the vertical axis and falls toward the horizontal axis.
-      long_description: The horizontal axis runs from -1 to 5 and the vertical axis from -1 to 10. A curve starts at (0, 9), passes through (2, 4) and keeps falling above the horizontal axis.
-      caption: The amount y of a medicine, in milligrams, in a sample x hours after a test starts.
+      long_description: 'Horizontal axis: time in days. Vertical axis: mass in grams. The horizontal axis runs from 0 to 5 and the vertical axis from 0 to 10. A curve starts at (0, 9), passes through (1, 6) and (2, 4), and keeps falling above the horizontal axis.'
+      caption: The mass y, in grams, of a radioactive sample x days after it is first weighed.
     - type: paragraph
-      text: The amount is multiplied by the same number \(b\) each hour. What is the value of \(b\)?
+      text: The mass is multiplied by the same number \(b\) each day. What is the value of \(b\)?
     answer:
       kind: numeric
       accept:
@@ -1109,19 +1114,19 @@ items:
       unit: null
       near:
       - value: 1/3
-        feedback: This is the part that is lost in an hour, 3 of 9. The factor is the part that stays, 6 of 9.
+        feedback: This is the part that is lost in a day, 3 of 9. The factor is the part that stays, 6 of 9.
       - value: 4/9
         trap: per-step
-        feedback: This is the factor over 2 hours, from 9 to 4. One hour takes the number that gives 4/9 when used twice.
+        feedback: This is the factor over 2 days, from 9 to 4. One day takes the number that gives 4/9 when used twice.
       - value: 5/2
         trap: kind-mixed
-        feedback: This shares the drop of 5 milligrams over 2 hours. The amount is multiplied each hour, not reduced by a fixed number.
+        feedback: This shares the drop of 5 grams over 2 days. The mass is multiplied each day, not reduced by a fixed number.
       - value: 3/2
         trap: direction
-        feedback: A factor above 1 makes the amount grow. The curve falls.
+        feedback: A factor above 1 makes the mass grow. The curve falls.
     explanation:
     - type: paragraph
-      text: 'The curve passes through (0, 9) and (1, 6), so in one hour the amount is multiplied by'
+      text: The curve passes through (0, 9) and (1, 6), so in one day the mass is multiplied by
     - type: math-display
       tex: b = \frac{6}{9} = \frac{2}{3}
     - type: paragraph
@@ -1145,7 +1150,7 @@ items:
       src: figures/trees.svg
       sha256: d1efba746d3b10a8de7b5752f6cc00e0f297c5c27c71003fcfe490bd80ddba31
       alt: Scatterplot of the trunk width of six trees against their age, with a line of best fit.
-      long_description: Age is in decades and trunk width in centimeters. The points are (1, 15), (2, 10), (3, 20), (4, 20), (5, 35) and (6, 30). The dashed line passes through (1, 10) and (6, 35).
+      long_description: 'Horizontal axis: Age (decades). Vertical axis: Trunk width (cm). The points are (1, 15), (2, 10), (3, 20), (4, 20), (5, 35) and (6, 30). The dashed line passes through (1, 10) and (6, 35).'
     - type: paragraph
       text: Which statement is true according to the graph?
     answer:
@@ -1253,7 +1258,7 @@ items:
       src: figures/mileage.svg
       sha256: 0c6d6f457785af426103087e3675680e0f073b3372cc3e506bd4b4acb7e39c5e
       alt: Scatterplot of the distance per liter of fuel against speed, with a line.
-      long_description: The points are (2, 10), (3, 14), (4, 16), (5, 18), (6, 18), (7, 16), (8, 14), (9, 12) and (10, 8). The dashed line passes through (2, 14) and (10, 14).
+      long_description: 'Horizontal axis: Speed (tens of km/h). Vertical axis: Distance per liter (km). The points are (2, 10), (3, 14), (4, 16), (5, 18), (6, 18), (7, 16), (8, 14), (9, 12) and (10, 8). The dashed line passes through (2, 14) and (10, 14).'
     - type: paragraph
       text: Which statement best describes how well the line models the data?
     answer:
@@ -1306,7 +1311,7 @@ items:
       src: figures/panels.svg
       sha256: 45296d05b7ff5510d76288bc6f1a6f762d0bfe214f94917543f696c1d14f5ee1
       alt: Scatterplot of the energy made by solar panel systems against the number of panels, with a line of best fit.
-      long_description: The points are (2, 15), (4, 25), (6, 20), (8, 30), (10, 35) and (12, 40). The dashed line passes through (2, 15) and (12, 40).
+      long_description: 'Horizontal axis: Number of panels. Vertical axis: Energy (kilowatt-hours). The points are (2, 15), (4, 25), (6, 20), (8, 30), (10, 35) and (12, 40). The dashed line passes through (2, 15) and (12, 40).'
     - type: paragraph
       text: According to the line of best fit, by what percent is the predicted energy for 10 panels greater than for 4 panels?
     answer:
@@ -1334,3 +1339,98 @@ items:
     check:
       kind: machine
       hook: sat_math.m_pda_04:s31
+  - id: sat-m-pda-04-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/milk.svg
+      sha256: 0748e7bd48d84d80c13ca42c811e6356518841362e3ff964e0874340f959373e
+      alt: Scatterplot of the temperature of a glass of milk at seven times.
+      long_description: 'Horizontal axis: Time (tens of minutes). Vertical axis: Temperature (°C). The points are (0, 4), (1, 12), (2, 18), (3, 20), (4, 20), (5, 22) and (6, 22).'
+    - type: paragraph
+      text: The data can be modeled by \(y = k + a \cdot b^x\), where \(a\), \(b\) and \(k\) are constants and \(b\) is positive. Which of the following must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: a < 0
+        feedback: The temperature is k plus a term that dies away. The milk starts below the level it approaches, so that term is below 0.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: b > 1
+        trap: direction
+        feedback: 'The temperatures rise, but by less each time: the term added to k shrinks, so b is between 0 and 1.'
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: k < 10
+        feedback: k is the level the points approach, about 22. The 4 at the start is k plus a.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: a > 10
+        trap: direction
+        feedback: '18 is the whole rise, but a is what is added to k at the start: 4 − 22 is below 0.'
+    explanation:
+    - type: paragraph
+      text: The points level off near 22, so the term \(a \cdot b^x\) goes toward 0. That needs \(0 < b < 1\). At \(x = 0\) the value is \(k + a = 4\), well below \(k\), so \(a\) is negative.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s32
+  - id: sat-m-pda-04-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A line of best fit for the width \(y\), in millimeters, of a patch of lichen \(x\) years after a rock is exposed has equation \(y = 1.8x + 6.4\).
+    - type: paragraph
+      text: According to this equation, by how many millimeters is the width predicted to grow from year 25 to year 40?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1.8'
+        trap: per-step
+        feedback: This is the growth in one year. From year 25 to year 40 is 15 years.
+      - value: '33.4'
+        trap: start-and-rate
+        feedback: This adds the 6.4 to the growth. A difference of two predictions does not keep the starting value.
+      - value: '78.4'
+        feedback: This is the width at year 40, not the growth since year 25.
+    explanation:
+    - type: paragraph
+      text: 'Each year adds 1.8 millimeters, and there are 15 years:'
+    - type: math-display
+      tex: 1.8 \cdot 15 = 27
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_pda_04:s33

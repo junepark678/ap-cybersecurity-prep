@@ -1,9 +1,9 @@
 schema_version: 1
-id: fish
+id: sunflowers
 kind: scatterplot
-title: Age and length of fish in a pond
-x_label: Age (years)
-y_label: Length (cm)
+title: Age and height of sunflowers
+x_label: Age (weeks)
+y_label: Height (cm)
 x:
   min: 0
   max: 7

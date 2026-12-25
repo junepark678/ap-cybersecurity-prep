@@ -6,32 +6,33 @@ x_label: Distance (km)
 y_label: Time (minutes)
 x:
   min: 0
-  max: 8
+  max: 9
   step: 1
 y:
   min: 0
   max: 44
   step: 4
 points:
-- x: 0
-  y: 20
 - x: 1
-  y: 12
-- x: 2
   y: 20
+- x: 2
+  y: 12
 - x: 3
-  y: 28
+  y: 20
 - x: 4
-  y: 16
-- x: 5
   y: 28
+- x: 5
+  y: 16
 - x: 6
-  y: 40
+  y: 28
 - x: 7
-  y: 32
+  y: 40
 - x: 8
   y: 32
+- x: 9
+  y: 32
 scale: 7
+x_scale: 36
 line:
   slope: 4
-  intercept: 8
+  intercept: 4

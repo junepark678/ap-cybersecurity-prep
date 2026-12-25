@@ -119,35 +119,39 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: The function P(t) = 5 · 3^(t/8) models a number of fish t months after a pond is stocked. After how many months does the model give 135 fish?
+    text: A line of best fit for the mass of tortoises of different ages passes through (2, 14) and (10, 46), where the first number is the age in years and the second is the mass in kilograms. One measured tortoise gives the point (6, 36). By what percent is its mass greater than the mass the line predicts for its age?
   - type: paragraph
-    text: 1. 24
+    text: 1. 20%
   - type: paragraph
-    text: 2. 9
+    text: 2. 6%
   - type: paragraph
-    text: 3. 27
+    text: 3. 16.7%
   - type: paragraph
-    text: 4. 216
+    text: 4. 120%
   steps:
   - do:
     - type: paragraph
-      text: 'Take the start off first: 135 ÷ 5 = 27, and 27 = 3^3. So t/8 = 3 and t = 24, choice 1.'
-    why: The exponent counts the triplings, and each takes 8 months.
+      text: The line rises 32 kilograms in 8 years, 4 a year, so at 6 years it predicts 14 + 4 · 4 = 30 kilograms.
+    why: The prediction comes from the line, not from the measured point.
   - do:
     - type: paragraph
-      text: Rule out 9. It divides 27 by 3, but the threes are multiplied, not added.
-    why: 3 · 3 · 3 is 27, so there are three triplings.
+      text: 'The measured 36 is 6 more than 30, and 6 ÷ 30 = 0.2: 20%, choice 1.'
+    why: A percent greater than a prediction is taken of the prediction.
   - do:
     - type: paragraph
-      text: Rule out 27. That is the factor by which the number grew, not a time.
-    why: A factor and an exponent are different things.
+      text: Rule out 6%. It takes the 6 kilograms for a percent.
+    why: A difference in kilograms still has to be compared with the 30.
   - do:
     - type: paragraph
-      text: Rule out 216. It puts 27 in place of the exponent t/8.
-    why: The exponent is 3, not 27.
+      text: Rule out 16.7%. It divides 6 by 36, the measured mass.
+    why: The comparison is with what the line predicts.
+  - do:
+    - type: paragraph
+      text: Rule out 120%. The measured mass is 120% of the prediction.
+    why: It is 20% greater.
   answer:
   - type: paragraph
-    text: 24 months, choice 1.
+    text: 20% greater, choice 1.
 - level: hard
   prompt:
   - type: paragraph

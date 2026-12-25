@@ -1,13 +1,13 @@
 schema_version: 1
-id: medicine
+id: radioactive
 kind: function-graph
-title: Amount of a medicine in a sample
+title: Mass of a radioactive sample
 window:
   x:
-  - -1
+  - 0
   - 5
   y:
-  - -1
+  - 0
   - 10
 grid:
   step: 1

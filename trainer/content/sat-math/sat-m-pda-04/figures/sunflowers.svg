@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="394" height="492" viewBox="0 0 394 492" role="img" font-family="sans-serif" font-size="12">
-<title>Age and length of fish in a pond</title>
+<title>Age and height of sunflowers</title>
 <rect width="394" height="492" fill="#ffffff"/>
 <g id="frame" data-kind="scatterplot" data-ymin="0" data-ymax="65" data-left="62" data-top="40" data-scale="6" data-xmin="0" data-xmax="7" data-xscale="44">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Age and length of fish in a pond</text>
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Age and height of sunflowers</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
 <line x1="62" y1="430" x2="370" y2="430"/>
 <line x1="62" y1="400" x2="370" y2="400"/>
@@ -58,7 +58,7 @@
 <circle class="mark" data-x="5" data-y="45" cx="282" cy="160" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" data-x="6" data-y="50" cx="326" cy="130" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" data-x="7" data-y="60" cx="370" cy="70" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="x-title" x="216" y="474" text-anchor="middle" fill="#111111">Age (years)</text>
-<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Length (cm)</text>
+<text class="x-title" x="216" y="474" text-anchor="middle" fill="#111111">Age (weeks)</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Height (cm)</text>
 </g>
 </svg>

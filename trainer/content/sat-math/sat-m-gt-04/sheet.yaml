@@ -162,36 +162,36 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A circle in the xy-plane passes through (0, 0), (8, 0) and (0, 6). What is its radius?
+    text: The segment PT touches a circle with center O at T. The length of PT is 12, and the shortest distance from P to a point of the circle is 8. What is the radius of the circle?
   - type: paragraph
-    text: 1. 10
+    text: 1. 4
   - type: paragraph
-    text: 2. 7
+    text: 2. 10
   - type: paragraph
-    text: 3. 25
+    text: 3. √80
   - type: paragraph
     text: 4. 5
   steps:
   - do:
     - type: paragraph
-      text: The angle at (0, 0) between the other two points is a right angle and lies on the circle, so the segment from (8, 0) to (0, 6) is a diameter.
-    why: A right angle at the circle stands on a diameter.
+      text: A radius meets a tangent at a right angle, so triangle OTP has its right angle at T, and OP is its longest side.
+    why: This right angle is what joins the three lengths.
   - do:
     - type: paragraph
-      text: That segment has length √(8² + 6²) = 10, so the radius is 5, choice 4.
-    why: The radius is half the diameter.
+      text: The nearest point of the circle lies on OP, so OP = r + 8. Then (r + 8)² = r² + 12², which gives 16r = 80 and r = 5, choice 4.
+    why: 8 is the distance to the circle, not to the center.
+  - do:
+    - type: paragraph
+      text: Rule out 4. It takes 8 from 12.
+    why: The sides of a right triangle are joined by their squares.
   - do:
     - type: paragraph
       text: Rule out 10. It is the diameter.
     why: The question asks for the radius.
   - do:
     - type: paragraph
-      text: Rule out 7. It averages 8 and 6.
-    why: The diameter is found by the distance, not by an average.
-  - do:
-    - type: paragraph
-      text: Rule out 25. It is the radius squared.
-    why: An equation of the circle would hold 25, the radius being 5.
+      text: Rule out √80. It takes 8 for OP and subtracts the squares the wrong way, 12² − 8² = 80.
+    why: OP runs to the center, one radius beyond the circle, so it is longer than PT.
   answer:
   - type: paragraph
     text: 5, choice 4.

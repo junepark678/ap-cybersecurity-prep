@@ -426,35 +426,48 @@ items:
   - id: sat-m-gt-04-s15
     rev: 1
     difficulty: easy
-    est_seconds: 50
+    est_seconds: 55
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: In the \(xy\)-plane, a circle has equation \((x + 2)^2 + (y - 5)^2 = 36\).
+      text: In the \(xy\)-plane, a circle has center \((2, -1)\), and one end of a diameter of the circle is the point \((-3, 4)\).
     - type: paragraph
-      text: What is the greatest \(x\)-coordinate of any point on the circle?
+      text: What is the other end of that diameter?
     answer:
-      kind: numeric
-      accept:
-      - '4'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '8'
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (7, -6)
+        feedback: From the end to the center is 5 to the right and 5 down. Go the same way again from the center.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (-8, 9)
         trap: sign-flipped
-        feedback: This takes the center to be at x = 2. The equation has x + 2, which is 0 at x = −2.
-      - value: '34'
-        trap: radius-mixed
-        feedback: This adds 36 to the center's x. 36 is the radius squared.
-      - value: '-8'
-        feedback: This is the leftmost point of the circle. The greatest x is on the right.
+        feedback: This goes from the given end away from the center. The other end lies across the center.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (-0.5, 1.5)
+        feedback: This is halfway between the end and the center. The center is the halfway point, not an end.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (5, -5)
+        feedback: This is the step from the end to the center. Add it to the center.
     explanation:
     - type: paragraph
-      text: The center is \((-2, 5)\) and the radius is 6. The point farthest right has \(x = -2 + 6 = 4\).
+      text: The center is halfway along a diameter. From \((-3, 4)\) to \((2, -1)\) the step is 5 right and 5 down, so the other end is \((2 + 5, -1 - 5) = (7, -6)\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1055,8 +1068,8 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 9\pi - 36
-        feedback: The triangle is half of 6 times 6, not all of it. This would be less than 0.
+          tex: 9\pi
+        feedback: This is the whole quarter circle. The triangle between the radii and the chord still has to come off.
       - id: c
         correct: false
         content:
@@ -1209,3 +1222,182 @@ items:
     check:
       kind: machine
       hook: sat_math.m_gt_04:s32
+  - id: sat-m-gt-04-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, the point \((7, k)\) lies on the circle with equation \((x - 4)^2 + (y + 1)^2 = 25\), and \(k > 0\).
+    - type: paragraph
+      text: What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        trap: sign-flipped
+        feedback: This puts k − 1 in the second square. The equation has y + 1.
+      - value: '15'
+        trap: radius-mixed
+        feedback: This sets k + 1 equal to 16. The square of k + 1 is 16.
+      - value: '4'
+        feedback: 4 is k + 1. Take the 1 off.
+    explanation:
+    - type: paragraph
+      text: 'Put in \(x = 7\):'
+    - type: math-display
+      tex: 9 + (k + 1)^2 = 25
+    - type: paragraph
+      text: So \(k + 1 = 4\) or \(-4\), and the positive \(k\) is 3.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s33
+  - id: sat-m-gt-04-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An angle has measure \(\theta = \frac{17\pi}{6}\) radians.
+    - type: paragraph
+      text: What is the value of \(\sin \theta\)?
+    answer:
+      kind: numeric
+      accept:
+      - 1/2
+      - '0.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: -1/2
+        feedback: Taking a full turn away leaves 5π/6, which ends above the x-axis, where the sine is positive.
+      - value: '150'
+        feedback: 150 is the angle in degrees once a full turn is taken away. The sine of it is asked.
+    explanation:
+    - type: paragraph
+      text: A full turn is \(\frac{12\pi}{6}\), so \(\theta\) ends where \(\frac{5\pi}{6}\) does, 30 degrees above the negative \(x\)-axis. Its sine is \(\frac{1}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s34
+  - id: sat-m-gt-04-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of the following is equal to \(\sin\left(-\frac{\pi}{3}\right)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \sin\frac{4\pi}{3}
+        feedback: A negative angle turns clockwise, below the x-axis. 4π/3 is as far below the axis as −π/3 is.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \sin\frac{2\pi}{3}
+        feedback: 2π/3 ends above the x-axis, so its sine is positive. The sine of −π/3 is negative.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \cos\left(-\frac{\pi}{3}\right)
+        feedback: 'The cosine of −π/3 is positive: the angle ends to the right of the y-axis.'
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \sin\frac{7\pi}{6}
+        trap: angle-rule
+        feedback: 7π/6 is only 30 degrees below the x-axis. −π/3 is 60 degrees below it.
+    explanation:
+    - type: paragraph
+      text: \(-\frac{\pi}{3}\) ends 60 degrees below the positive \(x\)-axis, with sine \(-\frac{\sqrt{3}}{2}\). The angle \(\frac{4\pi}{3}\) ends 60 degrees below the negative \(x\)-axis, with the same sine.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s35
+  - id: sat-m-gt-04-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/span.svg
+      sha256: 39114207d2242a08f7dbeb3a5f1ff1ab529b13839715943f7b0d41f2f4cfe8a5
+      alt: A circle with center O, two radii, the chord that joins their ends and the angle between the radii.
+      long_description: A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn. Segment OA is labeled 8 and the angle at O is labeled 120°.
+    - type: paragraph
+      text: In the figure, \(O\) is the center of the circle. What is the length of chord \(AB\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 8\sqrt{3}
+        feedback: A perpendicular from O splits the triangle into two with angles 30, 60 and 90, so half the chord is 4√3.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 4\sqrt{3}
+        feedback: This is half of the chord. The perpendicular from O cuts AB into two equal pieces.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: '8'
+        feedback: A chord equals the radius when the central angle is 60°. Here it is 120°.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 8\sqrt{2}
+        feedback: This is the chord for a right angle at O.
+    explanation:
+    - type: paragraph
+      text: Drop a perpendicular from \(O\) to \(AB\). It cuts the angle into two of 60 degrees, and each half of the chord is \(8 \sin 60^\circ = 4\sqrt{3}\). The chord is \(8\sqrt{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s36

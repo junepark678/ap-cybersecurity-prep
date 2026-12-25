@@ -971,15 +971,22 @@ def _rolled(q: Printed) -> Fraction:
     return exact(sum(one for _ in range(int(turns))) / _m.pi)
 
 
-def _rightmost(q: Printed) -> Fraction:
-    """s15: walk right from the center to the circle."""
-    first, second = (block["text"] for block in q.stem)
-    equation = _match(r"In the \\\(xy\\\)-plane, a circle has equation \\\((.+?)\\\)\.", first)[1]
-    if second != "What is the greatest \\(x\\)-coordinate of any point on the circle?":
-        raise ValueError("another question")
-    h, k, _ = _read_circle(equation)
-    f = _surface(equation)
-    return exact(walk(lambda x: f(x, k), h, h + 1000.0))
+def _diameter_end(q: Printed) -> str:
+    """s15: the point of the circle farthest from the given end."""
+    h, k, x, y = says(
+        q,
+        "In the \\(xy\\)-plane, a circle has center \\((#, #)\\), and one end of a diameter of "
+        "the circle is the point \\((#, #)\\).",
+        "What is the other end of that diameter?",
+    )
+    radius = _m.hypot(float(x - h), float(y - k))
+
+    def opposite(content) -> bool:
+        u, v = (float(read_expr(t)()) for t in formulas(content)[0].strip("()").split(","))
+        on_it = abs(_m.hypot(u - float(h), v - float(k)) - radius) < 1e-9
+        return on_it and abs(_m.hypot(u - float(x), v - float(y)) - 2 * radius) < 1e-9
+
+    return _choose(q, opposite)
 
 
 def _semicircle(q: Printed) -> Fraction:
@@ -1281,6 +1288,69 @@ def _turned(q: Printed) -> str:
     return _choose(q, holds)
 
 
+def _missing_coordinate(q: Printed) -> Fraction:
+    """s33: walk up from the center's height until the point is on the circle."""
+    x, h, k, square = says(
+        q,
+        "In the \\(xy\\)-plane, the point \\((#, k)\\) lies on the circle with equation "
+        "\\((x - #)^2 + (y + #)^2 = #\\), and \\(k > 0\\).",
+        "What is the value of \\(k\\)?",
+    )
+
+    def outside(v: float) -> float:
+        return (float(x - h)) ** 2 + (v + float(k)) ** 2 - float(square)
+
+    found = exact(walk(outside, -float(k), 1000.0))
+    if found <= 0:
+        raise ValueError("no positive value")
+    return found
+
+
+def _sine_past_a_turn(q: Printed) -> Fraction:
+    """s34: the point is turned in small steps through the whole angle."""
+    over, under = says(
+        q,
+        "An angle has measure \\(\\theta = \\frac{#\\pi}{#}\\) radians.",
+        "What is the value of \\(\\sin \\theta\\)?",
+    )
+    steps = 3600
+    turn = complex(1, 0)
+    step = complex(_m.cos(_m.pi / 1800), _m.sin(_m.pi / 1800))
+    for _ in range(int(over * steps / 2 / under)):
+        turn *= step
+    return exact(round(turn.imag, 9))
+
+
+def _same_value(q: Printed) -> str:
+    """s35: every option is worked out."""
+    over = says(
+        q,
+        "Which of the following is equal to \\(\\sin\\left(-\\frac{\\pi}{#}\\right)\\)?",
+    )[0]
+    wanted = -_m.sin(_m.pi / float(over))
+    shape = r"\\(sin|cos)(?:\\left\()?(-?)\\frac\{(\d*)\\pi\}\{(\d+)\}(?:\\right\))?"
+
+    def same(content) -> bool:
+        name, sign, up, down = _match(shape, formulas(content)[0]).groups()
+        angle = (-1 if sign else 1) * int(up or 1) * _m.pi / int(down)
+        return abs(getattr(_m, name)(angle) - wanted) < 1e-9
+
+    return _choose(q, same)
+
+
+def _chord(q: Printed) -> str:
+    """s36: the two ends are placed and the distance between them measured."""
+    radius, angle = says(
+        q,
+        "A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn. "
+        "Segment OA is labeled # and the angle at O is labeled #°.",
+        "In the figure, \\(O\\) is the center of the circle. What is the length of chord \\(AB\\)?",
+    )
+    length = _m.dist(_dot(float(radius), 0), _dot(float(radius), float(angle)))
+
+    return _choose(q, lambda content: abs(float(read_expr(formulas(content)[0])()) - length) < 1e-9)
+
+
 CHECKS = {
     "s01": asks(
         r"In the figure, \(O\) is the center of the circle. What is the value of \(x\)?",
@@ -1315,7 +1385,7 @@ CHECKS = {
     "s12": _touching_line,
     "s13": _base_angle,
     "s14": _rolled,
-    "s15": _rightmost,
+    "s15": _diameter_end,
     "s16": _semicircle,
     "s17": _two_tangents,
     "s18": _tangent_length,
@@ -1333,6 +1403,10 @@ CHECKS = {
     "s30": _find_constant,
     "s31": _inside_count,
     "s32": _turned,
+    "s33": _missing_coordinate,
+    "s34": _sine_past_a_turn,
+    "s35": _same_value,
+    "s36": _chord,
 }
 
 

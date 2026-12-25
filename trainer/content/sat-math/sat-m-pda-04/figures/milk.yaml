@@ -1,0 +1,32 @@
+schema_version: 1
+id: milk
+kind: scatterplot
+title: A glass of milk taken out of a refrigerator
+x_label: Time (tens of minutes)
+y_label: Temperature (°C)
+x:
+  min: 0
+  max: 6
+  step: 1
+y:
+  min: 0
+  max: 26
+  step: 2
+points:
+- x: 0
+  y: 4
+- x: 1
+  y: 12
+- x: 2
+  y: 18
+- x: 3
+  y: 20
+- x: 4
+  y: 20
+- x: 5
+  y: 22
+- x: 6
+  y: 22
+scale: 12
+x_scale: 48
+label_every: 2
