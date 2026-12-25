@@ -1,0 +1,105 @@
+schema_version: 1
+skill: bc-u6-integral-properties
+reviews:
+- item: bc-u6-integral-properties-t2e-024
+  rev: 1
+  hash: 6f7d7753dbddbec20a3d15e89c19faf08c711edd24bdc9603aacb40609f7f554
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; additivity makes A true, and constant-factor linearity also
+    makes B true; the item has two correct choices.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver read the factor -4 as 4. Both sides have the same limits, so the factor 4 has to stay
+      4, and the statement is false for every f whose integral is not 0.
+- item: bc-u6-integral-properties-t2h-035
+  rev: 1
+  hash: a20eca47c7711f26752e362f102654d88b80976d42e6822c5c1a860e1d047f53
+  author: sonnet-5.6
+  solver: luna
+  given: '19'
+  agrees: true
+  note: 'level: medium; find the positive-side integral as -5-(-12)=7, then add absolute areas 12+7.'
+  ruling: null
+- item: bc-u6-integral-properties-t1m-029
+  rev: 1
+  hash: e981aae9826caa913eb5aabd60410f3459742deffe95cbace34295365e655aae
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: medium; reverse the bounds and evaluate the constant contribution: -(7-3).'
+  ruling: null
+- item: bc-u6-integral-properties-s04
+  rev: 1
+  hash: 356ec5da32b7d008b67411dcbb6fd8086d2df14b9cccf401e91ee4df809281ed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the shift in D requires values of f on 1 to 7, which the given integral does not
+    determine.'
+  ruling: null
+- item: bc-u6-integral-properties-t2e-008
+  rev: 1
+  hash: a639adcbbf2ca1d2aa6998eef5e05e847588d76968b57c8b9685e58aa1b7d64e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; combine the adjacent intervals to get the integral from 3 to -4.'
+  ruling: null
+- item: bc-u6-integral-properties-t2m-032
+  rev: 1
+  hash: a33d4d24cf93ddccca9bac738f2b03732a45d69ff6f72eab75558656ee552ce5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; substitute u=x-3 so the bounds become -4 and 0.'
+  ruling: null
+- item: bc-u6-integral-properties-t1h-006
+  rev: 1
+  hash: 49c193dce92dfa272c18613ef1ba25175c1024d306639cd46510a3aa81aad16b
+  author: sonnet-5.6
+  solver: luna
+  given: '-26'
+  agrees: false
+  note: 'level: hard; evenness makes the target twice the 0 to 2 integral, while the supplied 0 to 5 value
+    fixes the remaining 2 to 5 part.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver stopped one step early. The part from -2 to 0 is -12 less 14, or -26, and an even
+      function has the same integral from 0 to 2. That makes -52.
+- item: bc-u6-integral-properties-t1e-015
+  rev: 1
+  hash: 826566f4fa41a9bab095049dec31f01dcff408810ed41c6aa0182e455b42a407
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: easy; apply linearity to get 2(5)-3(-6).'
+  ruling: null
+- item: bc-u6-integral-properties-t2m-021
+  rev: 1
+  hash: f87273c84760d30172617cf4dad571ecd0f804b41e9f79860d208df55b00e6a2
+  author: sonnet-5.6
+  solver: luna
+  given: '47'
+  agrees: true
+  note: 'level: medium; linearity gives p=5 and the constant term contributes q=7 times the interval length
+    6.'
+  ruling: null
+- item: bc-u6-integral-properties-t2h-012
+  rev: 1
+  hash: f1038bcfecae7cf7f08c0d4958b68eeaf3ea25f94f1f0b92d740d73d038f20ff
+  author: sonnet-5.6
+  solver: luna
+  given: '-6'
+  agrees: true
+  note: 'level: medium; reversing bounds gives -10-2k=2, so k=-6.'
+  ruling: null
