@@ -67,6 +67,19 @@
   .Sheet__checks { display: grid; align-content: start; justify-items: start; }
   .Trainer .Sheet__checks p { margin-bottom: 14px; }
 
+  /* The further examples: rows that open where they stand, as those of the licences do. */
+  .Trainer .Sheet :is(.Sheet__more h2, .SheetMore h3) { margin: 0; font: inherit; }
+  .Sheet__end + .Sheet__more { margin-top: calc(-1 * var(--trainer-space-4)); }
+  .SheetMore__open { display: flex; align-items: center; gap: var(--trainer-space-1); width: 100%; min-height: 52px; padding: 8px 0; border-radius: var(--focus-radius); text-align: left; }
+  .SheetMore__open > :first-child { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .SheetMore__open .Icon { flex: none; width: 20px; height: 20px; color: var(--trainer-ink-quiet); }
+  .SheetMore__open:active { background: var(--trainer-soft); }
+  .Sheet__more h2 .SheetMore__open { font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
+  .Trainer .Sheet__more > p { margin-bottom: 12px; color: var(--trainer-ink-quiet); }
+  .TrainerList > .SheetMore { display: block; padding: 0; }
+  .SheetMore > div { padding: var(--trainer-space-1) 0 var(--trainer-space-3); }
+  .SheetMore .SheetExample__answer + .TrainerButton { margin-top: 20px; }
+
   /* Before or beside a question the page has the measure and the middle place of the question. In a session it has the same small heading too. */
   .Trainer .SheetPage--middle.TrainerPage { --column: var(--trainer-measure); --side: max(var(--edge), calc((100% - var(--column)) / 2));
     padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
@@ -94,7 +107,7 @@
   }
 
   @media (hover: hover) {
-    .SheetRow:hover:not(:active) { background: var(--trainer-quiet); }
+    :is(.SheetRow, .SheetMore__open):hover:not(:active) { background: var(--trainer-quiet); }
   }
   @media (max-width: 719px) and (min-height: 481px) {
     .SheetPage:not(:has(.SheetTrap--yours)) .TrainerPage__action { position: static; padding-bottom: var(--trainer-space-3); }
