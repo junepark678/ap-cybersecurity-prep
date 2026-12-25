@@ -22,5 +22,7 @@ Owned by milestone A0.3 (content and exam-package contracts). Store data schemas
 | `sat-review-drafts.schema.json` | the author-side ledger of a SAT form (`reviews/sat/<form>/drafts.yaml`) |
 | `sat-authored.schema.json` | the authored item annotations read by `apcy blueprint sat conform` |
 | `registry.schema.json` | the scenario registry `registry/scenarios.yaml`: fictional artifacts per namespace |
+| `trainer-event.schema.json` | one line of the Trainer's event log ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.6) |
+| `trainer-samples/` | valid and invalid Trainer records with their expected verdicts, one file per schema |
 
 Field meanings and the rules `apcy validate` adds are in `docs/contracts.md`. Run `uv run apcy validate exams/fixtures schemas/samples` to check the fixtures and samples.

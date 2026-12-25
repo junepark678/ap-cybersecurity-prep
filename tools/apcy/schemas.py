@@ -47,6 +47,7 @@ SCHEMA_NAMES = (
     "versioned-questions",
     "versioned-answers",
     "versioned-route-keys",
+    "trainer-event",
 )
 
 
