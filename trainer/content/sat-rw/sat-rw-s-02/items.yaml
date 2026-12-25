@@ -1230,7 +1230,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A dragonfly can hover, dart sideways, and even fly backward, partly because it can move each of its four wings separately. A bee’s front and hind wings are hooked together, so a dragonfly’s flight is far more agile than ______."}]
+    passage: [{type: paragraph, text: "A dragonfly can hover, dart sideways, and even fly backward, partly because it can move each of its four wings separately. A bee’s front and hind wings are hooked together, so a dragonfly’s flight is more versatile than ______."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1446,7 +1446,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A young songbird does not hatch knowing the finished song of its kind. Birds raised where they can hear no adult still sing, but what they produce is thin and odd. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against its memory of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom."}]
+    passage: [{type: paragraph, text: "A young songbird does not hatch knowing the finished song of its kind. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against its memory of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom. Birds raised where they can hear no adult still sing, but what they produce stays thin and odd."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -1842,7 +1842,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Some plants do not wait for wind or animals to carry off their seeds, and a walker who brushes past one late in summer may hear a faint crackle and feel a spray of grains. In one common garden weed, the walls of each seed pod dry unevenly, so that strain builds along the seams like the force in a bent bow. A single plant may fire off hundreds of seeds in a season. Brushed by a passing insect, or simply grown too taut to hold together any longer, ______"}]
+    passage: [{type: paragraph, text: "Some plants do not wait for wind or animals to carry off their seeds, and a walker who brushes past one late in summer may hear a faint crackle and feel a spray of grains. In one common garden weed, the walls of each seed pod dry unevenly, so that strain builds along the seams like the force in a bent bow. Brushed by a passing insect, or simply grown too taut to hold together any longer, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -2028,10 +2028,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "the smith gets a chisel that is hard without being brittle."}], feedback: "The smith is not heated until a color creeps down or plunged into water.", trap: lost-subject}
-        - {id: b, correct: true, content: [{type: paragraph, text: "the chisel keeps its hardness but loses much of its brittleness."}], feedback: "The chisel is what is heated and plunged, and it is named first."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "a smith can make the chisel hard without leaving it brittle."}], feedback: "“A smith” seems a natural actor, but the opening tells what is done to the steel.", trap: lost-subject}
-        - {id: d, correct: false, content: [{type: paragraph, text: "it is possible to keep a chisel hard but far less brittle."}], feedback: "“It” names nothing that can be heated or plunged.", trap: lost-subject}
+        - {id: a, correct: false, content: [{type: paragraph, text: "the smith gets a chisel that is tough as well as very hard."}], feedback: "The smith is not heated until a color creeps down or plunged into water.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the chisel keeps most of its hardness but loses much of its brittleness."}], feedback: "The chisel is what is heated and plunged, and it is named first."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "a smith can make the hard chisel far less brittle than before."}], feedback: "“A smith” seems a natural actor, but the opening tells what is done to the steel.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it is possible to stop a hard chisel from being so brittle."}], feedback: "“It” names nothing that can be heated or plunged.", trap: lost-subject}
     explanation: [{type: paragraph, text: "The opening describes what happens to an object: it is heated and then cooled. That object, the chisel, must be the subject."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -2058,7 +2058,7 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "On some warm nights, each stroke of a swimmer’s arm in a sheltered bay leaves a trail of blue sparks. The tiny drifting organisms responsible, which flash whenever the water around them is suddenly stirred, whether by a paddle, a darting fish, or a breaking wave, ______ by day as nothing worse than a faint rusty tinge, if they can be seen at all. After dark the same water glows along the wake of every boat, and some researchers think the sudden light startles animals that would otherwise eat its makers."}]
+    passage: [{type: paragraph, text: "On some warm nights, each stroke of a swimmer’s arm in a sheltered bay leaves a trail of blue sparks. The tiny drifting organisms responsible, which flash whenever the water around them is suddenly stirred, whether by a paddle, a darting fish, or a breaking wave, ______ by day as nothing more than a faint rusty tinge, if they can be seen at all. After dark the same water glows along the wake of every boat, and some researchers think the sudden light startles animals that would otherwise eat its makers."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
