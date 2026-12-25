@@ -1952,11 +1952,11 @@ items:
     - Second check
     rows:
     - - '1'
-      - password
-      - fingerprint
-    - - '2'
       - PIN
       - issued token
+    - - '2'
+      - password
+      - fingerprint
     - - '3'
       - issued badge
       - phone tap
@@ -1971,18 +1971,18 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: Design 1
-      feedback: Two kinds, but nothing the user holds.
-      trap: count-prompts
-    - id: b
       correct: true
       content:
       - type: paragraph
-        text: Design 2
+        text: Design 1
       feedback: 'Knowledge and something held: both parts of the rule.'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Design 2
+      feedback: Two kinds, but nothing the user holds.
+      trap: count-prompts
     - id: c
       correct: false
       content:
