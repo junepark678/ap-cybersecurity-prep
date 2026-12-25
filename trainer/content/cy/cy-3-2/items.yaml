@@ -1197,3 +1197,676 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-2-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: An accountants’ office is moving staff phones to a new network name with WPA3 and no beacons. A phone
+      finds a network without beacons only if it has joined it before.
+  - type: list
+    style: unordered
+    items:
+    - 'J: staff phones join the new network'
+    - 'S: switch on the new network with WPA3'
+    - 'B: turn off the new network’s beacons'
+    - 'R: retire the old network'
+  stem:
+  - type: paragraph
+    text: Which order keeps staff phones connected through the move?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: S, B, J, R
+      feedback: With beacons off first, the phones cannot find the new network, and then the old one goes.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: S, J, B, R
+      feedback: Phones join while the network is announced. Only then does it go quiet and the old go.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: S, R, J, B
+      feedback: Retiring the old network before the phones have joined the new one leaves them with neither.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: J, S, B, R
+      feedback: Phones cannot join a network that is not switched on yet.
+  explanation:
+  - type: paragraph
+    text: Do the joining while the new network can still be found, and keep the old one until then.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A tile shop’s access point uses WPA3, sends beacons and admits listed addresses. A new laptop will
+      not connect:'
+  - type: log
+    rows:
+    - n: 1
+      text: 'new laptop: ..:9a'
+    - n: 2
+      text: 'network found: ShopStaff'
+    - n: 3
+      text: 'protocol agreed: WPA3'
+    - n: 4
+      text: 'passphrase: accepted'
+    - n: 5
+      text: 'join: refused'
+  - type: table
+    columns:
+    - Listed device
+    - Address
+    rows:
+    - - counter PC
+      - ..:4c
+    - - office PC
+      - ..:7e
+  stem:
+  - type: paragraph
+    text: What stopped the laptop?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its address is not on the approved list
+      feedback: Everything up to the passphrase succeeds, and ..:9a is not listed.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Its passphrase does not match the network’s
+      feedback: The log shows the passphrase accepted.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It cannot use WPA3, which the network requires
+      feedback: The log shows WPA3 agreed.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It cannot find the network with its beacons on
+      feedback: The log shows the network found, and beacons help a device find it.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: Follow the log until the first step that fails, then ask which setting acts there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s22
+- id: cy-3-2-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A shoe shop plans to set its one access point to WPA3 and nothing older. Its devices:'
+  - type: table
+    columns:
+    - Device
+    - Supports
+    rows:
+    - - card reader
+      - WPA3, WPA
+    - - label printer
+      - WPA only
+    - - stock tablet
+      - WPA3, WPA
+    - - till
+      - WPA3, WPA
+  stem:
+  - type: paragraph
+    text: What will the change break?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The card reader, which uses WPA as well
+      feedback: It supports WPA3, so it moves to the new protocol.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The label printer, which has no WPA3
+      feedback: It can only speak the protocol being switched off.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The stock tablet, which is not wired in
+      feedback: It supports WPA3. Being wireless does not stop that.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The till, which would need a new address
+      feedback: The till supports WPA3, and a protocol change gives no new address.
+  explanation:
+  - type: paragraph
+    text: A stronger setting costs something where a device cannot follow it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s23
+- id: cy-3-2-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A cafe’s ordering Wi-Fi has these settings. Someone with a radio receiver sits at the bus stop, where
+      the signal is usable.
+  - type: list
+    style: unordered
+    items:
+    - 'Encryption: none'
+    - 'Beacons: off'
+    - 'Approved address list: on'
+    - 'Signal strength: high'
+  stem:
+  - type: paragraph
+    text: What can that person do while staff send orders?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Read the orders, as they cross unencrypted
+      feedback: Nothing encrypts them, and the signal reaches the bus stop.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Save the orders, but not make sense of them
+      feedback: That would need encryption, and the settings show none.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Hear nothing, as the beacons are turned off
+      feedback: Beacons announce the name. The order traffic is still on the air.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Hear nothing, as the list refuses unknown devices
+      feedback: The list decides who joins. It does not stop anyone receiving radio.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: Admission, announcement and encryption are separate. Only encryption protects what is received.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A clinic turns off the beacons on its staff network. Devices that have joined before carry on working.
+  stem:
+  - type: paragraph
+    text: What is different for a new member of staff?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Their phone will not list the network by name
+      feedback: Without beacons the name is not announced, so it has to be entered by hand.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Their phone will need a longer passphrase
+      feedback: Beacons do not set the passphrase.
+      trap: one-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Their phone will send its traffic unencrypted
+      feedback: Beacons do not set the encryption.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Their phone will get a weaker signal indoors
+      feedback: Beacons do not set the radio’s power.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: Turning beacons off changes what a device can discover.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A charity shop lowers its access point’s power. Surveys before and after:'
+  - type: table
+    columns:
+    - Place
+    - Before
+    - After
+    rows:
+    - - shop floor
+      - strong
+      - usable
+    - - back office
+      - usable
+      - none
+    - - sidewalk
+      - usable
+      - none
+  stem:
+  - type: paragraph
+    text: What did the change cost?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The shop floor lost its signal
+      feedback: The shop floor still reads usable.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The back office lost its signal
+      feedback: It went from usable to none.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The sidewalk gained a signal
+      feedback: The sidewalk went from usable to none.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The back office gained a signal
+      feedback: It went from usable to none.
+  explanation:
+  - type: paragraph
+    text: A setting that keeps a signal in can also keep it from where it is needed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s26
+- id: cy-3-2-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A salon keeps a power setting only if each staff place has at least a usable signal and the sidewalk
+      has none. Among those, it takes the lowest.
+  - type: table
+    columns:
+    - Power
+    - Back room
+    - Sidewalk
+    rows:
+    - - 100%
+      - strong
+      - usable
+    - - 75%
+      - strong
+      - none
+    - - 50%
+      - usable
+      - none
+    - - 25%
+      - none
+      - none
+  stem:
+  - type: paragraph
+    text: Which setting should it use?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 100%
+      feedback: The sidewalk still has a usable signal.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 75%
+      feedback: It passes, but 50% passes too and is lower.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 50%
+      feedback: The back room is usable, the sidewalk has none, and it is the lowest that does both.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 25%
+      feedback: The back room has no signal.
+  explanation:
+  - type: paragraph
+    text: Apply the conditions first, then choose the lowest of those that pass.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s27
+- id: cy-3-2-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A nursery’s Wi-Fi admits listed addresses. A tablet on the list is lost in the park next door, where
+      the signal reaches. It still has the passphrase saved.
+  stem:
+  - type: paragraph
+    text: What should the nursery do first?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Delete the tablet’s address from the list
+      feedback: Then the lost tablet is refused, saved passphrase or not.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn off beacons so the tablet cannot find it
+      feedback: A device that joined before does not need beacons to know the network.
+      trap: one-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Do nothing, as the list admits its own tablets
+      feedback: The lost tablet is on the list, so it is still admitted.
+      trap: looks-wrong
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the access point to the far side of the room
+      feedback: The signal may still reach the park, and the tablet is still listed.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: The list trusts an address, not where the device is or who holds it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s29
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A rule counts a network as weak if it uses WEP or the original WPA, or has WPS on.
+  - type: table
+    columns:
+    - Network
+    - Encryption
+    - WPS
+    rows:
+    - - Hall
+      - WPA3
+      - 'off'
+    - - Bar
+      - WPA3
+      - 'on'
+    - - Office
+      - WEP
+      - 'off'
+    - - Store
+      - WPA
+      - 'off'
+    - - Stage
+      - WPA3
+      - 'off'
+  stem:
+  - type: paragraph
+    text: How many of the networks are weak?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: That counts WEP and WPA. The Bar network has WPS on.
+    - value: '1'
+      feedback: WEP, the original WPA and WPS on each make a network weak.
+    - value: '4'
+      feedback: Two networks use WPA3 with WPS off.
+  explanation:
+  - type: paragraph
+    text: Bar for WPS, Office for WEP and Store for the original WPA.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s29
+- id: cy-3-2-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A garden center cuts its Wi-Fi power. A manager says, “Now nobody outside can pick us up.”
+  - type: table
+    columns:
+    - Place
+    - Survey
+    rows:
+    - - greenhouse
+      - strong
+    - - till
+      - strong
+    - - staff room
+      - usable
+    - - car park
+      - usable
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The survey still finds a usable signal in the car park
+      feedback: The car park is outdoors and the signal reaches it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The survey finds no usable signal in the staff room
+      feedback: The staff room reads usable.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The survey finds a strong signal in the car park
+      feedback: Strong is shown indoors. The car park reads usable.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The survey finds no signal at the till
+      feedback: The till reads strong.
+  explanation:
+  - type: paragraph
+    text: Test a claim about outdoors against the outdoor reading.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A jeweler lowers the power until a phone on the sidewalk finds nothing. Encryption is WPA3 and staff
+      work as before.
+  stem:
+  - type: paragraph
+    text: What may still be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A better antenna outside may still receive frames
+      feedback: A phone’s result does not rule out more sensitive equipment.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A phone outside may now read frames more easily
+      feedback: A weaker signal does not weaken the encryption.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The approved list may no longer apply outdoors
+      feedback: No list is mentioned, and power does not switch one off.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The encryption may stop at the shop’s walls
+      feedback: Encryption travels with the frames wherever they go.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: Lowering power narrows where listening is easy. It cannot guarantee that no one hears.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
