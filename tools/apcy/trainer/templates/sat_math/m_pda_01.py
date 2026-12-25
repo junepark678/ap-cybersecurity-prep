@@ -147,7 +147,7 @@ def _rate(rng: Random) -> Draft:
 PAIRS = (
     ("box", "black pens", "blue pens", "pens"),
     ("shelter", "cats", "dogs", "animals"),
-    ("garden", "rosebushes", "lilac bushes", "bushes"),
+    ("garden", "tulips", "daffodils", "flowers"),
 )
 
 
@@ -1106,6 +1106,11 @@ def _built_rate(n: int, p: int, q: int, amount: bool, time: bool) -> str:
     return f"{n} {times[amount]} {p} {times[time]} {q}"
 
 
+def _a(unit: str) -> str:
+    """The unit with its article: an hour, a day."""
+    return f"{'an' if unit == 'hour' else 'a'} {unit}"
+
+
 def _express(rng: Random) -> Draft:
     amount, time = rng.random() < 0.5, rng.random() < 0.5  # the key multiplies by these
     text, measured, span, low, high = rng.choice(RATED[amount, time])
@@ -1115,8 +1120,8 @@ def _express(rng: Random) -> Draft:
     to_amount = smalls if amount else bigs
     # Times for the time: the rate is wanted for the longer unit.
     to_time, from_time = (long, short) if time else (short, long)
-    for_amount = f"a {big} holds {p:,} {smalls}, so {'multiply' if amount else 'divide'} by {p:,}"
-    for_time = f"a {long} holds {q:,} {shorts}, so {'multiply' if time else 'divide'} by {q:,}"
+    for_amount = f"{_a(big)} holds {p:,} {smalls}, so {'multiply' if amount else 'divide'} by {p:,}"
+    for_time = f"{_a(long)} holds {q:,} {shorts}, so {'multiply' if time else 'divide'} by {q:,}"
     wrong = [
         (
             _built_rate(n, p, q, not amount, time),
@@ -1202,7 +1207,7 @@ def _solve_ratio(story: str, question: str) -> Fraction:
     )
     place, one, two, a, b, given, what = found.groups()
     a, b, given = int(a), int(b), int(given)
-    together = {"box": "pens", "shelter": "animals", "garden": "bushes"}[place]
+    together = {"box": "pens", "shelter": "animals", "garden": "flowers"}[place]
     if what not in (one, two, together):
         raise ValueError(f"{what!r} is none of the things in the {place}")
     # Every whole number of the first kind and of the second, kept in the ratio and matching
