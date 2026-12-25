@@ -5,6 +5,7 @@ import { breakStore, buildHarness, button, expectFits, openTrainer, primary, rec
 import { fill, trainerText } from '../src/text/trainer.ts';
 import { reasonText, setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
+import { skillsText } from '../src/text/trainer-skills.ts';
 
 /**
  * Focus sessions (#533), over the real log, model, set controller and packs in the browser's storage, so a reload is
@@ -24,9 +25,13 @@ let harness: string;
 test.beforeAll(async () => { harness = await buildHarness(); });
 
 const question = (page: Page, n: number) => title(page, fill(setText.question, { n }));
+/** The end of a session is the page that every set ends with (#535). */
+const ending = (page: Page, right: number, count: number) => title(page, fill(skillsText.result, { right, count }));
 const clock = (page: Page) => page.getByRole('timer', { name: sheetText.timeLeft });
 const pause = (page: Page) => button(page, sheetText.pause);
 const skill = (page: Page, name: string) => page.getByRole('checkbox', { name: new RegExp(`^${name}`) });
+/** Taps the row, which holds more than the box. */
+const choose = (page: Page, name: string) => page.locator('.FocusSkill').filter({ hasText: name }).click();
 const resume = (page: Page) => button(page, /^Continue/).click();
 const toChecks = (page: Page) => button(page, fill(sheetText.goToChecks, { count: 2 }));
 
@@ -77,15 +82,15 @@ for (const [width, height] of SIZES) {
     await openTrainer(page, appUrl, harness, `all&${ASK}`);
     await setup(page);
     await picture('01-setup');
-    await skill(page, SECOND_TITLE).check({ force: true });
+    await choose(page, SECOND_TITLE);
     await picture('02-two-skills');
     await page.getByRole('searchbox', { name: sheetText.findSkill }).fill('linear');
     await picture('03-found');
     await page.getByRole('searchbox', { name: sheetText.findSkill }).fill('');
-    await skill(page, SECOND_TITLE).uncheck({ force: true });
-    await skill(page, SKILL_TITLE).uncheck({ force: true });
+    await choose(page, SECOND_TITLE);
+    await choose(page, SKILL_TITLE);
     await picture('04-none-chosen');
-    await skill(page, SKILL_TITLE).check({ force: true });
+    await choose(page, SKILL_TITLE);
     await page.evaluate(() => { window.trainerSet!.packFails = true; });
     await button(page, /^Start 15 minutes/).click();
     await expect(page.getByText(sheetText.startFailed)).toBeVisible();
@@ -136,12 +141,13 @@ for (const [width, height] of SIZES) {
     await breakStore(page, 'no-space');
     await button(page, sheetText.stop).click();
     await expect(page.getByText(setText.unsavedEnd)).toBeVisible();
+    await expect(ending(page, 0, 3)).toBeFocused();
     await picture('16-end-not-saved');
     await breakStore(page, null);
     await button(page, trainerText.tryAgain).click();
     await expect(page.getByText(setText.unsavedEnd)).toHaveCount(0);
     await picture('17-finished');
-    await button(page, sheetText.done).click();
+    await button(page, skillsText.done).click();
     await expect(title(page, trainerText.sheets)).toBeFocused();
   });
 }
@@ -151,7 +157,7 @@ test('a session goes from sheet to quick checks for each skill, then to question
   await openTrainer(page, appUrl, harness, `ask=-,-,-,-,${AFTER[0]}&why=chosen`);
   await setup(page);
   await expect(skill(page, SKILL_TITLE), 'one skill is chosen already').toBeChecked();
-  await skill(page, SECOND_TITLE).check({ force: true });
+  await choose(page, SECOND_TITLE);
   for (const other of await page.getByRole('checkbox', { checked: false }).all()) await expect(other, 'two are the most').toBeDisabled();
   await page.getByRole('radio', { name: '25 min' }).check({ force: true });
   await button(page, /^Start 25 minutes/).click();
@@ -172,18 +178,14 @@ test('a session goes from sheet to quick checks for each skill, then to question
   await expect(page.locator('.TrainerExplanation')).toBeAttached();
   await expect(primary(page)).toHaveText(setText.finish);
   await goOn(page);
-  await expect(title(page, sheetText.finished)).toBeFocused();
-  await expectAlone(page);
-
   const answers = await records(page, 'answer'), [start] = await records(page, 'set_start');
-  const right = answers.filter(({ ok }) => ok).length;
-  await expect(page.locator('.TrainerList li')).toHaveText([`${SKILL_TITLE}${fill(sheetText.result, { right, count: 3 })}`, `${SECOND_TITLE}${fill(sheetText.result, { right: 0, count: 2 })}`]);
+  await expect(ending(page, answers.filter(({ ok }) => ok).length, 5)).toBeFocused();
   expect(start).toMatchObject({ mode: 'focus', minutes: 25, program: null, skills: [SKILL, SECOND] });
   expect(answers.map(({ item }) => item)).toEqual([...CHECKS, 'x-fxtrainer-037', 'x-fxtrainer-038', AFTER[0]]);
   expect(answers.every(({ set, why }) => set === start.set && why === 'chosen'), 'one set, one log').toBe(true);
   expect(await records(page, 'set_start')).toHaveLength(1);
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ set: start.set, reason: 'done' })]);
-  await button(page, sheetText.done).click();
+  await button(page, skillsText.done).click();
   await expect(title(page, trainerText.sheets)).toBeFocused();
   await expect(page.getByRole('navigation')).toBeVisible();
 });
@@ -262,6 +264,7 @@ test('the clock stands while the app is hidden or the session is paused, and the
   await leaveFor(9 * MINUTE, () => setHidden(page, true), () => setHidden(page, false));
   await button(page, sheetText.toQuestion).click();
   await pass(page, 12);
+  await goOn(page);
   // The time was up only after the check, so one more question comes first.
   await expect(question(page, 4)).toBeVisible();
   await answer(page);
@@ -270,7 +273,7 @@ test('the clock stands while the app is hidden or the session is paused, and the
   const stopped = await now(page);
   await page.clock.fastForward(4 * MINUTE);
   await button(page, sheetText.stop).click();
-  await expect(title(page, sheetText.finished)).toBeFocused();
+  await expect(ending(page, 0, 4)).toBeFocused();
   const [end] = await records(page, 'set_end');
   test.info().annotations.push({ type: 'active time', description: `recorded ${end.ms} ms, active ${stopped - started - away} ms` });
   expect(Math.abs(end.ms - (stopped - started - away)), 'the time of the session').toBeLessThan(2000);
@@ -309,7 +312,7 @@ test('the last question can be finished after the time ran out, and then the lea
   await goOn(page);
   await expect(title(page, sheetText.timeUp), 'it asks again').toBeFocused();
   await button(page, sheetText.stop).click();
-  await expect(title(page, sheetText.finished)).toBeFocused();
+  await expect(title(page, /^\d of 5 right$/)).toBeFocused();
   expect(await records(page, 'answer')).toHaveLength(5);
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
 });

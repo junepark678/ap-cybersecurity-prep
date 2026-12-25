@@ -18,6 +18,14 @@ export function optionOrder(set: string, item: TrainerItem): Choice[] {
   return options.sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
 }
 
+const packOf = (index: TrainerIndex, skill: string) => index.packs.find(({ skills }) => skills.includes(skill))?.id;
+
+/** Finds a question that was asked before, as it is now. Null when this copy of the app does not hold it. */
+export const itemFinder = (index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>) => async (skill: string, item: string): Promise<TrainerItem | null> => {
+  const group = packOf(index, skill);
+  return group === undefined ? null : (await pack(group)).items.find(({ id }) => id === item) ?? null;
+};
+
 export interface Items {
   /** The question, when its pack is loaded already. Null when the pack does not hold it. */
   ready(pick: Pick): TrainerItem | null | undefined;
@@ -28,14 +36,13 @@ export interface Items {
 /** Keeps the loaded packs at hand, so that the next question of a loaded pack is there at once. */
 export function createItems(index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>): Items {
   const loaded = new Map<string, TrainerPack>();
-  const packOf = ({ skill }: Pick) => index.packs.find(({ skills }) => skills.includes(skill))?.id ?? '';
   return {
     ready: pick => {
-      const found = loaded.get(packOf(pick));
+      const found = loaded.get(packOf(index, pick.skill) ?? '');
       return found && (found.items.find(({ id, rev }) => id === pick.item && rev === pick.rev) ?? null);
     },
     async load(pick) {
-      const id = packOf(pick);
+      const id = packOf(index, pick.skill) ?? '';
       loaded.set(id, await pack(id));
     },
   };

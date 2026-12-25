@@ -20,6 +20,8 @@ export interface SetScreenProps {
   /** Loads the questions of a group. */
   pack: (group: string) => Promise<TrainerPack>;
   onFlag: (record: FlagRecord) => Promise<unknown>;
+  /** The set is over. Its end has a page of its own. */
+  onEnd: (set: string) => void;
   /** Goes back to where the set was opened, by the way that `intercept` guards. */
   onLeave: () => void;
   /** While the handler is set, it is asked before each way back and answers true to stay. Returns how to take it away. */
@@ -33,15 +35,17 @@ export interface SetScreenProps {
 
 type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
 
-/** The running set (#532): one question at a time with its feedback, then how it went. */
-export function SetScreen({ sets, index, pack, onFlag, onLeave, intercept, onTrap, corner }: SetScreenProps) {
+/** The running set (#532): one question at a time with its feedback. */
+export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap, corner }: SetScreenProps) {
   const view = useSetView(sets);
   const [items] = useState(() => createItems(index, pack));
   useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' ? view.saved : 'saved', intercept, onLeave);
-  // A sheet and the choice at the end are the session's own.
-  if (view.phase === 'idle' || view.phase === 'reading' || view.phase === 'timeup') return <Page title={trainerText.area} />;
-  if (view.phase === 'ended') return <Ended view={view} onDone={onLeave} onRetry={() => { void sets.retry(); }} />;
+  const ended = view.phase === 'ended' ? view.plan.set : null;
+  // Before the next paint, so that no empty page shows between the last question and the end.
+  useLayoutEffect(() => { if (ended) onEnd(ended); }, [ended]);
+  // A sheet and the choice when the time is up are the session's own.
+  if (view.phase !== 'question' && view.phase !== 'checked') return <Page title={trainerText.area} />;
   const skill = index.skills.find(({ id }) => id === view.pick.skill)?.title ?? '';
   return <>
     <Question key={`${view.plan.set} ${view.n}`} view={view} sets={sets} items={items} skill={skill} keys={!guard.asking}
@@ -217,17 +221,5 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, cor
         <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} />
       </> : null}
     </div>
-  </Page>;
-}
-
-/** Stands in for the end of a set until #535 draws it. */
-function Ended({ view, onDone, onRetry }: { view: Extract<SetView, { phase: 'ended' }>; onDone: () => void; onRetry: () => void }) {
-  const text = useRef<HTMLParagraphElement>(null);
-  useLayoutEffect(() => { text.current?.closest('main')?.querySelector('h1')?.focus({ preventScroll: true }); }, []);
-  const { answers } = view;
-  return <Page title={setText.finished} class="TrainerSet"
-    notice={view.saved === 'failed' ? <Notice action={trainerText.tryAgain} onAction={onRetry}>{setText.unsavedEnd}</Notice> : null}
-    action={<Button variant="primary" onClick={onDone}>{setText.done}</Button>}>
-    <p ref={text}>{answers.length ? fill(setText.score, { right: answers.filter(({ ok }) => ok).length, count: answers.length }) : setText.noneAnswered}</p>
   </Page>;
 }

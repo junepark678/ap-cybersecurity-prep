@@ -6,6 +6,7 @@ export const syncText = {
   // Settings
   programs: 'Programs',
   programsNote: 'The more programs are on, the less time each one gets. Exam dates are optional.',
+  datesNote: 'The exam date is optional.',
   examDate: 'Exam date',
   addDate: 'Add',
   removeDate: 'Remove the exam date of',
@@ -127,4 +128,3 @@ export const syncDetails = {
   never: 'It has not worked since the app was opened.',
 } as const;
 
-export const programNames = { cy: 'Cybersecurity', bc: 'Calculus BC', 'sat-rw': 'Reading and Writing', 'sat-math': 'Math' } as const;

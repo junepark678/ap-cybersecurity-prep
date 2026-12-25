@@ -49,7 +49,7 @@ export function SetLengths({ values, minutes, onMinutes, label }: { values: read
 export function StartScreen({ state, index, open, now, minutes, notice, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
   const view = outlook(state, index, now);
   const start = startWords(view, minutes);
-  const lead = start ? leadWords(view, now) : emptyWords(state);
+  const lead = start ? leadWords(view, now) : emptyWords(state, index);
   const rows = [...view.due.map(skill => ({ skill, state: startText.rowDue })), ...view.weak.map(skill => ({ skill, state: startText.rowWeak }))];
 
   // Nothing to tap yet: Continue would come up where Start had just been.

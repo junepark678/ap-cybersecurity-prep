@@ -1,5 +1,5 @@
 //! The sync folder on Linux (ADR 0010 section 3.7): which folder the learner picked, its state, and the file calls on
-//! it. Android reaches its folder another way and replaces this module; the commands and the path rules stay.
+//! it. Android reaches its folder another way, in `folder_android`; the commands and the path rules are the same.
 //!
 //! The picked path is kept in `sync-folder` in the app data directory. That lies outside `trainer/`, so no command of
 //! the page's can name it: only the folder chooser sets it.
@@ -10,29 +10,11 @@ use std::io;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 
+use super::{nested, paths, store, FolderState as State, Status};
 use gtk::gio::{self, prelude::FileExt};
-use serde::Serialize;
-
-use super::{paths, store};
 use store::{Chunk, Code, Entry, Failure, Result};
 
 const REMEMBERED: &str = "sync-folder";
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum State {
-    Off,
-    Ready,
-    Missing,
-    NoPermission,
-    ReadOnly,
-}
-
-#[derive(Debug, Serialize)]
-pub struct Status {
-    pub state: State,
-    pub label: Option<String>,
-}
 
 fn picked(data: &Path) -> Result<Option<PathBuf>> {
     match fs::read(data.join(REMEMBERED)) {
@@ -85,15 +67,28 @@ fn state_of(folder: &Path) -> State {
     }
 }
 
+/// The directories in `dir`, by name and path. A symlink to one is not one.
+fn dirs(dir: &Path) -> Vec<(String, PathBuf)> {
+    let entries = fs::read_dir(dir).into_iter().flatten().flatten();
+    entries
+        .filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_dir()))
+        .filter_map(|entry| Some((entry.file_name().into_string().ok()?, entry.path())))
+        .collect()
+}
+
 pub fn status(data: &Path) -> Result<Status> {
     Ok(match picked(data)? {
         None => Status {
             state: State::Off,
             label: None,
+            nested: None,
         },
         Some(folder) => Status {
             state: state_of(&folder),
             label: Some(folder.display().to_string()),
+            nested: nested(dirs(&folder), |dir| {
+                dirs(dir).into_iter().map(|(name, _)| name).collect()
+            }),
         },
     })
 }

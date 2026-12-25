@@ -1,6 +1,6 @@
 """`apcy trainer`: check, lock, solve, measure and compile Trainer content.
 
-Adding a command (the template engine adds `templates` this way): write a module with
+Adding a command: write a module with
 
     def configure(commands):
         parser = commands.add_parser("templates", help="...")
@@ -67,6 +67,9 @@ def _lock(arguments: argparse.Namespace) -> int:
     bank, report = load(Path("."))
     for skill in check.select(bank, arguments.paths, report):
         if not _well_formed(skill, report, "not locked"):
+            continue
+        if skill.broken:  # a lock without the failed template would drop it
+            report.add(skill.path, "not locked: fix the failing templates first")
             continue
         written = write_lock(bank, skill)
         report.problems += written.problems

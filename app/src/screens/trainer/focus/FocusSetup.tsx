@@ -1,15 +1,14 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
-import { fill } from '../../../text/trainer';
+import { fill, programNames } from '../../../text/trainer';
 import { sheetText } from '../../../text/trainer-sheets';
-import { programNames } from '../../../text/trainer-sync';
 import { FOCUS_MINUTES, MOST_SKILLS, proposals } from '../../../trainer/focus';
 import type { LearnerState, TrainerIndex } from '../../../trainer/types';
 import { matching } from '../sheets/list';
 import { SearchField } from '../sheets/SearchField';
-import { SubPage } from '../sheets/SubPage';
-import { useWide } from '../sheets/view';
+import { SubPage } from '../skills/SubPage';
+import { useWide } from '../skills/view';
 import { SetButton, SetLengths } from '../start/StartScreen';
 import './Focus.css';
 

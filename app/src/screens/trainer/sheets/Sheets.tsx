@@ -23,12 +23,12 @@ export interface SheetsProps {
   memory: SheetMemory;
   go: (place: SheetPlace | 'settings') => void;
   back: () => void;
-  /** Begins a set in place of any open one, and shows it. False when it did not start. */
-  begin: (choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]) => Promise<boolean>;
+  /** Begins a set in place of any open one, and shows it. Rejects when it did not start. */
+  startSet: (choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]) => Promise<void>;
 }
 
 /** The sheets, one of them, and the page that begins a focus session. */
-export function Sheets({ place, index, log, fold, clock, pack, memory, go, back, begin }: SheetsProps) {
+export function Sheets({ place, index, log, fold, clock, pack, memory, go, back, startSet }: SheetsProps) {
   const [version, setVersion] = useState(0);
   useLayoutEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
@@ -39,12 +39,12 @@ export function Sheets({ place, index, log, fold, clock, pack, memory, go, back,
   useEffect(() => setFailed(null), [place]);
 
   /** One at a time, so that a second tap opens nothing twice. */
-  async function start(work: () => Promise<boolean>) {
+  async function start(work: () => Promise<void>) {
     if (starting.current) return;
     starting.current = true;
     setBusy(true);
     setFailed(null);
-    const begun = await work().catch(() => false);
+    const begun = await work().then(() => true, () => false);
     starting.current = false;
     setBusy(false);
     if (!begun) setFailed(() => () => { void start(work); });
@@ -57,11 +57,11 @@ export function Sheets({ place, index, log, fold, clock, pack, memory, go, back,
   if (place === 'focus') return <FocusSetup state={state} index={index} now={now} busy={busy} notice={notice} onBack={back}
     onStart={(minutes, skills) => { void start(async () => {
       const sheets = await Promise.all(skills.map(skill => loadSheet(index, pack, skill)));
-      return begin({ mode: 'focus', minutes, program: null, skills }, sessionSteps(sheets.filter((sheet): sheet is TrainerSheet => sheet !== null)));
+      return startSet({ mode: 'focus', minutes, program: null, skills }, sessionSteps(sheets.filter((sheet): sheet is TrainerSheet => sheet !== null)));
     }); }} />;
   const [, skill, trap] = place.split('/');
   return <SheetPage key={place} skill={skill} trap={trap} index={index} pack={pack} kept={openSheet(memory, skill)} clock={clock} notice={notice} onBack={back}
     onRead={({ rev }, ms) => log.append({ type: 'sheet', skill, rev, ms })}
-    onChecks={sheet => { void start(() => begin({ ...only(skill), skills: [skill] }, checkSteps(sheet))); }}
-    onPractise={() => { void start(() => begin({ ...only(skill), skills: [skill] })); }} />;
+    onChecks={sheet => { void start(() => startSet({ ...only(skill), skills: [skill] }, checkSteps(sheet))); }}
+    onPractise={() => { void start(() => startSet({ ...only(skill), skills: [skill] })); }} />;
 }

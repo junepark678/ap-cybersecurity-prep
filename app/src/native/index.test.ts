@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { invoke } from '@tauri-apps/api/core';
-import { deviceHost, privateStore, syncFolder } from './index';
+import { invoke, isTauri } from '@tauri-apps/api/core';
+import { deviceHost, nativeBridge, privateStore, syncFolder } from './index';
 
-vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }));
+vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn(), isTauri: vi.fn() }));
 const sent = vi.mocked(invoke);
 
 beforeEach(() => { sent.mockReset(); });
@@ -40,5 +40,12 @@ describe('the native bridge', () => {
     await expect(privateStore.append('p', 't', 1)).rejects.toMatchObject({ code: 'size-mismatch', message: 'the file has another size' });
     sent.mockRejectedValueOnce('Command trainer_folder_list not allowed by ACL');
     await expect(syncFolder.list()).rejects.toMatchObject({ code: 'io', message: 'Command trainer_folder_list not allowed by ACL' });
+  });
+
+  it('is there inside the app only', () => {
+    vi.mocked(isTauri).mockReturnValue(false);
+    expect(nativeBridge()).toBeNull();
+    vi.mocked(isTauri).mockReturnValue(true);
+    expect(nativeBridge()).toEqual({ store: privateStore, folder: syncFolder, device: deviceHost });
   });
 });

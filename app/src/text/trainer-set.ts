@@ -47,11 +47,6 @@ export const setText = {
 
   keys: 'Keys: 1 to 4 choose, Enter checks and goes on, D for “I don’t know”, F to flag.',
   keysTyped: 'Keys: Enter checks and goes on. Outside the field, D for “I don’t know” and F to flag.',
-
-  finished: 'Set finished',
-  score: '{right} of {count} right',
-  noneAnswered: 'No question answered.',
-  done: 'Done',
 } as const;
 
 /** Why a question was picked, in two or three words. */

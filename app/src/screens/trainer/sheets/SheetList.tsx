@@ -1,16 +1,17 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { useRadioFocus } from '../../../components/focus';
-import { fill, trainerText } from '../../../text/trainer';
+import { fill, programNames, trainerText } from '../../../text/trainer';
 import { sheetText } from '../../../text/trainer-sheets';
 import { startText } from '../../../text/trainer-start';
-import { programNames } from '../../../text/trainer-sync';
 import { needOf, sheetSkills } from '../../../trainer/focus';
 import type { LearnerState, Program, Skill, TrainerIndex } from '../../../trainer/types';
+import { programsWithQuestions } from '../../../trainer/picker';
 import { Button, Page } from '../layout';
+import { ProgramFilter } from '../skills/ProgramFilter';
+import { useWide } from '../skills/view';
 import { grouped, matching } from './list';
 import type { SheetMemory } from './memory';
 import { SearchField } from './SearchField';
-import { useWide } from './view';
+
 
 const FILTER_GROUP = 'trainer-sheet-program';
 
@@ -26,7 +27,6 @@ export interface SheetListProps {
 
 /** Every focus sheet of the programs that are on, by program and unit, with a search and a way into a focus session. */
 export function SheetList({ state, index, now, memory, onOpen, onSession, onSettings }: SheetListProps) {
-  const radios = useRadioFocus();
   const wide = useWide();
   const root = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(memory.query);
@@ -37,7 +37,7 @@ export function SheetList({ state, index, now, memory, onOpen, onSession, onSett
   const skills = useMemo(() => sheetSkills(state, index), [state, index]);
   const minutes = useMemo(() => new Map(index.sheets.map(sheet => [sheet.skill, sheet.minutes])), [index]);
   const programs = [...new Set(skills.map(skill => skill.program))];
-  const chosen = programs.length > 1 && programs.includes(program as Program) ? program : null;
+  const chosen = program && programs.length > 1 && programs.includes(program) ? program : null;
   const searching = query.trim() !== '';
   const found = searching ? matching(skills, query) : [];
 
@@ -58,20 +58,14 @@ export function SheetList({ state, index, now, memory, onOpen, onSession, onSett
   };
 
   if (!skills.length) return <Page title={trainerText.sheets} action={<Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button>}>
-    <p>{Object.values(state.prefs.programs).some(({ on }) => on) ? sheetText.none : startText.noProgram}</p>
+    <p>{programsWithQuestions(index).some(id => state.prefs.programs[id].on) ? sheetText.none : startText.noProgram}</p>
   </Page>;
   const session = <Button variant="primary" onClick={onSession}>{sheetText.session}</Button>;
   return <Page title={trainerText.sheets} class="SheetsPage" action={wide ? null : session}>
     <div class="SheetsPage__about" ref={root}>
       {wide ? <div class="TrainerPage__action">{session}</div> : null}
       <SearchField id="sheet-search" label={sheetText.search} value={query} onSearch={search} />
-      {programs.length > 1 && !searching ? <fieldset class="SheetFilter" {...radios}>
-        <legend>{sheetText.program}</legend>
-        {[null, ...programs].map(id => <label key={id ?? ''} class="SheetFilter__option">
-          <input type="radio" name={FILTER_GROUP} checked={id === chosen} onChange={() => choose(id)} />
-          <span>{id ? programNames[id] : sheetText.allPrograms}</span>
-        </label>)}
-      </fieldset> : null}
+      {programs.length > 1 && !searching ? <ProgramFilter name={FILTER_GROUP} programs={programs} chosen={chosen} onChoose={choose} /> : null}
       <p class="SheetsPage__count" role="status">{!searching ? '' : found.length ? fill(sheetText.found, { count: found.length }) : fill(sheetText.noMatch, { query: query.trim() })}</p>
     </div>
     <div class="SheetsPage__groups">

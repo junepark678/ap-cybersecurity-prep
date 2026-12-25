@@ -27,6 +27,7 @@ describe('the Trainer tokens', () => {
     for (const [ink, soft] of [['--trainer-right', '--trainer-right-soft'], ['--colour-danger', '--trainer-wrong-soft']])
       for (const ground of ['--colour-page', soft]) expect(contrast(ink, ground), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
     expect(contrast('--colour-page', '--colour-accent')).toBeGreaterThanOrEqual(4.5);
-    expect(contrast('--trainer-edge-ink', '--colour-page')).toBeGreaterThanOrEqual(3);
+    for (const mark of ['--trainer-edge-ink', '--trainer-band-shaky', '--trainer-band-building', '--trainer-band-solid'])
+      expect(contrast(mark, '--colour-page'), mark).toBeGreaterThanOrEqual(3);
   });
 });

@@ -1,0 +1,21 @@
+@layer screens {
+  /* Activity (#535): a table with one line a day. A day without questions has no bar and no number. */
+  .ActivityTable { width: 100%; max-width: var(--trainer-measure); border-collapse: collapse; table-layout: fixed; }
+  .ActivityTable :is(th, td) { height: 32px; padding: 0; font-weight: var(--weight-regular); text-align: left; }
+  .ActivityTable thead th { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); }
+  .ActivityTable thead th:first-child { width: 7.5rem; }
+  .ActivityTable :is(th, td):nth-child(3) { width: 4.5rem; text-align: right; }
+  .ActivityTable .ActivityTable__week { height: auto; padding: var(--trainer-space-2) 0 6px; border-bottom: 1px solid var(--trainer-rule); font-weight: var(--weight-medium); }
+  .ActivityTable td { font-variant-numeric: tabular-nums; }
+  .ActivityBar { display: flex; align-items: center; gap: 8px; }
+  .ActivityBar::before { content: ''; flex: none; width: calc(var(--part) * (100% - 3rem)); min-width: 3px; height: 14px; border-radius: 0 4px 4px 0; background: var(--trainer-band-solid); }
+  .ActivityExport { display: grid; justify-items: start; gap: 12px; max-width: var(--trainer-measure); padding-top: var(--trainer-space-4); }
+
+  @media (min-width: 1200px) and (min-height: 481px) {
+    .ActivityPage .TrainerPage__body { display: grid; grid-template-columns: var(--trainer-measure) 20rem; column-gap: 64px; align-items: start; }
+    .ActivityExport { padding-top: 0; }
+  }
+  @media (forced-colors: active) {
+    .ActivityBar::before { forced-color-adjust: none; background: CanvasText; }
+  }
+}

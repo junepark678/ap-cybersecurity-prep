@@ -6,7 +6,7 @@ import copy
 import hashlib
 import re
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
+from apcy.trainer import template, templates
 from apcy.trainer.check import check
 from apcy.yamlio import load_yaml
 from conftest import ROOT, Tree, make_item, paragraph, words
@@ -488,12 +489,14 @@ MOCKS = {
 
 
 @pytest.fixture(scope="module")
-def mocked(tmp_path_factory: pytest.TempPathFactory) -> Tree:
+def mocked(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Tree]:
     """A synthetic bank compared with the repository's own mock sources."""
     tree = Tree(tmp_path_factory.mktemp("mocked"))
     (tree.root / "exams").symlink_to(ROOT / "exams")
     (tree.root / "items").symlink_to(ROOT / "items")
-    return tree
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(templates, "ROOT", tree.root / "templates")
+        yield tree
 
 
 def renumber(value: Any) -> Any:
@@ -558,6 +561,55 @@ def test_a_renumbered_mock_question_fails(mocked: Tree, source: str) -> None:
         for line in report.problems
     ), [line for line in report.problems if "near-duplicate" in line]
     assert any(line.startswith(f"highest against {source}:") for line in report.warnings)
+
+
+# One question in every variant, with a case number that sets the variants apart.
+COPIED = """
+from apcy.trainer.template import Choices, Draft, Option, Template, paragraph
+
+SKILL = {skill!r}
+PASSAGE, STEM, OPTIONS = {passage!r}, {stem!r}, {options!r}
+
+
+def draw(rng, level):
+    options = tuple(
+        Option(content, "Read the question again.", number == 0)
+        for number, content in enumerate(OPTIONS)
+    )
+    case = paragraph(f"Case {{rng.randint(1, 10**6)}}.")
+    return Draft([*STEM, case], Choices(options), [paragraph("See the question.")], PASSAGE)
+
+
+def solve(q):
+    return [ident for ident, content in q.options if list(content) == OPTIONS[0]]
+
+
+TEMPLATES = [
+    Template("t1", 1, ("easy",), draw, solve, author="sonnet-5.6", lo=("1.1.A",), code="2.A")
+]
+"""
+
+
+def test_variants_are_compared_with_the_mocks_and_not_each_other(mocked: Tree) -> None:
+    directory, skill = MOCKS["exams"]
+    mock_id, item = copied_item(directory, skill)
+    mocked.template(
+        "cy/copied.py",
+        COPIED.format(
+            skill=skill,
+            passage=item["passage"],
+            stem=item["stem"],
+            options=[option["content"] for option in item["answer"]["options"]],
+        ),
+    )
+    (mocked.directory(skill) / "items.yaml").unlink(missing_ok=True)
+    try:
+        _, report = check(mocked.root, [skill])
+    finally:
+        (mocked.root / "templates/cy/copied.py").unlink()
+    near = [line for line in report.problems if "near-duplicate" in line]
+    assert all(f"of mock exams {mock_id}" in line for line in near), near
+    assert len({re.search(rf"{skill}-t1e-\d{{3}}", line)[0] for line in near}) == template.COUNT
 
 
 GENERIC = [

@@ -7,6 +7,7 @@ import { appRoot } from './support/paths.ts';
 import './support/trainer-boundary.ts';
 import { fill, trainerText } from '../src/text/trainer.ts';
 import { reasonText, setText } from '../src/text/trainer-set.ts';
+import { skillsText } from '../src/text/trainer-skills.ts';
 
 /**
  * The question screen (#532). The harness runs the real host over the real log, model, set controller and packs in the
@@ -167,8 +168,7 @@ for (const [width, height] of SIZES) {
     await settle(page);
     await expect(next(page), 'the button says that this was the last one').toHaveText(setText.finish);
     await next(page).click();
-    await expect(page.getByRole('heading', { name: setText.finished })).toBeFocused();
-    await expect(page.getByText(fill(setText.score, { right: 1, count: 2 }))).toBeVisible();
+    await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 1, count: 2 }) })).toBeFocused();
     await picture('23-finished');
 
     await page.goto(`${appUrl}?ask=${[CHOICE]}`);
@@ -675,10 +675,28 @@ test('the button says Finish once the time is up, and the set ends there', async
     await next(page).click();
     await settle(page);
   }
-  await expect(page.getByRole('heading', { name: setText.finished })).toBeFocused();
-  await button(page, setText.done).click();
+  await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 0, count: 3 }) })).toBeFocused();
+  // Back does not lead into the set that is over.
+  await page.goBack();
   await expect(page.getByRole('button', { name: /^Start 5 minutes/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Continue/ })).toHaveCount(0);
+});
+
+test('a set whose end is not saved says so on its last page until a retry succeeds', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE]);
+  await option(page, 'a').click();
+  await check(page).click();
+  await expect(next(page)).toHaveText(setText.finish);
+  await settle(page);
+  await breakStore(page, 'no-space');
+  await next(page).click();
+  await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 1, count: 1 }) })).toBeFocused();
+  const notice = page.locator('.TrainerPage__notice');
+  await expect(notice).toContainText(setText.unsavedEnd);
+  await breakStore(page, null);
+  await button(page, trainerText.tryAgain).click();
+  await expect(notice).toBeEmpty();
+  expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'done' })]);
 });
 
 test('the reason for a question is one short label beside its number', async ({ page, appUrl, shot }) => {

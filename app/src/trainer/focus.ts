@@ -1,8 +1,8 @@
-// What a focus session is made of (ADR 0010 section 2.5): its lengths, its steps, the skills to propose and how it went.
+// What a focus session is made of (ADR 0010 section 2.5): its lengths, its steps and the skills to propose.
 // The session itself is one set of the set controller (`set.ts`), which holds its clock, its answers and its draft.
 import { dueReason } from './model';
 import type { Step } from './set';
-import type { DoneAnswer, LearnerState, Skill, TrainerIndex, TrainerSheet } from './types';
+import type { LearnerState, Skill, TrainerIndex, TrainerSheet } from './types';
 
 export const FOCUS_MINUTES = [15, 25, 45] as const;
 /** What the learner can add when the time is up. */
@@ -44,16 +44,6 @@ export function proposals(state: LearnerState, index: TrainerIndex, asOf: number
   return sheetSkills(state, index).filter(({ id }) => index.pools[id]?.length)
     .map(skill => ({ skill, need: needOf(state, skill.id, asOf) }))
     .sort((a, b) => { const [x, y] = [rank(a), rank(b)]; return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
-}
-
-/** How many answers were right for each skill, in the order the session met them. */
-export function bySkill(answers: readonly DoneAnswer[]): { skill: string; right: number; count: number }[] {
-  const rows = new Map<string, { skill: string; right: number; count: number }>();
-  for (const { skill, ok } of answers) {
-    const row = rows.get(skill) ?? { skill, right: 0, count: 0 };
-    rows.set(skill, { skill, right: row.right + Number(ok), count: row.count + 1 });
-  }
-  return [...rows.values()];
 }
 
 /** The time left as minutes and seconds. It stands at 0:00 once the time is up. */

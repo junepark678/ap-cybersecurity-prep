@@ -207,4 +207,4 @@ namespaces:
     hostnames: [claims-db, tank-hmi, teller-ws, data-node-01, build-65, care-pc, fuel-pos, edit-mac, siem-65, web-app-02, db-replica, key-vault, sftp-65, log-collector]
     domains: [rookerylane.test, plumtree-aquarium.test, dunmarrow.test, elverstone.test, skylarking.test, briarcombe.test, wexmoor.test, juniperfold.test, dunrnarrow.test, rookerylane-claims.test, skylarking-rewards.test, file-drop.example, security-alert.example]
     address_blocks: [10.65.0.0/16, 172.30.0.0/16, 203.0.113.74/31]
-    file_names: [claims.sql, customers.db, permissions.csv, private.pem, public.pem, backup.tar, checksums.txt, report.pdf, app.config]
+    file_names: [claims.sql, customers.db, permissions.csv, private.pem, public.pem, backup.tar, checksums.txt, report.pdf, app.config, nightly-backup.sh]

@@ -1,6 +1,6 @@
 // The real bridge to the shell (ADR 0010 section 3.7), and the one module that imports Tauri. It only works inside the
 // app: the browser build and the tests use the fakes in `trainer/fakes.ts`.
-import { invoke } from '@tauri-apps/api/core';
+import { invoke, isTauri } from '@tauri-apps/api/core';
 import { NATIVE_ERRORS, type DeviceHost, type NativeFailure, type PrivateStore, type SyncFolder } from './types';
 
 /** A rejection carries `{code, message}` from our commands. Anything else, such as Tauri's own text, is `io`. */
@@ -39,3 +39,7 @@ export const deviceHost: DeviceHost = {
   info: () => call('trainer_device_info'),
   keepAwake: async on => { await call('trainer_keep_awake', { on }); }
 };
+
+export interface NativeBridge { store: PrivateStore; folder: SyncFolder; device: DeviceHost }
+/** The bridge inside the app, on Linux and Android, and null in a browser. */
+export const nativeBridge = (): NativeBridge | null => isTauri() ? { store: privateStore, folder: syncFolder, device: deviceHost } : null;

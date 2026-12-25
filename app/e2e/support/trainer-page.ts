@@ -29,7 +29,7 @@ export async function openTrainer(page: Page, appUrl: string, harness: string, q
 }
 
 export const button = (page: Page, name: string | RegExp) => page.getByRole('button', typeof name === 'string' ? { name, exact: true } : { name });
-export const title = (page: Page, name: string) => page.getByRole('heading', { level: 1, name, exact: true });
+export const title = (page: Page, name: string | RegExp) => page.getByRole('heading', typeof name === 'string' ? { level: 1, name, exact: true } : { level: 1, name });
 export const primary = (page: Page) => page.locator('.TrainerButton--primary');
 export const settle = (page: Page) => page.waitForTimeout(SETTLED);
 

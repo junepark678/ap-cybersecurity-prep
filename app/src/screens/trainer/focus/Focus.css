@@ -41,9 +41,6 @@
     padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
   .FocusStop .TrainerPage__action { display: grid; gap: 12px; }
   .FocusStop .TrainerPage__action > .TrainerButton--quiet { width: 100%; max-width: var(--trainer-measure); border-radius: var(--trainer-radius); }
-  .FocusStop .TrainerPage__body { display: grid; align-content: start; gap: var(--trainer-space-3); }
-  .FocusStop section { max-width: var(--trainer-measure); }
-  .FocusStop h2 { margin-bottom: var(--trainer-space-1); }
 
   @media (hover: hover) {
     .FocusSkill:not(:has(:disabled)):hover { background: var(--trainer-quiet); }

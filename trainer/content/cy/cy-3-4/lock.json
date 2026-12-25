@@ -19,5 +19,16 @@
  },
  "schema_version": 1,
  "skill": "cy-3-4",
- "templates": {}
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "92c09a50214aa9d9d282eb9f2ef4037c2b53018a6eaf789f6d8e488e0b2b4573",
+   "version": 1
+  },
+  "t2": {
+   "count": 80,
+   "digest": "aa92c1877969568e8a8be478159240eb9c88a46b9006707ccdafcf7905538da0",
+   "version": 1
+  }
+ }
 }

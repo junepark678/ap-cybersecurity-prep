@@ -6,8 +6,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from apcy.trainer.check import RW_TARGET, option_stats
-from apcy.trainer.load import Bank, Skill
-from apcy.trainer.lock import TEMPLATE_KEY
+from apcy.trainer.load import TEMPLATE_KEY, Bank, Skill
 
 
 @dataclass(frozen=True)

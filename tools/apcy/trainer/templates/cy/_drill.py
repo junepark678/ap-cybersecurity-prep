@@ -1,13 +1,50 @@
-"""Draw from a drill in tools/apcy/drills, which also supplies the key."""
+"""What the ports share: drawing from a drill in tools/apcy/drills, which also supplies the key."""
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
+from dataclasses import fields, is_dataclass, replace
 from random import Random
 
 from apcy.drills.model import Drill, Solution
 from apcy.drills.model import Reject as DrillReject
 from apcy.trainer.template import Reject
+
+
+def local(names: dict[str, str]) -> Callable:
+    """Print a unit's own registered names for the drill's: its accounts, addresses and files.
+
+    Decorates a ``draw``, so the drill has read its own text first. An address is renamed by its
+    first two numbers, which keeps every /24 and range as it was.
+    """
+    pattern = re.compile(
+        "|".join(
+            rf"(?<![\w.-]){re.escape(name)}" + (r"(?![\w-])" if name[-1].isalnum() else "")
+            for name in names
+        )
+    )
+
+    def renamed(value):
+        if isinstance(value, str):
+            return pattern.sub(lambda found: names[found[0]], value)
+        if isinstance(value, (list, tuple)):
+            return type(value)(map(renamed, value))
+        if isinstance(value, dict):
+            return {key: renamed(part) for key, part in value.items()}
+        if is_dataclass(value):
+            # A draft's identity is never printed, so it keeps the drill's wording.
+            parts = (field.name for field in fields(value) if field.name != "identity")
+            return replace(value, **{name: renamed(getattr(value, name)) for name in parts})
+        return value
+
+    def decorate(draw: Callable) -> Callable:
+        def printed(rng: Random, level: str):
+            return renamed(draw(rng, level))
+
+        return printed
+
+    return decorate
 
 
 def drawn(rng: Random, drill: Drill, keep: Callable[[str, Solution], bool]) -> tuple[str, Solution]:

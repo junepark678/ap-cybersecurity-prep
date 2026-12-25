@@ -1,12 +1,12 @@
 import type { ComponentChildren } from 'preact';
-import { fill } from '../../../text/trainer';
+import { fill, programNames } from '../../../text/trainer';
 import { sheetText } from '../../../text/trainer-sheets';
-import { programNames } from '../../../text/trainer-sync';
+import { skillsText } from '../../../text/trainer-skills';
 import type { TrainerIndex, TrainerSheet } from '../../../trainer/types';
 import { Button } from '../layout';
 import { NoSheet, SheetBody } from './SheetBody';
 import type { OpenSheet } from './memory';
-import { SubPage } from './SubPage';
+import { SubPage } from '../skills/SubPage';
 import { useSheet, type ReadPack } from './view';
 
 export interface SheetPageProps {
@@ -30,7 +30,7 @@ export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBac
   const about = index.skills.find(({ id }) => id === skill);
   const listed = index.sheets.find(sheet => sheet.skill === skill);
   return <SubPage title={listed?.title ?? about?.title ?? ''} class="SheetPage" onBack={onBack} notice={notice}
-    action={trap === undefined ? <Button variant="primary" onClick={onPractise}>{sheetText.practise}</Button>
+    action={trap === undefined ? <Button variant="primary" onClick={onPractise}>{skillsText.practise}</Button>
       : <Button variant="primary" onClick={onBack}>{sheetText.toQuestion}</Button>}>
     {about && listed ? <p class="SheetPage__about">{fill(sheetText.about, { group: about.group_title, program: programNames[about.program], minutes: listed.minutes })}</p> : null}
     {sheet ? <SheetBody sheet={sheet} kept={kept} clock={clock} trap={trap} onRead={trap === undefined ? ms => onRead(sheet, ms) : undefined}>

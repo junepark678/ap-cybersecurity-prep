@@ -1,11 +1,7 @@
 /** The words of the focus sheets and focus sessions (#533). What a sheet says comes from the sheet itself. */
 export const sheetText = {
-  back: 'Back',
-
   // The list.
   search: 'Find a sheet',
-  program: 'Program',
-  allPrograms: 'All',
   minutes: '{minutes} min',
   found: '{count} found',
   noMatch: 'No sheet matches “{query}”.',
@@ -32,7 +28,6 @@ export const sheetText = {
   checks: 'Quick checks',
   checksAbout: 'They count like any other answer.',
   answerChecks: 'Answer {count} quick checks',
-  practise: 'Practise this skill',
   toQuestion: 'Back to the question',
   startFailed: 'The questions did not start.',
 
@@ -60,16 +55,9 @@ export const sheetText = {
   goOn: 'Continue',
   leave: 'Leave',
 
-  // The end of one.
+  // When its time is up.
   timeUp: 'The time is up',
   soFar: '{right} of {count} right so far. Stop here, or go on for a little longer.',
   addMinutes: 'Add {minutes} minutes',
   stop: 'Stop here',
-  finished: 'Session finished',
-  spent: '{minutes} minutes, {right} of {count} right.',
-  spentOne: '1 minute, {right} of {count} right.',
-  noAnswers: 'No question answered.',
-  bySkill: 'By skill',
-  result: '{right} of {count} right',
-  done: 'Done',
 } as const;

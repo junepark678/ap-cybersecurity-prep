@@ -5,6 +5,7 @@ import { breakStore, buildHarness, button, expectFits, openTrainer, primary, rec
 import { fill, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
+import { skillsText } from '../src/text/trainer-skills.ts';
 
 /**
  * The focus sheets (#533), over the real log, model and packs in the browser's storage. The test names the questions
@@ -23,7 +24,7 @@ test.beforeAll(async () => { harness = await buildHarness(); });
 const row = (page: Page, name: string) => page.locator('.SheetRow').filter({ hasText: new RegExp(`^${name}`) });
 const search = (page: Page) => page.getByRole('searchbox', { name: sheetText.search });
 const list = (page: Page) => button(page, 'Sheets').click();
-const back = (page: Page) => button(page, sheetText.back);
+const back = (page: Page) => button(page, skillsText.back);
 const step = (page: Page, n: number) => page.locator('.SheetSteps > li').nth(n - 1);
 const scrolled = (page: Page) => page.locator('.TrainerPage').evaluate(element => element.scrollTop);
 const showTop = (page: Page, selector: string) => page.locator(selector).first().evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }));
@@ -60,7 +61,7 @@ for (const [width, height] of SIZES) {
     await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
     await picture('07-end-of-sheet');
     await breakStore(page, 'no-space');
-    await button(page, sheetText.practise).click();
+    await button(page, skillsText.practise).click();
     await expect(page.getByText(sheetText.startFailed)).toBeVisible();
     await picture('08-not-started');
     await breakStore(page, null);
@@ -79,7 +80,7 @@ for (const [width, height] of SIZES) {
     await picture('10-list-of-128');
     await page.getByRole('radio', { name: 'Math' }).check({ force: true });
     await picture('11-one-program');
-    await page.getByRole('radio', { name: sheetText.allPrograms, exact: true }).check({ force: true });
+    await page.getByRole('radio', { name: skillsText.allPrograms, exact: true }).check({ force: true });
     await search(page).fill('evaluating');
     await expect(row(page, 'Evaluating statistical claims')).toBeVisible();
     await picture('12-found-in-128');
@@ -136,12 +137,21 @@ test('a sheet opens from the list, from Skills and from a wrong answer, and Back
   await expect(search(page)).toHaveValue('chain');
   await expect(target).toBeFocused();
 
-  // From Skills. Its page (#535) opens the sheet through the same history.
+  // From a skill's page.
   await button(page, 'Skills').click();
-  await page.evaluate(skill => window.trainerRun!.nav.go(`sheet/${skill}`), CHAIN_SKILL);
+  const skillRow = page.locator('.SkillRow').filter({ hasText: CHAIN });
+  await skillRow.click();
+  await button(page, skillsText.sheet).click();
   await expect(title(page, CHAIN)).toBeFocused();
+  await expect(page.locator('.Sheet')).toBeVisible();
   await back(page).click();
-  await expect(title(page, trainerText.skills)).toBeFocused();
+  await expect(button(page, skillsText.sheet)).toBeVisible();
+  await back(page).click();
+  await expect(skillRow, 'the list of skills is as it was left').toBeFocused();
+  // Another destination ends the visit: the list of sheets begins at its top again.
+  await list(page);
+  await expect(search(page)).toHaveValue('');
+  expect(await scrolled(page)).toBe(0);
 
   // From a wrong answer: at the trap it ran into, with nothing there that would start another set.
   await button(page, 'Start').click();
@@ -158,7 +168,7 @@ test('a sheet opens from the list, from Skills and from a wrong answer, and Back
     await expect(trap).toContainText(sheetText.yourTrap);
     await expect(page.locator('.SheetTrap--yours')).toHaveCount(1);
     await expect(page.getByRole('navigation')).toHaveCount(0);
-    await expect(button(page, sheetText.practise)).toHaveCount(0);
+    await expect(button(page, skillsText.practise)).toHaveCount(0);
     await expect(button(page, /quick checks/)).toHaveCount(0);
     await way();
     await expect(title(page, fill(setText.question, { n: 1 }))).toBeVisible();
@@ -192,12 +202,10 @@ test('steps come one at a time or all at once, and stay when the sheet is opened
   await expect(page.locator('.SheetExample__answer')).toBeVisible();
 
   // Kept through a set as well, and where the reading was.
-  const place = await scrolled(page);
-  expect(place).toBeGreaterThan(0);
-  await button(page, sheetText.practise).scrollIntoViewIfNeeded();
+  await button(page, skillsText.practise).scrollIntoViewIfNeeded();
   await still(page);
   const end = await scrolled(page);
-  await button(page, sheetText.practise).click();
+  await button(page, skillsText.practise).click();
   await expect(title(page, fill(setText.question, { n: 1 }))).toBeVisible();
   await button(page, setText.leave).click();
   await expect(title(page, CHAIN)).toBeFocused();
@@ -286,7 +294,8 @@ test('quick checks are ordinary answers that move the strength of the skill, and
   ]);
   await settle(page);
   await primary(page).click();
-  await button(page, setText.done).click();
+  await expect(title(page, fill(skillsText.result, { right: 1, count: 2 }))).toBeFocused();
+  await button(page, skillsText.done).click();
   await expect(title(page, CHAIN)).toBeFocused();
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ set: start.set, reason: 'done' })]);
 });
@@ -294,7 +303,9 @@ test('quick checks are ordinary answers that move the strength of the skill, and
 test('reading a sheet to its end is recorded once, with the time it was on screen', async ({ page, appUrl }) => {
   await page.clock.install();
   await openTrainer(page, appUrl, harness, `ask=${NUMERIC}`);
+  await page.setViewportSize({ width: 360, height: 640 });
   await openSheet(page);
+  await settle(page);
   await page.clock.fastForward(60_000);
   await button(page, sheetText.allSteps).click();
   await page.waitForTimeout(100);
@@ -338,7 +349,7 @@ test('a sheet reads well at 320 px with text at 200%, and a long formula scrolls
     await shot(`320-${name}`, 'viewport');
   }
   // The reading is not squeezed by what stays on screen.
-  await expect(button(page, sheetText.practise)).toBeVisible();
+  await expect(button(page, skillsText.practise)).toBeVisible();
 });
 
 test('the longest title, forced colours and no motion leave a sheet and the list whole', async ({ page, appUrl, shot }) => {

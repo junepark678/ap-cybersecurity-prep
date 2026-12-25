@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { validateTrainerEventShape } from '../content/generated/validators';
 import { fakeEventLog, fakeLearner, fakePrivateStore } from './fakes';
-import { bySkill, checkSteps, needOf, proposals, sessionSteps, timeLeft } from './focus';
+import { checkSteps, needOf, proposals, sessionSteps, timeLeft } from './focus';
 import { DAY, foldLearner } from './model';
 import { createSetController, type SetController, type SetView } from './set';
 import { syntheticIndex } from './simulate/content';
@@ -207,8 +207,6 @@ describe('the proposals', () => {
   });
 });
 
-it('counts the answers of each skill and writes the time left', () => {
-  const done = (skill: string, ok: boolean) => ({ item: '', skill, d: 'e', ok, why: 'chosen' }) as const;
-  expect(bySkill([done('b', true), done('a', false), done('b', false)])).toEqual([{ skill: 'b', right: 1, count: 2 }, { skill: 'a', right: 0, count: 1 }]);
+it('writes the time left', () => {
   expect([0, 1, 61_000, 899_500, 1_000_000].map(ms => timeLeft({ ms, limit: 900_000 }))).toEqual(['15:00', '15:00', '13:59', '0:01', '0:00']);
 });

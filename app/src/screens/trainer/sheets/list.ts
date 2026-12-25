@@ -1,5 +1,5 @@
 import type { Program, Skill } from '../../../trainer/types';
-import { programNames } from '../../../text/trainer-sync';
+import { programNames } from '../../../text/trainer';
 
 export interface SheetGroup { id: string; title: string; skills: Skill[] }
 export interface ProgramSheets { program: Program; groups: SheetGroup[] }

@@ -1,19 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { TrainerIndex, TrainerPack, TrainerSheet } from '../../../trainer/types';
-
-/** Where the action stands in the page and not at the thumb, as Layout.css has it. */
-const WIDE = '(min-width: 720px), (max-height: 480px)';
-
-/** Whether the action comes before the list. It then does so in the markup too, so that Tab goes in the order seen. */
-export function useWide(): boolean {
-  const [wide, setWide] = useState(() => matchMedia(WIDE).matches);
-  useLayoutEffect(() => {
-    const list = matchMedia(WIDE), change = () => setWide(list.matches);
-    list.addEventListener('change', change);
-    return () => list.removeEventListener('change', change);
-  }, []);
-  return wide;
-}
 
 export type ReadPack = (group: string) => Promise<TrainerPack>;
 
