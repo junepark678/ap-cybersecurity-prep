@@ -1288,3 +1288,661 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-3-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A standard asks for signature updates at least daily, a full scan at least weekly and quarantine
+      for each match.
+  - type: table
+    columns:
+    - Computer
+    - Updates, scan
+    - On a match
+    rows:
+    - - pos-07
+      - daily, weekly
+      - quarantine
+    - - vet-db
+      - hourly, weekly
+      - quarantine
+    - - print-srv
+      - weekly, daily
+      - quarantine
+    - - nas-64
+      - daily, daily
+      - quarantine
+  stem:
+  - type: paragraph
+    text: Which computer falls short?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07
+      feedback: Daily updates and a weekly scan meet both minimums.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: vet-db
+      feedback: Hourly updates are more often than daily, which is allowed.
+      trap: half-rule
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: Its signatures are updated weekly, however often it scans.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: nas-64
+      feedback: Daily updates and daily scans are both inside the standard.
+      trap: half-rule
+  explanation:
+  - type: paragraph
+    text: Frequent scanning with old signatures repeats the same blind check. Each line of the standard
+      is tested on its own.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s23
+- id: cy-4-3-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A scanner holds one signature, a run of bytes found in a certain trojan:'
+  - type: code
+    text: 'signature: 7c3b11'
+  - type: table
+    columns:
+    - File
+    - Holds the bytes
+    rows:
+    - - invoice.pdf
+      - '...4d 7c3b11 90...'
+    - - trojan.exe
+      - '...7c 3a11 02...'
+    - - photo.jpg
+      - '...91 d0aa 7c...'
+    - - notes.docx
+      - '...7c 3b10 11...'
+  stem:
+  - type: paragraph
+    text: Which file does the signature flag?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: invoice.pdf
+      feedback: The run 7c3b11 appears inside it, whatever the file is called.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: trojan.exe
+      feedback: Its name suggests trouble, and its bytes differ.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: photo.jpg
+      feedback: It holds 7c, followed by other bytes and not this run.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: notes.docx
+      feedback: Its run ends in 10, not 11.
+  explanation:
+  - type: paragraph
+    text: A signature match looks at what is inside a file. The name plays no part.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s24
+- id: cy-4-3-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A maker says one signature was wrong and matched its printing program. A technician’s quarantine
+      holds that program and three other files, matched by other signatures. A colleague restores the
+      whole quarantine.
+  stem:
+  - type: paragraph
+    text: What is wrong with restoring the lot?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The printing program needs deleting, once it is matched
+      feedback: Its maker says that match was an error.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Restoring should wait until the next weekly scan ends
+      feedback: A scan does not show which matches were errors.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The quarantine record is lost, so the program may return
+      feedback: The harm is in the files put back, not in a record.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The other three matches have not been shown to be wrong
+      feedback: Only the matches from the bad signature were in error.
+  explanation:
+  - type: paragraph
+    text: A false alarm clears the files that the wrong signature caught and no others.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A scanner’s log for one computer this morning:'
+  - type: log
+    rows:
+    - n: 1
+      text: 10:00 view.exe quarantined
+    - n: 2
+      text: 10:02 sync.exe matched
+    - n: 3
+      text: '10:02 sync.exe: move failed, in use'
+    - n: 4
+      text: 10:05 tool.exe quarantined
+  - type: paragraph
+    text: Staff have not looked at the computer yet.
+  stem:
+  - type: paragraph
+    text: Which file needs attention first?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: view.exe
+      feedback: It was isolated at 10:00.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: tool.exe
+      feedback: It was isolated at 10:05.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Each equally, as the three of them matched
+      feedback: One of the three was never isolated.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: sync.exe
+      feedback: It matched, could not be moved and is still in use.
+  explanation:
+  - type: paragraph
+    text: A match is a finding. Containment is a separate step, and here it failed for one file.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A maker reports a flaw in the file service on a law office’s server and says a fix is weeks
+      away. One computer, 10.64.5.10, has to keep using the service. No other computer needs it.
+  stem:
+  - type: paragraph
+    text: What best lowers the risk until the fix comes?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Update the server’s anti-malware signatures each hour
+      feedback: New signatures do not change the flawed service.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Install today’s operating system updates on the server
+      feedback: The flaw is in the file service, and its fix does not exist yet.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Switch the file service off until the fix has arrived
+      feedback: One computer has to keep using it.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Let the server’s firewall admit that computer alone
+      feedback: The flaw stays, and far fewer can reach it.
+  explanation:
+  - type: paragraph
+    text: When no patch exists, narrow who can reach the flawed service and keep the job running.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A shop patches first the computer that strangers can reach. These four have the same unpatched
+      flaw:'
+  - type: list
+    style: ordered
+    items:
+    - The till, on the shop’s own network
+    - A spare laptop, unplugged in a drawer
+    - The owner’s PC, holding the most valuable files
+    - The booking computer, open to the internet
+  stem:
+  - type: paragraph
+    text: Which is patched first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Computer 1
+      feedback: It is reached from the shop network alone.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Computer 2
+      feedback: Nothing reaches it while it is unplugged.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Computer 3
+      feedback: Its files matter, and strangers are not said to reach it.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Computer 4
+      feedback: Anyone on the internet can reach its flaw.
+  explanation:
+  - type: paragraph
+    text: The shop’s rule is about reach. Another rule might start with value, and this one does not.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s29
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A shop is open from 9 to 18. Its till has these update settings:'
+  - type: code
+    text: 'check:   each hour
+
+      install: as soon as found
+
+      restart: at once, without asking'
+  - type: paragraph
+    text: The owner asks what these settings could cost.
+  stem:
+  - type: paragraph
+    text: What is the likely cost?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Flaws stay open for weeks before a fix arrives
+      feedback: The till checks each hour.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Updates are lost when staff dismiss the notice
+      feedback: The till installs without asking.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The till stops receiving the fixes that need a restart
+      feedback: It restarts at once, so those take effect.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A restart can cut off a sale during opening hours
+      feedback: An update found at noon restarts the till at noon.
+  explanation:
+  - type: paragraph
+    text: Fast patching closes flaws early. A restart with no warning can land in the middle of the work.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A records server has an unpatched flaw in its web admin page, which needs no password to use.
+      Its firewall now blocks the page from the internet. The staff network can still open it.
+  stem:
+  - type: paragraph
+    text: Who can still use the flaw?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: No one, since the way in from the internet is closed
+      feedback: The staff network is another way to the page.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Anyone on the internet who already knows of the flaw
+      feedback: The firewall blocks the page from there.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Just the staff who hold the admin password
+      feedback: The flaw needs no password.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Anyone able to act from a computer on the staff network
+      feedback: The page is reachable there and the flaw is still in it.
+  explanation:
+  - type: paragraph
+    text: Blocking a route narrows who can reach a flaw. Patching removes the flaw.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A maker says its mail program, version 7, has a flaw that can be reached when its web access
+      part is switched on. A college runs version 7.
+  stem:
+  - type: paragraph
+    text: Which check shows whether the college is exposed today?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Which version of the mail program it is running
+      feedback: It is already known to be version 7.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the anti-malware signatures were updated today
+      feedback: Signatures do not decide whether this flaw can be reached.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the server’s operating system is up to date
+      feedback: The flaw is in the mail program.
+      trap: wrong-fix
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Whether web access is switched on in its settings
+      feedback: That is the condition the maker gives.
+  explanation:
+  - type: paragraph
+    text: A notice can name a version and a condition. Check the one that is still unknown.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s32
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A maker’s notice: versions 3.0 to 3.4 have the flaw unless hotfix H2 is installed. Version
+      3.5 and later are fixed. Older versions are not affected.'
+  - type: table
+    columns:
+    - Computer
+    - Version
+    - Hotfixes
+    rows:
+    - - pos-07
+      - '3.2'
+      - H2
+    - - print-srv
+      - '3.6'
+      - none
+    - - vet-db
+      - '3.4'
+      - H1
+    - - nas-64
+      - '2.9'
+      - none
+  stem:
+  - type: paragraph
+    text: Which computer still has the flaw?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07
+      feedback: Version 3.2 is in the range, and H2 closes the flaw.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: 3.6 is past the range and needs no hotfix.
+      trap: half-rule
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: vet-db
+      feedback: 3.4 is in the range, and it has H1 and not H2.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: nas-64
+      feedback: 2.9 is older than the affected range.
+      trap: half-rule
+  explanation:
+  - type: paragraph
+    text: 'Two facts decide each row: whether the version is in the range and whether the named hotfix
+      is there.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s32
+- id: cy-4-3-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A print shop runs a label program whose maker stopped releasing updates two years ago. A flaw
+      in it is now public. A colleague says they will check for an update each week until one appears.
+  stem:
+  - type: paragraph
+    text: What is wrong with that plan?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A weekly check is too slow, so it should run each day
+      feedback: Checking more often does not create a fix.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The operating system’s updates will repair the program
+      feedback: Those update the system, not this program.
+      trap: wrong-fix
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The flaw matters once somebody has used it at the shop
+      feedback: A public flaw is a risk before anyone has used it here.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: No fix is coming, so it needs replacing or cutting off
+      feedback: The maker releases nothing more for it.
+  explanation:
+  - type: paragraph
+    text: Updating protects when a maker still issues fixes. Without that, remove the program or its exposure.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
