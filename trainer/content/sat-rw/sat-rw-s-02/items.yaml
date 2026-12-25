@@ -1284,17 +1284,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Some bamboos flower only once in many decades, and when one does, it sheds seed by the basketful. The harvest is so rich that rats feasting on ______ can multiply many times over before turning to farmers’ grain."}]
+    passage: [{type: paragraph, text: "Some bamboos flower only once in many decades, and when a stand does, seeds rain down by the basketful. So many reach the ground that rats gorging on ______ can multiply many times over before turning to farmers’ grain."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "The bamboo is the singular noun in view, but rats that wait for seed are not eating the plant."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "The stand of bamboo is a singular noun in view, but what the rats eat is what has fallen from it."}
         - {id: b, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a subject form, while this word follows “on.”"}
-        - {id: c, correct: true, content: [{type: paragraph, text: "them"}], feedback: "The rats feast on the seeds that make up the rich harvest, and several seeds are “them.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "them"}], feedback: "The rats gorge on the seeds, the things that reach the ground in such numbers, and “them” stands for that plural."}
         - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and no noun follows for anyone to own."}
-    explanation: [{type: paragraph, text: "What draws the rats is the seed, shed “by the basketful.” The pronoun after “on” that can stand for that mass of seeds here is “them.”"}]
+    explanation: [{type: paragraph, text: "What draws the rats is the seeds, so many of which reach the ground. A plural noun after “on” is replaced by “them.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s73
@@ -1439,5 +1439,185 @@ items:
         - {id: c, correct: false, content: [{type: paragraph, text: "to spread"}], feedback: "A “to” form does not match the two verbs before it."}
         - {id: d, correct: false, content: [{type: paragraph, text: "spread"}], feedback: "This is the plural or past form, but the one musher “checks” and “gives.”", trap: wrong-time}
     explanation: [{type: paragraph, text: "The three actions form one series, so the third takes the same form as the first two."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s81
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A young songbird does not hatch knowing the finished song of its kind. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against its memory of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "that"}], feedback: "“That” needs a singular noun. “Memory” is close by, but the young bird’s phrases do not come to match a memory of the tutor.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "those"}], feedback: "The thing matched is the tutor’s “notes and phrases,” a plural, so the pronoun that stands for them is “those.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“It of the tutor” is not English: a pronoun that takes an “of” phrase is “that” or “those.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Them of the tutor” is not English either; the plural that an “of” phrase can follow is “those.”"}
+    explanation: [{type: paragraph, text: "“They match” compares the pupil’s notes and phrases with the tutor’s notes and phrases. A plural noun replaced before “of” becomes “those.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s82
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Visitors who drift by boat into the deepest chamber of the cave look up and seem to see a night sky. Overhead there ______ thousands of tiny blue-green lights, each one a young insect waiting for something to fly into the sticky threads that hang around it."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "are"}], feedback: "After “there,” the subject follows the verb: “thousands of tiny blue-green lights” is plural."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is"}], feedback: "“There is” comes easily, but what is overhead is thousands of lights.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "This is singular and past, while the sentences around it describe what visitors see now.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "has been"}], feedback: "This is singular, and the lights named after the blank are many.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Turn the sentence round: “Thousands of lights are overhead.” The verb agrees with the noun that follows it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s83
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "For centuries, much of the writing done in Europe was in an ink that began on oak twigs. Made from the hard swellings that certain wasps raise there and mixed with a salt of iron, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "scribes found that the ink darkened to black as it dried on the page."}], feedback: "The scribes were not made from swellings on oak twigs.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the page slowly showed a deep black as the ink dried."}], feedback: "The page was not made from the swellings; the ink was.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "it took the ink a few minutes to darken from pale to black."}], feedback: "Here “it” stands for the time taken, not for anything that could be made or mixed.", trap: lost-subject}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the ink went onto the page pale and darkened to black as it dried."}], feedback: "The ink is what was made from the swellings and iron, and it is named right after the comma."}
+    explanation: [{type: paragraph, text: "The opening says what something was made from and mixed with. Only the ink fits, so it must be the subject that follows."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s84
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The most useful person in an orchestra may be one the audience never sees: the librarian ______ penciled bowings, breath marks, and warnings of an awkward page turn, copied by hand into dozens of parts before the first rehearsal, spare ninety players from stopping to argue."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "who’s"}], feedback: "“Who’s” means “who has” or “who is.” “Penciled” then looks like a verb, but the marks that follow are things, the subject of “spare.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "who"}], feedback: "“Who” would make the librarian the subject, leaving no way to tie “penciled bowings ... spare” to that person."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "whose"}], feedback: "The bowings and other marks are the librarian’s, and “whose” shows that they belong to that person."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "whom"}], feedback: "“Whom” is an object form; here the word must show who the marks belong to."}
+    explanation: [{type: paragraph, text: "Find the verb at the end: “penciled bowings, breath marks, and warnings ... spare ninety players.” Those are things that the librarian has, so the word before them is “whose.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s85
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On clear winter nights far to the north, curtains of green light sometimes ______ across the sky for hours. They are made high overhead, where particles streaming from the Sun strike the thin upper air."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "ripple"}], feedback: "“Curtains” is plural and needs a main verb, and this is one."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "ripples"}], feedback: "The verb seems to follow “light,” but the subject is “curtains.”", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "rippling"}], feedback: "With an “-ing” form, the curtains are described and never do anything.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to ripple"}], feedback: "A “to” form cannot be the sentence’s main verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "The subject is “curtains of green light,” headed by “curtains,” and the sentence still needs its verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s86
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Much neon signage is still bent by hand. The bender softens a stretch of glass tube over a ribbon of flame, lays it at once on a full-size drawing, and coaxes it round the curve of a letter, all the while puffing gently into a rubber hose, ______ the walls of the hot tube from sagging shut at the bend."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "keeps"}], feedback: "This reads like one more action in the list, but the list closed at “and coaxes,” so nothing joins it on.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "keep"}], feedback: "This would need a plural subject and a joining word, and it has neither.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "kept"}], feedback: "A past verb does not fit the present routine, and nothing joins it to the actions before it.", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "keeping"}], feedback: "The series of actions has ended, and this phrase only tells what the puffing does."}
+    explanation: [{type: paragraph, text: "“Softens ..., lays ..., and coaxes” is the complete list of main verbs. What follows the hose describes an effect, so it takes an “-ing” form."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s87
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The color of a firework depends on the metals packed into it. The salts that a maker presses into each small pellet of powder ______ off light of a particular shade when they burn: red from one metal, green from another."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "gives"}], feedback: "The verb seems to follow “pellet” or “powder,” but both sit inside the clause that says which salts.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "give"}], feedback: "The subject is “The salts,” which is plural."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "giving"}], feedback: "An “-ing” form leaves “The salts” without a main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "has given"}], feedback: "This is singular, and it also turns a general fact into something finished just now.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Set aside “that a maker presses into each small pellet of powder.” What remains is “The salts give off light.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s88
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two kinds of finch feed along the same stony shore of a small island, one with a thin bill and one with a thick, blunt one. When a drought leaves little but large, hard seeds, the thick-billed ______ weapon against hunger is that it can crack what its neighbor cannot."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "finches’"}], feedback: "Plural birds come to mind, but “it” and “its neighbor” treat the thick-billed kind as one finch.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "finches"}], feedback: "A plural with no apostrophe cannot own the weapon."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "finch’s"}], feedback: "One kind is meant, the thick-billed one, and “it can crack” keeps it singular."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "finchs’"}], feedback: "“Finch” adds “es” to form a plural, and the text means one finch in any case."}
+    explanation: [{type: paragraph, text: "The words “it can crack” and “its neighbor” show that the owner is singular, so it takes ’s."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s89
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A town by the sea often has milder winters and cooler summers than a town a long way inland. The reason is that a large body of water gains and loses heat far more slowly than ______."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "the land does"}], feedback: "Water and land are compared in what they do: “does” stands for “gains and loses heat.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the land is"}], feedback: "“Is” cannot stand for “gains and loses”; the comparison would set an action against a state."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "that of the land"}], feedback: "“That” has no noun to stand for, since the sentence compares what two things do."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the land’s"}], feedback: "A possessive needs a noun to own, and none has been named for it to replace."}
+    explanation: [{type: paragraph, text: "The sentence compares two actions, water’s and land’s. “Does” repeats the action for the land."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s90
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Much of the flavor of chocolate is made before the beans ever reach a factory. Once the ripe pods are split, the grower’s task is to heap the wet seeds under leaves, to turn the heap every day or two so that air reaches its middle, and ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "stopping the fermenting before the seeds begin to spoil."}], feedback: "An “-ing” form does not match “to heap” and “to turn.”"}
+        - {id: b, correct: true, content: [{type: paragraph, text: "to stop the fermenting before the seeds begin to spoil."}], feedback: "“To heap,” “to turn,” and “to stop” make three matching parts of one task."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the fermenting must be stopped before the seeds spoil."}], feedback: "A new full sentence cannot be the third item after two “to” phrases."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "that the fermenting is stopped before the seeds spoil."}], feedback: "A “that” clause does not match the two “to” phrases before it."}
+    explanation: [{type: paragraph, text: "The three parts of the task take the same form, and the first two begin with “to.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
