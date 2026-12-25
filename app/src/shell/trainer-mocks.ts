@@ -17,7 +17,14 @@ import type { Program, TrainerIndex } from '../trainer/types';
 type Evidence = FinishedMock['evidence'][number];
 /** An answered question of a mock exam, and nothing of what it said. */
 interface Answered { question: string; skill: string; d: Evidence['d']; ok: boolean }
-interface Finished { attempt: string; program: 'cy' | 'sat'; title: string; t: number; read(): Promise<Answered[]> }
+interface Finished {
+  attempt: string; form: string; program: 'cy' | 'sat'; title: string;
+  /** When it was finished, or null when the attempt does not say. */
+  taken: number | null;
+  /** The last time the attempt holds, which only orders the list. */
+  t: number;
+  read(): Promise<Answered[]>;
+}
 
 export interface MockSources {
   exams: readonly CatalogueEntry[];
@@ -32,6 +39,15 @@ export interface MockSources {
 const V1 = 'apcy:v1:attempt:', V2 = 'apcy:v2:attempt:';
 const SAT_PROFILE = 'sat/1';
 const DIFFICULTY = { easy: 'e', medium: 'm', hard: 'h' } as const;
+
+/**
+ * When a Cybersecurity attempt was finished. Its clock stands still from then on. If the time ran out while the app was
+ * closed, the clock shows when it was opened again, and the deadline is what ended the attempt.
+ */
+function finishTime({ sections: { II }, lastObservedNow }: NonNullable<AttemptSnapshot['attempt']>): number | null {
+  const at = Math.floor(II.endedBy === 'timeUp' && II.timer.mode === 'deadline' ? Math.min(II.timer.deadline, lastObservedNow) : lastObservedNow);
+  return at >= 1 ? at : null;
+}
 
 /** The identity of ADR 0010 section 3.3: the same question of the same attempt has it on every device and every time. */
 export async function evidenceId(attempt: string, question: string): Promise<string> {
@@ -48,7 +64,7 @@ export function createTrainerMocks({ exams, examLoader, plans, planLoader, stora
     const exam = exams.find(({ id, hash }) => id === examId && hash === examHash);
     if (!exam || formIdentity(exam).program !== LEGACY_PROGRAM) return null;
     return {
-      attempt, program: 'cy', title: qualifiedFormTitle(exam, exams), t: lastObservedNow,
+      attempt, form: exam.id, program: 'cy', title: qualifiedFormTitle(exam, exams), taken: finishTime(snapshot.attempt), t: lastObservedNow,
       async read() {
         const pack = await examLoader.questions(exam);
         if (!validAttemptSnapshot(snapshot, pack)) throw new Error('unreadable attempt');
@@ -72,7 +88,9 @@ export function createTrainerMocks({ exams, examLoader, plans, planLoader, stora
     const form = plans.find(({ id, hash, profile }) => id === saved.examId && hash === saved.examHash && profile === SAT_PROFILE);
     if (!form || !planLoader) return null;
     return {
-      attempt, program: 'sat', title: form.program_title ? t('qualifiedForm', { program: form.program_title, form: form.title }) : form.title, t: saved.state.now,
+      attempt, form: form.id, program: 'sat', title: form.program_title ? t('qualifiedForm', { program: form.program_title, form: form.title }) : form.title,
+      // Looking at the results again moves the clock of an SAT attempt, and it saves no other time. A wrong one would stay for good.
+      taken: null, t: saved.state.now,
       async read() {
         const exam = await planLoader.open(form);
         const { state } = inspectPlanSnapshot(exam, saved).snapshot;
@@ -85,8 +103,8 @@ export function createTrainerMocks({ exams, examLoader, plans, planLoader, stora
             if (pretest || !skill || key === undefined || typeof response !== 'string' || !response.trim()) continue;
             answered.push({
               question: id, skill: `sat-${skill.toLowerCase()}`,
-              // The compiled form gives no difficulty.
-              d: 'm', ok: routeKeyMatches(kind, key, response, numericGraderOf(state)),
+              // The compiled form does not give the level.
+              d: null, ok: routeKeyMatches(kind, key, response, numericGraderOf(state)),
             });
           }
         }
@@ -117,11 +135,11 @@ export function createTrainerMocks({ exams, examLoader, plans, planLoader, stora
       const skills = new Set(index.skills.filter(({ program }) => programs.includes(program)).map(({ id }) => id));
       const mocks: FinishedMock[] = [];
       let unread = 0;
-      for (const { attempt, title, t: taken, read } of finished(programs)) {
+      for (const { attempt, form, title, taken, read } of finished(programs)) {
         try {
           const evidence = await Promise.all((await read()).filter(({ skill }) => skills.has(skill))
-            .map(async (answer): Promise<Evidence> => ({ type: 'evidence', id: await evidenceId(attempt, answer.question), attempt, ...answer })));
-          if (evidence.length) mocks.push({ attempt, title, t: taken, evidence });
+            .map(async (answer): Promise<Evidence> => ({ type: 'evidence', id: await evidenceId(attempt, answer.question), attempt, form, ...answer, taken })));
+          if (evidence.length) mocks.push({ attempt, title, taken, evidence });
         } catch { unread++; }
       }
       return { mocks, unread };

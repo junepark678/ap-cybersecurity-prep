@@ -18,7 +18,7 @@ import { syncText } from '../src/text/trainer-sync.ts';
 
 /**
  * The first run, placement, goals, reset and finished mock exams (#534), on the built pages over the fakes of the app's
- * native bridge. `phone` is the Trainer alone with the questions of a release, which has one program; `desk` is the exam
+ * native bridge. `phone` is the Trainer alone with the Reading and Writing questions of a release, so with one program; `desk` is the exam
  * app with the fixture questions, which has four. Every learner here is made up.
  */
 test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
@@ -31,7 +31,7 @@ const PHONE_SIZE = [412, 915] as const, DESK_SIZE = [1440, 900] as const;
 let bank: string, items: Map<string, TrainerItem>, bridge: string;
 test.beforeAll(async () => {
   test.setTimeout(180_000);
-  bank = releaseBank();
+  bank = releaseBank(['sat-rw']);
   items = bankItems(bank);
   const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });
   bridge = script.text;
@@ -465,6 +465,10 @@ test('finished mock exams are used once, on the desktop, and stay as they are', 
   const evidence = await own(page, 'evidence');
   expect(evidence.filter(({ attempt }) => attempt === 'mock-one').map(({ question: of, skill, ok }) => [of, skill, ok])).toEqual([['q01', 'cy-1-1', true], ['q02', 'cy-1-2', false], ['q03', 'cy-2-1', true], ['q06', 'cy-5-3', true]]);
   expect(new Set(evidence.map(({ attempt }) => attempt)).size).toBe(2);
+  // Cybersecurity: the level and the end of the attempt. SAT: neither is known.
+  const known = (of: Record[]) => new Set(of.map(({ form, d, taken }) => `${String(form)} ${d === null ? 'no level' : 'level'} ${String(taken)}`));
+  expect(known(evidence.filter(({ attempt }) => attempt === 'mock-one'))).toEqual(new Set([`fx-mini level ${NOW - 2 * DAY + 10 * MINUTE}`]));
+  expect([...known(evidence.filter(({ attempt }) => attempt !== 'mock-one'))]).toEqual([expect.stringMatching(/^\S+ no level null$/)]);
   expect(new Set(evidence.map(({ id }) => id)).size).toBe(evidence.length);
 
   // Asked again, there is nothing left to use, and no attempt was touched.

@@ -50,7 +50,7 @@ export function MocksPage({ mocks, log, lines, index, programs, now, onBack }: {
     <p role="status" class="GoalsPage__done">{found === 'reading' ? goalsText.mocksReading : state === 'done' ? goalsText.mocksDone : null}</p>
     {typeof found === 'string' ? null : listed.length ? <ul class="TrainerList">
       {listed.map(mock => <li key={mock.attempt}>
-        <span>{mock.title}<span class="GoalsPage__program">{dayName(mock.t, now)}, {mock.evidence.length === 1 ? goalsText.mocksOneAnswer : fill(goalsText.mocksAnswers, { count: mock.evidence.length })}</span></span>
+        <span>{mock.title}<span class="GoalsPage__program">{mock.taken === null ? null : `${dayName(mock.taken, now)}, `}{mock.evidence.length === 1 ? goalsText.mocksOneAnswer : fill(goalsText.mocksAnswers, { count: mock.evidence.length })}</span></span>
         <span class="TrainerList__state">{unusedEvidence(mock, lines).length ? goalsText.mocksNew : goalsText.mocksUsed}</span>
       </li>)}
     </ul> : <p>{fill(goalsText.mocksNone, { programs: names })}</p>}

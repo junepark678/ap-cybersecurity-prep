@@ -53,7 +53,7 @@ describe('a reset', () => {
     const phone = await device(1), desk = await device(2);
     await phone.append(answer(1, 'x-one-001', one.id, false));
     await phone.append(answer(2, 'x-two-001', two.id, true));
-    await desk.append({ type: 'evidence', id: 'd'.repeat(32), attempt: 'mock', question: 'q01', skill: one.id, d: 'm', ok: true });
+    await desk.append({ type: 'evidence', id: 'd'.repeat(32), attempt: 'mock', form: 'fx-mini', question: 'q01', skill: one.id, d: 'm', ok: true, taken: null });
     await sync(phone, desk);
     return { phone, desk };
   }
@@ -116,7 +116,7 @@ it('a learner is new until a set begins, whatever goals and mock exams came firs
   const log = await device(1), fresh = () => isNew(log.lines(), foldLearner(log.lines(), index));
   expect(fresh()).toBe(true);
   await change(log, { minutes: 10 });
-  await log.append({ type: 'evidence', id: 'd'.repeat(32), attempt: 'mock', question: 'q01', skill: index.skills[0].id, d: 'm', ok: true });
+  await log.append({ type: 'evidence', id: 'd'.repeat(32), attempt: 'mock', form: 'fx-mini', question: 'q01', skill: index.skills[0].id, d: 'm', ok: true, taken: null });
   expect(fresh()).toBe(true);
   await log.append({ type: 'set_start', ...plan('sat-rw') });
   expect(fresh()).toBe(false);

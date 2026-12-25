@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it, vi } from 'vitest';
-import { finishedRecord, questionPackage, recordKey } from '../../e2e/support/sitting';
+import { EPOCH, finishedRecord, questionPackage, recordKey, scripted } from '../../e2e/support/sitting';
 import { EXAM_PROFILES } from '../content/generated/profiles';
 import { createExamDataLoader } from '../content/loader';
 import type { PlanCatalogueEntry } from '../content/plan-catalogue';
@@ -29,6 +29,7 @@ const index = {
     ...SAT.map(id => skill(id, id.startsWith('sat-rw') ? 'sat-rw' : 'sat-math')),
   ],
 } as unknown as TrainerIndex;
+const SAT_FORM = (({ program, edition, form }) => `${program}/${edition}/${form}`)(planFixture('fx-sat-routing').exam.manifest.plan);
 const ALL: Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
 
 const mini = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../exams/fixtures/fx-mini/package.json'), 'utf8')) as Parameters<typeof entryFor>[0];
@@ -54,8 +55,12 @@ async function finishedPlan(id: string, at: number) {
     await finishPart(session);
     if (mid === 'r2-lower') await session.dispatch({ type: 'skipBreak' });
   }
+  expect(session.getState().phase.kind).toBe('finished');
+  // The results are looked at again days later. That moves the only time the attempt holds, so it says nothing of the end.
+  setTime(now += 9 * 24 * 60 * minute);
+  expect(await session.dispatch({ type: 'leave' })).toBe(true);
   const state = session.getState();
-  expect(state.phase.kind).toBe('finished');
+  expect(state.now).toBe(now);
   const { program, edition, form } = exam.manifest.plan;
   const entry: PlanCatalogueEntry = { id: `${program}/${edition}/${form}`, directory: 'exams/x', hash: exam.manifest.plan_hash, manifestHash: '', title: 'Routing form', program, edition, form, profile: 'sat/1' };
   // The store that the exam app saves with writes the record.
@@ -105,7 +110,10 @@ it('reads right and wrong by skill, without blank questions, unknown skills and 
     ['q01', 'cy-1-1', 'm', true], ['q02', 'cy-1-2', 'h', false], ['q03', 'cy-2-1', 'e', true], ['q04', 'cy-3-4', 'm', true], ['q07', 'cy-1-1', 'm', false],
   ]);
   const id = createHash('sha256').update('mock|mock-one|q01').digest('hex').slice(0, 32);
-  expect(found[0].evidence[0]).toEqual({ type: 'evidence', id, attempt: 'mock-one', question: 'q01', skill: 'cy-1-1', d: 'm', ok: true });
+  expect(found[0].evidence[0]).toEqual({ type: 'evidence', id, attempt: 'mock-one', form: 'fx-mini', question: 'q01', skill: 'cy-1-1', d: 'm', ok: true, taken: EPOCH + 10 * minute });
+  // The form does not give the level, and the attempt does not say when it was finished.
+  expect(new Set(found[1].evidence.map(({ form, d, taken }) => JSON.stringify([form, d, taken])))).toEqual(new Set([JSON.stringify([SAT_FORM, null, null])]));
+  expect(found.map(({ taken }) => taken)).toEqual([EPOCH + 10 * minute, null]);
 
   // The counts that were made by hand for the results page: [right, asked], where asked also holds the blank ones.
   const { skills, modules } = readRepoJson('app/e2e/fixtures/sat-routing-results.json').paths['lower-lower'] as { skills: Record<string, [number, number]>; modules: Record<string, { incorrect: number }> };
@@ -113,6 +121,24 @@ it('reads right and wrong by skill, without blank questions, unknown skills and 
   for (const { skill: of, ok } of found[1].evidence) if (ok) right.set(of, (right.get(of) ?? 0) + 1);
   for (const id of SAT) expect([id, right.get(id) ?? 0]).toEqual([id, skills[id.slice(4).toUpperCase()][0]]);
   expect(found[1].evidence.filter(({ ok }) => !ok).length).toBe(Object.values(modules).reduce((sum, { incorrect }) => sum + incorrect, 0));
+});
+
+it('takes the deadline as the end of an attempt whose time ran out while the app was closed', async () => {
+  const pack = questionPackage('fx-mini'), { mocks, stored } = await finishedAttempts();
+  let now = EPOCH;
+  const { engine, send } = scripted(pack, 'late', { now: () => now });
+  for (const command of [
+    { type: 'openSetup', examId: pack.exam }, { type: 'startAttempt', studentName: 'Robin', options: { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } },
+    { type: 'beginSection' }, select(1, 'B'), { type: 'openReview' }, { type: 'endSection', confirmed: true }, { type: 'skipBreak' },
+  ] satisfies Command[]) send(command);
+  const deadline = EPOCH + pack.section2.minutes * minute;
+  now += 3 * 24 * 60 * minute;
+  send({ type: 'tick' });
+  send({ type: 'exitToHome' });
+  expect(engine.snapshot().attempt!.lastObservedNow).toBe(now);
+  stored.set(recordKey('late'), JSON.stringify(engine.snapshot()));
+  const { mocks: found } = await mocks.read(index, ['cy']);
+  expect(found.map(({ attempt, taken }) => [attempt, taken])).toEqual([['mock-one', EPOCH + 10 * minute], ['late', deadline]]);
 });
 
 it('offers only what this copy of the app has questions for, and opens no exam to say so', async () => {
@@ -133,8 +159,14 @@ it('leaves every saved attempt byte for byte as it was, and writes no word of a 
   expect(await use(mocks, log)).toBeGreaterThan(50);
   expect(refuse).not.toHaveBeenCalled();
   expect(stored).toEqual(before);
-  for (const { type, raw } of log.lines()) if (type === 'evidence')
-    expect(Object.keys(JSON.parse(raw) as object).sort()).toEqual(['attempt', 'd', 'dev', 'id', 'ok', 'question', 'seq', 'skill', 't', 'type', 'v']);
+  // Ids, a level, a verdict and times: there is no field that could hold a word of a question or an answer to one.
+  const shape = { v: 1, id: /^[0-9a-f]{32}$/, dev: /^[0-9a-f]{16}$/, seq: /^\d+$/, t: /^\d+$/, type: 'evidence', attempt: /^(mock-one|(ab){16})$/,
+    form: new RegExp(`^(fx-mini|${SAT_FORM})$`), question: /^(q\d\d|fx-sat-routing-[a-z0-9-]+-q\d\d)$/, skill: /^(cy-\d-\d|sat-(rw|m)-[a-z]+-\d\d)$/, d: /^([emh]|null)$/, ok: /^(true|false)$/, taken: /^(\d+|null)$/ };
+  for (const { type, raw } of log.lines()) if (type === 'evidence') {
+    const record = JSON.parse(raw) as { [field: string]: unknown };
+    expect(Object.keys(record).sort()).toEqual(Object.keys(shape).sort());
+    for (const [field, form] of Object.entries(shape)) expect(String(record[field]), field).toMatch(form instanceof RegExp ? form : new RegExp(`^${form}$`));
+  }
 });
 
 it('changes nothing the second time, nor when a second device used the same mock exams', async () => {

@@ -4,8 +4,8 @@ import type { Line, NewEvent, Program, TrainerIndex } from '../../../trainer/typ
 export const MOCK_PROGRAMS: readonly Program[] = ['cy', 'sat-rw', 'sat-math'];
 
 type Evidence = Extract<NewEvent, { type: 'evidence' }>;
-/** A finished mock exam as the Trainer may know it: when it was taken, and right and wrong by skill, and no word of a question. */
-export interface FinishedMock { attempt: string; title: string; t: number; evidence: Evidence[] }
+/** A finished mock exam as the Trainer may know it: when it was finished, null when the attempt does not say, and right and wrong by skill, and no word of a question. */
+export interface FinishedMock { attempt: string; title: string; taken: number | null; evidence: Evidence[] }
 /** What the exam app hands to the Trainer beside it (`shell/trainer-mocks.ts`). The Trainer alone has none of it. */
 export interface FinishedMocks {
   /** The ids of the finished attempts that could hold something about these programs. It opens no exam. */
