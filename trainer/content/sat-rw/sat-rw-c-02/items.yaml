@@ -361,3 +361,183 @@ items:
   explanation: [{type: paragraph, text: "The plaque’s reason is sound for many places, which is why it needs testing here. The timing defeats it, and the telegraph office fits the spring in which the change was made."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-c-02-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Fish shed scraps of skin and slime all the time, and the DNA in them drifts in the water for some days before it breaks down. A bottle of lake water can therefore show which species live there without a single fish being caught. Saying how many there are is harder. A sample rich in one species’ DNA might come from many small fish or from a few large ones, and some of it might come from a fish that died the week before. Some survey teams deal with this by netting a handful of sites each season and using those catches to interpret the water samples from all the rest."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A method’s strength, then its limit, then a remedy that still relies on the old tool"}], feedback: "Water shows which fish are there, cannot count them, and is read with the help of some netting."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A method’s strength, then its limit, then a remedy that does away with the old tool"}], feedback: "The teams still net “a handful of sites,” and those catches are what make the other samples readable.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A method’s strength, then its limit, then a promise that the limit will soon vanish"}], feedback: "The last sentence reports what some teams do now. Nothing is forecast about the method.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A method’s strength, then a second strength, then a plan to give up the old tool"}], feedback: "“Harder” introduces a weakness, not a second advantage, and no one plans to stop netting.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The text praises what a water sample can reveal, turns on “harder” to what it cannot, and ends with a working arrangement that joins the sample to the net."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The committee that looked after one village’s shared pump used to meet only when the pump broke. Those meetings were loud, full of blame and soon abandoned. Then a member proposed a short meeting on the first of each month, whether or not anything was wrong. Little of note happened at most of them. When the handle cracked the following winter, however, the members agreed on a repair in a single evening and without the old quarrel."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To explain how a committee found a way to keep its pump from breaking"}], feedback: "The handle cracked after the change. What improved was how the members handled it.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To argue that meetings waste time unless there is a problem to be solved"}], feedback: "“Little of note happened” can sound like a complaint, but the ending shows those meetings paid off.", trap: wrong-part}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To recount how one member took control of a committee that had been failing"}], feedback: "A member suggests a meeting time. Nothing says that member ran anything.", trap: overreach}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To suggest that regular meetings can ready a group to deal with trouble"}], feedback: "The dull monthly meetings are followed by a calm, quick decision when something does break."}
+  explanation: [{type: paragraph, text: "Loud meetings before are set against a settled one after, and the only change between them is the habit of meeting when nothing was wrong."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In the courtroom the interpreter added nothing. She gave a witness’s stammers back as stammers and a lawyer’s scorn as scorn, and if a sentence made no sense she let it make none. Out in the corridor at the recess she could not stop adding. She told the witness where to find water, which bench was out of the draft and what the clerk had most likely meant by that raised hand. A colleague once asked how both could be the same woman. She said that without the second she could not have borne to be the first."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To criticize an interpreter for failing to stay neutral outside the courtroom"}], feedback: "Her help about water and benches is not interpreting, and the text never faults it.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To explain the rules that govern how an interpreter must treat a witness"}], feedback: "Her conduct is described, but no rule is stated or explained.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "To show how strict restraint in one setting goes with eager help in another"}], feedback: "Nothing is added in court and a great deal outside it, and her answer ties the two together."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To suggest that an interpreter longs to be free of the limits of her job"}], feedback: "She says the corridor makes the courtroom bearable, not that she wishes to leave it.", trap: overreach}
+  explanation: [{type: paragraph, text: "Two scenes show opposite habits in one person, and the closing answer explains that each depends on the other."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In one town’s old census, a household meant everyone who ate from one pot. A widow who rented a room but cooked for herself was counted on her own, while an apprentice who slept over the workshop but dined with the family was counted among them. The rule suited officials who wanted to estimate how much grain the town would need. It can mislead a reader today who takes the number of households for the number of houses, and in a town where one roof often covered several pots, the gap is wide."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A widow who rented” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It shows that officials applied their definition unevenly to people who lodged"}], feedback: "One lodger is counted apart and one within, but the same test, the shared pot, decides both.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It gives the reason officials chose to define a household by its meals"}], feedback: "The reason, estimating grain, comes in the next sentence.", trap: wrong-part}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It applies the definition to two cases in which eating and sleeping came apart"}], feedback: "Each person sleeps in one place and belongs, or not, by where they eat."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It describes the mistake a modern reader of the census is likely to make"}], feedback: "That mistake, counting households as houses, is taken up in the last sentence.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "After the definition, two awkward cases are run through it. They separate where people slept from where they ate, which is what later trips up a modern reader."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Some wild crows shape twigs into hooks and use them to draw grubs out of holes. Do young birds learn this by watching their elders? Crows reared by hand, with no grown crow to copy, also began to pick up twigs and poke them into cracks. Watching others may well sharpen the skill. Its beginnings, though, seem not to depend on a model."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To argue that young crows learn nothing at all from the adults around them"}], feedback: "The text allows that watching “may well sharpen the skill.”", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To report evidence that a habit can begin without being copied from others"}], feedback: "Birds with nothing to copy started probing anyway."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To describe the steps a crow follows in shaping a twig into a hook"}], feedback: "Hooks are mentioned, but how one is made is never described.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To show that crows reared by hand make better hooks than wild crows do"}], feedback: "The two groups are not compared for quality. Hand-reared birds matter because they had no teacher.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "A question about where the habit comes from is met with birds that could not have copied it, and the answer is limited to how the skill starts."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A town laying out a new park might do well to leave the paths until last. Sow the whole ground with grass, open the gates, and after a season pave wherever the turf has worn through. Walkers are better than planners at finding the routes they want, and each bare strip records thousands of their choices. The record has a gap, however. Someone in a wheelchair may never try to cross rough grass at all, so the routes such a person would take leave no mark. Those have to be learned by asking, since the ground will not show them."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Advice is given and supported, then a blind spot in it is noted and covered"}], feedback: "Wait and pave the worn lines, because walkers choose well. But ask those the grass shuts out."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Advice is given and supported, then a blind spot is used to withdraw the advice"}], feedback: "The gap leads to an added step, asking, and the plan to wait is never taken back.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Advice is given and supported, then a rival method is described and preferred"}], feedback: "Asking is meant to fill one gap in the worn paths, not to replace them.", trap: wrong-step}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Advice is given without support, then a blind spot is used to withdraw the advice"}], feedback: "A reason is given, that walkers find their routes better than planners, and nothing is withdrawn.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The suggestion and its grounds come first. The word “however” opens a shortcoming, and the last sentence repairs it while leaving the suggestion standing."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Passengers who ask the ferry pilot how she reads the river often suggest the answer themselves: like a map. A map, she replies, shows what was there on the day someone drew it. The channel is closer to the face of a person you know well. You do not go over it feature by feature. You sense that something is off, a smoothness where the current usually wrinkles, before you can say what has changed, and only then do you look hard for the cause. All the same, her chart lies open beside the wheel. It shows where the rocks are, which on a day of high water no amount of watching would tell her."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “All the same” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It takes back the likeness to a face, since a chart proves to be the better guide"}], feedback: "The chart is better for one thing, hidden rocks. Sensing a change in the water is still left to the eye.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It shows that she trusts the chart over her own sense when the two disagree"}], feedback: "No clash between them is described. Each tells her something different.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It gives an instance of a change that she notices before she can say what it is"}], feedback: "The instance, a smoothness in the current, comes in the sentence before.", trap: wrong-part}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It keeps the likeness to a face from suggesting that she can do without a chart"}], feedback: "The face explains how she notices change. The open chart shows that this is not all she goes by."}
+  explanation: [{type: paragraph, text: "“All the same” sets a limit on how far the comparison reaches. What follows gives the chart its own job, the rocks, without unsaying anything about the water."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s28
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "One village began as a single inn at a ford, where carriers of salt waited for the river to drop. A smith set up beside it, and later a baker. Much the same happened wherever a trade route met an obstacle. At a river crossing or the foot of a high pass, travelers were forced to wait, and people who wait need things that others can sell them."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "One place’s growth is described and then set apart as an exception to a rule"}], feedback: "The later sentences say other places grew in the same way, so the village is typical.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "One place’s growth is described and then followed by the story of its decline"}], feedback: "Nothing says the village shrank. The text moves outward to other places.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A single obstacle is described and then shown to have ruined the trade nearby"}], feedback: "Waiting at the ford brought business to the village instead of destroying it.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "One place’s growth is described and then shown to follow a wider pattern"}], feedback: "The village comes first, and “much the same happened” widens it."}
+  explanation: [{type: paragraph, text: "A single case leads to the general claim, and the closing sentence gives the reason that makes the cases alike."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I was sent to empty the lockers at the old print works before the builders came. Most held what such lockers usually hold, chiefly odd gloves and empty tins. At the rear of the last one lay a proof of a wedding notice, corrected and then corrected again, in two colors of ink, down to the spacing between the names. Somebody had stayed late over that one. I swept the rest into boxes and set the proof aside where it would not be creased."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Somebody had stayed late” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It reports a fact about the proof that the narrator found written on it"}], feedback: "The marks on the sheet are corrections. That someone stayed late is the narrator’s own reading of them.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It complains that time was wasted at the works on a job of little worth"}], feedback: "The narrator then protects the sheet, which is not how one treats wasted effort.", trap: overreach}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It draws from the corrections a judgment about the care one job was given"}], feedback: "No one saw the late night. The narrator reads it from the two inks and the fussing over spacing."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It explains why the proof had been left behind when the works closed down"}], feedback: "Nothing is said about why anything was left in the lockers.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The sentence steps from what is on the paper to what kind of work produced it, and the narrator’s handling of the sheet shows that the judgment is one of respect."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A company has ten people taste two recipes without knowing which is which, and all ten prefer the new one. A colleague objects that ten is far too few to show anything. Suppose, though, that the two recipes tasted exactly alike. Each taster would then be choosing as if by tossing a coin, and ten coins all land the same way up, whether heads or tails, about once in five hundred tries. Closer votes do call for larger panels."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Suppose, though” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It sets up a case showing that the panel’s vote could easily be nothing but luck"}], feedback: "Tossing coins suggests luck, but the next sentence puts this result at about once in five hundred.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "It sets up the case against which the panel’s vote can be shown to be telling"}], feedback: "If no difference existed, a clean sweep would be very rare. So the sweep is evidence of a difference."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It states the author’s view that the two recipes cannot in fact be told apart"}], feedback: "“Suppose” introduces an assumption to be tested, not a belief the author holds.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It proposes the larger trial that would be needed to answer the colleague’s doubt"}], feedback: "No new trial is described. Larger panels are mentioned at the end, and only for closer votes.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The imagined case fixes what chance alone would do. Because chance would rarely give ten out of ten, the colleague’s objection does not fit this result."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
