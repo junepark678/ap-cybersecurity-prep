@@ -464,7 +464,7 @@ reviews:
   note: 'level: hard; The participial phrase describes the set of songs, which had been hidden before
     the librarian uncovered it.'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The sentence already has “turned out” as its main verb, and “had been hidden” would add a second
       full verb inside the commas with no word to join it.
@@ -521,4 +521,31 @@ reviews:
   given: d
   agrees: true
   note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s29
+  rev: 1
+  hash: e9b56e4881a00f26422fe19262002b17d633f14f9f7f78f5589a2455f3fe2083
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s53
+  rev: 1
+  hash: 19a05766c92bda9297f1fd63527e8712e16a4d8313f4c8b499577789d53735cc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-02-s58
+  rev: 1
+  hash: 15543bf05973ea67f0d655313b41dd585b9b6c115c5df62389456d329d6dd819
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
   ruling: null

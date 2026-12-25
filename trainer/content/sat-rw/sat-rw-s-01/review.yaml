@@ -10,7 +10,7 @@ reviews:
   agrees: false
   note: 'level: easy'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: Herrera has six novels, so the title says which one is meant and takes no commas.
 - item: sat-rw-s-01-s02
@@ -58,7 +58,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The words before the mark begin with “Although” and cannot stand alone, so a semicolon cannot
       follow them.
@@ -71,7 +71,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The second clause, about one afternoon’s flood and centuries of settling, supports “not annual”,
       so there is nothing for “however” to oppose there.
@@ -246,7 +246,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The second clause, spawning all summer, supports “does not wait”, so there is nothing for “however”
       to oppose there.
@@ -268,7 +268,7 @@ reviews:
   agrees: false
   note: 'level: easy'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: “Each singer relying on the others” has no full verb, so after a period it would be a fragment.
 - item: sat-rw-s-01-s29
@@ -343,7 +343,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: Everything up to “green” is still inside the opening “If” clause, so a period there leaves a
       fragment.
@@ -374,7 +374,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The list of crops is closed by a dash after “sheep” and the sentence then goes on, so it has
       to open with a dash and not a colon.
@@ -423,7 +423,7 @@ reviews:
   agrees: false
   note: 'level: hard'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The second clause, about a lost afternoon returning, supports “another matter”, so there is nothing
       for “however” to oppose there.
@@ -436,7 +436,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The words up to “pocket” have no subject or main verb, so a period cannot end them.
 - item: sat-rw-s-01-s47
@@ -484,7 +484,7 @@ reviews:
   agrees: false
   note: 'level: medium'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The second clause, about the colored flecks, supports “did not”, so there is nothing for “however”
       to oppose there.
@@ -497,7 +497,7 @@ reviews:
   agrees: false
   note: 'level: easy'
   ruling:
-    by: fable-5.2
+    by: opus-5.6
     verdict: keep
     why: The words up to “straw” are an opening “After” clause and cannot be a sentence of their own.
 - item: sat-rw-s-01-s55
@@ -544,4 +544,45 @@ reviews:
   given: a
   agrees: true
   note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s39
+  rev: 1
+  hash: 3a13ebb9f774fabe9b87ce95cb407cb1850646da96f0d2a7c8bd00e2f64a19be
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s48
+  rev: 1
+  hash: 974f93a5e2c45b9d8ab8048fd116bdef09f7767fa76f32ce24847e5e06b7219b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: a. level: medium; B is also formally acceptable if ‘called Rain Walker’ is treated
+    as a nonessential parenthetical, with both commas enclosing it.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Only the name tells which of the three horses is meant, since “only the horse has had its back
+      rubbed bright” points to none of them, so the words are essential and take no commas.
+- item: sat-rw-s-01-s50
+  rev: 1
+  hash: 08f42e61a4fcbe0b5586b9b4bc39f60ddab3185925969245962155dfbf3b6542
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s59
+  rev: 1
+  hash: 353b734b2f061681adb6330a06ec0caec0266e5f6283432a547adaa5d0e4603b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
   ruling: null
