@@ -1,0 +1,151 @@
+schema_version: 1
+skill: cy-5-6
+items:
+  - id: cy-5-6-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.6.D"], code: "3.A"}
+    passage:
+      - {type: paragraph, text: "An insurance office has a SHA-256 digest on record for claims.sql and wants today’s value to compare. The computer is a Windows one with PowerShell and no added tools."}
+    stem:
+      - {type: paragraph, text: "Which command gives today’s value?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: [{code: "Get-FileHash claims.sql -Algorithm SHA256"}]}]
+          feedback: "Get-FileHash is PowerShell’s own command, and the option picks the algorithm used for the record."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "sha256sum claims.sql"}]}]
+          feedback: "This is the usual Bash form. PowerShell does not come with it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "shasum -a 256 claims.sql"}]}]
+          feedback: "This is the usual Zsh form. PowerShell does not come with it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "openssl enc -aes-256-cbc -e -in claims.sql"}]}]
+          feedback: "This encrypts the file. It gives no digest to compare."
+    explanation:
+      - {type: paragraph, text: "Match the command to the shell that is there. In PowerShell the built-in choice is Get-FileHash."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.6.D"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "Nightly check, Tuesday: the digest of a cafe’s online price page has changed. The work log shows the manager raised two prices that afternoon. Beside Monday’s copy, those two prices are the page’s sole differences."}
+    stem:
+      - {type: paragraph, text: "What should the person who runs the check do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Save the new digest as the baseline"}]
+          feedback: "The change is explained and checked, so the new page is the version to compare against from now on."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Put Monday’s copy of the page back online"}]
+          feedback: "That would undo an approved change. A mismatch says the page changed, not that changing it was wrong."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Lock the manager’s account for review"}]
+          feedback: "The manager made a change that was theirs to make. Nothing shows the account was misused."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Switch the check over to SHA-512"}]
+          feedback: "A longer digest would report the same change. The check did its job."
+    explanation:
+      - {type: paragraph, text: "A mismatch is a reason to find out why. Here the reason is known and matches the change exactly, so the baseline moves forward."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.6.E"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A museum’s server sends visitors pictures from one folder. Each entry shows the time, the name asked for, the status and the bytes sent. Status 200 means the file was sent; 403 means refused; 404 means not found. “(up 2)” stands for two steps to a parent folder."}
+      - type: log
+        rows:
+          - {n: 1, text: "09:12 vase.jpg 200 48210"}
+          - {n: 2, text: "09:14 (up 2)/app.config 403 312"}
+          - {n: 3, text: "09:15 bowl.jpg 404 298"}
+          - {n: 4, text: "09:17 (up 3)/private.pem 200 1704"}
+    stem:
+      - {type: paragraph, text: "Which entry shows a file outside the picture folder being sent?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entry 1"}]
+          feedback: "An ordinary picture request. A large reply is what a photograph looks like."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Entry 2"}]
+          feedback: "This one also climbs out of the folder, but 403 shows the server refused it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Entry 3"}]
+          feedback: "A missing picture, answered with a short error. Nothing climbs out of the folder."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Entry 4"}]
+          feedback: "The name climbs above the picture folder, and 200 shows the server sent the file."
+    explanation:
+      - {type: paragraph, text: "A sign of an attack is different from a success. Read what was asked for, then what the server did with it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.6.A"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A town library clerk handles this year’s membership forms, weekdays 8 to 4, on the office computer. This week the clerk is also approved to work until 7 p.m., Saturday included, and to pull the 2011 membership forms for a records request. All four entries are on the office computer."}
+      - type: table
+        columns: ["Entry", "When", "File opened"]
+        rows:
+          - ["1", "Sat 18:50", "new member form"]
+          - ["2", "Wed 10:30", "2011 member forms"]
+          - ["3", "Thu 11:15", "2015 member forms"]
+          - ["4", "Thu 18:30", "this year’s list"]
+    stem:
+      - {type: paragraph, text: "Which entry most needs a second look?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entry 1"}]
+          feedback: "A Saturday evening looks odd, but the approval covers Saturday and runs until 7."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Entry 2"}]
+          feedback: "Old forms are seldom opened, yet the records request asks for that year."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Entry 3"}]
+          feedback: "The hour and computer are ordinary, but the clerk’s work is this year’s forms and the request covers 2011. Nothing explains 2015."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Entry 4"}]
+          feedback: "It is after the usual finish but inside the approved hours, on a file the clerk normally handles."
+    explanation:
+      - {type: paragraph, text: "Compare each entry with the pattern and with what was approved. An unusual file in a usual hour can matter more than a usual file at an unusual hour."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

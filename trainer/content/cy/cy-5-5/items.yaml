@@ -1,0 +1,138 @@
+schema_version: 1
+skill: cy-5-5
+items:
+  - id: cy-5-5-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Before any code is written for a clinic’s booking app, the team lists how each planned feature could be misused and draws the safeguards into the plans."}
+    stem:
+      - {type: paragraph, text: "Which approach is the team following?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Secure by design"}]
+          feedback: "Protection is being built into the product from the planning stage."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Secure by default"}]
+          feedback: "A default is how a setting starts when the product is first used. The team is still deciding how the product will work."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Input sanitization"}]
+          feedback: "Sanitizing cleans a typed value as the program runs. No program or input exists yet."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Radical transparency"}]
+          feedback: "Transparency is about telling customers of security news. The team is planning, not announcing."
+    explanation:
+      - {type: paragraph, text: "Design happens before and during building; a default is the state the finished product starts in. This is the first."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A school website lets parents download a newsletter by name. The server starts in its newsletters folder and reads whatever file name the request gives."}
+    stem:
+      - {type: paragraph, text: "Which check on the name stops directory traversal?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "It is one of the listed newsletters"}]
+          feedback: "A name that has to match the list cannot point anywhere else, however it is written."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "It ends with the letters .pdf"}]
+          feedback: "A path that climbs out of the folder can end in .pdf too and name a file the school did not mean to share."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "It holds no quote marks or semicolons"}]
+          feedback: "Those characters matter to databases and pages. A path climbs folders with dots and slashes, which this lets through."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "It uses letters, digits, dots and slashes"}]
+          feedback: "These sound like the characters of a file name, but dots and slashes are just what a climbing path is made of."
+    explanation:
+      - {type: paragraph, text: "The risk is that a name reaches outside the folder. Matching it against the files meant for download settles where it can point."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Many shops that use one company’s checkout software are broken into through the same factory password. The company promptly posts a notice: the manual tells owners to change it, so the matter is the owners’ to deal with."}
+    stem:
+      - {type: paragraph, text: "Which secure-by-design commitment does the notice turn away from?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Owning the security results customers get"}]
+          feedback: "Calling the harm the owners’ problem refuses it. A secure-by-design vendor treats what happens to customers as its own job."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Sharing security news with customers promptly"}]
+          feedback: "The company did speak up, and quickly. The fault is in what the notice says about whose problem this is."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Naming leaders to run the security work"}]
+          feedback: "A leader might well fix this, but the notice shows what the company accepts as its job, not who runs the work."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Testing each release before it ships"}]
+          feedback: "Testing matters, but the password shipped as designed, and the notice is about who answers for the harm."
+    explanation:
+      - {type: paragraph, text: "The same break-in across many owners points back to what the product shipped with. Secure by design asks the vendor to take that outcome on."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A script on a web shop’s order page will not send a quantity above 10. A developer wants to know whether the server also refuses larger numbers."}
+    stem:
+      - {type: paragraph, text: "Which test shows that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Type 10 in the quantity box and press send"}]
+          feedback: "Both the page and the server should allow 10, so nothing is learned about larger numbers."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Type 11 in the quantity box and press send"}]
+          feedback: "The page’s script stops that order before it leaves, so the server is never asked."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Send the server 10 without using the page"}]
+          feedback: "This reaches the server’s own check, but 10 is allowed, so an accepted order says nothing about larger ones."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Send the server 11 without using the page"}]
+          feedback: "11 is over the limit and no page script is in the way, so the reply shows what the server’s own check does."
+    explanation:
+      - {type: paragraph, text: "A check in the browser helps honest users, but a request can arrive without it. The test has to get past the page and carry a value the server should refuse."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

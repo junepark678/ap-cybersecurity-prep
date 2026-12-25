@@ -1,0 +1,142 @@
+schema_version: 1
+skill: cy-5-4
+items:
+  - id: cy-5-4-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.4.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A seed library posts its public key so that members can send it encrypted orders. A log shows one unfamiliar computer downloading that key 400 times in a night. Nobody has touched the private key."}
+    stem:
+      - {type: paragraph, text: "What should the librarian do about the key pair?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Keep the pair as it is"}]
+          feedback: "A public key is made to be handed out. Any number of copies of it cannot decrypt an order."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Replace both of the keys"}]
+          feedback: "A pair is replaced when the private key is lost or exposed. Nothing here touches it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Replace the private key alone"}]
+          feedback: "The two keys are made together, so one cannot be swapped on its own, and nothing happened to either."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Take the public key offline"}]
+          feedback: "Members need that key to send orders, and it holds no secret to hide."
+    explanation:
+      - {type: paragraph, text: "The public key only seals messages; opening them takes the private key. Downloads of the public half put no order at risk."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.4.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "“Here is my new public key,” says an email that seems to come from a client. A stranger wrote it and made that key pair. The accountant uses the new key to encrypt the client’s tax file."}
+    stem:
+      - {type: paragraph, text: "The file goes to the client’s usual address. Who can open it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The client cannot; the stranger could with a copy"}]
+          feedback: "It was sealed with the stranger’s public key, so the matching private key is the stranger’s. Where the file is sent does not change that."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The client can; the stranger could not with a copy"}]
+          feedback: "The client’s private key matches the client’s own public key, which was not used."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The client and the stranger can each open it"}]
+          feedback: "A file sealed to one public key opens with its one partner, not with a key from another pair."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Neither can until the client approves the key"}]
+          feedback: "The lock is set when the file is encrypted. Approving a key afterward changes nothing."
+    explanation:
+      - {type: paragraph, text: "Whoever holds the private half of the key used is the real recipient. So a new public key needs checking through a route already trusted."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: cy-5-4-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A rowing club’s secretary ran these commands. Later, a volunteer uploaded one file to the club’s public website by mistake."}
+      - type: code
+        text: |-
+          openssl genrsa -out north.pem 2048
+          openssl rsa -pubout -in north.pem \
+            -out south.pem
+    stem:
+      - {type: paragraph, text: "Which upload would mean the club needs a new key pair?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: [{code: "north.pem"}]}]
+          feedback: "genrsa wrote the private key there. Anyone who downloads it can open what members send, so the pair is replaced."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "south.pem"}]}]
+          feedback: "-pubout wrote the public part there, which is meant to be shared."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A message sealed with south.pem"}]
+          feedback: "Ciphertext can be seen by others. Without the private key it stays unreadable."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A member list opened with north.pem"}]
+          feedback: "That exposes members’ details and needs its own response, but neither key was exposed."
+    explanation:
+      - {type: paragraph, text: "The genrsa output is the private key, and the -pubout output is the part to share. A leaked private key ends the whole pair."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.4.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A hardware store posts its public key on its website, and suppliers encrypt price lists with it. A new list arrives, opens cleanly with the store’s private key and shows prices far below the usual ones."}
+    stem:
+      - {type: paragraph, text: "Does the clean opening show that the usual supplier sent the list?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Yes: it was sealed for this store’s key"}]
+          feedback: "Sealing for the store limits who can read the list. It says nothing about who did the sealing."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Yes: the private key opened it cleanly"}]
+          feedback: "A clean decryption shows the file was encrypted for this key pair. Anyone with the public key can do that."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "No: any sender can use the public key"}]
+          feedback: "The key is on the website, so a stranger can seal a list that opens just as cleanly."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No: the private key has evidently leaked"}]
+          feedback: "A leaked private key would let others read lists sent to the store. Sending one takes no private key."
+    explanation:
+      - {type: paragraph, text: "Encrypting for a recipient protects confidentiality. Showing who sent a file takes something else, such as a digital signature made with the sender’s private key."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

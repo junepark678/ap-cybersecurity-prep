@@ -1,0 +1,169 @@
+schema_version: 1
+skill: cy-5-2
+items:
+  - id: cy-5-2-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.2.D"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A bike shop’s rule: a file of pay rates may be read and changed by its owner, and by no one else."}
+      - type: code
+        text: |-
+          -rw-rw---- 1 vocampo shop q1.csv
+          -rw-r----- 1 vocampo shop q2.csv
+          -rw------- 1 vocampo shop q3.csv
+          -rw----r-- 1 vocampo shop q4.csv
+    stem:
+      - {type: paragraph, text: "Which file’s permissions already follow the rule?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "q1.csv"}]
+          feedback: "The middle triplet is rw-, so members of the group shop can read and change it."
+          trap: wrong-triplet
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "q2.csv"}]
+          feedback: "The group cannot change it but can still read it, and the rule forbids both."
+          trap: wrong-triplet
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "q3.csv"}]
+          feedback: "The owner has rw-, and the group and others have nothing."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "q4.csv"}]
+          feedback: "The group is shut out, but the last triplet lets everyone else read it."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "After the file type come three triplets: owner, group, others. The rule holds when the first reads rw- and the other two are all dashes."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A veterinary clinic’s vet tech role includes opening patient charts, and its records system turns away phones that have missed their updates. Two vet techs try to open one chart from their phones. One is refused."}
+    stem:
+      - {type: paragraph, text: "Which access control model accounts for the refusal?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Role-based access control"}]
+          feedback: "The role lets both of them open charts, so it cannot explain why one was turned away."
+          trap: model-by-clue
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Rule-based access control"}]
+          feedback: "A condition checked on the request, here the state of the phone, sits on top of the role and refuses it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Discretionary access control"}]
+          feedback: "No file owner chose who may open this chart. The difference is the phone the request came from."
+          trap: model-by-clue
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Mandatory access control"}]
+          feedback: "A refusal can sound strict, but nothing compares a level of the person with a level of the chart."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "Both people have the same job, so the role grants both. What differs is a condition on the request, and checking conditions is what a rule-based model does."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A dental office’s web application security policy sets repair deadlines, counted from the assessment:"}
+      - type: list
+        style: unordered
+        items:
+          - "High (regulated or highly sensitive data, likely exploit): 7 days"
+          - "Moderate (sensitive data, loose access): 30 days"
+          - "Low (less sensitive data): 90 days"
+      - {type: paragraph, text: "The assessment on March 1 finds one flaw: any staff account can edit the public page that lists holiday hours. Staff can restore the right hours in a minute. The next assessment is June 1."}
+    stem:
+      - {type: paragraph, text: "What is the latest date the policy allows for the fix?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "March 8"}]
+          feedback: "This is the high-risk deadline. A web flaw is not high risk by itself: the data here is public and easy to restore."
+          trap: deadline-before-rating
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "March 31"}]
+          feedback: "This is the moderate deadline, meant for sensitive data behind loose access. Holiday hours are not sensitive."
+          trap: deadline-before-rating
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "May 30"}]
+          feedback: "Public hours that staff can restore quickly are a low risk, and 90 days from March 1 is May 30."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "June 1"}]
+          feedback: "Leaving it to the next assessment takes 92 days, longer than the policy allows for any rating."
+          trap: deadline-before-rating
+    explanation:
+      - {type: paragraph, text: "Rate first: loose access to low-value public information is low risk. Then read the deadline off the policy and count 90 days from March 1."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "The account jreyes starts a script named backup. It runs with the rights of the account that starts it, and it reads app.config. The folder’s permissions allow both."}
+      - type: code
+        text: |-
+          $ id -Gn jreyes
+          jreyes ops
+          $ ls -l
+          -rwxr-x--- 1 cbrandt ops backup
+          -rw------- 1 cbrandt ops app.config
+    stem:
+      - {type: paragraph, text: "The script starts, then stops with an error. Which command, run by cbrandt, makes it work?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: [{code: "chmod g+r app.config"}]}]
+          feedback: "jreyes is in ops and does not own the file, so the middle triplet applies. Adding r there lets the read happen."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod o+r app.config"}]}]
+          feedback: "jreyes is in ops, so this account is judged by the group triplet and the one for others is never used for it."
+          trap: wrong-triplet
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod u+r app.config"}]}]
+          feedback: "The owner triplet belongs to cbrandt and already has r. jreyes is not the owner."
+          trap: wrong-triplet
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod g+r backup"}]}]
+          feedback: "The group can already read and run the script, which is why it starts. The blocked read is of app.config."
+    explanation:
+      - {type: paragraph, text: "Find the file that fails, then the one triplet that applies to the caller. jreyes falls in the group class for app.config, where all three positions are dashes."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

@@ -1,0 +1,165 @@
+schema_version: 1
+skill: cy-5-1
+items:
+  - id: cy-5-1-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "Four laptops are stolen from a school office overnight. All were switched off. The thief plans to take out each drive and read it on another computer."}
+      - type: table
+        columns: ["Laptop of", "Sign-in needs", "Drive"]
+        rows:
+          - ["Bursar", "password, fingerprint", "not encrypted"]
+          - ["Nurse", "password", "encrypted"]
+          - ["Registrar", "password, phone code", "encrypted"]
+          - ["Coach", "password", "encrypted"]
+    stem:
+      - {type: paragraph, text: "Whose files can the thief read that way?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The bursar’s"}]
+          feedback: "The drive is not encrypted, so another computer reads it without asking for the password or the fingerprint."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The nurse’s"}]
+          feedback: "This drive is encrypted. Taken out of the laptop, it holds bytes the thief cannot read without the key."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The registrar’s"}]
+          feedback: "The phone code protects signing in. The thief skips signing in, and this drive is encrypted."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The coach’s"}]
+          feedback: "A password alone looks like the weakest sign-in, but the thief is going around the sign-in. The drive is encrypted."
+    explanation:
+      - {type: paragraph, text: "Signing in protects the running laptop. A drive moved to another computer skips that step, and then encryption at rest is what keeps the files unreadable."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A shop’s website has two problems:"}
+      - type: list
+        style: ordered
+        items:
+          - "A link sent in a text message opens the search page, and a script runs. The same page opened from the menu runs nothing."
+          - "A script runs for anyone who opens one kettle’s reviews, however they get to the page."
+      - {type: paragraph, text: "A technician has an hour to delete harmful saved entries from the shop’s database. The page code will be fixed next week."}
+    stem:
+      - {type: paragraph, text: "Which script will the deleting take off the site?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The script in problem 1"}]
+          feedback: "That script arrives inside the link and is not saved, so there is no entry to delete. The two kinds are swapped here."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The script in problem 2"}]
+          feedback: "It is saved with the reviews and served to each reader, so deleting the saved entry takes it away."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The scripts in both problems"}]
+          feedback: "Deleting reaches what the site saved. The script in problem 1 comes in afresh with each visit through the link."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Neither of the two scripts"}]
+          feedback: "The page code is still flawed, but the saved script in problem 2 is gone once its entry is deleted."
+    explanation:
+      - {type: paragraph, text: "Stored XSS (Type II) lives in content the site saved, so cleaning the database removes it. Reflected XSS (Type I) travels in the request and is echoed back, so it takes a code fix."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "A dance school’s public sign-up page passes typed text into database commands, and outsiders probe the page daily. A volunteer writes up the finding:"}
+      - type: list
+        style: ordered
+        items:
+          - "Data: pupils’ names, medical notes and card numbers"
+          - "Possible harm: the records are scrambled and staff cannot use them"
+          - "Property that this harm takes away: confidentiality"
+          - "Risk rating: high"
+    stem:
+      - {type: paragraph, text: "Which line needs to be changed?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Line 1"}]
+          feedback: "These are the records behind the sign-up page, and each kind is sensitive."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Line 2"}]
+          feedback: "Injected commands can change or destroy records as well as read them, so this harm can happen."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Line 3"}]
+          feedback: "Records that staff cannot use are a loss of availability. Confidentiality is lost when an outsider reads them."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Line 4"}]
+          feedback: "Card numbers and medical notes are regulated or highly sensitive, and a page probed daily is likely to be exploited. That supports high."
+    explanation:
+      - {type: paragraph, text: "Name the property from what happens to the data: read by outsiders is confidentiality, changed without permission is integrity, and unusable to staff is availability."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A parking garage’s payment site takes a license plate and handles it in this order:"}
+      - type: list
+        style: ordered
+        items:
+          - "Copy the whole typed text into a 16-byte buffer."
+          - "Refuse the text if it is longer than 16 bytes."
+          - "Send it to the database as a value, apart from the command."
+          - "Show it on the receipt page as plain text, not as markup."
+    stem:
+      - {type: paragraph, text: "What can a typed entry still do to this program?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Overflow the buffer at step 1"}]
+          feedback: "The copy comes before the length check, so a 40-byte entry is already past the end when step 2 refuses it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Inject SQL commands at step 3"}]
+          feedback: "The text reaches the database as a value, kept apart from the command, so it is not read as instructions."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Run a script in a browser at step 4"}]
+          feedback: "Text shown as plain text is displayed, not run."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Nothing: steps 2 to 4 block the attacks"}]
+          feedback: "Step 2 does refuse long text, but it runs after step 1 has copied it. That check is too late to protect the buffer."
+    explanation:
+      - {type: paragraph, text: "A length check protects a buffer when it happens before the copy. Here the order is wrong, while the other two steps do keep typed text as data."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

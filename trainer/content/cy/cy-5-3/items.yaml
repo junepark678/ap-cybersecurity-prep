@@ -1,0 +1,150 @@
+schema_version: 1
+skill: cy-5-3
+items:
+  - id: cy-5-3-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A ticket gate encrypts its radio messages with a key it shares with the box office. It does not wait for a group of data to fill up: each bit is encrypted the moment it is produced."}
+    stem:
+      - {type: paragraph, text: "Which describes the gate’s cipher?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "A symmetric stream cipher"}]
+          feedback: "One shared key makes it symmetric, and handling each bit as it arrives makes it a stream cipher."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A symmetric block cipher"}]
+          feedback: "The shared key is right, but a block cipher works on fixed-size groups, and this one does not wait for a group."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "An asymmetric stream cipher"}]
+          feedback: "Bit by bit is right, but an asymmetric system uses a related pair of keys. The gate shares one key."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "An asymmetric block cipher"}]
+          feedback: "Neither part fits: the gate shares one key with the box office and handles single bits."
+    explanation:
+      - {type: paragraph, text: "Two separate questions. Which keys: one shared key, so symmetric. How the data goes through: bit by bit, so a stream cipher."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A real estate office loses a USB drive on a bus. It held one AES-128 encrypted copy of the tenant list. The password is long, random and kept at the office, and the list is still on the office computer."}
+    stem:
+      - {type: paragraph, text: "Which security properties of the tenant list have been lost?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality and availability"}]
+          feedback: "A missing drive feels like both, but the finder cannot read the list and the office still has it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality, not availability"}]
+          feedback: "The finder holds ciphertext without the password, so the list has not been disclosed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Availability, not confidentiality"}]
+          feedback: "The lost drive held a copy. Staff can still open the list on the office computer."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Neither confidentiality nor availability"}]
+          feedback: "The finder cannot decrypt the copy, and the office keeps a usable list."
+    explanation:
+      - {type: paragraph, text: "Ask who can read the data and who can still use it. Encryption covered the first and the copy at the office covered the second, so losing the drive lost neither."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A cook encrypted a recipe file, then encrypted the result again. After the second command, recipes and box were deleted."}
+      - type: code
+        text: |-
+          openssl enc -aes-256-cbc -e \
+            -in recipes -k Tide7Lamp -out box
+          openssl enc -aes-128-cbc -e \
+            -in box -k Oak4Stone -out jar
+    stem:
+      - {type: paragraph, text: "Which two steps get the recipes back from jar?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Undo AES-128 with Oak4Stone, then AES-256 with Tide7Lamp"}]
+          feedback: "The last layer comes off first. That gives back box, which the first cipher and password open."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Undo AES-256 with Tide7Lamp, then AES-128 with Oak4Stone"}]
+          feedback: "jar’s outer layer was made by the second command, so that one has to be undone first."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Undo AES-256 with Oak4Stone, then AES-128 with Tide7Lamp"}]
+          feedback: "The order is right, but each layer opens with the cipher that made it, and Oak4Stone went with AES-128."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Undo AES-128 with Tide7Lamp, then AES-256 with Oak4Stone"}]
+          feedback: "The passwords are in the wrong order. The second command used Oak4Stone, so it is needed first."
+    explanation:
+      - {type: paragraph, text: "Decryption reverses the steps: the newest layer first, each with the same cipher and password that made it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: cy-5-3-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.3.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Four files are encrypted with a tool that turns a password into the AES key. A guesser with copies of the files knows how each password was chosen. The pet-name passwords use one of 200 names, a year from 1950 to 2025 and an exclamation mark."}
+      - type: table
+        columns: ["File", "Cipher", "Password"]
+        rows:
+          - ["1", "AES-128", "10 random characters"]
+          - ["2", "AES-256", "pet name, year, !"]
+          - ["3", "AES-128", "6 random lowercase letters"]
+          - ["4", "AES-256", "8 random digits"]
+    stem:
+      - {type: paragraph, text: "Which file is likely to be opened after the fewest guesses?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "File 1"}]
+          feedback: "Ten random characters give far more candidates than any other row, even if they were all lowercase letters."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "File 2"}]
+          feedback: "200 names times 76 years is 15,200 candidates. The 256-bit key does not help, because the guesser tries passwords."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "File 3"}]
+          feedback: "It looks weakest, with a short key and plain letters, but six random letters give about 309 million candidates."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "File 4"}]
+          feedback: "Eight random digits give 100 million candidates, thousands of times more than the pet-name pattern."
+    explanation:
+      - {type: paragraph, text: "When a key comes from a password, a guesser needs to search the passwords and not the keys. A pattern built from a short list falls first, however long the key is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
