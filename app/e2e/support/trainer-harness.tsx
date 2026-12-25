@@ -22,6 +22,8 @@ for (const [dev, { plan: { set, mode, minutes, program, skills } }] of learner.o
   void log.importLines(source.stored());
 }
 now = NOW;
+// The fake learners have strengths without the answers behind them. This tells the host that they are not new.
+if (params.get('learner') !== 'brand-new') void log.append({ type: 'flag', item: 'x-harness-001', rev: 1, reason: 'hide', on: false });
 if (params.has('minutes')) void log.append({ type: 'prefs', ...learner.prefs, minutes: Number(params.get('minutes')) });
 
 /** Reads the choices and the open sets only. */
