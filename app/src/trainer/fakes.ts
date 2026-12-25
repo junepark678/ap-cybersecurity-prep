@@ -4,7 +4,7 @@ import {
   FOLDER_READ_PATH, PRIVATE_PATH, folderWritePath,
   type DeviceHost, type DeviceInfo, type Entry, type FolderState, type NativeError, type NativeFailure, type PrivateStore, type SyncFolder
 } from '../native/types';
-import type { DeviceDescription, EventLog, LearnerState, Line, NewEvent, NextPick, Pick, SkillState, TrainerIndex } from './types';
+import type { DeviceDescription, DeviceLog, LearnerState, Line, NewEvent, NextPick, Pick, SkillState, TrainerIndex } from './types';
 
 export const nativeFailure = (code: NativeError): NativeFailure => Object.assign(new Error(code), { code });
 
@@ -101,7 +101,7 @@ export function fakeDeviceHost(info: Partial<DeviceInfo> = {}): DeviceHost & { a
 const beats = (a: Line, b: Line): boolean =>
   a.t !== b.t ? a.t < b.t : a.dev !== b.dev ? a.dev < b.dev : a.raw < b.raw;
 
-export type FakeEventLog = EventLog & { dev: string; fail(code: NativeError | null): void };
+export type FakeEventLog = DeviceLog & { dev: string; fail(code: NativeError | null): void };
 const TEST_DEVICE: DeviceDescription = { name: 'Test device', platform: 'linux', app: '0.0.0', tz: 'UTC' };
 /**
  * A log that lives in memory, open and holding its `device` record. It stamps plainly: `t` is the clock, or one more
@@ -152,6 +152,11 @@ export function fakeEventLog(clock: () => number = () => 1, dev = '0000000000000
       seq = 0;
       write({ type: 'device', ...device });
       return log.dev;
+    },
+    async rename(name) {
+      if (failure) throw nativeFailure(failure);
+      device = { ...device, name };
+      write({ type: 'device', ...device });
     },
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; }
   };
