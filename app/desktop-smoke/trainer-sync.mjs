@@ -487,6 +487,8 @@ class Desktop extends Page {
       for i in $(seq 200); do [ -S /tmp/.X11-unix/X${this.display.slice(1)} ] && break; sleep 0.1; done
       export DISPLAY=${this.display}; exec dbus-run-session -- /kit/webdriver --port=${this.port} --host=127.0.0.1`;
     await run('podman', ['run', '-d', '--rm', '--pull=never', '--name', this.container, '--network=host', '--userns=keep-id',
+      // The app takes the host's name as the device's, and this computer's own is not for a report.
+      '--hostname', 'computer',
       '--security-opt', 'label=disable', '-v', `${this.profile.root}:${this.seen}`, '-v', `${this.node.dir}:/sync-root`,
       '-v', `${resolve(options.appdir)}:/app:ro`, '-v', `${resolve(options.kit)}:/kit:ro`, ...env, image, 'bash', '-c', script]);
     containers.add(this.container);

@@ -61,7 +61,7 @@ export function SyncScreen({ sync, clock, onBack }: { sync: SyncSetup | null; cl
     <div class="TrainerSync__state">
       {explained && all.some(({ action }) => action?.act === 'details') ? <ul class="TrainerSync__details">{details(view, now).map(line => <li key={line}>{line}</li>)}</ul> : null}
       {(failure || !first.attention ? all : all.slice(1)).map(({ state, words }, k) => <p key={`${state}${k}`} class="TrainerSync__lead">{words}</p>)}
-      {first.state === 'ready' || first.state === 'readyFrom' ? <p>{syncText.readyMeans}</p> : first.state === 'unsynced' ? <p>{syncText.unsyncedHow}</p> : null}
+      {first.state === 'ready' || first.state === 'readyFrom' ? <p>{syncText.readyMeans}</p> : first.state === 'unsynced' && !view.waiting ? <p>{syncText.unsyncedHow}</p> : null}
     </div>
     <Devices view={view} log={sync.log} now={now} />
     <Folder view={view} sync={sync} now={now} />

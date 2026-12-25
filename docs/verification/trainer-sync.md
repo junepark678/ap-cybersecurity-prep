@@ -8,7 +8,7 @@ All twelve steps passed. The timing step passed only after the folder was read i
 
 | Part | What |
 | --- | --- |
-| Host | Linux x86_64, 20 threads, 62 GB, shared with other work. One-minute load 6 to 13 during the steps |
+| Host | Linux x86_64, shared with other work. One-minute load 6 to 13 during the steps |
 | Desktop app | Development AppImage in a Fedora 45 container with its own home, profile, X server and session bus |
 | Desktop Syncthing | v2.2.0, throwaway nodes with their own home on loopback ports |
 | Phone | Emulator `apcy_api37`: Android 17 (API 37), WebView 145.0.7632.218 |
@@ -65,7 +65,7 @@ Strengths and due dates are computed from the two private logs with the app's ow
 | A revoked folder grant, the same | `revoke` | Pass | 14 / 10 | 351 s | B |
 | A `.sync-conflict-` file, the same | `conflict` | Pass | 17 / 12 | 154 s | B, and D the same |
 | Listing and reading 24 months from 4 devices takes under 2 seconds | `saf-time` | Pass | none | 358 s | D (not met in B) |
-| The script cleans up and touches neither `oniondial_api35` nor the user's own Syncthing | every run | Pass | none | | B and C |
+| The script cleans up and touches no other emulator and no Syncthing but its own | every run | Pass | none | | B and C |
 
 ### Notes per step
 

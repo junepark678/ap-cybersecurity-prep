@@ -117,6 +117,8 @@ enum Quirk {
     Truncates,
     /// The next new document gets another name.
     Renames,
+    /// A file does not open by its path, though it is there.
+    NoPath,
 }
 
 /// A directory as a tree of documents: an id is the path below it. It renames on a taken name, as a provider does.
@@ -174,6 +176,7 @@ impl Tree for Provider {
     fn open_at(&self, path: &str) -> Result<Option<File>> {
         match self.quirk.get() {
             Quirk::None => self.open(path, "r").map(Some),
+            Quirk::NoPath => Err(Failure::new(Code::Io, "the provider failed")),
             _ => Ok(None),
         }
     }
@@ -407,7 +410,8 @@ const LOG: &str = "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl";
 #[test]
 fn a_file_that_changed_since_it_was_listed_is_read_as_it_is_now_or_missing() {
     const OTHER: &str = "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl";
-    for (quirk, queries) in [(Quirk::None, 0), (Quirk::NoAppend, 3)] {
+    // Where a file does not open by its path, for whatever reason, a query for each level finds it.
+    for (quirk, queries) in [(Quirk::None, 0), (Quirk::NoAppend, 3), (Quirk::NoPath, 3)] {
         let root = Scratch::new();
         let tree = Provider::new(&root.0, quirk);
         let read = |path| android::read_in(&tree, path, 0, 100).map(|chunk| chunk.text);

@@ -117,6 +117,16 @@
       "steps": [{ "status": { "state": "ready", "nested": "apcy-sync" } }]
     },
     {
+      "name": "the only folder below with Syncthing's marker is named, whatever its name",
+      "dirs": ["Notes/.stfolder", "aaa"],
+      "steps": [{ "status": { "state": "ready", "nested": "Notes" } }]
+    },
+    {
+      "name": "of several folders below with Syncthing's marker, none is named when the usual one is not among them",
+      "dirs": ["Notes/.stfolder", "Photos/.stfolder", "apcy-sync"],
+      "steps": [{ "status": { "state": "ready", "nested": null } }]
+    },
+    {
       "name": "a folder that Syncthing keeps is the one, though another of its folders lies below",
       "dirs": [".stfolder", "Notes/.stfolder"],
       "steps": [{ "status": { "state": "ready", "nested": null, "marker": true } }]

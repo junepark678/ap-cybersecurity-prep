@@ -102,7 +102,7 @@ Syncthing first, then point the Trainer at the folder.
   page of its project) or **BasicSync** (from its releases page). The older app
   named only “Syncthing” is no longer maintained. Open the one you installed and
   allow what it asks for: access to all files, notifications, running in the
-  background and, on Android 17, the local network. It does not need your
+  background and, from Android 17, the local network. It does not need your
   location. BasicSync asks for access to files only once it has a folder.
 
 The words on Syncthing's buttons differ a little between these.
@@ -277,7 +277,7 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | Progress stays on this device. | Sync is off. To turn it on, press **Choose folder**. |
 | Up to date. | Nothing. The folder has everything from this device. Syncthing shows whether your other devices have it yet. |
 | Up to date. Last answers from …: …. | The same as above. |
-| Syncthing does not seem to sync this folder yet. | The folder holds everything from this device, but nothing copies it. In Syncthing, share the folder with your other device. If you deleted it and made it again, do what the row **The sync folder is not there** below says about Syncthing. If you use the folder without Syncthing, nothing is wrong. |
+| Syncthing does not seem to sync this folder yet. | The folder holds everything from this device, but nothing copies it. In Syncthing, share the folder with your other device. If you deleted it and made it again, do what the row **The sync folder is not there** below says about Syncthing. Nothing is wrong if you use the folder without Syncthing or, on Android, if it lies inside a folder that Syncthing already shares: the phone shows the line then too. |
 | Your latest progress goes into the folder in a moment. | Wait a few seconds, with the app open. |
 | Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |
 | Some progress from … has not arrived (1 record). Syncthing may still be copying. | The same as above. |

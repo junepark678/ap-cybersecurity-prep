@@ -30,7 +30,7 @@ export const syncText = {
   stepsAndroid: 'Set it up on this phone',
   apps: 'Syncthing is free. On Android, use Syncthing-Fork or BasicSync. The older app named only Syncthing is no longer maintained.',
   linux: [
-    'Install Syncthing on this computer, and one of those apps on the phone. Start both. On the phone, allow what the app asks for: access to all files, notifications and, on Android 17, the local network.',
+    'Install Syncthing on this computer, and one of those apps on the phone. Start both. On the phone, allow what the app asks for: access to all files, notifications and, from Android 17, the local network. It does not need your location.',
     'Connect the two: each has to be added in the other. On this computer, open Syncthing’s page in the browser, then `Actions` and `Show ID`. On the phone, add a device and scan the code. Then accept the phone on this computer.',
     'On this computer, make the folder `Documents/apcy-sync`. Add it in Syncthing with the label `apcy-sync`, as `Send & Receive`, and share it with the phone.',
     'On the phone, accept the folder. Syncthing-Fork offers it in a notification, not under `Folders`. Put it in `Documents/apcy-sync` there too, as `Send & Receive`. BasicSync asks for access to files only then.',
@@ -38,7 +38,7 @@ export const syncText = {
     'Press Choose folder here and pick `apcy-sync`. Then do the same in this app on the phone.',
   ],
   android: [
-    'Install one of those apps on this phone, and Syncthing on the computer. Start both. Allow what the app asks for: access to all files, notifications and, on Android 17, the local network.',
+    'Install one of those apps on this phone, and Syncthing on the computer. Start both. Allow what the app asks for: access to all files, notifications and, from Android 17, the local network. It does not need your location.',
     'Connect the two: each has to be added in the other. On the computer, open Syncthing’s page in the browser, then `Actions` and `Show ID`. On this phone, add a device and scan the code. Then accept the phone on the computer.',
     'On the computer, make the folder `Documents/apcy-sync`. Add it in Syncthing with the label `apcy-sync`, as `Send & Receive`, and share it with the phone.',
     'On this phone, accept the folder. Syncthing-Fork offers it in a notification, not under `Folders`. Put it in `Documents/apcy-sync` here too, as `Send & Receive`. BasicSync asks for access to files only then.',

@@ -377,10 +377,11 @@ test('a folder that was deleted and made again is not called up to date until Sy
     const state = page.locator('.TrainerSync__state');
     await expect(state).toHaveText(`${syncStates.unsynced.words}${syncText.unsyncedHow}`);
     await expect(notice(page)).toBeEmpty();
-    // It keeps no answer out of the folder.
+    // It keeps no answer out of the folder, and does not say that one is there before it is.
     await page.evaluate(() => window.sync!.answer());
+    await expect(state).toHaveText(syncStates.unsynced.words);
     await pass(page);
-    await expect(state).toContainText(syncStates.unsynced.words);
+    await expect(state).toHaveText(`${syncStates.unsynced.words}${syncText.unsyncedHow}`);
     expect((await folderFiles(page)).some(([, text]) => text.includes('"type":"answer"'))).toBe(true);
     if (back === 'the marker') await page.evaluate(() => { window.sync!.marker = true; });
     else await page.evaluate(at => window.sync!.other('Tablet', 9, 1, at), Date.UTC(2026, 11, 25, 8));
