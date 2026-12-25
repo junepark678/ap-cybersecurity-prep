@@ -1,5 +1,5 @@
 {
-  "why": "Two installations share a device id because one was copied from the other, so Syncthing kept both versions of the month. The first two lines are common; each version also has its own third line under seq 3. All five answers count, once each. Each installation then finds ids in its own directory that it does not hold and takes a new device id.",
+  "why": "Two installations share a device id because one was copied from the other, so Syncthing kept both versions of the month. The first two lines are common; each version also has its own third line under seq 3. All five answers count, once each. Each installation then finds lines in its own directory that it does not hold and takes a new device id.",
   "segments": {
     "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
       "lines": 4,
@@ -14,6 +14,7 @@
       "newer": 0
     }
   },
+  "stored": 5,
   "merged": [
     "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
     "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:2",

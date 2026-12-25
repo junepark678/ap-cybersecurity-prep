@@ -1,32 +1,20 @@
 // The Trainer's app-side contracts (ADR 0010 sections 3.6, 3.8 and 3.9). No behaviour lives here: the log, the learner
 // model and the picker implement these, and `fakes.ts` stands in for them until they exist.
+import type { PrivateStore } from '../native/types';
+import type { PoolEntry, Skill, TrainerIndex } from '../content/generated/trainer';
 import type {
-  AnswerEvent, Difficulty, PickReason, PrefsEvent, Program, SetMode, TrainerEvent
+  AnswerEvent, DeviceEvent, Difficulty, PickReason, PrefsEvent, Program, SetMode, TrainerEvent
 } from '../content/generated/trainer-event';
 
-export type { AnswerEvent, Difficulty, PickReason, Program, SetMode, TrainerEvent };
-
-// ---- Content (section 3.5) ----------------------------------------------------------------------------------------
-// TE0.7 owns these. This is the part the app contracts need; take the types generated from the trainer pack schemas in
-// `content/generated/` once they exist, and delete these.
-
-/** A row of `trainer/skills.json`. */
-export interface Skill { id: string; program: Program; group: string; group_title: string; title: string; order: number; source: string }
-/** `n`: the entry stands for the variants `<id>-001` to `<id>-<n>`. `s`: estimated seconds. */
-export interface PoolEntry { id: string; rev: number; d: Difficulty; s: number; n?: number }
-export interface TrainerIndex {
-  format: 1;
-  content_version: string;
-  skills: Skill[];
-  packs: { id: string; program: Program; file: string; hash: string; skills: string[] }[];
-  pools: Record<string, PoolEntry[]>;
-  sheets: { skill: string; rev: number; title: string; minutes: number }[];
-  voids: { id: string; revs: 'all' | number[] }[];
-}
+export type { AnswerEvent, Difficulty, PickReason, PoolEntry, Program, SetMode, Skill, TrainerEvent, TrainerIndex };
 
 // ---- Event log (section 3.6) --------------------------------------------------------------------------------------
 
-/** One stored line. `raw` is the line exactly as it was read or written, without its `\n`; everything else is parsed from it. */
+/**
+ * One line. `raw` is the line exactly as it was read or written, without its `\n`; everything else is parsed from it.
+ * A line is identified by `raw`, a record by `id`: storing, presence in the folder and the check for a copied
+ * installation compare `raw`, counting and merging compare `id`.
+ */
 export interface Line { id: string; dev: string; seq: number; t: number; type: string; v: number; raw: string }
 
 /**
@@ -37,24 +25,39 @@ export interface Segment { lines: Line[]; torn: boolean; bad: number; newer: num
 
 type Envelope = 'v' | 'dev' | 'seq' | 't';
 type Body<E> = E extends { type: 'evidence' } ? Omit<E, Envelope> : E extends unknown ? Omit<E, Envelope | 'id'> : never;
-/** A record before the log stamps it. Only `evidence` brings its own id, which is made from the attempt and question. */
-export type NewEvent = Body<TrainerEvent>;
+/**
+ * A record before the log stamps it. Only `evidence` brings its own id, which is made from the attempt and question.
+ * There is no `device` here: the log writes those itself.
+ */
+export type NewEvent = Body<Exclude<TrainerEvent, DeviceEvent>>;
+/** What the log puts in a `device` record. The host builds it from `DeviceHost.info()` and the time zone. */
+export type DeviceDescription = Omit<DeviceEvent, Envelope | 'id' | 'type'>;
 
 export interface EventLog {
   readonly dev: string;
   /** Merged: one line per id, in `(t, id)` order. */
   lines(): readonly Line[];
+  /** Every line held, own and imported, also those that lost a merge. The sync pass compares the folder with these. */
+  stored(): readonly Line[];
   /**
    * Resolves only after the private write is durable. After a rejection nothing is in `lines()`; appending the same
-   * event object again continues that write under the same id. An `evidence` id already held writes nothing.
+   * event object again continues that write under the same id. An `evidence` id already held writes nothing and
+   * resolves to the line that counts.
    */
   append(event: NewEvent): Promise<Line>;
-  /** Stores each line whose id is not held, or that wins over the held line with its id. Returns how many it stored. */
+  /** Stores each line that is not held byte for byte, whatever its id. Returns how many it stored. */
   importLines(lines: readonly Line[]): Promise<number>;
   /** Takes a new random device id, saves it, writes a `device` record for it and returns it. Stored lines keep their `dev`. */
   rotateDevice(): Promise<string>;
   subscribe(listener: () => void): () => void;
 }
+/**
+ * `random(bytes)` returns that many random bytes as lower-case hex. On opening, the log writes a `device` record when
+ * it holds none for its id or `describe` gives something else than the latest one.
+ */
+export type OpenEventLog = (
+  store: PrivateStore, clock: () => number, random: (bytes: number) => string, describe: () => Promise<DeviceDescription>
+) => Promise<EventLog>;
 
 // ---- Learner model (section 3.8) ----------------------------------------------------------------------------------
 
@@ -68,6 +71,7 @@ export interface SkillState {
   band: Band;
   step: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   dueAt: number | null;
+  /** `t` of the latest counted record. */
   lastT: number | null;
   /** How many of the `n` were wrong. */
   misses: number;
@@ -75,8 +79,8 @@ export interface SkillState {
 /** A question answered in the running set. */
 export interface DoneAnswer { item: string; skill: string; d: Difficulty; ok: boolean; why: PickReason }
 export interface SetPlan { set: string; mode: SetMode; minutes: number; program: Program | null; skills: string[] }
-/** The latest set without a `set_end`. Only the device that started it (`dev`) may offer to continue it. */
-export interface OpenSet { plan: SetPlan; dev: string; done: DoneAnswer[]; lastT: number }
+/** A set without a `set_end`. `lastT` is the `t` of its latest record. */
+export interface OpenSet { plan: SetPlan; done: DoneAnswer[]; lastT: number }
 export interface LearnerState {
   /** Every skill of the index, answered or not. */
   skills: Map<string, SkillState>;
@@ -87,7 +91,8 @@ export interface LearnerState {
   /** Programs of the last 50 answers to skills the index knows, counted or not, oldest first. */
   recent: Program[];
   prefs: Prefs;
-  openSet: OpenSet | null;
+  /** The latest open set of each device, by the `dev` of its `set_start`. A device offers to continue only its own. */
+  openSets: Map<string, OpenSet>;
 }
 export type FoldLearner = (lines: readonly Line[], index: TrainerIndex) => LearnerState;
 

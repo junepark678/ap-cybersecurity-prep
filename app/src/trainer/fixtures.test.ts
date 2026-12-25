@@ -10,6 +10,8 @@ import type { Line, Segment } from './types';
 interface Expected {
   why: string;
   segments: Record<string, { lines: number; torn: boolean; bad: number; newer: number }>;
+  /** Lines that differ in at least one byte: what a device that reads the whole tree then holds. */
+  stored: number;
   merged: string[];
   stamps?: { now: number; t: number }[];
 }
@@ -39,7 +41,7 @@ describe('log fixtures', () => {
   const cases = readdirSync(root);
   it('cover the cases the issue names', () => {
     expect(cases).toEqual(expect.arrayContaining([
-      'every-type', 'torn-last-line', 'bad-middle-line', 'unknown-type', 'higher-version', 'duplicate-ids', 'clock-400-days-ahead', 'sync-conflict-copy'
+      'every-type', 'torn-last-line', 'bad-middle-line', 'unknown-type', 'higher-version', 'duplicate-ids', 'clock-400-days-ahead', 'sync-conflict-copy', 'clone-same-mock'
     ]));
   });
 
@@ -56,6 +58,7 @@ describe('log fixtures', () => {
       expect({ ...segment, lines: segment.lines.length }, path).toEqual(expected.segments[path]);
       lines.push(...segment.lines);
     }
+    expect(new Set(lines.map(line => line.raw)).size).toBe(expected.stored);
     const best = [...lines].sort((a, b) => order(a.t, b.t) || order(a.dev, b.dev) || order(a.raw, b.raw));
     const merged = best.filter((line, index) => best.findIndex(other => other.id === line.id) === index)
       .sort((a, b) => order(a.t, b.t) || order(a.id, b.id));

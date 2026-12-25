@@ -17,6 +17,7 @@ export interface Entry { path: string; size: number; mtime: number }
 export interface PrivateStore {
   /** Every file whose path the rules below allow; other names are left out. */
   list(): Promise<Entry[]>;
+  /** One call reads from one version of the file. Two calls may not, so a folder file is always read whole in one. */
   read(path: string, offset: number, max: number): Promise<{ text: string; eof: boolean }>;
   /**
    * Adds `text`, waits for fsync and resolves to the new size. Creates the file when `expectedSize` is 0 and there is
@@ -24,8 +25,12 @@ export interface PrivateStore {
    * file may end in part of `text`, so read its tail before writing again.
    */
   append(path: string, text: string, expectedSize: number): Promise<number>;
-  /** Puts `text` in place of the whole file: a temporary file, fsync, then rename (Android's folder: rewritten in place). */
-  replace(path: string, text: string): Promise<void>;
+  /**
+   * Puts `text` in place of the whole file: a temporary file, fsync, then rename (Android's folder: rewritten in place).
+   * With `expectedSize` it rejects with `size-mismatch`, writing nothing, when the file has another size; 0 also
+   * stands for no file.
+   */
+  replace(path: string, text: string, expectedSize?: number): Promise<void>;
 }
 
 export type FolderState = 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only';
@@ -47,9 +52,9 @@ export interface DeviceHost {
 const MONTH = '[0-9]{4}-(?:0[1-9]|1[0-2])';
 const DEVICE = '[0-9a-f]{16}';
 const CONFLICT = '(?:\\.sync-conflict-[0-9]{8}-[0-9]{6}-[A-Z0-9]{7})*';
-export const PRIVATE_PATH = new RegExp(`^trainer/(?:own/${MONTH}\\.jsonl|seen/${DEVICE}\\.jsonl|device\\.json|draft\\.json)$`);
+export const PRIVATE_PATH = new RegExp(`^trainer/(?:own/${MONTH}\\.jsonl|seen/${DEVICE}\\.jsonl|(?:device|sync|draft)\\.json)$`);
 export const FOLDER_READ_PATH = new RegExp(
   `^(?:v1/${DEVICE}/(?:${MONTH}|carry-${DEVICE})${CONFLICT}\\.jsonl|packs/[a-z0-9]{1,24}\\.json|reports/${DEVICE}\\.json)$`);
-/** What the installation whose id is `dev` may write in the folder. */
+/** What the installation whose id is `dev` may write in the folder. The native side reads that id at each write. */
 export const folderWritePath = (dev: string): RegExp =>
   new RegExp(`^(?:v1/${dev}/(?:${MONTH}|carry-${DEVICE})\\.jsonl|reports/${dev}\\.json)$`);

@@ -20,6 +20,8 @@ describe('stores', () => {
     await expect(store.append(own, 'x\n', 4)).rejects.toMatchObject({ code: 'size-mismatch' });
     expect(await store.read(own, 0, 5)).toEqual({ text: 'one\nt', eof: false });
     expect(await store.read(own, 5, 5)).toEqual({ text: 'wo\n', eof: true });
+    await expect(store.replace(own, 'x\n', 4)).rejects.toMatchObject({ code: 'size-mismatch' });
+    await store.replace(own, 'old\n', 8);
     await store.replace(own, 'new\n');
     expect(await store.list()).toEqual([{ path: own, size: 4, mtime: 0 }]);
     await expect(store.read('trainer/draft.json', 0, 9)).rejects.toMatchObject({ code: 'missing' });
@@ -42,7 +44,7 @@ describe('stores', () => {
     const folder = fakeSyncFolder(() => A);
     folder.setState('read-only');
     expect(await folder.list()).toEqual([]);
-    await expect(folder.replace(mine, '')).rejects.toMatchObject({ code: 'read-only' });
+    await expect(folder.replace(mine, '', 0)).rejects.toMatchObject({ code: 'read-only' });
     await folder.forget();
     expect(await folder.status()).toEqual({ state: 'off', label: null });
     await expect(folder.list()).rejects.toMatchObject({ code: 'missing' });
@@ -77,7 +79,7 @@ describe('stores', () => {
 });
 
 describe('paths', () => {
-  it.each([own, `trainer/seen/${B}.jsonl`, 'trainer/device.json', 'trainer/draft.json'])('private %s', path => {
+  it.each([own, `trainer/seen/${B}.jsonl`, 'trainer/device.json', 'trainer/sync.json', 'trainer/draft.json'])('private %s', path => {
     expect(path).toMatch(PRIVATE_PATH);
   });
   it.each(['trainer/own/2026-13.jsonl', 'trainer/seen/../device.json', '/trainer/draft.json', 'trainer/own/.syncthing.2026-12.jsonl.tmp'])('not private %s', path => {
@@ -97,14 +99,16 @@ describe('paths', () => {
 });
 
 describe('event log', () => {
-  it('stamps valid ASCII records, tells its listeners, and stores nothing when it fails', async () => {
-    const log = fakeEventLog(() => 100), heard = vi.fn();
+  it('stamps valid ASCII records after its device record, tells its listeners, and stores nothing when it fails', async () => {
+    const log = fakeEventLog(() => 100, A, { name: 'Büro', platform: 'linux', app: '0', tz: 'UTC' }), heard = vi.fn();
     const stop = log.subscribe(heard);
-    await log.append(sheet);
-    const line = await log.append({ type: 'device', name: 'Büro', platform: 'linux', app: '0', tz: 'UTC' });
-    expect(line).toMatchObject({ dev: log.dev, seq: 2, t: 101, type: 'device' });
-    expect(line.raw).toMatch(/^[\x20-\x7e]+$/);
-    expect(log.lines().every(({ raw }) => validateTrainerEventShape(JSON.parse(raw)))).toBe(true);
+    const line = await log.append(sheet);
+    expect(line).toMatchObject({ dev: A, seq: 2, t: 101, type: 'sheet' });
+    expect(log.lines().map(({ type }) => type)).toEqual(['device', 'sheet']);
+    for (const { raw } of log.lines()) {
+      expect(raw).toMatch(/^[\x20-\x7e]+$/);
+      expect(validateTrainerEventShape(JSON.parse(raw))).toBe(true);
+    }
     for (const code of NATIVE_ERRORS) {
       log.fail(code);
       await expect(log.append(sheet)).rejects.toMatchObject({ code });
@@ -112,20 +116,23 @@ describe('event log', () => {
       await expect(log.rotateDevice()).rejects.toMatchObject({ code });
     }
     expect(log.lines()).toHaveLength(2);
-    expect(heard).toHaveBeenCalledTimes(2);
+    expect(heard).toHaveBeenCalledTimes(1);
     stop();
   });
 
-  it('counts mock evidence once, keeping the winning line on both sides', async () => {
+  it('stores lines by their bytes and counts records by their id', async () => {
     const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'x', question: 'q07', skill: 'cy-3-4', d: 'm', ok: true };
     const early = fakeEventLog(() => 5, A), late = fakeEventLog(() => 9, B);
-    await early.append(evidence);
-    await early.append(evidence);
+    const first = await early.append(evidence);
+    expect(await early.append(evidence)).toBe(first);
     await late.append(evidence);
-    expect(await late.importLines(early.lines())).toBe(1);
-    expect(await early.importLines(late.lines())).toBe(0);
+    // Each takes the other's device record and its line for the same question, also the one that loses.
+    expect(await late.importLines(early.stored())).toBe(2);
+    expect(await early.importLines(late.stored())).toBe(2);
+    expect(await early.importLines(late.stored())).toBe(0);
     expect(late.lines()).toEqual(early.lines());
-    expect(early.lines()).toHaveLength(1);
+    expect([early.stored().length, early.lines().length]).toEqual([4, 3]);
+    expect(late.lines().find(line => line.type === 'evidence')).toEqual(first);
   });
 
   it('starts again at seq 1 under a new device id', async () => {
@@ -133,7 +140,7 @@ describe('event log', () => {
     await log.append(sheet);
     const before = log.dev, next = await log.rotateDevice();
     expect(next).not.toBe(before);
-    expect(log.lines().map(line => [line.dev, line.seq, line.type])).toEqual([[before, 1, 'sheet'], [next, 1, 'device']]);
+    expect(log.lines().map(line => [line.dev, line.seq, line.type])).toEqual([[before, 1, 'device'], [before, 2, 'sheet'], [next, 1, 'device']]);
   });
 });
 

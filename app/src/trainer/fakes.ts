@@ -4,7 +4,7 @@ import {
   FOLDER_READ_PATH, PRIVATE_PATH, folderWritePath,
   type DeviceHost, type DeviceInfo, type Entry, type FolderState, type NativeError, type NativeFailure, type PrivateStore, type SyncFolder
 } from '../native/types';
-import type { EventLog, LearnerState, Line, NextPick, Pick, SkillState, TrainerIndex } from './types';
+import type { DeviceDescription, EventLog, LearnerState, Line, NewEvent, NextPick, Pick, SkillState, TrainerIndex } from './types';
 
 export const nativeFailure = (code: NativeError): NativeFailure => Object.assign(new Error(code), { code });
 
@@ -50,8 +50,9 @@ function files(store: Map<string, string>, readable: (path: string) => boolean, 
       store.set(path, old + text);
       return old.length + text.length;
     },
-    async replace(path, text) {
+    async replace(path, text, expectedSize) {
       check('replace', path);
+      if (expectedSize !== undefined && (store.get(path) ?? '').length !== expectedSize) throw nativeFailure('size-mismatch');
       store.set(path, text);
     }
   };
@@ -85,7 +86,7 @@ export function fakeSyncFolder(dev: () => string, shared = new Map<string, strin
     async list() { reach(false); return io.list(); },
     async read(path, offset, max) { reach(false); return io.read(path, offset, max); },
     async append(path, text, expectedSize) { reach(true); return io.append(path, text, expectedSize); },
-    async replace(path, text) { reach(true); return io.replace(path, text); }
+    async replace(path, text, expectedSize) { reach(true); return io.replace(path, text, expectedSize); }
   };
 }
 
@@ -101,50 +102,60 @@ const beats = (a: Line, b: Line): boolean =>
   a.t !== b.t ? a.t < b.t : a.dev !== b.dev ? a.dev < b.dev : a.raw < b.raw;
 
 export type FakeEventLog = EventLog & { dev: string; fail(code: NativeError | null): void };
-/** A log that lives in memory. It stamps plainly: `t` is the clock, or one more than its own last stamp. */
-export function fakeEventLog(clock: () => number = () => 1, dev = '00000000000000d1'): FakeEventLog {
+const TEST_DEVICE: DeviceDescription = { name: 'Test device', platform: 'linux', app: '0.0.0', tz: 'UTC' };
+/**
+ * A log that lives in memory, open and holding its `device` record. It stamps plainly: `t` is the clock, or one more
+ * than its own last stamp.
+ */
+export function fakeEventLog(clock: () => number = () => 1, dev = '00000000000000d1', device = TEST_DEVICE): FakeEventLog {
   const held = new Map<string, Line>();
   const listeners = new Set<() => void>();
   let failure: NativeError | null = null;
   let ids = 0, devices = 0, seq = 0, last = 0;
   const changed = () => { for (const listener of listeners) listener(); };
+  const merged = (): Line[] => {
+    const best = new Map<string, Line>();
+    for (const line of held.values()) {
+      const other = best.get(line.id);
+      if (!other || beats(line, other)) best.set(line.id, line);
+    }
+    return [...best.values()].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+  };
+  const write = (event: NewEvent | ({ type: 'device' } & DeviceDescription)): Line => {
+    last = Math.max(clock(), last + 1);
+    const record = { v: 1, id: `${log.dev}${(++ids).toString(16).padStart(16, '0')}`, dev: log.dev, seq: ++seq, t: last, ...event };
+    const raw = JSON.stringify(record).replace(/[\u007f-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+    const line: Line = { id: record.id, dev: record.dev, seq: record.seq, t: record.t, type: record.type, v: 1, raw };
+    held.set(raw, line);
+    changed();
+    return line;
+  };
   const log: FakeEventLog = {
     dev,
     fail(code) { failure = code; },
-    lines: () => [...held.values()].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1)),
+    lines: merged,
+    stored: () => [...held.values()],
     async append(event) {
       if (failure) throw nativeFailure(failure);
-      const known = event.type === 'evidence' ? held.get(event.id) : undefined;
-      if (known) return known;
-      last = Math.max(clock(), last + 1);
-      const record = { v: 1, id: (++ids).toString(16).padStart(32, '0'), dev: log.dev, seq: ++seq, t: last, ...event };
-      const raw = JSON.stringify(record).replace(/[\u007f-￿]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-      const line: Line = { id: record.id, dev: record.dev, seq: record.seq, t: record.t, type: record.type, v: 1, raw };
-      held.set(line.id, line);
-      changed();
-      return line;
+      return (event.type === 'evidence' && merged().find(line => line.id === event.id)) || write(event);
     },
     async importLines(lines) {
       if (failure) throw nativeFailure(failure);
-      let stored = 0;
-      for (const line of lines) {
-        const known = held.get(line.id);
-        if (known && !beats(line, known)) continue;
-        held.set(line.id, line);
-        stored += 1;
-      }
-      if (stored) changed();
-      return stored;
+      const before = held.size;
+      for (const line of lines) if (!held.has(line.raw)) held.set(line.raw, line);
+      if (held.size > before) changed();
+      return held.size - before;
     },
     async rotateDevice() {
       if (failure) throw nativeFailure(failure);
       log.dev = `${log.dev.slice(0, 12)}${(++devices).toString(16).padStart(4, '0')}`;
       seq = 0;
-      await log.append({ type: 'device', name: 'Test device', platform: 'linux', app: '0.0.0', tz: 'UTC' });
+      write({ type: 'device', ...device });
       return log.dev;
     },
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; }
   };
+  write({ type: 'device', ...device });
   return log;
 }
 
@@ -157,7 +168,7 @@ export function fakeLearner(index: TrainerIndex, known: Record<string, Partial<S
     }])),
     seen: new Map(), flagged: new Set(), recent: [],
     prefs: { programs: { cy: program(), bc: program(), 'sat-rw': program(), 'sat-math': program() }, minutes: 5, stars: [] },
-    openSet: null
+    openSets: new Map()
   };
 }
 
