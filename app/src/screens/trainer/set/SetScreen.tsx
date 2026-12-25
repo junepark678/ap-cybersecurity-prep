@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dialog } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
@@ -11,7 +12,7 @@ import { placementLength } from '../welcome/placement';
 import { Choices, Entry, Verdict, verdictWord } from './Answer';
 import { Content } from './Content';
 import { Flag, type FlagRecord } from './Flag';
-import { reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
+import { useEarly, reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
 import { createItems, numberProblem, optionOrder, shortcut, type Items } from './question';
 import './Set.css';
 
@@ -29,6 +30,9 @@ export interface SetScreenProps {
   intercept: (handler: () => boolean) => () => void;
   /** Opens the focus sheet at a trap. Without it there is no link (#533). */
   onTrap?: (skill: string, trap: string) => void;
+  /** What a focus session (#533) puts in the place of Leave. The session then keeps the set's clock
+   * itself, and does not say again that the learner chose the skill. */
+  corner?: ComponentChildren;
 }
 
 type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
@@ -38,19 +42,20 @@ const titleOf = (index: TrainerIndex, { plan, n }: Running): string => plan.mode
   ? fill(goalsText.questionOf, { n, of: Math.max(n, placementLength(index, plan.program)) }) : fill(setText.question, { n });
 
 /** The running set (#532): one question at a time with its feedback. */
-export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap }: SetScreenProps) {
+export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap, corner }: SetScreenProps) {
   const view = useSetView(sets);
   const [items] = useState(() => createItems(index, pack));
-  useSetClock(sets);
+  useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' ? view.saved : 'saved', intercept, onLeave);
   const ended = view.phase === 'ended' ? view.plan.set : null;
   // Before the next paint, so that no empty page shows between the last question and the end.
   useLayoutEffect(() => { if (ended) onEnd(ended); }, [ended]);
-  if (view.phase === 'idle' || view.phase === 'ended') return <Page title={trainerText.area} />;
+  // A sheet and the choice when the time is up are the session's own.
+  if (view.phase !== 'question' && view.phase !== 'checked') return <Page title={trainerText.area} />;
   const skill = index.skills.find(({ id }) => id === view.pick.skill)?.title ?? '';
   return <>
     <Question key={`${view.plan.set} ${view.n}`} view={view} title={titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
-      onFlag={onFlag} onLeave={onLeave} onTrap={onTrap} />
+      onFlag={onFlag} onLeave={onLeave} onTrap={onTrap} corner={corner} />
     {guard.asking ? <Dialog class="TrainerAsk" title={setText.leaveUnsaved} closeLabel={setText.stay} onClose={guard.stay}
       actions={<><Button onClick={guard.leave}>{setText.leave}</Button><Button onClick={guard.stay}>{setText.stay}</Button></>}>
       <p>{setText.leaveUnsavedWhy}</p>
@@ -77,11 +82,11 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
+function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap, corner }: {
   view: Running; title: string; sets: SetController; items: Items; skill: string;
   /** False while a dialog takes the keys. */
   keys: boolean;
-  onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap'];
+  onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap']; corner: ComponentChildren;
 }) {
   const { plan, pick, n } = view;
   const { item, failed, missing, retry } = useItem(items, pick);
@@ -93,7 +98,6 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
   /** What to correct. A new object each time, so that a second Check shows the same words again. */
   const [problem, setProblem] = useState<{ words: string } | null>(null);
   const [flagging, setFlagging] = useState(false);
-  const changed = useRef(performance.now());
 
   const locked = view.phase === 'checked';
   // The answer is stored first. The verdict then stays, also while a failed save is tried again.
@@ -114,7 +118,6 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
   useLayoutEffect(() => { body.current?.closest('main')?.querySelector('h1')?.focus({ preventScroll: true }); }, []);
   useLayoutEffect(() => {
     if (!shown || !item) return;
-    changed.current = performance.now();
     const verdict = verdictBox.current;
     if (verdict) reveal([verdict.closest('.TrainerChoiceRow') ?? body.current?.querySelector('.TrainerChoiceRow--right, .TrainerEntry') ?? verdict], verdict);
   }, [shown, item]);
@@ -127,7 +130,7 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
   }, [shown, unsaved]);
   useLayoutEffect(() => { if (problem && field.current) revealEntry(field.current); }, [problem]);
 
-  const early = () => performance.now() - changed.current < SETTLE_MS;
+  const early = useEarly(shown && !!item);
   function choose(option: string) {
     if (locked) return;
     setProblem(null);
@@ -160,7 +163,8 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
 
   const onKey = useRef<(event: KeyboardEvent) => void>(() => {});
   onKey.current = event => {
-    if (!keys || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    // The listener outlives the page by a frame.
+    if (!body.current || !keys || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('input, textarea, select')) return;
     const key = shortcut(event);
@@ -188,7 +192,7 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
   const finish = view.phase === 'checked' && view.last;
 
   return <Page title={title} class={`TrainerSet${item?.passage ? ' TrainerSet--split' : ''}`}
-    trailing={<><span class="TrainerSet__reason">{reasonText[pick.why]}</span><Button onClick={onLeave}>{setText.leave}</Button></>}
+    trailing={<>{corner && pick.why === 'chosen' ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? <Button onClick={onLeave}>{setText.leave}</Button>}</>}
     action={<>
       <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
       {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
