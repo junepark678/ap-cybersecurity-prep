@@ -514,40 +514,43 @@ items:
     lo: [1.1.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'Four attachments arrived from an unknown sender, and a ferry ticket seller
-      saved them. The folder lists:'}
+  - {type: paragraph, text: 'A ferry ticket seller is waiting for the harbor office to email today’s tide
+      table as a PDF. The office writes from mosei@saltmarrow.test. These four emails arrive, each with
+      one attachment:'}
   - type: list
-    style: unordered
-    items: [weekend-sailings.xlsx, harbor-timetable.pdf, crew-list.pdf.exe, fare-notice.txt]
+    style: ordered
+    items: ['mosei@saltmarrow.test: tide-table.pdf.exe', 'mosei@saltmarrow.test: tide-table.pdf', 'tfarr@prize-claim.example:
+        tide-table.pdf', 'mosei@saltmarrow.test: tide-notes.docx']
   stem:
-  - {type: paragraph, text: 'Which file is a program dressed up as a document?'}
+  - {type: paragraph, text: 'Which email carries a program dressed up as a document?'}
   answer:
     kind: choice
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: weekend-sailings.xlsx}
-      feedback: It is named as the spreadsheet it appears to be, with no second ending after it.
+      - {type: paragraph, text: Email 1}
+      feedback: The name ends in .exe, so it is a program, even under the office’s own address.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: harbor-timetable.pdf}
-      feedback: Its ending is that of a document, and nothing follows it.
+      - {type: paragraph, text: Email 2}
+      feedback: This is the expected kind of file from the expected address.
     - id: c
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: crew-list.pdf.exe}
-      feedback: The .pdf is part of the name. The .exe at the end is what runs.
+      - {type: paragraph, text: Email 3}
+      feedback: The address is not the office’s, which is a warning, but the file is named as a plain
+        PDF.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: fare-notice.txt}
-      feedback: It ends as a plain text file and pretends to be nothing else.
+      - {type: paragraph, text: Email 4}
+      feedback: It is named as a document, with no program ending after it.
   explanation:
-  - {type: paragraph, text: The last ending of a file name says how the computer treats it. A name can
-      carry an earlier ending that looks like a document and still end in .exe.}
+  - {type: paragraph, text: 'The last ending of a name says how the computer treats the file. An expected
+      address does not change that, since an account can be taken over or an address faked.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s14
@@ -580,7 +583,7 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Hold it back, as a code is not to be given out'}
+      - {type: paragraph, text: Hold it back and close the page}
       feedback: The rule is about people who ask for a code. This page is the service the attendant went
         to.
     - id: d
@@ -595,15 +598,16 @@ items:
   check: {kind: blind}
 - id: cy-1-1-s15
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.1.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: '“What town were you born in?” The right reply resets a bike repair shop worker’s
-      supplier account. The worker’s public profile names the town. The site accepts whatever text a user
-      stores as the answer.'}
+  - {type: paragraph, text: 'A bike repair shop worker’s supplier account is reset by answering one of
+      three questions. The supplier checks each answer against its own records, so a made-up one is refused.
+      The worker’s public profile names their birth town and first employer. The shop’s first order number
+      is on paper in the safe.'}
   stem:
   - {type: paragraph, text: 'Which change closes the weakness?'}
   answer:
@@ -613,27 +617,28 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Make the account password much longer}
-      feedback: A reset answered correctly replaces the password, however long it was.
-      trap: password-only
+      - {type: paragraph, text: Give an invented answer to the birth town question}
+      feedback: The supplier checks answers against its records, so an invented one is refused.
     - id: b
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Give the shop’s town as the answer instead}
-      feedback: Someone who knows where the worker works would try that town early.
+      - {type: paragraph, text: Switch to the question on the first order number}
+      feedback: The number is on paper in the safe, and the supplier holds it to check against.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Sign out of the supplier site after each order}
-      feedback: Signing out does not stop anyone from starting a reset.
+      - {type: paragraph, text: Switch to the question on the first employer}
+      feedback: The profile names the first employer, so anyone who reads it can answer.
     - id: d
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: Store an invented answer in a password manager}
-      feedback: Nobody can look up a made-up answer, and the worker does not have to remember it.
+      - {type: paragraph, text: Make the account password much longer}
+      feedback: A reset answered correctly replaces the password, however long it is.
+      trap: password-only
   explanation:
-  - {type: paragraph, text: 'A challenge answer is only as private as the fact behind it. The site takes
-      any text, so the answer can be invented and kept where the worker stores passwords.'}
+  - {type: paragraph, text: 'A challenge answer protects an account when a stranger cannot find it. An
+      invented answer often serves, but this supplier refuses one, so the question to use is the one whose
+      answer is published nowhere.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s16
@@ -684,41 +689,43 @@ items:
   est_seconds: 40
   tags:
     lo: [1.1.A]
-    code: 1.A
+    code: 2.A
   passage:
-  - {type: paragraph, text: 'A sticker with a QR code covers the real one on a community garden’s gate,
-      under the words “Pay your plot fee here.” A member says, “It can’t be a harmful link. Nobody sent
-      us anything to click.”'}
+  - {type: paragraph, text: 'A new sticker with a QR code has appeared on a community garden’s gate: “Pay
+      your plot fee here.” A member’s phone shows the address before opening it. It is letter for letter
+      the address printed on the garden’s own invoice.'}
   stem:
-  - {type: paragraph, text: 'What has the member missed?'}
+  - {type: paragraph, text: 'What should the member make of the sticker?'}
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
-      content:
-      - {type: paragraph, text: Looking at the code is enough to put software on a phone}
-      feedback: Looking does nothing. The risk starts when the code is scanned and the page is used.
-    - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Scanning the code follows a link, perhaps to a copied page'}
-      feedback: A QR code is a web address in picture form, whoever stuck it there.
+      - {type: paragraph, text: 'Pay with it, since it leads where the invoice leads'}
+      feedback: The phone shows the same address as the garden’s own paper, so the code goes where the
+        member would go anyway.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Leave it, since a sticker can cover up a real code'}
+      feedback: Stickers are used that way, but this one was read first and leads to the garden’s own
+        address.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Naming a fee is a threat, so the sticker is intimidation'}
-      feedback: The words ask for a payment without saying that anything bad will happen.
-      trap: pressure-mixed
+      - {type: paragraph, text: 'Leave it, since a code hides its address until opened'}
+      feedback: This phone showed the address before opening it.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Printing one code over another makes it a harmful file}
-      feedback: Nothing is downloaded or opened as a file. The code points to a web page.
+      - {type: paragraph, text: 'Pay with it, since the words beside it name the fee'}
+      feedback: Anyone can print those words beside any code.
+      trap: looks-harmless
   explanation:
-  - {type: paragraph, text: A link need not arrive in a message. Anything that sends a phone to an address
-      someone else chose can lead to a copy of a payment or sign-in page.}
+  - {type: paragraph, text: 'A code is judged by where it leads. Here that can be read first and compared
+      with something the member already trusts, and the two match.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s18
@@ -735,7 +742,8 @@ items:
     items: ['Red: asks for a password or a code.', 'Amber: not red, but has an unexpected link or file,
         or asks for a personal detail.', 'Green: none of these.']
   - {type: paragraph, text: A singer gets this from an unknown number. Nobody in the choir ordered music.}
-  - {type: paragraph, text: “Your parcel of sheet music is waiting. Book delivery at parcel-notice.example/collect.”}
+  - {type: paragraph, text: “Your parcel of sheet music is waiting. Enter your choir password at parcel-notice.example/collect
+      to book delivery.”}
   stem:
   - {type: paragraph, text: 'What rating does the rule give?'}
   answer:
@@ -745,33 +753,34 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Red, for the sign-in the link is likely to ask for'}
-      feedback: The rule rates what the message asks for now, and it asks for no password or code.
+      - {type: paragraph, text: 'Amber, for a link that nobody was expecting'}
+      feedback: The link is unexpected, but amber is for messages that are not red, and this one asks
+        for a password.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Green, as nothing is threatened or demanded'}
-      feedback: The rule does not turn on threats. An unexpected link is enough for amber.
+      - {type: paragraph, text: 'Green, as it sets no deadline and makes no threat'}
+      feedback: The rule does not turn on threats or deadlines.
       trap: looks-harmless
     - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'Red, for coming from a number nobody knows'}
-      feedback: An unknown sender is not one of the things the rule rates.
-    - id: d
       correct: true
       content:
-      - {type: paragraph, text: 'Amber, for a link that nobody was expecting'}
-      feedback: The link is unexpected, and no password or code is asked for.
+      - {type: paragraph, text: 'Red, for asking for the choir password'}
+      feedback: The message asks for a password, and that is red whatever else it holds.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Amber, for coming from a number nobody knows'}
+      feedback: An unknown sender is not one of the things the rule rates.
   explanation:
-  - {type: paragraph, text: 'Apply the printed rule to what the message shows, not to what might come
-      next. It holds a link nobody was waiting for and asks for no password or code, so it is amber.'}
+  - {type: paragraph, text: 'Take the rule from the top. The message asks for a password, so it is red,
+      and the unexpected link no longer decides anything.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_1:s18'}
 - id: cy-1-1-s19
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.1.A]
     code: 2.A
@@ -782,8 +791,8 @@ items:
     style: ordered
     items: [Hold mail with a .exe attachment., Deliver mail from @copperlark.test., Hold mail with URGENT
         in the subject., Deliver the rest.]
-  - {type: paragraph, text: 'A message arrives from an outside address with the subject “URGENT: lunch
-      account” and no attachment.'}
+  - {type: paragraph, text: 'A message arrives from ribarra@parcel-notice.example with the subject “Lunch
+      account: pay today” and no attachment.'}
   stem:
   - {type: paragraph, text: 'What happens to it?'}
   answer:
@@ -799,20 +808,21 @@ items:
       correct: false
       content:
       - {type: paragraph, text: Rule 2 delivers it}
-      feedback: The sender is outside the school, so this rule does not fit.
+      feedback: The sender is at parcel-notice.example, not at @copperlark.test.
     - id: c
-      correct: true
-      content:
-      - {type: paragraph, text: Rule 3 holds it}
-      feedback: 'It is the first rule that fits: the subject contains URGENT.'
-    - id: d
       correct: false
       content:
+      - {type: paragraph, text: Rule 3 holds it}
+      feedback: The subject presses for speed, but the rule looks for the word URGENT, and it is not there.
+    - id: d
+      correct: true
+      content:
       - {type: paragraph, text: Rule 4 delivers it}
-      feedback: Reading stops before this rule, because an earlier one fits.
+      feedback: 'No earlier rule fits: no .exe, an outside sender, and no URGENT in the subject.'
   explanation:
-  - {type: paragraph, text: 'Test the rules in order. The first needs an attachment and the second an
-      inside sender. The third fits the subject, so it decides.'}
+  - {type: paragraph, text: 'Test the rules in order. There is no attachment, the sender is outside, and
+      the subject does not hold the word URGENT, so only the last rule fits. A rule that looks for one
+      word misses the same pressure put in other words.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_1:s19'}
 - id: cy-1-1-s20
@@ -875,8 +885,8 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: '2, 3, 4, 1'}
-      feedback: The service texts the code after the password is entered on it, not before.
+      - {type: paragraph, text: '4, 3, 2, 1'}
+      feedback: Nobody else can enter the password before the assistant has typed it on the linked page.
     - id: c
       correct: true
       content:
@@ -886,13 +896,14 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: '4, 2, 3, 1'}
-      feedback: Nobody can enter the password before the assistant has given it away.
+      - {type: paragraph, text: '2, 3, 1, 4'}
+      feedback: The service texts a code once the password has been entered on the real sign-in, so that
+        entry comes before the text.
   explanation:
   - {type: paragraph, text: 'The code comes because someone has just entered the right password, and that
       password had to be taken first. The call is how the last missing piece was collected.'}
   origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: blind}
+  check: {kind: machine, hook: 'cy._topic_1_1:s21'}
 - id: cy-1-1-s22
   rev: 1
   difficulty: medium
@@ -918,8 +929,9 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Both files were stopped before anyone could open them}
-      feedback: The spreadsheet was opened at 09:20, and nothing flagged it until 11:00.
+      - {type: paragraph, text: 'The spreadsheet was held at once, but the program was opened'}
+      feedback: 'It is the other way round: the program was quarantined at 09:02 and the spreadsheet opened
+        at 09:20.'
     - id: b
       correct: false
       content:
@@ -1038,11 +1050,11 @@ items:
     lo: [1.1.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: '“Delete, without acting, any message that threatens a bad result.” Taxi drivers
-      were given that rule by their office. Last month they got a fake parking fine with a threat, and
-      a real notice that a license would lapse unless renewed.'}
+  - {type: paragraph, text: '“Delete, without acting, any message that sets a time limit.” Taxi drivers
+      were given that rule. This week brought a fake fine that threatens to seize the cab but names no
+      date, and a real notice that a license lapses unless renewed by Friday.'}
   stem:
-  - {type: paragraph, text: 'What does the rule cost?'}
+  - {type: paragraph, text: 'What does the rule do with these two?'}
   answer:
     kind: choice
     order: shuffle
@@ -1050,27 +1062,28 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: A fake fine with a threat would now get paid}
-      feedback: Deleting without acting means that no payment is made.
+      - {type: paragraph, text: It deletes the fake fine and keeps the real notice}
+      feedback: 'This swaps them: the notice has the date and the fine has none.'
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: A real warning gets thrown out with the fake ones}
-      feedback: The license notice states a bad result, so the rule deletes it too.
+      - {type: paragraph, text: It deletes the real notice and keeps the fake fine}
+      feedback: Only the notice sets a time, Friday. The fine threatens and names no date.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A friendly request for details would be deleted}
-      feedback: The rule turns on a threat. A friendly question passes it.
+      - {type: paragraph, text: It deletes both the fake fine and the real notice}
+      feedback: Both threaten a result, but the rule turns on a time limit, and only one names a time.
+      trap: pressure-mixed
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Drivers would need to reply to each sender to check}
-      feedback: The rule asks for deleting without acting, so nobody replies.
+      - {type: paragraph, text: 'It keeps both, since each one threatens something'}
+      feedback: The rule turns on time limits, and the notice has one.
+      trap: pressure-mixed
   explanation:
-  - {type: paragraph, text: 'Real notices state consequences too. A threat is a reason to check through
-      a route the reader already trusts, such as the licensing office’s published number, not to throw
-      the message away.'}
+  - {type: paragraph, text: 'A time limit is urgency and a threatened result is intimidation. A rule aimed
+      at one misses attacks that use the other, and here it also throws out a real warning.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s26
@@ -1081,10 +1094,11 @@ items:
     lo: [1.1.A]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'A parent gets an email that seems to be from the school, with a link that
-      reads copperlark.test/reports. In an email, the words of a link can differ from the address it opens.'}
+  - {type: paragraph, text: 'The school office says it did email parents a reports link this morning.
+      One parent’s copy reads copperlark.test/reports. A fake can be timed to match a real mailing, and
+      the words of a link can differ from the address it opens.'}
   stem:
-  - {type: paragraph, text: 'Which check settles where the link leads?'}
+  - {type: paragraph, text: 'Which check settles where this link leads?'}
   answer:
     kind: choice
     order: shuffle
@@ -1092,25 +1106,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Open the link and see whether the page looks right}
-      feedback: A copied page is made to look right, and opening it is the risk.
-      trap: looks-harmless
+      - {type: paragraph, text: Phone the office again to confirm that it sent the email}
+      feedback: The office has said it sent an email. That says nothing about where the link in this copy
+        goes.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Read the link’s words for a misspelled school name}
-      feedback: The words can be spelled perfectly and still open another address.
+      - {type: paragraph, text: Compare the email’s time with the time the office sent}
+      feedback: A fake can be timed to match, so a matching time proves little.
+      trap: looks-harmless
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Compare the email’s logo with the one on school letters}
-      feedback: A logo is easy to copy, and it says nothing about the link.
+      - {type: paragraph, text: Check that the link’s words name the school’s own site}
+      feedback: The words can name one site and open another.
       trap: looks-harmless
     - id: d
       correct: true
       content:
       - {type: paragraph, text: Show the address behind the link without opening it}
-      feedback: This reads where the link goes while nothing is loaded.
+      feedback: This reads what the link would open, and loads nothing.
   explanation:
   - {type: paragraph, text: 'The visible words are chosen by whoever wrote the email. The address behind
       them is what the phone would open, and it can usually be shown by pressing and holding the link.'}
@@ -1125,8 +1140,8 @@ items:
     code: 1.B
   passage:
   - {type: paragraph, text: '“It’s just email,” says a photo studio assistant who typed the email password
-      on a copied sign-in page. “Bookings and payments have their own passwords.” Both of those accounts
-      send password resets to the inbox.'}
+      on a copied sign-in page. “Bookings and payments have their own passwords, and their resets go to
+      my phone.” Last spring the assistant emailed both of those passwords to that inbox as a reminder.'}
   stem:
   - {type: paragraph, text: 'What is wrong with the assistant’s view?'}
   answer:
@@ -1136,27 +1151,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: The other two passwords are on the copied page too}
-      feedback: Only the email password was typed there.
+      - {type: paragraph, text: Resets for the other two accounts arrive in that inbox}
+      feedback: Their resets go to the assistant’s phone.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: The inbox can be used to get resets for the other two accounts}
-      feedback: Whoever is in the inbox can ask each account for a reset and receive the link.
+      - {type: paragraph, text: Both of the other passwords are sitting in that inbox}
+      feedback: Whoever opens the inbox can read the reminder and use both.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The copied page can read passwords saved for other sites}
-      feedback: A web page cannot read what was saved for other sites.
+      - {type: paragraph, text: The email password also opens the other two accounts}
+      feedback: The two accounts have their own passwords.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The copied page installs a program when a form is sent}
-      feedback: Nothing in the account says so. The page collected what was typed.
+      - {type: paragraph, text: Each sign-in to the other two sends a code to that inbox}
+      feedback: Nothing says that either account sends a code there.
   explanation:
-  - {type: paragraph, text: 'An inbox that receives reset links is a way into each account that sends
-      them there. The email password needs changing first, followed by a look for resets nobody asked
-      for.'}
+  - {type: paragraph, text: 'An inbox is worth what it holds as well as what is sent to it. All three
+      passwords need changing, starting with the email, and the reminder needs deleting.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s28
@@ -1296,10 +1310,10 @@ items:
   passage:
   - {type: paragraph, text: 'A tenant gets this from an unknown sender:'}
   - {type: paragraph, text: “I’d hate to have to tell your landlord about the missed payment. Do settle
-      it at parcel-notice.example/pay.”}
-  - {type: paragraph, text: 'A friend says, “It’s polite and makes no threat, so it isn’t intimidation.”'}
+      it at prize-claim.example/pay.”}
+  - {type: paragraph, text: A friend says the sender only sounds helpful.}
   stem:
-  - {type: paragraph, text: 'What has the friend got wrong?'}
+  - {type: paragraph, text: 'Which describes the message?'}
   answer:
     kind: choice
     order: shuffle
@@ -1307,28 +1321,29 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Mentioning a landlord gives the reader a time limit}
-      feedback: No time is named anywhere in the message.
+      - {type: paragraph, text: 'Urgency: it leaves the reader very little time to act'}
+      feedback: No time of any kind is named.
       trap: pressure-mixed
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Carrying a link is what makes a message intimidate}
-      feedback: A link is a warning sign of its own and threatens nothing by itself.
-      trap: pressure-mixed
+      - {type: paragraph, text: 'Elicitation: it draws out a detail about the reader'}
+      feedback: It asks for a payment and draws out nothing about the reader.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The politeness makes this elicitation, not pressure'}
-      feedback: The message asks for a payment and names a penalty. It draws out no detail.
+      - {type: paragraph, text: 'Neither pressure: it names no result and no time'}
+      feedback: 'It does name a result: the landlord being told.'
+      trap: looks-harmless
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: A bad result gently worded is still a threat}
-      feedback: Telling the landlord is what happens to a tenant who does not pay.
+      - {type: paragraph, text: 'Intimidation: it names what refusing would bring'}
+      feedback: Telling the landlord is what happens to a tenant who does not pay, however softly it is
+        put.
   explanation:
-  - {type: paragraph, text: 'Intimidation is about what will happen to someone who refuses. The message
-      names that result, and courtesy in the wording does not remove it.'}
+  - {type: paragraph, text: Intimidation is about what will happen to someone who refuses. Courtesy in
+      the wording does not remove that result.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s32
@@ -1339,8 +1354,9 @@ items:
     lo: [1.1.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: “Pay now or we stop deliveries.” A clerk at a plumbing firm paid the fake
-      supplier who sent that. The clerk says they feared being blamed if the plumbers ran out of parts.}
+  - {type: paragraph, text: '“Pay now or we stop deliveries.” A clerk at a plumbing firm paid the fake
+      supplier who sent that. The clerk says delays there bring no blame; what frightened them was a morning
+      with no parts, since the shelves were nearly bare.'}
   stem:
   - {type: paragraph, text: 'Which change goes after that fear?'}
   answer:
@@ -1350,44 +1366,47 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Clerks are reminded that fake invoices often carry threats}
-      feedback: Knowing this does not change what the clerk expects to happen after a delay.
+      - {type: paragraph, text: The manager promises to back a clerk who pauses to check}
+      feedback: The clerk was not afraid of blame, so this removes a fear that was not at work.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: The manager promises to back a clerk who pauses a payment to check}
-      feedback: The clerk no longer risks blame for the pause the threat tries to prevent.
+      - {type: paragraph, text: A few days’ supply of common parts is kept on the shelves}
+      feedback: With stock in hand, a stopped delivery no longer means a stopped morning, and there is
+        time to check.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A clerk who pays a fake invoice covers part of the sum}
-      feedback: This adds a second fear and leaves the first one in place.
+      - {type: paragraph, text: Clerks are shown what fake supplier invoices look like}
+      feedback: Knowing that fakes exist does not make the shelves less bare.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Supplier invoices are paid on the day they arrive}
-      feedback: Fake invoices would then be paid faster, with no chance to check.
+      - {type: paragraph, text: A second clerk signs off each payment to a supplier}
+      feedback: A useful check on payments, but a second clerk facing the same bare shelves feels the
+        same push.
   explanation:
-  - {type: paragraph, text: Intimidation works when refusing seems to carry a cost for the person. A rule
-      that takes the blame out of pausing lets the clerk check before paying.}
+  - {type: paragraph, text: 'Intimidation works through whatever the person is afraid of losing. Find
+      what that is before choosing the remedy: here it is the work that stops without parts.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s33
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.1.B]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'Four versions of a practice message each went to 100 staff at a housing office:'}
+  - {type: paragraph, text: 'A housing office sent four versions of a practice message and counted who
+      clicked:'}
   - type: table
-    columns: [Version, Clicked]
+    columns: [Version, Sent, Clicked]
     rows:
-    - [Plain notice, '4']
-    - [Deadline added, '12']
-    - [Threat added, '15']
-    - [Both added, '31']
+    - [Plain notice, '100', '14']
+    - [Deadline added, '200', '26']
+    - [Threat added, '100', '31']
+    - [Both added, '200', '60']
   stem:
   - {type: paragraph, text: 'Which statement do the figures support?'}
   answer:
@@ -1397,41 +1416,43 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Staff clicked because they feared losing their jobs}
-      feedback: No message is said to threaten a job, and nobody’s reasons were recorded.
+      - {type: paragraph, text: 'Each kind of pressure raised it, and both together most'}
+      feedback: 'The counts rise, but the last group was twice as big: per 100 it drew 30, a little under
+        the threat alone.'
     - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: A deadline drew more clicks than a threat did}
-      feedback: The threat version drew 15 clicks and the deadline version 12.
-    - id: c
       correct: true
       content:
-      - {type: paragraph, text: Each kind of pressure raised the clicks above the plain notice}
-      feedback: 12, 15 and 31 are all well above the 4 for the plain notice.
+      - {type: paragraph, text: The threat raised the click rate; the deadline did not}
+      feedback: 'Per 100 sent the versions drew 14, 13, 31 and 30: the two with a threat stand out.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The deadline raised the click rate; the threat did not}
+      feedback: 26 is more than 14, but twice as many were sent. Per 100 it is 13 against 14.
+      trap: pressure-mixed
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Staff who clicked would also have typed a password}
-      feedback: The figures stop at the click.
+      - {type: paragraph, text: Neither the threat nor the deadline moved it much}
+      feedback: 31 and 30 per 100 are more than double the plain notice.
   explanation:
-  - {type: paragraph, text: 'The table compares how many clicked. Each kind of pressure beats the plain
-      notice, and both together are higher still. It says nothing of why, or of what anyone did next.'}
+  - {type: paragraph, text: 'Compare rates, not counts. For each 100 sent the four drew 14, 13, 31 and
+      30, so the versions with a threat did far better and the deadline alone did nothing to help.'}
   origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: blind}
+  check: {kind: machine, hook: 'cy._topic_1_1:s33'}
 - id: cy-1-1-s34
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: '“Return the drill by Friday or rentals are paused.” A member sees this in
-      an equipment rental app that they opened themselves. Their loan list shows that drill, due Friday.
-      The notice asks for no reply or sign-in.'}
+  - {type: paragraph, text: 'An equipment rental app shows a member: “Return the drill by Friday or rentals
+      are paused.” The member opened the app on their own phone, and its loan list shows that drill, due
+      Friday. A friend says, “A deadline and a penalty: that’s an attack.”'}
   stem:
-  - {type: paragraph, text: 'How should the member treat the notice?'}
+  - {type: paragraph, text: 'Which fact best shows that the friend is too alarmed?'}
   answer:
     kind: choice
     order: shuffle
@@ -1439,33 +1460,32 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'As intimidation, and report it before doing anything'}
-      feedback: A stated consequence alone does not make a notice an attack.
+      - {type: paragraph, text: The notice came from a phone number the member had saved}
+      feedback: The notice appears in the app. No text or number is involved.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'As urgency, and wait a day before acting on it'}
-      feedback: The date is the real due date of the member’s own loan, so waiting risks missing it.
+      - {type: paragraph, text: The member called the shop and was told the same date}
+      feedback: Nothing says that anyone called the shop.
     - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'As a malicious link, and remove the app from the phone'}
-      feedback: The member opened their own app, and the notice contains no link.
-    - id: d
       correct: true
       content:
-      - {type: paragraph, text: 'As an ordinary reminder, and return the drill in time'}
-      feedback: The loan is real and nothing is asked beyond returning it.
+      - {type: paragraph, text: The member’s own loan list shows that drill due Friday}
+      feedback: The date and the loan can be seen in the account the member opened.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The notice sets out no penalty for a late return}
+      feedback: 'It does name one: rentals are paused.'
   explanation:
-  - {type: paragraph, text: A real notice can carry a deadline and a consequence. An attack uses them
-      to push for something that helps a stranger. Here the app asks for nothing and shows a loan the
-      member knows about.}
+  - {type: paragraph, text: 'Real notices carry dates and consequences too. What settles this one is a
+      loan the member can see for themselves, with nothing asked of them beyond returning it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s35
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.1.C]
     code: 1.C
@@ -1547,7 +1567,7 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Reach nothing, as both changes shut them out'}
+      - {type: paragraph, text: Reach nothing more in this mailbox}
       feedback: Both changes act on sign-ins. The forwarding rule needs no sign-in to keep working.
       trap: password-only
     - id: d
@@ -1570,9 +1590,9 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: 'To catch bad links, a charity office now holds each outside email that contains
-      a link for one hour. An outside payroll firm emails a monthly notice with no link, and reset links
-      that work for 30 minutes. A supplier emails order links that work for a week. Colleagues send each
-      other links all day.'}
+      a link for one hour. An outside payroll firm emails reset links that work for a day, and a monthly
+      notice with no link. A supplier emails flash-sale order links that work for 30 minutes. Colleagues
+      send each other links all day.'}
   stem:
   - {type: paragraph, text: 'What does the new hold break?'}
   answer:
@@ -1585,26 +1605,26 @@ items:
       - {type: paragraph, text: The links colleagues send one another}
       feedback: The hold is on outside email, and these come from inside the office.
     - id: b
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: Password resets with the payroll firm}
-      feedback: The mail is from outside and has a link that has expired by the time it arrives.
+      feedback: A link that works for a day is still good after an hour.
     - id: c
       correct: false
       content:
       - {type: paragraph, text: The monthly notice from the payroll firm}
       feedback: It carries no link, so it is not held.
     - id: d
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: The order links sent by the supplier}
-      feedback: These are held for an hour, but they still work for days afterward.
+      feedback: They come from outside with a link, and it has expired by the time the email arrives.
   explanation:
   - {type: paragraph, text: 'Three things have to be true for the hold to break something: the email comes
-      from outside, it carries a link, and the link dies within the hour. Only the payroll reset meets
-      all three.'}
+      from outside, it carries a link, and the link dies within the hour. Only the supplier’s order link
+      meets all three.'}
   origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: blind}
+  check: {kind: machine, hook: 'cy._topic_1_1:s37'}
 - id: cy-1-1-s38
   rev: 1
   difficulty: hard
@@ -1613,8 +1633,9 @@ items:
     lo: [1.1.C]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'Three pharmacy workers each got an email with a link to thistledovvn.test.
-      Staff normally sign in from rx-terminal. The web and sign-in records:'}
+  - {type: paragraph, text: 'Three pharmacy workers each got an email with a link to thistledovvn.test,
+      a copy of the pharmacy’s sign-in page. In the web record, GET fetches a page and POST sends a filled-in
+      form. Staff normally sign in from rx-terminal.'}
   - type: log
     rows:
     - {n: 1, text: '08:05 pholt GET thistledovvn.test/in'}
@@ -1623,7 +1644,7 @@ items:
     - {n: 4, text: '08:31 dquince sign-in OK 203.0.113.66'}
     - {n: 5, text: '08:40 pholt sign-in OK rx-terminal'}
   stem:
-  - {type: paragraph, text: 'Which statement do these records support?'}
+  - {type: paragraph, text: 'Which statement do these records show to be true?'}
   answer:
     kind: choice
     order: shuffle
@@ -1631,8 +1652,8 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: The copied page received dquince’s password}
-      feedback: dquince’s entry for the page is a GET alone. Nothing shows anything being sent to it.
+      - {type: paragraph, text: 'dquince sent a password to the copied page at 08:09'}
+      feedback: The 08:09 entry is a GET, which only fetches the page. No POST from dquince appears.
     - id: b
       correct: false
       content:
@@ -1650,8 +1671,8 @@ items:
       feedback: The records say nothing about the third worker’s mail.
   explanation:
   - {type: paragraph, text: 'A POST shows that something was sent, and only pholt has one. dquince fetched
-      the page and sent nothing to it, so the sign-in from an unfamiliar address needs chasing but is
-      not explained by this page.'}
+      the page and sent nothing to it, so the sign-in from an unfamiliar address needs chasing, but these
+      records do not show this page as its cause.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s39
@@ -1712,14 +1733,14 @@ items:
     lo: [1.1.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A bookshop’s mail filter reads from the top and stops at the first rule that
-      fits:'}
+  - {type: paragraph, text: A bookshop’s mail filter has three rules. It reads them from the top and stops
+      at the first that fits. Mail that fits none is delivered.}
   - type: list
     style: ordered
-    items: [Hold outside mail with a .exe file., Deliver mail from @hollowreed.test., Hold mail with
-        a link to another site., Deliver the rest.]
-  - {type: paragraph, text: A stranger has taken over an assistant’s @hollowreed.test account and uses it to send
-      the manager prizeclaim.exe with a link to parcel-notice.example.}
+    items: [Hold outside mail with a .exe file., Deliver mail from @hollowreed.test., Hold mail with a
+        link to another site.]
+  - {type: paragraph, text: A stranger has taken over an assistant’s @hollowreed.test account and uses
+      it to send the manager order-form.exe with a link to prize-claim.example.}
   stem:
   - {type: paragraph, text: 'What happens to the message?'}
   answer:
@@ -1744,8 +1765,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Rule 4 delivers it}
-      feedback: It is delivered, but by an earlier rule that names the sender.
+      - {type: paragraph, text: 'No rule fits, so it is delivered'}
+      feedback: It is delivered, but because a rule names the sender, and reading stops there.
   explanation:
   - {type: paragraph, text: 'The message leaves a shop address, so the first rule, for outside mail, does
       not fit. The second does, and reading stops. A filter that trusts inside addresses passes what a
@@ -1761,11 +1782,11 @@ items:
     code: 3.D
   passage:
   - {type: paragraph, text: Three records from a museum. The front desk computer’s clock runs 10 minutes
-      fast. The mail and sign-in servers keep correct time.}
+      slow. The mail and sign-in servers keep correct time.}
   - type: log
     rows:
-    - {n: 1, text: 'desk  10:14 prizeclaim.exe opened'}
-    - {n: 2, text: 'mail  10:02 prizeclaim.exe delivered'}
+    - {n: 1, text: 'desk  10:04 ticket-list.exe opened'}
+    - {n: 2, text: 'mail  10:02 ticket-list.exe delivered'}
     - {n: 3, text: 'login 10:06 sign-in, unknown address'}
   stem:
   - {type: paragraph, text: 'What happened, in order?'}
@@ -1774,28 +1795,28 @@ items:
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: 'Delivery, sign-in, opening'}
-      feedback: This reads the desk time as printed, but its clock is 10 minutes ahead.
+      feedback: The true opening time is 10:14, after the sign-in at 10:06.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Opening, delivery, sign-in'}
       feedback: A file cannot be opened from the mail before the mail has delivered it.
     - id: c
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: 'Delivery, opening, sign-in'}
-      feedback: The true opening time is 10:04, between the other two.
+      feedback: This reads the desk time as printed, but its clock is 10 minutes behind.
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Sign-in, delivery, opening'}
       feedback: The sign-in at 10:06 comes after the 10:02 delivery on the servers’ correct clocks.
   explanation:
-  - {type: paragraph, text: 'Take 10 minutes off the desk computer’s time: the file was opened at 10:04.
-      That is after the delivery at 10:02 and before the sign-in at 10:06.'}
+  - {type: paragraph, text: 'Add 10 minutes to the desk computer’s time: the file was opened at 10:14.
+      The sign-in at 10:06 came first, so opening this file cannot be what led to it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_1:s41'}
 - id: cy-1-1-s42
@@ -1804,13 +1825,19 @@ items:
   est_seconds: 90
   tags:
     lo: [1.1.C]
-    code: 1.B
+    code: 3.D
   passage:
-  - {type: paragraph, text: 'At 21:40 a dance teacher who is not signing in anywhere gets a login code
-      by text. The service sends a code after the right password is entered. At 21:41 a caller asks for
-      it, and the teacher hangs up. “You didn’t give it, so nothing was lost,” says a friend.'}
+  - {type: paragraph, text: 'At 18:05 a coach typed the club password on a copied page, and changed it
+      at 18:20. The site asks for a password alone, signs every device out on a change and lists each
+      sign-in. The password is used nowhere else.'}
+  - type: log
+    rows:
+    - {n: 1, text: '17:58 sign-in OK coach-laptop'}
+    - {n: 2, text: '18:20 password changed by owner'}
+    - {n: 3, text: '18:20 all devices signed out'}
+    - {n: 4, text: '18:24 sign-in FAILED 203.0.113.66'}
   stem:
-  - {type: paragraph, text: 'What has the friend missed?'}
+  - {type: paragraph, text: 'Which is true of the account now?'}
   answer:
     kind: choice
     order: shuffle
@@ -1818,27 +1845,28 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: The code text was itself the fake message}
-      feedback: The service sends the code once a password is entered, and the caller needed it. The text
-        did its ordinary job.
+      - {type: paragraph, text: 'An outsider got in before 18:20 and was put out by the change'}
+      feedback: The list holds each sign-in, and none from outside appears before 18:20.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The caller can use the code until it expires}
-      feedback: The caller does not have the code, so how long it lasts gives them nothing.
+      - {type: paragraph, text: 'No outsider got in, but the stolen password opens another account'}
+      feedback: The password was used for this account and no other.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Answering the call put software on the phone}
-      feedback: Answering a call and hanging up opens no file and follows no link.
+      - {type: paragraph, text: 'An outsider got in at 18:24 and is signed in to it still'}
+      feedback: The 18:24 try is marked FAILED.
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Someone evidently knows the password already}
-      feedback: A code is sent after the right password, and the teacher did not enter it.
+      - {type: paragraph, text: 'No outsider got in, and the stolen password has stopped working'}
+      feedback: No outside sign-in is listed before the change, the 18:24 try failed, and the password
+        was used nowhere else.
   explanation:
-  - {type: paragraph, text: 'The code went out because someone typed the right password. Keeping the code
-      back stopped that sign-in, but the password is still in their hands until it is changed.'}
+  - {type: paragraph, text: 'Read what the list holds and what it lacks. Nobody from outside signed in
+      before the change, and the one later try failed. With no reuse, the captured password opens nothing.
+      Here the fix was enough.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s43
@@ -1849,9 +1877,10 @@ items:
     lo: [1.1.C]
     code: 3.B
   passage:
-  - {type: paragraph, text: '“It showed your number,” a customer tells a hair salon, after someone phoned
-      at 16:10 claiming to be the salon and asked for a card number. Caller numbers can be faked, and
-      the salon’s phone system logs each call it makes.'}
+  - {type: paragraph, text: '“It showed your number,” a customer tells a hair salon, after a 16:10 caller
+      asked for a card number. Caller numbers can be faked. The salon’s desk phone, which logs its calls,
+      was unplugged for repairs all afternoon, so staff called through the booking app, which records
+      each call.'}
   stem:
   - {type: paragraph, text: 'Which check best shows whether the salon made the call?'}
   answer:
@@ -1861,26 +1890,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: The number saved in the customer’s call history}
-      feedback: It is the same number the screen showed, which can be faked.
+      - {type: paragraph, text: 'The desk phone’s log of the calls made around 16:10'}
+      feedback: The desk phone was unplugged all afternoon, so its log cannot hold a call from then.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'The salon’s log of the calls it made around 16:10'}
-      feedback: The log is kept by the salon and cannot be set by an outside caller.
+      - {type: paragraph, text: 'The booking app’s record of calls made around 16:10'}
+      feedback: Staff calls that afternoon went through the app, which keeps its own record.
     - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Whether that number rings at the salon when called back}
+      feedback: It would. The number shown is the salon’s real one, whoever placed the call.
+    - id: d
       correct: false
       content:
       - {type: paragraph, text: Whether the caller used the customer’s first name}
       feedback: A name is easy to learn and does not show where a call came from.
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: Whether the customer’s card has since been charged}
-      feedback: A charge would show harm done, not who made the call.
   explanation:
-  - {type: paragraph, text: 'A number on the customer’s screen can be chosen by whoever calls. The salon’s
-      own log records what left its lines, so it does not depend on anything the caller controlled.'}
+  - {type: paragraph, text: A number on the customer’s screen can be chosen by whoever calls. The proof
+      lies in the record of the line the salon was really using that afternoon.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s44
@@ -1898,7 +1927,7 @@ items:
     items: [Sign out other devices., Change the password., Check the recovery phone number., Tell the
         editor what happened.]
   stem:
-  - {type: paragraph, text: 'Which step does not work at that point in the plan?'}
+  - {type: paragraph, text: 'Which step comes too early to do its job?'}
   answer:
     kind: choice
     order: fixed

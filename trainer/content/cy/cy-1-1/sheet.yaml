@@ -37,7 +37,7 @@ more:
 - level: easy
   prompt:
   - {type: paragraph, text: 'A kitchen tablet shows a box that nobody went looking for: “Your recipe app is out of date. Tap to download the new version.”'}
-  - {type: paragraph, text: 'What is the box after?'}
+  - {type: paragraph, text: 'What is the box trying to get?'}
   - {type: paragraph, text: '1. A private detail about the reader'}
   - {type: paragraph, text: '2. A harmful file on the tablet'}
   - {type: paragraph, text: '3. A code sent to a phone'}
