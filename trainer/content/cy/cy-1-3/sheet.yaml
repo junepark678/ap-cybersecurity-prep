@@ -1,0 +1,42 @@
+schema_version: 1
+skill: cy-1-3
+rev: 1
+title: Networks and Adversaries
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Decide from more than one fact: what the devices did, what the attacker did and wanted, or which path the traffic took.'}
+- {type: paragraph, text: 'War driving scouts for wireless networks. An evil twin copies a network’s name. Jamming floods the radio, so wireless devices fail while cabled ones carry on.'}
+- {type: paragraph, text: 'Join a network only if its whole name matches. On open Wi-Fi, HTTPS hides page contents, yet unencrypted name lookups show which sites you want. A VPN hides traffic from the local network, but its provider can see it.'}
+- {type: paragraph, text: 'Low-skilled adversaries use ready tools and known flaws; high-skilled ones write or change tools and find new flaws. Motives: greed, recognition, revenge, political aims, beliefs, dedication to a cause.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'An attacker found an unreported flaw in a theme park’s ticket machines, wrote a tool for it and put their nickname on each screen. Nothing was taken or demanded. What are the skill and motive?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Look at the tool and the flaw.'}
+    why: 'Finding a flaw nobody had reported and writing a tool for it takes high skill.'
+  - do:
+    - {type: paragraph, text: 'Look at what the attacker got out of it.'}
+    why: 'A nickname on show, with no demand and no message, points to a wish to be noticed.'
+  answer:
+  - {type: paragraph, text: 'High skill, acting for recognition'}
+- prompt:
+  - {type: paragraph, text: 'On a café’s open Wi-Fi, a customer reads a salary review site over HTTPS, with lookups unencrypted. What can someone capturing the Wi-Fi learn?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what HTTPS covers: the pages and what is typed.'}
+    why: The listener cannot read which employer was checked.
+  - do:
+    - {type: paragraph, text: 'Ask what the lookup shows: the site’s name.'}
+    why: The listener learns that the customer is reading about salaries.
+  - do:
+    - {type: paragraph, text: See what a trusted VPN would change.}
+    why: The listener would lose the name; the VPN provider could see it instead.
+  answer:
+  - {type: paragraph, text: 'That the customer visited a salary review site, but not what they read'}
+traps:
+- {id: one-sign, wrong: 'Calling something an attack from one sign, such as a repeated name or a dropped connection.', right: 'Look for the combination: a copied name on an unknown access point, or wireless failing as a group while cables work.'}
+- {id: one-clue, wrong: 'Judging skill or motive from one clue, such as a slogan or a bought kit.', right: 'Judge skill by what was done with the tools, and motive by what was wanted.'}
+- {id: hides-everything, wrong: Expecting HTTPS or a VPN to hide everything from everyone., right: 'HTTPS hides page contents, not unencrypted lookups. A VPN covers what goes through it, and its provider can see that.'}
+checks: [cy-1-3-s02, cy-1-3-s06, cy-1-3-s11]
+see_also: []

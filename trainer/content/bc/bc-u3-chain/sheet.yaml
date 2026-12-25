@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u3-chain
+rev: 1
+title: Chain rule
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Find the outside and the inside. Differentiate the outside and keep the inside as it is, then multiply by the derivative of the inside.'
+  - type: math-display
+    tex: '\frac{d}{dx} f(g(x)) = f''(g(x))g''(x)'
+  - type: paragraph
+    text: 'With three layers there are three factors. From a table or a graph, read \(g(a)\) first, then read \(f''\) at that number.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Differentiate \(y = \sin^{3}(x^{2} + 1)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Name three layers: a cube, inside it \(\sin\), and inside that \(x^{2} + 1\).'}]
+        why: 'The last operation done to a number is the outermost layer.'
+      - do: [{type: paragraph, text: 'Differentiate the cube at its inside: \(3\sin^{2}(x^{2} + 1)\).'}]
+        why: 'The inside stays as it is. Only the exponent has been dealt with.'
+      - do: [{type: paragraph, text: 'Multiply by the derivative of the middle layer: \(\cos(x^{2} + 1)\).'}]
+        why: 'Sine is differentiated at its own inside, which again stays as it is.'
+      - do: [{type: paragraph, text: 'Multiply by the derivative of the innermost part, \(2x\).'}]
+        why: 'Three layers give three factors.'
+    answer: [{type: math-display, tex: 'y'' = 6x\sin^{2}(x^{2} + 1)\cos(x^{2} + 1)'}]
+  - prompt:
+      - type: paragraph
+        text: 'It is known that \(f''(1) = 3\), \(f''(4) = 7\), \(g(4) = 1\) and \(g''(4) = -5\). Find the derivative of \(f(g(x))\) at \(x = 4\).'
+    steps:
+      - do: [{type: paragraph, text: 'Find the inside value first: \(g(4) = 1\).'}]
+        why: 'The derivative of \(f\) is wanted at the number that goes into \(f\).'
+      - do: [{type: paragraph, text: 'Read \(f''(1) = 3\), not \(f''(4)\).'}]
+        why: '\(f''(4)\) takes the outer derivative at \(x\).'
+      - do: [{type: paragraph, text: 'Multiply by \(g''(4) = -5\): \((3)(-5) = -15\).'}]
+        why: 'Without this factor the answer is the rate of \(f\), not of the composition.'
+    answer: [{type: paragraph, text: '\(-15\)'}]
+traps:
+  - id: inner-dropped
+    wrong: 'Stop after differentiating the outside.'
+    right: 'Multiply by the derivative of every layer inside.'
+  - id: outer-at-x
+    wrong: 'Evaluate the outer derivative at \(x\).'
+    right: 'Evaluate it at the inside, \(g(x)\).'
+  - id: inside-not-times
+    wrong: 'Put the derivative of the inside inside the outer function.'
+    right: 'Keep the inside unchanged and multiply by its derivative.'
+  - id: product-not-composite
+    wrong: 'Use the product rule on \(f(g(x))\).'
+    right: 'One function is inside the other, so use the chain rule.'
+checks: [bc-u3-chain-s02, bc-u3-chain-s01]
+see_also: []

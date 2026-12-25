@@ -1,6 +1,114 @@
 schema_version: 1
 skill: cy-5-6
 reviews:
+- item: cy-5-6-s01
+  rev: 1
+  hash: 1a7662f59938d3c69b25466ca79c5efb25dd5ae8089368ebde788f725ace1555
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; PowerShell provides Get-FileHash with the SHA256 algorithm.'
+  ruling: null
+- item: cy-5-6-s02
+  rev: 1
+  hash: 0aaa888e36cefce72e5c03bf0b3654e58aeb76bf0735f5808339ae01cfb0007f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the manager’s authorized changes account for every difference, so the current
+    digest becomes the new baseline.'
+  ruling: null
+- item: cy-5-6-s03
+  rev: 1
+  hash: 5237b74ecd52f1741018be90365fb035c5dad20a809b233458e54943958bbc25
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; traversal plus status 200 shows the outside file was sent.'
+  ruling: null
+- item: cy-5-6-s04
+  rev: 1
+  hash: 8ef9f5e2106f9855fc659315666caea303921cd902f147f6ac643a7b9df6abb1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the 2015 forms are outside the approved 2011 and 2026 records, while the other
+    times are within the expanded schedule.'
+  ruling: null
+- item: cy-5-6-s05
+  rev: 1
+  hash: 2d6d3baec8cd55ecf3ccfb0e6dc0d9a2ac56238ca11de4b55b289f564672da97
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; entry 2 is the only one showing SQL keywords in the numeric seat field, indicating
+    injected query text; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s06
+  rev: 1
+  hash: eabbf2a4e18970126b3eda0269c01e8ad4501ca4c2fa05c5a2cd80b384013bc5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a nightly check is enough to catch a low impact error by the next day, and retyping
+    is quick; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s07
+  rev: 1
+  hash: 0559b490b4a3f8c84109c8c2b462dfdf9c1ecda3c1ba4640592c30f649c1271a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a shared account does not identify which person opened a chart, while timing is
+    logged and reviewed and the PCI digest check is nightly; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s08
+  rev: 1
+  hash: 2698652b92534ee1fa58905d76943a871a1c3bcc4173d037455613141416d4f5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; changing payroll at 3 p.m. and restoring it at 5 p.m. avoids the 2 a.m. digest comparison,
+    while the decoy remains untouched; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s09
+  rev: 1
+  hash: 2f236220fffc78e50225a405ecdaa7645a9bcb9366bfce331024958ed1eb8ba4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; storing the reference list where the website account cannot alter it prevents
+    that account from hiding page changes; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s10
+  rev: 1
+  hash: dc50180236fce011ff8f5f58e531146154d9825c64113947bd8d31a8ee9e29da
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; invented card data in an unused folder is an enticing decoy that avoids exposing
+    real payment data and routine staff access; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-6-s11
+  rev: 1
+  hash: 5969630e40c045c40ff0eec75db2f92705b1543bcc08930651f2f586aa8317b0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the stored script is present for srao and mgreco’s requests after it was saved and
+    before deletion, but absent at jreyes’s later request; no unclear wording or missing fact.'
+  ruling: null
 - item: cy-5-6-t1e-011
   rev: 1
   hash: cd4a4b47aa20a6ff07112dfc87374a615dae8c65867ef69759abe309bffcbe52
@@ -45,4 +153,44 @@ reviews:
   given: d
   agrees: true
   note: 'level: easy'
+  ruling: null
+- item: cy-5-6-t1e-011
+  rev: 1
+  hash: 88fd448a23cd17eb0d78d1d5eb287149c968cc6323d32c0bc104684c992eaa25
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; request_bytes 18,972 exceeds the 8,000-byte cutoff; no unclear wording or missing
+    fact.'
+  ruling: null
+- item: cy-5-6-t1e-004
+  rev: 1
+  hash: a40f081b825f3b0b5e7c455f06c0b1eae5e0ec1cf47df0a023bfa3c017773b4f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; request_bytes 17,889 exceeds the 8,000-byte cutoff; no unclear wording or missing
+    fact.'
+  ruling: null
+- item: cy-5-6-t1e-025
+  rev: 1
+  hash: ce9f8b3d310a3f0174c467dc214d748d15bc3381b0c02676bff5f0920686be1a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; request 2 has 19,367 request bytes and request 1 has 182; no unclear wording or
+    missing fact.'
+  ruling: null
+- item: cy-5-6-t1h-032
+  rev: 1
+  hash: bb235e1cd56bb988f205ffeec911495596c8e475d5f788abebcbbc1e58381057
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the label tokens contain a quote and SQL keyword OR; the values are presented
+    as tokens, sufficient for the intended injection clue.'
   ruling: null

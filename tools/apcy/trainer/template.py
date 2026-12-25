@@ -64,8 +64,9 @@ Rules for authors:
   ``Reject`` included, fails the variant.
 * Use only ``rng`` for chance, and never iterate over a set of strings: output must be identical
   from run to run. Templates read no files.
-* A variant whose printed question repeats an earlier one is redrawn. Set ``Draft.identity`` when
-  the print has incidental parts, so that two variants cannot ask the same thing.
+* A variant whose printed question repeats an earlier one is redrawn. So is one whose passage and
+  stem repeat an earlier one of its level, unless ``Draft.identity`` is set: set it wherever the
+  print has incidental parts, so that two variants cannot ask the same thing.
 * Where the draw holds fewer than ``COUNT`` different questions, set ``Template.count``: a number,
   or one for each level. Never pad a level with variants that differ only in names.
 * Raise ``version`` whenever the output changes. ``apcy trainer check`` compares it with the
@@ -313,7 +314,7 @@ class Template:
     levels: tuple[str, ...]
     draw: Callable[[Random, str], Draft]
     solve: Callable[[Printed], Answer]
-    est_seconds: int = 60
+    est_seconds: int | dict[str, int] = 60  # to answer one; a dict names every level
     lo: tuple[str, ...] = ()
     code: str | None = None
     # Provenance: the drill a port came from, else the author.
@@ -323,6 +324,9 @@ class Template:
 
     def wanted(self, level: str) -> int:
         return self.count[level] if isinstance(self.count, dict) else self.count
+
+    def seconds(self, level: str) -> int:
+        return self.est_seconds[level] if isinstance(self.est_seconds, dict) else self.est_seconds
 
 
 @dataclass(frozen=True)
@@ -468,6 +472,10 @@ def _declared(path: Path, root: Path) -> tuple[str, list[Template]]:
             isinstance(n, int) and 1 <= n <= COUNT for n in counts
         ):
             raise ValueError(f"{template.key}: count is 1 to {COUNT}, for every level")
+        if isinstance(template.est_seconds, dict) and set(template.est_seconds) != set(
+            template.levels
+        ):
+            raise ValueError(f"{template.key}: est_seconds is one number, or one for every level")
     return skill, list(templates)
 
 
@@ -534,7 +542,7 @@ def _item(
         "id": "",
         "rev": template.version,
         "difficulty": level,
-        "est_seconds": template.est_seconds,
+        "est_seconds": template.seconds(level),
         "tags": {"lo": list(template.lo), "code": template.code},
         "passage": None if draft.passage is None else as_blocks(draft.passage),
         "stem": as_blocks(draft.stem),
@@ -889,6 +897,7 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
     failures: list[Failure] = []
     printed: set[str] = set()
     asked: set[str] = set()
+    stems: set[bytes] = set()
     for level in drawing.levels:
         wanted = drawing.wanted(level)
         for number in range(1, wanted + 1):
@@ -901,9 +910,13 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
                         continue
                     item = _fixed(_item, skill, path, drawing, level, draft, rng)
                     text = _printed_key(item)
-                    if text in printed or (draft.identity is not None and draft.identity in asked):
+                    stem = canonical_json([level, item["passage"], item["stem"]])
+                    # Without an identity, other wrong options do not make another question.
+                    seen = stem in stems if draft.identity is None else draft.identity in asked
+                    if text in printed or seen:
                         continue
                     printed.add(text)
+                    stems.add(stem)
                     if draft.identity is not None:
                         asked.add(draft.identity)
                     break

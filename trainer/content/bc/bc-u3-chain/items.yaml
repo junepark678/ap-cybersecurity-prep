@@ -1,0 +1,125 @@
+schema_version: 1
+skill: bc-u3-chain
+items:
+  - id: bc-u3-chain-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The table gives values of two differentiable functions, \(f\) and \(g\), and of their derivatives.'
+      - type: table
+        columns: ['\(x\)', '\(f(x)\)', '\(f''(x)\)', '\(g(x)\)', '\(g''(x)\)']
+        rows:
+          - ['1', '4', '-3', '2', '6']
+          - ['2', '7', '4', '3', '-2']
+          - ['3', '-1', '5', '1', '7']
+      - type: paragraph
+        text: 'If \(h(x) = f(g(x))\), what is \(h''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['-10']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-8', trap: outer-at-x, feedback: 'This takes the derivative of \(f\) at 2. It belongs at \(g(2) = 3\).'}
+        - {value: '5', trap: inner-dropped, feedback: 'This is \(f''(3)\). The derivative of the inside, \(g''(2)\), is still missing.'}
+        - {value: '-2', trap: product-not-composite, feedback: 'This is the product rule, for \(f(x)g(x)\). Here \(g\) is inside \(f\).'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiate the outer function at the inner value, then multiply by the derivative of the inner function. At \(x = 2\) the inner value is \(g(2) = 3\), so the table row for 3 gives \(f''\) and the row for 2 gives \(g''\).'
+      - type: math-display
+        tex: 'h''(2) = f''(g(2))g''(2) = f''(3)g''(2) = (5)(-2) = -10'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u3-chain-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/derivative-graph.svg
+        sha256: 5a7b123782931f428f453cd5c7d982a98a35e8296154d415c23314334f50fa4d
+        alt: 'Graph of f′, the derivative of f, made of three straight segments for x from 0 to 4.'
+        long_description: 'The horizontal axis runs from 0 to 4 and the vertical axis from −2 to 3. The graph of f′ is three straight segments, from (0, −2) to (1, 0), from (1, 0) to (2, 2), and from (2, 2) to (4, 1).'
+        caption: 'The graph of f′, the derivative of f.'
+      - type: paragraph
+        text: 'Let \(h(x) = f(x^{2})\) for \(-2 \le x \le 2\). On which intervals is \(h\) decreasing?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\((-2, -1)\) and \((0, 1)\)'}]
+          feedback: 'The product \(2x f''(x^{2})\) is negative exactly where its two factors have opposite signs.'
+        - id: b
+          correct: false
+          trap: inner-dropped
+          content: [{type: paragraph, text: '\((-1, 1)\)'}]
+          feedback: 'This is where \(f''(x^{2})\) is negative. The factor \(2x\) also has a sign.'
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: '\((-1, 0)\) and \((1, 2)\)'}]
+          feedback: 'On these intervals the two factors have the same sign, so \(h\) is increasing.'
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: '\((-2, -\sqrt{2})\) and \((\sqrt{2}, 2)\)'}]
+          feedback: 'This uses where the drawn graph falls. The graph shows \(f''\), so its sign matters, not its slope.'
+    explanation:
+      - type: paragraph
+        text: 'By the chain rule \(h''(x) = 2x f''(x^{2})\). The graph shows that \(f''(x^{2})\) is negative when \(x^{2} < 1\) and positive when \(1 < x^{2} \le 4\). Multiply that sign by the sign of \(2x\).'
+      - type: table
+        columns: ['\(x\)', '\(2x\)', '\(f''(x^{2})\)', '\(h''(x)\)']
+        rows:
+          - ['\((-2, -1)\)', 'negative', 'positive', 'negative']
+          - ['\((-1, 0)\)', 'negative', 'negative', 'positive']
+          - ['\((0, 1)\)', 'positive', 'negative', 'negative']
+          - ['\((1, 2)\)', 'positive', 'positive', 'positive']
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u3-chain-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The functions \(f\) and \(g\) are differentiable, with \(g(3) = 5\), \(g''(3) = -2\), \(f''(3) = 6\) and \(f''(5) = -4\).'
+      - type: paragraph
+        text: 'Let \(h(x) = f(g(x))\). Which statement about \(h\) at \(x = 3\) has a correct reason?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It is increasing, because \(f''(5)g''(3) > 0\).'}]
+          feedback: 'The sign of \(h''(3)\) decides, and \(h''(3) = f''(g(3))g''(3) = 8\).'
+        - id: b
+          correct: false
+          trap: outer-at-x
+          content: [{type: paragraph, text: 'It is decreasing, because \(f''(3)g''(3) < 0\).'}]
+          feedback: 'The derivative of \(f\) is needed at \(g(3) = 5\), not at 3.'
+        - id: c
+          correct: false
+          trap: outer-at-x
+          content: [{type: paragraph, text: 'It is increasing, because \(f''(3) > 0\).'}]
+          feedback: 'This is the behavior of \(f\) at 3. It says nothing about \(h\) there.'
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: 'It is decreasing, because \(f''(5)g''(3) < 0\).'}]
+          feedback: 'The product is right and its sign is not: \((-4)(-2) = 8\).'
+    explanation:
+      - type: paragraph
+        text: 'A reason for increasing or decreasing is the sign of the derivative of \(h\) itself. The chain rule builds that derivative from two numbers.'
+      - type: math-display
+        tex: 'h''(3) = f''(g(3))g''(3) = f''(5)g''(3) = (-4)(-2) = 8 > 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

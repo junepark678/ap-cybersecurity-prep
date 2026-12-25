@@ -35,8 +35,8 @@ function answer(at: number, ok: boolean, d: Difficulty = 'm', over: Over = {}): 
   const { skill: of = S, item = `${of}-s${String(n % 900 + 100)}`, rev = 1, set = hex(n), dev = PC, seq, given = 'a' } = over;
   return line({ type: 'answer', set, n: 1, item, rev, skill: of, d, kind: 'choice', given, ok: given !== null && ok, ms: 1000, why: 'weak' }, at, dev, seq);
 }
-const evidence = (at: number, ok: boolean, d: Difficulty, over: { id?: string; dev?: string; seq?: number; skill?: string } = {}): Line =>
-  line({ type: 'evidence', id: over.id ?? hex(1_000_000 + made), attempt: 'mock-1', question: `q${made}`, skill: over.skill ?? S, d, ok },
+const evidence = (at: number, ok: boolean, d: Difficulty | null, over: { id?: string; dev?: string; seq?: number; skill?: string; taken?: number | null } = {}): Line =>
+  line({ type: 'evidence', id: over.id ?? hex(1_000_000 + made), attempt: 'mock-1', form: 'mock', question: `q${made}`, skill: over.skill ?? S, d, ok, taken: over.taken ?? null },
     at, over.dev, over.seq);
 const reset = (scope: string, upto: Record<string, number>, at = 0): Line => line({ type: 'reset', scope, upto }, at, PC, 10_000 + made);
 
@@ -198,6 +198,17 @@ describe('what is not counted', () => {
     const item = `${S}-s01`, one = hex(1), two = hex(2);
     const state = fold([answer(0, true, 'm', { item, set: one }), answer(1, false, 'm', { item, set: one }), answer(2, false, 'm', { item, set: two })]);
     expect(state.skills.get(S)).toMatchObject({ n: 2, misses: 1 });
+  });
+
+  it('weighs mock evidence of unknown level as medium, says so, and does not look at when the mock was taken', () => {
+    const log = (d: Difficulty | null, taken: number | null) => [true, false, true, false].flatMap((ok, i) => [
+      evidence(i * DAY, ok, d, { id: hex(9_000_000 + i), taken }), answer(i * DAY + 1, !ok, 'h', { item: `${S}-s0${i + 1}`, set: hex(8_000_000 + i) })
+    ]);
+    // The records are the same but for the two fields, so the states may differ only in the level of the last miss.
+    const known = fold(log('m', null)), unknown = fold(log(null, T0 - 400 * DAY));
+    expect(text(unknown).replace(/"d":null/g, '"d":"m"')).toBe(text(known));
+    expect(facts(unknown)).toEqual(facts(known));
+    expect(explain(fold([evidence(0, false, null)]), S, T0).lastMiss).toEqual({ t: T0, d: null, mock: true });
   });
 
   it('counts mock evidence held twice once, as the line that wins the merge', () => {

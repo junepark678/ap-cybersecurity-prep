@@ -95,8 +95,8 @@ export function weakInFour(seed: number, index: TrainerIndex, start: Start, minu
   const ability = (skill: string) => weak.includes(skill) ? 0.25 : 0.9;
   const rounds = start === 'one' ? 1 : start === 'three' ? 3 : 0;
   const history = Array.from({ length: rounds }, (_, round) => skills.map((skill, i): NewEvent => ({
-    type: 'evidence', id: (round * 100 + i + 1).toString(16).padStart(32, '0'), attempt: 'sim', question: `q${round}-${i}`,
-    skill, d: 'm', ok: random() < ability(skill)
+    type: 'evidence', id: (round * 100 + i + 1).toString(16).padStart(32, '0'), attempt: 'sim', form: 'sim', question: `q${round}-${i}`,
+    skill, d: 'm', ok: random() < ability(skill), taken: null
   }))).flat();
   const off = { on: false, exam: null };
   return {

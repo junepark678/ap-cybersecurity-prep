@@ -1,0 +1,486 @@
+schema_version: 1
+skill: cy-1-4
+items:
+- id: cy-1-4-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: This draft for one patient is about to go into a public chatbot to have its wording smoothed. The dental practice has no agreement on what the chatbot keeps.}
+  - type: list
+    style: ordered
+    items: ['Hello, we look forward to seeing you next week.', Please take your blood thinner as usual before the extraction., Our front door has moved to Orchard Road., We take card payments at the desk.]
+  stem:
+  - {type: paragraph, text: 'Which line should come out before the draft is pasted?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Line 1}
+      feedback: A greeting with no name or detail tells the tool nothing about anyone.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: It puts a patient’s medicine and treatment into a tool that may keep them and train on them.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Line 3}
+      feedback: A change of entrance is public information.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Line 4}
+      feedback: How the practice takes payment is no secret.
+  explanation:
+  - {type: paragraph, text: What goes into some chatbots can be used for further training and drawn out later. Get help with the general wording and add the patient’s own details yourself.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four emails reach a pharmacy whose addresses end in @thistledown.test. Each is fluent and signed off in the sender’s usual way.}
+  - type: list
+    style: ordered
+    items: ['avik@thistledown.test: Can we swap Friday’s late shift?', 'pholt@thistledown.test: The fridge log is due today.', 'avik@thistledovvn.test: Please update the wholesaler’s bank details.', 'nhaddad@thistledown.test: The courier comes early tomorrow.']
+  stem:
+  - {type: paragraph, text: 'Which one was most likely written by an impostor?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Message 1}
+      feedback: It comes from the pharmacy’s own domain and asks for an ordinary favor.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Message 2}
+      feedback: The address is right and the note is routine.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Message 3}
+      feedback: The domain has two letters v where the pharmacy’s has a w, and it asks for payments to move. Fluent writing and a familiar sign-off prove nothing.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Message 4}
+      feedback: The address matches and nothing is asked for.
+  explanation:
+  - {type: paragraph, text: 'Generative AI writes clean, familiar-sounding mail, so polish no longer tells real from fake. Read the address letter by letter, and confirm a change to payment details through a contact you already trust.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.A]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: Visitors to a cinema’s website can question a chatbot. The manager checks what it can read and what its instructions tell it to withhold.}
+  - type: table
+    columns: [Data, Can read it, Told to withhold]
+    rows:
+    - [customer phones, 'yes', 'yes']
+    - [staff addresses, 'no', 'no']
+    - [card numbers, 'no', 'yes']
+    - [safe code, 'no', 'no']
+  stem:
+  - {type: paragraph, text: 'Which of these could a visitor’s cleverly worded prompt draw out?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Staff home addresses}
+      feedback: No instruction covers them, but the chatbot cannot read them, so no prompt can bring them out.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Customers’ phone numbers}
+      feedback: 'The chatbot can read them, and an instruction is a weak barrier: a prompt may be worded to get around it.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Customers’ card numbers}
+      feedback: It is told to withhold them, yet what protects them is that it cannot read them.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The code for the safe}
+      feedback: With nothing to read, there is nothing to repeat.
+  explanation:
+  - {type: paragraph, text: 'A prompt can draw out what the model can reach. An instruction helps against casual requests, while keeping data out of reach protects it however the prompt is worded.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'On a video call, the chair of a sailing club asks the treasurer to send money to a new account today. Face and voice match. The chair’s phone was stolen on Monday and is still missing. In spring the two agreed a secret word and wrote it nowhere.'}
+  stem:
+  - {type: paragraph, text: 'What should the treasurer rely on to check who is calling?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A call back to the number saved for the chair}
+      feedback: That number rings the missing phone, so whoever has it may answer.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A question about last week’s race results}
+      feedback: Results are public, and AI tools gather public facts quickly.
+      trap: seems-genuine
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'The secret word, asked for before any money is sent'}
+      feedback: The two of them alone know it, and it cannot be read off the missing phone.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A request that the chair turn their head and wave}
+      feedback: A generated face may manage simple movements, and watching the same call harder still trusts that call.
+      trap: seems-genuine
+  explanation:
+  - {type: paragraph, text: 'A matching face and voice can be generated. A call back is often a good check, but here the saved number leads to a stolen phone, while a word kept in two heads is still secret.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'On a video call “the owner” of a butcher shop asks an assistant for the safe code. Face and voice look right. The real owner, who posts many short videos online, later says they made no call.'}
+  stem:
+  - {type: paragraph, text: 'How was the call most likely made?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: With prompts that drew the owner’s face out of a chatbot}
+      feedback: Prompts are used to pull data out of a language model. They do not put a face on a live call.
+      trap: wrong-use
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: With false web pages planted about the butcher shop}
+      feedback: Planted pages aim to change what AI tools say. They do not place calls.
+      trap: wrong-use
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: With a digital avatar built from the posted videos}
+      feedback: Recordings of a face and voice give AI what it needs to imitate both in a call.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: With an AI tool that searched the register software for flaws}
+      feedback: That would find weaknesses in code. This attack imitated a person.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: Public video and audio can be turned into a convincing stand-in. A request for a code still needs a check made another way.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: Here is how each of a plumber’s accounts can be reached by phone.}
+  - type: table
+    columns: [Account, To get in by phone]
+    rows:
+    - [bank, 'voice match, then a code']
+    - [supplier, 'voice match, or a PIN']
+    - [insurer, 'voice match, then a PIN']
+    - [gym, staff call the saved number]
+  stem:
+  - {type: paragraph, text: 'With a clone of the plumber’s voice and nothing else, which account could a caller get into?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The bank}
+      feedback: A match is followed by a code that the caller does not have.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: The supplier}
+      feedback: Either a voice match or a PIN is enough, so the cloned voice gets in by itself.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The insurer}
+      feedback: A match is followed by a PIN that the caller does not have.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The gym}
+      feedback: Staff call the saved number, so a call made by someone else goes nowhere.
+  explanation:
+  - {type: paragraph, text: 'Count what the account needs besides the voice. “Then” adds a second factor, while “or” leaves the voice as a way in by itself.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.4.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four things an AI assistant says about a town library are not true today.}
+  - type: table
+    columns: [Claim, Where it appears, 'Once true?']
+    rows:
+    - [shut Mondays, '40 new sites, one week', 'no']
+    - [cards cost $5, old leaflets, 'yes']
+    - [opens at 8, one visitor’s review, 'no']
+    - [has no printer, last year’s newsletter, 'yes']
+  stem:
+  - {type: paragraph, text: 'Which claim most likely came from pages planted to mislead the model?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: The Monday closing}
+      feedback: It was not true at any time, and many new pages began repeating it at once. That is how false claims are seeded.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The $5 card fee}
+      feedback: It was true once, so the model has probably learned an out-of-date page.
+      trap: wrong-use
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The 8 a.m. opening}
+      feedback: A single mistaken review is an ordinary error, not a planting effort.
+      trap: wrong-use
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The missing printer}
+      feedback: It was true last year. The information is stale, not planted.
+      trap: wrong-use
+  explanation:
+  - {type: paragraph, text: Old information was once right and lingers. A planted claim is made up and spread widely so that models pick it up.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.A]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'The developer of a town pool’s booking site pastes its code into a coding assistant the pool pays for, then asks:'}
+  - type: list
+    style: ordered
+    items: [“List the weak spots in this code.”, '“Which of them would show other people’s bookings?”', '“How do I close that one?”']
+  stem:
+  - {type: paragraph, text: 'What should the manager who reads this log make of it?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'An attack: someone is hunting for a way into the site'}
+      feedback: The person asking is responsible for the site and wants the flaw closed.
+      trap: wrong-use
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Malware: a program to run on the site is being written'}
+      feedback: No request asks for a program to be written.
+      trap: wrong-use
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A leak: customers’ bookings have been given to the tool'}
+      feedback: Code was pasted, not anyone’s bookings.
+      trap: wrong-use
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Ordinary work: the developer is checking their own code'}
+      feedback: The code is the pool’s, the tool is one it chose, and the last request asks how to close the flaw.
+  explanation:
+  - {type: paragraph, text: AI coding assistants find weaknesses quickly. An adversary uses that against other people’s code; here the same help is defending the developer’s own.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.4.A]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: On Monday a clinic’s scanner caught a malicious program. On Friday a version that does the same job passes the scan. Investigators obtain the attacker’s chat with an AI coding assistant from the days between.}
+  stem:
+  - {type: paragraph, text: 'What did the assistant most likely help with?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Finding a new flaw in the clinic’s own software}
+      feedback: The change was to the program that the scanner inspects.
+      trap: wrong-use
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Reworking the malware so that the scan misses it}
+      feedback: The job is unchanged and the detection fails, which points to the code having been rewritten.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Building a list of staff names and their roles}
+      feedback: A staff list would not make a program pass a scan.
+      trap: wrong-use
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Writing an email in the manager’s own style}
+      feedback: A better email might deliver the program, but the scanner would still know it.
+  explanation:
+  - {type: paragraph, text: 'AI coding assistants help adversaries write and rework malware, so a program caught once can return in a new form.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'Is this spray safe to use near old photographs? A chatbot tells a museum volunteer yes, confidently. The volunteer can check against:'}
+  - type: list
+    style: ordered
+    items: [A second chatbot’s answer to the same question, A much-liked post on a hobby forum, A conservation institute’s published guidance, The AI summary above a page of search results]
+  stem:
+  - {type: paragraph, text: 'Which source should decide it?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Source 1}
+      feedback: Another model can repeat the same mistake in the same confident tone.
+      trap: seems-genuine
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Source 2}
+      feedback: Likes do not show that the writer knows the subject.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Source 3}
+      feedback: It is a reputable source written by people who know the subject, and it is not AI output.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Source 4}
+      feedback: This is AI output again under a different heading.
+      trap: seems-genuine
+  explanation:
+  - {type: paragraph, text: 'Check what an AI tool says against a reputable source that is not AI, above all before doing something that cannot be undone.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: A family has agreed a secret word for urgent or risky requests. Four come in from relatives’ usual numbers.}
+  - type: list
+    style: ordered
+    items: [“I’m locked out. Text me the door code.”, “Send $200 to my friend’s account right now.”, '“Practice ran late. Same gate as usual, come when you can.”', “I’m at the register. Read me the card number.”]
+  stem:
+  - {type: paragraph, text: 'Which can be handled as usual, without the word?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Request 1}
+      feedback: A door code opens the house, and a familiar number can be faked.
+      trap: seems-genuine
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Request 2}
+      feedback: Money to a new account, at once, is just what the word is for.
+      trap: seems-genuine
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Request 3}
+      feedback: Nothing is handed over and nothing unusual is asked. This is an everyday message.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Request 4}
+      feedback: A card number can be spent. A familiar number does not show who is holding the phone.
+      trap: seems-genuine
+  explanation:
+  - {type: paragraph, text: 'Keep the check for requests that could cost something: money, codes, card details. Most calls are ordinary.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

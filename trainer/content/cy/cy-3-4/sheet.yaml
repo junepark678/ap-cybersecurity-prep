@@ -1,0 +1,62 @@
+schema_version: 1
+skill: cy-3-4
+rev: 1
+title: 'Protecting Networks: Firewalls'
+minutes: 5
+key_idea:
+- type: paragraph
+  text: 'A firewall works down its access control list (ACL). The first rule whose direction, protocol,
+    port and source all fit decides: permit or deny. Order rules from the narrow exception to the broad
+    case. In a rule, ALL fits anything, and 10.63.12.0/24 is the block 10.63.12.0 to 10.63.12.255.'
+- type: paragraph
+  text: Stateless checks one packet's header. Stateful (dynamic packet filtering) also remembers connections.
+    A next-generation firewall adds application filtering, deep packet inspection and intrusion prevention.
+- type: paragraph
+  text: Put a firewall wherever traffic enters or leaves a segment or the internal network.
+worked:
+- prompt:
+  - type: paragraph
+    text: A camera recorder's web page runs on TCP port 443. The guard desk, 10.63.33.4, may view it,
+      and the rest of 10.63.33.0/24 may not. The firewall reads the list from the top and stops at the
+      first rule that fits.
+  - type: list
+    style: ordered
+    items:
+    - Deny inbound TCP port 443 from 10.63.33.0/24;
+    - Allow inbound TCP port 443 from 10.63.33.4;
+    - Deny inbound ALL ALL from ALL;
+  - type: paragraph
+    text: Does the list do this? If not, repair it.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Trace the guard desk: rule 1 fits, since 10.63.33.4 is in the block. Deny, stop.'
+    why: A rule below the first fit is never read for that packet.
+  - do:
+    - type: paragraph
+      text: 'Trace another computer in the block: rule 1 fits. Deny.'
+    why: That part already works and has to stay.
+  - do:
+    - type: paragraph
+      text: Put the guard desk's rule first, then trace both again.
+    why: The exception is narrower than the block, so it goes above it.
+  answer:
+  - type: paragraph
+    text: Move rule 2 above rule 1.
+traps:
+- id: order-ignored
+  wrong: Judge a rule without asking what stands above it.
+  right: Trace from the top and stop at the first fit.
+- id: intent-over-order
+  wrong: Read what the rule writer meant.
+  right: Read what the columns say and the order they are in.
+- id: too-broad
+  wrong: Fix it with a wider rule than the need.
+  right: Name the one source and port that need access.
+- id: remembers
+  wrong: Expect a header check to know what was asked for earlier.
+  right: Connection state is what shows that a packet answers a request.
+checks:
+- cy-3-4-s10
+- cy-3-4-s08
+see_also: []

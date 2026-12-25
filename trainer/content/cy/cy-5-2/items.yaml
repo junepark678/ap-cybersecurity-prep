@@ -1,0 +1,501 @@
+schema_version: 1
+skill: cy-5-2
+items:
+  - id: cy-5-2-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.2.D"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "The rule at a bike shop: a file of pay rates may be read and changed by its owner, and by no one else."}
+      - type: code
+        text: |-
+          -rw-rw---- 1 vocampo shop q1.csv
+          -rw-r----- 1 vocampo shop q2.csv
+          -rw------- 1 vocampo shop q3.csv
+          -rw----r-- 1 vocampo shop q4.csv
+    stem:
+      - {type: paragraph, text: "Which file’s permissions already follow the rule?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "q1.csv"}]
+          feedback: "The middle triplet is rw-, so members of the group shop can read and change it."
+          trap: wrong-triplet
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "q2.csv"}]
+          feedback: "The group cannot change it but can still read it, and the rule forbids both."
+          trap: wrong-triplet
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "q3.csv"}]
+          feedback: "The owner has rw-, and the group and others have nothing."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "q4.csv"}]
+          feedback: "The group is shut out, but the last triplet lets everyone else read it."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "After the file type come three triplets: owner, group, others. The rule holds when the first reads rw- and the other two are all dashes."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Two vet techs try to open one patient chart from their phones, and one is refused. Their role includes opening charts, and the clinic’s records system turns away phones that have missed updates."}
+    stem:
+      - {type: paragraph, text: "What kind of access control explains the refusal?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Role-based access control"}]
+          feedback: "The role lets both of them open charts, so it cannot explain why one was turned away."
+          trap: model-by-clue
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Rule-based access control"}]
+          feedback: "A condition checked on the request, here the state of the phone, sits on top of the role and refuses it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Discretionary access control"}]
+          feedback: "No file owner chose who may open this chart. The difference is the phone the request came from."
+          trap: model-by-clue
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Mandatory access control"}]
+          feedback: "A refusal can sound strict, but nothing compares a level of the person with a level of the chart."
+          trap: model-by-clue
+    explanation:
+      - {type: paragraph, text: "Both people have the same job, so the role grants both. What differs is a condition on the request, and checking conditions is what a rule-based model does."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.2.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "Repair deadlines in a dental office’s web application security policy, counted from the assessment:"}
+      - type: list
+        style: unordered
+        items:
+          - "High (regulated or highly sensitive data, likely exploit): 7 days"
+          - "Moderate (sensitive data, loose access): 30 days"
+          - "Low (less sensitive data, loose access): 90 days"
+      - {type: paragraph, text: "The assessment on March 1 finds one flaw: any staff account can edit the public page that lists holiday hours. Staff can restore the right hours in a minute. The next assessment is June 1."}
+    stem:
+      - {type: paragraph, text: "What is the latest date the policy allows for the fix?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "March 8"}]
+          feedback: "This is the high-risk deadline. A web flaw is not high risk by itself: the data here is public and easy to restore."
+          trap: gut-over-rule
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "March 31"}]
+          feedback: "This is the moderate deadline. The access is loose here too, but moderate needs sensitive data, and holiday hours are public."
+          trap: gut-over-rule
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "May 30"}]
+          feedback: "Public hours that staff can restore quickly are a low risk, and 90 days from March 1 is May 30."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "June 1"}]
+          feedback: "Leaving it to the next assessment takes 92 days, longer than the policy allows for any rating."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "Rate first: loose access to low-value public information is low risk. Then read the deadline off the policy and count 90 days from March 1."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "The account jreyes starts a script named backup. It runs with the rights of the account that starts it, and it reads app.config. The folder’s permissions allow both."}
+      - type: code
+        text: |-
+          $ id -Gn jreyes
+          jreyes ops
+          $ ls -l
+          -rwxr-x--- 1 cbrandt ops backup
+          -rw------- 1 cbrandt ops app.config
+    stem:
+      - {type: paragraph, text: "The script starts, then stops with an error. Which command, run by cbrandt, makes it work?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: [{code: "chmod g+r app.config"}]}]
+          feedback: "jreyes is in ops and does not own the file, so the middle triplet applies. Adding r there lets the read happen."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod o+r app.config"}]}]
+          feedback: "jreyes is in ops, so this account is judged by the group triplet and the one for others is never used for it."
+          trap: wrong-triplet
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod o+r backup"}]}]
+          feedback: "The script already starts, so its permissions are not the problem. jreyes is in ops, so the triplet for others is not used either."
+          trap: wrong-triplet
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod g+r backup"}]}]
+          feedback: "The group can already read and run the script, which is why it starts. The blocked read is of app.config."
+    explanation:
+      - {type: paragraph, text: "Find the file that fails, then the one triplet that applies to the caller. jreyes falls in the group class for app.config, where all three positions are dashes."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.2.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A toy company’s website signs up children under 13 for a birthday club, asking for a name and email. A museum run by a federal agency keeps names and addresses of its job applicants."}
+    stem:
+      - {type: paragraph, text: "Which pairing of laws fits the two sets of data?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Club: COPPA. Museum: Privacy Act."}]
+          feedback: "Children under 13 signing up online bring in COPPA. A federal agency’s records about people are the Privacy Act’s subject."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Club: Privacy Act. Museum: Privacy Act."}]
+          feedback: "Both hold data that identifies people, but the club collects it online from young children, which is COPPA’s ground."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Club: COPPA. Museum: HIPAA."}]
+          feedback: "HIPAA covers health care and its payment. Job applications are neither."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Club: Privacy Act. Museum: HIPAA."}]
+          feedback: "The Privacy Act is about federal records, not a company’s club, and nothing here concerns health."
+    explanation:
+      - {type: paragraph, text: "Ask who holds the data and whom it is about: children online point to COPPA, and a federal agency’s records to the Privacy Act."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A newspaper photographer says:"}
+      - {type: paragraph, text: "“I gave the new intern access to my photo folder myself. I can take it back whenever I like, without asking anyone.”"}
+    stem:
+      - {type: paragraph, text: "What model is the photographer describing?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Role-based access control"}]
+          feedback: "“Intern” is a job title, but the title gave nothing. The photographer did."
+          trap: model-by-clue
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Mandatory access control"}]
+          feedback: "Under that model an administrator assigns levels, and an owner cannot grant past them."
+          trap: model-by-clue
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Rule-based access control"}]
+          feedback: "No condition is checked on each request. One person decided who gets in."
+          trap: model-by-clue
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Discretionary access control"}]
+          feedback: "The owner of the folder chooses who may use it and can change that choice."
+    explanation:
+      - {type: paragraph, text: "When the owner of a file or folder hands out and withdraws access as they see fit, the model is discretionary."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "At a ski resort, everyone in one job needs the same files. In January a ticket seller moves to the café. The manager wants one change that gives the new files and takes away the old ones."}
+    stem:
+      - {type: paragraph, text: "How should access be set up?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Each file’s owner decides who may open that file"}]
+          feedback: "The move would then take a change for every file, made by several owners, and one can easily be missed."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Each job is a role, and each person is given one"}]
+          feedback: "Rights hang on the role, so moving the person between roles changes all of them at once."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The café files get a higher level than the ticket files"}]
+          feedback: "Levels rank people and files. A higher level for café work would not stop the person reading ticket files."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A rule opens each set of files during that job’s hours"}]
+          feedback: "A rule checks conditions on a request. It does not say which job this person now holds."
+    explanation:
+      - {type: paragraph, text: "When rights follow the job, put them on the job. That is role-based access control: the person changes roles, and the rights come along."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.D"], code: "2.D"}
+    passage:
+      - type: code
+        text: |-
+          $ ls -l
+          -rw-rw---- 1 vocampo crew notes
+          -rwxrwx--- 1 vocampo crew tool
+      - {type: paragraph, text: "The group crew is to lose the right to change either file. Everything else is to stay as it is."}
+    stem:
+      - {type: paragraph, text: "What single command does that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod 640 notes tool"}]}]
+          feedback: "notes comes out right, but tool loses execute for its owner and its group."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: [{code: "chmod g-w notes tool"}]}]
+          feedback: "It removes w from the middle triplet of both files and touches nothing else."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod 750 notes tool"}]}]
+          feedback: "tool comes out right, but notes gains execute for its owner and its group."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "chmod o-w notes tool"}]}]
+          feedback: "o means others, not the owner and not the group. Neither file changes."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "A numeric mode rewrites all nine positions, which two different files cannot share here. Symbolic mode changes the one position named."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.D"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "Linux uses the first entry that fits an account: the owner’s, then a named user’s, then the groups’. The mask caps named users and groups."}
+      - type: code
+        text: |-
+          $ getfacl -E catalog
+          # file: catalog
+          # owner: vocampo
+          # group: curators
+          user::r--
+          user:aeze:r--
+          group::r--
+          group:helpers:rw-
+          mask::rw-
+          other::---
+      - {type: paragraph, text: "cbrandt is in curators. aeze and rtanabe are both in helpers."}
+    stem:
+      - {type: paragraph, text: "With these entries, who can save a change to catalog?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "aeze"}]
+          feedback: "aeze is in helpers, but has an entry by name. That one fits first, and it says r--."
+          trap: wrong-triplet
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "cbrandt"}]
+          feedback: "curators is the owning group, and its entry says r--. The mask is a limit and adds nothing."
+          trap: wrong-triplet
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "rtanabe"}]
+          feedback: "rtanabe is not the owner and is not named, so the entry for helpers applies. It says rw-, and the mask lets that through."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "vocampo"}]
+          feedback: "The owner’s entry fits first, and here it says r--. An owner does not get write access without a w."
+          trap: wrong-triplet
+    explanation:
+      - {type: paragraph, text: "Stop at the first entry that fits each account, then hold it against the mask. Two people belong to helpers, but one of them has an entry of their own."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.C"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "Under Bell-LaPadula, an archive’s levels run from Public up through Internal to Restricted. Four requests arrive:"}
+      - type: list
+        style: ordered
+        items:
+          - "An Internal clerk asks to read a Restricted report, with its author’s approval"
+          - "A Restricted analyst asks to add a summary to a Public page"
+          - "A Public volunteer asks to add a tip to a Restricted file"
+          - "A Restricted analyst asks to save notes in an Internal file"
+    stem:
+      - {type: paragraph, text: "What does the model let through?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Request 1"}]
+          feedback: "Reading above one’s level breaks the simple security property, and no author can waive a mandatory rule."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Request 2"}]
+          feedback: "This is writing down, which the star property blocks, however short the summary."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Request 3"}]
+          feedback: "Writing up is allowed: nothing flows down, even though the volunteer cannot read the file."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Request 4"}]
+          feedback: "Internal is below Restricted, so this writes down too. It need not reach a Public page to be barred."
+    explanation:
+      - {type: paragraph, text: "Information may move up or stay level. Follow where it would travel in each request, whoever approves."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s11
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.2.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A walk-in clinic’s labels, strictest first:"}
+      - type: list
+        style: unordered
+        items:
+          - "PCI: encrypted, billing staff"
+          - "PHI: encrypted, care and billing staff"
+          - "Internal: any staff"
+          - "A file takes the strictest label that fits any part of it"
+      - {type: paragraph, text: "A spreadsheet holds patients’ names, diagnoses and card numbers. Copy A has the card column hidden from view. Copy B has that column deleted."}
+    stem:
+      - {type: paragraph, text: "How must each copy be handled?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A as PHI, B as PHI"}]
+          feedback: "A hidden column is still in the file and can be shown again, so the card numbers still set the label of A."
+          trap: gut-over-rule
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A as PCI, B as internal"}]
+          feedback: "With the cards gone, B still ties patients to their diagnoses, and that is PHI."
+          trap: gut-over-rule
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A as PCI, B as PHI"}]
+          feedback: "Hiding leaves the card numbers in A. Deleting takes them out of B, where the diagnoses set the label."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A as PHI, B as internal"}]
+          feedback: "This treats hiding as deleting and overlooks the diagnoses, which stay in both copies."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "Label a file by what it contains, not by what shows on screen, and take the strictest label among those things."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-2-s12
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.2.B"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A farm supply store’s cryptography policy:"}
+      - type: list
+        style: unordered
+        items:
+          - "Data at rest: AES, 128 to 256 bits"
+          - "Data in transit: AES, 256 bits"
+          - "Keys are made by the key tool and kept in the key vault"
+      - {type: paragraph, text: "Four keys are in use, all made by the tool and kept in the vault:"}
+      - type: list
+        style: ordered
+        items:
+          - "AES-128, for the backup drive in the safe"
+          - "AES-192, for sending orders to the warehouse"
+          - "AES-256, for the link between the two stores"
+          - "AES-256, made in 2020, for the customer list on the office computer"
+    stem:
+      - {type: paragraph, text: "Which key breaks the policy?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Key 1"}]
+          feedback: "128 bits is the smallest of the four, but a backup drive holds data at rest, where the policy allows it."
+          trap: gut-over-rule
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Key 2"}]
+          feedback: "Orders on their way to the warehouse are data in transit, and the policy asks for 256 bits there. For a stored file, 192 would do."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Key 3"}]
+          feedback: "A link carries data in transit, and this key has the 256 bits the policy asks for."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Key 4"}]
+          feedback: "An old key may be worth replacing, but the policy shown sets no age limit. The length is right for a stored list."
+          trap: gut-over-rule
+    explanation:
+      - {type: paragraph, text: "Name the state of the data first, then read the line for that state. One key length can pass for a stored file and fail for a message on its way."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

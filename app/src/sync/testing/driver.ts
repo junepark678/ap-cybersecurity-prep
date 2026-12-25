@@ -200,7 +200,7 @@ export async function play(seed: number): Promise<Outcome> {
     // The same few mock questions, so that two devices often import the same one.
     if (roll < 5) {
       const question = random.below(5);
-      return { type: 'evidence', id: `${'e'.repeat(31)}${question}`, attempt: 'mock-1', question: `q${question}`, skill: SKILLS[question], d: 'm', ok: true };
+      return { type: 'evidence', id: `${'e'.repeat(31)}${question}`, attempt: 'mock-1', form: 'mock', question: `q${question}`, skill: SKILLS[question], d: 'm', ok: true, taken: null };
     }
     return {
       type: 'answer', set: (++serial).toString(16).padStart(32, '0'), n: 1, item, rev: 1, skill, d: random.pick(['e', 'm', 'h']),

@@ -1,0 +1,531 @@
+schema_version: 1
+skill: cy-2-1
+items:
+- id: cy-2-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: “I’m running the first-aid course again. Three places are left at the reduced price. Reply with your staff ID number to hold one.” This text reaches the staff of a riding stable.}
+  stem:
+  - {type: paragraph, text: 'Which tactic is the sender mainly using?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Urgency}
+      feedback: Few places can make you hurry, but urgency needs a deadline, and this text names no time.
+      trap: surface-label
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Scarcity}
+      feedback: “Three places are left” makes the offer seem to be running out.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Familiarity}
+      feedback: “Again” hints at an earlier course, but the sender claims no tie to anyone you know.
+      trap: surface-label
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Authority}
+      feedback: Running a course gives the sender no power over staff, and the text gives no order.
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'The push comes from limited supply. A deadline would have made it urgency as well, but none is stated.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'Investigators rebuild an attack on a metal foundry:'}
+  - type: list
+    style: ordered
+    items: [A clerk’s stolen password is used to sign in to the clerk’s computer, A hidden remote-control program is installed on that computer, 'From it, the intruder signs in to an administrator account that can open the design server', Designs are copied to an outside site, Records of the visit are deleted from the logs]
+  stem:
+  - {type: paragraph, text: 'Which phase does the third step belong to?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Initial access, because the intruder signs in with a password'}
+      feedback: It is a sign-in like the first step, but the intruder is already inside. Initial access is the first foothold.
+      trap: surface-label
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Persistence, because a second account gives another way back'}
+      feedback: The remote-control program in step two is what keeps a way back. Step three is about gaining permissions.
+      trap: surface-label
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Lateral movement, because it reaches an account with wider rights'}
+      feedback: The intruder pivots from the clerk to an account that holds more permissions, which is what this phase is for.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Taking action, because the design server is now within reach'}
+      feedback: The server can now be opened, but the goal is carried out in step four, when designs are copied.
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'Ask what each step achieves. This one trades a clerk’s limited rights for an administrator’s, so the attacker can reach what the clerk could not.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'For an insurer, a real estate office lists its security controls. A new hire has labeled each one with a type and a function.'}
+  - type: list
+    style: ordered
+    items: ['Monthly check of who holds door badges: technical, detective', 'Camera over the front entrance: physical, preventative', 'Fix installed for a flaw found in the router: technical, corrective', 'Encryption on the office laptops: managerial, preventative']
+  stem:
+  - {type: paragraph, text: 'Which entry is labeled correctly?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 1}
+      feedback: The check may uncover a problem, but a scheduled access review is a procedure, which makes it managerial.
+      trap: type-for-function
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 2}
+      feedback: It is physical, but the course files cameras as detective. Being seen may put someone off without stopping them.
+      trap: type-for-function
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Entry 3}
+      feedback: The fix is made to a digital system and repairs a weakness already found. The course files patching as corrective.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 4}
+      feedback: Encryption does prevent reading, but it is technical. A written rule requiring it would be the managerial control.
+      trap: type-for-function
+  explanation:
+  - {type: paragraph, text: 'Type says what the control is: a physical thing, a digital measure or a rule or procedure. Function says whether it prevents, detects or corrects.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.D]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud has picked it. The festival knows of two flaws. Both take the same skill to exploit, and the crew has it.'}
+  - type: table
+    columns: [Flaw in, Seen by, Can change]
+    rows:
+    - [program page, the public, listings]
+    - [payroll server, office staff, bank details]
+  stem:
+  - {type: paragraph, text: 'Which flaw is the crew likelier to exploit, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Payroll server: changed bank details would pay them'}
+      feedback: 'The crew wants money and can use either flaw, so what each target is worth to them decides.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Neither: equal skill makes both equally likely'}
+      feedback: 'Skill is one factor. What the target is worth to this crew is another, and there the two differ.'
+      trap: one-factor
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Program page: more of the public would see it'}
+      feedback: Being seen suits someone out to embarrass. This crew wants money.
+      trap: one-factor
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Program page: its flaw takes less skill to exploit'}
+      feedback: 'Less skill would raise the likelihood, but both flaws take the same skill.'
+      trap: one-factor
+  explanation:
+  - {type: paragraph, text: 'Likelihood rises with what the target is worth to the attacker and with their skill and motivation, and falls with the skill needed. Here skill is equal, so ask what this attacker wants.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four messages reach workers at a bus depot.}
+  - type: list
+    style: ordered
+    items: ['“The others on your shift have sent me the gate code. Yours, please?”', “Send the gate code by 5 or today’s delivery goes back.”, “I’m the new area manager. Send me the gate code.”, '“We met at your cousin’s party. What’s the gate code again?”']
+  stem:
+  - {type: paragraph, text: 'Which message relies on authority?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Message 1}
+      feedback: This leans on what other people are said to have done, which is consensus.
+      trap: surface-label
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Message 2}
+      feedback: A deadline and a bad result make this urgency. No rank is claimed.
+      trap: surface-label
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Message 3}
+      feedback: The sender claims to be someone the worker must obey.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Message 4}
+      feedback: A claimed personal tie is familiarity.
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'Authority works when the sender is, or speaks for, someone the target must obey. The request is the same in all four; the words that push differ.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Two attacks on a parts supplier:'}
+  - type: list
+    style: ordered
+    items: ['A teenager ran a tool copied from a video, broke the order page and bragged about it online.', A criminal network working across borders locked the servers for ransom and sold stolen designs.]
+  stem:
+  - {type: paragraph, text: 'Which pair names the attacker in each?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Hacktivist, then transnational criminal organization'}
+      feedback: The first names no cause. Bragging online is a bid for attention.
+      trap: surface-label
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Script kiddie, then transnational criminal organization'}
+      feedback: The first used another’s tool for attention. The second is organized, works for profit, and uses ransom and stolen designs to get it.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Script kiddie, then cyberterrorist'}
+      feedback: Locking servers sounds like terror, but the aim is money, not disruption of civil services for a cause.
+      trap: surface-label
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Hacktivist, then cyberterrorist'}
+      feedback: Neither report mentions a cause or a belief.
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'Sort attackers by skill, motive and reach. A borrowed tool and a wish to be noticed differ sharply from organized work for profit.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Two incidents at a water company:'}
+  - type: list
+    style: ordered
+    items: [A group angry about new prices puts slogans on the company’s home page. Water supply is untouched., 'A second group, driven by a political cause, tries to seize the pump controls and cut off the town.']
+  stem:
+  - {type: paragraph, text: 'How should the two groups be classified?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Hacktivists, then cyberterrorists'}
+      feedback: The first uses a break-in to push a cause. The second aims at wide disruption of a service that civilians depend on.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Cyberterrorists, then hacktivists'}
+      feedback: A water company was named in the first, but its supply was not the target.
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Hacktivists in both cases}
+      feedback: Both have a cause, but trying to cut a town’s water goes well past making a point.
+      trap: surface-label
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Cyberterrorists in both cases}
+      feedback: Changing a web page disrupts no civil infrastructure.
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'A cause alone does not decide it. Ask what the attack is meant to disrupt: a message on a page, or a service a whole community needs.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: Investigators list what an outsider did at a museum.}
+  - type: list
+    style: ordered
+    items: [Scanned the ticket server to see which services answer., Signed in to it with a default password that nobody had changed., Set up a program that reconnects after each restart., 'From that server, signed in to the member database server.', Scrambled the member records and demanded payment.]
+  stem:
+  - {type: paragraph, text: 'Which attack phase has no step in this list?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Reconnaissance}
+      feedback: Scanning the server to learn what answers is step one, and it is reconnaissance.
+      trap: surface-label
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Lateral movement}
+      feedback: Step four moves from the first machine to another server.
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Persistence}
+      feedback: The program in step three, which reconnects after a restart, is a way back.
+      trap: surface-label
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Evading detection}
+      feedback: No step hides the visit or removes its traces, such as by clearing logs. An attack may skip a phase.
+  explanation:
+  - {type: paragraph, text: 'Give each step its phase by what it achieves, then see which phase is left over. Reaching a second machine is not the same as keeping a way back.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.D]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A tennis club’s booking page has a flaw. Clubs of its size are hit through one like it about once in five years, and putting things right costs about $2,000 each time. The committee asks for a quantitative rating.'}
+  stem:
+  - {type: paragraph, text: 'Which entry is quantitative and fits these facts?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: $400 of expected loss a year}
+      feedback: It is a figure, and it spreads a $2,000 loss over the five years in which one is expected.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '$2,000 of expected loss a year'}
+      feedback: That is the severity of one incident. It leaves out how seldom one happens.
+      trap: one-factor
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: '$10,000 of expected loss a year'}
+      feedback: This multiplies the cost by the years. A rarer event lowers the yearly figure.
+      trap: one-factor
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Likelihood low, severity high'}
+      feedback: These may describe the facts, but ranked words make a qualitative rating, not a quantitative one.
+  explanation:
+  - {type: paragraph, text: 'Quantitative ratings use numbers, such as money lost in a year; qualitative ones use ranked words. A yearly figure needs both how much and how often.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: Two risks are on a sports club’s agenda.}
+  - type: list
+    style: ordered
+    items: ['A scratched lobby screen: about $50 of loss a year. The one fix is a cover costing $900 a year.', 'Theft of card numbers from its raffle page: about $6,000 a year. The raffle raises $400 a year, no control the club can afford lowers the figure much, and no insurer will cover it.']
+  stem:
+  - {type: paragraph, text: 'Which pair of responses fits the two risks?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Mitigate the first, avoid the second'}
+      feedback: Spending $900 to prevent $50 of loss is not cost-effective.
+      trap: one-factor
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Accept the first, accept the second'}
+      feedback: Keeping the raffle means expecting to lose far more than it earns.
+      trap: one-factor
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Accept the first, avoid the second'}
+      feedback: The cover costs far more than the loss it prevents, and ending the raffle removes a risk that dwarfs what it earns.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Mitigate the first, accept the second'}
+      feedback: The first fix costs too much, and the second risk is too large to keep for so small a gain.
+      trap: one-factor
+  explanation:
+  - {type: paragraph, text: 'A response is cost-effective when it costs less than the loss expected. A small risk can be accepted, and an activity that is not central can be stopped.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.F]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'For a staff handout, the owner of a wine bar is sorting controls.'}
+  stem:
+  - {type: paragraph, text: 'Which control is both physical and preventative?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A camera covering the front door}
+      feedback: It is physical, but the course files cameras as detective.
+      trap: type-for-function
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A firewall on the office router}
+      feedback: It prevents, but it is a technical control.
+      trap: type-for-function
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A rule that visitors sign in at the desk}
+      feedback: A written rule is a managerial control.
+      trap: type-for-function
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: A fence around the storage yard}
+      feedback: It is a solid barrier, and it keeps people out before anything happens.
+  explanation:
+  - {type: paragraph, text: 'Both labels must fit: what the control is made of, and whether it stops, spots or puts right.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.G]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: Private files in a charity’s records room were read for three weeks before anyone noticed. The reader was a volunteer who had been given keys to both the door and the locked cabinet inside.}
+  stem:
+  - {type: paragraph, text: 'Which addition fills the gap this shows?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A stronger lock on the records room door}
+      feedback: The volunteer had the key, so strength changes nothing.
+      trap: type-for-function
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'A cabinet lock that records openings, checked weekly'}
+      feedback: Both locks were made to admit this person. A check on what keyholders do can catch misuse that the locks let through.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A second lock on the cabinet, keyed alike'}
+      feedback: Another barrier that the same keyholder can open adds no layer against them.
+      trap: type-for-function
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A camera at the front door, reviewed after a theft'}
+      feedback: It watches the wrong door, and nobody checks it when files are merely read.
+  explanation:
+  - {type: paragraph, text: 'Layers help when they do different jobs. Controls that prevent did nothing about someone who was allowed in, so a detective one is needed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

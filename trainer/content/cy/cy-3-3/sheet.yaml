@@ -1,0 +1,71 @@
+schema_version: 1
+skill: cy-3-3
+rev: 1
+title: Network Segmentation
+minutes: 5
+key_idea:
+- type: paragraph
+  text: Ask who has to reach each system, and what someone holding one device could reach from it. Then
+    check that traffic between groups crosses something that filters it.
+- type: paragraph
+  text: Subnetting divides addresses into ranges; a router can filter between them. A VLAN is a logical
+    group made on switches. A screened subnet (DMZ) holds public-facing services and is more exposed than
+    the internal network. Sensitive data goes in a stricter zone. A segment limits how far a breach spreads,
+    not what happens inside it. Port security limits addresses on a port.
+worked:
+- prompt:
+  - type: paragraph
+    text: 'A rule lets 10.63.30.0/26 reach a label printer. A /26 here runs from .0 to .63. Which of these
+      can reach it: 10.63.30.40, 10.63.30.90, 10.63.31.40?'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Compare the first three numbers: 10.63.30 must match.'
+    why: 10.63.31.40 is in another block.
+  - do:
+    - type: paragraph
+      text: Compare the last number with 0 to 63.
+    why: .40 is inside and .90 is past the end.
+  - do:
+    - type: paragraph
+      text: So one of the three is in the range.
+    why: A smaller range lets fewer devices through than the whole /24.
+  answer:
+  - type: paragraph
+    text: 10.63.30.40
+- prompt:
+  - type: paragraph
+    text: 'A library’s staff and visitors are on separate VLANs with nothing passing between them. Both
+      need one printer. Which change: merge the VLANs, move the printer to a screened subnet, or allow
+      printing from visitors to it?'
+  steps:
+  - do:
+    - type: paragraph
+      text: Merging lets visitors reach each staff device.
+    why: It gives far more than printing.
+  - do:
+    - type: paragraph
+      text: A screened subnet serves outsiders on the internet.
+    why: These users are in the building.
+  - do:
+    - type: paragraph
+      text: Keep the printer in one group and permit the print connection from the other.
+    why: The crossing carries what is needed and nothing else.
+  answer:
+  - type: paragraph
+    text: Allow the print connection to that one printer
+traps:
+- id: mixed-tools
+  wrong: Using an address, a VLAN or a port limit to do another one’s job.
+  right: Addresses group by range, VLANs by switch port, port security by device count.
+- id: public-need
+  wrong: Placing a system by how important it sounds.
+  right: Ask who has to reach it. The screened subnet is for what outsiders connect to.
+- id: wrong-crossing
+  wrong: Looking at a boundary that the traffic in question does not cross.
+  right: Trace source and destination, including which side opens the connection.
+checks:
+- cy-3-3-s06
+- cy-3-3-s10
+- cy-3-3-s11
+see_also: []
