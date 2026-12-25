@@ -22,6 +22,8 @@ def repo(tmp_path, monkeypatch):
     monkeypatch.setenv("GH_TOKEN", "publisher-only")
     monkeypatch.setenv("GITHUB_TOKEN", "publisher-only")
     monkeypatch.setenv("HOME", str(tmp_path))
+    # `make test PYTEST_WORKERS=1` exports the variable to this run.
+    monkeypatch.delenv("PYTEST_WORKERS", raising=False)
     git("init", "-q")
     git("config", "user.name", "test")
     git("config", "user.email", "test@example.org")
