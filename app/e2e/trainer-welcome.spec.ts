@@ -79,6 +79,12 @@ async function first(page: Page, appUrl: string, where: Where, { size = where ==
   if (release) await serveBank(page, bank);
   await open(page, appUrl, where);
 }
+/** Types an exam date on the first page, where there is one program. */
+async function typeDate(page: Page) {
+  await asks(page).getByRole('button').first().click();
+  await page.getByLabel(syncText.examDate).fill('2027-06-05');
+  await page.getByLabel(syncText.examDate).blur();
+}
 /** The learner's taps, counted. */
 function taps() {
   let count = 0;
@@ -228,7 +234,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await button(page, syncText.chooseFolder).click();
     await expect(heading(page, trainerText.area)).toBeFocused();
     await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toContainText(goalsText.waiting);
-    await expect(asks(page), 'the goals may be on their way').toHaveCount(0);
+    await expect(asks(page), 'what is not there yet keeps nothing from being chosen here').toBeVisible();
     await expectNoHorizontalOverflow(page);
     await shot(name('waiting'), 'viewport');
     await button(page, goalsText.waitingFolder).click();
@@ -252,10 +258,31 @@ test('while the first page waits for the folder, what arrives turns it into Star
   await elsewhere(page).click();
   await button(page, syncText.chooseFolder).click();
   await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toBeVisible();
+  await typeDate(page);
   await page.evaluate(([path, text]) => { window.native!.shared.set(path, text); }, folderOf(LAPTOP));
   await page.clock.fastForward(MINUTE);
   await expect(button(page, 'Start 10 minutes: 1 due')).toBeVisible();
   await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toHaveCount(0);
+  await way(page, trainerText.settings).click();
+  await expect(page.getByLabel(syncText.examDate)).toHaveValue('2027-03-13');
+  expect(await own(page, 'prefs'), 'the goals that arrived win over the date typed here').toEqual([]);
+});
+
+test('a date typed on the first page is kept when the folder then holds nothing', async ({ page, appUrl, shot }) => {
+  await first(page, appUrl, 'phone');
+  await typeDate(page);
+  await elsewhere(page).click();
+  await button(page, syncText.chooseFolder).click();
+  await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toBeVisible();
+  await expect(page.getByLabel(syncText.examDate)).toHaveValue('2027-06-05');
+  expect(await own(page, 'prefs')).toEqual([]);
+  await shot('waiting-with-a-date-412x915', 'viewport');
+  await start(page).click();
+  await expect(question(page, 1)).toBeFocused();
+  expect((await own(page, 'prefs')).map(({ programs, minutes, stars }) => ({ programs, minutes, stars }))).toEqual([{ programs: { 'sat-rw': { exam: '2027-06-05' } } }]);
+  await page.goBack();
+  await way(page, trainerText.settings).click();
+  await expect(page.getByLabel(syncText.examDate)).toHaveValue('2027-06-05');
 });
 
 for (const size of [PHONE_SIZE, [360, 800], DESK_SIZE] as const) {
@@ -375,6 +402,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await row.click();
     const dialog = page.getByRole('dialog', { name: fill(goalsText.resetAsk, { skill: 'Central Ideas and Details' }) });
     await expect(dialog).toContainText(/\d answers will stop counting\. The skill becomes new\./);
+    await expect(dialog.getByRole('button', { name: goalsText.resetNo, exact: true }).last()).toBeFocused();
     await shot(name('reset-ask'), 'viewport');
     await dialog.getByRole('button', { name: goalsText.resetNo, exact: true }).last().click();
     await expect(dialog).toHaveCount(0);
@@ -386,11 +414,14 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await dialog.getByRole('button', { name: goalsText.resetYes, exact: true }).click();
     await expect(notice(page)).toContainText(goalsText.resetFailed);
     await shot(name('reset-failed'), 'viewport');
+    await button(page, trainerText.tryAgain).click();
+    await expect(notice(page)).toContainText(goalsText.resetFailed);
     await page.evaluate(() => window.native!.fail('append', null));
     await button(page, trainerText.tryAgain).click();
     await expect(row).toHaveCount(0);
     await expect(page.getByText(/no longer counts?\.$/)).toBeVisible();
     await expect(heading(page, goalsText.reset)).toBeFocused();
+    expect(await own(page, 'reset'), 'tried three times, written once').toHaveLength(1);
 
     await button(page, goalsText.resetAll).or(page.locator('.TrainerPage__body', { hasText: goalsText.resetNone })).first().waitFor();
     if (await button(page, goalsText.resetAll).count()) {
@@ -458,6 +489,7 @@ test('finished mock exams are used once, on the desktop, and stay as they are', 
   await page.evaluate(() => window.native!.fail('append', null));
   await button(page, trainerText.tryAgain).click();
   await expect(page.getByText(goalsText.mocksDone)).toBeVisible();
+  await expect(heading(page, goalsText.mocks)).toBeFocused();
   await expect(button(page, goalsText.mocksUse)).toHaveCount(0);
   await expect(list.filter({ hasText: new RegExp(`${goalsText.mocksUsed}$`) })).toHaveCount(2);
   await shot('mocks-used-412x915', 'viewport');
@@ -499,3 +531,76 @@ test('finished mock exams are not offered on the phone, nor for a program withou
   await expect(setting(page, goalsText.placement)).toBeVisible();
   await expect(setting(page, goalsText.mocks)).toHaveCount(0);
 });
+
+test('works at 200% zoom, with forced colours and with reduced motion', async ({ page, appUrl, shot }) => {
+  test.setTimeout(90_000);
+  await first(page, appUrl, 'phone');
+  await start(page).click();
+  await answer(page, false);
+  await page.goBack();
+  const pages = async (label: string) => {
+    await way(page, trainerText.settings).click();
+    for (const name of [goalsText.stars, goalsText.placement, goalsText.reset]) {
+      await setting(page, name).click();
+      await expect(heading(page, name)).toBeFocused();
+      await expectNoHorizontalOverflow(page);
+      await shot(`${label}-${name.split(' ')[0].toLowerCase()}`, 'viewport');
+      if (name !== goalsText.reset) await page.goBack();
+    }
+    await button(page, goalsText.resetAll).click();
+    const dialog = page.getByRole('dialog'), keep = dialog.getByRole('button', { name: goalsText.resetNo, exact: true }).last();
+    await expect(keep).toBeFocused();
+    await expect(dialog.getByRole('heading')).toBeInViewport({ ratio: 1 });
+    await shot(`${label}-ask`, 'viewport');
+    for (const target of [dialog.getByRole('button', { name: goalsText.resetYes, exact: true }), keep]) {
+      await target.scrollIntoViewIfNeeded();
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    await keep.click();
+    await way(page, trainerText.start).click();
+  };
+  for (const [width, height, name] of [[480, 270, '960x540'], [720, 450, '1440x900'], [320, 458, '640x916']] as const) {
+    await page.setViewportSize({ width, height });
+    await pages(`zoom-200-${name}`);
+  }
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: PHONE_SIZE[0], height: PHONE_SIZE[1] });
+  await pages('forced-colours');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('the first page works at 200% zoom, with forced colours and with reduced motion', async ({ page, appUrl, shot }) => {
+  await first(page, appUrl, 'phone');
+  await typeDate(page);
+  const field = page.getByLabel(syncText.examDate), remove = asks(page).getByRole('button', { name: new RegExp(`^${syncText.removeDate}`) });
+  for (const [width, height, name] of [[480, 270, '960x540'], [720, 450, '1440x900'], [320, 458, '640x916']] as const) {
+    await page.setViewportSize({ width, height });
+    await expectNoHorizontalOverflow(page);
+    for (const target of [start(page), placement(page), elsewhere(page), field, remove]) {
+      await target.scrollIntoViewIfNeeded();
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    const [a, b] = [(await field.boundingBox())!, (await remove.boundingBox())!];
+    expect(Math.abs(a.y + a.height / 2 - b.y - b.height / 2), 'beside its field').toBeLessThan(2);
+    await shot(`zoom-200-welcome-${name}`, 'viewport');
+  }
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: PHONE_SIZE[0], height: PHONE_SIZE[1] });
+  await expectNoHorizontalOverflow(page);
+  await shot('forced-colours-welcome', 'viewport');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+for (const size of [PHONE_SIZE, DESK_SIZE] as const) {
+  test(`the first page of the release asks which of its programs are wanted: ${size.join('x')}`, async ({ page, appUrl, shot }) => {
+    const both = releaseBank();
+    await first(page, appUrl, 'phone', { size, release: false });
+    await serveBank(page, both);
+    await open(page, appUrl, 'phone');
+    await expect(asks(page).getByRole('switch', { checked: true })).toHaveCount(2);
+    await expect(asks(page)).toContainText(syncText.programsAsk);
+    await shot(`welcome-release-${size.join('x')}`, 'viewport');
+    await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
+    await shot(`welcome-release-${size.join('x')}-end`, 'viewport');
+  });
+}

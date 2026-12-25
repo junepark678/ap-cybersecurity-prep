@@ -91,7 +91,9 @@ async function finishedAttempts() {
   return { stored, refuse, requested, mocks, open };
 }
 
-const device = (dev: number, clock: () => number): Promise<DeviceLog> => openEventLog(fakePrivateStore(), clock, bytes => dev.toString(16).padStart(bytes * 2, '0'), async () => ({ name: 'Test', platform: 'web', app: '0', tz: 'UTC' }));
+let made = 0;
+/** Each random value is another one, and starts with the number of the device. */
+const device = (dev: number, clock: () => number): Promise<DeviceLog> => openEventLog(fakePrivateStore(), clock, bytes => dev.toString(16) + (made++).toString(16).padStart(bytes * 2 - 1, '0'), async () => ({ name: 'Test', platform: 'web', app: '0', tz: 'UTC' }));
 /** What the page does when it is asked to use the mock exams. */
 async function use(mocks: FinishedMocks, log: DeviceLog, programs = ALL): Promise<number> {
   const { mocks: found } = await mocks.read(index, programs);
@@ -184,6 +186,17 @@ it('changes nothing the second time, nor when a second device used the same mock
   expect(strengths(one)).toEqual(once);
   expect(strengths(other)).toEqual(once);
   expect(usedMocks(one.lines())).toEqual(new Set(['mock-one', 'ab'.repeat(16)]));
+});
+
+it('stays used after a reset: using it again writes nothing, and it counts no more', async () => {
+  const { mocks } = await finishedAttempts();
+  const log = await device(1, () => 1_800_000_000_000);
+  await use(mocks, log);
+  await log.append({ type: 'reset', scope: 'all', upto: { [log.dev]: log.stored().length } });
+  const lines = log.stored().length;
+  expect(await use(mocks, log)).toBe(0);
+  expect(log.stored()).toHaveLength(lines);
+  expect(strengths(log).filter(([, n]) => n !== 0)).toEqual([]);
 });
 
 it('counts an attempt it cannot read, and still gives the others', async () => {
