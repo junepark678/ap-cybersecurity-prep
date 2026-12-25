@@ -71,8 +71,8 @@ def _four(rng: Random, stem, cases: list, question: str, trap: str) -> Draft:
     at = rng.randrange(4)
     shown, key = cases[at]
     wrong = [
-        (answer, "Put this one in: the two sides differ.", trap)
-        for n, (_, answer) in enumerate(cases)
+        (answer, rf"That one goes with \({other}\), not with what is given here.", trap)
+        for n, (other, answer) in enumerate(cases)
         if n != at
     ]
     blocks = stem(shown, question)
@@ -149,17 +149,18 @@ def _relation(rng: Random) -> Draft:
 
 
 def _second_order(rng: Random) -> Draft:
+    """All four options have the same value at 0, so the slope there and the equation decide."""
     k, a = rng.choice((2, 3, 4, 5)), rng.randint(2, 7)
     turn = k * k
 
-    def shown(sign: str, start: int, slope: int) -> str:
-        return rf"y'' {sign} {turn}y = 0, \quad y(0) = {start}, \quad y'(0) = {slope}"
+    def shown(sign: str, slope: int) -> str:
+        return rf"y'' {sign} {turn}y = 0, \quad y(0) = {a}, \quad y'(0) = {slope}"
 
     cases = [
-        (shown("+", 0, a * k), rf"y = {a}\sin {k}x"),
-        (shown("+", a, 0), rf"y = {a}\cos {k}x"),
-        (shown("-", a, a * k), f"y = {a}{_exp(k)}"),
-        (shown("-", a, -a * k), f"y = {a}{_exp(-k)}"),
+        (shown("+", 0), rf"y = {a}\cos {k}x"),
+        (shown("+", a * k), rf"y = {a}\cos {k}x + {a}\sin {k}x"),
+        (shown("-", a * k), f"y = {a}{_exp(k)}"),
+        (shown("-", -a * k), f"y = {a}{_exp(-k)}"),
     ]
     return _four(rng, _equation_first, cases, CONDITIONS, FACTOR)
 

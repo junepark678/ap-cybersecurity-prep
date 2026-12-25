@@ -58,18 +58,22 @@ def _ratio(value: Fraction) -> str:
 
 
 def _four(rng: Random, cases: list, why: str, trap: str, note: str) -> Draft:
-    """``cases`` holds four (stem blocks, answer): one stem is shown, and the other three answers
-    are the wrong options."""
+    """``cases`` holds four (stem blocks, answer, what the answer fits): one stem is shown, and
+    the other three answers are the wrong options."""
     at = rng.randrange(4)
-    stem, key = cases[at]
-    wrong = [(answer, why, trap) for n, (_, answer) in enumerate(cases) if n != at]
+    stem, key, _ = cases[at]
+    wrong = [
+        (answer, f"That fits {fits}. {why}", trap)
+        for n, (_, answer, fits) in enumerate(cases)
+        if n != at
+    ]
     return options(
         stem,
         key,
         wrong,
         note,
         [paragraph(note), math(key, display=True)],
-        identity=f"{plain_text(stem)} {sorted(answer for _, answer in cases)}",
+        identity=f"{plain_text(stem)} {sorted(case[1] for case in cases)}",
     )
 
 
@@ -100,7 +104,11 @@ def _cells(start: int, end: int, span: int, question: str) -> list:
 def _rate_from(rng: Random) -> Draft:
     span, pairs = _two_values(rng)
     cases = [
-        (_cells(a, b, span, K_ASKED), rf"\frac{{\ln {_ratio(Fraction(b, a))}}}{{{span}}}")
+        (
+            _cells(a, b, span, K_ASKED),
+            rf"\frac{{\ln {_ratio(Fraction(b, a))}}}{{{span}}}",
+            f"{a} cells at the start and {b} later",
+        )
         for a, b in pairs
     ]
     note = "From N = N(0) e^(kt), k is the natural log of the later value over the first, per hour."
@@ -113,6 +121,7 @@ def _formula_from(rng: Random) -> Draft:
         (
             _cells(a, b, span, FORMULA_ASKED),
             rf"{a}\left({_plain(Fraction(b, a))}\right)^{{t/{span}}}",
+            f"{a} cells at the start and {b} later",
         )
         for a, b in pairs
     ]
@@ -146,7 +155,8 @@ def _time_to(rng: Random) -> Draft:
                 ),
                 paragraph(TIME_ASKED % (start * times)),
             ]
-            cases.append((stem, rf"\frac{{\ln {times}}}{{{_hundredth(pace)}}}"))
+            fits = f"a rate of {_hundredth(pace)} and a target of {start * times}"
+            cases.append((stem, rf"\frac{{\ln {times}}}{{{_hundredth(pace)}}}", fits))
     note = "Solve y(0) e^(kt) = the target: divide by the start, take the log, divide by k."
     return _four(rng, cases, "Divide the target by the start, then by the rate.", SCALE, note)
 
@@ -175,7 +185,8 @@ def _left_after(rng: Random) -> Draft:
                 paragraph(rf"A radioactive sample of {mass} mg has a half-life of {half} days."),
                 paragraph(LEFT_ASKED % days),
             ]
-            cases.append((stem, rf"{mass}\left(\frac{{1}}{{2}}\right)^{{{_power(days, half)}}}"))
+            answer = rf"{mass}\left(\frac{{1}}{{2}}\right)^{{{_power(days, half)}}}"
+            cases.append((stem, answer, f"a half-life of {half} days and a wait of {days} days"))
     note = "The mass is halved once for every half-life that fits into the time."
     return _four(rng, cases, "Count the half-lives: the time over the half-life.", SCALE, note)
 
@@ -203,7 +214,8 @@ def _cooling(rng: Random) -> Draft:
                 paragraph(COOL_ASKED % target),
             ]
             answer = rf"\frac{{{span}\ln {_ratio(last)}}}{{\ln {_ratio(first)}}}"
-            cases.append((stem, answer))
+            fits = f"surroundings at {around} degrees and a reading of {target}"
+            cases.append((stem, answer, fits))
     note = "The difference from the surroundings, not the temperature, decays exponentially."
     return _four(rng, cases, "Work with the differences from the surroundings.", LEVEL, note)
 
@@ -226,7 +238,8 @@ def _levels_off(rng: Random) -> Draft:
                 ),
                 paragraph(MODEL_ASKED),
             ]
-            cases.append((stem, rf"{level} {joint} {abs(gap)}e^{{{exponent}}}"))
+            fits = rf"\(\frac{{dy}}{{dt}} = {_hundredth(k)}\left({change}\right)\) from {start}"
+            cases.append((stem, rf"{level} {joint} {abs(gap)}e^{{{exponent}}}", fits))
     note = "The distance from the level is exponential: it shrinks or grows as the sign says."
     return _four(rng, cases, "Check the value at 0 and which way it moves.", LEVEL, note)
 
@@ -258,7 +271,7 @@ def _halved(rng: Random) -> Draft:
     left = rng.choice((3, 5, 7, 9, 11, 13, 15, 25))
     mass = left * 2**n
     wrong = [
-        (Fraction(mass, 2 * n), "Halve once for every half-life, one after another.", LINEAR),
+        (Fraction(mass, 2 * n), "Halving n times divides by 2 to the n, not by 2n.", LINEAR),
         (Fraction(mass, n), "The amount is halved again and again, not shared out.", LINEAR),
         (left * 2, "Count the half-lives in the time once more.", SCALE),
         (mass - left, "This is what has decayed.", RATIO),
@@ -315,18 +328,19 @@ def _two_on(rng: Random, periods: int) -> Draft:
         raise Reject("a whole second value")
     key = start * ratio**periods
     step = then - start
+    early = (
+        (then, "This is the value after one span only.", SCALE)
+        if periods == 2
+        else (then * ratio, "This is the value after two spans, not three.", SCALE)
+    )
     wrong = [
         (
             start + periods * step,
             "Equal times multiply by the same factor, they do not add the same amount.",
             LINEAR,
         ),
-        (
-            then * ratio ** (periods - 2) if periods > 2 else then + then - start // 2,
-            "Count the periods from the start.",
-            SCALE,
-        ),
-        (then * periods, "The factor is applied once per period.", RATIO),
+        early,
+        (then * periods, "Multiply by the ratio once for each span.", RATIO),
     ]
     return _typed(
         rf"A quantity changes at a rate proportional to its size. It is {start} at \(t = 0\) "
@@ -335,7 +349,7 @@ def _two_on(rng: Random, periods: int) -> Draft:
         key,
         wrong,
         "Each span of the same length multiplies by the same ratio.",
-        rf"{start} \cdot \left({_plain(ratio)}\right)^{{{periods}}} = {key}",
+        rf"{start} \cdot \left({_plain(ratio)}\right)^{{{periods}}} = {float(key):g}",
     )
 
 
@@ -407,7 +421,8 @@ def _toward(rng: Random) -> Draft:
         key,
         wrong,
         "The distance from the level is multiplied by the same factor in each span.",
-        rf"{level} + \left({gap}\right) \cdot \left({_plain(ratio)}\right)^{{2}} = {key}",
+        rf"{level} {'+' if gap > 0 else '-'} {abs(gap)} \cdot "
+        rf"\left({_plain(ratio)}\right)^{{2}} = {key}",
     )
 
 

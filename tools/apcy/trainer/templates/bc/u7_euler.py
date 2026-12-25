@@ -339,19 +339,20 @@ def _side_question(rising: bool, below: bool, start: int, end: int) -> str:
     )
 
 
+def _behaviour_of(rising: bool, below: bool) -> str:
+    """What Euler's values do for the equation of one pair."""
+    sign, way = ("positive", "rise") if rising else ("negative", "fall")
+    bend, side = ("up", "below") if below else ("down", "above")
+    return (
+        f"Here the slope is {sign} and the solution is concave {bend}, so the values {way} and "
+        f"stay {side} it."
+    )
+
+
 def _which(rng: Random, forms: dict, start: int, end: int) -> Draft:
     """``forms`` holds the equation for each pair (rising, below the solution)."""
     asked = rng.choice(SIDES)
-    wrong = [
-        (
-            tex,
-            "Check the sign of the slope for the direction, and of the second derivative "
-            "for the side: concave up puts the values below.",
-            CONCAVE,
-        )
-        for side, tex in forms.items()
-        if side != asked
-    ]
+    wrong = [(tex, _behaviour_of(*side), CONCAVE) for side, tex in forms.items() if side != asked]
     words = (
         "The values rise where the slope is positive. They lie below a curve that is concave up "
         "and above one that is concave down."
@@ -389,8 +390,8 @@ def _which_y(rng: Random) -> Draft:
     forms = {
         (True, True): _ode(f"{lead}y"),
         (False, True): _ode(f"-{lead}y"),
-        (True, False): _ode(rf"{lead}\left({top} - y\right)"),
-        (False, False): _ode(rf"{lead}\left(y - {top}\right)"),
+        (True, False): _ode(rf"{lead}\left({top} - y\right)" if lead else f"{top} - y"),
+        (False, False): _ode(rf"{lead}\left(y - {top}\right)" if lead else f"y - {top}"),
     }
     return _which(rng, forms, start, end)
 

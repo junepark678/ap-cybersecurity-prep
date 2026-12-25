@@ -132,24 +132,24 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For all constants \(A\) and \(B\), \(y = A\cos 2x + B\sin 2x\) satisfies \(y'' + 4y = 0\). One solution has \(y(0) = 3\) and \(y'(0) = 8\).
+    text: For all constants \(A\) and \(B\), \(y = A\cos 2x + B\sin 2x\) satisfies \(y'' + 4y = 0\). One solution has \(y(0) = 3\) and \(y'(0) = 10\).
   - type: paragraph
     text: What is \(B\) for that solution?
   answer:
     kind: numeric
     accept:
-    - '4'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '8', trap: lost-factor, feedback: 'The derivative of \(\sin 2x\) is \(2\cos 2x\), so \(y''(0) = 2B\).'}
-    - {value: '16', trap: lost-factor, feedback: This multiplies by 2 where it should divide.}
+    - {value: '10', trap: lost-factor, feedback: 'The derivative of \(\sin 2x\) is \(2\cos 2x\), so \(y''(0) = 2B\).'}
+    - {value: '20', trap: lost-factor, feedback: This multiplies by 2 where it should divide.}
     - {value: '3', trap: constant-role, feedback: 'This is \(A\), from \(y(0)\).'}
   explanation:
   - type: math-display
     tex: y'(x) = -2A\sin 2x + 2B\cos 2x
   - type: paragraph
-    text: At 0 this is \(2B = 8\), so \(B = 4\).
+    text: At 0 this is \(2B = 10\), so \(B = 5\).
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u7_model_verify:s06'}

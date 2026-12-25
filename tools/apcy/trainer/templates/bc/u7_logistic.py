@@ -133,8 +133,8 @@ def _capacity(rng: Random) -> Draft:
     wrong = [
         (Fraction(size, 2), "This is where growth is fastest. Growth stops at twice that.", HALF),
         (
-            rate * size,
-            "Divide the coefficient of P by that of the square, not the other way.",
+            Fraction(1, size),
+            "This is b over a. The right side is zero where P is a over b.",
             CAPACITY,
         ),
         (rate / size, "This is a coefficient. Set the whole right side to zero.", CAPACITY),
@@ -194,7 +194,7 @@ def _greatest(rng: Random) -> Draft:
     wrong = [
         (Fraction(size, 2), "This is the size at which growth is fastest, not the rate.", HALF),
         (rate * size / 2, "At half the capacity the second factor is one half too.", HALF),
-        (rate, "Put P = half the capacity into the whole right side.", CAPACITY),
+        (rate, "This is a coefficient. Put half the capacity into the whole right side.", CAPACITY),
         (size, "This is the capacity, where the rate is zero.", CAPACITY),
     ]
     return _typed(
@@ -273,8 +273,7 @@ def _from_rate(rng: Random) -> Draft:
         (Fraction(pace), "The rate changes with the size of the population.", HALF),
         (
             pace * there / here * size,
-            "The constant here belongs to the form with the capacity "
-            "inside the bracket with P, not under it.",
+            "This finds k for P(1 - P/M) and then uses it with P(M - P). Keep to one form.",
             CAPACITY,
         ),
     ]
@@ -416,17 +415,18 @@ def _which_start(rng: Random) -> Draft:
         Fraction(size),
     ]
     asked = rng.randrange(4)
-    why = (
-        r"The rate is positive and still rising only below half the capacity.",
-        r"The rate is positive and falling between half the capacity and the capacity.",
-        "Above the capacity the rate is negative.",
-        "The rate is zero at the capacity.",
-    )[asked]
+    happens = (
+        "Below half the capacity the population rises, and its rate is still growing.",
+        "Between half the capacity and the capacity it rises, but its rate is falling.",
+        "Above the capacity the population falls.",
+        "At the capacity the rate is zero, so the population stays.",
+    )
     wrong = [
-        (_dec(value), why, REGION if asked != 3 else CAPACITY)
+        (_dec(value), happens[n], CAPACITY if n == 3 else REGION)
         for n, value in enumerate(values)
         if n != asked
     ]
+    why = happens[asked]
     key = _dec(values[asked])
     return options(
         [math(tex, display=True), paragraph(STARTS[asked])],
@@ -454,8 +454,18 @@ def _four_asked(rng: Random) -> Draft:
         "The greatest rate is the right side at half the capacity.",
         "Divide by P and let P go to 0.",
     )
+    names = (
+        "the capacity, the limit of P",
+        "the size at which growth is fastest",
+        "the greatest rate of growth",
+        "the relative rate when P is small",
+    )
     traps = (CAPACITY, HALF, HALF, CAPACITY)
-    wrong = [(_dec(value), why[asked], traps[n]) for n, value in enumerate(values) if n != asked]
+    wrong = [
+        (_dec(value), f"This is {names[n]}. {why[asked]}", traps[n])
+        for n, value in enumerate(values)
+        if n != asked
+    ]
     key = _dec(values[asked])
     return options(
         [math(tex, display=True), paragraph(FOUR[asked])],

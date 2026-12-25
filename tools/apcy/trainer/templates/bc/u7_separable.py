@@ -126,7 +126,7 @@ def _multiple_of_y(rng: Random) -> Draft:
     key, wrong = two_by_two(
         form,
         (b, -b, f"At x = 0 the formula must give {b}, sign included.", SIGN),
-        (k, turned, f"ln of y grows at the rate {mathwrite.number(k)}.", SEPARATE),
+        (k, turned, rf"ln of y grows at the rate \({mathwrite.number(k)}\).", SEPARATE),
     )
     stem = _given(scaled(k, "y"), b)
     return _finish(stem, key, wrong, "Separate: dy over y = k dx.")
