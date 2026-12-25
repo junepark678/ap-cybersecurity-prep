@@ -7,7 +7,7 @@ items:
     est_seconds: 40
     tags: {lo: ["5.2.D"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A bike shop’s rule: a file of pay rates may be read and changed by its owner, and by no one else."}
+      - {type: paragraph, text: "The rule at a bike shop: a file of pay rates may be read and changed by its owner, and by no one else."}
       - type: code
         text: |-
           -rw-rw---- 1 vocampo shop q1.csv
@@ -50,9 +50,9 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.C"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A veterinary clinic’s vet tech role includes opening patient charts, and its records system turns away phones that have missed their updates. Two vet techs try to open one chart from their phones. One is refused."}
+      - {type: paragraph, text: "Two vet techs try to open one patient chart from their phones, and one is refused. Their role includes opening charts, and the clinic’s records system turns away phones that have missed updates."}
     stem:
-      - {type: paragraph, text: "Which access control model accounts for the refusal?"}
+      - {type: paragraph, text: "What kind of access control explains the refusal?"}
     answer:
       kind: choice
       order: shuffle
@@ -87,7 +87,7 @@ items:
     est_seconds: 70
     tags: {lo: ["5.2.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A dental office’s web application security policy sets repair deadlines, counted from the assessment:"}
+      - {type: paragraph, text: "Repair deadlines in a dental office’s web application security policy, counted from the assessment:"}
       - type: list
         style: unordered
         items:
@@ -211,7 +211,7 @@ items:
       - {type: paragraph, text: "A newspaper photographer says:"}
       - {type: paragraph, text: "“I gave the new intern access to my photo folder myself. I can take it back whenever I like, without asking anyone.”"}
     stem:
-      - {type: paragraph, text: "Which access control model is the photographer describing?"}
+      - {type: paragraph, text: "What model is the photographer describing?"}
     answer:
       kind: choice
       order: shuffle
@@ -248,7 +248,7 @@ items:
     passage:
       - {type: paragraph, text: "At a ski resort, everyone in one job needs the same files. In January a ticket seller moves to the café. The manager wants one change that gives the new files and takes away the old ones."}
     stem:
-      - {type: paragraph, text: "Which setup does that?"}
+      - {type: paragraph, text: "How should access be set up?"}
     answer:
       kind: choice
       order: shuffle
@@ -287,7 +287,7 @@ items:
           -rwxrwx--- 1 vocampo crew tool
       - {type: paragraph, text: "The group crew is to lose the right to change either file. Everything else is to stay as it is."}
     stem:
-      - {type: paragraph, text: "Which single command does that?"}
+      - {type: paragraph, text: "What single command does that?"}
     answer:
       kind: choice
       order: shuffle
@@ -335,7 +335,7 @@ items:
           other::---
       - {type: paragraph, text: "cbrandt is in curators, and rtanabe is in helpers."}
     stem:
-      - {type: paragraph, text: "Which of these accounts can save a change to catalog?"}
+      - {type: paragraph, text: "Who can save a change to catalog?"}
     answer:
       kind: choice
       order: shuffle
@@ -370,7 +370,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.C"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "An archive follows Bell-LaPadula. Its levels, low to high, are Public, Internal and Restricted. Four requests arrive:"}
+      - {type: paragraph, text: "Under Bell-LaPadula, an archive’s levels run from Public up through Internal to Restricted. Four requests arrive:"}
       - type: list
         style: ordered
         items:
@@ -379,7 +379,7 @@ items:
           - "A Public volunteer asks to add a tip to a Restricted file"
           - "A Restricted analyst asks to save notes in an Internal file"
     stem:
-      - {type: paragraph, text: "Which request does the model allow?"}
+      - {type: paragraph, text: "What does the model let through?"}
     answer:
       kind: choice
       order: fixed

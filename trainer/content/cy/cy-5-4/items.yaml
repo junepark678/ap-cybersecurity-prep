@@ -79,7 +79,7 @@ items:
     est_seconds: 70
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A rowing club’s secretary ran these commands so that members could send encrypted forms. Later, a volunteer put one file on the club’s public website by mistake."}
+      - {type: paragraph, text: "So that members could send encrypted forms, a rowing club’s secretary ran these commands. Later, a volunteer put one file on the club’s public website by mistake."}
       - type: code
         text: |-
           openssl genrsa -out north.pem 2048
@@ -168,7 +168,7 @@ items:
             -inkey desk.pem -in wrapped -out plain
       - {type: paragraph, text: "A supplier made this key pair. A pharmacist has share.pem and a note to send to that supplier."}
     stem:
-      - {type: paragraph, text: "Which line does the pharmacist run?"}
+      - {type: paragraph, text: "What does the pharmacist run?"}
     answer:
       kind: choice
       order: fixed
@@ -203,7 +203,7 @@ items:
     est_seconds: 40
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A policy raises the minimum size for RSA keys from 2048 to 3072 bits. No key has leaked and no file has been stolen."}
+      - {type: paragraph, text: "From next year, a policy raises the minimum size for RSA keys from 2048 to 3072 bits. No key has leaked and no file has been stolen."}
     stem:
       - {type: paragraph, text: "What usually drives a change like this?"}
     answer:
@@ -310,7 +310,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A research lab’s 40-bit test key takes a guessing program 1 day on average. The next test uses a 50-bit key, and a computer that tries keys 4 times as fast."}
+      - {type: paragraph, text: "On average a guessing program needs 1 day for a research lab’s 40-bit test key. The next test uses a 50-bit key, and a computer that tries keys 4 times as fast."}
     stem:
       - {type: paragraph, text: "About how long will the average search take now?"}
     answer:

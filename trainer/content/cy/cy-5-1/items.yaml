@@ -49,7 +49,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A shop’s website has two problems:"}
+      - {type: paragraph, text: "Two problems are open on a shop’s website:"}
       - type: list
         style: ordered
         items:
@@ -57,7 +57,7 @@ items:
           - "A script runs for anyone who opens one kettle’s reviews, however they get to the page."
       - {type: paragraph, text: "A technician has an hour to delete harmful saved entries from the shop’s database. The page code will be fixed next week."}
     stem:
-      - {type: paragraph, text: "Which script stops running once those entries are gone?"}
+      - {type: paragraph, text: "What stops running once those entries are gone?"}
     answer:
       kind: choice
       order: shuffle
@@ -91,7 +91,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.C"], code: "1.D"}
     passage:
-      - {type: paragraph, text: "A dance school’s public sign-up page passes typed text into database commands, and outsiders probe the page daily. A volunteer writes up the finding:"}
+      - {type: paragraph, text: "Text typed into a dance school’s public sign-up page goes into database commands, and outsiders probe the page daily. A volunteer writes up the finding:"}
       - type: list
         style: ordered
         items:
@@ -132,7 +132,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.1.B"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A parking garage’s payment site takes a license plate and handles it in this order:"}
+      - {type: paragraph, text: "Each license plate typed at a parking garage’s payment site is handled in this order:"}
       - type: list
         style: ordered
         items:
@@ -185,7 +185,7 @@ items:
           - "Intern, looks up last year’s tax returns: can edit them"
           - "Bookkeeper, handles five clients: can delete any client’s folder"
     stem:
-      - {type: paragraph, text: "Which account has no more access than its job needs?"}
+      - {type: paragraph, text: "Whose access goes no further than the job needs?"}
     answer:
       kind: choice
       order: shuffle
@@ -338,7 +338,7 @@ items:
           - ["staff rota", "none", "change"]
           - ["settings", "read", "change"]
     stem:
-      - {type: paragraph, text: "Which file can the intruder’s code alter?"}
+      - {type: paragraph, text: "What can the intruder’s code alter?"}
     answer:
       kind: choice
       order: shuffle

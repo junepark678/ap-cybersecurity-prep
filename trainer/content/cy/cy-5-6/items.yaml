@@ -7,9 +7,9 @@ items:
     est_seconds: 40
     tags: {lo: ["5.6.D"], code: "3.A"}
     passage:
-      - {type: paragraph, text: "An insurance office has a SHA-256 digest on record for claims.sql and wants today’s value to compare. The computer runs Windows, with PowerShell and no added tools."}
+      - {type: paragraph, text: "On record at an insurance office: a SHA-256 digest of claims.sql. Today’s value is wanted for comparison. The computer runs Windows, with PowerShell and no added tools."}
     stem:
-      - {type: paragraph, text: "Which command gives today’s value?"}
+      - {type: paragraph, text: "What command gives today’s value?"}
     answer:
       kind: choice
       order: shuffle
@@ -77,7 +77,7 @@ items:
     est_seconds: 70
     tags: {lo: ["5.6.E"], code: "3.D"}
     passage:
-      - {type: paragraph, text: "A museum’s server sends visitors pictures from its folder /pics. Status 200 means the file was sent, 403 that it was refused and 404 that it was not found. [omitted] hides the name of a file in another folder."}
+      - {type: paragraph, text: "Pictures on a museum’s site are sent from the folder /pics. Status 200 means the file was sent, 403 that it was refused and 404 that it was not found. [omitted] hides the name of a file in another folder."}
       - type: log
         rows:
           - {n: 1, text: "09:12 GET /pics/vase.jpg 200"}
@@ -204,7 +204,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.B"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "A sports club’s public page lists match times. A wrong time would do little harm if fixed the next day, and retyping takes five minutes. A script already compares the page’s digest each night and emails the secretary about any change."}
+      - {type: paragraph, text: "Match times are listed on a sports club’s public page. A wrong time would do little harm if fixed the next day, and retyping takes five minutes. A script already compares the page’s digest each night and emails the secretary about any change."}
     stem:
       - {type: paragraph, text: "What should the club do about monitoring this page?"}
     answer:
@@ -240,7 +240,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.B"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "A physiotherapy practice must meet two sets of rules. For patient charts, HIPAA: be able to tell which person opened one, and when, and review that record. For card payments, PCI DSS: check the payment program for changes at least weekly."}
+      - {type: paragraph, text: "Two sets of rules bind a physiotherapy practice. For patient charts, HIPAA: be able to tell which person opened one, and when, and review that record. For card payments, PCI DSS: check the payment program for changes at least weekly."}
       - {type: paragraph, text: "Staff open charts through one shared account, desk. Openings are logged with the time and reviewed each Friday. The payment program’s digest is compared nightly."}
     stem:
       - {type: paragraph, text: "Which duty is not being met?"}
@@ -277,7 +277,7 @@ items:
     passage:
       - {type: paragraph, text: "At 02:00 each night a school’s server compares the payroll file’s digest with a stored one. A decoy file raises an alert whenever it is opened, read or written, and copying it reads it. An intruder is on the server at 3 p.m."}
     stem:
-      - {type: paragraph, text: "Which act would neither detector report?"}
+      - {type: paragraph, text: "What could the intruder do that neither detector reports?"}
     answer:
       kind: choice
       order: shuffle
@@ -314,7 +314,7 @@ items:
     passage:
       - {type: paragraph, text: "Each night a script compares every web page’s digest with a list saved in the web folder. The website’s account can write to every file there. A page was altered through the website last week and is still altered, yet no mismatch was reported."}
     stem:
-      - {type: paragraph, text: "Which change would let the check catch this next time?"}
+      - {type: paragraph, text: "How can the check catch this next time?"}
     answer:
       kind: choice
       order: shuffle
@@ -349,7 +349,7 @@ items:
     est_seconds: 40
     tags: {lo: ["5.6.A"], code: "3.A"}
     passage:
-      - {type: paragraph, text: "A gym wants a decoy file that will raise an alert when an intruder goes browsing on its server."}
+      - {type: paragraph, text: "To catch an intruder browsing its server, a gym wants a decoy file that will raise an alert."}
     stem:
       - {type: paragraph, text: "Which file makes the best decoy?"}
     answer:

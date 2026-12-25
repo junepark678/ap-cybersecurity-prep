@@ -7,9 +7,9 @@ items:
     est_seconds: 40
     tags: {lo: ["5.3.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A ticket gate encrypts its radio messages with a key it shares with the box office. It does not wait for a group of data to fill up: each bit is encrypted the moment it is produced."}
+      - {type: paragraph, text: "With a key it shares with the box office, a ticket gate encrypts its radio messages. It does not wait for a group of data to fill up: each bit is encrypted the moment it is produced."}
     stem:
-      - {type: paragraph, text: "Which describes the gate’s cipher?"}
+      - {type: paragraph, text: "What kind of cipher is the gate using?"}
     answer:
       kind: choice
       order: shuffle
@@ -44,9 +44,9 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A real estate office loses a USB drive on a bus. It held one AES-128 encrypted copy of the tenant list. The password is long, random and kept at the office, and the list is still on the office computer."}
+      - {type: paragraph, text: "Lost on a bus: a real estate office’s USB drive. It held one AES-128 encrypted copy of the tenant list. The password is long, random and kept at the office, and the list is still on the office computer."}
     stem:
-      - {type: paragraph, text: "Which security properties of the tenant list have been lost?"}
+      - {type: paragraph, text: "What has the tenant list lost?"}
     answer:
       kind: choice
       order: shuffle
@@ -86,7 +86,7 @@ items:
           openssl enc -aes-128-cbc -e \
             -in box -k Oak4Stone -out jar
     stem:
-      - {type: paragraph, text: "Which two steps get the recipes back from jar?"}
+      - {type: paragraph, text: "What gets the recipes back from jar?"}
     answer:
       kind: choice
       order: shuffle
@@ -164,7 +164,7 @@ items:
     passage:
       - {type: paragraph, text: "A choir keeps its member list in a file named roster. It wants an encrypted copy named roster-aes, with roster left as it is."}
     stem:
-      - {type: paragraph, text: "Which command does that?"}
+      - {type: paragraph, text: "What should the choir type?"}
     answer:
       kind: choice
       order: shuffle
@@ -199,9 +199,9 @@ items:
     est_seconds: 40
     tags: {lo: ["5.3.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A law office encrypts its files with AES-128 and wants the cipher to have a larger keyspace."}
+      - {type: paragraph, text: "“We want a larger keyspace,” says the manager of a law office that encrypts its files with AES-128."}
     stem:
-      - {type: paragraph, text: "Which change gives it one?"}
+      - {type: paragraph, text: "What should the office change?"}
     answer:
       kind: choice
       order: shuffle

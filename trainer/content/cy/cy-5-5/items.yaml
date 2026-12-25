@@ -9,7 +9,7 @@ items:
     passage:
       - {type: paragraph, text: "Before any code is written for a clinic’s booking app, the team lists how each planned feature could be misused and draws the safeguards into the plans."}
     stem:
-      - {type: paragraph, text: "Which approach is the team following?"}
+      - {type: paragraph, text: "What approach is the team following?"}
     answer:
       kind: choice
       order: shuffle
@@ -44,9 +44,9 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A school website lets parents download a newsletter by name. The server starts in its newsletters folder and reads whatever file name the request gives. The office keeps a list of its newsletters."}
+      - {type: paragraph, text: "Parents download newsletters from a school website by name. The server starts in its newsletters folder and reads whatever file name the request gives. The office keeps a list of its newsletters."}
     stem:
-      - {type: paragraph, text: "Which check on the name stops directory traversal?"}
+      - {type: paragraph, text: "What check on the name stops directory traversal?"}
     answer:
       kind: choice
       order: shuffle
@@ -82,7 +82,7 @@ items:
     passage:
       - {type: paragraph, text: "Many shops that use one company’s checkout software are broken into through the same factory password. The company promptly posts a notice: the manual tells owners to change it, so the matter is the owners’ to deal with."}
     stem:
-      - {type: paragraph, text: "Which secure-by-design commitment does the notice turn away from?"}
+      - {type: paragraph, text: "What secure-by-design commitment does the notice turn away from?"}
     answer:
       kind: choice
       order: shuffle
@@ -114,7 +114,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A web shop allows at most 10 of an item. The page’s script checks the quantity, and the server should check it again. A developer sends orders with and without the page:"}
+      - {type: paragraph, text: "At most 10 of an item may be ordered from a web shop. The page’s script checks the quantity, and the server should check it again. A developer sends orders with and without the page:"}
       - type: table
         columns: ["Test", "Sent", "Result"]
         rows:
@@ -160,7 +160,7 @@ items:
     passage:
       - {type: paragraph, text: "A ferry company’s booking program puts each seat note into a database command. It is meant to reject notes that hold control characters."}
     stem:
-      - {type: paragraph, text: "Which note should it reject?"}
+      - {type: paragraph, text: "What should it reject?"}
     answer:
       kind: choice
       order: shuffle
@@ -236,7 +236,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A recipe site’s results page repeats the words a visitor searched for. Someone posts a link whose search words hold a script, and it runs for those who click. Saved reviews have been checked and hold no script."}
+      - {type: paragraph, text: "Whatever a visitor searches for is repeated on a recipe site’s results page. Someone posts a link whose search words hold a script, and it runs for those who click. Saved reviews have been checked and hold no script."}
     stem:
       - {type: paragraph, text: "Which change stops this for links posted later too?"}
     answer:
@@ -273,9 +273,9 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A tester at a payroll app company found that the next update would show users one another’s pay slips. A designer, a developer and the help desk each agreed it was serious. None thought the date was theirs to move, and it shipped on Friday."}
+      - {type: paragraph, text: "“The next update will show users one another’s pay slips,” a tester at a payroll app company warned. A designer, a developer and the help desk each agreed it was serious. None thought the date was theirs to move, and the update shipped on Friday."}
     stem:
-      - {type: paragraph, text: "Which secure-by-design commitment would most likely have changed that?"}
+      - {type: paragraph, text: "What secure-by-design commitment would most likely have changed that?"}
     answer:
       kind: choice
       order: shuffle
@@ -350,7 +350,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A site’s rule: a username has 4 to 8 characters. Its program checks the length, then removes quote marks and semicolons, then saves what is left. A new developer proposes removing first and checking second."}
+      - {type: paragraph, text: "Usernames on a site have 4 to 8 characters. Its program checks the length, then removes quote marks and semicolons, then saves what is left. A new developer proposes removing first and checking second."}
     stem:
       - {type: paragraph, text: "For which typed entry would the swap change what gets saved?"}
     answer:
