@@ -161,7 +161,7 @@ def _x_exp(rng: Random) -> Draft:
 
 
 def _x_wave(rng: Random) -> Draft:
-    k, c = _rate(rng), nonzero(rng, -6, 6)
+    k, c = abs(_rate(rng)), nonzero(rng, -6, 6)  # no test prints sin(-4x)
     name = rng.choice(("sin", "cos"))
     other = "cos" if name == "sin" else "sin"
     lead = -c / k if name == "sin" else c / k
@@ -201,18 +201,26 @@ def _power_ln(rng: Random) -> Draft:
 
 def _inverse(rng: Random) -> Draft:
     """arctan(kx) alone: dv = dx, then a logarithm with its constant."""
-    k = rng.choice((2, 3, 4, 5))
+    k, c = rng.choice((2, 4, 5)), nonzero(rng, -12, 12)
+    key = Fraction(-c, 2 * k)
+    wrong = [
+        (-key, "The integral left after parts is subtracted.", SIGN),
+        (
+            Fraction(-c, 2 * k * k),
+            "The derivative of arctan carries the rate as a chain factor.",
+            FACTOR,
+        ),
+        (
+            Fraction(-c, k),
+            r"The derivative of the inside brings down a 2, which divides too.",
+            FACTOR,
+        ),
+        (Fraction(-c * k, 2), rf"The logarithm's inside has \({k}^{{2}}\), which divides.", FACTOR),
+    ]
     inside = rf"\arctan\left({k}x\right)"
-    log = rf"\ln\left(1 + {k * k}x^{{2}}\right)"
-
-    def build(front: Fraction, fine: bool) -> str:
-        second = front / (2 * k)
-        return _plus(scaled(front, "x" + inside), scaled(-second if fine else second, log))
-
-    off = "Here uv is the integrand's number times x arctan, so the first term keeps that number."
-    c, key, wrong = _three(rng, 2, Fraction(1), build, off)
-    body = f"{_lead(c)}{inside}"
-    return _choose(_integral(body), key, wrong, "Take u = the arctangent and dv = dx.")
+    body = f"{'' if c == 1 else '-' if c == -1 else c}{inside}"
+    form = rf"A x{inside} + B\ln\left(1 + {k * k}x^{{2}}\right)"
+    return _coefficient(_integral(body), form, "B", key, wrong)
 
 
 # -- t1 hard ----------------------------------------------------------------
@@ -237,7 +245,7 @@ def _square_exp(rng: Random) -> Draft:
 
 
 def _square_wave(rng: Random) -> Draft:
-    k, c = _rate(rng), nonzero(rng, -5, 5)
+    k, c = abs(_rate(rng)), nonzero(rng, -5, 5)
     name = rng.choice(("sin", "cos"))
     other = "cos" if name == "sin" else "sin"
     key = (2 if name == "sin" else -2) * c / k**3
@@ -346,6 +354,41 @@ def _other_product(rng: Random) -> Draft:
     return _from_table(rng, True)
 
 
+def _x_derivative(rng: Random) -> Draft:
+    """x f'(x) from the values of f at the ends and the integral of f: one use of the formula."""
+    a, b = _ends(rng)
+    p, q = (nonzero(rng, -6, 7) for _ in range(2))
+    given = nonzero(rng, -15, 18)
+    ends = b * q - a * p
+    key = ends - given
+    stem = [
+        paragraph(
+            rf"The function \(f\) has a continuous derivative, with \(f({a}) = {p}\), "
+            rf"\(f({b}) = {q}\) and \({definite(a, b, 'f(x)')} = {given}\)."
+        ),
+        math(definite(a, b, "x f'(x)"), display=True),
+        paragraph(VALUE),
+    ]
+    wrong = [
+        (ends + given, "The integral of f is subtracted.", SIGN),
+        (given - ends, "The product at the ends comes first.", SIGN),
+        (ends, "The integral of f is still to be subtracted.", SPLIT),
+        (b * q - given, "The value of x f(x) at the lower limit was not subtracted.", SIGN),
+        (q - p, "This is the integral of f' alone: the factor x was dropped.", SPLIT),
+    ]
+    return value_typed(
+        stem,
+        key,
+        wrong,
+        work(
+            "Take u = x and dv = f'(x) dx.",
+            r"\left[x f(x)\right] - \int f(x)\,dx",
+            rf"(({b})({q}) - ({a})({p})) - ({given}) = {key}",
+        ),
+        printed=f"{a} {b} {p} {q} {given}",
+    )
+
+
 def _second_derivative(rng: Random) -> Draft:
     a, b = _ends(rng)
     f0, f1, d0, d1 = (nonzero(rng, -6, 7) for _ in range(4))
@@ -396,7 +439,7 @@ T1 = {
 }
 T2 = {
     "easy": (_exp_value, _wave_value),
-    "medium": (_known_product, _other_product),
+    "medium": (_known_product, _other_product, _x_derivative, _x_derivative),
     "hard": (_second_derivative, _log_value),
 }
 
@@ -475,6 +518,26 @@ def _solve_table(q: Printed) -> mpmath.mpf:
         return pair(bend)[1]
 
 
+def _solve_values(q: Printed) -> mpmath.mpf:
+    """x f'(x), for the quadratic f that has the values and the integral stated."""
+    said = re.fullmatch(
+        r"The function \\\(f\\\) has a continuous derivative, with \\\(f\((-?\d+)\) = (-?\d+)\\\), "
+        r"\\\(f\((-?\d+)\) = (-?\d+)\\\) and \\\(\\int_\{\1\}\^\{\3\} f\(x\)\\,dx = (-?\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    a, p, b, value, given = (mpmath.mpf(n) for n in said.groups())
+    if q.stem[1]["tex"] != rf"\int_{{{said[1]}}}^{{{said[3]}}} x f'(x)\,dx":
+        raise ValueError("an integral this does not know")
+    # f is the line through the two values, bent by a multiple of (x - a)(x - b).
+    bend = ((p + value) * (b - a) / 2 - given) / ((b - a) ** 3 / 6)
+
+    def f(x):
+        line = p + (value - p) * (x - a) / (b - a)
+        return line + bend * (x - a) * (x - b)
+
+    return mpmath.quad(lambda x: x * mpmath.diff(f, x), [a, b])
+
+
 def _solve_coefficient(q: Printed, letter: str) -> Fraction:
     """The integral from 1 to a few points, matched by the printed terms."""
     body = q.stem[0]["tex"].removeprefix(r"\int ").removesuffix(r"\,dx")
@@ -509,6 +572,9 @@ def solve_value(q: Printed):
     if q.stem[0]["type"] == "table":
         with mpmath.workdps(30):
             return mpmath.nint(_solve_table(q) * 10**6) / 10**6
+    if q.stem[0]["type"] == "paragraph":
+        with mpmath.workdps(30):
+            return mpmath.nint(_solve_values(q) * 10**6) / 10**6
     low, high, body = _DEFINITE.fullmatch(q.stem[0]["tex"]).groups()
     expr = mathread.read_expr(body)
     with mpmath.workdps(30):
