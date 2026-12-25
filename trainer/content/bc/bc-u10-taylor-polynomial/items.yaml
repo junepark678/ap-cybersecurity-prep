@@ -1,0 +1,153 @@
+schema_version: 1
+skill: bc-u10-taylor-polynomial
+items:
+  - id: bc-u10-taylor-polynomial-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'This is the third-degree Taylor polynomial for a function \(f\) about \(x = 0\).'
+      - type: math-display
+        tex: 'P(x) = 4 - 3x + 5x^{3}'
+      - type: paragraph
+        text: 'What is \(f''''(0)\)?'
+    answer:
+      kind: numeric
+      accept: ['0']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-3', feedback: 'This is \(f''(0)\), the coefficient of \(x\). The question asks for the second derivative.'}
+        - {value: '10', feedback: 'The term with 5 is the third-degree term. The second-degree term is the one with \(x^{2}\).'}
+        - {value: '30', feedback: 'This is \(f''''''(0)\), which comes from the term with \(x^{3}\).'}
+    explanation:
+      - type: paragraph
+        text: 'The coefficient of \(x^{2}\) is \(\dfrac{f''''(0)}{2!}\). The polynomial has no \(x^{2}\) term, so that coefficient is 0.'
+      - type: math-display
+        tex: 'f''''(0) = 2! \cdot 0 = 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_polynomial:s01'}
+  - id: bc-u10-taylor-polynomial-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/near-one.svg
+        sha256: 605bfa97a1bbb9777cde5c0978b775ce010f5847b38b08444d33ca4e233abb87
+        alt: 'Graph of a function f for x from 0 to 3, through the point (1, 2).'
+        long_description: 'The horizontal axis runs from 0 to 3 and the vertical axis from 0 to 4. The graph of f is one smooth curve. It passes through the points (0, 3.75), (0.5, 2.7), (1, 2), (1.5, 1.6), (2, 1.45) and (3, 1.2). The point (1, 2) is marked.'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'Which of these could be the second-degree Taylor polynomial for \(f\) about \(x = 1\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(2 - (x - 1) + 0.6(x - 1)^{2}\)'}]
+          feedback: 'The curve has height 2 at 1, is falling there and bends upward.'
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: '\(2 - (x - 1) - 0.6(x - 1)^{2}\)'}]
+          feedback: 'A negative squared term belongs to a curve that bends downward. This one bends upward at 1.'
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: '\(2 + (x - 1) + 0.6(x - 1)^{2}\)'}]
+          feedback: 'A positive coefficient of \(x - 1\) belongs to a curve that rises at 1. This one falls.'
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: '\(2 + (x - 1) - 0.6(x - 1)^{2}\)'}]
+          feedback: 'Both signs are wrong: the curve falls at 1 and bends upward there.'
+    explanation:
+      - type: paragraph
+        text: 'The polynomial has the same value, slope and second derivative as \(f\) at 1. The graph gives the value 2, a negative slope and upward concavity.'
+      - type: paragraph
+        text: 'So the constant is 2, the coefficient of \(x - 1\) is negative and the coefficient of \((x - 1)^{2}\) is positive.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u10-taylor-polynomial-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A differentiable function \(y = f(x)\) satisfies this equation, with \(f(0) = 0\).'
+      - type: math-display
+        tex: 'e^{y} + y = x + 1'
+      - type: paragraph
+        text: 'What is the second-degree Taylor polynomial for \(f\) about \(x = 0\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\dfrac{x}{2} - \dfrac{x^{2}}{16}\)'}]
+          feedback: 'Here \(f''(0) = \dfrac{1}{2}\) and \(f''''(0) = -\dfrac{1}{8}\).'
+        - id: b
+          correct: false
+          trap: no-factorial
+          content: [{type: paragraph, text: '\(\dfrac{x}{2} - \dfrac{x^{2}}{8}\)'}]
+          feedback: 'The coefficient of \(x^{2}\) is the second derivative divided by \(2!\).'
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: '\(\dfrac{x}{2} + \dfrac{x^{2}}{16}\)'}]
+          feedback: 'The term \(e^{y}(y'')^{2}\) moves to the other side, which makes \(f''''(0)\) negative.'
+        - id: d
+          correct: false
+          trap: chain-lost
+          content: [{type: paragraph, text: '\(x - \dfrac{x^{2}}{2}\)'}]
+          feedback: 'Both \(e^{y}\) and \(y\) depend on \(x\). The derivative of each one carries \(y''\).'
+    explanation:
+      - type: paragraph
+        text: 'Differentiate the equation once, treating \(y\) as a function of \(x\).'
+      - type: math-display
+        tex: 'e^{y} y'' + y'' = 1'
+      - type: paragraph
+        text: 'At \((0, 0)\) this gives \(2y'' = 1\), so \(f''(0) = \dfrac{1}{2}\). Differentiate again, using the product rule on the first term.'
+      - type: math-display
+        tex: 'e^{y} (y'')^{2} + e^{y} y'''' + y'''' = 0'
+      - type: paragraph
+        text: 'So \(\dfrac{1}{4} + 2f''''(0) = 0\) and \(f''''(0) = -\dfrac{1}{8}\). Half of that is the coefficient of \(x^{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_polynomial:s03'}
+  - id: bc-u10-taylor-polynomial-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is a polynomial of degree 2, with \(f(2) = 1\), \(f''(2) = -3\) and \(f''''(2) = 8\).'
+      - type: paragraph
+        text: 'What is \(f(5)\)?'
+    answer:
+      kind: numeric
+      accept: ['28']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '64', trap: no-factorial, feedback: 'The squared term has coefficient \(\dfrac{8}{2!} = 4\), not 8.'}
+        - {value: '86', trap: wrong-center, feedback: 'The polynomial is built about 2, so the step to 5 is 3, not 5.'}
+        - {value: '-8', feedback: 'This stops after the linear term. A polynomial of degree 2 also has a squared term.'}
+    explanation:
+      - type: paragraph
+        text: 'A polynomial of degree 2 equals its own second-degree Taylor polynomial about any point, so there is no error at all.'
+      - type: math-display
+        tex: 'f(x) = 1 - 3(x - 2) + 4(x - 2)^{2}'
+      - type: math-display
+        tex: 'f(5) = 1 - 9 + 36 = 28'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_polynomial:s04'}
