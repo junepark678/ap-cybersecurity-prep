@@ -1,0 +1,15 @@
+{
+  "why": "The app was killed during an append. On the next start the log ended the fragment with a newline and went on. The fragment is one bad line, its seq is used again, and nothing after it is lost.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 2,
+      "torn": false,
+      "bad": 1,
+      "newer": 0
+    }
+  },
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:3"
+  ]
+}

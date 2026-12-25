@@ -1,0 +1,23 @@
+{
+  "why": "One device, one month, each record type of version 1. The device name shows how a character outside ASCII is written.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 10,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    }
+  },
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:2",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:3",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:4",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:5",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:6",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:7",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:8",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:9",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:10"
+  ]
+}

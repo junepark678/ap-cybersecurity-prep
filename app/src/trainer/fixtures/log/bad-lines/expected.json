@@ -1,0 +1,15 @@
+{
+  "why": "Every other kind of line a reader skips and counts, between two good ones: empty, not an object, a device id that is not 16 hex digits, an answer without its verdict, a raw non-ASCII character, and more than 4096 bytes.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 2,
+      "torn": false,
+      "bad": 6,
+      "newer": 0
+    }
+  },
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:8"
+  ]
+}

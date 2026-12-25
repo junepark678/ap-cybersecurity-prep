@@ -1,0 +1,49 @@
+{
+  "why": "The phone's clock is 400 days fast. Its answers count once and sort last. The laptop goes on stamping from its own clock: a time more than 5 minutes ahead never becomes the base of a new one, and one within 5 minutes does.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 2,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    },
+    "v1/b2b2b2b2b2b2b2b2/2028-01.jsonl": {
+      "lines": 2,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    }
+  },
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:2",
+    "v1/b2b2b2b2b2b2b2b2/2028-01.jsonl:1",
+    "v1/b2b2b2b2b2b2b2b2/2028-01.jsonl:2"
+  ],
+  "stamps": [
+    {
+      "now": 1798163562379,
+      "t": 1798163562379
+    },
+    {
+      "now": 1798163561379,
+      "t": 1798163561380
+    },
+    {
+      "now": 1798163441379,
+      "t": 1798163561380
+    },
+    {
+      "now": 1798163261378,
+      "t": 1798163501380
+    },
+    {
+      "now": 1798163201378,
+      "t": 1798163201378
+    },
+    {
+      "now": 1832723561384,
+      "t": 1832723561384
+    }
+  ]
+}
