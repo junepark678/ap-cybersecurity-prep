@@ -5,6 +5,7 @@ import { expect, recordCspViolations, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { AnswerEvent, TrainerItem } from '../src/trainer/types.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
@@ -159,9 +160,9 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(end).toBeFocused();
 
     await way(page, trainerText.skills).click();
-    // Only programs with questions are offered, and there is no filter for one.
-    await expect(page.locator('.SkillRow')).toHaveCount(10);
-    await expect(page.getByRole('radio')).toHaveCount(0);
+    // Only programs with questions are offered: a row for each of their skills, and a filter for each beside the one for all.
+    await expect(page.locator('.SkillRow')).toHaveCount(new Set([...items.values()].map(({ skill }) => skill)).size);
+    await expect(page.getByRole('radio')).toHaveCount(RELEASE_PROGRAMS.length + 1);
     await keep('06-skills');
     const titles = await page.locator('.SkillRow__title').allTextContents();
     let missed = '';
@@ -187,8 +188,8 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await keep('09-start-after');
 
     await way(page, trainerText.settings).click();
-    await expect(page.getByRole('switch')).toHaveCount(1);
-    await expect(page.getByRole('switch', { name: programNames['sat-rw'] })).toBeChecked();
+    await expect(page.getByRole('switch')).toHaveCount(RELEASE_PROGRAMS.length);
+    for (const program of RELEASE_PROGRAMS) await expect(page.getByRole('switch', { name: programNames[program as keyof typeof programNames] })).toBeChecked();
     await keep('10-settings');
     await page.getByRole('button', { name: new RegExp(`^${syncText.title}`) }).click();
     await expect(page.getByText(native ? syncText.lastPass : syncText.inBrowser)).toBeVisible();
