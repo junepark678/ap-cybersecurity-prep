@@ -34,8 +34,8 @@ function makeRoot(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'src-tauri', 'capabilities'), { recursive: true });
   for (const file of ['package.json', '.node-version']) cpSync(join(appDir, file), join(root, file));
-  for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json']) {
-    cpSync(join(shipped, file), join(root, 'src-tauri', file));
+  for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json', 'build.rs', 'src']) {
+    cpSync(join(shipped, file), join(root, 'src-tauri', file), { recursive: true });
   }
   writeFileSync(join(root, 'src-tauri', 'Cargo.lock'), '# stand-in\n');
   mkdirSync(join(root, 'src', 'text'), { recursive: true });
@@ -87,6 +87,12 @@ const seeds = [
   ['a script before the policy meta tag', (r) => edit(r, 'index.html', (t) => t.replace('<meta http-equiv', '<script src="a.js"></script>\n<meta http-equiv')), 'precedes the policy meta tag'],
   ['a second capability file', (r) => writeFileSync(join(r, 'src-tauri/capabilities/extra.json'), '{"identifier":"extra","windows":["main"],"permissions":[]}'), 'exactly main.json'],
   ['a second permission', (r) => editJson(r, 'src-tauri/capabilities/main.json', (c) => c.permissions.push('core:window:allow-close')), 'permissions must be exactly'],
+  ['a command without its permission', (r) => editJson(r, 'src-tauri/capabilities/main.json', (c) => c.permissions.pop()), 'permissions must be exactly'],
+  ['a command added under src/', (r) => writeFileSync(join(r, 'src-tauri/src/extra.rs'), '#[tauri::command(async)]\npub async fn read_anything() {}\n'), 'defined under src/'],
+  ['a command added to the handler', (r) => edit(r, 'src-tauri/src/trainer/mod.rs', (t) => t.replace('trainer_keep_awake,\n', 'trainer_keep_awake,\n            read_anything,\n')), 'registered with generate_handler!'],
+  ['a command added to build.rs', (r) => edit(r, 'src-tauri/build.rs', (t) => t.replace('"trainer_keep_awake",', '"trainer_keep_awake",\n    "read_anything",')), 'declared in build.rs'],
+  ['a command no longer declared', (r) => edit(r, 'src-tauri/build.rs', (t) => t.replace(/^ *"trainer_folder_pick",\n/m, '')), 'declared in build.rs'],
+  ['an unpinned serde', (r) => edit(r, 'src-tauri/Cargo.toml', (t) => t.replace('"=1.0.230"', '"1"')), 'serde must be pinned'],
   ['an object permission with a scope', (r) => editJson(r, 'src-tauri/capabilities/main.json', (c) => (c.permissions = [{ identifier: 'core:webview:allow-set-webview-zoom', allow: [] }])), 'permissions must be exactly'],
   ['a capability for every window', (r) => editJson(r, 'src-tauri/capabilities/main.json', (c) => (c.windows = ['*'])), 'windows must be exactly'],
   ['a remote capability', (r) => editJson(r, 'src-tauri/capabilities/main.json', (c) => (c.remote = { urls: ['https://example.com'] })), 'unexpected key remote'],

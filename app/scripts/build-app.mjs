@@ -214,9 +214,12 @@ async function writeNotices(dist, release) {
     visited.add(packageFile);
     const packageDir = resolve(packageFile, '..');
     const metadata = JSON.parse(await readFile(packageFile, 'utf8'));
-    const license = typeof metadata.license === 'string' ? metadata.license : '';
+    const declared = typeof metadata.license === 'string' ? metadata.license : '';
+    // A dual-licensed package (@tauri-apps/api) is taken under MIT, whose text it ships as LICENSE-MIT.
+    const elected = declared === 'Apache-2.0 OR MIT';
+    const license = elected ? 'MIT' : declared;
     if (!allowedLicences.has(license)) throw new Error(`Unapproved runtime licence for ${metadata.name}: ${license || 'missing'}`);
-    const licenseFile = (await readdir(packageDir)).find((name) => /^(licen[cs]e|copying)(\.|$)/i.test(name));
+    const licenseFile = (await readdir(packageDir)).find((name) => (elected ? name === 'LICENSE-MIT' : /^(licen[cs]e|copying)(\.|$)/i.test(name)));
     if (!licenseFile) throw new Error(`Missing licence text for ${metadata.name}`);
     notices.push(`\n${metadata.name} ${metadata.version} (${license})\n${'='.repeat(metadata.name.length + String(metadata.version).length + license.length + 5)}\n${await readFile(resolve(packageDir, licenseFile), 'utf8')}`);
     for (const dependency of Object.keys(metadata.dependencies ?? {}).sort()) await collectNotice(dependency, packageFile);

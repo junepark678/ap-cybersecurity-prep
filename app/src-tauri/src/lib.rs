@@ -1,5 +1,6 @@
 // The window and its native hooks (ADR 0002 section 3). Linux has export,
-// print and single-instance; the Android shell (#541) has none of them yet.
+// print, single-instance and the Trainer's commands (ADR 0010 section 3.7);
+// the Android shell (#541) has none of them yet.
 
 #[cfg(target_os = "linux")]
 mod export;
@@ -10,6 +11,8 @@ mod marking_status;
 mod platform;
 #[cfg(target_os = "linux")]
 mod print;
+#[cfg(target_os = "linux")]
+mod trainer;
 
 #[cfg(target_os = "linux")]
 use tauri::Manager;
@@ -33,10 +36,15 @@ pub fn run() {
             let _ = window.set_focus();
         }
     }));
+    #[cfg(target_os = "linux")]
+    let builder = trainer::install(builder);
+    // Tauri keeps only the last invoke handler: the Trainer's stays off Android until #542.
     #[cfg(target_os = "android")]
     let builder = builder.invoke_handler(tauri::generate_handler![shell_info]);
     builder
         .setup(|app| {
+            #[cfg(target_os = "linux")]
+            trainer::clean_up(app.handle());
             // `create: false` in tauri.conf.json: the hooks attach only at build time.
             let config = app
                 .config()

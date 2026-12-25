@@ -67,7 +67,7 @@ const seeds = [
   ['a Firebase dependency', r => edit(r, `${project}/gradle/verification-metadata.xml`, '<components>', '<components><component group="com.google.firebase" name="firebase-common" version="1">'), 'com.google.firebase'],
   ['another overlay key', r => edit(r, 'src-tauri/tauri.android.conf.json', '"productName": "Trainer",', '"productName": "Trainer", "identifier": "dev.example.x",'), 'tauri.android.conf.json: must be exactly'],
   ['an extra stub file', r => put(r, 'scripts/android/stub/exam.js', ''), 'must hold exactly'],
-  ['an undeclared command', r => edit(r, 'src-tauri/build.rs', '&["shell_info"]', '&[]'), 'COMMANDS must declare shell_info'],
+  ['an undeclared command', r => edit(r, 'src-tauri/build.rs', '"shell_info",', ''), 'COMMANDS must declare shell_info'],
   ['the command granted beyond Android', r => edit(r, 'src-tauri/capabilities/android.json', '"platforms": ["android"],', ''), 'capabilities/android.json: must be exactly'],
   ['app files left out of the transfer exclusions', r => edit(r, `${project}/app/src/main/res/xml/data_extraction_rules.xml`, '<device-transfer>\n        <exclude domain="root" />\n        <exclude domain="file" />', '<device-transfer>\n        <exclude domain="root" />'), 'device-transfer must exclude'],
   ['a weaker stub policy', r => edit(r, 'scripts/android/stub/index.html', "connect-src 'none'", "connect-src 'self'"), 'policy meta tag differs'],
