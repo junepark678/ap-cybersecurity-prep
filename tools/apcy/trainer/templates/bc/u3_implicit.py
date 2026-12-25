@@ -1101,7 +1101,7 @@ def _agrees(option, points: list, slopes: list) -> bool:
         except mathread.ReadError:
             continue
         settled += 1
-    if settled < 2:
+    if settled < 3:
         raise ValueError("the option cannot be judged")
     return True
 
