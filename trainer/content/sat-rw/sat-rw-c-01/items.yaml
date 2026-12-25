@@ -1122,13 +1122,13 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A violinist and an accordion player who work the same small square have never exchanged a word, yet their sharing of it, in which neither ever drowns out the other, is entirely ______. The violinist comes when her morning pupils have gone home and leaves to fetch her son from school. The accordion player arrives on the one bus from his village, which gets to town an hour after she has gone, and plays until the cafés close. A shopkeeper who praises their good manners has never asked either of them about it."}]
+  passage: [{type: paragraph, text: "A violinist and an accordion player who work the same small square have never met, yet their sharing of it, in which neither ever drowns out the other, is entirely ______. The violinist comes when her morning pupils have gone home and leaves to fetch her son from school. The accordion player arrives on the one bus from his village, which gets to town an hour after she has gone, and plays until the cafés close. A shopkeeper who praises their good manners has never asked either of them about it."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "tacit"}], feedback: "Two people who never speak could well have an unspoken understanding, and the shopkeeper thinks so. But they are never in the square together, and each one’s hours are set by something that has nothing to do with the other.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "tacit"}], feedback: "The shopkeeper takes the pattern for an unspoken understanding. But the two have never met, and each one’s hours are set by something that has nothing to do with the other.", trap: half-read}
       - {id: b, correct: true, content: [{type: paragraph, text: "unwitting"}], feedback: "Pupils, a school day and a single bus fix each one’s hours, so the two keep apart without either of them arranging it."}
       - {id: c, correct: false, content: [{type: paragraph, text: "grudging"}], feedback: "Sharing a small square suggests rivalry, but nothing shows either one resenting the other.", trap: topic-match}
       - {id: d, correct: false, content: [{type: paragraph, text: "precarious"}], feedback: "Hours that hang on pupils and a bus could change, but the text names no threat and is concerned with how the sharing comes about.", trap: wrong-shade}
@@ -1137,8 +1137,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-c-01-s64
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The only account of the survey team’s final week is the log kept by its quartermaster, who had quarreled with the leader and made no secret of disliking him. The inquiry has therefore checked every remark about the leader against letters and pay sheets, and has struck out whatever it could not confirm. That does nothing about the river crossing, where the pack holding the log went under. Only the pages for Monday to Wednesday can still be read. What the inquiry has, after all its checking, is a partial record of the week."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “partial” most nearly mean?"}]

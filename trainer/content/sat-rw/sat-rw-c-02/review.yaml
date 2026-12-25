@@ -694,3 +694,29 @@ reviews:
   agrees: true
   note: 'level: medium.'
   ruling: null
+- item: sat-rw-c-02-s24
+  rev: 1
+  hash: 06d4764ed0cf4b13cd8b74b3e12d229700c54df640ee8aa17404c7ea84bd2783
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'also defensible: d. level: medium; the example shows how the changed definition could inflate
+    the count, but does not establish that it accounts for the entire rise.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: One case shows how the new rule can add households, not that it accounts for the whole rise; the solver’s own note says so.
+- item: sat-rw-c-02-s40
+  rev: 1
+  hash: 2836ff84967f796a56e37338173c8f04e027d1a724b42a05f406fe6b6445f58c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'also defensible: d. level: medium; residents’ report introduces an omitted explanation for some
+    of the increase, which makes B plausible too.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The residents speak of the benches, which are the report’s own explanation. What the report left out is the repaving.
