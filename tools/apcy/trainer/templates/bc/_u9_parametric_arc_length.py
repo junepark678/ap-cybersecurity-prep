@@ -5,7 +5,6 @@ Each check takes the length of a polyline through many points of the printed cur
 
 from __future__ import annotations
 
-
 import mpmath
 
 from apcy.trainer import mathread

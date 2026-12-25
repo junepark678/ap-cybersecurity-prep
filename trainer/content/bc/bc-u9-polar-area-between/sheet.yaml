@@ -1,0 +1,56 @@
+schema_version: 1
+skill: bc-u9-polar-area-between
+rev: 1
+title: Area between polar curves
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at which curve bounds the region along each ray from the pole, and where that changes. Set the curves equal to find those angles, and check the sketch: they can also meet where one has negative \(r\), or at the pole.'
+  - type: paragraph
+    text: 'Between two curves the area is \(\frac{1}{2}\int \left(R^{2} - r^{2}\right) d\theta\). Square each radius first. If the outer curve changes, or one curve ends, split the integral there.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the area inside \(r = 4\sin\theta\) and outside \(r = 2\).'
+    steps:
+      - do: [{type: paragraph, text: 'The curves meet where \(4\sin\theta = 2\), so at \(\theta = \frac{\pi}{6}\) and \(\frac{5\pi}{6}\).'}]
+        why: 'Between them the circle through the pole is farther out.'
+      - do: [{type: paragraph, text: 'The area is \(\frac{1}{2}\int_{\pi/6}^{5\pi/6} \left(16\sin^{2}\theta - 4\right) d\theta\).'}]
+        why: 'Outer square less inner square.'
+    answer: [{type: math-display, tex: '\frac{4\pi}{3} + 2\sqrt{3}'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which expression is the area inside \(r = 2\) and outside \(r = 2\sin\theta\) in the upper half plane?'
+      - type: paragraph
+        text: '1. \(\frac{1}{2}\int_{0}^{\pi} \left(4 - 4\sin^{2}\theta\right) d\theta\)'
+      - type: paragraph
+        text: '2. \(\frac{1}{2}\int_{0}^{\pi} \left(2 - 2\sin\theta\right)^{2} d\theta\)'
+      - type: paragraph
+        text: '3. \(\frac{1}{2}\int_{0}^{\pi} \left(4\sin^{2}\theta - 4\right) d\theta\)'
+      - type: paragraph
+        text: '4. \(\frac{1}{2}\int_{0}^{2\pi} \left(4 - 4\sin^{2}\theta\right) d\theta\)'
+    steps:
+      - do: [{type: paragraph, text: 'For \(0 \le \theta \le \pi\) the circle of radius 2 is outer, so choice 1.'}]
+        why: 'Outer square less inner square, over the upper half.'
+      - do: [{type: paragraph, text: 'Choice 2 squares the difference.'}]
+        why: 'That is not the difference of the two sector areas.'
+      - do: [{type: paragraph, text: 'Choice 3 subtracts the outer from the inner.'}]
+        why: 'An area cannot be negative.'
+      - do: [{type: paragraph, text: 'Choice 4 goes all the way round.'}]
+        why: 'The region is in the upper half plane only.'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: square-of-difference
+    wrong: 'Square \(R - r\) instead of taking \(R^{2} - r^{2}\).'
+    right: 'Square each radius, then subtract.'
+  - id: wrong-region
+    wrong: 'Take the wrong curve as outer, or leave part of the region out.'
+    right: 'Follow a ray from the pole and see which curve it meets first and last.'
+  - id: wrong-limits
+    wrong: 'Use the limits of one curve, or forget the factor of one half.'
+    right: 'Integrate between the angles where the region starts and ends, with the half.'
+  - id: missed-points
+    wrong: 'Find only the meetings from one equation.'
+    right: 'Sketch both curves: a negative \(r\) and the pole can give more meetings.'
+checks: [bc-u9-polar-area-between-s03, bc-u9-polar-area-between-s05]
+see_also: []
