@@ -211,9 +211,9 @@ items:
     stem:
     - type: figure
       src: figures/filament.svg
-      sha256: 0e7b3dddc85914d943219f2e5f6f64cbb684ea3beda3f7c0a29d9dda22bcf2aa
-      alt: Line graph of the filament two 3-D printers have used over four hours.
-      long_description: 'Horizontal axis: Time (hours). Vertical axis: Filament used (grams). Printer A by time (hours): 0: 0; 1: 30; 2: 60; 3: 90; 4: 120. Printer B by time (hours): 0: 0; 1: 20; 2: 40; 3: 60; 4: 80.'
+      sha256: 4fcc10c65c0d0b16e5b20b492b5b3b17935a70daeb828b156ff3f76bc77b807e
+      alt: Line graph of the filament two 3-D printers have used over eight hours.
+      long_description: 'Horizontal axis: Time (hours). Vertical axis: Filament used (grams). Printer A by time (hours): 0: 0; 2: 60; 4: 120; 6: 180; 8: 240. Printer B by time (hours): 0: 0; 2: 40; 4: 80; 6: 120; 8: 160.'
     - type: paragraph
       text: Each printer works at a constant rate. How many more grams of filament does printer A use each hour than printer B?
     answer:
@@ -224,16 +224,16 @@ items:
       entry: sat
       unit: null
       near:
-      - value: '40'
-        feedback: This is the gap after 4 hours. The question asks for the gap in one hour.
-      - value: '30'
-        feedback: This is what printer A uses in an hour. Take printer B's 20 from it.
+      - value: '20'
+        feedback: This is the gap after 2 hours, the first mark on the time axis. The question asks for the gap in one hour.
+      - value: '80'
+        feedback: This is the gap after 8 hours. The question asks for the gap in one hour.
       - value: '50'
         trap: added-difference
         feedback: This adds the two rates. The question asks how many more.
     explanation:
     - type: paragraph
-      text: Printer A uses 120 grams in 4 hours, 30 an hour. Printer B uses 80, 20 an hour.
+      text: Printer A uses 240 grams in 8 hours, 30 an hour. Printer B uses 160, 20 an hour.
     - type: math-display
       tex: 30 - 20 = 10
     origin:
@@ -1007,30 +1007,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A town covers 4 square miles and has 3,000 residents per square mile. It takes in a neighboring area of 16 square miles with 500 residents per square mile.
+      text: A town covers 6 square miles and has 3,000 residents per square mile. It takes in a neighboring area of 14 square miles with 500 residents per square mile.
     - type: paragraph
       text: How many residents per square mile does the town have after that?
     answer:
       kind: numeric
       accept:
-      - '1000'
+      - '1250'
       tolerance: null
       entry: sat
       unit: null
       near:
       - value: '1750'
         trap: part-not-whole
-        feedback: This averages the two densities. The second area is four times as large as the first, so it counts four times as much.
+        feedback: This averages the two densities. The second area is more than twice as large as the first, so it counts more.
       - value: '3500'
         trap: added-difference
         feedback: This adds the two densities. Add the residents and add the areas, then divide.
-      - value: '20000'
+      - value: '25000'
         feedback: This is the number of residents. Divide it by the whole area.
     explanation:
     - type: paragraph
-      text: There are \(4 \cdot 3000 + 16 \cdot 500 = 20000\) residents on \(20\) square miles.
+      text: There are \(6 \cdot 3000 + 14 \cdot 500 = 25000\) residents on \(20\) square miles.
     - type: math-display
-      tex: \frac{20000}{20} = 1000
+      tex: \frac{25000}{20} = 1250
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1155,32 +1155,32 @@ items:
       - - '10'
         - '150'
       - - '15'
-        - '375'
+        - '350'
       - - '20'
-        - '600'
+        - '550'
     - type: paragraph
       text: How many minutes would hose B alone take to put 900 liters into the trough?
     answer:
       kind: numeric
       accept:
-      - '30'
+      - '36'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '20'
+      - value: 45/2
         trap: part-not-whole
-        feedback: This divides 900 by 45 liters a minute, the rate of both hoses together.
+        feedback: This divides 900 by 40 liters a minute, the rate of both hoses together.
       - value: '60'
         trap: part-not-whole
         feedback: This is the time hose A alone would take.
-      - value: '40'
-        feedback: This takes the rate of B from the total at 20 minutes, 600 ÷ 20. A was running for all of it.
+      - value: '72'
+        feedback: This takes 550 ÷ 20 as the rate of both hoses. For the first 10 minutes only A was running.
     explanation:
     - type: paragraph
-      text: A alone adds 15 liters a minute. After minute 10 the water rises 45 liters a minute, so B adds \(45 - 15 = 30\).
+      text: A alone adds 15 liters a minute. After minute 10 the water rises 40 liters a minute, so B adds \(40 - 15 = 25\).
     - type: math-display
-      tex: 900 \div 30 = 30
+      tex: 900 \div 25 = 36
     origin:
       kind: authored
       author: sonnet-5.6

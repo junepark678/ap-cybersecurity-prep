@@ -917,14 +917,14 @@ items:
         - x
         - '30'
       - - Senior
-        - '24'
+        - '72'
         - '16'
     - type: paragraph
       text: When one of the students who answered yes is chosen at random, the probability that the student is a junior is \(\frac{5}{8}\). What is the value of \(x\)?
     answer:
       kind: numeric
       accept:
-      - '40'
+      - '120'
       tolerance: null
       entry: sat
       unit: null
@@ -932,14 +932,14 @@ items:
       - value: '50'
         trap: reversed
         feedback: This divides x by the juniors, x + 30. The student is chosen from those who answered yes.
-      - value: '15'
+      - value: '45'
         trap: wrong-base
-        feedback: This takes five eighths of 24. The 24 seniors are the other three eighths.
+        feedback: This takes five eighths of 72. The 72 seniors are the other three eighths.
     explanation:
     - type: paragraph
-      text: The yes answers are \(x + 24\), so \(\frac{x}{x + 24} = \frac{5}{8}\).
+      text: The yes answers are \(x + 72\), so \(\frac{x}{x + 72} = \frac{5}{8}\).
     - type: math-display
-      tex: 8x = 5x + 120, \quad x = 40
+      tex: 8x = 5x + 360, \quad x = 120
     origin:
       kind: authored
       author: sonnet-5.6
@@ -956,32 +956,32 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The probability of choosing a red marble from a jar at random is \(\frac{2}{5}\). After 6 more red marbles are put into the jar, the probability is \(\frac{1}{2}\).
+      text: The probability of choosing a red marble from a jar at random is \(\frac{2}{7}\). After 9 more red marbles are put into the jar, the probability is \(\frac{1}{2}\).
     - type: paragraph
       text: How many marbles were in the jar at first?
     answer:
       kind: numeric
       accept:
-      - '30'
+      - '21'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '60'
+      - value: '42'
         trap: wrong-base
-        feedback: This takes the 6 marbles to be the rise of one tenth. The jar grows too.
-      - value: '36'
-        feedback: This is the number of marbles after the 6 are put in.
-      - value: '12'
+        feedback: This takes the 9 marbles to be the whole rise from 2/7 to 1/2. The jar grows too.
+      - value: '30'
+        feedback: This is the number of marbles after the 9 are put in.
+      - value: '6'
         trap: wrong-part
         feedback: This is the number of red marbles at first.
     explanation:
     - type: paragraph
       text: 'With \(n\) marbles at first:'
     - type: math-display
-      tex: \frac{0.4n + 6}{n + 6} = \frac{1}{2}
+      tex: \frac{\frac{2}{7}n + 9}{n + 9} = \frac{1}{2}
     - type: paragraph
-      text: So \(0.8n + 12 = n + 6\) and \(n = 30\).
+      text: So \(\frac{4}{7}n + 18 = n + 9\) and \(n = 21\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1187,28 +1187,28 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A box holds 18 green balls and 22 white balls. Some white balls are to be taken out so that the probability of choosing a green ball at random is greater than \(\frac{3}{5}\).
+      text: A box holds 24 green balls and 22 white balls. Some white balls are to be taken out so that the probability of choosing a green ball at random is greater than \(\frac{3}{5}\).
     - type: paragraph
       text: What is the least number of white balls that must be taken out?
     answer:
       kind: numeric
       accept:
-      - '11'
+      - '7'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '10'
-        feedback: With 10 taken out the probability is exactly 3/5. It has to be greater.
-      - value: '12'
+      - value: '6'
+        feedback: With 6 taken out the probability is exactly 3/5. It has to be greater.
+      - value: '16'
         trap: wrong-part
-        feedback: This makes 18 the three fifths and takes the other two fifths, 12, to be what must go.
-      - value: '29'
+        feedback: This is the number of white balls left when the probability is exactly 3/5. The question asks how many are taken out.
+      - value: '39'
         trap: wrong-part
         feedback: This is the number of balls left.
     explanation:
     - type: paragraph
-      text: With \(k\) taken out, \(\frac{18}{40 - k} > \frac{3}{5}\) means \(40 - k < 30\), so \(k > 10\).
+      text: With \(k\) taken out, \(\frac{24}{46 - k} > \frac{3}{5}\) means \(46 - k < 40\), so \(k > 6\).
     origin:
       kind: authored
       author: sonnet-5.6

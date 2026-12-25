@@ -23,9 +23,9 @@
 <text class="point-label" data-id="A" x="226.78" y="39.03">A</text>
 <text class="point-label" data-id="D" x="205.68" y="325.71">D</text>
 <text class="angle-label" data-at="A" data-from="B" data-to="C" x="223.97" y="88.95">50°</text>
-<text class="angle-label" data-at="B" data-from="A" data-to="D" x="69.68" y="369.85">35°</text>
+<text class="angle-label" data-at="B" data-from="A" data-to="D" x="69.68" y="369.85">x°</text>
 <text class="angle-label" data-at="C" data-from="D" data-to="A" x="339.91" y="368.32">40°</text>
-<text class="angle-label" data-at="D" data-from="B" data-to="C" x="207.11" y="347.81">x°</text>
+<text class="angle-label" data-at="D" data-from="B" data-to="C" x="207.11" y="347.81">125°</text>
 </g>
 </g>
 </svg>

@@ -582,13 +582,13 @@ def _s55(q):
     n = says(
         q,
         "A tenants' group has # members. In a random sample of # of them, # said they rent "
-        "by the month.",
-        "If every member answers as they would have answered the sample's question, what "
-        "is the greatest possible number of the # who would say they do not rent by the "
-        "month?",
+        "by the month. Suppose that every member answers the same question.",
+        "The greatest possible number of members who could say they do not rent by the "
+        "month is how much greater than the best estimate of that number, based on the "
+        "sample?",
     )
-    everyone, sample, yes, _ = n
-    return everyone - yes
+    everyone, sample, yes = n
+    return (everyone - yes) - everyone * (sample - yes) / sample
 
 
 def _s56(q):

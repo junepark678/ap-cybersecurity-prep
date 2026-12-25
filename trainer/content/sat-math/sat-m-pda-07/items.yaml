@@ -2460,7 +2460,7 @@ items:
         - Volunteers
         - Chance
       - - L
-        - '320'
+        - '350'
         - Random sample
         - The people
       - - M
@@ -2476,22 +2476,22 @@ items:
     answer:
       kind: numeric
       accept:
-      - '165'
+      - '195'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '395'
+      - value: '425'
         feedback: This is the number in studies with only a link. Subtract those in studies that can show cause.
-      - value: '195'
+      - value: '225'
         feedback: This splits the studies by how people were found, not by who decided.
       - value: '230'
         feedback: This is the number in studies that can show cause.
     explanation:
     - type: paragraph
-      text: 'Link only: \(320 + 75 = 395\). Cause: \(140 + 90 = 230\).'
+      text: 'Link only: \(350 + 75 = 425\). Cause: \(140 + 90 = 230\).'
     - type: math-display
-      tex: 395 - 230 = 165
+      tex: 425 - 230 = 195
     origin:
       kind: authored
       author: sonnet-5.6

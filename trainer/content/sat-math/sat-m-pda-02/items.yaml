@@ -871,30 +871,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A 40-liter drink is 30% juice. Water is added until the drink is 24% juice.
+      text: A 40-liter drink is 30% juice. Water is added until the drink is 25% juice.
     - type: paragraph
       text: How many liters of water are added?
     answer:
       kind: numeric
       accept:
-      - '10'
+      - '8'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '2.4'
+      - value: '2'
         trap: percent-as-number
-        feedback: This takes 6% of 40 liters. The 6 points are of a drink that keeps growing.
-      - value: '50'
+        feedback: This takes 5% of 40 liters. The 5 points are of a drink that keeps growing.
+      - value: '48'
         feedback: This is the size of the new drink. Take away the 40 liters that were there.
-      - value: '8'
+      - value: 20/3
         trap: percent-as-number
-        feedback: This takes a fifth of 40, as the percent falls by a fifth. The liters of drink must grow by a quarter.
+        feedback: This takes a sixth of 40, as the percent falls by a sixth. The liters of drink must grow by a fifth.
     explanation:
     - type: paragraph
-      text: There are \(0.3 \cdot 40 = 12\) liters of juice, and they stay. They are 24% of \(12 \div 0.24 = 50\) liters.
+      text: There are \(0.3 \cdot 40 = 12\) liters of juice, and they stay. They are 25% of \(12 \div 0.25 = 48\) liters.
     - type: math-display
-      tex: 50 - 40 = 10
+      tex: 48 - 40 = 8
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1142,30 +1142,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A load of 200 kilograms of cucumbers is 98% water by mass. As the cucumbers dry, they lose only water, until they are 96% water.
+      text: A load of 200 kilograms of cucumbers is 98% water by mass. As the cucumbers dry, they lose only water, until they are 95% water.
     - type: paragraph
       text: What is the mass of the load then, in kilograms?
     answer:
       kind: numeric
       accept:
-      - '100'
+      - '80'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '196'
+      - value: '194'
         trap: percent-as-number
-        feedback: This takes 2% off the mass. The solid part, not the mass, stays the same.
-      - value: '192'
+        feedback: This takes 3% off the mass. The solid part, not the mass, stays the same.
+      - value: '190'
         trap: wrong-base
-        feedback: This takes 4% of 200 kilograms away, as if 96% and 4% were parts of the old mass.
+        feedback: This takes 5% of 200 kilograms away, as if 95% and 5% were parts of the old mass.
       - value: '4'
-        feedback: This is the mass of the solid part. It is 4% of the new mass.
+        feedback: This is the mass of the solid part. It is 5% of the new mass.
     explanation:
     - type: paragraph
       text: The solid part is 2% of 200, which is 4 kilograms, and it stays.
     - type: math-display
-      tex: 4 \div 0.04 = 100
+      tex: 4 \div 0.05 = 80
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1244,29 +1244,29 @@ items:
         - '200'
         - 30%
     - type: paragraph
-      text: By 2025 the number of part-time employees was 40% greater than in 2020, and the number of all employees was 20% greater. What percent of the employees worked part time in 2025?
+      text: By 2025 the number of part-time employees was 50% greater than in 2020, and the number of all employees was 25% greater. What percent of the employees worked part time in 2025?
     answer:
       kind: numeric
       accept:
-      - '35'
+      - '36'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '50'
+      - value: '55'
         trap: added-percents
-        feedback: This adds 40 − 20 = 20 points to 30. Find the two numbers of people and divide.
-      - value: '42'
+        feedback: This adds 50 − 25 = 25 points to 30. Find the two numbers of people and divide.
+      - value: '45'
         trap: wrong-base
-        feedback: This raises 30% by 40% and forgets that the number of all employees grew too.
-      - value: '84'
+        feedback: This raises 30% by 50% and forgets that the number of all employees grew too.
+      - value: '90'
         trap: percent-as-number
-        feedback: 84 is the number of part-time employees in 2025.
+        feedback: 90 is the number of part-time employees in 2025.
     explanation:
     - type: paragraph
-      text: In 2020, 60 worked part time. In 2025 that is \(84\) of \(240\) employees.
+      text: In 2020, 60 worked part time. In 2025 that is \(90\) of \(250\) employees.
     - type: math-display
-      tex: \frac{84}{240} = 35\%
+      tex: \frac{90}{250} = 36\%
     origin:
       kind: authored
       author: sonnet-5.6

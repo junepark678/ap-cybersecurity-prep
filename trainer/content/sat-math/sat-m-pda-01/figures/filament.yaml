@@ -6,29 +6,29 @@ x_label: Time (hours)
 y_label: Filament used (grams)
 y:
   min: 0
-  max: 130
-  step: 10
+  max: 260
+  step: 20
 categories:
 - '0'
-- '1'
 - '2'
-- '3'
 - '4'
+- '6'
+- '8'
 series:
 - id: s0
   label: Printer A
   values:
   - 0
-  - 30
   - 60
-  - 90
   - 120
+  - 180
+  - 240
 - id: s1
   label: Printer B
   values:
   - 0
-  - 20
   - 40
-  - 60
   - 80
-scale: 3
+  - 120
+  - 160
+scale: 1

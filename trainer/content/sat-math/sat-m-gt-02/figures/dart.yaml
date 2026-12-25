@@ -37,7 +37,7 @@ angles:
 - at: B
   from: A
   to: D
-  label: 35°
+  label: x°
 - at: C
   from: D
   to: A
@@ -45,4 +45,4 @@ angles:
 - at: D
   from: B
   to: C
-  label: x°
+  label: 125°

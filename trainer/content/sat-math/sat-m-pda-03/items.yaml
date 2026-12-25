@@ -326,9 +326,9 @@ items:
     stem:
     - type: figure
       src: figures/commute.svg
-      sha256: e82b73c4f88e1ef9adcfc9de3e18546efe6ef20978147680d633b1d63f6ac0d9
+      sha256: f1f71c2a91aefb1f71031a9d06857c8816eae4e9e12abb683f919beec84398c5
       alt: Line graph of the time a commute took on six days.
-      long_description: 'Horizontal axis: Day. Vertical axis: Commute time (minutes). Time by day: Mon: 25; Tue: 35; Wed: 20; Thu: 40; Fri: 30; Sat: 45.'
+      long_description: 'Horizontal axis: Day. Vertical axis: Commute time (minutes). Time by day: Mon: 25; Tue: 35; Wed: 20; Thu: 40; Fri: 30; Sat: 60.'
     - type: paragraph
       text: What is the median of the six commute times, in minutes?
     answer:
@@ -343,14 +343,15 @@ items:
       - value: '30'
         trap: not-sorted
         feedback: This takes the two days in the middle, Wednesday and Thursday. Put the times in order first.
-      - value: '45'
-        feedback: This is the time on the last day.
-      - value: '25'
+      - value: '35'
+        trap: center-mixed
+        feedback: This is the mean of the six times. The median is the middle of the times in order.
+      - value: '40'
         trap: center-mixed
         feedback: This is the range, the longest time less the shortest.
     explanation:
     - type: paragraph
-      text: In order the times are 20, 25, 30, 35, 40 and 45.
+      text: In order the times are 20, 25, 30, 35, 40 and 60.
     - type: math-display
       tex: \frac{30 + 35}{2} = 32.5
     origin:
@@ -709,30 +710,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The mean of 7 numbers is 20. Each of the 4 greatest of them is then increased by 7.
+      text: The mean of 7 numbers is 20. Each of the 3 greatest of them is then increased by 14.
     - type: paragraph
       text: What is the mean of the 7 numbers after that?
     answer:
       kind: numeric
       accept:
-      - '24'
+      - '26'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '27'
+      - value: '34'
         trap: wrong-count
-        feedback: This adds 7 to the mean. Only 4 of the 7 numbers went up.
-      - value: '48'
+        feedback: This adds 14 to the mean. Only 3 of the 7 numbers went up.
+      - value: '62'
         trap: wrong-count
-        feedback: This adds the whole increase of 28 to the mean. It is shared among 7 numbers.
-      - value: '21'
-        feedback: This adds 7 once, shared among the 7 numbers. Four numbers each went up by 7.
+        feedback: This adds the whole increase of 42 to the mean. It is shared among 7 numbers.
+      - value: '22'
+        feedback: This adds 14 once, shared among the 7 numbers. Three numbers each went up by 14.
     explanation:
     - type: paragraph
-      text: The total goes up by \(4 \cdot 7 = 28\), and the mean by \(28 \div 7 = 4\).
+      text: The total goes up by \(3 \cdot 14 = 42\), and the mean by \(42 \div 7 = 6\).
     - type: math-display
-      tex: 20 + 4 = 24
+      tex: 20 + 6 = 26
     origin:
       kind: authored
       author: sonnet-5.6
@@ -974,30 +975,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In a school, the mean score of the students in group A is 80, the mean score of the students in group B is 92, and the mean score of all the students in both groups is 89.
+      text: In a school, the mean score of the students in group A is 80, the mean score of the students in group B is 90, and the mean score of all the students in both groups is 88.
     - type: paragraph
       text: The number of students in group B is how many times the number in group A?
     answer:
       kind: numeric
       accept:
-      - '3'
+      - '4'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: 1/3
+      - value: 1/4
         trap: wrong-count
-        feedback: This gives group A in terms of B. The overall mean is nearer 92, so group B is the larger.
+        feedback: This gives group A in terms of B. The overall mean is nearer 90, so group B is the larger.
       - value: '1'
         trap: wrong-count
-        feedback: This takes the groups to be equal. Then the mean of all would be 86.
-      - value: '9'
-        feedback: 9 is the distance from 80 to 89. It has to be compared with the distance from 89 to 92.
+        feedback: This takes the groups to be equal. Then the mean of all would be 85.
+      - value: '8'
+        feedback: 8 is the distance from 80 to 88. It has to be compared with the distance from 88 to 90.
     explanation:
     - type: paragraph
-      text: 'Group A is 9 below the overall mean and group B is 3 above it. The totals balance:'
+      text: 'Group A is 8 below the overall mean and group B is 2 above it. The totals balance:'
     - type: math-display
-      tex: 9a = 3b, \text{ so } b = 3a
+      tex: 8a = 2b, \text{ so } b = 4a
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1250,32 +1251,32 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The mean of some numbers is 12. When the number 40 is added to them, the mean becomes 16.
+      text: The mean of some numbers is 15. When the number 40 is added to them, the mean becomes 20.
     - type: paragraph
       text: How many numbers were there before 40 was added?
     answer:
       kind: numeric
       accept:
-      - '6'
+      - '4'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '7'
+      - value: '8'
+        trap: center-mixed
+        feedback: This divides 40 by the rise of 5. The 40 first has to fill the old mean of 15.
+      - value: '5'
         trap: wrong-count
         feedback: This is the count after 40 is added.
-      - value: '10'
-        trap: center-mixed
-        feedback: This divides 40 by the rise of 4. The 40 first has to fill the old mean of 12.
-      - value: '24'
-        feedback: This is 40 − 16, how far the new number is above the new mean. Share it in steps of 4.
+      - value: '20'
+        feedback: This is 40 − 20, how far the new number is above the new mean. Share it in steps of 5.
     explanation:
     - type: paragraph
       text: 'Let \(n\) be the old count:'
     - type: math-display
-      tex: 12n + 40 = 16(n + 1)
+      tex: 15n + 40 = 20(n + 1)
     - type: paragraph
-      text: So \(4n = 24\) and \(n = 6\).
+      text: So \(5n = 20\) and \(n = 4\).
     origin:
       kind: authored
       author: sonnet-5.6

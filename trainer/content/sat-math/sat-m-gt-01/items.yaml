@@ -1017,21 +1017,22 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A tank with a base 20 centimeters by 15 centimeters holds water 6 centimeters deep. A solid metal cube with edges of 10 centimeters is set flat on the bottom. No water spills.
+      text: A tank with a base 25 centimeters by 20 centimeters holds water 6 centimeters deep. A solid metal cube with edges of 10 centimeters is set flat on the bottom. No water spills.
     - type: paragraph
       text: How deep is the water now, in centimeters?
     answer:
       kind: numeric
       accept:
-      - '9'
+      - 15/2
+      - '7.5'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: 28/3
+      - value: '8'
         trap: missing-part
         feedback: This adds the whole cube's volume. Part of the cube stays above the water.
-      - value: '3'
+      - value: 3/2
         trap: wrong-measure
         feedback: This is how far the water rises. The question asks for the depth.
       - value: '16'
@@ -1039,9 +1040,9 @@ items:
         feedback: This adds the cube's edge to the depth.
     explanation:
     - type: paragraph
-      text: The water, \(20 \cdot 15 \cdot 6 = 1800\), now lies around the cube, on \(300 - 100 = 200\) square centimeters.
+      text: The water, \(25 \cdot 20 \cdot 6 = 3000\), now lies around the cube, on \(500 - 100 = 400\) square centimeters.
     - type: paragraph
-      text: \(1800 \div 200 = 9\). The depth is below 10, so the cube does stick out.
+      text: \(3000 \div 400 = 7.5\). The depth is below 10, so the cube does stick out.
     origin:
       kind: authored
       author: sonnet-5.6

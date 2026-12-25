@@ -2,7 +2,7 @@ schema_version: 1
 id: slant
 kind: geometry
 title: A segment across two sides
-scale: 28
+scale: 26
 points:
 - id: A
   x: 0
@@ -13,11 +13,11 @@ points:
   y: 0
   label: B
 - id: C
-  x: '5.785'
-  y: '6.894'
+  x: '8.678'
+  y: '10.342'
   label: C
 - id: D
-  x: 6
+  x: 9
   y: 0
   label: D
 - id: E
@@ -27,11 +27,11 @@ points:
 segments:
 - from: A
   to: D
-  label: '6'
+  label: '9'
   side: right
 - from: D
   to: B
-  label: '6'
+  label: '3'
   side: right
 - from: B
   to: C

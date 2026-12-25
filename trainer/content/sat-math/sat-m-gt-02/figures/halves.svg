@@ -23,8 +23,6 @@
 <text class="point-label" data-id="C" x="305.53" y="209.98">C</text>
 <text class="point-label" data-id="D" x="66.86" y="218.05">D</text>
 <text class="segment-label" data-from="A" data-to="B" x="151.56" y="40.99">9</text>
-<text class="segment-label" data-from="A" data-to="E" x="99.35" y="106.1">6</text>
-<text class="segment-label" data-from="B" data-to="E" x="223.4" y="101.63">5</text>
 </g>
 </g>
 </svg>

@@ -13,11 +13,11 @@ y:
   max: 10
   step: 1
 points:
-- x: 1
+- x: 2
   y: 1
-- x: 13
+- x: 14
   y: 1
-- x: 7
+- x: 8
   y: 9
 scale: 24
 x_scale: 24

@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="424" height="281.03" viewBox="0 0 424 281.03" role="img" font-family="sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="356.89" viewBox="0 0 400 356.89" role="img" font-family="sans-serif" font-size="14">
 <title>A segment across two sides</title>
-<rect width="424" height="281.03" fill="#ffffff"/>
-<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="28" data-xmin="0" data-ymax="6.894">
+<rect width="400" height="356.89" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="26" data-xmin="0" data-ymax="10.342">
 <text class="title" x="12" y="22" font-weight="bold" fill="#111111">A segment across two sides</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
-<line class="segment" data-from="A" data-to="D" x1="44" y1="241.03" x2="212" y2="241.03"/>
-<line class="segment" data-from="D" data-to="B" x1="212" y1="241.03" x2="380" y2="241.03"/>
-<line class="segment" data-from="B" data-to="C" x1="380" y1="241.03" x2="205.98" y2="48"/>
-<line class="segment" data-from="C" data-to="E" x1="205.98" y1="48" x2="187.98" y2="69.45"/>
-<line class="segment" data-from="E" data-to="A" x1="187.98" y1="69.45" x2="44" y2="241.03"/>
-<line class="segment" data-from="D" data-to="E" x1="212" y1="241.03" x2="187.98" y2="69.45"/>
-<path class="angle-arc" data-at="D" data-from="A" data-to="E" d="M 192 241.03 A 20 20 0 0 1 209.23 221.23"/>
-<path class="angle-arc" data-at="C" data-from="E" data-to="B" d="M 193.12 63.32 A 20 20 0 0 0 219.37 62.85"/>
+<line class="segment" data-from="A" data-to="D" x1="44" y1="316.89" x2="278" y2="316.89"/>
+<line class="segment" data-from="D" data-to="B" x1="278" y1="316.89" x2="356" y2="316.89"/>
+<line class="segment" data-from="B" data-to="C" x1="356" y1="316.89" x2="269.63" y2="48"/>
+<line class="segment" data-from="C" data-to="E" x1="269.63" y1="48" x2="177.69" y2="157.56"/>
+<line class="segment" data-from="E" data-to="A" x1="177.69" y1="157.56" x2="44" y2="316.89"/>
+<line class="segment" data-from="D" data-to="E" x1="278" y1="316.89" x2="177.69" y2="157.56"/>
+<path class="angle-arc" data-at="D" data-from="A" data-to="E" d="M 258 316.89 A 20 20 0 0 1 267.34 299.97"/>
+<path class="angle-arc" data-at="C" data-from="E" data-to="B" d="M 256.77 63.32 A 20 20 0 0 0 275.74 67.04"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
-<circle class="vertex" data-id="A" cx="44" cy="241.03" r="3"/>
-<circle class="vertex" data-id="B" cx="380" cy="241.03" r="3"/>
-<circle class="vertex" data-id="C" cx="205.98" cy="48" r="3"/>
-<circle class="vertex" data-id="D" cx="212" cy="241.03" r="3"/>
-<circle class="vertex" data-id="E" cx="187.98" cy="69.45" r="3"/>
-<text class="point-label" data-id="A" x="31.23" y="251.78">A</text>
-<text class="point-label" data-id="B" x="392.91" y="251.44">B</text>
-<text class="point-label" data-id="C" x="205.98" y="39">C</text>
-<text class="point-label" data-id="D" x="213.15" y="259.98">D</text>
-<text class="point-label" data-id="E" x="185.46" y="60.68">E</text>
-<text class="segment-label" data-from="A" data-to="D" x="128" y="259.03">6</text>
-<text class="segment-label" data-from="D" data-to="B" x="296" y="259.03">6</text>
-<text class="segment-label" data-from="E" data-to="A" x="105.26" y="150.24">8</text>
-<text class="angle-label" data-at="D" data-from="A" data-to="E" x="184.84" y="222.41">y°</text>
-<text class="angle-label" data-at="C" data-from="E" data-to="B" x="206.62" y="88.99">y°</text>
+<circle class="vertex" data-id="A" cx="44" cy="316.89" r="3"/>
+<circle class="vertex" data-id="B" cx="356" cy="316.89" r="3"/>
+<circle class="vertex" data-id="C" cx="269.63" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="278" cy="316.89" r="3"/>
+<circle class="vertex" data-id="E" cx="177.69" cy="157.56" r="3"/>
+<text class="point-label" data-id="A" x="31.34" y="327.88">A</text>
+<text class="point-label" data-id="B" x="367.72" y="329.56">B</text>
+<text class="point-label" data-id="C" x="272.94" y="39.4">C</text>
+<text class="point-label" data-id="D" x="285.36" y="333.8">D</text>
+<text class="point-label" data-id="E" x="175.2" y="148.79">E</text>
+<text class="segment-label" data-from="A" data-to="D" x="161" y="334.89">9</text>
+<text class="segment-label" data-from="D" data-to="B" x="317" y="334.89">3</text>
+<text class="segment-label" data-from="E" data-to="A" x="100.12" y="232.23">8</text>
+<text class="angle-label" data-at="D" data-from="A" data-to="E" x="246.48" y="304.49">y°</text>
+<text class="angle-label" data-at="C" data-from="E" data-to="B" x="262.7" y="88.33">y°</text>
 </g>
 </g>
 </svg>

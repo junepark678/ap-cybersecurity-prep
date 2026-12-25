@@ -2014,31 +2014,31 @@ items:
       rows:
       - - Office
         - '900'
-        - 20%
+        - 25%
       - - Field
         - '300'
-        - 60%
+        - 65%
     - type: paragraph
       text: Based on the samples, what percent of all the company's workers drive to work?
     answer:
       kind: numeric
       accept:
-      - '30'
+      - '35'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '40'
-        feedback: This averages 20 and 60. There are three times as many office workers.
-      - value: '50'
+      - value: '45'
+        feedback: This averages 25 and 65. There are three times as many office workers.
+      - value: '55'
         feedback: This weighs the groups the wrong way around.
-      - value: '360'
+      - value: '420'
         feedback: This is the number of workers who drive. Divide it by all 1,200.
     explanation:
     - type: paragraph
-      text: \(180\) office workers and \(180\) field workers drive.
+      text: \(225\) office workers and \(195\) field workers drive.
     - type: math-display
-      tex: \frac{360}{1200} = 30\%
+      tex: \frac{420}{1200} = 35\%
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2151,7 +2151,7 @@ items:
       - Margin of error (percentage points)
       rows:
       - - First
-        - 46%
+        - 57%
         - '6'
       - - Second
         - 52%
@@ -2161,22 +2161,22 @@ items:
     answer:
       kind: numeric
       accept:
-      - '50'
+      - '51'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '40'
-        feedback: This is the least by the first sample. The second sample does not allow it.
-      - value: '49'
-        feedback: 49 is halfway between the estimates, but it lies below the second range.
+      - value: '50'
+        feedback: This is the least by the second sample, the one with the smaller margin. The first sample does not allow it.
       - value: '52'
-        feedback: This is the second estimate. Lower values are plausible by both samples.
+        feedback: This is the second estimate. A lower percent is plausible by both samples.
+      - value: '54'
+        feedback: This is the greatest percent plausible by both samples. The question asks for the least.
     explanation:
     - type: paragraph
-      text: The ranges are 40% to 52% and 50% to 54%.
+      text: The ranges are 51% to 63% and 50% to 54%.
     - type: paragraph
-      text: They share 50% to 52%, so the least is 50%.
+      text: They share 51% to 54%, so the least is 51%.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2275,35 +2275,35 @@ items:
   - id: sat-m-pda-06-s55
     rev: 1
     difficulty: hard
-    est_seconds: 90
+    est_seconds: 100
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A tenants' group has 640 members. In a random sample of 80 of them, 60 said they rent by the month.
+      text: A tenants' group has 640 members. In a random sample of 80 of them, 60 said they rent by the month. Suppose that every member answers the same question.
     - type: paragraph
-      text: If every member answers as they would have answered the sample's question, what is the greatest possible number of the 640 who would say they do not rent by the month?
+      text: The greatest possible number of members who could say they do not rent by the month is how much greater than the best estimate of that number, based on the sample?
     answer:
       kind: numeric
       accept:
-      - '580'
+      - '420'
       tolerance: null
       entry: sat
       unit: null
       near:
+      - value: '580'
+        feedback: This is the greatest possible number. Subtract the estimate from it.
       - value: '160'
-        feedback: This is the estimate, a quarter of 640. The greatest possible number is asked.
-      - value: '20'
-        feedback: This is the number who said no in the sample.
-      - value: '560'
-        feedback: This takes all 80 sampled away. The 20 who said no still count.
+        feedback: This is the estimate, a quarter of 640. The question asks how far the greatest possible number is above it.
+      - value: '400'
+        feedback: This takes all 80 sampled members out of the greatest number. The 20 who said no still count.
     explanation:
     - type: paragraph
-      text: Only the 60 who said yes are ruled out.
+      text: The estimate is \(\frac{1}{4} \cdot 640 = 160\). Only the 60 who said yes are sure not to say no, so as many as 580 could.
     - type: math-display
-      tex: 640 - 60 = 580
+      tex: 580 - 160 = 420
     origin:
       kind: authored
       author: sonnet-5.6

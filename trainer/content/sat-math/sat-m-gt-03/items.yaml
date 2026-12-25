@@ -633,9 +633,9 @@ items:
     stem:
     - type: figure
       src: figures/tent.svg
-      sha256: 147b922cb04870cc7625a5721b094508566c8beb24b32ec43a6b8652390e87e2
+      sha256: 5aacf3a27ba5a684cf05122ff787e3fd205ed72fab49cbb2f390b7613254ba49
       alt: Three buoys marked on a grid.
-      long_description: 'Horizontal axis: East (km). Vertical axis: North (km). The points are (1, 1), (13, 1) and (7, 9).'
+      long_description: 'Horizontal axis: East (km). Vertical axis: North (km). The points are (2, 1), (14, 1) and (8, 9).'
     - type: paragraph
       text: A sailing course runs straight from buoy to buoy around the three buoys in the graph. How long is one lap, in kilometers?
     answer:
@@ -772,31 +772,31 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A rectangular meadow is 90 meters wide and 120 meters long. A straight path crosses it from one corner to the opposite corner.
+      text: A rectangular meadow is 50 meters wide and 120 meters long. A straight path crosses it from one corner to the opposite corner.
     - type: paragraph
       text: How many meters shorter is the path than the walk along two sides of the meadow between the same corners?
     answer:
       kind: numeric
       accept:
-      - '60'
+      - '40'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '150'
+      - value: '130'
         trap: wrong-quantity
         feedback: This is the length of the path itself.
-      - value: '30'
+      - value: '70'
         trap: wrong-quantity
         feedback: This is the difference of the two sides.
-      - value: '210'
+      - value: '170'
         trap: wrong-quantity
         feedback: This is the walk along the two sides.
     explanation:
     - type: paragraph
-      text: The path is \(\sqrt{90^2 + 120^2} = 150\).
+      text: The path is \(\sqrt{50^2 + 120^2} = 130\).
     - type: math-display
-      tex: 90 + 120 - 150 = 60
+      tex: 50 + 120 - 130 = 40
     origin:
       kind: authored
       author: sonnet-5.6

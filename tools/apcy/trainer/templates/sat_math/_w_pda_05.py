@@ -233,9 +233,8 @@ def _s25(q):
         "probability is \\(\\frac{#}{#}\\).",
         "How many marbles were in the jar at first?",
     )
-    two, five, six, one, half = n
-    found = [t for t in range(5, 1000, 5) if (t * two / five + six) / (t + six) == one / half]
-    (total,) = found
+    two, seven, nine, one, half = n
+    (total,) = [t for t in range(1, 1000) if (t * two / seven + nine) / (t + nine) == one / half]
     return Fraction(total)
 
 

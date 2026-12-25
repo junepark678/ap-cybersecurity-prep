@@ -65,9 +65,9 @@
 <text x="374" y="298">13</text>
 <text x="398" y="298">14</text>
 </g>
-<circle class="mark" data-x="1" data-y="1" cx="86" cy="256" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="13" data-y="1" cx="374" cy="256" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="7" data-y="9" cx="230" cy="64" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="2" data-y="1" cx="110" cy="256" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="14" data-y="1" cx="398" cy="256" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="8" data-y="9" cx="254" cy="64" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="x-title" x="230" y="324" text-anchor="middle" fill="#111111">East (km)</text>
 <text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">North (km)</text>
 </g>

@@ -168,14 +168,14 @@ def _s20(q):
 def _s21(q):
     n = says(
         q,
-        "The labelled points are E, A, B, C and D. Segment AB is labelled #. Segment AE is "
-        "labelled #. Segment BE is labelled #. Segment EC has no label. Segment ED has no "
+        "The labelled points are E, A, B, C and D. Segment AB is labelled #. Segment AE "
+        "has no label. Segment BE has no label. Segment EC has no label. Segment ED has no "
         "label. Segment CD has no label.",
         "Segments AC and BD bisect each other at E, so each is cut into two equal halves. "
-        "What is the perimeter of triangle CDE?",
+        "\\(AC = #\\) and \\(BD = #\\). What is the perimeter of triangle CDE?",
     )
-    ab, ae, be = n
-    return ab + ae + be
+    ab, ac, bd = n
+    return ab + ac / 2 + bd / 2
 
 
 def _s22(q):
@@ -208,11 +208,11 @@ def _s24(q):
         "Q, and line t passes through both. The angle at P between r and t, below r and to "
         "the right of t, is labelled p°. The angle at Q between s and t, above s and to "
         "the left of t, is labelled q°.",
-        "In the figure, \\(p = #x + #\\) and \\(q = #x - #\\). For what value of \\(x\\) "
+        "In the figure, \\(p = x + #\\) and \\(q = #x + #\\). For what value of \\(x\\) "
         "are lines r and s parallel?",
     )
-    _, a, _, b = n[-4:]
-    return walk(lambda x: 3 * x + float(a) - 5 * x + float(b), 0, 100)
+    a, c, b = n[-3:]
+    return walk(lambda x: x + float(a) - float(c) * x - float(b), 0, 100)
 
 
 def _s25(q):
@@ -221,12 +221,12 @@ def _s25(q):
         "The labelled points are B, C, A and D. The segments form the closed outline BACD. "
         "The outline turns inward at D. Segment AB has no label. Segment BD has no label. "
         "Segment DC has no label. Segment CA has no label. Angle BAC is labelled #°. Angle "
-        "ABD is labelled #°. Angle DCA is labelled #°. Angle BDC is labelled x°.",
+        "ABD is labelled x°. Angle DCA is labelled #°. Angle BDC is labelled #°.",
         "The figure shows the four-sided shape ABDC, whose corner D points into it. What "
         "is the value of \\(x\\)?",
     )
-    a, b, c = n
-    return a + b + c
+    a, c, d = n
+    return d - a - c
 
 
 def _s26(q):

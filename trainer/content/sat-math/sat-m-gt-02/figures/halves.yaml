@@ -31,12 +31,8 @@ segments:
   side: left
 - from: A
   to: E
-  label: '6'
-  side: right
 - from: B
   to: E
-  label: '5'
-  side: left
 - from: E
   to: C
 - from: E

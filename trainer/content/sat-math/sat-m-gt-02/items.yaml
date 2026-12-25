@@ -702,33 +702,33 @@ items:
     stem:
     - type: figure
       src: figures/slant.svg
-      sha256: 7880ac0085f7543b1d73572bdfd5114514aed5f441463bff4906d7b740d99552
+      sha256: 4f5a09d0f1eb58c58ccce5438e87caf007d478e1caccb7ffee94b4852809405e
       alt: Triangle ABC with a segment from D on AB to E on AC.
-      long_description: The labelled points are A, B, C, D and E. Segment AD is labelled 6. Segment DB is labelled 6. Segment BC has no label. Segment CE has no label. Segment EA is labelled 8. Segment DE has no label. Angle ADE is labelled y°. Angle ECB is labelled y°.
+      long_description: The labelled points are A, B, C, D and E. Segment AD is labelled 9. Segment DB is labelled 3. Segment BC has no label. Segment CE has no label. Segment EA is labelled 8. Segment DE has no label. Angle ADE is labelled y°. Angle ECB is labelled y°.
     - type: paragraph
       text: In the figure, the two angles marked \(y^\circ\) have the same measure. \(AB = 12\). What is the length of \(AC\)?
     answer:
       kind: numeric
       accept:
-      - '9'
+      - '13.5'
+      - 27/2
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '16'
+      - value: 32/3
         trap: wrong-pair
         feedback: This matches AD with AB, as if DE were parallel to BC. The equal angles match AD with AC.
-      - value: '4.5'
-        trap: wrong-pair
-        feedback: This scales 6 by 6 over 8.
-      - value: '10'
+      - value: '13'
         trap: scale-misused
-        feedback: This adds the difference of 2 to 8.
+        feedback: This takes AC to be longer than AD by as much as AB is longer than AE. Similar triangles scale; they do not grow by equal steps.
+      - value: 11/2
+        feedback: This is EC. The question asks for all of AC.
     explanation:
     - type: paragraph
       text: Triangles ADE and ACB share angle A and have the angles marked y, so they are similar.
     - type: math-display
-      tex: \frac{AD}{AC} = \frac{AE}{AB}, \; \frac{6}{AC} = \frac{8}{12}, \; AC = 9
+      tex: \frac{AD}{AC} = \frac{AE}{AB}, \; \frac{9}{AC} = \frac{8}{12}, \; AC = 13.5
     origin:
       kind: authored
       author: sonnet-5.6
@@ -815,11 +815,11 @@ items:
     stem:
     - type: figure
       src: figures/halves.svg
-      sha256: 92cc6a7d141507c7c3672a67f84cf305408b5c58c38a070291264c0085692da1
+      sha256: a422d9b2259727e410e1ed30a71e54dc24524897b90d17036086951bcb6ceecc
       alt: Segments AC and BD cross at E, with segments AB and CD drawn.
-      long_description: The labelled points are E, A, B, C and D. Segment AB is labelled 9. Segment AE is labelled 6. Segment BE is labelled 5. Segment EC has no label. Segment ED has no label. Segment CD has no label.
+      long_description: The labelled points are E, A, B, C and D. Segment AB is labelled 9. Segment AE has no label. Segment BE has no label. Segment EC has no label. Segment ED has no label. Segment CD has no label.
     - type: paragraph
-      text: Segments AC and BD bisect each other at E, so each is cut into two equal halves. What is the perimeter of triangle CDE?
+      text: Segments AC and BD bisect each other at E, so each is cut into two equal halves. \(AC = 12\) and \(BD = 10\). What is the perimeter of triangle CDE?
     answer:
       kind: numeric
       accept:
@@ -828,18 +828,17 @@ items:
       entry: sat
       unit: null
       near:
+      - value: '31'
+        feedback: This adds all of AC and all of BD. Only half of each is a side of CDE.
       - value: '11'
         trap: stops-early
         feedback: This adds only the two halves, 6 and 5. The third side, CD, matches AB.
-      - value: '18'
-        trap: scale-misused
-        feedback: This doubles the side of 9.
       - value: '40'
         trap: wrong-pair
         feedback: This adds the perimeters of both triangles.
     explanation:
     - type: paragraph
-      text: Triangles ABE and CDE are congruent by two sides and the angle between them.
+      text: Triangles ABE and CDE are congruent by two sides and the angle between them, so \(CD = 9\).
     - type: math-display
       tex: 6 + 5 + 9 = 20
     origin:
@@ -941,33 +940,32 @@ items:
     stem:
     - type: figure
       src: figures/tilt.svg
-      sha256: 3c2b6800ee51d88555c36d4ea9c354bdd5ceedb05c108ce433ff425b3efe952c
+      sha256: 2f18cefb75d424f4d7f0b81e68bfaef1201d0edd42a24a3a8630f24f6dfdb2ee
       alt: Lines r and s crossed by line t, with one angle marked at each crossing.
       long_description: The labelled points are P and Q. Line r passes through P, line s passes through Q, and line t passes through both. The angle at P between r and t, below r and to the right of t, is labelled p°. The angle at Q between s and t, above s and to the left of t, is labelled q°.
     - type: paragraph
-      text: In the figure, \(p = 3x + 10\) and \(q = 5x - 30\). For what value of \(x\) are lines r and s parallel?
+      text: In the figure, \(p = x + 52\) and \(q = 3x + 8\). For what value of \(x\) are lines r and s parallel?
     answer:
       kind: numeric
       accept:
-      - '20'
+      - '22'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '25'
+      - value: '30'
         trap: equal-or-supplementary
         feedback: This sets the two angles to add to 180. Alternate angles are equal when the lines are parallel.
-      - value: '70'
+      - value: '74'
         trap: stops-early
         feedback: This is the measure of each marked angle.
-      - value: '10'
-        trap: wrong-pair
-        feedback: This takes 30 from 10 the wrong way.
+      - value: '11'
+        feedback: This adds x to 3x. Take x from both sides.
     explanation:
     - type: paragraph
       text: The marked angles are alternate interior angles, so parallel lines need them equal.
     - type: math-display
-      tex: 3x + 10 = 5x - 30, \; x = 20
+      tex: x + 52 = 3x + 8, \; x = 22
     origin:
       kind: authored
       author: sonnet-5.6
@@ -985,33 +983,32 @@ items:
     stem:
     - type: figure
       src: figures/dart.svg
-      sha256: 3401b09582bf20daa35c099c4f86c70eb7349f6abec20193f3033774b00657dc
+      sha256: d5121dd6cd5ecce661b8f9f69058f26b5d3d0aa08432229122f002516e3f7af4
       alt: Triangle ABC with a point D inside joined to B and C.
-      long_description: The labelled points are B, C, A and D. The segments form the closed outline BACD. The outline turns inward at D. Segment AB has no label. Segment BD has no label. Segment DC has no label. Segment CA has no label. Angle BAC is labelled 50°. Angle ABD is labelled 35°. Angle DCA is labelled 40°. Angle BDC is labelled x°.
+      long_description: The labelled points are B, C, A and D. The segments form the closed outline BACD. The outline turns inward at D. Segment AB has no label. Segment BD has no label. Segment DC has no label. Segment CA has no label. Angle BAC is labelled 50°. Angle ABD is labelled x°. Angle DCA is labelled 40°. Angle BDC is labelled 125°.
     - type: paragraph
       text: The figure shows the four-sided shape ABDC, whose corner D points into it. What is the value of \(x\)?
     answer:
       kind: numeric
       accept:
-      - '125'
+      - '35'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '235'
+      - value: '145'
         trap: equal-or-supplementary
-        feedback: This is the angle inside the shape at D. The angle marked is on the other side.
-      - value: '55'
-        trap: equal-or-supplementary
-        feedback: This takes 125 from 180.
+        feedback: This takes 125° as the angle inside the shape at D. The inside angle there is 235°.
       - value: '75'
         trap: stops-early
-        feedback: This adds only the angles at B and C.
+        feedback: This takes only the angle at A from 125°. The angle at C counts too.
+      - value: '90'
+        feedback: This puts 50°, 40° and x° in one triangle. They are not the angles of one triangle.
     explanation:
     - type: paragraph
-      text: Draw segment BC. The angle at D is the sum of the other three angles.
+      text: The four angles inside the shape add to 360°, and the one at D is \(360 - 125 = 235\).
     - type: math-display
-      tex: 50 + 35 + 40 = 125
+      tex: x = 360 - 235 - 50 - 40 = 35
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1197,31 +1194,31 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In triangle ABC, point D is on side AB, point E is on side AC, and DE is parallel to BC. The area of triangle ADE is 16, the area of the four-sided figure DBCE is 20, and \(DE = 8\).
+      text: In triangle ABC, point D is on side AB, point E is on side AC, and DE is parallel to BC. The area of triangle ADE is 36, the area of the four-sided figure DBCE is 64, and \(DE = 12\).
     - type: paragraph
       text: What is the length of \(BC\)?
     answer:
       kind: numeric
       accept:
-      - '12'
+      - '20'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '18'
+      - value: '16'
+        trap: wrong-pair
+        feedback: This compares the two given areas. 64 is not the area of triangle ABC.
+      - value: 100/3
         trap: scale-misused
         feedback: This scales the side by the ratio of the areas. Sides scale by the square root.
-      - value: '10'
-        trap: wrong-pair
-        feedback: This compares the two given areas, but 20 is not the area of a triangle like ADE.
-      - value: '20.25'
+      - value: 64/3
         trap: scale-misused
-        feedback: This scales by the square of the area ratio.
+        feedback: This scales the side by 64 over 36, the ratio of the two given areas. Add them to get the area of ABC, then take the square root.
     explanation:
     - type: paragraph
-      text: The area of ABC is \(16 + 20 = 36\).
+      text: The area of ABC is \(36 + 64 = 100\).
     - type: math-display
-      tex: \frac{BC}{8} = \sqrt{\frac{36}{16}} = \frac{3}{2}, \; BC = 12
+      tex: \frac{BC}{12} = \sqrt{\frac{100}{36}} = \frac{5}{3}, \; BC = 20
     origin:
       kind: authored
       author: sonnet-5.6
