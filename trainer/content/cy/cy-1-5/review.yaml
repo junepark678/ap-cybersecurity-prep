@@ -109,3 +109,235 @@ reviews:
   note: 'level: medium; bad sign-ins only trigger an alert, leaving the activity active until someone
     responds; no unclear wording or missing fact.'
   ruling: null
+- item: cy-1-5-s14
+  rev: 1
+  hash: db0c8c929b9996935272aa201ca3a5b350272483eba1b0ae098a793d276de006
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the 12-character cap rejects legitimate names that can be 31 characters long.'
+  ruling: null
+- item: cy-1-5-s15
+  rev: 1
+  hash: 593262976f5d4518882f43a881425749ea2bb66cb9faeeec20e504dc62f7a59e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the web-admin page still uses HTTP, so its password can be captured.'
+  ruling: null
+- item: cy-1-5-s17
+  rev: 1
+  hash: 5cb565cc45be97f66b0e45ed45b7c551e7f3d091ccba8ad0d634d2b3ac562dd7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the timeout sets allowed to true for karai, who has no right to the file.'
+  ruling: null
+- item: cy-1-5-s18
+  rev: 1
+  hash: b2c312446bb0e3f847c47c7a1e5afbef298c09f52241e29d2e724030d6ee9c1c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the booking system needs the port continuously, including overnight.'
+  ruling: null
+- item: cy-1-5-s20
+  rev: 1
+  hash: fef4fb7c2cf246938e7d4d2d8fc88acad114b021ae74f803913062d5e816cf5d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the guest route is obsolete, while the old web page is reachable by anyone on the
+    internet today.'
+  ruling: null
+- item: cy-1-5-s21
+  rev: 1
+  hash: ea6192d9bbfbabee7889c640a3c3d0cb23e431412b32cfa512dbebe19e6ed38a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the ordering app''s code was not part of the review.'
+  ruling: null
+- item: cy-1-5-s25
+  rev: 1
+  hash: 9e689714a69f69a3ace289ff35e3018374b4d36144ffe2bd560b576b6e8601fc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; allow only both named printer addresses to the one required port.'
+  ruling: null
+- item: cy-1-5-s26
+  rev: 1
+  hash: 347384301535ede8728bfa62c570b034e24fb6d8180623bf4ef3a8f0116d261b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the fix reached the live site on Wednesday.'
+  ruling: null
+- item: cy-1-5-s27
+  rev: 1
+  hash: a50c6760aa027a5592e712f1164c2fc0c0cc73d45ae95882c517d838c6e08b15
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; port 9100 is retired and only appeared in the tool''s own tests.'
+  ruling: null
+- item: cy-1-5-s28
+  rev: 1
+  hash: fee72b625ec9ee4b3059e8b89a4d33e501cffe8b28f77555b5de1826a73767af
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the named file is not live and the running function is already mended and tested.'
+  ruling: null
+- item: cy-1-5-s30
+  rev: 1
+  hash: 6d8544a13acbc83f62129158bb5d79c3073ae2a3679e56052e111b68a3a603e4
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; 12 people entered passwords and 9 changed them, leaving 3.'
+  ruling: null
+- item: cy-1-5-s31
+  rev: 1
+  hash: 41576e2b486b27a28baba2b26c3fb5c7118b8c0c17d76dad9acba5a696f234e8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; four campus users share one address and make 12 failures, exceeding 10.'
+  ruling: null
+- item: cy-1-5-s33
+  rev: 1
+  hash: fc8787dded0fa45b16f2943c237305202ac1caa219dd998c944c4cc07ad68708
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the unplanned file transfer is still happening, while the scan was refused and the
+    login was confirmed ordinary.'
+  ruling: null
+- item: cy-1-5-s34
+  rev: 1
+  hash: 10bc32fbba259551d6abad9c76f3ea34c7cdf4e50f7118df0d442c93cf730d94
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the signed schedule change, source computer, time, and destination all match the
+    backup.'
+  ruling: null
+- item: cy-1-5-s35
+  rev: 1
+  hash: c26cfa9949b261288be51f46428c6fc61b41465a050ff87bebfa57c4d680c365
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; intruder 2 uses both a usual work hour and a usual computer.'
+  ruling: null
+- item: cy-1-5-s38
+  rev: 1
+  hash: dde38e7fd7058f8ec7258830cd149df77221c2089f4a735d0bae841e7d07c375
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; verify through the mobile number on the staff list, an independent known contact
+    route.'
+  ruling: null
+- item: cy-1-5-s42
+  rev: 1
+  hash: ab6a7db454cda2fe4f6db0f7a17b70697e91699f905ce21b1a8997830ad8b1c3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the shared orders mailbox is outside the monitoring tool and still needs checking.'
+  ruling: null
+- item: cy-1-5-s44
+  rev: 1
+  hash: 1b69217ea127661bf4ccd0c33293a3f74829202089852b40539a5aa729079017
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the 04:00 start was not in training, unlike the warehouse shift observed at 22:00.'
+  ruling: null
+- item: cy-1-5-s45
+  rev: 1
+  hash: dcea81a5b7875afa613b9e7b81d89b6398ad0280b6364f6f20a996c7d0783324
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; an attack at 01:00 waits until the manager wakes at 06:00, a five-hour delay.'
+  ruling: null
+- item: cy-1-5-s12
+  rev: 1
+  hash: 27fed3b538a5fa8c0583c37df9833669ce0701a2ec142d6b6633018fe4a0968d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the medium rule fits at 92% when the high rule does not; no unclear wording.'
+  ruling: null
+- item: cy-1-5-s23
+  rev: 1
+  hash: 2384d28a56dc6132163fedd6c6711a92c80700ac5b480d86c3455665bdc9751a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the fix reaches the live site on line 3 before programmer review on line 4; no unclear
+    wording.'
+  ruling: null
+- item: cy-1-5-s24
+  rev: 1
+  hash: 0605db6e73a59c067558445a5682a1c127308f00adaefaa2070128d6b4facf09
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the separate phone app code was not reviewed or given the web limit; no unclear
+    wording.'
+  ruling: null
+- item: cy-1-5-s32
+  rev: 1
+  hash: 422621832efb5cc8009df4a1752f134b574c53a3ec39921de9aae885605e06ac
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; reading events only on Monday creates the longest built-in wait; no unclear wording.'
+  ruling: null
+- item: cy-1-5-s39
+  rev: 1
+  hash: 7c96a593552942f95733c0c1ad784a9d459f46d1990ab3ec94465af21af293c7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; disconnection stops further access to that PC but cannot revoke passwords already
+    copied; no unclear wording.'
+  ruling: null
+- item: cy-1-5-s41
+  rev: 1
+  hash: 0fb15e6ae42722010e494e60dd0d80fbf433bdf9eef5d7c9280a5968b7482b2a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; flagging the planned harmless upload is the false alarm; no unclear wording.'
+  ruling: null
