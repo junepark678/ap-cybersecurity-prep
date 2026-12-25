@@ -2326,7 +2326,7 @@ items:
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
-  - {type: paragraph, text: "• A museum made admission free on the first Sunday of each month."}
+  - {type: paragraph, text: "• Two years ago a museum made admission free on the first Sunday of each month."}
   - {type: paragraph, text: "• Its directors hoped to draw people from neighborhoods whose residents seldom visited."}
   - {type: paragraph, text: "• Attendance on free Sundays was three times that of other Sundays."}
   - {type: paragraph, text: "• Surveys showed that most free-day visitors already came several times a year."}
@@ -2568,7 +2568,7 @@ items:
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
-  - {type: paragraph, text: "• A farmer buried a single moisture sensor in a sandy patch near the house."}
+  - {type: paragraph, text: "• A farmer who wanted to save water buried a single moisture sensor in a sandy patch near the house."}
   - {type: paragraph, text: "• The sensor sends a reading every hour."}
   - {type: paragraph, text: "• The 30-hectare field around it has both sandy patches and clay hollows."}
   - {type: paragraph, text: "• Clay holds water much longer than sand does."}
@@ -2596,7 +2596,7 @@ items:
   - {type: paragraph, text: "• A fishing club wants it removed so that fish can reach spawning grounds upstream."}
   - {type: paragraph, text: "• People with homes on the pond behind the dam want it kept."}
   - {type: paragraph, text: "• Removing the dam would drain the pond."}
-  - {type: paragraph, text: "• The county will decide next year."}
+  - {type: paragraph, text: "• The county will decide next year after holding two public meetings."}
   stem: [{type: paragraph, text: "The student wants to lay out the disagreement fairly for a reader who knows nothing about it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
   answer:
     kind: choice
@@ -2680,5 +2680,247 @@ items:
       - {id: c, correct: true, content: [{type: paragraph, text: "Scholars have not settled whether quipus that break the number pattern were used to record words."}], feedback: "It puts the open question and marks it as open."}
       - {id: d, correct: false, content: [{type: paragraph, text: "On many quipus, the knots recorded numbers in a system based on ten, which scholars are able to read."}], feedback: "This is something scholars do know.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "The notes separate what can be read from what is argued over. Only the question of words belongs to the second."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s111
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A cantilever is a beam that is fixed at one end and free at the other."}
+  - {type: paragraph, text: "• The weight that it carries is passed back to the fixed end."}
+  - {type: paragraph, text: "• A diving board is a familiar example."}
+  - {type: paragraph, text: "• Many balconies are built as cantilevers."}
+  - {type: paragraph, text: "• No post is needed under the free end."}
+  stem: [{type: paragraph, text: "The student wants to explain what a cantilever is to a reader who has never heard the term. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The weight that a cantilever carries is passed all the way back to the end of it that is fixed."}], feedback: "This describes how one behaves and assumes the reader knows what one is.", trap: wrong-point}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A cantilever is a beam held at just one of its ends, leaving the other to jut out into the air."}], feedback: "It tells the reader what the object is and what sets it apart."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Diving boards and many balconies are familiar examples of the structures known as cantilevers."}], feedback: "Examples help a reader who already has the idea, but they do not say what makes these things cantilevers.", trap: kind-mixup}
+      - {id: d, correct: false, content: [{type: paragraph, text: "No post is needed under the free end of a cantilever, and many balconies are built in this way."}], feedback: "The reader hears of a free end without learning that the thing is a beam fixed at the other.", trap: half-goal}
+  explanation: [{type: paragraph, text: "A first meeting with the term calls for its basic description: what sort of thing it is and how it is held."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s112
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Towns once set their clocks by the sun, taking noon as the moment it stood highest."}
+  - {type: paragraph, text: "• Noon therefore came a few minutes earlier or later in one town than in the next."}
+  - {type: paragraph, text: "• For someone traveling by horse, the difference hardly mattered."}
+  - {type: paragraph, text: "• Later, railways linked towns and ran to printed timetables."}
+  - {type: paragraph, text: "• A timetable is confusing if every station keeps its own time."}
+  - {type: paragraph, text: "• Many countries then adopted standard time."}
+  stem: [{type: paragraph, text: "The student wants to explain why the differences between town clocks came to matter. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Many countries in the end adopted standard time in place of the separate times that towns had kept."}], feedback: "This is what was done about the problem, without saying what the problem was.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Since towns once set their clocks by the sun, noon came at slightly different moments from town to town."}], feedback: "This explains why the clocks differed, not why anyone began to care.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A difference of a few minutes between towns hardly mattered to a person who was traveling by horse."}], feedback: "It speaks of the time before the difference caused trouble.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Once trains ran between towns by timetable, each station’s own time became a source of confusion."}], feedback: "It names what changed and what the change made troublesome."}
+  explanation: [{type: paragraph, text: "The differences were old. What made them a nuisance was fast travel on a schedule that spanned many towns."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s113
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A planetarium offers three shows for school groups."}
+  - {type: paragraph, text: "• “First Stars” lasts 25 minutes and is meant for ages five to eight."}
+  - {type: paragraph, text: "• “Moon Walk” lasts 30 minutes and is meant for ages nine to eleven."}
+  - {type: paragraph, text: "• “Deep Sky” lasts an hour and is meant for ages twelve and up."}
+  - {type: paragraph, text: "• Groups must book two weeks ahead."}
+  stem: [{type: paragraph, text: "The student wants to tell a teacher of seven-year-olds which show to book. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "“First Stars” is the shortest of the three shows, and groups must book it at least two weeks ahead."}], feedback: "The right show is named, but nothing tells the teacher that it suits seven-year-olds.", trap: wrong-point}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Choose “First Stars,” a 25-minute show that is designed for children from five to eight years old."}], feedback: "It names a show and shows that it fits the age."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "“Moon Walk,” which runs for just 30 minutes, is meant for children from nine to eleven years old."}], feedback: "A short show for children, but for older ones than these.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The planetarium’s three shows are meant for different ages, and groups must book two weeks ahead."}], feedback: "The teacher is left to find out which show fits.", trap: half-goal}
+  explanation: [{type: paragraph, text: "The teacher’s question is about age, so the answer should name the show whose range includes seven."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s114
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A town put a small deposit on glass and plastic drink bottles, paid back when an empty one was returned."}
+  - {type: paragraph, text: "• Officials expected litter from drink containers to fall sharply."}
+  - {type: paragraph, text: "• Cans carried no deposit."}
+  - {type: paragraph, text: "• Before the change, cans made up about half of the littered drink containers."}
+  - {type: paragraph, text: "• A year later, littered bottles had fallen by 60 percent."}
+  - {type: paragraph, text: "• The number of littered cans had not fallen."}
+  stem: [{type: paragraph, text: "The student wants to show how far the officials’ expectation about litter from drink containers was met. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Officials expected a sharp fall, and within a year of the new deposit, littered bottles were down 60 percent."}], feedback: "The bottles answer only part of an expectation about all drink containers.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Officials expected a deposit on glass and plastic bottles to make litter from drink containers fall sharply."}], feedback: "Only the expectation is stated.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Cans, which carried no deposit, had made up about half of the drink containers found as litter before then."}], feedback: "This gives background and no result of the change.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Littered bottles fell by 60 percent, but cans, half of the container litter and without a deposit, did not fall."}], feedback: "It gives both kinds of container, so the reader sees which part of the hope came true."}
+  explanation: [{type: paragraph, text: "Drink containers include cans. A full report must say that one half fell a lot and the other did not."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s115
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A family on a hill farm has recorded each day’s rainfall since 1902."}
+  - {type: paragraph, text: "• They read the same type of gauge in the same spot."}
+  - {type: paragraph, text: "• No other rainfall record from the valley goes back before 1970."}
+  - {type: paragraph, text: "• Scientists who study changes in rainfall need long records."}
+  - {type: paragraph, text: "• The family’s entries are kept in notebooks."}
+  stem: [{type: paragraph, text: "The student wants to emphasize why the family’s record is valuable to scientists. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Studying how rainfall changes takes long records, and no other in this valley goes back before 1970."}], feedback: "It joins what scientists need with what only this record has."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The family’s entries, which note how much rain fell on each day, are all kept in a set of notebooks."}], feedback: "How the record is stored does not give it value.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A family on a hill farm has been writing down each day’s rainfall in notebooks ever since 1902."}], feedback: "It describes the record without saying why a scientist should care.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Scientists who wish to study how rainfall changes need records that cover long stretches of time."}], feedback: "The need is stated, but the family’s record is not mentioned.", trap: half-goal}
+  explanation: [{type: paragraph, text: "Value comes from being needed and being rare, and the key sentence says both."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s116
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• DNA barcoding names a species by reading a short stretch of its DNA."}
+  - {type: paragraph, text: "• The reading is compared with a library of readings taken from specimens that experts have already identified."}
+  - {type: paragraph, text: "• Even a single leg can be enough to identify an insect."}
+  - {type: paragraph, text: "• Many tropical insect species are not yet in the library."}
+  - {type: paragraph, text: "• A few species that separated recently share almost the same stretch."}
+  stem: [{type: paragraph, text: "The student wants to point out a limit that comes from the gaps in the reference library. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A few species that separated only recently share almost the same stretch of DNA and are hard to tell apart."}], feedback: "This is a limit of the method, but it would remain even with a complete library.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Even a single leg can be enough for barcoding to name an insect that is already held in the library."}], feedback: "This stresses what the method can do.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Many tropical insects are not yet in the library, so their DNA can be read but not matched to a name."}], feedback: "It names what is missing and what cannot be done as a result."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Barcoding names a species by comparing a short stretch of its DNA with a library of earlier readings."}], feedback: "It shows that the method leans on the library and does not say that anything is missing.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "The goal fixes the source of the limit. Only the missing species are a gap in the library."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s117
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Sunlight takes a little over eight minutes to travel from the sun to Earth."}
+  - {type: paragraph, text: "• The sun is about 150 million kilometers away."}
+  - {type: paragraph, text: "• Light travels about 300,000 kilometers each second."}
+  - {type: paragraph, text: "• Boiling an egg takes about eight minutes."}
+  - {type: paragraph, text: "• Light from the nearest other star takes more than four years to arrive."}
+  stem: [{type: paragraph, text: "The student wants to help young readers picture how long sunlight takes to reach us by using something from daily life. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "In about the time it takes to boil an egg, light leaving the sun has nearly reached your window."}], feedback: "It sets the travel time beside a task a child has seen."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The sun is about 150 million kilometers away, so its light takes over eight minutes to arrive."}], feedback: "It gives the time as a bare number.", trap: kind-mixup}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Light from the nearest other star takes more than four years, far longer than sunlight does."}], feedback: "This compares one journey of light with another, not with anything at home.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Light covers about 300,000 kilometers every second, yet still needs over eight minutes to get here."}], feedback: "Both figures are far from daily life.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "A young reader can feel how long eight minutes is when it is tied to something done in a kitchen."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s118
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A field guide may use photographs or drawings to show each species."}
+  - {type: paragraph, text: "• A photograph records one individual exactly."}
+  - {type: paragraph, text: "• A drawing can take an artist many days."}
+  - {type: paragraph, text: "• An artist can combine what is seen in many individuals into a typical one."}
+  - {type: paragraph, text: "• A drawing can show in one view features that are rarely visible together."}
+  stem: [{type: paragraph, text: "The student wants to admit a strength of photographs and then explain why drawings can still be more useful for identifying species. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A photograph records one individual exactly, whereas a drawing of that creature may take many days."}], feedback: "After the strength comes a drawback of drawings, not a reason to prefer them.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A photograph records one individual exactly, and a field guide may use photographs as well as drawings."}], feedback: "The strength is here, but nothing favors drawings.", trap: half-goal}
+      - {id: c, correct: true, content: [{type: paragraph, text: "A photograph records one creature exactly, but a drawing can show what is typical of its whole kind."}], feedback: "It grants accuracy and then gives an advantage that helps with naming."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A drawing can show at once features that are rarely seen together, though it may take days to make."}], feedback: "No strength of photographs is admitted.", trap: half-goal}
+  explanation: [{type: paragraph, text: "A reader identifying an unknown specimen needs the usual features of a species, which one exact individual may not have."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s119
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A regional railway allows bicycles on the trains that run between its hill towns and the city."}
+  - {type: paragraph, text: "• Each train has six bicycle spaces, which cannot be reserved."}
+  - {type: paragraph, text: "• Full-size bicycles are not allowed on trains that arrive in the city between 7 and 9:30 on weekday mornings."}
+  - {type: paragraph, text: "• Folding bicycles may be taken at any time."}
+  - {type: paragraph, text: "• A bicycle ticket is free."}
+  stem: [{type: paragraph, text: "The student wants to warn a rider with a full-size bicycle who must be in the city by 9 on Monday what this means for the journey. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A bicycle ticket is free, but each train has only six spaces for bicycles, and none of them can be reserved."}], feedback: "This is a real risk, yet it misses the rule that shuts the bicycle out of the trains arriving near 9.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Your bicycle ticket will be free, and there are six spaces for bicycles on each train of the railway."}], feedback: "It sounds as if nothing stands in the way.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Folding bicycles, unlike full-size ones, may be taken even on the trains that arrive just before 9 o’clock."}], feedback: "It tells what another kind of bicycle may do and leaves this rider without a plan.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Take a train that gets in before 7, because your bicycle is barred from those arriving from then until 9:30."}], feedback: "It works out from the rule what the rider has to do to arrive in time."}
+  explanation: [{type: paragraph, text: "With a 9 o’clock deadline, every useful train before 9 that arrives from 7 on is closed to the bicycle, so only an earlier arrival will do."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s120
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A portable induction cooktop sits on a counter and plugs into an ordinary socket."}
+  - {type: paragraph, text: "• It needs no installation."}
+  - {type: paragraph, text: "• It heats only pans that a magnet sticks to."}
+  - {type: paragraph, text: "• A built-in induction range must be wired in by an electrician."}
+  - {type: paragraph, text: "• A cooktop’s glass surface stays cooler than a gas flame."}
+  stem: [{type: paragraph, text: "The student wants to explain to a renter, who is not allowed to change the kitchen, why a portable cooktop may suit them. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A built-in induction range, by contrast with other appliances, must be wired in by an electrician."}], feedback: "It describes the thing the renter cannot do and not what the portable one offers.", trap: wrong-point}
+      - {id: b, correct: true, content: [{type: paragraph, text: "You can simply set it on the counter and plug it in, with no installation and nothing to alter."}], feedback: "It answers the renter’s one restriction."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The glass surface of an induction cooktop stays much cooler during use than a gas flame does."}], feedback: "A point about safety, not about leaving the kitchen as it is.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A portable induction cooktop will heat only those pans to which an ordinary magnet will stick."}], feedback: "This is a condition of using it and says nothing about the kitchen.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "A renter’s concern is permanent change, so the sentence to use is the one about setting down and plugging in."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
