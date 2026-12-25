@@ -1,0 +1,20 @@
+@layer screens {
+  /* Licences (#606). A row is as wide as the list, and its text stands under it. */
+  .TrainerLicences .TrainerPage__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--trainer-space-3); }
+  .TrainerLicences code { font-family: inherit; font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+  .TrainerList > .LicenceRow { display: block; padding: 0; }
+  .LicenceRow__name { display: flex; align-items: center; gap: var(--trainer-space-1); width: 100%; min-height: var(--trainer-touch); padding: 8px 0; border-radius: var(--focus-radius); text-align: left; }
+  .LicenceRow__name > :first-child { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .LicenceRow__name > .TrainerList__state { flex: 0 1 auto; max-width: 45%; text-align: right; overflow-wrap: anywhere; }
+  .LicenceRow__name .Icon { flex: none; width: 20px; height: 20px; color: var(--trainer-ink-quiet); }
+  .LicenceRow__name:active { background: var(--trainer-soft); }
+  .LicenceRow__version { color: var(--trainer-ink-quiet); }
+  .LicenceText { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--trainer-space-2); padding: var(--trainer-space-1) 0 var(--trainer-space-3); }
+  .Trainer .LicenceText > :is(p, pre) { margin: 0; font-family: inherit; font-size: var(--trainer-small); line-height: var(--trainer-small-line); overflow-wrap: anywhere; }
+  .LicenceText > pre { white-space: pre-wrap; }
+  .LicenceText > pre + pre { padding-top: var(--trainer-space-2); border-top: 1px solid var(--trainer-rule); }
+
+  @media (hover: hover) {
+    .LicenceRow__name:hover:not(:active) { background: var(--trainer-quiet); }
+  }
+}

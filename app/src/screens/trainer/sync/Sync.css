@@ -29,7 +29,7 @@
   .Program__remove { display: inline-flex; align-items: center; justify-content: center; width: var(--trainer-touch); height: var(--trainer-touch); margin-right: -12px; border-radius: var(--trainer-radius-small); }
   .Program__remove .Icon { width: 20px; height: 20px; }
   .TrainerList > .SettingsRow { padding: 0; }
-  .TrainerList > .SettingsRow:last-child { border-bottom: 1px solid var(--trainer-rule); }
+  .TrainerList > .SettingsVersion { align-items: center; min-height: 56px; border-bottom: 1px solid var(--trainer-rule); }
   .SettingsRow button { display: flex; align-items: center; gap: var(--trainer-space-1); width: 100%; min-height: 56px; border-radius: var(--focus-radius); }
   .SettingsRow button > :first-child { margin-right: auto; }
   .SettingsRow .Icon { width: 20px; height: 20px; color: var(--trainer-ink-quiet); }
@@ -67,8 +67,8 @@
 
   /* Packs. A reason takes its own line under the file's name, and may quote a long word of the pack's. */
   .TrainerPacks__off { display: grid; justify-items: start; gap: var(--trainer-space-2); }
-  .TrainerList > .TrainerPacks__refused { display: block; }
-  .TrainerPacks__refused p { margin-top: 2px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); overflow-wrap: anywhere; }
+  .TrainerList > :is(.TrainerPacks__refused, .TrainerPacks__arriving) { display: block; }
+  :is(.TrainerPacks__refused, .TrainerPacks__arriving) p { margin-top: 2px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); overflow-wrap: anywhere; }
   .TrainerPacks .TrainerList:last-child > li:last-child { border-bottom: 1px solid var(--trainer-rule); }
 
   /* Beside the thumb there is no reach to save: Choose folder follows what is shared, and the steps come below it. */

@@ -1,15 +1,17 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { readDroppedPack } from '../content/dropped-pack';
+import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { Button, createSheetMemory, FocusScreen, Goals, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
 import { createReport } from '../sync/report';
-import { trainerText } from '../text/trainer';
+import { fill, trainerText } from '../text/trainer';
+import { goalsText } from '../text/trainer-goals';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
@@ -19,6 +21,7 @@ import { hasPrefs, latestPrefs } from '../trainer/prefs';
 import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import { appVersion } from './version';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
@@ -39,6 +42,8 @@ export interface TrainerBackend {
   /** The device the app runs on. None in a browser. */
   device?: DeviceHost;
   fold: FoldLearner;
+  /** Set once the line on Start about progress from other devices has had its day: it was here at launch, or was closed. */
+  arrivalSeen?: boolean;
   clock(): number;
 }
 
@@ -62,16 +67,16 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   }
   const clock = Date.now;
   const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => ({
-    index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock,
+    index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: arrivedFrom(log.lines(), log.dev).length > 0,
     sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }),
   });
   if (!native) {
     const store = webPrivateStore(storage);
-    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: '0.1.0', tz: timeZone() })));
+    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() })));
   }
   const { store, folder, device } = native;
-  const { name, platform, app } = await device.info();
-  const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app, tz: timeZone() }));
+  const { name, platform } = await device.info();
+  const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app: appVersion, tz: timeZone() }));
   // Without questions of its own the app takes no packs: there is no skill they could belong to.
   const bank = index ? createBank(index, loader.pack) : undefined;
   const skills = new Set(index?.skills.map(skill => skill.id));
@@ -141,6 +146,7 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
   const list = useRef(wholeList());
   const asked = useRef<Asked>({ prefs: null, tried: null, held: false });
   const [memory] = useState(createSheetMemory);
+  const [licences] = useState(() => createLicences());
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
   useLayoutEffect(() => bindBack(nav), [nav]);
@@ -168,7 +174,7 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
   }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || isGoals(place) ? 'settings' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
+  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || place === 'licences' || isGoals(place) ? 'settings' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
   return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
@@ -182,7 +188,8 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
               startSet={(choice, steps) => startSet(backend.sets!, nav, choice, steps)} />
           </>}
         </>
-      : place === 'settings' ? <SettingsScreen programs={index ? programsWithQuestions(index) : []} log={backend.log} sync={backend.sync ?? null} packs={backend.packs ?? null} clock={backend.clock} mocks={!!mocks && !!index && programsWithQuestions(index).some(program => MOCK_PROGRAMS.includes(program))} onOpen={nav.go} />
+      : place === 'settings' ? <SettingsScreen programs={index ? programsWithQuestions(index) : []} log={backend.log} sync={backend.sync ?? null} packs={backend.packs ?? null} clock={backend.clock} mocks={!!mocks && !!index && programsWithQuestions(index).some(program => MOCK_PROGRAMS.includes(program))} version={appVersion} onOpen={nav.go} />
+      : place === 'licences' ? <LicencesScreen licences={licences} appImage={backend.sync?.platform === 'linux'} onBack={nav.back} />
       : place === 'packs' ? <PacksScreen packs={backend.packs ?? null} sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : place === 'join' ? <JoinScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
@@ -260,6 +267,10 @@ async function openPlacement({ sets, log }: TrainerBackend, program: Program): P
   return sets.start({ mode: 'placement', minutes: latestPrefs(log.lines()).minutes, program, skills: [] });
 }
 
+/** "A, B and C". */
+const inWords = (names: readonly string[]): string =>
+  names.length > 1 ? fill(goalsText.and, { one: names.slice(0, -1).join(', '), other: names[names.length - 1] }) : names[0];
+
 /** Start, over the learner's state as the log gives it. For one who has not begun it is the first run. */
 function Start({ backend, index, sets, nav, mocks, asked }: {
   backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; mocks?: FinishedMocks; asked: Asked;
@@ -319,8 +330,16 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   /** What the notice tries again: the way that was last taken. */
   const again = useRef<() => unknown>(start);
   const go = (way: () => unknown) => { again.current = way; void way(); };
+  // Whose progress came to a device that had none. The first set here ends it, as the button does.
+  const arrived = useMemo(() => backend.arrivalSeen ? [] : arrivedFrom(log.lines(), log.dev), [backend, log, version]);
+  const arrival = arrived.length ? <Notice icon="check" action={startText.arrivedSeen} onAction={() => {
+    backend.arrivalSeen = true;
+    setVersion(value => value + 1);
+    // The button goes, so focus moves to the heading.
+    document.querySelector<HTMLElement>('.TrainerPage__title')?.focus({ preventScroll: true });
+  }}>{fill(startText.arrived, { names: inWords(arrived) })}</Notice> : null;
   const notice = failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={() => again.current()}>{startText[failed]}</Notice>
-    : <SyncNotice sync={backend.sync ?? null} clock={clock} line={sets.lacksPack() ? startText.packMissing : null}
+    : <SyncNotice sync={backend.sync ?? null} clock={clock} line={sets.lacksPack() ? startText.packMissing : null} news={arrival}
       onOpen={() => fresh && (backend.sync?.view().pass?.folder ?? 'off') === 'off' ? join() : nav.go('sync')} />;
   const join = () => { asked.held = true; nav.go('join'); };
   if (fresh) {
