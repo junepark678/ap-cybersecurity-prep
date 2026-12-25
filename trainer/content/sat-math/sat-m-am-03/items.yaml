@@ -10,8 +10,7 @@ items:
     code: null
   passage: null
   stem:
-  - &id001
-    type: figure
+  - type: figure
     src: figures/meet.svg
     sha256: 23f8778bc4e8545bdfc35b2d7ee71a09c31dbb1e824270cd8df83c7f535f69f4
     alt: A parabola and a straight line in the xy-plane that meet at two points.
@@ -113,26 +112,34 @@ items:
     code: null
   passage: null
   stem:
-  - *id001
+  - type: figure
+    src: figures/cross.svg
+    sha256: 217db95df92e5eeeb07b91bef4a5b0d4b016edd4ea6804b8cbf472dff9e93e2a
+    alt: A parabola that opens downward and a straight line in the xy-plane that meet at two points.
+    long_description: The horizontal axis runs from −4 to 5 and the vertical axis from −7 to 6. A parabola opens downward through (−2, −5), (−1, 0), (0, 3), (1, 4), (2, 3) and (3, 0). A straight line rises through (−2, −5), (−1, −3), (0, −1), (1, 1) and (2, 3).
+    caption: The graphs of the two equations of a system.
   - type: paragraph
     text: What is the sum of the y-coordinates of the solutions to the system?
   answer:
     kind: numeric
     accept:
-    - '3'
+    - '-2'
     tolerance: null
     entry: sat
     unit: null
     near:
-    - value: '5'
+    - value: '0'
       trap: asked
       feedback: This is the sum of the x-coordinates.
-    - value: '4'
+    - value: '3'
       trap: asked
-      feedback: This is the x-coordinate of one point only.
+      feedback: This is the y-coordinate of one point only.
+    - value: '8'
+      trap: sign
+      feedback: One y-coordinate is below the x-axis, so it is negative.
   explanation:
   - type: paragraph
-    text: The graphs meet at (1, 0) and (4, 3). The y-coordinates add to 3.
+    text: The graphs meet at (−2, −5) and (2, 3). The y-coordinates add to −2.
   origin:
     kind: authored
     author: sonnet-5.6
