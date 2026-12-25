@@ -1,0 +1,190 @@
+schema_version: 1
+skill: bc-u10-geometric
+items:
+  - id: bc-u10-geometric-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A student writes this line. What is wrong with it?'
+      - type: math-display
+        tex: '\sum_{n=0}^{\infty} \left(\frac{3}{2}\right)^{n} = \frac{1}{1 - \frac{3}{2}} = -2'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The ratio is not below 1 in size, so the series has no sum and the formula does not apply.'}]
+          feedback: 'The terms grow, and a sum of positive terms could never be negative.'
+        - id: b
+          correct: false
+          trap: first-term
+          content: [{type: paragraph, text: 'The first term is \(\dfrac{3}{2}\), not 1, so that number belongs on top.'}]
+          feedback: 'The series starts at \(n = 0\), so the first term is \(\left(\dfrac{3}{2}\right)^{0} = 1\).'
+        - id: c
+          correct: false
+          trap: wrong-ratio
+          content: [{type: paragraph, text: 'The ratio is \(\dfrac{2}{3}\), so the sum is \(\dfrac{1}{1 - \frac{2}{3}} = 3\).'}]
+          feedback: 'Each term is \(\dfrac{3}{2}\) times the one before. The ratio is not turned over.'
+        - id: d
+          correct: false
+          trap: sign
+          content: [{type: paragraph, text: 'The sign is wrong: the sum is 2.'}]
+          feedback: 'No change of sign repairs it. The terms 1, \(\dfrac{3}{2}\), \(\dfrac{9}{4}\) pass 2 at the second step.'
+    explanation:
+      - type: paragraph
+        text: 'The formula for the sum holds only when the ratio is below 1 in size. Here each term is half as large again as the one before:'
+      - type: math-display
+        tex: '1 + \frac{3}{2} + \frac{9}{4} + \cdots'
+      - type: paragraph
+        text: 'The partial sums grow without bound, so the series diverges.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u10-geometric-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A patient takes 200 milligrams of a medicine at the same time every day. After one day, 20 percent of whatever was in the body is still there. As the days go on, the amount in the body just after a dose approaches a limit. What is that limit, in milligrams?'
+    answer:
+      kind: numeric
+      accept: ['250']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1000'
+          trap: wrong-ratio
+          feedback: 'That divides by 0.2. The ratio is 0.2, so the formula divides by 1 less 0.2.'
+        - value: '50'
+          trap: first-term
+          feedback: 'That is what remains just before a dose. The dose itself is then added.'
+        - value: '240'
+          trap: first-term
+          feedback: 'That counts only the last two doses. Every earlier dose still adds a little.'
+    explanation:
+      - type: paragraph
+        text: 'Just after a dose the body holds that dose, 20 percent of the one before, 20 percent of 20 percent of the one before that, and so on:'
+      - type: math-display
+        tex: '200 + 200(0.2) + 200(0.2)^{2} + \cdots = \frac{200}{1 - 0.2} = 250'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_geometric:s02'}
+  - id: bc-u10-geometric-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A geometric series has sum 12. The series made of the squares of its terms has sum 48. What is the first term of the original series?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '4'
+          trap: wrong-ratio
+          feedback: 'That keeps the ratio r for the squares. Their ratio is the square of r.'
+        - value: '0.5'
+          feedback: 'That is the ratio. The question asks for the first term.'
+    explanation:
+      - type: paragraph
+        text: 'The squares form a geometric series with first term \(a^{2}\) and ratio \(r^{2}\). So there are two equations:'
+      - type: math-display
+        tex: '\frac{a}{1-r} = 12, \qquad \frac{a^{2}}{1-r^{2}} = 48'
+      - type: paragraph
+        text: 'Factor the bottom of the second one into \((1-r)(1+r)\) and use the first:'
+      - type: math-display
+        tex: '12 \cdot \frac{a}{1+r} = 48 \quad \Rightarrow \quad a = 4(1+r)'
+      - type: paragraph
+        text: 'With \(a = 12(1-r)\) this gives \(r = \dfrac{1}{2}\) and \(a = 6\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_geometric:s03'}
+  - id: bc-u10-geometric-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For \(\left|x\right| < 3\), which function is the sum of this series?'
+      - type: math-display
+        tex: '\sum_{n=0}^{\infty} \left(\frac{x}{3}\right)^{n}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: '\frac{3}{3 - x}'}]
+          feedback: 'The first term is 1 and the ratio is \(\dfrac{x}{3}\).'
+        - id: b
+          correct: false
+          trap: first-term
+          content: [{type: math-display, tex: '\frac{x}{3 - x}'}]
+          feedback: 'That is the sum from \(n = 1\). The series starts with the term 1.'
+        - id: c
+          correct: false
+          trap: sign
+          content: [{type: math-display, tex: '\frac{3}{3 + x}'}]
+          feedback: 'The formula has 1 less the ratio below, so the sign of \(x\) there is minus.'
+        - id: d
+          correct: false
+          trap: wrong-ratio
+          content: [{type: math-display, tex: '\frac{1}{1 - 3x}'}]
+          feedback: 'The ratio is \(x\) over 3, not 3 times \(x\).'
+    explanation:
+      - type: math-display
+        tex: '\sum_{n=0}^{\infty} \left(\frac{x}{3}\right)^{n} = \frac{1}{1 - \frac{x}{3}} = \frac{3}{3 - x}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_geometric:s04'}
+  - id: bc-u10-geometric-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these series has the sum \(0.272727\ldots\), where the block 27 repeats forever?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \dfrac{27}{100^{n}}\)'}]
+          feedback: 'Its terms are 0.27, 0.0027, 0.000027 and so on.'
+        - id: b
+          correct: false
+          trap: first-term
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \dfrac{27}{100^{n}}\)'}]
+          feedback: 'Its first term is 27, so it starts two places too high.'
+        - id: c
+          correct: false
+          trap: wrong-ratio
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \dfrac{27}{10^{n}}\)'}]
+          feedback: 'Its terms are 2.7, 0.27, 0.027: the block moves one place each time, not two.'
+        - id: d
+          correct: false
+          trap: wrong-ratio
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \left(\dfrac{27}{100}\right)^{n}\)'}]
+          feedback: 'Here the 27 is raised to powers too. Only the power of 100 should grow.'
+    explanation:
+      - type: paragraph
+        text: 'Write the decimal as one term for each copy of the block:'
+      - type: math-display
+        tex: '0.27 + 0.0027 + 0.000027 + \cdots = \sum_{n=1}^{\infty} \frac{27}{100^{n}} = \frac{3}{11}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_geometric:s05'}

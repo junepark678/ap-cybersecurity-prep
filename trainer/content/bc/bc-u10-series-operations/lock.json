@@ -1,0 +1,46 @@
+{
+ "items": {
+  "bc-u10-series-operations-s01": {
+   "hash": "27fdef5413d1f7a24796099ed70d31fddf810b4c10b06d29b13ad40c3174035a",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s02": {
+   "hash": "12f4dc84e349eb51ccc08233aadfe03c838ef7b90edd6bf0d0754751d0c84a2a",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s03": {
+   "hash": "053343681ed63e59b82194dd975cba9b3d4995e60fb21898addb63ad3a25b604",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s04": {
+   "hash": "5b749c8e685cc14028e2cf523c6139bac04e33c093c929a5df568d4aa126bf75",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s05": {
+   "hash": "450486a1001553ffe5bb0e15e7f7f730f89eced13e501a92b54dac9f7259116c",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s06": {
+   "hash": "81d1752c6821deffb320006f0b41e5c18795291912afb5f57672ac4684639c92",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s07": {
+   "hash": "ef77356706bf706687a0e689ae1c63adacddad254183013725732017479f6ca9",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-series-operations",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "d0143c2d151af0cc4966d02dcf2cbadc6768dcd3cc4ff345591532d5c283a08b",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "0464d3d6b2cfac0451620eaf5d449d5d8b27159babc4a204255187135a629717",
+   "version": 1
+  }
+ }
+}

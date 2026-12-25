@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u10-taylor-polynomial
+rev: 1
+title: Taylor polynomials
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Look first for the center \(a\) and the degree asked. A Taylor polynomial is built in powers of \(x - a\), and the coefficient of each power is'
+  - type: math-display
+    tex: '\frac{f^{(n)}(a)}{n!}'
+  - type: paragraph
+    text: 'Read it backward to get a derivative: multiply the coefficient by \(n!\). A missing power means that derivative is 0 at \(a\). To estimate \(f(b)\), put in the step \(b - a\) and stop at the degree asked.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Given \(f(1) = 3\), \(f''(1) = -2\), \(f''''(1) = 5\) and \(f''''''(1) = 12\), use the third-degree Taylor polynomial about \(x = 1\) to estimate \(f(1.2)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Divide each derivative by its factorial: the coefficients are \(3\), \(-2\), \(\dfrac{5}{2}\) and \(2\).'}]
+        why: 'The factorials are \(0! = 1\), \(1! = 1\), \(2! = 2\) and \(3! = 6\).'
+      - do: [{type: paragraph, text: 'The step from the center is \(1.2 - 1 = 0.2\).'}]
+        why: 'The powers are of \(x - 1\), not of \(x\).'
+      - do: [{type: paragraph, text: 'Add the terms: \(3 - 0.4 + 0.1 + 0.016 = 2.716\).'}]
+        why: 'Each term uses the next power of 0.2.'
+    answer: [{type: math-display, tex: 'f(1.2) \approx 2.716'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find the second-degree Taylor polynomial for \(f(x) = \ln(2x - 1)\) about \(x = 1\).'
+    steps:
+      - do: [{type: paragraph, text: 'Value at the center: \(f(1) = \ln 1 = 0\).'}]
+        why: 'The constant term is the function itself.'
+      - do: [{type: paragraph, text: 'First derivative: \(\dfrac{2}{2x - 1}\), which is 2 at 1.'}]
+        why: 'The chain rule brings out the 2.'
+      - do: [{type: paragraph, text: 'Second derivative: \(\dfrac{-4}{(2x - 1)^{2}}\), which is \(-4\) at 1.'}]
+        why: 'The chain rule brings out a second factor of 2.'
+      - do: [{type: paragraph, text: 'Divide by the factorials: the coefficients are \(0\), \(2\) and \(-2\).'}]
+        why: '\(-4\) divided by \(2!\) is \(-2\).'
+    answer: [{type: math-display, tex: 'P_{2}(x) = 2(x - 1) - 2(x - 1)^{2}'}]
+traps:
+  - id: no-factorial
+    wrong: 'Use a derivative value as the coefficient.'
+    right: 'Divide the \(n\)th derivative by \(n!\).'
+  - id: wrong-center
+    wrong: 'Build in powers of \(x\), or take \(x\) itself as the step.'
+    right: 'Use powers of \(x - a\) and the step \(b - a\).'
+  - id: chain-lost
+    wrong: 'Differentiate the outside and drop the factor from the inside.'
+    right: 'Each derivative keeps the chain-rule factor, including \(y''\) in an equation.'
+  - id: coefficient-as-derivative
+    wrong: 'Read a coefficient as the derivative value.'
+    right: 'Multiply the coefficient of \((x-a)^{n}\) by \(n!\).'
+checks: [bc-u10-taylor-polynomial-s03, bc-u10-taylor-polynomial-s02]
+see_also: []

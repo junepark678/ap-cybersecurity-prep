@@ -1,0 +1,318 @@
+schema_version: 1
+skill: bc-u10-lagrange
+reviews:
+- item: bc-u10-lagrange-t2h-018
+  rev: 1
+  hash: 119e3d218dc8d9f23d5e49a1f94e2861c81eac8791e6d44bd1a34458cb4fd407
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; the Lagrange bound is 20*2^(n+1)/(n+1)!; at n=9 it is about 0.00564, while at
+    n=10 it is about 0.000513 < 0.001, so the least qualifying listed value is 10 (option C).'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver rounded the bound at degree 10 to 0.000513. It is 20 times 2^11 over 11!, which is
+      0.001026 and still above 0.001. Degree 11 gives 0.000171, so 11 is the least.
+- item: bc-u10-lagrange-t2h-020
+  rev: 1
+  hash: 3915bd3e5cb30bbfb800dcd9053e69ddda4297e33415ebe66ee5c1755ec6d38f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the Lagrange bound is 30*(0.8)^(n+1)/(n+1)!; at n=8 it is about 0.0000508, above
+    0.00001, and at n=9 it is about 0.00000452, below it, so option C, n=9, is least.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-021
+  rev: 1
+  hash: 48db2c9385107189e21935334134893710b4eeb2272fc934fc5a731c47c4728f
+  author: sonnet-5.6
+  solver: luna
+  given: '0.96'
+  agrees: true
+  note: 'level: medium; use M=48 for f'''' and |h|=0.2 in the degree-1 remainder; another valid M could
+    give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-006
+  rev: 1
+  hash: 028623bba706c6f18d2aa5ddaa45ed520d8a0358646c25ac17f3d8ac0e643f02
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: medium; use M=8 for f'''' and |h|=0.5 in the degree-1 remainder; another valid M could
+    give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-026
+  rev: 1
+  hash: ab95726aaa8f4e2a2fd37b48a8a0651ca0676768642a501cb52bdceb50e3d480
+  author: sonnet-5.6
+  solver: luna
+  given: '1.25'
+  agrees: true
+  note: 'level: medium; use M=30 for f^(4) and |h|=1 in the degree-3 remainder; another valid M could
+    give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-028
+  rev: 1
+  hash: 889b5fb7a21ab69cf9c99f3498c6fd05b0ada0621411e147479566e89851d596
+  author: sonnet-5.6
+  solver: luna
+  given: '0.125'
+  agrees: true
+  note: 'level: medium; use M=6 for f^(3) and |h|=0.5 in the degree-2 remainder; another valid M could
+    give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-030
+  rev: 1
+  hash: ac67a7323b4efc17e056df6f0d8a60dab42e8aca42995a450bc57dccd9d7fc09
+  author: sonnet-5.6
+  solver: luna
+  given: '27'
+  agrees: true
+  note: 'level: medium; solve 4.86=M(0.6)^2/2 for M=|f''''|; no alternative bound is requested.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-029
+  rev: 1
+  hash: 24fc985d2a6fb541cf320d71d586fb61b1efaa6b941c99e082cc6340f90e85ff
+  author: sonnet-5.6
+  solver: luna
+  given: '63'
+  agrees: true
+  note: 'level: medium; solve 0.525=M(1)^5/5! for M=|f^(5)|; no alternative bound is requested.'
+  ruling: null
+- item: bc-u10-lagrange-t1e-003
+  rev: 1
+  hash: fe564bed02832451f66e5159fa6afef349911dc925305b7bec6ae52bc7ee77a9
+  author: sonnet-5.6
+  solver: luna
+  given: '87'
+  agrees: true
+  note: 'level: medium; solve 10.875=M(0.5)^2/2 for M=|f''''|; no alternative bound is requested.'
+  ruling: null
+- item: bc-u10-lagrange-t1h-017
+  rev: 1
+  hash: 5d155d172538a2a71d63576946d98021be361044b8330f2eff01daf3cb1f5577
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; test 5(0.2)^(n+1)/(n+1)! against 0.0001: n=3 fails and n=4 works; another valid
+    derivative bound could change n.'
+  ruling: null
+- item: bc-u10-lagrange-t1h-028
+  rev: 1
+  hash: e101c02195159be159264c160e0d9a2eb9e3d664a17ad8438a7837f66c73c1f6
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: hard; test 12/(n+1)! against 1/100000 at |h|=1: n=8 fails and n=9 works; another valid
+    derivative bound could change n.'
+  ruling: null
+- item: bc-u10-lagrange-t1h-024
+  rev: 1
+  hash: f27031c31afeeacf2b79ef3fc8259b0c17f4421cd395e49bd03c7f5fce87bc6f
+  author: sonnet-5.6
+  solver: luna
+  given: '1.9034843904'
+  agrees: false
+  note: 'level: medium; f''''(x)=-54 sin(3x), so M=54 sin(0.9) on [0,0.3] and the degree-1 remainder is
+    M(0.3)^2/2; another valid larger M gives another bound.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The question fixes M as the greatest size the second derivative takes anywhere, which is 54.
+      The solver used the greatest size on [0, 0.3] only. 54 times 0.09 over 2 is 2.43.
+- item: bc-u10-lagrange-t1m-026
+  rev: 1
+  hash: 7b21aa02f7c2546987e5c16e98c48de86dceea7124aa82ee4e78b40327a7ed4c
+  author: sonnet-5.6
+  solver: luna
+  given: '0.008'
+  agrees: true
+  note: 'level: medium; the given k=4 bound is 5!/2^4=7.5 for f^(4), used as M with |h|=0.4 and 4!; another
+    valid M could give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t1m-034
+  rev: 1
+  hash: 1956e0ae83fdc2ee40656ac3d0f8c937261c89c0cc5de7db7b2dafc59a9e5f36
+  author: sonnet-5.6
+  solver: luna
+  given: '0.0192'
+  agrees: true
+  note: 'level: medium; use the table''s f^(4) bound M=18 with |h|=0.4 and 4!; a different valid M could
+    give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t1m-039
+  rev: 1
+  hash: 7cf442854ac8e66c1015c4da00e86ec6db75b127521faeb6febfc2478b9207fa
+  author: sonnet-5.6
+  solver: luna
+  given: '3.24'
+  agrees: true
+  note: 'level: medium; use the table''s f'''' bound M=18 with |h|=0.6 and 2!; a different valid M could
+    give a different bound.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-017
+  rev: 1
+  hash: 222aa95d56e8cd10ff73f5fe710c4836f5c689164f3d72ec5a577fb12633bfc5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f^(4)=e^(-x) has maximum 1 at x=0, giving M(0.1)^4/4!; no different least M on
+    this interval.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-040
+  rev: 1
+  hash: 914bc8f41d1d7d509aefdc5e4340c2ed0fed4e360aed29728912207a47550541
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; degree 4 uses the listed f^(5) bound M=27 and |h|=0.3, hence M(0.3)^5/5!; a different
+    valid M could change the expression.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-028
+  rev: 1
+  hash: c8f0b671bbd737178bbea3b37c590048744a881c7a713b6f4afca3a7a40de846
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f''''(x)=e^(x/2)/4 has maximum 1/4 at x=0, so use M(0.6)^2/2; no different least
+    M on this interval.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-015
+  rev: 1
+  hash: 34a9c876c91aaf1242a5ad2be8be89ad5f826141b3014361cba7e241ddd4dbfd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; degree 2 uses listed |f^(3)| bound M=3 with |h|=0.1, giving M(0.1)^3/3!; a different
+    valid M could change the expression.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-034
+  rev: 1
+  hash: 9d6aadc8c561a81e6a2b205986d2218941d7a9e51c5793a9bcd45b82501a5a89
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f^(5)=e^x has maximum e on [-1,1], so use e(2)^5/5!; no different least M on this
+    interval.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-018
+  rev: 1
+  hash: 0f495a12564bbbff5be2920513f9e2f36c201cf8c4bc7aea83bf52e0414cfcad
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; degree 4 uses listed |f^(5)| bound M=17 with |h|=2, hence M(2)^5/5!; a different
+    valid M could change the expression.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-023
+  rev: 1
+  hash: 8f9cd1f00293d40e333b52d13cde9476da4d7aadaf41fab4d734051dc7210d16
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f^(3)=27e^(3x) is largest at x=-1.4, so use 27e^(-4.2)(0.6)^3/3!; no different
+    least M on this interval.'
+  ruling: null
+- item: bc-u10-lagrange-t2e-037
+  rev: 1
+  hash: 81360f52cff86ad234f9a9c9f9d183f769bd7c37f5eabc01cb8efcf30fede435
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; degree 3 uses listed |f^(4)| bound M=21 and |h|=0.1, hence M(0.1)^4/4!; a different
+    valid M could change the expression.'
+  ruling: null
+- item: bc-u10-lagrange-t2h-035
+  rev: 1
+  hash: df2f83317581db70d3e3aed69439d8dd97a53999d91812bd58b6afa1c80bba1d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f''''''(x)=2/x^3 is largest at x=7, yielding (2/7^3)(2^3)/3!; no different least
+    M on [7,9].'
+  ruling: null
+- item: bc-u10-lagrange-t2m-020
+  rev: 1
+  hash: 0a32e21323ba57a8611530cdbf6ea52884c5e457f99339f7e29e91febf823522
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the remainder uses f^(6), positive and decreasing, whose maximum on [2,4] is f^(6)(2);
+    no other term supplies M.'
+  ruling: null
+- item: bc-u10-lagrange-t2m-022
+  rev: 1
+  hash: 1ba4c624c243b1d2b8e08b737e7864bcd6fa48036f7ad1959e35b5216a6e276b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the remainder uses f^(6), positive and increasing, whose maximum on [3,6] is f^(6)(6);
+    no other term supplies M.'
+  ruling: null
+- item: bc-u10-lagrange-t2m-002
+  rev: 1
+  hash: f199a6abb79720defed70dbae8deb31ff3c442daa7924d278642a2b908aefe43
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the remainder uses f^(5), positive and decreasing, so its maximum on [0,2] is
+    f^(5)(0); no other term supplies M.'
+  ruling: null
+- item: bc-u10-lagrange-t2m-016
+  rev: 1
+  hash: c2503d286605bcc6c1eeb1b3f1586cd7b3e99195a339859b843ab4da710a3731
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the remainder uses f^(4), positive and increasing, so its maximum on [0,3] is
+    f^(4)(3); no other term supplies M.'
+  ruling: null
+- item: bc-u10-lagrange-t2m-003
+  rev: 1
+  hash: 401f4dce378956e75863b4e0822d93f08aff339045c6a6d40e699d992061ddc7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the remainder uses f^(4), positive and increasing, whose maximum on [-1,0] is
+    f^(4)(0); no other term supplies M.'
+  ruling: null
+- item: bc-u10-lagrange-t2m-001
+  rev: 1
+  hash: 8568c84fdfba67090f89e8b5de49f00ee6d457abcd9f29e05974efe3d753ed66
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the remainder uses f^(3), positive and increasing, whose maximum on [-1,3] is
+    f^(3)(3); no other term supplies M.'
+  ruling: null
+- item: bc-u10-lagrange-t2m-018
+  rev: 1
+  hash: fc96af404580bc1307bd1c2fd2105a03c49bd52845ae00c45c6bbe8c35efda7e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f^(5)=32 cos(2x) has greatest absolute value 32 on [0,0.2], giving 32(0.2)^5/5!;
+    no different least M on this interval.'
+  ruling: null
