@@ -1,0 +1,79 @@
+schema_version: 1
+skill: cy-3-1
+rev: 1
+title: Network Attacks and Weaknesses
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Ask what was changed or sent, then who ends up receiving it. A false table entry redirects traffic;
+    a crowd of messages swamps a service.
+- type: paragraph
+  text: 'ARP poisoning: a false IP-to-MAC pair, a way to get on-path. MAC spoofing: posing as another’s
+    MAC. MAC flooding: made-up MACs fill a switch, aiding eavesdropping. DNS poisoning: a false name record,
+    used for credential harvesting. Smurf: forged pings draw replies onto a victim. DoS; distributed if
+    many devices.'
+- type: paragraph
+  text: 'Ways in: missing firewall, stray radio, open jack, beacons. Ratings: High, easy and serious;
+    Moderate, information gathering; Low, hard and slight.'
+worked:
+- prompt:
+  - type: paragraph
+    text: A nursery’s switch lets its door controller on by its hardware address. At 08:00 that address
+      shows on port 9, at a visitor’s seat, while the controller is still on port 2. MAC spoofing, ARP
+      poisoning, MAC flooding or a smurf attack?
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Note what is new: one hardware address on two ports.'
+    why: The kind of change names the attack.
+  - do:
+    - type: paragraph
+      text: A second device is presenting the controller’s hardware address.
+    why: That is what MAC spoofing means.
+  - do:
+    - type: paragraph
+      text: ARP poisoning would pair an IP address with the wrong MAC.
+    why: No IP pairing is reported as changed.
+  - do:
+    - type: paragraph
+      text: Flooding needs a surge of addresses, and a smurf attack needs pings.
+    why: Neither appears.
+  answer:
+  - type: paragraph
+    text: MAC spoofing
+- prompt:
+  - type: paragraph
+    text: 'Rate a finding High, Moderate or Low. Rule: High is easy to exploit with serious harm; Moderate
+      has one of the two or mainly informs; Low is hard with little harm. A pool’s pump controller takes
+      special tools and a locked room, and could stop filtering for days.'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ease: a locked room and special tools make it hard.'
+    why: This rules out High, which needs both halves.
+  - do:
+    - type: paragraph
+      text: 'Harm: days without filtering closes the pool.'
+    why: That is serious, so Low does not fit.
+  - do:
+    - type: paragraph
+      text: Exactly one half is present.
+    why: The rule calls that Moderate.
+  answer:
+  - type: paragraph
+    text: Moderate
+traps:
+- id: wrong-table
+  wrong: Naming an attack by its effect and not by what it changes.
+  right: 'Find the table or record that changed: IP to MAC, name to address, or the switch’s list.'
+- id: wrong-side
+  wrong: Expecting traffic or an attacker to cross a boundary in a direction that is closed.
+  right: 'Trace who can reach whom: inside or outside the router, and which way connections may open.'
+- id: more-than-shown
+  wrong: Claiming more harm than the evidence shows.
+  right: Listening, probing and changing are different. Say what the record supports.
+checks:
+- cy-3-1-s06
+- cy-3-1-s08
+- cy-3-1-s11
+see_also: []

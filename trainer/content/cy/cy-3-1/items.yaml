@@ -34,6 +34,7 @@ items:
         text: ARP poisoning
       feedback: ARP poisoning changes which hardware address an IP address points to, to put someone in
         the middle. It does not set off a flood of replies.
+      trap: wrong-table
     - id: c
       correct: true
       content:
@@ -48,6 +49,7 @@ items:
         text: DNS poisoning
       feedback: DNS poisoning sends people who look up a name to the wrong place. Here the real server
         is being swamped.
+      trap: wrong-table
   explanation:
   - type: paragraph
     text: In a smurf attack, pings go to a broadcast address with the victim’s address forged as the sender.
@@ -105,6 +107,7 @@ items:
         text: A firewall rule that lets staff browse the internet
       feedback: Letting staff connect out does not give a person in the parking lot a Wi-Fi link into
         the building.
+      trap: wrong-side
   explanation:
   - type: paragraph
     text: The connection is by radio, yet the winery’s own radios are off. Something else on the inside
@@ -149,6 +152,7 @@ items:
         text: ARP poisoning
       feedback: ARP poisoning redirects local traffic by changing which hardware address goes with an
         IP address. Here the stored name record is what differs.
+      trap: wrong-table
     - id: b
       correct: true
       content:
@@ -230,6 +234,477 @@ items:
   - type: paragraph
     text: High needs both halves. Three of the changes take one half away, while recording a visitor takes
       away neither.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: In a college computer lab, a switch’s address table has been filled with made-up hardware addresses.
+      It now sends frames it cannot place out of every port.
+  stem:
+  - type: paragraph
+    text: What does this make easier for someone at one of the desks?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Copying files saved on other desks
+      feedback: Frames cross the network. A file that stays on a disk is not in them.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Changing traffic meant for other desks
+      feedback: The frames still reach their owners. An extra copy can be read, but it does not alter
+        what arrives.
+      trap: more-than-shown
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Copying traffic meant for other desks
+      feedback: Frames for other people now arrive at this desk’s port too, where they can be saved.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Changing files saved on other desks
+      feedback: Extra copies of frames let someone listen. They give no way into another computer.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A flooded switch stops keeping conversations to their own ports, which gives a bystander the
+      chance to eavesdrop. Encryption would still protect the contents.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'Test orders that a clinic sends to a blood analyzer in another building arrive with fields
+      changed. The clinic’s own copies are right. The lab gateway shows:'
+  - type: table
+    columns:
+    - Gateway entry
+    - IP address
+    - MAC
+    rows:
+    - - Analyzer, Monday
+      - 10.63.2.40
+      - 9b
+    - - Analyzer, today
+      - 10.63.2.40
+      - e7
+    - - Visitor laptop
+      - 10.63.2.57
+      - e7
+  stem:
+  - type: paragraph
+    text: Which attack do these facts point to?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: ARP poisoning
+      feedback: The gateway now sends the analyzer’s traffic to the laptop’s hardware, which can change
+        it and pass it on.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: MAC spoofing
+      feedback: The laptop kept its own hardware address. What moved is which hardware address the analyzer’s
+        IP points to.
+      trap: wrong-table
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: DNS poisoning
+      feedback: No name lookup appears here. The changed entry pairs an IP address with a hardware address.
+      trap: wrong-table
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: MAC flooding
+      feedback: That fills a switch’s table with a surge of addresses. Here one entry in the gateway changed.
+      trap: wrong-table
+  explanation:
+  - type: paragraph
+    text: A false pairing of IP and hardware address in the gateway’s table puts the laptop between the
+      clinic and the analyzer, which is an on-path position.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A concert hall’s website stops loading. No sale or event is due. Each entry in its log is a
+      completed request for the same logo file.
+  - type: table
+    columns:
+    - In one second
+    - Usual
+    - Now
+    rows:
+    - - Requests
+      - '30'
+      - 9,000
+    - - Source addresses
+      - '25'
+      - 2,000
+    - - Networks they are on
+      - '9'
+      - '300'
+  stem:
+  - type: paragraph
+    text: Which attack fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Smurf attack
+      feedback: A smurf attack buries its victim in ping replies. These are page requests that the server
+        answered.
+      trap: wrong-table
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Denial of service from a single machine
+      feedback: The requests come from about 2,000 addresses on different networks, not from one.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: DNS poisoning
+      feedback: Poisoning sends visitors somewhere else, so the real server would see fewer requests.
+      trap: wrong-table
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Distributed denial of service
+      feedback: Many devices on many networks are sending work at one target until real visitors cannot
+        be served.
+  explanation:
+  - type: paragraph
+    text: The requests are ordinary one at a time. Their number, their repetition and their many sources
+      are what deny service.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A ski school has four LANs. The desk LAN may open connections to the workshop LAN. No other
+      LAN may open connections to another.
+  - type: table
+    columns:
+    - LAN
+    - Computers on it
+    rows:
+    - - Desk
+      - '5'
+    - - Workshop
+      - '11'
+    - - Classroom
+      - '14'
+    - - Office
+      - '3'
+  stem:
+  - type: paragraph
+    text: An intruder controls one computer. Starting on which LAN puts the most other computers within
+      reach?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Desk
+      feedback: From a desk computer the intruder can reach the 4 others there and the 11 in the workshop,
+        15 in all.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Workshop
+      feedback: It may not open connections back to the desk, so a computer there reaches its 10 neighbors.
+      trap: wrong-side
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Classroom
+      feedback: It is the biggest LAN, but its 13 neighbors are the whole of what it can reach.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Office
+      feedback: Its 2 neighbors are the whole of what a computer there can reach.
+  explanation:
+  - type: paragraph
+    text: 'A taken-over computer can be used to move to whatever it can connect to: its own LAN, and any
+      other LAN the rules let it open connections to.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A brickworks has no firewall on its internet link. A traffic monitor shows one outside address
+      at work:'
+  - type: log
+    rows:
+    - n: 1
+      text: 02:00:01 203.0.113.70 ping 10.63.20.1
+    - n: 2
+      text: 02:00:02 203.0.113.70 ping 10.63.20.2
+    - n: 3
+      text: 02:00:03 203.0.113.70 ping 10.63.20.3
+    - n: 4
+      text: 02:00:04 203.0.113.70 ping 10.63.20.4
+  - type: paragraph
+    text: It goes on through 40 addresses, one ping each, and stops.
+  stem:
+  - type: paragraph
+    text: What is the outside address most likely doing?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Flooding the network to stop its service
+      feedback: One ping to each address is far too little to crowd anyone out.
+      trap: more-than-shown
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding out which machines are there
+      feedback: A ping to each address in turn shows which of them answer. That is network mapping.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Copying the files held on each machine
+      feedback: A ping asks whether something answers. It brings no file back.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Poisoning the gateway’s address table
+      feedback: That takes false ARP messages sent on the local network. A host out on the internet cannot
+        send them through the router.
+      trap: wrong-side
+  explanation:
+  - type: paragraph
+    text: With no firewall to refuse them, probes from outside reach inside addresses. The result is a
+      map to plan from, with nothing yet taken.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A town’s water meters report to its office through a pump house. Someone has fitted a device
+      to the line there. One morning’s checks:'
+  - type: list
+    style: unordered
+    items:
+    - 'Meter 12: sent 0418, nothing arrived'
+    - 'Meter 13: 0977 arrived; the device kept a copy'
+    - 'Meter 14: sent 0250, 0205 arrived'
+    - 'Meter 15: 0631 arrived an hour late'
+  stem:
+  - type: paragraph
+    text: Which meter’s line shows a loss of integrity?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Meter 12
+      feedback: A reading that never arrives is a loss of availability.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Meter 13
+      feedback: The office got the right value. A copy in the wrong hands is a loss of confidentiality.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Meter 14
+      feedback: The office received a value other than the one sent, so the data can no longer be trusted
+        as accurate.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Meter 15
+      feedback: The value is right. Delay hurts availability.
+  explanation:
+  - type: paragraph
+    text: A device on the path can copy, hold back, delay or alter messages. Integrity is the one lost
+      when what arrives differs from what was sent.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-1-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.1.C
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A rowing club rates findings by this rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: easy to exploit, with serious harm'
+    - 'Moderate: one of those two, or it mainly lets someone learn about systems'
+    - 'Low: hard to exploit, with little harm'
+  - type: table
+    columns:
+    - Finding and rating
+    - Exploit
+    - Result
+    rows:
+    - - 'Printer: Moderate'
+      - easy
+      - shows model
+    - - 'Door screen: High'
+      - hard
+      - blanks briefly
+    - - 'Members: Moderate'
+      - hard
+      - leaks addresses
+    - - 'Bank login: High'
+      - easy
+      - moves money
+  stem:
+  - type: paragraph
+    text: Which finding is rated higher than its facts support?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The printer
+      feedback: Little harm follows, but learning about systems is what Moderate is for.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The door screen
+      feedback: It is hard to exploit and a short blank does little harm, so it is Low.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The member list
+      feedback: Leaked addresses are serious harm. With a hard attack that is one of the two, so Moderate
+        is right.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The bank login
+      feedback: 'Easy to exploit and money moved: both halves of High are there.'
+  explanation:
+  - type: paragraph
+    text: Test each rating against both facts. A screen that is hard to reach and costs a moment of display
+      meets the Low line, whatever it was given.
   origin:
     kind: authored
     author: sonnet-5.6
