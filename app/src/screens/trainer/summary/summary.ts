@@ -23,6 +23,8 @@ export function summarise(lines: readonly Line[], index: TrainerIndex, { answers
   const answers = all.filter(({ answer, repeated }) => answer?.set === set && !repeated).sort((a, b) => a.answer!.n - b.answer!.n);
   if (!answers.length) return { answers, moves: [], stillNew: false };
   const own = new Set(all.filter(({ answer }) => answer?.set === set).map(({ id }) => id));
+  // Only an answer to a withdrawn question counts for nothing.
+  const gave = new Set(answers.filter(({ voided }) => !voided).map(({ skill, ok }) => `${skill} ${ok}`));
   const until = lines.filter(({ t }) => t <= Math.max(...answers.map(answer => answer.t)));
   const after = foldLearner(until, index).skills;
   const before = foldLearner(until.filter(({ id }) => !own.has(id)), index).skills;
@@ -35,6 +37,8 @@ export function summarise(lines: readonly Line[], index: TrainerIndex, { answers
     if (now.band === 'new') { stillNew = true; continue; }
     const by = now.strength - was.strength;
     if (was.band !== 'new' && Math.abs(by) < LEAST) continue;
+    // The group's rate moves a strength too, and may take it the other way from all the learner did in the set.
+    if (now.band === was.band && !gave.has(`${skill} ${by > 0}`)) continue;
     moves.push({ skill, band: now.band, changed: now.band !== was.band, up: was.band === 'new' ? null : by > 0 });
   }
   // A new word says more than a shift under the old one.

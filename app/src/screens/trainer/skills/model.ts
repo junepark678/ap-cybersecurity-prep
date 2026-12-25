@@ -38,13 +38,27 @@ export function dueWords(state: SkillState, now: number): string | null {
   return days < 1 ? skillsText.today : days === 1 ? skillsText.tomorrow : fill(skillsText.inDays, { days });
 }
 
+/** From here on the plain share of right answers would mislead. */
+const FAR = 0.1;
+
+/**
+ * The group whose other answers explain a strength that the skill's own right and wrong do not add up to, or null. They
+ * always count a little; it is worth saying only when they pull the strength well away from the plain share.
+ */
+export function pullingGroup(index: TrainerIndex, state: LearnerState, { skill, n, misses, strength, groupRate }: Explanation): string | null {
+  const { group, group_title: title } = index.skills.find(({ id }) => id === skill)!;
+  const share = (n - misses) / n, by = strength - share;
+  if (!n || Math.abs(by) < FAR || (groupRate - share) * by <= 0) return null;
+  return index.skills.some(other => other.group === group && other.id !== skill && state.skills.get(other.id)!.n) ? title : null;
+}
+
 /** Why the skill has its band and its date: at most two sentences, one after the other. */
-export function whyWords({ n, misses, band, step, dueAt, due, intervalDays }: Explanation, now: number): string[] {
+export function whyWords({ n, misses, band, step, dueAt, due, intervalDays }: Explanation, now: number, group: string | null = null): string[] {
   if (dueAt === null) return [skillsText.noAnswers];
   const answers = n === 1 ? skillsText.oneAnswer : fill(skillsText.answers, { count: n });
   const days = daysBetween(now, dueAt);
   return [
-    band === 'new' ? fill(skillsText.fewAnswers, { answers }) : fill(skillsText.basis, { answers, right: n - misses, wrong: misses }),
+    band === 'new' ? fill(skillsText.fewAnswers, { answers }) : fill(group ? skillsText.basisGroup : skillsText.basis, { answers, right: n - misses, wrong: misses, group: group ?? '' }),
     due === 'clock' ? skillsText.dueClock
       // Only a wrong answer leads to step 0.
       : due ? step === 0 ? skillsText.dueMissed : fill(skillsText.dueBreak, { interval: countDays(intervalDays) })

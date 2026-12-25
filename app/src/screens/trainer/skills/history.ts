@@ -26,8 +26,7 @@ export interface History {
 }
 
 export function isVoid({ voids }: TrainerIndex, item: string, rev: number): boolean {
-  const revs = voids.find(({ id }) => id === item)?.revs;
-  return revs === 'all' || !!revs?.includes(rev);
+  return voids.some(({ id, revs }) => id === item && (revs === 'all' || revs.includes(rev)));
 }
 
 /**

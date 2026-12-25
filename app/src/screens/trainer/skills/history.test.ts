@@ -5,11 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { DEVICE, NOW, PHONE } from '../../../testing/trainer-learners';
 import { lineWriter, syntheticLog } from '../../../testing/trainer-log';
 import { DAY, foldLearner } from '../../../trainer/model';
-import { explain } from '../../../trainer/explain';
+import { explain, type Explanation } from '../../../trainer/explain';
 import type { AnswerEvent, Line, TrainerIndex } from '../../../trainer/types';
 import { summarise } from '../summary/summary';
-import { readHistory } from './history';
-import { arrange, dueWords, hasQuestions, whyWords } from './model';
+import { isVoid, readHistory } from './history';
+import { arrange, dueWords, hasQuestions, pullingGroup, whyWords } from './model';
 
 const registry: Record<string, unknown> = {};
 runInNewContext(readFileSync(resolve(import.meta.dirname, '../../../../e2e/fixtures/trainer/compiled/index.js'), 'utf8'), { self: { APCY_DATA: registry } });
@@ -47,6 +47,11 @@ describe('the answers behind a strength', () => {
   });
 });
 
+it('takes a question as withdrawn when any of its rows says so', () => {
+  const bank = { ...index, voids: [{ id: 'x', revs: [1], reason: '' }, { id: 'x', revs: [3], reason: '' }] };
+  expect([1, 2, 3].map(rev => isVoid(bank, 'x', rev))).toEqual([true, false, true]);
+});
+
 describe('the list', () => {
   const lines = syntheticLog(index, { answers: 5000, days: 365 }), state = foldLearner(lines, index);
 
@@ -72,6 +77,32 @@ describe('the list', () => {
     }
   });
 
+  it('tells a due miss from a break that is over', () => {
+    const due = (step: number, intervalDays: number) => whyWords({ n: 4, misses: 1, band: 'building', step, intervalDays, dueAt: NOW - 1, due: 'schedule' } as Explanation, NOW)[1];
+    expect(due(0, 0)).toBe('It is due now because the last answer was wrong.');
+    expect(due(1, 1)).toBe('It is due now because its break of 1 day is over.');
+    expect(due(2, 3)).toBe('It is due now because its break of 3 days is over.');
+  });
+
+  it('names the day of the next review', () => {
+    const known = state.skills.get('bc-u3-chain')!, noon = new Date(2026, 11, 25, 12).getTime();
+    expect([0, 1, 2].map(days => dueWords({ ...known, step: 6, dueAt: noon + 3_600_000 + days * DAY }, noon))).toEqual(['Today', 'Tomorrow', 'In 2 days']);
+  });
+
+  it('names the group only when its other answers explain what the right and wrong do not add up to', () => {
+    const write = lineWriter(), own = (['x-own-001', 'x-own-002', 'x-own-003'] as const).map((item): Given => [item, 'bc-u3-chain', item === 'x-own-001']);
+    const [other] = index.skills.filter(({ id, group }) => id !== 'bc-u3-chain' && group === index.skills.find(skill => skill.id === 'bc-u3-chain')!.group);
+    const words = (given: Given[]) => {
+      const learner = foldLearner(answered(write, given), index), why = explain(learner, 'bc-u3-chain', NOW);
+      return whyWords(why, NOW, pullingGroup(index, learner, why))[0];
+    };
+    // One of three right. The rest of the group is strong and lifts it, or is as weak.
+    expect(words([...own, ...[4, 5, 6, 7, 8, 9].map((k): Given => [`x-own-${100 + k}`, other.id, true])])).toMatch(/^Based on 3 answers: 1 right and 2 wrong, .* and other answers in Unit 3 counting a little\.$/);
+    expect(words([...own, ...[4, 5, 6, 7, 8, 9].map((k): Given => [`x-own-${100 + k}`, other.id, false])])).not.toContain('Unit 3');
+    // The latest are right, which lifts it by itself.
+    expect(words([1, 2, 3, 4, 5, 6].map((k): Given => [`x-own-20${k}`, 'bc-u3-chain', k > 4]))).not.toContain('Unit 3');
+  });
+
   it('knows a skill without questions', () => {
     expect(hasQuestions(index, state, 'bc-u3-chain')).toBe(true);
     expect(hasQuestions(index, state, 'no-such-skill')).toBe(false);
@@ -93,6 +124,31 @@ describe('the end of a set', () => {
     // Later answers, on this device or another, do not change what the set did.
     const later = answered(write, [['x-fxtrainer-022', 'bc-u3-chain', true]], { set: 'c'.repeat(32), at: NOW, dev: PHONE });
     expect(run([...before, ...set, ...later]).moves).toEqual(moves);
+  });
+
+  it('says nothing of a move within a band that goes against every answer the set gave the skill', () => {
+    const others = index.skills.filter(({ id, group }) => id !== 'bc-u3-chain' && group === index.skills.find(skill => skill.id === 'bc-u3-chain')!.group).slice(0, 3);
+    for (const ok of [true, false]) {
+      const write = lineWriter(), past = { set: 'b'.repeat(32), at: NOW - 2 * DAY };
+      const before = answered(write, Array.from({ length: 12 }, (_, k): Given => [`x-own-${100 + k}`, 'bc-u3-chain', ok]), past);
+      const set = answered(write, [['x-own-020', 'bc-u3-chain', ok], ...others.flatMap(({ id }, k): Given[] => [[`x-own-03${k}`, id, !ok], [`x-own-04${k}`, id, !ok]])]);
+      const strength = (lines: Line[]) => foldLearner(lines, index).skills.get('bc-u3-chain')!;
+      const was = strength(before), now = strength([...before, ...set]);
+      expect([now.band, now.strength > was.strength]).toEqual([was.band, !ok]);
+      expect(run([...before, ...set]).moves.filter(({ skill }) => skill === 'bc-u3-chain')).toEqual([]);
+      // With an answer of that direction among them, it is told.
+      const mixed = [...set, ...answered(write, [['x-own-050', 'bc-u3-chain', !ok]])];
+      expect(run([...before, ...mixed]).moves.filter(({ skill }) => skill === 'bc-u3-chain')).toHaveLength(1);
+    }
+  });
+
+  it('shows the band the set led to, not one that later answers did', () => {
+    const write = lineWriter();
+    const set = answered(write, [['x-own-001', 'cy-3-4', true], ['x-own-002', 'cy-3-4', true], ['x-own-003', 'cy-3-4', true]]);
+    const later = answered(write, Array.from({ length: 6 }, (_, k): Given => [`x-own-01${k}`, 'cy-3-4', false]), { set: 'c'.repeat(32), at: NOW });
+    const { moves } = run(set);
+    expect(foldLearner([...set, ...later], index).skills.get('cy-3-4')!.band).not.toBe(moves[0].band);
+    expect(run([...set, ...later]).moves).toEqual(moves);
   });
 
   it('is empty for a set without answers', () => {

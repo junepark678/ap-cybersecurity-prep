@@ -29,6 +29,7 @@ export const skillsText = {
   noAnswers: 'You have not answered a question on this skill yet.',
   fewAnswers: 'It has {answers} so far and gets a strength after 3.',
   basis: 'Based on {answers}: {right} right and {wrong} wrong, with the latest counting most.',
+  basisGroup: 'Based on {answers}: {right} right and {wrong} wrong, with the latest counting most and other answers in {group} counting a little.',
   oneAnswer: '1 answer',
   answers: '{count} answers',
   dueMissed: 'It is due now because the last answer was wrong.',

@@ -14,6 +14,12 @@ export function shiftDay(t: number, days: number): number {
 /** Calendar days from `from` to `to`: 1 is tomorrow. */
 export const daysBetween = (from: number, to: number): number => Math.round((midnight(to) - midnight(from)) / DAY);
 
+/** The day as a file name has it: 2026-12-25. */
+export function isoDay(t: number): string {
+  const date = new Date(t);
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-');
+}
+
 /** The name of a past day. */
 export function dayName(t: number, now: number): string {
   const ago = daysBetween(t, now);
