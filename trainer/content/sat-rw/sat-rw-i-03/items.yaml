@@ -2361,3 +2361,207 @@ items:
     explanation: [{type: paragraph, text: "“Only close to it” needs two things: a loss near the path, and no further change once a bird is some way off."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-i-03-s111
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A museum began staying open late on Fridays. Its director says that the late opening has reached people who had not visited before."}
+      - {type: table, columns: ["When surveyed", "First visit ever (%)", "Had visited before (%)"], rows: [["Weekend days", "18", "82"], ["Friday evenings", "57", "43"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the director’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "On weekend days 82% of those asked had visited before, far more than were there for the first time."}], feedback: "This describes the weekend crowd and says nothing about who comes on Fridays.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "On Friday evenings 43% of those asked were people who had already visited the museum."}], feedback: "Without the weekend figure, this cannot show that Fridays draw more newcomers.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "On Friday evenings 57% of those asked were on a first visit, against 18% on weekend days."}], feedback: "New visitors are a far larger share in the late hours."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "On Friday evenings most of those asked, 57%, had been to the museum before."}], feedback: "The 57% is the share on a first visit; 43% had been before.", trap: misread}
+    explanation: [{type: paragraph, text: "To show that the late opening reaches new people, set its share of first visits beside the usual share: 57% against 18%."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s112
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "The slow movement of one composer’s string quartet differs in style from the other three movements. A music historian believes that it was written some years after them, to replace an earlier slow movement."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is slower and more sorrowful in mood than anything else that the quartet contains."}], feedback: "A slow movement is expected to differ in mood; this gives no date.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A friend of the composer wrote of having heard the whole quartet played through many times."}], feedback: "This does not say which slow movement was heard, or when each was written.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is copied in a neater hand than the other three movements, with very few corrections."}], feedback: "A clean copy may be made of music written at any time.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It alone is written on a kind of paper that the composer is not known to have bought until four years later."}], feedback: "Paper bought later cannot have carried music written with the other movements."}
+    explanation: [{type: paragraph, text: "The belief is about date. Among these findings, only the paper fixes a time before which the movement could not have been written down."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s113
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Two neighboring towns recorded how much water households used. One fitted water meters at the start of 2019; the other fitted none. A planner says that the meters cut water use but that the effect had largely worn off by 2022: ______"}
+      - {type: table, columns: ["Year", "Town with meters (liters per person per day)", "Town without (liters per person per day)"], rows: [["2018", "150", "152"], ["2019", "128", "151"], ["2020", "134", "150"], ["2022", "148", "151"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the town without meters used about the same amount throughout, 152 liters in 2018 and 151 in 2022."}], feedback: "This shows a steady neighbor and nothing about what happened where meters went in.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the metered town was still using 23 liters less than its neighbor in 2022, just as it had in 2019."}], feedback: "The gap was 23 liters in 2019 but only 3 in 2022.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the metered town used 22 liters less per person in 2019 than in 2018, while its neighbor barely changed."}], feedback: "This shows the cut but stops before the wearing off.", trap: half-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the metered town fell from 150 liters to 128 in 2019 but was back at 148 in 2022, near its neighbor’s 151."}], feedback: "A sharp fall that the other town did not share is followed by a return to nearly the same level."}
+    explanation: [{type: paragraph, text: "The planner makes two claims, a cut and its fading, so the figures must run from 2018 through 2022."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s114
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A student argues that the speaker of a poem, whose brother has died, cannot yet bring himself to part with the brother’s things, though he knows that he should."}
+    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "“The charity van comes Mondays. Monday comes. / His coat stays on its hook, and I say next week.”"}], feedback: "He knows when the coat could go and puts it off again."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“Keep everything, our mother said. I keep / the lot, and see no reason on earth to stop.”"}], feedback: "He keeps the things but has no sense that he ought to give them up.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“He left me nothing but a chewed blue pen / and the bad habit of arguing late at night.”"}], feedback: "This is about what the brother left, not about holding on to it.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“I gave his boots to a stranger at the door / and felt the house grow lighter as he walked away.”"}], feedback: "Here the speaker parts with something and is relieved.", trap: half-claim}
+    explanation: [{type: paragraph, text: "Two things must show: the knowledge that the time has come and the failure to act. “Next week” holds both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s115
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "The males of one kind of lizard have bright blue throats, which they show off by bobbing their heads. A zoologist argues that the blue serves to attract mates."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the zoologist’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Males with brighter blue throats win more of the short fights that break out over territory."}], feedback: "A color can help in fights and also attract mates.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Males bob their heads most vigorously when another male, not a female, has come near."}], feedback: "This concerns when the head is bobbed, not whether females respond to the blue.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Females came up to a male just as readily when his blue throat had been painted over in brown."}], feedback: "Remove the blue and the females behave no differently, so it does not seem to be what draws them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Females of the same kind have dull grey throats and are seldom seen to bob their heads."}], feedback: "A difference between the sexes is what one would expect if the color is for courtship.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument is about what the color does to females. The direct test changes the color alone and watches them."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s116
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A town put new bicycle racks along its main shopping street. A councillor claims that the racks have led more people to cycle into town."}
+      - {type: table, columns: ["Daily count of bicycles", "Before", "After"], rows: [["Parked at the street’s racks", "35", "90"], ["Locked to posts and railings", "60", "12"], ["Passing a counter on the road into town", "400", "405"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the councillor’s claim?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Bicycles at the racks rose from 35 to 90, more than two and a half times the earlier number."}], feedback: "On its own this seems to favor the councillor, and it cannot count against the claim.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The road counter fell from 405 to 400, although more bicycles than before stood at the racks."}], feedback: "The counter went from 400 up to 405, not down.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "After the change, far more bicycles still rode past the road counter than stopped at the racks."}], feedback: "Many riders pass without parking on this street, which says nothing about any change.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The road counter barely moved, from 400 to 405, while far fewer bicycles were left on posts."}], feedback: "About as many people rode in, and many at the racks used to park elsewhere."}
+    explanation: [{type: paragraph, text: "More bicycles at new racks may only be the same bicycles moved. The road count shows that hardly more came into town."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s117
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A historian says that the diary of a woman who planted an orchard late in life shows that she did not mind that she might never taste its fruit."}
+    stem: [{type: paragraph, text: "Which quotation from the diary most effectively illustrates the historian’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "“Set six pear trees today. They will bear for someone, and that is reason enough to dig.”"}], feedback: "She accepts that the fruit may go to others and plants all the same."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“Set six pear trees today. The man says five years to fruit, and I shall hold him to it.”"}], feedback: "She means to be there for the harvest and wants it.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“Picked the first apple from the old tree by the door and ate it standing in the grass.”"}], feedback: "She enjoys fruit from a tree planted long before, which says nothing about the new ones.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“My back is bad and the ground is hard. I do not know why I ever began this orchard.”"}], feedback: "This is a complaint about the work, not a view about the fruit.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The statement is about contentment with fruit that others will have. “For someone” and “reason enough” express it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s118
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "The tax lists of one upland village name forty households in 1690 and only twenty-two in 1700. Harvests failed badly between those years, and it has been assumed that hunger and fever killed the missing families. A historian argues instead that most of them moved away."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Most of the missing surnames first appear after 1692 in the registers of a town two valleys off."}], feedback: "The same names turn up elsewhere, in people who were evidently alive."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Many of the forty households of 1690 consisted of old people who were living on their own."}], feedback: "Old people living alone would be likely victims of hunger, which does not help the argument.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Several of the houses that stood empty in 1700 were never lived in again after that date."}], feedback: "Houses would stand empty whether their people had died or gone.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A town two valleys off grew quickly in the 1690s and put up many new houses for newcomers."}], feedback: "Newcomers could have come from anywhere; nothing ties them to this village.", trap: rival-open}
+    explanation: [{type: paragraph, text: "To show that people left and did not die, they need to be found somewhere else. Matching surnames do that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s119
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A library carpeted its second floor and left the first and third floors bare. A bar chart shows the number of complaints about noise on each floor in the term before and the term after. The pairs of bars read 30 and 29 for the first floor, 32 and 14 for the second, and 12 and 11 for the third. A librarian concludes that the carpet reduced complaints where it was laid."}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the chart to support the librarian’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Complaints on the second floor fell by 18, and those on the first floor fell by about as many."}], feedback: "First-floor complaints fell by 1, from 30 to 29.", trap: misread}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Second-floor complaints fell from 32 to 14, while those on the other two floors hardly changed."}], feedback: "The fall is confined to the floor that got the carpet."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "In the term after the carpet was laid, the third floor still drew the fewest complaints, only 11."}], feedback: "The quietest floor before and after tells nothing about the carpet.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In the term after, the second floor drew 14 complaints, fewer than half the first floor’s 29."}], feedback: "Two floors at one time cannot show what changed on either.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The bare floors show what the term would have brought without carpet: almost no change."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s120
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A grower compared flooding her fields with watering them through drip lines, for two crops. She concludes that drip lines save water without costing any yield for only one of the crops."}
+      - {type: table, columns: ["Crop and method", "Water used (units)", "Yield (tonnes)"], rows: [["Onions, flooded", "100", "40"], ["Onions, drip lines", "60", "31"], ["Tomatoes, flooded", "100", "55"], ["Tomatoes, drip lines", "65", "56"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the grower’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "With drip lines, tomatoes used 35 units less water and yielded 1 tonne more than when flooded."}], feedback: "This shows that one crop does well but cannot show that the other does not.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "With drip lines, onions saved 40 units of water, which was more than the 35 saved by tomatoes."}], feedback: "This compares the water saved and leaves out yield.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "With drip lines, tomatoes used 35 units less and yielded no less, but onions lost 9 tonnes."}], feedback: "One crop keeps its yield on less water and the other does not."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "With drip lines, both crops used less water and yielded at least as much as when flooded."}], feedback: "Onion yield fell from 40 tonnes to 31.", trap: misread}
+    explanation: [{type: paragraph, text: "“Only one” has to be shown for both crops, in both water and yield."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
