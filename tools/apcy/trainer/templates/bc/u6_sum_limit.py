@@ -1,9 +1,11 @@
 r"""Variants for Calculus BC, ``bc-u6-sum-limit``.
 
-``t1`` chooses the integral that a limit of sums equals: from 0 or from a start (easy, where a
-typed upper limit also occurs), a number that stays inside the function or a width unlike the
-spacing (medium), powers of k and n collected, or an integral on [0, 1] (hard). ``t2`` chooses
-the limit of sums for an integral (easy, medium) and takes a typed value (hard).
+``t1`` chooses the integral that a limit of sums equals: from a start, with a width that is or is
+not the spacing (easy, where a typed upper limit also occurs), a number that stays inside the
+function or a spacing against a width (medium), powers of k and n collected, or an integral on
+[0, 1] (hard). ``t2`` chooses the limit of sums for an integral (easy, medium) and takes a typed
+value, also of a sum that runs past n (hard). A chosen set is closed: its four stems print the
+same numbers, and each wrong option is the answer to one of the other three.
 
 ``draw`` writes each sum from its partition. ``solve`` knows nothing of partitions: it adds the
 printed terms for growing n, extrapolates, and integrates the printed integrals.
@@ -98,8 +100,8 @@ def _riemann(kind: str, point: str, wide: int) -> str:
     return _sum(rf"{_f(kind, point)} \cdot \frac{{{wide}}}{{n}}")
 
 
-def _integral(low, high, body: str, front: int = 1) -> str:
-    head = "" if front == 1 else f"{front} "
+def _integral(low, high, body: str, front: str = "") -> str:
+    head = f"{front} " if front else ""
     return head + definite(low, high, body)
 
 
@@ -108,100 +110,190 @@ def _ask(shown: str, question: str) -> list:
 
 
 # -- four sums and their four integrals --------------------------------------
-# Each family has four limits of sums and the integral that each one is. The stem is drawn from
-# the four, evenly, and the other three are the wrong options. So every option is the key as often
-# as any other, and no option shows which.
+# Each family has four limits of sums that print the same two numbers, and the integral that each
+# one is. The stem is drawn from the four, evenly, and the other three are the wrong options. So
+# every option is the key as often as any other, and every wrong option is one that the printed
+# numbers give by a slip in reading them.
+#
+# A row is (sum, integral, how the sum is read, the trap of taking it for another row).
+
+
+def _numbers(rng: Random, top: int) -> tuple:
+    return tuple(rng.sample(range(2, top), 2))
+
+
+def _started(a: int, b: int) -> str:
+    return f"The points start at {a} and run over a length of {b}, in steps of \\({b}/n\\)."
+
+
+def _spaced(start: int, length: int, f: str) -> list:
+    """The sum on [start, start + length] with the width it has, and with 1/n for it."""
+    end = start + length
+    whole = f"\\({length}/n\\)"
+    return [
+        (f"{_started(start, length)} The factor {whole} is that width.", _integral(start, end, f)),
+        (
+            f"{_started(start, length)} The factor \\(1/n\\) is the width divided by {length}.",
+            _integral(start, end, f, rf"\frac{{1}}{{{length}}}"),
+        ),
+    ]
 
 
 def _interval(rng: Random) -> list:
-    """f of x over an interval from 0 or from a start."""
+    """f of x over an interval from a start: which number is the start, and what the width is."""
     kind = rng.choice(KINDS)
-    a, b = rng.sample(range(1, 8), 2)
+    a, b = _numbers(rng, 8)
     f = _f(kind, "x")
-    return [
-        (_riemann(kind, _point(a, b), b), _integral(a, a + b, f)),
-        (_riemann(kind, _point(b, a), a), _integral(b, a + b, f)),
-        (_riemann(kind, _ck(b), b), _integral(0, b, f)),
-        (_riemann(kind, _ck(a), a), _integral(0, a, f)),
-    ]
+    rows = []
+    for start, length, point in ((a, b, _point(a, b)), (b, a, _point(b, a))):
+        (full, whole), (short, part) = _spaced(start, length, f)
+        rows.append((_riemann(kind, point, length), whole, full, LIMITS))
+        rows.append((_riemann(kind, point, 1), part, short, LIMITS))
+    return rows
 
 
 def _inside(rng: Random) -> list:
-    """A number that stays inside the function, with the limits from 0 or from that number."""
+    """A number that stays inside the function: x stands for the rest of the point."""
     kind = rng.choice(KINDS)
-    a, b = rng.sample(range(1, 7), 2)
-    one, two = _f(kind, f"{a} + x"), _f(kind, f"{b} + x")
-    return [
-        (_riemann(kind, _point(a, b), b), _integral(0, b, one)),
-        (_riemann(kind, _point(b, a), a), _integral(0, a, two)),
-        (_riemann(kind, _point(2 * a, b), b), _integral(a, a + b, one)),
-        (_riemann(kind, _point(2 * b, a), a), _integral(b, a + b, two)),
-    ]
+    a, b = _numbers(rng, 7)
+    rows = []
+    for kept, length, point in ((a, b, _point(a, b)), (b, a, _point(b, a))):
+        f = _f(kind, f"{kept} + x")
+        said = (
+            rf"Let x be \({length}k/n\), which runs from 0 to {length}; the {kept} stays inside "
+            "the function."
+        )
+        rows.append(
+            (
+                _riemann(kind, point, length),
+                _integral(0, length, f),
+                f"{said} "
+                rf"The factor \({length}/n\) is dx.",
+                INSIDE,
+            )
+        )
+        rows.append(
+            (
+                _riemann(kind, point, 1),
+                _integral(0, length, f, rf"\frac{{1}}{{{length}}}"),
+                rf"{said} The factor \(1/n\) is dx divided by {length}.",
+                INSIDE,
+            )
+        )
+    return rows
 
 
 def _width(rng: Random) -> list:
-    """The spacing of the points and the width outside, alike or not."""
+    """The spacing of the points and the factor after them, alike or not."""
     kind, b = rng.choice(KINDS), rng.choice((2, 3, 4, 5, 6))
     f = _f(kind, "x")
+    far = rf"With x as \({b}k/n\), from 0 to {b}, dx is \({b}/n\)"
+    near = r"With x as \(k/n\), from 0 to 1, dx is \(1/n\)"
     return [
-        (_riemann(kind, _ck(b), b), _integral(0, b, f)),
-        (_riemann(kind, _ck(1), 1), _integral(0, 1, f)),
-        (_riemann(kind, _ck(b), 1), _integral(0, 1, _f(kind, f"{b}x"))),
-        (_riemann(kind, _ck(1), b), _integral(0, 1, f, b)),
+        (_riemann(kind, _ck(b), b), _integral(0, b, f), f"{far}, the factor printed.", WIDTH),
+        (
+            _riemann(kind, _ck(b), 1),
+            _integral(0, b, f, rf"\frac{{1}}{{{b}}}"),
+            rf"{far}, so the factor \(1/n\) is dx divided by {b}.",
+            WIDTH,
+        ),
+        (
+            _riemann(kind, _ck(1), b),
+            _integral(0, 1, f, str(b)),
+            rf"{near}, so {b} of the factor \({b}/n\) stays in front.",
+            WIDTH,
+        ),
+        (
+            _riemann(kind, _ck(b), b * b),
+            _integral(0, b, f, str(b)),
+            rf"{far}, so {b} of the factor \({b * b}/n\) stays in front.",
+            WIDTH,
+        ),
     ]
 
 
 def _collected(rng: Random) -> list:
-    """c k^p over n^(p+1): the width and the point must be taken apart."""
+    """c^m k^p over n^(p+1): the width and the point must be taken apart."""
     p, c = rng.choice((2, 3)), rng.choice((2, 3, 4, 5))
     power = f"x^{{{p}}}"
 
     def total(top: int) -> str:
-        head = f"k^{{{p}}}" if top == 1 else f"{top}k^{{{p}}}"
-        return _sum(rf"\frac{{{head}}}{{n^{{{p + 1}}}}}")
+        return _sum(rf"\frac{{{top}k^{{{p}}}}}{{n^{{{p + 1}}}}}")
 
+    point = rf"\(\left({c}k/n\right)^{{{p}}}\)"
+    far = rf"With x as \({c}k/n\), from 0 to {c}, dx is \({c}/n\)"
     return [
-        (total(c ** (p + 1)), _integral(0, c, power)),
-        (total(1), _integral(0, 1, power)),
-        (total(c), _integral(0, 1, power, c)),
-        (total(c ** (p + 2)), _integral(0, c, power, c)),
+        (
+            total(c ** (p + 1)),
+            _integral(0, c, power),
+            rf"The term is {point} times \({c}/n\). {far}.",
+            WIDTH,
+        ),
+        (
+            total(c ** (p + 2)),
+            _integral(0, c, power, str(c)),
+            rf"The term is {point} times \({c * c}/n\). {far}, so one {c} stays in front.",
+            WIDTH,
+        ),
+        (
+            total(c**p),
+            _integral(0, c, power, rf"\frac{{1}}{{{c}}}"),
+            rf"The term is {point} times \(1/n\). {far}, so \(1/n\) is dx divided by {c}.",
+            WIDTH,
+        ),
+        (
+            total(c),
+            _integral(0, 1, power, str(c)),
+            rf"The term is \({c}(k/n)^{{{p}}}\) times \(1/n\): x is \(k/n\), from 0 to 1, "
+            f"with {c} in front.",
+            WIDTH,
+        ),
     ]
 
 
 def _squeezed(rng: Random) -> list:
     """The integral on [0, 1] that matches a sum on a longer interval."""
     kind = rng.choice(KINDS)
-    a, b = rng.sample(range(2, 8), 2)
-    one, two = _f(kind, f"{a} + {b}x"), _f(kind, f"{b} + {a}x")
-    return [
-        (_riemann(kind, _point(a, b), b), _integral(0, 1, one, b)),
-        (_riemann(kind, _point(b, a), a), _integral(0, 1, two, a)),
-        (_riemann(kind, _point(a, b), 1), _integral(0, 1, one)),
-        (_riemann(kind, _point(b, a), 1), _integral(0, 1, two)),
-    ]
+    a, b = _numbers(rng, 8)
+    rows = []
+    for start, length, point in ((a, b, _point(a, b)), (b, a, _point(b, a))):
+        f = _f(kind, f"{start} + {length}x")
+        said = rf"Let x be \(k/n\), from 0 to 1: the point is \({start} + {length}x\) and "
+        rows.append(
+            (
+                _riemann(kind, point, length),
+                _integral(0, 1, f, str(length)),
+                rf"{said}\({length}/n\) is {length} times dx.",
+                WIDTH,
+            )
+        )
+        rows.append((_riemann(kind, point, 1), _integral(0, 1, f), rf"{said}\(1/n\) is dx.", WIDTH))
+    return rows
 
 
-def _integral_of(rng: Random, cases: Callable, words: str, trap: str) -> Draft:
+def _integral_of(rng: Random, cases: Callable, words: str) -> Draft:
     rows = cases(rng)
-    apart([quadrature(integral) for _, integral in rows])
+    apart([quadrature(integral) for _, integral, _, _ in rows])
     at = rng.randrange(4)
-    shown, key = rows[at]
+    shown, key, read, _ = rows[at]
     wrong = [
-        (integral, rf"This is what \({other}\) equals.", trap)
-        for n, (other, integral) in enumerate(rows)
+        (integral, rf"{read} The integral taken is what \({other}\) equals.", trap)
+        for n, (other, integral, _, trap) in enumerate(rows)
         if n != at
     ]
-    return options(_ask(shown, WHICH_INTEGRAL), key, wrong, words, work(words, key))
+    return options(
+        _ask(shown, WHICH_INTEGRAL), key, wrong, words, [*work(words, key), paragraph(read)]
+    )
 
 
-def _sum_of(rng: Random, cases: Callable, words: str, trap: str) -> Draft:
+def _sum_of(rng: Random, cases: Callable, words: str) -> Draft:
     rows = cases(rng)
-    apart([quadrature(integral) for _, integral in rows])
+    apart([quadrature(integral) for _, integral, _, _ in rows])
     at = rng.randrange(4)
-    key, shown = rows[at]
+    key, shown, read, _ = rows[at]
     wrong = [
-        (rf"\({other}\).", rf"This limit is \({integral}\).", trap)
-        for n, (other, integral) in enumerate(rows)
+        (rf"\({other}\).", rf"This limit is \({integral}\). {said}", trap)
+        for n, (other, integral, said, trap) in enumerate(rows)
         if n != at
     ]
     return options(
@@ -209,7 +301,7 @@ def _sum_of(rng: Random, cases: Callable, words: str, trap: str) -> Draft:
         rf"\({key}\).",
         wrong,
         words,
-        work(words, key),
+        [*work(words, key), paragraph(read)],
         words=True,
     )
 
@@ -218,28 +310,28 @@ def _sum_of(rng: Random, cases: Callable, words: str, trap: str) -> Draft:
 
 
 def _from_points(rng: Random) -> Draft:
-    words = "The point inside the function is x; its first and last values are the limits."
-    return _integral_of(rng, _interval, words, LIMITS)
+    words = "The first and last points give the limits, and the spacing gives dx."
+    return _integral_of(rng, _interval, words)
 
 
 def _kept_inside(rng: Random) -> Draft:
     words = "Name the part of the point that runs as x; the rest stays inside."
-    return _integral_of(rng, _inside, words, INSIDE)
+    return _integral_of(rng, _inside, words)
 
 
 def _spacing(rng: Random) -> Draft:
     words = "The width outside must match the spacing of the points inside."
-    return _integral_of(rng, _width, words, WIDTH)
+    return _integral_of(rng, _width, words)
 
 
 def _split_term(rng: Random) -> Draft:
     words = "Split the term into a function of one point and a width."
-    return _integral_of(rng, _collected, words, WIDTH)
+    return _integral_of(rng, _collected, words)
 
 
 def _unit_interval(rng: Random) -> Draft:
     words = "Let x be k over n: it runs from 0 to 1, and dx is 1 over n."
-    return _integral_of(rng, _squeezed, words, WIDTH)
+    return _integral_of(rng, _squeezed, words)
 
 
 def _upper_limit(rng: Random) -> Draft:
@@ -273,23 +365,23 @@ def _upper_limit(rng: Random) -> Draft:
 
 
 def _sum_points(rng: Random) -> Draft:
-    words = "The width is the length over n; the k-th point is the start plus k widths."
-    return _sum_of(rng, _interval, words, LIMITS)
+    words = "The spacing is the length over n, and the factor after the points carries the rest."
+    return _sum_of(rng, _interval, words)
 
 
 def _sum_widths(rng: Random) -> Draft:
     words = "The interval gives the width; the integrand takes the point."
-    return _sum_of(rng, _width, words, WIDTH)
+    return _sum_of(rng, _width, words)
 
 
 def _sum_inside(rng: Random) -> Draft:
     words = "Put the k-th point where x stands, together with what is added to x."
-    return _sum_of(rng, _inside, words, INSIDE)
+    return _sum_of(rng, _inside, words)
 
 
 def _sum_powers(rng: Random) -> Draft:
     words = "Raise the whole point to the power, then multiply by the width."
-    return _sum_of(rng, _collected, words, WIDTH)
+    return _sum_of(rng, _collected, words)
 
 
 def _value_shifted(rng: Random) -> Draft:
@@ -321,25 +413,37 @@ def _value_shifted(rng: Random) -> Draft:
     )
 
 
-def _value_collected(rng: Random) -> Draft:
-    p = rng.choice((1, 2, 3, 4))
-    c = rng.choice((3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 18, 21, 24))
+def _value_longer(rng: Random) -> Draft:
+    """A sum that runs past n, so that x = k/n runs past 1."""
+    p, m = rng.choice((1, 2, 3)), rng.choice((2, 3))
+    c = rng.choice((1, 2, 3, 4, 5, 6, 8, 9, 10, 12))
     power = "x" if p == 1 else f"x^{{{p}}}"
     top = "k" if p == 1 else f"k^{{{p}}}"
-    shown = _sum(rf"\frac{{{c}{top}}}{{n^{{{p + 1}}}}}")
-    key = Fraction(c, p + 1)
+    top = top if c == 1 else f"{c}{top}"
+    shown = rf"\lim_{{n \to \infty}} \sum_{{k=1}}^{{{m}n}} \frac{{{top}}}{{n^{{{p + 1}}}}}"
+    key = Fraction(c * m ** (p + 1), p + 1)
     wrong = [
-        (Fraction(c, p), "Integrating raises the power by one before dividing.", INSIDE),
-        (c, rf"This is the factor in front of \({power}\), not its integral.", INSIDE),
-        (c * p, "The power was differentiated.", INSIDE),
+        (
+            Fraction(c, p + 1),
+            f"The sum runs to {m}n, so x = k/n runs from 0 to {m}, not 1.",
+            LIMITS,
+        ),
+        (
+            Fraction(c * m, p + 1),
+            f"The longer run is not {m} times the integral from 0 to 1: the integrand grows.",
+            LIMITS,
+        ),
+        (c * m**p, "This is the integrand at the upper limit, not the integral.", INSIDE),
+        (c * m ** (p + 1), "The new power also divides.", INSIDE),
     ]
     return value_typed(
         _ask(shown, VALUE),
         key,
         [row for row in wrong if row[0] != key],
         work(
-            r"With \(x = \frac{k}{n}\) and \(dx = \frac{1}{n}\) this is an integral from 0 to 1.",
-            rf"{_integral(0, 1, power, c)} = {mathwrite.number(key)}",
+            rf"With \(x = \frac{{k}}{{n}}\) and \(dx = \frac{{1}}{{n}}\), the last term has "
+            rf"\(x = {m}\).",
+            rf"{_integral(0, m, power, '' if c == 1 else str(c))} = {mathwrite.number(key)}",
         ),
         printed=shown,
     )
@@ -353,7 +457,7 @@ T1 = {
 T2 = {
     "easy": (_sum_points, _sum_widths),
     "medium": (_sum_inside, _sum_powers),
-    "hard": (_value_shifted, _value_collected),
+    "hard": (_value_shifted, _value_longer),
 }
 
 
@@ -367,18 +471,19 @@ def draw_sum(rng: Random, level: str) -> Draft:
 
 # -- solving ----------------------------------------------------------------
 
-_HEAD = r"\lim_{n \to \infty} \sum_{k=1}^{n} "
+_HEAD = re.compile(r"\\lim_\{n \\to \\infty\} \\sum_\{k=1\}\^\{(\d*)n\} ")
 
 
 def _limit_of(tex: str) -> mpmath.mpf:
     """The limit of a printed sum, from the sums at n, 2n and 4n."""
-    if not tex.startswith(_HEAD):
+    head = _HEAD.match(tex)
+    if not head:
         raise ValueError("not a limit of sums")
-    term = mathread.read_expr(tex.removeprefix(_HEAD))
+    term = mathread.read_expr(tex[head.end() :])
     with mpmath.workdps(30):
 
         def total(n):
-            return mpmath.fsum(term(k=k, n=n) for k in range(1, n + 1))
+            return mpmath.fsum(term(k=k, n=n) for k in range(1, int(head[1] or 1) * n + 1))
 
         coarse, middle, fine = total(64), total(128), total(256)
         first, second = 2 * middle - coarse, 2 * fine - middle
