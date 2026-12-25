@@ -1,0 +1,41 @@
+schema_version: 1
+skill: cy-1-1
+rev: 1
+title: Understanding Social Engineering
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Social engineering pushes a person to give away details (elicitation), open a malicious file or follow a malicious link.'}
+- {type: paragraph, text: 'Two pressures: intimidation threatens a bad result for refusing. Urgency gives a reason to act now, leaving no time to check.'}
+- {type: paragraph, text: 'Harm depends on what was handed over. Personal details help someone pose as you or answer challenge questions. A one-time code opens the account. A file or link can install malware, take browser data or capture a password on a copy of a sign-in page.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'A message says, “Your parking permit is cancelled tonight unless you pay now at parcel-notice.example/permit.” Which warning signs does it carry?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Find any limit on time: tonight, now.'}
+    why: A push to act at once is urgency.
+  - do:
+    - {type: paragraph, text: 'Find any bad result held over the reader: the permit is cancelled.'}
+    why: Threatening a consequence is intimidation.
+  - do:
+    - {type: paragraph, text: 'See what the reader is asked to do: go to a web address and pay.'}
+    why: An unexpected link is a red flag of its own.
+  answer:
+  - {type: paragraph, text: 'Urgency, intimidation and a malicious link'}
+- prompt:
+  - {type: paragraph, text: 'A caller asks a worker for their birth town and first school, and the worker answers. The worker’s email can be reset with those two answers. What is at risk?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'List what was given: two personal answers and no password.'}
+    why: The harm is decided by what the answers can do.
+  - do:
+    - {type: paragraph, text: 'Ask what the email accepts: the two answers set a new password.'}
+    why: Details that answer challenge questions work like a key.
+  answer:
+  - {type: paragraph, text: 'The email account, although no password was shared'}
+traps:
+- {id: pressure-mixed, wrong: 'Taking one kind of pressure for another, such as calling a deadline a threat.', right: A threat says what will be done to you. Urgency cuts the time to check. A friendly question uses neither.}
+- {id: password-only, wrong: Thinking a password is the one thing that lets an attacker in or keeps them out., right: 'Codes, recovery answers and open sessions matter too. Ask what each account accepts.'}
+- {id: looks-harmless, wrong: 'Judging the risk by how a page or message looks: an error, clean writing or a friendly tone.', right: 'Judge it by what is asked for, what was handed over and what can be done with it.'}
+checks: [cy-1-1-s02, cy-1-1-s07, cy-1-1-s10]
+see_also: []
