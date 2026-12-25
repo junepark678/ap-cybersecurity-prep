@@ -413,33 +413,33 @@ items:
   passage: null
   stem:
   - type: math-display
-    tex: \frac{12}{x} = x + 1
+    tex: \frac{20}{x} = x + 1
   - type: paragraph
     text: What is the positive solution to this equation?
   answer:
     kind: numeric
     accept:
-    - '3'
+    - '4'
     tolerance: null
     entry: sat
     unit: null
     near:
-    - value: '4'
+    - value: '5'
       trap: sign
-      feedback: 4 is the size of the negative solution, −4.
-    - value: '11'
+      feedback: 5 is the size of the negative solution, −5.
+    - value: '19'
       trap: step
-      feedback: 'Multiply by x first: the 12 does not move over as it stands.'
-    - value: '-4'
+      feedback: 'Multiply by x first: the 20 does not move over as it stands.'
+    - value: '-5'
       trap: asked
       feedback: This is the negative solution.
   explanation:
   - type: paragraph
     text: 'Multiply by x and collect:'
   - type: math-display
-    tex: x^{2} + x - 12 = 0
+    tex: x^{2} + x - 20 = 0
   - type: paragraph
-    text: The roots are 3 and −4.
+    text: The roots are 4 and −5.
   origin:
     kind: authored
     author: sonnet-5.6

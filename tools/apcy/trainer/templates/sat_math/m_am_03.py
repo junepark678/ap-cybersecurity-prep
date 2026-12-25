@@ -405,7 +405,7 @@ def _other_point(rng: Random) -> Draft:
     y = m * known + d
     slips = [
         (-known - b, "The line's slope changes the sum of the two x-coordinates.", "step"),
-        (-key, "Check the sign: the two x-coordinates add to m minus b.", "sign"),
+        (-key, f"Check the sign: the two x-coordinates add to {m - b}.", "sign"),
         (m * key + d, "This is the y-coordinate of the other point.", "asked"),
     ]
     return Draft(

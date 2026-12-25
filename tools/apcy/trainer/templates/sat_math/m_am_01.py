@@ -212,18 +212,29 @@ def _shifted_vertex(rng: Random) -> Draft:
     if asked == "x":
         key = h + across
         slips = [
-            (h - across, f"f(x - p) moves the graph toward p, here by {across}.", "sign"),
+            (
+                h - across,
+                f"f({mathwrite.shift('x', across)}) moves the graph {abs(across)} to the "
+                f"{'right' if across > 0 else 'left'}, not to the "
+                f"{'left' if across > 0 else 'right'}.",
+                "sign",
+            ),
             (h, "This is the vertex of f, before the shift.", "sign"),
             (h + up, "The number added outside moves the graph up or down, not across.", "sign"),
         ]
     else:
         key = k + up
         slips = [
-            (k - up, f"Adding {up} outside the function adds {up} to every value.", "sign"),
+            (
+                k - up,
+                f"The {abs(up)} {'added' if up > 0 else 'taken away'} outside the function moves "
+                f"every value {'up' if up > 0 else 'down'} by {abs(up)}.",
+                "sign",
+            ),
             (k, "This is the vertex of f, before the shift.", "sign"),
             (
                 constant + up,
-                f"This adds {up} to the constant term of f, which is not the vertex value.",
+                f"This changes the constant term of f, {constant}, which is not the vertex value.",
                 "asked",
             ),
         ]
@@ -412,13 +423,17 @@ def _decimal(value: Fraction) -> str:
 def _growth_model(rng: Random) -> Draft:
     story, units, thing, grows = rng.choice(GROWTH)
     a = rng.randint(3, 90) * 100
-    p = rng.randint(2, 9) if rng.random() < 0.5 else rng.randint(11, 45)
+    # One digit, a multiple of ten, or two digits, a third each: the right factor then has two
+    # decimals, one, or two, and the wrong ones one, two, or three, so that no count of decimals
+    # marks the key.
+    kind = rng.randrange(3)
+    p = (rng.randint(2, 9), 10 * rng.randint(1, 4), rng.randint(11, 45))[kind]
+    if kind == 2 and p % 10 == 0:
+        raise Reject("two digits of its own")
     rate = Fraction(p, 100)
     # The wrong decimal place goes outward for one digit and inward for two.
     slipped = rate * 10 if p < 10 else rate / 10
     way = 1 if grows else -1
-    if p % 10 == 0:
-        raise Reject("a percent with its own digit")
 
     def option(factor: Fraction, feedback: str, correct=False, trap=None) -> Option:
         return Option(c.shown(rf"f(t) = {a}({_decimal(factor)})^{{t}}"), feedback, correct, trap)

@@ -339,7 +339,7 @@ items:
     near:
     - value: '23'
       trap: asked
-      feedback: This puts the least value at x = 1. It is taken halfway between the two points, at x = 4.
+      feedback: This takes 7, the height of the two given points, for the least value. The least value is −2, at x = 4.
     - value: '-50'
       trap: sign
       feedback: With the axis at x = 4, b is −8, not 8.
@@ -427,7 +427,7 @@ items:
     - value: '-4'
       trap: sign
       feedback: At x = 0 the product is −3 times k, which is −12 when k is positive.
-    - value: '15'
+    - value: '-9'
       trap: model
       feedback: The two factors are multiplied, not added.
     - value: '-12'

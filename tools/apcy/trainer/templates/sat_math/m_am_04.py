@@ -364,6 +364,11 @@ def _hidden_squares(rng: Random) -> Draft:
     other = h - n if asked == "greater" else h + n
     slips = [
         (other, f"This is the other one; the question asks for the {asked}.", "asked"),
+        (
+            -other,
+            "The factors are x minus a and x minus b, so both constants have the opposite sign.",
+            "sign",
+        ),
         (-key, r"The factor is x minus a, so a has the opposite sign.", "sign"),
         (
             h + n * n if asked == "greater" else h - n * n,
@@ -407,10 +412,12 @@ def draw_rewrite(rng: Random, level: str) -> Draft:
 # -- t2, easy ----------------------------------------------------------------------
 
 
-# (the exponent above, the exponent below), by the wrong step offered. Every exponent that can
-# be printed has one digit, so that no option is told apart by its length.
-ADDED = ((5, 2), (5, 3), (6, 2), (6, 3), (7, 2))
-DIVIDED = ((6, 2), (6, 3), (8, 2), (8, 4), (9, 3))
+# (the exponent above, the exponent below), by the wrong step offered. Every exponent in an
+# option has one digit, so that no option is told apart by its length. Adding gives a wrong
+# exponent above the right one and dividing one below it, so the two sets of pairs overlap: 2 and
+# 6, and 2 and 8, come from both, and an 8 is as often right as wrong.
+ADDED = ((4, 2), (5, 3), (5, 2), (6, 2))
+DIVIDED = ((12, 6), (16, 8), (10, 2), (12, 4))
 
 
 def _monomials(rng: Random) -> Draft:

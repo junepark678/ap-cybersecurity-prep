@@ -268,9 +268,9 @@ items:
     - value: '7'
       trap: asked
       feedback: This is x + y. The question asks for the product.
-    - value: '24'
+    - value: '20'
       trap: step
-      feedback: 'The equation in x is 2x² + 2x − 24 = 0: divide by 2 before factoring.'
+      feedback: 'The equation in x is 2x² + 2x − 24 = 0: divide by 2 before factoring. Without that the roots come out as 4 and −6.'
     - value: '3'
       trap: asked
       feedback: This is x alone.

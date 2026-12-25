@@ -40,9 +40,9 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: 2x + 11
-      trap: asked
-      feedback: This adds the two sides; area multiplies them.
+        tex: x^{2} + 11x + 11
+      trap: distribute
+      feedback: The last term is 8 times 3, not 8 plus 3.
   explanation:
   - type: paragraph
     text: 'Area is length times width:'
@@ -173,7 +173,7 @@ items:
       feedback: This is k. The question asks for b.
     - value: '2'
       trap: distribute
-      feedback: The x term comes from 2x times k as well as from −3 times x.
+      feedback: This is k − 3. The x term comes from 2x times k, which is 10x, and from −3 times x.
     - value: '13'
       trap: sign
       feedback: The product of −3 and x is negative.
@@ -229,9 +229,9 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: r = 3m - p + q
-      trap: sign
-      feedback: Both of the other scores are subtracted.
+        tex: r = \frac{m}{3} + p + q
+      trap: distribute
+      feedback: Dividing by 3 is undone by multiplying by 3, and the other two scores are subtracted, not added.
   explanation:
   - type: paragraph
     text: 'Multiply by 3, then subtract p and q:'

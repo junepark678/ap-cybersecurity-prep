@@ -111,7 +111,7 @@ def _square(rng: Random) -> Draft:
     h = c.nonzero(rng, -(n - 1), n - 1)
     key = h + n
     slips = [
-        (n, "n is the square root; the bracket still has to be undone.", "step"),
+        (n, f"{n} is the square root of {n * n}; the bracket still has to be undone.", "step"),
         (
             n - h,
             "The number in the bracket moves to the other side with the opposite sign.",
@@ -172,7 +172,7 @@ def _factor_set(rng: Random) -> Draft:
         raise Reject("two different sizes")
     b, constant = -(r + s), r * s
     turned = "These have the signs of the numbers in the factors, not of the solutions."
-    one = "One sign is turned: the two numbers no longer add to the middle coefficient."
+    one = f"One sign is turned: these two numbers multiply to {-constant}, not {constant}."
 
     def option(x: int, y: int, feedback: str, correct=False, trap=None) -> Option:
         return Option(c.shown(_set(x, y)), feedback, correct, trap)
@@ -523,9 +523,11 @@ def _side(rng: Random) -> Draft:
     slips = [
         (other, f"This is the {second if asked == first else first}.", "asked"),
         (
-            key + d if asked == second else x + 2 * d,
-            "The number is added to one side only.",
-            "step",
+            x + 2 * d,
+            f"The signs in the factors are turned: the {first} is {x}, not {x + d}."
+            if asked == second
+            else "The number is added to one side only.",
+            "sign" if asked == second else "step",
         ),
     ]
     if (area - d) % 2 == 0:  # a slip that leaves a half is not one a student would enter
@@ -628,6 +630,8 @@ def _root_form(rng: Random) -> Draft:
 # -- t2, hard ----------------------------------------------------------------------
 
 
+CONSTANT = r"In this equation, \(k\) is a constant."
+NONZERO = r"In this equation, \(k\) is a nonzero constant."
 ONE = r"For what value of \(k\) does the equation have exactly one solution?"
 ONE_POSITIVE = (
     r"What is the positive value of \(k\) for which the equation has exactly one solution?"
@@ -676,7 +680,8 @@ def _one_solution(rng: Random) -> Draft:
     return Draft(
         stem=[
             _equation(tex, "0"),
-            paragraph(r"In this equation, \(k\) is a constant."),
+            # With k = 0 the leading place leaves a linear equation, which has one solution too.
+            paragraph(NONZERO if place == "leading" else CONSTANT),
             paragraph(line),
         ],
         answer=c.typed(key, slips),
@@ -922,14 +927,17 @@ def _solve_root_form(q: Printed) -> Fraction:
 
 
 def _solve_one(q: Printed) -> Fraction:
-    """k is tried among the candidates: the discriminant has to be zero and the equation has to
-    stay a quadratic."""
-    _expect(q, re.escape(r"In this equation, \(k\) is a constant."), r".+")
+    """k is tried among the candidates. A quadratic needs the discriminant to be zero; where k
+    leaves a linear equation, that has one solution too, unless the question rules k = 0 out."""
+    _expect(q, rf"{re.escape(CONSTANT)}|{re.escape(NONZERO)}", r".+")
     tex = q.stem[0]["tex"]
+    nonzero = q.stem[1]["text"] == NONZERO
 
     def one(k: Fraction) -> bool:
+        if nonzero and k == 0:
+            return False
         a, b, constant = _fit(tex, k=k)
-        return a != 0 and b * b == 4 * a * constant
+        return b != 0 if a == 0 else b * b == 4 * a * constant
 
     found = [k for k in CANDIDATES if one(k)]
     line = q.stem[-1]["text"]
