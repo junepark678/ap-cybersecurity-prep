@@ -656,7 +656,6 @@ items:
       trap: asked
       feedback: This is the square of x. Take its positive square root.
     - value: '31'
-      trap: sign
       feedback: Add 9 to 40, since the 9 is taken from the square.
   explanation:
   - type: math-display
@@ -712,7 +711,6 @@ items:
       - type: paragraph
         text: The podcast can never have more than 350 followers.
       feedback: The factor is above 1, so the number grows past 350.
-      trap: model
   explanation:
   - type: paragraph
     text: \(N(0) = 350(1.04)^{0} = 350\).
@@ -755,7 +753,6 @@ items:
       - type: math-inline
         tex: x < -1 \text{ or } x > 5
       feedback: There the graph is below the x-axis.
-      trap: sign
     - id: c
       correct: false
       content:
@@ -819,7 +816,6 @@ items:
       trap: asked
       feedback: This is f(2). Now find f of that number.
     - value: '25'
-      trap: model
       feedback: f(f(2)) puts f(2) back into f. It does not square f(2).
   explanation:
   - type: paragraph
@@ -924,7 +920,6 @@ items:
       - type: paragraph
         text: The shell rises 17 meters in the first 3 seconds.
       feedback: It starts at 2 meters, so it has risen 15 meters.
-      trap: model
   explanation:
   - type: paragraph
     text: \(h(3)\) is the height at \(t = 3\).
@@ -974,7 +969,6 @@ items:
       - type: math-inline
         tex: g(x) = 4 \cdot \left(\frac{1}{2}\right)^{x}
       feedback: This gives 4 at x = 0, but the graph starts at 6.
-      trap: asked
     - id: d
       correct: false
       content:
@@ -1081,9 +1075,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The value rises by 106% every 4 months.
-      feedback: Each period multiplies by 1.06, which is a rise of 6%.
-      trap: model
+        text: The value rises by 4% every month.
+      feedback: The 4 divides the time. One factor of 1.06, a rise of 6%, takes 4 months.
+      trap: period
   explanation:
   - type: paragraph
     text: One factor of 1.06 is applied each time \(\frac{t}{4}\) grows by 1.
@@ -1123,7 +1117,7 @@ items:
       feedback: This is where f is 0. g is 0 where f is 3.
     - value: '2'
       trap: asked
-      feedback: This is the smaller value. The question asks for the greater one.
+      feedback: g is 0 where f is 3, at x = 2 and at x = 4. The question asks for the greater one.
   explanation:
   - type: paragraph
     text: \(g(x) = 0\) where \(f(x) = 3\), which is at \(x = 2\) and \(x = 4\).
@@ -1174,9 +1168,9 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: f(x) \ge 1
-      feedback: The 1 inside the brackets moves the graph sideways. The lowest value is the -4 outside.
-      trap: sign
+        tex: f(x) \le -1
+      feedback: -1 is the x-value of the lowest point, and the values go up from the lowest height, -4.
+      trap: asked
   explanation:
   - type: paragraph
     text: \((x + 1)^{2} \ge 0\), so \(f(x) \ge -4\).
@@ -1208,7 +1202,6 @@ items:
     unit: null
     near:
     - value: '9'
-      trap: asked
       feedback: a is not 1. The point (5, -13) gives 9a + 5 = -13.
     - value: '13'
       trap: sign
@@ -1331,10 +1324,8 @@ items:
     unit: null
     near:
     - value: '100'
-      trap: model
       feedback: This is a square with 10 meters on each side. The wall leaves more fence for the other sides.
     - value: 1600/9
-      trap: model
       feedback: This is a square with three fenced sides. A longer side along the wall gives more.
     - value: '10'
       trap: asked
@@ -1437,9 +1428,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: \(f(t) > g(t)\) for every \(t \ge 2\).
-      feedback: At t = 2, f is 140 and g is 144.
-      trap: model
+        text: \(f(t) = g(t)\) only at \(t = 0\).
+      feedback: 'They are equal at t = 1 as well: both are 120.'
     - id: d
       correct: false
       content:

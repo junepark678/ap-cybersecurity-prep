@@ -1300,34 +1300,33 @@ def _equal_columns(q) -> str:
 
 
 def _negative_power(q) -> Fraction:
-    """s17: the powers of two are tried in turn, after the table is checked."""
+    """s17: the rule is worked out from the table, then exponents are tried in turn."""
     (_, asked) = c.page(
         q,
-        r"The table gives some values of \\\(g\(x\) = 2\^\{x\}\\\)\.",
+        r"The table gives some values of the exponential function \\\(g\\\)\.",
         r"For what value of \\\(x\\\) is \\\(g\(x\) = \\frac\{(\d+)\}\{(\d+)\}\\\)\?",
     )
-    if any(int(y) != 2 ** int(x) for x, y in c.cells(q)):
-        raise ValueError("the table is wrong")
+    rows = sorted((int(x), Fraction(int(y))) for x, y in c.cells(q))
+    if [x for x, _ in rows] != list(range(len(rows))):
+        raise ValueError("the table does not start at 0 and go by 1")
+    start, base = rows[0][1], rows[1][1] / rows[0][1]
+    if any(y != start * base**x for x, y in rows):
+        raise ValueError("the values are not exponential")
     target = Fraction(int(asked[1]), int(asked[2]))
-    return c.only({Fraction(x) for x in range(-30, 31) if Fraction(2) ** x == target})
+    return c.only({Fraction(x) for x in range(-30, 31) if start * base**x == target})
 
 
-def _below_the_curve(q) -> str:
-    """s18: the value of c at which the discriminant is negative, on the printed side."""
-    (asked,) = c.page(
+def _square_form(q) -> Fraction:
+    """s18: h and k from the parabola through the described points."""
+    c.page(
         q,
-        r"For which value of \\\(c\\\) does the equation \\\((.+?) = c\\\) have no real "
-        r"solution\?",
+        r"The equation \\\(f\(x\) = 0\\\) has the same solutions as \\\(\(x - h\)\^\{2\} = k\\\), "
+        r"where \\\(h\\\) and \\\(k\\\) are constants\.",
+        r"What is the value of \\\(h \+ k\\\)\?",
     )
-    expression = mathread.read_expr(asked[1])
-    a, b, k = _coefficients(lambda x: c.value(expression, x=x))
-    if (a, b, k) != _drawn(q):
-        raise ValueError("the graph is of another function")
-
-    def none(content) -> bool:
-        return b * b - 4 * a * (k - int(formulas(content)[0])) < 0
-
-    return _one(q, none)
+    a, b, constant = _drawn(q)
+    h = -b / (2 * a)
+    return h + h * h - constant / a
 
 
 def _surd_root(q) -> str:
@@ -1521,7 +1520,7 @@ CHECKS = {
     "s15": _level_count,
     "s16": _equal_columns,
     "s17": _negative_power,
-    "s18": _below_the_curve,
+    "s18": _square_form,
     "s19": _surd_root,
     "s20": _both_roots_product,
     "s21": _pendulum_length,

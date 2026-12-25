@@ -74,7 +74,7 @@ more:
         why: 'The perimeter takes all three sides.'
       - do: [{type: paragraph, text: 'Then \(3s = 45\), so \(s = 15\) and the third side is 10.'}]
         why: 'The question asks for the third side, not for s.'
-      - do: [{type: paragraph, text: 'Choice 2 stops at s. Choice 3 makes the third side longer, and 4 leaves one equal side out.'}]
+      - do: [{type: paragraph, text: 'Choice 2 stops at s. Choice 3 counts the 5 inches once: with t for the third side it solves \(t + 2t + 5 = 40\). Choice 4 leaves one equal side out.'}]
         why: 'Say what each letter stands for before writing the equation.'
     answer: [{type: paragraph, text: '10'}]
   - level: hard

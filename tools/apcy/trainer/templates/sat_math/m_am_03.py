@@ -1280,10 +1280,10 @@ def _shared_factor(q) -> Fraction:
     said, _ = c.page(
         q,
         r"The graph of the linear function \\\(g\\\) is shown\. A system is made of "
-        r"\\\(y = g\(x\)\\\) and \\\(y = \(x - (\d+)\)\(x \+ (\d+)\)\\\)\.",
+        r"\\\(y = g\(x\)\\\) and \\\(y = (\d*)\(x - (\d+)\)\(x \+ (\d+)\)\\\)\.",
         r"What is the value of \\\(y\\\) in the solution that has a negative value of \\\(x\\\)\?",
     )
-    left, right = map(int, said.groups())
+    lead, left, right = (int(part or 1) for part in said.groups())
     points = c.drawn_points(q)
     (p, u), (r, v) = points[:2]
 
@@ -1292,7 +1292,7 @@ def _shared_factor(q) -> Fraction:
 
     if any(line(x) != y for x, y in points):
         raise ValueError("the described points are not on one line")
-    meeting = _meet(line, lambda x: (x - left) * (x + right))
+    meeting = _meet(line, lambda x: lead * (x - left) * (x + right))
     return c.only([y for x, y in meeting if x < 0])
 
 

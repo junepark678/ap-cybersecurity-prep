@@ -1599,10 +1599,14 @@ def _two_growths(q) -> str:
     }
 
     def fits(content) -> bool:
-        one, sign, two, bound = re.fullmatch(
-            r"([fg])\(t\) (>|=) ([fg])\(t\) for every t(?: \\ge (\d+))?\.",
+        one, sign, two, bound, only = re.fullmatch(
+            r"([fg])\(t\) (>|=) ([fg])\(t\) (?:for every t(?: \\ge (\d+))?|only at t = (\d+))\.",
             plain_text(content).replace("\\(", "").replace("\\)", ""),
         ).groups()
+        if only is not None:
+            if sign != "=":
+                raise ValueError("only an equality can hold at one time alone")
+            return all((model[one](t) == model[two](t)) == (t == int(only)) for t in range(61))
         times = range(int(bound or 0), 61)
         if sign == "=":
             return all(model[one](t) == model[two](t) for t in times)

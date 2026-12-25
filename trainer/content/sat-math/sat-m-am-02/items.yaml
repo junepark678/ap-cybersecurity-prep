@@ -663,7 +663,6 @@ items:
       - type: paragraph
         text: Zero
       feedback: The curve reaches the height −4 at its lowest point.
-      trap: check
     - id: b
       correct: true
       content:
@@ -683,7 +682,6 @@ items:
       - type: paragraph
         text: Three
       feedback: A parabola meets a level line at most twice.
-      trap: step
   explanation:
   - type: paragraph
     text: The line \(y = -4\) touches the curve at its vertex only.
@@ -757,7 +755,6 @@ items:
       - type: paragraph
         text: \(0\) only
       feedback: At x = 0 the columns hold 0 and 6.
-      trap: asked
   explanation:
   - type: paragraph
     text: A solution makes the two columns equal, as in the rows with −2 and 3.
@@ -777,7 +774,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The table gives some values of \(g(x) = 2^{x}\).
+    text: The table gives some values of the exponential function \(g\).
   - type: table
     columns:
     - \(x\)
@@ -803,11 +800,13 @@ items:
     near:
     - value: '3'
       trap: sign
-      feedback: 2 to the power 3 is 8. One eighth needs a negative exponent.
+      feedback: The value at 3 is 8. One eighth needs a negative exponent.
     - value: '-4'
       trap: step
       feedback: 'Each step down halves: the values at −1, −2 and −3 are a half, a quarter and an eighth.'
   explanation:
+  - type: paragraph
+    text: Each step of 1 doubles the value, so \(g(x) = 2^{x}\).
   - type: math-display
     tex: 2^{-3} = \frac{1}{2^{3}} = \frac{1}{8}
   origin:
@@ -819,54 +818,42 @@ items:
 - id: sat-m-am-02-s18
   rev: 1
   difficulty: medium
-  est_seconds: 70
+  est_seconds: 80
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: figure
-    src: figures/bowl.svg
-    sha256: 6b7554938d4289efa78fd2a7a37726e3ed08a44b85f103305ce0829b26c1cca9
-    alt: A parabola that opens upward.
-    long_description: The horizontal x-axis runs from −7 to 1 and the vertical y-axis from −6 to 6. A parabola that opens upward passes through (−5, 0), (−4, −3), (−3, −4), (−2, −3) and (−1, 0).
-    caption: The graph of y = x² + 6x + 5.
+    src: figures/trough.svg
+    sha256: 8480a16c2148983e5911168d417cb2efaa61b9d307c0c8f32a5c2b9b0076f81e
+    alt: A parabola in the xy-plane that opens upward.
+    long_description: The horizontal x-axis runs from −3 to 7 and the vertical y-axis from −10 to 6. A parabola opens upward through (−1, 0), (0, −5), (1, −8), (2, −9), (3, −8), (4, −5) and (5, 0).
+    caption: The graph of y = f(x), where f is a quadratic function.
   - type: paragraph
-    text: For which value of \(c\) does the equation \(x^{2} + 6x + 5 = c\) have no real solution?
+    text: The equation \(f(x) = 0\) has the same solutions as \((x - h)^{2} = k\), where \(h\) and \(k\) are constants.
+  - type: paragraph
+    text: What is the value of \(h + k\)?
   answer:
-    kind: choice
-    order: fixed
-    options:
-    - id: a
-      correct: true
-      content:
-      - type: math-inline
-        tex: '-5'
-      feedback: The curve never goes down to −5, so the line y = −5 misses it.
-    - id: b
-      correct: false
-      content:
-      - type: math-inline
-        tex: '-4'
-      feedback: The line y = −4 touches the vertex, so there is one solution.
-      trap: check
-    - id: c
-      correct: false
-      content:
-      - type: math-inline
-        tex: '-3'
-      feedback: −3 is where the vertex lies on the x-axis. At height −3 there are two solutions.
-      trap: asked
-    - id: d
-      correct: false
-      content:
-      - type: math-inline
-        tex: '4'
-      feedback: The curve has height 4 twice.
-      trap: check
+    kind: numeric
+    accept:
+    - '11'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '7'
+      trap: sign
+      feedback: 'The bracket is x − h, and it is zero at the middle of the two solutions: h is 2, not −2.'
+    - value: '5'
+      feedback: k is the square of the distance from 2 to each solution, not the distance itself.
+    - value: '-7'
+      feedback: The height of the lowest point is −9. k is the square of the distance from 2 to each solution.
   explanation:
   - type: paragraph
-    text: The least value of the curve is \(-4\), so any \(c\) below \(-4\) is never reached.
+    text: The solutions are where the graph meets the x-axis, \(x = -1\) and \(x = 5\). Their middle is 2, and each is 3 from it.
+  - type: math-display
+    tex: (x - 2)^{2} = 9, \quad h + k = 11
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1042,7 +1029,7 @@ items:
     - value: '13'
       trap: sign
       feedback: The 3 moves to the right side with its sign turned.
-    - value: 13/3
+    - value: 7/3
       trap: sign
       feedback: The x moves to the left side with its sign turned.
   explanation:
@@ -1166,7 +1153,7 @@ items:
       feedback: This is the square root of k.
     - value: '14'
       trap: sign
-      feedback: The product is 9 − k, not 9 + k.
+      feedback: The product is 9 − k, not k − 9.
   explanation:
   - type: paragraph
     text: The solutions are \(3 + \sqrt{k}\) and \(3 - \sqrt{k}\).
@@ -1220,7 +1207,7 @@ items:
     hook: sat_math.m_am_02:s26
 - id: sat-m-am-02-s27
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 100
   tags:
     lo: []
@@ -1292,8 +1279,7 @@ items:
       trap: asked
       feedback: This is the time of the second mower, x + 5.
     - value: '3.5'
-      trap: step
-      feedback: The times do not add. The parts of the field done in one hour do.
+      feedback: This makes 6 the average of the two times. Together the mowers are faster than either alone. Add the parts of the field done in one hour.
   explanation:
   - type: math-display
     tex: \frac{1}{x} + \frac{1}{x + 5} = \frac{1}{6}
@@ -1331,10 +1317,8 @@ items:
     unit: null
     near:
     - value: '9'
-      trap: check
       feedback: With c = 9 the two solutions are the same.
     - value: '10'
-      trap: check
       feedback: With c = 0 one solution is 0, which is not negative.
   explanation:
   - type: paragraph

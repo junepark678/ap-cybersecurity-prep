@@ -677,8 +677,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(y \ge 3\) and \(y > x - 1\)
-        feedback: The shaded region lies below the line y = 3, not above it.
+          text: \(y < 3\) and \(y \le x - 1\)
+        feedback: The shading is above the dashed line, and it is the solid line y = 3 that counts.
         trap: direction
     explanation:
     - type: paragraph
@@ -867,8 +867,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(r + t \le 40\) and \(r \ge 2t\)
-        feedback: This makes the apple trees the larger group.
+          text: \(r + t \ge 40\) and \(2t \ge r\)
+        feedback: No more than 40 means 40 or fewer, and 2t at least r would allow 20 apple trees with 10 pear trees.
         trap: partial-step
       - id: c
         correct: false
@@ -947,40 +947,51 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The table shows two prices at a craft shop.
+      text: The table shows the lowest and highest air temperatures that three plants in a greenhouse can stand.
     - type: table
       columns:
-      - Item
-      - Price
+      - Plant
+      - Lowest (°C)
+      - Highest (°C)
       rows:
-      - - Brush
-        - $8
-      - - Tube of paint
-        - $12
+      - - Basil
+        - '16'
+        - '29'
+      - - Lettuce
+        - '7'
+        - '21'
+      - - Tomato
+        - '13'
+        - '27'
     - type: paragraph
-      text: Mina has $110 and buys 4 brushes. What is the greatest number of tubes of paint she can also buy?
+      text: The thermostat of the greenhouse takes whole degrees only, and the air can be up to 1.5 degrees above or below the setting. What is the greatest setting, in degrees Celsius, at which the air always suits all three plants?
     answer:
       kind: numeric
       accept:
-      - '6'
+      - '19'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: 13/2
-        trap: boundary
-        feedback: A tube cannot be bought in part. Round down.
-      - value: '7'
-        trap: boundary
-        feedback: 7 tubes and 4 brushes cost $116, which is more than $110.
-      - value: '9'
+      - value: '21'
         trap: partial-step
-        feedback: The 4 brushes use $32 of the money first.
+        feedback: At a setting of 21 the air can reach 22.5, which is too warm for lettuce.
+      - value: '20'
+        trap: boundary
+        feedback: At a setting of 20 the air can reach 21.5. Round 19.5 down, not up.
+      - value: '22'
+        trap: direction
+        feedback: At this setting the air is too warm even with no swing. The 1.5 is taken from the limit, not added.
+      - value: '27'
+        trap: partial-step
+        feedback: This keeps only the other two plants in range. Lettuce stops at 21, so it decides.
     explanation:
+    - type: paragraph
+      text: The warmest air is the setting plus 1.5, and it must not pass the lowest of the three highest temperatures.
     - type: math-display
-      tex: 32 + 12p \le 110
-    - type: math-display
-      tex: p \le 6.5
+      tex: s + 1.5 \le 21, \quad s \le 19.5
+    - type: paragraph
+      text: The greatest whole setting is 19.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1044,36 +1055,39 @@ items:
   - id: sat-m-a-05-s23
     rev: 1
     difficulty: medium
-    est_seconds: 80
+    est_seconds: 90
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: The point \((3, 17)\) is a solution of \(y > kx - 1\), where \(k\) is a constant.
+      text: In the inequality \(2(3x + k) + 5 > 6x + 12\), \(k\) is a constant.
     - type: paragraph
-      text: What is the greatest integer value of \(k\)?
+      text: What is the greatest value of \(k\) for which the inequality has no solution?
     answer:
       kind: numeric
       accept:
-      - '5'
+      - 7/2
       tolerance: null
       entry: sat
       unit: null
       near:
+      - value: '7'
+        feedback: The 2 in front of the bracket multiplies k as well, so it is 2k that is at most 7.
       - value: '6'
+        trap: partial-step
+        feedback: The 5 on the left side was left out.
+      - value: '3'
         trap: boundary
-        feedback: With k = 6 the two sides are both 17, and the sign is strict.
-      - value: 16/3
-        feedback: 'Add 1 to both sides first: 3k is less than 18.'
+        feedback: k does not have to be whole. At 7/2 the two sides are equal for every x, and the sign is strict.
+      - value: 17/2
+        feedback: 'The 5 moves to the right side by subtracting it: 12 − 5.'
     explanation:
-    - type: math-display
-      tex: 17 > 3k - 1
-    - type: math-display
-      tex: k < 6
     - type: paragraph
-      text: The greatest integer below 6 is 5.
+      text: The terms \(6x\) cancel, which leaves \(2k + 5 > 12\). The inequality has no solution when this is false.
+    - type: math-display
+      tex: 2k + 5 \le 12, \quad k \le \frac{7}{2}
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1177,7 +1191,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A toy maker builds cars, each from 2 blocks, and trains, each from 3 blocks. There are 15 blocks, and at least one car and at least one train will be built.
+      text: A toy maker builds cars, each from 2 blocks, and trains, each from 3 blocks. There are 15 blocks, and at least one car and at least one train will be built. Blocks may be left over.
     - type: paragraph
       text: How many different pairs (number of cars, number of trains) can be built?
     answer:
@@ -1219,27 +1233,29 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A caterer charges \(p\) dollars for food, then adds a service charge of 18% of \(p\) and a $6 setup fee. A customer can spend at most $124 in all.
+      text: A caterer charges \(p\) dollars for food, then adds a service charge of 18% of \(p\) and a $6 setup fee. A customer can spend at most $183 in all.
     - type: paragraph
       text: What is the greatest possible value of \(p\)?
     answer:
       kind: numeric
       accept:
-      - '100'
+      - '150'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '118'
+      - value: '177'
         trap: partial-step
         feedback: The service charge has to be paid too, so p is less than this.
-      - value: '96.76'
+      - value: '145.14'
         feedback: Taking 18% off does not undo adding 18%. Divide by 1.18.
+      - value: '159'
+        feedback: The 18 is a percent of p, not 18 dollars. The charge is 0.18 times p.
     explanation:
     - type: math-display
-      tex: 1.18p + 6 \le 124
+      tex: 1.18p + 6 \le 183
     - type: math-display
-      tex: p \le \frac{118}{1.18} = 100
+      tex: p \le \frac{177}{1.18} = 150
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1287,8 +1303,8 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 2 \le k < 3
-        feedback: This counts 5 as a solution. With k = 2 only 3 and 4 remain.
+          tex: 1 < k < 2
+        feedback: 'k = 1 works as well: the integers greater than 1 and less than 5 are 2, 3 and 4.'
         trap: boundary
     explanation:
     - type: paragraph
@@ -1348,8 +1364,8 @@ items:
       hook: sat_math.m_a_05:s29
   - id: sat-m-a-05-s30
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null

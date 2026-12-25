@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="322" viewBox="0 0 400 322" role="img" font-family="sans-serif" font-size="14">
-<title>A patio with a path around it</title>
+<title>A sandbox with a deck around it</title>
 <rect width="400" height="322" fill="#ffffff"/>
 <g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="0" data-ymax="9">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A patio with a path around it</text>
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A sandbox with a deck around it</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
 <line class="segment" data-from="A" data-to="B" x1="44" y1="264" x2="356" y2="264"/>
 <line class="segment" data-from="B" data-to="C" x1="356" y1="264" x2="356" y2="48"/>

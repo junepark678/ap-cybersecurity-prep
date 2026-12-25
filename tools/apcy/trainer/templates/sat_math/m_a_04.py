@@ -1563,28 +1563,20 @@ def _put_in(q) -> str:
     return found
 
 
-def _orders(q) -> Fraction:
-    """s16: every whole price of a tea and of a scone against the two totals."""
-    common.page(
+def _one_change(q) -> Fraction:
+    """s16: the system is solved before and after the change."""
+    (said,) = common.page(
         q,
-        r"The table shows two orders at a cafe\. Every tea costs the same, and every scone "
-        r"costs the same\.",
-        r"What is the price, in dollars, of one scone\?",
+        r"In this system, the number (\d+) is changed to (\d+), and nothing else is changed\. "
+        r"By how much does the value of \\\(y\\\) in the solution decrease\?",
     )
-    (table,) = [block for block in q.stem if block["type"] == "table"]
-    if table["columns"] != ["Order", "Teas", "Scones", "Total"]:
-        raise ValueError("another table")
-    orders = [
-        (int(tea), int(scone), int(total.lstrip("$"))) for _, tea, scone, total in table["rows"]
-    ]
-    return common.only(
-        {
-            Fraction(scone)
-            for tea in range(50)
-            for scone in range(50)
-            if all(a * tea + b * scone == total for a, b, total in orders)
-        }
+    first, second = (
+        _coefficients(block["tex"]) for block in q.stem if block["type"] == "math-display"
     )
+    if first[2] != int(said[1]):
+        raise ValueError("the number changed is not in the first equation")
+    before = _meet(first, second)[1]
+    return before - _meet((first[0], first[1], Fraction(int(said[2]))), second)[1]
 
 
 def _drawn_and_written(q) -> Fraction:
@@ -1592,10 +1584,10 @@ def _drawn_and_written(q) -> Fraction:
     (match,) = common.page(
         q,
         r"The graph shows one equation of a system\. The other equation is \\\((.+?)\\\)\. What "
-        r"is the value of \\\(x\\\) in the solution\?",
+        r"is the value of \\\(y\\\) in the solution\?",
     )
     ((slope, start),) = _lines_of(q, 1)
-    return _meet((-slope, Fraction(1), start), _coefficients(match[1]))[0]
+    return _meet((-slope, Fraction(1), start), _coefficients(match[1]))[1]
 
 
 def _first_slip(q) -> str:
@@ -1619,18 +1611,17 @@ def _first_slip(q) -> str:
     raise ValueError("no step is false")
 
 
-def _parking(q) -> Fraction:
-    """s19: every count of cars against the wheels."""
-    (made, _) = common.page(
-        q,
-        r"A parking lot holds only cars with 4 wheels and motorcycles with 2 wheels\. There are "
-        r"(\d+) vehicles, with (\d+) wheels in all\.",
-        r"How many of the vehicles are cars\?",
-    )
-    count, wheels = int(made[1]), int(made[2])
-    return common.only(
-        {Fraction(cars) for cars in range(count + 1) if 4 * cars + 2 * (count - cars) == wheels}
-    )
+def _which_drawn(q) -> str:
+    """s19: the option whose two lines are the two drawn ones."""
+    common.page(q, r"Which system of equations is graphed\?")
+    drawn = sorted(_lines_of(q, 2))
+
+    def written(content) -> list[tuple[Fraction, Fraction]]:
+        equations = re.fullmatch(r"\\\((.+?)\\\) and \\\((.+?)\\\)", content[0]["text"]).groups()
+        return sorted((-a / b, c / b) for a, b, c in map(_coefficients, equations))
+
+    (found,) = [ident for ident, content in q.options.items() if written(content) == drawn]
+    return found
 
 
 def _rods(q) -> Fraction:
@@ -1793,7 +1784,8 @@ def _nuts(q) -> Fraction:
     (made, _) = common.page(
         q,
         r"A shop mixes cashews and raisins at these prices to make (\d+) pounds of a mix\. The "
-        r"mix is worth \$(\d+) for each pound, the same as what goes into it\.",
+        r"whole mix is worth as much as the cashews and raisins in it, and that comes to "
+        r"\$(\d+) for each pound of mix\.",
         r"How many pounds of cashews are in the mix\?",
     )
     (table,) = [block for block in q.stem if block["type"] == "table"]
@@ -1839,10 +1831,10 @@ CHECKS = {
     "s13": _greater,
     "s14": _loads,
     "s15": _put_in,
-    "s16": _orders,
+    "s16": _one_change,
     "s17": _drawn_and_written,
     "s18": _first_slip,
-    "s19": _parking,
+    "s19": _which_drawn,
     "s20": _rods,
     "s21": _fractions,
     "s22": _pens,

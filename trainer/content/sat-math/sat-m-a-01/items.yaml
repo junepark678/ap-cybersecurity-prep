@@ -528,20 +528,20 @@ items:
     stem:
     - type: table
       columns:
-      - Shop
-      - Fee to start
-      - Price for each hour
+      - Sitter
+      - Booking fee
+      - Price for each day
       rows:
-      - - Heron
+      - - Ivy
         - $30
         - $14
-      - - Otter
+      - - Max
         - $54
         - $10
     - type: paragraph
-      text: Two shops rent kayaks. Each charges its fee to start and then its price for each hour.
+      text: Two dog sitters each charge a booking fee and then their price for each day.
     - type: paragraph
-      text: For how many hours of renting is the total charge the same at the two shops?
+      text: For how many days of sitting is the total charge the same for the two sitters?
     answer:
       kind: numeric
       accept:
@@ -555,15 +555,15 @@ items:
         feedback: 'The fees go to one side by subtracting: 54 - 30, not 54 + 30.'
       - value: '1'
         trap: lost-sign
-        feedback: 'The hourly prices go to one side by subtracting: 14 - 10, not 14 + 10.'
+        feedback: 'The daily prices go to one side by subtracting: 14 - 10, not 14 + 10.'
       - value: '114'
         trap: other-quantity
-        feedback: This is the charge in dollars at that time. The question asks for the hours.
+        feedback: This is the charge in dollars at that time. The question asks for the days.
     explanation:
     - type: math-display
-      tex: 30 + 14h = 54 + 10h
+      tex: 30 + 14d = 54 + 10d
     - type: math-display
-      tex: 4h = 24, \quad h = 6
+      tex: 4d = 24, \quad d = 6
     origin:
       kind: authored
       author: sonnet-5.6
@@ -799,7 +799,7 @@ items:
         feedback: This is how old she will be in 6 years. The question asks for her age today.
       - value: '6'
         trap: partial-step
-        feedback: Her age grows by 6 too, and all of d + 6 is tripled.
+        feedback: Omar is 6 years older by then as well, so he will be d + 36, not d + 30.
       - value: '39'
         trap: other-quantity
         feedback: This is how old Omar is today.
@@ -991,13 +991,13 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/patio.svg
-      sha256: 578abf6729360199e9d3775edd5a5f7a56f389e25ed88868fe2275de113ec685
-      alt: A rectangular patio inside a path of equal width on all sides.
-      long_description: A rectangle 9 feet long and 5 feet wide, the patio, lies inside a larger rectangle. The distance between them, labelled x ft, is the width of the path. The figure is not drawn to scale.
-      caption: A patio with a path around it.
+      src: figures/deck.svg
+      sha256: 7bd4d0ab93ff79a1ae2bf040746c8087db7ab0a44f6a0e438c35de2d8f4c647d
+      alt: A rectangular sandbox inside a deck of equal width on all sides.
+      long_description: A rectangle 9 feet long and 5 feet wide, the sandbox, lies inside a larger rectangle. The distance between them, labelled x ft, is the width of the deck. The figure is not drawn to scale.
+      caption: A sandbox with a deck around it.
     - type: paragraph
-      text: The path has the same width, \(x\) feet, on every side of the patio, and the outer edge of the path is 52 feet long in all.
+      text: The deck has the same width, \(x\) feet, on every side of the sandbox, and the outer edge of the deck is 52 feet long in all.
     - type: paragraph
       text: What is the value of \(x\)?
     answer:
@@ -1010,7 +1010,7 @@ items:
       near:
       - value: '6'
         trap: partial-step
-        feedback: The path is on both ends of each side, so each outer side is 2x longer, not x.
+        feedback: The deck is on both ends of each side, so each outer side is 2x longer, not x.
       - value: 19/4
         trap: partial-step
         feedback: The outer edge has two long sides and two short sides, so 9 and 5 both count twice.
@@ -1165,41 +1165,41 @@ items:
     stem:
     - type: table
       columns:
-      - Copies
-      - Price for each copy
+      - Messages
+      - Price for each message
       rows:
       - - The first 100
         - $0.12
       - - Each one after the first 100
         - $0.08
     - type: paragraph
-      text: A print shop charges these prices. An order cost $20.
+      text: A phone company charges these prices for text messages. One month's charge was $18.
     - type: paragraph
-      text: How many copies were in the order?
+      text: How many messages were sent that month?
     answer:
       kind: numeric
       accept:
-      - '200'
+      - '175'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '250'
+      - value: '225'
         trap: partial-step
-        feedback: The first 100 copies cost $0.12 each, not $0.08.
-      - value: 500/3
+        feedback: The first 100 messages cost $0.12 each, not $0.08.
+      - value: '150'
         trap: partial-step
-        feedback: Only the first 100 copies cost $0.12. The rest are cheaper.
-      - value: '100'
+        feedback: Only the first 100 messages cost $0.12. The rest are cheaper.
+      - value: '75'
         trap: other-quantity
-        feedback: This is the number of copies after the first 100. Add those first 100.
+        feedback: This is the number of messages after the first 100. Add those first 100.
     explanation:
     - type: paragraph
-      text: The first 100 copies cost $12, which leaves $8 for copies at $0.08.
+      text: The first 100 messages cost $12, which leaves $6 for messages at $0.08.
     - type: math-display
-      tex: 12 + 0.08(n - 100) = 20
+      tex: 12 + 0.08(n - 100) = 18
     - type: math-display
-      tex: n = 200
+      tex: n = 175
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1258,9 +1258,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In the equation \(a(x + 3) = 2x + 5a\), \(a\) is a constant other than 2.
+      text: The equation \(a(x + 3) = 2x + 5a\), where \(a\) is a constant, has exactly one solution.
     - type: paragraph
-      text: Which expression gives \(x\) in terms of \(a\)?
+      text: Which expression gives that solution in terms of \(a\)?
     answer:
       kind: choice
       order: shuffle
@@ -1315,30 +1315,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A driver covers 210 miles in 4 hours, and that time includes one stop of 30 minutes. The driver goes 50 miles per hour before the stop and 70 miles per hour after it.
+      text: A driver covers 220 miles in 4 hours, and that time includes one stop of 30 minutes. The driver goes 50 miles per hour before the stop and 70 miles per hour after it.
     - type: paragraph
       text: For how many hours does the driver go 50 miles per hour?
     answer:
       kind: numeric
       accept:
-      - '1.75'
+      - '1.25'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '3.5'
+      - value: '3'
         trap: partial-step
         feedback: The stop is part of the 4 hours, so the two driving times add to 4 - 0.5 hours, not 4.
-      - value: '87.5'
+      - value: '62.5'
         trap: other-quantity
         feedback: This is the distance in miles at 50 miles per hour. The question asks for the hours.
     explanation:
     - type: paragraph
       text: The driving takes \(3.5\) hours. With \(t\) hours at 50, the rest is \(3.5 - t\) at 70.
     - type: math-display
-      tex: 50t + 70(3.5 - t) = 210
+      tex: 50t + 70(3.5 - t) = 220
     - type: math-display
-      tex: 245 - 20t = 210, \quad t = 1.75
+      tex: 245 - 20t = 220, \quad t = 1.25
     origin:
       kind: authored
       author: sonnet-5.6

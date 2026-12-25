@@ -520,7 +520,7 @@ items:
       hook: sat_math.m_a_03:s12
   - id: sat-m-a-03-s13
     rev: 1
-    difficulty: easy
+    difficulty: medium
     est_seconds: 75
     tags:
       lo: []
@@ -653,9 +653,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: y = 4x - 18
-        feedback: Every term is still to be divided by 6.
-        trap: partial-step
+          tex: y = -\frac{2}{3}x + 3
+        feedback: Dividing by 6 leaves -y on the left. Divide every term by -6, and both signs turn.
+        trap: lost-sign
     explanation:
     - type: math-display
       tex: -6y = -4x + 18
@@ -717,9 +717,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In the xy-plane, a line meets the x-axis at \((6, 0)\) and the y-axis at \((0, -4)\).
-    - type: paragraph
-      text: Which equation has this line as its graph?
+      text: In the xy-plane, which of these equations has a graph with no point in the third quadrant, where x and y are both negative?
     answer:
       kind: choice
       order: shuffle
@@ -728,34 +726,29 @@ items:
         correct: true
         content:
         - type: math-inline
-          tex: 2x - 3y = 12
-        feedback: At y = 0 this gives x = 6, and at x = 0 it gives y = -4.
+          tex: y = -2x + 5
+        feedback: Where x is negative, y is greater than 5, so the two are never negative together.
       - id: b
         correct: false
         content:
         - type: math-inline
-          tex: 3x - 2y = 12
-        feedback: This line meets the x-axis at 4 and the y-axis at -6.
-        trap: wrong-variable
+          tex: y = 3x + 1
+        feedback: 'At x = -1, y is -2: both are negative.'
       - id: c
         correct: false
         content:
         - type: math-inline
-          tex: 2x + 3y = 12
-        feedback: This line meets the y-axis at 4, above zero.
-        trap: lost-sign
+          tex: y = -x - 4
+        feedback: At x = -1, y is -3. A falling line can still pass below the origin.
       - id: d
         correct: false
         content:
         - type: math-inline
-          tex: 6x - 4y = 1
-        feedback: The intercepts of this line are 1/6 and -1/4.
-        trap: upside-down
+          tex: y = 4x - 11
+        feedback: At x = -1, y is -15.
     explanation:
     - type: paragraph
-      text: Test both points.
-    - type: math-display
-      tex: 2(6) - 3(0) = 12, \quad 2(0) - 3(-4) = 12
+      text: A line stays out of the third quadrant only if y is not negative wherever x is negative. That needs a line that does not rise and that is not below zero at x = 0.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -808,38 +801,64 @@ items:
       code: null
     passage: null
     stem:
-    - type: figure
-      src: figures/guide.svg
-      sha256: 6b3ba93600aaf61c670c5045d63bef2247356445427ed3c32465f297eb391298
-      alt: A straight line in the xy-plane that falls.
-      long_description: The horizontal x-axis runs from −2 to 5 and the vertical y-axis from −5 to 7. A straight line falls from upper left to lower right through (−2, 7), (0, 3), (2, −1) and (4, −5).
-      caption: A line in the xy-plane.
     - type: paragraph
-      text: A second line is parallel to the line shown and passes through \((3, 2)\). At what value of \(x\) does the second line cross the x-axis?
+      text: The first table gives three points of line \(j\) in the xy-plane, and the second gives three points of line \(k\).
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\) on line \(j\)
+      rows:
+      - - \(0\)
+        - \(5\)
+      - - \(4\)
+        - \(11\)
+      - - \(10\)
+        - \(20\)
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\) on line \(k\)
+      rows:
+      - - \(2\)
+        - \(5\)
+      - - \(6\)
+        - \(11\)
+      - - \(8\)
+        - \(14\)
+    - type: paragraph
+      text: Which statement is true?
     answer:
-      kind: numeric
-      accept:
-      - '4'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: 3/2
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) are parallel and do not meet.
+        feedback: Both rise 3 for every 2 to the right, and at x = 2 line j is at 8 while line k is at 5.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) are the same line.
+        feedback: The slopes agree, but at x = 2 line j is at 8, not 5. Compare a point as well.
         trap: partial-step
-        feedback: This is where the line shown crosses. The second line goes through (3, 2).
-      - value: '8'
-        trap: wrong-variable
-        feedback: This is where the second line crosses the y-axis.
-      - value: '-1'
-        trap: upside-down
-        feedback: A parallel line keeps the slope -2. A slope of 1/2 makes a perpendicular line.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) are perpendicular.
+        feedback: Perpendicular slopes have opposite signs, and both of these lines rise.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) cross at one point but are not perpendicular.
+        feedback: Both tables hold y = 5 and y = 11, but at different values of x, so these are not shared points.
     explanation:
     - type: paragraph
-      text: The second line has slope \(-2\), so \(y - 2 = -2(x - 3)\).
-    - type: math-display
-      tex: y = -2x + 8
-    - type: paragraph
-      text: Then \(y = 0\) at \(x = 4\).
+      text: 'Line \(j\) rises 6 for 4 steps and so does line \(k\): both have slope \(\frac{3}{2}\). At \(x = 2\) line \(j\) is at \(5 + 3 = 8\), but line \(k\) is at 5, so the two are parallel.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -849,38 +868,41 @@ items:
   - id: sat-m-a-03-s20
     rev: 1
     difficulty: medium
-    est_seconds: 75
+    est_seconds: 80
     tags:
       lo: []
       code: null
     passage: null
     stem:
+    - type: figure
+      src: figures/ribbon.svg
+      sha256: c4e01dd1d946e0840ec76b132885e3bf7b9a4bb6ce310297327bdc1ca3f6f5a2
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis, large bows, runs from −1 to 8 and the vertical y-axis, small bows, from −2 to 17. A straight line falls through (0, 15), (2, 10), (4, 5) and (6, 0).
+      caption: All pairs of x large bows and y small bows that use up one roll of ribbon.
     - type: paragraph
-      text: In the xy-plane, a line has slope \(\frac{3}{4}\) and crosses the x-axis at \((8, 0)\).
-    - type: paragraph
-      text: What is the y-coordinate of the point where it crosses the y-axis?
+      text: For each additional large bow that is made from the roll, how many fewer small bows can be made from it?
     answer:
       kind: numeric
       accept:
-      - '-6'
+      - 5/2
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '6'
-        trap: lost-sign
-        feedback: The line rises, and it is at 0 when x = 8, so it is below zero at x = 0.
-      - value: '8'
-        trap: wrong-variable
-        feedback: The 8 is on the x-axis. The question asks for the point on the y-axis.
-      - value: -32/3
+      - value: 2/5
         trap: upside-down
-        feedback: The slope is 3 up for 4 across, not 4 up for 3 across.
+        feedback: This is how many large bows are given up for one more small bow. The change in y goes on top.
+      - value: '5'
+        trap: partial-step
+        feedback: This is the loss for 2 more large bows, from (0, 15) to (2, 10). Divide by 2.
+      - value: '15'
+        feedback: This is the number of small bows when no large bow is made.
     explanation:
+    - type: paragraph
+      text: The line falls 15 while \(x\) grows by 6.
     - type: math-display
-      tex: 0 = \frac{3}{4}(8) + b
-    - type: math-display
-      tex: b = -6
+      tex: \frac{15}{6} = \frac{5}{2}
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1014,9 +1036,8 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: qx - py = pq
-        feedback: At x = 0 this gives y = -q, below the x-axis.
-        trap: lost-sign
+          tex: px + qy = 1
+        feedback: At y = 0 this gives x = 1/p, not p.
       - id: d
         correct: false
         content:
@@ -1089,28 +1110,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In the xy-plane, the graph of \(kx + (k + 5)y = 4\), where \(k\) is a constant, has slope \(\frac{2}{3}\).
+      text: In the xy-plane, the graph of \(kx + (k + 5)y = 4\), where \(k\) is a constant, has slope \(\frac{1}{2}\).
     - type: paragraph
       text: What is the value of \(k\)?
     answer:
       kind: numeric
       accept:
-      - '-2'
+      - -5/3
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '10'
+      - value: '5'
         trap: lost-sign
         feedback: The slope is -k over (k + 5), with a minus sign.
-      - value: '-3'
+      - value: -10/3
         trap: upside-down
         feedback: 'The number beside x goes on top: the slope is -k over (k + 5).'
+      - value: '-1'
+        feedback: This matches the top of the fraction alone, but then k + 5 is 4, not 2. Multiply across instead.
     explanation:
     - type: math-display
-      tex: -\frac{k}{k + 5} = \frac{2}{3}
+      tex: -\frac{k}{k + 5} = \frac{1}{2}
     - type: math-display
-      tex: -3k = 2k + 10, \quad k = -2
+      tex: -2k = k + 5, \quad k = -\frac{5}{3}
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1156,8 +1179,8 @@ items:
       hook: sat_math.m_a_03:s26
   - id: sat-m-a-03-s27
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 90
     tags:
       lo: []
       code: null
@@ -1386,9 +1409,8 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: -3x + 2y = 12
-        feedback: 'This passes through (-4, 0) and (0, 6): the intercepts are exchanged.'
-        trap: wrong-variable
+          tex: 2x + 3y = 12
+        feedback: This is line m itself. Its mirror image rises from left to right.
     explanation:
     - type: paragraph
       text: Line \(n\) passes through \((0, 4)\) and \((-6, 0)\).

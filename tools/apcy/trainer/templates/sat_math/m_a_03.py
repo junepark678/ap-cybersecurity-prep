@@ -1624,15 +1624,19 @@ def _parallel_constant(q) -> Fraction:
     return c.only(found)
 
 
-def _through_axes(q) -> str:
-    said, _ = c.page(
+def _clear_of_third(q) -> str:
+    """s17: each printed line is walked left of the y-axis."""
+    c.page(
         q,
-        r"In the xy-plane, a line meets the x-axis at \\\(\((-?\d+), 0\)\\\) and the y-axis at "
-        r"\\\(\(0, (-?\d+)\)\\\)\.",
-        r"Which equation has this line as its graph\?",
+        r"In the xy-plane, which of these equations has a graph with no point in the third "
+        r"quadrant, where x and y are both negative\?",
     )
-    across, up = map(int, said.groups())
-    return _one_option(q, lambda tex: _true(tex, across, 0) and _true(tex, 0, up))
+
+    def clear(tex: str) -> bool:
+        a, b, k = _coefficients(tex)
+        return all(-(a * Fraction(-n, 4) + k) / b >= 0 for n in range(1, 401))
+
+    return _one_option(q, clear)
 
 
 def _triangle_area(q) -> Fraction:
@@ -1649,26 +1653,49 @@ def _triangle_area(q) -> Fraction:
     return abs(twice) / 2
 
 
-def _parallel_crossing(q) -> Fraction:
-    (asked,) = c.page(
+def _two_tables(q) -> str:
+    """s19: the two lines through the tabled points, compared."""
+    c.page(
         q,
-        r"A second line is parallel to the line shown and passes through \\\(\((-?\d+), "
-        r"(-?\d+)\)\\\)\. At what value of \\\(x\\\) does the second line cross the x-axis\?",
+        r"The first table gives three points of line \\\(j\\\) in the xy-plane, and the second "
+        r"gives three points of line \\\(k\\\)\.",
+        r"Which statement is true\?",
     )
-    x, y = map(int, asked.groups())
+    lines = []
+    tables = [block for block in q.stem if block["type"] == "table"]
+    for block, name in zip(tables, "jk", strict=True):
+        if block["columns"] != [r"\(x\)", rf"\(y\) on line \({name}\)"]:
+            raise ValueError("another table")
+        points = [(int(x[2:-2]), int(y[2:-2])) for x, y in block["rows"]]
+        (p, u), (r, v) = points[:2]
+        slope = Fraction(v - u, r - p)
+        if any(y - u != slope * (x - p) for x, y in points):
+            raise ValueError("the tabled points are not on one line")
+        lines.append((slope, u - slope * p))
+    (m, b), (n, d) = lines
+    if m == n:
+        found = "are the same line." if b == d else "are parallel and do not meet."
+    else:
+        found = (
+            "are perpendicular." if m * n == -1 else "cross at one point but are not perpendicular."
+        )
+    wanted = rf"Lines \(j\) and \(k\) {found}"
+    (ident,) = [i for i, content in q.options.items() if content[0]["text"] == wanted]
+    return ident
+
+
+def _given_up(q) -> Fraction:
+    """s20: the drawn line's fall for one step to the right."""
+    c.page(
+        q,
+        r"For each additional large bow that is made from the roll, how many fewer small bows "
+        r"can be made from it\?",
+    )
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    if "x large bows and y small bows" not in figure["caption"]:
+        raise ValueError("another graph")
     slope, _start = _drawn(q)
-    return c.only([c.root(lambda at: y + slope * (at - x))])
-
-
-def _from_crossing(q) -> Fraction:
-    said, _ = c.page(
-        q,
-        r"In the xy-plane, a line has slope \\\(\\frac\{(\d+)\}\{(\d+)\}\\\) and crosses the "
-        r"x-axis at \\\(\((\d+), 0\)\\\)\.",
-        r"What is the y-coordinate of the point where it crosses the y-axis\?",
-    )
-    rise, run, across = map(int, said.groups())
-    return c.only([c.root(lambda b: Fraction(rise, run) * across + b)])
+    return -slope
 
 
 def _true_statement(q) -> str:
@@ -1748,7 +1775,7 @@ def _slope_constant(q) -> Fraction:
     )
     slope = Fraction(int(said[2]), int(said[3]))
     found = []
-    for k in (Fraction(n) for n in range(-60, 61)):
+    for k in (Fraction(n, 12) for n in range(-720, 721)):
         a, b, _rest = _coefficients(said[1], k=k)
         if b and -a / b == slope:
             found.append(k)
@@ -1864,10 +1891,10 @@ CHECKS = {
     "s14": _level,
     "s15": _same_line,
     "s16": _parallel_constant,
-    "s17": _through_axes,
+    "s17": _clear_of_third,
     "s18": _triangle_area,
-    "s19": _parallel_crossing,
-    "s20": _from_crossing,
+    "s19": _two_tables,
+    "s20": _given_up,
     "s21": _true_statement,
     "s22": _numbers_beside,
     "s23": _lettered_crossings,

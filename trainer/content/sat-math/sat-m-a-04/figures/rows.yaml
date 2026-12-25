@@ -3,6 +3,7 @@ id: rows
 kind: geometry
 title: Two rows of rods
 scale: 30
+to_scale: false
 points:
   - {id: A, x: 0, y: 2, label: A}
   - {id: E, x: 4, y: 2, label: E}

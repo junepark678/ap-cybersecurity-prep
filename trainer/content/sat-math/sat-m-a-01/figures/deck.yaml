@@ -1,7 +1,7 @@
 schema_version: 1
-id: patio
+id: deck
 kind: geometry
-title: A patio with a path around it
+title: A sandbox with a deck around it
 scale: 24
 to_scale: false
 points:

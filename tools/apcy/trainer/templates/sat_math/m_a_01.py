@@ -1538,16 +1538,16 @@ def _shifted_expression(q) -> Fraction:
     return c.value(mathread.read_expr(asked[2]), x=_solution(asked[1]))
 
 
-def _kayaks(q) -> Fraction:
+def _sitters(q) -> Fraction:
     c.page(
         q,
-        r"Two shops rent kayaks\. Each charges its fee to start and then its price for each hour\.",
-        r"For how many hours of renting is the total charge the same at the two shops\?",
+        r"Two dog sitters each charge a booking fee and then their price for each day\.",
+        r"For how many days of sitting is the total charge the same for the two sitters\?",
     )
     first, second = (
-        (int(start.lstrip("$")), int(hourly.lstrip("$"))) for _, start, hourly in _rows(q)
+        (int(start.lstrip("$")), int(daily.lstrip("$"))) for _, start, daily in _rows(q)
     )
-    return _first_step(0, 100, lambda h: first[0] + first[1] * h == second[0] + second[1] * h)
+    return _first_step(0, 100, lambda d: first[0] + first[1] * d == second[0] + second[1] * d)
 
 
 def _strips(q) -> Fraction:
@@ -1664,11 +1664,11 @@ def _seats(q) -> Fraction:
     return _first_step(1, 2000, lambda s: Fraction(a, b) * s + joined == Fraction(p, r) * s)
 
 
-def _patio(q) -> Fraction:
+def _deck(q) -> Fraction:
     said, _ = c.page(
         q,
-        r"The path has the same width, \\\(x\\\) feet, on every side of the patio, and the outer "
-        r"edge of the path is (\d+) feet long in all\.",
+        r"The deck has the same width, \\\(x\\\) feet, on every side of the sandbox, and the "
+        r"outer edge of the deck is (\d+) feet long in all\.",
         r"What is the value of \\\(x\\\)\?",
     )
     long, wide = map(
@@ -1722,12 +1722,13 @@ def _clubs(q) -> Fraction:
     return _first_step(0, chess, lambda n: art + n == 2 * (chess - n))
 
 
-def _copies(q) -> Fraction:
-    """The cost is built up copy by copy, in cents, until it reaches the order."""
+def _messages(q) -> Fraction:
+    """The charge is built up message by message, in cents, until it reaches the order."""
     said, _ = c.page(
         q,
-        r"A print shop charges these prices\. An order cost \$(\d+)\.",
-        r"How many copies were in the order\?",
+        r"A phone company charges these prices for text messages\. One month's charge was "
+        r"\$(\d+)\.",
+        r"How many messages were sent that month\?",
     )
     (first_name, first), (later_name, after) = _rows(q)
     full = int(re.fullmatch(r"The first (\d+)", first_name)[1])
@@ -1739,7 +1740,7 @@ def _copies(q) -> Fraction:
         paid += high if count < full else low
         count += 1
     if paid != 100 * int(said[1]):
-        raise ValueError("no whole number of copies costs that")
+        raise ValueError("no whole number of messages costs that")
     return Fraction(count)
 
 
@@ -1755,8 +1756,8 @@ def _own_multiple(q) -> Fraction:
 def _factor_out(q) -> str:
     said, _ = c.page(
         q,
-        r"In the equation \\\((.+)\\\), \\\(a\\\) is a constant other than 2\.",
-        r"Which expression gives \\\(x\\\) in terms of \\\(a\\\)\?",
+        r"The equation \\\((.+)\\\), where \\\(a\\\) is a constant, has exactly one solution\.",
+        r"Which expression gives that solution in terms of \\\(a\\\)\?",
     )
 
     def fits(tex: str) -> bool:
@@ -1796,7 +1797,7 @@ CHECKS = {
     "s11": _segment,
     "s12": _straight_angle,
     "s13": _shifted_expression,
-    "s14": _kayaks,
+    "s14": _sitters,
     "s15": _strips,
     "s16": _raffle,
     "s17": _in_terms_of,
@@ -1806,11 +1807,11 @@ CHECKS = {
     "s21": _two_expressions,
     "s22": _minus_before_fraction,
     "s23": _seats,
-    "s24": _patio,
+    "s24": _deck,
     "s25": _apart,
     "s26": _library,
     "s27": _clubs,
-    "s28": _copies,
+    "s28": _messages,
     "s29": _own_multiple,
     "s30": _factor_out,
     "s31": _drive,

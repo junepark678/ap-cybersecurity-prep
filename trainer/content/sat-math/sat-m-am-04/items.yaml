@@ -678,8 +678,8 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: 7x^{12}
-      feedback: A square root halves the exponent; squaring doubles it.
+        tex: 49x^{4}
+      feedback: The 49 is under the root too, and a square root halves the exponent. It does not take 2 from it.
       trap: power
   explanation:
   - type: math-display
@@ -768,14 +768,12 @@ items:
       - type: math-inline
         tex: \frac{2x}{7}
       feedback: Fractions are not added top to top and bottom to bottom.
-      trap: distribute
     - id: c
       correct: false
       content:
       - type: math-inline
         tex: \frac{x}{7}
       feedback: The denominators are not added.
-      trap: distribute
     - id: d
       correct: false
       content:
@@ -890,9 +888,9 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: 27x^{6}
-      feedback: A negative number to an odd power stays negative.
-      trap: sign
+        tex: -9x^{5}
+      feedback: The −3 is raised to the third power, which gives −27, and the exponents 2 and 3 are multiplied.
+      trap: power
   explanation:
   - type: math-display
     tex: (-3)^{3}(x^{2})^{3} = -27x^{6}
@@ -1025,7 +1023,6 @@ items:
     unit: null
     near:
     - value: '17'
-      trap: distribute
       feedback: Areas in one row share a height. They are not added to get another part.
     - value: '72'
       trap: asked
@@ -1133,7 +1130,6 @@ items:
       - type: math-inline
         tex: \frac{2}{x + y}
       feedback: The numerators and denominators are not added separately.
-      trap: distribute
   explanation:
   - type: math-display
     tex: \frac{1}{x} + \frac{1}{y} = \frac{y + x}{xy}
@@ -1239,9 +1235,8 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: 4x^{2} + 18x
-      feedback: Multiplying out gives 20x and 16x, which make 36x.
-      trap: distribute
+        tex: x^{2} + 18x + 80
+      feedback: This is (10 + x)(8 + x), the whole area with the frame on one side only. Each length grows by 2x, and the painting’s 80 is taken away.
   explanation:
   - type: math-display
     tex: (10 + 2x)(8 + 2x) - 80 = 4x^{2} + 36x
@@ -1377,9 +1372,9 @@ items:
       correct: false
       content:
       - type: math-inline
-        tex: 4x^{2} - 68x + 280
-      feedback: This is the area of the base of the box. The depth x still multiplies it.
-      trap: asked
+        tex: x^{3} + 34x^{2} + 280x
+      feedback: Each side loses 2x, not x, and both factors subtract, so the x² term is negative.
+      trap: distribute
   explanation:
   - type: paragraph
     text: The box is \(20 - 2x\) by \(14 - 2x\) and \(x\) deep.
@@ -1440,8 +1435,8 @@ items:
     hook: sat_math.m_am_04:s29
 - id: sat-m-am-04-s30
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 75
   tags:
     lo: []
     code: null

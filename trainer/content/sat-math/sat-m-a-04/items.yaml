@@ -437,8 +437,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(L = M + 50\) and \(L + M = 12\)
-        feedback: 'The 12 and the 50 are exchanged: 12 compares the two, and 50 is the total.'
+          text: \(M = L + 12\) and \(L - M = 50\)
+        feedback: This gives the 12 extra songs to Marco, and in all means that the counts are added.
         trap: crossed-numbers
     explanation:
     - type: paragraph
@@ -571,9 +571,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 3x + 4(5 - 2x) = 13
-        feedback: y is 2x - 5, not 5 - 2x.
-        trap: lost-sign
+          tex: 3(2x) - 5 + 4y = 13
+        feedback: It is y that equals 2x - 5, so x is not replaced, and a 3 in front would multiply all of 2x - 5.
+        trap: crossed-numbers
     explanation:
     - type: paragraph
       text: Put \((2x - 5)\) where \(y\) stands.
@@ -592,46 +592,35 @@ items:
       code: null
     passage: null
     stem:
-    - type: table
-      columns:
-      - Order
-      - Teas
-      - Scones
-      - Total
-      rows:
-      - - first
-        - '3'
-        - '2'
-        - $19
-      - - second
-        - '1'
-        - '4'
-        - $23
+    - type: math-display
+      tex: 5x + 2y = 24
+    - type: math-display
+      tex: x + 2y = 12
     - type: paragraph
-      text: The table shows two orders at a cafe. Every tea costs the same, and every scone costs the same.
-    - type: paragraph
-      text: What is the price, in dollars, of one scone?
+      text: In this system, the number 24 is changed to 34, and nothing else is changed. By how much does the value of \(y\) in the solution decrease?
     answer:
       kind: numeric
       accept:
-      - '5'
+      - 5/4
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '3'
+      - value: 5/2
         trap: other-quantity
-        feedback: This is the price of a tea. The question asks for a scone.
-      - value: '8'
+        feedback: This is how much x rises. Since x + 2y stays 12, y falls by half as much.
+      - value: '5'
+        feedback: This is 10 divided by 2, as if x stayed the same. Then x + 2y would no longer be 12.
+      - value: 13/4
         trap: other-quantity
-        feedback: This is one tea and one scone together.
+        feedback: This is the new value of y. The question asks how far it falls.
     explanation:
     - type: paragraph
-      text: With \(t\) and \(s\) for the prices, \(3t + 2s = 19\) and \(t + 4s = 23\).
+      text: Subtracting the second equation from the first removes y.
     - type: math-display
-      tex: 3(23 - 4s) + 2s = 19
-    - type: math-display
-      tex: 10s = 50, \quad s = 5
+      tex: 4x = 12 \quad \text{before}, \quad 4x = 22 \quad \text{after}
+    - type: paragraph
+      text: So \(x\) rises by \(\frac{5}{2}\). Since \(x + 2y\) stays 12, \(y\) falls by half of that, \(\frac{5}{4}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -654,28 +643,30 @@ items:
       long_description: The horizontal x-axis runs from −3 to 6 and the vertical y-axis from −2 to 7. A straight line rises from lower left to upper right through (−3, −2), (0, 1), (3, 4) and (6, 7).
       caption: The graph of the first equation of a system.
     - type: paragraph
-      text: The graph shows one equation of a system. The other equation is \(3x + y = 17\). What is the value of \(x\) in the solution?
+      text: The graph shows one equation of a system. The other equation is \(3x + y = 17\). What is the value of \(y\) in the solution?
     answer:
       kind: numeric
       accept:
-      - '4'
+      - '5'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: 9/2
+      - value: '4'
+        trap: other-quantity
+        feedback: This is x. The question asks for y.
+      - value: 7/2
         trap: lost-sign
         feedback: The line meets the y-axis above zero, so it is y = x + 1.
-      - value: 17/3
-        feedback: This takes y to be 0. Use the equation of the line that is drawn.
-      - value: '5'
-        trap: other-quantity
-        feedback: This is y. The question asks for x.
+      - value: '17'
+        feedback: This takes x to be 0. Use the equation of the line that is drawn.
     explanation:
     - type: paragraph
       text: The line drawn is \(y = x + 1\).
     - type: math-display
       tex: 3x + (x + 1) = 17, \quad x = 4
+    - type: paragraph
+      text: Then \(y = 4 + 1 = 5\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -750,28 +741,45 @@ items:
       code: null
     passage: null
     stem:
+    - type: figure
+      src: figures/pair.svg
+      sha256: c4ed49db062339ce03d8fcf6e6912755675ebcb91fcdd9c3d22724d5642672d2
+      alt: A rising line and a falling line that cross.
+      long_description: The horizontal x-axis runs from −2 to 7 and the vertical y-axis from −2 to 8. A rising straight line passes through (−2, 1), (0, 2), (2, 3), (4, 4) and (6, 5). A falling straight line passes through (0, 7), (1, 5), (2, 3), (3, 1) and (4, −1).
+      caption: The graphs of the two equations of a system.
     - type: paragraph
-      text: A parking lot holds only cars with 4 wheels and motorcycles with 2 wheels. There are 40 vehicles, with 130 wheels in all.
-    - type: paragraph
-      text: How many of the vehicles are cars?
+      text: Which system of equations is graphed?
     answer:
-      kind: numeric
-      accept:
-      - '25'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '15'
-        trap: other-quantity
-        feedback: This is the number of motorcycles.
-      - value: 65/2
-        feedback: This gives every vehicle 4 wheels. The motorcycles have 2.
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(y = \frac{1}{2}x + 2\) and \(y = -2x + 7\)
+        feedback: The rising line starts at 2 and climbs 1 for every 2. The falling line starts at 7 and drops 2 for every 1.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y = 2x + 2\) and \(y = -2x + 7\)
+        feedback: The rising line climbs 1 for every 2 steps to the right, so its slope is 1/2, not 2.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y = \frac{1}{2}x + 2\) and \(y = -\frac{1}{2}x + 7\)
+        feedback: The falling line drops 2 for every 1 step, so its slope is −2.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y = 2x + 2\) and \(y = -\frac{1}{2}x + 7\)
+        feedback: 'Both slopes are upside down: the change in y goes on top.'
     explanation:
-    - type: math-display
-      tex: c + m = 40, \quad 4c + 2m = 130
-    - type: math-display
-      tex: 4c + 2(40 - c) = 130, \quad c = 25
+    - type: paragraph
+      text: Read where each line meets the y-axis, then how far it rises or falls for one step to the right.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -789,9 +797,9 @@ items:
     stem:
     - type: figure
       src: figures/rows.svg
-      sha256: 6542f2082ef3790b716db745ba9631799a1a54c25949d26eb0464d0f7ab5ffb5
+      sha256: b6949148f7302b9f192a877c7a360fa1b76e75bd44711086311c52d2f78b88bf
       alt: Two rows of rods laid end to end.
-      long_description: Row AB is made of a rod of length a, another rod of length a and a rod of length b. Row CD is made of a rod of length a, a rod of length b and another rod of length b. The figure is drawn to scale.
+      long_description: Row AB is made of a rod of length a, another rod of length a and a rod of length b. Row CD is made of a rod of length a, a rod of length b and another rod of length b. The figure is not drawn to scale.
       caption: Two rows of rods.
     - type: paragraph
       text: Row AB is 29 centimeters long and row CD is 25 centimeters long. What is the value of \(a\)?
@@ -1201,7 +1209,7 @@ items:
       - - Raisins
         - $4
     - type: paragraph
-      text: A shop mixes cashews and raisins at these prices to make 20 pounds of a mix. The mix is worth $6 for each pound, the same as what goes into it.
+      text: A shop mixes cashews and raisins at these prices to make 20 pounds of a mix. The whole mix is worth as much as the cashews and raisins in it, and that comes to $6 for each pound of mix.
     - type: paragraph
       text: How many pounds of cashews are in the mix?
     answer:

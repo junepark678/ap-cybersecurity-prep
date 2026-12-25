@@ -58,19 +58,19 @@ more:
     answer: [{type: paragraph, text: '\(-3\)'}]
   - level: medium
     prompt:
-      - {type: paragraph, text: 'What is the greater solution to \((x + 1)(x - 5) = 7\)?'}
-      - {type: paragraph, text: '1. 8'}
-      - {type: paragraph, text: '2. 12'}
-      - {type: paragraph, text: '3. 6'}
-      - {type: paragraph, text: '4. \(-2\)'}
+      - {type: paragraph, text: 'What is the greater solution to \((x + 1)(x - 5) = 16\)?'}
+      - {type: paragraph, text: '1. 15'}
+      - {type: paragraph, text: '2. 21'}
+      - {type: paragraph, text: '3. 7'}
+      - {type: paragraph, text: '4. \(-3\)'}
     steps:
-      - do: [{type: paragraph, text: 'Multiply out and move the 7: \(x^{2} - 4x - 12 = 0\).'}]
+      - do: [{type: paragraph, text: 'Multiply out and move the 16: \(x^{2} - 4x - 21 = 0\).'}]
         why: 'The rule that one factor is zero works only when the product is zero.'
-      - do: [{type: paragraph, text: 'Factor: \((x - 6)(x + 2) = 0\), so \(x = 6\) or \(x = -2\).'}]
-        why: 'Two numbers with product -12 and sum -4 are -6 and 2.'
-      - do: [{type: paragraph, text: 'Choice 1 sets \(x - 5\) aside and solves \(x - 1 = 7\), choice 2 solves \(x - 5 = 7\), and choice 4 is the smaller solution.'}]
-        why: 'Check: 7 times 1 is 7.'
-    answer: [{type: paragraph, text: '6'}]
+      - do: [{type: paragraph, text: 'Factor: \((x - 7)(x + 3) = 0\), so \(x = 7\) or \(x = -3\).'}]
+        why: 'Two numbers with product -21 and sum -4 are -7 and 3.'
+      - do: [{type: paragraph, text: 'Choice 1 solves \(x + 1 = 16\) and choice 2 solves \(x - 5 = 16\), as if the product were zero. Choice 4 is the smaller solution.'}]
+        why: 'Check: 8 times 2 is 16.'
+    answer: [{type: paragraph, text: '7'}]
   - level: hard
     prompt:
       - {type: paragraph, text: 'What value of \(x\) satisfies \(\sqrt{x + 5} = \sqrt{x} + 1\)?'}
@@ -83,7 +83,7 @@ more:
         why: 'The square of a sum has a middle term, so one root is still there.'
       - do: [{type: paragraph, text: 'Then \(2\sqrt{x} = 4\), so \(\sqrt{x} = 2\) and \(x = 4\).'}]
         why: 'The x on each side cancels, and only the root is left.'
-      - do: [{type: paragraph, text: 'Choice 1 is the root of x, choice 3 squares 4 before halving, and at 0 the two sides are about 2.2 and 1.'}]
+      - do: [{type: paragraph, text: 'Choice 1 is the root of x, choice 3 takes the root of x to be 4, without halving, and at 0 the two sides are about 2.2 and 1.'}]
         why: 'Check: the root of 9 is 3, and 2 plus 1 is 3.'
     answer: [{type: paragraph, text: '4'}]
   - level: hard

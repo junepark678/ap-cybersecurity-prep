@@ -1547,19 +1547,27 @@ def _fourth_month(q) -> Fraction:
     return Fraction(next(a for a in range(1000) if Fraction(sum(months) + a, 4) >= int(wish[1])))
 
 
-def _tubes(q) -> Fraction:
-    """s21: the bill for one number of tubes after another."""
+def _setting(q) -> Fraction:
+    """s21: every whole setting is tried against every plant."""
     (_, story) = c.page(
         q,
-        r"The table shows two prices at a craft shop\.",
-        r"Mina has \$(\d+) and buys (\d+) brushes\. What is the greatest number of tubes of "
-        r"paint she can also buy\?",
+        r"The table shows the lowest and highest air temperatures that three plants in a "
+        r"greenhouse can stand\.",
+        r"The thermostat of the greenhouse takes whole degrees only, and the air can be up to "
+        r"([\d.]+) degrees above or below the setting\. What is the greatest setting, in degrees "
+        r"Celsius, at which the air always suits all three plants\?",
     )
     (table,) = [block for block in q.stem if block["type"] == "table"]
-    price = {item: int(cost[1:]) for item, cost in table["rows"]}
-    money, brushes = int(story[1]), int(story[2])
+    if table["columns"] != ["Plant", "Lowest (°C)", "Highest (°C)"]:
+        raise ValueError("another table")
+    swing = Fraction(story[1])
+    limits = [(int(low), int(high)) for _, low, high in table["rows"]]
     return Fraction(
-        max(n for n in range(100) if brushes * price["Brush"] + n * price["Tube of paint"] <= money)
+        max(
+            n
+            for n in range(100)
+            if all(low <= n - swing and n + swing <= high for low, high in limits)
+        )
     )
 
 
@@ -1575,16 +1583,22 @@ def _negative_factor(q) -> str:
     return _one_option(q, lambda tex: [c.holds(tex, x=x, k=k) for x, k in pairs] == truth)
 
 
-def _slope_bound(q) -> Fraction:
-    """s23: every whole k at the printed point."""
+def _never_true(q) -> Fraction:
+    """s23: quarters are tried for k, each against values of x far apart."""
     (given, _) = c.page(
         q,
-        r"The point \\\(\((-?\d+), (-?\d+)\)\\\) is a solution of \\\((.+?)\\\), where "
-        r"\\\(k\\\) is a constant\.",
-        r"What is the greatest integer value of \\\(k\\\)\?",
+        r"In the inequality \\\((.+?)\\\), \\\(k\\\) is a constant\.",
+        r"What is the greatest value of \\\(k\\\) for which the inequality has no solution\?",
     )
-    x, y = int(given[1]), int(given[2])
-    return Fraction(max(k for k in range(-200, 201) if c.holds(given[3], x=x, y=y, k=k)))
+    values = (-1000, -7, 0, 7, 1000)
+    found = max(
+        Fraction(n, 4)
+        for n in range(-400, 401)
+        if not any(c.holds(given[1], x=Fraction(x), k=Fraction(n, 4)) for x in values)
+    )
+    if not all(c.holds(given[1], x=Fraction(x), k=found + Fraction(1, 4)) for x in values):
+        raise ValueError("the inequality does not turn on k alone")
+    return found
 
 
 def _stretch(q) -> Fraction:
@@ -1623,7 +1637,8 @@ def _blocks(q) -> Fraction:
     (story, _) = c.page(
         q,
         r"A toy maker builds cars, each from (\d+) blocks, and trains, each from (\d+) blocks\. "
-        r"There are (\d+) blocks, and at least one car and at least one train will be built\.",
+        r"There are (\d+) blocks, and at least one car and at least one train will be built\. "
+        r"Blocks may be left over\.",
         r"How many different pairs \(number of cars, number of trains\) can be built\?",
     )
     car, train, stock = (int(story[i]) for i in (1, 2, 3))
@@ -1725,9 +1740,9 @@ CHECKS = {
     "s18": _copies,
     "s19": _trees,
     "s20": _fourth_month,
-    "s21": _tubes,
+    "s21": _setting,
     "s22": _negative_factor,
-    "s23": _slope_bound,
+    "s23": _never_true,
     "s24": _stretch,
     "s25": _paired_values,
     "s26": _blocks,
