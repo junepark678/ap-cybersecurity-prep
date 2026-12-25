@@ -1,0 +1,53 @@
+schema_version: 1
+skill: bc-u2-differentiability
+reviews:
+- item: bc-u2-differentiability-s07
+  rev: 1
+  hash: 70c096716070a6a8c0dbdd3f725be46d3528804e7bd1a6571bebb92f6840b041
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; |x-2| is continuous and has unequal one-sided derivatives at 2.'
+  ruling: null
+- item: bc-u2-differentiability-s03
+  rev: 1
+  hash: 6bfbcaadee3add6058054ae53987596e61d86f61fa45b8d72bccaceda3e950c5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; both values meet at 1 and both one-sided slopes equal 2.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: x^2 goes to 1 and 2x goes to 2 at x = 1, so the pieces do not meet. The solver took both values
+      as 1, which is the trap of the question.
+- item: bc-u2-differentiability-s10
+  rev: 1
+  hash: e54db658c72c02b5c72376187dcabf4e2cdd04874083a5229d59093747856850
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the one-sided difference quotients diverge with signs - and +, forming a cusp.'
+  ruling: null
+- item: bc-u2-differentiability-s01
+  rev: 1
+  hash: 2dc29272bc5fe8e4eecb05608b632348cc545e8ac48babd2d8c6792ecedb5b3b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; x^(1/3) is continuous at 0, and its derivative (1/3)x^(-2/3) is unbounded there
+    (D).'
+  ruling: null
+- item: bc-u2-differentiability-s06
+  rev: 1
+  hash: 4becc2e16f01fa776fe838817097161dd2a0cc160f7354ea58befd06399680a9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; existence of f''(3) implies lim(x→3) f(x)=f(3) by the definition of derivative (A).'
+  ruling: null
