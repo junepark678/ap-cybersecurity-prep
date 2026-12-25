@@ -34,6 +34,87 @@ worked:
     why: They are judgments that can be wrong, so each is still compared with the log.
   answer:
   - {type: paragraph, text: 'Far more is examined and attacks surface sooner, but the picks still need checking'}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: An AI monitoring tool sees an odd upload from a tablet. It sends a message
+      to the person on duty and leaves the tablet connected.}
+  - {type: paragraph, text: 'What has the tool done?'}
+  - {type: paragraph, text: 1. Raised an alert}
+  - {type: paragraph, text: 2. Taken corrective action}
+  - {type: paragraph, text: 3. Reviewed the tablet’s settings}
+  - {type: paragraph, text: 4. Fixed the fault in the upload app}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what changed on the tablet or network: nothing did.'}
+    why: A corrective action changes something, so choice 2 fails.
+  - do:
+    - {type: paragraph, text: 'Ask what the message does: it brings in a person.'}
+    why: That is an alert. No setting or code was examined, so 3 and 4 fail.
+  answer:
+  - {type: paragraph, text: 1. Raised an alert. The upload can go on until someone acts}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'An AI tool suggests blocking every outgoing connection from a shop’s card
+      readers, to stop data leaving.'}
+  - {type: paragraph, text: 'What should the technician check first?'}
+  - {type: paragraph, text: 1. Which connections the readers need in order to take payments}
+  - {type: paragraph, text: 2. Whether the tool has made this suggestion to other shops}
+  - {type: paragraph, text: 3. Which programmer wrote the software inside the readers}
+  - {type: paragraph, text: 4. Whether a detection rule already watches the readers}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Name what the suggestion changes: network settings.'}
+    why: That is for a security technician to check before anything is applied.
+  - do:
+    - {type: paragraph, text: 'Ask what the readers do: they send each payment out to be approved.'}
+    why: A block on the whole of their outgoing traffic would stop sales.
+  - do:
+    - {type: paragraph, text: Test the other choices.}
+    why: None of them shows whether the change would break the work, so choice 1 fits.
+  answer:
+  - {type: paragraph, text: 1. Which connections the readers need. Then allow those and block the rest}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A model wrongly flags about 1 in 100 harmless events. A college records 1,000,000
+      events a day, and nearly all of them are harmless.'}
+  - {type: paragraph, text: 'About how many harmless events does it flag in a day?'}
+  - {type: paragraph, text: 1. About 1}
+  - {type: paragraph, text: 2. About 100}
+  - {type: paragraph, text: '3. About 10,000'}
+  - {type: paragraph, text: '4. About 1,000,000'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Take 1 in 100 of the harmless events, which are close to 1,000,000.'}
+    why: 1,000,000 divided by 100 is 10,000.
+  - do:
+    - {type: paragraph, text: Set that beside what a person can read in a day.}
+    why: Ten thousand flags would bury a small team, so a low-sounding error rate still matters.
+  answer:
+  - {type: paragraph, text: '3. About 10,000. Tune what gets flagged, and keep people checking the picks'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: An AI tool marks a suggested server change “critical”. The security technician
+      is off until tomorrow. A programmer is in today.}
+  - {type: paragraph, text: 'What should the office do with the change?'}
+  - {type: paragraph, text: '1. Apply it now, since the tool marked it critical'}
+  - {type: paragraph, text: '2. Have the programmer approve it, since a skilled person is needed'}
+  - {type: paragraph, text: '3. Get a qualified security technician to check it, and leave it unapplied
+      until then'}
+  - {type: paragraph, text: 4. Apply it now and ask the technician to check it tomorrow}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what the label is: part of the tool’s output.'}
+    why: It can be wrong like the rest, so it does not replace a review. Choice 1 fails.
+  - do:
+    - {type: paragraph, text: 'Ask what would change: a server setting.'}
+    why: The skill needed is a security technician’s, so a programmer’s approval does not serve.
+  - do:
+    - {type: paragraph, text: 'Ask when the review has to happen: before the change is applied.'}
+    why: That rules out 4. Urgency is a reason to reach a technician sooner.
+  answer:
+  - {type: paragraph, text: '3. Get a qualified security technician to check it, and leave it unapplied
+      until then'}
 traps:
 - {id: wrong-checker, wrong: 'Sending AI output to whoever is handy, or to the wrong specialist.', right: 'Device settings: security technician. Application code: programmer. Detection rules: detection engineer.'}
 - {id: takes-it-on-trust, wrong: 'Accepting AI output because it is tidy, runs without error or reports the events correctly.', right: 'Test what a change lets people do, and whether the conclusion follows from the log.'}
