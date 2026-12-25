@@ -230,6 +230,10 @@ test('safe areas on all four sides keep every control and word clear', async ({ 
       }).map(element => element.textContent), inset);
       expect(outside).toEqual([]);
       expect((await measure(page.locator('.TrainerPage'))).y, 'nothing scrolls up under the top edge').toBeGreaterThanOrEqual(inset.top);
+      if (place === 'set') {
+        const { y, height: tall } = await measure(page.locator('.TrainerPage'));
+        expect(y + tall, 'nor down under the bottom edge, with no tabs there').toBeLessThanOrEqual(height - inset.bottom);
+      }
       // The end of the page scrolls clear of the bottom edge.
       const last = page.locator('.TrainerPage :is(li, button, label)').last();
       await last.scrollIntoViewIfNeeded();
@@ -268,6 +272,19 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
     await shot(`forced-colours-${width}x${height}`, 'viewport');
   }
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('text at twice its size, as a phone’s settings can make it, fits both ways', async ({ page, appUrl, shot }) => {
+  for (const [width, height] of [[412, 915], [915, 412]] as const) {
+    await page.setViewportSize({ width, height });
+    await openTrainer(page, appUrl, 'interrupted');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await expectFits(page);
+    const cut = await page.evaluate(() => [...document.querySelectorAll('.SetLengths__option, .TrainerNav__item')]
+      .filter(element => (element as HTMLElement).offsetParent && element.scrollWidth > element.clientWidth).map(element => element.textContent));
+    expect(cut).toEqual([]);
+    await shot(`text-200-${width}x${height}`, 'viewport');
+  }
 });
 
 test('a long page fades out above its action, and its heading row holds a count, a label and a button', async ({ page, appUrl, shot }) => {

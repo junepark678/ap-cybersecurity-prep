@@ -64,7 +64,7 @@ def _well_formed(skill: Skill, report: Report, refused: str) -> bool:
 
 
 def _lock(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), targets=arguments.paths)
     for skill in check.select(bank, arguments.paths, report):
         if not _well_formed(skill, report, "not locked"):
             continue
@@ -78,7 +78,7 @@ def _lock(arguments: argparse.Namespace) -> int:
 
 
 def _coverage(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), targets=arguments.paths)
     lines, short = coverage.report(bank, check.select(bank, arguments.paths, report))
     print("\n".join(lines))
     if arguments.require_full and short:
@@ -89,7 +89,7 @@ def _coverage(arguments: argparse.Namespace) -> int:
 
 
 def _solve_sheet(arguments: argparse.Namespace) -> int:
-    bank, report = load(Path("."))
+    bank, report = load(Path("."), targets=[arguments.skill])
     skill = bank.skills.get(arguments.skill)
     if skill is None:
         report.problems.append(f"unknown skill {arguments.skill}")

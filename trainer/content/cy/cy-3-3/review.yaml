@@ -111,3 +111,65 @@ reviews:
   note: 'level: hard; blocking office to shop stops the path at office-2 and spares the register, stock
     PC and both scanners; the stated trail makes this unambiguous.'
   ruling: null
+- item: cy-3-3-t1e-005
+  rev: 1
+  hash: afbf9cf763558cadf646e51d8d35e68d435ddf9e470bd725108506b6be971419
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; fact: DMZ has permitted new connections to Labs and Guest, and a device can reach
+    its own DMZ zone over the switch; firewall directions and ports are printed, and “directly” plus “new
+    connection” specify the scope.'
+  ruling: null
+- item: cy-3-3-t1m-038
+  rev: 1
+  hash: 75e4e57e927d605da99c7afcac788959a021153287dfc587b2c8180ced867d0d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; fact: the first flow is permitted Guest-to-Cameras on 9100 and the second is same-zone
+    over the switch; the direction/port rules and same-zone behavior are printed, and “which ... can be
+    made” is clear.'
+  ruling: null
+- item: cy-3-3-t1m-019
+  rev: 1
+  hash: 998a47cf35d7a7411c733caf478fa263e9bc5a2bdecf49c567d375e2a3f12552
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; fact: Cameras-to-Guest on port 5432 is rule 2; the needed zones and ports are printed
+    and the rule-identification wording is exact.'
+  ruling: null
+- item: cy-3-3-t1e-036
+  rev: 1
+  hash: 0200c302590b3d01f27db133da6f881dc03101b748e315d0d9452aad9a3f27ec
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Staff to Records TCP 443 has no matching permitted rule; no unclear wording or
+    missing fact.'
+  ruling: null
+- item: cy-3-3-t1h-019
+  rev: 1
+  hash: bc457f11bd51505943b7caa26dda6e15405dd51eef7deab79601a593d85d97a5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the existing Guest-to-Records path and any one offered added edge cannot continue
+    to Payments; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-3-3-t1h-013
+  rev: 1
+  hash: 4cce3d65e0e982b161ab9101adc4978182e416d0c1519aa7b72fdf907de483d7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; Guest reaches Labs by rule 2, then Labs reaches DMZ by rule 1; no unclear wording
+    or missing fact.'
+  ruling: null

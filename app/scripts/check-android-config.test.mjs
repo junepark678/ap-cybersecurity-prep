@@ -19,9 +19,8 @@ function makeRoot(t) {
   const root = mkdtempSync(join(tmpdir(), 'apcy-android-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const files = ['src-tauri/tauri.conf.json', 'src-tauri/tauri.android.conf.json', 'src-tauri/build.rs',
-    'src-tauri/capabilities/android.json', 'src-tauri/capabilities/main.json', ...PROJECT_FILES.map(file => `${project}/${file}`)];
+    'src-tauri/capabilities/main.json', ...PROJECT_FILES.map(file => `${project}/${file}`)];
   for (const file of files) cpSync(join(appDir, file), join(root, file));
-  cpSync(join(appDir, 'scripts/android/stub'), join(root, 'scripts/android/stub'), { recursive: true });
   return root;
 }
 
@@ -66,15 +65,11 @@ const seeds = [
   ['a Play services dependency', r => edit(r, `${project}/gradle/verification-metadata.xml`, '<components>', '<components><component group="com.google.android.gms" name="play-services-base" version="1">'), 'com.google.android.gms'],
   ['a Firebase dependency', r => edit(r, `${project}/gradle/verification-metadata.xml`, '<components>', '<components><component group="com.google.firebase" name="firebase-common" version="1">'), 'com.google.firebase'],
   ['another overlay key', r => edit(r, 'src-tauri/tauri.android.conf.json', '"productName": "Trainer",', '"productName": "Trainer", "identifier": "dev.example.x",'), 'tauri.android.conf.json: must be exactly'],
-  ['an extra stub file', r => put(r, 'scripts/android/stub/exam.js', ''), 'must hold exactly'],
-  ['an undeclared command', r => edit(r, 'src-tauri/build.rs', '"shell_info",', ''), 'COMMANDS must declare shell_info'],
-  ['the command granted beyond Android', r => edit(r, 'src-tauri/capabilities/android.json', '"platforms": ["android"],', ''), 'capabilities/android.json: must be exactly'],
   ['an undeclared Trainer command', r => edit(r, 'src-tauri/build.rs', '"trainer_folder_pick",', ''), 'COMMANDS must declare trainer_folder_pick'],
   ['a Trainer command the phone is not granted', r => edit(r, 'src-tauri/capabilities/main.json', '"allow-trainer-folder-pick",', ''), 'must grant every Trainer command'],
   ['the Trainer commands kept from the phone', r => edit(r, 'src-tauri/capabilities/main.json', '"windows": ["main"],', '"windows": ["main"], "platforms": ["linux"],'), 'must grant every Trainer command'],
   ['the folder plugin gone', r => rmSync(join(r, project, 'app/src/main/java/dev/apcyprep/practice/FolderPlugin.kt')), 'FolderPlugin.kt: missing'],
   ['app files left out of the transfer exclusions', r => edit(r, `${project}/app/src/main/res/xml/data_extraction_rules.xml`, '<device-transfer>\n        <exclude domain="root" />\n        <exclude domain="file" />', '<device-transfer>\n        <exclude domain="root" />'), 'device-transfer must exclude'],
-  ['a weaker stub policy', r => edit(r, 'scripts/android/stub/index.html', "connect-src 'none'", "connect-src 'self'"), 'policy meta tag differs'],
 ];
 
 for (const [name, seed, expected] of seeds) {
@@ -110,7 +105,8 @@ test('a built manifest is compared with the expected list', () => {
 
 test('the page scan refuses an exam package, which the APK would hide compressed', async (t) => {
   const root = makeRoot(t);
-  assert.match(await scanPage(root), /^scripts\/android\/stub: 3 page files, no Python, no exam_hash$/);
-  cpSync(join(appDir, '../exams/fixtures/fx-mini/package.json'), join(root, 'scripts/android/stub/data/mock.json'));
-  await assert.rejects(scanPage(root), /exam data in scripts\/android\/stub\/data\/mock\.json/);
+  put(root, 'dist-trainer/index.html', '<!doctype html>');
+  assert.match(await scanPage(root), /^dist-trainer: 1 page files, no Python, no exam_hash$/);
+  cpSync(join(appDir, '../exams/fixtures/fx-mini/package.json'), join(root, 'dist-trainer/data/mock.json'));
+  await assert.rejects(scanPage(root), /exam data in dist-trainer\/data\/mock\.json/);
 });

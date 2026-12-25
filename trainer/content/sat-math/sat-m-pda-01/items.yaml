@@ -1,0 +1,202 @@
+schema_version: 1
+skill: sat-m-pda-01
+items:
+  - id: sat-m-pda-01-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'At a market, the cost of almonds is proportional to their weight.'
+      - type: table
+        columns: ['Weight (pounds)', 'Cost (dollars)']
+        rows:
+          - ['2', '14']
+          - ['5', '35']
+          - ['12', '?']
+      - type: paragraph
+        text: 'What number belongs in place of the question mark?'
+    answer:
+      kind: numeric
+      accept: ['84']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '42', trap: added-difference, feedback: 'The 7 extra pounds were added as 7 extra dollars. Each pound costs $7.'}
+        - {value: '168', trap: wrong-way, feedback: '12 was multiplied by 14, which is the price of 2 pounds. Find the price of 1 pound first.'}
+    explanation:
+      - type: paragraph
+        text: 'Proportional means one price for every pound.'
+      - {type: math-display, tex: '14 \div 2 = 7'}
+      - {type: math-display, tex: '12 \cdot 7 = 84'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s01'}
+  - id: sat-m-pda-01-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/pump-line.svg
+        sha256: 06316219401375d582d1ffcbb0c4bf8a18f09fe05254b021a50f781fb80999d1
+        alt: 'Line graph of the liters of water a pump has moved, against time in minutes.'
+        long_description: 'The horizontal axis is time in minutes, marked at 0, 1, 2, 3 and 4. The vertical axis is water moved in liters, from 0 to 160 in steps of 40. A straight line joins these points: (0, 0), (1, 40), (2, 80), (3, 120) and (4, 160).'
+      - type: paragraph
+        text: 'The pump goes on at the same rate. How many liters will it have moved after 10 minutes?'
+    answer:
+      kind: numeric
+      accept: ['400']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '1600', trap: wrong-way, feedback: '160 liters is what has moved after 4 minutes, not in each minute.'}
+        - {value: '166', trap: added-difference, feedback: 'The 6 extra minutes were added as 6 liters. Each minute adds 40 liters.'}
+    explanation:
+      - type: paragraph
+        text: 'The graph rises 40 liters in each minute, so after 10 minutes:'
+      - {type: math-display, tex: '40 \cdot 10 = 400'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s02'}
+  - id: sat-m-pda-01-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A ferry crosses a lake at a constant speed. The table shows how far it has gone at three times.'
+      - type: table
+        columns: ['\(t\) (minutes)', '\(d\) (kilometers)']
+        rows:
+          - ['4', '3']
+          - ['10', '7.5']
+          - ['18', '13.5']
+      - type: paragraph
+        text: 'Which equation gives \(d\) in terms of \(t\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'd = \frac{3}{4} t'}], feedback: 'Each row gives the same quotient of kilometers by minutes, three fourths.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'd = \frac{4}{3} t'}], trap: wrong-way, feedback: 'This divides minutes by kilometers. It gives minutes for each kilometer, so it belongs to an equation for t.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'd = t - 1'}], trap: added-difference, feedback: 'It fits the first row, but at 10 minutes it gives 9 kilometers, not 7.5.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'd = 3t'}], feedback: 'The 3 is the distance after 4 minutes, not the distance in one minute.'}
+    explanation:
+      - type: paragraph
+        text: 'At a constant speed the distance is a fixed number times the time. Divide a row:'
+      - {type: math-display, tex: '3 \div 4 = \frac{3}{4}'}
+      - type: paragraph
+        text: 'The other rows agree, since three fourths of 10 is 7.5 and of 18 is 13.5.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s03'}
+  - id: sat-m-pda-01-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'On a scale drawing of a park, 1 inch stands for 6 feet. A flower bed covers 7.5 square inches on the drawing. What is the area of the real flower bed, in square feet?'
+    answer:
+      kind: numeric
+      accept: ['270']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '45', trap: one-unit, feedback: 'The factor 6 was used once. It applies to lengths, and an area has two of them.'}
+        - {value: '90', trap: one-unit, feedback: '6 was doubled to 12. A square inch stands for 6 times 6 square feet.'}
+        - {value: '5/24', trap: wrong-way, feedback: 'The area was divided by 36. The real bed is larger than its drawing.'}
+    explanation:
+      - type: paragraph
+        text: 'A square 1 inch on a side stands for a square 6 feet on a side, which is 36 square feet.'
+      - {type: math-display, tex: '7.5 \cdot 36 = 270'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s04'}
+  - id: sat-m-pda-01-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Two districts are squares. Each side of the northern district is 3 times as long as a side of the southern district, and the northern district has 6 times as many residents. The population density of a district is its residents per square kilometer.'
+      - type: paragraph
+        text: 'The density of the northern district is what fraction of the density of the southern district?'
+    answer:
+      kind: numeric
+      accept: ['2/3']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2', trap: one-unit, feedback: 'This divides 6 by 3. Sides 3 times as long give an area 9 times as large.'}
+        - {value: '3/2', trap: wrong-way, feedback: 'This is area over residents. Density is residents over area, so the 6 goes on top.'}
+        - {value: '6', trap: part-not-whole, feedback: 'This compares the residents only. The northern district also has more land to hold them.'}
+    explanation:
+      - type: paragraph
+        text: 'Sides 3 times as long make an area 9 times as large. Residents grow by 6 and land by 9, so the density is multiplied by:'
+      - {type: math-display, tex: '\frac{6}{9} = \frac{2}{3}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s05'}
+  - id: sat-m-pda-01-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A groundskeeper uses 2 pounds of grass seed for every 500 square feet of ground. A field has an area of \(y\) square yards. (1 yard = 3 feet)'
+      - type: paragraph
+        text: 'Which expression gives the number of pounds of seed the field needs?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{9y}{250}'}], feedback: 'The field is 9y square feet, and each square foot takes 2 over 500 of a pound.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '\frac{3y}{250}'}], trap: one-unit, feedback: 'This takes a square yard for 3 square feet. It is 3 feet on each side, which makes 9.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '\frac{y}{250}'}], trap: one-unit, feedback: 'This treats y as square feet. The field is measured in square yards.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '\frac{y}{2250}'}], trap: wrong-way, feedback: 'The area was divided by 9. There are more square feet than square yards.'}
+    explanation:
+      - type: paragraph
+        text: 'Change the area to square feet first, then use the rate of 2 pounds for 500 square feet:'
+      - {type: math-display, tex: '9y \cdot \frac{2}{500} = \frac{9y}{250}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s06'}
+  - id: sat-m-pda-01-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A bakery keeps the ratio of flour to water in its dough at 7 to 4, by weight. For one order it uses 40% less flour than in its usual batch.'
+      - type: paragraph
+        text: 'The water in the order must be how many times the water in the usual batch?'
+    answer:
+      kind: numeric
+      accept: ['3/5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2/5', trap: part-not-whole, feedback: 'This is the part taken away. 40% less flour leaves 60% of it, and the water shrinks in the same way.'}
+        - {value: '12/35', feedback: 'The ratio of 4 to 7 was multiplied in too. Both batches already have that ratio, so it does not change the factor.'}
+        - {value: '5/3', trap: wrong-way, feedback: 'This is the usual batch compared with the order. The order uses less water, so the number is below 1.'}
+    explanation:
+      - type: paragraph
+        text: 'The ratio stays, so water is multiplied by the same number as flour. 40% less flour leaves 60%:'
+      - {type: math-display, tex: '1 - 0.4 = 0.6'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_01:s07'}
