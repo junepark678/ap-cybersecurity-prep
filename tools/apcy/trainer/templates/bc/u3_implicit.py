@@ -1,11 +1,12 @@
 r"""Variants for Calculus BC, ``bc-u3-implicit``: derivatives of relations, points and tangents.
 
 ``t1`` asks which of four expressions is dy/dx: separate powers and a function of y (easy), a
-product (medium), a function of xy or of x + ky (hard). ``t2`` asks about points and tangent
+product (medium), a function of xy or of x + ky (hard). Every option is the right derivative of
+one of four confusable relations, one of which is printed. ``t2`` asks about points and tangent
 lines: a slope or a line at a given point (easy), a point that must be found first and a product
 (medium), a constant from a given slope and the coordinates where the tangent is level or upright
-(hard). ``draw`` differentiates each term by rule. A wrong option is what one slip on that route
-gives.
+(hard). ``draw`` differentiates each term by rule. A typed near value is what one slip on that
+route gives.
 
 The solvers read only the printed relation and never differentiate by rule. ``t1`` finds three
 points on the printed curve by bisection and takes the slope there from numerical partial
@@ -16,6 +17,7 @@ or the point furthest to a side, of the closed curve.
 
 from __future__ import annotations
 
+import math as fmath
 import re
 from dataclasses import dataclass
 from fractions import Fraction
@@ -24,19 +26,18 @@ from random import Random
 
 import mpmath
 
-from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
-    Choices,
     Draft,
     Numeric,
-    Option,
     Printed,
     Reject,
     Template,
     math,
-    paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc._b549_draw import Row, apart, shown, square
+from apcy.trainer.templates.bc._b549_read import when_asked
 from apcy.trainer.templates.bc._shared import bracket, drawn, nonzero, tidy, typed, work
 
 SKILL = "bc-u3-implicit"
@@ -107,507 +108,434 @@ def _side(terms: list[Term]) -> str:
     return _sum(_merged(terms))
 
 
-def _values(tex: str) -> tuple:
-    """The formula at a few points, to tell two options apart before the engine does."""
-    expr = mathread.read_expr(tex)
-    found = []
-    for x, y in (("0.7", "1.3"), ("-1.1", "0.6"), ("1.9", "-0.8"), ("0.4", "2.2")):
-        given = {"x": mpmath.mpf(x), "y": mpmath.mpf(y)}
-        try:
-            found.append(mpmath.nstr(expr(**{n: given[n] for n in expr.variables}), 12))
-        except mathread.ReadError:
-            found.append(None)
-    return tuple(found)
-
-
-# The four options are two expressions, each with and without one further slip (a 2 by 2), so
-# that no option is nearer to the others than the rest are. The first slip is shorter, longer or
-# as long as the key in turn, so that length does not tell either.
-
-# The further slip: what it does to (right, moved, bottom), and what it says.
-FORKS = {
-    "moved": (
-        r"The terms that moved across the equals sign kept their signs.",
-        "solving-slip",
-    ),
-    "turned": (
-        "The terms that were on the right already did not move, so they keep their signs.",
-        "solving-slip",
-    ),
-    "upside": (
-        r"This is upside down: divide by the whole coefficient of \(\frac{dy}{dx}\).",
-        "solving-slip",
-    ),
-    "copied": (
-        r"The number on the right that comes from a term in \(x\) was left with its \(x\).",
-        "solving-slip",
-    ),
-}
-
-
-def _forked(name: str, parts: tuple) -> str:
-    right, moved, bottom = parts
-    if name == "upside":
-        return _ratio(bottom, right + moved)
-    if name == "moved":
-        if not moved:
-            raise Reject("nothing moved")
-        return _ratio(right + _flip(moved), bottom)
-    if name == "turned":
-        if not moved:
-            raise Reject("nothing moved")
-        return _ratio(_flip(right) + moved, bottom)
-    # Only the first such term: a constant kept by the other slip stays a constant.
-    found = next((n for n, t in enumerate(right) if t.i == 0), None)
-    if found is None:
-        raise Reject("nothing to copy")
-    t = right[found]
-    if any((u.i, u.j, u.f) == (1, t.j, t.f) for u in right + moved):
-        raise Reject("the slip would be hidden in a sum of like terms")
-    copied = [*right[:found], Term(t.c, 1, t.j, t.f), *right[found + 1 :]]
-    return _ratio(copied + moved, bottom)
-
-
-def _choice(
-    rng: Random,
-    key_parts: tuple,
-    slips: list[tuple],
-    equation: str,
-    line: str,
-    why: str,
-    forks: tuple = ("moved", "upside"),
-) -> Draft:
-    """``key_parts`` is ``(right, moved, bottom)``: the terms of the top that stood on the right,
-    those moved over from the left, and the terms of the bottom. ``slips`` are ``(parts, feedback,
-    trap)``; ``line`` is the differentiated equation."""
-    right, moved, bottom = key_parts
-    key = _ratio(right + moved, bottom)
-    groups: dict[int, list] = {}
-    for parts, feedback, trap in slips:
-        for name in forks:
-            try:
-                rows = [_ratio(parts[0] + parts[1], parts[2]), _forked(name, key_parts)]
-                rows.append(_forked(name, parts))
-            except Reject:
-                continue
-            values = [_values(tex) for tex in (key, *rows)]
-            if len(set(values)) != 4:
-                continue
-            sizes = distract.lengths([[math(key)], [math(rows[0])]])
-            change = (sizes[1] > sizes[0]) - (sizes[1] < sizes[0])
-            groups.setdefault(change, []).append((rows, name, feedback, trap))
-    if not groups:
-        raise Reject("no second slip")
-    # Shorter slips are the common ones, so they are not given more than their share.
-    weights = {-1: 1.0 if 1 in groups else 0.5, 0: 2.0, 1: 1.0}
-    change = rng.choices(sorted(groups), [weights[c] for c in sorted(groups)])[0]
-    rows, name, feedback, trap = rng.choice(groups[change])
-    said, fork_trap = FORKS[name]
-    wrong = [
-        (rows[1], said, fork_trap),
-        (rows[0], feedback, trap),
-        (rows[2], f"{feedback} {said}", trap or fork_trap),
-    ]
-    for tex, *_ in [(key,), *wrong]:
-        tidy(tex)
-    return Draft(
-        stem=[paragraph(INTRO), math(equation, display=True), paragraph(ASKS)],
-        answer=distract.choices(key, wrong, why=why, show=math),
-        explanation=[
-            paragraph(
-                r"Differentiate both sides with respect to \(x\). Every \(y\) brings a factor "
-                r"\(\frac{dy}{dx}\), written \(y'\) here."
-            ),
-            math(line, display=True),
-            paragraph(r"Gather the terms with \(y'\) on one side and divide."),
-            math(rf"\frac{{dy}}{{dx}} = {key}", display=True),
-        ],
-        identity=equation,
-    )
-
-
-# Feedback shared by the expression forms.
-ONE_TERM = (
-    "Only one of the two terms of the product rule is here. A product of two changing factors "
-    "gives two terms."
-)
-PRODUCT_OF = "This multiplies the two derivatives. A product needs the product rule."
-MINUS = "The two terms of the product rule are added, not subtracted."
-CONSTANT = "The derivative of a constant is 0, so the constant cannot stay."
-TRIG_SIGN = {
-    "sin": "The derivative of sine is cosine, with no minus sign.",
-    "cos": "The derivative of cosine is minus sine. The minus sign is missing here.",
-}
-# The slips of a product each break the match between the two halves of the product rule, above and
-# below the bar. This fork keeps it, so that match alone does not give the key.
-PRODUCT_FORKS = ("turned", "turned", "moved", "upside")
+# -- t1: which is dy/dx --------------------------------------------------------
 
 
 def _flip(terms: list[Term]) -> list[Term]:
     return [Term(-t.c, t.i, t.j, t.f) for t in terms]
 
 
-# -- t1: which is dy/dx --------------------------------------------------------
-
-
 def _e_powers(rng: Random) -> Draft:
-    """a x^m + b y^n = c x + d."""
+    """a x^m + b y^n = c x + d, with the two exponents exchanged and with c y on the right."""
     a, b = rng.randint(1, 5), rng.randint(1, 4)
-    m, n = rng.randint(2, 4), rng.randint(2, 5)
-    c = nonzero(rng, -7, 7)
-    x0, y0 = rng.choice((-1, 1, 2)), rng.choice((-2, -1, 1, 2))
-    d = a * x0**m + b * y0**n - c * x0
-    if d == 0 or abs(d) > 20:
-        raise Reject("constant")
-    left = _side([Term(a, m), Term(b, 0, n)])
-    right = _side([Term(c, 1), Term(d)])
-    equation = f"{left} = {right}"
-    kept, moved, bottom = [Term(c)], [Term(-a * m, m - 1)], [Term(b * n, 0, n - 1)]
-    slips = [
-        (([Term(c), Term(d)], moved, bottom), CONSTANT, "solving-slip"),
+    m, n = rng.sample((2, 3, 4, 5), 2)
+    c, d = nonzero(rng, -7, 7), nonzero(rng, -12, 12)
+    made = {}
+    for swapped, (i, j) in enumerate(((m, n), (n, m))):
+        for in_y in (0, 1):
+            linear = Term(c, 0, 1) if in_y else Term(c, 1)
+            equation = f"{_side([Term(a, i), Term(b, 0, j)])} = {_side([linear, Term(d)])}"
+            top = ([] if in_y else [Term(c)]) + [Term(-a * i, i - 1)]
+            bottom = [Term(b * j, 0, j - 1)] + ([Term(-c)] if in_y else [])
+            with_slope = _side([Term(b * j, 0, j - 1)])
+            line = rf"{_side([Term(a * i, i - 1)])} + {with_slope}y' = " + (
+                f"{mathwrite.term(c, chr(121) + chr(39))}" if in_y else str(c)
+            )
+            made[swapped, in_y] = (
+                equation,
+                line,
+                top,
+                bottom,
+                lambda x, y, i=i, j=j, z=in_y: a * x**i + b * y**j - c * (y if z else x) - d,
+            )
+    powers = [rf"\(x^{{{i}}}\) and \(y^{{{j}}}\)" for i, j in ((m, n), (n, m))]
+    words = [
         (
-            (kept, moved, [Term(b * n, 0, n)]),
-            r"The power of \(y\) was not lowered by 1.",
-            "chain-factor",
-        ),
-        (
-            (kept, moved, [Term(b, 0, n - 1)]),
-            rf"The exponent {n} did not come down in front of the power of \(y\).",
-            "chain-factor",
-        ),
-        (
-            (kept, [Term(-a * m, m)], bottom),
-            r"The power of \(x\) was not lowered by 1.",
+            f"This is for the powers {powers[1]}, but the equation has {powers[0]}.",
+            f"This is for the powers {powers[0]}, but the equation has {powers[1]}.",
             None,
         ),
         (
-            (kept, [Term(-a, m - 1)], bottom),
-            rf"The exponent {m} did not come down in front of the power of \(x\).",
-            None,
+            rf"This gives the term \({mathwrite.term(c, 'x')}\) a factor \(\frac{{dy}}{{dx}}\), "
+            "but it holds no y.",
+            rf"This differentiates \({mathwrite.term(c, 'y')}\) as if it were a term in x, with no "
+            r"\(\frac{dy}{dx}\).",
+            "chain-factor",
         ),
     ]
-    y_term = mathwrite.term(b * n, mathwrite.power("y", n - 1))
-    line = f"{_side([Term(a * m, m - 1)])} + {y_term}y' = {c}"
-    return _choice(
+    return _relations(
         rng,
-        (kept, moved, bottom),
-        slips,
-        equation,
-        line,
-        "Each side was differentiated, the constant gave 0, and the factor of the derivative "
-        "divides.",
+        made,
+        words,
+        "Every term that holds y brings a factor of the derivative, and no other term does.",
     )
 
 
-OUTER = {
-    # printed G(y), y0, G(y0), G'(y), sign of G'
-    "exp": ("e^{y}", 0, 1, "e^{y}", 1),
-    "sin": (r"\sin\left(y\right)", 0, 0, r"\cos\left(y\right)", 1),
-    "cos": (r"\cos\left(y\right)", 0, 1, r"\sin\left(y\right)", -1),
-}
+# Two pairs of functions of y that are easy to take for one another: the printed G(y), its
+# derivative as a term, and G in floats.
+PAIRS = (
+    (
+        (r"\sin\left(y\right)", Term(1, f=r"\cos\left(y\right)"), fmath.sin),
+        (r"\cos\left(y\right)", Term(-1, f=r"\sin\left(y\right)"), fmath.cos),
+    ),
+    (
+        ("e^{y}", Term(1, f="e^{y}"), fmath.exp),
+        (r"\ln\left(y\right)", None, fmath.log),
+    ),
+)
 
 
 def _e_function(rng: Random) -> Draft:
-    """G(y) + b y = a x^m + c x + d, with G = e^y, sin y, cos y or ln y."""
-    name = rng.choice(("exp", "sin", "cos", "ln"))
+    """G(y) + b y = a x^m + c x + d, with the other G of the pair and with b x on the left."""
+    pair = rng.choice(PAIRS)
     b = rng.randint(2, 6)
-    a, m, c = rng.randint(1, 3), rng.randint(2, 4), nonzero(rng, -6, 6)
-    x0 = rng.choice((-1, 1, 2))
-    y0, g0 = (1, 0) if name == "ln" else OUTER[name][1:3]
-    d = g0 + b * y0 - a * x0**m - c * x0
-    if abs(d) > 20 or d == 0:
-        raise Reject("constant")
-    g = r"\ln\left(y\right)" if name == "ln" else OUTER[name][0]
+    a, m, c = rng.randint(1, 3), rng.randint(2, 4), nonzero(rng, -7, 7)
+    d = nonzero(rng, -9, 9)
     right = _side([Term(a, m), Term(c, 1), Term(d)])
-    equation = f"{g} + {mathwrite.term(b, 'y')} = {right}"
-    top = [Term(a * m, m - 1), Term(c)]
-    lost = rf"The term \({b}y\) has derivative \({b}\frac{{dy}}{{dx}}\). Here it was lost."
-    unmarked = rf"The derivative of \({b}y\) is \({b}\frac{{dy}}{{dx}}\), not \({b}\)."
-    if name == "ln":
-        # p'(x) / (1/y + b) = y p'(x) / (1 + b y)
-        def times_y(terms: list[Term]) -> list[Term]:
-            return [Term(t.c, t.i, t.j + 1, t.f) for t in terms]
+    slopes = [Term(a * m, m - 1), Term(c)]
 
-        bottom = [Term(b, 0, 1), Term(1)]
-        key_parts = (times_y(top), [], bottom)
-        slips = [
-            ((times_y(top), [], [Term(1)]), lost, "chain-factor"),
-            ((times_y([*top, Term(-b)]), [], [Term(1)]), unmarked, "chain-factor"),
-            (
-                (top, [], [Term(1, 0, 1), Term(b)]),
-                r"The derivative of \(\ln y\) is \(\frac{1}{y}\), not \(y\).",
-                None,
-            ),
-            ((times_y([*top, Term(d)]), [], bottom), CONSTANT, "solving-slip"),
-            (
-                (top, [], bottom),
-                r"Clearing the fraction \(\frac{1}{y}\) multiplies the top by \(y\) too.",
-                "solving-slip",
-            ),
-        ]
-        line = rf"\left(\frac{{1}}{{y}} + {b}\right)y' = {_side(top)}"
-    else:
-        derivative, sign = OUTER[name][3:]
-        bottom = [Term(sign, f=derivative), Term(b)]
-        key_parts = (top, [], bottom)
-        slips = [
-            (([*top, Term(-b)], [], [Term(sign, f=derivative)]), unmarked, "chain-factor"),
-            ((top, [], [Term(sign, f=derivative)]), lost, "chain-factor"),
-            (([*top, Term(d)], [], bottom), CONSTANT, "solving-slip"),
-        ]
-        if name == "exp":
-            slips.append(
-                (
-                    (top, [], [Term(1, 0, 1, "e^{y - 1}"), Term(b)]),
-                    r"\(e^{y}\) is not a power of \(y\): its derivative is \(e^{y}\).",
-                    None,
-                )
+    def times_y(terms: list[Term]) -> list[Term]:
+        return [Term(t.c, t.i, t.j + 1, t.f) for t in terms]
+
+    made = {}
+    for other, (printed, derivative, g) in enumerate(pair):
+        for in_x in (0, 1):
+            linear = mathwrite.term(b, "x" if in_x else "y")
+            equation = f"{printed} + {linear} = {right}"
+            top = _merged([*slopes, Term(-b)]) if in_x else slopes
+            if not top:
+                raise Reject("nothing to divide")
+            if derivative is None:  # ln y: 1/y, cleared by multiplying by y
+                top, bottom = times_y(top), [Term(1)] if in_x else [Term(b, 0, 1), Term(1)]
+                held = r"\frac{1}{y}y'" if in_x else rf"\left(\frac{{1}}{{y}} + {b}\right)y'"
+            else:
+                bottom = [derivative] if in_x else [derivative, Term(b)]
+                held = _side(bottom)
+                held = f"{held if len(bottom) == 1 else bracket(held)}y'"
+            line = (
+                f"{_join(held, str(b))} = {_side(slopes)}" if in_x else f"{held} = {_side(slopes)}"
             )
-        else:
-            slips.append(
-                (
-                    (top, [], [Term(1, f=g), Term(b)]),
-                    rf"The derivative of \({g}\) is not \({g}\) itself.",
-                    None,
-                )
+            made[other, in_x] = (
+                equation,
+                line,
+                top,
+                bottom,
+                lambda x, y, g=g, z=in_x: g(y) + b * (x if z else y) - a * x**m - c * x - d,
             )
-        if name == "cos":
-            slips.append(((top, [], [Term(1, f=derivative), Term(b)]), TRIG_SIGN[name], None))
-        line = rf"\left({_side(bottom)}\right)y' = {_side(top)}"
-    return _choice(
+    names = [pair[0][0], pair[1][0]]
+    words = [
+        (
+            rf"This uses the derivative of \({names[1]}\), but the equation has \({names[0]}\).",
+            rf"This uses the derivative of \({names[0]}\), but the equation has \({names[1]}\).",
+            None,
+        ),
+        (
+            rf"This is for \({b}x\) on the left, but the equation has \({b}y\): its derivative is "
+            rf"\({b}\frac{{dy}}{{dx}}\).",
+            rf"This gives \({b}x\) a factor \(\frac{{dy}}{{dx}}\), but its derivative is {b}.",
+            "chain-factor",
+        ),
+    ]
+    return _relations(
         rng,
-        key_parts,
-        slips,
-        equation,
-        line,
-        r"The function of \(y\) and the term in \(y\) each give a factor of \(\frac{dy}{dx}\).",
-        forks=("upside", "copied"),
+        made,
+        words,
+        r"Every term that holds y brings a factor of the derivative, and no other term does.",
+    )
+
+
+# The medium and hard forms ask for one of four confusable relations: each option is the right
+# derivative of one of them, so only the printed relation says which.
+
+SAMPLE_X = (-2.3, -1.7, -1.1, -0.6, 0.45, 0.85, 1.35, 1.9, 2.4)
+
+
+def _curve(gap) -> list[dict]:
+    """Points of ``gap(x, y) = 0``, found by bisection in floats."""
+    found = []
+    for x in SAMPLE_X:
+        previous = None
+        for i in range(121):
+            y = -6.03 + i * 0.1
+            try:
+                value = gap(x, y)
+            except (OverflowError, ValueError):
+                previous = None
+                continue
+            if previous is not None and (previous[1] < 0) != (value < 0):
+                low, high = previous[0], y
+                for _ in range(60):
+                    middle = (low + high) / 2
+                    if (gap(x, middle) < 0) == (previous[1] < 0):
+                        low = middle
+                    else:
+                        high = middle
+                found.append({"x": x, "y": low})
+                break
+            previous = (y, value)
+        if len(found) == 5:
+            break
+    return found
+
+
+def _relations(rng: Random, made: dict, words: list, why: str) -> Draft:
+    """``made[traits]`` is ``(equation, differentiated line, top terms, bottom terms, gap)``."""
+    rows = []
+    for traits, (equation, line, top, bottom, _) in made.items():
+        key = _ratio(top, bottom)
+        tidy(key)
+        rows.append(
+            Row(
+                traits,
+                [INTRO, shown(equation), ASKS],
+                key,
+                [
+                    r"Differentiate both sides with respect to \(x\). Every \(y\) brings a factor "
+                    r"\(\frac{dy}{dx}\), written \(y'\) here.",
+                    shown(line),
+                    r"Gather the terms with \(y'\) on one side and divide.",
+                    shown(rf"\frac{{dy}}{{dx}} = {key}"),
+                ],
+            )
+        )
+    # Every row is checked before the asked one is drawn, so that no refusal favors a row. On
+    # its own curve no other option may agree with a row's, as one can where the curve holds a
+    # straight line.
+    for row, (*_, gap) in zip(rows, made.values()):
+        points = _curve(gap)
+        if len(points) < 4:
+            raise Reject("too little of the curve is near the origin")
+        for other in rows:
+            if other is not row:
+                apart([row.option, other.option], points)
+    return square(rng, rows, words, why)
+
+
+def _derivative_line(explicit: list[Term], bottom: list[Term], right: str) -> str:
+    """The differentiated equation: the terms free of y', then those with it."""
+    held = _side(bottom)
+    with_slope = f"{held if len(bottom) == 1 else bracket(held)}y'"
+    return (
+        _join(_side(explicit), with_slope) + f" = {right}"
+        if explicit
+        else (f"{with_slope} = {right}")
     )
 
 
 def _m_product(rng: Random) -> Draft:
-    """a x^m y^n + b y^k = c x^j + d."""
+    """a x^m y^n + b y^k = c x + d, with x^m y^n misread as x^n y^m and b y^k as b x^k."""
+    m, n = rng.sample((1, 2, 3, 4), 2)
     a, b, c = nonzero(rng, -4, 4), nonzero(rng, -4, 4), nonzero(rng, -6, 6)
-    m, n, k, j = rng.randint(1, 3), rng.randint(1, 3), rng.randint(2, 3), rng.randint(1, 3)
-    x0, y0 = rng.choice((-1, 1, 2)), rng.choice((-1, 1, 2))
-    d = a * x0**m * y0**n + b * y0**k - c * x0**j
-    if d == 0 or abs(d) > 20:
-        raise Reject("constant")
-    # Such a curve holds a whole line y = r or x = r, and on the rest of it a wrong option can
-    # agree with the key: 4y^2 - 4xy = 4x + 4 is (y + 1)(y - x - 1) = 0.
-    if m == j and Fraction(c, a) ** k == Fraction(d, b) ** n:
-        raise Reject("the curve holds a horizontal line")
-    if n == k and Fraction(-b, a) ** j == Fraction(-d, c) ** m:
-        raise Reject("the curve holds a vertical line")
-    equation = f"{_side([Term(a, m, n), Term(b, 0, k)])} = {_side([Term(c, j), Term(d)])}"
-    kept, moved = [Term(c * j, j - 1)], [Term(-a * m, m - 1, n)]
-    other = Term(b * k, 0, k - 1)
-    bottom = [Term(a * n, m, n - 1), other]
-    slips = [
-        ((kept, [], [Term(a * m * n, m - 1, n - 1), other]), PRODUCT_OF, "product-rule"),
-        ((kept, [], bottom), ONE_TERM, "product-rule"),
-        ((kept, moved, [other]), ONE_TERM, "product-rule"),
+    k, d = rng.randint(2, 4), nonzero(rng, -12, 12)
+    made = {}
+    for swapped, (i, j) in enumerate(((m, n), (n, m))):
+        for letter in (0, 1):
+            lone = Term(b, k, 0) if letter else Term(b, 0, k)
+            equation = f"{_side([Term(a, i, j), lone])} = {_side([Term(c, 1), Term(d)])}"
+            top = [Term(c), Term(-a * i, i - 1, j)] + ([Term(-b * k, k - 1)] if letter else [])
+            bottom = [Term(a * j, i, j - 1)] + ([] if letter else [Term(b * k, 0, k - 1)])
+            explicit = [Term(a * i, i - 1, j)] + ([Term(b * k, k - 1)] if letter else [])
+            made[swapped, letter] = (
+                equation,
+                _derivative_line(explicit, bottom, str(c)),
+                top,
+                bottom,
+                lambda x, y, i=i, j=j, z=letter: (
+                    a * x**i * y**j + b * (x if z else y) ** k - c * x - d
+                ),
+            )
+    products = [mathwrite.power("x", p) + mathwrite.power("y", q) for p, q in ((m, n), (n, m))]
+    words = [
         (
-            (kept, moved + [Term(-a * n, m, n - 1)], [other]),
-            r"In the product, the derivative of the power of \(y\) still needs "
-            r"\(\frac{dy}{dx}\) after it.",
+            rf"This is for \({products[1]}\), but the product in the equation is "
+            rf"\({products[0]}\).",
+            rf"This is for \({products[0]}\), but the product in the equation is "
+            rf"\({products[1]}\).",
+            None,
+        ),
+        (
+            r"This differentiates the term in \(y\) alone as if it were a term in \(x\), with no "
+            r"\(\frac{dy}{dx}\).",
+            r"This gives the term in \(x\) alone a factor \(\frac{dy}{dx}\), but it holds no "
+            r"\(y\).",
             "chain-factor",
         ),
-        ((kept + [Term(d)], moved, bottom), CONSTANT, "solving-slip"),
-        ((kept, moved, [Term(-a * n, m, n - 1), other]), MINUS, "product-rule"),
     ]
-    line = (
-        f"{_side([Term(a * m, m - 1, n)])} + "
-        rf"\left({_side(bottom)}\right)y' = {_side(kept)}"
-    )
-    return _choice(
+    return _relations(
         rng,
-        (kept, moved, bottom),
-        slips,
-        equation,
-        line,
-        r"The product gives two terms, and only the one that differentiates a power of \(y\) has "
-        "the derivative in it.",
-        forks=PRODUCT_FORKS,
+        made,
+        words,
+        "The product gives two terms, and each term that holds a power of y brings the factor of "
+        "the derivative.",
     )
+
+
+# printed G(y), G'(y), sign of G', and both as floats
+FACTORS = {
+    "exp": ("e^{y}", "e^{y}", 1, fmath.exp),
+    "sin": (r"\sin\left(y\right)", r"\cos\left(y\right)", 1, fmath.sin),
+    "cos": (r"\cos\left(y\right)", r"\sin\left(y\right)", -1, fmath.cos),
+}
 
 
 def _m_function(rng: Random) -> Draft:
-    """a x^m G(y) + b y = c x^j + d."""
-    name = rng.choice(("sin", "cos", "exp"))
-    g, _, g0, derivative, sign = OUTER[name]
+    """a x^i G(y) + b y = c x^j + d, with the product read as a sum and the powers exchanged."""
+    g, derivative, sign, value = FACTORS[rng.choice(tuple(FACTORS))]
+    i, j = rng.sample((1, 2, 3), 2)
     a, b, c = nonzero(rng, -4, 4), nonzero(rng, -5, 5), nonzero(rng, -6, 6)
-    m, j = rng.randint(1, 3), rng.randint(1, 3)
-    x0 = rng.choice((-1, 1, 2))
-    d = a * x0**m * g0 - c * x0**j
-    if abs(d) > 20 or abs(b) == 1:
-        raise Reject("constant")
-    if m == j and a * g0 == c:
-        raise Reject("the curve holds the line y = 0")
-    head = mathwrite.term(a, mathwrite.power("x", m) + g)
-    joint = "+" if b > 0 else "-"
-    equation = f"{head} {joint} {mathwrite.term(abs(b), 'y')} = {_side([Term(c, j), Term(d)])}"
-    kept, moved = [Term(c * j, j - 1)], [Term(-a * m, m - 1, 0, g)]
-    inner = Term(a * sign, m, 0, derivative)
-    bottom = [inner, Term(b)]
-    slips = [
+    d = nonzero(rng, -9, 9)
+    if abs(a) == 1 or abs(b) == 1:
+        raise Reject("too plain to tell the forms apart")
+    made = {}
+    for added in (0, 1):
+        for swapped, (p, q) in enumerate(((i, j), (j, i))):
+            if added:
+                head = f"{mathwrite.term(a, mathwrite.power('x', p))} + {g}"
+                bottom = [Term(sign, 0, 0, derivative), Term(b)]
+                explicit = [Term(a * p, p - 1)]
+            else:
+                head = mathwrite.term(a, mathwrite.power("x", p) + g)
+                bottom = [Term(a * sign, p, 0, derivative), Term(b)]
+                explicit = [Term(a * p, p - 1, 0, g)]
+            left = f"{head} {'+' if b > 0 else '-'} {mathwrite.term(abs(b), 'y')}"
+            equation = f"{left} = {_side([Term(c, q), Term(d)])}"
+            top = [Term(c * q, q - 1)] + _flip(explicit)
+            made[added, swapped] = (
+                equation,
+                _derivative_line(explicit, bottom, _side([Term(c * q, q - 1)])),
+                top,
+                bottom,
+                lambda x, y, p=p, q=q, z=added, value=value: (
+                    (a * x**p + value(y) if z else a * x**p * value(y)) + b * y - c * x**q - d
+                ),
+            )
+    words = [
         (
-            (kept, [], [Term(a * m * sign, m - 1, 0, derivative), Term(b)]),
-            PRODUCT_OF,
+            r"This is for a sum, but in the equation the power of \(x\) multiplies the function "
+            r"of \(y\): the product rule gives two terms.",
+            r"This uses the product rule, but in the equation the two terms are added.",
             "product-rule",
         ),
-        ((kept, [], bottom), ONE_TERM, "product-rule"),
-        ((kept, moved, [Term(b)]), ONE_TERM, "product-rule"),
         (
-            (kept, moved + _flip([inner]), [Term(b)]),
-            r"The derivative of the function of \(y\) still needs \(\frac{dy}{dx}\) after it.",
-            "chain-factor",
+            rf"This exchanges the powers of \(x\): the one with the function of \(y\) is \({i}\).",
+            rf"This exchanges the powers of \(x\): the one with the function of \(y\) is \({j}\).",
+            None,
         ),
-        ((kept, moved, _flip([inner]) + [Term(b)]), MINUS, "product-rule"),
     ]
-    if d:
-        slips.append(((kept + [Term(d)], moved, bottom), CONSTANT, "solving-slip"))
-    line = (
-        f"{_side([Term(a * m, m - 1, 0, g)])} + "
-        rf"\left({_side(bottom)}\right)y' = {_side(kept)}"
-    )
-    return _choice(
+    return _relations(
         rng,
-        (kept, moved, bottom),
-        slips,
-        equation,
-        line,
-        r"The product rule gives two terms, and the derivative of the function of \(y\) brings "
-        r"\(\frac{dy}{dx}\).",
-        forks=PRODUCT_FORKS,
+        made,
+        words,
+        r"The term with \(x\) and \(y\) was differentiated by its own rule, and the derivative of "
+        r"the function of \(y\) brings \(\frac{dy}{dx}\).",
     )
 
 
-def _composite(rng: Random, inside: str) -> tuple:
-    """(printed H(u), H(0), printed H'(u) as a factor, its coefficient, the derivative's name)."""
+def _outer(rng: Random) -> tuple:
+    """(H printed around u, H' printed around u, the sign of H', H as floats)."""
     name = rng.choice(("sin", "cos", "exp", "cube"))
     if name == "exp":
-        return f"e^{{{inside}}}", 1, f"e^{{{inside}}}", 1, name
+        show_h = lambda u: f"e^{{{u}}}"  # noqa: E731
+        return show_h, show_h, 1, fmath.exp
     if name == "cube":
         n = rng.choice((3, 4))
-        base = bracket(inside)
-        return f"{base}^{{{n}}}", 0, mathwrite.power(base, n - 1), n, name
-    g0, other, sign = (0, "cos", 1) if name == "sin" else (1, "sin", -1)
-    return rf"\{name}{bracket(inside)}", g0, rf"\{other}{bracket(inside)}", sign, name
+        shift = rng.randint(1, 4)
+        return (
+            lambda u: f"{bracket(f'{u} + {shift}')}^{{{n}}}",
+            lambda u: mathwrite.power(bracket(f"{u} + {shift}"), n - 1),
+            n,
+            lambda u: (u + shift) ** n,
+        )
+    other, sign, value = ("cos", 1, fmath.sin) if name == "sin" else ("sin", -1, fmath.cos)
+    return (
+        lambda u: rf"\{name}{bracket(u)}",
+        lambda u: rf"\{other}{bracket(u)}",
+        sign,
+        value,
+    )
+
+
+def _nested(rng: Random, insides: list, words: tuple) -> Draft:
+    """a H(u) + b w = c x^j + d. ``insides`` are two of ``(u, du/dx, du/dy, u as floats)``, and w is
+    y or x."""
+    show_h, show_d, sign, value = _outer(rng)
+    a, b, c = rng.randint(2, 4), nonzero(rng, -5, 5), nonzero(rng, -6, 6)
+    j, d = rng.randint(1, 3), nonzero(rng, -9, 9)
+    if abs(b) == 1:
+        raise Reject("too plain to tell the forms apart")
+    made = {}
+    for which, (u, by_x, by_y, inner) in enumerate(insides):
+        for letter in (0, 1):
+            head = mathwrite.term(a, show_h(u))
+            lone = mathwrite.term(abs(b), "x" if letter else "y")
+            left = f"{head} {'+' if b > 0 else '-'} {lone}"
+            equation = f"{left} = {_side([Term(c, j), Term(d)])}"
+            factor = show_d(u)
+            top = [Term(c * j, j - 1), Term(-a * sign * by_x[0], 0, by_x[1], factor)]
+            bottom = [Term(a * sign * by_y[0], by_y[1], 0, factor)]
+            if letter:
+                top.append(Term(-b))
+            else:
+                bottom.append(Term(b))
+            of_y = mathwrite.signed_sum(
+                [(by_x[0], "y" if by_x[1] else ""), (by_y[0], ("x" if by_y[1] else "") + "y'")]
+            )
+            line = _join(
+                f"{mathwrite.term(a * sign, factor)}{bracket(of_y)}",
+                mathwrite.term(b, "" if letter else "y'"),
+            )
+            made[which, letter] = (
+                equation,
+                f"{line} = {_side([Term(c * j, j - 1)])}",
+                top,
+                bottom,
+                lambda x, y, z=letter, inner=inner, value=value: (
+                    a * value(inner(x, y)) + b * (x if z else y) - c * x**j - d
+                ),
+            )
+    return _relations(
+        rng,
+        made,
+        [
+            words,
+            (
+                r"This differentiates the lone term in \(y\) as if it were a term in \(x\), with "
+                r"no \(\frac{dy}{dx}\).",
+                r"This gives the lone term in \(x\) a factor \(\frac{dy}{dx}\), but it holds no "
+                r"\(y\).",
+                "chain-factor",
+            ),
+        ],
+        r"The derivative of the inside multiplies the outer derivative, and each \(y\) brings "
+        r"\(\frac{dy}{dx}\).",
+    )
 
 
 def _h_product(rng: Random) -> Draft:
-    """a H(xy) + b y = c x^j + d."""
-    whole, h0, derivative, sign, name = _composite(rng, "xy")
-    if name == "cube":
-        # (xy)^n is only a product of powers, so the inside needs a constant.
-        shift = rng.randint(1, 4)
-        n = rng.choice((3, 4))
-        inside = bracket(f"xy + {shift}")
-        whole, h0 = f"{inside}^{{{n}}}", shift**n
-        derivative, sign = mathwrite.power(inside, n - 1), n
-    a, b, c = rng.randint(1, 3), nonzero(rng, -5, 5), nonzero(rng, -6, 6)
-    j = rng.randint(1, 3)
-    y0 = rng.choice((-2, -1, 1, 2))
-    d = a * h0 + b * y0
-    if abs(b) == 1 or d == 0 or abs(d) > 30:
-        raise Reject("constant")
-    head = mathwrite.term(a, whole)
-    right = _side([Term(c, j), Term(d)])
-    equation = f"{head} {'+' if b > 0 else '-'} {mathwrite.term(abs(b), 'y')} = {right}"
-    kept, moved = [Term(c * j, j - 1)], [Term(-a * sign, 0, 1, derivative)]
-    times_x = Term(a * sign, 1, 0, derivative)
-    bottom = [times_x, Term(b)]
-    alone = Term(a * sign, 0, 0, derivative)
-    inner = r"Inside is the product \(xy\). Its derivative is \(y + x\frac{dy}{dx}\)."
-    slips = [
+    """The product xy inside, with the sum x + y as the misreading."""
+    insides = [
+        ("xy", (1, 1), (1, 1), lambda x, y: x * y),
+        ("x + y", (1, 0), (1, 0), lambda x, y: x + y),
+    ]
+    return _nested(
+        rng,
+        insides,
         (
-            (kept, [], [alone, Term(b)]),
-            inner + r" Here it was taken as \(\frac{dy}{dx}\) alone.",
+            r"This is for \(x + y\) inside, but the inside is the product \(xy\), with derivative "
+            r"\(y + x\frac{dy}{dx}\).",
+            r"This is for \(xy\) inside, but the inside is the sum \(x + y\), with derivative "
+            r"\(1 + \frac{dy}{dx}\).",
             "product-rule",
         ),
-        ((kept, [], bottom), inner + r" The term \(y\) was lost.", "product-rule"),
-        ((kept, moved, [Term(b)]), inner + r" The term with \(x\) was lost.", "product-rule"),
-        (
-            (kept, _flip([alone]), [Term(b)]),
-            "The outer derivative was not multiplied by the derivative of the inside.",
-            "chain-factor",
-        ),
-        ((kept + [Term(d)], moved, bottom), CONSTANT, "solving-slip"),
-        ((kept, moved, _flip([times_x]) + [Term(b)]), MINUS, "product-rule"),
-    ]
-    if name in ("sin", "cos"):
-        slips.append(((kept, _flip(moved), _flip([times_x]) + [Term(b)]), TRIG_SIGN[name], None))
-    line = (
-        f"{mathwrite.term(a * sign, derivative)}{bracket('y + xy' + chr(39))}"
-        f" {'+' if b > 0 else '-'} {mathwrite.term(abs(b), chr(121) + chr(39))} = {_side(kept)}"
-    )
-    return _choice(
-        rng,
-        (kept, moved, bottom),
-        slips,
-        equation,
-        line,
-        r"The inside is a product, so its derivative is \(y + x\frac{dy}{dx}\).",
-        forks=PRODUCT_FORKS,
     )
 
 
 def _h_sum(rng: Random) -> Draft:
-    """a H(x + ky) + b y = c x^j + d."""
+    """x + ky inside, with kx + y as the misreading."""
     k = rng.choice((2, 3, 4, 5))
-    inside = f"x + {k}y"
-    whole, h0, derivative, sign, name = _composite(rng, inside)
-    a, b, c = rng.randint(1, 3), nonzero(rng, -5, 5), nonzero(rng, -6, 6)
-    j = rng.randint(1, 3)
-    y0 = rng.choice((-1, 1))
-    d = a * h0 + b * y0 - c * (-k * y0) ** j
-    if abs(b) == 1 or d == 0 or abs(d) > 20:
-        raise Reject("constant")
-    if j == 1 and c * k == -b:
-        raise Reject("x + ky is then constant: the curve is a straight line")
-    head = mathwrite.term(a, whole)
-    right = _side([Term(c, j), Term(d)])
-    equation = f"{head} {'+' if b > 0 else '-'} {mathwrite.term(abs(b), 'y')} = {right}"
-    kept, moved = [Term(c * j, j - 1)], [Term(-a * sign, 0, 0, derivative)]
-    scaled = Term(a * k * sign, 0, 0, derivative)
-    bottom = [scaled, Term(b)]
-    inner = rf"The derivative of \(x + {k}y\) is \(1 + {k}\frac{{dy}}{{dx}}\)."
-    slips = [
-        ((kept, [], bottom), inner + r" The 1 from \(x\) was lost.", "chain-factor"),
-        (
-            (kept, moved, [Term(a * sign, 0, 0, derivative), Term(b)]),
-            inner + f" The factor {k} was lost.",
-            "chain-factor",
-        ),
-        (
-            (kept, moved, [Term(b)]),
-            "The outer derivative was not multiplied by the derivative of the inside.",
-            "chain-factor",
-        ),
-        ((kept + [Term(d)], moved, bottom), CONSTANT, "solving-slip"),
-        (
-            (kept, moved, _flip([scaled]) + [Term(b)]),
-            r"The term with \(\frac{dy}{dx}\) from the function did not move, so it keeps "
-            "its sign.",
-            "solving-slip",
-        ),
+    insides = [
+        (f"x + {k}y", (1, 0), (k, 0), lambda x, y: x + k * y),
+        (f"{k}x + y", (k, 0), (1, 0), lambda x, y: k * x + y),
     ]
-    if name in ("sin", "cos"):
-        slips.append(((kept, _flip(moved), _flip([scaled]) + [Term(b)]), TRIG_SIGN[name], None))
-    line = (
-        f"{mathwrite.term(a * sign, derivative)}{bracket(f'1 + {k}y' + chr(39))}"
-        f" {'+' if b > 0 else '-'} {mathwrite.term(abs(b), chr(121) + chr(39))} = {_side(kept)}"
-    )
-    return _choice(
+    return _nested(
         rng,
-        (kept, moved, bottom),
-        slips,
-        equation,
-        line,
-        rf"The inside has derivative \(1 + {k}\frac{{dy}}{{dx}}\), which multiplies the outer "
-        "derivative.",
-        forks=PRODUCT_FORKS,
+        insides,
+        (
+            rf"This is for \({k}x + y\) inside. In \(x + {k}y\) the factor {k} belongs to "
+            r"\(\frac{dy}{dx}\).",
+            rf"This is for \(x + {k}y\) inside. In \({k}x + y\) the factor {k} belongs to \(x\).",
+            "chain-factor",
+        ),
     )
 
 
@@ -724,79 +652,73 @@ def _line_tex(point: tuple, slope: Fraction) -> str:
     return f"{mathwrite.shift('y', y0)} = {rise}"
 
 
-def _lines(
-    rng: Random,
-    relation: str,
-    point: tuple,
-    slope: Fraction,
-    wrong_slopes: list[tuple],
-    lines: list[str],
-    identity: str,
-) -> Draft:
-    """Four lines: the slope right or wrong, the point as given or exchanged."""
-    seen = {slope}
-    others = []
-    for value, feedback, trap in wrong_slopes:
-        if value not in seen and value != 0:
-            seen.add(value)
-            others.append((value, feedback, trap))
-    if not others:
-        raise Reject("no wrong slope")
-    other, feedback, trap = rng.choice(others)
-    swapped = (point[1], point[0])
-    exchanged = "The coordinates of the point were exchanged in the line."
-    options = [
-        (
-            _line_tex(point, slope),
-            "The line passes through the point with the curve's slope there.",
-            True,
-            None,
-        ),
-        (_line_tex(point, other), feedback, False, trap),
-        (_line_tex(swapped, slope), exchanged, False, "point-slip"),
-        (_line_tex(swapped, other), f"{exchanged} {feedback}", False, "point-slip"),
-    ]
-    for tex, *_ in options:
-        tidy(tex)
-    drawn_lines = [
-        (rise, start[1] - rise * start[0])
-        for start, rise in ((point, slope), (point, other), (swapped, slope), (swapped, other))
-    ]
-    if len(set(drawn_lines)) != 4:
-        raise Reject("two options are one line")
-    return Draft(
-        stem=[paragraph(_on(point)), math(relation, display=True), paragraph(LINE)],
-        answer=_statements(options),
-        explanation=work(
-            "Differentiate, put in the point for the slope, then use the point-slope form.",
-            *lines,
-            rf"y' = {mathwrite.number(slope)}",
-            _line_tex(point, slope),
-        ),
-        identity=identity,
+def _tangents(rng: Random, point: tuple, made: dict, words: list) -> Draft:
+    """``made[traits]`` is ``(relation, slope of x terms, slope of y terms)``: four curves through
+    one point, one of them printed, with the tangent lines of all four as the options."""
+    rows = []
+    for traits, (relation, fx, fy) in made.items():
+        if not fx or not fy or Fraction(fx, fy).denominator > 12 or abs(Fraction(fx, fy)) > 30:
+            raise Reject("flat, upright or an awkward slope")
+        slope = Fraction(-fx, fy)
+        line = _line_tex(point, slope)
+        tidy(line)
+        rows.append(
+            Row(
+                traits,
+                [_on(point), shown(relation), LINE],
+                line,
+                [
+                    "Differentiate, put in the point for the slope, then use the point-slope form.",
+                    shown(_at_point(fx, fy)),
+                    shown(rf"y' = {mathwrite.number(slope)}"),
+                    shown(line),
+                ],
+            )
+        )
+    return square(
+        rng,
+        rows,
+        words,
+        "The line passes through the point with the curve's slope there.",
     )
-
-
-def _statements(options: list[tuple]) -> Choices:
-    return Choices(tuple(Option(math(t), fb, key, trap) for t, fb, key, trap in options))
 
 
 def _e_line(rng: Random) -> Draft:
-    relation, point, slope, (a, b, n, d, _) = _bowl(rng)
-    wrong = [
-        (-slope, "The sign of the slope is wrong.", "solving-slip"),
-        (-1 / slope, "This slope belongs to the normal line, not the tangent line.", None),
-        (1 / slope, "The slope is upside down.", "solving-slip"),
+    """a x^2 + b y^n + d x = c, with a and b exchanged and with d y in place of d x."""
+    a, b = rng.sample((1, 2, 3, 4, 5), 2)
+    n, d = rng.choice((2, 2, 3)), nonzero(rng, -6, 6)
+    point = (x0, y0) = (nonzero(rng, -4, 4), nonzero(rng, -3, 3))
+    if x0 == y0:
+        raise Reject("the coordinates cannot be told apart")
+    made = {}
+    for exchanged, (p, q) in enumerate(((a, b), (b, a))):
+        for in_y in (0, 1):
+            linear = Term(d, 0, 1) if in_y else Term(d, 1)
+            value = p * x0**2 + q * y0**n + d * (y0 if in_y else x0)
+            if value == 0 or abs(value) > 99:
+                raise Reject("an awkward constant")
+            made[exchanged, in_y] = (
+                _relation([Term(p, 2), Term(q, 0, n), linear], value),
+                2 * p * x0 + (0 if in_y else d),
+                q * n * y0 ** (n - 1) + (d if in_y else 0),
+            )
+    squares = [rf"\({mathwrite.term(p, 'x^{2}')}\)" for p in (a, b)]
+    moved = [rf"\({mathwrite.term(d, v)}\)" for v in "xy"]
+    words = [
+        (
+            f"This is for {squares[1]}, but the equation has {squares[0]}.",
+            f"This is for {squares[0]}, but the equation has {squares[1]}.",
+            None,
+        ),
+        (
+            f"This is for {moved[1]}, but the equation has {moved[0]}, which has no "
+            r"\(\frac{dy}{dx}\).",
+            f"This is for {moved[0]}, but the equation has {moved[1]}, which brings a "
+            r"\(\frac{dy}{dx}\).",
+            "chain-factor",
+        ),
     ]
-    line = (
-        _join(
-            _side([Term(2 * a, 1), Term(d)]),
-            f"{mathwrite.term(b * n, mathwrite.power('y', n - 1))}y'",
-        )
-        + " = 0"
-    )
-    at_point = _at_point(2 * a * point[0] + d, b * n * point[1] ** (n - 1))
-    return _lines(rng, relation, point, slope, wrong, [line, at_point], f"line {relation} {point}")
+    return _tangents(rng, point, made, words)
 
 
 def _m_found(rng: Random) -> Draft:
@@ -851,46 +773,41 @@ def _m_found(rng: Random) -> Draft:
 
 
 def _m_line(rng: Random) -> Draft:
-    """a x^m y + y^2 = c through a given point."""
-    a, m = nonzero(rng, -3, 3), rng.randint(1, 3)
-    x0, y0 = nonzero(rng, -3, 3), nonzero(rng, -3, 3)
-    c = a * x0**m * y0 + y0**2
-    top, bottom = a * m * x0 ** (m - 1) * y0, a * x0**m + 2 * y0
-    if c == 0 or bottom == 0 or x0 == y0 or abs(c) > 99 or Fraction(top, bottom).denominator > 12:
-        raise Reject("flat")
-    relation = _relation([Term(a, m, 1), Term(1, 0, 2)], c)
-    slope = Fraction(-top, bottom)
-    wrong = [
+    """a x^m y^k + y^2 = c, with the two exponents exchanged and with x^2 in place of y^2."""
+    a = nonzero(rng, -3, 3)
+    m, k = rng.sample((1, 2, 3), 2)
+    point = (x0, y0) = (rng.choice((-2, -1, 1, 2)), rng.choice((-2, -1, 1, 2)))
+    if x0 == y0:
+        raise Reject("the coordinates cannot be told apart")
+    made = {}
+    for swapped, (i, j) in enumerate(((m, k), (k, m))):
+        for in_x in (0, 1):
+            lone = Term(1, 2) if in_x else Term(1, 0, 2)
+            value = a * x0**i * y0**j + (x0 if in_x else y0) ** 2
+            if value == 0 or abs(value) > 99:
+                raise Reject("an awkward constant")
+            made[swapped, in_x] = (
+                _relation([Term(a, i, j), lone], value),
+                a * i * x0 ** (i - 1) * y0**j + (2 * x0 if in_x else 0),
+                a * j * x0**i * y0 ** (j - 1) + (0 if in_x else 2 * y0),
+            )
+    products = [mathwrite.power("x", i) + mathwrite.power("y", j) for i, j in ((m, k), (k, m))]
+    words = [
         (
-            Fraction(-top, 2 * y0),
-            r"The term with \(x\) and \(y\) is a product: its derivative has two terms.",
-            "product-rule",
+            rf"This is for \({products[1]}\), but the product in the equation is "
+            rf"\({products[0]}\).",
+            rf"This is for \({products[0]}\), but the product in the equation is "
+            rf"\({products[1]}\).",
+            None,
         ),
         (
-            Fraction(-(top + a * x0**m), 2 * y0),
-            r"The derivative of \(y\) inside the product still needs \(\frac{dy}{dx}\).",
+            r"This is for \(x^{2}\) as the term on its own, but the equation has \(y^{2}\), which "
+            r"brings a \(\frac{dy}{dx}\).",
+            r"This gives the term on its own a \(\frac{dy}{dx}\), but \(x^{2}\) holds no y.",
             "chain-factor",
         ),
-        (-slope, "The sign of the slope is wrong.", "solving-slip"),
-        (-1 / slope, "This slope belongs to the normal line, not the tangent line.", None),
     ]
-    line = (
-        _join(
-            mathwrite.term(a * m, mathwrite.power("x", m - 1) + "y" if m > 1 else "y"),
-            f"{mathwrite.term(a, mathwrite.power('x', m))}y'",
-            "2yy'",
-        )
-        + " = 0"
-    )
-    return _lines(
-        rng,
-        relation,
-        (x0, y0),
-        slope,
-        wrong,
-        [line, _at_point(top, bottom)],
-        f"line {relation} {(x0, y0)}",
-    )
+    return _tangents(rng, point, made, words)
 
 
 def _h_constant(rng: Random) -> Draft:
@@ -1461,4 +1378,40 @@ def _check_s05(q) -> str:
     return _only(right)
 
 
-CHECKS = {"s01": _check_s01, "s03": _check_s03, "s04": _check_s04, "s05": _check_s05}
+CHECKS = {
+    "s01": when_asked(
+        [
+            r"Here \\\(y\\\) is a differentiable function of \\\(x\\\) that satisfies the "
+            r"equation below\.",
+            r"[^\n]*",
+            r"Differentiating both sides with respect to \\\(x\\\) gives which equation\?",
+        ],
+        _check_s01,
+    ),
+    "s03": when_asked(
+        [
+            r"The differentiable function \\\(f\\\) satisfies the equation below for every "
+            r"\\\(x\\\) near \d+, and \\\(f\(\d+\) = -?\d+\\\)\.",
+            r"[^\n]*",
+            r"What is \\\(f'\(\d+\)\\\)\?",
+        ],
+        _check_s03,
+    ),
+    "s04": when_asked(
+        [
+            r"Consider the curve below\.",
+            r"[^\n]*",
+            r"At one point of this curve the tangent line is horizontal\. What is the "
+            r"\\\(y\\\)\-coordinate of that point\?",
+        ],
+        _check_s04,
+    ),
+    "s05": when_asked(
+        [
+            r"Consider the curve below\.",
+            r"[^\n]*",
+            r"Which statement about the tangent lines of this curve is true\?",
+        ],
+        _check_s05,
+    ),
+}
