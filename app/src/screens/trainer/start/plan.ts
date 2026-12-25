@@ -2,6 +2,11 @@ import type { LearnerState, OpenSet, PoolEntry, Program, Skill, SkillState, Trai
 import { fill } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
 
+/*
+ * `overdue` and `outlook` repeat how the picker groups the skills. The picker (#530) owns that rule: once it exports the
+ * grouping, this file takes it from there and keeps only the words.
+ */
+
 /** What a quick set can draw on now. Each skill is in one group only, by the first of these that fits (ADR 0010 section 3.9). */
 export interface Outlook {
   /** Most overdue for its interval first. */
@@ -62,12 +67,14 @@ export function outlook(state: LearnerState, index: TrainerIndex, now: number): 
 /** The two lines of a set button, and the whole of it as one name for assistive technology. */
 export interface ActionWords { action: string; holds: string; name: string }
 
-/** What the Start button says. Null when no question could be asked. A question takes about a minute. */
+/**
+ * What the Start button says. Null when no question could be asked. The counts are the skills that wait, which can be
+ * more than a set of this length holds.
+ */
 export function startWords({ due, weak, fresh, stretch }: Outlook, minutes: number): ActionWords | null {
   const counts = [due.length ? fill(startText.due, { count: due.length }) : '', weak.length ? fill(startText.weak, { count: weak.length }) : '']
     .filter(Boolean).join(', ');
-  const holds = counts ? (due.length + weak.length > minutes ? fill(startText.from, { list: counts }) : counts)
-    : fresh.length ? startText.fresh : stretch.length ? startText.stretch : null;
+  const holds = counts || (fresh.length ? startText.fresh : stretch.length ? startText.stretch : null);
   if (holds === null) return null;
   const action = fill(startText.start, { minutes });
   return { action, holds, name: `${action}: ${holds}` };
@@ -83,6 +90,10 @@ export function resumeWords({ done }: OpenSet): ActionWords {
   const holds = done.length ? fill(startText.done, { count: done.length }) : startText.noneDone;
   return { action: startText.resume, holds, name: `${startText.resume}, ${holds}` };
 }
+
+/** What is said in place of the Start button's words when there is nothing to ask. */
+export const emptyWords = ({ prefs }: LearnerState): string =>
+  Object.values(prefs.programs).some(({ on }) => on) ? startText.nothingToAsk : startText.noProgram;
 
 /** What is said when nothing is due, or nothing has been answered. Null when skills are due: the list says it. */
 export function leadWords({ due, weak, untouched, nextDue }: Outlook, now: number): string | null {

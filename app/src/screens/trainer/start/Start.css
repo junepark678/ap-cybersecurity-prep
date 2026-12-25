@@ -12,7 +12,7 @@
     --fill: var(--trainer-soft); --on-fill: var(--colour-ink); --outline: var(--trainer-edge-ink);
     width: 100%; max-width: var(--trainer-measure); border: 1px solid var(--outline); border-radius: var(--trainer-radius); background: var(--colour-page);
   }
-  .SetBlock:has(.SetButton:active) { --fill: #bfd9f0; }
+  .SetBlock:has(.SetButton:active) { --fill: var(--trainer-soft-pressed); }
   .SetBlock--main { --fill: var(--colour-accent); --on-fill: var(--colour-page); --outline: var(--colour-accent); }
   .SetBlock--main:has(.SetButton:active) { --fill: var(--colour-accent-pressed); --outline: var(--fill); }
 
@@ -29,11 +29,13 @@
     border-radius: 0 0 15px 15px; cursor: pointer; white-space: nowrap; }
   .SetLengths__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
   .SetLengths__option:has(:checked) { background: var(--fill); color: var(--on-fill); font-weight: var(--weight-bold); }
+  /* The soft fill is faint against the page, so the chosen length of the second block also carries a line. */
+  .SetBlock:not(.SetBlock--main) .SetLengths__option:has(:checked) { box-shadow: inset 0 -3px var(--colour-accent); }
   .SetLengths__option:has(:focus-visible), .SetLengths[data-radio-arrows] .SetLengths__option:focus-within { z-index: 1; outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; }
   .SetButton:focus-visible { outline-offset: 2px; }
 
   @media (hover: hover) {
-    .SetBlock:has(.SetButton:hover:not(:active)) { --fill: #cfe3f5; }
+    .SetBlock:has(.SetButton:hover:not(:active)) { --fill: var(--trainer-soft-hover); }
     .SetBlock--main:has(.SetButton:hover:not(:active)) { --fill: var(--colour-accent-hover); --outline: var(--fill); }
     .SetLengths__option:not(:has(:checked)):hover { background: var(--trainer-quiet); }
   }
@@ -45,12 +47,13 @@
   }
   @media (min-width: 1200px) and (min-height: 481px) {
     .TrainerStart { display: grid; grid-template: auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
-    .TrainerStart :is(.TrainerPage__title, .TrainerPage__notice) { grid-column: 1 / -1; }
+    .TrainerStart :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; }
     .TrainerStart .TrainerPage__action { padding-top: var(--trainer-space-3); }
   }
 
   @media (forced-colors: active) {
     .SetBlock--main { border-width: 2px; }
+    .SetBlock:not(.SetBlock--main) .SetLengths__option:has(:checked) { box-shadow: none; }
     .SetLengths__option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   }
 }

@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { DEVICE, LEARNERS, NOW, type LearnerName } from '../../../testing/trainer-learners';
 import type { LearnerState, TrainerIndex } from '../../../trainer/types';
-import { leadWords, outlook, resumable, resumeWords, startWords } from './plan';
+import { emptyWords, leadWords, outlook, resumable, resumeWords, startWords } from './plan';
 
 const registry: Record<string, unknown> = {};
 runInNewContext(readFileSync(resolve(import.meta.dirname, '../../../../e2e/fixtures/trainer/compiled/index.js'), 'utf8'), { self: { APCY_DATA: registry } });
@@ -26,9 +26,9 @@ describe('what the Start button says', () => {
     ['open-on-phone', 'Start 5 minutes: 3 due, 2 weak'],
   ])('%s: %s', (name, words) => { expect(button(learner(name))).toBe(words); });
 
-  it('names the length, and says when more is waiting than a set of that length can hold', () => {
+  it('names the length, and counts all that waits even when a set of that length cannot hold it', () => {
     expect(button(learner('three-due-two-weak'), 20)).toBe('Start 20 minutes: 3 due, 2 weak');
-    expect(button(learner('three-due-two-weak'), 2)).toBe('Start 2 minutes: from 3 due, 2 weak');
+    expect(button(learner('three-due-two-weak'), 2)).toBe('Start 2 minutes: 3 due, 2 weak');
   });
 
   it('offers new skills, then harder questions, when nothing is due or weak', () => {
@@ -39,14 +39,12 @@ describe('what the Start button says', () => {
     expect(button(state)).toBe('Start 5 minutes: harder questions');
   });
 
-  it('has nothing to say when no program is on or every question is flagged', () => {
-    expect(button(learner('no-program'))).toBeUndefined();
-    const state = learner('brand-new');
-    for (const { id, n } of Object.values(index.pools).flat()) {
-      if (n === undefined) state.flagged.add(id);
-      else for (let k = 1; k <= n; k += 1) state.flagged.add(`${id}-${String(k).padStart(3, '0')}`);
-    }
-    expect(button(state)).toBeUndefined();
+  it.each<[LearnerName, string]>([
+    ['no-program', 'No program is switched on.'],
+    ['all-flagged', 'There are no questions for the programs that are switched on.'],
+  ])('has nothing to start for %s, and the page says why', (name, words) => {
+    expect(button(learner(name))).toBeUndefined();
+    expect(emptyWords(learner(name))).toBe(words);
   });
 });
 

@@ -5,7 +5,7 @@ import { fill, trainerText } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
 import type { LearnerState, TrainerIndex } from '../../../trainer/types';
 import { Button, Page } from '../layout';
-import { leadWords, outlook, resumable, resumeWords, SET_MINUTES, startWords, type ActionWords } from './plan';
+import { emptyWords, leadWords, outlook, resumable, resumeWords, SET_MINUTES, startWords, type ActionWords } from './plan';
 import './Start.css';
 
 export interface StartScreenProps {
@@ -39,7 +39,7 @@ export function StartScreen({ state, index, device, now, minutes, notice, onMinu
   const view = outlook(state, index, now);
   const start = startWords(view, minutes);
   const open = resumable(state, device, now);
-  const lead = start ? leadWords(view, now) : startText.nothingToAsk;
+  const lead = start ? leadWords(view, now) : emptyWords(state);
   const rows = [...view.due.map(skill => ({ skill, state: startText.rowDue })), ...view.weak.map(skill => ({ skill, state: startText.rowWeak }))];
 
   return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>

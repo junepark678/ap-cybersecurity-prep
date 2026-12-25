@@ -3,8 +3,6 @@ export const startText = {
   start: 'Start {minutes} minutes',
   due: '{count} due',
   weak: '{count} weak',
-  // More skills wait than a set of this length can hold.
-  from: 'from {list}',
   fresh: 'new skills',
   stretch: 'harder questions',
 
@@ -29,6 +27,7 @@ export const startText = {
   nextTomorrow: 'The next review is tomorrow.',
   nextDays: 'The next review is in {days} days.',
 
+  noProgram: 'No program is switched on.',
   nothingToAsk: 'There are no questions for the programs that are switched on.',
   openSettings: 'Open Settings',
 

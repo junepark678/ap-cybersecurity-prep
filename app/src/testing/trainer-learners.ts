@@ -39,6 +39,14 @@ export const LEARNERS = {
   interrupted: index => withOpen(fakeLearner(index, DUE), DEVICE, openSet(5, NOW - 2 * HOUR, 4)),
   'open-on-phone': index => withOpen(fakeLearner(index, DUE), PHONE, openSet(5, NOW - HOUR, 4)),
   'no-program': index => { const state = fakeLearner(index); for (const setting of Object.values(state.prefs.programs)) setting.on = false; return state; },
+  'all-flagged': index => {
+    const state = fakeLearner(index);
+    for (const { id, n } of Object.values(index.pools).flat()) {
+      if (n === undefined) state.flagged.add(id);
+      else for (let k = 1; k <= n; k += 1) state.flagged.add(`${id}-${String(k).padStart(3, '0')}`);
+    }
+    return state;
+  },
   'many-due': index => fakeLearner(index, Object.fromEntries(index.skills.map(({ id }, k) => [id, known(k % 5 ? 'shaky' : 'solid', 0.2 + k / 500, 3, k % 4 ? -k : 5)]))),
 } satisfies Record<string, (index: TrainerIndex) => LearnerState>;
 export type LearnerName = keyof typeof LEARNERS;
