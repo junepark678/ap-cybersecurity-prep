@@ -310,10 +310,10 @@ def record_solve(bank: Bank, path: Path) -> Report:
             if (other["item"], other["hash"]) == (row["item"], row["hash"])
             and model_line(str(other["solver"])) == model_line(solver)
         ]
-        same = ("given", "agrees", "note")
+        # The same answer in other words is the same solve.
         if not earlier:
             new.append(row)
-        elif any(any(other[key] != row[key] for key in same) for other in earlier):
+        elif any((o["given"], o["agrees"]) != (row["given"], row["agrees"]) for o in earlier):
             report.add(
                 name,
                 f"{solver} already answered this question differently; a row is never replaced",
@@ -326,7 +326,7 @@ def record_solve(bank: Bank, path: Path) -> Report:
     return report
 
 
-def _ruling_problem(row: dict[str, Any]) -> str | None:
+def _ruling_problem(row: dict[str, Any], author: str | None) -> str | None:
     ruling = row.get("ruling")
     if not isinstance(ruling, dict):
         return "the solver disagrees and there is no ruling"
@@ -335,7 +335,8 @@ def _ruling_problem(row: dict[str, Any]) -> str | None:
         return "a ruling is {by, verdict: keep|fix|drop, why}"
     if model_line(str(by)) is None:
         return f"the ruling's by {by!r} must name exactly {ONE_LINE}"
-    if model_line(str(by)) in (model_line(str(row["author"])), model_line(str(row["solver"]))):
+    solved = [model_line(str(row[name])) for name in ("author", "solver")]
+    if model_line(str(by)) in (author, *solved):
         return f"the ruling by {by} must come from a third model line"
     if verdict != "keep":
         return (
@@ -380,7 +381,7 @@ def check_review(skill: Skill, report: Report) -> None:
                 (same_line if mine else unsolved).append(item.id.removeprefix(f"{skill.id}-"))
             for row in mine:
                 agrees = row["agrees"] is True and is_correct(item.data["answer"], row["given"])
-                if not agrees and (problem := _ruling_problem(row)):
+                if not agrees and (problem := _ruling_problem(row, _author_line(item.data))):
                     message = f"{problem} (solver {row['solver']})"
                     report.add(path, message, item.id, _row_line(text, rows, row))
         except (KeyError, TypeError, AttributeError, ValueError):

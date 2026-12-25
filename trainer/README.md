@@ -1,6 +1,6 @@
 # Writing Trainer content
 
-To write a batch of skills, read this file and one program guide: [guides/sat-rw.md](guides/sat-rw.md) or [guides/other-programs.md](guides/other-programs.md).
+Read this file and one program guide: [guides/sat-rw.md](guides/sat-rw.md) or [guides/other-programs.md](guides/other-programs.md).
 
 Contracts: `docs/decisions/0010-trainer.md`, sections 2.8 and 3.1 to 3.3. Fields: `schemas/trainer-item.schema.json` and `trainer-sheet.schema.json`. Skill ids and titles: `trainer/skills.json`. Worked pilot: `content/sat-rw/sat-rw-c-01/`.
 
@@ -29,9 +29,9 @@ uv run apcy trainer check <skill> && uv run apcy trainer coverage <skill>
 uv run apcy lint safety && uv run apcy lint style && uv run apcy registry check && uv run apcy guard
 ```
 
-`check` also prints `note: highest against ...`, the closest texts elsewhere in the repository. That is information, not a finding.
+`check` also prints `note: highest against ...`, the closest texts elsewhere in the repository. That is no finding.
 
-An id is shipped once it is in `lock.json` on main; changing its passage, stem, answer or explanation then needs a higher `rev`. Before that, edit at `rev` 1 and run `lock` again. Only a change to the question or the key needs a new blind solve.
+An id is shipped once it is in `lock.json` on main; changing its passage, stem, answer or explanation then needs a higher `rev`. Before that, edit at `rev` 1 and run `lock` again. Only a change to the question or the key needs a new blind solve. A redrawn `cy-` figure needs its new `sha256`, a new solve and, once shipped, a higher `rev`.
 
 ## 2. Rules for every item
 
@@ -39,7 +39,7 @@ An id is shipped once it is in `lock.json` on main; changing its passage, stem, 
 - Passages, studies, quotations and data are invented. No real organizations, exam providers’ names or their marks.
 - Invented studies must not contradict known science, use a real place, or credit a real theory to an invented person. Real science stays true and unattributed.
 - Most passages need no named person. Where one does, use a plain name, and search `registry/scenarios.yaml` first: a full name or organization listed for another namespace fails the check.
-- No real learner data. Feedback and explanations name no option by letter or position. No "all of the above".
+- No real learner data. Feedback and explanations name no option by letter or position, and a B, C or D standing alone is refused unless the question itself uses that letter. No "all of the above".
 - Quote every YAML string that contains a colon followed by a space. Quoting all text is simplest.
 
 One item, complete. Ids are `<skill>-s01`, `-s02`, and so on.
@@ -59,11 +59,11 @@ items:
       kind: choice              # four options, one correct
       order: shuffle            # fixed only for ordered numbers
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "The longer road wins although “shortest” would lead you to expect otherwise."}
+        - {id: a, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "Hikers pass over the shortest route, against expectation."}
         - {id: b, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "This makes the trail’s shortness the reason for taking the longer road."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This reads the sentences as two alike points, but they pull in opposite directions."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This takes the hikers’ choice as an instance of the trail being shortest, which it is not."}
-    explanation: [{type: paragraph, text: "A shorter route would normally draw walkers. Most go the long way, so the link must mark something that happens in spite of the first sentence."}]
+        - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The two sentences pull apart; they are not alike."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The choice is no instance of the trail being short."}
+    explanation: [{type: paragraph, text: "A shorter route would normally draw walkers, so going the long way happens in spite of it."}]
     origin: {kind: authored, author: <your model, such as sonnet-5.6>}
     check: {kind: blind}
 ```
@@ -78,40 +78,43 @@ Difficulty comes from reasoning, density and close options, never obscure words 
 - **Medium:** two steps, or one step with a tempting wrong turn.
 - **Hard:** several linked steps; at least two options survive a first reading.
 
-Before marking an item hard, name the two options that survive and the words that separate them. Those words lie outside the blank's sentence, which alone leaves both standing. A rival ruled out in so many words, a rare word or a second sense alone is medium.
+Before marking an item hard, name the two options that survive and the words that separate them. A rival ruled out in so many words, a rare word or a second sense alone is medium.
 
 ## 4. Options and feedback
 
 - Build each wrong option from a different mistake a real reader makes. If you cannot say what leads a reader to an option, replace it.
 - Keep options alike in length, grammar and register. A blank must read grammatically with all four.
-- Options stay under 110 characters, better under 90.
+- Options stay under 110 characters, better under 90 (`e-01`: about 130).
 - Reread as a sceptic and argue for each wrong option. If you can, change the text or the option.
 - In a sentence with a negation or "can still", test every option for a true sentence.
+- A wrong option may not support the claim even weakly. Judge a second answer against the text, not against the key.
 
 Feedback tells the reader who chose that option what led them there and which words rule it out, in one or two sentences. The key gets feedback too. A trap label must match the sheet's description of that trap.
-
-Not "Incorrect. Tentative means hesitant" but "A tentative assumption is held cautiously. The notes do more than make this one uncertain."
 
 The explanation shows the clue and how it decides the answer, in other words than the key's feedback.
 
 ## 5. Focus sheet
 
-`sheet.yaml` is read alone on a phone. It has `schema_version`, `skill`, `rev`, `title`, `minutes`, `key_idea` (at most 120 words), 1 or 2 `worked` examples that are not items (`prompt`, `steps` of `do` and `why`, `answer`), 2 to 4 `traps` (`id`, `wrong`, `right`), and `checks`: 2 or 3 of the skill's hand-written item ids, one of them truly hard. Link each trap (`trap:`) from at least three wrong options you wrote. Worked examples deal with every option. `see_also` may be `[]`. Copy the pilot's shape.
+`sheet.yaml` is read alone on a phone. It has `schema_version`, `skill`, `rev`, `title`, `minutes`, `key_idea` (at most 120 words), 1 or 2 `worked` examples that are not items (`prompt`, `steps` of `do` and `why`, `answer`), 2 to 4 `traps` (`id`, `wrong`, `right`), and `checks`: 2 or 3 of the skill's hand-written item ids, one of them truly hard. Link each trap (`trap:`) from at least three wrong options you wrote. Worked examples deal with every option and do not repeat the argument of one of the skill's questions. `see_also` may be `[]`. Copy the pilot's shape.
 
 ## 6. Writing a batch
 
 Write in passes of 10. Before writing a pass, fill a plan for it: subject, register, length, question angle, clue type, and where the blank or the sentence in question sits. The plan stays out of the repository. After the pass, compare the ten for repeated moves.
 
-A batch of fewer than 12 is one pass, planned at once; still mix its levels. In Reading and Writing, `check` limits the longest key from 20 items and requires 15 of each level from 60.
+A batch under 12 is one pass; still mix its levels. In Reading and Writing, `check` limits the longest key from 20 items and requires 15 of each level from 60.
+
+**Before handing in a skill, cover the questions and read only the options.** If you can pick the key in most, a student learns to guess. Patterns found so far: a wording that is always or never the key ("while ...", naming Text 1, "most people say that ..."); absolute options that are never right; wrong options made by changing one part of the key, so the key has most in common with the rest; three options opening with one word and the key with another; only the key being a clean comparison, or naming both halves. Give that shape to some wrong options too, or to some keys.
+
+**Templates:** where several values or forms can answer, the template's solver tests every option, and the reviewer checks that it does.
 
 ## 7. Blind solve, rulings and review
 
 Every author, solver and ruler name holds exactly one model line: `sonnet`, `opus`, `haiku`, `fable`, `astra`, `sol` or `luna`. The solver's differs from the author's; the ruler's differs from both.
 
-1. Give the solver only the solve file and the brief. It must not see the repository.
-2. `record-solve`. A dispute is a wrong answer, a null, any `also`, or a rating two levels away from the author's (easy against hard). The tool flags the first three; compare levels yourself.
+1. Give the solver only the solve file and the brief. It must not see the repository. Have it copy the hashes with a script: every solver so far miscopied one.
+2. `record-solve`. A dispute is a wrong answer, a null, any `also`, or a rating two levels away (easy against hard). The tool flags the first three; compare levels yourself, then relabel or have a third model rule.
 3. The ruler adds `ruling: {by: <model>, verdict: keep|fix|drop, why: "..."}` to that row of `review.yaml`.
-4. `keep` stands, also when only the level, feedback or explanation needs editing. `fix`: change the question or key and solve again. `drop`: replace it with a new id. A review row is never replaced.
+4. `fix`: change the question or key and solve again. `drop`: replace it with a new id. A review row is never replaced.
 5. With the keys now visible, give the solver the second brief.
 6. A reviewer reads every hard item in full and a third of the rest.
 
@@ -124,45 +127,38 @@ of the other three from the text itself; if a careful, well-prepared student cou
 list its letter under `also`. Rate the item easy, medium or hard for a strong student of 17.
 In `note`, for every item, write "level: ...", then any unclear wording, factual problem, or
 answer reachable without the passage. Reply with only the YAML described in the file's
-`instructions`, with `solver` set to your model name and each item's `hash` copied exactly.
+`instructions`, with `solver` set to your model name and each item's `hash` copied by script.
 ```
 
 **Second brief** (after the answers are in):
 
 ```text
-Read items.yaml and sheet.yaml at <path>. Argue once for each wrong option, and report any
-argument that holds. For every option: is its feedback true to the text, does it name what
-leads a reader there, and does it match its trap on the sheet? List fillers no reader would
-choose, explanations that do not fit their key, and statements anywhere that contradict known
-facts. Name any rule of thumb that picks keys from the options alone (the milder word, the
-middle of two opposites) and any two passages with the same argument. Solve the sheet's worked examples and report a second defensible answer. Reply with
-item / option / problem / suggested wording. Do not edit files.
+Read items.yaml and sheet.yaml at <path>. Argue once for each wrong option. Check that each
+feedback is true, names what leads a reader there and matches its trap. List fillers,
+explanations that do not fit, false facts, any rule that picks keys from the options alone
+(the milder word, the middle of two opposites) and passages sharing an argument. Solve the
+worked examples. Reply: item / option / problem / wording. Do not edit files.
 ```
 
 **Ruling brief:**
 
 ```text
-A solver disagreed with the author. For each disputed item you get the text, stem, options,
-keyed answer, level, feedback and the solver's note. Decide on the text alone; neither side has
-priority. keep: the key is clearly best and the other reading needs something the text does
-not say; use it too when only the level, feedback or explanation needs work. fix: a careful
-student could defend another answer or the wording misleads; say what to change. drop: it
-cannot be repaired without becoming a different question. Reply per item: verdict and a
-one-sentence why.
+A solver disagreed with the author. Judge each item on its text, options, key, level, feedback
+and the solver's note alone. keep: the key is clearly best, also when only the level, feedback
+or explanation needs work. fix: another answer is defensible or the wording misleads; say what
+to change. drop: beyond repair. Reply per item: verdict and one sentence why.
 ```
 
 ## 8. Cost of a batch
 
 Measured on the pilot: 60 Words in Context items and one sheet.
 
-| Stage | Model | Time | Output tokens | Found |
-|---|---|---|---|---|
-| Write and self-review | sonnet-5.6 | 12 min | 97k | |
-| Blind solve | luna | about 6 min | not recorded | 1 of 60 disputed |
-| Full read by a reviewer | fable | about 15 min | not recorded | 3 contestable items, 7 wrong levels, 18 weak options |
-| Fix round, with this guide's rewrite | sonnet-5.6 | about 18 min | about 125k | |
-| Second fix round, mostly the hard items | sonnet-5.6 | about 8 min | about 65k | |
-| Blind re-solve of 16 changed items | luna | 3 min or less | not recorded | 1 disputed, no second answer |
-| Ruling on that dispute | opus-5.6 | not recorded | not recorded | the key stands |
+| Stage | Model | Time | Found |
+|---|---|---|---|
+| Write (97k output tokens) | sonnet-5.6 | 12 min | |
+| Blind solve | luna | 6 min | 1 of 60 disputed |
+| Full read | fable | 15 min | 3 contestable items, 7 wrong levels, 18 weak options |
+| Two fix rounds (190k) | sonnet-5.6 | 26 min | |
+| Re-solve of 16 items | luna | 3 min | 1 disputed, key kept |
 
-A matching solve does not show a batch is good. For 60 items plan on 15 minutes of writing, 6 of blind solving, 10 for the second brief, 15 of review and a fix round of about 20. The pilot also needed a second, to harden its hard end. Rulings have not been timed.
+A matching solve does not show a batch is good. For 60 items plan 15 minutes of writing, 6 of solving, 10 for the second brief, 15 of review and 20 to 30 of fixes.
