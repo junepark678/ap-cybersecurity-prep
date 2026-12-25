@@ -1621,3 +1621,183 @@ items:
     explanation: [{type: paragraph, text: "The three parts of the task take the same form, and the first two begin with “to.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-02-s91
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Mosses have no roots and take much of what they need straight from the air and the rain. A scientist who wants to map pollution in a city can therefore hang small bags of moss along its streets, collect ______ a few weeks later, and measure what they have caught."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“Moss” is the nearest singular noun, but the things hung up and taken down are the bags.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a subject form, but this word receives the action of “collect.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and no noun follows for anything to own."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "them"}], feedback: "What gets collected is the “small bags,” a plural, and “they have caught” agrees."}
+    explanation: [{type: paragraph, text: "The pronoun stands for the bags, and it is the object of “collect.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s92
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Writing subtitles is a craft of leaving things out, because an actor can say three sentences in the time a viewer needs to read one. Forced to drop perhaps a third of what is said without losing the point of any of it, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a subtitler’s choices depend on what the picture already shows."}], feedback: "The subtitler seems to come first, but the subject here is “choices,” which belong to the subtitler and drop no words themselves.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the picture has to supply part of what a subtitle leaves out."}], feedback: "The picture is not what is forced to drop anything.", trap: lost-subject}
+        - {id: c, correct: true, content: [{type: paragraph, text: "a subtitler leans on the picture to carry part of the meaning."}], feedback: "The one forced to drop words is the subtitler, who follows the comma at once."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "much of the meaning must be left for the picture to carry."}], feedback: "The meaning is what may be lost, not what is forced to drop words.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Ask who must drop part of the dialogue. Only a person can, so the main clause begins with the subtitler and not with something that the subtitler has."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s93
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a few old churches a strip of brass runs north and south across the floor, and far overhead, among painted saints, carved angels, and windows paid for by the town’s guilds, ______ a small round hole that lets a single spot of sunlight fall on it at noon."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "The saints, angels, and windows are plural, but they only say what surrounds the hole.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This is both plural and past, while the brass “runs” and the hole “lets” light through now.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "being"}], feedback: "With an “-ing” form the second half of the sentence has no verb.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject comes after the verb: it is “a small round hole,” which is singular."}
+    explanation: [{type: paragraph, text: "After the place phrases, ask what is overhead: “a small round hole.” The verb agrees with it, not with the list before the blank."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s94
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Tanners once left raw hides for a year or more in pits of water and crushed oak bark. The slow soaking was worth the wait, since hides treated in this way do not rot when ______ wet."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "they’re"}], feedback: "Here the word must mean “they are”: the hides do not rot when they are wet."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and “wet” is not something the hides own."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "there"}], feedback: "“There” points to a place and leaves “wet” with nothing to describe."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” is possessive and singular, and the hides are neither owning anything here nor one."}
+    explanation: [{type: paragraph, text: "Put “they are” in the blank and the sentence works. Where those two words fit, the contraction with the apostrophe is right."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s95
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The early slide fasteners from which the modern zipper descends, sewn into boots and tobacco pouches by the first makers willing to try them, ______ so often that many buyers went back to buttons and hooks."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "jams"}], feedback: "The verb seems to follow “modern zipper,” but the subject is the plural “fasteners,” and the events are past.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "jammed"}], feedback: "The subject is “The early slide fasteners,” and this past verb tells what they did."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "jamming"}], feedback: "After the long description, an “-ing” form leaves the fasteners with no main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to jam"}], feedback: "A “to” form cannot be the main verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Skip from “fasteners” over the description set off by commas. The subject still needs a verb, and “buyers went back” puts it in the past."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s96
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A snowshoe hare does not wear the same coat all year. Each autumn it sheds, ______ its brown summer fur for white as the days grow short."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "trades"}], feedback: "A second full verb after the comma has nothing to join it to “sheds.”", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "trade"}], feedback: "This is a plural verb after a singular “it,” with nothing to join it on.", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "trading"}], feedback: "This describes what the shedding does, so no second full verb is needed."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will trade"}], feedback: "A second verb in the future tense has no joining word and does not fit a yearly habit.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "“It sheds” is already a complete statement. The words added after the comma describe it, so they take an “-ing” form."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s97
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The curved wooden panels that hang above the stage of the concert hall ______ the sound of the orchestra back down to the players, so that they can hear one another."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "sends"}], feedback: "The verb seems to follow “hall” or “stage,” but what hangs and sends sound is the panels.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "sending"}], feedback: "An “-ing” form leaves the sentence with no main verb.", trap: missing-verb}
+        - {id: c, correct: true, content: [{type: paragraph, text: "send"}], feedback: "The subject is “panels,” which is plural."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "has sent"}], feedback: "This is singular, and it speaks of one past act rather than what the panels always do.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "“That hang above the stage of the concert hall” only says which panels. The panels send."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s98
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A club of pigeon racers has one unchanging habit. Every spring since it was founded, the members ______ their young birds a little farther from home each Saturday before letting them go, so that by June the pigeons can find the loft from far beyond the hills."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "drove"}], feedback: "A simple past treats the habit as finished, though it has gone on from the founding until now.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "had driven"}], feedback: "“Had” places the habit before some past moment, and none is given.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "will drive"}], feedback: "The future cannot go with “since it was founded.”", trap: wrong-time}
+        - {id: d, correct: true, content: [{type: paragraph, text: "have driven"}], feedback: "“Since it was founded” covers a span that reaches to the present, which calls for “have.”"}
+    explanation: [{type: paragraph, text: "A habit that began at the founding and still goes on takes “have” with the past participle."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s99
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A crossword’s clues are written only after its grid is full, and a good constructor treats them as a second craft. Sharp clues can rescue a grid crowded with dull words, but the reverse does not hold: a solver gets little pleasure from lively words if the path to every one of ______ runs through a flat definition."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“The grid” is singular, but there is no “every one of it”; the things reached one at a time are the words.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "them"}], feedback: "“Every one of” takes a plural, and here it is the “lively words.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "whom"}], feedback: "“Whom” is for people and would begin a new clause, but the words to be replaced are words in a grid."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and nothing follows “of” for it to own."}
+    explanation: [{type: paragraph, text: "“Every one of” points to several things, and they are reached through clues: the lively words."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s100
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A maker of bobbin lace works over a firm pillow studded with pins. The threads are twisted and crossed around them, and the ______ positions, pricked out on a card beforehand, settle the whole pattern."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "pins’"}], feedback: "The positions belong to many pins, so the apostrophe follows the plural s."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "pin’s"}], feedback: "This gives all the positions to a single pin.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "pins"}], feedback: "With no apostrophe, nothing shows that the positions belong to the pins."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "pins’s"}], feedback: "A plural ending in s takes only an apostrophe."}
+    explanation: [{type: paragraph, text: "The pillow holds many pins and the positions are theirs, which calls for the plural possessive."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
