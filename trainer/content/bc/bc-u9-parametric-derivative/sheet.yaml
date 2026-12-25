@@ -1,0 +1,58 @@
+schema_version: 1
+skill: bc-u9-parametric-derivative
+rev: 1
+title: Derivatives of parametric curves
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at what the question gives: a time \(t\) or a point. A point must be turned into its time before any derivative is taken.'
+  - type: paragraph
+    text: 'The slope is \(\frac{dy}{dx} = \frac{dy/dt}{dx/dt}\). The tangent is horizontal where only the top is 0 and vertical where only the bottom is 0. A tangent line needs the point \((x(t), y(t))\) as well as the slope.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For \(x = t^{3} - 12t\) and \(y = t^{2} - 2t\), where is the tangent line horizontal and where is it vertical?'
+    steps:
+      - do: [{type: paragraph, text: 'Differentiate each: \(\frac{dx}{dt} = 3t^{2} - 12\) and \(\frac{dy}{dt} = 2t - 2\).'}]
+        why: 'The slope is made of these two.'
+      - do: [{type: paragraph, text: '\(\frac{dy}{dt} = 0\) at \(t = 1\), where \(\frac{dx}{dt} = -9\).'}]
+        why: 'Only the top is 0, so the tangent is horizontal.'
+      - do: [{type: paragraph, text: '\(\frac{dx}{dt} = 0\) at \(t = 2\) and \(t = -2\), where \(\frac{dy}{dt}\) is not 0.'}]
+        why: 'Only the bottom is 0, so the tangent is vertical.'
+    answer: [{type: paragraph, text: 'Horizontal at \(t = 1\); vertical at \(t = 2\) and \(t = -2\).'}]
+  - prompt:
+      - type: paragraph
+        text: 'For \(x = t^{2} + 1\) and \(y = t^{3}\), which of these is the line tangent at the point \((5, 8)\)?'
+      - type: paragraph
+        text: '1. \(y - 8 = 3\left(x - 5\right)\)'
+      - type: paragraph
+        text: '2. \(y - 8 = \frac{1}{3}\left(x - 5\right)\)'
+      - type: paragraph
+        text: '3. \(y - 8 = 12\left(x - 5\right)\)'
+      - type: paragraph
+        text: '4. \(y - 8 = \frac{15}{2}\left(x - 5\right)\)'
+    steps:
+      - do: [{type: paragraph, text: '\(x = 5\) and \(y = 8\) at \(t = 2\). There \(\frac{dy}{dx} = \frac{3t^{2}}{2t} = 3\): choice 1.'}]
+        why: 'The time is found first, and it must give both coordinates.'
+      - do: [{type: paragraph, text: 'Choice 2 has \(\frac{dx}{dy}\).'}]
+        why: 'The derivative of \(y\) goes on top.'
+      - do: [{type: paragraph, text: 'Choice 3 uses \(\frac{dy}{dt} = 12\) alone.'}]
+        why: 'The slope is with respect to \(x\), so it is divided by \(\frac{dx}{dt} = 4\).'
+      - do: [{type: paragraph, text: 'Choice 4 puts \(t = 5\), the \(x\)-coordinate, into \(\frac{3t}{2}\).'}]
+        why: 'The derivatives take the time, not \(x\).'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: upside-down
+    wrong: 'Put \(\frac{dx}{dt}\) on top.'
+    right: 'The slope is the change in \(y\) over the change in \(x\), so \(\frac{dy}{dt}\) is on top.'
+  - id: wrong-time
+    wrong: 'Put a coordinate, or the wrong value of \(t\), into the derivatives.'
+    right: 'Solve \(x(t)\) and \(y(t)\) for the time of the point, then use that \(t\).'
+  - id: not-divided
+    wrong: 'Take \(\frac{dy}{dt}\), or \(\frac{y}{x}\), for the slope.'
+    right: 'Divide \(\frac{dy}{dt}\) by \(\frac{dx}{dt}\), and use the values of the derivatives.'
+  - id: both-zero
+    wrong: 'Call the tangent horizontal because \(\frac{dy}{dt} = 0\), without looking at \(\frac{dx}{dt}\).'
+    right: 'Where both are 0 the quotient has no value, and the point needs a limit.'
+checks: [bc-u9-parametric-derivative-s03, bc-u9-parametric-derivative-s04]
+see_also: []
