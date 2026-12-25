@@ -1,11 +1,22 @@
 r"""Linear equations in one variable.
 
 ``t1`` solves: a two-step equation, an expression built on one, or the model of a fee (easy);
-brackets, fractions, a repeated bracket, or two pieces in words (medium); a constant tied to the
-solution of another equation, three integers, or x in terms of a constant (hard). ``t2`` is about
-constants and the number of solutions: a constant from the solution and plain counting (easy),
-counting after brackets and one constant (medium), and a constant that shows only after collecting
-terms, or a pair of constants (hard).
+brackets, fractions, a repeated bracket, two pieces in words, a constant tied to the solution of
+another equation, or three integers (medium); x in terms of a constant, or a late start (hard).
+``t2`` is about constants and the number of solutions: a constant from the solution and plain
+counting (easy), counting after brackets and one constant (medium), and a constant that shows only
+after collecting terms, or a pair of constants (hard).
+
+Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
+
+* ``_literal``: collecting and factoring join. x is on both sides, one of them times a letter, and
+  dividing by the letter first leaves x on both sides still.
+* ``_catch_up``: "both travel for the same time" fails, and the head start is in minutes while the
+  speeds are per hour. The delay, the unit and the closing speed are joined.
+* ``_collect_first``: matching k with the x term on the right fails; k is matched only after the
+  x terms of one side are collected, and then the constants decide which case it is.
+* ``_two_constants``: "a is the number before the bracket" fails, and a second condition on b
+  has to be met at the same time.
 
 ``draw`` starts from the solution or from the status. The solvers read the print: every side is
 evaluated at chosen points to get the linear equation back, the status comes from its two
@@ -19,7 +30,7 @@ from fractions import Fraction
 from functools import partial
 from random import Random
 
-from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -131,91 +142,96 @@ def _built(rng: Random) -> Draft:
 # charge, the range of the repeating one). Either number may be the larger.
 FEES = (
     ("A plumber", "a visit fee", "for each hour of work", "hours of work", "h", (25, 95), (30, 90)),
-    ("A gym", "a joining fee", "for each month", "months", "m", (10, 60), (15, 50)),
-    ("A tutor", "a booking fee", "for each lesson", "lessons", "n", (10, 60), (25, 55)),
+    ("A music school", "a joining fee", "for each month", "months", "m", (10, 60), (15, 50)),
+    ("A dog trainer", "a booking fee", "for each session", "sessions", "n", (10, 60), (25, 55)),
     ("A print shop", "a setup fee", "for each poster", "posters", "p", (5, 30), (3, 25)),
-    ("A boat rental", "a dock fee", "for each hour", "hours", "t", (5, 40), (10, 35)),
+    (
+        "A locksmith",
+        "a call fee",
+        "for each lock changed",
+        "locks changed",
+        "c",
+        (25, 80),
+        (20, 60),
+    ),
+)
+# (who charges, the rate, what is counted, the letter, the ranges of the coupon and the rate)
+COUPONS = (
+    ("A photo lab", "for each print", "prints", "p", (3, 20), (2, 18)),
+    ("A dry cleaner", "for each jacket", "jackets", "j", (4, 15), (5, 16)),
+    ("A bowling alley", "for each game", "games", "g", (3, 12), (4, 11)),
+    ("A ferry", "for each car", "cars", "c", (5, 30), (12, 28)),
 )
 
 
 def _fee_model(rng: Random) -> Draft:
-    who, fee, rate, counted, v, flat, repeated = rng.choice(FEES)
-    fixed, each, n = rng.randint(*flat), rng.randint(*repeated), rng.randint(2, 12)
-    if each == fixed:
-        raise Reject("two different charges")
-    total = fixed + each * n
-    # The solutions of the key and of the six wrong equations below, in that order. Two
-    # equations with one solution count as the same option (16m + 32 = 80 and 32m - 16 = 80).
-    solutions = [
-        Fraction(n),
-        Fraction(total - each, fixed),
-        Fraction(total + fixed, each),
-        Fraction(total + each, fixed),
-        Fraction(total, each + fixed),
-        Fraction(total, each),
-        Fraction(total, each) - fixed,
-    ]
+    taken_off = rng.random() < 0.5
+    if taken_off:
+        who, rate, counted, v, off, repeated = rng.choice(COUPONS)
+        flat = off
+    else:
+        who, fee, rate, counted, v, flat, repeated = rng.choice(FEES)
+    fixed, each, n = rng.randint(*flat), rng.randint(*repeated), rng.randint(3, 12)
+    sign = -1 if taken_off else 1
+    total = sign * fixed + each * n
+    if each == fixed or total <= 0 or total <= fixed:
+        raise Reject("two different amounts and a total above the single one")
+    # The key, then the three others: the same numbers exchanged, turned, or both.
+    others = [(fixed, sign * each), (each, -sign * fixed), (fixed, -sign * each)]
+    solutions = [Fraction(n)] + [Fraction(total - b, a) for a, b in others]
     if len(set(solutions)) < len(solutions):
         raise Reject("two of the equations have the same solution")
 
-    def equation(left: str) -> str:
-        return f"{left} = {total}"
-
     def linear(coefficient: int, constant: int) -> str:
-        return equation(mathwrite.linear(coefficient, constant, v))
+        return f"{mathwrite.linear(coefficient, constant, v)} = {total}"
 
-    mistakes = [
-        (
-            linear(fixed, each),
-            f"Here ${fixed} is charged again and again. It is charged once.",
+    once = (
+        f"A coupon lowers what is paid, so ${fixed} is taken off, not added."
+        if taken_off
+        else "The fee is part of what the customer paid, so it is added, not taken off."
+    )
+    moved = (
+        f"Here ${fixed} is the amount that repeats. It is "
+        f"{'taken off' if taken_off else 'charged'} only once."
+    )
+    options = [
+        Option(
+            c.shown(linear(each, sign * fixed)),
+            "The charge that repeats multiplies the variable, and the other amount stands alone.",
+            True,
         ),
-        (
-            linear(each, -fixed),
-            "The fee is part of what the customer paid, so it is added, not taken off.",
-            "lost-sign",
-        ),
-        (
-            linear(fixed, -each),
-            f"Both charges are misplaced: ${each} repeats and ${fixed} is added once.",
-            "lost-sign",
-        ),
-        (
-            equation(rf"\left({each} + {fixed}\right){v}"),
-            f"This charges both amounts again and again. ${fixed} is paid only once.",
-            "partial-step",
-        ),
-        (
-            equation(f"{each}{v}"),
-            f"The ${fixed} fee was left out. It is part of what was paid.",
-            "partial-step",
-        ),
-        (
-            equation(rf"{each}\left({v} + {fixed}\right)"),
-            f"This charges ${each} on the fee too. The fee is added once, as it is.",
-            "partial-step",
+        Option(c.shown(linear(others[0][0], others[0][1])), moved),
+        Option(c.shown(linear(*others[1])), once, trap="lost-sign"),
+        Option(
+            c.shown(linear(*others[2])),
+            f"{moved} {'The coupon is' if taken_off else 'The fee is'} also given the wrong sign.",
+            trap="lost-sign",
         ),
     ]
+    if taken_off:
+        story = (
+            f"{who} charges ${each} {rate}. One customer used a coupon for ${fixed} off and paid "
+            f"${total} in all."
+        )
+        working = f"Each of the {counted} costs ${each}, and ${fixed} comes off once:"
+    else:
+        story = (
+            f"{who} charges {fee} of ${fixed} plus ${each} {rate}. One customer paid ${total} "
+            "in all."
+        )
+        working = f"The repeating charge is ${each}, and ${fixed} is paid once:"
     return Draft(
         stem=[
-            paragraph(
-                f"{who} charges {fee} of ${fixed} plus ${each} {rate}. One customer paid "
-                f"${total} in all."
-            ),
+            paragraph(story),
             paragraph(rf"Let \({v}\) be the number of {counted}."),
             paragraph("Which equation represents this situation?"),
         ],
-        answer=distract.choices(
-            linear(each, fixed),
-            mistakes,
-            why="The charge that repeats multiplies the variable, and the fee is added once.",
-            show=c.shown,
-            rng=rng,
-        ),
+        answer=Choices(tuple(options)),
         explanation=[
-            paragraph(f"The repeating charge is ${each}, and ${fixed} is paid once:"),
-            math(f"{each}{v} + {fixed} = {total}", display=True),
+            paragraph(working),
+            math(linear(each, sign * fixed), display=True),
         ],
-        identity=f"fee {fixed} {each} {total} {v}",
+        identity=f"fee {fixed} {each} {total} {v} {taken_off}",
     )
 
 
@@ -300,7 +316,11 @@ def _fraction_pair(rng: Random) -> Draft:
                     "Only x in each numerator was multiplied, not the number beside it.",
                     "partial-step",
                 ),
-                (-x, "The size is right and the sign is not.", "lost-sign"),
+                (
+                    -x,
+                    "The x terms were subtracted one way round and the numbers the other way.",
+                    "lost-sign",
+                ),
             ],
         ),
         explanation=steps,
@@ -348,17 +368,17 @@ def _repeated_bracket(rng: Random) -> Draft:
     )
 
 
-# The opening sentence, with the total in it.
+# (the opening sentence with the total in it, the unit)
 PIECES = (
-    "A ribbon {total} inches long is cut into two pieces.",
-    "A board {total} feet long is sawed into two pieces.",
-    "A hose {total} meters long is cut into two pieces.",
-    "A rope {total} yards long is cut into two pieces.",
+    ("A ribbon {total} inches long is cut into two pieces.", "inches"),
+    ("A board {total} feet long is sawed into two pieces.", "feet"),
+    ("A hose {total} meters long is cut into two pieces.", "meters"),
+    ("A rope {total} yards long is cut into two pieces.", "yards"),
 )
 
 
 def _pieces(rng: Random) -> Draft:
-    opening = rng.choice(PIECES)
+    opening, unit = rng.choice(PIECES)
     k, short, extra = rng.randint(2, 4), rng.randint(5, 24), rng.randint(2, 15)
     long = k * short + extra
     total = short + long
@@ -394,7 +414,7 @@ def _pieces(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(
-                f"{opening.format(total=total)} The longer piece is {extra} more than "
+                f"{opening.format(total=total)} The longer piece is {extra} {unit} more than "
                 f"{'twice' if k == 2 else f'{k} times'} as long as the shorter piece."
             ),
             paragraph(f"How long is the {'longer' if longer else 'shorter'} piece?"),
@@ -520,6 +540,107 @@ def _integers(rng: Random) -> Draft:
     )
 
 
+# (the start, the slower traveler, its verb, its range, the faster traveler, its range, the unit of
+# distance, the longest distance that is sensible)
+CHASES = (
+    ("a trailhead", "A hiker", "walks along a path", (2, 4), "a runner", (6, 9), "miles", 12),
+    ("a dock", "A barge", "moves down a canal", (6, 12), "a motorboat", (18, 30), "kilometers", 30),
+    (
+        "a farm",
+        "A tractor",
+        "drives along a road",
+        (12, 20),
+        "a pickup truck",
+        (35, 50),
+        "miles",
+        40,
+    ),
+    ("a depot", "A street sweeper", "drives a route", (8, 12), "a van", (24, 40), "kilometers", 30),
+)
+CHASE_QUESTIONS = {
+    "far": "How far from the start, in {unit}, does the second one catch up with the first?",
+    "soon": "How many minutes after the second one leaves does it catch up with the first?",
+}
+
+
+def _catch_up(rng: Random) -> Draft:
+    start, slow, moves, slows, fast, fasts, unit, farthest = rng.choice(CHASES)
+    s, f = rng.randint(*slows), rng.randint(*fasts)
+    delay = rng.choice((10, 12, 15, 20, 24, 30, 36, 40, 45))
+    head = Fraction(s * delay, 60)
+    hours = head / (f - s)
+    minutes, distance = 60 * hours, f * hours
+    asked = rng.choice(("far", "soon"))
+    key = distance if asked == "far" else minutes
+    if (
+        minutes.denominator != 1
+        or distance.denominator not in (1, 2, 4, 5)
+        or distance > farthest
+        or distance < 1
+    ):
+        raise Reject("a catch-up that can be walked")
+    together = head * f / (f + s)
+    if asked == "far":
+        slips = [
+            (head, f"This is only the head start. The {slow[2:]} keeps moving while it is chased."),
+            (
+                together,
+                "The speeds were added. Both go the same way, so the gap closes by the difference.",
+                "lost-sign",
+            ),
+            (
+                f * s * delay / Fraction(f - s),
+                "The head start is in minutes; the speeds are per hour.",
+            ),
+            (
+                minutes,
+                f"This is the time in minutes. The question asks for the {unit}.",
+                "other-quantity",
+            ),
+        ]
+    else:
+        slips = [
+            (
+                60 * head / f,
+                f"This is the time to reach where the {slow[2:]} was. It has moved on since.",
+                "partial-step",
+            ),
+            (
+                60 * head / (f + s),
+                "The speeds were added. Both go the same way, so the gap closes by the difference.",
+                "lost-sign",
+            ),
+            (minutes + delay, "This counts from when the first one left.", "other-quantity"),
+        ]
+    return Draft(
+        stem=[
+            paragraph(
+                f"{slow} leaves {start} and {moves} at a steady {s} {unit} per hour. "
+                f"{fast[0].upper()}{fast[1:]} leaves the same {start[2:]} {delay} minutes "
+                f"later and follows the same way at a steady {f} {unit} per hour."
+            ),
+            paragraph(CHASE_QUESTIONS[asked].format(unit=unit)),
+        ],
+        answer=c.typed(key, slips),
+        explanation=[
+            paragraph(
+                rf"Let \(t\) be the hours since the second one left. The first has then been "
+                rf"moving for \(t + \frac{{{delay}}}{{60}}\) hours, and both are at one place:"
+            ),
+            math(
+                rf"{f}t = {s}\left(t + \frac{{{delay}}}{{60}}\right)",
+                display=True,
+            ),
+            math(f"t = {mathwrite.number(hours)}", display=True),
+            paragraph(
+                rf"That is {mathwrite.number(minutes)} minutes, after "
+                rf"\({mathwrite.number(distance)}\) {unit}."
+            ),
+        ],
+        identity=f"chase {s} {f} {delay} {asked} {unit}",
+    )
+
+
 def _literal(rng: Random) -> Draft:
     """k(x - a) = bx + d solved for x. Each wrong option turns one sign."""
     a, b = c.nonzero(rng, -7, 7), c.nonzero(rng, -9, 9)
@@ -573,8 +694,8 @@ def _literal(rng: Random) -> Draft:
 
 FAMILIES = {
     "easy": (_two_step, _built, _fee_model),
-    "medium": (_brackets, _fraction_pair, _repeated_bracket, _pieces),
-    "hard": (_shared, _integers, _literal),
+    "medium": (_brackets, _fraction_pair, _repeated_bracket, _pieces, _shared, _integers),
+    "hard": (_literal, _catch_up),
 }
 
 
@@ -745,43 +866,65 @@ def _bracket_count(status: str, rng: Random) -> Draft:
 
 
 def _one_constant(asked: str, rng: Random) -> Draft:
+    """One step before the match, so that k is not a number that stands in the question."""
     a, p = rng.randint(2, 7), c.nonzero(rng, -7, 7)
-    if abs(p) == 1 or abs(p) == a:
+    extra = c.nonzero(rng, -9, 9)
+    if abs(p) == 1 or abs(p) == a or abs(extra) == 1:
         raise Reject("numbers that stay apart")
-    left = f"{a}{_bracket(p)}"
-    whole = mathwrite.linear(a, a * p)
+    bracket = f"{a}{_bracket(p)}"
+    sign = "-" if extra < 0 else "+"
     if asked == "many" and rng.random() < 0.5:  # the constant stands for the number
-        key = a * p
+        key = a * p + extra
+        left = f"{bracket} {sign} {abs(extra)}"
         right = f"{a}x + k"
         slips = [
-            (p, f"The {a} multiplies the number in the bracket too.", "partial-step"),
-            (a + p, "Multiply the two numbers. Adding them is another operation."),
-            (-key, "The size is right and the sign is not.", "lost-sign"),
+            (
+                p + extra,
+                f"The {a} multiplies the number in the bracket too.",
+                "partial-step",
+            ),
+            (a * p, f"The {extra} on the left was dropped.", "partial-step"),
+            (
+                a * p - extra,
+                f"The {abs(extra)} keeps the sign it has on the left side.",
+                "lost-sign",
+            ),
         ]
         why = [
             paragraph("Infinitely many solutions means the two sides are the same:"),
-            math(f"{whole} = {a}x + k", display=True),
+            math(f"{mathwrite.linear(a, key)} = {a}x + k", display=True),
             math(f"k = {key}", display=True),
         ]
     else:  # the constant stands for the coefficient of x
-        q = a * p if asked == "many" else a * p + c.nonzero(rng, -9, 9)
-        if not q or abs(q) == a:
+        if extra + a in (0, 1) or abs(extra) == a:
+            raise Reject("an x term that stays")
+        key = a + extra
+        number = a * p if asked == "many" else a * p + c.nonzero(rng, -9, 9)
+        if not number or abs(number) == abs(key):
             raise Reject("a number on the right")
-        key = a
-        right = f"kx {'-' if q < 0 else '+'} {abs(q)}"
+        left = f"{bracket} {sign} {mathwrite.term(abs(extra), 'x')}"
+        right = f"kx {'-' if number < 0 else '+'} {abs(number)}"
         slips = [
-            (q, "This is the number on the right. k must match the x terms.", "early-match"),
-            (a * p, "This matches k with a number. It must match the x term.", "early-match"),
-            (-a, "The size is right and the sign is not.", "lost-sign"),
+            (
+                a,
+                f"The {mathwrite.term(extra, 'x')} outside the bracket is an x term too.",
+                "partial-step",
+            ),
+            (
+                a - extra,
+                f"The {mathwrite.term(extra, 'x')} keeps its sign on its own side.",
+                "lost-sign",
+            ),
+            (number, "This is the number on the right. k must match the x terms.", "early-match"),
         ]
         why = [
-            paragraph(f"Multiply out the left side: {whole}."),
+            paragraph(f"Multiply out and combine the left side: {mathwrite.linear(key, a * p)}."),
             paragraph(
-                rf"The x terms on both sides must be equal, so \(k = {a}\). "
+                rf"The x terms on both sides must be equal, so \(k = {key}\). "
                 + (
                     "The numbers are equal too, so every x works."
                     if asked == "many"
-                    else f"The numbers {a * p} and {q} differ, so no x works."
+                    else f"The numbers {a * p} and {number} differ, so no x works."
                 )
             ),
         ]
@@ -809,6 +952,7 @@ def _collect_first(asked: str, rng: Random) -> Draft:
         raise Reject("plain numbers")
     left = f"k{_bracket(-p)} {'-' if m < 0 else '+'} {mathwrite.term(abs(m), 'x')}"
     collected = mathwrite.linear(1, m, "k")
+    paren_m = c.paren(m)
     slips = [
         (
             n,
@@ -816,7 +960,11 @@ def _collect_first(asked: str, rng: Random) -> Draft:
             "early-match",
         ),
         (n + m, f"The {mathwrite.term(m, 'x')} changed sides without its sign.", "lost-sign"),
-        (-k, "The size is right and the sign is not.", "lost-sign"),
+        (
+            -k,
+            f"k plus {paren_m} equals {n}: take {paren_m} from {n}, not {n} from {paren_m}.",
+            "lost-sign",
+        ),
     ]
     return Draft(
         stem=[
@@ -901,26 +1049,24 @@ def _two_constants(asked: str, rng: Random) -> Draft:
 
 
 SPECIAL = {
-    "easy": (
-        _given_solution,
-        *(partial(_plain_count, status) for status in ("none", "one", "many")),
-    ),
-    "medium": (
-        *(partial(_bracket_count, status) for status in ("none", "one", "many")),
-        partial(_one_constant, "none"),
-        partial(_one_constant, "many"),
-    ),
+    "easy": (_given_solution,),
+    "medium": (partial(_one_constant, "none"), partial(_one_constant, "many")),
     "hard": tuple(
         partial(family, asked) for family in (_collect_first, _two_constants) for asked in ASKED
     ),
 }
 
 
+TURNS: dict = {}
+STATUSES = ("none", "one", "many")
+COUNTING = {"easy": _plain_count, "medium": _bracket_count}
+
+
 def draw_special(rng: Random, level: str) -> Draft:
-    # The first easy family stands against the three counting ones together.
-    if level == "easy":
-        first = rng.random() < 0.5
-        return c.drawn(SPECIAL["easy"][:1] if first else SPECIAL["easy"][1:], rng)
+    # Half the easy level and three fifths of the medium one count solutions.
+    if level in COUNTING and rng.random() < {"easy": 0.5, "medium": 0.6}[level]:
+        status = c.in_turn(TURNS, level, STATUSES)
+        return c.drawn((partial(COUNTING[level], status),), rng)
     return c.drawn(SPECIAL[level], rng)
 
 
@@ -937,13 +1083,22 @@ def _expression(tex: str, x: Fraction) -> Fraction:
 
 
 def _judge_fee(q: Printed) -> list[str]:
-    _, _, fixed, each, _, total = c.words(
-        q,
-        0,
-        r"(A [a-z ]+) charges (a [a-z ]+) of \$(\d+) plus \$(\d+) (for [a-z ]+)\. "
+    story = q.stem[0]["text"]
+    added = re.fullmatch(
+        r"A [a-z ]+ charges a [a-z ]+ of \$(\d+) plus \$(\d+) for [a-z ]+\. "
         r"One customer paid \$(\d+) in all\.",
+        story,
     )
-    fixed, each, total = int(fixed), int(each), int(total)
+    off = re.fullmatch(
+        r"A [a-z ]+ charges \$(\d+) for [a-z ]+\. One customer used a coupon for \$(\d+) off and "
+        r"paid \$(\d+) in all\.",
+        story,
+    )
+    if added:
+        fixed, each, total = map(int, added.groups())
+    else:
+        each, coupon, total = map(int, off.groups())
+        fixed = -coupon
     (count,) = [n for n in range(1000) if fixed + each * n == total]
     right = []
     for ident, content in q.options:
@@ -954,6 +1109,26 @@ def _judge_fee(q: Printed) -> list[str]:
         if a * (fixed - total) == b * each and a * count + b == 0:
             right.append(ident)
     return right
+
+
+def _solve_chase(q: Printed) -> Fraction:
+    found = c.words(
+        q,
+        0,
+        r"A [a-z ]+ leaves a ([a-z]+) and [a-z ]+ at a steady (\d+) (miles|kilometers) per hour\. "
+        r"A [a-z ]+ leaves the same \1 (\d+) minutes later and follows the same way at a steady "
+        r"(\d+) \3 per hour\.",
+    )
+    _, s, unit, delay, f = found
+    s, f, delay = int(s), int(f), int(delay)
+    # The gap between the two, a linear function of the minutes after the second one leaves.
+    minutes = c.root(lambda m: Fraction(s, 60) * (m + delay) - Fraction(f, 60) * m)
+    asked = c.question(q)
+    if asked == CHASE_QUESTIONS["soon"]:
+        return minutes
+    if asked == CHASE_QUESTIONS["far"].format(unit=unit):
+        return Fraction(f, 60) * minutes
+    raise ValueError(f"unknown question: {asked}")
 
 
 def _solve_shared(q: Printed) -> Fraction:
@@ -975,11 +1150,11 @@ def _solve_pieces(q: Printed) -> Fraction:
     found = c.words(
         q,
         0,
-        r"A [a-z]+ (\d+) [a-z]+ long is [a-z]+ into two pieces\. "
-        r"The longer piece is (\d+) more than (twice|\d+ times) as long as the shorter piece\.",
+        r"A [a-z]+ (\d+) ([a-z]+) long is [a-z]+ into two pieces\. "
+        r"The longer piece is (\d+) \2 more than (twice|\d+ times) as long as the shorter piece\.",
     )
-    total, extra = int(found[0]), int(found[1])
-    times = 2 if found[2] == "twice" else int(found[2].split()[0])
+    total, extra = int(found[0]), int(found[2])
+    times = 2 if found[3] == "twice" else int(found[3].split()[0])
     ((short, long),) = [(s, total - s) for s in range(1, total) if total - s == times * s + extra]
     asked = re.fullmatch(r"How long is the (longer|shorter) piece\?", c.question(q))[1]
     return Fraction(long if asked == "longer" else short)
@@ -1031,6 +1206,8 @@ def solve_solve(q: Printed):
         return _judge_fee(q)
     if found := re.fullmatch(r"What is the value of \\\((x [+-] \d+)\\\)\?", asked):
         return _expression(found[1], c.only([c.solve_one(equations[0])]))
+    if asked == CHASE_QUESTIONS["soon"] or asked.startswith("How far from the start"):
+        return _solve_chase(q)
     if asked.startswith("How long"):
         return _solve_pieces(q)
     if asked == r"What is the value of \(k\)?":

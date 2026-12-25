@@ -69,7 +69,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: '4(x - 2) = 4x - 2'}], feedback: 'The left side is 4x - 8. The x terms match and -8 is not -2, so no value of x works.'}
         - {id: b, correct: false, content: [{type: math-inline, tex: '4(x - 2) = 4x - 8'}], trap: early-match, feedback: 'Both sides are 4x - 8, so every value of x is a solution.'}
-        - {id: c, correct: false, content: [{type: math-inline, tex: '4(x - 2) = 2x - 8'}], trap: early-match, feedback: 'This gives 2x = 0. Zero is a number, so x = 0 is a solution.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '4(x - 2) = 2x - 8'}], feedback: 'This gives 2x = 0. Zero is a number, so x = 0 is a solution.'}
         - {id: d, correct: false, content: [{type: math-inline, tex: '4(x - 2) = -4x + 8'}], trap: lost-sign, feedback: 'The x terms are 4x and -4x, which differ, so one value of x works.'}
     explanation:
       - type: paragraph
@@ -104,8 +104,8 @@ items:
     check: {kind: machine, hook: 'sat_math.m_a_01:s04'}
   - id: sat-m-a-01-s05
     rev: 1
-    difficulty: easy
-    est_seconds: 50
+    difficulty: medium
+    est_seconds: 60
     tags: {lo: [], code: null}
     passage: null
     stem:

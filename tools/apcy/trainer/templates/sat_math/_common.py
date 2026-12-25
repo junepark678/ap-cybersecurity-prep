@@ -28,10 +28,30 @@ def drawn(families: Sequence[Callable], rng: Random) -> Draft:
     family = rng.choice(families)
     for _ in range(500):
         try:
-            return family(rng)
+            draft = family(rng)
         except Reject:
             continue
+        if not prints_key(draft):
+            return draft
     raise Reject(f"{family} gives nothing")
+
+
+def prints_key(draft: Draft) -> bool:
+    """Whether a typed key stands in the question, so that copying a number would answer it."""
+    if not isinstance(draft.answer, Numeric):
+        return False
+    text = " ".join(plain_text([block]) for block in [*(draft.passage or []), *draft.stem])
+    return Fraction(draft.answer.accept) in {
+        Fraction(n) for n in re.findall(r"\d+(?:\.\d+)?", text)
+    }
+
+
+def in_turn(turns: dict, name: str, choices: Sequence):
+    """The next of ``choices``, so that each status or verdict is the key about as often as the
+    others instead of by chance. ``turns`` belongs to a template module, which the build loads
+    afresh for each template."""
+    turns[name] = turns.get(name, -1) + 1
+    return choices[turns[name] % len(choices)]
 
 
 def nonzero(rng: Random, low: int, high: int) -> int:
