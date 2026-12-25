@@ -1,0 +1,163 @@
+// What the simulation counts.
+import { fakeEventLog, fakePrivateStore } from '../fakes';
+import { DAY, foldLearner } from '../model';
+import { findItem } from '../picker';
+import { createSetController } from '../set';
+import type { NewEvent, Program, TrainerIndex } from '../types';
+import { START, between, chance, practise, prng, type Asked, type Learner } from './learner';
+
+const itemsBySkill = (index: TrainerIndex) => new Map(Object.entries(index.pools).map(([skill, pool]) => [skill,
+  pool.flatMap(({ id, d, n }) => n === undefined ? [{ item: id, d }]
+    : Array.from({ length: n }, (_, i) => ({ item: `${id}-${String(i + 1).padStart(3, '0')}`, d })))]));
+
+export function measure(asked: readonly Asked[], index: TrainerIndex) {
+  const pools = itemsBySkill(index);
+  const seen = new Map<string, number>();
+  const counts = {
+    questions: asked.length, sets: new Set(asked.map(a => a.set)).size,
+    twiceInASet: 0,
+    /** Repeats within 30 days, by where an unseen item still was. */
+    repeats: 0, unseenSameLevel: 0, unseenOtherLevel: 0, unseenOtherSkill: 0,
+    tripleInSet: 0, tripleAcrossSets: 0,
+    retriesDue: 0, retriesGiven: 0,
+    stretch: 0
+  };
+  const unseen = (skill: string) => (pools.get(skill) ?? []).filter(entry => !seen.has(entry.item));
+  asked.forEach((now, i) => {
+    const last = seen.get(now.pick.item);
+    if (last !== undefined && now.t - last < 30 * DAY) {
+      counts.repeats++;
+      const here = unseen(now.pick.skill);
+      if (here.some(entry => entry.d === now.d)) counts.unseenSameLevel++;
+      else if (here.length) counts.unseenOtherLevel++;
+      else if ([...pools.keys()].some(skill => unseen(skill).length)) counts.unseenOtherSkill++;
+    }
+    seen.set(now.pick.item, now.t);
+    if (now.pick.why === 'stretch') counts.stretch++;
+
+    const set = asked.slice(Math.max(0, i - now.position), i);
+    if (set.some(a => a.pick.item === now.pick.item)) counts.twiceInASet++;
+    const [a, b] = [asked[i - 2], asked[i - 1]];
+    if (a && a.pick.skill === now.pick.skill && b.pick.skill === now.pick.skill && now.pick.why !== 'retry') {
+      if (a.set === now.set) counts.tripleInSet++; else counts.tripleAcrossSets++;
+    }
+    const missed = set[now.position - 3];
+    if (missed && !missed.ok && !set.some(x => x.pick.why === 'retry' && x.pick.skill === missed.pick.skill)) {
+      counts.retriesDue++;
+      if (now.pick.why === 'retry' && now.pick.skill === missed.pick.skill && now.pick.item !== missed.pick.item) counts.retriesGiven++;
+    }
+  });
+  return counts;
+}
+
+/** Skills of `skills` that were not asked before day `days`. */
+export function missing(asked: readonly Asked[], skills: readonly string[], days: number): string[] {
+  const had = new Set(asked.filter(a => a.day < days).map(a => a.pick.skill));
+  return skills.filter(skill => !had.has(skill));
+}
+
+/** The two SAT programs have 30 skills between them. */
+const isSat = (program: Program) => program === 'sat-math' || program === 'sat-rw';
+
+/** A learner strong in all but four of the 30 SAT skills. `known` gives them three earlier answers in each. */
+export function weakInFour(seed: number, index: TrainerIndex, known: boolean, minutes = 10): { learner: Learner; weak: string[]; others: string[] } {
+  const skills = index.skills.filter(skill => isSat(skill.program)).map(skill => skill.id);
+  const random = prng(seed * 7919);
+  const left = [...skills];
+  const weak = Array.from({ length: 4 }, () => left.splice(Math.floor(random() * left.length), 1)[0]);
+  const ability = (skill: string) => weak.includes(skill) ? 0.25 : 0.9;
+  const history: NewEvent[] = known ? [0, 1, 2].flatMap(round => skills.map((skill, i): NewEvent => ({
+    type: 'evidence', id: (round * 100 + i + 1).toString(16).padStart(32, '0'), attempt: 'sim', question: `q${round}-${i}`,
+    skill, d: 'm', ok: random() < ability(skill)
+  }))) : [];
+  const off = { on: false, exam: null };
+  return {
+    weak, others: left,
+    learner: { seed, ability, learns: 0.005, sets: () => [minutes], programs: { cy: off, bc: off }, history }
+  };
+}
+
+export async function weakRuns(index: TrainerIndex, known: boolean, seeds: number, minutes = 10) {
+  const shares: number[] = [], unasked: number[] = [];
+  for (let seed = 1; seed <= seeds; seed++) {
+    const { learner, weak, others } = weakInFour(seed, index, known, minutes);
+    const asked = await practise(learner, index, 42);
+    const week = asked.filter(a => a.day < 7);
+    shares.push(week.filter(a => weak.includes(a.pick.skill)).length / week.length);
+    unasked.push(missing(asked, others, 42).length);
+  }
+  return {
+    mean: shares.reduce((sum, share) => sum + share, 0) / seeds, lowest: Math.min(...shares),
+    reached: shares.filter(share => share >= 0.35).length, seeds,
+    /** Seeds in which some other skill was not asked in six weeks, and the most skills so left out. */
+    left: unasked.filter(Boolean).length, unasked: Math.max(...unasked)
+  };
+}
+
+function ranks(values: readonly number[]): number[] {
+  return values.map(value => values.filter(other => other < value).length + (values.filter(other => other === value).length + 1) / 2);
+}
+/** Spearman's rank correlation; 0 when either side does not rank anything. */
+export function rankCorrelation(a: readonly number[], b: readonly number[]): number {
+  const centre = (list: number[]) => list.map(value => value - (a.length + 1) / 2);
+  const [x, y] = [centre(ranks(a)), centre(ranks(b))];
+  const dot = (p: number[], q: number[]) => p.reduce((sum, value, i) => sum + value * q[i], 0);
+  const size = Math.sqrt(dot(x, x) * dot(y, y));
+  return size ? dot(x, y) / size : 0;
+}
+
+/**
+ * Placement as the set controller runs it, by a new learner whose groups differ: each group's ability is uniform on
+ * `spread`, each skill within 0.05 of its group, and nothing is learned while it lasts.
+ */
+export async function placement(index: TrainerIndex, program: Program, runs: number, spread: [number, number]) {
+  const skills = index.skills.filter(skill => skill.program === program);
+  const groups = [...new Set(skills.map(skill => skill.group))];
+  let total = 0, most = 0, fewest = Infinity;
+  for (let run = 1; run <= runs; run++) {
+    const random = prng(run * 104_729 + groups.length);
+    const truth = new Map(groups.map(group => [group, between(random, ...spread)]));
+    const abilities = new Map(skills.map(skill => [skill.id, truth.get(skill.group)! + between(random, -0.05, 0.05)]));
+    let now = START, ids = 0;
+    const clock = () => now;
+    const log = fakeEventLog(clock);
+    const controller = createSetController({
+      log, store: fakePrivateStore(clock), index, fold: foldLearner, clock,
+      random: bytes => (run * 1000 + ++ids).toString(16).padStart(bytes * 2, '0')
+    });
+    await controller.start({ mode: 'placement', minutes: 5, program, skills: [] });
+    let count = 0;
+    for (let view = controller.view(); view.phase === 'question'; view = controller.view()) {
+      const ok = random() < chance(abilities.get(view.pick.skill)!, findItem(index, view.pick.skill, view.pick.item)!.d);
+      now += 60_000;
+      await controller.check({ kind: 'choice', given: ok ? 'a' : 'b', ok });
+      count++;
+      await controller.next();
+    }
+    most = Math.max(most, count);
+    fewest = Math.min(fewest, count);
+    const { facts } = foldLearner(log.lines(), index);
+    total += rankCorrelation(groups.map(group => truth.get(group)!),
+      groups.map(group => facts.get(skills.find(skill => skill.group === group)!.id)!.groupRate));
+  }
+  return { program, groups: groups.length, fewest, most, correlation: total / runs };
+}
+
+/**
+ * For comparison, not the picker: the same abilities ranked by the share of medium questions answered right, with the
+ * twelve spread evenly over the groups and at most `cap` each. Shows what so few right-or-wrong answers can carry.
+ */
+export function plainCorrelation(groups: number, questions: number, cap: number, runs: number, spread: [number, number]): number {
+  const random = prng(groups * 31 + questions);
+  let total = 0;
+  for (let run = 0; run < runs; run++) {
+    const truth = Array.from({ length: groups }, () => between(random, ...spread));
+    const asked = truth.map((_, i) => Math.min(cap, Math.floor(questions / groups) + (i < questions % groups ? 1 : 0)));
+    total += rankCorrelation(truth, truth.map((ability, i) => {
+      let right = 0;
+      for (let q = 0; q < asked[i]; q++) if (random() < ability) right++;
+      return asked[i] ? right / asked[i] : 0.5;
+    }));
+  }
+  return total / runs;
+}
