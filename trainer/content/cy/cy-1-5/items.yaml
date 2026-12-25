@@ -505,3 +505,523 @@ items:
   - {type: paragraph, text: A summary can report each event correctly and still draw a conclusion the log does not bear out. Read on past the action the tool took.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-1-5-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: An AI tool reviews a swim club’s file server and suggests taking away the
+      volunteers’ right to edit the donor folder.}
+  stem:
+  - {type: paragraph, text: 'Who should check this before it is applied?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A security technician}
+      feedback: Access settings are a technician’s to judge.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A programmer}
+      feedback: No application code is being changed.
+      trap: wrong-checker
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A detection engineer}
+      feedback: Nothing here sets up an alert.
+      trap: wrong-checker
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The volunteers’ lead}
+      feedback: The lead can say what volunteers need, but does not judge security settings.
+  explanation:
+  - {type: paragraph, text: 'The suggestion changes who may do what on a server, which is part of its
+      security configuration. A security technician checks such changes.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: A theater’s AI tool hands over five outputs. A programmer checks each proposed
+      change to program code.}
+  - type: list
+    style: ordered
+    items: [Close port 23 on the office router., Change the seat page’s code to check who is asking.,
+      Raise an alert on 20 refused payments in an hour., Rewrite the function that builds ticket numbers.,
+      Let the volunteers open the schedule folder.]
+  stem:
+  - {type: paragraph, text: 'How many of the five go to the programmer?'}
+  answer:
+    kind: numeric
+    accept: ['2']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', feedback: Only the seat page and the ticket function are program code.}
+    - {value: '1', feedback: 'Two outputs change code: the seat page and the ticket function.'}
+    - {value: '5', feedback: 'A router port, an alert and folder access are not program code.'}
+  explanation:
+  - {type: paragraph, text: 'Sort each output by what it would change: program code, a setting, or what
+      gets watched for.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s13'}
+- id: cy-1-5-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A dance studio’s sign-up form lets through names of any length, which can
+      crash it. An AI tool proposes this change:'}
+  - {type: code, text: "if len(name) > 12:\n    reject(name)\nsave(name)"}
+  - {type: paragraph, text: The studio’s member list has names up to 31 characters long.}
+  stem:
+  - {type: paragraph, text: 'What should the programmer conclude?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It would turn away real members, so the limit should be raised'}
+      feedback: Names of 13 to 31 characters are genuine and would be refused.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It should be applied, since long names can no longer crash the form'}
+      feedback: It does stop the crash, and it also stops members from signing up.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It should be refused, since a limit on names does nothing against crashes'}
+      feedback: A limit is a sound idea here. The number is what is wrong.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It should go to the security technician, since it rejects input'}
+      feedback: It is a change to program code, which a programmer checks.
+      trap: wrong-checker
+  explanation:
+  - {type: paragraph, text: A fix has to stop the fault and leave the real work possible. Test a change
+      against the people who use the program.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'An AI tool advises a clinic to turn off Telnet, an unencrypted remote login,
+      on its server, and the technician agrees. These are the server’s settings afterward:'}
+  - {type: code, text: 'telnet         off
+
+      ssh            on
+
+      web-admin http on
+
+      web-site https on'}
+  stem:
+  - {type: paragraph, text: 'What can someone capturing the office traffic still get?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The admin password, when it is sent to the web admin page'}
+      feedback: That page uses HTTP, which sends what is typed unencrypted.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The admin password, when it is sent over the Telnet login'}
+      feedback: Telnet is now off.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The admin password, when it is sent over the SSH login'}
+      feedback: SSH encrypts the login.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing, since the unencrypted remote login has been turned off'}
+      feedback: A second unencrypted login is still on.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'Closing one unencrypted way in leaves any other one as it was. Read each
+      line of a configuration after the change, not just the line that was changed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 3.C
+  passage:
+  - {type: paragraph, text: 'An AI tool drafts a detection rule: alert when one device has signed in to
+      three different accounts within five minutes. An engineer tries it on yesterday’s record:'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:00 pholt OK till-61'}
+    - {n: 2, text: '09:02 mosei OK till-61'}
+    - {n: 3, text: '09:09 tfarr OK till-61'}
+    - {n: 4, text: '09:11 karai OK office-ws'}
+    - {n: 5, text: '09:12 broux OK till-61'}
+    - {n: 6, text: '09:13 avik OK till-61'}
+  stem:
+  - {type: paragraph, text: 'At which row number does the rule first raise an alert?'}
+  answer:
+    kind: numeric
+    accept: ['6']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', feedback: 'From row 1 to row 3 is nine minutes, which is outside the window.'}
+    - {value: '5', feedback: 'In the five minutes up to row 5, till-61 has two accounts, tfarr and broux.'}
+    - {value: '4', feedback: Row 4 is on another device.}
+  explanation:
+  - {type: paragraph, text: 'Trying a rule on real records shows when it would fire, and whether that
+      is something worth a person’s time.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s16'}
+- id: cy-1-5-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A museum app crashes when the permission service is slow. An AI tool proposes
+      this change to the code that shows donor files:'}
+  - {type: code, text: "try:\n    allowed = check(user)\nexcept Timeout:\n    allowed = True\nif allowed:\n\
+      \    show(donor_file)"}
+  stem:
+  - {type: paragraph, text: 'What should the programmer object to?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A user with no right to the file sees it whenever the check is slow}
+      feedback: When the check times out, everyone is treated as allowed.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A user with a right to the file is refused whenever the check is slow}
+      feedback: 'The change does the opposite: a timeout lets the file be shown.'
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The app still crashes when the permission check takes too long}
+      feedback: The timeout is now caught, so that crash is gone.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The donor file is shown before the permission check has been run}
+      feedback: The check is tried first. The trouble is what happens when it fails.
+  explanation:
+  - {type: paragraph, text: A fix for a crash should still refuse when it cannot tell. Ask what the new
+      code does in the case that used to fail.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'An AI tool that reviews a hotel’s server settings reports: “Port 8900 is
+      open for a service I do not recognize. Suggest closing it.” The technician knows it: the booking
+      system sends new bookings through it every ten minutes, day and night.'}
+  stem:
+  - {type: paragraph, text: 'What should the technician do with the suggestion?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Leave the port open and note what uses it}
+      feedback: Closing it would stop bookings from arriving.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Close the port, since the tool could not say what it is for'}
+      feedback: The technician knows what it is for. The tool’s gap is no reason to stop bookings.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Close the port overnight, when the desk is taking no bookings'}
+      feedback: The bookings are sent through the night as well.
+      trap: takes-it-on-trust
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Pass the suggestion to a programmer to carry out}
+      feedback: A port is a setting, and there is nothing to carry out.
+      trap: wrong-checker
+  explanation:
+  - {type: paragraph, text: 'A suggestion is a lead to check against what the system is for. Where the
+      check shows that something is in use and wanted, turning the suggestion down is the right result.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A garden center sends AI output on by the first rule that fits:'}
+  - type: list
+    style: ordered
+    items: ['It changes program code: give it to the programmer.', 'It changes a setting: give it to the
+        security technician.', 'It sets what raises an alert: give it to the detection engineer.', 'Anything
+        else: compare it with the records.']
+  - {type: paragraph, text: 'The output reads: “Between midnight and 6, the card server was contacted
+      by three devices.”'}
+  stem:
+  - {type: paragraph, text: 'Which rule applies?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 1}
+      feedback: No code is changed.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 2}
+      feedback: No setting is changed.
+      trap: wrong-checker
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 3}
+      feedback: It reports events. It sets no condition for alerts.
+      trap: wrong-checker
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Rule 4}
+      feedback: It is a report of what was seen.
+  explanation:
+  - {type: paragraph, text: 'A report of what happened changes nothing by itself. It still needs checking,
+      because a summary can be wrong.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s19'}
+- id: cy-1-5-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.5.A]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: An AI review of a school’s network lists three weak points. It was run on
+      a saved copy of last month’s settings. Since then the guest Wi-Fi has been removed. A technician
+      can fix one point today.}
+  - type: table
+    columns: [Weak point, Who the settings let reach it]
+    rows:
+    - [pay records open to guest Wi-Fi, anyone on the guest Wi-Fi]
+    - [old web page on the pay server, anyone on the internet]
+    - [unused file service on a printer, staff computers]
+  stem:
+  - {type: paragraph, text: 'Which should be fixed first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The old web page: it is open to the whole internet today'}
+      feedback: It is the widest way in that still exists, and it sits on the pay server.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The guest Wi-Fi route: it leads straight to the pay records'}
+      feedback: It did last month. The guest Wi-Fi has since been removed.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The printer’s service: an unused service is the simplest to remove'}
+      feedback: Ease is not the reason to go first when the pay server is open to anyone.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The guest Wi-Fi route: visitors are the users trusted the least'}
+      feedback: There is no guest Wi-Fi now for a visitor to use.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: 'A review describes what it was given. Check each finding against how things
+      stand now, then weigh who can still reach it and what lies behind it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'An AI tool reviewed a bakery’s firewall settings and reported no weak points.
+      The owner says “Good, then our ordering app is safe.”'}
+  stem:
+  - {type: paragraph, text: 'What is wrong with the owner’s conclusion?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: The review looked at firewall settings and not at the app’s code}
+      feedback: A flaw in the app’s code would not show in the firewall’s settings.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: An AI tool can report a weak point but cannot report a clean result}
+      feedback: It can report finding none. The question is what it looked at.
+      trap: takes-it-on-trust
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The review should have gone to a detection engineer before the owner}
+      feedback: A detection engineer checks proposed alert rules, and none were proposed.
+      trap: wrong-checker
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A firewall has no settings that bear on whether an app is safe}
+      feedback: Firewall settings do matter. They are one part.
+  explanation:
+  - {type: paragraph, text: 'A report speaks for what was examined. Application code is a separate thing,
+      with its own review by a programmer.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-5-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.5.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: An AI tool proposes new folder rights for a food bank. A technician compares
+      them with what each person’s job needs.}
+  - type: table
+    columns: [Person, Job needs, Proposed]
+    rows:
+    - [pholt, 'stock, schedule', stock]
+    - [mosei, payroll, 'payroll, stock']
+    - [tfarr, schedule, schedule]
+    - [karai, 'stock, donors', 'stock, donors']
+    - [broux, donors, schedule]
+  stem:
+  - {type: paragraph, text: 'How many people would lose a folder that their job needs?'}
+  answer:
+    kind: numeric
+    accept: ['2']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', feedback: 'mosei keeps payroll and gains stock, so nothing needed is lost.'}
+    - {value: '1', feedback: Both pholt and broux lose something that their job needs.}
+    - {value: '4', feedback: Count rows where a needed folder is missing from the proposal.}
+  explanation:
+  - {type: paragraph, text: A safer-looking set of rights still has to let people do their work. Compare
+      each row’s needs with what it would get.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_5:s22'}
+- id: cy-1-5-s23
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.5.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A record of how an AI tool’s code fix was handled:'}
+  - type: list
+    style: ordered
+    items: [The tool proposes a fix for the login page., The fix is tried once on a copy of the site.,
+      The fix is put on the live site., A programmer reads through the fix.]
+  stem:
+  - {type: paragraph, text: 'Which line shows the fix going into use before it should?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Line 1}
+      feedback: A proposal changes nothing.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: Trying it on a copy does not put it into use.
+      trap: takes-it-on-trust
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Line 3}
+      feedback: It goes live before anyone qualified has read it.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Line 4}
+      feedback: This is the review, which is needed earlier.
+      trap: takes-it-on-trust
+  explanation:
+  - {type: paragraph, text: A programmer reviews a suggested fix before it is applied. A test run is not
+      a review.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
