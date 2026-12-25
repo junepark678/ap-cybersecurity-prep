@@ -9,35 +9,38 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: A dental receptionist has thirty appointment reminders to send and wants a public chatbot to help with the wording. The practice has no agreement about what the chatbot keeps.}
+  - {type: paragraph, text: A dental receptionist is about to paste this draft for one patient into a public chatbot to smooth the wording. The practice has no agreement on what the chatbot keeps.}
+  - type: list
+    style: ordered
+    items: ['Hello, we look forward to seeing you next week.', Please take your blood thinner as usual before the extraction., Our front door has moved to Mill Lane., We take card payments at the desk.]
   stem:
-  - {type: paragraph, text: 'Which request is safe to type?'}
+  - {type: paragraph, text: 'Which line should come out before the draft is pasted?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: “Write a reminder with blanks for the name and time.”}
-      feedback: It gets help with the wording without giving the tool anything about a real patient.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: “Here is today’s list. Write a reminder to each person on it.”}
-      feedback: The list puts names and appointments into a tool that may keep them and train on them.
+      - {type: paragraph, text: Line 1}
+      feedback: A greeting with no name or detail tells the tool nothing about anyone.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: It puts a patient’s medicine and treatment into a tool that may keep them and train on them.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: “Improve this letter. I removed the name but left the treatment and birth date.”}
-      feedback: Taking off a name leaves private details that may still point to one person.
+      - {type: paragraph, text: Line 3}
+      feedback: A change of entrance is public information.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: '“Shorten this reminder, which names the patient and the treatment booked.”'}
-      feedback: A named patient’s treatment is private health information.
+      - {type: paragraph, text: Line 4}
+      feedback: How the practice takes payment is no secret.
   explanation:
-  - {type: paragraph, text: What goes into some chatbots can be used for further training and drawn out later. Ask for a template and fill in the real details yourself.}
+  - {type: paragraph, text: What goes into some chatbots can be used for further training and drawn out later. Get help with the general wording and add the patient’s own details yourself.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s02
@@ -48,42 +51,38 @@ items:
     lo: [1.4.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A pharmacy’s email addresses end in @thistledown.test. This message arrives:'}
-  - type: message
-    headers:
-    - {name: From, value: Anders Vik <avik@thistledovvn.test>}
-    - {name: Subject, value: Wholesaler bank details}
-    body:
-    - {type: paragraph, text: 'Morning! The wholesaler has changed banks. Could you update the account before today’s payment run? Thanks a million, as ever.'}
-  - {type: paragraph, text: 'A colleague says, “That’s Anders all right. It’s perfectly written, and Anders always signs off like that.”'}
+  - {type: paragraph, text: Four emails reach a pharmacy whose addresses end in @thistledown.test. Each is fluent and signed off in the sender’s usual way.}
+  - type: list
+    style: ordered
+    items: ['avik@thistledown.test: Can we swap Friday’s late shift?', 'pholt@thistledown.test: The fridge log is due today.', 'avik@thistledovvn.test: Please update the wholesaler’s bank details.', 'nhaddad@thistledown.test: The courier comes early tomorrow.']
   stem:
-  - {type: paragraph, text: 'Which reply to the colleague is best?'}
+  - {type: paragraph, text: 'Which one was most likely written by an impostor?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: “Agreed. Scam mail still gives itself away with awkward wording.”}
-      feedback: Generative AI writes fluent text, so the old clue of clumsy wording is largely gone.
+      - {type: paragraph, text: Message 1}
+      feedback: It comes from the pharmacy’s own domain and asks for an ordinary favor.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: “Agreed. A stranger could not know how Anders likes to sign off.”}
-      feedback: Writing habits can be picked up from earlier mail or public posts and then imitated.
+      - {type: paragraph, text: Message 2}
+      feedback: The address is right and the note is routine.
     - id: c
       correct: true
       content:
-      - {type: paragraph, text: “AI can fake both. Let’s phone Anders on the number we have.”}
-      feedback: Neither polish nor a familiar sign-off shows who wrote a message. A call on a known number checks that separately.
+      - {type: paragraph, text: Message 3}
+      feedback: The domain has two letters v where the pharmacy’s has a w, and it asks for payments to move. Fluent writing and a familiar sign-off prove nothing.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: “Let’s reply to the email and ask Anders whether this is real.”}
-      feedback: The reply would go to whoever sent the message. Confirmation has to travel another way.
+      - {type: paragraph, text: Message 4}
+      feedback: The address matches and nothing is asked for.
   explanation:
-  - {type: paragraph, text: 'The message reads well and sounds familiar, and the domain is still wrong: two letters v stand where a w belongs. Check a request for money through contact details you already trust.'}
+  - {type: paragraph, text: 'Generative AI writes clean, familiar-sounding mail, so polish no longer tells real from fake. Read the address letter by letter, and confirm a change to payment details through a contact you already trust.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s03
@@ -92,11 +91,18 @@ items:
   est_seconds: 65
   tags:
     lo: [1.4.A]
-    code: 2.A
+    code: 1.B
   passage:
-  - {type: paragraph, text: A cinema’s website chatbot can read the staff booking notes so it can answer questions about events. The notes include customers’ phone numbers. The manager fears someone could write prompts that draw them out.}
+  - {type: paragraph, text: A cinema’s website chatbot answers visitors’ questions. The manager checks what it can read and what its instructions tell it to withhold.}
+  - type: table
+    columns: [Data, Can read it, Told to withhold]
+    rows:
+    - [customer phones, 'yes', 'yes']
+    - [staff addresses, 'no', 'no']
+    - [card numbers, 'no', 'yes']
+    - [safe code, 'no', 'no']
   stem:
-  - {type: paragraph, text: 'Which change best removes that risk?'}
+  - {type: paragraph, text: 'Which of these could a visitor’s cleverly worded prompt draw out?'}
   answer:
     kind: choice
     order: shuffle
@@ -104,25 +110,25 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Instruct the chatbot not to reveal phone numbers to anyone}
-      feedback: An instruction helps, but a cleverly worded prompt may get round it while the numbers are still within reach.
+      - {type: paragraph, text: Staff home addresses}
+      feedback: No instruction covers them, but the chatbot cannot read them, so no prompt can bring them out.
     - id: b
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Require a second sign-in factor for staff who edit the notes}
-      feedback: This protects staff accounts. A visitor questioning the chatbot never signs in as staff.
+      - {type: paragraph, text: Customers’ phone numbers}
+      feedback: 'The chatbot can read them, and an instruction is a weak barrier: a prompt may be worded to get round it.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Read through the chatbot’s conversations at the end of each day}
-      feedback: A daily check finds a leak after the numbers have already gone.
+      - {type: paragraph, text: Customers’ card numbers}
+      feedback: It is told to withhold them, yet what protects them is that it cannot read them.
     - id: d
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: Keep the phone numbers out of what the chatbot can read}
-      feedback: A chatbot cannot repeat data it was never given, however a prompt is worded.
+      - {type: paragraph, text: The code for the safe}
+      feedback: With nothing to read, there is nothing to repeat.
   explanation:
-  - {type: paragraph, text: Prompts can be written to coax confidential data out of a language model. Limiting what the model can reach works whatever the prompt says.}
+  - {type: paragraph, text: 'A prompt can draw out what the model can reach. An instruction helps against casual requests, while keeping data out of reach protects it however the prompt is worded.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s04
@@ -133,7 +139,7 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A sailing club’s treasurer gets a video call from the chair, who asks for money to go to a new account today. Face and voice match. In spring the two agreed a secret word, and the secretary later printed it in the members’ handbook so nobody would forget it.'}
+  - {type: paragraph, text: 'A sailing club’s treasurer gets a video call from the chair, who asks for money to go to a new account today. Face and voice match. The chair’s phone was stolen on Monday and is still missing. In spring the two agreed a secret word and wrote it nowhere.'}
   stem:
   - {type: paragraph, text: 'What should the treasurer rely on to check who is calling?'}
   answer:
@@ -143,24 +149,24 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'The secret word, asked for before any money is sent'}
-      feedback: An agreed word works while just the two of them know it. Once printed in a handbook, any reader can say it.
+      - {type: paragraph, text: A call back to the number saved for the chair}
+      feedback: That number rings the missing phone, so whoever has it may answer.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A question about last week’s race results, which the chair knows'}
-      feedback: Results are widely shared, and AI tools can gather public facts about a person quickly.
+      - {type: paragraph, text: A question about last week’s race results}
+      feedback: Results are public, and AI tools gather public facts quickly.
     - id: c
       correct: true
       content:
-      - {type: paragraph, text: A call back to the number saved for the chair before today}
-      feedback: It reaches the chair by a route the caller did not choose, and it relies on nothing that may have leaked.
+      - {type: paragraph, text: 'The secret word, asked for before any money is sent'}
+      feedback: The two of them alone know it, and it cannot be read off the missing phone.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A request that the chair turn their head and wave on camera}
+      - {type: paragraph, text: A request that the chair turn their head and wave}
       feedback: A generated face may manage simple movements, and watching the same call harder still trusts that call.
   explanation:
-  - {type: paragraph, text: 'A matching face and voice can be generated. A shared word helps only while it stays secret, so here the independent check is a call the treasurer places.'}
+  - {type: paragraph, text: 'A matching face and voice can be generated. A call back is often a good check, but here the saved number leads to a stolen phone, while a word kept in two heads is still secret.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

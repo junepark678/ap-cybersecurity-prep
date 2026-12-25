@@ -11,7 +11,7 @@ items:
   passage:
   - {type: paragraph, text: An AI tool examining a college’s timetable app reports a flaw that lets one student change another’s classes. It also writes a code change that it says will close the flaw.}
   stem:
-  - {type: paragraph, text: 'What should happen before the change is used?'}
+  - {type: paragraph, text: 'Who should review that change before it is applied?'}
   answer:
     kind: choice
     order: shuffle
@@ -19,25 +19,25 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'The tool applies it at once, since the flaw is serious'}
-      feedback: A serious flaw does not make the fix right. It could miss the problem or break something else.
+      - {type: paragraph, text: A security technician}
+      feedback: A technician reviews suggested device settings. This is a change to program code.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: A programmer reads and tests the proposed code}
-      feedback: A knowledgeable programmer reviews each fix an AI tool suggests for application code before it is applied.
+      - {type: paragraph, text: A programmer}
+      feedback: Application code needs someone who can read it and test what it does.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A detection engineer writes a rule to watch for misuse}
-      feedback: A rule may help spot misuse, but it does not tell anyone whether the code change is safe.
+      - {type: paragraph, text: A detection engineer}
+      feedback: That role reviews suggested detection rules, not application fixes.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The registrar approves it as the person who owns the app}
-      feedback: The registrar can say what the app should do, but judging code takes someone who can read it.
+      - {type: paragraph, text: The registrar who owns the app}
+      feedback: The registrar can say what the app should do, but judging code takes someone who reads it.
   explanation:
-  - {type: paragraph, text: 'An AI tool can both find a flaw and draft a repair. The draft still needs a person with the matching skill, and for application code that is a programmer.'}
+  - {type: paragraph, text: 'An AI tool can find a flaw and draft a repair. The draft still needs a person with the matching skill, and for application code that is a programmer.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s02
@@ -48,7 +48,7 @@ items:
     lo: [1.5.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'An AI tool looked over a youth club’s file server and suggested three firewall changes. Coaches on the sports hall network, 10.61.20.0/24, save training plans to the server daily. The office network is 10.61.10.0/24.'}
+  - {type: paragraph, text: 'An AI tool looked over a youth club’s file server and suggested three firewall changes. Coaches on the sports hall network, 10.61.20.0/24, save training plans to a shared folder on the server daily. The office network is 10.61.10.0/24.'}
   - type: list
     style: ordered
     items: [Block unencrypted remote login (Telnet) from every address, Allow file sharing from 10.61.10.0/24 and block it from elsewhere, 'Turn off unencrypted HTTP on the server’s web page, leaving HTTPS on']
@@ -90,9 +90,16 @@ items:
     lo: [1.5.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: A clinic is deciding when its AI monitoring tool may cut a device off the network by itself instead of just alerting the one member of staff on call.}
+  - {type: paragraph, text: 'An AI monitoring tool at a clinic sees one sign on four devices: patient files going to an unknown address. The clinic is choosing which of them the tool may cut off without asking anyone.'}
+  - type: table
+    columns: [Device, Needed this morning for]
+    rows:
+    - [lobby kiosk, patient check-in]
+    - [medicine cabinet, the ward round]
+    - [spare laptop, nothing this week]
+    - [front desk PC, phone bookings]
   stem:
-  - {type: paragraph, text: 'Which finding is the strongest case for cutting the device off automatically?'}
+  - {type: paragraph, text: 'Which is the safest to let it cut off by itself?'}
   answer:
     kind: choice
     order: shuffle
@@ -100,25 +107,25 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: A doctor’s laptop signs in from another town on a weekday afternoon}
-      feedback: Doctors travel. This is worth a question, but cutting off the laptop could stop real work over an innocent trip.
+      - {type: paragraph, text: The lobby kiosk}
+      feedback: It looks minor, but check-in depends on it this morning.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The medicine cabinet’s controller contacts an unknown address once}
-      feedback: It deserves a prompt look, but cutting it off could keep nurses from medicines on the strength of one contact.
+      - {type: paragraph, text: The medicine cabinet}
+      feedback: A wrong block would keep nurses from medicines.
     - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: A nurse’s computer opens more records than usual in a busy flu week}
-      feedback: A busy week explains more records. Blocking the computer would interrupt care on weak evidence.
-    - id: d
       correct: true
       content:
-      - {type: paragraph, text: 'At 03:00 the unused lobby kiosk is sending patient files outside'}
-      feedback: Data is leaving now, nobody is using the device, and losing a lobby kiosk for a while costs little.
+      - {type: paragraph, text: The spare laptop}
+      feedback: The sign is as strong as on the others and nothing depends on this machine, so a wrong block costs almost nothing.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The front desk PC}
+      feedback: A wrong block would stop bookings in the middle of the morning.
   explanation:
-  - {type: paragraph, text: 'An automatic response fits where the evidence is strong, delay does harm and a wrong block costs little. Doubtful cases go to a person as alerts.'}
+  - {type: paragraph, text: 'An automatic response fits where the evidence is strong and a wrong block costs little. Where work depends on a device, a person on call should weigh the harm and act quickly.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s04

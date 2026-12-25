@@ -76,7 +76,7 @@ items:
     - id: c
       correct: true
       content:
-      - {type: paragraph, text: 'Lateral movement, as it reaches an account with wider rights'}
+      - {type: paragraph, text: 'Lateral movement, because it reaches an account with wider rights'}
       feedback: The intruder pivots from the clerk to an account that holds more permissions, which is what this phase is for.
     - id: d
       correct: false
@@ -96,56 +96,59 @@ items:
     lo: [2.1.F]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'An estate agent’s office is writing up its security controls for an insurer. Beside each one, a new hire has written its type and then its function.'}
+  - {type: paragraph, text: A real estate office lists its security controls for an insurer. A new hire has labeled each one with a type and a function.}
+  - type: list
+    style: ordered
+    items: ['Monthly check of who holds door badges: technical, detective', 'Camera over the front entrance: physical, preventative', 'Fix installed for a flaw found in the router: technical, corrective', 'Encryption on the office laptops: managerial, preventative']
   stem:
   - {type: paragraph, text: 'Which entry is labeled correctly?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'A monthly check of who holds door badges: technical, detective'}
+      - {type: paragraph, text: Entry 1}
       feedback: The check may uncover a problem, but a scheduled access review is a procedure, which makes it managerial.
       trap: type-for-function
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A camera covering the front entrance: physical, preventative'}
+      - {type: paragraph, text: Entry 2}
       feedback: It is physical, but the course files cameras as detective. Being seen may put someone off without stopping them.
       trap: type-for-function
     - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'Encrypting the files on the office laptops: managerial, preventative'}
-      feedback: Encryption does prevent reading, but it is technical. A written rule requiring it would be the managerial control.
-      trap: type-for-function
-    - id: d
       correct: true
       content:
-      - {type: paragraph, text: 'Patching a known flaw in the office router: technical, corrective'}
-      feedback: The fix is made to a digital system, and the course counts patching a known weakness as corrective.
+      - {type: paragraph, text: Entry 3}
+      feedback: The fix is made to a digital system and repairs a weakness already found. The course files patching as corrective.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 4}
+      feedback: Encryption does prevent reading, but it is technical. A written rule requiring it would be the managerial control.
+      trap: type-for-function
   explanation:
   - {type: paragraph, text: 'Type says what the control is: a physical thing, a digital measure or a rule or procedure. Function says whether it prevents, detects or corrects.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s04
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [2.1.D]
     code: 1.C
   passage:
-  - {type: paragraph, text: A campaign group has said it wants to embarrass an arts festival. The festival compares two flaws.}
+  - {type: paragraph, text: 'A crew that lives by fraud, and has skilled members, has picked an arts festival. The festival compares two flaws.'}
   - type: table
-    columns: [Flaw in, Skill to exploit, What it exposes]
+    columns: [Flaw in, To exploit it, Lets them change]
     rows:
-    - [public program page, low; steps posted online, event listings]
-    - [payroll server, high; no known method, staff bank details]
+    - [program page, 'easy, steps online', event listings]
+    - [payroll server, 'hard, no guide', bank details]
   stem:
-  - {type: paragraph, text: 'Which flaw is this group more likely to exploit, and why?'}
+  - {type: paragraph, text: 'Which flaw is the crew likelier to exploit, and why?'}
   answer:
     kind: choice
     order: shuffle
@@ -153,24 +156,24 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The program page: the attack is easy and the public would see it'}
-      feedback: A documented, low-skill attack on a page that visitors read gives a motivated group what it wants.
+      - {type: paragraph, text: 'Payroll server: changed bank details would pay them'}
+      feedback: The crew wants money and has the skill, so what this target is worth to them decides.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The payroll server: bank details are worth far more than listings'}
-      feedback: Money value bears on how bad a loss would be. This group is after embarrassment, and here it has no known method.
+      - {type: paragraph, text: 'Program page: the steps for it are posted online'}
+      feedback: Ease matters for likelihood, but changing a listing gains this crew nothing.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The payroll server: a harder attack draws more capable attackers'}
-      feedback: Needing more skill shrinks the number who can carry it out, which lowers the likelihood.
+      - {type: paragraph, text: 'Program page: more of the public would see it'}
+      feedback: Being seen suits someone out to embarrass. This crew wants money.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The program page: losing the listings would disrupt ticket sales'}
-      feedback: That is about how bad the harm would be. Likelihood turns on the ease of the attack and what this group wants.
+      - {type: paragraph, text: 'Payroll server: harder flaws draw more attackers'}
+      feedback: Needing more skill shrinks the number who can do it. Difficulty is not what attracts this crew.
   explanation:
-  - {type: paragraph, text: Likelihood rises with what the target is worth to the attacker and falls with the skill needed. How severe a payroll breach would be is rated separately.}
+  - {type: paragraph, text: 'Likelihood rises with what the target is worth to the attacker and with their skill and motivation, and falls with the skill needed. A skilled crew can manage the harder flaw, and it is the one that pays.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

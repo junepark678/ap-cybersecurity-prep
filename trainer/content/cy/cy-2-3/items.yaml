@@ -49,11 +49,9 @@ items:
     code: 2.A
   passage:
   - {type: paragraph, text: A school’s workstation security policy has two tiers.}
-  - type: table
-    columns: [Tier, Rules]
-    rows:
-    - [Health records, 'lock screen on leaving, clear the desk, privacy filter, UPS']
-    - [Public information, 'lock screen on leaving, surge protector']
+  - type: list
+    style: unordered
+    items: ['Health records: lock the screen on leaving, clear the desk, use a privacy filter, run on a UPS', 'Public information: lock the screen on leaving, use a surge protector']
   stem:
   - {type: paragraph, text: 'An inspection notes four things. Which one breaks the policy?'}
   answer:
@@ -68,7 +66,7 @@ items:
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'The nurse’s computer, used for health records, has a surge strip'}
+      - {type: paragraph, text: 'The nurse’s computer, for health records, has a surge strip and nothing else'}
       feedback: That tier requires a UPS. A surge strip guards against spikes but supplies no power in a cut.
     - id: c
       correct: false

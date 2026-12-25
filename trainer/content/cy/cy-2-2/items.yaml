@@ -89,7 +89,7 @@ items:
   passage:
   - {type: paragraph, text: 'At a physical therapy practice, a small plug that nobody recognizes is found between the front desk keyboard and its computer. An anti-malware scan of the computer finds nothing.'}
   stem:
-  - {type: paragraph, text: 'What should the manager conclude?'}
+  - {type: paragraph, text: 'Which passwords has the plug most clearly put at risk?'}
   answer:
     kind: choice
     order: shuffle
@@ -97,25 +97,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Passwords typed there since it was fitted may be known to someone else}
-      feedback: A keylogger records keystrokes, passwords included, and they need changing.
+      - {type: paragraph, text: Passwords typed at that desk in recent weeks}
+      feedback: A plug between keyboard and computer can record each key, so what was typed there while it was fitted may be known.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing was taken, since the scan of the computer came back clean'}
-      feedback: A device on the cable need not put any software on the computer, so a scan can find nothing.
+      - {type: paragraph, text: Passwords saved long ago in that computer’s browser}
+      feedback: A saved password is filled in by the browser, so it does not pass along the keyboard cable.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Unplugging it ends the harm, as the device is now in the manager’s hands'}
-      feedback: Removing it stops further recording, but what it captured may already have been sent or collected.
+      - {type: paragraph, text: Passwords that staff use on their computers at home}
+      feedback: Nothing links the plug to keys pressed anywhere else.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The main loss is availability, since the keyboard connection was changed'}
-      feedback: The keyboard kept working. What suffered is the secrecy of what was typed.
+      - {type: paragraph, text: Passwords that a deeper scan shows were copied}
+      feedback: A hardware recorder need not put software on the computer, so a scan may find nothing at all.
   explanation:
-  - {type: paragraph, text: 'Hands on a port are enough to add a keylogger. Assume what passed through it is exposed, and change those passwords from another device.'}
+  - {type: paragraph, text: 'Hands on a port are enough to add a keylogger. Assume what was typed through it is known, and change those passwords from another device.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s04
@@ -126,7 +126,7 @@ items:
     lo: [2.2.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A cheap tablet showing the drink list sits unwatched in a brewery’s public tasting room. It holds nothing private. It is on the staff network, so someone who took it over could try to reach the office computers, which ask for their own passwords.'}
+  - {type: paragraph, text: 'A cheap tablet showing the drink list sits unwatched in a brewery’s public tasting room. It holds nothing private. It is on the staff network, so someone who took it over could try to reach the computers in the locked office, which ask for their own passwords.'}
   stem:
   - {type: paragraph, text: 'Which rating fits under the course’s three levels of physical risk?'}
   answer:

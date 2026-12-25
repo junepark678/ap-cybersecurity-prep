@@ -4,14 +4,16 @@ rev: 1
 title: Cyber Foundations
 minutes: 5
 key_idea:
-- {type: paragraph, text: Most questions here ask you to label something. Find the one fact that defines the label.}
-- {type: paragraph, text: 'Tactic: which words do the persuading? Urgency needs a deadline, scarcity a short supply, consensus what others are doing.'}
-- {type: paragraph, text: 'Phase: what is the step for? Persistence keeps a way back. Lateral movement gains wider permissions.'}
-- {type: paragraph, text: 'Control: answer two separate questions. Type: physical, technical or managerial. Function: preventative, detective or corrective.'}
-- {type: paragraph, text: 'Adversary: motive and access. Risk: likelihood and severity, rated separately.'}
+- {type: paragraph, text: Most questions here ask for a label. Find the one fact that defines it.}
+- {type: paragraph, text: 'Tactic: which words persuade? Urgency needs a deadline, scarcity a short supply, consensus what others do, pretexting an invented reason.'}
+- {type: paragraph, text: 'Phase: what is the step for? A foothold, a way back (persistence), wider permissions (lateral movement), the goal itself, or hiding the traces.'}
+- {type: paragraph, text: 'Adversary: skill, motive and access. Someone given access for work is an insider.'}
+- {type: paragraph, text: 'Risk: rate likelihood and severity separately. Then avoid, transfer, mitigate or accept.'}
+- {type: paragraph, text: 'Control type: physical, technical or managerial. Function: preventative, detective or corrective. The course files cameras as detective, patching and intrusion prevention as corrective.'}
+- {type: paragraph, text: 'Layers: when one control fails, another can still limit the harm.'}
 worked:
 - prompt:
-  - {type: paragraph, text: 'A caller tells a garden club member, “The rest of the committee have sent me their home addresses for the new list. Yours is the one missing.” Which tactic is it: urgency, consensus, familiarity or authority?'}
+  - {type: paragraph, text: 'A caller tells a garden club committee member, “The rest of the committee have sent me their home addresses for the new list. Yours is the one missing.” Which tactic is it: urgency, consensus, familiarity or authority?'}
   steps:
   - do:
     - {type: paragraph, text: 'Underline what does the pushing: the rest of the committee have already sent theirs.'}
@@ -36,7 +38,7 @@ worked:
   answer:
   - {type: paragraph, text: Physical and corrective}
 traps:
-- {id: feel-not-words, wrong: 'Naming a tactic by how a message feels, such as calling it urgency because a shortage makes you hurry.', right: 'Point to the words that do the persuading. Urgency needs a time, authority an order, familiarity a claimed tie.'}
+- {id: feel-not-words, wrong: 'Naming a tactic by how a message feels, such as calling it urgency because a shortage makes you hurry.', right: 'Point to the words that do the persuading. Urgency needs a time, authority a person you must obey, familiarity a claimed tie.'}
 - {id: phase-by-look, wrong: 'Naming a phase by how a step looks, such as calling each sign-in initial access.', right: 'Ask what the step achieves: a first foothold, a way back, wider permissions or the goal itself.'}
 - {id: type-for-function, wrong: 'Letting what a control does, or seems to do, decide both of its labels.', right: 'Answer twice. What is it: physical, technical or managerial? What does it do: prevent, detect or correct?'}
 checks: [cy-2-1-s02, cy-2-1-s03, cy-2-1-s04]

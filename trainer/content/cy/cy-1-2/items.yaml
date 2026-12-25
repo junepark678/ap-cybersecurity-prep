@@ -9,9 +9,9 @@ items:
     lo: [1.2.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A community center’s bookings clerk needs a new password for the room booking site. No password manager is installed, so they have to type it from memory.'}
+  - {type: paragraph, text: 'A community center’s rule says a passphrase may use no word drawn from the owner’s own life. Its bookings clerk has a dog named Biscuit, lives on Juniper Street, grows dahlias and goes kayaking on weekends.'}
   stem:
-  - {type: paragraph, text: 'Which plan gives the strongest password?'}
+  - {type: paragraph, text: 'Which new passphrase follows the rule?'}
   answer:
     kind: choice
     order: shuffle
@@ -19,25 +19,25 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'The center’s name and the year they joined, with symbols swapped in'}
-      feedback: Swapping letters for symbols is a common habit, and the center’s name and the year can be looked up.
+      - {type: paragraph, text: biscuit marble window sofa}
+      feedback: Biscuit is the dog’s name, just the kind of word a guesser collects.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A child’s name, a birth year and an exclamation mark'}
-      feedback: 'This is the predictable pattern: a name from the owner’s life, a year that matters and a symbol on the end.'
+      - {type: paragraph, text: juniper teapot cloud pencil}
+      feedback: Juniper is the clerk’s street, which other people can learn.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A favorite song lyric that they already know by heart}
-      feedback: It is long and easy to recall, but it is a line other people know, chosen for personal reasons.
+      - {type: paragraph, text: kayak engine basket violin}
+      feedback: Kayaking is the clerk’s weekend pastime, so the first word comes from their life.
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Four unrelated words picked at random}
-      feedback: Chance does the choosing, so nothing comes from the clerk’s life, and four words make a long passphrase that can still be remembered.
+      - {type: paragraph, text: gravel lantern onion walrus}
+      feedback: None of the four words comes from the clerk’s life.
   explanation:
-  - {type: paragraph, text: 'A strong password is long, random and used in one place. A memorable secret can have all three if its words are chosen by chance.'}
+  - {type: paragraph, text: 'A strong password is long, random and used in one place. Words picked by chance can still be remembered, but a word from your own life gives a tailored guesser a head start.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-2-s02
@@ -101,9 +101,9 @@ items:
     lo: [1.2.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A stranger has read a swim coach’s public posts. They mention a dog called Pickle, a boat called Marigold and a wedding in 2014. The stranger is making a list of likely passwords.'}
+  - {type: paragraph, text: 'A swim coach’s public posts mention their dog Pickle, their own wedding in 2014, a neighbor’s cat called Rosie, a pool that opened in 1987, a café called Biscuit tried last week and a late bus on route 58.'}
   stem:
-  - {type: paragraph, text: 'Which list makes the best use of what the posts reveal?'}
+  - {type: paragraph, text: 'Which guess best fits the way people usually build a password?'}
   answer:
     kind: choice
     order: shuffle
@@ -111,38 +111,38 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Pickle, Marigold, Swimming, Coach'}
-      feedback: The words are personal, but people usually add digits and a symbol, so bare words miss much of the habit.
+      - {type: paragraph, text: Rosie1987#}
+      feedback: The shape is right, but the cat is a neighbor’s and the year belongs to the pool.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Pickle14!, Marigold2014#, Pickle2014!'}
-      feedback: Each joins a name from the coach’s own life to a year that matters and a symbol on the end, the way many people build passwords.
+      - {type: paragraph, text: Pickle2014!}
+      feedback: It joins the coach’s own pet to a year that matters in their life and ends with a symbol.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Swimming2026!, Coaching2026!, Swimcoach1#'}
-      feedback: The shape is right, but the words describe the job. The posts handed over names and a year that are personal.
+      - {type: paragraph, text: Biscuit2026$}
+      feedback: A café tried once and the current year say little about what the coach holds dear.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: '123456, password, qwerty123, letmein1'}
-      feedback: Attackers do try common passwords, but nothing in this list comes from the posts.
+      - {type: paragraph, text: Route58!}
+      feedback: A late bus is a passing complaint, not a name or date from the coach’s life.
   explanation:
-  - {type: paragraph, text: 'An adversary who has studied a target builds guesses from pet names, other treasured names and important dates, arranged in the usual word, number, symbol pattern.'}
+  - {type: paragraph, text: People often join a pet’s name or another treasured word to a date that matters to them and add a symbol. An adversary who has studied a target builds guesses that way.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-2-s04
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.2.C]
-    code: 2.A
+    code: 1.B
   passage:
   - {type: paragraph, text: 'Last night someone signed in to a choir treasurer’s email from an unknown device. The log shows one attempt, and it succeeded. The password is 20 random characters. The treasurer also used it on a hobby forum, which has just admitted that it stored passwords unprotected and that the list was stolen.'}
   stem:
-  - {type: paragraph, text: 'Which change would best have stopped last night’s sign-in?'}
+  - {type: paragraph, text: 'What let the intruder in?'}
   answer:
     kind: choice
     order: shuffle
@@ -150,24 +150,24 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: A password used for the email account and nowhere else}
-      feedback: The stolen forum list would then hold nothing that opens the email.
+      - {type: paragraph, text: The password was reused on another site}
+      feedback: The forum’s stolen list held the same password that opens the email.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A lock on the account after five failed attempts}
-      feedback: A lockout counts failures. The first attempt used the right password, so there was nothing to count.
+      - {type: paragraph, text: The password was short enough to guess}
+      feedback: Twenty random characters are far beyond guessing.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A longer random password, used on both sites'}
-      feedback: A stolen list holds the password whatever its length, and it would still open the email.
+      - {type: paragraph, text: The account took any number of tries}
+      feedback: 'Nothing says how many tries it takes, and it would not matter: the first one succeeded.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: An alert to the owner when failures pile up within a minute}
-      feedback: No attempt failed, so this alert would stay silent. An alert also reports activity without blocking it.
+      - {type: paragraph, text: The password was built from personal facts}
+      feedback: The characters are random, so nothing in them comes from the treasurer’s life.
   explanation:
-  - {type: paragraph, text: 'Succeeding first time means the password was already known, not guessed. Length and failure limits work against guessing. A separate password per account keeps a leak at one site from opening another, and a second factor would add more protection.'}
+  - {type: paragraph, text: 'Succeeding first time means the password was already known, not guessed. Length and failure limits work against guessing. A separate password for each account keeps a leak at one site from opening another, and a second factor would add more protection.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

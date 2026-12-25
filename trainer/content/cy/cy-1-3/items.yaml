@@ -94,35 +94,35 @@ items:
     lo: [1.3.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A ferry passenger joins a Wi-Fi network with no encryption. Each site they might visit uses HTTPS, but their phone sends name lookups unencrypted and they have no VPN.'}
+  - {type: paragraph, text: 'A ferry passenger joins a Wi-Fi network with no encryption. The sites use HTTPS, but the phone sends name lookups unencrypted and has no VPN. Someone nearby is capturing the traffic, and the passenger wants their gambling debts kept private.'}
   stem:
-  - {type: paragraph, text: 'Which visit would give a nearby observer the most sensitive information about the passenger?'}
+  - {type: paragraph, text: 'Which visit would tell that person about the debts?'}
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: A forum for people in debt from betting}
-      feedback: The looked-up name alone points to a personal problem the passenger may well want to keep private.
+      - {type: paragraph, text: An article about gambling debts on a large newspaper’s site}
+      feedback: The lookup shows the newspaper. HTTPS hides which article was opened.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The opening hours page of their own bank}
-      feedback: Banking sounds like the private choice, but the lookup shows little more than which bank they use. HTTPS hides the page.
+      - {type: paragraph, text: A help page about gambling debts on their own bank’s site}
+      feedback: The lookup shows the bank, which says little. HTTPS hides the page.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: The ferry company’s page of sailing times}
-      feedback: Someone nearby can already see that this person is waiting for a ferry.
+      - {type: paragraph, text: A forum whose site name itself mentions gambling debts}
+      feedback: The name alone gives the subject away, and the unencrypted lookup shows the name.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The front page of a large national newspaper}
-      feedback: The name of a popular newspaper says very little about one reader.
+      - {type: paragraph, text: A search for gambling debt advice typed into a search engine}
+      feedback: The lookup shows the search engine. HTTPS hides what was typed into it.
   explanation:
-  - {type: paragraph, text: 'HTTPS hides what is on a page, while an unencrypted lookup still shows which site was wanted. The question is what that name by itself gives away.'}
+  - {type: paragraph, text: 'HTTPS hides pages and searches, while an unencrypted lookup still shows which site was wanted. Ask what that name by itself gives away.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s04

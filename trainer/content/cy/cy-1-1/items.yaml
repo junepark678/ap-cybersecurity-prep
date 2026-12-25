@@ -49,41 +49,41 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'A florist’s assistant follows a link in a text saying the shop’s wholesaler account needs attention. The page looks like the wholesaler’s sign-in, so they type their username and password. The page says “Service unavailable”, and they close it. Nothing is downloaded.'}
+  - {type: paragraph, text: 'A florist’s assistant follows a link in a text to a page that looks like the wholesaler’s sign-in. It asks them to confirm who they are with their first school and their pet’s name. They type both, the page says “Service unavailable”, and they close it. Nothing downloads.'}
   stem:
-  - {type: paragraph, text: 'What should the assistant assume when they report this?'}
+  - {type: paragraph, text: 'What does whoever runs the page now most likely have?'}
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: Whoever runs the page now has that username and password.}
-      feedback: The details were typed into the page, and whatever a counterfeit page shows afterward, it can already have recorded them.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The sign-in failed, so the password did not reach anyone.'}
-      feedback: The error message is whatever the page chooses to show. A fake page can record what was typed and then claim to be broken.
+      - {type: paragraph, text: The password for the shop’s account with the wholesaler}
+      feedback: The page looked like a sign-in, but it asked for recovery details and no password was typed.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Answers that could pass the account’s challenge questions}
+      feedback: First school and pet’s name are common recovery questions. With them, someone can pose as the assistant and ask for a new password.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The phone now carries malware that will copy later passwords.}
-      feedback: A harmful link can install malware, so a check of the phone is sensible, but nothing here shows that it happened. What was typed is certain.
+      - {type: paragraph, text: A program on the phone that records what is typed into it}
+      feedback: A harmful link can install malware, so a check is sensible, but nothing here shows that it did.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Someone can now answer the assistant’s account challenge questions.}
-      feedback: Challenge answers are details such as a pet’s name or a birth town. The assistant typed none of those.
+      - {type: paragraph, text: Nothing that could be of use to them from this one visit}
+      feedback: A counterfeit page records what is typed, whatever message it shows afterward.
   explanation:
-  - {type: paragraph, text: 'The page imitated a sign-in in order to collect what was entered. The assistant should report it and change the password from the real site, or anywhere else it was used.'}
+  - {type: paragraph, text: 'The page imitated the wholesaler to collect recovery details. The assistant should report it and change those answers on the real site, and anywhere else they are used.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s03
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.1.A]
     code: 1.A
@@ -91,7 +91,7 @@ items:
   - {type: paragraph, text: 'A library volunteer gets a direct message from an account they do not know:'}
   - {type: paragraph, text: '“Love the new reading corner! We’re making a thank-you card for the desk team. When is your birthday, and what town did you grow up in?”'}
   stem:
-  - {type: paragraph, text: 'Which response is soundest?'}
+  - {type: paragraph, text: 'Which warning sign does the message carry?'}
   answer:
     kind: choice
     order: shuffle
@@ -99,25 +99,25 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Report it: the card’s deadline leaves the volunteer no time to check.'}
-      feedback: The message sets no deadline at all. It is friendly and unhurried, which is part of why it may work.
+      - {type: paragraph, text: Urgency}
+      feedback: No time limit is set. The message is friendly and unhurried.
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Report it: the details asked for could help someone pose as the volunteer.'}
-      feedback: A birth date and home town help identify a person and often answer challenge questions. Getting them through friendly talk is elicitation.
+      - {type: paragraph, text: Elicitation}
+      feedback: The friendly questions draw out a birth date and a home town, which often answer challenge questions.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Answer it: with no link or file in it, the message can do no harm.'}
-      feedback: Links and files are two ways in. The third is simply asking a person for information.
+      - {type: paragraph, text: Intimidation}
+      feedback: Nothing bad is threatened if the volunteer stays silent.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Answer it: a birthday and a home town are not secrets like a password.'}
-      feedback: They are not passwords, but services often accept them as proof of who someone is.
+      - {type: paragraph, text: A malicious link}
+      feedback: The message asks for a reply and holds nothing to click.
   explanation:
-  - {type: paragraph, text: 'Social engineering does not need a threat, a deadline or anything to click. A pleasant question that draws out identifying details is enough.'}
+  - {type: paragraph, text: 'Social engineering does not need a threat, a deadline or anything to click. A pleasant question that draws out identifying details is elicitation.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s04
@@ -128,14 +128,14 @@ items:
     lo: [1.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: A caller posing as tech support got something from each of four bakery workers.}
+  - {type: paragraph, text: 'A caller posing as tech support got something from each of four bakery workers. Every account needs a password to sign in, and each except the driver’s also needs a phone code.'}
   - type: table
-    columns: [Worker, Told the caller, To sign in, To reset a password]
+    columns: [Worker, Told the caller, A reset needs]
     rows:
-    - [Baker, password, password and phone code, visit the manager]
-    - [Cashier, 'birth date, employer', password and phone code, visit the manager]
-    - [Driver, 'first pet, birth town', password, 'first pet, birth town']
-    - [Cleaner, 'first pet, birth town', password and phone code, 'first pet, birth town, phone code']
+    - [Baker, password, a visit in person]
+    - [Cashier, birth date, a visit in person]
+    - [Driver, 'pet, birth town', 'pet, birth town']
+    - [Cleaner, 'pet, birth town', 'pet, town, phone code']
   stem:
   - {type: paragraph, text: 'Whose account can the caller most readily take over with what they were told?'}
   answer:
@@ -151,7 +151,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: The cashier’s}
-      feedback: 'Neither detail opens anything here: signing in needs a password and a code, and a reset needs a visit in person.'
+      feedback: 'A birth date opens nothing here: signing in needs a password and a code, and a reset needs a visit in person.'
     - id: c
       correct: true
       content:
