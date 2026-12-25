@@ -124,7 +124,7 @@ describe('the sync setup (#536)', () => {
     let settle = (_: 'cancelled') => {};
     const waiting = { ...folder, pick: () => new Promise<'cancelled'>(done => { settle = done; }) };
     // A pass under the test's control: it asks for the folder's state, and ends when told to.
-    let state: SyncState = { folder: 'ready', label: 'x', error: null, passedAt: NOW, devices: [], newer: 0 };
+    let state: SyncState = { folder: 'ready', label: 'x', error: null, passedAt: NOW, unsynced: false, devices: [], newer: 0 };
     let ends = () => {}, look = async () => {};
     const setup = openSyncSetup({
       log, store, folder: waiting, platform: 'linux', clock: () => NOW,

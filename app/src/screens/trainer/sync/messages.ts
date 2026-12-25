@@ -53,6 +53,7 @@ export function messages(view: SyncView, platform: SyncSetup['platform'], now: n
 
   if (now < FIRST_BUILD || (view.lastOwn !== null && now < view.lastOwn - LATE)) say('clock', undefined, true);
   if (pass && !review && pass.folder !== 'off') {
+    if (pass.unsynced && !pass.error) say('unsynced');
     for (const { name, gap } of pass.devices) if (gap) say(gap === 1 ? 'gapOne' : 'gap', undefined, false, { name: name ?? syncText.another, count: gap });
     if (pass.newer) say('newer');
     if (!found.length && view.waiting) say('waiting');

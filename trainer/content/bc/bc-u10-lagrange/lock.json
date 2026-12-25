@@ -1,0 +1,50 @@
+{
+ "items": {
+  "bc-u10-lagrange-s01": {
+   "hash": "bafcf3bd66ed4f018204d0907bed63ff69cb18f71a882b866542ebb3ab61edf8",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s02": {
+   "hash": "8d42012a9121a656bfbbcb69b01423bacce8f599019a56081995ab628bd14b2e",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s03": {
+   "hash": "c038aeb93ab056f3ce6715a9737e002c647eff259c676f262b0b6827dbe248ce",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s04": {
+   "hash": "cb27f83216d6a0924697dbb58f01908dc2adafbc6196dda6310d6f343c18d265",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s05": {
+   "hash": "d24018af5132703578d2ebf900bf8c50345c35f6dc01447034435548771fd0d4",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s06": {
+   "hash": "adcd3620e5733b66fc15609022e6299dde449a33577eb1204b6c83b7c59a75ea",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s07": {
+   "hash": "d4c850cf1bdcc54478860173b3ecdae2e5ee94bc4b35a8c7af1ca00015dc612a",
+   "rev": 1
+  },
+  "bc-u10-lagrange-s08": {
+   "hash": "efb71d1fa4980e980afdb83e181d6f7fb0dd1209679b5533eac3a1c21d73cbe2",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-lagrange",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "080a5d28da7202ebee7bdecd3615bc873883081a016ec59812174cfe4234518f",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "9031d691240f56a419507478541e881a5e4e54f1b6910c85b06fc52536f3f9d8",
+   "version": 1
+  }
+ }
+}

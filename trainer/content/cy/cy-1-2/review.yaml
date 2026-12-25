@@ -119,3 +119,239 @@ reviews:
   note: 'level: medium; only bookings requires a code sent to the manager’s phone and ID in person if
     no code arrives; no unclear wording or missing fact.'
   ruling: null
+- item: cy-1-2-s19
+  rev: 1
+  hash: 13a64f6f0b0c93fd8e5f5ce937b85a5849662658483316ba6f2d69922114a710
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the receipt reveals pholt''s username, letting the stranger make five wrong attempts
+    and trigger the account lock; the rule makes password strength irrelevant.'
+  ruling: null
+- item: cy-1-2-s27
+  rev: 1
+  hash: bcc6bc7676269aed0e30b5da55cb6953d1d85b325e675815301b3e3182e10e71
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the tool retained Monday''s copied Olive and 1991 and can try Olive1991; deleting
+    or hiding source data later does not erase its copy.'
+  ruling: null
+- item: cy-1-2-s45
+  rev: 1
+  hash: ba889d19e41744de4f29bf271aa7f155565ad81e1def05fbdb45ad11810e330d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the assistant''s phone stays with them and hides codes until unlocked.'
+  ruling: null
+- item: cy-1-2-s12
+  rev: 1
+  hash: 002785b16279cb4ac7d1ec9b4d73c393d12e623d92e54348e0cf4934c6f859a9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the tester was authorized and the rows match the stated booking; no unclear wording.'
+  ruling: null
+- item: cy-1-2-s15
+  rev: 1
+  hash: 2764a6bbe44bbc790e49e11f447b3f0100ee1196dafe85f16c04766306e6fd5a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; one source tried four different accounts, which account-by-account counting misses.'
+  ruling: null
+- item: cy-1-2-s18
+  rev: 1
+  hash: 0bfb76bf705376b9f28de89963ad624044bc56538025d909ca9c2b2cfbcac25c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the manager account has an unexplained successful sign-in from an unknown device.'
+  ruling: null
+- item: cy-1-2-s20
+  rev: 1
+  hash: c8b83f257556a0348873d74a9a555d1b96d035927b6434a5c6c17ef8de002fca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; first check whether the successful source was the account holder''s device and
+    use.'
+  ruling: null
+- item: cy-1-2-s26
+  rev: 1
+  hash: 550228ab8e19f660243fb4f82dd0fdbd02dfa21eff13770dd9fdba2f86bf88dc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the long password combines personal facts exposed on the profile.'
+  ruling: null
+- item: cy-1-2-s32
+  rev: 1
+  hash: 40938534e34b52144c7e225d958739c93928d5c4491e1d44a5542378f504d63b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the shift-list password facts are publicly posted and expose home addresses; no
+    unclear wording.'
+  ruling: null
+- item: cy-1-2-s34
+  rev: 1
+  hash: b323069b2ce2831123e96439d32ce8238e248590f87b9a9ae4d20c2eece2a547
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the new personal facts are also public, so a tailored list can include the replacement.'
+  ruling: null
+- item: cy-1-2-s38
+  rev: 1
+  hash: 9f41067030ea9d4c3531a60d2002481f627ff006631541481148a6314a2e53ad
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the leaked password has no sign-in code, so it can admit a stranger directly.'
+  ruling: null
+- item: cy-1-2-s44
+  rev: 1
+  hash: 11b444a7f3ee528b57555e01cf8e80038d1b1ee8f216e03cd571a8531ee94510
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; approval prompts follow a correct password, though refusal prevented account access.'
+  ruling: null
+- item: cy-1-2-s13
+  rev: 1
+  hash: 5b560494f89e3448d606566374d1913d1a657eaaceef1ac07f5860d9855190e3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; attack 1 directly reuses a password from a leaked list; no wording issue.'
+  ruling: null
+- item: cy-1-2-s16
+  rev: 1
+  hash: f38948a71ab396bab1ab41de127dc9ec3692349a05469fc169b3aed0cb882c12
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; deleting successful sign-in rows removes evidence that a guess got in; no wording
+    issue.'
+  ruling: null
+- item: cy-1-2-s23
+  rev: 1
+  hash: 598938490f06dc4e5684377d4fda0c36452b5c56592ce909d1c14a658abe8ee6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the combinations are tailored from this owner''s personal facts; no wording issue.'
+  ruling: null
+- item: cy-1-2-s25
+  rev: 1
+  hash: 5a8a44773c89f016ed8450490e8f3cd2c33fe1540b89dc0a09f38f5d8c95aa8f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; ten years before 2026 is 2016; no wording issue.'
+  ruling: null
+- item: cy-1-2-s28
+  rev: 1
+  hash: 61a80e5f9e64daa1c32889a407827b4723706c1f180f4b1cd08d63b34694efe9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the child''s name gives a researched guesser a known starting piece; no wording
+    issue.'
+  ruling: null
+- item: cy-1-2-s29
+  rev: 1
+  hash: f77bc92fcca55f567e8507bcb3a101bfe9ffad3a05eb435313a96ee608f83649
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the public caption reveals Pip and the work profile reveals the year; no wording
+    issue.'
+  ruling: null
+- item: cy-1-2-s33
+  rev: 1
+  hash: 7d1d6ffcadbf73eb5e7adb6eb38b259c072910727e1e1774efac8e528b919e35
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a unique random password contains no birthday information; no wording issue.'
+  ruling: null
+- item: cy-1-2-s35
+  rev: 1
+  hash: fd1950baf762b7000a810743f3a9484f9cf48469c03ed8127b6a70ea24f2c454
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a phone code is a distinct factor from the password; no wording issue.'
+  ruling: null
+- item: cy-1-2-s37
+  rev: 1
+  hash: f4b2e764bcbeb4babb67a078572c75aae54d80f6550024ba36527ffdbe8b8b41
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; leaving the manager unlocked lets someone at the desk use saved logins; no wording
+    issue.'
+  ruling: null
+- item: cy-1-2-s39
+  rev: 1
+  hash: fd0c3b876bd416f316a3603147472066b42ec0400fb9918c7956635ed1910b61
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; unrelated dice-picked words are stronger and practical to type from memory; no
+    wording issue.'
+  ruling: null
+- item: cy-1-2-s41
+  rev: 1
+  hash: d7c99565729b3c86553a539cd2114b07b260e6248928b80e1a056f8b49385b9b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a unique manager-stored password removes the reused-password route; no wording
+    issue.'
+  ruling: null
+- item: cy-1-2-s42
+  rev: 1
+  hash: 266a0a5ae34f346b4cbccc03081d0f7eb8ca990e69c5264fd5d67155736c5dfa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the unlisted source passed both the password and phone-code steps; no wording issue.'
+  ruling: null
+- item: cy-1-2-s43
+  rev: 1
+  hash: ae1eca6439ce1f193278e4524b77b811f016afcfc5778d314443b0a61a0b4b3d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; posting the manager passphrase exposes the vault despite the other protections;
+    no wording issue.'
+  ruling: null

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u10-geometric-s01": {
+   "hash": "1417e542ae658fd9e2b53e863f86e23ca4ba4d86b8e8ca97c8a228df2894f5be",
+   "rev": 1
+  },
+  "bc-u10-geometric-s02": {
+   "hash": "15f44fb2ded4786fa2dca7d63ae98514511125f8ed2a98357d170ff9a6de9b22",
+   "rev": 1
+  },
+  "bc-u10-geometric-s03": {
+   "hash": "1b57e11d650509039d6da21d13c905b1f957ac065d11ffd2cd02ab2937d675f9",
+   "rev": 1
+  },
+  "bc-u10-geometric-s04": {
+   "hash": "407c8bc0d14c83e76eb1f8af736e2784157a14f283448982abe7ffbedb8d9133",
+   "rev": 1
+  },
+  "bc-u10-geometric-s05": {
+   "hash": "16bd6395c465392da71bfa350e4f5ce0402a4b6f5b0b4ec7499ec34835fd927f",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-geometric",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "1ed611ef95845fa6155674eebb4f56c5e7cddfe7329e6a3ba59a34bf1ca03c6d",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "b325166d591ea74da762de2191f5833a7647a8fc7e50d49bbb7501a425648680",
+   "version": 1
+  }
+ }
+}

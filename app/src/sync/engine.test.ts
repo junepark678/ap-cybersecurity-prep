@@ -327,6 +327,27 @@ describe('repairing the folder', () => {
     }
   });
 
+  it('says that nothing copies the folder until there is a marker or a file of another device', async () => {
+    const [a, b] = await pair();
+    const { status } = a.folder;
+    let marker = false;
+    a.folder.status = async () => ({ ...await status(), marker });
+    await a.sync.run();
+    expect(a.sync.state.unsynced).toBe(false);
+    // Deleted and made again: only what this device writes comes back, its copy of the other's records included.
+    a.replica.clear();
+    await a.sync.writeEverything();
+    expect(a.replica.has(carryOf(a, b.log.dev))).toBe(true);
+    expect(a.sync.state).toMatchObject({ unsynced: true, error: null });
+    marker = true;
+    await a.sync.run();
+    expect(a.sync.state.unsynced).toBe(false);
+    marker = false;
+    deliver(b, a);
+    await a.sync.run();
+    expect(a.sync.state.unsynced).toBe(false);
+  });
+
   it('reads every file again after the folder is chosen', async () => {
     const [a] = await pair();
     await a.sync.run();

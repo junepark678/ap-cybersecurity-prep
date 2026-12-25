@@ -10,7 +10,7 @@ use std::io;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 
-use super::{nested, paths, store, FolderState as State, Status};
+use super::{look, paths, store, FolderState as State, Status, MARKER};
 use gtk::gio::{self, prelude::FileExt};
 use store::{Chunk, Code, Entry, Failure, Result};
 
@@ -82,14 +82,22 @@ pub fn status(data: &Path) -> Result<Status> {
             state: State::Off,
             label: None,
             nested: None,
+            marker: false,
         },
-        Some(folder) => Status {
-            state: state_of(&folder),
-            label: Some(folder.display().to_string()),
-            nested: nested(dirs(&folder), |dir| {
+        Some(folder) => {
+            let (nested, marker) = look(dirs(&folder), |dir| {
                 dirs(dir).into_iter().map(|(name, _)| name).collect()
-            }),
-        },
+            });
+            // Syncthing copies a folder inside one that it keeps as well.
+            let mut above = folder.ancestors().skip(1);
+            let marker = marker || above.any(|dir| dir.join(MARKER).is_dir());
+            Status {
+                state: state_of(&folder),
+                label: Some(folder.display().to_string()),
+                nested,
+                marker,
+            }
+        }
     })
 }
 
@@ -158,6 +166,22 @@ mod tests {
         assert_eq!(append(data, LOG, "x", 0).unwrap_err().code, Code::Missing);
         fs::write(&folder, "").unwrap();
         assert_eq!(state(data), State::Missing);
+    }
+
+    #[test]
+    fn a_folder_inside_one_that_syncthing_keeps_has_its_marker() {
+        let (data, shared) = (Scratch::new(), Scratch::new());
+        let (data, folder) = (&data.0, shared.0.join("all/progress"));
+        fs::create_dir_all(folder.join("apcy-sync/.stfolder")).unwrap();
+        remember(data, &folder).unwrap();
+        let found = || status(data).map(|now| (now.marker, now.nested)).unwrap();
+        let nested = Some("apcy-sync".to_owned());
+        assert_eq!(found(), (false, nested.clone()));
+        // Two levels up. What is said of the folders below stays the same.
+        fs::create_dir(shared.0.join(MARKER)).unwrap();
+        assert_eq!(found(), (true, nested));
+        fs::create_dir(folder.join("v1")).unwrap();
+        assert_eq!(found(), (true, None));
     }
 
     /// Skips as root, as `store::tests::withdrawn_permission_is_reported` does.

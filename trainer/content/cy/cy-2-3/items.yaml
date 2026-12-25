@@ -460,3 +460,1464 @@ items:
   - {type: paragraph, text: 'Start with the highest rating, check that each fix closes its weakness, and count the cost as you go.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-2-3-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - type: excerpt
+    title: 'Door report'
+    body:
+    - {type: paragraph, text: '08:05, side door. A driver with both arms full walked up as I badged in, so I held the door for them. Signed, a brewery worker.'}
+  stem:
+  - {type: paragraph, text: 'Which habit from awareness training did the worker drop?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Letting no one into a restricted area on your own badge'}
+      feedback: 'The driver passed on the worker’s approval without one of their own.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Spotting a phishing message before acting on anything in it'}
+      feedback: 'No message is involved here.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping hold of portable devices so they cannot be taken'}
+      feedback: 'No device was left or lost.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Locking the computer screen before walking away from it'}
+      feedback: 'No computer is in the story.'
+  explanation:
+  - {type: paragraph, text: 'Each person uses their own authorization, even when holding a door feels polite.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - type: message
+    headers:
+    - {name: From, value: 'Payroll desk'}
+    - {name: Subject, value: 'Password runs out today'}
+    body:
+    - {type: paragraph, text: 'Renew it at this link before the day ends.'}
+  - {type: paragraph, text: 'The worker who got it was not expecting any such notice.'}
+  stem:
+  - {type: paragraph, text: 'Which part of awareness training applies here?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Spotting and reporting phishing messages'}
+      feedback: 'An unexpected message pushes the reader to act through a link.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Letting nobody in on your badge'}
+      feedback: 'No door or badge is involved.'
+      trap: misses-the-fault
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Preventing the theft of devices'}
+      feedback: 'No device is at risk of being taken.'
+      trap: misses-the-fault
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Clearing papers off the desk'}
+      feedback: 'No paper is involved.'
+  explanation:
+  - {type: paragraph, text: 'Training teaches staff to recognize phishing and to check such a request through a route they trust.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A clinic’s screens lock by themselves after 15 idle minutes. Its rule also says to lock the screen on leaving the desk. One noon a worker forgets:'}
+  - type: log
+    rows:
+    - {n: 1, text: '12:02 worker leaves the desk'}
+    - {n: 2, text: '12:09 stranger seen at the desk'}
+    - {n: 3, text: '12:17 screen locks by itself'}
+  stem:
+  - {type: paragraph, text: 'For how many minutes did the screen stay open once the stranger was there?'}
+  answer:
+    kind: numeric
+    accept: ['8']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '7', feedback: 'That is how long the desk was empty before the stranger came. The screen stayed open until 12:17.'}
+    - {value: '15', feedback: 'That counts from 12:02, when the worker left. The stranger came at 12:09.'}
+  explanation:
+  - {type: paragraph, text: 'A timer leaves the session open for its whole run. Locking on leaving closes that gap at once.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A theater puts stations that show personal details in tier 2 and the rest in tier 1.'}
+  - type: table
+    columns: ['Station', 'Shows', 'Tier']
+    rows:
+    - ['Ticket window', 'show times', '1']
+    - ['Payroll desk', 'pay stubs', '2']
+    - ['Lobby screen', 'a seat map', '1']
+    - ['Costume desk', 'cast body measurements', '1']
+  stem:
+  - {type: paragraph, text: 'Which station is in the wrong tier?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Costume desk'}
+      feedback: 'Cast members’ measurements are personal details, so it belongs in tier 2.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Ticket window'}
+      feedback: 'Show times are public.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Payroll desk'}
+      feedback: 'Pay stubs are personal, and it is already in tier 2.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lobby screen'}
+      feedback: 'A seat map names no person.'
+  explanation:
+  - {type: paragraph, text: 'A workstation policy sets tiers by the sensitivity of the data handled, whatever the station is called.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - type: excerpt
+    title: 'Desk policy'
+    body:
+    - {type: paragraph, text: 'When you step away, lock the screen, put sensitive papers in a drawer, and take portable devices with you or lock them away.'}
+  - {type: paragraph, text: 'A worker leaves for a meeting with the screen locked. A client file is in a closed drawer that has no lock. The work tablet lies under a folder on the chair. A family photo stays on the desk.'}
+  stem:
+  - {type: paragraph, text: 'What breaks the policy?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The work tablet left under a folder on a chair'}
+      feedback: 'Hidden is neither taken along nor locked away.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The client file in an unlocked drawer'}
+      feedback: 'The rule for papers asks for a drawer, and the file is in one.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The family photo left on the desk'}
+      feedback: 'A personal photo is not a sensitive paper of the business.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The computer left on behind its lock'}
+      feedback: 'The rule asks for a locked screen, which it has.'
+  explanation:
+  - {type: paragraph, text: 'Read what the rule asks of each kind of item. Papers and devices have different requirements here.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'Brief power spikes have burned out two register screens at a garden center. The power itself has not gone off in years.'}
+  stem:
+  - {type: paragraph, text: 'Which purchase meets this harm at the lowest cost?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A surge protector on each register’s power cord'}
+      feedback: 'It limits spikes, which is the harm seen.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A generator to carry the shop through outages'}
+      feedback: 'No outage has happened, and a generator costs far more.'
+      trap: power-kit
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A UPS that can run each register for an hour'}
+      feedback: 'Long battery time answers an outage that has not been seen.'
+      trap: power-kit
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A privacy filter for each register screen'}
+      feedback: 'A filter narrows who can read the screen.'
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'A surge protector limits brief spikes in voltage. A UPS and a generator are for loss of power.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A vet’s front desk clears sensitive papers at closing. Four folders are on the desk:'}
+  - type: table
+    columns: ['Folder', 'Holds']
+    rows:
+    - ['Blue', 'blank forms']
+    - ['Green', 'the public price list']
+    - ['Yellow', 'clients’ addresses']
+    - ['Red', 'posters of opening hours']
+  stem:
+  - {type: paragraph, text: 'Which folder does the rule require to be put away?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The yellow folder'}
+      feedback: 'Clients’ addresses are private details.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The blue folder'}
+      feedback: 'Blank forms carry nobody’s details.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The green folder'}
+      feedback: 'A public price list is not sensitive.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The red folder'}
+      feedback: 'Opening hours are public, whatever color the folder is.'
+  explanation:
+  - {type: paragraph, text: 'A clean desk rule is about sensitive papers left where they can be read or taken.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A marina’s own mail comes from addresses ending @gullwing.test. Four emails arrive:'}
+  - type: list
+    style: ordered
+    items:
+    - 'gsolberg@gullwing.test: The new schedule is in the staff system.'
+    - 'mdanso@ironquay.test: Our visit is on Friday. A visitor list is attached.'
+    - 'asato@gullwing.test: The printers restart at 6 tonight.'
+    - 'ybenali@gu11wing.test: Sign in at this link to see the new schedule.'
+  stem:
+  - {type: paragraph, text: 'Which email should training teach staff to report?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Email 1'}
+      feedback: 'It comes from the marina’s own domain and asks for no sign-in by link.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Email 2'}
+      feedback: 'It is from outside, but a visitor sending a list under their own firm’s name is ordinary.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Email 3'}
+      feedback: 'It comes from the real domain and asks for nothing.'
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Email 4'}
+      feedback: 'Its domain swaps the letters l for digits and asks for a sign-in through a link.'
+  explanation:
+  - {type: paragraph, text: 'Phishing training teaches staff to check the sender’s real domain and be wary of links that ask for a sign-in.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A firm’s rule: training first covers the staff habit behind the most incidents. This quarter’s incidents:'}
+  - type: list
+    style: ordered
+    items:
+    - 'A laptop was stolen from a worker’s car seat'
+    - 'A worker typed a password into a fake sign-in page'
+    - 'Burglars forced the locked storeroom and took a tablet'
+    - 'A worker’s bag with a tablet was stolen from a café chair'
+    - 'A worker entered a password from a fake invoice email'
+    - 'A worker entered a login from a fake delivery notice'
+  stem:
+  - {type: paragraph, text: 'Which habit comes first under the rule?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Spotting phishing emails and fake pages'}
+      feedback: 'Three incidents began with a fake message or page.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping hold of portable devices'}
+      feedback: 'Two thefts came from that habit. The tablet in the locked storeroom had been put away properly.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Admitting nobody on your badge'}
+      feedback: 'No incident in the list involves letting someone in.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Clearing papers off the desk'}
+      feedback: 'No incident in the list involves papers.'
+  explanation:
+  - {type: paragraph, text: 'Count the habits, not the stolen things. A break-in of locked storage is not a lapse by the staff.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'An auditor flags a garden center’s help desk: stacks of the planting guides that the shop gives to any customer lie out overnight. The desk rule says to clear sensitive papers.'}
+  stem:
+  - {type: paragraph, text: 'What should the shop change?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Nothing: the guides are handed to any customer'}
+      feedback: 'They hold nothing sensitive, so the rule does not reach them.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lock the guides away at closing: they lie out overnight'}
+      feedback: 'They do lie out, but the rule covers sensitive papers, and these are given away.'
+      trap: misses-the-fault
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Fit a privacy filter: customers stand at that desk through the day'}
+      feedback: 'The finding is about printed guides, and no screen problem is reported.'
+      trap: misses-the-fault
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Retrain the desk staff: the rule says to clear papers'}
+      feedback: 'The rule says sensitive papers. Staff did not break it.'
+  explanation:
+  - {type: paragraph, text: 'Check what a rule actually covers before acting on a finding.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'Desk rule: when you step away, lock the screen and put client papers in a drawer. At noon four desks are empty:'}
+  - type: table
+    columns: ['Desk', 'Screen', 'Client papers']
+    rows:
+    - ['1', 'locked', 'in drawer']
+    - ['2', 'locked', 'none out']
+    - ['3', 'open', 'in drawer']
+    - ['4', 'switched off', 'none out']
+  stem:
+  - {type: paragraph, text: 'Which desk broke the rule?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Desk 1'}
+      feedback: 'Its screen is locked and its papers are away.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Desk 2'}
+      feedback: 'Its screen is locked and no paper is out.'
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Desk 3'}
+      feedback: 'Its screen was left open for anyone passing.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Desk 4'}
+      feedback: 'A screen that is switched off shows nothing, and no paper is out.'
+  explanation:
+  - {type: paragraph, text: 'Lock devices whenever they are left unattended and clear sensitive papers.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A caller asks a lab worker to let a copier technician in at the side door. The worker’s training lists these steps, shuffled:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Point the technician to reception'
+    - 'Reception checks the visit against the schedule'
+    - 'Reception signs the technician in with an escort'
+    - 'Say that you cannot admit anyone at the side door'
+  stem:
+  - {type: paragraph, text: 'In which order do the steps make sense?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: '4, 1, 2, 3'}
+      feedback: 'Refuse the side door, send them to the right place, check the visit, then admit.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: '4, 1, 3, 2'}
+      feedback: 'Signing the technician in before the visit is checked admits an unconfirmed person.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: '3, 4, 1, 2'}
+      feedback: 'An escort comes after the visit is confirmed, not before anyone has been told.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: '2, 4, 1, 3'}
+      feedback: 'Reception cannot check a visit that nobody has yet brought to it.'
+  explanation:
+  - {type: paragraph, text: 'Staff direct visitors to check-in and leave the permission check to someone authorized to make it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A new rule puts a privacy filter on each lab screen. At one bench a technician handles samples while a coworker, standing well off to one side, reads the steps from the screen aloud.'}
+  stem:
+  - {type: paragraph, text: 'What does the rule cost at this bench?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The coworker can no longer read the steps from there'}
+      feedback: 'A filter limits how much someone off to one side can see, and that is where the reader stands.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Work keeps stopping while someone signs in once again'}
+      feedback: 'A filter does not lock anything.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The computer is no longer protected from power spikes'}
+      feedback: 'A filter has nothing to do with the power supply.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Visitors in the doorway can now read from farther off'}
+      feedback: 'A filter narrows the view. It does not widen it.'
+  explanation:
+  - {type: paragraph, text: 'A control can get in the way of the work. This bench may need the screen turned to face both people.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A marina worker opened the link in an odd email, saw that the web address was wrong and closed the page without typing.'}
+  stem:
+  - {type: paragraph, text: 'What should the worker do next?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Report the email and say that nothing was typed'}
+      feedback: 'IT can warn others and check the computer, with the right facts.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Report the email and say the password was typed in'}
+      feedback: 'Nothing was typed, and a wrong report sends IT after the wrong problem.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keep quiet, because nothing was typed into the page'}
+      feedback: 'Others may get the same email, and IT does not know about it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keep quiet, because the page has now been closed'}
+      feedback: 'Closing the page does not warn anyone else.'
+  explanation:
+  - {type: paragraph, text: 'Awareness training covers reporting, with an accurate account of what was done.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - type: excerpt
+    title: 'Workstation policy'
+    body:
+    - {type: paragraph, text: 'A station takes the tier of the most sensitive data handled there. Tier 1 is public information, tier 2 contact details and tier 3 health or pay records.'}
+  - {type: paragraph, text: 'A pool’s front desk shows lane times and takes swimmers’ phone numbers at sign-up. Their medical notes are typed into files on a computer in the nurse’s room.'}
+  stem:
+  - {type: paragraph, text: 'Which tier does the front desk take?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Tier 2, for the phone numbers taken there'}
+      feedback: 'Contact details are the most sensitive data handled at this desk.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tier 3, for the swimmers’ medical notes'}
+      feedback: 'The notes are handled in the nurse’s room, so they set that station’s tier.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tier 1, for the lane times it mostly shows'}
+      feedback: 'The policy goes by the most sensitive data, not the most common.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Tier 3, for a desk that the public walks up to'}
+      feedback: 'The policy has no rule about who the desk faces.'
+  explanation:
+  - {type: paragraph, text: 'A tier follows the data handled at that station, not data held elsewhere in the building.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s27
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A worker recalls holding the staff door yesterday for a stranger with no badge.'}
+  stem:
+  - {type: paragraph, text: 'What should the worker do now?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Tell security the door and the time'}
+      feedback: 'Security can check the records and the area while they are fresh.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Say nothing until some harm comes to light'}
+      feedback: 'Waiting leaves a stranger’s entry unchecked.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Ask coworkers first, and tell security if nobody knew the face'}
+      feedback: 'Coworkers cannot confirm that the person was allowed in, and asking around costs time.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Change the password on their own computer'}
+      feedback: 'The lapse was at a door, not at a computer.'
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'A lapse is worth reporting so that someone can check what followed it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s28
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - type: excerpt
+    title: 'Site notes: plant nursery'
+    body:
+    - {type: paragraph, text: 'Front: shop door on the street. East side: an open yard holding stock and fuel, with a lane beyond. At night people cut across the yard from the lane.'}
+  stem:
+  - {type: paragraph, text: 'Which control marks the boundary and blocks that shortcut?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A fence along the east side of the yard'}
+      feedback: 'It marks and obstructs the boundary that people are crossing.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A fence along the street front of the shop'}
+      feedback: 'People come in from the lane on the east, not from the street.'
+      trap: misses-the-fault
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A card reader on the door of the shop'}
+      feedback: 'People cross the yard without using the shop door.'
+      trap: misses-the-fault
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A lock on the cabinet in the office'}
+      feedback: 'The cabinet is not where people are walking.'
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'Fences, gates and bollards around a property discourage entry to it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Badge 118 is Lior Amsel’s and badge 233 is Farah Qureshi’s. A guard who knows both of them sat facing the records room door and wrote: “22:05, Farah Qureshi went in alone.”'}
+  - type: log
+    rows:
+    - {n: 1, text: '22:04 deny badge 118 records room'}
+    - {n: 2, text: '22:05 grant badge 233 records room'}
+  stem:
+  - {type: paragraph, text: 'What do the log and the guard’s note show together?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Farah Qureshi went into the records room at 22:05, alone'}
+      feedback: 'The log gives the badge and the time. The guard supplies what a log cannot: who walked through.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lior Amsel got into the records room on Farah Qureshi’s badge'}
+      feedback: 'The guard saw Farah Qureshi go in alone, a minute after badge 118 was refused.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Badge 233 was accepted, but who went in cannot be said'}
+      feedback: 'From the log alone that would be right. The guard’s note says who went in.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lior Amsel went in at 22:04 and Farah Qureshi a minute later'}
+      feedback: 'Deny means the reader refused badge 118, so the door stayed locked at 22:04.'
+  explanation:
+  - {type: paragraph, text: 'A reader log shows badge decisions. Who crossed takes a second source, and here there is one.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'Staff push large carts into a hospital supply room. A plan adds a waist-high turnstile with a card reader at the door.'}
+  stem:
+  - {type: paragraph, text: 'What would the turnstile break here?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Carts could no longer get through the entrance'}
+      feedback: 'A turnstile passes one person at a time and leaves no room for a cart.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The reader could no longer record badge use'}
+      feedback: 'The reader still reads and records each badge.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Unknown badges could no longer be turned away'}
+      feedback: 'The reader still refuses them.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Staff could no longer pass one at a time'}
+      feedback: 'Passing one at a time is what a turnstile does.'
+  explanation:
+  - {type: paragraph, text: 'A control has to fit how the space is used. A vestibule sized for carts could serve this door.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - type: table
+    columns: ['Computer', 'Used by', 'USB storage']
+    rows:
+    - ['Office PCs', 'staff', 'off']
+    - ['Server, in locked cabinet', 'IT', 'on']
+    - ['Lobby kiosk', 'visitors, unwatched', 'on']
+    - ['Laptops, stored locked', 'staff', 'off']
+  stem:
+  - {type: paragraph, text: 'Which machine is most open to a drive carrying malware?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The lobby kiosk'}
+      feedback: 'Anyone can reach it unwatched, and its ports still take a drive.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The server'}
+      feedback: 'Its ports work, but the locked cabinet keeps visitors from them.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The office PCs'}
+      feedback: 'Their storage ports are off.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The laptops'}
+      feedback: 'Their storage ports are off and they are locked away.'
+  explanation:
+  - {type: paragraph, text: 'Switching off unused storage ports matters most where people you do not control can reach the machine.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s32
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'After utility power fails, a generator takes 5 minutes to feed these stations. UPS run times are given for full load and for half load.'}
+  - type: table
+    columns: ['Station', 'Full / half', 'Draws']
+    rows:
+    - ['Office', '6 / 14 min', 'half load']
+    - ['Dispatch', '4 / 12 min', 'full load']
+    - ['Gatehouse', '8 / 20 min', 'full load']
+    - ['Lab bench', '3 / 9 min', 'half load']
+  stem:
+  - {type: paragraph, text: 'Which station goes dark before the generator takes over?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Dispatch'}
+      feedback: 'At full load its battery lasts 4 minutes, one short of the generator.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lab bench'}
+      feedback: 'It draws half load, so its battery lasts 9 minutes.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Office'}
+      feedback: 'At half load it lasts 14 minutes.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Gatehouse'}
+      feedback: 'At full load it still lasts 8 minutes.'
+  explanation:
+  - {type: paragraph, text: 'A UPS covers a generator’s delay only if it lasts that long at the load it actually carries.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_3:s32'}
+- id: cy-2-3-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A butcher’s cold room holds a week of meat. Storms cut the power for a day at a time.'}
+  stem:
+  - {type: paragraph, text: 'Which backup fits?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A generator that can run the cold room'}
+      feedback: 'It can feed the load for as long as it has fuel.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A UPS under the shop counter'}
+      feedback: 'A battery unit runs one small device for a short while.'
+      trap: power-kit
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A surge protector on the cold room’s plug'}
+      feedback: 'A surge protector supplies no power in an outage.'
+      trap: power-kit
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A second lock on the cold room door'}
+      feedback: 'A lock does nothing for the temperature.'
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'A UPS supplies one device for a time, while a generator can feed a room or a building.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A clinic’s server closet is locked and five staff hold keys. Drives have twice gone missing, and nobody can say who had been inside. There is $200 to spend.'}
+  - type: table
+    columns: ['Proposal', 'Cost']
+    rows:
+    - ['A second lock on the door', '$90']
+    - ['A camera over the door', '$160']
+  stem:
+  - {type: paragraph, text: 'Which should the clinic buy, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The camera: it would show who goes in with a key'}
+      feedback: 'The gap is knowing who entered, and the camera records that.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The second lock: it costs less and leaves money over'}
+      feedback: 'The same five staff would hold keys to it, and there would still be no record.'
+      trap: misses-the-fault
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The second lock: it records who opens the closet'}
+      feedback: 'A plain lock keeps no record.'
+      trap: stop-or-spot
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The camera: it would hold a key holder out of the closet'}
+      feedback: 'A camera records. It holds nobody out.'
+      trap: stop-or-spot
+  explanation:
+  - {type: paragraph, text: 'Choose by what the proposal changes. Another lock adds nothing against people who already hold keys.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s35
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A door controller applies the first rule that fits. A range such as hours=07-19 runs from 07:00 up to 19:00.'}
+  - type: code
+    text: |-
+      1 group=visitor deny
+      2 door=server group!=it deny
+      3 group=cleaner hours=18-20 allow
+      4 hours=07-19 allow
+      5 any deny
+  - {type: paragraph, text: 'At 20:10 a cleaner’s badge is presented at the office door. The badge is in the cleaner group.'}
+  stem:
+  - {type: paragraph, text: 'What happens?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It is refused, under rule 5'}
+      feedback: 'Rules 1 and 2 do not fit, and 20:10 is past the hours in rules 3 and 4.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It opens, under rule 3'}
+      feedback: 'The group fits, but the hours in rule 3 end at 20:00.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It opens, under rule 4'}
+      feedback: 'Rule 4 ends at 19:00.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It is refused, under rule 2'}
+      feedback: 'Rule 2 is about the server door.'
+  explanation:
+  - {type: paragraph, text: 'Read rules from the top and stop at the first that fits.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_3:s35'}
+- id: cy-2-3-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A firm’s card reader refuses badges that are not on its list. Badge 14 belongs to a worker who left last week and kept it.'}
+  - type: table
+    columns: ['Badge', 'Doors cleared', 'On list']
+    rows:
+    - ['12', 'front, stock', 'yes']
+    - ['14', 'front, lab', 'yes']
+  stem:
+  - {type: paragraph, text: 'What can the former worker still do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Open the doors the badge was cleared for'}
+      feedback: 'The reader goes by its list, and the list has not changed.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: badge 14 is refused at each of the firm’s doors'}
+      feedback: 'It would be, once the badge is taken off the list. The table shows it is still on.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Open doors the badge was not cleared for'}
+      feedback: 'The reader still refuses doors the badge has no permission for.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: a badge that is not worn is not read'}
+      feedback: 'A reader reads whatever badge is presented.'
+  explanation:
+  - {type: paragraph, text: 'A card reader enforces its permissions. Removing a leaver’s permission is a step someone has to take.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s37
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'After two thefts by people walking into a bike shop’s back room, a colleague proposes bollards along the front sidewalk and says, “Nobody gets in now.”'}
+  stem:
+  - {type: paragraph, text: 'What is wrong with that claim?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Bollards limit vehicles, and a thief on foot walks past them'}
+      feedback: 'They do nothing about a person walking in.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bollards stop people walking but still let vans reach the door'}
+      feedback: 'It is the other way around.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bollards would record the thief without stopping the theft'}
+      feedback: 'A bollard records nothing.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: a barrier at the property line keeps people out'}
+      feedback: 'A row of posts leaves gaps that people walk through.'
+  explanation:
+  - {type: paragraph, text: 'Match the barrier to who is getting in. A lock on the back room answers a thief on foot.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.C
+  passage:
+  - type: excerpt
+    title: 'Purchase request'
+    body:
+    - {type: paragraph, text: 'Item: UPS for the garden shop’s label printer. In an outage staff write labels by hand until power returns, and nothing is lost.'}
+  stem:
+  - {type: paragraph, text: 'What is the sound advice?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Keep the money for a risk that does some harm'}
+      feedback: 'There is no harm for the spending to reduce.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Buy it, so that labels keep printing in an outage'}
+      feedback: 'Handwritten labels already cover the gap at no loss.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Buy a generator instead to keep the whole shop lit'}
+      feedback: 'That spends far more on the same harmless gap.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Lock the printer to the counter instead'}
+      feedback: 'Theft is not the problem raised.'
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'Spending should follow severity. A risk with no real harm can wait.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A plan for a server closet:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Wedge the closet door open on hot days to cool the room'
+    - 'Lock the closet door'
+    - 'Put the server in a locked cabinet'
+    - 'Fit a camera that records the closet door'
+  stem:
+  - {type: paragraph, text: 'Which step undoes another?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Step 1'}
+      feedback: 'A wedged door is not locked, so on those days step 2 does nothing.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 2'}
+      feedback: 'A lock is a sound first barrier. Another step defeats it.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 3'}
+      feedback: 'The cabinet adds a second barrier.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Step 4'}
+      feedback: 'Recording the door takes nothing away from the locks.'
+  explanation:
+  - {type: paragraph, text: 'A lock protects while its door is shut. A habit that holds the door open cancels it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 2.C
+  passage:
+  - type: excerpt
+    title: 'Library network notes'
+    body:
+    - {type: paragraph, text: 'The catalog server is on a UPS that can run it for 30 minutes. Desk computers have batteries and reach the server through a switch in another room, plugged into the wall. Outages last about 10 minutes.'}
+  stem:
+  - {type: paragraph, text: 'What happens to the catalog at the desk in an outage?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It drops at once, since the switch loses power too'}
+      feedback: 'The server runs on, but nothing carries the desk’s requests to it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It stays up: the server’s battery outlasts the outage'}
+      feedback: 'The server stays on, but the switch between it and the desk does not.'
+      trap: power-kit
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It drops after 30 minutes, when the server’s battery ends'}
+      feedback: 'Outages end sooner than that, and the switch is lost first.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It drops at once: the server loses its power first'}
+      feedback: 'The server is on the UPS and keeps running.'
+  explanation:
+  - {type: paragraph, text: 'Backup power has to cover each device that the service passes through.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.B]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A firm can fit one lock this week and the other next month.'}
+  - type: table
+    columns: ['Cabinet', 'Lock cost', 'Holds']
+    rows:
+    - ['1', '$100', 'spare mugs']
+    - ['2', '$100', 'staff medical files']
+  stem:
+  - {type: paragraph, text: 'Which cabinet gets its lock first?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Cabinet 1'}
+      feedback: 'Spare mugs would be a small loss.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Cabinet 2'}
+      feedback: 'The costs are equal, so the severity of a loss decides.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Either, since the two locks cost the same'}
+      feedback: 'Cost is one side. Severity is the other.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Neither, until both locks can be fitted'}
+      feedback: 'Waiting leaves the worse risk open for no gain.'
+  explanation:
+  - {type: paragraph, text: 'Rank fixes by how severe the risk is against what the fix costs.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s42
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A depot’s fence has two gaps. Trucks with passes use the south gap, and walkers with badges use the north gap.'}
+  stem:
+  - {type: paragraph, text: 'Which control belongs in the south gap?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A controlled gate'}
+      feedback: 'A gate controls a vehicle crossing through a fence.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A row of fixed bollards'}
+      feedback: 'Fixed posts would keep out the trucks with passes too.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A turnstile'}
+      feedback: 'A turnstile suits the walkers. A truck cannot pass it.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A cable lock'}
+      feedback: 'A cable lock holds a device, not a gap in a fence.'
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'A fence obstructs a boundary, and a gate controls the crossing through it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'To keep stray drives out, a clinic plans to disable USB storage on its front PCs. The keyboards and label scanners there plug into USB and will keep working.'}
+  stem:
+  - {type: paragraph, text: 'What is wrong with the plan for this purpose?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Nothing: drives are blocked and the desk devices keep working'}
+      feedback: 'Only storage is switched off, which is the route the clinic wants closed.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'It would cut off the keyboards and scanners at the desk'}
+      feedback: 'They are said to keep working.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It would still let a drive hand its files to the PCs'}
+      feedback: 'With USB storage disabled the drive cannot be read.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'It would make the PCs easier for a visitor to carry off'}
+      feedback: 'The setting does not change how the PCs are held down.'
+  explanation:
+  - {type: paragraph, text: 'Disabling USB storage closes the route from a drive to the machine. The fix is narrow: a device that poses as a keyboard would need another control.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s44
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.B]
+    code: 3.D
+  passage:
+  - type: log
+    rows:
+    - {n: 1, text: '08:01 grant badge 41 front door'}
+    - {n: 2, text: '08:03 deny badge 77 lab'}
+    - {n: 3, text: '08:09 grant badge 41 lab'}
+    - {n: 4, text: '08:12 grant badge 77 front door'}
+  stem:
+  - {type: paragraph, text: 'Which row shows the reader turning a badge away?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'That badge was let in at the front door.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Deny means the reader refused the badge.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'That badge was let into the lab.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'The same badge was accepted at the front door.'
+  explanation:
+  - {type: paragraph, text: 'A card reader records each badge it reads and refuses the ones without permission.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s45
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 1.B
+  passage:
+  - type: excerpt
+    title: 'Lobby PC check'
+    body:
+    - {type: paragraph, text: 'Holds: booking records. USB storage ports: disabled. Cable: fixed to the counter. Side panel: lifts off by hand.'}
+  stem:
+  - {type: paragraph, text: 'What can a visitor left alone with it still do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Lift the panel and take the disk with the records'}
+      feedback: 'The cable holds the case, not what is inside it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: the PC is cabled down and its ports are off'}
+      feedback: 'Neither step keeps a hand out of the case.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Carry the whole PC out through the lobby door'}
+      feedback: 'The cable holds it to the counter.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Copy the records to a drive through a USB port'}
+      feedback: 'Storage through those ports is disabled.'
+  explanation:
+  - {type: paragraph, text: 'Ask what each protection covers. A locking case would close the way that is left.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

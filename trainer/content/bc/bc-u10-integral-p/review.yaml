@@ -1,0 +1,170 @@
+schema_version: 1
+skill: bc-u10-integral-p
+reviews:
+- item: bc-u10-integral-p-t1e-010
+  rev: 1
+  hash: ed0249d7dc7bd5bd769c761d36b22fecce6ed65d6078db11e833e76dd58d50c0
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; the p-series test says divergence when (k-3)/15 <= 1, or k <= 18, giving 18 positive
+    integers; for k <= 3 terms do not tend to zero, and for k = 4,...,18 they tend to zero but the p-series
+    still diverges.'
+  ruling: null
+- item: bc-u10-integral-p-t1h-035
+  rev: 1
+  hash: 8f735688d2374c96ba4aec5d8a2e680f1d83f849f0f1601d5c229416f682b3c2
+  author: sonnet-5.6
+  solver: luna
+  given: -1/3
+  agrees: true
+  note: 'level: medium; the summand is asymptotic to n^(5-2(3p+4)) = n^(-6p-3), so the p-series test gives
+    convergence exactly when -6p-3 < -1, or p > -1/3; at equality terms are harmonic order and still tend
+    to zero but the series diverges.'
+  ruling: null
+- item: bc-u10-integral-p-t1h-001
+  rev: 1
+  hash: eeb5c7b40afa57455631ebc6ce6e19555ec5238f92347a16571a3417e153c0af
+  author: sonnet-5.6
+  solver: luna
+  given: 13/4
+  agrees: true
+  note: 'level: medium; the summand is asymptotic to n^(6-2(2p-3)) = n^(12-4p), so the p-series test gives
+    convergence exactly when 12-4p < -1, or p > 13/4; at equality terms are harmonic order and tend to
+    zero but the series diverges.'
+  ruling: null
+- item: bc-u10-integral-p-t2m-013
+  rev: 1
+  hash: b4d21093ea9e66a3173f62ce674939a55979e8c4aacc7b160957e1b34d7be4c2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; option D converges by the integral test (or comparison, since the power n^(-4/3)
+    dominates sqrt(ln n)); A and C diverge by the log p-series test, and B diverges because its terms
+    are at least 1/n eventually.'
+  ruling: null
+- item: bc-u10-integral-p-t2m-038
+  rev: 1
+  hash: 997b33040b9e2eeed888478b7f44a2c3817d6f5bb4c08307382cd7b3af405cca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; option C diverges by comparison with n^(-3/4), since (ln n)^3 >= 1 eventually;
+    its terms still tend to zero because logarithmic growth is slower than every positive power of n.
+    A, B, and D converge by comparison with p-series having exponent greater than 1.'
+  ruling: null
+- item: bc-u10-integral-p-t1e-017
+  rev: 1
+  hash: 01173536b874dc53884a47bb51f267a69979ae503fc27cc225a75a144645c39b
+  author: sonnet-5.6
+  solver: luna
+  given: 5/3
+  agrees: true
+  note: 'level: easy; the p-series exponent 3p-4 must exceed 1, so p>5/3.'
+  ruling: null
+- item: bc-u10-integral-p-t1e-022
+  rev: 1
+  hash: a95604dd00ae9dc1b481763e2c9c34fa2d3fceeb102e28939307122c96eba424
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: easy; convergence requires p+3>1, giving the cutoff p=-2.'
+  ruling: null
+- item: bc-u10-integral-p-t1h-013
+  rev: 1
+  hash: 0af0605a1d94794136837c4dd32ce0074aceb700dba6062fa7460c5952cd95a9
+  author: sonnet-5.6
+  solver: luna
+  given: '41'
+  agrees: true
+  note: 'level: medium; k/10>1 converges, and at k=10 the log power 2 also converges, giving k=10 through
+    50.'
+  ruling: null
+- item: bc-u10-integral-p-t1m-015
+  rev: 1
+  hash: c76d9a41119540e5dad030ad57b7a0c5dc894c61fcc5b40c4f921338f3cdf511
+  author: sonnet-5.6
+  solver: luna
+  given: 2/3
+  agrees: true
+  note: 'level: medium; the log test needs 3p-1>1, so p>2/3.'
+  ruling: null
+- item: bc-u10-integral-p-t1m-032
+  rev: 1
+  hash: 5317fe159af420bd62647436c273406e0e570bbde292f1271702fb8f4a9421ba
+  author: sonnet-5.6
+  solver: luna
+  given: '0'
+  agrees: true
+  note: 'level: medium; the log test needs 2p+1>1, so p>0.'
+  ruling: null
+- item: bc-u10-integral-p-t1m-025
+  rev: 1
+  hash: ecb2078d0b52ae0040de7798ca653e68c23e4a6322386e012efdde31343f1364
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; asymptotically the terms are n^(3-2k), requiring k>2.'
+  ruling: null
+- item: bc-u10-integral-p-t2e-014
+  rev: 1
+  hash: 75018234403001da95b5f896454a74991fe57c35faad891bc6fa143d95ea7c98
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; option B has exponent 5/3>1, so its p-series converges.'
+  ruling: null
+- item: bc-u10-integral-p-t2e-025
+  rev: 1
+  hash: f1358278002e6ff93ec440ee19d36ec24ba5075f3663bed2d365aeb3a1e3d066
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; option A behaves as n^(-1/2), so it diverges.'
+  ruling: null
+- item: bc-u10-integral-p-t2h-002
+  rev: 1
+  hash: 298be776a822be6c5f4a395fac5a05cd6db9dddb91f97e1f1d13d6ab3650d0f0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; terms behave as n^(8-5p), divergent when p≤9/5; among the listed values the greatest
+    is 9/5.'
+  ruling: null
+- item: bc-u10-integral-p-t2h-011
+  rev: 1
+  hash: 80112123213b14157649238b0a2ada272294c9b27f493de3a28c801fa00652e3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; convergence requires 10-2p<-1, or p>11/2, making 6 the least listed value that
+    works.'
+  ruling: null
+- item: bc-u10-integral-p-t2h-036
+  rev: 1
+  hash: 6b65a2df9cbeba4bbe069f9e5b314b7e9d77792fb7da0b997bae4e3f4a170db4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; log growth is dominated by n^1.1, so option A converges; B, C, and D diverge by
+    their borderline powers.'
+  ruling: null
+- item: bc-u10-integral-p-t2h-015
+  rev: 1
+  hash: a271aa58cb256cd933a7ea9547c9c761c0d4ff3fd8537604b8331d518c24051a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; option C has p-series exponent 9/10<1 and diverges.'
+  ruling: null

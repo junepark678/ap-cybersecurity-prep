@@ -1,0 +1,146 @@
+schema_version: 1
+skill: bc-u10-comparison
+reviews:
+- item: bc-u10-comparison-t1h-025
+  rev: 1
+  hash: 54dd13c9b147c1d94c63d1dacb2149870580b5eed9daf06b2e80ef0e430a5958
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; the terms are asymptotic to n^(p/3-6), so the p-series test gives convergence
+    exactly when p/3-6 < -1, or p < 15; at the boundary p=15 the terms tend to zero but the harmonic comparison
+    diverges.'
+  ruling: null
+- item: bc-u10-comparison-t1h-027
+  rev: 1
+  hash: 0f0e72c302e7038a0105d545f18bceb8e8eac495c4b77503317d4e990127ba09
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: hard; using 1-cos x ~ x^2/2, the terms are asymptotic to (1/2)n^(4-2p), so the p-series
+    test gives convergence for 4-2p < -1, or p > 5/2; the least integer is 3, and the terms then tend
+    to zero.'
+  ruling: null
+- item: bc-u10-comparison-t1h-009
+  rev: 1
+  hash: 53f8c7162a2990eaf187cf90e8aad92467918e74e7cff36408a4f0149abdb604
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; the terms are asymptotic to n^(p/3-3), so comparison with the matching p-series
+    shows divergence when p/3-3 >= -1; at p=6 they do tend to zero like 1/n, but the harmonic series diverges.'
+  ruling: null
+- item: bc-u10-comparison-t2e-033
+  rev: 1
+  hash: 76bc109baf83956f4b8ee7a883cf933989639cdffc117dcbb4b62825b8f2cac2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; only option D has a positive finite limit against 1/n: n times its term tends
+    to 1; A, B, and C give limit 0.'
+  ruling: null
+- item: bc-u10-comparison-t2e-026
+  rev: 1
+  hash: 22f73f5eb4c02fde8eec018158d7dc44348d5cc3d4abce9545531776172c0af0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the terms are asymptotic to 1/n^2 and tend to zero, so the p-series comparison
+    establishes convergence and option B''s limit comparison ratio tends to 1; A and C claim divergence
+    with comparison limits 0, while D''s proposed 1/n^3 comparison limit is infinite.'
+  ruling: null
+- item: bc-u10-comparison-t1e-018
+  rev: 1
+  hash: 44d1453bec397a95c4fb72e6c816d1481d7ce9559ea00f7da715a10902d5b304
+  author: sonnet-5.6
+  solver: luna
+  given: 3/4
+  agrees: true
+  note: 'level: medium; the dominant exponential terms leave (3/4)^n and the coefficient ratio is 8; no
+    unclear wording.'
+  ruling: null
+- item: bc-u10-comparison-t1e-009
+  rev: 1
+  hash: f1e4b6ded15c6d76a69d2d5dcb2d0e0d52c92fce5c2a94f0b81eecf7e5396705
+  author: sonnet-5.6
+  solver: luna
+  given: 1/2
+  agrees: true
+  note: 'level: medium; numerator is asymptotic to n^3 and denominator to n^(7/2), giving n^(-1/2); no
+    unclear wording.'
+  ruling: null
+- item: bc-u10-comparison-t1e-012
+  rev: 1
+  hash: 62adfbaf8afdfad190ee3e4e25af39cd6c6f70d7fafa4abb4a688f4414f5f3fd
+  author: sonnet-5.6
+  solver: luna
+  given: 7/12
+  agrees: true
+  note: 'level: medium; the leading exponential terms dominate and their base ratio is 7/12; no unclear
+    wording.'
+  ruling: null
+- item: bc-u10-comparison-t1m-027
+  rev: 1
+  hash: 8f547344b2acd6b8891bde830358eba971515b2f0944fd6522f88eac560b47c0
+  author: sonnet-5.6
+  solver: luna
+  given: 2/9
+  agrees: true
+  note: 'level: medium; ln(1+2/n^2) is asymptotic to 2/n^2 and the denominator to 9n^3; no unclear wording.'
+  ruling: null
+- item: bc-u10-comparison-t1m-005
+  rev: 1
+  hash: 246f51b728a6fe12fd4dc9cb8614421e8a2440725c306c34de508b5741e98e0d
+  author: sonnet-5.6
+  solver: luna
+  given: 7/2
+  agrees: true
+  note: 'level: medium; arctan(7/n^2) is asymptotic to 7/n^2 and 2n+8 to 2n; no unclear wording.'
+  ruling: null
+- item: bc-u10-comparison-t2h-012
+  rev: 1
+  hash: ddb3b81fd79c5b43d772acc005a0c664ab90e905300683328c78c0b51d2eac58
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; 1-cos(3/n) is asymptotic to 9/(2n^2), so the series converges; no unclear wording.'
+  ruling: null
+- item: bc-u10-comparison-t2h-038
+  rev: 1
+  hash: 9e1f1d8d0be1aaf4e42aae394164d34b800bdc6fb656760616fb7c3918c7f0c6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: d. level: hard; option C is asymptotic to 4/n^(2/3) and diverges; option B also
+    diverges since ln(1+1/n) is asymptotic to 1/n, so both choices fit.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: ln(1 + 1/n) behaves like 1/n and diverges. The solver called the cosine series divergent too,
+      but 1 - cos(4/n^(3/4)) behaves like 8/n^(3/2), which has a sum.
+- item: bc-u10-comparison-t2m-032
+  rev: 1
+  hash: a1f8f5b9b8004f17b25f532388f04e5331c39e01d8afc5173ef3be0135df10c5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; option C is asymptotic to (1/2)^n and converges, while the other leading exponential
+    ratios exceed 1; no unclear wording.'
+  ruling: null
+- item: bc-u10-comparison-t2m-018
+  rev: 1
+  hash: d5fefcac9ba47e611f297b37e7397f5001d657134bd8c18689dc5863accee9ed
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; option C is asymptotic to n^(-2/3), whose p-series diverges; no unclear wording.'
+  ruling: null

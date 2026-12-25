@@ -1,0 +1,169 @@
+schema_version: 1
+skill: bc-u10-series-operations
+reviews:
+- item: bc-u10-series-operations-t1h-011
+  rev: 1
+  hash: 78a1b44b1ece5098c31b71ce6538c5e088e4a850aee87454a70570f385a20613
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; ln(1+3x) = 3x - 9x^2/2 + 9x^3 + O(x^4), so the quotient tends to 9.'
+  ruling: null
+- item: bc-u10-series-operations-t1h-014
+  rev: 1
+  hash: 647e24a201efd315514613e6146d3317da7dde3abb2a968e1034b222e93a69d2
+  author: sonnet-5.6
+  solver: luna
+  given: 125/3
+  agrees: true
+  note: 'level: easy; ln(1+5x) = 5x - 25x^2/2 + (125/3)x^3 + O(x^4), so the quotient tends to 125/3.'
+  ruling: null
+- item: bc-u10-series-operations-t2h-011
+  rev: 1
+  hash: d4631f5b12624975db206a73a8343fd90f1021a65ff3e630ef2efa3235b00d39
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; multiplying e^(4x) = 1+4x+8x^2+(32/3)x^3+... by e^(-4x^2) = 1-4x^2+... gives 1+4x+4x^2-(16/3)x^3,
+    option C.'
+  ruling: null
+- item: bc-u10-series-operations-t2m-030
+  rev: 1
+  hash: ef3e5a5106a11ae11ba6ebf041fc4016f96491b12d23700bab1e977378bfe606
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; termwise integration from 0 to x sends x^(4n+5)/(2n)! to x^(4n+6)/((4n+6)(2n)!),
+    which is option D.'
+  ruling: null
+- item: bc-u10-series-operations-t2m-016
+  rev: 1
+  hash: 88ccfc4df3d0d0367f393ba024c4f9e88b249d15d5cad46e3a4a1e39c8f43cc4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; termwise differentiation sends x^(4n+3)/(2n)! to (4n+3)x^(4n+2)/(2n)!, which is
+    option B.'
+  ruling: null
+- item: bc-u10-series-operations-t1e-039
+  rev: 1
+  hash: e786be7b8d1552b865c33c212093652a0ffe26745c8ff21ec52a4063a7f1d26f
+  author: sonnet-5.6
+  solver: luna
+  given: 128/15
+  agrees: true
+  note: 'level: medium; x^5 term is 4^5/5! = 128/15.'
+  ruling: null
+- item: bc-u10-series-operations-t1e-023
+  rev: 1
+  hash: 5a2c51e50816b782e29448b40141447472fa44c933744b4f29942f41a5f545d5
+  author: sonnet-5.6
+  solver: luna
+  given: '-48'
+  agrees: true
+  note: 'level: medium; x^4 coefficient in cos(2x^2) is -2, so multiply by 4!.'
+  ruling: null
+- item: bc-u10-series-operations-t1e-006
+  rev: 1
+  hash: 5041b87459a458398389cc6de80cb239b2eed49630b54661978957fae6cf4dd4
+  author: sonnet-5.6
+  solver: luna
+  given: -9/2
+  agrees: true
+  note: 'level: medium; x^4 coefficient in cos(3x^2) is -(3^2)/2.'
+  ruling: null
+- item: bc-u10-series-operations-t1h-005
+  rev: 1
+  hash: 2a044c369f997451ff30176723502620bb60bdab5e1a14dae73d2ff80626dcbe
+  author: sonnet-5.6
+  solver: luna
+  given: 3/4
+  agrees: true
+  note: 'level: medium; first two terms 1-x^3 integrate to 1-1/4.'
+  ruling: null
+- item: bc-u10-series-operations-t1m-012
+  rev: 1
+  hash: 5761bb990a906c87b7ebb172482faa64068329b37f67f11836e6672bcee9c9d7
+  author: sonnet-5.6
+  solver: luna
+  given: 16/15
+  agrees: true
+  note: 'level: hard; integrate the x^5 term 32x^5/5 to get coefficient 16/15 on x^6.'
+  ruling: null
+- item: bc-u10-series-operations-t1m-028
+  rev: 1
+  hash: e07f8582b6e14ed6acd154dce172b85a5d1f2f257d7bd27b373fd031913affca
+  author: sonnet-5.6
+  solver: luna
+  given: -9/4
+  agrees: true
+  note: 'level: medium; the -9x^3 term of arctan(3x) integrates to -9x^4/4.'
+  ruling: null
+- item: bc-u10-series-operations-t1m-032
+  rev: 1
+  hash: 100ad6f000ccd6e0f3186aa1566f4ffbc09faf82bb8e8bade0062cab53750f2c
+  author: sonnet-5.6
+  solver: luna
+  given: '-64'
+  agrees: true
+  note: 'level: medium; geometric expansion gives x^3(-4x^2)^3 for x^9.'
+  ruling: null
+- item: bc-u10-series-operations-t2e-017
+  rev: 1
+  hash: bb57bbe0a43041d986e12bcdd68ce536db76a686b41cb43fdb09d865f6b07d8a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; factor as 1/(1+x^3/4) and use the alternating geometric series.'
+  ruling: null
+- item: bc-u10-series-operations-t2h-001
+  rev: 1
+  hash: 7c0d9a545d949fb00d878757fe6389b27aae407ae95cd1495ee9d022388a688d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: hard; integration yields endpoint terms alternating at x=-5 but positive terms of size
+    n/(n+1) at x=7.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: At both ends the terms of the integrated series have the size 6n/(n + 1), which does not go to
+      0. Alternating signs do not help, so both ends are left out.
+- item: bc-u10-series-operations-t2h-008
+  rev: 1
+  hash: 3276dd581e185eaf7d96740822f606bb278f777d0a4fb3628d52b133dd6063f7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; integrated endpoint terms diverge at x=-5 and alternate harmonically at x=-1.'
+  ruling: null
+- item: bc-u10-series-operations-t2h-025
+  rev: 1
+  hash: 95915f45dec8db0bd91e1fd17a54eaaa6a162527fdfa153bd2c1b884ec45d84a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: hard; after differentiating, both radius-4 endpoints converge, one absolutely and one
+    alternating.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The differentiated series has terms of size 1/(4n) at both ends. At x = 2 all are positive and
+      it diverges, at x = -6 the signs alternate and it converges.
+- item: bc-u10-series-operations-t2m-031
+  rev: 1
+  hash: 4d3af7f96c1840cf6baa91b86329ffaa590913b17fa492b9693ec9948c19138e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; divide each exponential term by x, giving powers x^(2n-1) with alternating signs.'
+  ruling: null

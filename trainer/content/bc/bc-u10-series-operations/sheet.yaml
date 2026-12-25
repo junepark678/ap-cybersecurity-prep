@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u10-series-operations
+rev: 1
+title: New series from known ones
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'Start from a known series. To substitute, put the whole expression in place of \(x\) and raise all of it to each power. Multiplying by \(x^{m}\) shifts the powers. Differentiate or integrate term by term; after integrating, the constant is the value at 0. The radius stays the same under differentiation and integration, but each end must be tested again.'
+  - type: math-display
+    tex: '\ln(1+x) = \sum_{n=1}^{\infty} \frac{(-1)^{n+1} x^{n}}{n}, \quad \arctan x = \sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n+1}}{2n+1}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the coefficient of \(x^{4}\) for this function.'
+      - type: math-display
+        tex: 'f(x) = e^{3x^{2}}'
+    steps:
+      - do: [{type: paragraph, text: 'In \(e^{u}\), put \(u = 3x^{2}\). The power \(x^{4}\) comes from \(u^{2}\).'}]
+        why: 'Match the power first.'
+      - do: [{type: paragraph, text: 'The term is \(\frac{(3x^{2})^{2}}{2!}\).'}]
+        why: 'The 3 is squared too.'
+    answer: [{type: math-display, tex: '\frac{9}{2}'}]
+  - prompt:
+      - type: paragraph
+        text: 'Where does this series converge, and where does the series of its derivative?'
+      - type: math-display
+        tex: 'f(x) = \sum_{n=1}^{\infty} \frac{x^{n}}{n}'
+    steps:
+      - do: [{type: paragraph, text: 'The radius is 1. At \(x = -1\) the series converges and at \(x = 1\) it diverges.'}]
+        why: 'Alternating harmonic at one end, harmonic at the other.'
+      - do: [{type: paragraph, text: 'The derivative is \(\sum x^{n-1}\), which diverges at both ends.'}]
+        why: 'Differentiating removed the \(n\) below, so the ends were tested again.'
+    answer: [{type: paragraph, text: '\([-1, 1)\) for \(f\) and \((-1, 1)\) for \(f''\)'}]
+traps:
+  - id: chain
+    wrong: 'Substitute into the power of \(x\) but not into the number beside it, or drop a sign.'
+    right: 'Put the whole expression in place of \(x\), in brackets.'
+  - id: power
+    wrong: 'Change the power without changing the coefficient, or the other way.'
+    right: 'Differentiating brings down the old power; integrating divides by the new one.'
+  - id: constant
+    wrong: 'Lose the constant after integrating, or forget to make the denominator start with 1.'
+    right: 'The constant is \(f(0)\). Factor before using \(\frac{1}{1-u}\).'
+  - id: ends
+    wrong: 'Carry the ends of the interval over to the new series.'
+    right: 'The radius carries over; test each end again.'
+checks: [bc-u10-series-operations-s03, bc-u10-series-operations-s05]
+see_also: []

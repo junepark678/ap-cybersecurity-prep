@@ -111,3 +111,312 @@ reviews:
   note: 'level: hard; the $600 high-severity lock plus the $400 UPS fit the full budget, and the free
     USB block adds another effective fix; no unclear wording or missing fact.'
   ruling: null
+- item: cy-2-3-s14
+  rev: 1
+  hash: ede65fe4d88ab949475e6bf0df50e88add86ce8a28b0180cd92baa61845aa855
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; the screen stays open from the stranger’s arrival at 12:09 until the automatic lock
+    at 12:17.'
+  ruling: null
+- item: cy-2-3-s17
+  rev: 1
+  hash: 8a83d68387a45f2904c926900429e3a3bd758b716a0b8bea6bcd107cc2b4ac31
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a surge protector addresses voltage spikes, while backup power addresses outages.'
+  ruling: null
+- item: cy-2-3-s21
+  rev: 1
+  hash: f67a119761284f1cb599f5c185816d2e19a2f6eda9970f187587a66979c5d935
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; public handouts are not sensitive papers and are given to any customer.'
+  ruling: null
+- item: cy-2-3-s27
+  rev: 1
+  hash: b8479b1f4dd7fc7a4e85dbe6085a6653efec88742091ebaa200a549a44b7e2a8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; report the unauthorized entry directly to security with the door and time.'
+  ruling: null
+- item: cy-2-3-s29
+  rev: 1
+  hash: 2fb8be96294211c28f20151dca9f9dcce055e1b28a6e16b40b41943d25ca40aa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the guard identifies Farah and saw her enter alone when her badge was granted.'
+  ruling: null
+- item: cy-2-3-s36
+  rev: 1
+  hash: 9a4b9760a4f7e15ef5f6f1fe77f15e0b40577b60931591a877e92417499a3731
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; badge 14 remains on the list and is cleared for the front and lab doors.'
+  ruling: null
+- item: cy-2-3-s39
+  rev: 1
+  hash: 44b45d2d7f4a81b8cd8ef704d7f085e5f59d8361efabcec4459689507a2c5278
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; wedging the door open defeats the step to lock it.'
+  ruling: null
+- item: cy-2-3-s41
+  rev: 1
+  hash: c5cb7f695b7932e824d8eedce7d16e6015153504ba32aef4f4a6390252a661dc
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the medical files make cabinet 2 the higher priority.'
+  ruling: null
+- item: cy-2-3-s43
+  rev: 1
+  hash: 7eabc458f913f9553dfdec7d797e902cea5fcfe9c5f47f70a5988295520099d8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; disabling USB storage blocks drives while the stated keyboards and scanners continue
+    working.'
+  ruling: null
+- item: cy-2-3-s12
+  rev: 1
+  hash: 193526b36e121f2b262b14db16536737ff53889223fd4b53d2f24827bcc9aa53
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Holding the door admits a stranger on the worker’s badge; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s13
+  rev: 1
+  hash: 315eb874665b074c0ec2a26898f2a6ce60302bc632a4cd5ff71eb8d19555d355
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; An unexpected password link is a phishing warning; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s15
+  rev: 1
+  hash: 82be2c61cb1fca6b7b414a819c475e3121bb9d7f0bd087a70a61976bb112b276
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Body measurements are personal details, so the costume desk belongs in tier 2;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-3-s16
+  rev: 1
+  hash: ac0b08d840f9ce265157837ec8cd6a0292e74ced83fccc79078af4ae239477f5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: a. level: medium; Sensitive papers need a locked drawer; the tablet under a
+    folder is also neither taken along nor locked away, so C independently breaks the stated policy.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver named the client file in the drawer without a lock. The printed policy asks for papers
+      to be put in a drawer and says nothing of a lock, while it asks for portable devices to be taken
+      along or locked away, so only the tablet breaks it.
+- item: cy-2-3-s18
+  rev: 1
+  hash: 7490082e3a33fdc9e18d5df76e2f7a7857a98b3ab544e5c2171911bfc39e9d33
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Client addresses are sensitive and should be put away; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s19
+  rev: 1
+  hash: 27fd9c6145534b2eda5ef03f5932bf35aab77dda7f068ed12c67faa55378b0ff
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; gu11wing.test substitutes digits for letters and sends a sign-in link; no unclear
+    wording.'
+  ruling: null
+- item: cy-2-3-s20
+  rev: 1
+  hash: c8968d4b4fe9823ef2dc5553bda80f62618d338c021b21c1b315852bfb35dbfe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Three of six incidents involve fake sign-ins, more than any other habit; no unclear
+    wording.'
+  ruling: null
+- item: cy-2-3-s22
+  rev: 1
+  hash: 099314f9c7ebf65abd5d51dccb29557f377920b18afdd350c5b558b6825eebc4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Desk 3 has an unlocked screen despite the rule; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s23
+  rev: 1
+  hash: 1ff1bc31755c843d56abd68a06357358f067496e9e52f6639ca8c36fe2d6816d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Refuse side-door entry, direct the visitor to reception, verify the schedule,
+    then sign in with escort; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s24
+  rev: 1
+  hash: ef0b40725734ce0333da8dea79bd59c51054c71596bf7661e2b47fa66c051842
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; A privacy filter blocks the off-axis coworker from reading; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s25
+  rev: 1
+  hash: b0677737bc6caf7922cc6ecc2cf057bd4a2ff0a6c60da415a3d2a6d88177defb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Report the suspicious email accurately and say no password was entered; no unclear
+    wording.'
+  ruling: null
+- item: cy-2-3-s26
+  rev: 1
+  hash: cc610f6b32b95d0467c122f6bd59a0f5ce5c2b2b9498802da569c4adc4c3e9f5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The front desk takes phone numbers, which the policy assigns to tier 2; the nurse’s
+    room handles the tier 3 medical notes.'
+  ruling: null
+- item: cy-2-3-s28
+  rev: 1
+  hash: 011dc76b6b0ef3a57115f529543ea7d58ee0ca6abbaa89422bcd26f3fad7e0f2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The east-side fence blocks the route from the lane through the yard; no unclear
+    wording.'
+  ruling: null
+- item: cy-2-3-s30
+  rev: 1
+  hash: 016ef0b8db9c39eb80ee931278ace65d687d6380043a39d74d5dc9806448499d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The waist-high turnstile obstructs the large carts; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s31
+  rev: 1
+  hash: cfa7fa6d2580594fa6ed0b40d691c0530c76037cdec07d4427ae55e69b58954a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The unattended visitor kiosk has USB storage enabled and the least supervision;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-3-s33
+  rev: 1
+  hash: 821c37608fe8d21eb327a152f67498b8997a67d21d7a276fd1823c77931f152a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; A generator can power the cold room through day-long outages; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s34
+  rev: 1
+  hash: 26178c7587b87827675e547380d2b54f8c9d24b780a5ab53181eef9fb48ab1d9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; A camera records who enters, addressing the unknown-access history; it fits the
+    $200 budget.'
+  ruling: null
+- item: cy-2-3-s37
+  rev: 1
+  hash: c20f2c76e7e81df7fadd1563163302a04b1790a64781a52f71e139cb4bedd762
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Bollards restrict vehicles, while a person on foot can pass them; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s38
+  rev: 1
+  hash: b365b197486756aa013337aee8e4eaf6fb7ebef9a6feb2549407f1eeccb6ef1f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The outage causes no stated harm because staff can write labels by hand; no unclear
+    wording.'
+  ruling: null
+- item: cy-2-3-s40
+  rev: 1
+  hash: f02f50ac18f1dad8774d828619d94ab4fb31f968fa34d3d8266ef4e96464e8ee
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; The server has backup power but the intervening switch does not, so desk access
+    drops immediately; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s42
+  rev: 1
+  hash: 5db3a15f2fcb898450435bd269cca00b6e1f66f530f380030d837d8e0b541ad3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The south gap must admit trucks with passes, which a controlled gate can regulate;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-3-s44
+  rev: 1
+  hash: f402dc354be0de2c8a78c9117e89e8b9224203181897ef250313575c7206e34c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Row 2 is the only row marked deny; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s45
+  rev: 1
+  hash: 169c9307ee53a388755dd2090a81de6000d96925fd904e94b6ca375c2b9ba0a7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The hand-removable side panel lets a visitor reach and take the disk; no unclear
+    wording.'
+  ruling: null

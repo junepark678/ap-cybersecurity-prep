@@ -120,3 +120,287 @@ reviews:
   note: 'level: hard; camera 2’s lane and office-door views are also covered by cameras 1 and 3, respectively;
     no unclear wording or missing fact.'
   ruling: null
+- item: cy-2-4-s15
+  rev: 1
+  hash: 344ca28bc1e54fa4ae07897ae1dfe6919a76781df0fbbba29d6113a06d752a79
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; recording shows the camera worked, while monitoring ended before the 18:20 entry.'
+  ruling: null
+- item: cy-2-4-s17
+  rev: 1
+  hash: 4e2df6e818bcbe6dfa174a0559a9177e55d27730b37a4a7da5c2e9106c167005
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the stated sign-in ended at 11:00, four hours before the report.'
+  ruling: null
+- item: cy-2-4-s21
+  rev: 1
+  hash: 83dea8e3852e116ffad690523c2b9fd72c257c04e6659036bbf9cd9d30d8e63d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the east ledge overlooks the doorway and avoids the listed placement defects.'
+  ruling: null
+- item: cy-2-4-s25
+  rev: 1
+  hash: a6a6cf75530ab4f6e99fd76b489e8f6e8da14943b3ceb5f656e463e968d907b9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; arming 20:00 to 09:00 avoids both clerks and cleaners, who otherwise silence alerts.'
+  ruling: null
+- item: cy-2-4-s26
+  rev: 1
+  hash: 40df827e6b34444d9c4f1146c9fdc154aad9ed74a2f6a1767116292d6e4f90e9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a side view can exclude the bright door from the image; the exact camera angle
+    is not specified.'
+  ruling: null
+- item: cy-2-4-s32
+  rev: 1
+  hash: f4bf4590edd21225b74008766e7a1bba12e0c98282d827c04162a0fceda59dfb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; repeated lid lifting makes the old letter case the active risk.'
+  ruling: null
+- item: cy-2-4-s43
+  rev: 1
+  hash: 39d379bccf8fa915203db65587963e075f592e616963016e46832b7a2245f48e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the worker refused him and did not notice the actual entry, matching the given
+    definition of tailgating.'
+  ruling: null
+- item: cy-2-4-s45
+  rev: 1
+  hash: 9ab1ec745ae905a59e73d2c97cc5df62a06b1637274f73621825049c0211fa20
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; a silent face system means a recognized worker entered, but the badge reader recorded
+    no read.'
+  ruling: null
+- item: cy-2-4-s12
+  rev: 1
+  hash: 702ac7b407f56a43f6acb7d36a4d0ae03baafda4b7d20bfb2ea5bbcf8c2d31b7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an open-duration sensor can alert on a door left propped open.'
+  ruling: null
+- item: cy-2-4-s18
+  rev: 1
+  hash: 3b51df26c6d39c8e0a2361f1eb975de66447a9246a2d20f1ee375974c1e07678
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; mechanics are physically present behind the racks where sensors and the front guard
+    do not cover.'
+  ruling: null
+- item: cy-2-4-s20
+  rev: 1
+  hash: 849428a99dab8ba77c129af6da6e796efd2643a3ef13e4cb88d7015b99a7b175
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Monday 08:00 retention covers only the preceding 24 hours, so Saturday footage
+    is gone.'
+  ruling: null
+- item: cy-2-4-s22
+  rev: 1
+  hash: 196372bda20739287a6d93da6de063d41c020575a8207c2cb88738687fd6ba44
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the camera faces the back door, leaving the front door behind it.'
+  ruling: null
+- item: cy-2-4-s24
+  rev: 1
+  hash: 9754b23a2157570716753482638b4563138b8fbab33fe79b1627df90b33527c9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the route never reaches the corner where the thefts occur.'
+  ruling: null
+- item: cy-2-4-s27
+  rev: 1
+  hash: b71b5b87634617b8611c57d8f6048894ec807ace46571a179b36d7252ea6968d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; among locations above 8 feet, the back wall shows the most doors.'
+  ruling: null
+- item: cy-2-4-s28
+  rev: 1
+  hash: a023a0778e773268a2dab939dd02d0cb2ecacca0ea1d633052799f03e1d06539
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; waist-height cable in a public hall is exposed to tampering.'
+  ruling: null
+- item: cy-2-4-s29
+  rev: 1
+  hash: 94bc5eef0fa4870bd89bcaf4534bc2417e908e313c3fb0c7bc67fc7ed251f456
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the east door opens to the most sensitive space, client tax files.'
+  ruling: null
+- item: cy-2-4-s31
+  rev: 1
+  hash: 70b342aecaf448adc94f31d33f36bbe021e4dca2b4727370a3ca5b8c48347007
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; small figures seen from above do not establish whose face was present.'
+  ruling: null
+- item: cy-2-4-s36
+  rev: 1
+  hash: fb0ac866537fa497cbd91c1aca5c5fe9a46d71592f93b744018b3bb66c7e18f5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the camera shows Ayumi, scheduled to work in the archive until 22:00.'
+  ruling: null
+- item: cy-2-4-s37
+  rev: 1
+  hash: cb2a133826f78267bdd77d7278580091cac221c0f204c675299d79b052607c5c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the east hall is empty during the interval, leaving the west hall as the route.'
+  ruling: null
+- item: cy-2-4-s38
+  rev: 1
+  hash: 6accd4f2cc43893c0ae87236ddff2a85646e311f12d8884888db73b59b82358e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the hall is Room B’s only exit, and its camera covers the relevant hour.'
+  ruling: null
+- item: cy-2-4-s40
+  rev: 1
+  hash: 98ac73f2576416ef6fd566259c5a9ded4cdb5826ee52303d854503d2ac39d57c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the camera does not cover the back shelves, so its empty image cannot clear the
+    alert.'
+  ruling: null
+- item: cy-2-4-s41
+  rev: 1
+  hash: 97e13057002486ca016bae17b113f50fd6888daa9da495ee8a5d33a818d2de4e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; a guard should investigate, and the hall footage before the camera was turned can
+    show entry.'
+  ruling: null
+- item: cy-2-4-s42
+  rev: 1
+  hash: d1d11c1405773e6af85536f3834464a386d94d946f9ab17bc775a78691df37d0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the recording spans the badge read through the door closing and shows the open
+    duration.'
+  ruling: null
+- item: cy-2-4-s13
+  rev: 1
+  hash: b4329cdbeeba0444ec37d201dba822a2477ce841f2a8208ccf65ef2f13b7dfd8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; The brewer’s phone call alerted security, so an employee noticed the stranger; no
+    unclear wording.'
+  ruling: null
+- item: cy-2-4-s14
+  rev: 1
+  hash: e8ad9a049e072a66ccc1d79029534eb8630accfdfb599b990faf802442937c2b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Live viewing was on while recording and alerts were off, leaving a live view but
+    no replay.'
+  ruling: null
+- item: cy-2-4-s16
+  rev: 1
+  hash: ce61929c59aed18bfd5873532d1bbcb7a57706fa772573e0e750f6a3d1bcabb2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; Face recognition matched against the staff list can alarm on a nonstaff person despite
+    a valid staff badge.'
+  ruling: null
+- item: cy-2-4-s19
+  rev: 1
+  hash: 591e41700d97563044af6898ac4ea6cd1bd2e40c3b20e39a1de80c040226e136
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; A cleaner at 21:30 is outside the listed 18:00–20:00 schedule; the other people
+    and times are expected.'
+  ruling: null
+- item: cy-2-4-s23
+  rev: 1
+  hash: 506758e4cf42ce63ebf1c6718aa7928b18ec4f2ab732beb8f0bc350cdd0316d1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Cuts occurred at two different fence sides, so rounds along the fence cover both
+    locations.'
+  ruling: null
+- item: cy-2-4-s30
+  rev: 1
+  hash: e39dc3f9b226003b05611c37a1d9912670ef575521b2579de8505dbf88fe062a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Posting the guard at the gate removes rounds from the far yard and fence.'
+  ruling: null
+- item: cy-2-4-s35
+  rev: 1
+  hash: 5a2ca3bd7390dffe6e50cb47d8057e88aa2478c7d801afe9ce03a36b397858b9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; The box leaves at 17:20, before the meeting ends at 17:30 and while the projector
+    is still in use, so it could not hold that projector.'
+  ruling: null

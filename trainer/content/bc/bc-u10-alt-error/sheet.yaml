@@ -1,0 +1,53 @@
+schema_version: 1
+skill: bc-u10-alt-error
+rev: 1
+title: Alternating series error bound
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Check first that the signs alternate and the sizes decrease to 0. Then the sum of the first \(N\) terms misses the whole sum by at most the size of term \(N+1\), the first one left out. That term also gives the side: if it is positive, the sum so far is too small. For a Maclaurin polynomial, take the first term of the series left out at that \(x\).'
+  - type: math-display
+    tex: '\left|S - S_{N}\right| \le b_{N+1}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'The sum of the first 4 terms of this series is used for its sum \(S\). How large can the error be, and which way?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^{3}}'
+    steps:
+      - do: [{type: paragraph, text: 'The signs alternate and \(\dfrac{1}{n^{3}}\) decreases to 0.'}]
+        why: 'The bound is allowed only then.'
+      - do: [{type: paragraph, text: 'The first term left out is term 5: \(+\dfrac{1}{125}\).'}]
+        why: 'Its size bounds the error and its sign gives the side.'
+    answer: [{type: paragraph, text: '\(S_{4}\) is below \(S\), by at most \(0.008\).'}]
+  - prompt:
+      - type: paragraph
+        text: 'For \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n^{2}}\), which is the least of these numbers of terms for which the bound is less than \(0.01\)?'
+      - type: paragraph
+        text: '1. \(9\)'
+      - type: paragraph
+        text: '2. \(10\)'
+      - type: paragraph
+        text: '3. \(11\)'
+      - type: paragraph
+        text: '4. \(12\)'
+    steps:
+      - do: [{type: paragraph, text: 'Choice 1: the bound is \(\dfrac{1}{10^{2}} = 0.01\), which is not less than \(0.01\).'}]
+        why: 'The bound after N terms is term N + 1.'
+      - do: [{type: paragraph, text: 'Choice 2: the bound is \(\dfrac{1}{121}\), which is less than \(0.01\).'}]
+        why: 'This is the first that works.'
+      - do: [{type: paragraph, text: 'Choices 3 and 4 also work, but they are not the least.'}]
+        why: 'More terms only lower the bound.'
+    answer: [{type: paragraph, text: 'Choice 2'}]
+traps:
+  - id: term-used
+    wrong: 'Take the last term used, or one further on, for the bound.'
+    right: 'The first term left out.'
+  - id: hypotheses
+    wrong: 'Use the bound on a series whose terms do not alternate, or whose sizes do not decrease to 0.'
+    right: 'Check both first. Otherwise use another bound, such as the Lagrange bound.'
+  - id: direction
+    wrong: 'Say the estimate is too large when it is too small.'
+    right: 'The error has the sign of the first term left out.'
+checks: [bc-u10-alt-error-s02, bc-u10-alt-error-s05]
+see_also: []

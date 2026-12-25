@@ -111,3 +111,304 @@ reviews:
   note: 'level: medium; the unlocked server with medical forms is highest, the networked printer is next,
     and the isolated screen is lowest; no unclear wording or missing fact.'
   ruling: null
+- item: cy-2-2-s23
+  rev: 1
+  hash: 9b49920c2408e922e23886eb72b8270820d32c6eb9559871bfca58952ae32c9a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the shredded records are cross-cut and the other listed waste does not enable
+    data access or entry.'
+  ruling: null
+- item: cy-2-2-s25
+  rev: 1
+  hash: 9edd667bdbb8dea22e14b174200e9e0aa3522d4289822c8878f194a6e97700c5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; moving the outlet inside removes the exposed cord route through the public hall.'
+  ruling: null
+- item: cy-2-2-s28
+  rev: 1
+  hash: 9187db4b60fb179531922d1940f782df203b63633d3924704f9a62d28e23bad4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the nightly copy is on a drive in the same room that burned.'
+  ruling: null
+- item: cy-2-2-s30
+  rev: 1
+  hash: c6190b3b84412d1c62892c23713705454ab4d05b7d65eb0dd47fe8dea5c0ee6b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; fresh mud at the broken latch suggests the weakness may already have been used.'
+  ruling: null
+- item: cy-2-2-s42
+  rev: 1
+  hash: ecc3afe8ad1c79033f5c0a55b662342207fc7b3b268386480f5dc1502a63b4b2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; public access exposes a computer containing client files to removal or tampering.'
+  ruling: null
+- item: cy-2-2-s02
+  rev: 2
+  hash: 36a0186a36b36910167385581a1772fb618f1f8851a57ab2758f89de295b037d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium — The crew member deliberately holds the door for the stranger; no wording issue.'
+  ruling: null
+- item: cy-2-2-s12
+  rev: 1
+  hash: 54afdc0dabb081918abc77dda109518aca60931318e63af4f3163c0ed62a2822
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium — Line 4 directly asks staff to admit someone despite the visitor list; no wording
+    issue.'
+  ruling: null
+- item: cy-2-2-s13
+  rev: 1
+  hash: b8f4aa3eb5077f3fb2fbec164d6556ebbe27382e94595b07c0220616008040e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — Making the door shut promptly closes the gap that strangers use; no wording issue.'
+  ruling: null
+- item: cy-2-2-s14
+  rev: 1
+  hash: cf96a2e909efcc197f32d8e42cc22e5e5a17d43ee5c6f9ebf5ec58a0f0eed890
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — By the passage''s definition, the worker intentionally let the stranger through,
+    though mistaken about identity; no wording issue.'
+  ruling: null
+- item: cy-2-2-s15
+  rev: 1
+  hash: 8af7de8784f4c740dc329716fe2e3a5a75497040209e6a9357063b15a50f0a94
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The stranger slipped in unnoticed, which the passage defines as tailgating; no
+    wording issue.'
+  ruling: null
+- item: cy-2-2-s17
+  rev: 1
+  hash: 68d283421efe896629934a82965e1869b37b9b237bd6a1593b2df33fac5b3000
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — The intruder first gets the work order, uses it to gain entry, is escorted in,
+    then plants the keylogger; no wording issue.'
+  ruling: null
+- item: cy-2-2-s18
+  rev: 1
+  hash: 2841597b724acc509fc6f9218b17a7fcb80253e22ac6b5c8d3d979103f7135bc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — A copied working card and observed PIN satisfy both factors; no wording issue.'
+  ruling: null
+- item: cy-2-2-s19
+  rev: 1
+  hash: bb9daa7f74209b2fcdfc391d1cfa52581baafedeae4cd7c994cd1b4884da91f3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — Watching the door close after each individual badge entry prevents unnoticed
+    entry behind staff; no wording issue.'
+  ruling: null
+- item: cy-2-2-s24
+  rev: 1
+  hash: baaf4fcdadbd3da8f6e24e7cef5b174342d3cf3d51bdcc253de5728546d23495
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — mdanso confirms intentionally admitting the extra person in row 2, while ybenali''s
+    account for row 4 is still unknown; no wording issue.'
+  ruling: null
+- item: cy-2-2-s26
+  rev: 1
+  hash: b1209e0d9e8e2b7de4a7b3e65e605ec8b34ecbf09d573386bc8801658a0024d4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy — Opening the fusebox points to deliberate interruption of the power supply; no wording
+    issue.'
+  ruling: null
+- item: cy-2-2-s29
+  rev: 1
+  hash: 90ba83bba7c7fff5a76ae4dc67d1996e325cbd323d636efb014406dde4ed56f1
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium — The irreparably damaged server and unrecovered stolen laptop are permanently
+    gone; no wording issue.'
+  ruling: null
+- item: cy-2-2-s31
+  rev: 1
+  hash: c2d351ba058d40a51682949c2081d10318b972cb0f399ea21e63cb5fdc6f5807
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The exposed screen and keyboard let a visitor observe the agent''s screen and
+    typing; no wording issue.'
+  ruling: null
+- item: cy-2-2-s33
+  rev: 1
+  hash: 5767f8bb2678a183d0da5d88d85a147113c6e4d5aeddc18f88f2e47cfb671a91
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy — Filling USB ports with glue also blocks the printers and scanners that use those
+    ports; no wording issue.'
+  ruling: null
+- item: cy-2-2-s36
+  rev: 1
+  hash: 94ab9a56f7a8dc9f76d8224ff3be2148f60c4b4174aac43082da68a9ddd8b59f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — The publicly accessible panel controls a sensitive care system despite holding
+    no records or network connection; the course''s three physical-risk levels are not defined on the
+    page.'
+  ruling: null
+- item: cy-2-2-s37
+  rev: 1
+  hash: 352802df76d063ca111b0a96f1715bb021e487a9e982fcf38b9ecef617f911ab
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — Locking the files away removes public access during evening classes; no wording
+    issue.'
+  ruling: null
+- item: cy-2-2-s38
+  rev: 1
+  hash: f05240269dd6c7d7e725886ac95b60bbce3af9ee6a5cf6bb414bfb68ad924e8b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — The jacket still gets a stranger into the kitchens, though badge control protects
+    the offices; no wording issue.'
+  ruling: null
+- item: cy-2-2-s41
+  rev: 1
+  hash: e6af7417e240b5b5188122a1a46474019a0ae69abc6eba9eb4d759369c3afb66
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — An unattended tray of spare badges offers the easiest route past the badge door
+    to sensitive passport copies; no wording issue.'
+  ruling: null
+- item: cy-2-2-s43
+  rev: 1
+  hash: ca648f983bd849165aac8fcfefc0c94433f6803bdf9332eeeb8d7450b89b2fdc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — Whether the jack reaches a network, and which one, determines the exposure; no
+    wording issue.'
+  ruling: null
+- item: cy-2-2-s44
+  rev: 1
+  hash: 5101a287cd25b4315d5f1707b2440d34821d7466e5f37d1d0463088bca698cca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The self-locking staff-only office already keeps visitors away from the drawer;
+    no wording issue.'
+  ruling: null
+- item: cy-2-2-s20
+  rev: 1
+  hash: 4053b75216fa744b5028c1bce749d53361f1294a4d23030225b674584db02004
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the delivery rule appears above contractor-list rule, so the first applicable
+    rule sends them to lobby.'
+  ruling: null
+- item: cy-2-2-s22
+  rev: 1
+  hash: eb790d60dab4ca905e81456eb0177841fa161aee92081fbaa8f7c3fa87d81a49
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the number is exposed to several parties and cannot identify the caller.'
+  ruling: null
+- item: cy-2-2-s32
+  rev: 1
+  hash: c7c791749e09c524ac3640a90ce5e67726d39c3958e8cebb617f96cccc285594
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; replacing hardware does not restore the only copy of the appointment data.'
+  ruling: null
+- item: cy-2-2-s34
+  rev: 1
+  hash: e087ef7028fadd86e8500e5c197ed64d883ab80b036a1f3deda6ab95baf0f59b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the locked panel prevents night staff from resetting a weekend breaker until the
+    weekday manager returns.'
+  ruling: null
+- item: cy-2-2-s35
+  rev: 1
+  hash: 5b00d4b97c99c57d375f316337df8fb1bf8abadd5cad91c2678b2b21d1288bed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; multiple nearby outages and an unchanged local panel place the fault outside the
+    pharmacy, but do not identify cause or exact component.'
+  ruling: null
+- item: cy-2-2-s39
+  rev: 1
+  hash: 3f2ff62877c68594d8a0ecf6e991ba62a026d02f0c11e25e2372a2664ce6a65f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the unlocked cabinet now contains low-value blank forms and pens, not family records.'
+  ruling: null
+- item: cy-2-2-s45
+  rev: 1
+  hash: 435ca976a3986bfa01c1c1642c627f155f686d814bbfd73929f8e571c13fc1d8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; putting the computer and its exposed ports behind a locked barrier on the staff
+    side addresses physical access.'
+  ruling: null
