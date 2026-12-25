@@ -1208,6 +1208,15 @@ A pack has `format`, `id`, `items` and `sheets`. The index has:
 
 `trainer/withdrawn.yaml` lists withdrawn items under `withdrawn`, each with `id`, `revs`, `reason` and `void`.
 
+Each skill directory also holds two records with two different hashes:
+
+| File | Its `hash` covers | It changes when |
+|---|---|---|
+| `lock.json`, written by `apcy trainer lock` | everything the learner reads: passage, stem, answer with its feedback, explanation | any of those is edited; a shipped id then needs a higher `rev` |
+| `review.yaml`, written by `apcy trainer record-solve` | what a solver is asked and the key: passage, stem, the options with which is correct, or the accepted answers with tolerance, entry rule, unit, normalization and format | the question or the key is edited; a new blind solve is then needed |
+
+An id is shipped once it is in `lock.json` on the main branch. The solve sheet prints 12 digits of a third hash, of the question without its key, so that it cannot be used to test a guess. A review row is never replaced, and every solver, author and ruler name holds exactly one of the model lines `sonnet`, `opus`, `haiku`, `fable`, `astra`, `sol` and `luna`.
+
 ## Review ledger
 
 `reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.
