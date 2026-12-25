@@ -101,7 +101,7 @@ def access(q: Printed):
     rights, owner, group = _listing(lines[0])
     if len(lines) == 1:
         question = q.stem[0]["text"]
-        action = re.match(r"Which classes can (read|write|execute) ", question)[1]
+        action = re.match(r"Which classes have (read|write|execute) permission ", question)[1]
         names = {
             name for name, held in zip(CLASSES, rights) if action[:1].replace("e", "x") in held
         }

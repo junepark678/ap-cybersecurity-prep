@@ -202,7 +202,9 @@ def _attack(rng: Random) -> Draft:
             ),
         ],
         answer=distract.choices(_shown(label), mistakes, why=reason),
-        explanation=f"{reason} This suggests an attempt; it does not show that one succeeded.",
+        explanation=reason
+        if label == "no indicator"
+        else f"{reason} This suggests an attempt; it does not show that one succeeded.",
         identity=solution.identity,
     )
 

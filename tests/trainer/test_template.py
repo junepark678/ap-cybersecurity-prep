@@ -569,10 +569,26 @@ def test_a_file_someone_may_execute_is_a_script(ports):
     for item in ports.variants["cy-5-2"]:
         text = engine.plain_text(item["stem"])
         mode = re.search(r"^-[rwx-]{9}", text, re.MULTILINE)
-        if text.startswith("Which classes can execute"):
-            assert "nightly-backup.sh" in text, item["id"]
-        elif mode and "x" in mode[0] and not text.startswith("Which classes can"):
-            assert "report.pdf" not in text, item["id"]
+        if mode and "x" in mode[0]:
+            assert "nightly-backup.sh" in text and "report.pdf" not in text, item["id"]
+
+
+def test_an_easy_access_question_asks_who_holds_a_permission(ports):
+    # A script with x and no r cannot be run by that class, so the question is about the bits.
+    asks = r"^Which classes have (read|write|execute) permission on this regular file\?"
+    for item in grouped(ports.variants["cy-5-2"])["cy-5-2-t4e"]:
+        assert re.match(asks, engine.plain_text(item["stem"])), item["id"]
+
+
+def test_only_a_record_that_points_to_an_attack_suggests_an_attempt(ports):
+    keys = set()
+    for item in grouped(ports.variants["cy-5-6"])["cy-5-6-t1m"]:
+        (key,) = [o["content"] for o in item["answer"]["options"] if o["correct"]]
+        none = engine.plain_text(key) == "No sign of these attacks"
+        keys.add(none)
+        said = "suggests an attempt" in engine.plain_text(item["explanation"])
+        assert said != none, item["id"]
+    assert keys == {True, False}
 
 
 def test_every_packet_asks_for_a_real_service(ports):

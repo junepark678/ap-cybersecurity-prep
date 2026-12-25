@@ -255,7 +255,7 @@ def _names(classes: tuple[str, ...]) -> str:
     return f"{', '.join(classes[:-1])} and {classes[-1]}"
 
 
-def _who_can(line: str, action: str, answer: str) -> Draft:
+def _who_holds(line: str, action: str, answer: str) -> Draft:
     mode = perm.decode(line.split()[0]).mode
     triplets = dict(zip(CLASSES, (mode.owner, mode.group, mode.others)))
     key = tuple(answer.split(", "))
@@ -267,12 +267,12 @@ def _who_can(line: str, action: str, answer: str) -> Draft:
 
     def why(chosen: tuple[str, ...]) -> str:
         said = [
-            f"The triplet for {name} is {triplets[name].letters}, with no {action}."
+            f"The triplet for {name} is {triplets[name].letters}, with no {action} permission."
             for name in chosen
             if name not in key
         ]
         said += [
-            f"This misses {name}, whose triplet {triplets[name].letters} has {action}."
+            f"This misses {name}, whose triplet {triplets[name].letters} has {action} permission."
             for name in key
             if name not in chosen
         ]
@@ -284,7 +284,10 @@ def _who_can(line: str, action: str, answer: str) -> Draft:
     others.append(("group", "other"))
     return Draft(
         stem=[
-            paragraph(f"Which classes can {action} this regular file? Use only the mode shown."),
+            paragraph(
+                f"Which classes have {action} permission on this regular file? "
+                "Use only the mode shown."
+            ),
             code(line),
         ],
         answer=distract.choices(
@@ -316,7 +319,7 @@ def access(rng: Random, level: str) -> Draft:
     line, query = text.splitlines()
     if level == "easy":
         action = query.rstrip("?").split()[-1]
-        return _who_can(_filed(line, action == "execute"), action, solution.answer)
+        return _who_holds(_filed(line, "x" in line.split()[0]), action, solution.answer)
     runs = "x" in line.split()[0]
     line, text = _filed(line, runs), _filed(text, runs)
     mode = perm.decode(line.split()[0]).mode
