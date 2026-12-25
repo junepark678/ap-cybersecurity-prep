@@ -62,9 +62,9 @@ items:
     entry: plain
     unit: null
     near:
-    - {value: '14', trap: bad-algebra, feedback: 'This divides only \(3x\) by \(\sqrt{x}\). The 1 is over \(\sqrt{x}\) too.'}
+    - {value: '17', trap: bad-algebra, feedback: 'This divides only \(3x\) by \(\sqrt{x}\). The 1 is over \(\sqrt{x}\) too.'}
     - {value: '5.464', trap: bad-algebra, feedback: 'This divides the integral of the top by the integral of the bottom. Divide first, then integrate.'}
-    - {value: '22', trap: lost-constant, feedback: 'This takes \(\int x^{-1/2}\,dx\) as \(\sqrt{x}\) times 8, not times 2.'}
+    - {value: '14.5', trap: lost-constant, feedback: 'This takes \(\int x^{-1/2}\,dx\) as \(\frac{1}{2}\sqrt{x}\). Dividing by the new power \(\frac{1}{2}\) doubles: it is \(2\sqrt{x}\).'}
   explanation:
   - type: paragraph
     text: Divide each term of the top by \(\sqrt{x}\).

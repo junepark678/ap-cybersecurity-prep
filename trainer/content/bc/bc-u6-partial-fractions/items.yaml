@@ -18,7 +18,7 @@ items:
     options:
     - {id: a, correct: true, content: [{type: paragraph, text: 'The derivative of \(\ln\left|x^{2} - 4\right|\) is \(\frac{2x}{x^{2} - 4}\), not \(\frac{1}{x^{2} - 4}\).'}], feedback: 'The chain rule puts the derivative of the bottom on top, and the integrand does not have it.'}
     - {id: b, correct: false, trap: log-rule, content: [{type: paragraph, text: The answer should be \(\ln\left|x - 2\right| + \ln\left|x + 2\right| + C\).}], feedback: 'That is the same function as the student''s. The two factors need the constants \(\frac{1}{4}\) and \(-\frac{1}{4}\).'}
-    - {id: c, correct: false, trap: log-rule, content: [{type: paragraph, text: 'The bars should be brackets: \(\ln\left(x^{2} - 4\right) + C\).'}], feedback: Dropping the bars loses part of the domain and leaves the derivative as wrong as before.}
+    - {id: c, correct: false, trap: log-rule, content: [{type: paragraph, text: 'The derivative of \(\ln\left|x^{2} - 4\right|\) is \(\frac{1}{\left|x^{2} - 4\right|}\), so the two sides agree only where \(x^{2} > 4\).'}], feedback: 'The chain rule puts \(2x\) on top, so the derivative is not \(\frac{1}{x^{2} - 4}\) on either side.'}
     - {id: d, correct: false, trap: log-rule, content: [{type: paragraph, text: 'A logarithm can come only from a linear bottom, so this integral has no logarithm in it.'}], feedback: 'It does. Split the fraction over \(x - 2\) and \(x + 2\), and each part gives a logarithm.'}
   explanation:
   - type: paragraph
@@ -76,7 +76,7 @@ items:
     - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|\frac{x}{4 - x}\right| + C'}], feedback: 'Both constants are \(\frac{1}{4}\), and \(\int \frac{1}{4 - x}\,dx\) carries a minus.'}
     - {id: b, correct: false, trap: wrong-root, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|x(4 - x)\right| + C'}], feedback: 'The factor \(4 - x\) has derivative \(-1\), so its logarithm is subtracted.'}
     - {id: c, correct: false, trap: wrong-constant, content: [{type: math-inline, tex: '\ln\left|\frac{x}{4 - x}\right| + C'}], feedback: 'Each constant is \(\frac{1}{4}\): put \(x = 0\) and \(x = 4\) into the other factor.'}
-    - {id: d, correct: false, trap: wrong-root, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|\frac{4 - x}{x}\right| + C'}], feedback: This has the opposite sign. Differentiate it to see.}
+    - {id: d, correct: false, trap: wrong-constant, content: [{type: math-inline, tex: '\ln\left|x(4 - x)\right| + C'}], feedback: 'Each constant is \(\frac{1}{4}\), and the factor \(4 - x\) has derivative \(-1\), so its logarithm is subtracted.'}
   explanation:
   - type: math-display
     tex: \frac{1}{x(4 - x)} = \frac{1/4}{x} + \frac{1/4}{4 - x}

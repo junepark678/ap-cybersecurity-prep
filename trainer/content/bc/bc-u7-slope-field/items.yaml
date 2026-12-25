@@ -266,7 +266,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{xy}{2}'}], feedback: 'The segments rise where \(x\) and \(y\) have the same sign, and are flat on both axes.'}
         - {id: b, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = -\frac{xy}{2}'}], feedback: 'At \((1, 1)\) this is negative, but the segment rises.'}
-        - {id: c, correct: false, trap: one-feature, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{x + y}{2}'}], feedback: 'This is not 0 at \((2, 0)\), but the segment there is flat.'}
+        - {id: c, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = -\frac{x^{2}y}{2}'}], feedback: 'At \((1, 1)\) this is negative, but the segment rises.'}
         - {id: d, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{x^{2}y}{2}'}], feedback: 'This is positive at \((-1, 1)\), but the segment there falls.'}
     explanation:
       - type: paragraph
@@ -401,7 +401,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{(y + 1)^{2}}{4}'}], feedback: 'The row \(y = -1\) is flat and the segments rise on both sides of it.'}
         - {id: b, correct: false, trap: one-feature, content: [{type: math-inline, tex: '\frac{dy}{dx} = y + 1'}], feedback: 'This is flat at \(y = -1\), but below that row it would make the segments fall.'}
-        - {id: c, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = -\frac{(y + 1)^{2}}{4}'}], feedback: 'This is never positive, but the segments rise.'}
+        - {id: c, correct: false, trap: one-feature, content: [{type: math-inline, tex: '\frac{dy}{dx} = y - 1'}], feedback: 'This is flat at \(y = 1\), and below that row it would make the segments fall. The flat row is \(y = -1\), and the segments rise on both sides of it.'}
         - {id: d, correct: false, trap: sign-region, content: [{type: math-inline, tex: '\frac{dy}{dx} = \frac{(y - 1)^{2}}{4}'}], feedback: 'This is flat at \(y = 1\). The flat row is \(y = -1\).'}
     explanation:
       - type: paragraph
