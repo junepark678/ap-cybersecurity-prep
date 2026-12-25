@@ -1,7 +1,8 @@
-import type { Destination, ProgressPlace, SheetPlace } from '../screens/trainer';
+import type { Destination, GoalsPlace, ProgressPlace, SheetPlace } from '../screens/trainer';
 
-/** Where the Trainer is: one of its destinations, a page opened from one, the Sync page or the running set. */
-export type Place = Destination | ProgressPlace | SheetPlace | 'sync' | 'set';
+/** Where the Trainer is: one of its destinations, a page opened from one, the Sync page or the running set. `join` is
+ * the Sync page as a new learner meets it, which leads back to Start once a folder is in use. */
+export type Place = Destination | ProgressPlace | GoalsPlace | SheetPlace | 'sync' | 'join' | 'set';
 const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'settings'];
 export const isDestination = (place: Place): boolean => DESTINATIONS.includes(place);
 /**

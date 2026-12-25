@@ -1,0 +1,173 @@
+schema_version: 1
+skill: sat-m-pda-05
+items:
+  - id: sat-m-pda-05-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/seasons.svg
+        sha256: ffd0836b98610906060874f90b44fe03225ad241e7bb4e0358868cdc48b5f14e
+        alt: 'Bar graph of the favorite season of the students in a class.'
+        long_description: 'The vertical axis is the number of students, from 0 to 14. The bars show Spring 6, Summer 12, Autumn 8 and Winter 4.'
+      - {type: paragraph, text: 'One of these students is chosen at random. What is the probability that the student’s favorite season is summer?'}
+    answer:
+      kind: numeric
+      accept: ['2/5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2/3', trap: wrong-base, feedback: 'This compares the summer students with all the others. Divide by all 30.'}
+        - {value: '6/7', trap: wrong-base, feedback: 'This divides by the height of the axis, 14. Divide by the number of students.'}
+        - {value: '12', trap: wrong-base, feedback: '12 is the number of students who chose summer, not a probability.'}
+    explanation:
+      - {type: paragraph, text: 'The bars add to 6 + 12 + 8 + 4 = 30 students, and 12 of them chose summer:'}
+      - {type: math-display, tex: '\frac{12}{30} = \frac{2}{5}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s01'}
+  - id: sat-m-pda-05-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A whole number from 1 to 20 is chosen at random.'}
+      - {type: paragraph, text: 'What is the probability that it is a multiple of 3 but not a multiple of 2?'}
+    answer:
+      kind: numeric
+      accept: ['3/20']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '3/10', trap: wrong-part, feedback: 'This counts every multiple of 3, including 6, 12 and 18.'}
+        - {value: '1/2', trap: wrong-part, feedback: 'This is the chance of an odd number. It must also be a multiple of 3.'}
+        - {value: '3', trap: wrong-base, feedback: '3 is how many numbers fit. Divide by all 20 numbers.'}
+    explanation:
+      - {type: paragraph, text: 'The multiples of 3 up to 20 are 3, 6, 9, 12, 15 and 18. The odd ones are 3, 9 and 15, which is 3 out of 20.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s02'}
+  - id: sat-m-pda-05-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'Students prepared for a test in one of two ways. The table shows how many passed.'}
+      - type: table
+        columns: ['Group', 'Passed', 'Did not pass', 'Total']
+        rows:
+          - ['Online course', '45', '30', '75']
+          - ['Evening class', '30', '10', '40']
+      - {type: paragraph, text: 'A student is chosen at random from each group. Which group gives the greater probability of choosing a student who passed?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The evening class, because 30 out of 40 is a greater share than 45 out of 75.'}], feedback: 'A probability compares the passes with the size of the group: 0.75 against 0.6.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The online course, because 45 students passed and only 30 in the evening class did.'}], trap: wrong-base, feedback: 'More passed, but out of many more students. Compare shares, not counts.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The online course, because it has 75 students and the evening class has only 40.'}], trap: wrong-base, feedback: 'The size of a group does not say what share of it passed.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The evening class, because only 10 of its students did not pass and 30 of the other did.'}], trap: wrong-base, feedback: 'Counting those who did not pass has the same fault: the groups differ in size.'}
+    explanation:
+      - {type: paragraph, text: 'The shares are 30 ÷ 40 = 0.75 and 45 ÷ 75 = 0.6.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s03'}
+  - id: sat-m-pda-05-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'Of 80 people at a community center, 35 play an instrument, 50 play a sport, and 20 do both. One of the 80 is chosen at random.'}
+      - {type: paragraph, text: 'What is the probability that the person does neither?'}
+    answer:
+      kind: numeric
+      accept: ['3/16']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '13/16', trap: wrong-part, feedback: 'This is the chance of doing at least one of the two. The question asks for neither.'}
+        - {value: '3/4', trap: wrong-part, feedback: 'This takes away from everyone only those who do both.'}
+        - {value: '15', trap: wrong-base, feedback: '15 is the number of people who do neither. Divide by 80.'}
+    explanation:
+      - {type: paragraph, text: 'Those who do at least one number 35 + 50 - 20 = 65, so 80 - 65 = 15 do neither:'}
+      - {type: math-display, tex: '\frac{15}{80} = \frac{3}{16}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s04'}
+  - id: sat-m-pda-05-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'At a school, 60% of the students ride a bus, and one third of those who ride a bus are seniors. Seniors are 30% of all the students.'}
+      - {type: paragraph, text: 'What fraction of the students who do not ride a bus are seniors?'}
+    answer:
+      kind: numeric
+      accept: ['1/4']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '1/10', trap: wrong-base, feedback: '10% of all students are seniors who do not ride. The question asks what fraction that is of those who do not ride.'}
+        - {value: '3/10', trap: wrong-base, feedback: 'This is the share of seniors among all students, not among those who do not ride.'}
+        - {value: '2/3', trap: wrong-part, feedback: 'This takes the one third of bus riders away from 1, but it applies to riders only.'}
+    explanation:
+      - {type: paragraph, text: 'Take 100 students: 60 ride, and 20 of them are seniors. That leaves 30 - 20 = 10 seniors among the 40 who do not ride:'}
+      - {type: math-display, tex: '\frac{10}{40} = \frac{1}{4}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s05'}
+  - id: sat-m-pda-05-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'Of 1,000 people tested for a condition, 20 have it. The test comes out positive for 18 of the people who have it and for 98 of the people who do not.'}
+      - {type: paragraph, text: 'One of the people whose test came out positive is chosen at random. What is the probability that this person has the condition?'}
+    answer:
+      kind: numeric
+      accept: ['9/58']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '9/10', trap: reversed, feedback: 'This is the chance of a positive test for someone who has the condition. The question starts from the positive tests.'}
+        - {value: '9/500', trap: wrong-base, feedback: 'This divides by all 1,000. The person is chosen from those who tested positive.'}
+        - {value: '1/50', trap: wrong-part, feedback: 'This is the chance of having the condition before the test is looked at.'}
+    explanation:
+      - {type: paragraph, text: 'The positive tests number 18 + 98 = 116, and 18 of those people have the condition:'}
+      - {type: math-display, tex: '\frac{18}{116} = \frac{9}{58}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s06'}
+  - id: sat-m-pda-05-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: paragraph, text: 'A bag holds only red and blue chips. The probability that a chip chosen at random is red is \(\frac{3}{5}\).'}
+      - {type: paragraph, text: 'Which of these could be the total number of chips in the bag?'}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '25'}], feedback: 'Three fifths of 25 is 15, a whole number of red chips.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: '12'}], trap: wrong-part, feedback: 'Three fifths of 12 is 7.2, and a chip cannot be split.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: '18'}], trap: wrong-base, feedback: 'Three fifths of 18 is 10.8. 18 is a multiple of 3, but the total must split into fifths.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '32'}], trap: wrong-part, feedback: 'Three fifths of 32 is 19.2. The total must be a multiple of 5.'}
+    explanation:
+      - {type: paragraph, text: 'The red chips are three fifths of the total, so the total splits into 5 equal parts: it is a multiple of 5.'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_pda_05:s07'}

@@ -1,0 +1,18 @@
+schema_version: 1
+id: seedlings
+kind: scatterplot
+scale: 8
+title: Height of a bean plant
+x_label: Time since sprouting (weeks)
+y_label: Height (centimeters)
+x: {min: 0, max: 8, step: 1}
+y: {min: 0, max: 40, step: 4}
+points:
+  - {x: 1, y: 8}
+  - {x: 2, y: 12}
+  - {x: 3, y: 16}
+  - {x: 4, y: 20}
+  - {x: 5, y: 20}
+  - {x: 6, y: 28}
+  - {x: 7, y: 36}
+line: {slope: 4, intercept: 4}

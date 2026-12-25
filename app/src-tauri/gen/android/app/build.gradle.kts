@@ -22,7 +22,9 @@ android {
         applicationId = "dev.apcyprep.practice"
         minSdk = 26
         targetSdk = 36
-        versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
+        // tools/android.sh sets it, so that each release is above the last (#544).
+        versionCode = (System.getenv("APCY_VERSION_CODE")
+            ?: tauriProperties.getProperty("tauri.android.versionCode", "1")).toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
     }
     buildTypes {

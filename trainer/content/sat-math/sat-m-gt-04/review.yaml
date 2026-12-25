@@ -1,0 +1,111 @@
+schema_version: 1
+skill: sat-m-gt-04
+reviews:
+- item: sat-m-gt-04-t2m-003
+  rev: 1
+  hash: 966f21fa0afc0dfe7f5e753561efd683e58690f799cba12b80383053803ada6c
+  author: sonnet-5.6
+  solver: luna
+  given: 14/5
+  agrees: true
+  note: 'level: easy; arc length rθ=7·(2π/5)=14π/5, so k=14/5.'
+  ruling: null
+- item: sat-m-gt-04-t2e-033
+  rev: 1
+  hash: 24176a1b3f0b20ac72f341d2521298c7d54f1241859bfd3e1765713fdc4d2afc
+  author: sonnet-5.6
+  solver: luna
+  given: 4/3
+  agrees: true
+  note: 'level: easy; 240°·π/180°=4π/3, so k=4/3.'
+  ruling: null
+- item: sat-m-gt-04-t1e-025
+  rev: 1
+  hash: 8638063a0fead947aeaf73dde10824df742be3f6cc1a08957d4d9fb911689155
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Standard form gives center (−3,4); option C reads (−3,4).'
+  ruling: null
+- item: sat-m-gt-04-t1e-040
+  rev: 1
+  hash: 0e8fde0a21f78c26358522452261ca59b9f37b4c371ef192fffd7dfc96af94fa
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: easy; Radius is √49=7, so diameter is 14.'
+  ruling: null
+- item: sat-m-gt-04-t1e-014
+  rev: 1
+  hash: 1dd23e510abf5404f8d2698864c5900ca7ce00a2ed90ece132f52980aa5ad18a
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; Radius is the square root of 81.'
+  ruling: null
+- item: sat-m-gt-04-t1h-009
+  rev: 1
+  hash: 73b80a826bf615c8755429e887de92be986737f8a41be363802eba9cbf57b9b1
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; Divide by 2 and complete squares: center (7,−5), radius 3, diameter 6.'
+  ruling: null
+- item: sat-m-gt-04-t1h-004
+  rev: 1
+  hash: 5ffae15f1c34cfd449bfa90fa1378d85e12e554638fc7e4607ffba83c83e3274
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; Divide by 2 and complete squares: (x−3)²+(y+1)²=9.'
+  ruling: null
+- item: sat-m-gt-04-t1m-033
+  rev: 1
+  hash: f19a1dfc8634320ca3a76ce2b702545add00caa670f29d17c60b32014b60643c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Center (−9,0) and radius²=13 give (x+9)²+y²=13; option D matches.'
+  ruling: null
+- item: sat-m-gt-04-t2e-013
+  rev: 1
+  hash: b5907ce93ad126979f299f0a6c874484a37e2b6765c3124c9fa514cda6b458f5
+  author: sonnet-5.6
+  solver: luna
+  given: '60'
+  agrees: true
+  note: 'level: easy; π/3 radians is (π/3)×180/π degrees.'
+  ruling: null
+- item: sat-m-gt-04-t2h-018
+  rev: 1
+  hash: dd01cfdd9455753da977aeae26c34aa84c0841ac865f2c4d1b39b3ff57c553b3
+  author: sonnet-5.6
+  solver: luna
+  given: '60'
+  agrees: true
+  note: 'level: medium; Arc length s=rθ gives θ=2π/6=π/3 radians.'
+  ruling: null
+- item: sat-m-gt-04-t2h-008
+  rev: 1
+  hash: d3f13b234544c0bf5878c968736cc940d87cca6c085f36b1769de831c2eb5083
+  author: sonnet-5.6
+  solver: luna
+  given: '100'
+  agrees: true
+  note: 'level: medium; Sector fraction is 40π/(π×12²)=5/18; 360×5/18=100°.'
+  ruling: null
+- item: sat-m-gt-04-t2h-040
+  rev: 1
+  hash: 42e5a7a7ad8dcad122c07f4c6b3da1de185c390269ff99e4869a324979dacc67
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; (210/360)πr²=21π gives r²=36.'
+  ruling: null

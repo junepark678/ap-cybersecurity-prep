@@ -286,7 +286,7 @@ describe('placement', () => {
     let n = 0;
     for (const skill of skills) {
       for (const ok of [true, skill.group !== 'sat-rw-e']) {
-        await log.append({ type: 'evidence', id: (++n).toString(16).padStart(32, '0'), attempt: 'x', question: `q${n}`, skill: skill.id, d: 'm', ok });
+        await log.append({ type: 'evidence', id: (++n).toString(16).padStart(32, '0'), attempt: 'x', form: 'mock', question: `q${n}`, skill: skill.id, d: 'm', ok, taken: null });
       }
     }
     const picks = play(foldLearner(log.lines(), full), full, 5, placement('sat-rw'));

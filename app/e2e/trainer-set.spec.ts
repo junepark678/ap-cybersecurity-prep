@@ -417,6 +417,21 @@ test('a set with a recent draft can be continued, however old its last answer is
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'left' })]);
 });
 
+test('an app that was out of sight overnight shows the new day’s Start as it comes back', async ({ page, appUrl }) => {
+  await page.clock.install();
+  await open(page, appUrl, [CHOICE, SHORT]);
+  await option(page, 'a').click();
+  await check(page).click();
+  await button(page, setText.leave).click();
+  await expect(page.getByRole('button', { name: 'Continue, 1 done' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Start 5 minutes.* due/ })).toHaveCount(0);
+  // The phone lets nothing of a hidden app run, so no timer has gone off when it comes back.
+  await page.clock.setSystemTime(await page.evaluate(() => Date.now()) + 36 * 3_600_000);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByRole('button', { name: /^Start 5 minutes.* due/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Continue/ })).toHaveCount(0);
+});
+
 test('focus goes on to the next button when "I don’t know" has been used', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE, SHORT]);
   await button(page, setText.dontKnow).click();
@@ -736,6 +751,45 @@ test('works at 200% zoom, with forced colours and without motion', async ({ page
     await expectFits(page);
     await shot(`zoom-200-${width}x${height}`, 'viewport');
   }
+});
+
+test('text at twice its size, as a phone’s settings can make it, fits both ways', async ({ page, appUrl, shot }) => {
+  for (const [width, height] of [[412, 915], [915, 412]] as const) {
+    await page.setViewportSize({ width, height });
+    await open(page, appUrl, [SHORT, LONG]);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await expectFits(page);
+    await shot(`text-200-typed-${width}x${height}`, 'viewport');
+    await field(page).fill('password spraying');
+    await check(page).click();
+    await settle(page);
+    await next(page).click();
+    await expect(heading(page, 2)).toBeFocused();
+    await expectFits(page);
+    // Neither button reaches past the text above it.
+    const ends = await page.evaluate(() => ['.TrainerSet__buttons .TrainerButton--primary', '.TrainerPage__header'].map(at => document.querySelector(at)!.getBoundingClientRect().right));
+    expect(ends[0]).toBeLessThanOrEqual(ends[1] + 0.5);
+    await shot(`text-200-choice-${width}x${height}`, 'viewport');
+  }
+});
+
+test('a set that the phone closed with nothing left to ask opens at its end, not at Start', async ({ page, appUrl }) => {
+  await page.clock.install();
+  await page.goto(new URL('gallery-trainer.html', appUrl).href);
+  await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
+  for (const n of [1, 2, 3]) {
+    await expect(heading(page, n)).toBeVisible();
+    await expect(button(page, setText.dontKnow)).toBeEnabled();
+    await page.clock.fastForward(110_000);
+    await button(page, setText.dontKnow).click();
+    await expect(next(page)).toHaveText(n < 3 ? setText.next : setText.finish);
+    await settle(page);
+    if (n < 3) await next(page).click();
+  }
+  await page.addInitScript(() => { window.TrainerPhone = { inSet: () => true, at: () => {}, ready: () => {}, leave: () => {} }; });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 0, count: 3 }) })).toBeFocused();
+  expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
 });
 
 test('the built page asks a question, keeps the answer over a reload and stays within the policy', async ({ page, appUrl }) => {

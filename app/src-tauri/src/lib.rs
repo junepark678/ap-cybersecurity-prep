@@ -18,12 +18,6 @@ mod trainer;
 use tauri::Manager;
 use tauri::{webview::NewWindowResponse, WebviewWindowBuilder};
 
-/// What the Android placeholder page shows, to prove the native bridge works.
-#[tauri::command]
-fn shell_info() -> String {
-    format!("{} {}", std::env::consts::OS, std::env::consts::ARCH)
-}
-
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default();

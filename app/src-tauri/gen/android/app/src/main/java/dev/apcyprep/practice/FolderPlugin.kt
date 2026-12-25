@@ -22,9 +22,15 @@ import app.tauri.plugin.JSArray
 import app.tauri.plugin.JSObject
 import app.tauri.plugin.Plugin
 import java.io.FileNotFoundException
+import java.io.IOException
 import java.util.concurrent.Executors
 
 private const val GRANT = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+
+@InvokeArg
+class ReleaseArgs {
+  var keep: String? = null
+}
 
 @InvokeArg
 class TreeArgs {
@@ -110,7 +116,6 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
     return nameOf(document(tree, null)) ?: DocumentsContract.getTreeDocumentId(tree)
   }
 
-  /** Gives back every grant but the one for `keep`. */
   private fun releaseAllBut(keep: Uri?) {
     for (held in resolver.persistedUriPermissions) {
       if (held.uri == keep) continue
@@ -135,17 +140,21 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
       invoke.resolve(JSObject())
       return
     }
+    // The old grant stays until Rust has remembered this folder, and asks for it with `release`.
     answer(invoke) {
       resolver.takePersistableUriPermission(uri, GRANT)
-      releaseAllBut(uri)
       JSObject().put("uri", uri.toString()).put("label", label(uri))
     }
   }
 
+  /** Gives back every grant but the one for `keep`. */
   @Command
-  fun release(invoke: Invoke) = answer(invoke) {
-    releaseAllBut(null)
-    JSObject()
+  fun release(invoke: Invoke) {
+    val keep = invoke.parseArgs(ReleaseArgs::class.java).keep
+    answer(invoke) {
+      releaseAllBut(keep?.let(Uri::parse))
+      JSObject()
+    }
   }
 
   @Command
@@ -231,14 +240,19 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
       val parent = document(Uri.parse(args.tree), args.parent)
       val made = DocumentsContract.createDocument(resolver, parent, type, args.name)
         ?: throw FileNotFoundException("the provider created nothing")
+      // Rust takes back a document under another name. One with no name it could not even be told about.
+      val name = runCatching { nameOf(made) }.getOrNull() ?: run {
+        DocumentsContract.deleteDocument(resolver, made)
+        throw IOException("the new document has no name")
+      }
       JSObject()
         .put("id", DocumentsContract.getDocumentId(made))
-        .put("name", nameOf(made))
+        .put("name", name)
         .put("dir", args.dir)
     }
   }
 
-  /** Only for a document `create` just made under another name. */
+  /** For Rust, only for a document `create` just made under another name. */
   @Command
   fun remove(invoke: Invoke) {
     val args = invoke.parseArgs(RemoveArgs::class.java)

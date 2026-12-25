@@ -1,0 +1,330 @@
+schema_version: 1
+skill: sat-m-gt-03
+reviews:
+- item: sat-m-gt-03-t2e-033
+  rev: 1
+  hash: bce7de8956292f8d882559c6c81a8b6318cddece3c874e9ffd8a286cc88de2a6
+  author: sonnet-5.6
+  solver: luna
+  given: 5/13
+  agrees: true
+  note: 'level: easy; relative to B, opposite=AC=5 and hypotenuse=AB=13, so sin B=5/13.'
+  ruling: null
+- item: sat-m-gt-03-t2m-034
+  rev: 1
+  hash: 7210cdb183569cbf3f22e9e2c23acc9dc17dcb9dfbb49ab8e8d2dbfb78aecb39
+  author: sonnet-5.6
+  solver: luna
+  given: 20/29
+  agrees: true
+  note: 'level: medium; with hypotenuse 29 and adjacent 21, the other leg is √(29²−21²)=20, so sin A=20/29.'
+  ruling: null
+- item: sat-m-gt-03-t2e-012
+  rev: 1
+  hash: da332a95fbc959029724e00eac4967912d0dfb9fb337992f932f3d8e27102e35
+  author: sonnet-5.6
+  solver: luna
+  given: 12/13
+  agrees: true
+  note: 'level: easy; cos A=adjacent/hypotenuse=AC/AB=24/26=12/13.'
+  ruling: null
+- item: sat-m-gt-03-t1m-023
+  rev: 1
+  hash: 556c2114df3fe651c47b28fcdff623a5de118f276e619ed69164087340f6e28c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the square''s side is the hypotenuse, whose squared length is 14²+9²=277, so its
+    area is 277 (choice B).'
+  ruling: null
+- item: sat-m-gt-03-t2e-024
+  rev: 1
+  hash: 88e818b855698c7530737902460b0b4750e4dda0093a4767d056a7ea5045dc1a
+  author: sonnet-5.6
+  solver: luna
+  given: 15/17
+  agrees: true
+  note: 'level: easy; sin A=opposite/hypotenuse=BC/AB=30/34=15/17.'
+  ruling: null
+- item: sat-m-gt-03-t2e-009
+  rev: 1
+  hash: f097200742ef47fed7a5f670049887cb08bc4fd9fc529b2055cf2d0e7a81ed5d
+  author: sonnet-5.6
+  solver: luna
+  given: 20/21
+  agrees: true
+  note: 'level: easy; relative to B, tan B=opposite/adjacent=AC/BC=20/21.'
+  ruling: null
+- item: sat-m-gt-03-t1m-020
+  rev: 1
+  hash: df1ca199bace2c6f456cb5f64e86f224b953985b811420f6edefb199eea60476
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; equilateral height is s√3/2=28√3/2=14√3, choice D.'
+  ruling: null
+- item: sat-m-gt-03-t2m-032
+  rev: 1
+  hash: e896dd7f485deae131f9d5e4bf5ca256607a3b9a2812e92182903caf3be40cdf
+  author: sonnet-5.6
+  solver: luna
+  given: 8/17
+  agrees: true
+  note: 'level: medium; sin A=15/17 gives opposite=15 and hypotenuse=17, so the other leg is 8 and cos
+    A=8/17.'
+  ruling: null
+- item: sat-m-gt-03-t1m-011
+  rev: 1
+  hash: c37059efa497d7d017eef10ae4f688566130385f8a3cd7db4ae3069840b8e3b2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; s√3/2=8√3 implies s=16, choice D.'
+  ruling: null
+- item: sat-m-gt-03-t2e-023
+  rev: 1
+  hash: a75e8eee5714f53387f374dae3a43107107e41d19690179aaae560e34384da31
+  author: sonnet-5.6
+  solver: luna
+  given: 5/13
+  agrees: true
+  note: 'level: easy; relative to B, adjacent=BC=5 and hypotenuse=AB=13, so cos B=5/13.'
+  ruling: null
+- item: sat-m-gt-03-t2m-027
+  rev: 1
+  hash: 456730245c94cb417ee481fb4d4a4e098e02445ecf63692e55bba3bfc01fb0d1
+  author: sonnet-5.6
+  solver: luna
+  given: 35/37
+  agrees: true
+  note: 'level: medium; tan A=12/35 gives legs 12 and 35 with hypotenuse 37; D matches A, so cos D=35/37.'
+  ruling: null
+- item: sat-m-gt-03-t1e-005
+  rev: 1
+  hash: d6e2d14cd7de378cf2efb3056500186b481c0f916877f0b89995eb6a85122150
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: easy; Use the Pythagorean theorem: √(15²+8²).'
+  ruling: null
+- item: sat-m-gt-03-t1e-016
+  rev: 1
+  hash: 8650deb6ae79ab0997e5a05f31b7449bc218831ca50ea91399a7b6c411d0e0e5
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; The wall height is √(5²−3²).'
+  ruling: null
+- item: sat-m-gt-03-t1e-011
+  rev: 1
+  hash: b83076653567411a4d617246e8d53f0d9126cc612858be8a12a8bfa4cadf4276
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: easy; The ladder is the hypotenuse: √(8²+15²).'
+  ruling: null
+- item: sat-m-gt-03-t1e-040
+  rev: 1
+  hash: f45770a7f11ee4e6bb23ca1dfcfadadf7114c0736a1570d7c13310aee66d7cbe
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; Diagonal is √(12²+9²).'
+  ruling: null
+- item: sat-m-gt-03-t1e-031
+  rev: 1
+  hash: cb87b6ae317ff86493be9197bf8dc617d06131edfbc695bd4e09ad31bc640e66
+  author: sonnet-5.6
+  solver: luna
+  given: '52'
+  agrees: true
+  note: 'level: easy; Hypotenuse is √(48²+20²).'
+  ruling: null
+- item: sat-m-gt-03-t1e-023
+  rev: 1
+  hash: 1647c22f61d67778c091fe3943dd1632a9adc578d482c88d695477c6ad615d7a
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: easy; Other leg is √(68²−60²).'
+  ruling: null
+- item: sat-m-gt-03-t1h-016
+  rev: 1
+  hash: 5f41c38cbb78aa4f8a82d787ce35aa0afdd46dd8171b00fbffea92dd53969a2e
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; Side is 24/3=8; equilateral area is s²√3/4.'
+  ruling: null
+- item: sat-m-gt-03-t1h-036
+  rev: 1
+  hash: 4f02b6ac8ed33cc8ce921af8089def61a6e6e3fa4add414b82aed514614b0f94
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: medium; Perimeter is a(2+√2), so leg a=8 and area=a²/2.'
+  ruling: null
+- item: sat-m-gt-03-t1m-024
+  rev: 1
+  hash: 0665a403ecb0b13b081750b70366f6f8aa48b98f2182f933a492b8a959ff90c2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Other leg²=13²−10²=69, and its square area is 69; option D says 69.'
+  ruling: null
+- item: sat-m-gt-03-t1m-006
+  rev: 1
+  hash: 75c1dcb321a4224750e4eae2601f9cc4e89ae034abe43921e50212312ea7c541
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; An isosceles right hypotenuse is leg×√2, so the leg is 14; option A says 14.'
+  ruling: null
+- item: sat-m-gt-03-t1m-017
+  rev: 1
+  hash: 34a62d180b6ecfb909bda31b54085481c698d5836b73d5dea91bf35cbe5c3fc8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; In a 30-60-90 triangle the longer leg is half the hypotenuse times √3; hypotenuse=4,
+    option B says 4.'
+  ruling: null
+- item: sat-m-gt-03-t1m-030
+  rev: 1
+  hash: 8a4f4df3e6649675ffb545b435f19fb2c73d4315b93fcf85d8a99137a7c6c9ec
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Longer leg in a 30-60-90 triangle is 14√3/2=7√3; option C says 7√3.'
+  ruling: null
+- item: sat-m-gt-03-t1m-036
+  rev: 1
+  hash: 3c9d4aff873ceb52b936d3103be697ffd8548fdfadc75e4811919c3d46ef1648
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Short leg is half the hypotenuse, 14; option B says 14.'
+  ruling: null
+- item: sat-m-gt-03-t1m-019
+  rev: 1
+  hash: 8a751ffd9648151eb38c9335619ac6e0bd9ad1a68cf78e53634b63aae32421c5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Isosceles right hypotenuse is 8√2; option B says 8√2.'
+  ruling: null
+- item: sat-m-gt-03-t1m-014
+  rev: 1
+  hash: 6dee1374f17ff7b2800169146267195971e0216d0762302951226a3b90d62b13
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; Other leg is √(13²−2²)=√165; option A says √165.'
+  ruling: null
+- item: sat-m-gt-03-t2e-039
+  rev: 1
+  hash: f65cb71e0776d007bd1c9bdcaef917416f88577f70cb2814bad3b0dcd0fcf0cc
+  author: sonnet-5.6
+  solver: luna
+  given: '90'
+  agrees: true
+  note: 'level: easy; AC is adjacent to A: cosA=AC/AB=15/17, so AC=90.'
+  ruling: null
+- item: sat-m-gt-03-t2e-014
+  rev: 1
+  hash: 620afebfa004421577ee8b7a8b4026ac613316a38da944c603a6c3af92ebcac3
+  author: sonnet-5.6
+  solver: luna
+  given: '64'
+  agrees: true
+  note: 'level: easy; BC is opposite A: sinA=BC/136=8/17, so BC=64.'
+  ruling: null
+- item: sat-m-gt-03-t2e-034
+  rev: 1
+  hash: 5015293f2ec688f61040bbb6dad63564c24a1b22e7a689643b6d29087fbfc1e3
+  author: sonnet-5.6
+  solver: luna
+  given: '1.05'
+  agrees: true
+  note: 'level: easy; For A, tangent is opposite BC over adjacent AC=21/20.'
+  ruling: null
+- item: sat-m-gt-03-t2h-032
+  rev: 1
+  hash: 55bfac2bd5ca41d581ea57ad7a13b01f12a0cd418656af32f5614e1714f2dd70
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; DE is hypotenuse 26; cosA=AC/AB=5/13 gives matching DF=10.'
+  ruling: null
+- item: sat-m-gt-03-t2h-004
+  rev: 1
+  hash: 68564557287b75f64590e91c69630b98555a09ce196cbd8f58ba9d40b00a04fe
+  author: sonnet-5.6
+  solver: luna
+  given: '20'
+  agrees: true
+  note: 'level: medium; DE is hypotenuse 25; sinA=BC/AB=4/5 gives EF=20.'
+  ruling: null
+- item: sat-m-gt-03-t2h-029
+  rev: 1
+  hash: 06e2a38e94478e65b773b4456bd4fdab156b6f4ff68dd2fd7cc37187661746f2
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; For acute angles sin u=cos v implies u+v=90: (5x+13)+(6x−33)=90.'
+  ruling: null
+- item: sat-m-gt-03-t2m-002
+  rev: 1
+  hash: b3714f526d0523cada8b4fc65dc3a2a103597f0c31761db83d0b4a40c9b92020
+  author: sonnet-5.6
+  solver: luna
+  given: '0.8'
+  agrees: true
+  note: 'level: medium; Similar triangles preserve angles; sinD=sinA=√(1−(3/5)²)=4/5.'
+  ruling: null
+- item: sat-m-gt-03-t2m-035
+  rev: 1
+  hash: 20e4566832266c9fbddac1b6ae5a9e10b37d45869b7b3c97215b8612680deb12
+  author: sonnet-5.6
+  solver: luna
+  given: '1.875'
+  agrees: true
+  note: 'level: medium; cosA=8/17 gives opposite leg 15 (8-15-17 triangle), so tanA=15/8.'
+  ruling: null
+- item: sat-m-gt-03-t2m-023
+  rev: 1
+  hash: 5e22173ad90a404a158b0fede5229f683f660d836818469950593d3254c39e2a
+  author: sonnet-5.6
+  solver: luna
+  given: '2.4'
+  agrees: true
+  note: 'level: medium; sinA=12/13 gives adjacent leg 5, so tanD=tanA=12/5.'
+  ruling: null
+- item: sat-m-gt-03-t2m-005
+  rev: 1
+  hash: 07e3e09141e5e6518f2a427c3500d8717585ed22ae31b685234fe3fafd46ca06
+  author: sonnet-5.6
+  solver: luna
+  given: '47'
+  agrees: true
+  note: 'level: easy; For acute x, cos x=sin43°=cos47°, hence x=47°.'
+  ruling: null

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="328" viewBox="0 0 376 328" role="img" font-family="sans-serif" font-size="14">
+<title>A floor in the shape of an L</title>
+<rect width="376" height="328" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="0" data-ymax="10">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A floor in the shape of an L</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="288" x2="332" y2="288"/>
+<line class="segment" data-from="B" data-to="C" x1="332" y1="288" x2="332" y2="192"/>
+<line class="segment" data-from="C" data-to="D" x1="332" y1="192" x2="164" y2="192"/>
+<line class="segment" data-from="D" data-to="E" x1="164" y1="192" x2="164" y2="48"/>
+<line class="segment" data-from="E" data-to="F" x1="164" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="F" data-to="A" x1="44" y1="48" x2="44" y2="288"/>
+<polyline class="right-angle" data-at="A" data-from="B" data-to="F" points="55,288 55,277 44,277"/>
+<polyline class="right-angle" data-at="B" data-from="C" data-to="A" points="332,277 321,277 321,288"/>
+<polyline class="right-angle" data-at="C" data-from="D" data-to="B" points="321,192 321,203 332,203"/>
+<polyline class="right-angle" data-at="D" data-from="C" data-to="E" points="175,192 175,181 164,181"/>
+<polyline class="right-angle" data-at="E" data-from="D" data-to="F" points="164,59 153,59 153,48"/>
+<polyline class="right-angle" data-at="F" data-from="E" data-to="A" points="55,48 55,59 44,59"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="A" data-to="B" x="188" y="306">12</text>
+<text class="segment-label" data-from="B" data-to="C" x="346" y="244">4</text>
+<text class="segment-label" data-from="E" data-to="F" x="104" y="38">5</text>
+<text class="segment-label" data-from="F" data-to="A" x="30" y="172">10</text>
+</g>
+</g>
+</svg>

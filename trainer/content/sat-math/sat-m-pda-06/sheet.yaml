@@ -1,0 +1,47 @@
+schema_version: 1
+skill: sat-m-pda-06
+rev: 1
+title: Estimates and margin of error
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First ask what group the estimate is about: the whole group the random sample came from. Write the range, estimate minus margin to estimate plus margin. Its values are plausible for that group’s percent or mean, not certain, and they say nothing about single members.'
+  - type: paragraph
+    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. A range that crosses a line such as one half, or a gap smaller than the margins, settles nothing. A range wholly on one side, or a gap wider than both margins together, does. A larger random sample gives a smaller margin.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Random samples of students at two campuses give the percent who cycle to class: 62% at North and 45% at South. Each estimate has a margin of error of 5 percentage points. Which statement is best supported?'
+      - type: paragraph
+        text: '1. The data do not settle which campus has the greater percent of cyclists.'
+      - type: paragraph
+        text: '2. North has a greater percent of cyclists than South.'
+      - type: paragraph
+        text: '3. North’s percent is exactly 17 points above South’s.'
+      - type: paragraph
+        text: '4. South’s percent of cyclists is above 50%.'
+    steps:
+      - do: [{type: paragraph, text: 'North’s range is 57% to 67% and South’s is 40% to 50%. They do not meet, and the gap of 17 is more than both margins together. Choice 2 holds.'}]
+        why: 'Even the lowest plausible value for North is above the highest for South.'
+      - do: [{type: paragraph, text: 'Rule out choice 1.'}]
+        why: 'Data leave a comparison open when the gap is small next to the margins, not every time there are margins.'
+      - do: [{type: paragraph, text: 'Rule out choice 3.'}]
+        why: '17 is the gap between two samples. For all students it may be more or less.'
+      - do: [{type: paragraph, text: 'Rule out choice 4. South’s range stops at 50%.'}]
+        why: 'No value above 50% is plausible for South.'
+    answer: [{type: paragraph, text: 'Choice 2.'}]
+traps:
+  - id: exact-value
+    wrong: 'Treat the estimate or the ends of the range as certain.'
+    right: 'Say plausible. The sample estimates; it does not prove.'
+  - id: margin-misused
+    wrong: 'Add the margin to a count, take it as a share of the estimate, or use the whole width.'
+    right: 'The margin goes below and above the estimate, in the estimate’s own units.'
+  - id: wrong-subject
+    wrong: 'Apply the range to single members, or to the sample already measured.'
+    right: 'The range is for the percent or mean of the whole group sampled from.'
+  - id: ignore-overlap
+    wrong: 'Compare estimates and forget their margins.'
+    right: 'Write the ranges. A gap smaller than the margins, or a range that crosses the line asked about, decides nothing.'
+checks: [sat-m-pda-06-s11, sat-m-pda-06-s09]
+see_also: []

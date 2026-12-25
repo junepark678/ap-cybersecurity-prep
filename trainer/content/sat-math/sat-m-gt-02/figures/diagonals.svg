@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="352" viewBox="0 0 352 352" role="img" font-family="sans-serif" font-size="14">
+<title>Figure ABCD with segments AC and BD</title>
+<rect width="352" height="352" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="22" data-xmin="0" data-ymax="12">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Figure ABCD with segments AC and BD</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="312" x2="308" y2="312"/>
+<line class="segment" data-from="B" data-to="C" x1="308" y1="312" x2="242" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="242" y1="48" x2="66" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="66" y1="48" x2="44" y2="312"/>
+<line class="segment" data-from="A" data-to="C" x1="44" y1="312" x2="242" y2="48"/>
+<line class="segment" data-from="B" data-to="D" x1="308" y1="312" x2="66" y2="48"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="312" r="3"/>
+<circle class="vertex" data-id="B" cx="308" cy="312" r="3"/>
+<circle class="vertex" data-id="C" cx="242" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="66" cy="48" r="3"/>
+<circle class="vertex" data-id="E" cx="162.8" cy="153.6" r="3"/>
+<text class="point-label" data-id="A" x="34.76" y="327.52">A</text>
+<text class="point-label" data-id="B" x="318.11" y="326.68">B</text>
+<text class="point-label" data-id="C" x="253.32" y="44.76">C</text>
+<text class="point-label" data-id="D" x="57.4" y="41.95">D</text>
+<text class="point-label" data-id="E" x="176.75" y="157.44">E</text>
+<text class="segment-label" data-from="A" data-to="B" x="176" y="330">12</text>
+<text class="segment-label" data-from="C" data-to="D" x="154" y="38">8</text>
+</g>
+</g>
+</svg>

@@ -16,7 +16,7 @@ test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 /** The sheet of `bc-u3-chain`, its row in the list and its quick checks. */
 const CHAIN = 'Chain rule', CHAIN_SKILL = 'bc-u3-chain', NUMERIC = 'x-fxtrainer-019', SINE = 'x-fxtrainer-020';
 const WIDE = 'Implicit differentiation', PASSAGE = 'x-fxtrainer-037';
-const NO_PROGRAMS = { type: 'prefs' as const, programs: { cy: { on: false, exam: null }, bc: { on: false, exam: null }, 'sat-rw': { on: false, exam: null }, 'sat-math': { on: false, exam: null } }, minutes: 5, stars: [] };
+const NO_PROGRAMS = { type: 'prefs' as const, programs: { cy: { on: false }, bc: { on: false }, 'sat-rw': { on: false }, 'sat-math': { on: false } } };
 
 let harness: string;
 test.beforeAll(async () => { harness = await buildHarness(); });

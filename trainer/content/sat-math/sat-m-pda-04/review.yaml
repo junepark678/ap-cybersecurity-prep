@@ -1,0 +1,282 @@
+schema_version: 1
+skill: sat-m-pda-04
+reviews:
+- item: sat-m-pda-04-t1e-021
+  rev: 1
+  hash: 77072ef9255aff5d11472e53367d95e600771f13ecacda13f961e7958a25bb22
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; slope = (74 − 38) ÷ 3 = 12 dollars per day; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1e-025
+  rev: 1
+  hash: f3288690a13496aa0d1cea0ce1a6f3d4a509877252fcf67d56b1d1da76dab609
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; slope = (34 − 28) ÷ 2 = 3 cm per hour; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1e-016
+  rev: 1
+  hash: 26e38a406b9a4c281c0583702a1a2cceb378c25b4527d6e85492a92a389ddc85
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; slope = (28 − 19) ÷ (5 − 2) = 3 cm per day; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1e-004
+  rev: 1
+  hash: 0c6555854e3c4c64d2085e9db035d1e77251a784bbc387c0ec47d71143572a3e
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: easy; slope = (61 − 40) ÷ 3 = 7 kg per week; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1e-038
+  rev: 1
+  hash: 7b9bf40f2d3ace17e7ed6aeb6f18b1068ca3fe4d83d1051684c3a171c1ccd833
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; repeated multiplication by 1.5 is increasing exponential growth; B says increasing
+    exponential function.'
+  ruling: null
+- item: sat-m-pda-04-t1h-027
+  rev: 1
+  hash: cb91fb22c9c32fe0f4ffad08212cc695969c33f35871e5b7f325400ba29a118e
+  author: sonnet-5.6
+  solver: luna
+  given: '1600'
+  agrees: true
+  note: 'level: medium; 200 catalogs is 2 hundreds, so sales rise 0.8 × 2 = 1.6 thousand dollars = 1600
+    dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1h-032
+  rev: 1
+  hash: aaac3f39af807c3dfa7f64617e3929c8eb2b0bc9357f998209033728b2c8fd39
+  author: sonnet-5.6
+  solver: luna
+  given: '315'
+  agrees: true
+  note: 'level: medium; 900 liters is 0.9 thousand, so crop rises 3.5 × 0.9 = 3.15 hundred kg = 315 kg;
+    no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1h-025
+  rev: 1
+  hash: a8c08d64a4489f5344301bf5f143a7a9961e65ba569e2d241a9a5697a6f7324c
+  author: sonnet-5.6
+  solver: luna
+  given: '4800'
+  agrees: true
+  note: 'level: medium; 200 dollars is 2 hundreds, so visitors rise 2.4 × 2 = 4.8 thousand = 4800; no
+    unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t1h-030
+  rev: 1
+  hash: 6273e5be23627ed38169752e77502ef9bd0c3b5136356d58c0559f4fe9a12bf2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; four-day growth factor is 1.4, so there are t/4 intervals: 700 × 1.4^(t/4); D
+    states this function.'
+  ruling: null
+- item: sat-m-pda-04-t1h-023
+  rev: 1
+  hash: 229b6a88a041a0dcd3a76dfd20cf7ee0f8fe45eebe69eee16a3b34477c087592
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; two 30-minute intervals occur per hour, each retaining 0.7: 400 × 0.7^(2t); C
+    states this function.'
+  ruling: null
+- item: sat-m-pda-04-t1h-015
+  rev: 1
+  hash: 5b8c4005b30b350e957bce9398b0108c2f60c047b1814741cfff435676770095
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; doubling every four years gives 2^(t/4): 800 × 2^(t/4); D states this function.'
+  ruling: null
+- item: sat-m-pda-04-t1m-017
+  rev: 1
+  hash: d12c458fc7742316f483d576f0bfc7966023753786ebd4f4ce4bdccc0d37170b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; y falls by 8 per unit x from initial 8, matching y = 8 − 8x; B states it.'
+  ruling: null
+- item: sat-m-pda-04-t1m-016
+  rev: 1
+  hash: 82e4abff4aca6bdc8f742d4f4035008d06026a2ff9b9228b898782050c1ab03a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; each equal x step multiplies y by 0.8, so values fit a decreasing exponential; B
+    says this.'
+  ruling: null
+- item: sat-m-pda-04-t2e-012
+  rev: 1
+  hash: d4bcc4f2437ca55d99e225fe6a826ca432ee2f12df7c4ad47e7bf39b0246c99b
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: easy; 648 − 18t = 522 gives t = 126 ÷ 18 = 7 minutes; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2e-036
+  rev: 1
+  hash: 7457d04194e2d3df84c8303a0b8bff6e8ecceb2d678f3b4aac2712116686d1c3
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; 33 + 7w = 89 gives w = 56 ÷ 7 = 8 weeks; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2e-011
+  rev: 1
+  hash: 5686cef0eb5ef5d4543f356b10b5ecd2eb5aa81fb3308a0828ad47123229e7fd
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: easy; 22 + 8n = 102 gives n = 80 ÷ 8 = 10 hours; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2e-010
+  rev: 1
+  hash: 3de9b58c2fef01f23dbbac4701336ea393f52f93d84141007e27b100899dd69f
+  author: sonnet-5.6
+  solver: luna
+  given: '414'
+  agrees: true
+  note: 'level: easy; substitute t = 5: 504 − 18 × 5 = 414 kg; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2e-022
+  rev: 1
+  hash: d3858efa10ea69ae4817f69c653119dabeae794d84f9c428b1326f5a0dfe4528
+  author: sonnet-5.6
+  solver: luna
+  given: '180'
+  agrees: true
+  note: 'level: easy; substitute n = 11: 15 + 15 × 11 = 180 dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2e-013
+  rev: 1
+  hash: a0500eed22e6e02d8f797c0acd111128d433bc0f6958d890178084cc8661f9b8
+  author: sonnet-5.6
+  solver: luna
+  given: '77'
+  agrees: true
+  note: 'level: easy; substitute w = 9: 23 + 6 × 9 = 77 cm; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2h-007
+  rev: 1
+  hash: a624bf8154b19331d851a318bb01050e722f1ab1523a0655a6b392e342b8f280
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: medium; annual factor is the cube root of 0.343, equal to 0.7, so the yearly decrease
+    is 30%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2h-034
+  rev: 1
+  hash: de025b291b6d0df1bedd00764ab69a73ff7df5e6f7be4fc6dcd08d2972d8b5d7
+  author: sonnet-5.6
+  solver: luna
+  given: '20'
+  agrees: true
+  note: 'level: medium; annual factor is sqrt(1.44) = 1.2, so the yearly increase is 20%; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2h-032
+  rev: 1
+  hash: a8ef86cd240e8a9df325c5ed95b8d00e287dc62d124ef2738dfab7d1901d6587
+  author: sonnet-5.6
+  solver: luna
+  given: '31944'
+  agrees: true
+  note: 'level: hard; two-year factor is 29040 ÷ 24000 = 1.21, so annual factor is 1.1 and year 3 value
+    is 29040 × 1.1 = 31944; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2m-016
+  rev: 1
+  hash: a9fbf3f97c102cb0fbdcac763cee02c5665855f11d6fac4b5be55ca97f2e4480
+  author: sonnet-5.6
+  solver: luna
+  given: '37500'
+  agrees: true
+  note: 'level: medium; compound for two years: 24000 × 1.25² = 37500 dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2m-001
+  rev: 1
+  hash: 8b86f1969efd98c097ccf16036c7be27cade986177c63b9c71d66c1d9b15bfeb
+  author: sonnet-5.6
+  solver: luna
+  given: '12427'
+  agrees: true
+  note: 'level: medium; compound for two decades: 17200 × 0.85² = 12427 trees; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2m-002
+  rev: 1
+  hash: ab20b13f432b52ac71ebcab230cdcbac8b3ce2d39c4a6df3049b9691432652cc
+  author: sonnet-5.6
+  solver: luna
+  given: '24334'
+  agrees: true
+  note: 'level: medium; compound for two years: 18400 × 1.15² = 24334 people; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2m-020
+  rev: 1
+  hash: 13812daba7d4a11e735f5ca7b8f274a3bdc176ea32e22532d92e54b355552c53
+  author: sonnet-5.6
+  solver: luna
+  given: '15162'
+  agrees: true
+  note: 'level: medium; compound for two years: 16800 × 0.95² = 15162 dollars; no unclear wording.'
+  ruling: null
+- item: sat-m-pda-04-t2m-006
+  rev: 1
+  hash: 47c06b7b15f2649e0913ced2da1c357550e37994310bb390533d0369b8ea4821
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; fixed yearly increase gives 2500 + 300t; D states this function.'
+  ruling: null
+- item: sat-m-pda-04-t2m-029
+  rev: 1
+  hash: 76babb86b5d4f5dbfecaae34eb70265aab6edcaa0d1fda6ff6d41b38e2d75864
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; fixed decrease of 344 each decade gives 8600 − 344t; D states this function.'
+  ruling: null
+- item: sat-m-pda-04-t2m-038
+  rev: 1
+  hash: b9f8da709830ec237679d3897c41a2b8aa2feac71852eb70a61e094c992af336
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; fixed yearly increase gives 1400 + 56t; C states this function.'
+  ruling: null
+- item: sat-m-pda-04-t2m-032
+  rev: 1
+  hash: f65bf5f603f2385164ece69a270d65004912fbba125bd37dd520c088d4abaa79
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; fixed yearly decrease gives 8500 − 170t; C states this function.'
+  ruling: null
