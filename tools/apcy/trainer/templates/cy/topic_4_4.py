@@ -326,9 +326,9 @@ def _s43(q) -> str:
     story = plain_text(q.passage)
     each = 1 if "once each" in story else None
     failed = "Every try fails" in story
-    leaver = "leavers" in story.split("\n")[0]
+    leaver = "former" in story.split("\n")[0]
     for number, rule in enumerate(rules, 1):
-        if "leavers list" in rule:
+        if "former staff" in rule:
             fits = leaver
         elif found := re.match(r"(\d+) failures on one account", rule):
             fits = each >= int(found[1])

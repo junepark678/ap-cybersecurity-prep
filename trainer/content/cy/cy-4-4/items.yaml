@@ -764,7 +764,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Money, as each laptop’s licence now costs more
+        text: Money, as each laptop’s license now costs more
       feedback: No price is given. The loss described is in battery life.
       trap: more-than-shown
     - id: d
@@ -793,9 +793,9 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: An academy laptop keeps the last 7 days of its system log and discards older entries. On the
-      15th a teacher finds a program they think arrived around the 3rd. A colleague searches the log,
-      finds no install and says none happened then.
+    text: An academy laptop’s system log records every new program, however it arrives, and keeps each
+      entry for 7 days. On the 15th a teacher finds a program they think arrived around the 3rd. A colleague
+      searches the whole log, finds nothing and says it was not added to this laptop.
   stem:
   - type: paragraph
     text: What has the colleague got wrong?
@@ -807,28 +807,28 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The 3rd is past the log’s reach, so the program is older still
-      feedback: A log that no longer holds that day says nothing either way about when it came.
-      trap: more-than-shown
+        text: A program copied from a drive would leave no entry
+      feedback: The log records every new program, however it arrives.
+      trap: wrong-record
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The 3rd is within the log’s reach, so installs are logged elsewhere
-      feedback: The log keeps 7 days and the 3rd is 12 days back. Installs are system events.
-      trap: wrong-record
+        text: The teacher’s date may be off, so the other days need searching
+      feedback: The whole log was searched, so every day it still holds is covered.
+      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The 3rd is within the log’s reach, so the program is older
-      feedback: It keeps 7 days, and the 3rd is 12 days before the search.
-      trap: more-than-shown
+        text: The install would be in the authentication log, under a sign-in
+      feedback: The system log records every new program. Sign-ins are a different record.
+      trap: wrong-record
     - id: d
       correct: true
       content:
       - type: paragraph
-        text: The 3rd is past the log’s reach, so the search says nothing of it
+        text: The 3rd is older than anything the log still holds
       feedback: Entries from that day are gone, so their absence shows nothing.
   explanation:
   - type: paragraph
@@ -855,6 +855,10 @@ items:
       text: 10:09:02 blohse opens invoice.exe
     - n: 2
       text: 10:09:04 invoice.exe adds sign-in task
+    - n: 3
+      text: 10:11:30 blohse signs out
+    - n: 4
+      text: 10:12:10 blohse signs in
   - type: paragraph
     text: 'Then its quarantine.log:'
   - type: log
@@ -874,33 +878,33 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: It was stopped before it ran, so it could not have sent data
-      feedback: The system log shows it opened at 10:09, five minutes before the match.
+        text: The task came after the quarantine, so a second copy is loose
+      feedback: The task was added at 10:09:04, and the file was not held until 10:14.
       trap: more-than-shown
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: It ran before it was stopped, so its changes need checking
+        text: It ran before it was stopped, so check what it changed
       feedback: It started at 10:09 and was held at 10:14, and it had already added a task.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: It ran before it was stopped, so its behavior gave it away
-      feedback: The record says a signature matched. It was not flagged for how it behaved.
+        text: No sign-in has run the task yet, so remove it before one does
+      feedback: blohse signed in again at 10:12, after the task was added.
       trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It was stopped before it ran, so it could not have added a task
-      feedback: The task was added at 10:09:04, and the file was not held until 10:14.
+        text: It was held as it opened, so just check the hold
+      feedback: It opened at 10:09 and was not held until five minutes later.
       trap: more-than-shown
   explanation:
   - type: paragraph
-    text: Put the two records on one timeline. Quarantine dealt with the file, but the program had already
-      been running and had changed what starts at sign-in.
+    text: Put the records on one timeline. Quarantine dealt with the file, but the program had already
+      run, and it had changed what starts at a sign-in that has since happened.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -916,9 +920,9 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: A surgery’s records clerk, nkarimi, starts work at desk-4 at about nine each morning. An account
-      locks after five failed sign-ins. Today nkarimi’s account shows one failure from desk-4 at 08:58
-      and then a success there seconds later.
+    text: A doctor’s office records clerk, nkarimi, starts work at desk-4 at about nine each morning.
+      An account locks after five failed sign-ins. Today nkarimi’s account shows one failure from desk-4
+      at 08:58 and then a success there seconds later.
   stem:
   - type: paragraph
     text: What should the help desk do about these entries?
@@ -930,15 +934,15 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Ask nkarimi to stop work until the desk has been checked
-      feedback: One failure and then success at their own desk gives no reason to stop them working.
+        text: Ask nkarimi about it, since the success came from another desk
+      feedback: Both entries come from desk-4, which is nkarimi’s own.
       trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Reset the password, as the failure may have been a guess
-      feedback: The success came from their desk seconds later, the usual shape of a typing slip.
+        text: Reset the password, since the tries began hours before work
+      feedback: The failure is at 08:58, and nkarimi starts at about nine.
       trap: more-than-shown
     - id: c
       correct: true
@@ -950,8 +954,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the lockout has already stopped these tries'
-      feedback: Nothing was locked. One failure is short of five, and the next try got in.
+        text: 'Nothing: neither try got in, so it is still safe'
+      feedback: The second entry is a success. The account was entered, from the usual desk.
+      trap: more-than-shown
   explanation:
   - type: paragraph
     text: A single failure followed at once by success from the usual desk, at the usual time, is normal
@@ -1098,8 +1103,9 @@ items:
   passage:
   - type: paragraph
     text: A charity’s security tool records failed sign-ins and leaves successful ones out. The sign-in
-      service sets no limit on tries. The tool shows 300 failures on the director’s account from 1 a.m.,
-      ending at 2 a.m. A colleague says the guesser gave up.
+      service sets no limit on tries. The tool ran all night without a break. It shows 300 failures on
+      the director’s account from 1 a.m. to 2 a.m., and none on any account after that. A colleague says
+      the guesser gave up.
   stem:
   - type: paragraph
     text: What has the colleague overlooked?
@@ -1111,17 +1117,16 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The lock on the account ended the tries, so it is safe
+        text: The account may now be locked, so no more tries can reach it
       feedback: The service sets no limit, so nothing locked the account.
       trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Later failures go unrecorded, so the tries may well go on
-      feedback: Failures are exactly what the tool records. None after 2 a.m. means none reached the service
-        from then.
-      trap: wrong-record
+        text: The tool may have stopped at 2 a.m., so test it
+      feedback: It ran all night without a break.
+      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -1132,8 +1137,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The tries were made on a copy of the password file
-      feedback: Guesses on a copy never reach the service, and these did.
+        text: The guesser may have moved to other accounts, so check those
+      feedback: Tries on other accounts would show as failures, and there are none after 2 a.m.
       trap: wrong-record
   explanation:
   - type: paragraph
@@ -1266,8 +1271,9 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: clund changed their password yesterday afternoon. Their phone is on the office Wi-Fi as 10.64.7.44
-      and checks mail every 15 minutes. A colleague says someone is slowly guessing the password.
+    text: clund changed their password yesterday afternoon. Their phone, which they have had with them
+      all morning, is on the office Wi-Fi as 10.64.7.44 and checks mail every 15 minutes. A colleague
+      says someone is slowly guessing the password.
   - type: log
     rows:
     - n: 1
@@ -1289,8 +1295,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: An old password saved on the desk computer is doing this
-      feedback: A saved password fits, but 10.64.7.44 is the phone, not the desk.
+        text: A mail program on the desk computer keeps retrying
+      feedback: The failures come from 10.64.7.44, the phone, and not from the desk.
       trap: more-than-shown
     - id: b
       correct: true
@@ -1302,15 +1308,15 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The tries fit clund mistyping the new password
-      feedback: They arrive exactly at the mail interval, which is the phone at work and not typing.
+        text: Someone has taken the phone and is trying passwords on it
+      feedback: clund has had the phone with them all morning.
       trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Nothing, as evenly spaced failures are how guessing looks
-      feedback: Spacing alone fits a device too, and this one is clund’s own phone.
+        text: A stranger is guessing slowly, so block the address 10.64.7.44
+      feedback: That address is clund’s own phone, checking mail at its usual interval.
       trap: stands-out
   explanation:
   - type: paragraph
@@ -1323,16 +1329,16 @@ items:
     kind: blind
 - id: cy-4-4-s23
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.4.A
     code: 3.A
   passage:
   - type: paragraph
-    text: At a surgery one job runs unattended on nas-64, under the account backup. It reads the surgery’s databases,
-      writes a copy to a second disk and mails a report to the help desk.
+    text: At a doctor’s office one job runs unattended on nas-64, under the account backup. It reads the
+      office’s databases, writes a copy to a second disk and mails a report to the help desk.
   - type: log
     rows:
     - n: 1
@@ -1357,8 +1363,7 @@ items:
       content:
       - type: paragraph
         text: Line 2
-      feedback: Payroll at night looks like snooping, but the job reads
-        the databases to copy them.
+      feedback: Payroll at night looks like snooping, but the job reads the databases to copy them.
       trap: stands-out
     - id: b
       correct: false
@@ -1554,7 +1559,8 @@ items:
   passage:
   - type: paragraph
     text: After a break-in attempt, a courier depot tries to line up log entries from three computers.
-      One clock turns out to run 4 minutes ahead and another 7 minutes behind, and nobody had noticed.
+      Its log server already files each entry under the time the sending computer gave it. One clock turns
+      out to run 4 minutes ahead and another 7 minutes behind, and each drifts by several minutes a week.
   stem:
   - type: paragraph
     text: Which change stops this from happening again?
@@ -1566,14 +1572,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Copy the three computers’ logs to one server each evening
-      feedback: The entries would sit together and still carry the wrong times.
+        text: Send each computer’s entries to the log server at once
+      feedback: The server files them under the computer’s own time, however soon they arrive.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Keep each computer’s log for a full year
-      feedback: This keeps more entries, stamped by the same wrong clocks.
+        text: Set the two wrong clocks right and check them each quarter
+      feedback: They drift by minutes a week, so they would soon be wrong again.
     - id: c
       correct: true
       content:
@@ -1584,8 +1590,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Record more kinds of event on each computer
-      feedback: More detail arrives with the same wrong times.
+        text: Note each clock’s error today and correct the entries by it
+      feedback: That repairs this week’s reading. The errors keep changing.
   explanation:
   - type: paragraph
     text: Records from several machines can be compared only if their times mean the same thing.
@@ -1713,12 +1719,12 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: 'A program on a bakery’s office computer went online at 2 a.m., and a manager asks why. It was
-      the anti-malware, whose settings screen reads:'
+    text: 'A bakery’s firewall record shows a program on the office computer connecting to software-update.example
+      at 2 a.m. A manager asks about it. It was the anti-malware, whose settings read:'
   - type: code
-    text: 'signature updates: on
+    text: 'server: software-update.example
 
-      interval: hourly, on the hour
+      runs: hourly, on the hour
 
       last run: 02:00, completed'
   stem:
@@ -1732,22 +1738,22 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Block its connection until someone is there to watch
-      feedback: A blocked program cannot fetch signatures, so its list goes stale.
-      trap: stands-out
+        text: Block the address, since the settings name a different server
+      feedback: The settings name the same server as the firewall record.
+      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Run a full scan in case the connection was malware
-      feedback: The settings show the anti-malware doing what it is set to do.
+        text: Scan the computer in full, since 2 a.m. is not a set time
+      feedback: It is set to run hourly on the hour, and 2 a.m. is one of those times.
       trap: stands-out
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the run completed, so the connection was harmless'
-      feedback: A run can complete and still do harm. What clears this one is the setting.
+        text: 'Nothing: the run did not reach the server, so nothing came in'
+      feedback: The last run is shown as completed, so it did reach the server.
       trap: more-than-shown
     - id: d
       correct: true
@@ -1833,8 +1839,8 @@ items:
   passage:
   - type: paragraph
     text: A school’s internet filter is there to stop known malware being downloaded. Today a PC’s anti-malware
-      quarantined a known trojan in the downloads folder. A colleague says the protection worked, so there
-      is nothing more to look at.
+      quarantined a known trojan as the browser saved it from a website, before anyone opened it. A colleague
+      says the protection worked, so there is nothing more to look at.
   stem:
   - type: paragraph
     text: What has the colleague missed?
@@ -1846,8 +1852,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The filter let it through, so the PC’s match is wrong
-      feedback: A filter can miss a file. That does not make the signature match mistaken.
+        text: The trojan may have run first, so search the PC for changes
+      feedback: It was held as it was saved, before anyone opened it.
       trap: more-than-shown
     - id: b
       correct: true
@@ -1859,15 +1865,16 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: It reached a PC past the anti-malware, so find out how
-      feedback: The anti-malware caught it. The layer it got past is the filter.
+        text: It may have come on a drive, so ask staff what they plugged in
+      feedback: The browser saved it from a website.
       trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: it was quarantined, and the filter has no part in it'
-      feedback: The filter was meant to stop this very download.
+        text: The PC’s list may be old, so update it today
+      feedback: The list matched the trojan. The question is how the file got this far.
+      trap: more-than-shown
   explanation:
   - type: paragraph
     text: A catch at the computer still protects it, and also shows that something earlier let the file
@@ -1888,7 +1895,8 @@ items:
   passage:
   - type: paragraph
     text: An office with 200 accounts got this alert. Whoever sent the tries changed address during the
-      run and may have more addresses.
+      run and may have more. The service locks an account only after 5 failures, and each tried account
+      got one.
   - type: code
     text: 'ALERT: password spraying
 
@@ -1913,15 +1921,15 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'No check is needed yet: the alert reports tries and not sign-ins'
-      feedback: Tries can succeed. The alert does not say that these all failed.
+        text: Which of the 30 accounts the service has locked since the run
+      feedback: One failure each is short of five, and a lock would show tries that failed.
       trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Failed sign-ins from those two addresses on any account
-      feedback: Failures show tries that did not work. Getting in shows as an accepted sign-in.
+        text: Sign-ins accepted on the other 170 accounts, from any address
+      feedback: The alert shows tries on 30 accounts. The other 170 were not guessed at.
       trap: wrong-record
     - id: d
       correct: true
@@ -1948,45 +1956,51 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: A law office’s scanner quarantined a spyware file on Monday. On Tuesday the sender posts the same
-      program again with a few bytes changed, and the scanner lets it run without a word.
+    text: 'A law office’s scanner matches files by a pattern taken from their contents. It has quarantined
+      a spyware file. Later, copies of that file arrive:'
+  - type: list
+    style: ordered
+    items:
+    - Renamed from report.doc to notes.doc
+    - Attached again to a new email
+    - Moved into another user’s folder
+    - Same name and folder, a few bytes changed
   stem:
   - type: paragraph
-    text: What has the sender achieved?
+    text: Which copy is the scanner most likely to miss?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
       content:
       - type: paragraph
-        text: A false positive on the scanner’s part
-      feedback: A false positive flags something harmless. Here something harmful was not flagged.
-      trap: more-than-shown
+        text: Copy 1
+      feedback: A new name leaves the contents, and so the pattern, as they were.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: A fileless attack that stays out of storage
-      feedback: The sender posted a program as a file, and that file is what ran.
-      trap: more-than-shown
+        text: Copy 2
+      feedback: A new message carries the same contents.
+      trap: stands-out
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: A logic bomb waiting inside the program
-      feedback: A logic bomb waits for a condition such as a date. None is described.
+        text: Copy 3
+      feedback: Another folder holds the same contents.
     - id: d
       correct: true
       content:
       - type: paragraph
-        text: Evasion of the scanner’s signature
-      feedback: The changed file no longer matches the pattern, so it escapes detection.
+        text: Copy 4
+      feedback: The contents no longer match the pattern taken from the first file.
   explanation:
   - type: paragraph
-    text: A signature describes what was seen before. A small change can be enough to stop the match,
-      and escaping detection this way is evasion.
+    text: A signature describes the contents of what was seen before. A new name, folder or message leaves
+      them alone. A few changed bytes can stop the match, and escaping detection this way is evasion.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2002,8 +2016,8 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: A surgery tests two kinds of detection on two strains of malware. Each does its harm by sending
-      files off, and a flag helps if it comes before the files are gone.
+    text: A doctor’s office tests two kinds of detection on two strains of malware. Each does its harm
+      by sending files off, and a flag helps if it comes before the files are gone.
   - type: table
     columns:
     - Strain
@@ -2071,7 +2085,9 @@ items:
   passage:
   - type: paragraph
     text: A gallery assistant says they never asked for the file of sale prices. The manager wants to
-      know whether that account requested it and whether the request was allowed.
+      know whether that account requested it and whether the request was allowed. The assistant was signed
+      in to the server all day, which nobody disputes. The file’s permission list does not include the
+      account. The request could have come from any computer.
   stem:
   - type: paragraph
     text: Which record answers this?
@@ -2083,8 +2099,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The authentication log of the assistant’s computer
-      feedback: It shows sign-ins to that computer, not requests for a file held on the server.
+        text: The authentication log of the file server
+      feedback: It shows sign-ins to the server, which nobody disputes, and not requests for a file.
       trap: wrong-record
     - id: b
       correct: true
@@ -2097,14 +2113,14 @@ items:
       content:
       - type: paragraph
         text: The system log of the assistant’s computer
-      feedback: It records events on that computer. The file and the decision are on the server.
+      feedback: The request could have come from any computer, and the decision is the server’s.
       trap: wrong-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The permission list of the sale price file
-      feedback: It says who is allowed to open the file, not who has asked.
+        text: The permissions on the file
+      feedback: It is already known not to include the account. It does not say who has asked.
       trap: wrong-record
   explanation:
   - type: paragraph
@@ -2182,12 +2198,12 @@ items:
     code: 3.B
   passage:
   - type: paragraph
-    text: 'An academy’s rule: hybrid detection for a computer that holds pupil records or that lessons
+    text: 'An academy’s rule: hybrid detection for a computer that holds student records or that lessons
       stop without, and signature matching for the rest. Each of these can run either.'
   - type: table
     columns:
     - Computer
-    - Pupil records
+    - Student records
     - Lessons need it
     rows:
     - - Records server
@@ -2214,7 +2230,7 @@ items:
       content:
       - type: paragraph
         text: The records server
-      feedback: It holds pupil records, so the rule gives it hybrid.
+      feedback: It holds student records, so the rule gives it hybrid.
     - id: b
       correct: false
       content:
@@ -2227,7 +2243,7 @@ items:
       content:
       - type: paragraph
         text: The principal’s laptop
-      feedback: It holds no pupil records and lessons carry on without it.
+      feedback: It holds no student records and lessons carry on without it.
     - id: d
       correct: false
       content:
@@ -2287,7 +2303,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Start the copy of the tool that sits in quarantine
+        text: Run the quarantined copy of the tool
       feedback: A quarantined file is held where it cannot run.
       trap: more-than-shown
     - id: c
@@ -2383,8 +2399,8 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: A radio station’s sign-in viewer lists the newest entry first. The address 203.0.113.73, shown as .73,
-      is not one the station or mzhang uses.
+    text: A radio station’s sign-in viewer lists the newest entry first. The address 203.0.113.73, shown
+      as .73, is not one the station or mzhang uses. mzhang sat down at the office PC at 9 a.m.
   - type: log
     rows:
     - n: 1
@@ -2406,15 +2422,15 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: An outsider guessed until the lock, got in and changed it
-      feedback: That reads the list from the top. The lock at 09:02 came long after the sign-in.
+        text: An outsider guessed it after a few tries, got in and changed it
+      feedback: The outside address got in at its first try, at 08:10.
       trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: mzhang changed the password and then mistyped the new one
-      feedback: The change came from an address mzhang does not use.
+        text: mzhang changed it from home after locking the account, then got in
+      feedback: The lock came at 09:02, after the change, and .73 is not mzhang’s address.
       trap: more-than-shown
     - id: c
       correct: true
@@ -2426,8 +2442,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The lockout kept the outsider out of the account
-      feedback: The outside address signed in at 08:10, long before the lock.
+        text: An outsider took over the office PC and locked it
+      feedback: mzhang was sitting at the office PC when its failures began.
       trap: more-than-shown
   explanation:
   - type: paragraph
@@ -2449,7 +2465,9 @@ items:
   passage:
   - type: paragraph
     text: A library’s anomaly detector rings the on-call phone at 2 a.m. every night, when the planned
-      backup copies the whole disk. The person on call has started to ignore the phone.
+      backup copies the whole disk. The backup program’s file matched its maker’s digest yesterday. Nobody
+      is in the building at night, so the phone is the only warning. The detector learned its baseline
+      over weeks that included this backup.
   stem:
   - type: paragraph
     text: Which change fixes this while giving up the least?
@@ -2461,16 +2479,16 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Tell the detector that activity after midnight is expected
-      feedback: This also excuses anything else that runs in the night.
-      trap: stands-out
+        text: Have it learn its baseline again, with the backup running
+      feedback: The baseline already included the backup, and the phone still rings.
+      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Run the backup at noon instead of during the night
-      feedback: The copying would slow people’s work, and the detector may still find it strange.
-      trap: stands-out
+        text: Check the backup program’s file against the maker’s digest
+      feedback: It matched yesterday. The alert is about the copying, which is planned.
+      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -2481,8 +2499,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Run the backup once a week instead of during the night
-      feedback: Up to a week of work could then be lost.
+        text: Email its night alerts, to be read each morning
+      feedback: Nobody is there at night, so a real attack would wait until morning.
+      trap: stands-out
   explanation:
   - type: paragraph
     text: The fault is one known job treated as strange. Fix what the detector knows about that job.
@@ -2506,7 +2525,7 @@ items:
   - type: list
     style: ordered
     items:
-    - 'An account on the leavers list: alert Leaver'
+    - 'An account on the list of former staff: alert Former'
     - '5 failures on one account in 10 minutes: alert Guess'
     - 'Success from an address new to the account: alert Place'
     - 'Anything else: no alert'
@@ -2522,7 +2541,7 @@ items:
       content:
       - type: paragraph
         text: Rule 1
-      feedback: The accounts belong to current staff, not leavers.
+      feedback: The accounts belong to current staff, not former staff.
     - id: b
       correct: false
       content:
@@ -2568,7 +2587,7 @@ items:
     style: unordered
     items:
     - 'Router: factory password, admin page reachable only from inside'
-    - 'Camera: new password, admin page reachable from anywhere'
+    - 'Camera: a long random password, admin page reachable from anywhere'
     - 'Label printer: factory password, admin page reachable from anywhere'
   stem:
   - type: paragraph
