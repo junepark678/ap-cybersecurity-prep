@@ -41,8 +41,8 @@ traps:
   - id: model-by-clue
     wrong: "Naming a model from the role that is mentioned, or from how strict a refusal sounds."
     right: "Ask what decided: the job, the owner, assigned levels, or a condition checked on the request."
-  - id: deadline-before-rating
-    wrong: "Picking a repair date before rating the finding: treating any web flaw as urgent, or leaving it to the next assessment."
-    right: "Rate it from the data and the exposure first, then read the date from the policy."
+  - id: gut-over-rule
+    wrong: "Answering from what sounds urgent, weak or harmless before reading the printed rule."
+    right: "Take the rule line by line: the rating before the deadline, everything in the file before its label."
 checks: [cy-5-2-s02, cy-5-2-s03, cy-5-2-s04]
 see_also: []
