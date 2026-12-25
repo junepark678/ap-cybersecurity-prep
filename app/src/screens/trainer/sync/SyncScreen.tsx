@@ -22,13 +22,18 @@ export function SyncScreen({ sync, clock, onBack }: { sync: SyncSetup | null; cl
   const now = clock();
   const stage = !view ? 'browser' : view.review ? 'review' : view.pass?.folder === 'off' ? 'setup' : 'folder';
 
-  // The button that was pressed goes with its page, so focus moves to the heading of the next one.
+  // The button that was pressed goes with its page or its notice, so focus moves to the heading. Another page starts at its top.
   const before = useRef(stage);
+  const held = useRef<Element | null>(null);
   const moved = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
-    if (before.current !== stage) moved.current?.closest('.TrainerPage')?.querySelector('h1')?.focus({ preventScroll: true });
+    const page = moved.current?.closest('.TrainerPage');
+    const lost = held.current?.isConnected === false && document.activeElement === document.body;
+    if (before.current !== stage || lost) page?.querySelector('h1')?.focus({ preventScroll: true });
+    if (before.current !== stage) page?.scrollTo(0, 0);
     before.current = stage;
-  }, [stage]);
+    held.current = page?.contains(document.activeElement) ? document.activeElement : null;
+  });
   const back = <><span ref={moved} hidden /><Button onClick={onBack}>{syncText.back}</Button></>;
   if (!sync || !view) return <Page title={syncText.title} trailing={back}><p>{syncText.inBrowser}</p></Page>;
 
@@ -169,14 +174,13 @@ function OwnDevice({ name, log, children }: { name: string; log: DeviceLog; chil
 function Folder({ view, sync, now }: { view: SyncView; sync: SyncSetup; now: number }) {
   const [wrote, setWrote] = useState<boolean | null>(null);
   const { pass, busy } = view;
-  const lines = sync.log.lines();
-  const answers = lines.filter(({ type, v }) => type === 'answer' && v === 1).length;
+  const answers = sync.log.lines().filter(({ type, v }) => type === 'answer' && v === 1).length;
   const writing = busy === 'writing';
   return <Section id="folder" title={syncText.folder}>
     <ul class="TrainerList TrainerSync__facts">
       {pass?.label ? <li><span>{syncText.location}</span><span>{pass.label}</span></li> : null}
       <li><span>{syncText.lastPass}</span><span>{pass?.passedAt ? when(pass.passedAt, now) : syncText.neverPassed}</span></li>
-      <li><span>{syncText.counted}</span><span>{fill(syncText.countedText, { answers: answersOf(answers), records: lines.length.toLocaleString() })}</span></li>
+      <li><span>{syncText.counted}</span><span>{answersOf(answers)}</span></li>
     </ul>
     <div class="TrainerSync__act">
       <Button busy={!!busy} onClick={() => { setWrote(null); void sync.writeEverything().then(setWrote); }}>{writing ? syncText.writingAll : syncText.writeAll}</Button>

@@ -113,6 +113,7 @@
 
   @media (forced-colors: active) {
     .TrainerPage__action::before { display: none; }
+    .Trainer .TrainerButton.TrainerButton[aria-disabled] { border-color: GrayText; color: GrayText; }
     :is(.TrainerNav__item, .TrainerCorner)[aria-current] { border: 3px solid Highlight; }
     :is(.TrainerNav__item, .TrainerCorner)[aria-current] .Icon { color: Highlight; }
   }

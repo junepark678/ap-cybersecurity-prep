@@ -10,10 +10,6 @@ type PrivateStore = Parameters<OpenEventLog>[0];
 export type FolderState = 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only';
 /** `SyncFolder` of `native/types.ts`. */
 export interface Folder extends PrivateStore {
-  /**
-   * `nested`, which no bridge gives yet: the name of a folder inside this one that holds `v1/`, when this one does not.
-   * Without it a folder one level too high looks like an empty one.
-   */
   status(): Promise<{ state: FolderState; label: string | null; nested?: string | null }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
@@ -220,7 +216,7 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     await engine.folderChanged();
   }
 
-  /** Looks into the folder that was just chosen. An empty one is used; anything else is shown first. */
+  /** Looks into the folder that was just chosen. One with nothing new to this device is used; anything else is shown first. */
   async function inspect(): Promise<void> {
     let label: string | null = null;
     try {
@@ -235,6 +231,8 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
       }
       const lines: Line[] = [];
       for (const { path, size } of files) lines.push(...parseSegment((await folder.read(path, 0, size + GROWTH)).text).lines);
+      const held = new Set(log.stored().map(({ raw }) => raw));
+      if (lines.length && lines.every(({ raw }) => held.has(raw))) return await use();
       show({ review: { kind: 'holds', label, devices: holdings(lines) } });
     } catch {
       show({ review: { kind: 'unreadable', label } });
@@ -248,11 +246,14 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     try { await work(); } finally { show({ busy: null }); }
   }
 
-  /** While the app was closed, or killed with the question on screen, a folder may have been left that nobody agreed to. */
+  /**
+   * The app may have been killed with the question on screen, and the folder left that nobody agreed to: none of its
+   * devices is known here, or it has none, as one of the wrong level.
+   */
   async function neverAgreed(): Promise<boolean> {
     if ((await folder.status()).state !== 'ready') return false;
     const devices = new Set((await folder.list()).flatMap(({ path }) => /^v1\/([0-9a-f]{16})\//.exec(path)?.[1] ?? []));
-    return devices.size > 0 && !devices.has(log.dev) && !log.stored().some(({ dev }) => devices.has(dev));
+    return !devices.has(log.dev) && !log.stored().some(({ dev }) => devices.has(dev));
   }
 
   void busy('opening', async () => {

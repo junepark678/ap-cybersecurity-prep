@@ -55,12 +55,11 @@ export interface EventLog {
 export interface DeviceLog extends EventLog { rename(name: string): Promise<void> }
 /**
  * `random(bytes)` returns that many random bytes as lower-case hex. On opening, the log writes a `device` record when
- * it holds none for its id or `describe` gives something else than the latest one. `describe` is given that latest one,
- * so that it can keep the name the learner chose.
+ * it holds none for its id or `describe` gives something else than the latest one. Only the first record takes its
+ * name from `describe`: later ones keep the name of the latest, which `rename` changes.
  */
 export type OpenEventLog = (
-  store: PrivateStore, clock: () => number, random: (bytes: number) => string,
-  describe: (latest: DeviceDescription | null) => Promise<DeviceDescription>
+  store: PrivateStore, clock: () => number, random: (bytes: number) => string, describe: () => Promise<DeviceDescription>
 ) => Promise<DeviceLog>;
 
 // ---- Learner model (section 3.8) ----------------------------------------------------------------------------------

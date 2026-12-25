@@ -58,7 +58,7 @@ function faulty() {
   return { store, base, files: base.files, tear: (cut: number, code: NativeError = 'io') => { fault = { cut, code }; } };
 }
 
-interface Options { clock?: () => number; seed?: number; describe?: (latest: DeviceDescription | null) => Promise<DeviceDescription> }
+interface Options { clock?: () => number; seed?: number; describe?: () => Promise<DeviceDescription> }
 const open = (store: PrivateStore, { clock = () => NOW, seed = 1, describe: what = async () => DEVICE }: Options = {}) =>
   openEventLog(store, clock, seeded(seed).hex, what);
 
@@ -576,12 +576,12 @@ describe('the device', () => {
   it('takes another name in a new record, keeps it when it opens again, and carries it over to a new id', async () => {
     const store = fakePrivateStore();
     const names = (log: EventLog) => ofType(log, 'device').map(line => [line.dev === log.dev, line.seq, (JSON.parse(line.raw) as DeviceDescription).name]);
-    const describe = async (latest: DeviceDescription | null) => ({ ...DEVICE, name: latest?.name ?? DEVICE.name });
-    const log = await open(store, { describe });
+    const log = await open(store);
     await log.rename('Study laptop');
     await log.rename('Study laptop');
     expect(names(log)).toEqual([[true, 1, 'Test laptop'], [true, 2, 'Study laptop']]);
-    const again = await open(store, { describe, seed: 2 });
+    // What the system calls the device does not matter any more.
+    const again = await open(store, { describe: async () => ({ ...DEVICE, name: 'localhost' }), seed: 2 });
     expect(names(again)).toHaveLength(2);
     await again.rotateDevice();
     expect(names(again).filter(([own]) => own)).toEqual([[true, 1, 'Study laptop']]);

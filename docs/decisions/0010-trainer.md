@@ -313,7 +313,7 @@ Envelope: `{"v":1,"id":"<32 hex>","dev":"<16 hex>","seq":812,"t":1798163441379,"
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `device` | `name, platform: linux\|android\|web, app, tz` | Written by the log itself: on opening, when it holds none for its id or the description changed, and after taking a new id [C11] |
+| `device` | `name, platform: linux\|android\|web, app, tz` | Written by the log itself: on opening, when it holds none for its id or the description changed, after taking a new id [C11], and by `rename` [C31] |
 | `prefs` | `programs: {cy\|bc\|sat-rw\|sat-math: {on, exam: date\|null}}, minutes, stars: [skill]` | Whole record, latest wins. With none, all four programs are on without a date, 5 minutes, no stars. |
 | `set_start` | `set, mode: quick\|skill\|focus\|placement, minutes, program, skills` | `set` is 32 hex. `program` may be null. |
 | `answer` | `set, n, item, rev, skill, d, kind, given, ok, ms, why` | `n` counts from 1. `d` is `e`, `m` or `h`. `given` is an option id, typed text of 1 to 64 characters, or null for "I don't know", and then `ok` is false. |
@@ -363,10 +363,11 @@ export interface EventLog {
   subscribe(listener: () => void): () => void;
 }
 export function openEventLog(store: PrivateStore, clock: () => number, random: (bytes: number) => string,
-  describe: () => Promise<DeviceDescription>): Promise<EventLog>;
+  describe: () => Promise<DeviceDescription>): Promise<DeviceLog>;
+export interface DeviceLog extends EventLog { rename(name: string): Promise<void> }
 ```
 
-`random(bytes)` returns that many random bytes as lower-case hex. `describe` gives `name`, `platform`, `app` and `tz`. `NewEvent` is a record without its envelope, and never a `device` record. Only `evidence` brings its own `id`; appending one that is held writes nothing and returns the line that counts.
+`random(bytes)` returns that many random bytes as lower-case hex. `describe` gives `name`, `platform`, `app` and `tz`. Its `name` is used for the installation's first `device` record only. Later records, also those after a new id, keep the name of the latest one, and `rename` writes a record with another name, or nothing when that is the name already [C31]. `NewEvent` is a record without its envelope, and never a `device` record. Only `evidence` brings its own `id`; appending one that is held writes nothing and returns the line that counts.
 
 `app/src/trainer/fixtures/log/<case>/` holds a folder tree and an `expected.json`: per file the number of lines, `torn`, `bad` and `newer`, then the number of distinct lines a device stores and the merged order as `path:line`. Cases: every record type, a torn last line, a bad middle line, the other bad lines, an unknown type, a higher version, duplicate ids, a clock 400 days ahead (with expected stamps), a `.sync-conflict-` copy, and two copies of one installation that imported the same mock.
 
@@ -384,7 +385,7 @@ export interface PrivateStore {
   replace(path: string, text: string, expectedSize?: number): Promise<void>;   // temp, fsync, rename
 }
 export interface SyncFolder extends PrivateStore {
-  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null }>;
+  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }
@@ -395,6 +396,7 @@ export interface DeviceHost { info(): Promise<DeviceInfo>; keepAwake(on: boolean
 Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,pick,forget,list,read,append,replace}`, `trainer_device_info`, `trainer_keep_awake(on)`.
 
 - **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
+- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Either is explained, and nothing is written there [C30].
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
 - **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text. When fsync fails, `append` truncates the file back to its old size before it returns the error, so a retry writes fresh bytes.
 - **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
@@ -550,7 +552,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building the sync pass added C24 to C29. Everything else in section 3 stands as approved.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building the sync pass added C24 to C29, and the Sync page C30 and C31. Everything else in section 3 stands as approved.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -576,6 +578,8 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C27 | A file is read again only when its size or time changes | Every file is also read again once a day, or after the clock was set back | A provider that gives no file times would have hidden a change for as long as the app ran |
 | C28 | `size-mismatch` leaves the file for the next pass | The same path failing again is reported | A write that never went through would have said nothing |
 | C29 | A pass 5 seconds after an answer | One at once when the app is hidden with an answer no pass has begun after | A phone freezes a hidden app within seconds, so the last answer would have stayed on it |
+| C30 | `status()` gives `state` and `label`, a free text | `label` ends in the folder's own name, and `nested` names a folder inside that holds `v1/` | `list` shows nothing outside the patterns, so a folder one level too high or too low looked empty, and the device would have started a second log there |
+| C31 | A `device` record is written when what `describe` gives has changed | The name comes from `describe` once, then from the latest record, and `rename(name)` changes it | The learner can name the device, and there was no way to write that. A host that passed the system's name again would have undone it at the next start |
 
 **Known limits**
 

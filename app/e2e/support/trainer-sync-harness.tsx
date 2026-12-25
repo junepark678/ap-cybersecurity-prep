@@ -29,8 +29,8 @@ const seeded = (seed: number) => (bytes: number): string => Array.from({ length:
   seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648;
   return Math.floor(seed / 8_388_608).toString(16).padStart(2, '0');
 }).join('');
-const describe = (name: string, os: DeviceDescription['platform']) => async (latest: DeviceDescription | null): Promise<DeviceDescription> =>
-  ({ name: latest?.name ?? name, platform: os, app: '0.1.0', tz: 'UTC' });
+const describe = (name: string, os: DeviceDescription['platform']) => async (): Promise<DeviceDescription> =>
+  ({ name, platform: os, app: '0.1.0', tz: 'UTC' });
 
 const store = fakePrivateStore(clock);
 const shared = new Map<string, string>();

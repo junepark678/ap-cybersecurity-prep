@@ -192,7 +192,7 @@ test('an empty folder is used at once, and this device writes its answers there'
   const files = await folderFiles(page);
   expect(files).toHaveLength(1);
   expect(files[0][1]).toContain('"type":"answer"');
-  await expect(body(page)).toContainText('1 answer in 2 records');
+  await expect(body(page)).toContainText(`${syncText.counted}1 answer`);
   await expect(body(page)).toContainText('/home/learner/Documents/apcy-sync');
 });
 
@@ -288,6 +288,15 @@ test('the wrong level and an unreadable folder are explained, and nothing is wri
     await expect(body(page)).toContainText(words);
     await pass(page);
     expect(await folderFiles(page)).toEqual([]);
+    // Closing the app with the warning open does not turn the folder into the right one.
+    await page.evaluate(() => window.sync!.relaunch());
+    await goTo(page, 'settings');
+    await expect(syncRow(page)).toContainText(syncStates.review.short);
+    await syncRow(page).click();
+    await expect(heading(page, title)).toBeFocused();
+    await expect(body(page)).toContainText(words);
+    await pass(page);
+    expect(await folderFiles(page)).toEqual([]);
     if (name !== 'inside-device') await shots(page, shot, `review-${name}`);
     // The right one, chosen from here, is used.
     await page.evaluate(() => { Object.assign(window.sync!, { label: 'Documents/apcy-sync', nested: null }); });
@@ -362,12 +371,35 @@ test('several things at once are all said, one record is one record, and a folde
   await expect(notice(page)).toContainText(syncStates.missing.words);
   await expect(body(page)).toContainText(fill(syncStates.gapOne.words, PIXEL));
   await shots(page, shot, 'missing-and-gap');
-  // It holds the same answers as before, which is shown like any other folder with progress.
+  // With one answer this device does not have, it is shown first. With nothing new, it is used at once.
+  const added = await page.evaluate(() => window.sync!.other('Tablet', 5, 1, Date.UTC(2026, 11, 25, 8)));
   await button(page, syncStates.missing.action).click();
   await expect(heading(page, syncText.reviewTitle)).toBeFocused();
   await expect(page.getByRole('listitem').filter({ hasText: syncText.thisDevice })).toContainText('6 answers');
   await button(page, syncText.useFolder).click();
   await expect(notice(page)).toBeEmpty();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Tablet' })).toBeVisible();
+  expect((await folderFiles(page)).some(([path]) => path.includes(added))).toBe(true);
+  await setFolder('no-permission')(page);
+  await button(page, syncStates.denied.action).click();
+  await expect(notice(page)).toBeEmpty();
+  await expect(body(page)).toContainText(fill(syncStates.gapOne.words, PIXEL));
+  await expect(heading(page, syncText.title)).toBeFocused();
+});
+
+test('a page that takes the place of another starts at its top', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openSync(page, appUrl, 'off');
+  const scroller = page.locator('.TrainerPage');
+  const toEnd = () => scroller.evaluate(element => { element.scrollTo(0, element.scrollHeight); return element.scrollTop; });
+  expect(await toEnd()).toBeGreaterThan(100);
+  await button(page, syncText.chooseFolder).click();
+  await expect(body(page).locator('.TrainerSync__lead')).toHaveText(syncStates.ready.words);
+  expect(await scroller.evaluate(element => element.scrollTop)).toBe(0);
+  expect(await toEnd()).toBeGreaterThan(100);
+  await button(page, syncText.stop).click();
+  await expect(body(page).locator('.TrainerSync__lead')).toHaveText(syncStates.off.words);
+  expect(await scroller.evaluate(element => element.scrollTop)).toBe(0);
 });
 
 test('"Write everything I have" puts back what the folder lost', async ({ page, appUrl, shot }) => {
@@ -531,6 +563,22 @@ test('Back leads from Sync to where it was opened, and a browser build says why 
   await openSync(page, appUrl, 'off', '&browser=1');
   await expect(body(page)).toContainText(syncText.inBrowser);
   await shots(page, shot, 'browser');
+});
+
+test('a busy button is grey in forced colours', async ({ page, appUrl, shot, browserName }) => {
+  test.skip(browserName === 'webkit', 'This engine has no forced colours.');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openSync(page, appUrl, 'off');
+  await page.evaluate(() => { window.sync!.chooser = 'wait'; });
+  await button(page, syncText.chooseFolder).click();
+  const colours = await button(page, syncText.choosing).evaluate(element => {
+    const probe = document.body.appendChild(document.createElement('i'));
+    probe.style.color = 'GrayText';
+    const { color, borderTopColor } = getComputedStyle(element);
+    return { grey: getComputedStyle(probe).color, color, borderTopColor };
+  });
+  expect(colours).toEqual({ grey: colours.grey, color: colours.grey, borderTopColor: colours.grey });
+  await shots(page, shot, 'busy-forced-colours');
 });
 
 test('works at 200% zoom, with safe areas, forced colours and reduced motion', async ({ page, appUrl, shot }) => {

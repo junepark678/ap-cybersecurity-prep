@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSync } from '../sync/engine';
-import { fakePrivateStore, fakeSyncFolder } from '../trainer/fakes';
+import { fakePrivateStore, fakeSyncFolder, nativeFailure } from '../trainer/fakes';
 import { openEventLog } from '../trainer/log';
 import { openSyncSetup } from '../screens/trainer';
+import type { SyncState } from '../sync/state';
 
-/* What the browser tests cannot time: a pass that is running while another folder is chosen. */
+/* What the browser tests cannot time: what happens while a pass is running. */
 const NOW = Date.UTC(2026, 11, 25, 9);
 const answer = (n: number) => ({
   type: 'answer' as const, set: String(n).padStart(32, '0'), n: 1, item: 'bc-u3-chain-s01', rev: 1, skill: 'bc-u3-chain', d: 'e' as const,
@@ -51,5 +52,54 @@ describe('the sync setup (#536)', () => {
     await setup.accept();
     expect(log.lines().filter(({ type }) => type === 'answer')).toHaveLength(2);
     expect(shared.size).toBe(2);
+  });
+
+  it('does not count a record as in the folder when its file was left for the next pass', async () => {
+    const { store, log, folder } = await device();
+    folder.setState('ready');
+    const busy = { ...folder, append: vi.fn(folder.append) };
+    const setup = openSyncSetup({ log, store, folder: busy, platform: 'linux', clock: () => NOW, createSync });
+    await vi.waitFor(() => expect(setup.view().pass?.passedAt).toBe(NOW));
+    // Another program wrote to the file after the pass had looked. The pass says nothing about it the first time.
+    busy.append.mockImplementationOnce(async () => { throw nativeFailure('size-mismatch'); });
+    await setup.log.append(answer(1));
+    await setup.retry();
+    expect(busy.append).toHaveBeenCalled();
+    expect(setup.view()).toMatchObject({ pass: { error: null }, waiting: true });
+    await setup.retry();
+    expect(setup.view()).toMatchObject({ pass: { error: null }, waiting: false });
+  });
+
+  it('shows nothing of a pass that was shut out while the chooser was open, even if it ends later', async () => {
+    const { store, log, folder } = await device();
+    folder.setState('ready');
+    let settle = (_: 'cancelled') => {};
+    const waiting = { ...folder, pick: () => new Promise<'cancelled'>(done => { settle = done; }) };
+    // A pass under the test's control: it asks for the folder's state, and ends when told to.
+    let state: SyncState = { folder: 'ready', label: 'x', error: null, passedAt: NOW, devices: [], newer: 0 };
+    let ends = () => {}, look = async () => {};
+    const setup = openSyncSetup({
+      log, store, folder: waiting, platform: 'linux', clock: () => NOW,
+      createSync: ({ folder: gated }) => {
+        look = async () => { await gated.status().catch(() => { state = { ...state, error: 'missing' }; }); };
+        const idle = async () => {};
+        return {
+          get state() { return state; },
+          subscribe(listener) { ends = listener; return () => {}; },
+          run: idle, visible: () => {}, answered: () => {}, folderChanged: idle, writeEverything: idle
+        };
+      }
+    });
+    await vi.waitFor(() => expect(setup.view().busy).toBeNull());
+    await look();
+    ends();
+    expect(setup.view().pass).toMatchObject({ folder: 'ready', error: null });
+    const chosen = setup.choose();
+    await look();
+    settle('cancelled');
+    await chosen;
+    ends();
+    expect(state.error).toBe('missing');
+    expect(setup.view().pass).toMatchObject({ folder: 'ready', error: null });
   });
 });

@@ -183,8 +183,9 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
       if (line.dev === dev && line.v === 1 && line.type === 'device' && (!latest || line.seq > latest.seq)) latest = line;
     const was = latest && JSON.parse(latest.raw) as DeviceDescription;
     known = was ?? known;
-    const { platform, app, tz, ...rest } = await describe(known);
-    const name = renamed ?? rest.name;
+    const { platform, app, tz, ...rest } = await describe();
+    // What the learner chose outlives what the system calls the device.
+    const name = renamed ?? known?.name ?? rest.name;
     if (!was || was.name !== name || was.platform !== platform || was.app !== app || was.tz !== tz)
       await put(build({ type: 'device', name, platform, app, tz }));
     known = { name, platform, app, tz };
