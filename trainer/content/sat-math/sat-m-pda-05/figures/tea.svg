@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="198" height="452" viewBox="0 0 198 452" role="img" font-family="sans-serif" font-size="12">
+<title>People who prefer tea</title>
+<rect width="198" height="452" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="70" data-left="62" data-top="40" data-scale="5" data-count="2" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">People who prefer tea</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="390" x2="174" y2="390"/>
+<line x1="62" y1="340" x2="174" y2="340"/>
+<line x1="62" y1="290" x2="174" y2="290"/>
+<line x1="62" y1="240" x2="174" y2="240"/>
+<line x1="62" y1="190" x2="174" y2="190"/>
+<line x1="62" y1="140" x2="174" y2="140"/>
+<line x1="62" y1="90" x2="174" y2="90"/>
+<line x1="62" y1="40" x2="174" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="390" x2="174" y2="390"/>
+<line x1="62" y1="40" x2="62" y2="390"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="394">0</text>
+<text x="54" y="344">10</text>
+<text x="54" y="294">20</text>
+<text x="54" y="244">30</text>
+<text x="54" y="194">40</text>
+<text x="54" y="144">50</text>
+<text x="54" y="94">60</text>
+<text x="54" y="44">70</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="408">East</text>
+<text x="146" y="408">West</text>
+</g>
+<rect class="bar" data-series="s0" data-category="East" data-value="60" x="72.64" y="90" width="34.72" height="300" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s0" data-category="West" data-value="30" x="128.64" y="240" width="34.72" height="150" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="x-title" x="118" y="434" text-anchor="middle" fill="#111111">Town</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Percent who prefer tea</text>
+</g>
+</svg>

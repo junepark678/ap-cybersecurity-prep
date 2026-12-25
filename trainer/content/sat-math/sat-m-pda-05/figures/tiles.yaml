@@ -1,0 +1,22 @@
+schema_version: 1
+id: tiles
+kind: bar-graph
+title: Tiles in a bag by color
+x_label: Color
+y_label: Number of tiles
+y:
+  min: 0
+  max: 10
+  step: 1
+categories:
+- Blue
+- Green
+- Red
+series:
+- id: s0
+  label: Tiles
+  values:
+  - 6
+  - 9
+  - 5
+scale: 28

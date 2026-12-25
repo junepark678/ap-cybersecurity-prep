@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from fractions import Fraction
 
-from apcy.trainer.mathread import read_expr
+from apcy.trainer.mathread import ReadError, read_expr
 from apcy.trainer.template import formulas, plain_text
 
 
@@ -23,7 +23,11 @@ def val(content, **names):
     """The value of an option: its formula, or a number printed with a sign of money or percent."""
     found = formulas(content)
     if found:
-        return read_expr(found[0].replace("\\%", "")).exact(**names)
+        expr = read_expr(found[0].replace("\\%", ""))
+        try:
+            return expr.exact(**names)
+        except ReadError:
+            return expr(**names)  # a value with pi or a root in it
     return Fraction(plain_text(content).strip("$%.").replace(",", ""))
 
 
