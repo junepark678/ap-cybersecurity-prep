@@ -1,0 +1,72 @@
+schema_version: 1
+skill: sat-rw-c-03
+rev: 1
+title: Cross-Text Connections
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: "Read Text 1 and put its claim in your own words, with its strength: always, often, or only here. Then read Text 2 and ask what it does to that claim. It may agree, reject it, limit it, explain the same fact another way, or carry it to a new case."
+  - type: paragraph
+    text: "Decide that before reading the choices. Each choice says something about both texts, so check both halves."
+  - type: paragraph
+    text: "“Partly” is not automatically safer. Sometimes the second writer simply agrees or simply disagrees."
+worked:
+  - prompt:
+      - type: paragraph
+        text: "Text 1: Meeting papers should go out a full week ahead. People who get them late arrive unprepared."
+      - type: paragraph
+        text: "Text 2: I sent ours a week early for a year. Most members opened them on the morning of the meeting, as they always had."
+      - type: paragraph
+        text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"
+      - type: paragraph
+        text: "First: “Sending papers earlier does not make people read them earlier.”"
+      - type: paragraph
+        text: "Second: “Papers should be sent only on the morning of the meeting.”"
+      - type: paragraph
+        text: "Third: “A week helps most members, though a few will always read late.”"
+      - type: paragraph
+        text: "Fourth: “Text 1 is right that members who get papers early come prepared.”"
+    steps:
+      - do: [{type: paragraph, text: "State Text 1: sending early makes people prepared."}]
+        why: "The word “late” shows it blames poor preparation on the sending date."
+      - do: [{type: paragraph, text: "State Text 2: sent early, still read late, by most members."}]
+        why: "This is a direct report against the link, not a small exception."
+      - do: [{type: paragraph, text: "Test the choices. Text 2 proposes no new date. “Helps most members” turns “most opened them late” inside out. The fourth gives Text 1’s view to the second writer."}]
+        why: "The moderate-sounding third choice is false to the text."
+    answer: [{type: paragraph, text: "“Sending papers earlier does not make people read them earlier.”"}]
+  - prompt:
+      - type: paragraph
+        text: "Text 1: Anyone can learn to sew on a button in ten minutes, and it saves a good coat from the back of the closet."
+      - type: paragraph
+        text: "Text 2: I sew my own buttons and always will. When the lining tore, though, I took the coat to a tailor, and I was glad I had not tried."
+      - type: paragraph
+        text: "Based on the texts, both authors would most likely agree with which statement?"
+      - type: paragraph
+        text: "First: “Every repair to a coat can be learned in minutes.”"
+      - type: paragraph
+        text: "Second: “Some small repairs are worth doing for oneself.”"
+      - type: paragraph
+        text: "Third: “Mending is best left to a tailor.”"
+      - type: paragraph
+        text: "Fourth: “A torn lining is easier to mend than a lost button.”"
+    steps:
+      - do: [{type: paragraph, text: "Find the overlap: both sew buttons, or urge it."}]
+        why: "A shared view must be one that each text gives you grounds for."
+      - do: [{type: paragraph, text: "Test the choices against each text in turn. The first is wider than Text 1 and denied by Text 2. The third suits neither on buttons. Neither says the fourth."}]
+        why: "A statement that fits only one text is not common ground."
+    answer: [{type: paragraph, text: "“Some small repairs are worth doing for oneself.”"}]
+traps:
+  - id: swapped
+    wrong: "Handing one writer the other’s view, or a point only the other made."
+    right: "Label each idea as Text 1 or Text 2 before you choose."
+  - id: too-far
+    wrong: "Turning a limited point into an absolute one: from “not always” to “never.”"
+    right: "Match strength with strength. Look for the words that limit what a writer says."
+  - id: turned-around
+    wrong: "Reversing what a text reports, so that a rise becomes a fall or agreement becomes denial."
+    right: "Find the sentence that settles it and reread it before you choose."
+  - id: not-said
+    wrong: "Accepting a reasonable idea, often a tidy compromise, that neither text supports."
+    right: "Point to the words that back each part of a choice. If you cannot, drop it."
+checks: [sat-rw-c-03-s04, sat-rw-c-03-s12, sat-rw-c-03-s02]
+see_also: []

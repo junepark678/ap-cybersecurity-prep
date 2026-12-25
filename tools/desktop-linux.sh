@@ -78,7 +78,7 @@ prepare_cargo() {
 
 export_source() {
   rm -rf "$CACHE/src"; mkdir -p "$CACHE/src"
-  git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml NOTICE.md exams/released.yaml exams/fixtures \
+  git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml trainer/skills.json NOTICE.md exams/released.yaml exams/fixtures \
     | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
   git -C "$ROOT" rev-parse HEAD > "$CACHE/src/REVISION"
   git -C "$ROOT" status --porcelain=v1 --untracked-files=all > "$CACHE/src/CHANGED"
@@ -105,6 +105,19 @@ step_web() {
     (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$COMPILED_RELEASE")
   fi
   (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.stage_plans --output "$COMPILED_RELEASE/plans")
+  # The Trainer's bank for the finished programs, if any (app/scripts/trainer-packs.mjs).
+  local programs=()
+  read -r -a programs < "$CACHE/web/trainer-programs"
+  if [ "${#programs[@]}" -gt 0 ]; then
+    local program only=() content=()
+    for program in "${programs[@]}"; do
+      only+=(--program "$program")
+      content+=("trainer/content/$program")
+    done
+    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline apcy trainer compile "${only[@]}" -o "$COMPILED_RELEASE/trainer" &&
+      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-full "${content[@]}") ||
+      { echo "the desktop release carries the Trainer and needs a complete question bank" >&2; exit 1; }
+  fi
   run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
   cleanup_compiled_release
   COMPILED_RELEASE=
@@ -239,14 +252,23 @@ step_test() {
     gcc -std=c11 -Wall -Wextra -Werror -o /tmp/test-relocate /spike/tests/relocate.c
     /tmp/test-relocate
   '
-  alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release "$BUILD_IMAGE" sh -ec '
+  # The Trainer's store tests want a full disk (a tmpfs of a few pages), a read-only mount, and a tmpfs to
+  # kill a writer on.
+  local ro=$CACHE/read-only
+  mkdir -p "$ro/v1/a1a1a1a1a1a1a1a1"
+  printf 'one\n' > "$ro/v1/a1a1a1a1a1a1a1a1/2026-12.jsonl"
+  alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release --tmpfs /apcy-tiny:size=64k,mode=1777 \
+    -v "$ro:/apcy-ro:ro" -e APCY_TINY_DIR=/apcy-tiny -e APCY_RO_DIR=/apcy-ro \
+    --tmpfs /apcy-tmpfs:size=128m,mode=1777 -e APCY_TMPFS_DIR=/apcy-tmpfs "$BUILD_IMAGE" sh -ec '
     cargo test --release --locked --offline
     # Root writes into a read-only directory anyway, so the publish-failure tests
     # run once more as nobody, where they must not skip.
-    bin=$(cargo test --release --locked --offline --no-run 2>&1 | sed -n "s/^ *Executable .*(\(.*\))\$/\1/p")
+    bin=$(cargo test --release --locked --offline --lib --no-run 2>&1 | sed -n "s/^ *Executable .*(\(.*\))\$/\1/p")
     su -s /bin/sh nobody -c "APCY_UNPRIVILEGED=1 exec \"\$0\" --exact \
       print::tests::a_failed_publish_keeps_the_staged_pdf \
-      export::tests::a_finished_export_that_cannot_be_published_is_kept" "$bin"
+      export::tests::a_finished_export_that_cannot_be_published_is_kept \
+      trainer::store::tests::withdrawn_permission_is_reported \
+      trainer::folder::tests::status_tells_read_only_from_no_permission" "$bin"
   '
 }
 

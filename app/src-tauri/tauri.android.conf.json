@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Trainer",
+  "build": {
+    "frontendDist": "../scripts/android/stub"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Trainer"
+      }
+    ]
+  }
+}

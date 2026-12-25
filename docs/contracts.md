@@ -706,7 +706,7 @@ gate and only their YAML sources enter the content checks.
 
 ### Registry
 
-`schemas/registry.schema.json` defines `namespaces`: one entry for each of `exam-1`, `exam-2`, `exam-3`, `exam-4`, `exam-5`, `study`, `fixtures`, the Calculus BC namespaces `bc-1`, `bc-2`, `bc-3`, `bc-4` and `bc-5` and the SAT namespaces `sat-1` to `sat-5`, and no others. A `bc-N` or `sat-N` namespace lists `settings`, `objects` and `people` only (decision log #336, 2026-12-21, D2: the applied settings of a Calculus BC form, the things in them and any named person; `bc items check` requires the `scenario` of a drafted item to be registered under its own form), and the rule that a name belongs to one namespace holds across all seventeen. Every other namespace lists all of `organizations`, `sectors`, `settings`, `people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`; a list may be empty, a namespace may not be missing a category or have a misspelled one. Entries are non-empty strings without leading or trailing space, unique within a list. `apcy registry check` validates the file against the schema first and stops there if it fails. Then:
+`schemas/registry.schema.json` defines `namespaces`: one entry for each of `exam-1`, `exam-2`, `exam-3`, `exam-4`, `exam-5`, `study`, `fixtures`, the Calculus BC namespaces `bc-1`, `bc-2`, `bc-3`, `bc-4` and `bc-5` and the SAT namespaces `sat-1` to `sat-5`, and the Trainer namespaces `trainer` and `trainer-u1`, `trainer-u2`, `trainer-u3`, `trainer-u4` and `trainer-u5`, and no others. A `bc-N` or `sat-N` namespace lists `settings`, `objects` and `people` only (decision log #336, 2026-12-21, D2: the applied settings of a Calculus BC form, the things in them and any named person; `bc items check` requires the `scenario` of a drafted item to be registered under its own form), `trainer` (Calculus BC and SAT Trainer content) lists the same three, `trainer-uN` (Cybersecurity Trainer content of unit N) lists every category, and the rule that a name belongs to one namespace holds across all twenty-three. Every other namespace lists all of `organizations`, `sectors`, `settings`, `people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`; a list may be empty, a namespace may not be missing a category or have a misspelled one. Entries are non-empty strings without leading or trailing space, unique within a list. `apcy registry check` validates the file against the schema first and stops there if it fails. Then:
 
 - `address_blocks` are networks (`192.0.2.0/24`, `2001:db8:1::/48`) with no host bits set; `hostnames` and `domains` are DNS names, compared in lowercase without a trailing dot; every other entry is compared ignoring case and repeated spaces. Duplicates after that normalization fail, also inside one namespace.
 - An entry may belong to one namespace only. Address blocks of different namespaces may not overlap, and a dotted DNS name may not equal, or lie under, a name registered in another namespace (`corp.example.test` in one namespace excludes `mail.corp.example.test` in another).
@@ -1189,11 +1189,11 @@ A file of items has `schema_version`, `skill` and `items`. A compiled item carri
 | `numeric` | `accept`, `tolerance`, `entry` (`plain`, at most 16 characters, or `sat`), `unit` and `near` |
 | `short` | `accept`, `normalize` (`exact`, `case` or `space`), `format`, `keyboard` and `near` |
 
-`near` lists wrong values that get their own `feedback`. A `trap` names a trap on the skill's sheet. Feedback never names an option by letter, and option content never says all or none of the above.
+`near` lists wrong values that get their own `feedback`. A `trap` names a trap on the skill's sheet. Feedback never names an option by letter, and option content never says all or none of the above. A letter that the passage, the stem or an option uses as a name is free; a lone B, C or D is otherwise refused.
 
 A sheet has `skill`, `rev`, `title`, `minutes`, `key_idea`, `worked` (each with `prompt`, `steps` of `do` and `why`, and `answer`), `traps` (`id`, `wrong`, `right`), `checks` (hand-written items of the skill) and `see_also` (skills).
 
-A figure's `src` is `figures/<name>.svg` in authored files and `figures/<skill>/<name>.svg` in a compiled pack.
+A figure's `src` is `figures/<name>.svg` in authored files and `figures/<skill>/<name>.svg` in a compiled pack. Every figure carries the drawing's `sha256`.
 
 A pack has `format`, `id`, `items` and `sheets`. The index has:
 
@@ -1207,6 +1207,15 @@ A pack has `format`, `id`, `items` and `sheets`. The index has:
 | `voids` | `id` and `revs` of withdrawn items whose earlier answers stop counting |
 
 `trainer/withdrawn.yaml` lists withdrawn items under `withdrawn`, each with `id`, `revs`, `reason` and `void`.
+
+Each skill directory also holds two records with two different hashes:
+
+| File | Its `hash` covers | It changes when |
+|---|---|---|
+| `lock.json`, written by `apcy trainer lock` | everything the learner reads: passage, stem, answer with its feedback, explanation | any of those is edited; a shipped id then needs a higher `rev` |
+| `review.yaml`, written by `apcy trainer record-solve` | what a solver is asked and the key: passage, stem, the options with which is correct, or the accepted answers with tolerance, entry rule, unit, normalization and format | the question or the key is edited; a new blind solve is then needed |
+
+An id is shipped once it is in `lock.json` on the main branch. The solve sheet prints 12 digits of a third hash, of the question without its key, so that it cannot be used to test a guess. A review row is never replaced, and every solver, author and ruler name holds exactly one of the model lines `sonnet`, `opus`, `haiku`, `fable`, `astra`, `sol` and `luna`.
 
 ## Review ledger
 

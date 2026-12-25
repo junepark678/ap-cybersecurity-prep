@@ -1,0 +1,4 @@
+#!/bin/sh
+# The build container supplies Gradle, so no wrapper jar is committed (#541).
+# tools/android.sh sets APCY_GRADLE_FLAGS, for example to build offline.
+exec gradle ${APCY_GRADLE_FLAGS:-} "$@"

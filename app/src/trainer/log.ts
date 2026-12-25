@@ -31,7 +31,7 @@ export const asciiJson = (value: unknown): string =>
   JSON.stringify(value).replace(/[\u007f-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
 const counts = (n: unknown): boolean => Number.isInteger(n) && (n as number) >= 1;
-const isNewer = (line: Line): boolean => line.v > 1 || !TYPES.has(line.type);
+export const isNewer = (line: Line): boolean => line.v > 1 || !TYPES.has(line.type);
 
 /** The line without its `\n`, or null when it cannot be read. */
 function readLine(raw: string): Line | null {
@@ -188,7 +188,13 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
 
   async function takeNewId(): Promise<void> {
     const next = random(8);
-    await store.replace(DEVICE_PATH, `${asciiJson({ v: 1, dev: next })}\n`);
+    const text = `${asciiJson({ v: 1, dev: next })}\n`;
+    try {
+      await store.replace(DEVICE_PATH, text);
+    } catch (error) {
+      // The new file may be in place all the same, and the native side goes by what it says.
+      if (await readPrivate(store, DEVICE_PATH).catch(() => '') !== text) throw error;
+    }
     dev = next;
     described = false;
   }

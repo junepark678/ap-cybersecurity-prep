@@ -67,7 +67,10 @@ def test_guard_skips_tauri_icons(tmp_path: Path, relative_path: str) -> None:
     assert violations(tmp_path) == []
 
 
-@pytest.mark.parametrize("directory", ["target", "gen"])
+@pytest.mark.parametrize(
+    "directory",
+    ["target", "gen/schemas", "gen/android/app/build", "gen/android/app/src/main/jniLibs"],
+)
 def test_guard_skips_non_utf8_tauri_generated_files(tmp_path: Path, directory: str) -> None:
     target = tmp_path / "app" / "src-tauri" / directory / "nested" / "generated.bin"
     target.parent.mkdir(parents=True)
@@ -125,6 +128,22 @@ def test_guard_does_not_skip_lookalike_paths(tmp_path: Path, relative_path: str)
     target.write_text("Bluebook", encoding="utf-8")
 
     assert any(relative_path in item and "Bluebook" in item for item in violations(tmp_path))
+
+
+@pytest.mark.parametrize(
+    "relative_path",
+    [
+        "app/src-tauri/gen/android/app/src/main/res/values/strings.xml",
+        "app/src-tauri/gen/android/buildSrc/build.gradle.kts",
+        "app/src-tauri/gen/other/file.txt",
+    ],
+)
+def test_guard_scans_committed_android_files(tmp_path: Path, relative_path: str) -> None:
+    target = tmp_path / relative_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("Bluebook", encoding="utf-8")
+
+    assert any(relative_path in item for item in violations(tmp_path))
 
 
 def test_guard_handles_non_utf8_tauri_source_as_before(tmp_path: Path) -> None:

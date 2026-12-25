@@ -1,7 +1,9 @@
+import type { Ref } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Checkbox, Dialog, ExportButton, Pill, Segmented, Separator, TextButton, type AttemptFile } from '../../components';
 import { sameRecord, type RecordIdentity } from '../../storage';
 import { t, text } from '../../text/catalogue';
+import { trainerText } from '../../text/trainer';
 import { resolveSelection, type AttemptEntry, type AttemptRow, type ExamCard, type HomeModel, type HomeSelection, type ProblemRow } from './model';
 import './Home.css';
 
@@ -31,6 +33,9 @@ export interface HomeActions {
   onResumePlan?(formId: string, attemptId: string): void;
 }
 
+/** The way to the Trainer (#531). The button takes focus again when the Trainer closes. */
+export interface HomeTrainer { onOpen(): void; buttonRef: Ref<HTMLButtonElement> }
+
 export interface HomeProps extends HomeActions {
   model: HomeModel;
   records: ReadonlyMap<string, Pick<AttemptEntry, 'snapshot'> & { identity: RecordIdentity; file?: AttemptFile; copies: AttemptFile[]; memoryOnly: boolean }>;
@@ -48,6 +53,7 @@ export interface HomeProps extends HomeActions {
   /** The program and edition whose forms are listed (#341); the first of each when null. */
   selection?: HomeSelection | null;
   onSelect?: (selection: HomeSelection) => void;
+  trainer: HomeTrainer;
 }
 
 type Dialogs =
@@ -289,6 +295,10 @@ export function HomeScreen(props: HomeProps) {
           aria-describedby={shown ? 'home-outcome' : undefined}>{text.windowTitle}</h1>
         <p class="Home__lead">{text.homePrivacy}</p>
         <p class="Home__lead">{text.homeStorage}</p>
+        <div class="Home__trainer">
+          <Pill variant="secondary" size="nav" disabled={props.busy} buttonRef={props.trainer.buttonRef} onClick={props.trainer.onOpen}>{trainerText.homeOpen}</Pill>
+          <p>{trainerText.homeLead}</p>
+        </div>
       </div>
       <Separator placement="band" />
     </header>

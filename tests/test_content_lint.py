@@ -786,9 +786,11 @@ def test_registry_covers_every_namespace_and_category() -> None:
         "exam-1", "exam-2", "exam-3", "exam-4", "exam-5", "study", "fixtures",
         "bc-1", "bc-2", "bc-3", "bc-4", "bc-5",
         "sat-1", "sat-2", "sat-3", "sat-4", "sat-5",
+        "trainer", "trainer-u1", "trainer-u2", "trainer-u3", "trainer-u4", "trainer-u5",
     ]  # fmt: skip
     for namespace, entries in data["namespaces"].items():
-        wanted = BC_CATEGORIES if namespace.startswith(("bc-", "sat-")) else CATEGORIES
+        short = namespace.startswith(("bc-", "sat-")) or namespace == "trainer"
+        wanted = BC_CATEGORIES if short else CATEGORIES
         assert list(entries) == list(wanted)
 
 

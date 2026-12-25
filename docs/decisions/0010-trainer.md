@@ -238,7 +238,7 @@ answer:
   near: [{value: "rwxrwx---", feedback: "..."}]
 ```
 
-Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`;
+Rules: feedback never refers to an option by letter, since order can change. Options follow the repo's rule against "all/none of the above". Cyber items use `blocks.schema.json`, and a figure in them also carries the drawing's `sha256`;
 BC and SAT use the block set of `versioned-plan.schema.json` with the closed TeX subset. Answers in terms of pi, e or a root are choices, never typed. Every question can be worked
 without the app's calculator, because the phone does not have it in this release.
 
@@ -250,6 +250,8 @@ Variant ids are `<skill>-t<k><e|m|h>-<001..064>`, for example `bc-u3-chain-t1m-0
 
 `review.yaml` rows: `{item, rev, hash, author, solver, given, agrees, note, ruling: null | {by, verdict: keep|fix|drop, why}}`. The gate needs a row at the current hash for each `blind` item, with a solver
 model line different from the author's, and a ruling wherever `agrees` is false.
+
+The `hash` in a review row covers what the solver is asked and the key (the passage, the stem, the options with which one is correct, or the accepted answers with their tolerance, entry rule, unit, normalization and format) and leaves out feedback, explanation, traps and near answers, so correcting those costs no new solve, while `lock.json` keeps its own hash of everything the learner reads.
 
 `withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope, void: true | false}`. A template variant can be withdrawn alone.
 
@@ -344,8 +346,8 @@ Files, inside the app data directory:
 |---|---|
 | `trainer/own/<yyyy-mm>.jsonl` | Records made here, by the UTC month of `t`. After a change of device id the older lines stay, under the old id. |
 | `trainer/seen/<dev>.jsonl` | Imported lines, verbatim, by the `dev` in the line |
-| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. |
-| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7. Written by the sync pass only. If it cannot be read, it starts empty. |
+| `trainer/device.json` | `{"v":1,"dev":"<16 hex>"}`. Written by the log only, before the first append. If it cannot be read, the device takes a new id. When replacing it fails although the file holds the new id, that id is taken. |
+| `trainer/sync.json` | `{"v":1,"missing":{"<dev>":<t>}}`, for step 6 of 3.7, where 0 marks a device the learner asked to have written. Written by the sync pass only. If it cannot be read, it starts empty. |
 | `trainer/draft.json` | The open question and what was typed. Never synced. |
 
 ```ts
@@ -402,17 +404,17 @@ Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,
 
 Folder layout: `v1/<dev>/<yyyy-mm>.jsonl`, `v1/<dev>/carry-<other dev>.jsonl`, `packs/<pack>.json`, `reports/<dev>.json`, `app/trainer-<version>.apk`. The files are plain text. Anyone who can open the folder can read the answers, and the setup page says so.
 
-One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. Passes never overlap:
+One sync pass, on launch, on return to the foreground, 5 seconds after an answer, and each minute while visible. When the app leaves the foreground with an answer that no successful pass has taken up, or after a failed pass, one runs at once, and no retry follows while it is hidden. A failed pass is tried again after 5 seconds, and the wait doubles with each further failure up to 5 minutes; while passes fail, an answer does not start one 5 seconds later [C29]. Passes never overlap:
 
 1. `status()`. If not `ready`, stop and show the state.
-2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12].
+2. List the folder. Read each file under `v1/` whose size or time changed, including `.sync-conflict-` copies. Read it with one `read` call for the whole file, so that lines never mix two versions. If the file has grown past `max` (`eof` is false), its complete lines are used and it counts as changed on the next pass. A file's size and time are remembered only after step 4 has stored its lines, so a file that failed, or a pass that stopped, is taken up again. The first pass after launch, or after choosing a folder, reads every file [C12], and so does the pass of "Write everything I have" [C26]. So does a pass 24 hours or more after the last one that did, or one whose clock shows a time before it [C27].
 3. If a readable line in my own directory, or a readable line with my device id anywhere in the folder, is not held byte for byte (in `own/` or `seen/`), call `rotateDevice()`. This comes before the import, after which the line would be held [C6].
 4. `importLines` everything that was read. The private write finishes before anything is shown.
-5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first.
-6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id.
+5. Mirror each of my months byte for byte, up to the last `\n`: if the folder file is a prefix of mine, append the rest; otherwise `replace` it with mine. Both pass the size examined in step 2 as `expectedSize`, 0 when there was no file. On `size-mismatch` the file is left for the next pass, which reads it first. The first time for a path says nothing; when it happens to that path again before a write to it has gone through, or before a month was found right, the pass reports `io`. A pass that left one of my months so is not a successful one, and after a first time one more runs at once [C28]. After `importLines([])` the private month is read again, and nothing is written unless it still begins with what was read before [C25].
+6. A line of another device that I hold is present only if that same line is in the folder, counting what step 5 wrote. If any is absent, note the time for that device under `missing` in `sync.json`, and clear it when all are back. After 24 hours, or when the learner pressed "Write everything I have", `replace` `carry-<dev>.jsonl` under my own directory with every line I hold from that device, under the same size rule as step 5. The time is stored because a phone app rarely runs for 24 hours at a stretch [C7]. A noted time that lies in the future starts again at now. Duplicates are harmless because records merge by id. "Write everything I have" notes 0 for every absent device before it writes a carry file, so that the device stays due until its lines are seen in the folder; a pass in which such a write, or any write of the pressed pass, does not go through reports `io` and is not a successful one [C26].
 7. Write my report if it changed.
 
-Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
+A folder file that cannot be read or written is left out: it is not written after a failed read, the pass goes on with the others and shows the failure [C24]. Any other failure ends the pass, shows its state and leaves the rest for the next pass. Nothing in the folder is ever deleted by the app.
 
 **What happens when things go wrong**
 
@@ -454,6 +456,7 @@ export interface SkillState {
 }
 export interface LearnerState {
   skills: Map<string, SkillState>;                    // every skill of the index
+  groupRate: Map<string, number>;                     // P of each group of the index, by group id [C21]
   seen: Map<string, { t: number; ok: boolean }>;      // latest answer to each item, counted or not
   flagged: Set<string>; recent: Program[];            // for the picker [C8]
   prefs: Prefs; openSets: Map<string, OpenSet>;       // open sets by device [C13]
@@ -471,6 +474,7 @@ For each counted answer or evidence record of a skill, in `(t, id)` order, with 
 
 Mock evidence uses half the weight. `W = 0.8 * W + w` and `G = 0.8 * G + (right ? w : 0)`.
 Group rate `P = (1 + sum of G) / (2 + sum of W)` over the group's skills, added in the order of the index so that every engine rounds alike. `strength = (2 * P + G) / (2 + W)`.
+`groupRate` holds `P` for every group: it is where a skill without records starts, and what placement compares.
 
 Bands: `n` under 3 is `new`; under 0.5 `shaky`; under 0.75 `building`; otherwise `solid`.
 
@@ -490,16 +494,22 @@ export function nextPick(state: LearnerState, index: TrainerIndex, plan: SetPlan
 
 A skill is a candidate only if it has a pickable item (rule 6).
 
-1. **Retry.** A skill missed 3 questions ago in this set comes back once, one level easier, as a different item. A retry without a pickable item is dropped.
+1. **Retry.** A skill missed 3 questions ago in this set comes back, one level easier than that question, as a different item. A skill has at most one retry in a set, so a missed retry does not come round again. A retry without a pickable item is dropped, and so is one of a skill outside the programs and skills the set allows.
 2. **Program.** Among those switched on, the one furthest below its share of the last 50 answers: the largest `w / (sum of w) - count / length`, where `w` is the program's weight and the second term is 0 for an empty history. A program's weight is 1 and counts double from 21 days before its exam date through the date, and normally after it. Dates are compared as UTC calendar days. A set that names a program or skills stays within them.
-3. **Slot.** The rhythm `weak, due, weak, new, due, weak, due, new, weak, stretch` by position. An empty slot tries weak, due, new, stretch in that order.
-   Weak: `n` of 3 or more and not solid, lowest strength first. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then curriculum order, so a new skill soon has the three answers its estimate needs. Stretch: solid and not due.
+3. **Slot.** The rhythm `weak, due, weak, new, due, weak, due, new, weak, stretch`. A set starts in it at FNV-1a of the set id modulo 10 and runs on from there, so that short sets reach every slot over time [C19]. An empty slot tries weak, due, new, stretch in that order.
+   Weak: `n` of 3 or more and not solid. Rank by `max(0, q - 1)`, where `q` is how often the set has asked the skill, then by lowest strength: two questions on a skill cost it nothing, from the third on the others come first, and when all have had two it goes on evenly [C22]. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then lowest `n`, then curriculum order [C18]. A skill once answered comes back through the due slot anyway, at once after a miss and after a day when right, so its three answers still come soon. Stretch: solid and not due, least recent `lastT` first [C20].
 4. **Interleave.** Not the skill of either of the last two questions, unless the set was started for chosen skills. If that leaves nothing in any slot, allow the older of the two, then both, then take the next program by the ranking of rule 2. The result is null only when no allowed program has a pickable item [C14].
-5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. If a level is empty, take the nearest lower, then higher.
-6. **Item.** Never-seen items first. Then the least recently seen that is at least 30 days old, or 3 days after a miss. Then the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
+5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. An item is fresh if it was never seen, was last seen at least 30 days ago, or was missed at least 3 days ago. A level with no fresh item counts as empty: take the nearest lower level with one, then the higher ones [C17]. When no level of the skill has a fresh item, take the level wanted, or if it has no pickable item the nearest lower, then higher.
+6. **Item.** Within that level, never-seen items first, then the least recently seen fresh one. Where nothing is fresh, the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
 7. **Ties** break by FNV-1a (32-bit, `Math.imul`) of `set + candidate id`, where the candidate id is that of the program, skill or item. The lowest hash wins.
 
-Placement: a placement set names its program and has at most 12 questions, at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose rate `P` is nearest 0.5. Distances within 1e-9 of each other are a tie, and ties go in curriculum order. The skill is the one in the group with the fewest answers in `done`, then the lowest `n`, then curriculum order. Difficulty runs per group: medium first, one level up after a right answer and one down after a miss. Skippable at any point. Its answers are ordinary `answer` records.
+`why` names the slot that chose the skill. In a set that names skills it is `chosen` for every question but a retry, whose `why` is `retry` as in any set. In placement it is `placement`.
+
+A set ends after the question that crosses its time, but not before its second answer, so that one slow question does not make a set of one. A placement set has no time limit. The time is judged when an answer is checked: `next` ends the set exactly when that screen said it was the last, so reading the feedback ends nothing and a set can run over by one question. `resume` judges the time anew. One step of the clock adds at most 5 minutes, so that a lid closed without a `hidden` event is not counted as work.
+
+Placement: a placement set names its program and has at most 12 questions, at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose `groupRate` is nearest 0.5. Distances within 1e-9 of each other are a tie, and ties go in curriculum order. The skill is the one in the group with the fewest answers in `done`, then the lowest `n`, then curriculum order. Difficulty runs per group: medium first, then one level up after a right answer and one down after a miss, counted from the level of the question that was asked, which rule 5 may have moved from the one wanted. Skippable at any point. Its answers are ordinary `answer` records.
+
+How well placement ranks was measured by the simulation of TE1.3: 500 synthetic learners a program, each group's ability uniform on 0.25 to 0.95, the estimate being `groupRate` after the set. The mean rank correlation with the true abilities is 0.50 for `cy`, 0.40 for `bc`, 0.51 for `sat-rw` and 0.49 for `sat-math`. Ranking by the share right of the same number of medium questions, spread the same way, gives 0.50, 0.41, 0.53 and 0.53, so the limit is the number of answers more than the choice of them. Placement stays at 12 questions and 3 a group: a longer test before any practice costs more than it gives, and daily practice corrects the estimate. The tests require at least 0.35 for `bc` and 0.45 for the others.
 
 ### 3.10 Module boundaries
 
@@ -550,7 +560,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Everything else in section 3 stands as approved.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, and building the sync pass added C24 to C29. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -570,6 +580,18 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C14 | No rule when the program or the skills are used up; New not defined by `n` | The order in 3.9, rules 3 and 4 | With content for one program only, the learner would have been offered nothing. Picker and Start button must count "new" alike |
 | C15 | Placement "10 to 12 questions", a second one in "ambiguous" groups | At most 12 a program and 3 a group, chosen by `P` | "Ambiguous" was not defined, and programs have different numbers of groups |
 | C16 | "3 answers from Pixel have not arrived" | "Some progress from Pixel has not arrived (3 records)" | `seq` counts every type of record, so the number of answers is not known |
+| C17 | A level is empty only when it has no pickable item | A level with no fresh item counts as empty | An SAT Reading and Writing skill has about 20 items a level. Over 200 days a learner of that program alone repeated 421 items within 30 days, 315 of them while another level of the skill had unseen ones. With the rules as they now stand it is 177: 158 missed items back after 3 days or more, 19 with unseen items only in another skill, and none answered right while its skill had an unseen one |
+| C18 | New: starred first, then curriculum order | Starred first, then lowest `n`, then curriculum order | Three answers to one skill before the next is met is slow. With the rules as they now stand, of 50 learners with 30 skills starting from an empty log, those left with a skill unmet after six weeks went from 21 to none at 10 minutes a day, and from 50 to 10 at 5 minutes |
+| C19 | The rhythm by position in the set | It starts at FNV-1a of the set id modulo 10 | A 5-minute set holds about five questions, so it seldom reached the later slots, among them the only stretch slot |
+| C20 | Stretch skills in the order of their hash | Least recent `lastT` first | The hash order stays the same through a set, so a learner with every skill solid was given three skills in turn |
+| C21 | `LearnerState` without the group rates | It holds `groupRate` | Placement compares `P` by group, which cannot be recovered from the strengths once every skill of a group has records |
+| C22 | Weak skills by lowest strength alone | By `max(0, q - 1)` first, `q` being the questions the set has asked on the skill, then by strength | A set went round the same three weakest skills. With SAT Reading and Writing only, a struggling learner met one skill three times or more in 89% of ten-minute sets, and three skills made up 80% or more of 47% of them; with C22, 37% and 7%. The first week's share on the weak skills of learners weak in 4 of 30, at 10 minutes a day, goes from 38.8% to 37.7% after placement and from 54.4% to 51.5% after three earlier answers a skill |
+| C24 | "Any other failure ends the pass" | A folder file that fails is left out, and the pass goes on | One file that always failed to read would have kept this device's answers out of the folder for good |
+| C25 | `importLines([])`, then compare | The private month is also read a second time before it is written to the folder | A line read before its fsync failed and was taken back would have gone out, and the device would later have taken it for another's |
+| C26 | "Write everything I have" skips the wait in one pass | It notes the absent devices as due until their lines are seen, and a write that does not go through is a failure | A refused write would have shown as success and then waited 24 hours, while the learner reinstalled the other device |
+| C27 | A file is read again only when its size or time changes | Every file is also read again once a day, or after the clock was set back | A provider that gives no file times would have hidden a change for as long as the app ran |
+| C28 | `size-mismatch` leaves the file for the next pass | A month left so makes the pass an unsuccessful one and is taken up at once, and the same path failing again is reported | "Up to date" would have shown while the last answer was not in the folder, and a write that never went through would have said nothing |
+| C29 | A pass 5 seconds after an answer | Also one at once when the app is hidden with something that has not gone out; failed passes are retried after 5 seconds, doubling to 5 minutes | A phone freezes a hidden app within seconds, so the last answer would have stayed on it |
 
 **Known limits**
 

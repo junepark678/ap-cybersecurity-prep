@@ -1,0 +1,5 @@
+<!-- Function: Settings: opens the choices for the Trainer. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+  <path d="M10.13 5.25 L10.41 2.74 L13.59 2.74 L13.87 5.25 L15.45 5.91 L17.43 4.32 L19.68 6.57 L18.09 8.55 L18.75 10.13 L21.26 10.41 L21.26 13.59 L18.75 13.87 L18.09 15.45 L19.68 17.43 L17.43 19.68 L15.45 18.09 L13.87 18.75 L13.59 21.26 L10.41 21.26 L10.13 18.75 L8.55 18.09 L6.57 19.68 L4.32 17.43 L5.91 15.45 L5.25 13.87 L2.74 13.59 L2.74 10.41 L5.25 10.13 L5.91 8.55 L4.32 6.57 L6.57 4.32 L8.55 5.91Z"/>
+  <circle cx="12" cy="12" r="2.9"/>
+</svg>

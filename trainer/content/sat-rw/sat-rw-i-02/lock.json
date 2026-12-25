@@ -1,0 +1,247 @@
+{
+ "items": {
+  "sat-rw-i-02-s01": {
+   "hash": "5fc8759ba92eddd34bb14ea96616dada78a53421702fc34ff574eeb586b0c04e",
+   "rev": 1
+  },
+  "sat-rw-i-02-s02": {
+   "hash": "921a17ed48dcd5db1cb9e30855c295f9c3de01711cc4897f40a5d4590edc6775",
+   "rev": 1
+  },
+  "sat-rw-i-02-s03": {
+   "hash": "9dcfdf73e3c8be0213c021a5b873c2c01c0fe3dfcef760ab5c24ec7a45af6439",
+   "rev": 1
+  },
+  "sat-rw-i-02-s04": {
+   "hash": "a7ecae796b1c55d685397f853d0cfd25fa4967dc5e2a5dcf9f5e027cc7a19d78",
+   "rev": 1
+  },
+  "sat-rw-i-02-s05": {
+   "hash": "ccbd5d97c178619187a8502c38544e5242aeb0a42c093fab5e1eb50933da1e31",
+   "rev": 1
+  },
+  "sat-rw-i-02-s06": {
+   "hash": "2a92263c216b430665572a9d27fc6a808da634369873d0d1b69afeb26e0717b7",
+   "rev": 1
+  },
+  "sat-rw-i-02-s07": {
+   "hash": "4d1d458054b19a005cc909d60478ffebe2745636731ebe02cfd11238997815cc",
+   "rev": 1
+  },
+  "sat-rw-i-02-s08": {
+   "hash": "b6be6c7fe83a8436255ddf0c4a25da814b3ddf0719bf1211892d53e2a95fc394",
+   "rev": 1
+  },
+  "sat-rw-i-02-s09": {
+   "hash": "9a366db6e3a016e9438c30266be2e5eb1c11058a5b3b845ce17df6b190114294",
+   "rev": 1
+  },
+  "sat-rw-i-02-s10": {
+   "hash": "aba9fa14139cbcbf88b447fba446d4a6cd605e689ad059841bc3fb56841e4b7c",
+   "rev": 1
+  },
+  "sat-rw-i-02-s11": {
+   "hash": "c32ba555014786217cf1f88c106fb70837caaf97e434638b57b54cabd50d2ad7",
+   "rev": 1
+  },
+  "sat-rw-i-02-s12": {
+   "hash": "22612afa57f3bd3fb190710669176276a2f4d9367b5aad3e44b49ac71d15e70e",
+   "rev": 1
+  },
+  "sat-rw-i-02-s13": {
+   "hash": "1e867709ca37003f3c71b60be64bb2a34a3c3de8c68567920977cbb60cda5192",
+   "rev": 1
+  },
+  "sat-rw-i-02-s14": {
+   "hash": "197f992f1ac16f1099f20e913bc9c457d5f39d12237953f2ab7895f93eaa0b99",
+   "rev": 1
+  },
+  "sat-rw-i-02-s15": {
+   "hash": "ff84c3513a674feeef7554ea6a00cbc2e79ac5f61325895baad58f9362f581f1",
+   "rev": 1
+  },
+  "sat-rw-i-02-s16": {
+   "hash": "b6c2dfb8958e898c9870b6a362a94e2659516aa6bb29db773154f8290ee96237",
+   "rev": 1
+  },
+  "sat-rw-i-02-s17": {
+   "hash": "beb8f9ce77aa5e591996579b0817fa3aa643ec5bfa1d96e2937f372c1d8b1bd3",
+   "rev": 1
+  },
+  "sat-rw-i-02-s18": {
+   "hash": "15d477df60f292f991e736df4a004932eddbcf004c91a7d4b6400d45d342361a",
+   "rev": 1
+  },
+  "sat-rw-i-02-s19": {
+   "hash": "7ead5ba06af32b1cfdfaf6ff5660cbeefc22ce6448be3e85c221f5d96ec5fa7a",
+   "rev": 1
+  },
+  "sat-rw-i-02-s20": {
+   "hash": "ae4c6d5efd94858c7b12a561f571529cdd3010018b03f4ae69b6814b30f9abbf",
+   "rev": 1
+  },
+  "sat-rw-i-02-s21": {
+   "hash": "3095fd5c3e2f4526c9e0003ac8f8e80e0caa8d5526f758d29de0e8520ee11f97",
+   "rev": 1
+  },
+  "sat-rw-i-02-s22": {
+   "hash": "6a54337609b204e7dd780cb32a96ba9bab2ec35a84a07d9d122d75d37660697e",
+   "rev": 1
+  },
+  "sat-rw-i-02-s23": {
+   "hash": "3588ee4582cef076fcd7af2a6add65b323c92a7815be2a2fc7b46ec3916a64a1",
+   "rev": 1
+  },
+  "sat-rw-i-02-s24": {
+   "hash": "7bf121fad8b5a824dea4a7de55e4b53c67967adb919edf91608bc4d0b78d36b9",
+   "rev": 1
+  },
+  "sat-rw-i-02-s25": {
+   "hash": "ef62894065f463a14f46e4b611e6dc49a7ffb86a255e0ca7d0e9e6fb2d9587b4",
+   "rev": 1
+  },
+  "sat-rw-i-02-s26": {
+   "hash": "326bccf2c497fbc668bdbe2e152f0d4cbb81f173d42922d2cfe911872a8ddfdc",
+   "rev": 1
+  },
+  "sat-rw-i-02-s27": {
+   "hash": "032e753ddf6da77005d6667eff8822f4a81b52e04ae49bd0209ee821cdd5ca3b",
+   "rev": 1
+  },
+  "sat-rw-i-02-s28": {
+   "hash": "0330434e1dd15d57b57f7105b1c73dc18a437405c833c6dacf35ea2973a6ed9d",
+   "rev": 1
+  },
+  "sat-rw-i-02-s29": {
+   "hash": "5fef35837780fce566ef967147a1919592ddbf0c9bd3e1ee7e23952780c24504",
+   "rev": 1
+  },
+  "sat-rw-i-02-s30": {
+   "hash": "58b2a55fd6bf1b2dfc6f47340fbc7e6e5ef3111735019d47ae6cd72c8ae6f957",
+   "rev": 1
+  },
+  "sat-rw-i-02-s31": {
+   "hash": "6b1b1ab99f4c366d54e028894519ba9a0f39a10b4d8f8c6495a4cf14cc13a8e0",
+   "rev": 1
+  },
+  "sat-rw-i-02-s32": {
+   "hash": "a68dd9576cc7fa525f980577a1f8a084c76f37980fa36712b60243f9cf8f672b",
+   "rev": 1
+  },
+  "sat-rw-i-02-s33": {
+   "hash": "a3e786b6c0c41fc3d2f583188a1bc95c5eb013f2eb7f87730703bb6101a0de64",
+   "rev": 1
+  },
+  "sat-rw-i-02-s34": {
+   "hash": "b772b223452e5b20830105d47b644167c5d652717a0099c1df53d03485a31d11",
+   "rev": 1
+  },
+  "sat-rw-i-02-s35": {
+   "hash": "121a8a8081aac44960ad94fe51b7224e3ea170308b176be71228cb40ed25cced",
+   "rev": 1
+  },
+  "sat-rw-i-02-s36": {
+   "hash": "12611fb4e47dd0fe56bc26625f91f607679062bd13c6635b98e33df4e939a2d5",
+   "rev": 1
+  },
+  "sat-rw-i-02-s37": {
+   "hash": "fb688ff10be75f009783a10e1a8a242060d8a7497a42691bcd91e2c1ed90dd84",
+   "rev": 1
+  },
+  "sat-rw-i-02-s38": {
+   "hash": "360071fabf693d2d81242cb89b50f97ee42e65c57c2a5ef6e9e01d37db599384",
+   "rev": 1
+  },
+  "sat-rw-i-02-s39": {
+   "hash": "c10df23187f6564ca12b09989cf47f92802d8c56cc27c8e49882c4db8c89630c",
+   "rev": 1
+  },
+  "sat-rw-i-02-s40": {
+   "hash": "4b2265488febd77a65f05537a710f89b1168e560f92da2a40c39ce736f67c9a9",
+   "rev": 1
+  },
+  "sat-rw-i-02-s41": {
+   "hash": "35e1dc9149c1e8234afb7c882f96f68297090e50d076cc3f04ef4a646b1d5844",
+   "rev": 1
+  },
+  "sat-rw-i-02-s42": {
+   "hash": "47752de6a482e7b6a98b93e0d298ce8b09b70ba5a41f10538bebb3f233c5978b",
+   "rev": 1
+  },
+  "sat-rw-i-02-s43": {
+   "hash": "fda1bcf842b91d2a9304bfd50bb7283af927d31a0920149bd7555f928156dfed",
+   "rev": 1
+  },
+  "sat-rw-i-02-s44": {
+   "hash": "bd8634e4d2e683864283a98e3769643a511ccb627421f4a74a21308d9291b707",
+   "rev": 1
+  },
+  "sat-rw-i-02-s45": {
+   "hash": "451f53fa9615af69f6c9c7ba1be6622ad58bbc9eef5dc9a69ef0e60e7045642b",
+   "rev": 1
+  },
+  "sat-rw-i-02-s46": {
+   "hash": "67fe8f7f616bd7a0c2c8016803405afee5f9af05dfc0cd15ff819b1e158dc1dd",
+   "rev": 1
+  },
+  "sat-rw-i-02-s47": {
+   "hash": "e37dd36883d118aacf6943683bfc495923bd8a767b63e01bff4c6ea3fdadca17",
+   "rev": 1
+  },
+  "sat-rw-i-02-s48": {
+   "hash": "773733e90a23eff9e6ca8baf2fe4e31f21cf2ecc94ff2222725c5a83a3d4cbdd",
+   "rev": 1
+  },
+  "sat-rw-i-02-s49": {
+   "hash": "2beffe0f0ce74a556cb298956fc8d8d1e01eddde750874fc2d77827e60a56768",
+   "rev": 1
+  },
+  "sat-rw-i-02-s50": {
+   "hash": "c63e57fd3c438635d4e8018862d8aed512e9c22c0f2748ab7047212de118088d",
+   "rev": 1
+  },
+  "sat-rw-i-02-s51": {
+   "hash": "a48130d127b81b22f872a6950ae9a209c8b3a0083de4738bf0eda2ca216baea6",
+   "rev": 1
+  },
+  "sat-rw-i-02-s52": {
+   "hash": "f75c12a452676cd95257f72b24d846b21eed782c44e83e545ac7c80a64e830b6",
+   "rev": 1
+  },
+  "sat-rw-i-02-s53": {
+   "hash": "8579d232b3e99fe3bab7f6bd69bf78cd8694cc30612da1b08ffd8ee831060153",
+   "rev": 1
+  },
+  "sat-rw-i-02-s54": {
+   "hash": "b24865908e104d2a04e4bad82a600e4993221034129e3245933cb5abe9c6fdcf",
+   "rev": 1
+  },
+  "sat-rw-i-02-s55": {
+   "hash": "59d5238da2a5f1ff9820307191d5791b26182448ab1f7f2a719dbbbdcffe1d38",
+   "rev": 1
+  },
+  "sat-rw-i-02-s56": {
+   "hash": "8bb949dd18565881e1810732728c2bd69178595c4006fe877f5a0a5b1657037a",
+   "rev": 1
+  },
+  "sat-rw-i-02-s57": {
+   "hash": "af9bfa419c2e2a6ee4573c167ad03a4a265f65bc14a776872e3cb4d8abac9e17",
+   "rev": 1
+  },
+  "sat-rw-i-02-s58": {
+   "hash": "da4fa353890109800051271a00f4d647eea95d710136a1e85937efa4184351d0",
+   "rev": 1
+  },
+  "sat-rw-i-02-s59": {
+   "hash": "e55bf07e658a4a822119547f28c110b8110b1fe107ae35320053c6b5e808a66d",
+   "rev": 1
+  },
+  "sat-rw-i-02-s60": {
+   "hash": "79ca1f3008a87dcdcd5fad60ad852d791b9c362e05dc86540db57a07a4307c59",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "sat-rw-i-02",
+ "templates": {}
+}

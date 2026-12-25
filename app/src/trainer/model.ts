@@ -157,6 +157,7 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   }
   const skills = new Map<string, SkillState>();
   const facts = new Map<string, Facts>();
+  const rates = new Map<string, number>();
   for (const [skill, { group, W, G, n, misses, step, stepAt, lastT, lastMiss }] of tallies) {
     const sum = groups.get(group)!;
     const groupRate = (1 + sum.G) / (2 + sum.W);
@@ -164,11 +165,12 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     const dueAt = n ? stepAt + LADDER_DAYS[step] * DAY : null;
     skills.set(skill, { skill, n, strength, band: band(n, strength), step, dueAt, lastT, misses });
     facts.set(skill, { groupRate, lastMiss });
+    rates.set(group, groupRate);
   }
 
   const everyProgram = () => ({ on: true, exam: null });
   return {
-    skills, facts, seen, flagged, openSets,
+    skills, facts, groupRate: rates, seen, flagged, openSets,
     recent: recent.slice(-RECENT),
     prefs: prefs ?? {
       programs: { cy: everyProgram(), bc: everyProgram(), 'sat-rw': everyProgram(), 'sat-math': everyProgram() },

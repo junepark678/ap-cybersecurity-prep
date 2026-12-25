@@ -166,6 +166,7 @@ export function fakeLearner(index: TrainerIndex, known: Record<string, Partial<S
     skills: new Map(index.skills.map(({ id }) => [id, {
       skill: id, n: 0, strength: 0.5, band: 'new', step: 0, dueAt: null, lastT: null, misses: 0, ...known[id]
     }])),
+    groupRate: new Map(index.skills.map(({ group }) => [group, 0.5])),
     seen: new Map(), flagged: new Set(), recent: [],
     prefs: { programs: { cy: program(), bc: program(), 'sat-rw': program(), 'sat-math': program() }, minutes: 5, stars: [] },
     openSets: new Map()

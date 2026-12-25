@@ -51,7 +51,11 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `reference.svg` | Reference: opens the reference sheet a section's tool policy allows. |
 | `resize.svg` | Resize panel: changes a panel's size by dragging its corner, or with the arrow keys. |
 | `return.svg` | Next entry: finishes the current entry and moves to the next one, adding it if needed. |
+| `settings.svg` | Settings: opens the choices for the Trainer. |
+| `sheets.svg` | Sheets: opens the list of focus sheets. |
+| `skills.svg` | Skills: opens the list of skills, weakest first. |
 | `special-characters.svg` | Special characters: opens the picker of symbols to insert at the caret. |
+| `start.svg` | Start: opens the Trainer page that begins a set. |
 | `strike.svg` | Eliminate choice: crosses out one answer choice while elimination mode is on. |
 | `subscript.svg` | Subscript: lowers the selected response text. |
 | `superscript.svg` | Superscript: raises the selected response text. |

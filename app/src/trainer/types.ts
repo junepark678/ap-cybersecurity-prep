@@ -84,6 +84,8 @@ export interface OpenSet { plan: SetPlan; done: DoneAnswer[]; lastT: number }
 export interface LearnerState {
   /** Every skill of the index, answered or not. */
   skills: Map<string, SkillState>;
+  /** The rate P of each group of the index, by group id: where a skill without records starts. Placement compares these. */
+  groupRate: Map<string, number>;
   /** The latest answer to each item, counted or not. */
   seen: Map<string, { t: number; ok: boolean }>;
   /** Items whose latest flag is on. */
