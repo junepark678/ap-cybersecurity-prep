@@ -127,12 +127,15 @@ async function under() {
 /** What reaches out of the page sideways, other than the wide parts of a question, which scroll. */
 const cutOff = () => page(() => [...document.querySelectorAll('.TrainerPage *')].filter(element => !element.parentElement.closest('.Blocks__scroll, .Math__scroll, .Math__inline[data-wide], .PlanFigure__scroll, .TrainerSet__announcer'))
   .filter(element => element.getBoundingClientRect().right > innerWidth + 0.5).map(element => element.className || element.tagName));
-/** Nothing under the bars, the camera or the gesture handle, held three ways. */
+/** How the learner gets about: `gestural` with a handle, or `threebutton` with a bar. */
+const navigate = way => sh(`cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.${way}`);
+/** Nothing under the bars, the camera, the buttons or the gesture handle, held three ways. */
 async function clear(what) {
   for (const [rotation, way] of [[0, 'portrait'], [1, 'landscape'], [3, 'landscape-turned']]) {
     turn(rotation);
     await sleep(1200);
     await shot(`${what}-${way}`);
+    assert.ok(taken().navigationBars, `${what}, ${way}: the system has a bar`);
     assert.deepEqual(await under(), [], `${what}, ${way}`);
   }
   turn(0);
@@ -342,34 +345,39 @@ const checks = {
     assert.equal(phone.pid(), pid);
   },
 
-  /** No words and no control under the bars, the camera, the gesture handle. */
+  /** No words and no control under the bars, the camera, the gesture handle or the three buttons. */
   async insets() {
-    await fresh();
-    await clear('start');
-    await tap(/^Start 5 minutes/);
-    await find('Question 1');
-    await settled();
-    await reach('RadioButton');
-    await clear('question');
-    await enter();
-    await tap('Check');
-    await find('Explanation');
-    await clear('verdict');
-    await tap('Leave');
-    for (const name of ['Skills', 'Settings']) { await tap(name); await clear(name.toLowerCase()); }
-    await tap(/^Sync/);
-    await clear('sync');
-    await tap('Sheets');
-    await clear('sheets');
-    await tap(/\d min$/);
-    await find('Key idea');
-    await clear('sheet');
-    await tap('Back');
-    await tap('Focus session');
-    await clear('session-setup');
-    await tap(/^Start \d+ minutes/);
-    await find(/^Go on to/);
-    await clear('session');
+    for (const [mode, bar] of [['2', 'gestural'], ['0', 'threebutton']]) {
+      navigate(bar);
+      await until(() => sh('settings get secure navigation_mode').trim() === mode, bar);
+      await sleep(1500);
+      await fresh();
+      await clear(`start-${bar}`);
+      await tap(/^Start 5 minutes/);
+      await find('Question 1');
+      await settled();
+      await reach('RadioButton');
+      await clear(`question-${bar}`);
+      await enter();
+      await tap('Check');
+      await find('Explanation');
+      await clear(`verdict-${bar}`);
+      await tap('Leave');
+      for (const name of ['Skills', 'Settings']) { await tap(name); await clear(`${name.toLowerCase()}-${bar}`); }
+      await tap(/^Sync/);
+      await clear(`sync-${bar}`);
+      await tap('Sheets');
+      await clear(`sheets-${bar}`);
+      await tap(/\d min$/);
+      await find('Key idea');
+      await clear(`sheet-${bar}`);
+      await tap('Back');
+      await tap('Focus session');
+      await clear(`session-setup-${bar}`);
+      await tap(/^Start \d+ minutes/);
+      await find(/^Go on to/);
+      await clear(`session-${bar}`);
+    }
   },
 
   /** Turning, half of the screen and text at 200% keep the question and the entry. */
@@ -455,8 +463,8 @@ const checks = {
   /** What a screen reader reads at a question, in its order: the system's tree, which TalkBack goes through. */
   async order() {
     await newSet();
-    // Formulas are read in words, which are not those on screen.
-    await reach('RadioButton', () => page(() => !document.querySelector('.TrainerQuestion math')));
+    // Formulas are read in words, which are not those on screen. Not every question has its stem in that place.
+    await reach('RadioButton', () => page(() => !!document.querySelector('.TrainerQuestion > :is(.Blocks, .PlanBlocks)') && !document.querySelector('.TrainerQuestion math')));
     const read = async () => (await phone.screen()).filter(node => node.app === PACKAGE && node.words).map(node => `${node.kind}${node.checked ? ' (chosen)' : ''}: ${node.words}`);
     const inOrder = (all, wanted) => { let at = -1; for (const words of wanted) { at = all.findIndex((line, k) => k > at && line.includes(words)); assert.ok(at >= 0, `${words} in its place in\n${all.join('\n')}`); } };
     const { stem, options } = await page(() => ({ stem: document.querySelector('.TrainerQuestion > :is(.Blocks, .PlanBlocks)').textContent.trim().slice(0, 40), options: [...document.querySelectorAll('.TrainerChoice__text')].map(element => element.textContent.trim().slice(0, 40)) }));
@@ -574,10 +582,11 @@ const bars = sh('settings get secure navigation_mode').trim();
 const keep = ['secure show_ime_with_hard_keyboard', 'system font_scale', 'system accelerometer_rotation', 'system user_rotation'].map(name => [name, sh(`settings get ${name}`).trim()]);
 let failed = 0;
 try {
-  sh('settings put secure show_ime_with_hard_keyboard 1; cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural');
+  sh('settings put secure show_ime_with_hard_keyboard 1');
   for (const name of wanted) {
     if (!checks[name]) throw new Error(`no check ${name}: ${Object.keys(checks).join(' ')}`);
     try {
+      navigate('gestural');
       await checks[name]();
       console.log(`PASS ${name} (load ${loadavg()[0].toFixed(0)})`);
     } catch (error) {
@@ -588,6 +597,6 @@ try {
   }
 } finally {
   for (const [name, value] of keep) sh(value === 'null' ? `settings delete ${name}` : `settings put ${name} ${value}`);
-  if (bars === '0') sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton');
+  navigate(['threebutton', 'twobutton', 'gestural'][bars]);
 }
 process.exit(failed ? 1 : 0);
