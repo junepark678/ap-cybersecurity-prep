@@ -833,14 +833,14 @@ items:
     lo: [1.1.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'Four messages reach the members of a swimming club:'}
+  - {type: paragraph, text: 'Five messages reach the members of a swimming club:'}
   - type: list
     style: ordered
     items: [“Gala entries close in ten minutes. Add your swimmer now.”, “Unpaid fees mean your child will
         be dropped from the team.”, “Reply today or lose your training lane.”, “New towels are on sale
-        at the front desk.”]
+        at the front desk.”, “Swim caps come in three colors this year.”]
   stem:
-  - {type: paragraph, text: 'How many of the four messages use urgency?'}
+  - {type: paragraph, text: 'How many of the five messages use urgency?'}
   answer:
     kind: numeric
     accept: ['2']
@@ -850,7 +850,7 @@ items:
     near:
     - {value: '3', feedback: The message about unpaid fees threatens a result but sets no time limit.}
     - {value: '1', feedback: '“Reply today” is a time limit too, even with a threat attached to it.'}
-    - {value: '4', feedback: A sales note and a threat without a time limit are not urgency.}
+    - {value: '5', feedback: Two sales notes and a threat without a time limit are not urgency.}
   explanation:
   - {type: paragraph, text: 'Urgency is a reason to act now. Ten minutes and today each give one. A threat
       with no time limit is intimidation, and a sales note is neither.'}
@@ -1465,8 +1465,8 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The member called the shop and was told the same date}
-      feedback: Nothing says that anyone called the shop.
+      - {type: paragraph, text: The member opened the app on their own phone}
+      feedback: Opening it on their own phone does not show that the notice is true.
     - id: c
       correct: true
       content:

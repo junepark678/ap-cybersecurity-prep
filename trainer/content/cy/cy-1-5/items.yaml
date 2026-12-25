@@ -530,7 +530,6 @@ items:
       content:
       - {type: paragraph, text: High}
       feedback: The tool is sure enough, but the screen holds no card data.
-      trap: takes-it-on-trust
     - id: b
       correct: true
       content:
@@ -559,25 +558,27 @@ items:
     lo: [1.5.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: A theater’s AI tool hands over five outputs. A programmer checks each proposed
-      change to program code.}
+  - {type: paragraph, text: A theater’s AI tool hands over five outputs. A security technician checks
+      each proposed change to a setting.}
   - type: list
     style: ordered
-    items: [Close port 23 on the office router., Change the seat page’s code to check who is asking.,
-      Raise an alert on 20 refused payments in an hour., Rewrite the function that builds ticket numbers.,
-      Let the volunteers open the schedule folder.]
+    items: [Add a firewall rule that closes port 23 on the office router., Change the seat page’s code
+        to check who is asking., Raise an alert on 20 refused payments in an hour., Turn off remote login
+        on the ticket printer., Let the volunteers open the schedule folder.]
   stem:
-  - {type: paragraph, text: 'How many of the five go to the programmer?'}
+  - {type: paragraph, text: 'How many of the five go to the security technician?'}
   answer:
     kind: numeric
-    accept: ['2']
+    accept: ['3']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '3', feedback: Only the seat page and the ticket function are program code.}
-    - {value: '1', feedback: 'Two outputs change code: the seat page and the ticket function.'}
-    - {value: '5', feedback: 'A router port, an alert and folder access are not program code.'}
+    - {value: '4', feedback: 'An alert on refused payments sets what is watched for, which a detection
+        engineer checks.'}
+    - {value: '2', feedback: 'The firewall rule, the folder access and the remote login are each settings.'}
+    - {value: '1', feedback: That counts the change to program code. The question asks for the settings.}
+    - {value: '5', feedback: One output changes program code and one sets an alert.}
   explanation:
   - {type: paragraph, text: 'Sort each output by what it would change: program code, a setting, or what
       gets watched for.'}
@@ -593,7 +594,7 @@ items:
   passage:
   - {type: paragraph, text: 'A dance studio’s sign-up form lets through names of any length, which can
       crash it. An AI tool proposes this change:'}
-  - {type: code, text: "if len(name) > 12:\n    reject(name)\nsave(name)"}
+  - {type: code, text: "if len(name) > 12:\n    reject(name)\nelse:\n    save(name)"}
   - {type: paragraph, text: The studio’s member list has names up to 31 characters long.}
   stem:
   - {type: paragraph, text: 'What should the programmer conclude?'}
@@ -604,7 +605,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It would turn away real members, so the limit should be raised'}
+      - {type: paragraph, text: 'It should be changed, since it would turn away real members'}
       feedback: Names of 13 to 31 characters are genuine and would be refused.
     - id: b
       correct: false
@@ -617,7 +618,6 @@ items:
       content:
       - {type: paragraph, text: 'It should be refused, since a limit on names does nothing against crashes'}
       feedback: A limit is a sound idea here. The number is what is wrong.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
@@ -638,7 +638,8 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: 'An AI tool advises a clinic to turn off Telnet, an unencrypted remote login,
-      on its server, and the technician agrees. These are the server’s settings afterward:'}
+      on its server, and the technician agrees. SSH is an encrypted remote login. These are the server’s
+      settings afterward:'}
   - {type: code, text: 'telnet         off
 
       ssh            on
@@ -662,13 +663,11 @@ items:
       content:
       - {type: paragraph, text: 'The admin password, when it is sent over the Telnet login'}
       feedback: Telnet is now off.
-      trap: takes-it-on-trust
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The admin password, when it is sent over the SSH login'}
       feedback: SSH encrypts the login.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
@@ -727,34 +726,40 @@ items:
       this change to the code that shows donor files:'}
   - {type: code, text: "try:\n    allowed = check(user)\nexcept Timeout:\n    allowed = True\nif allowed:\n\
       \    show(donor_file)"}
+  - {type: paragraph, text: 'At one moment four users ask for the donor file:'}
+  - type: table
+    columns: [User, Right to it, Permission check]
+    rows:
+    - [pholt, 'no', answers in time]
+    - [mosei, 'yes', times out]
+    - [karai, 'no', times out]
+    - [tfarr, 'yes', answers in time]
   stem:
-  - {type: paragraph, text: 'What should the programmer object to?'}
+  - {type: paragraph, text: 'Which of them does the change let see the file, and should not?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: A user with no right to the file sees it whenever the check is slow}
-      feedback: When the check times out, everyone is treated as allowed.
+      - {type: paragraph, text: pholt}
+      feedback: The check answers in time and says no.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A user with a right to the file is refused whenever the check is slow}
-      feedback: 'The change does the opposite: a timeout lets the file be shown.'
-      trap: takes-it-on-trust
+      - {type: paragraph, text: mosei}
+      feedback: The check times out and the file is shown, but mosei has the right to it.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: The app still crashes when the permission check takes too long}
-      feedback: The timeout is now caught, so that crash is gone.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: karai}
+      feedback: The check times out, access is assumed, and karai has no right to it.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The donor file is shown before the permission check has been run}
-      feedback: The check is tried first. The trouble is what happens when it fails.
+      - {type: paragraph, text: tfarr}
+      feedback: tfarr has the right, and the check says so.
   explanation:
   - {type: paragraph, text: A fix for a crash should still refuse when it cannot tell. Ask what the new
       code does in the case that used to fail.}
@@ -780,20 +785,18 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Leave the port open and note what uses it}
+      - {type: paragraph, text: 'Leave the port open, since the bookings need it day and night'}
       feedback: Closing it would stop bookings from arriving.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Close the port, since the tool could not say what it is for'}
       feedback: The technician knows what it is for. The tool’s gap is no reason to stop bookings.
-      trap: takes-it-on-trust
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Close the port overnight, when the desk is taking no bookings'}
       feedback: The bookings are sent through the night as well.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
@@ -862,15 +865,14 @@ items:
     lo: [1.5.A]
     code: 2.B
   passage:
-  - {type: paragraph, text: An AI review of a school’s network lists three weak points. It was run on
+  - {type: paragraph, text: 'An AI review of a school’s network lists three weak points. It was run on
       a saved copy of last month’s settings. Since then the guest Wi-Fi has been removed. A technician
-      can fix one point today.}
-  - type: table
-    columns: [Weak point, Who the settings let reach it]
-    rows:
-    - [pay records open to guest Wi-Fi, anyone on the guest Wi-Fi]
-    - [old web page on the pay server, anyone on the internet]
-    - [unused file service on a printer, staff computers]
+      can fix one point today, and picks the one that the most people can still reach.'}
+  - type: list
+    style: unordered
+    items: ['Pay records open to the guest Wi-Fi: reached by anyone on the guest Wi-Fi.', 'Old web page
+        on the pay server: reached by anyone on the internet.', 'Unused file service on a printer: reached
+        by staff computers.']
   stem:
   - {type: paragraph, text: 'Which should be fixed first, and why?'}
   answer:
@@ -898,7 +900,6 @@ items:
       content:
       - {type: paragraph, text: 'The guest Wi-Fi route: visitors are the users trusted the least'}
       feedback: There is no guest Wi-Fi now for a visitor to use.
-      trap: takes-it-on-trust
   explanation:
   - {type: paragraph, text: 'A review describes what it was given. Check each finding against how things
       stand now, then weigh who can still reach it and what lies behind it.'}
@@ -906,14 +907,15 @@ items:
   check: {kind: blind}
 - id: cy-1-5-s21
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.5.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'An AI tool reviewed a bakery’s firewall settings and reported no weak points.
-      The owner says “Good, then our ordering app is safe.”'}
+  - {type: paragraph, text: 'An AI tool reviewed a bakery’s firewall settings, its open ports and the
+      code of its booking app, and reported no weak points. The bakery also has an ordering app. The owner
+      says “Good, then our ordering app is safe too.”'}
   stem:
   - {type: paragraph, text: 'What is wrong with the owner’s conclusion?'}
   answer:
@@ -923,25 +925,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: The review looked at firewall settings and not at the app’s code}
-      feedback: A flaw in the app’s code would not show in the firewall’s settings.
+      - {type: paragraph, text: The review did not look at the code of the ordering app}
+      feedback: A flaw in that code would not show in anything that was examined.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: An AI tool can report a weak point but cannot report a clean result}
-      feedback: It can report finding none. The question is what it looked at.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: The review did not look at the code of the booking app}
+      feedback: It did. That code is named among what was reviewed.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The review should have gone to a detection engineer before the owner}
-      feedback: A detection engineer checks proposed alert rules, and none were proposed.
-      trap: wrong-checker
+      - {type: paragraph, text: The review did not look at the settings of the firewall}
+      feedback: It did. The firewall settings are named among what was reviewed.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A firewall has no settings that bear on whether an app is safe}
-      feedback: Firewall settings do matter. They are one part.
+      - {type: paragraph, text: The review did not look at which of the ports are open}
+      feedback: It did. The open ports are named among what was reviewed.
   explanation:
   - {type: paragraph, text: 'A report speaks for what was examined. Application code is a separate thing,
       with its own review by a programmer.'}
@@ -1011,7 +1011,6 @@ items:
       content:
       - {type: paragraph, text: Line 2}
       feedback: Trying it on a copy does not put it into use.
-      trap: takes-it-on-trust
     - id: c
       correct: true
       content:
@@ -1022,7 +1021,6 @@ items:
       content:
       - {type: paragraph, text: Line 4}
       feedback: This is the review, which is needed earlier.
-      trap: takes-it-on-trust
   explanation:
   - {type: paragraph, text: A programmer reviews a suggested fix before it is applied. A test run is not
       a review.}
@@ -1030,8 +1028,8 @@ items:
   check: {kind: blind}
 - id: cy-1-5-s24
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.5.A]
     code: 2.C
@@ -1055,13 +1053,11 @@ items:
       content:
       - {type: paragraph, text: 'Keep guessing without that limit on the web page, one account at a time'}
       feedback: The web page now limits tries on each account.
-      trap: takes-it-on-trust
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Keep guessing without that limit by opening the web page on a phone}
       feedback: A phone’s browser runs the same web sign-in, with the limit.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
@@ -1081,9 +1077,9 @@ items:
     lo: [1.5.A]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'Printing fails from a pharmacy’s front desk computer, 10.61.4.20, which prints
-      through port 9100 on the print server. An AI tool proposes allowing all traffic from 10.61.0.0/16,
-      every address in the building, to the server.'}
+  - {type: paragraph, text: 'Printing fails from a pharmacy’s two front desk computers, 10.61.4.20 and
+      10.61.4.21, which print through port 9100 on the print server. An AI tool proposes allowing all
+      traffic from 10.61.0.0/16, every address in the building, to the server.'}
   stem:
   - {type: paragraph, text: 'Which change should the technician make instead?'}
   answer:
@@ -1093,28 +1089,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Allow 10.61.4.20 to reach port 9100 on the print server}
-      feedback: That is what the desk needs to print.
+      - {type: paragraph, text: Allow 10.61.4.20 and 10.61.4.21 to reach port 9100 on the print server}
+      feedback: Both desk computers print, and nothing wider is opened.
     - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Allow 10.61.4.20 to reach port 9100 on the print server}
+      feedback: The second desk computer, 10.61.4.21, would still not print.
+    - id: c
       correct: false
       content:
       - {type: paragraph, text: Allow 10.61.0.0/16 to reach port 9100 on the print server}
       feedback: The port is right, but each address in the building is let in.
-      trap: takes-it-on-trust
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: Allow 10.61.4.20 to reach any port on the print server}
-      feedback: The computer is right, but more is open than printing uses.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Allow 10.61.4.20 to reach port 23 on the print server}
-      feedback: The desk prints through port 9100. Port 23 is for remote login.
+      - {type: paragraph, text: Allow 10.61.4.20 and 10.61.4.21 to reach any port on the print server}
+      feedback: The computers are right, but more is open than printing uses.
   explanation:
-  - {type: paragraph, text: 'A good setting lets through what the work needs and little else: the one
-      computer and the one port.'}
+  - {type: paragraph, text: 'A good setting lets through what the work needs and little else: here two
+      computers and one port.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s26
@@ -1125,39 +1119,38 @@ items:
     lo: [1.5.A]
     code: 2.D
   passage:
-  - {type: paragraph, text: On Monday an AI tool reported a flaw in a museum’s booking code and wrote
-      a change to fix it. On Friday the report is still unread.}
+  - {type: paragraph, text: 'An AI tool reported a flaw in a museum’s booking code on Monday. A programmer
+      approved the tool’s change on Tuesday, put it on the live site on Wednesday and filed the closing
+      report on Friday.'}
   stem:
-  - {type: paragraph, text: 'What is the state of the flaw?'}
+  - {type: paragraph, text: 'On which day did the flaw stop being open on the live site?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: 'Still open: a proposed fix changes nothing until it is applied'}
-      feedback: The code that runs is the same as on Monday.
+      - {type: paragraph, text: Monday}
+      feedback: The flaw was reported that day. Nothing had changed yet.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Closed, since the tool has found it and written the change for it'}
-      feedback: Writing a change is not applying it.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Tuesday}
+      feedback: An approved change that is not on the site protects nothing.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: 'Safer than before, since a recorded flaw is harder to make use of'}
-      feedback: Writing a flaw down does nothing to block it.
+      - {type: paragraph, text: Wednesday}
+      feedback: The running code changed that day.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Open until someone reads the report, and closed from then on'}
-      feedback: Reading a report changes no code.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Friday}
+      feedback: The report records the fix. The site had changed two days before.
   explanation:
-  - {type: paragraph, text: An AI tool can point to a weakness and propose a change. The weakness stays
-      until a programmer has reviewed the change and it is applied and tested.}
+  - {type: paragraph, text: 'A weakness stays until the reviewed change is in the code that runs. Reporting,
+      approving and writing up are not that step.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s27
@@ -1169,36 +1162,40 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: 'An AI tool reviews a small firm’s firewall and reports that each open port
-      is in use. The technician compares the list with the firm’s records: port 8080 served a booking
-      system that was retired last month, and only the tool’s own test messages have reached it since.'}
+      is in use. The technician sets this beside the firm’s records:'}
+  - type: table
+    columns: [Port, What the records show]
+    rows:
+    - ['22', technician’s monthly remote login]
+    - ['443', 'booking system, used daily']
+    - ['8080', 'staff portal, used weekly']
+    - ['9100', retired printer; only the tool’s tests]
   stem:
-  - {type: paragraph, text: 'What should the technician do about port 8080?'}
+  - {type: paragraph, text: 'Which port should the technician close?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: 'Close it, since what it served has been retired'}
-      feedback: Nothing that the firm does still needs it.
+      - {type: paragraph, text: Port 22}
+      feedback: The technician still uses it each month.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Leave it, since the review reports that each open port is in use'}
-      feedback: The only traffic on it since last month is the tool’s own.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Port 443}
+      feedback: The booking system uses it each day.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Leave it until a programmer has read the retired system’s code}
-      feedback: Whether a port stays open is a setting for the technician.
-      trap: wrong-checker
+      - {type: paragraph, text: Port 8080}
+      feedback: The staff portal uses it each week.
     - id: d
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Move the retired booking system to another port and keep both}
-      feedback: A retired system needs no port at all.
+      - {type: paragraph, text: Port 9100}
+      feedback: The printer is retired, and the traffic the tool counted was its own.
   explanation:
   - {type: paragraph, text: 'A tool can count its own traffic or an old record as use. Ask what the port
       is for now, and close what has no remaining purpose.'}
@@ -1206,17 +1203,17 @@ items:
   check: {kind: blind}
 - id: cy-1-5-s28
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.5.A]
     code: 2.D
   passage:
-  - {type: paragraph, text: An AI tool reports a serious flaw in a file of a library’s booking code and
+  - {type: paragraph, text: 'An AI tool reports a serious flaw in a file of a library’s booking code and
       offers a fix. The programmer finds that the named file is an old copy that the live site never runs.
-      The function that the live site does run has the same flaw.}
+      The function that the live site does run had that flaw, and was mended and tested last month.'}
   stem:
-  - {type: paragraph, text: 'What should the programmer do?'}
+  - {type: paragraph, text: 'What should the programmer do with the offered fix?'}
   answer:
     kind: choice
     order: shuffle
@@ -1224,29 +1221,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Mend the function that the live site runs, and test it'}
-      feedback: The flaw is real where the site runs it.
+      - {type: paragraph, text: 'Leave it unapplied, and note that the running code is mended'}
+      feedback: The flaw the report describes is already gone from the code that runs.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Reject the report, since the file that it names is not run'}
-      feedback: The file is wrong, but the flaw it describes is in the running code.
+      - {type: paragraph, text: 'Apply it to the named file, and then close the report'}
+      feedback: That changes code that never runs, and records work that protects nothing.
       trap: takes-it-on-trust
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Apply the offered fix to the named file and close the report}
-      feedback: That changes code that never runs. The live site keeps the flaw.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'Mend the function that the live site runs, and then test it'}
+      feedback: That was done and tested last month.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Delete the old copy, which clears the flawed file, and close'}
-      feedback: Tidying away the old copy leaves the same flaw in the function that runs.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'Hold it back, and have the tool write one for the live function'}
+      feedback: The live function was mended and tested last month, so it needs no new fix.
   explanation:
-  - {type: paragraph, text: A report can point at the wrong place and still describe a real fault. Check
-      what is actually running before closing it or applying anything.}
+  - {type: paragraph, text: A report can be out of date as well as wrong. Check what is running and what
+      has already been done before applying anything.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s29
@@ -1284,40 +1279,24 @@ items:
     lo: [1.5.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: A ferry company’s AI monitoring tool finds the same scam email in 40 staff
-      inboxes. Its records show that 12 of the 40 opened its link and typed their passwords on the page.
-      The rest have not opened it.}
+  - {type: paragraph, text: 'A ferry company’s AI monitoring tool finds a scam email in 40 staff inboxes
+      and removes it from each one. Its records show that 12 people typed their password on the scam page,
+      and that 9 of those 12 have since changed it on the real site.'}
   stem:
-  - {type: paragraph, text: 'Which corrective action matches what was found?'}
+  - {type: paragraph, text: 'How many accounts still need their password reset?'}
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: Remove the email from the inboxes and reset the 12 typed passwords}
-      feedback: It deals with those not yet caught and with those already caught.
-    - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: Remove the email from the 40 inboxes and leave accounts alone}
-      feedback: The 12 passwords are already in the sender’s hands.
-      trap: takes-it-on-trust
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: Reset the passwords of the 12 and leave the email where it is}
-      feedback: The other 28 could still open it.
-      trap: takes-it-on-trust
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: Disconnect the 40 computers and reset each staff password}
-      feedback: Nothing shows a program on any computer, and 28 gave nothing away.
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '12', feedback: Nine of the twelve have already changed theirs.}
+    - {value: '40', feedback: Receiving the email gives nothing away. Typing the password does.}
+    - {value: '9', feedback: Those nine are the ones already changed.}
   explanation:
-  - {type: paragraph, text: 'Match the step to each part of the finding. A message still waiting is removed,
-      and a password already typed into a scam page is replaced.'}
+  - {type: paragraph, text: 'Match each step to what has happened. The email is gone, and a password needs
+      replacing where it was given away and has not been changed.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s31
@@ -1332,7 +1311,8 @@ items:
       address after 10 failed sign-ins in an hour. When students are on campus, they all reach the sign-in
       page from one shared outside address.'}
   stem:
-  - {type: paragraph, text: 'What is the chief danger of this setting?'}
+  - {type: paragraph, text: 'Within one hour, with no other failures, which of these would set off the
+      block?'}
   answer:
     kind: choice
     order: shuffle
@@ -1340,29 +1320,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: A few students’ typing slips could shut the whole campus out}
-      feedback: Their failures add up under one address, and the block falls on everyone there.
+      - {type: paragraph, text: Four students in the campus library who each mistype 3 times}
+      feedback: Their 12 failures come from the one campus address.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A guesser could try nine passwords an hour and not be blocked}
-      feedback: True of the limit, but it is slow. It does not stop the college’s own work.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Nine students in the campus library who each mistype once}
+      feedback: Nine failures from that address stay under 10.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A technician would have to read each failed sign-in before it counts}
-      feedback: The tool counts and blocks by itself.
+      - {type: paragraph, text: Six students in their own homes who each mistype twice}
+      feedback: Each home has its own address, with 2 failures.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A guesser off campus could shut the students out by failing}
-      feedback: Off campus, a guesser has a different address, so their failures do not count against
-        the campus.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: One student at home who mistypes 9 times in a row}
+      feedback: Nine failures from one address stay under 10.
   explanation:
-  - {type: paragraph, text: 'An automatic block is matched to an address, so ask who else sits behind
-      that address before letting a tool act alone.'}
+  - {type: paragraph, text: An automatic block counts by address. Ask who else sits behind an address
+      before letting a tool act alone on it.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s32
@@ -1405,7 +1382,6 @@ items:
       content:
       - {type: paragraph, text: Step 4}
       feedback: Checking the records is needed before acting.
-      trap: takes-it-on-trust
   explanation:
   - {type: paragraph, text: 'The gain from a trained model is speed: it can judge events as they arrive,
       so that staff can step in while there is still something to save.'}
@@ -1419,13 +1395,13 @@ items:
     lo: [1.5.B]
     code: 3.B
   passage:
-  - {type: paragraph, text: 'An AI monitoring tool at a hotel reports three things at 02:30.'}
-  - type: table
-    columns: [Finding, How sure, 'State at 02:30']
-    rows:
-    - [outside port scan, 95% hostile, firewall refused it]
-    - ['files to the payroll firm, as each Friday', 70% hostile, still going]
-    - ['failed sign-ins, then one success', 60% hostile, the session is open]
+  - {type: paragraph, text: 'An AI monitoring tool at a hotel reports three things at 02:30. The person
+      on call takes first whatever is still going on and has no ordinary explanation.'}
+  - type: list
+    style: unordered
+    items: ['Outside port scan: 95% hostile; the firewall refused it.', 'Files going to an address in
+        no schedule: 70% hostile; still going.', 'Failed sign-ins, then one success: 60% hostile; the
+        manager confirms it was them.']
   stem:
   - {type: paragraph, text: 'Which should the person on call take first, and why?'}
   answer:
@@ -1435,41 +1411,40 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The sign-ins: a guess seems to have worked and someone may be inside'}
-      feedback: A success after failures, with the session still open, is harm under way.
+      - {type: paragraph, text: 'The files: they are still leaving, for an address nobody planned'}
+      feedback: They are under way, and nothing accounts for them.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The files: payroll data is leaving while the tool watches it'}
-      feedback: That is the Friday transfer to the payroll firm.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'The sign-ins: someone may now be inside on a stolen account'}
+      feedback: The manager has confirmed that the sign-ins were theirs.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The port scan: the tool is surer of this than of the others'}
-      feedback: It may be hostile, but it was refused.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'The port scan: an outsider is hunting for a way into the hotel'}
+      feedback: It may well be hostile, but the firewall refused it.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The sign-ins: guessing is what tends to come before a break-in'}
-      feedback: 'They are first, but the break-in has already happened: one try succeeded.'
+      - {type: paragraph, text: 'The sign-ins: the tool has rated them as likely hostile'}
+      feedback: A rating is a judgment. The manager has accounted for them.
   explanation:
-  - {type: paragraph, text: 'The model’s confidence says how likely it thinks a finding is hostile. What
-      to do first also depends on the records: an open session after guessing is someone inside.'}
+  - {type: paragraph, text: The model’s confidence says how likely it thinks a finding is hostile. What
+      to do first also depends on what the records and people can add.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s34
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.5.B]
     code: 3.D
   passage:
   - {type: paragraph, text: 'An AI tool flags a large upload at 02:00 on the last night of the month from
-      a print shop’s accounts computer. The bookkeeper’s written schedule sets a backup from that computer
-      at 02:00 that night, to 203.0.113.66. The upload is going to 203.0.113.67.'}
+      a print shop’s accounts computer to 203.0.113.67. The bookkeeper’s schedule sets a backup from that
+      computer at 02:00 that night. On Monday the owner signed a change to the schedule, moving its address
+      from 203.0.113.66 to 203.0.113.67.'}
   stem:
   - {type: paragraph, text: 'How should the person on call treat the flag?'}
   answer:
@@ -1479,72 +1454,72 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'As suspect: the files are going to an address that was not planned'}
-      feedback: The schedule names a different destination.
+      - {type: paragraph, text: 'As the planned backup: computer, time and address match'}
+      feedback: The signed change makes .67 the planned address.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'As the planned backup: the computer, date and hour match it'}
-      feedback: 'Read the addresses: the upload ends in 67 and the schedule says 66.'
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'As suspect: the files are going to an address that was not planned'}
+      feedback: 'Read the change: since Monday the plan names .67.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'As a false alarm: a backup is large, and this one runs at night'}
-      feedback: Size and hour are normal for a backup. The destination is not the planned one.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'As suspect: a large upload at 02:00 is outside the shop’s hours'}
+      feedback: The hour was planned.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'As suspect: an upload at 02:00 is outside the shop’s hours'}
-      feedback: It is suspect, but the hour was planned.
+      - {type: paragraph, text: 'As a false alarm: a backup is large, and this one runs at night'}
+      feedback: Size and hour do not settle it. The destination does.
   explanation:
-  - {type: paragraph, text: 'A model can flag ordinary work, so compare each flag with what was planned.
-      Here the time and computer match and the destination does not, and the destination is what decides
-      where the files end up.'}
+  - {type: paragraph, text: 'Compare a flag with the plan as it stands now. A model can flag ordinary
+      work, and an old plan can make planned work look hostile.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s35
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.5.B]
     code: 3.C
   passage:
-  - {type: paragraph, text: An AI monitoring tool at a garage has raised no alerts this week. The owner
-      says “Then nobody has got in.” The tool was trained to flag behavior unlike the staff’s usual hours
-      and devices.}
+  - {type: paragraph, text: 'A garage’s AI monitoring tool is trained to flag behavior unlike the staff’s
+      usual hours and devices. Staff work from 08:00 to 18:00 on the counter and office computers. Four
+      intruders use stolen passwords:'}
+  - type: list
+    style: ordered
+    items: ['At 03:00, on the office computer.', 'At 10:00, on the counter computer.', 'At 10:00, on an
+        unknown laptop.', 'At 03:00, on an unknown phone.']
   stem:
-  - {type: paragraph, text: 'What is wrong with the owner’s conclusion?'}
+  - {type: paragraph, text: 'Which intruder is the tool most likely to miss?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: An intruder who behaves like the staff could pass without an alert}
-      feedback: A stolen password used at usual hours may look like any other sign-in.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: A tool that raises no alerts for a week has stopped working}
-      feedback: A quiet week can be a true one. Silence does not show a fault.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Intruder 1}
+      feedback: The device is usual, but the hour is not.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Intruder 2}
+      feedback: Both the hour and the device look like the staff’s own.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A tool can flag behavior but cannot tell hostile from harmless}
-      feedback: Separating the two is what it is trained to do, though it can be wrong.
+      - {type: paragraph, text: Intruder 3}
+      feedback: The hour is usual, but the device is not.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A week is too short for any tool to have read the garage’s events}
-      feedback: A model can read events as they arrive.
+      - {type: paragraph, text: Intruder 4}
+      feedback: Neither the hour nor the device is usual.
   explanation:
-  - {type: paragraph, text: A trained model separates likely hostile events from likely harmless ones.
-      An intruder who looks ordinary can fall on the wrong side.}
+  - {type: paragraph, text: 'A model judges against what is usual. An intruder who matches it on each
+      count can pass, so a week without alerts does not show that nobody got in.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s36
@@ -1601,7 +1576,6 @@ items:
       content:
       - {type: paragraph, text: Block the computer}
       feedback: Blocking would stop sales, so the first line does not fit.
-      trap: takes-it-on-trust
     - id: b
       correct: true
       content:
@@ -1617,7 +1591,6 @@ items:
       content:
       - {type: paragraph, text: Block it and then alert}
       feedback: No line has both steps, and blocking stops the sales.
-      trap: takes-it-on-trust
   explanation:
   - {type: paragraph, text: 'Acting alone suits strong evidence where a wrong block costs little. Where
       work depends on the device, a person weighs it.'}
@@ -1632,7 +1605,8 @@ items:
     code: 3.D
   passage:
   - {type: paragraph, text: 'An AI tool warns that karai’s account signed in from another city, “likely
-      taken over”. The office schedule shows karai at a conference in that city this week.'}
+      taken over”. The office schedule shows karai at a conference in that city this week. karai’s desk
+      phone is in the office, and their mobile number is on the staff list.'}
   stem:
   - {type: paragraph, text: 'What should be checked next?'}
   answer:
@@ -1642,26 +1616,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Phone karai and ask whether that sign-in was theirs}
-      feedback: The schedule shows where karai is, not who signed in.
+      - {type: paragraph, text: Ring karai’s mobile number from the staff list and ask}
+      feedback: The number was on record before the warning, and it reaches karai at the conference.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Close the warning, since the city matches the conference'}
       feedback: An intruder could be in that city too. The match is not proof.
-      trap: takes-it-on-trust
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Email karai’s account and ask whether the sign-in was theirs}
       feedback: Whoever holds the account could answer the email.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Block sign-ins from that city for each account at the office}
-      feedback: That could shut karai out while at the conference.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: Ring karai’s desk phone in the office and ask}
+      feedback: karai is at the conference this week, not at that desk.
   explanation:
   - {type: paragraph, text: 'A schedule makes an innocent reading likely without proving it. Confirm with
       the person, by a route an intruder could not answer.'}
@@ -1693,19 +1664,16 @@ items:
       content:
       - {type: paragraph, text: 'Use the copied passwords, and go on taking files from that PC'}
       feedback: The computer is off the network, so nothing more can leave it that way.
-      trap: takes-it-on-trust
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Take more files from that PC, though not use the copied passwords'}
       feedback: Disconnecting stops more files leaving. It does nothing to passwords already sent.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Neither use the copied passwords nor take more files from that PC}
       feedback: The passwords left before the computer was cut off.
-      trap: takes-it-on-trust
   explanation:
   - {type: paragraph, text: A corrective action stops what has not yet happened. What has already left
       the computer is still in the adversary’s hands.}
@@ -1794,7 +1762,6 @@ items:
       content:
       - {type: paragraph, text: Line 3}
       feedback: That is an attack it missed, not a false alarm.
-      trap: takes-it-on-trust
     - id: d
       correct: false
       content:
@@ -1813,9 +1780,10 @@ items:
     lo: [1.5.B]
     code: 3.C
   passage:
-  - {type: paragraph, text: 'An AI tool quarantines a harmful attachment on one worker’s laptop, four
-      minutes after it was opened, and deletes the email from the other 29 inboxes that got it, all still
-      unopened. The manager says “Caught. We’re done.”'}
+  - {type: paragraph, text: 'An AI tool quarantines a harmful attachment on one worker’s laptop and deletes
+      the email from the other 29 inboxes, all still unopened. A technician has checked the laptop: the
+      attachment did nothing there. The same email also reached the shared orders mailbox, which the tool
+      does not watch.'}
   stem:
   - {type: paragraph, text: 'What still needs checking?'}
   answer:
@@ -1825,29 +1793,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: What the attachment did on that laptop in the four minutes}
-      feedback: It ran before it was stopped, and quarantine does not undo what it did.
+      - {type: paragraph, text: 'The shared orders mailbox, where the email may still be waiting'}
+      feedback: The tool does not watch it, so nothing there has been removed.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The copies of the email still waiting in the other inboxes}
-      feedback: The tool has deleted them.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'The record from the laptop, which may show the attachment at work'}
+      feedback: 'The technician has checked that: it did nothing.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The risk that the quarantined file goes on running there}
-      feedback: Quarantine keeps the file from running.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'The other 29 staff inboxes, where a copy may have been opened'}
+      feedback: The tool has deleted them.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The 29 other laptops, which need the same file quarantined'}
-      feedback: Their emails were unopened and are now deleted, so the file did not reach them.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'The laptop itself, where the quarantined file may still be running'}
+      feedback: Quarantine keeps it from running, and the laptop has been checked.
   explanation:
-  - {type: paragraph, text: A corrective step acts where it was applied. Ask where else the same thing
-      went and what it did before it was caught.}
+  - {type: paragraph, text: A corrective step acts where the tool can reach. Ask where else the same thing
+      went.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s43
@@ -1879,17 +1844,18 @@ items:
   check: {kind: machine, hook: 'cy._topic_1_5:s43'}
 - id: cy-1-5-s44
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.5.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: An AI monitoring tool raises an alert when a sign-in is unlike the staff’s
-      usual hours. It learned those hours from a year of day shifts. On Monday a warehouse starts a night
-      shift.}
+  - {type: paragraph, text: 'An AI monitoring tool flags sign-ins at hours unlike those it has learned.
+      It learned from a year of day shifts and from a three-week trial of a warehouse night shift that
+      signs in at 22:00. That night shift now starts for good. A day clerk also begins a 04:00 early start
+      for the first time.'}
   stem:
-  - {type: paragraph, text: 'What should the team expect that night?'}
+  - {type: paragraph, text: 'Whose ordinary sign-ins should the team expect the tool to flag?'}
   answer:
     kind: choice
     order: shuffle
@@ -1897,29 +1863,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Alerts on the night staff’s ordinary sign-ins, until it learns the new
-          hours'}
-      feedback: The new hours are unlike what it learned, though the work is real.
+      - {type: paragraph, text: The day clerk’s}
+      feedback: A 04:00 sign-in is in nothing that the tool has learned.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'No alerts from the night staff, since their shift is on the office schedule'}
-      feedback: Nothing says the tool reads the schedule. It learned from past sign-ins.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: The night shift’s}
+      feedback: The trial taught the tool sign-ins at 22:00.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Attacks at night going unflagged, since it learned from daytime work'}
-      feedback: A night sign-in is unlike what it learned, so it is more likely to be flagged.
+      - {type: paragraph, text: Both of theirs}
+      feedback: The night shift’s hour was learned in the trial.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The night staff cut off by the tool, since it blocks what it has not
-          seen'}
-      feedback: This tool raises alerts. Nothing gives it the power to block.
+      - {type: paragraph, text: Neither’s}
+      feedback: Nothing has taught the tool a 04:00 start.
   explanation:
   - {type: paragraph, text: 'A model judges what is unusual against what it has learned. A real change
-      in the work looks unusual until the tool has seen it, so people compare the alerts with records.'}
+      that it has not seen looks unusual, so people compare such alerts with records.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s45
@@ -1941,24 +1904,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: A night attack can run for hours before anything is blocked}
-      feedback: Nothing is cut off until the manager wakes.
+      - {type: paragraph, text: 'An attack at 01:00 can run for five hours before a block'}
+      feedback: The manager sleeps until 06:00 and nobody else can approve.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A wrong block is more likely to fall on a device that staff need}
-      feedback: Approval by a person makes a wrong block less likely.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'An attack at 22:00 can run for eight hours before a block'}
+      feedback: At 22:00 the manager is awake and can approve the block.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The tool can no longer pick out hostile events during the night}
-      feedback: It still detects. It is the response that waits.
+      - {type: paragraph, text: 'An attack at 05:00 can run for six hours before a block'}
+      feedback: The manager wakes at 06:00, an hour later.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The manager has to read each of the day’s events before approving}
-      feedback: The manager judges the proposed blocks, not each event.
+      - {type: paragraph, text: 'An attack at 07:00 can run for a whole day before a block'}
+      feedback: By 07:00 the manager is up.
   explanation:
   - {type: paragraph, text: 'A human check guards against a wrong block and adds delay. Decide ahead which
       strong, low-cost cases the tool may act on alone.'}

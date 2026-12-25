@@ -92,7 +92,7 @@ def _s30(q) -> str:
 def _s32(q) -> str:
     """Accounts whose every item the adversary has."""
     start = _text(q).split("These accounts")[0]
-    have = {"voice match"} if "copy of a plumber’s voice" in start else set()
+    have = {"voice match"} if re.search(r"a copy of a [\w ]+’s voice", start) else set()
     if "birth date on an open profile" in start:
         have.add("birth date")
     return str(sum(set(needs.split(", then ")) <= have for _, needs in _table(q)))
@@ -103,7 +103,8 @@ def _s38(q) -> str:
     case = _text(q).split("nothing of value is asked.")[-1]
     asked = bool(re.search(r"asks for \$|asks for a code", case))
     right = "gives the right word" in case
-    written = bool(re.search(r"\b(typed|wrote|sent|texted) the word", case))
+    travelled = re.search(r"\b(typed|wrote|sent|texted) (the|the family’s) word", case)
+    written = bool(travelled) and "agreed a new one" not in case
     (rules,) = _lists(q)
     for rule in rules:
         label, _, condition = rule.partition(":")

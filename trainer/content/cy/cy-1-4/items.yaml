@@ -558,7 +558,6 @@ items:
       content:
       - {type: paragraph, text: 'From the bakery’s public pages, which were its first training data'}
       feedback: No web page gives the discount.
-      trap: wrong-use
     - id: c
       correct: false
       content:
@@ -570,7 +569,6 @@ items:
       content:
       - {type: paragraph, text: 'From the prompt itself, which was worded to make it invent a figure'}
       feedback: An invented figure would be unlikely to match the private one.
-      trap: wrong-use
   explanation:
   - {type: paragraph, text: A model that keeps training on its users’ input can give one user’s words
       to another. Check each possible source against what it could have held.}
@@ -584,46 +582,48 @@ items:
     lo: [1.4.A]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'An adversary has a long voicemail in which a gym manager speaks. They have
-      no picture of the manager, and the manager has posted none.'}
+  - {type: paragraph, text: 'An adversary wants to phone a gym’s front desk in a voice that the staff
+      know. They have gathered this much:'}
+  - type: list
+    style: unordered
+    items: ['the coach: many public photos, and no recording', 'the manager: one long voicemail, and no
+        pictures', 'the owner: long written posts, and a signed letter', 'the cleaner: a photo of their
+        staff badge']
   stem:
-  - {type: paragraph, text: 'What is the adversary ready to try with this?'}
+  - {type: paragraph, text: 'Whose voice can the adversary copy?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: A phone call in a voice that sounds like the manager’s}
-      feedback: The recording supplies what a voice copy is made from.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: A video call with a moving likeness of the manager}
-      feedback: There are no pictures to build a face from.
-      trap: wrong-use
+      - {type: paragraph, text: The coach’s}
+      feedback: Photos show a face. They hold no sound.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: The manager’s}
+      feedback: The voicemail is a recording of the voice.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A prompt that draws the manager’s records out of a chatbot}
-      feedback: A recording plays no part in that.
-      trap: wrong-use
+      - {type: paragraph, text: The owner’s}
+      feedback: Writing shows how someone words things, not how they sound.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: New web pages that teach a model something false}
-      feedback: That needs text on pages, not a voice.
-      trap: wrong-use
+      - {type: paragraph, text: The cleaner’s}
+      feedback: A badge photo holds no sound.
   explanation:
-  - {type: paragraph, text: A copy can be made from what the tool was given. A recording supplies a voice;
-      a likeness on screen needs pictures too.}
+  - {type: paragraph, text: 'A copy is made from what the tool is given. To sound like someone, it needs
+      a recording of them.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s15
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.4.A]
     code: 3.D
@@ -647,13 +647,11 @@ items:
       content:
       - {type: paragraph, text: 'Yes: dozens of new pages were repeating the same hour'}
       feedback: That is how planting works, but these appeared after the training.
-      trap: seems-genuine
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Yes: the assistant states just what those pages state'}
       feedback: The match is striking and still cannot run backward in time.
-      trap: seems-genuine
     - id: d
       correct: false
       content:
@@ -715,8 +713,8 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s17
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.4.A]
     code: 1.A
@@ -728,7 +726,7 @@ items:
     rows:
     - [job title, the public staff page]
     - [dog’s name, an open social post]
-    - [shift times, a staff-only board]
+    - [shift times, an open social post]
     - [child’s school, an open social post]
     - [alarm code, a note in the office safe]
     - [usual café, a private group of friends]
@@ -736,14 +734,15 @@ items:
   - {type: paragraph, text: 'How many of these details can the tool gather?'}
   answer:
     kind: numeric
-    accept: ['3']
+    accept: ['4']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '2', feedback: 'Both open posts count, along with the public staff page.'}
-    - {value: '6', feedback: 'A staff board, a safe and a private group are not open to anyone.'}
-    - {value: '4', feedback: Only what is on a public page or an open post can be read by anyone.}
+    - {value: '2', feedback: That counts what is kept off open pages. The question asks for what can be
+        read.}
+    - {value: '6', feedback: A safe and a private group are not open to anyone.}
+    - {value: '3', feedback: Count each open post as well as the public staff page.}
   explanation:
   - {type: paragraph, text: 'Automated reconnaissance collects what is public, quickly and from many places
       at once. Keeping a detail off open pages keeps it out of that harvest.'}
@@ -757,10 +756,11 @@ items:
     lo: [1.4.A]
     code: 1.C
   passage:
-  - {type: paragraph, text: A shop’s winter sale starts tomorrow. This morning the owner learns three
-      things. A caller with the owner’s own voice asked the bookkeeper to pay a new account; the bookkeeper
-      refused and has told the bank. A fluent scam email reached the inbox and was deleted. Dozens of
-      new web pages say the shop has shut down.}
+  - {type: paragraph, text: 'A shop’s winter sale starts tomorrow, and the owner wants to deal first with
+      whatever can still do harm before then. This morning the owner learns three things. A caller with
+      the owner’s own voice asked the bookkeeper to pay a new account; the bookkeeper refused and has
+      told the bank. A fluent scam email reached the inbox and was deleted. Dozens of new web pages say
+      the shop has shut down.'}
   stem:
   - {type: paragraph, text: 'Which should the owner deal with first, and why?'}
   answer:
@@ -777,20 +777,16 @@ items:
       content:
       - {type: paragraph, text: 'The call: a copied voice asking for money is the gravest of the three'}
       feedback: It would be, had the money been about to move. The bookkeeper refused and told the bank.
-      trap: seems-genuine
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The email: fluent scam mail can fool staff who open it later'}
       feedback: It was deleted, so there is nothing left to open.
-      trap: seems-genuine
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The false pages: they may teach a chatbot something before tomorrow'}
-      feedback: A model learns from pages at training, which takes time. The harm now is to people reading
-        them.
-      trap: wrong-use
+      - {type: paragraph, text: 'The call: the bookkeeper may still pay the new account today'}
+      feedback: The bookkeeper refused and has told the bank, so that request is closed.
   explanation:
   - {type: paragraph, text: 'Deal first with what is still doing harm. A trick that was refused and reported
       has been stopped for now, while false pages go on misleading people until they are answered.'}
@@ -867,19 +863,16 @@ items:
       content:
       - {type: paragraph, text: 'Numbers from the current list, if the prompt is clever enough'}
       feedback: It can no longer read the list, so no wording can reach it.
-      trap: wrong-use
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Nothing: with the list cut off, it has no numbers to give'}
       feedback: The training on last year’s chats is still in place.
-      trap: seems-genuine
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Numbers of people who joined the club earlier this month}
       feedback: They are in the list, and they are too new to be in last year’s chats.
-      trap: wrong-use
   explanation:
   - {type: paragraph, text: 'Data reaches a model by two routes: what it can read now and what it was
       trained on. Closing one leaves the other.'}
@@ -887,16 +880,17 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s21
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: A swim club’s chatbot learned from web pages. Pages that someone planted now
-      lead it to give wrong dates for the club’s meets.}
+  - {type: paragraph, text: 'Since March a swim club’s chatbot has learned from the club’s own website
+      and from no other pages. Last week someone got hold of a volunteer’s password, and now the site’s
+      meet pages, and the chatbot, give wrong dates.'}
   stem:
-  - {type: paragraph, text: 'Which change best fixes the dates that it gives?'}
+  - {type: paragraph, text: 'Which change fixes the dates?'}
   answer:
     kind: choice
     order: shuffle
@@ -904,29 +898,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Have it take dates from the calendar the club secretary keeps}
-      feedback: The dates then come from people with direct knowledge.
+      - {type: paragraph, text: Take back the volunteer’s account and correct the pages it changed}
+      feedback: The planted dates are on the club’s own site, put there through that account.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Train it again on a much larger collection of web pages}
-      feedback: The planted pages can be in the larger collection too.
-      trap: wrong-use
+      - {type: paragraph, text: Have it learn from the club’s own website and from no other pages}
+      feedback: That is how it is set already, and the wrong dates are on that site.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Tell it to sound less sure whenever it states a meet date}
-      feedback: A softer tone leaves the date wrong.
-      trap: seems-genuine
+      - {type: paragraph, text: Train it again on the club’s website exactly as the site now stands}
+      feedback: The site now holds the wrong dates, so it would learn them again.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Have each visitor type the date they expect before it answers}
-      feedback: A visitor who asks for a date is not a source for it.
-      trap: wrong-use
+      - {type: paragraph, text: 'Change the volunteers’ passwords, then train it on the site again'}
+      feedback: The pages still hold the wrong dates, so it would learn them again.
   explanation:
-  - {type: paragraph, text: A model may repeat what planted pages say. Take facts that matter from a reliable
-      record kept by people who know them.}
+  - {type: paragraph, text: 'Planting can reach a trusted site through a stolen account. Close the account,
+      put the pages right, and the model has a true source to learn from again.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s22
@@ -964,13 +955,11 @@ items:
       content:
       - {type: paragraph, text: 'Staff look-up, copied-voice call, voice sample'}
       feedback: A voice cannot be copied before there is a sample of it.
-      trap: wrong-use
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Copied-voice call, staff look-up, voice sample'}
       feedback: That is the order in which the records were filed.
-      trap: seems-genuine
   explanation:
   - {type: paragraph, text: Put events in order by their dates. A voice sample can be collected before
       the adversary has chosen whom to call with it.}
@@ -1027,52 +1016,49 @@ items:
   check: {kind: machine, hook: 'cy._topic_1_4:s23'}
 - id: cy-1-4-s24
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.4.A]
     code: 3.D
   passage:
   - {type: paragraph, text: 'A library volunteer’s public profile shows their job, their dog’s name and
-      their weekend shift. Only the staff group chat has mentioned that the side door began sticking on
-      Tuesday. A message from a stranger asking for the key box code says:'}
+      their weekend shift. Only the staff group chat has mentioned that the side door, inside a locked
+      yard, began sticking on Tuesday. A message from a stranger asking for the key box code says:'}
   - type: list
     style: ordered
     items: ['“Since the side door started sticking this week, I had better use the front.”', “I hear you
         are on the weekend shift.”, “Give your dog a pat from me.”, “You must be settling in well at the
         library.”]
   stem:
-  - {type: paragraph, text: 'Which sentence could a search of public pages not have supplied?'}
+  - {type: paragraph, text: 'Where does the detail in Sentence 1 come from, and what follows?'}
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Sentence 1}
-      feedback: The sticking door was mentioned in the private chat and nowhere public.
+      - {type: paragraph, text: 'It started in the staff chat, so the stranger has a source there'}
+      feedback: The sticking door was mentioned there and nowhere public.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Sentence 2}
-      feedback: The weekend shift is on the public profile.
-      trap: seems-genuine
+      - {type: paragraph, text: 'It started inside the library, so the stranger may be sent the code'}
+      feedback: A chat can be read from a lost phone or passed on. It names nobody.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Sentence 3}
-      feedback: The dog’s name and picture are on the public profile.
-      trap: seems-genuine
+      - {type: paragraph, text: 'It started on the public profile, so an AI tool pieced it together'}
+      feedback: A public search cannot supply what was said in the private chat.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Sentence 4}
-      feedback: The job is on the public profile.
-      trap: seems-genuine
+      - {type: paragraph, text: 'It started at the side door, so the stranger saw it from the street'}
+      feedback: The door is inside a locked yard.
   explanation:
-  - {type: paragraph, text: 'Automated reconnaissance gathers what is public. A detail that was only ever
-      shared privately points to some other source, such as someone who can read the chat.'}
+  - {type: paragraph, text: 'A detail shared privately points to a source with access to that place. It
+      does not show that the sender belongs there, so it earns care, not trust.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s25
@@ -1083,40 +1069,41 @@ items:
     lo: [1.4.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'Within one minute, a rental firm’s offices in Brazil, Japan and Poland each
-      get a phishing email in the local language. Each reads as a native speaker would write it.'}
+  - {type: paragraph, text: 'An adversary who writes English alone emails four offices of a rental firm,
+      each in the local language:'}
+  - type: list
+    style: unordered
+    items: ['Brazil: Portuguese, written by an AI tool', 'Japan: Japanese, written by an AI tool', 'Poland:
+        Polish, put together word by word from a dictionary', 'Kenya: Swahili, written by an AI tool']
   stem:
-  - {type: paragraph, text: 'What does generative AI make possible here?'}
+  - {type: paragraph, text: 'Which office’s email is most likely to sound unnatural?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: One sender can write naturally to each office without knowing the language}
-      feedback: The model supplies the fluency.
+      - {type: paragraph, text: Brazil}
+      feedback: A large language model wrote it, so it reads smoothly.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Three senders are needed, each a native speaker of one of the languages'}
-      feedback: That was true before generative AI, and it is no longer needed.
-      trap: seems-genuine
+      - {type: paragraph, text: Japan}
+      feedback: A large language model wrote it, so it reads smoothly.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: 'The emails are likely real, since natural wording shows a local colleague'}
-      feedback: Fluent wording no longer shows who wrote.
-      trap: seems-genuine
+      - {type: paragraph, text: Poland}
+      feedback: Words picked one at a time tend to give awkward phrasing.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A digital avatar in each country is speaking the words to the staff}
-      feedback: These are written emails. No likeness of a person is involved.
-      trap: wrong-use
+      - {type: paragraph, text: Kenya}
+      feedback: A large language model wrote it, so it reads smoothly.
   explanation:
-  - {type: paragraph, text: 'A large language model can write fluently in many languages, so one adversary
-      can reach each office in its own words.'}
+  - {type: paragraph, text: Generative AI lets one sender write naturally in a language they do not know.
+      Awkward wording comes from doing it without that help.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s26
@@ -1145,19 +1132,16 @@ items:
       content:
       - {type: paragraph, text: Hold well-written scams and let honest tenants’ mail through}
       feedback: 'The rule works the other way round: it holds mistakes, and a generated scam has none.'
-      trap: seems-genuine
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Hold both the tenants’ mistaken mail and the generated scams}
       feedback: Tenants’ mistakes are caught, but a generated scam gives the rule nothing to catch.
-      trap: seems-genuine
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Let both the tenants’ mail and the generated scams through}
       feedback: Mail with mistakes is held, and many tenants make them.
-      trap: wrong-use
   explanation:
   - {type: paragraph, text: 'Clumsy wording once gave scams away. With generative AI a scam can be flawless,
       so a rule built on mistakes lets it through and catches honest writers.'}
@@ -1165,8 +1149,8 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s27
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.4.B]
     code: 2.C
@@ -1175,7 +1159,7 @@ items:
       asks for the gate code. Nobody there has met or spoken with them. A helper says “Agree a secret
       word now, and ask for it when they call back.”'}
   stem:
-  - {type: paragraph, text: 'What is the flaw in the helper’s idea?'}
+  - {type: paragraph, text: 'What would the word show, if the helper’s idea were followed?'}
   answer:
     kind: choice
     order: shuffle
@@ -1183,26 +1167,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The word would show that the same caller is back, not who they are'}
+      - {type: paragraph, text: 'That the same caller is back, not who that caller is'}
       feedback: Whoever is on the line now is the one who will know the word.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The word adds nothing, since a saved number would prove who is calling'}
-      feedback: Saving an unchecked number does not check it.
-      trap: seems-genuine
+      - {type: paragraph, text: 'That the caller works for the supplier, not that they may have the code'}
+      feedback: Nobody from the supplier gave that word. Whoever rang got it.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The word would travel by phone, where a voice tool would pick it up'}
-      feedback: A voice tool copies how someone sounds. It does not listen in by itself.
-      trap: wrong-use
+      - {type: paragraph, text: 'That the call is live, not that the voice on it is the caller’s own'}
+      feedback: A word says nothing about whether a call is live.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The word has a use among relatives, not between a shop and a driver'}
-      feedback: People at work can share a secret word too, once each knows the other.
-      trap: wrong-use
+      - {type: paragraph, text: 'That the number is saved, not that the number is the supplier’s'}
+      feedback: The word is not tied to any number.
   explanation:
   - {type: paragraph, text: 'A secret word helps two people who already know who they agreed it with.
       With a new caller, check through a route they did not supply, such as the supplier’s listed number.'}
@@ -1210,44 +1191,44 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s28
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A voice like Ravi’s phones to ask for a loan today. Ravi and the friend who
-      answers have a secret word. The friend says “It really is me, by the way. Our word is heron.” The
-      voice says “Great, heron. Now, about the money.”'}
+  - {type: paragraph, text: 'A voice like Ravi’s phones to ask for a loan. Ravi and the friend who answers
+      have a secret word. These are the first lines of the call:'}
+  - type: list
+    style: ordered
+    items: ['Friend: “It really is me, by the way.”', 'Friend: “Our word is heron.”', 'Voice: “Great,
+        heron.”', 'Voice: “Now, about the money.”']
   stem:
-  - {type: paragraph, text: 'What went wrong?'}
+  - {type: paragraph, text: 'At which line did the word stop being of use on this call?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: 'The friend said the word first, so hearing it back proves nothing'}
-      feedback: The caller had only to repeat it.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The friend should have asked for two words, one from each side'}
-      feedback: The fault is who said the word, not how many words there are.
-      trap: seems-genuine
+      - {type: paragraph, text: Line 1}
+      feedback: Saying who you are hands the caller nothing that the word protects.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: The friend said the word first, so hearing it back proves nothing.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The word was used on a call, and it is meant for meetings in person'}
-      feedback: A secret word is for just such a call. The fault is in who spoke it.
-      trap: wrong-use
+      - {type: paragraph, text: Line 3}
+      feedback: The voice repeated what it had just heard. The harm came before.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing: each side showed the other that they knew the word'}
-      feedback: The voice showed only that it could repeat what it had just heard.
-      trap: seems-genuine
+      - {type: paragraph, text: Line 4}
+      feedback: A request is the reason to ask for the word. It does not spoil it.
   explanation:
   - {type: paragraph, text: The secret word is a test of the caller who wants something. Ask for it and
       wait. A word that you have just said proves nothing when it is said back.}
@@ -1272,26 +1253,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'This flyer is public already, so pasting it gives nothing away'}
+      - {type: paragraph, text: 'Pasting it gives nothing away, since the flyer is public already'}
       feedback: Each detail is meant to be read by anyone.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'The friend is right, since a hall’s address is personal information'}
       feedback: It is the public address of a hall, not of a person.
-      trap: wrong-use
     - id: c
       correct: false
       content:
       - {type: paragraph, text: It is safe to paste if the chat is deleted as soon as the flyer is done}
       feedback: Deleting a chat would not undo what was kept. Here there is nothing to protect.
-      trap: seems-genuine
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'The friend is right, since the chatbot may get the wording wrong'}
       feedback: Check what comes back. That is no reason to hold back a public flyer.
-      trap: wrong-use
   explanation:
   - {type: paragraph, text: The habit protects personal and sensitive information. Words already printed
       for the public are neither.}
@@ -1310,24 +1288,24 @@ items:
   - type: table
     columns: [Draft, What it holds]
     rows:
-    - ['1', a slogan for the bake sale]
-    - ['2', a named member’s home address]
-    - ['3', 'the door code, in a reminder']
-    - ['4', the club’s public opening hours]
-    - ['5', a named child’s allergy note]
-    - ['6', an empty schedule with headings]
+    - [A, a slogan for the bake sale]
+    - [B, a named member’s home address]
+    - [C, 'the door code, in a reminder']
+    - [D, a refund form showing a card number]
+    - [E, a named child’s allergy note]
+    - [F, an empty schedule with headings]
   stem:
   - {type: paragraph, text: 'How many of the six drafts does the club’s rule keep out?'}
   answer:
     kind: numeric
-    accept: ['3']
+    accept: ['4']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '2', feedback: The door code is kept out as well as the two drafts about named people.}
-    - {value: '1', feedback: 'An address, a code and an allergy note are each kept out.'}
-    - {value: '4', feedback: Public hours and a blank schedule name no person and hold no secret.}
+    - {value: '2', feedback: That counts the drafts that may go in. The question asks for those kept out.}
+    - {value: '3', feedback: 'A card number is kept out as well as an address, a code and an allergy note.'}
+    - {value: '6', feedback: The bake sale slogan and the empty schedule name no person and hold no secret.}
   explanation:
   - {type: paragraph, text: Personal and sensitive details stay out of tools that may keep them. A task
       with those details left blank can usually still be done.}
@@ -1335,14 +1313,16 @@ items:
   check: {kind: machine, hook: 'cy._topic_1_4:s30'}
 - id: cy-1-4-s31
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.4.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A clerk pasted a client list into a chatbot that trains on what users type,
-      then deleted the chat from the screen.'}
+  - {type: paragraph, text: 'On Monday a clerk pasted a client list into a chatbot. Its settings page
+      says that chats are used for training unless a switch is turned off, and that the switch covers
+      chats typed after that. Deleting a chat removes it from the screen. The clerk deleted the chat on
+      Monday night and turned the switch off on Wednesday.'}
   stem:
   - {type: paragraph, text: 'What should the clerk assume about the list?'}
   answer:
@@ -1352,29 +1332,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It may already be kept, so report it to whoever handles client data'}
-      feedback: The deletion changed what the clerk can see, not what the tool took in.
+      - {type: paragraph, text: 'It may be in training, since the switch was on when it was pasted'}
+      feedback: Monday comes before Wednesday. Nothing done later takes the list back, so report it to
+        whoever handles client data.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'It went with the chat, so there is nothing further to do about it'}
-      feedback: Nothing shows that deleting a chat removes what was taken for training.
-      trap: seems-genuine
+      - {type: paragraph, text: 'It is kept out of training, since the switch is now off'}
+      feedback: The switch covers chats typed after Wednesday. The list went in on Monday.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: It is safe once the chatbot has been asked to forget it and agrees}
-      feedback: A reply saying so is AI output, not proof that anything was removed.
-      trap: seems-genuine
+      - {type: paragraph, text: 'It was taken out of training, since the chat was deleted that night'}
+      feedback: The page says that deleting removes a chat from the screen, and no more.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: It can be hidden by pasting a made-up list after the real one}
-      feedback: Adding more text does not take the first list back.
-      trap: wrong-use
+      - {type: paragraph, text: 'Nothing yet, since the page does not say when the training is run'}
+      feedback: Whenever it runs, this chat was open to it. Waiting does not protect the list.
   explanation:
-  - {type: paragraph, text: 'Removing a chat from view says nothing about what the service has already
-      stored or learned. Report it, so that whoever handles such data can act.'}
+  - {type: paragraph, text: 'Go by the dates and by what each step does. The list was pasted while chats
+      were used for training. Deleting the chat cleared the screen, and the switch came two days late.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s32
@@ -1385,10 +1363,10 @@ items:
     lo: [1.4.B]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'An adversary has a copy of a plumber’s voice and has found the plumber’s
+  - {type: paragraph, text: 'An adversary has a copy of a dog groomer’s voice and has found the groomer’s
       birth date on an open profile. They have nothing else. These accounts take calls:'}
   - type: table
-    columns: [Account, To get in by phone]
+    columns: [Account, What a caller must give]
     rows:
     - [bank, 'voice match, then birth date']
     - [mobile, 'voice match, then texted code']
@@ -1420,9 +1398,8 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A bank checks a customer’s voice on the phone, and when it matches, the bank’s
-      app asks the customer to approve. At noon, while gardening and phoning nobody, the customer gets
-      that request.'}
+  - {type: paragraph, text: At noon a customer rings their bank on the number printed on their card. The
+      line checks their voice and then says “Approve in the app to go on.” The app shows the request.}
   stem:
   - {type: paragraph, text: 'What should the customer do?'}
   answer:
@@ -1432,40 +1409,40 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Refuse it, and tell the bank someone got past the voice check'}
-      feedback: The second factor held, and the bank needs to know the first one did not.
+      - {type: paragraph, text: 'Approve it, as it belongs to the call that they have just placed'}
+      feedback: The customer started this sign-in, on a number they already held.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Refuse it, and leave the matter there, since the caller got nothing'}
-      feedback: The voice has been copied and will pass again. The bank should know.
+      - {type: paragraph, text: 'Refuse it, and tell the bank someone has got past the voice check'}
+      feedback: The voice that passed was the customer’s own, on their own call.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Approve it, then ring the bank and ask who was on the line'}
-      feedback: Approving lets the caller in before anything is asked.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Ignore it, as the line has already checked their voice and knows them'}
+      feedback: The bank asks for the second step so that a voice is not enough.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Approve it, since the bank has checked the voice already'}
-      feedback: A voice match is the check that a copy can pass.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Hang up, and ring again on the number printed on their card'}
+      feedback: That is the number they have just used.
   explanation:
-  - {type: paragraph, text: 'A request you did not start shows that someone else has begun a sign-in.
-      Refuse it, and report it, because the voice check has already been beaten.'}
+  - {type: paragraph, text: 'Approve a request only when you started the sign-in, and here the customer
+      did. The same request arriving out of nowhere would be one to refuse.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s34
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A chatbot tells a volunteer that the town’s hall rules allow candles at dinners,
-      and names the page of the council’s printed rulebook that says so.'}
+  - {type: paragraph, text: 'A chatbot says the town’s hall rules allow candles at dinners, and names
+      a page of the council’s printed rulebook. A volunteer opens this year’s rulebook there and reads
+      “Candles are allowed at dinners where the hall office has given a permit.” No permit has been asked
+      for.'}
   stem:
   - {type: paragraph, text: 'What should the volunteer do before lighting any?'}
   answer:
@@ -1475,35 +1452,32 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Open the rulebook at that page and read what it says}
-      feedback: The rulebook is the reputable source. The chatbot’s account of it is not.
+      - {type: paragraph, text: Ask the hall office for the permit that the page calls for}
+      feedback: The page allows candles on a condition that is not yet met.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Rely on the answer, as it names the council’s own rulebook'}
-      feedback: Naming a source does not show that the source says this.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Light them, as the chatbot named the page and the page agrees'}
+      feedback: The page agrees only in part. It adds a permit that the chatbot left out.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Ask the chatbot to quote the page so that it can be checked}
-      feedback: The quotation would be AI output too.
-      trap: seems-genuine
+      - {type: paragraph, text: Open the council’s own rulebook and find the page it named}
+      feedback: That has been done, and the page asks for a permit.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Ask a second chatbot whether it names that page as well}
-      feedback: Two AI answers agreeing is not a check against the rulebook.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Ask on the council’s website, which answers through an AI assistant'}
+      feedback: That would be a second AI answer, and the printed page is already open.
   explanation:
-  - {type: paragraph, text: 'A named source is only as good as what it really says. An AI tool can name
-      a real page and report it wrongly, so read the source itself.'}
+  - {type: paragraph, text: 'A named source is only as good as what it really says. An AI answer can leave
+      out a condition, so read the source and do what it asks.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s35
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.4.B]
     code: 2.A
@@ -1557,7 +1531,7 @@ items:
       She asks for it when he calls for $50 or more, and sends smaller sums without asking. His pension
       line now wants a texted code as well as a voice match. Videos of him speaking are public.'}
   stem:
-  - {type: paragraph, text: 'What can someone with a copy of his voice still do?'}
+  - {type: paragraph, text: 'Which of these would a caller with nothing but a copy of his voice get?'}
   answer:
     kind: choice
     order: shuffle
@@ -1565,26 +1539,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Get sums under $50 from her, one request at a time'}
-      feedback: Those are sent on the strength of the voice.
+      - {type: paragraph, text: '$45 sent by her, asked for as a loan'}
+      feedback: Under $50 she asks for no word, and sends on the strength of the voice.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Get into his pension line with the copied voice}
-      feedback: The line also wants a code sent to his phone.
-      trap: seems-genuine
+      - {type: paragraph, text: '$50 sent by her, to pay for a taxi home'}
+      feedback: At $50 she asks for the word, which a voice copy does not know.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Get any sum from her, since the voice sounds like his'}
-      feedback: From $50 up she asks for the word, which a voice copy does not know.
-      trap: seems-genuine
+      - {type: paragraph, text: $20 paid out by his pension line}
+      feedback: The line also wants a code sent to his phone.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Get the word from the videos and then ask for more}
-      feedback: The word is written nowhere, and nothing says it was spoken in a video.
-      trap: wrong-use
+      - {type: paragraph, text: '$75 sent by her, to pay for a car repair'}
+      feedback: From $50 up she asks for the word.
   explanation:
   - {type: paragraph, text: Look for what is left outside every check. A rule with a floor leaves the
       requests under the floor to the voice alone.}
@@ -1592,16 +1563,17 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s37
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.4.B]
     code: 2.C
   passage:
   - {type: paragraph, text: 'To keep the secret word from being overheard, a family bakery asks for it
-      when a call shows a number that is not saved, and takes a saved number on trust.'}
+      when a call shows a number that is not saved, and takes a saved number on trust. The number that
+      a call shows can be faked.'}
   stem:
-  - {type: paragraph, text: 'What does this way of using the word leave open?'}
+  - {type: paragraph, text: 'Which caller would get past without the word, and should not?'}
   answer:
     kind: choice
     order: shuffle
@@ -1609,26 +1581,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: A call faked to show a saved number is let through untested}
-      feedback: The rule tests unsaved numbers, and the shown number can be chosen by the caller.
+      - {type: paragraph, text: A stranger whose call is made to show the owner’s saved number}
+      feedback: A saved number is taken on trust, and the number shown can be faked.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The word is said so often that customers come to learn it}
-      feedback: It is asked for on unsaved numbers, which is the rarer case here.
-      trap: wrong-use
+      - {type: paragraph, text: A stranger who rings in the owner’s copied voice from a new number}
+      feedback: A new number brings the question, and a copied voice does not know the word.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A relative who has a new phone cannot get a request through}
-      feedback: Their unsaved number brings the question, and they can answer it.
-      trap: wrong-use
+      - {type: paragraph, text: 'The owner, ringing from their saved phone about a late order'}
+      feedback: The owner is let through, and should be.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A caller with a copied voice can answer for an unsaved number}
-      feedback: A copied voice does not supply a word that only the family knows.
-      trap: seems-genuine
+      - {type: paragraph, text: 'The owner, ringing from a borrowed phone that is not saved'}
+      feedback: That call brings the question, and the owner can answer it.
   explanation:
   - {type: paragraph, text: 'The number shown on a phone can be faked, and a phone can be taken. Decide
       when to ask for the word by what is being asked for, not by the number on the screen.'}
@@ -1648,8 +1617,9 @@ items:
     items: ['Refuse: money or a code is asked, and the word is wrong or missing.', 'Check another way:
         the word is right but has been written or sent somewhere.', 'Go ahead: money or a code is asked,
         and the word is right.', 'Carry on: nothing of value is asked.']
-  - {type: paragraph, text: A voice like the son’s asks for $50 and gives the right word. Last month the
-      son typed the word into a chatbot to ask whether it was a good choice.}
+  - {type: paragraph, text: 'Last month the son typed the family’s word into a chatbot. That evening the
+      family agreed a new one face to face, which is written nowhere. Today a voice like the son’s asks
+      for $50 and gives the right word, the new one.'}
   stem:
   - {type: paragraph, text: 'Which rule applies?'}
   answer:
@@ -1660,27 +1630,25 @@ items:
       correct: false
       content:
       - {type: paragraph, text: Refuse}
-      feedback: The word given is right and present.
-      trap: wrong-use
+      feedback: The word given is the right one.
     - id: b
-      correct: true
-      content:
-      - {type: paragraph, text: Check another way}
-      feedback: The word has been typed into a chatbot.
-    - id: c
       correct: false
       content:
+      - {type: paragraph, text: Check another way}
+      feedback: It was the old word that was typed. The new one has gone nowhere.
+    - id: c
+      correct: true
+      content:
       - {type: paragraph, text: Go ahead}
-      feedback: The word is right, but an earlier rule fits first.
-      trap: seems-genuine
+      feedback: Money is asked, the word is right, and this word was never written or sent.
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Carry on}
       feedback: Money is asked for.
   explanation:
-  - {type: paragraph, text: 'The word was given to a tool that may keep what is typed. That counts as
-      sending it somewhere, so it can no longer settle the matter alone.'}
+  - {type: paragraph, text: 'A rule about a word that has travelled applies to that word. Once a new one
+      is agreed face to face and kept off devices, it can settle a request again.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_4:s38'}
 - id: cy-1-4-s39
@@ -1719,7 +1687,6 @@ items:
       content:
       - {type: paragraph, text: Low}
       feedback: A debt is not public.
-      trap: wrong-use
     - id: d
       correct: false
       content:
@@ -1732,60 +1699,17 @@ items:
   check: {kind: machine, hook: 'cy._topic_1_4:s39'}
 - id: cy-1-4-s40
   rev: 1
-  difficulty: easy
-  est_seconds: 40
-  tags:
-    lo: [1.4.B]
-    code: 2.A
-  passage:
-  - {type: paragraph, text: 'A bakery worker asks a chatbot whether a new flour mix contains sesame, because
-      a customer with an allergy is waiting to order.'}
-  stem:
-  - {type: paragraph, text: 'Which habit matters most before the worker answers the customer?'}
-  answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: Check the maker’s printed ingredient sheet for the mix}
-      feedback: That is a reputable source that is not AI output.
-    - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: Agree on a secret word with the customer for next time}
-      feedback: A secret word checks who someone is. It says nothing about flour.
-      trap: wrong-use
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: Turn on a second factor for the bakery’s chatbot account}
-      feedback: That protects the account, not the accuracy of the answer.
-      trap: wrong-use
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: Leave the name of the flour mix out of the question}
-      feedback: The name is no secret, and without it the chatbot cannot answer at all.
-      trap: wrong-use
-  explanation:
-  - {type: paragraph, text: 'AI output can be wrong while sounding sure. Where harm could follow, confirm
-      it with a lasting source from people who know.'}
-  origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: blind}
-- id: cy-1-4-s41
-  rev: 1
   difficulty: medium
   est_seconds: 65
   tags:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A voice like the manager’s asks an assistant to send the staff list today
-      to a new number, which the caller reads out. No secret word is agreed at work.'}
+  - {type: paragraph, text: 'A bakery worker asks a chatbot whether a flour mix has sesame and then checks
+      the maker’s printed sheet. Next they type the waiting customer’s name, allergy and phone number
+      into the chatbot to draft a reply.'}
   stem:
-  - {type: paragraph, text: 'What should the assistant do next?'}
+  - {type: paragraph, text: 'Which habit has the worker missed?'}
   answer:
     kind: choice
     order: shuffle
@@ -1793,35 +1717,76 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Ring the manager on the number held in the staff directory}
-      feedback: That number was recorded before this caller turned up.
+      - {type: paragraph, text: Keep personal details out of what is typed}
+      feedback: A name, an allergy and a phone number went into the tool.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Ring back the number that the call has just come from}
-      feedback: The caller controls that number, and the number shown can be faked.
+      - {type: paragraph, text: Confirm the answer with a source that is not AI}
+      feedback: 'The worker did that: the maker’s printed sheet.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Agree on a secret word with the person asking}
+      feedback: Nobody’s identity is in doubt, and no money or code is asked.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Turn on a second factor for the chatbot account}
+      feedback: Nothing shows that someone else is signing in.
+  explanation:
+  - {type: paragraph, text: 'Check what comes out of a tool, and watch what goes into it. A reply can
+      be drafted with blanks and the details added by hand.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-4-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.4.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A voice like the manager’s asks an assistant to send the staff list today
+      to a new number, which the caller reads out. No secret word is agreed at work. The office contact
+      sheet is two years old and shows a mobile the manager has since given up. Last week’s emails from
+      the manager are signed with their present mobile.'}
+  stem:
+  - {type: paragraph, text: 'Which number should the assistant ring to check?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: The mobile signed under the manager’s emails of last week}
+      feedback: It was there before this call, and it is the manager’s present number.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The mobile printed for the manager on the office contact sheet}
+      feedback: The manager has given that number up. Someone else may hold it now.
       trap: seems-genuine
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Send the list to the new number and ask for a reply to confirm}
-      feedback: By then the list has gone, and the reply would come from the same person.
-      trap: seems-genuine
+      - {type: paragraph, text: The new number that the caller has just read out to them}
+      feedback: The caller chose it, so it proves nothing.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Ask the caller to describe the manager’s own office}
-      feedback: Details of a workplace can be gathered or guessed.
-      trap: seems-genuine
+      - {type: paragraph, text: The number that this call shows on the assistant’s screen}
+      feedback: The caller controls it, and the number shown can be faked.
   explanation:
-  - {type: paragraph, text: Check through a route that the caller neither chose nor controls. A number
-      on file was there before the call.}
+  - {type: paragraph, text: 'Check through a route that the caller neither chose nor controls, and make
+      sure that it still reaches the right person. An old list can be worse than a recent message.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s42
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.4.B]
     code: 3.D
@@ -1836,7 +1801,7 @@ items:
     - {n: 4, text: '22:15 code sent to customer'}
     - {n: 5, text: '22:19 no code given, call ended'}
   stem:
-  - {type: paragraph, text: 'What did the caller get?'}
+  - {type: paragraph, text: 'Which rows record something of the customer’s reaching the caller?'}
   answer:
     kind: choice
     order: shuffle
@@ -1844,26 +1809,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The balance, which is given out before any code is asked'}
-      feedback: Row 2 shows it was read before the code came into play.
+      - {type: paragraph, text: Row 2}
+      feedback: The balance was read out before any code was asked.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing, since the caller could not give the code'}
-      feedback: The code stopped the payment. The balance had already been read out.
-      trap: seems-genuine
+      - {type: paragraph, text: Rows 2 and 4}
+      feedback: The code in row 4 went to the customer’s phone, not to the caller.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The balance and the payment, as the voice check passed'}
-      feedback: The payment needed the code, and none was given.
-      trap: seems-genuine
+      - {type: paragraph, text: Rows 2 and 3}
+      feedback: Row 3 is the caller asking. Nothing was paid.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The customer’s code, which was sent during the call'}
-      feedback: The code went to the customer’s phone, not to the caller.
-      trap: wrong-use
+      - {type: paragraph, text: Row 4}
+      feedback: That code went to the customer. The caller got the balance at row 2.
   explanation:
   - {type: paragraph, text: A second factor protects what comes after it. Whatever a service gives out
       on the voice check alone is open to a copied voice.}
@@ -1871,8 +1833,8 @@ items:
   check: {kind: blind}
 - id: cy-1-4-s43
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.4.B]
     code: 2.A
@@ -1880,9 +1842,8 @@ items:
   - {type: paragraph, text: These are a shop worker’s entries in a public chatbot that may train on them.}
   - type: list
     style: ordered
-    items: ['“Why does my printer reject the Wi-Fi password Kettle-44-Fern?”', “Suggest a name for our
-        bake sale.”, “Give five questions for a job interview.”, '“Fix the grammar: our shop opens at
-        8.”']
+    items: ['“Why would a printer reject a Wi-Fi password that has a hyphen in it?”', “Suggest a name
+        for our bake sale.”, '“Fix the grammar: our shop opens at 8.”']
   stem:
   - {type: paragraph, text: 'Which entry breaks the habit of keeping sensitive information out?'}
   answer:
@@ -1890,10 +1851,10 @@ items:
     order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: Entry 1}
-      feedback: It hands the tool a working Wi-Fi password.
+      feedback: It asks about passwords in general and gives none.
     - id: b
       correct: false
       content:
@@ -1903,15 +1864,15 @@ items:
       correct: false
       content:
       - {type: paragraph, text: Entry 3}
-      feedback: General questions name nobody.
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: Entry 4}
       feedback: Opening hours are public.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: No entry breaks it}
+      feedback: Not one of the three holds a secret or a detail about a person.
   explanation:
-  - {type: paragraph, text: 'A password typed into such a tool may be stored and drawn out later. Ask
-      the question without the secret, and change a secret that has been typed.'}
+  - {type: paragraph, text: 'Mentioning a password is not typing one. The printer question can be asked
+      without the secret, and that is how this worker asked it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s44
@@ -1923,8 +1884,8 @@ items:
     code: 2.A
   passage:
   - {type: paragraph, text: 'A chatbot tells a pool manager that two cleaning chemicals are to be stored
-      apart. The manager finds two things that agree: the maker’s printed safety sheet, and a web page
-      whose foot says that an AI tool wrote it.'}
+      apart. The manager finds two things that agree: a web page whose foot says that an AI tool wrote
+      it, and a printed poster in the pump room headed “Copied from” that page.'}
   stem:
   - {type: paragraph, text: 'How much does this agreement support the chatbot, and why?'}
   answer:
@@ -1934,29 +1895,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Much, because the maker’s sheet is a reputable source that is not AI'}
-      feedback: That one source settles it, whatever the web page is worth.
+      - {type: paragraph, text: 'Little: both of them go back to text that an AI tool wrote'}
+      feedback: The poster repeats the page, so there is one AI text and no independent source.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Little, because an AI tool wrote one of the two things that agree'}
-      feedback: That discounts the web page. The maker’s sheet still stands.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Much: one of the two is printed and hangs where the work is done'}
+      feedback: Printing a page does not check it.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Much, because there are now three sources that say the same'}
-      feedback: The count is not the reason. Two of the three are AI text.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Much: two sources outside the chatbot now agree with what it said'}
+      feedback: They are one source seen twice, and it is AI output.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Little, until a second chatbot has been asked and agrees'}
-      feedback: Another chatbot would add nothing to the maker’s own sheet.
-      trap: wrong-use
+      - {type: paragraph, text: 'It counts against it: an agreeing AI page shows the chatbot is wrong'}
+      feedback: Nothing here shows the claim is false. It is not yet confirmed.
   explanation:
-  - {type: paragraph, text: 'One good independent source is what makes the check. Adding AI text to it
-      adds little, and takes nothing away from what the maker’s sheet says.'}
+  - {type: paragraph, text: 'Agreement counts when the sources are independent and reliable. Trace each
+      one back, then look for the maker’s own sheet.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s45
@@ -1967,10 +1925,11 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'Mina agreed the word “heron” with her brother and with nobody else. A voice
-      like her aunt’s phones, asks for money and says “Your brother gave me our word, it’s heron.”'}
+  - {type: paragraph, text: 'Mina agreed the word “heron” with her brother and the word “otter” with her
+      sister, each face to face, and told nobody else. A voice like her aunt’s phones, asks for money
+      and says “Your brother gave me our word, it’s heron.”'}
   stem:
-  - {type: paragraph, text: 'What does the word show here?'}
+  - {type: paragraph, text: 'Which word can still settle who is calling, and for whom?'}
   answer:
     kind: choice
     order: shuffle
@@ -1978,28 +1937,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Nothing about the caller, and that the word is no longer secret'}
-      feedback: Mina never agreed it with the aunt. Check with the brother and pick a new word.
+      - {type: paragraph, text: '“Otter”, for a caller who sounds like her sister'}
+      feedback: Nothing shows that “otter” has travelled beyond the two of them.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'That the caller is her aunt, whom her brother trusted with it'}
-      feedback: Mina cannot know that the brother told anyone.
+      - {type: paragraph, text: '“Heron”, for a caller who sounds like her brother'}
+      feedback: A third voice has it now, so hearing it no longer points to the brother.
       trap: seems-genuine
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: That her brother is the one calling and using the aunt’s voice}
-      feedback: Anyone who has heard the word can repeat it.
-      trap: wrong-use
+      - {type: paragraph, text: '“Heron”, for this caller who sounds like her aunt'}
+      feedback: Mina never agreed a word with the aunt.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'That the request is safe, since her brother has vouched for it'}
-      feedback: The voice reports the brother’s approval. Nothing has come from him.
-      trap: seems-genuine
+      - {type: paragraph, text: '“Otter”, for this caller who sounds like her aunt'}
+      feedback: The aunt never shared that word, so it cannot vouch for this voice.
   explanation:
-  - {type: paragraph, text: 'A shared secret identifies the two who share it. Once a third person has
-      it, or claims to, it shows that the secret has travelled, not who is calling.'}
+  - {type: paragraph, text: 'A shared secret identifies the two who share it. One that reaches a third
+      person is spent, while a separate word that stayed between two still works.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

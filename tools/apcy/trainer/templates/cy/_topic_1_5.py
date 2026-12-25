@@ -41,11 +41,13 @@ def _option(q, text: str) -> str:
 
 def _s13(q) -> str:
     """Outputs that change what the printed reviewer checks."""
-    what = re.search(r"A programmer checks each proposed change to (.*?)\.", _text(q))[1]
-    if what != "program code":
-        raise ValueError(f"unread duty {what!r}")
+    what = re.search(r"checks each proposed change to (.*?)\.", _text(q))[1]
+    signs = {
+        "program code": r"\b(code|function)\b",
+        "a setting": r"\b(firewall|port|folder|remote login|permission)\b",
+    }
     (outputs,) = _lists(q)
-    return str(sum(bool(re.search(r"\b(code|function)\b", output)) for output in outputs))
+    return str(sum(bool(re.search(signs[what], output)) for output in outputs))
 
 
 def _s16(q) -> str:
@@ -69,7 +71,7 @@ def _s19(q) -> str:
     output = re.search(r"The output reads: “(.*?)”", _text(q))[1]
     held = {
         "program code": bool(re.search(r"\b(code|function)\b", output)),
-        "a setting": bool(re.search(r"^(Close|Open|Turn|Block|Allow|Let)\b", output)),
+        "a setting": bool(re.search(r"^(Close|Open|Turn|Block|Allow|Let|Restrict)\b", output)),
         "raises an alert": bool(re.search(r"\b(Alert|alert when)\b", output)),
     }
     (rules,) = _lists(q)

@@ -34,7 +34,7 @@ def _s18(q) -> str:
     test = re.search(r"high-skilled if they (.*?)\.", _text(q))[1]
     signs = []
     if "wrote a tool" in test:
-        signs.append(r"Wrote their own|Wrote a ")
+        signs.append(r"Wrote their own|Wrote a |Built a new tool")
     if "changed one" in test:
         signs.append(r"\baltered it\b")
     if "nobody had recorded" in test:
@@ -101,14 +101,15 @@ def _s24(q) -> str:
 
 
 def _s27(q) -> str:
-    """The row that joins the café’s name on hardware the café does not own."""
-    own = re.search(r"hardware numbers (\d+ and \d+), both named (\S+?)\.", _text(q))
-    numbers, name = _numbers(own[1]), own[2]
-    found = [
-        number
-        for number, row in enumerate(_rows(q), 1)
-        if row.split()[2] == name and row.split()[3] not in numbers
-    ]
+    """The row where something readable is sent through the café’s name on other hardware."""
+    own, name = re.search(r"hardware number (\d+), named (\S+?)\.", _text(q)).groups()
+    on_twin, found = False, []
+    for number, row in enumerate(_rows(q), 1):
+        words = row.split()
+        if words[1] == "joined":
+            on_twin = words[2] == name and words[3] != own
+        elif on_twin and words[1].startswith("http://"):
+            found.append(number)
     (only,) = found
     return str(only)
 

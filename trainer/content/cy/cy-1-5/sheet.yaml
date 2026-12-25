@@ -58,8 +58,8 @@ more:
   - {type: paragraph, text: 'An AI tool suggests blocking every outgoing connection from a shop’s card
       readers, to stop data leaving.'}
   - {type: paragraph, text: 'What should the technician check first?'}
-  - {type: paragraph, text: 1. Which connections the readers need in order to take payments}
-  - {type: paragraph, text: 2. Whether the tool has made this suggestion to other shops}
+  - {type: paragraph, text: 1. Whether the tool has made this suggestion to other shops}
+  - {type: paragraph, text: 2. Which connections the readers need in order to take payments}
   - {type: paragraph, text: 3. Which programmer wrote the software inside the readers}
   - {type: paragraph, text: 4. Whether a detection rule already watches the readers}
   steps:
@@ -71,27 +71,31 @@ more:
     why: A block on the whole of their outgoing traffic would stop sales.
   - do:
     - {type: paragraph, text: Test the other choices.}
-    why: None of them shows whether the change would break the work, so choice 1 fits.
+    why: None of them shows whether the change would break the work, so choice 2 fits.
   answer:
-  - {type: paragraph, text: 1. Which connections the readers need. Then allow those and block the rest}
+  - {type: paragraph, text: 2. Which connections the readers need. Then allow those and block the rest}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A model wrongly flags about 1 in 100 harmless events. A college records 1,000,000
-      events a day, and nearly all of them are harmless.'}
-  - {type: paragraph, text: 'About how many harmless events does it flag in a day?'}
-  - {type: paragraph, text: 1. About 1}
-  - {type: paragraph, text: 2. About 100}
-  - {type: paragraph, text: '3. About 10,000'}
-  - {type: paragraph, text: '4. About 1,000,000'}
+  - {type: paragraph, text: 'A model flags about 1 in 100 harmless events and misses no hostile one. A
+      college records 1,000,000 events a day, of which 50 are hostile.'}
+  - {type: paragraph, text: 'About what share of the day’s flags are real attacks?'}
+  - {type: paragraph, text: 1. Nearly all of them}
+  - {type: paragraph, text: 2. About 1 in 100}
+  - {type: paragraph, text: 3. About 1 in 200}
+  - {type: paragraph, text: 4. About half}
   steps:
   - do:
     - {type: paragraph, text: 'Take 1 in 100 of the harmless events, which are close to 1,000,000.'}
-    why: 1,000,000 divided by 100 is 10,000.
+    why: That is about 10,000 false flags.
   - do:
-    - {type: paragraph, text: Set that beside what a person can read in a day.}
-    why: Ten thousand flags would bury a small team, so a low-sounding error rate still matters.
+    - {type: paragraph, text: 'Add the hostile events, which are all flagged.'}
+    why: About 10,050 flags, of which 50 are real.
+  - do:
+    - {type: paragraph, text: Divide the real flags by all the flags.}
+    why: 50 in 10,050 is about 1 in 200, so choice 3 fits. Choice 2 repeats the model’s error rate, which
+      is a different thing.
   answer:
-  - {type: paragraph, text: '3. About 10,000. Tune what gets flagged, and keep people checking the picks'}
+  - {type: paragraph, text: 3. About 1 in 200. A low-sounding error rate can still bury the real attacks}
 - level: hard
   prompt:
   - {type: paragraph, text: An AI tool marks a suggested server change “critical”. The security technician
@@ -99,9 +103,9 @@ more:
   - {type: paragraph, text: 'What should the office do with the change?'}
   - {type: paragraph, text: '1. Apply it now, since the tool marked it critical'}
   - {type: paragraph, text: '2. Have the programmer approve it, since a skilled person is needed'}
-  - {type: paragraph, text: '3. Get a qualified security technician to check it, and leave it unapplied
+  - {type: paragraph, text: 3. Apply it now and ask the technician to check it tomorrow}
+  - {type: paragraph, text: '4. Get a qualified security technician to check it, and leave it unapplied
       until then'}
-  - {type: paragraph, text: 4. Apply it now and ask the technician to check it tomorrow}
   steps:
   - do:
     - {type: paragraph, text: 'Ask what the label is: part of the tool’s output.'}
@@ -111,9 +115,9 @@ more:
     why: The skill needed is a security technician’s, so a programmer’s approval does not serve.
   - do:
     - {type: paragraph, text: 'Ask when the review has to happen: before the change is applied.'}
-    why: That rules out 4. Urgency is a reason to reach a technician sooner.
+    why: That rules out 3. Urgency is a reason to reach a technician sooner.
   answer:
-  - {type: paragraph, text: '3. Get a qualified security technician to check it, and leave it unapplied
+  - {type: paragraph, text: '4. Get a qualified security technician to check it, and leave it unapplied
       until then'}
 traps:
 - {id: wrong-checker, wrong: 'Sending AI output to whoever is handy, or to the wrong specialist.', right: 'Device settings: security technician. Application code: programmer. Detection rules: detection engineer.'}

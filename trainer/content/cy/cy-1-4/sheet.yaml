@@ -80,46 +80,54 @@ more:
       that sets it'}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A helper takes the name out of a note about a member: the only wheelchair
-      rower in a small club, who missed June after a hip operation. The chatbot trains on what it is given.'}
+  - {type: paragraph, text: A helper takes a member’s name out of a note that now reads “Our Saturday
+      coach missed June after a hip operation.” The club’s website names one Saturday coach. The chatbot
+      trains on what it is given.}
   - {type: paragraph, text: 'Is the note now fit to paste?'}
   - {type: paragraph, text: '1. Yes, since the member’s name has been removed'}
   - {type: paragraph, text: '2. Yes, since a rowing club is not a medical office'}
-  - {type: paragraph, text: '3. No, since the details that remain still point to one person'}
-  - {type: paragraph, text: '4. No, since a chatbot cannot word a note about rowing'}
+  - {type: paragraph, text: '3. No, since a chatbot cannot word a note about health'}
+  - {type: paragraph, text: '4. No, since what is left and the public page point to one person'}
   steps:
   - do:
-    - {type: paragraph, text: 'Read what is left: the only wheelchair rower, June, a hip operation.'}
-    why: People in the club could tell who this is, so choice 1 fails.
+    - {type: paragraph, text: 'Read what is left: the Saturday coach, June, a hip operation.'}
+    why: Each piece looks harmless taken singly.
+  - do:
+    - {type: paragraph, text: 'Set it beside what anyone can read: the website names that coach.'}
+    why: The two together identify the person, so choice 1 fails.
   - do:
     - {type: paragraph, text: Ask whether the kind of organization matters.}
     why: Health details about a person are sensitive wherever they are kept, so 2 fails.
   - do:
     - {type: paragraph, text: Ask what the tool is needed for.}
-    why: It can word a note about a missed month without any of the story, so 4 is not the reason.
+    why: It can word a note about a missed month without the story, so 3 is not the reason.
   answer:
-  - {type: paragraph, text: 3. No. Ask for a general note and add the details yourself}
+  - {type: paragraph, text: 4. No. Ask for a general note and add the details yourself}
 - level: hard
   prompt:
   - {type: paragraph, text: 'A voice like a grandson’s says he has been hurt, needs money at once and
-      is too shaken to remember the family word.'}
+      is too shaken to remember the family word agreed last year. He asks her to stay on the line.'}
   - {type: paragraph, text: 'What should the grandmother do?'}
   - {type: paragraph, text: 1. Send a small part now and the rest after he remembers}
-  - {type: paragraph, text: '2. Skip the word this once, since a person in pain forgets things'}
-  - {type: paragraph, text: 3. Hang up and ring him or a parent on a saved number}
-  - {type: paragraph, text: 4. Ask him something that is on his public profile}
+  - {type: paragraph, text: 2. Hang up and ring him or a parent on a saved number}
+  - {type: paragraph, text: '3. Skip the word this once, since a person in pain forgets things'}
+  - {type: paragraph, text: '4. Ask for the word again once he is calmer, and send the money then'}
   steps:
   - do:
     - {type: paragraph, text: 'Note what is missing: the word, on a request for money.'}
-    why: That is the case the word was agreed for, so choice 2 gives it up.
+    why: That is the case the word was agreed for, so choice 3 gives it up.
   - do:
     - {type: paragraph, text: Ask whether a small payment is safe.}
     why: Money sent to a stranger is lost whatever its size, so choice 1 fails.
   - do:
-    - {type: paragraph, text: Ask which check a copied voice could not pass.}
-    why: Public facts can be gathered, so 4 fails. A saved number is a route the caller did not choose.
+    - {type: paragraph, text: Ask what waiting on the line does.}
+    why: It leaves the caller in charge, gives a stranger time to find or guess a word, and delays help
+      if he is hurt. Choice 4 fails.
+  - do:
+    - {type: paragraph, text: Ask which check the caller did not choose.}
+    why: A saved number settles at once who is in trouble, so choice 2 fits.
   answer:
-  - {type: paragraph, text: 3. Hang up and ring him or a parent on a saved number}
+  - {type: paragraph, text: 2. Hang up and ring him or a parent on a saved number}
 traps:
 - {id: seems-genuine, wrong: 'Trusting a request because it looks, sounds or reads right, or comes from a familiar number.', right: 'Voices, faces, writing and caller numbers can be faked. Check with something a copy cannot supply.'}
 - {id: wrong-use, wrong: 'Mixing up what AI is doing: imitating a person, planting a claim, profiling a target or working on code.', right: 'Ask what the AI produced and what it was fed: a voice, a web page, a prompt, a profile or a program.'}

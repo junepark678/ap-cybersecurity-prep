@@ -520,10 +520,9 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Block the source at once, since it is not a marina computer'}
+      - {type: paragraph, text: 'Block the source at once: it is not a marina computer'}
       feedback: It is the address named in the booking. An address that nobody had booked would be worth
         blocking.
-      trap: count-alone
     - id: c
       correct: false
       content:
@@ -572,19 +571,16 @@ items:
       content:
       - {type: paragraph, text: Attack 2}
       feedback: A widely used word is a common password. Nobody’s copy of it was taken.
-      trap: surface-match
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Attack 3}
       feedback: Radio05! and Radio06! were stolen, but Radio07! is a new guess that follows their pattern.
-      trap: surface-match
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Attack 4}
       feedback: The name and year were copied from a page anyone can read, to build a guess.
-      trap: surface-match
   explanation:
   - {type: paragraph, text: 'A stolen password is one that was really in use and has been taken. A guess
       worked out from stolen ones, from facts about a person or from a list of popular words has not itself
@@ -645,12 +641,10 @@ items:
       the result and the source.'}
   - type: log
     rows:
-    - {n: 1, text: '02:12:01 pholt FAIL 10.61.5.9'}
-    - {n: 2, text: '02:12:03 mosei FAIL 10.61.5.9'}
-    - {n: 3, text: '02:12:05 tfarr FAIL 10.61.5.9'}
-    - {n: 4, text: '02:12:07 karai FAIL 10.61.5.9'}
-    - {n: 5, text: '02:12:09 broux FAIL 10.61.5.9'}
-    - {n: 6, text: '02:12:11 avik FAIL 10.61.5.9'}
+    - {n: 1, text: '23:41:07 broux FAIL 10.61.5.9'}
+    - {n: 2, text: '23:41:19 avik FAIL 10.61.5.9'}
+    - {n: 3, text: '23:42:02 mosei FAIL 10.61.5.9'}
+    - {n: 4, text: '23:42:11 tfarr FAIL 10.61.5.9'}
   stem:
   - {type: paragraph, text: 'What has the clerk’s way of counting missed?'}
   answer:
@@ -661,23 +655,22 @@ items:
       correct: true
       content:
       - {type: paragraph, text: 'One source working through the accounts, a try at each'}
-      feedback: Six accounts in eleven seconds from one address, in the middle of the night.
+      feedback: Four accounts in about a minute from one address, near midnight.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: A school device repeating a password that it had saved}
-      feedback: A saved password belongs to one account. These six tries are on six accounts.
+      feedback: A saved password belongs to one account. These tries are on four accounts.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Staff mistyping as they arrive, each of them a single time'}
-      feedback: The rows are two seconds apart, just after two in the morning, from one address.
+      - {type: paragraph, text: Four people each mistyping their own password a single time}
+      feedback: All four tries come from one address, near midnight, within about a minute.
     - id: d
       correct: false
       content:
       - {type: paragraph, text: A word list being worked through against one owner’s account}
       feedback: A list run against one owner would show many failures on that one account.
-      trap: surface-match
   explanation:
   - {type: paragraph, text: 'Count failures by source as well as by account. One password tried across
       many accounts leaves a single failure on each, and it shows as a burst when the rows are read together.'}
@@ -767,7 +760,6 @@ items:
       content:
       - {type: paragraph, text: Rule 2}
       feedback: The source is unlisted, but the rows hold no success.
-      trap: surface-match
     - id: c
       correct: true
       content:
@@ -791,54 +783,51 @@ items:
     lo: [1.2.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: A hotel manager reads four findings from one night.}
-  - type: table
-    columns: [Account, What the record shows]
-    rows:
-    - [porter, '400 failures from 01:00 to 02:00 from one unknown device; none since']
-    - [manager, 'one success at 02:13 from an unknown device; no failures']
-    - [cleaner, 'six failures, then a success, at 06:00 on their own tablet']
-    - [bar, 'one failure an hour, all day, from the bar register']
+  - {type: paragraph, text: A hotel manager reads four findings from one night and looks first at any
+      account that a stranger may already be inside.}
+  - type: list
+    style: unordered
+    items: ['porter: 400 failures from 01:00 to 02:00 from one unknown device; none since', 'manager:
+        one success at 02:13 from an unknown device; no failures', 'cleaner: six failures, then a success,
+        from a new device, which the cleaner confirms is theirs', 'bar: one failure an hour, all day,
+        from the bar register']
   stem:
-  - {type: paragraph, text: 'Which account should be looked into first, and why?'}
+  - {type: paragraph, text: 'Which account should the manager look into first?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'The porter account: hundreds of tries mean an automated tool has picked
-          it out'}
-      feedback: That is a fair reading, but each of the 400 failed. Another account was let in.
+      - {type: paragraph, text: The porter account}
+      feedback: Each of the 400 tries failed, so nobody has been let in.
       trap: count-alone
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'The manager account: an unknown device has already been let in'}
-      feedback: A success is access. No failures were needed if the password was already known.
+      - {type: paragraph, text: The manager account}
+      feedback: An unknown device was let in, and nobody has explained it.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The manager account: so much guessing in the night has found its password'}
-      feedback: The record shows no failures on this account, so nothing was guessed here.
-      trap: surface-match
+      - {type: paragraph, text: The cleaner account}
+      feedback: The device is new, but the cleaner has said it is theirs.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The cleaner account: a run of failures ended in a success'}
-      feedback: Those came on the cleaner’s own tablet at the start of the day.
-      trap: count-alone
+      - {type: paragraph, text: The bar account}
+      feedback: These are failures from the bar’s own register.
   explanation:
   - {type: paragraph, text: 'A burst of failures shows that someone is trying. A success from a device
-      the owner does not know shows that someone may be inside, even with no failures before it, as happens
-      with a password that was already stolen.'}
+      that nobody can account for shows that someone may be inside, even with no failures before it, as
+      happens with a password that was already stolen.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-2-s19
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.2.C]
     code: 2.C
@@ -866,7 +855,6 @@ items:
       content:
       - {type: paragraph, text: A password stolen from another site still works at the first try}
       feedback: True, but it did before the rule too.
-      trap: long-or-complex
     - id: d
       correct: false
       content:
@@ -885,8 +873,8 @@ items:
     lo: [1.2.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A toy store manager finds these rows. The source is none of the store’s registers.
-      Each row shows the time, the account, the result and the source.'}
+  - {type: paragraph, text: 'A toy store manager finds these rows. The source is none of the store’s registers,
+      and no other row this week has it. Each row shows the time, the account, the result and the source.'}
   - type: log
     rows:
     - {n: 1, text: '09:12:03 ribarra FAIL 10.61.4.88'}
@@ -912,14 +900,13 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: How many failed sign-ins the store has had this month}
-      feedback: A monthly total says nothing about whose device this is.
+      - {type: paragraph, text: Whether that source has tried any other account this week}
+      feedback: 'The manager already knows: no other row this week has that source.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Whether ribarra can manage a longer password than this one}
-      feedback: A change may follow, but first learn whether anyone else got in.
-      trap: long-or-complex
+      - {type: paragraph, text: Whether ribarra’s password is on a list of leaked passwords}
+      feedback: A leaked password would be typed correctly at once. Three tries failed first.
   explanation:
   - {type: paragraph, text: A device is unknown when the owner cannot account for it. Asking the owner
       is the quickest way to tell their own new device from somebody else’s.}
@@ -958,7 +945,6 @@ items:
       content:
       - {type: paragraph, text: Urgent}
       feedback: The success came from staff-tab, which is listed, not from 10.61.2.66.
-      trap: surface-match
     - id: b
       correct: true
       content:
@@ -1011,7 +997,6 @@ items:
       content:
       - {type: paragraph, text: High}
       feedback: The password is used on one account.
-      trap: surface-match
     - id: c
       correct: true
       content:
@@ -1055,13 +1040,11 @@ items:
       content:
       - {type: paragraph, text: A list of the most widely used passwords}
       feedback: That list is the same whoever the target is. These entries are built from one life.
-      trap: surface-match
     - id: c
       correct: false
       content:
       - {type: paragraph, text: A list of passwords stolen from another site}
       feedback: Nothing was taken from a site. The pieces came from research on the brewer.
-      trap: surface-match
     - id: d
       correct: false
       content:
@@ -1112,8 +1095,8 @@ items:
   check: {kind: machine, hook: 'cy._topic_1_2:s24'}
 - id: cy-1-2-s25
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.2.B]
     code: 1.A
@@ -1135,13 +1118,11 @@ items:
       content:
       - {type: paragraph, text: Post 1}
       feedback: A fourth birthday in 2026 points to 2022.
-      trap: surface-match
     - id: b
       correct: false
       content:
       - {type: paragraph, text: Post 2}
       feedback: This gives 2019, the year of a trip.
-      trap: surface-match
     - id: c
       correct: true
       content:
@@ -1182,15 +1163,13 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Its shape is a usual one, so a list of common passwords would hold it'}
+      - {type: paragraph, text: 'Its shape is a usual one, so a list of common passwords could hold it'}
       feedback: A common list holds what many people choose, not this family’s names and date.
-      trap: surface-match
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Its words are names, so a list of leaked passwords would hold it'}
+      - {type: paragraph, text: 'Its words are names, so a list of leaked passwords could hold it'}
       feedback: Nothing says that it has leaked. Being made of names does not put it on such a list.
-      trap: surface-match
     - id: d
       correct: false
       content:
@@ -1230,13 +1209,11 @@ items:
       content:
       - {type: paragraph, text: 'Try the names but not the year, which the profile now hides'}
       feedback: The year was gathered earlier in the week and is in the list already.
-      trap: surface-match
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Try the year but not the names, since the cat photos are gone'}
       feedback: The names were gathered too. Deleting the photos does not empty the list.
-      trap: surface-match
     - id: d
       correct: false
       content:
@@ -1322,13 +1299,11 @@ items:
       content:
       - {type: paragraph, text: 'Medium: the nickname is one that stays inside the family'}
       feedback: The family uses it, but a public caption has put it online.
-      trap: surface-match
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Medium: the year is public but the nickname is private'}
       feedback: 'Read the cousin’s caption: the nickname is public too.'
-      trap: surface-match
     - id: d
       correct: false
       content:
@@ -1405,8 +1380,8 @@ items:
     code: 1.B
   passage:
   - {type: paragraph, text: 'A tool works through four stages in turn: the most common passwords; passwords
-      leaked from a pet forum; the vet’s pet names, each with a birth year; and then every string of up
-      to five characters. Four accounts of one vet have these passwords:'}
+      leaked from a pet forum; every string of up to five characters; and then the vet’s pet names, each
+      with a birth year. Four accounts of one vet have these passwords:'}
   - type: table
     columns: [Account, Password]
     rows:
@@ -1423,27 +1398,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'D, C, A, B'}
-      feedback: Common, then leaked, then pet and year, and the five characters last.
+      - {type: paragraph, text: 'D, C, B, A'}
+      feedback: Common, then leaked, then the five characters, and the pet name last.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'B, D, C, A'}
-      feedback: B is the shortest, but this tool tries short strings in its last stage.
-      trap: long-or-complex
+      - {type: paragraph, text: 'D, C, A, B'}
+      feedback: B is random, but it is five characters long, and the tool tries each short string before
+        the pet names.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'D, A, C, B'}
-      feedback: The forum’s leaked passwords are tried before the pet names.
+      - {type: paragraph, text: 'C, D, B, A'}
+      feedback: The common passwords make up the first stage, ahead of the leak.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'C, D, A, B'}
-      feedback: The common passwords make up the first stage, ahead of the leak.
+      - {type: paragraph, text: 'A, D, C, B'}
+      feedback: The pet names are the last stage, not the first.
   explanation:
-  - {type: paragraph, text: 'A password falls at the first stage whose list holds it. A short random one
-      can outlast a longer one that is common, leaked or built from the owner’s life.'}
+  - {type: paragraph, text: A password falls at the first stage whose list holds it. Random does not help
+      a password short enough for a tool to try each string of its length.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_2:s31'}
 - id: cy-1-2-s32
@@ -1454,14 +1429,15 @@ items:
     lo: [1.2.B]
     code: 1.C
   passage:
-  - {type: paragraph, text: A food bank reviews four logins. None of them asks for a sign-in code.}
-  - type: table
-    columns: [Login for, Password, What it opens]
-    rows:
-    - [lunch orders, a very common word, a lunch order form]
-    - [donor records, three random words, donors’ bank details]
-    - [shift list, 'dog’s name and year, both posted', volunteers’ home addresses]
-    - [yard camera, 'street name, known to neighbors', a view of the yard]
+  - {type: paragraph, text: 'A food bank reviews four logins, and no login asks for a sign-in code. It
+      fixes first the one whose password a stranger could find or guess and which opens people’s private
+      details.'}
+  - type: list
+    style: unordered
+    items: ['Lunch orders: a very common word; opens a lunch order form.', 'Donor records: three random
+        words; opens donors’ bank details.', 'Shift list: the dog’s name and a year, both posted; opens
+        volunteers’ home addresses.', 'Yard camera: a street name, known to neighbors; opens a view of
+        the yard.']
   stem:
   - {type: paragraph, text: 'Which login should be fixed first, and why?'}
   answer:
@@ -1477,21 +1453,21 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Donor records: bank details make it the login an adversary wants most'}
-      feedback: It is the richest, but three random words are far harder to guess.
-      trap: count-alone
+      - {type: paragraph, text: 'Donor records: three words are soon guessed, and bank details are behind
+          it'}
+      feedback: The three words were picked at random, so there is nothing to find or work out.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Lunch orders: a very common word is the likeliest one to be guessed'}
-      feedback: It may well fall first, but it opens a lunch form. Little is lost.
-      trap: count-alone
+      - {type: paragraph, text: 'Lunch orders: a common word is soon guessed, and staff details are behind
+          it'}
+      feedback: It would fall early, but what it opens is a lunch order form.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Yard camera: neighbors know the street, so strangers will too'}
-      feedback: A street name is a weak choice, but what it opens is a view of the yard.
-      trap: surface-match
+      - {type: paragraph, text: 'Yard camera: the street name is easy to find, and a private view is behind
+          it'}
+      feedback: The name is easy to find, but a view of the yard is not people’s private details.
   explanation:
   - {type: paragraph, text: Weigh how likely a password is to fall together with what falls with it. The
       easiest one to guess may open very little.}
@@ -1524,7 +1500,6 @@ items:
       content:
       - {type: paragraph, text: Change it for one that leaves out the birth year}
       feedback: The characters were picked at random. The birth year was not put in.
-      trap: surface-match
     - id: c
       correct: false
       content:
@@ -1535,7 +1510,6 @@ items:
       content:
       - {type: paragraph, text: Add the birth date to the end to make it longer}
       feedback: That would put a public fact into a password that has none.
-      trap: long-or-complex
   explanation:
   - {type: paragraph, text: 'Public facts matter when a password is built from them. A random password
       holds none, so learning a birthday brings a guesser no closer.'}
@@ -1543,8 +1517,8 @@ items:
   check: {kind: blind}
 - id: cy-1-2-s34
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.2.B]
     code: 1.B
@@ -1572,13 +1546,16 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A shorter name than Nutmeg takes a tool far less time to spell out}
-      feedback: A tool submits whole entries from its list. It does not spell out known names.
+      - {type: paragraph, text: A list built on the dog and the wedding year reaches Theo2018! too}
+      feedback: Those two facts make Nutmeg2016!. The new one is made of Theo’s name and birth year, which
+        are posted as well.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The old password goes on working until the new one has been used}
-      feedback: Nothing suggests this. A change takes the old password out of use.
+      - {type: paragraph, text: 'The posts give the wedding year, so a tool has just the new name left
+          to find'}
+      feedback: The year in Theo2018! is Theo’s birth year, not the wedding year. The posts give both,
+        and the name too.
   explanation:
   - {type: paragraph, text: 'A tailored dictionary holds the joins of everything that was found, so swapping
       one personal fact for another stays inside it.'}
@@ -1611,7 +1588,6 @@ items:
       content:
       - {type: paragraph, text: pholt}
       feedback: A memorable word is another thing that pholt knows.
-      trap: count-alone
     - id: b
       correct: true
       content:
@@ -1622,13 +1598,11 @@ items:
       content:
       - {type: paragraph, text: mosei}
       feedback: A PIN is another thing that mosei knows.
-      trap: count-alone
     - id: d
       correct: false
       content:
       - {type: paragraph, text: tfarr}
       feedback: A birth town is known, and others may be able to learn it.
-      trap: count-alone
   explanation:
   - {type: paragraph, text: 'Multifactor authentication asks for different kinds of proof, such as something
       you know and something you have. Two things you know are one kind asked twice.'}
@@ -1636,8 +1610,8 @@ items:
   check: {kind: blind}
 - id: cy-1-2-s36
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.2.C]
     code: 2.D
@@ -1672,7 +1646,6 @@ items:
       content:
       - {type: paragraph, text: Rule 4}
       feedback: The other place it is used is at home, not at the garage.
-      trap: surface-match
     - id: d
       correct: true
       content:
@@ -1711,19 +1684,16 @@ items:
       content:
       - {type: paragraph, text: A parent waiting at the desk could watch the passphrase being typed}
       feedback: It is typed at 07:30, before the doors open and any parent arrives.
-      trap: surface-match
     - id: c
       correct: false
       content:
       - {type: paragraph, text: A leak at one website could now open the other logins as well}
       feedback: Each login has its own password in the manager. That is what stops this.
-      trap: surface-match
     - id: d
       correct: false
       content:
       - {type: paragraph, text: A forgotten passphrase would lock the staff out of each saved login}
       feedback: That can happen with a manager run any way. It does not come from leaving it unlocked.
-      trap: long-or-complex
   explanation:
   - {type: paragraph, text: 'A password manager gathers logins in one place, so that place has to be closed
       when nobody is using it. Judge a safeguard by how it is run as well as by what it is.'}
@@ -1737,14 +1707,15 @@ items:
     lo: [1.2.C]
     code: 2.B
   passage:
-  - {type: paragraph, text: A marina reviews four logins before the season.}
+  - {type: paragraph, text: A marina reviews four logins before the season. It changes first any password
+      that a stranger could type in today and get straight in.}
   - type: table
     columns: [Login, Password, Sign-in code]
     rows:
     - [radio booking, 8 random characters, none]
-    - [berth billing, 16 random; on a leaked list, none]
-    - [staff schedule, boat name and year, sent to phone]
-    - [fuel log, a common word, sent to phone]
+    - [berth billing, '16 random, leaked', none]
+    - [staff schedule, boat name and year, by phone]
+    - [fuel log, a common word, by phone]
   stem:
   - {type: paragraph, text: 'Which login’s password should be changed first?'}
   answer:
@@ -1756,7 +1727,6 @@ items:
       content:
       - {type: paragraph, text: Radio booking}
       feedback: It is short, but a tool still has to find it. Another password is on a list.
-      trap: count-alone
     - id: b
       correct: true
       content:
@@ -1767,13 +1737,11 @@ items:
       content:
       - {type: paragraph, text: Staff schedule}
       feedback: A guess may well succeed, but the code on the phone still stands behind it.
-      trap: surface-match
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Fuel log}
       feedback: A common word falls early, but the code on the phone still stands behind it.
-      trap: count-alone
   explanation:
   - {type: paragraph, text: 'A password that is already on a leaked list can be typed in and accepted
       at once. Length and randomness protect against guessing, and there is nothing left to guess.'}
@@ -1805,19 +1773,16 @@ items:
       content:
       - {type: paragraph, text: Twenty random characters from a generator}
       feedback: It is strong, but typing it from memory each time is hardly possible.
-      trap: long-or-complex
     - id: c
       correct: false
       content:
       - {type: paragraph, text: The six letters with a digit and a symbol added}
       feedback: This stays short and follows a common shape.
-      trap: surface-match
     - id: d
       correct: false
       content:
       - {type: paragraph, text: The opening line of the mechanic’s favorite song}
       feedback: It is long, but chance did not pick it and others may guess it.
-      trap: long-or-complex
   explanation:
   - {type: paragraph, text: 'A passphrase of words picked by chance is long and can still be remembered,
       which suits a place where nothing can do the remembering for you.'}
@@ -1825,15 +1790,15 @@ items:
   check: {kind: blind}
 - id: cy-1-2-s40
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.2.C]
     code: 2.D
   passage:
   - {type: paragraph, text: 'The password tr-Mill-77 has turned up on a leaked list. A taxi office owner
-      will change each login whose password is that one, or that one with a letter’s case, a digit or
-      an added symbol changed.'}
+      will change each login whose password is that one, or that one with a letter’s case changed, a digit
+      changed or a symbol added.'}
   - type: table
     columns: [Login, Password]
     rows:
@@ -1889,13 +1854,11 @@ items:
       content:
       - {type: paragraph, text: Ask for a sign-in code sent to the worker’s school email}
       feedback: The email has the same password, so the stranger can read the code.
-      trap: long-or-complex
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Lock an office account after three wrong passwords}
       feedback: The stranger typed the right password the first time.
-      trap: count-alone
     - id: d
       correct: false
       content:
@@ -1909,8 +1872,8 @@ items:
   check: {kind: blind}
 - id: cy-1-2-s42
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.2.C]
     code: 3.D
@@ -1940,19 +1903,16 @@ items:
       content:
       - {type: paragraph, text: 'The code turned the source away, so changing the password will be enough'}
       feedback: Two codes were wrong, but the third was accepted.
-      trap: count-alone
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The codes were guesses that failed, so there is nothing that needs doing'}
       feedback: 'Read to the last row: a code was accepted.'
-      trap: count-alone
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'The password was found on the third try, after two wrong ones at 01:14'}
       feedback: The password was accepted at once. The two wrong entries were codes.
-      trap: surface-match
   explanation:
   - {type: paragraph, text: 'Read a record to its end. A second step that refuses two codes and accepts
       a third has been passed, so the account needs a new password, its sessions ended and the code source
@@ -2012,11 +1972,12 @@ items:
     lo: [1.2.C]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'At 03:00 a night porter’s phone asked “Approve this sign-in?” again and again.
-      The porter was not signing in, and pressed Yes to make it stop. A colleague says “So the second
-      step is worthless.”'}
+  - {type: paragraph, text: 'At 03:00 a night porter’s phone asked “Approve this sign-in?” six times.
+      The app sends that request once the right password has been entered. The porter was not signing
+      in and pressed No each time, and the record shows no sign-in to the account that night. A colleague
+      says “Someone was in your account. The second step failed.”'}
   stem:
-  - {type: paragraph, text: 'Which reading is better than the colleague’s?'}
+  - {type: paragraph, text: 'Which reading fits the facts better than the colleague’s?'}
   answer:
     kind: choice
     order: shuffle
@@ -2024,71 +1985,76 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The request showed the password was known, and Yes let the stranger in'}
-      feedback: The second step held until the porter approved it.
+      - {type: paragraph, text: 'Nobody got in, but the password is known and has to change'}
+      feedback: Each request was refused and no sign-in is recorded, yet each request came after the right
+        password.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The app has a fault, since a second step should stop strangers by itself'}
-      feedback: It asks the owner to decide. It cannot know that the porter pressed Yes to hush it.
-      trap: long-or-complex
+      - {type: paragraph, text: 'Nobody got in, and the password is safe, as each request was refused'}
+      feedback: The requests were refused, but the app sends one only after the right password has been
+        entered.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The password was still secret, since the app asked before acting'}
-      feedback: The app asks after the right password has been given, so somebody gave it.
-      trap: surface-match
+      - {type: paragraph, text: 'Someone got in on the sixth request, and that is why they stopped'}
+      feedback: The porter pressed No six times, and the record shows no sign-in that night.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing was handed over, since the porter read no code to anyone'}
-      feedback: Pressing Yes does the work of a code.
-      trap: surface-match
+      - {type: paragraph, text: 'Six guesses at the password failed, and the app reported each one'}
+      feedback: The app asks for approval once the right password has been entered, not for wrong ones.
   explanation:
-  - {type: paragraph, text: A second step protects only while its owner refuses requests they did not
-      start. A request out of nowhere is also a warning that someone has the password.}
+  - {type: paragraph, text: 'Read the two steps apart. The second step held: each request was refused
+      and no sign-in followed. The first did not, because a request means the right password was typed.
+      Change the password.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-2-s45
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.2.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A pharmacy’s supplier login asks for a password and then “What was your first
-      pet’s name?” The pharmacist’s public page is full of posts about that pet.'}
+  - {type: paragraph, text: 'A pharmacy’s supplier login asks for a password and then a code texted to
+      a phone. An assistant places the orders. The code could go to one of these:'}
+  - type: list
+    style: unordered
+    items: ['the shop phone: lies unlocked on the counter, within customers’ reach', 'the pharmacist’s
+        phone: charges beside the till and shows each code on its lock screen', 'the assistant’s phone:
+        stays in their pocket and hides messages until unlocked', 'the stockroom tablet: left unlocked
+        beside the open delivery door']
   stem:
-  - {type: paragraph, text: 'Which change puts a real second barrier behind the password?'}
+  - {type: paragraph, text: 'Where should the code go, so that it is a real second barrier?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: Replace the question with a code from the pharmacist’s phone}
-      feedback: A stranger would need the phone as well as the password.
+      - {type: paragraph, text: The shop phone}
+      feedback: Anyone at the counter can read the code.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Replace the question with one about their first school}
-      feedback: A school is another fact that others can find.
-      trap: count-alone
+      - {type: paragraph, text: The pharmacist’s phone}
+      feedback: The code shows on the lock screen beside the till, so no unlocking is needed.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: 'Ask the pet question before the password, not after it'}
-      feedback: The order does not change who knows the answer.
+      - {type: paragraph, text: The assistant’s phone}
+      feedback: Reading the code takes the phone and the means to unlock it, and the person ordering has
+        both.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Make the password longer and keep the question}
-      feedback: A longer password helps, but the second step is still a public fact.
-      trap: long-or-complex
+      - {type: paragraph, text: The stockroom tablet}
+      feedback: Someone at the delivery door could read it.
   explanation:
-  - {type: paragraph, text: 'A second factor should be something of another kind that research cannot
-      supply. A fact about your life is one more thing to know, and often to find.'}
+  - {type: paragraph, text: 'A code is a second barrier only while the person signing in is the one who
+      can read it. Check who can see the screen, not who owns the device.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}

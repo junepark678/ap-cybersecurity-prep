@@ -56,27 +56,27 @@ more:
       a generated password instead.}
 - level: medium
   prompt:
-  - {type: paragraph, text: 'A shop makes staff change passwords each season. A worker’s last two were
-      Harbor-Spring26 and Harbor-Summer26, and both are now on a leaked list.'}
-  - {type: paragraph, text: 'Which new password breaks the habit?'}
-  - {type: paragraph, text: 1. Harbor-Autumn26}
-  - {type: paragraph, text: 2. Harbor-Autumn26!!}
-  - {type: paragraph, text: 3. Autumn-Harbor26}
+  - {type: paragraph, text: 'A cyclist’s passwords for two sites, Harbor-mail! and Harbor-bank!, are both
+      on a leaked list.'}
+  - {type: paragraph, text: 'Which new password for a shop site breaks the habit?'}
+  - {type: paragraph, text: 1. Harbor-shop!}
+  - {type: paragraph, text: 2. Harbor-shop!!}
+  - {type: paragraph, text: 3. shop-Harbor!}
   - {type: paragraph, text: 4. walnut-orbit-kettle-fern}
   steps:
   - do:
     - {type: paragraph, text: Write down what stays and what moves in the old pair.}
-    why: The word and the year stay. The season moves in order.
+    why: The word and the mark stay. The site’s own name is slotted in.
   - do:
-    - {type: paragraph, text: Ask what a guesser who has both would try next.}
-    why: Autumn is next, so choice 1 is the first guess, and adding marks or swapping the order are small
-      changes to it. That rules out 2 and 3.
+    - {type: paragraph, text: Ask what a guesser who has both would try on the shop site.}
+    why: Choice 1 follows the habit exactly, and an added mark or a swapped order is a small change to
+      it. That rules out 1, 2 and 3.
   - do:
     - {type: paragraph, text: Check the last choice against the old ones.}
-    why: Nothing in it follows from them, and chance can pick such words.
+    why: Nothing in it follows from them, and it does not name the site.
   answer:
-  - {type: paragraph, text: 4. walnut-orbit-kettle-fern. A new password should not follow from the last
-      one.}
+  - {type: paragraph, text: 4. walnut-orbit-kettle-fern. A new password should not follow from the old
+      ones.}
 - level: hard
   prompt:
   - {type: paragraph, text: 'A potter sold an old laptop in May. In June the potter’s shop account shows
@@ -105,8 +105,8 @@ more:
       one account gets 300 wrong passwords from 100 sources, three from each.'}
   - {type: paragraph, text: 'What does this show about the rule?'}
   - {type: paragraph, text: '1. It worked, since no source got beyond five tries'}
-  - {type: paragraph, text: '2. It missed the attack, since it counts by source and not by account'}
-  - {type: paragraph, text: '3. It missed the attack, since five tries is too generous a limit'}
+  - {type: paragraph, text: '2. It missed the attack, since five tries is too generous a limit'}
+  - {type: paragraph, text: '3. It missed the attack, since it counts by source and not by account'}
   - {type: paragraph, text: '4. It was not tested, since three tries are ordinary typing slips'}
   steps:
   - do:
@@ -118,9 +118,9 @@ more:
   - do:
     - {type: paragraph, text: Ask whether a lower limit would cure it.}
     why: A guesser with more sources could try once or twice from each, so the limit is not the fault.
-      Choice 2 fits.
+      Choice 3 fits.
   answer:
-  - {type: paragraph, text: '2. It missed the attack, since it counts by source and not by account. Count
+  - {type: paragraph, text: '3. It missed the attack, since it counts by source and not by account. Count
       the failures against each account as well.'}
 traps:
 - {id: count-alone, wrong: Judging a log by the number of failures alone., right: 'Look at how fast they came, the hour, the device, what was tried and what happened next.'}

@@ -36,90 +36,105 @@ worked:
 more:
 - level: easy
   prompt:
-  - {type: paragraph, text: 'A kitchen tablet shows a box that nobody went looking for: “Your recipe app is out of date. Tap to download the new version.”'}
+  - {type: paragraph, text: 'A kitchen tablet shows a box that nobody went looking for: “Your recipe app
+      is out of date. Tap to download the new version.”'}
   - {type: paragraph, text: 'What is the box trying to get?'}
-  - {type: paragraph, text: '1. A private detail about the reader'}
-  - {type: paragraph, text: '2. A harmful file on the tablet'}
-  - {type: paragraph, text: '3. A code sent to a phone'}
-  - {type: paragraph, text: '4. A payment to escape a threat'}
+  - {type: paragraph, text: 1. A private detail about the reader}
+  - {type: paragraph, text: 2. A code sent to a phone}
+  - {type: paragraph, text: 3. A harmful file on the tablet}
+  - {type: paragraph, text: 4. A payment to escape a threat}
   steps:
   - do:
     - {type: paragraph, text: 'Find what the reader is told to do: download something.'}
-    why: 'The request shows the aim. An unexpected download can put a harmful file on the device.'
+    why: The request shows the aim. An unexpected download can put a harmful file on the device.
   - do:
     - {type: paragraph, text: 'Look for a question about the reader, or a code to pass on. There is neither.'}
-    why: That rules out choices 1 and 3.
+    why: That rules out choices 1 and 2.
   - do:
-    - {type: paragraph, text: 'Look for a bad result or a time limit. Neither is there.'}
-    why: 'With nothing threatened, there is nothing to escape, so choice 4 does not fit. A message can be harmful with no pressure in it.'
+    - {type: paragraph, text: Look for a bad result or a time limit. Neither is there.}
+    why: With nothing threatened, there is nothing to escape, so choice 4 does not fit. A message can
+      be harmful with no pressure in it.
   answer:
-  - {type: paragraph, text: '2. A harmful file on the tablet. Update the app through the tablet’s own app store instead.'}
+  - {type: paragraph, text: 3. A harmful file on the tablet. Update the app through the tablet’s own app
+      store instead.}
 - level: medium
   prompt:
-  - {type: paragraph, text: 'Someone offering to buy your old bicycle writes, “To show you are real, read me the number I just sent to your phone.” The text that arrived says, “482913 is your code to reset your email password.”'}
+  - {type: paragraph, text: 'Someone offering to buy your old bicycle writes, “To show you are real, read
+      me the number I just sent to your phone.” The text that arrived says, “482913 is your code to reset
+      your email password.”'}
   - {type: paragraph, text: 'What would reading out the number most likely do?'}
-  - {type: paragraph, text: '1. Show the buyer that you are a real person'}
-  - {type: paragraph, text: '2. Let the buyer set a new password on your email'}
-  - {type: paragraph, text: '3. Let the buyer see the photos kept on your phone'}
-  - {type: paragraph, text: '4. Use up the code so that nobody else can'}
+  - {type: paragraph, text: 1. Let the buyer set a new password on your email}
+  - {type: paragraph, text: 2. Show the buyer that you are a real person}
+  - {type: paragraph, text: 3. Let the buyer see the photos kept on your phone}
+  - {type: paragraph, text: 4. Use up the code so that nobody else can}
   steps:
   - do:
-    - {type: paragraph, text: 'Read the text that carries the code before the message that asks for it.'}
+    - {type: paragraph, text: Read the text that carries the code before the message that asks for it.}
     why: The service states what its code is for. The person asking can tell any story.
   - do:
-    - {type: paragraph, text: 'Ask who would want a reset code for your email: someone trying to get into it.'}
-    why: You started no reset, so another person did, and this number is what they lack. Choice 2 fits.
+    - {type: paragraph, text: 'Ask who would want a reset code for your email: someone trying to get into
+        it.'}
+    why: You started no reset, so another person did, and this number is what they lack. Choice 1 fits.
   - do:
-    - {type: paragraph, text: 'Test the other choices against the same text.'}
-    why: It says nothing about buyers or photos, which rules out 1 and 3. Saying a code aloud does not use it up, so 4 is wrong.
+    - {type: paragraph, text: Test the other choices against the same text.}
+    why: It says nothing about buyers or photos, which rules out 2 and 3. Saying a code aloud does not
+      use it up, so 4 is wrong.
   answer:
-  - {type: paragraph, text: '2. Let the buyer set a new password on your email. Keep the number to yourself and check the account’s recovery details.'}
+  - {type: paragraph, text: 1. Let the buyer set a new password on your email. Keep the number to yourself
+      and check the account’s recovery details.}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A text leads a club treasurer to a copy of the bank’s sign-in page, where the treasurer types the password. The page then says to install a protection app, and the treasurer lets the app read incoming texts. The bank asks for the password and a code sent by text.'}
+  - {type: paragraph, text: 'A text leads a club treasurer to a copy of the bank’s sign-in page, where
+      the treasurer types the password. The page then says to install a protection app, and the treasurer
+      lets the app read incoming texts. The bank asks for the password and a code sent by text.'}
   - {type: paragraph, text: 'Where does the treasurer stand?'}
   - {type: paragraph, text: '1. The attacker has the password, and the code still protects the account.'}
-  - {type: paragraph, text: '2. The attacker has the password and can also get each new code.'}
+  - {type: paragraph, text: 2. The attacker has the password and can also get each new code.}
   - {type: paragraph, text: '3. The attacker can use one code, and later codes stay private.'}
-  - {type: paragraph, text: '4. The account is safe while the treasurer reads no code out.'}
+  - {type: paragraph, text: 4. The account is safe while the treasurer reads no code out.}
   steps:
   - do:
     - {type: paragraph, text: 'List what the bank asks for: a password and a texted code.'}
     why: Each one has to be traced on its own.
   - do:
-    - {type: paragraph, text: 'Trace the password. It was typed into the copied page.'}
+    - {type: paragraph, text: Trace the password. It was typed into the copied page.}
     why: Whoever runs the page now has it.
   - do:
-    - {type: paragraph, text: 'Trace the code. An app that reads incoming texts sees it as it arrives.'}
+    - {type: paragraph, text: Trace the code. An app that reads incoming texts sees it as it arrives.}
     why: The treasurer does not have to say or type anything for it to leak, so choices 1 and 4 fail.
   - do:
-    - {type: paragraph, text: 'Ask how long this lasts.'}
+    - {type: paragraph, text: Ask how long this lasts.}
     why: Later codes come to the same phone and are read the same way, so choice 3 is wrong.
   answer:
-  - {type: paragraph, text: '2. The attacker has both. Call the bank from another phone, remove the app, and set a new password from a device that was not involved.'}
+  - {type: paragraph, text: '2. The attacker has both. Call the bank from another phone, remove the app,
+      and set a new password from a device that was not involved.'}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'At 11:50 two market sellers get the same text: “Your stall goes to someone else at noon unless you send your date of birth.” One paid the stall fee yesterday and does nothing. The other is two weeks late with the fee and replies within a minute.'}
+  - {type: paragraph, text: 'At 11:50 two market sellers get the same text: “Your stall goes to someone
+      else at noon unless you send your date of birth.” One paid the stall fee yesterday and does nothing.
+      The other is two weeks late with the fee and replies within a minute.'}
   - {type: paragraph, text: 'What best accounts for the difference?'}
-  - {type: paragraph, text: '1. The seller who replied was given less time than the other.'}
-  - {type: paragraph, text: '2. The seller who replied could believe the threat, so fear took over.'}
-  - {type: paragraph, text: '3. The seller who paid was asked for something more private.'}
-  - {type: paragraph, text: '4. The seller who paid had no reason to care about the stall.'}
+  - {type: paragraph, text: 1. The seller who replied was given less time than the other.}
+  - {type: paragraph, text: 2. The seller who paid was asked for something more private.}
+  - {type: paragraph, text: 3. The seller who paid had no reason to care about the stall.}
+  - {type: paragraph, text: '4. The seller who replied could believe the threat, so fear took over.'}
   steps:
   - do:
     - {type: paragraph, text: 'Mark both pressures: noon is urgency, and losing the stall is intimidation.'}
     why: Each seller received both.
   - do:
     - {type: paragraph, text: 'List what was the same: the words, the time they arrived and the request.'}
-    why: What is the same for two people cannot by itself explain why they acted differently. That rules out 1 and 3.
+    why: What is the same for two people cannot by itself explain why they acted differently. That rules
+      out 1 and 2.
   - do:
     - {type: paragraph, text: 'Find what differed: one seller owes money.'}
-    why: A threat to the stall is easy to believe for someone who is late, and people hurry to head off a loss that looks likely.
+    why: A threat to the stall is easy to believe for someone who is late, and people hurry to head off
+      a loss that looks likely.
   - do:
-    - {type: paragraph, text: 'Test choice 4 against the facts.'}
+    - {type: paragraph, text: Test choice 3 against the facts.}
     why: The seller who paid still wants the stall. Having paid is why the threat looked empty.
   answer:
-  - {type: paragraph, text: '2. The seller who replied could believe the threat, so fear took over.'}
+  - {type: paragraph, text: '4. The seller who replied could believe the threat, so fear took over.'}
 traps:
 - {id: pressure-mixed, wrong: 'Taking one kind of pressure for another, such as calling a deadline a threat.', right: A threat says what will be done to you. Urgency cuts the time to check. A friendly question uses neither.}
 - {id: password-only, wrong: Thinking a password is the one thing that lets an attacker in or keeps them out., right: 'Codes, recovery answers and open sessions matter too. Ask what each account accepts.'}

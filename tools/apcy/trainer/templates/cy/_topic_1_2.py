@@ -219,7 +219,7 @@ def _s36(q) -> str:
 def _s40(q) -> str:
     """How many passwords are the leaked one, give or take a case, a digit or an added symbol."""
     leaked = re.search(r"The password (\S+) has turned up", _text(q))[1]
-    allowed = re.search(r"that one, or that one with (.*?) changed", _text(q))[1]
+    allowed = re.search(r"that one, or that one with (.*?)\.", _text(q))[1]
 
     def related(password):
         if password == leaked:

@@ -490,7 +490,6 @@ items:
       content:
       - {type: paragraph, text: Revenge}
       feedback: No wrong done to the writers themselves is mentioned.
-      trap: one-clue
     - id: d
       correct: false
       content:
@@ -526,7 +525,6 @@ items:
       content:
       - {type: paragraph, text: Weakness 1}
       feedback: The maker has announced it, so it is known. It is only unpatched here.
-      trap: one-clue
     - id: b
       correct: false
       content:
@@ -559,9 +557,9 @@ items:
   - type: table
     columns: [Intruder, What the record shows]
     rows:
-    - [K, a bought kit; bookings down for three days]
-    - [L, paid a seller to build a tool to order]
-    - [M, edited a free tool to slip past a block]
+    - [K, a bought kit; bookings down 3 days]
+    - [L, edited a free tool to slip past a block]
+    - [M, paid a seller to build a tool to order]
     - [N, 'a free tool, unchanged, on 40 websites']
   stem:
   - {type: paragraph, text: 'Which intruder has shown the highest skill?'}
@@ -576,22 +574,20 @@ items:
       feedback: A bought kit can do great harm in unskilled hands.
       trap: one-clue
     - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: L}
-      feedback: The tool is new, but the seller made it. L only paid.
-      trap: one-clue
-    - id: c
       correct: true
       content:
+      - {type: paragraph, text: L}
+      feedback: Changing a tool to get past a defense is L’s own work.
+    - id: c
+      correct: false
+      content:
       - {type: paragraph, text: M}
-      feedback: Changing a tool to get past a defense is M’s own work.
+      feedback: The tool is new, but the seller made it. M only paid.
     - id: d
       correct: false
       content:
       - {type: paragraph, text: N}
       feedback: Reaching many sites with an unchanged tool shows effort, not skill.
-      trap: one-clue
   explanation:
   - {type: paragraph, text: 'Skill is judged by what an adversary can do with tools, above all whether
       they make or change them. Great damage, a tool made to order and a wide spread of targets can all
@@ -600,8 +596,8 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s15
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.3.A]
     code: 3.D
@@ -641,7 +637,6 @@ items:
       content:
       - {type: paragraph, text: Item 4}
       feedback: Watching the hours is planning, which people of either group do.
-      trap: one-clue
   explanation:
   - {type: paragraph, text: 'One purchase says little, since skilled people buy tools too. Being stuck
       until a seller changes the tool shows that the intruder depends on others to make and adapt it.'}
@@ -667,7 +662,8 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The later program shows high skill, whatever tool they began with'}
+      - {type: paragraph, text: 'The label, since the intruder went on to write a program for an unrecorded
+          flaw'}
       feedback: Finding an unrecorded flaw and writing for it is what a high-skilled adversary does.
     - id: b
       correct: false
@@ -680,7 +676,6 @@ items:
       content:
       - {type: paragraph, text: 'The label, since a free tool costs nothing and low skill means buying'}
       feedback: Price is not the test. What counts is whether the person can make or change tools.
-      trap: one-clue
     - id: d
       correct: false
       content:
@@ -693,8 +688,8 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s17
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.3.A]
     code: 1.A
@@ -724,7 +719,6 @@ items:
       content:
       - {type: paragraph, text: Beliefs}
       feedback: The writer says they do not care what the lab does.
-      trap: one-clue
     - id: d
       correct: false
       content:
@@ -779,8 +773,8 @@ items:
     lo: [1.3.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: A clinic has just installed every published fix for its booking system and
-      will keep doing so as fixes appear.}
+  - {type: paragraph, text: 'A clinic has just installed every published fix for its booking system, including
+      one published last month, and will keep doing so as fixes appear.'}
   stem:
   - {type: paragraph, text: 'Which adversary can still be expected to find a way into it through a flaw?'}
   answer:
@@ -797,18 +791,17 @@ items:
       content:
       - {type: paragraph, text: A former worker with a grudge and a kit bought this week}
       feedback: A grudge adds effort, not skill, and the kit aims at recorded flaws.
-      trap: one-clue
     - id: c
       correct: false
       content:
       - {type: paragraph, text: A thief after money who runs the newest kit on sale}
       feedback: A new kit still targets recorded flaws, which the clinic has fixed.
-      trap: one-clue
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A large group with a cause, each member running a bought tool'}
-      feedback: Numbers do not turn a recorded flaw into an unrecorded one.
+      - {type: paragraph, text: A skilled writer of tools who aims at a flaw published last month}
+      feedback: Writing a tool takes skill, but that flaw has a published fix, and the clinic has installed
+        it.
   explanation:
   - {type: paragraph, text: 'Installing fixes closes what is known. A high-skilled adversary can find
       a flaw that has no fix yet, while bought tools work on flaws that are already recorded.'}
@@ -816,17 +809,18 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s20
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.3.C]
     code: 2.A
   passage:
   - {type: paragraph, text: 'A bakery’s office tablet sends supplier orders to an old site over http,
-      across the bakery’s own Wi-Fi. The Wi-Fi has no password and no encryption, and it reaches the flats
-      next door.'}
+      across the bakery’s own Wi-Fi. The Wi-Fi is encrypted, but its password is printed on each sales
+      receipt, and the signal reaches the flats next door. On this network, whoever has the password can
+      read what others send.'}
   stem:
-  - {type: paragraph, text: 'Which change stops a neighbor from reading the orders over the air?'}
+  - {type: paragraph, text: 'Which change does most to stop a neighbor reading the orders over the air?'}
   answer:
     kind: choice
     order: shuffle
@@ -834,29 +828,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Turn on Wi-Fi encryption, with a password that the staff hold'}
-      feedback: The link is then protected from people who lack the password.
+      - {type: paragraph, text: Change the password and stop printing it}
+      feedback: Neighbors who hold the old password lose their way in.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Give the network a name that does not mention the bakery}
-      feedback: A new name leaves the traffic as readable as before.
-      trap: one-sign
+      - {type: paragraph, text: Switch on encryption for the Wi-Fi}
+      feedback: It is on already. The fault is who has the password.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Move the access point to the middle of the shop, off the wall'}
-      feedback: It may still reach next door, and what it carries stays readable.
-      trap: one-sign
+      - {type: paragraph, text: Rename the network and keep the password}
+      feedback: A neighbor who holds the password can join under the new name.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Clear the tablet’s browsing history at closing time each day}
-      feedback: That tidies the tablet. The orders have already crossed the air.
-      trap: hides-everything
+      - {type: paragraph, text: Move the access point away from the shared wall}
+      feedback: The signal may still reach next door, where the password is known.
   explanation:
-  - {type: paragraph, text: 'On Wi-Fi with no encryption the link itself gives no privacy, and the old
-      site adds none. Encrypting the Wi-Fi protects that link, though not the rest of the way.'}
+  - {type: paragraph, text: 'Encryption keeps out people who lack the password. Once the password is handed
+      to each customer, it keeps out nobody who kept a receipt.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s21
@@ -892,7 +883,6 @@ items:
       content:
       - {type: paragraph, text: Rule 2}
       feedback: The kit was replaced by buying another. The intruder altered nothing.
-      trap: one-clue
     - id: c
       correct: true
       content:
@@ -935,21 +925,18 @@ items:
       content:
       - {type: paragraph, text: 'Both are shown: the florist had a zero day, and using one takes skill'}
       feedback: The flaw has been published, so it is not a zero day.
-      trap: one-clue
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'A zero day is shown, since the florist had not fixed the flaw, but not
           high skill'}
       feedback: The term turns on whether the flaw is recorded, not on one owner’s updates.
-      trap: one-clue
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'High skill is shown, since the flaw is old and hard to use, but not a
           zero day'}
       feedback: Nothing says that it is hard to use, and the intruder used a tool sold ready-made.
-      trap: one-clue
   explanation:
   - {type: paragraph, text: 'A zero day is a flaw nobody has recorded. A flaw with a published fix is
       known, however new it may seem to the person it hurts.'}
@@ -963,8 +950,9 @@ items:
     lo: [1.3.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A week after a restaurant let a cook go, the cook’s old login wiped the booking
-      list. Investigators recover four messages that the cook sent.'}
+  - {type: paragraph, text: 'A week after a restaurant banned a customer for shouting at the staff, someone
+      wiped the booking list through a login left open on the host’s tablet. Investigators recover four
+      messages that the customer sent.'}
   stem:
   - {type: paragraph, text: 'Which message best shows that the motive was revenge?'}
   answer:
@@ -974,15 +962,15 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'To the owner, on the last day: “You will be sorry you treated me like
-          this.”'}
-      feedback: It ties the harm to a wrong that the cook feels was done to them.
+      - {type: paragraph, text: 'To the manager, on the night of the ban: “You will be sorry you threw
+          me out like that.”'}
+      feedback: It ties the harm to a wrong that the customer feels was done to them.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'To a friend, that Friday: “Eighty tables booked tonight. Watch what happens.”'}
-      feedback: It shows that the cook meant harm and picked the night. It gives no reason.
-      trap: one-clue
+      - {type: paragraph, text: 'To a friend, that Friday: “Eighty tables booked there tonight. Watch
+          what happens.”'}
+      feedback: It shows that the customer meant harm and picked the night. It gives no reason.
     - id: c
       correct: false
       content:
@@ -994,7 +982,6 @@ items:
       - {type: paragraph, text: 'To a friend, afterwards: “Everyone in town is talking about it, and about
           me.”'}
       feedback: That points to a wish to be noticed.
-      trap: one-clue
   explanation:
   - {type: paragraph, text: 'Revenge aims to repay a wrong. Evidence for it ties the act to a grievance,
       not merely to a chance to do harm or to a gain.'}
@@ -1033,13 +1020,11 @@ items:
       content:
       - {type: paragraph, text: 'Bench, alley, bus stop, café'}
       feedback: That is the order of distance. The bench is nearest but its signal is the weakest.
-      trap: one-sign
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Bench, bus stop, café, alley'}
       feedback: That runs from the weakest reading to the strongest as if -71 were best.
-      trap: one-sign
     - id: d
       correct: false
       content:
@@ -1070,7 +1055,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Leave both running: number 72 is the one the installer added'}
+      - {type: paragraph, text: 'Leave both running, since the installer added number 72'}
       feedback: Both numbers are accounted for.
     - id: b
       correct: false
@@ -1083,7 +1068,6 @@ items:
       content:
       - {type: paragraph, text: Give number 72 a new name so customers can tell the two apart}
       feedback: One name on both lets devices move between the rooms. Nothing needs telling apart.
-      trap: one-sign
     - id: d
       correct: false
       content:
@@ -1096,16 +1080,16 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s26
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.3.B]
     code: 3.D
   passage:
   - {type: paragraph, text: 'A shop’s only access point is number 31. At 14:00 strong radio noise swamped
       its channel and every phone and tablet lost the shop’s network, while the cabled register stayed
-      online. A few seconds later the phones joined a network with the shop’s name, sent by number 88
-      from a van outside.'}
+      online. A few seconds later the phones joined a network with the shop’s name, sent on another channel
+      by number 88 from a van outside.'}
   stem:
   - {type: paragraph, text: 'Which attacks do these facts show?'}
   answer:
@@ -1117,13 +1101,11 @@ items:
       content:
       - {type: paragraph, text: Jamming alone}
       feedback: It explains the loss at 14:00, not the new network from number 88.
-      trap: one-sign
     - id: b
       correct: false
       content:
       - {type: paragraph, text: An evil twin alone}
       feedback: A copy network does not by itself make every device drop the real one.
-      trap: one-sign
     - id: c
       correct: true
       content:
@@ -1141,37 +1123,41 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s27
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.3.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A café’s own access points are hardware numbers 71 and 72, both named Mossgate-Cafe.
-      A regular customer’s phone keeps this record:'}
+  - {type: paragraph, text: 'A café’s own access point is hardware number 71, named Mossgate-Cafe. The
+      operator of an evil twin can read what passes through it unencrypted. Sites marked http are unencrypted.
+      A customer’s phone keeps this record:'}
   - type: log
     rows:
-    - {n: 1, text: '08:02 joined Mossgate-Cafe 71'}
-    - {n: 2, text: '08:40 joined Mossgate-Cafe 72'}
-    - {n: 3, text: '09:05 joined Pellwick-Free 05'}
-    - {n: 4, text: '09:31 joined Mossgate-Cafe 93'}
-    - {n: 5, text: '09:55 joined Mossgate-Cafe 71'}
+    - {n: 1, text: '09:20 joined Mossgate-Cafe 71'}
+    - {n: 2, text: '09:24 http://pellwick.test form'}
+    - {n: 3, text: '09:31 joined Mossgate-Cafe 93'}
+    - {n: 4, text: '09:33 https://mossgate.test sign-in'}
+    - {n: 5, text: '09:36 http://quillferry.test form'}
+    - {n: 6, text: '09:55 joined Mossgate-Cafe 71'}
+    - {n: 7, text: '09:57 http://pellwick.test form'}
   stem:
-  - {type: paragraph, text: 'At which row number did the phone join a likely evil twin?'}
+  - {type: paragraph, text: 'At which row number did the phone send something that the likely evil twin’s
+      operator could read?'}
   answer:
     kind: numeric
-    accept: ['4']
+    accept: ['5']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '2', feedback: Number 72 is one of the café’s own.}
-    - {value: '3', feedback: 'Pellwick-Free has its own name, so it is not posing as the café.'}
-    - {value: '1', feedback: Number 71 is one of the café’s own.}
-    - {value: '5', feedback: The phone is back on number 71 there.}
+    - {value: '4', feedback: 'The phone was on the twin, but https encrypts what is sent.'}
+    - {value: '2', feedback: That form went through the café’s own access point.}
+    - {value: '7', feedback: The phone was back on number 71 by then.}
+    - {value: '3', feedback: Joining the network sends nothing typed.}
   explanation:
-  - {type: paragraph, text: Compare both the name and the hardware. A copy bears the right name and comes
-      from equipment that the owner did not install.}
+  - {type: paragraph, text: 'Two things have to be true of a row: the phone was on hardware the café does
+      not own, and what it sent was not encrypted.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_3:s27'}
 - id: cy-1-3-s28
@@ -1184,7 +1170,8 @@ items:
   passage:
   - {type: paragraph, text: 'A stall market takes card payments on tablets over its own Wi-Fi. This afternoon
       the tablets keep losing the network and cannot take payments. A copy of the market’s network, seen
-      this morning, has not shown in a scan since. Someone across the road is listing networks.'}
+      this morning, has not shown in a scan since. Someone across the road is listing networks. The manager
+      deals first with whatever is doing harm now.'}
   stem:
   - {type: paragraph, text: 'Which should the manager deal with first, and why?'}
   answer:
@@ -1201,19 +1188,16 @@ items:
       content:
       - {type: paragraph, text: 'The copy network: it collects passwords, which is lasting harm'}
       feedback: That would come first if it were running. It has not been seen since the morning.
-      trap: one-sign
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The person across the road: listing networks comes before any attack'}
       feedback: Listing takes nothing by itself, while payments are failing now.
-      trap: one-sign
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The lost Wi-Fi: it is letting someone take the card numbers'}
-      feedback: Losing the network stops traffic. It does not hand over card numbers.
-      trap: one-sign
+      - {type: paragraph, text: 'The copy network: it is still collecting the tablets’ card numbers'}
+      feedback: It has not shown in a scan since the morning.
   explanation:
   - {type: paragraph, text: 'Put first what is doing harm now. A copy network matters and belongs in the
       report, but one that has gone collects nothing this afternoon, while the loss of Wi-Fi is stopping
@@ -1235,8 +1219,8 @@ items:
     items: ['A network with our name that we did not install: warn members at the door.', 'Wireless devices
         failing together while cabled ones work: look for a source of noise.', 'Someone outside recording
         our signal: note the time and place.', 'Anything else: log an equipment fault.']
-  - {type: paragraph, text: 'One old tablet keeps dropping Wi-Fi at the far end of the pool hall. Other
-      devices stay connected there, and the usual two networks show in the scan.'}
+  - {type: paragraph, text: 'One tablet, knocked off a bench last week, keeps losing Wi-Fi in each room.
+      Other devices stay connected beside it, and the usual two networks show in the scan.'}
   stem:
   - {type: paragraph, text: 'Which line is followed?'}
   answer:
@@ -1300,13 +1284,11 @@ items:
       content:
       - {type: paragraph, text: Read the card numbers that the register sends}
       feedback: Jamming blocks signals. It does not read them.
-      trap: one-sign
     - id: d
       correct: false
       content:
       - {type: paragraph, text: Send the tablets’ orders to a kitchen of its own}
       feedback: That would need a copy network. Jamming floods the radio and carries nothing.
-      trap: one-sign
   explanation:
   - {type: paragraph, text: A cable takes one device out of reach of radio noise. Whatever still depends
       on the radio can still be blocked.}
@@ -1359,8 +1341,8 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s32
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.3.B]
     code: 3.D
@@ -1377,19 +1359,20 @@ items:
     - [Pellwick-Cafe, '55']
     - [Saltmarrow-Library, '12']
     - [Saltmarrow-Libary, '42']
+    - [Saltmarrow-Library, '43']
   stem:
   - {type: paragraph, text: 'How many likely evil twins does the scan show?'}
   answer:
     kind: numeric
-    accept: ['3']
+    accept: ['4']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '1', feedback: The names with an underscore and a missing letter are close copies too.}
-    - {value: '5', feedback: Numbers 11 and 12 are the library’s own equipment.}
-    - {value: '4', feedback: 'Pellwick-Cafe is a different name, not a copy.'}
-    - {value: '2', feedback: 'Numbers 40, 41 and 42 each fit.'}
+    - {value: '2', feedback: The names with an underscore and a missing letter are close copies too.}
+    - {value: '6', feedback: Numbers 11 and 12 are the library’s own equipment.}
+    - {value: '5', feedback: 'Pellwick-Cafe is a different name, not a copy.'}
+    - {value: '3', feedback: 'Numbers 40, 41, 42 and 43 each fit.'}
   explanation:
   - {type: paragraph, text: Check the hardware first and then the name. Copies may be exact or differ
       by a mark or a letter.}
@@ -1403,7 +1386,8 @@ items:
     lo: [1.3.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: A walker outside a clinic made these notes. The clinic reads a copy afterward.}
+  - {type: paragraph, text: Someone walked through and around a clinic and made these notes. The clinic
+      deals first with whatever a passer-by could use today.}
   - type: table
     columns: [Network, Password asked, Heard from]
     rows:
@@ -1427,19 +1411,16 @@ items:
       content:
       - {type: paragraph, text: 'Records: what it carries is likely to be the most private'}
       feedback: It may be, but it asks for a password and was not heard outside.
-      trap: one-clue
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Guest: it asks for no password, so a visitor can join it'}
       feedback: A person has to be in the waiting room to reach it.
-      trap: one-clue
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Cameras: the walker could pick it up from out in the street'}
       feedback: It reaches the street, but a password is still asked.
-      trap: one-clue
   explanation:
   - {type: paragraph, text: War driving shows where each network can be heard and whether it asks for
       a password. An open network that reaches the street can be joined by someone who never comes in.}
@@ -1475,7 +1456,6 @@ items:
       content:
       - {type: paragraph, text: Event 2}
       feedback: This takes passwords. The network goes on working.
-      trap: one-sign
     - id: c
       correct: false
       content:
@@ -1499,8 +1479,9 @@ items:
     lo: [1.3.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A sign at an aquarium says the guest network is Aquarium-Guest. A visitor’s
-      phone lists two networks with that name, exactly alike.'}
+  - {type: paragraph, text: 'A sign at an aquarium says the guest network is Aquarium-Guest. Standing
+      by the ticket desk, a visitor opens the phone’s Wi-Fi list and finds two networks with that name,
+      exactly alike.'}
   stem:
   - {type: paragraph, text: 'What should the visitor do before joining either one?'}
   answer:
@@ -1521,15 +1502,13 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Join the stronger one, since the aquarium’s own is likely to be nearer'}
-      feedback: A copy can be run from the next bench and show a stronger signal.
-      trap: one-sign
+      - {type: paragraph, text: 'Compare both names with the sign again, one character at a time'}
+      feedback: They are exactly alike, so a second comparison cannot tell them apart.
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Join either one, since each matches the sign character for character'}
       feedback: A matching name does not show who runs the network.
-      trap: one-sign
   explanation:
   - {type: paragraph, text: 'Matching the name is a first check. A copy can bear the same name, so when
       the name shows twice, ask someone who knows what the place runs.'}
@@ -1568,13 +1547,11 @@ items:
       content:
       - {type: paragraph, text: High}
       feedback: HTTPS encrypts the posts, although they are about something private.
-      trap: hides-everything
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Medium}
       feedback: The name of a forum for any subject says nothing about illness.
-      trap: hides-everything
     - id: d
       correct: true
       content:
@@ -1604,18 +1581,19 @@ items:
     - {n: 5, text: '10:09 lookup pellwick.test'}
     - {n: 6, text: '10:20 VPN off'}
     - {n: 7, text: '10:21 lookup thistledown.test'}
+    - {n: 8, text: '10:25 lookup saltmarrow.test'}
   stem:
   - {type: paragraph, text: 'How many of these lookups could someone capturing the Wi-Fi read?'}
   answer:
     kind: numeric
-    accept: ['2']
+    accept: ['3']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '4', feedback: The two lookups made while the VPN was on went inside it.}
-    - {value: '1', feedback: Count the lookup after the VPN was switched off as well as the one before.}
-    - {value: '0', feedback: 'The VPN was on for part of the record, not all of it.'}
+    - {value: '5', feedback: The two lookups made while the VPN was on went inside it.}
+    - {value: '2', feedback: Count the lookup made before the VPN was switched on as well as those after.}
+    - {value: '0', feedback: 'The VPN was on for part of the record, not the whole of it.'}
   explanation:
   - {type: paragraph, text: A VPN protects what goes through it while it is on. Traffic sent before it
       starts or after it stops travels as it did without one.}
@@ -1630,7 +1608,7 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: 'To hide lookups from a library’s Wi-Fi, a visitor sends all traffic through
-      a free VPN run by a company they know nothing about.'}
+      a free VPN run by a company they know nothing about. The sites that the visitor opens use HTTPS.'}
   stem:
   - {type: paragraph, text: 'What does the visitor give up in exchange?'}
   answer:
@@ -1647,13 +1625,11 @@ items:
       content:
       - {type: paragraph, text: The library’s staff can now read the pages sent over HTTPS}
       feedback: The VPN hides more from the library, not less.
-      trap: hides-everything
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Sites that use HTTPS will now arrive at the library unencrypted}
       feedback: HTTPS goes on working inside the VPN.
-      trap: hides-everything
     - id: d
       correct: false
       content:
@@ -1705,9 +1681,9 @@ items:
     lo: [1.3.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'At a gym, a member turns on a VPN that they trust, then scans a code on a
-      poster. It opens mossgate.test, which is the gym’s true sign-in address and uses HTTPS, and the
-      member types their password.'}
+  - {type: paragraph, text: 'At a gym, a member turns on a VPN that they trust. It carries all of the
+      phone’s traffic, lookups included. The member then scans a code on a poster. It opens mossgate.test,
+      which is the gym’s true sign-in address and uses HTTPS, and the member types their password.'}
   stem:
   - {type: paragraph, text: 'What can whoever runs the gym’s Wi-Fi learn from this?'}
   answer:
@@ -1724,19 +1700,16 @@ items:
       content:
       - {type: paragraph, text: 'The password, since the page was reached by scanning a poster'}
       feedback: The code led to the gym’s true address. Scanning it did not expose what was typed.
-      trap: one-sign
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The password, since the gym’s own Wi-Fi carried it to the site'}
       feedback: The Wi-Fi carried it encrypted by the VPN.
-      trap: hides-everything
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'The name mossgate.test, from the lookup that the phone sent'}
       feedback: The lookup travelled inside the VPN.
-      trap: hides-everything
   explanation:
   - {type: paragraph, text: 'A poster code is worth checking because it can lead anywhere. Once it has
       led to the true address, the VPN and HTTPS together leave the local network very little to see.'}
@@ -1761,26 +1734,24 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'This visit would give away little, so using the network is a fair choice'}
+      - {type: paragraph, text: 'The friend is wrong, since this visit would give away little'}
       feedback: The page is encrypted and the site’s name tells nothing private.
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'The friend is right, since others on the network can read HTTPS pages'}
       feedback: HTTPS keeps the page from others on the network.
-      trap: hides-everything
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The friend is wrong, since a public site’s lookup cannot be seen'}
-      feedback: The lookup can be seen. It just says little.
-      trap: hides-everything
+      - {type: paragraph, text: 'The friend is wrong, since HTTPS hides which company was looked up too'}
+      feedback: The lookup can still show the site’s name. That is little, but it is not hidden.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The friend is right, since the station can then read the traveler’s files'}
-      feedback: Loading a web page does not open the files on a phone.
-      trap: one-sign
+      - {type: paragraph, text: 'The friend is wrong, since one device cannot be picked out in a busy
+          station'}
+      feedback: A crowd does not stop a listener from sorting traffic by device.
   explanation:
   - {type: paragraph, text: Whether to use open Wi-Fi depends on what could be exposed. Here a listener
       would learn that someone in a station looked up a rail company.}
@@ -1812,22 +1783,20 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A copy network can refuse to let the VPN start, so the guest has no internet'}
-      feedback: That would stop the guest, which they would notice. The sign-in page takes what they type
-        before then.
-      trap: one-sign
+      - {type: paragraph, text: 'A VPN protects the sign-in page too, so long as the network is the hotel’s
+          own'}
+      feedback: The page is filled in before the VPN starts, on any network.
+      trap: hides-everything
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'A VPN shows the guest’s lookups to the hotel, whichever network is joined'}
       feedback: Once running, the VPN hides lookups from the local network.
-      trap: hides-everything
     - id: d
       correct: false
       content:
       - {type: paragraph, text: A copy network can read the HTTPS pages that are sent through the VPN}
       feedback: Running the network does not open traffic inside the VPN.
-      trap: hides-everything
   explanation:
   - {type: paragraph, text: A VPN protects traffic once it is running. What is typed into a network’s
       own page before that goes to whoever set up the network.}
@@ -1842,7 +1811,8 @@ items:
     code: 3.D
   passage:
   - {type: paragraph, text: 'A listener on an open network records that one phone sent an unencrypted
-      lookup for brackenshore.test, a debt advice service that uses HTTPS.'}
+      lookup for brackenshore.test, a debt advice service that uses HTTPS. The listener records nothing
+      else from that phone.'}
   stem:
   - {type: paragraph, text: 'Which statement do the records support?'}
   answer:
@@ -1859,19 +1829,16 @@ items:
       content:
       - {type: paragraph, text: The phone’s owner is in debt and wants advice about it}
       feedback: A lookup does not say why. The owner may be helping a friend or writing a report.
-      trap: one-sign
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The phone’s owner read the service’s opening page}
-      feedback: A lookup asks for an address. Nothing here shows that a page then loaded.
-      trap: one-sign
+      - {type: paragraph, text: 'The phone asked for an address, but the records do not show which site’s'}
+      feedback: The lookup was unencrypted, so the name brackenshore.test is in the records.
     - id: d
       correct: false
       content:
       - {type: paragraph, text: The listener can see which pages of the service were read}
       feedback: HTTPS hides the pages.
-      trap: hides-everything
   explanation:
   - {type: paragraph, text: 'A lookup shows which site a device asked for. It does not show who held the
       device, why they asked, or what they did there.'}
@@ -1904,19 +1871,16 @@ items:
       content:
       - {type: paragraph, text: It was turned on after the guest had already joined the Wi-Fi}
       feedback: Turned on before the page was opened, it covered the trip.
-      trap: one-sign
     - id: c
       correct: false
       content:
       - {type: paragraph, text: It stops encrypting once a page brings HTTPS of its own}
       feedback: The two work together. Neither one switches the other off.
-      trap: hides-everything
     - id: d
       correct: false
       content:
       - {type: paragraph, text: It lets the hotel read what is typed into a copied page}
       feedback: The hotel sees encrypted traffic, whatever page is at the far end.
-      trap: hides-everything
   explanation:
   - {type: paragraph, text: 'A VPN and HTTPS protect information on its way. They do not show that the
       site at the other end is the one you meant, so check the address before typing.'}
@@ -1924,8 +1888,8 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s45
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo: [1.3.C]
     code: 2.B
