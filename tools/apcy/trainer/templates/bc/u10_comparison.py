@@ -518,7 +518,7 @@ def _which_angle(rng: Random) -> Draft:
     )
 
 
-FACTORS = ("log-top", "log-under", "arctan", "exp", "own")
+FACTORS = ("log-top", "log-under", "arctan", "exp", "cosine")
 
 
 # The same digits on both sides, so that no sort of exponent stands apart by how it is written.
@@ -530,11 +530,12 @@ def _factor_term(rng: Random, shape: str, converges: bool) -> str:
     """A term with a factor or an addend that does not change, or barely changes, the verdict."""
     c = rng.randint(1, 9)
     q = Fraction(rng.choice(ABOVE if converges else BELOW))
-    if shape == "own":
-        # n^(1/n) tends to 1, so the power beside it is what counts. At 1 it looks like enough.
+    if shape == "cosine":
+        # cos(1/n) tends to 1, not to 0, so the power below is what counts.
         if not converges and rng.random() < 0.5:
             q = Fraction(1)
-        return frac(str(c), rf"n^{{{mathwrite.number(q)} + \frac{{1}}{{n}}}}")
+        wave = r"\cos\left(\frac{1}{n}\right)"
+        return frac(wave if c == 1 else rf"{c} {wave}", n_to(q))
     if shape == "log-top":
         return frac(r"\ln n", f"{n_to(q)} + {c}")
     if shape == "log-under":
@@ -566,8 +567,8 @@ def _which_factor(rng: Random) -> Draft:
         answer=Choices(tuple(options)),
         explanation=[
             paragraph(
-                r"\(\arctan n\) and \(e^{c/n}\) tend to fixed positive numbers, \(n^{1/n}\) "
-                r"tends to 1, and \(\ln n\) grows more slowly than any power of n."
+                r"\(\arctan n\), \(e^{c/n}\) and \(\cos(1/n)\) tend to fixed positive numbers, "
+                r"and \(\ln n\) grows more slowly than any power of n."
             )
         ],
         identity=question + "".join(sorted(bodies)),

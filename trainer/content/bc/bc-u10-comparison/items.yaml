@@ -58,7 +58,7 @@ items:
       - type: paragraph
         text: 'II. \(\sum_{n=1}^{\infty} \left(1 - \cos\left(\dfrac{1}{n}\right)\right)\)'
       - type: paragraph
-        text: 'III. \(\sum_{n=1}^{\infty} \dfrac{1}{n^{1 + \frac{1}{n}}}\)'
+        text: 'III. \(\sum_{n=1}^{\infty} \left(e^{\frac{1}{n}} - 1\right)\)'
     answer:
       kind: choice
       order: shuffle
@@ -71,7 +71,7 @@ items:
           correct: false
           trap: wrong-compare
           content: [{type: paragraph, text: 'II and III only'}]
-          feedback: 'In III the exponent is above 1 but goes to 1: \(n^{1/n} \to 1\), so the term over \(\dfrac{1}{n}\) goes to 1 and it diverges.'
+          feedback: '\(e^{u} - 1\) behaves like \(u\), so III behaves like the harmonic series and diverges.'
         - id: c
           correct: false
           trap: wrong-compare
@@ -84,7 +84,7 @@ items:
           feedback: 'Terms that go to 0 are not enough. I and III behave like \(\dfrac{1}{n}\).'
     explanation:
       - type: paragraph
-        text: 'Use limit comparison. \(\sin\left(\dfrac{1}{n}\right)\) over \(\dfrac{1}{n}\) goes to 1. \(1 - \cos\left(\dfrac{1}{n}\right)\) over \(\dfrac{1}{n^{2}}\) goes to \(\dfrac{1}{2}\). In III the quotient by \(\dfrac{1}{n}\) is \(n^{-1/n}\), which goes to 1.'
+        text: 'Use limit comparison. \(\sin\left(\dfrac{1}{n}\right)\) over \(\dfrac{1}{n}\) goes to 1. \(1 - \cos\left(\dfrac{1}{n}\right)\) over \(\dfrac{1}{n^{2}}\) goes to \(\dfrac{1}{2}\). \(e^{\frac{1}{n}} - 1\) over \(\dfrac{1}{n}\) goes to 1.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_comparison:s02'}
   - id: bc-u10-comparison-s03
