@@ -610,3 +610,756 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-1-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A ferry terminal is listing its computers by the job each one does:'
+  - type: list
+    style: ordered
+    items:
+    - Stand-up screen that shows sailing times and does nothing else
+    - Office desktop used for accounts, drawings and email
+    - Chip inside the ticket gate that swings its arm
+    - Rack computer that hands the desks their IP addresses
+  stem:
+  - type: paragraph
+    text: Which is an information appliance?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Machine 1
+      feedback: It is built around one information task, showing the times.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Machine 2
+      feedback: It serves a person’s varied work, so it is a personal computer.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Machine 3
+      feedback: A chip that runs part of a larger machine is an embedded computer.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Machine 4
+      feedback: It answers requests from other computers, which makes it a server.
+  explanation:
+  - type: paragraph
+    text: An information appliance is devoted to a narrow information task. The others are a personal
+      computer, an embedded computer and a server.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A bike shop wants to switch off an old PC to save power. No other machine at the shop hands
+      out addresses. The old PC reports:'
+  - type: code
+    text: 'service   state
+
+      dhcp      running
+
+      dns       not installed
+
+      ftp       not installed'
+  stem:
+  - type: paragraph
+    text: What stops working once it is off?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Site names stop being turned into IP addresses
+      feedback: DNS turns names into addresses, and it is not installed on this PC.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Laptops that join or restart get no IP address
+      feedback: DHCP hands out the settings, and this PC is the one machine that does it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff can no longer send files to the shop’s server
+      feedback: Moving files would be FTP, which is not installed on it.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing yet, as the router hands out the addresses
+      feedback: The passage says no other machine hands out addresses.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Read which service is running. DHCP gives computers their settings, so its loss shows when a
+      computer next asks for them.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: At a museum, a visitor’s laptop opens the staff page when the visitor types 10.64.2.10, the
+      address of nas-64. Typing the name nas-64 gets an error saying the name was not found. Other pages
+      kept there open by address too.
+  stem:
+  - type: paragraph
+    text: Which check comes next?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the DHCP service gave the laptop an IP address
+      feedback: The laptop reaches pages by address, so it has an address of its own.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the web service on nas-64 has stopped running
+      feedback: Its pages open when the address is typed, so the service is running.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether a firewall on nas-64 is blocking the laptop
+      feedback: Traffic from the laptop already gets through when it uses the address.
+      trap: half-route
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Whether the DNS service answers for the name nas-64
+      feedback: The address works and the name does not, which leaves the step that turns one into the
+        other.
+  explanation:
+  - type: paragraph
+    text: Name in, address out is the job of DNS. Everything that works by address has been ruled out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A garden center’s storage computer, nas-64, records what it does:'
+  - type: log
+    rows:
+    - n: 1
+      text: 02:00 asks patch-server for updates
+    - n: 2
+      text: 02:01 gets 3 updates back
+    - n: 3
+      text: 09:00 pos-07 asks to store sales.csv
+    - n: 4
+      text: 09:00 saves sales.csv from pos-07
+  stem:
+  - type: paragraph
+    text: With which computer was nas-64 the client?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07, since the sales file traveled to nas-64
+      feedback: pos-07 made the request and nas-64 met it, so nas-64 was the server.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: patch-server, since nas-64 asked it for updates
+      feedback: nas-64 made the request there, which is what a client does.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both, since files reached nas-64 from each of them
+      feedback: The way the data moved does not decide the role. Who asked does.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither, since a storage computer acts as a server
+      feedback: A role belongs to an exchange. In line 1 this storage computer is the one asking.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: The client is the side that makes the request. A computer can serve one machine and be a client
+      of another on the same day.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A brewery lists four units that have a computer inside:'
+  - type: table
+    columns:
+    - Unit
+    - What it is
+    - Network
+    rows:
+    - - '1'
+      - chip that runs a tank valve
+      - none
+    - - '2'
+      - tablet for browsing recipes
+      - Wi-Fi
+    - - '3'
+      - desk computer for accounts
+      - wired
+    - - '4'
+      - chip that reads tank heat
+      - Wi-Fi
+  stem:
+  - type: paragraph
+    text: Which is an embedded computer that is also part of the Internet of Things?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 1
+      feedback: It is embedded, but with no network it is not an IoT object.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 2
+      feedback: It is networked, but it is a general mobile computer.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 3
+      feedback: It is networked, but it is a personal computer on a desk.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Unit 4
+      feedback: It is built into the tank’s equipment and it reports over Wi-Fi.
+  explanation:
+  - type: paragraph
+    text: 'Two things have to hold: the computer is built into a piece of equipment, and that object communicates
+      over a network.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s15
+- id: cy-4-1-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A surveyor’s office server, dc-64, does several jobs. Part of its morning record:'
+  - type: log
+    rows:
+    - n: 1
+      text: '08:00 oajayi asks: fs-records is where?'
+    - n: 2
+      text: 08:01 dpillai copies plan.pdf off it
+    - n: 3
+      text: 08:05 clund’s laptop gets its settings
+    - n: 4
+      text: 08:07 etulloch opens the staff page
+  stem:
+  - type: paragraph
+    text: Which line records DHCP at work?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: Turning a name into an address is the job of DNS.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Moving a copy of a file is a file transfer, such as FTP.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: DHCP supplies settings to a computer that asks for them.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: Serving a page is the job of a web service.
+  explanation:
+  - type: paragraph
+    text: 'Match each line to what was asked for: an address for a name, a file, settings, a page.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A courier is sorting its equipment and notes how each of four computers is used:'
+  - type: table
+    columns:
+    - Unit
+    - Used as
+    rows:
+    - - '1'
+      - tower under the dispatch desk
+    - - '2'
+      - scanner held to read parcels
+    - - '3'
+      - notebook taken home each night
+    - - '4'
+      - label printer fixed to a bench
+  stem:
+  - type: paragraph
+    text: Which is a mobile computer without being a handheld one?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 1
+      feedback: A tower stays under the desk, so it is not mobile.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 2
+      feedback: It travels, and it is also held in the hand.
+      trap: one-clue
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Unit 3
+      feedback: It travels with its user and is too large to work in one hand.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 4
+      feedback: It is fixed in place, so it does not travel with a user.
+  explanation:
+  - type: paragraph
+    text: A mobile computer goes where its user goes. A handheld one also fits in the hand.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A hotel’s asset list counts a computer as embedded when it is built into a larger machine and
+      runs a set job for that machine.
+  - type: list
+    style: ordered
+    items:
+    - Tablet set into a fridge door, used to browse the web
+    - Chip that times the lobby coffee machine
+    - Controller that levels the lift at each floor
+    - Board that switches the boiler’s pump
+  stem:
+  - type: paragraph
+    text: Which entry does not count, although it is built into a machine?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: It sits in the fridge door but runs no part of the fridge.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: It runs the coffee machine’s timing, so it counts.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: It runs a set job inside the lift, so it counts.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: It runs the boiler’s pump, so it counts.
+  explanation:
+  - type: paragraph
+    text: Being mounted in a machine is half the test. The computer also has to do a job for that machine.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A new laptop joins a radio station’s network with no settings yet. Its user wants to edit a
+      jingle kept on fs-records, and types that computer’s IP address, which is printed on a label on
+      the desk.
+  - type: list
+    style: ordered
+    items:
+    - Copy the jingle from fs-records by FTP
+    - Ask DNS for the address of fs-records
+    - Get the laptop its settings from DHCP
+    - Open the copy in the sound editor
+  stem:
+  - type: paragraph
+    text: Which of these steps happen, and in what order?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1, 4
+      feedback: The user types the address, so no name needs looking up.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 1, 4
+      feedback: The laptop starts with no settings, so it needs step 3 first.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 1, 4
+      feedback: Settings first, then the transfer by address, then the editing.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 4
+      feedback: With no address of its own, the laptop cannot begin the transfer.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Each service is used when its job is needed. DHCP sets the laptop up. DNS has nothing to do
+      when the user already types an address.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: At an optician’s, someone keeps learning the new password of the front desk PC. A software scan
+      finds nothing. A small unlisted plug sits between the keyboard cable and the PC, and it stores what
+      passes through it.
+  stem:
+  - type: paragraph
+    text: What is taking the password?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A hardware keylogger fitted in the keyboard line
+      feedback: A device on the cable that stores what is typed records keys without any program.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A software keylogger that the scan has missed
+      feedback: The plug is already storing what passes from the keyboard.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A rootkit hiding its process from the scan
+      feedback: No process is needed. The unlisted plug does the recording.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Fileless spyware held in the computer’s memory
+      feedback: The stored keystrokes are in the plug, outside the computer.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: Keys can be recorded by hardware as well as software, and a software scan does not look at cables.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A nursery installed a free wallpaper program. Its activity log reads:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:59 program installed
+    - n: 2
+      text: 09:00 sets a new wallpaper
+    - n: 3
+      text: 09:02 opens a link to 203.0.113.73
+    - n: 4
+      text: '09:40 .73 sends: turn camera on'
+    - n: 5
+      text: 09:40 camera starts recording
+  stem:
+  - type: paragraph
+    text: Which line first shows that an outsider is giving the program commands?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Setting a wallpaper is what the program offered to do.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: A link is opened, but nothing has yet been sent down it.
+      trap: one-clue
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: An order arrives from the outside address.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 5
+      feedback: This is the result of the order in line 4.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: A trojan with remote control shows it when commands arrive from outside. Opening a link makes
+      that possible, and line 4 shows it happening.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s22
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A bowling alley finds this script copied to three computers. Each runs it when switched on.
+  - type: code
+    text: "if os == \"OS 11\" and today >= \"May 1\":\n    delete_files()"
+  - type: table
+    columns:
+    - Computer
+    - System
+    - Last switched on
+    rows:
+    - - pos-07
+      - OS 11
+      - May 2
+    - - print-srv
+      - OS 12
+      - May 2
+    - - helpdesk-ws
+      - OS 11
+      - April 29
+  stem:
+  - type: paragraph
+    text: By the end of May 2, on which computers has the script deleted files?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07 and helpdesk-ws
+      feedback: helpdesk-ws last ran it on April 29, before the date was met.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07 and print-srv
+      feedback: print-srv runs OS 12, so the first condition fails there.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The three computers, each of them
+      feedback: Each needs OS 11 and a start on or after May 1.
+      trap: one-clue
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: pos-07 and no other computer
+      feedback: It alone runs OS 11 and has run the script since May 1.
+  explanation:
+  - type: paragraph
+    text: A logic bomb acts when its conditions hold at the moment it runs. Here that takes both the system
+      version and the date.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s22
