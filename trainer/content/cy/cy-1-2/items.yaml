@@ -488,3 +488,543 @@ items:
   - {type: paragraph, text: 'Check each password against the owner’s own facts, including disguised ones. A word that merely resembles a name is not the name.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-1-2-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A marina hired a tester to try guessing at the account avik, which is kept
+      for tests, between 22:00 and 23:00 tonight from the address 10.61.9.40. The harbor master reads
+      the log next morning. Each row shows the time, the account, the result and the source.'}
+  - type: log
+    rows:
+    - {n: 1, text: '22:04:10 avik FAIL 10.61.9.40'}
+    - {n: 2, text: '22:04:12 avik FAIL 10.61.9.40'}
+    - {n: 3, text: '22:04:15 avik FAIL 10.61.9.40'}
+    - {n: 4, text: '22:04:17 avik FAIL 10.61.9.40'}
+    - {n: 5, text: '22:04:20 avik FAIL 10.61.9.40'}
+  stem:
+  - {type: paragraph, text: 'What should the harbor master do about these rows?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Note them against the booking and leave the account as it is}
+      feedback: Account, source and hour match what the tester was booked to do.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Block the source at once, since it is not a marina computer'}
+      feedback: It is the address named in the booking. An address that nobody had booked would be worth
+        blocking.
+      trap: count-alone
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Ask the tester why a second account was being tried}
+      feedback: Each row names avik, the account set aside for the test.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Report an intruder, since five tries came within ten seconds'}
+      feedback: A quick run of failures is what a booked guessing test produces.
+      trap: count-alone
+  explanation:
+  - {type: paragraph, text: 'Signs of guessing are a reason to find out who is trying. Here the account,
+      the source and the hour are the ones that were booked for a test, so the question is already answered.
+      A row that differed in any of the three would need explaining.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Four attacks on the logins of a community radio station:'}
+  - type: list
+    style: ordered
+    items: ['The password a presenter used on a cooking forum, now on a leaked list, is tried on their
+        station account.', A word from a list of the most widely used passwords is tried once on each
+        of 20 accounts., 'Two old studio passwords, Radio05! and Radio06!, were leaked, and Radio07! is
+        tried.', 'A presenter’s cat’s name and birth year, copied from a public page, are tried.']
+  stem:
+  - {type: paragraph, text: 'In which attack is the password tried a stolen one?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Attack 1}
+      feedback: The forum password was in use, was taken and is now tried as it stands.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Attack 2}
+      feedback: A widely used word is a common password. Nobody’s copy of it was taken.
+      trap: surface-match
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Attack 3}
+      feedback: Radio05! and Radio06! were stolen, but Radio07! is a new guess that follows their pattern.
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Attack 4}
+      feedback: The name and year were copied from a page anyone can read, to build a guess.
+      trap: surface-match
+  explanation:
+  - {type: paragraph, text: 'A stolen password is one that was really in use and has been taken. A guess
+      worked out from stolen ones, from facts about a person or from a list of popular words has not itself
+      been taken from anyone.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.A]
+    code: 3.A
+  passage:
+  - {type: paragraph, text: 'A car rental desk’s system is to raise an alarm at the first row that makes
+      three failures from one device within one minute. Each row shows the time, the account, the result
+      and the source.'}
+  - type: log
+    rows:
+    - {n: 1, text: '13:00:05 broux FAIL till-61'}
+    - {n: 2, text: '13:00:40 broux FAIL till-61'}
+    - {n: 3, text: '13:01:30 broux FAIL till-61'}
+    - {n: 4, text: '13:01:35 sflynn FAIL office-ws'}
+    - {n: 5, text: '13:02:10 broux FAIL till-61'}
+    - {n: 6, text: '13:02:15 karai FAIL dock-till'}
+    - {n: 7, text: '13:02:20 broux FAIL till-61'}
+    - {n: 8, text: '13:02:24 broux FAIL till-61'}
+  stem:
+  - {type: paragraph, text: 'At which row number should the alarm first be raised?'}
+  answer:
+    kind: numeric
+    accept: ['7']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', feedback: 'Rows 1 to 3 are all from till-61, but they span 85 seconds.'}
+    - {value: '4', feedback: 'Rows 2 to 4 fall within a minute, but row 4 came from another device.'}
+    - {value: '5', feedback: 'Within a minute of row 5 there are two till-61 failures, rows 3 and 5.'}
+    - {value: '8', feedback: 'Row 8 is a fourth failure in the window. Rows 3, 5 and 7 had already made
+        three.'}
+  explanation:
+  - {type: paragraph, text: 'A rule that counts failures within a window looks back from each new row.
+      Old failures drop out as they age past the window, and failures from another device are counted
+      apart.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s14'}
+- id: cy-1-2-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A school office clerk checks last night’s failures account by account and
+      says “No guessing here: no account failed more than once.” Each row shows the time, the account,
+      the result and the source.'}
+  - type: log
+    rows:
+    - {n: 1, text: '02:12:01 pholt FAIL 10.61.5.9'}
+    - {n: 2, text: '02:12:03 mosei FAIL 10.61.5.9'}
+    - {n: 3, text: '02:12:05 tfarr FAIL 10.61.5.9'}
+    - {n: 4, text: '02:12:07 karai FAIL 10.61.5.9'}
+    - {n: 5, text: '02:12:09 broux FAIL 10.61.5.9'}
+    - {n: 6, text: '02:12:11 avik FAIL 10.61.5.9'}
+  stem:
+  - {type: paragraph, text: 'What has the clerk’s way of counting missed?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'One source working through the accounts, a try at each'}
+      feedback: Six accounts in eleven seconds from one address, in the middle of the night.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A school device repeating a password that it had saved}
+      feedback: A saved password belongs to one account. These six tries are on six accounts.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Staff mistyping as they arrive, each of them a single time'}
+      feedback: The rows are two seconds apart, just after two in the morning, from one address.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A word list being worked through against one owner’s account}
+      feedback: A list run against one owner would show many failures on that one account.
+      trap: surface-match
+  explanation:
+  - {type: paragraph, text: 'Count failures by source as well as by account. One password tried across
+      many accounts leaves a single failure on each, and it shows as a burst when the rows are read together.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.A]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A pottery studio writes a plan to find out whether anyone is guessing its
+      passwords and whether a guess ever gets in:'}
+  - type: list
+    style: ordered
+    items: ['Record each sign-in with its time, account and source.', 'Each night, delete the rows for
+        sign-ins that succeeded.', Flag any account with five failures within a minute., Show the flagged
+        rows to the manager each morning.]
+  stem:
+  - {type: paragraph, text: 'Which step would keep the manager from learning whether a guess got in?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: These details are what the later steps need.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: A guess that works is recorded as a success, and this step throws it away.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: Flagging bursts draws attention to guessing. It removes no record.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: Someone has to read the flags. This step hides nothing.
+  explanation:
+  - {type: paragraph, text: 'Failures show that someone is trying. A success that follows them, or comes
+      from the same source, shows that a try worked, so successful sign-ins have to be kept.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.A]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A bowling alley’s listed staff devices are till-61, office-ws and staff-tab.
+      Its sign-in rules are read from the top, and the first one that fits is applied:'}
+  - type: list
+    style: ordered
+    items: ['Failures from a listed device: take no action.', 'A success from an unlisted device: reset
+        that password.', 'Three or more failures within a minute from an unlisted device: block the device.',
+      'Any other failure: write it in the daybook.']
+  - {type: paragraph, text: 'Each row shows the time, the account, the result and the source.'}
+  - type: log
+    rows:
+    - {n: 1, text: '21:58:02 tfarr FAIL 10.61.3.77'}
+    - {n: 2, text: '21:58:07 tfarr FAIL 10.61.3.77'}
+    - {n: 3, text: '21:58:11 tfarr FAIL 10.61.3.77'}
+    - {n: 4, text: '21:58:19 tfarr FAIL 10.61.3.77'}
+  stem:
+  - {type: paragraph, text: 'Which rule is applied to these rows?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 1}
+      feedback: 10.61.3.77 is not one of the three listed devices.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 2}
+      feedback: The source is unlisted, but the rows hold no success.
+      trap: surface-match
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Rule 3}
+      feedback: Four failures in 17 seconds from a device that is not listed.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 4}
+      feedback: These are failures, but Rule 3 fits them first.
+  explanation:
+  - {type: paragraph, text: 'A rule list is read in order, and each condition is checked as written: which
+      device, failure or success, how many and how fast.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s17'}
+- id: cy-1-2-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: A hotel manager reads four findings from one night.}
+  - type: table
+    columns: [Account, What the record shows]
+    rows:
+    - [porter, '400 failures from 01:00 to 02:00 from one unknown device; none since']
+    - [manager, 'one success at 02:13 from an unknown device; no failures']
+    - [cleaner, 'six failures, then a success, at 06:00 on their own tablet']
+    - [bar, 'one failure an hour, all day, from the bar register']
+  stem:
+  - {type: paragraph, text: 'Which account should be looked into first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'The porter account: hundreds of tries mean an automated tool has picked
+          it out'}
+      feedback: That is a fair reading, but each of the 400 failed. Another account was let in.
+      trap: count-alone
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'The manager account: an unknown device has already been let in'}
+      feedback: A success is access. No failures were needed if the password was already known.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The manager account: so much guessing in the night has found its password'}
+      feedback: The record shows no failures on this account, so nothing was guessed here.
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The cleaner account: a run of failures ended in a success'}
+      feedback: Those came on the cleaner’s own tablet at the start of the day.
+      trap: count-alone
+  explanation:
+  - {type: paragraph, text: 'A burst of failures shows that someone is trying. A success from a device
+      the owner does not know shows that someone may be inside, even with no failures before it, as happens
+      with a password that was already stolen.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.C]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A bakery adds a rule: five wrong passwords lock an account for one hour,
+      whatever device they come from. The owner’s username is printed on each sales receipt.'}
+  stem:
+  - {type: paragraph, text: 'Which new trouble does this rule make possible?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: A stranger can shut the owner out without knowing the password}
+      feedback: Five wrong tries under the name on a receipt are enough, hour after hour.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A guesser can still try a few common passwords in each hour}
+      feedback: 'True, but this is not new: before the rule a guesser could try far more.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A password stolen from another site still works at the first try}
+      feedback: True, but it did before the rule too.
+      trap: long-or-complex
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: An owner who mistypes a password twice is shut out for an hour}
+      feedback: The lock takes five wrong passwords.
+  explanation:
+  - {type: paragraph, text: 'A lockout slows guessing, but it also gives anyone who can name an account
+      a way to shut it. Weigh what a safeguard takes away from the owner as well as from the adversary.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A toy store manager finds these rows. The source is none of the store’s registers.
+      Each row shows the time, the account, the result and the source.'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:12:03 ribarra FAIL 10.61.4.88'}
+    - {n: 2, text: '09:12:06 ribarra FAIL 10.61.4.88'}
+    - {n: 3, text: '09:12:09 ribarra FAIL 10.61.4.88'}
+    - {n: 4, text: '09:12:15 ribarra OK 10.61.4.88'}
+  stem:
+  - {type: paragraph, text: 'What should the manager find out first?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Whether the source is a device that ribarra has and used then}
+      feedback: If it is, these are likely slips. If it is not, someone else is in the account.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Whether a register is still sending an old saved password}
+      feedback: A stale saved password would come from a register, and this source is none of them.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: How many failed sign-ins the store has had this month}
+      feedback: A monthly total says nothing about whose device this is.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Whether ribarra can manage a longer password than this one}
+      feedback: A change may follow, but first learn whether anyone else got in.
+      trap: long-or-complex
+  explanation:
+  - {type: paragraph, text: A device is unknown when the owner cannot account for it. Asking the owner
+      is the quickest way to tell their own new device from somebody else’s.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A ferry office rates each account’s morning with this scheme, using the first
+      line that fits. Its listed devices are till-61, office-ws and staff-tab.'}
+  - type: list
+    style: unordered
+    items: ['Urgent: a success from an unlisted device that had just failed on that account.', 'Watch:
+        failures from an unlisted device that got no success.', 'Check: a success from an unlisted device
+        with no failure before it.', 'Normal: anything else.']
+  - {type: paragraph, text: 'Each row shows the time, the account, the result and the source.'}
+  - type: log
+    rows:
+    - {n: 1, text: '07:40:01 karai FAIL 10.61.2.66'}
+    - {n: 2, text: '07:40:04 karai FAIL 10.61.2.66'}
+    - {n: 3, text: '07:40:08 karai FAIL 10.61.2.66'}
+    - {n: 4, text: '07:41:30 karai OK staff-tab'}
+  stem:
+  - {type: paragraph, text: 'How does the scheme rate karai’s morning?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Urgent}
+      feedback: The success came from staff-tab, which is listed, not from 10.61.2.66.
+      trap: surface-match
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Watch}
+      feedback: An unlisted device failed three times and was not let in.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Check}
+      feedback: The success came from a listed device, and there were failures before it.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Normal}
+      feedback: Three failures from an unlisted device fit an earlier line.
+  explanation:
+  - {type: paragraph, text: 'A success after failures matters when it comes from the source that was failing.
+      A success from the owner’s own device says nothing about the guesser, who still has not got in.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s21'}
+- id: cy-1-2-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A food bank rates each account by the first line that fits:'}
+  - type: list
+    style: unordered
+    items: ['Critical: the password is on a leaked list and no sign-in code is asked.', 'High: the password
+        is shared with another account and no code is asked.', 'Medium: no code is asked.', 'Low: a code
+        is asked.']
+  - {type: paragraph, text: 'The payroll account has a random 18-character password, used nowhere else
+      and on no leaked list. It asks for no code.'}
+  stem:
+  - {type: paragraph, text: 'What rating does the payroll account get?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Critical}
+      feedback: The password is on no leaked list.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: High}
+      feedback: The password is used on one account.
+      trap: surface-match
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Medium}
+      feedback: It is neither leaked nor shared, and no code is asked.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Low}
+      feedback: The strong password does not count as a code.
+      trap: long-or-complex
+  explanation:
+  - {type: paragraph, text: 'A strong password leaves one barrier. A scheme like this one asks about leaks
+      and reuse first, then whether a second step stands behind the password.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_2:s22'}
