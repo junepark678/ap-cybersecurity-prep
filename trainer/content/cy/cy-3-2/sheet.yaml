@@ -1,0 +1,81 @@
+schema_version: 1
+skill: cy-3-2
+rev: 1
+title: Wireless Settings and Policies
+minutes: 6
+key_idea:
+- type: paragraph
+  text: 'First name what has to be stopped: who connects, where the signal goes, who learns the name,
+    or who can read a recording. Then pick the setting that does that job, on the connection in use.'
+- type: paragraph
+  text: Router, switch, VPN and wireless policies set minimums; settings enforce them. Beacons announce
+    the name. Antenna aim and power shape coverage. MAC filtering checks a copyable address. EAP takes
+    each person’s sign-in to a server. WPA3 with AES protects contents; WEP, original WPA and WPS are
+    weak. Split tunneling lets traffic skip the VPN.
+worked:
+- prompt:
+  - type: paragraph
+    text: A law firm’s VPN policy asks each person to sign in with their own key pair and ends idle sessions
+      after 15 minutes. An audit finds sessions open all night and two clerks using one key file. What
+      needs fixing?
+  steps:
+  - do:
+    - type: paragraph
+      text: Match each finding to a line of the policy.
+    why: A finding matters when it breaks a written minimum.
+  - do:
+    - type: paragraph
+      text: Sessions open all night break the idle limit.
+    why: Set the VPN to end them after 15 idle minutes.
+  - do:
+    - type: paragraph
+      text: One key file for two clerks breaks the own-key line.
+    why: Issue each clerk a pair and remove the shared one.
+  - do:
+    - type: paragraph
+      text: Neither is a wireless matter.
+    why: A Wi-Fi setting would not touch these connections.
+  answer:
+  - type: paragraph
+    text: Set the idle limit and give each clerk their own key pair
+- prompt:
+  - type: paragraph
+    text: 'A switch security policy asks for encrypted management and for administrator sign-ins checked
+      by a central server. The log shows: 08:00 SSH session, account checked by the server; 09:00 Telnet
+      session, account stored on the switch. Which entry breaks which line?'
+  steps:
+  - do:
+    - type: paragraph
+      text: 08:00 is encrypted and centrally checked.
+    why: It meets both lines.
+  - do:
+    - type: paragraph
+      text: 09:00 used Telnet, which does not encrypt.
+    why: It breaks the management line.
+  - do:
+    - type: paragraph
+      text: 09:00 also used an account kept on the switch.
+    why: It breaks the central sign-in line too.
+  - do:
+    - type: paragraph
+      text: Turn Telnet off and remove the local account.
+    why: A setting then enforces each line.
+  answer:
+  - type: paragraph
+    text: The 09:00 entry, on both lines
+traps:
+- id: one-setting
+  wrong: Expecting one wireless setting to do another one’s job.
+  right: Admission, announcement, coverage and encryption are separate. Name which one the problem is
+    about.
+- id: wrong-road
+  wrong: Choosing a rule that governs a different connection from the one in use.
+  right: 'Follow the path: cable, Wi-Fi or VPN, then pick the control that sits on it.'
+- id: looks-wrong
+  wrong: Flagging an ordinary fact because it sounds risky.
+  right: Compare each fact with what the policy asks.
+checks:
+- cy-3-2-s07
+- cy-3-2-s09
+- cy-3-2-s10
+see_also: []

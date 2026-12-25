@@ -26,6 +26,7 @@ items:
       - type: paragraph
         text: Keep visitor Wi-Fi apart from staff devices
       feedback: The visitor used a cable. A rule about the wireless networks does not touch a wall socket.
+      trap: wrong-road
     - id: b
       correct: true
       content:
@@ -39,12 +40,14 @@ items:
       - type: paragraph
         text: Accept router changes from the management network
       feedback: This guards who may reconfigure the router. The visitor changed nothing on it.
+      trap: wrong-road
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Remove a leaver’s VPN access on their last day
       feedback: This covers former staff who connect from elsewhere. The visitor was inside the building.
+      trap: wrong-road
   explanation:
   - type: paragraph
     text: The way in was a live, unused socket. A switch security policy closes that by shutting ports
@@ -171,6 +174,7 @@ items:
         text: The one on where changes come from
       feedback: 10.63.9.214 shares the first three numbers of 10.63.9.0/24, so it is on the management
         network.
+      trap: looks-wrong
     - id: b
       correct: false
       content:
@@ -178,6 +182,7 @@ items:
         text: The one on recording changes
       feedback: A copy on the router does no harm. The policy asks for the central log to have it, and
         syslog-63 does.
+      trap: looks-wrong
     - id: c
       correct: false
       content:
@@ -185,6 +190,7 @@ items:
         text: The one on firmware
       feedback: The policy asks for a supported release, not the newest, and the vendor still supports
         7.x.
+      trap: looks-wrong
     - id: d
       correct: true
       content:
@@ -237,6 +243,7 @@ items:
       - type: paragraph
         text: An end to VPN sessions left idle for 15 minutes
       feedback: The log shows no VPN session. The laptop came in over the Wi-Fi.
+      trap: wrong-road
     - id: b
       correct: false
       content:
@@ -257,10 +264,426 @@ items:
       - type: paragraph
         text: Removal of VPN access on a person’s last working day
       feedback: That was done on Friday, and it did not change the Wi-Fi password the technician knew.
+      trap: wrong-road
   explanation:
   - type: paragraph
     text: Disabling the account closed the road from home. The laptop used the other road, where a password
       known to everyone on staff is still good after one of them leaves.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A tutoring service rents a room above a bus stop. The owner does not want the name of its Wi-Fi
+      to show up on the phones of people waiting below.
+  stem:
+  - type: paragraph
+    text: Which access point setting serves that aim?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Switch the network to WPA3
+      feedback: WPA3 protects what travels. The access point still announces its name.
+      trap: one-setting
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Turn off beacon broadcasts
+      feedback: Beacons are the announcements that carry the name. Without them, passing phones are not
+        told it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn on MAC address filtering
+      feedback: Filtering decides which devices may join. The name is announced as before.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn off Wi-Fi Protected Setup
+      feedback: That removes a weak way to enroll a device. It does not change what is announced.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: The complaint is about discovery, which beacon settings affect. The room still needs encryption
+      and a sign-in, because a quiet network can be found by other means.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A family’s router shows these wireless settings:'
+  - type: list
+    style: unordered
+    items:
+    - 'Network name: Willowby'
+    - 'Encryption: WPA (original)'
+    - 'Signal strength: medium'
+    - 'Beacons: on'
+    - 'Wi-Fi Protected Setup: off'
+  stem:
+  - type: paragraph
+    text: Which line is the weakness to fix first?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The encryption line
+      feedback: The original WPA is weak protection for what travels over the air. WPA3 should replace
+        it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The network name line
+      feedback: A plain name protects nothing and gives away little. It is not what guards the traffic.
+      trap: looks-wrong
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The signal strength line
+      feedback: Medium strength is an ordinary setting. Nothing shows the signal reaching where it should
+        not.
+      trap: looks-wrong
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The beacons line
+      feedback: Announcing the name is normal. Someone who sees it still has to get past the encryption.
+      trap: looks-wrong
+  explanation:
+  - type: paragraph
+    text: WEP and the original WPA are the weak choices. WPA3 is the one to use, and it matters more than
+      how the network introduces itself.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A dental practice’s wireless policy asks for WPA3, and for each staff member to sign in with
+      their own account, checked by the practice’s authentication server.
+  stem:
+  - type: paragraph
+    text: Which access point setup meets the policy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: WPA3, with one long passphrase that staff share
+      feedback: The encryption is right. A shared passphrase does not tell the server who is joining.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Original WPA, with each sign-in passed to the server by EAP
+      feedback: The sign-ins are right. The original WPA is not the WPA3 that the policy asks for.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: WPA3, with each sign-in passed to the server by EAP
+      feedback: EAP carries each person’s sign-in to the authentication server, and WPA3 is the protection
+        the policy names.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Original WPA, with one long passphrase that staff share
+      feedback: 'This misses both lines: the older protection, and no account for each person.'
+  explanation:
+  - type: paragraph
+    text: The policy has two parts, how traffic is protected and how people are checked. A setup has to
+      satisfy both.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A bookkeeper’s laptop is on the company VPN from home. The office log shows it using the accounts
+      server. The home router shows the same laptop, at the same time, reaching a shopping site directly.
+      The VPN policy forbids split tunneling.
+  stem:
+  - type: paragraph
+    text: What change brings the laptop into line?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Block the shopping site on the office firewall
+      feedback: That traffic goes from the home router straight out. The office firewall does not see
+        it.
+      trap: wrong-road
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: End its VPN session after 15 idle minutes
+      feedback: The session is in use. An idle limit does not change where traffic goes.
+      trap: wrong-road
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Require a second factor at VPN sign-in
+      feedback: This strengthens who gets in. The traffic would still split after sign-in.
+      trap: wrong-road
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Route its web traffic through the VPN as well
+      feedback: With the tunnel carrying the web traffic too, the company’s protections apply to it and
+        nothing slips out beside the VPN.
+  explanation:
+  - type: paragraph
+    text: Split tunneling means some traffic goes around the VPN while the VPN is up. The fix is in how
+      the tunnel routes, not in who signs in.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A community hall sets its Wi-Fi to WPA3 with a long passphrase, turns off its beacons and admits
+      the hardware addresses on an approved list. Someone in the parking lot has a radio receiver and
+      no passphrase.
+  stem:
+  - type: paragraph
+    text: What can that person still do while staff use the network?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Save a copy of the encrypted traffic
+      feedback: Radio frames reach the parking lot whatever the settings are. They can be recorded, though
+        WPA3 keeps their contents private.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the bookings inside that traffic
+      feedback: WPA3 encrypts the contents. Without the key the recording does not show the bookings.
+      trap: one-setting
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Join by copying an approved device’s address
+      feedback: A copied address can pass the list, but joining still takes the passphrase.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Pick up nothing, now that beacons are off
+      feedback: Beacons are one kind of message. Devices in use still send traffic that a receiver can
+        hear.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: 'Each setting does one job: beacons hide the announcement, the list checks addresses, encryption
+      protects contents. None of them stops radio waves.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A gym’s two access points admit hardware addresses on an approved list. One address belongs
+      to the check-in tablet, which is bolted to the front desk. The evening log, with addresses shortened:'
+  - type: log
+    rows:
+    - n: 1
+      text: 18:30:05 desk AP    data from ..:1f
+    - n: 2
+      text: 18:30:05 parking AP data from ..:1f
+    - n: 3
+      text: 18:30:06 desk AP    data from ..:1f
+    - n: 4
+      text: 18:30:06 parking AP data from ..:1f
+  stem:
+  - type: paragraph
+    text: What does this record support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The tablet moved over to the parking lot access point
+      feedback: A move would end the desk side. Here both access points are hearing the address together.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone carried the tablet out to the parking lot
+      feedback: It is bolted down, and data from the desk side continues.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: A second device is using the tablet’s address
+      feedback: Both access points are receiving from one address in the same seconds. A tablet’s radio
+        is joined to one access point at a time.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The approved list has stopped being checked
+      feedback: The address admitted outside is on the list. Nothing shows an unlisted one getting in.
+  explanation:
+  - type: paragraph
+    text: An approved list checks an address that another device can copy. A second check on the person
+      or device would be needed to tell the two apart.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A bowling alley’s policy says visitor traffic is kept apart from staff devices. It runs two
+      network names, Lanes-Staff and Lanes-Guest, on one access point. The router’s log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 19:02 till joins Lanes-Staff
+    - n: 2
+      text: 19:05 phone joins Lanes-Guest
+    - n: 3
+      text: 19:06 phone connects to till
+  stem:
+  - type: paragraph
+    text: What shows that the policy is not being met?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Two network names run on one access point
+      feedback: One access point can keep two names apart. Sharing the box is not the fault.
+      trap: looks-wrong
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A phone on the guest name reached the till
+      feedback: The two groups are meant to be apart, and here one device connected across to the other.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A visitor’s phone joined a network at the alley
+      feedback: The guest network is there for visitors to join.
+      trap: looks-wrong
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The till connects by Wi-Fi and not by cable
+      feedback: The policy asks for separation, not for a kind of link.
+      trap: looks-wrong
+  explanation:
+  - type: paragraph
+    text: A second name looks like a second network, but the test is whether traffic can cross. Here it
+      can, so the groups need separating behind the names.
   origin:
     kind: authored
     author: sonnet-5.6
