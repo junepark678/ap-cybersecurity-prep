@@ -9,7 +9,7 @@ use std::fs::File;
 use std::io::Write;
 
 use super::store::{self, Chunk, Code, Entry, Failure, Result};
-use super::{nested, paths, FolderState, Status};
+use super::{look, paths, FolderState, Status};
 
 /// One document in a directory of the tree.
 #[derive(Clone, Debug, serde::Deserialize)]
@@ -29,6 +29,9 @@ pub trait Tree {
     fn children(&self, dir: Option<&str>) -> Result<Vec<Node>>;
     /// A descriptor of a file. `mode` is the provider's: `r`, `wa` or `rw`, none of which asks to truncate.
     fn open(&self, id: &str, mode: &str) -> Result<File>;
+    /// The file that is at `path` now, for reading, when the provider's ids say where a document is. `None` when they do
+    /// not: such an id may follow a file that was moved, so only `children` tells what is at a path.
+    fn open_at(&self, path: &str) -> Result<Option<File>>;
     /// A new file or directory. The provider may give it another name than the one asked for.
     fn create(&self, parent: Option<&str>, name: &str, dir: bool) -> Result<Node>;
     /// Takes back what `create` just made.
@@ -121,7 +124,13 @@ pub fn list_in(tree: &impl Tree) -> Result<Vec<Entry>> {
     Ok(found)
 }
 
+/// Opens the file by its path where the provider can, which saves a query for each directory above it. After anything
+/// else than a file, the queries say what is there. Nothing is remembered between calls, so a file that was replaced,
+/// moved or deleted since it was listed is read as it is now, or missing.
 pub fn read_in(tree: &impl Tree, path: &str, offset: u64, max: u64) -> Result<Chunk> {
+    if let Ok(Some(file)) = tree.open_at(path) {
+        return store::read_file(file, offset, max);
+    }
     let node =
         find(tree, path)?.ok_or_else(|| Failure::new(Code::Missing, "there is no such file"))?;
     store::read_file(tree.open(&node.id, "r")?, offset, max)
@@ -186,19 +195,20 @@ fn dirs(tree: &impl Tree, dir: Option<&str>) -> Vec<(String, String)> {
 /// The status of a chosen folder, whose `state` the plugin has found.
 pub fn status_in(tree: &impl Tree, state: FolderState, label: String) -> Status {
     let readable = matches!(state, FolderState::Ready | FolderState::ReadOnly);
+    let top = if readable {
+        dirs(tree, None)
+    } else {
+        Vec::new()
+    };
+    let (nested, marker) = look(top, |id| {
+        let below = dirs(tree, Some(id)).into_iter();
+        below.map(|(name, _)| name).collect()
+    });
     Status {
         state,
         label: Some(label),
-        nested: readable
-            .then(|| {
-                nested(dirs(tree, None), |id| {
-                    dirs(tree, Some(id))
-                        .into_iter()
-                        .map(|(name, _)| name)
-                        .collect()
-                })
-            })
-            .flatten(),
+        nested,
+        marker,
     }
 }
 
@@ -341,6 +351,25 @@ mod android {
             Ok(unsafe { File::from_raw_fd(opened.fd) })
         }
 
+        fn open_at(&self, path: &str) -> Result<Option<File>> {
+            #[derive(Serialize)]
+            struct Args<'a> {
+                tree: &'a str,
+                path: &'a str,
+            }
+            #[derive(Deserialize)]
+            struct Opened {
+                fd: Option<RawFd>,
+            }
+            let args = Args {
+                tree: &self.uri,
+                path,
+            };
+            let opened: Opened = self.folder.call("openAt", args)?;
+            // SAFETY: as in `open`.
+            Ok(opened.fd.map(|fd| unsafe { File::from_raw_fd(fd) }))
+        }
+
         fn create(&self, parent: Option<&str>, name: &str, dir: bool) -> Result<Node> {
             #[derive(Serialize)]
             struct Args<'a> {
@@ -408,6 +437,7 @@ mod android {
                 state: FolderState::Off,
                 label: None,
                 nested: None,
+                marker: false,
             });
         };
         let found: Found = folder.call("stat", Args { tree: &uri })?;

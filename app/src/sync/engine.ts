@@ -50,7 +50,7 @@ export interface SyncOptions {
 }
 
 export function createSync({ log, store, folder, clock, packs, report }: SyncOptions): Sync {
-  let state: SyncState = { folder: 'off', label: null, error: null, passedAt: null, devices: [], newer: 0 };
+  let state: SyncState = { folder: 'off', label: null, error: null, passedAt: null, unsynced: false, devices: [], newer: 0 };
   const listeners = new Set<() => void>();
   let known = new Map<string, FolderFile>();
   let missing: Map<string, number> | null = null;
@@ -122,11 +122,15 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     if (reread || forced) known = new Map();
     reread = false;
     let { folder: found, label } = state;
+    let unsynced = false;
     try {
-      ({ state: found, label } = await folder.status());
+      const status = await folder.status();
+      ({ state: found, label } = status);
       if (found === 'ready') {
         const fail = (error: unknown): void => { failures.push(error); };
-        await sync({ log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched }, press);
+        const pass: Pass = { log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched };
+        await sync(pass, press);
+        unsynced = status.marker === false && [...pass.files.keys()].every(path => path.startsWith(`v1/${log.dev}/`));
       } else {
         known = new Map();
         // With no folder chosen there are no packs. One that cannot be reached for a while keeps those it gave.
@@ -143,7 +147,7 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     summarised = stored;
     const done = found === 'ready' && !error && !behind;
     if (done) sent = answers;
-    state = { ...state, ...summary, folder: found, label, error, passedAt: done ? clock() : state.passedAt };
+    state = { ...state, ...summary, folder: found, label, error, unsynced, passedAt: done ? clock() : state.passedAt };
     plan();
     // The file is read again and written at once. A second mismatch is an error, which starts nothing.
     if (behind && !error) void run();

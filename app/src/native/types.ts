@@ -38,10 +38,11 @@ export interface SyncFolder extends PrivateStore {
   /**
    * `label` names the folder for the learner and ends in the folder's own name, as `Documents/apcy-sync` does: that is
    * how a choice of `v1` itself, or of a device's directory in it, is noticed. `nested` is the name of a folder directly
-   * inside this one that holds `v1/`, when this one does not. Where a bridge leaves it out, a folder one level too high
-   * looks like an empty one.
+   * inside this one that holds `v1/`, when this one does not, or, with neither, one that Syncthing keeps. Where a bridge
+   * leaves it out, a folder one level too high looks like an empty one. `marker` is whether Syncthing keeps this folder:
+   * it holds a `.stfolder`, or on Linux lies inside a folder that does.
    */
-  status(): Promise<{ state: FolderState; label: string | null; nested?: string | null }>;
+  status(): Promise<{ state: FolderState; label: string | null; nested?: string | null; marker?: boolean }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }

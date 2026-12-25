@@ -66,6 +66,8 @@ struct Args {
 struct WantStatus {
     state: FolderState,
     nested: Option<String>,
+    #[serde(default)]
+    marker: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -115,12 +117,16 @@ enum Quirk {
     Truncates,
     /// The next new document gets another name.
     Renames,
+    /// A file does not open by its path, though it is there.
+    NoPath,
 }
 
 /// A directory as a tree of documents: an id is the path below it. It renames on a taken name, as a provider does.
 struct Provider {
     root: PathBuf,
     quirk: Cell<Quirk>,
+    /// How often `children` was asked.
+    queries: Cell<usize>,
 }
 
 impl Provider {
@@ -128,12 +134,14 @@ impl Provider {
         Self {
             root: root.to_owned(),
             quirk: Cell::new(quirk),
+            queries: Cell::new(0),
         }
     }
 }
 
 impl Tree for Provider {
     fn children(&self, dir: Option<&str>) -> Result<Vec<Node>> {
+        self.queries.set(self.queries.get() + 1);
         let dir = dir.unwrap_or("");
         let mut nodes = Vec::new();
         for entry in fs::read_dir(self.root.join(dir))? {
@@ -162,6 +170,15 @@ impl Tree for Provider {
             other => panic!("unexpected mode {}", other.0),
         };
         Ok(options.open(self.root.join(id))?)
+    }
+
+    /// Only Android's own provider has ids that are paths.
+    fn open_at(&self, path: &str) -> Result<Option<File>> {
+        match self.quirk.get() {
+            Quirk::None => self.open(path, "r").map(Some),
+            Quirk::NoPath => Err(Failure::new(Code::Io, "the provider failed")),
+            _ => Ok(None),
+        }
     }
 
     fn create(&self, parent: Option<&str>, name: &str, dir: bool) -> Result<Node> {
@@ -221,6 +238,7 @@ impl Folder for Android {
                 state: FolderState::Off,
                 label: None,
                 nested: None,
+                marker: false,
             });
         };
         let state = if tree.root.is_dir() {
@@ -324,6 +342,7 @@ fn run(platform: &str, open: impl Fn(&Path, Option<&Path>) -> Box<dyn Folder>) {
                 let status = folder.status().unwrap();
                 assert_eq!(status.state, want.state, "{context}");
                 assert_eq!(status.nested, want.nested, "{context}");
+                assert_eq!(status.marker, want.marker, "{context}");
                 let labelled = status
                     .label
                     .is_some_and(|label| label.ends_with("apcy-cases"));
@@ -387,6 +406,37 @@ fn the_folder_cases_over_a_provider() {
 }
 
 const LOG: &str = "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl";
+
+#[test]
+fn a_file_that_changed_since_it_was_listed_is_read_as_it_is_now_or_missing() {
+    const OTHER: &str = "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl";
+    // Where a file does not open by its path, for whatever reason, a query for each level finds it.
+    for (quirk, queries) in [(Quirk::None, 0), (Quirk::NoAppend, 3), (Quirk::NoPath, 3)] {
+        let root = Scratch::new();
+        let tree = Provider::new(&root.0, quirk);
+        let read = |path| android::read_in(&tree, path, 0, 100).map(|chunk| chunk.text);
+        android::append_in(&tree, LOG, b"one\n", 0).unwrap();
+        android::append_in(&tree, OTHER, b"other\n", 0).unwrap();
+        assert_eq!(android::list_in(&tree).unwrap().len(), 2);
+        tree.queries.set(0);
+        assert_eq!(read(LOG).unwrap(), "one\n");
+        assert_eq!(tree.queries.get(), queries);
+        // Replaced as Syncthing does it: another file is renamed over it.
+        let temporary = root.0.join("v1/.syncthing.tmp");
+        fs::write(&temporary, "one\ntwo\n").unwrap();
+        fs::rename(&temporary, root.0.join(LOG)).unwrap();
+        assert_eq!(read(LOG).unwrap(), "one\ntwo\n");
+        // Moved over the other one.
+        fs::rename(root.0.join(LOG), root.0.join(OTHER)).unwrap();
+        assert_eq!(read(LOG).unwrap_err().code, Code::Missing);
+        assert_eq!(read(OTHER).unwrap(), "one\ntwo\n");
+        // Deleted, and then with its directory.
+        fs::remove_file(root.0.join(OTHER)).unwrap();
+        assert_eq!(read(OTHER).unwrap_err().code, Code::Missing);
+        fs::remove_dir_all(root.0.join("v1")).unwrap();
+        assert_eq!(read(OTHER).unwrap_err().code, Code::Missing);
+    }
+}
 
 #[test]
 fn a_provider_that_empties_on_append_is_noticed_and_the_file_written_anew() {

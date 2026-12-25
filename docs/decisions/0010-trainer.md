@@ -395,7 +395,7 @@ export interface PrivateStore {
   replace(path: string, text: string, expectedSize?: number): Promise<void>;   // temp, fsync, rename
 }
 export interface SyncFolder extends PrivateStore {
-  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null }>;
+  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null; marker?: boolean }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }
@@ -406,7 +406,7 @@ export interface DeviceHost { info(): Promise<DeviceInfo>; keepAwake(on: boolean
 Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,pick,forget,list,read,append,replace}`, `trainer_device_info`, `trainer_keep_awake(on)`.
 
 - **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
-- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Either is explained, and nothing is written there [C30].
+- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Before any progress is there, it is a folder that holds Syncthing's `.stfolder`, when the chosen one holds neither and that folder is `apcy-sync` or the only such one [C39]. A label with `.stfolder` or `.stversions` in its path is a folder that Syncthing keeps for itself. Each is explained, and nothing is written there [C30]. `marker` is whether the chosen folder holds a `.stfolder` or, on Linux, lies inside one that does; Android shows nothing above the chosen folder. A folder without one and without a file of another device is in use, but nothing seems to copy it, and the page says that instead of "Up to date" [C39]. On Android a grant that is gone is `missing` when the folder can be seen to be gone as well: the system's files app takes the grant back when it deletes a folder [C39].
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
 - **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text. When fsync fails, `append` truncates the file back to its old size before it returns the error, so a retry writes fresh bytes.
 - **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
@@ -446,8 +446,9 @@ What the learner sees (one line on Start when attention is needed, all of it und
 | `off` | Progress stays on this device. | Choose folder |
 | `ready` | Up to date. Last answers from Pixel: today, 10:14. | none |
 | gap in `seq` | Some progress from Pixel has not arrived (3 records). Syncthing may still be copying. | none |
+| `ready`, no marker and no file of another device | Syncthing does not seem to sync this folder yet. | none |
 | `missing` | The sync folder is not there. Your progress is safe on this device. | Choose folder |
-| `no-permission` | Android withdrew access to the folder. Your progress is safe. | Allow again |
+| `no-permission` | Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device. | Allow again |
 | `read-only`, `no-space`, `io` | Could not write to the folder. Will try again. | Details |
 | newer version | Another device uses a newer Trainer. Its new records are kept but not counted here. | none |
 | clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | none |
@@ -570,7 +571,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35, the dropped packs (TS0.3) C36, the deeper pool of material (TD0.1) C37, and the mix of written and template questions (TD0.2) C38. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35, the dropped packs (TS0.3) C36, the deeper pool of material (TD0.1) C37, the mix of written and template questions (TD0.2) C38, and the folder states on a real phone (TS0.5) C39. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -611,6 +612,7 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C36 | Never-seen items of a level in the order of their hash | Those of a dropped pack before the built-in ones | A pack is written for a weak skill, so its questions should be met soon, and among the 40 variants of a template they could wait for weeks. Levels, spacing and no repeats stand |
 | C37 | 14 hand-written questions for each skill in Cybersecurity, 60 in SAT Reading and Writing, 5 in SAT Math (10 without templates) and 3 in Calculus BC (11). A sheet holds one or two worked examples | 48; 120, and 150 in Words in Context; 30 (60); and 15 (40). A sheet may also hold `more`, a list of worked examples with a level each, and six in all is the target. A Reading and Writing skill holds a quarter of its target at each level once it has reached it. A release needs what the targets were before (`--require-release`) | The learner asked for a lot of material on every skill. A sheet stays a five-minute read, and whoever wants more finds it below, or at the end of a focus session that has time left. A pack without `more` stays valid. The log is unchanged |
 | C38 | The other never-seen items of a level in the order of their hash | Not the template of the skill's latest question, then the source with the fewest items of the skill seen, the written ones on a tie; the written questions are one source | A mathematics skill has about 8 written questions and 240 from templates, so the written ones seldom came, and one template came over and over. Synthetic learners with one program for 200 days, on the supply of C37, with two templates a skill at three levels: written questions among the first 30 on a skill went from 26% to 33% in SAT Math and from 17% to 34% in Calculus BC, and one template came twice in a row with another source unseen 1,947 and 1,996 times before and never now. The weak and due shares did not move. Items seen are counted over the skill and not the skill and level, which gives the third asked for: counted by level, every change of level begins with written ones again, and both programs give them 37% |
+| C39 | A folder deleted in Android's files app was `no-permission`, and any folder that could be written was "Up to date" | It is `missing` where that can be seen, and `marker` tells whether Syncthing keeps the folder, or on Linux one above it. Before any progress is there, `nested` goes by the same marker, for `apcy-sync` or the only folder that has one | A learner deleted the folder on the phone, was told that access had been withdrawn, chose a new one, and read "Up to date" while Syncthing had stopped on its missing marker and copied nothing |
 
 **Known limits**
 
