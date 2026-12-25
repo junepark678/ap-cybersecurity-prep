@@ -12,11 +12,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { ANDROID_COMMANDS } from './check-android-config.mjs';
+
 export const IDENTIFIER = 'dev.apcyprep.practice';
 export const DEV_IDENTIFIER = 'dev.apcyprep.practice.dev';
 export const PRODUCT_NAME = 'Practice Exam';
 export const ZOOM_PERMISSION = 'core:webview:allow-set-webview-zoom';
-/** Every command the shell has of its own (ADR 0010 section 3.7). */
+/** The desktop shell's own commands (ADR 0010 section 3.7). Android's are pinned in check-android-config.mjs. */
 export const TRAINER_COMMANDS = [
   'trainer_private_list',
   'trainer_private_read',
@@ -184,7 +186,9 @@ function checkCapabilities(dir, errors) {
     return;
   }
   const names = readdirSync(dir).sort();
-  if (names.length !== 1 || names[0] !== 'main.json') {
+  // android.json applies to Android only; check-android-config.mjs pins all of it.
+  const desktop = names.filter((name) => name !== 'android.json');
+  if (desktop.length !== 1 || desktop[0] !== 'main.json') {
     errors.push(`capabilities/ must hold exactly main.json, found [${names.join(', ')}]`);
     if (!names.includes('main.json')) return;
   }
@@ -220,8 +224,9 @@ function checkCommands(tauriDir, errors) {
     'registered with generate_handler!': [...rust.matchAll(/generate_handler!\s*\[([^\]]*)\]/g)]
       .flatMap((m) => m[1].split(',').map((item) => item.trim().split('::').pop()).filter(Boolean)),
   };
+  const pinned = JSON.stringify([...TRAINER_COMMANDS, ...ANDROID_COMMANDS].sort());
   for (const [where, names] of Object.entries(found)) {
-    if (JSON.stringify([...names].sort()) !== JSON.stringify([...TRAINER_COMMANDS].sort())) {
+    if (JSON.stringify([...names].sort()) !== pinned) {
       errors.push(`commands ${where} must be exactly the pinned list, found [${names.join(', ')}]`);
     }
   }
@@ -281,7 +286,8 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
   for (const file of existsSync(tauriDir) ? readdirSync(tauriDir) : []) {
-    if (['tauri.conf.json', 'tauri.dev.conf.json'].includes(file)) continue;
+    // The Android overlay is checked by check-android-config.mjs.
+    if (['tauri.conf.json', 'tauri.dev.conf.json', 'tauri.android.conf.json'].includes(file)) continue;
     if (/^tauri(?:\..+)?\.conf\.json5?$/i.test(file) || /^tauri(?:\..+)?\.toml$/i.test(file)) {
       errors.push(`${file}: unexpected Tauri configuration override`);
     }

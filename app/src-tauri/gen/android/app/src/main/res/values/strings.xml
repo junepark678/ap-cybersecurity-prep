@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trainer</string>
+    <string name="webview_too_old">The Trainer cannot start. The system WebView on this device is version %1$s, and version %2$d or newer is needed. Update Android System WebView or the system, then open the Trainer again.</string>
+    <string name="webview_unknown">unknown</string>
+</resources>

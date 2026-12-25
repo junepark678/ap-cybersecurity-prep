@@ -1,5 +1,6 @@
-// Declaring the Trainer's commands (src/trainer/mod.rs) makes Tauri refuse each one that the capability does not
-// grant by name (ADR 0010 section 3.7).
+// Declaring a command makes Tauri refuse it unless a capability grants it by name. capabilities/main.json grants
+// the Trainer's (src/trainer/mod.rs, ADR 0010 section 3.7). capabilities/android.json grants shell_info, which
+// only the Android shell has (#541).
 const COMMANDS: &[&str] = &[
     "trainer_private_list",
     "trainer_private_read",
@@ -14,6 +15,7 @@ const COMMANDS: &[&str] = &[
     "trainer_folder_replace",
     "trainer_device_info",
     "trainer_keep_awake",
+    "shell_info",
 ];
 
 fn main() {
