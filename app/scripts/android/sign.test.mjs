@@ -330,6 +330,8 @@ test('sign takes from out only what a finished build of this commit, from commit
   copyFileSync(join(HERE, '..', '..', '..', 'tools', 'android.sh'), join(repo.root, 'tools', 'android.sh'));
   chmodSync(join(repo.root, 'tools', 'android.sh'), 0o755);
   for (const name of ['Containerfile', 'downloads.sha256', 'debs.sha256']) copyFileSync(join(HERE, name), join(scripts, name));
+  // The page is built before the container starts (#543). What it holds does not matter here.
+  writeFileSync(join(repo.root, 'app', 'scripts', 'build.mjs'), '');
   writeFileSync(join(repo.root, 'app', 'source'), 'one');
   writeFileSync(join(repo.root, 'elsewhere'), 'one');
   const git = (...args) => execFileSync('git', ['-C', repo.root, ...args], {
