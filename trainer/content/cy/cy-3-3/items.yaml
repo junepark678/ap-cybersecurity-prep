@@ -1,0 +1,693 @@
+schema_version: 1
+skill: cy-3-3
+items:
+- id: cy-3-3-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A museum is splitting its network into four segments, each behind its own firewall rules:'
+  - type: list
+    style: unordered
+    items:
+    - 'Amber: visitor Wi-Fi in the galleries'
+    - 'Birch: the public website that sells tickets'
+    - 'Cedar: donor records and card payments'
+    - 'Dune: screens that show the day’s events'
+  stem:
+  - type: paragraph
+    text: Which segment should be the hardest to get into?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Amber
+      feedback: Visitors are meant to join it. Its rules should keep them from other segments more than
+        keep them out.
+      trap: public-need
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Birch
+      feedback: The public has to reach it to buy tickets, so it cannot be the most closed.
+      trap: public-need
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Cedar
+      feedback: This segment holds the data whose loss or change would hurt people most, so its rules
+        should admit the least.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Dune
+      feedback: It shows information meant to be seen, so there is less to protect.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: 'Segments can have different rules. Set each by what its data and services need: the records
+      about people and money call for the tightest.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A sports club moves its card terminals into their own segment, with no traffic allowed between
+      it and the members’ Wi-Fi. Devices on that Wi-Fi can still reach one another. Later a member’s laptop
+      on it is infected with a worm.
+  stem:
+  - type: paragraph
+    text: Over the network, what can the worm still reach from that laptop?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The card terminals, but not other members’ laptops
+      feedback: This is backward. The terminals are behind the new boundary, and the other laptops are
+        beside the infected one.
+      trap: wrong-crossing
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Other members’ laptops, but not the card terminals
+      feedback: The boundary stands between the two segments. Devices on the same side of it are as reachable
+        as before.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Other members’ laptops and the card terminals too
+      feedback: No traffic is allowed between the two segments, so the terminals are cut off from the
+        laptop.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither other members’ laptops nor the card terminals
+      feedback: Segmentation does not isolate each device. It limits the worm to the segment it is in.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: A segment contains an attack to itself. It protects what is outside, and does nothing between
+      the devices inside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A garden center hosts its own shop website, which reads orders from a database that the public
+      does not connect to. Staff open shared files from a server while in the office. A technician drafts
+      this layout:'
+  - type: table
+    columns:
+    - Device
+    - Segment
+    rows:
+    - - Shop website server
+      - screened subnet
+    - - Order database
+      - internal network
+    - - Staff file server
+      - screened subnet
+    - - Customer Wi-Fi
+      - guest segment
+  stem:
+  - type: paragraph
+    text: Which placement should change?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The shop website server
+      feedback: It serves the public, which is what a screened subnet is for. Moving it inside would bring
+        outside visitors inside.
+      trap: public-need
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The order database
+      feedback: The website reads from it, but that does not make it public-facing. A firewall rule can
+        let the website ask.
+      trap: public-need
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The staff file server
+      feedback: It serves staff inside the building, so nothing about it needs the more exposed zone.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The customer Wi-Fi
+      feedback: A segment of its own keeps customers’ devices away from the center’s systems.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: A screened subnet (DMZ) is for what the public must reach. Staff files are not, so they belong
+      on the internal network.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A café’s self-order tablet and its registers have separate address ranges, but both are on one
+      VLAN. The router denies traffic from the tablet range to the register range.
+  - type: list
+    style: unordered
+    items:
+    - 'Tablet: 10.63.40.8, in 10.63.40.0/24'
+    - 'Register: 10.63.30.5, in 10.63.30.0/24'
+  - type: paragraph
+    text: Addresses in one range on one VLAN reach each other through the switch. Traffic between ranges
+      goes to the router. An intruder took over the tablet, gave it the address 10.63.30.250 and connected
+      to the register.
+  stem:
+  - type: paragraph
+    text: Why did the router’s rule not stop the connection?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The router saw a source outside the tablet range and allowed it
+      feedback: Traffic between two addresses in one range is not sent to the router, so the router saw
+        nothing to judge.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The switch took a new IP address because port security was off
+      feedback: Port security limits hardware (MAC) addresses on a port. It does not control which IP
+        address a device gives itself.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The router let the traffic pass as a reply to the register
+      feedback: The intruder opened this connection from the tablet, so it was no reply. The router did
+        not see it at all.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The traffic stayed on the VLAN and skipped the router
+      feedback: With an address in the register’s own range, the tablet sends straight to the register
+        across the shared VLAN, and the router is never asked.
+  explanation:
+  - type: paragraph
+    text: A subnet limits a breach while the router stands between its devices and the rest. On a shared
+      VLAN the tablet could change sides by changing its address. A VLAN of its own would have kept it
+      apart.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A print shop divides the address block 10.63.20.0/24 into two smaller ranges, one for design
+      computers and one for cutting machines.
+  stem:
+  - type: paragraph
+    text: What is this division of the address block called?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Creating a VLAN
+      feedback: A VLAN is a logical boundary made on switches. What was divided here is a range of addresses.
+      trap: mixed-tools
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Split tunneling
+      feedback: Split tunneling is a VPN letting some traffic go around it.
+      trap: mixed-tools
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Subnetting
+      feedback: Splitting a block of IP addresses into smaller ranges is subnetting.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Port security
+      feedback: Port security limits which or how many devices a switch port accepts.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: Subnetting groups addresses. A router between the ranges is then a place where traffic can be
+      filtered.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A furniture store runs its cameras and office computers on one switch, in two VLANs. A new camera
+      has been plugged into an office socket, on a port set to the office VLAN. No new cable can be run.
+  stem:
+  - type: paragraph
+    text: What puts the new camera with the other cameras?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Set that switch port to the camera VLAN
+      feedback: On a switch, the port’s setting decides which logical network a device joins, wherever
+        its socket is.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Give the camera an address from the camera range
+      feedback: An address does not move a port. The switch still treats the camera as part of the office
+        group.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Limit that switch port to one learned address
+      feedback: That controls how many devices the port accepts. The camera stays in the office group.
+      trap: mixed-tools
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the camera and its port into the screened subnet
+      feedback: A screened subnet is for services the public reaches. These cameras are for the store.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: VLANs group devices by switch setting, not by where the cable ends.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A ferry office turns on port security, with a limit of one learned address per desk port. At
+      one desk the computer is plugged through the desk phone. Since the change, the phone works and the
+      computer does not.
+  stem:
+  - type: paragraph
+    text: Which change gets the computer working and keeps the protection?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Turn port security off on that port
+      feedback: The computer would work, and the port would again accept any number of addresses.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Move that port into a VLAN of its own
+      feedback: The group is not the trouble. The port is refusing a second hardware address.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Give the computer a new IP address
+      feedback: Port security counts hardware addresses, so a new IP address changes nothing.
+      trap: mixed-tools
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Allow two learned addresses on that port
+      feedback: Two devices with their own hardware addresses share the port, so the limit has to count
+        both.
+  explanation:
+  - type: paragraph
+    text: A learned-address limit has to match what normally connects through the port. Set it to that
+      number, and extra devices are still refused.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A pharmacy keeps its prescription computers and its waiting-room music player on separate VLANs
+      and subnets. No traffic passes between them. The player reaches the internet, as it needs to. The
+      requirement is that it cannot reach prescription records.
+  stem:
+  - type: paragraph
+    text: What does the design need?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A third segment set aside for the music player
+      feedback: The player already has a segment of its own. A further one separates nothing new.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Nothing more, as the player cannot reach the records
+      feedback: The player and the records are apart, with no crossing between them, and the player still
+        has what it needs.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A screened subnet to hold the music player
+      feedback: A screened subnet is for services that outsiders connect to. The player connects out.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing more, as a music player holds no records
+      feedback: The design is enough, but not for this reason. A player on the same segment as the records
+        could reach them.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: Judge a design against what it has to do. An extra boundary that separates nothing in the requirement
+      adds work to run.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'At an art school each VLAN has its own addresses: studios 10.63.10.x, office 10.63.20.x, kiosks
+      10.63.30.x. A check of four devices:'
+  - type: table
+    columns:
+    - Device
+    - VLAN
+    - Address
+    rows:
+    - - Studio PC
+      - studios
+      - 10.63.10.21
+    - - Payroll PC
+      - office
+      - 10.63.20.5
+    - - Lobby kiosk
+      - kiosks
+      - 10.63.20.44
+    - - Printer
+      - studios
+      - 10.63.10.90
+  stem:
+  - type: paragraph
+    text: Which device has an address that does not belong to its VLAN?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The studio PC
+      feedback: A studio VLAN device with a 10.63.10.x address is where it should be.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The payroll PC
+      feedback: An office VLAN device with a 10.63.20.x address matches the plan.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The lobby kiosk
+      feedback: It is in the kiosk VLAN but carries an office address.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The printer
+      feedback: Its 10.63.10.x address matches the studio VLAN.
+  explanation:
+  - type: paragraph
+    text: When each VLAN has its own subnet, a device’s address and its VLAN should agree.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A garden shop’s network is flat. The office has office-1 and office-2, the shop floor has a
+      register, and accounts has pay-pc. The stockroom has stock-pc and two scanners. A worm’s trail:'
+  - type: log
+    rows:
+    - n: 1
+      text: 09:00 office-1 opens an infected file
+    - n: 2
+      text: 09:02 office-1  > office-2
+    - n: 3
+      text: 09:03 office-2  > register
+    - n: 4
+      text: 09:05 register  > stock-pc
+    - n: 5
+      text: 09:06 stock-pc  > scanner-1
+    - n: 6
+      text: 09:06 stock-pc  > scanner-2
+    - n: 7
+      text: 09:07 office-1  > pay-pc
+  stem:
+  - type: paragraph
+    text: Suppose the worm tries these steps and no others. Which single barrier, blocking traffic both
+      ways, would spare the most devices?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Between the office and the shop floor
+      feedback: 'The register is never reached, so the stock PC and both scanners are spared too: four
+        devices.'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Between the shop floor and the stockroom
+      feedback: This spares the stock PC and two scanners. The register is still infected, so it is three.
+      trap: wrong-crossing
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Between the office and accounts
+      feedback: This spares pay-pc alone. The longer chain runs on through the register.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Between the shop floor and accounts
+      feedback: No step of the trail goes between these two, so a barrier there spares nothing.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: Follow the trail and cut it in one place. Everything downstream of the cut is spared, so the
+      best cut is early on the longest branch.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A bike shop’s website runs on dmz-web in a screened subnet. From inside it needs one thing:
+      the stock database at 10.63.20.8, port 5432. These are the allowed new connections, and others are
+      denied.'
+  - type: list
+    style: ordered
+    items:
+    - any host to dmz-web, TCP 443
+    - dmz-web to 10.63.20.0/24, TCP 5432
+    - 10.63.20.0/24 to dmz-web, TCP 22
+    - dmz-web to internet hosts, TCP 443
+  stem:
+  - type: paragraph
+    text: If dmz-web is taken over, which rule gives the intruder more of the inside than the site needs?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: It brings the public to the web server. It opens nothing from there to the inside.
+      trap: wrong-crossing
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: It lets the web server reach port 5432 on each address in the range, when one database
+        is needed.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: It starts inside and goes to the web server. A taken-over server cannot use it to open
+        connections inward.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: Its destinations are out on the internet, not inside the shop.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: Read each rule by its starting point. From the exposed server, a rule should name the one inside
+      host and port the service uses.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

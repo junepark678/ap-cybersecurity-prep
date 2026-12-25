@@ -7,7 +7,8 @@ export interface Answered {
   id: string;
   t: number;
   skill: string;
-  d: Difficulty;
+  /** Null for a mock question whose level is not known. */
+  d: Difficulty | null;
   ok: boolean;
   /** Null for a question of a mock exam, which the Trainer never shows. */
   answer: AnswerEvent | null;
@@ -15,6 +16,8 @@ export interface Answered {
   voided: boolean;
   /** An earlier answer to the same question stands in the same set. */
   repeated: boolean;
+  /** A reset covers it. */
+  reset: boolean;
   /** It is one of the `n` of its skill. */
   counts: boolean;
 }
@@ -62,7 +65,7 @@ export function readHistory(lines: readonly Line[], index: TrainerIndex): Histor
     const voided = !!answer && isVoid(index, answer.item, answer.rev);
     const repeated = !!showing && shown.has(showing);
     if (showing) shown.add(showing);
-    history.answers.push({ id, t, skill, d, ok, answer, voided, repeated, counts: known.has(skill) && !reset && !voided && !repeated });
+    history.answers.push({ id, t, skill, d, ok, answer, voided, repeated, reset, counts: known.has(skill) && !reset && !voided && !repeated });
   }
   return history;
 }

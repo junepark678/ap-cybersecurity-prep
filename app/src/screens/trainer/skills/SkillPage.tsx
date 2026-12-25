@@ -59,10 +59,10 @@ export function SkillPage({ skill, state, index, history, now, notice, onBack, o
     {wide && practise ? <div class="TrainerPage__action">{practise}</div> : null}
     {listed.length ? <section class="SkillPage__answers" aria-labelledby="skill-answers">
       <h2 id="skill-answers">{skillsText.lastAnswers}</h2>
-      <ul class="TrainerList">{listed.map(({ id, ok, d, t, answer, voided }) => {
+      <ul class="TrainerList">{listed.map(({ id, ok, t, answer, voided }) => {
         const row = <>
           <Verdict ok={ok} />
-          <span class="AnswerRow__about">{voided ? skillsText.withdrawn : answer ? levelNames[d] : skillsText.mock}</span>
+          <span class="AnswerRow__about">{voided ? skillsText.withdrawn : answer ? levelNames[answer.d] : skillsText.mock}</span>
           <span class="AnswerRow__day">{dayName(t, now)}</span>
         </>;
         return <li key={id}>{answer ? <button type="button" class="AnswerRow" onClick={() => onAnswer(id)}>{row}</button> : <div class="AnswerRow">{row}</div>}</li>;

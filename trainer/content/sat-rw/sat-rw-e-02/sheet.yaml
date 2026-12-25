@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-e-02
-rev: 1
+rev: 2
 title: Transitions
 minutes: 5
 key_idea:
@@ -15,7 +15,15 @@ worked:
       - type: paragraph
         text: "The shop’s first sign was lettered in pale yellow on a cream wall, and people walked past without seeing it. ______ the owner had it repainted in dark green."
       - type: paragraph
-        text: "Choose: As a result, / For example, / Still, / In other words,"
+        text: "Which choice completes the text with the most logical transition?"
+      - type: paragraph
+        text: "1. As a result,"
+      - type: paragraph
+        text: "2. For example,"
+      - type: paragraph
+        text: "3. Still,"
+      - type: paragraph
+        text: "4. In other words,"
     steps:
       - do: [{type: paragraph, text: "Cover the choices and say the link: that is why."}]
         why: "An unseen sign is a reason to repaint it."
@@ -28,7 +36,15 @@ worked:
       - type: paragraph
         text: "Night trains are slower than flights, and the tickets are not always cheaper. Some travelers choose them anyway, and not from habit. ______ a night spent on the move is a night that costs no hotel room and no working day."
       - type: paragraph
-        text: "Choose: However, / After all, / Previously, / Similarly,"
+        text: "Which choice completes the text with the most logical transition?"
+      - type: paragraph
+        text: "1. However,"
+      - type: paragraph
+        text: "2. After all,"
+      - type: paragraph
+        text: "3. Previously,"
+      - type: paragraph
+        text: "4. Similarly,"
     steps:
       - do: [{type: paragraph, text: "Say the link to the sentence just before: here is why."}]
         why: "The last sentence explains a choice that is not mere habit."

@@ -121,7 +121,7 @@ describe('event log', () => {
   });
 
   it('stores lines by their bytes and counts records by their id', async () => {
-    const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'x', question: 'q07', skill: 'cy-3-4', d: 'm', ok: true };
+    const evidence: NewEvent = { type: 'evidence', id: 'e'.repeat(32), attempt: 'x', form: 'mock', question: 'q07', skill: 'cy-3-4', d: 'm', ok: true, taken: null };
     const early = fakeEventLog(() => 5, A), late = fakeEventLog(() => 9, B);
     const first = await early.append(evidence);
     expect(await early.append(evidence)).toBe(first);

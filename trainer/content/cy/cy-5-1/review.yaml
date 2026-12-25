@@ -1,0 +1,113 @@
+schema_version: 1
+skill: cy-5-1
+reviews:
+- item: cy-5-1-s01
+  rev: 1
+  hash: 5c9b01a43333bde75020c2475c257f0d9ba27a7bbda7dfb6c5aaa19e320085a4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; unencrypted drive can be read elsewhere; no unclear wording.'
+  ruling: null
+- item: cy-5-1-s02
+  rev: 1
+  hash: 0acb9ce91cc2894ab4a223ca4607300b33c0516ef1b34c4600367bd5118c8c8c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; deleting the saved review entry stops stored XSS; problem 1 is in the request
+    and needs a code fix.'
+  ruling: null
+- item: cy-5-1-s03
+  rev: 1
+  hash: 36437a68aecac3fb80aeb2f438571ab15706921f19ebe22008379f19c44a29b7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; scrambled unusable records show loss of availability, not confidentiality; the
+    stated impact is clear.'
+  ruling: null
+- item: cy-5-1-s04
+  rev: 1
+  hash: 9306c8a4435ce775f5a38aac8bea37a9dc1309c710ff982650e103e57e7b2e2d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; copying precedes the length check, so oversized input can overflow the buffer;
+    no unclear wording.'
+  ruling: null
+- item: cy-5-1-s05
+  rev: 1
+  hash: b4062301bdb62587b8d87d94003cd33af034c600de613074490fe195c10d3828
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; read access is what the nightly backup job needs and it cannot change files; no
+    unclear wording.'
+  ruling: null
+- item: cy-5-1-s07
+  rev: 1
+  hash: ed1e6a557ff1a113b026f36c04fe78cb26bb41415d0fcc776aa1ec4c0b1000cf
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; an apostrophe causing a database error suggests typed input is incorporated into
+    the command; it is suggestive rather than conclusive.'
+  ruling: null
+- item: cy-5-1-s08
+  rev: 1
+  hash: 5cff63f1bb7f8ba89c11c34c5fc5f0183ae58d92226257a23f48fd8dafd34960
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; two parent-directory steps from /srv/studio/shop/images reach /srv/studio; no
+    unclear wording.'
+  ruling: null
+- item: cy-5-1-s06
+  rev: 1
+  hash: c694265049a4c5ed5fada5ccb492dc50064e0bc43c7936da6528fd1c7647c1d0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; administrator access enables reaching the payroll officer’s private files, beyond
+    the volunteer’s own files and email; the scope of administrator rights is not defined, so this assumes
+    the usual broad administrative access.'
+  ruling: null
+- item: cy-5-1-s09
+  rev: 1
+  hash: af04fd308122de23d9f2fe1d03af33fcb037c61030e5b0168ed23300482cd9d3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; injected code runs as ticketapp, whose only write permission in the table is sales;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-1-s10
+  rev: 1
+  hash: 22eea53424a6ef3a2df5ea6eef25b93326988023a237521a959372c48c8e77c0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the script comes from the tracking number in the request and is reflected by the
+    page, with no stored script; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-1-s11
+  rev: 1
+  hash: 0cd2d9933e5c49ec9d87bd1c2947d8138caca4247c3ee79d6e78ed0be0bca27d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; patient notes are sensitive with broad staff access, while the less sensitive
+    menu remains low even with loose access; no unclear wording or missing fact.'
+  ruling: null

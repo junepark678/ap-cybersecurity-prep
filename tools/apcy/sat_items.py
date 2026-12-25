@@ -811,10 +811,17 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
         Violation("item figure", f"{where} {svg_path.name}", line, "a figure drawn to its spec")
         for line in sat_figures.check_files(spec_path, svg_path)
     ]
-    for name, text in (
-        ("alt", sat_figures.describe_alt(spec)),
-        ("long_description", sat_figures.describe_long(spec)),
-    ):
+    try:
+        texts = [
+            ("alt", sat_figures.describe_alt(spec)),
+            ("long_description", sat_figures.describe_long(spec)),
+        ]
+    except sat_figures.FigureError as error:
+        return found + [
+            Violation("item figure", f"{where} {spec_path.name}", line, "a describable figure")
+            for line in str(error).splitlines()
+        ]
+    for name, text in texts:
         if figure[name] != text:
             found.append(
                 Violation(
