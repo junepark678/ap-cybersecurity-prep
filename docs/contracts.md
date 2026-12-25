@@ -1317,3 +1317,21 @@ directory is reserved for raster inspection and is exempt from the inventory.
 
 Without MathML layout, the visible linear fallback retains `∈` and inserts a
 space after commas, following ADR 0005.
+
+## Trainer event log
+
+`schemas/trainer-event.schema.json` describes one line of the Trainer's progress log. [ADR 0010](decisions/0010-trainer.md) section 3.6 holds the rules for stamping, merging and damaged lines. The shared samples are in `schemas/trainer-samples/trainer-event.json`. `tests/test_trainer_event_schema.py` and `app/src/trainer/fixtures.test.ts` hold Python and the app to the same verdicts.
+
+Every record has `v` (1), `id`, `dev` (device id), `seq` (count on that device), `t` (epoch milliseconds) and `type`.
+
+| `type` | Fields |
+|---|---|
+| `device` | `name`, `platform`, `app` (version), `tz` |
+| `prefs` | `programs` (`cy`, `bc`, `sat-rw`, `sat-math`, each with `on` and `exam`, a date or null), `minutes`, `stars` (skill ids) |
+| `set_start` | `set`, `mode`, `minutes`, `program`, `skills` |
+| `answer` | `set`, `n`, `item`, `rev`, `skill`, `d` (difficulty), `kind`, `given`, `ok`, `ms`, `why` |
+| `set_end` | `set`, `reason`, `ms` |
+| `sheet` | `skill`, `rev`, `ms` |
+| `flag` | `item`, `rev`, `reason`, `on` |
+| `evidence` | `attempt`, `question` (ids only), `skill`, `d`, `ok` |
+| `reset` | `scope`, `upto` (device id to the last `seq` it covers) |

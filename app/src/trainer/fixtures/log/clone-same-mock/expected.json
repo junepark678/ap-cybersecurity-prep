@@ -1,0 +1,22 @@
+{
+  "why": "Two installations share a device id and each imported the same finished mock. Every id matches, but the two evidence lines differ, so each installation finds a line in its own directory that it does not hold and takes a new device id. Both lines are stored; the earlier one counts.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 2,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    },
+    "v1/a1a1a1a1a1a1a1a1/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl": {
+      "lines": 2,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    }
+  },
+  "stored": 3,
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.sync-conflict-20261225-013015-K7PQ2MX.jsonl:2"
+  ]
+}
