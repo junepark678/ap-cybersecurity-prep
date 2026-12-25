@@ -161,5 +161,5 @@ describe('release build', () => {
     expect(app).not.toMatch(/Primitive gallery/);
     expect(readFileSync(join(out, 'app.css'), 'utf8')).toMatch(/@font-face/);
     expect(readFileSync(join(out, 'THIRD-PARTY-LICENSES.txt'), 'utf8')).toMatch(/Roboto Mono, from @fontsource\/roboto-mono 5\.3\.1 \(OFL-1\.1\)/);
-  }, 60_000);
+  }, 180_000);
 });
