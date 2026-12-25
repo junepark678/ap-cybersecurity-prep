@@ -1371,7 +1371,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A school offered free reading tutoring but had more sign-ups than places, so names were drawn: some pupils started in September, and the others waited until January. All of them took the same reading test in both months. A teacher argues that the tutoring, and not merely the passing of a term, raised pupils’ scores."}
+      - {type: paragraph, text: "A school offered free reading tutoring after classes but had more sign-ups than places, so names were drawn from a box: some pupils started in September, and the others were promised a place from January. All of them took the same reading test in September and again in January, marked by a teacher who did not know which group each child was in. Reading scores usually creep up over a term as children grow older, tutored or not. A teacher argues that the tutoring, and not merely the passing of a term, raised pupils’ scores."}
       - {type: table, columns: ["Group", "September score", "January score"], rows: [["Tutored", "41", "57"], ["Waiting", "42", "47"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the teacher’s argument?"}]
     answer:
@@ -1452,7 +1452,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A distant star grows slightly fainter every few weeks, so something must be passing in front of it. A solid planet blocks light of all colors equally, whereas a thin cloud of fine dust blocks more blue light than red. An astronomer argues that what crosses this star is a cloud of dust and not a planet."}
+      - {type: paragraph, text: "A distant star grows slightly fainter every few weeks, so something must be passing in front of it. The dimmings are shallow, about one part in a hundred, and each lasts a few days. Nothing that small can be seen directly at such a distance, so the object has to be judged by the light that gets past it. A solid planet blocks light of all colors equally, whereas a thin cloud of fine dust blocks more blue light than red. An astronomer argues that what crosses this star is a cloud of dust and not a planet."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the astronomer’s argument?"}]
     answer:
       kind: choice
@@ -1493,7 +1493,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A set of old prints that hung for decades in a room lit by gas lamps has turned yellow. A conservator argues that fumes from the lamps are the cause."}
+      - {type: paragraph, text: "A set of old prints that hung for some forty years in a room lit by gas lamps has turned yellow, most of all in the blank margins around each picture. Paper of that period can also yellow with age on its own, as substances left in the wood pulp slowly break down. Gas flames, for their part, give off sulfur fumes that can make paper turn acid and brittle. A conservator argues that fumes from the lamps are the cause of the yellowing."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the conservator’s argument?"}]
     answer:
       kind: choice
@@ -1575,7 +1575,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A low earth bank rings the top of a certain hill. An archaeologist thinks that people gathered inside it for only a few weeks each year and did not live there."}
+      - {type: paragraph, text: "A low earth bank rings the top of a certain hill, enclosing a space about the size of two football fields. Hills ringed in this way are common in the region, and their purpose is disputed: some were plainly villages, others may have served as cattle pens or meeting places, and a few were never finished. This one has been surveyed from the air but only partly dug. An archaeologist thinks that people gathered inside it for only a few weeks each year and did not live there."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the archaeologist’s idea?"}]
     answer:
       kind: choice
@@ -1595,7 +1595,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A charity mailed two versions of an appeal to 1,000 households each, one built on figures and the other telling a single family’s story. The story letter raised far more money. The charity’s director notes that this was chiefly because ______"}
+      - {type: paragraph, text: "A charity mailed two versions of an appeal to 1,000 households each, drawn at random from the same list of past donors and sent on the same day. One letter was built on figures about hunger in the district; the other told the story of a single family, with their permission, and left the figures out. Each asked for whatever the reader could spare and suggested no sum. The story letter raised far more money. The charity’s director notes that this was chiefly because ______"}
       - {type: table, columns: ["Letter", "Households that gave", "Average gift ($)"], rows: [["Figures", "80", "30"], ["Story", "130", "31"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
     answer:
@@ -1616,7 +1616,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A historian quotes letters that a man wrote to his mother after leaving home to work at a distant sawmill. She argues that he tries to sound content for his mother’s sake, but that his hardship shows through in spite of this."}
+      - {type: paragraph, text: "A historian quotes letters that a man wrote to his mother after leaving home at seventeen to work at a distant sawmill. He had gone against her wishes, having promised that the wages would be worth it and that he would send part of them home each month. The letters cover one long winter and were found, tied with string, among her things. The historian argues that he tries to sound content for his mother’s sake, but that his hardship shows through in spite of this."}
     stem: [{type: paragraph, text: "Which quotation from the letters most effectively illustrates the historian’s argument?"}]
     answer:
       kind: choice
@@ -1636,7 +1636,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A pottery town sold its wares up and down its region for a century. Its workshops began to close in the years after a new railway was laid, passing twelve miles away. A historian argues that the town declined because it was left off the line: its goods crawled to market by cart while those of rivals sped there by rail."}
+      - {type: paragraph, text: "A pottery town sold its jugs, crocks and drain pipes up and down its region for a century, carrying them to market in carts packed with straw. The clay came from pits just outside the town, and whole families worked at the wheels and kilns. Its workshops began to close in the years after a new railway was laid, passing twelve miles away. A historian argues that the town declined because it was left off the line: its goods crawled to market by cart while those of rivals sped there by rail."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the historian’s argument?"}]
     answer:
       kind: choice
@@ -1656,7 +1656,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "One school moved its first lesson from 8:00 to 9:00, and a school nearby kept its old time. Pupils at both wore sleep monitors in the spring before the change and again the spring after. A researcher concludes that the later start gave pupils more sleep."}
+      - {type: paragraph, text: "Many teenagers find it hard to fall asleep early, and some schools have answered by starting later. One school moved its first lesson from 8:00 to 9:00, while a school nearby, with pupils of the same ages from similar homes, kept its old time. Pupils at both wore sleep monitors on their wrists for two weeks in the spring before the change and again for two weeks the spring after. A researcher concludes that the later start gave pupils more sleep."}
       - {type: table, columns: ["School", "Sleep before (hours)", "Sleep after (hours)"], rows: [["Moved to 9:00", "7.1", "7.9"], ["Kept 8:00", "7.2", "7.1"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the researcher’s conclusion?"}]
     answer:
@@ -1697,7 +1697,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A soil scientist took the temperature just below the surface of two plots, one covered with straw and one bare, through a summer day. On her graph the bare plot’s line starts below the other at dawn, at 14°C against 18°C, crosses it during the morning and peaks in mid-afternoon at 34°C, when the covered plot reads 25°C. She argues that straw evens out the soil’s temperature rather than simply cooling it."}
+      - {type: paragraph, text: "A soil scientist took the temperature just below the surface of two neighboring plots, one covered with a thick layer of straw and one left bare, every hour through a cloudless summer day. On her graph the bare plot’s line starts below the other at dawn, at 14°C against 18°C, crosses it during the morning and peaks in mid-afternoon at 34°C, when the covered plot reads 25°C. She argues that straw evens out the soil’s temperature rather than simply cooling it."}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the scientist’s argument?"}]
     answer:
       kind: choice
@@ -1738,7 +1738,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "In a play, two sisters are emptying the house where they grew up before it is sold. A critic argues that the younger sister, Nell, claims to feel nothing for the house while showing in what she does that she cannot let it go."}
+      - {type: paragraph, text: "In a play, two sisters are emptying the house where they grew up before it is sold. Jo, the elder, moves briskly from room to room with a list, deciding what is to be kept, given away or burned. Nell, the younger, arrived late, has not unpacked her bag and keeps saying that she will be on the first train home. A critic argues that Nell claims to feel nothing for the house while showing in what she does that she cannot let it go."}
     stem: [{type: paragraph, text: "Which quotation from Nell most effectively illustrates the critic’s argument?"}]
     answer:
       kind: choice
@@ -1779,7 +1779,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "The seeds of one desert flower lie in the soil for years and sprout only after a heavy downpour, never after a light shower. A botanist proposes that a substance in the seed coat blocks sprouting until plenty of water has washed it out."}
+      - {type: paragraph, text: "The seeds of one desert flower lie in the soil for years and sprout only after a heavy downpour, never after a light shower. The habit is useful: a seedling that came up after a brief sprinkle would find the ground dry again within days and die before it could flower. How a seed can tell one kind of rain from another is less obvious, since even a light shower wets it thoroughly. A botanist proposes that a substance in the seed coat blocks sprouting until plenty of water has washed it out."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the botanist’s proposal?"}]
     answer:
       kind: choice
@@ -1860,7 +1860,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Two lines of ancient footprints run side by side across a slab of rock that was once soft mud. A researcher argues that the two animals were walking together, and did not merely cross the same ground at different times."}
+      - {type: paragraph, text: "Two lines of ancient footprints run side by side for some thirty meters across a slab of rock that was once soft mud beside open water. Such mud can hold a print for days before it hardens or is covered over, so two trails that lie together on the rock need not have been made in the same hour. Each line runs unbroken from one edge of the slab to the other. A researcher argues that the two animals were walking together, and did not merely cross the same ground at different times."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the researcher’s argument?"}]
     answer:
       kind: choice
@@ -1880,7 +1880,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A graph shows, for each winter of the past century, the day on which one lake froze over and the day on which its ice broke up. The line for freezing wanders from year to year but stays level overall, around mid-December. The line for break-up slopes steadily from late April down to early April. A climatologist concludes that the lake’s season under ice has shortened almost entirely at its spring end."}
+      - {type: paragraph, text: "Records of when lakes freeze and thaw are among the longest that exist, because people on the shore wanted to know when the ice would bear a sled and when boats could go out again. A graph shows, for each winter of the past century, the day on which one lake froze over and the day on which its ice broke up. The line for freezing wanders from year to year but stays level overall, around mid-December. The line for break-up slopes steadily from late April down to early April. A climatologist concludes that the lake’s season under ice has shortened almost entirely at its spring end."}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the climatologist’s conclusion?"}]
     answer:
       kind: choice
@@ -1982,7 +1982,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "An old census lists 412 adults on the streets around a town’s ironworks. A historian suspects that it missed many lodgers, who often slept in shifts and paid no rates of their own."}
+      - {type: paragraph, text: "An old census of one northern town lists 412 adults on the streets around its ironworks. The furnaces there burned day and night, and men came from far off to tend them, many for a season or two only. The census clerk called at each house on a single evening and wrote down whoever the householder chose to name. A historian suspects that the count missed many lodgers, who often slept in shifts and paid no rates of their own."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s suspicion?"}]
     answer:
       kind: choice
@@ -2104,7 +2104,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A portrait shows a merchant and his wife with a small child standing between them. Painters of that time varnished a picture only once the paint had dried right through, often a year or more after it was finished. An art historian argues that the child was added to this portrait long after the couple had been painted."}
+      - {type: paragraph, text: "A portrait shows a merchant and his wife with a small child standing between them, the child’s hand resting on a fold of the wife’s skirt. The family has long said that the three sat for it together. Painters of that time varnished a picture only once the paint had dried right through, often a year or more after it was finished. An art historian argues that the child was added to this portrait long after the couple had been painted."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
     answer:
       kind: choice
@@ -2185,7 +2185,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "An ecologist wondered whether a woodland flower sets few seeds because bees visit it too seldom or because it is short of water. She gave some plants extra pollen by hand, some extra water, some both, and left others alone. She concludes that seed set is held back by too few visits and not by lack of water."}
+      - {type: paragraph, text: "Many flowers of one woodland plant wither without ever filling a seed pod, and the reason matters to anyone who hopes to restore it to woods where it has grown scarce. An ecologist wondered whether the plant sets few seeds because bees visit it too seldom or because it is short of water. She gave some plants extra pollen by hand, some extra water, some both, and left others alone. She concludes that seed set is held back by too few visits and not by lack of water."}
       - {type: table, columns: ["Treatment", "Seeds per flower"], rows: [["None", "11"], ["Extra water", "12"], ["Extra pollen", "24"], ["Extra pollen and water", "25"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the ecologist’s conclusion?"}]
     answer:
@@ -2206,7 +2206,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "Members of one gym pay for a whole year at once, and they join, and so pay, in every month of the year. An economist suspects that what gets them through the door is the sting of a recent payment, which fades as the months pass."}
+      - {type: paragraph, text: "Members of one gym pay for a whole year at once, and they join, and so pay, in every month of the year. Gym owners have long noticed that people who pay in advance often come eagerly at first and then drift away, and the usual explanation is simply that good intentions weaken. An economist suspects something more particular: that what gets members through the door is the sting of a recent payment, which fades as the months pass."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the economist’s suspicion?"}]
     answer:
       kind: choice
@@ -2226,7 +2226,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A row of ancient post holes crosses a hillside, pointing roughly to where the sun rises at midsummer. An archaeologist argues that the line of posts was laid out to mark that sunrise."}
+      - {type: paragraph, text: "A row of ancient post holes crosses a hillside, pointing roughly to the place on the horizon where the sun rises at midsummer. There are eleven holes, spaced evenly over some sixty meters, and charcoal from two of them shows that the posts stood about four thousand years ago. No houses or graves have been found nearby to suggest what else the posts might have been for. An archaeologist argues that the line of posts was laid out to mark that sunrise."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the archaeologist’s argument?"}]
     answer:
       kind: choice
@@ -2307,7 +2307,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A language app sent reminders to keep up a daily “streak” to half of its new users, chosen at random. A designer concludes that the reminders changed how often people opened the app without improving what they learned."}
+      - {type: paragraph, text: "Many apps that teach a language count the days in a row on which a user has opened them and send a warning before the run is broken. Their makers hope that this will help people learn, though opening an app is not the same as studying. One such app sent these “streak” reminders to half of its new users, chosen at random, and gave everyone the same short test a month later. A designer concludes that the reminders changed how often people opened the app without improving what they learned."}
       - {type: table, columns: ["Users", "Days used in first month", "Test score after the month"], rows: [["With reminders", "22", "54"], ["Without reminders", "13", "54"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the designer’s conclusion?"}]
     answer:
@@ -2348,7 +2348,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A graph shows the share of songbird nests that raised young at various distances from a busy footpath. The share climbs steeply from 20% beside the path to 60% at 50 meters, and the line then runs flat out to 200 meters. A warden concludes that the path harms nesting only close to it."}
+      - {type: paragraph, text: "Many of the songbirds beside one busy footpath nest on or near the ground, where a passing walker or dog can drive a parent off its eggs. Watchers checked each nest every few days through two springs. A graph shows the share of nests that raised young at various distances from the path. The share climbs steeply from 20% beside the path to 60% at 50 meters, and the line then runs flat out to 200 meters. A warden concludes that the path harms nesting only close to it."}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the warden’s conclusion?"}]
     answer:
       kind: choice
@@ -2450,7 +2450,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "The males of one kind of lizard have bright blue throats, which they show off by bobbing their heads. A zoologist argues that the blue serves to attract mates."}
+      - {type: paragraph, text: "The males of one kind of lizard have bright blue throats, which they show off by climbing to the tops of rocks, raising their chins and bobbing their heads. The color appears only as a male reaches full size, and it costs him something: a hawk can pick out a flash of blue against grey stone from a long way off. Traits so risky to carry usually have some use that repays the risk. A zoologist argues that the blue serves to attract mates."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the zoologist’s argument?"}]
     answer:
       kind: choice
@@ -2511,7 +2511,7 @@ items:
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "The tax lists of one upland village name forty households in 1690 and only twenty-two in 1700. Harvests failed badly between those years, and it has been assumed that hunger and fever killed the missing families. A historian argues instead that most of them moved away."}
+      - {type: paragraph, text: "The tax lists of one upland village, where oats and sheep were nearly the whole living, name forty households in 1690 and only twenty-two in 1700. Harvests failed badly between those years, and the parish spent more on bread for the poor than it ever had before. It has generally been assumed that hunger and fever killed the missing families. The burial register for the decade is lost, so their deaths cannot be counted. A historian argues instead that most of them moved away."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
     answer:
       kind: choice
@@ -2531,7 +2531,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A library carpeted its second floor and left the first and third floors bare. A bar chart shows the number of complaints about noise on each floor in the term before and the term after. The pairs of bars read 30 and 29 for the first floor, 32 and 14 for the second, and 12 and 11 for the third. A librarian concludes that the carpet reduced complaints where it was laid."}
+      - {type: paragraph, text: "A library that had long heard grumbling about scraping chairs and clicking heels carpeted its second floor over one summer and left the first and third floors bare. A bar chart shows the number of complaints about noise on each floor in the term before and the term after. The pairs of bars read 30 and 29 for the first floor, 32 and 14 for the second, and 12 and 11 for the third. A librarian concludes that the carpet reduced complaints where it was laid."}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the chart to support the librarian’s conclusion?"}]
     answer:
       kind: choice
