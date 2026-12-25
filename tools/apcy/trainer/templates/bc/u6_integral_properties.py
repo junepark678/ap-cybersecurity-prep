@@ -1,9 +1,10 @@
 r"""Variants for Calculus BC, ``bc-u6-integral-properties``.
 
 ``t1`` is typed: splitting and combining integrals (easy), reversed limits with an added constant
-or a middle piece (medium), an even or odd function or a shifted graph (hard). ``t2`` is chosen:
-which statement always holds (easy), which expression is equal (medium), a value that may not be
-determined, or the integral of an absolute value (hard).
+or a middle piece (medium), an even or odd function or a shifted graph (hard). ``t2``: which rule
+is written right, or two pieces written as one (easy, chosen); the numbers that split a sum,
+typed, or which integral a shift leaves alone, chosen (medium); a constant that gives a stated
+value, or the integral of an absolute value (hard, typed).
 
 ``draw`` uses the rules. ``solve`` uses none: it builds functions that have the printed integrals
 and integrates what is asked for each of them, and it tries every printed statement on several
@@ -13,6 +14,7 @@ pairs of functions.
 from __future__ import annotations
 
 import re
+from fractions import Fraction
 from random import Random
 
 import mpmath
@@ -28,13 +30,12 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import chosen, nonzero, work
+from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc._u6 import (
     by_level,
     definite,
     options,
-    seldom,
-    three,
+    two_by_two,
     value_typed,
     when_asked,
 )
@@ -48,7 +49,6 @@ FALSE = "false-rule"
 AREA = "area-sign"
 
 VALUE = "What is the value of this integral?"
-UNKNOWN = "It cannot be found from what is given."
 
 
 def _int(low, high, body: str = "f(x)") -> str:
@@ -288,56 +288,77 @@ def _shift(rng: Random) -> Draft:
 # -- t2 easy ----------------------------------------------------------------
 
 
-def _laws(a: int, b: int, c: int, k: int) -> tuple:
-    """(true statements, false statements with what is wrong) on printed limits."""
-    f, g = "f(x)", "g(x)"
-    whole, other = _int(a, b), _int(a, b, g)
-    true = [
-        rf"{_int(a, b, rf'\left({f} + {g}\right)')} = {whole} + {other}",
-        rf"{_int(a, b, rf'\left({f} - {g}\right)')} = {whole} - {other}",
-        rf"{_int(a, b, f'{k} {f}')} = {k} {whole}",
-        rf"{_int(b, a)} = -{whole}",
-        rf"{_int(a, c)} + {_int(c, b)} = {whole}",
-    ]
-    false = [
-        (rf"{_int(a, b, f'{f} {g}')} = {whole} \cdot {other}", "A product does not split.", FALSE),
-        (
-            rf"{_int(a, b, rf'\left({f} + {k}\right)')} = {whole} + {k}",
-            "The constant is integrated over the interval.",
+def _law(rng: Random, kind: str, a: int, b: int) -> tuple:
+    """(a true statement, the same with one slip, what is wrong), both of one shape."""
+    c = rng.choice([n for n in range(a - 3, b + 4) if n not in (a, b)])
+    k = rng.choice((2, 3, 4, 5))
+    g = "g(x)"
+    if kind == "add":
+        whole = _int(a, b)
+        return (
+            rf"{_int(a, c)} + {_int(c, b)} = {whole}",
+            rf"{_int(a, c)} + {_int(b, c)} = {whole}",
+            "The second piece has to start where the first one ends.",
+            PIECES,
+        )
+    if kind == "take":
+        both = rf"{_int(a, b)} - {_int(a, c)}"
+        return (
+            rf"{both} = {_int(c, b)}",
+            rf"{both} = {_int(b, c)}",
+            "What is left runs from the end of the piece taken away to the end of the whole.",
+            PIECES,
+        )
+    if kind == "shift":
+        h = rng.choice((1, 2, 3)) * rng.choice((1, -1))
+        inner = mathwrite.shift("x", h)
+        left = _int(a, b, rf"f\left({inner}\right)")
+        return (
+            rf"{left} = {_int(a - h, b - h)}",
+            rf"{left} = {_int(a + h, b + h)}",
+            rf"f is fed \({inner}\), so the limits move the same way.",
+            PIECES,
+        )
+    if kind == "constant":
+        added = k * rng.choice((1, -1))
+        left = _int(a, b, rf"\left(f(x) {'+' if added > 0 else '-'} {k}\right)")
+        right = rf"{left} = {_int(a, b)}"
+        area = added * (b - a)
+        return (
+            _joined(right, str(area)),
+            _joined(right, str(-area)),
+            "The width is the upper limit less the lower one, and the constant keeps its sign.",
             CONSTANT,
-        ),
-        (
-            rf"{_int(a, b, rf'\left|{f}\right|')} = \left|{whole}\right|",
-            "Not when f changes sign.",
-            AREA,
-        ),
-        (
-            rf"{_int(a, b, rf'\left({f}\right)^{{2}}')} = \left({whole}\right)^{{2}}",
-            "A power does not come out.",
-            FALSE,
-        ),
-        (
-            rf"{_int(a, b, f'x {f}')} = x {whole}",
-            "Only a constant comes out of an integral.",
-            CONSTANT,
-        ),
-        (rf"{_int(b, a)} = {whole}", "Swapping the limits changes the sign.", PIECES),
-        (rf"{_int(a, c)} - {_int(c, b)} = {whole}", "Adjoining pieces are added.", PIECES),
-    ]
-    return true, false
+        )
+    if kind == "swap":
+        left = _int(b, a, f"{k} f(x)")
+        return (
+            rf"{left} = -{k} {_int(a, b)}",
+            rf"{left} = -{k} {_int(b, a)}",
+            "A minus sign and swapped limits undo each other: change one of the two.",
+            PIECES,
+        )
+    m = rng.choice([n for n in (2, 3, 4, 5) if n != k])
+    left = _int(a, b, rf"\left({k} f(x) - {m} {g}\right)")
+    return (
+        rf"{left} = {k} {_int(a, b)} - {m} {_int(a, b, g)}",
+        rf"{left} = {m} {_int(a, b)} - {k} {_int(a, b, g)}",
+        "Each factor stays with its own function.",
+        CONSTANT,
+    )
+
+
+LAWS = ("add", "take", "shift", "constant", "swap", "combine")
 
 
 def _always(rng: Random) -> Draft:
-    a = rng.randint(-2, 3)
+    """Four rules as they might be written for one pair of limits; one is written right."""
+    a = rng.randint(-6, 4)
     b = a + rng.randint(2, 5)
-    c = rng.randint(a - 2, b + 3)
-    if c in (a, b):
-        raise Reject("a piece of no width")
-    k = rng.choice((2, 3, 4, 5))
-    true, false = _laws(a, b, c, k)
-    key = rng.choice(true)
-    wrong = rng.sample(false, 3)
-    seldom(rng, key, [row[0] for row in wrong], "longest")
+    kinds = rng.sample(LAWS, 4)
+    rows = [_law(rng, kind, a, b) for kind in kinds]
+    key = rows[0][0]
+    wrong = [(slipped, words, trap) for _, slipped, words, trap in rows[1:]]
     stem = [
         paragraph(r"The functions \(f\) and \(g\) are continuous for all x."),
         paragraph("Which of these is true for every such pair?"),
@@ -347,88 +368,86 @@ def _always(rng: Random) -> Draft:
         key,
         wrong,
         "This one holds for every pair of continuous functions.",
-        work("Sums, constant factors and adjoining intervals are the rules that hold.", key),
+        work("Check each limit, sign and factor against the rule.", key),
         identity=f"{key} {[row[0] for row in sorted(wrong)]}",
     )
+
+
+def _pieces(rng: Random) -> Draft:
+    """Two integrals that share a limit, written as one."""
+    p, q, r = rng.sample(range(-5, 8), 3)
+    if rng.random() < 0.5:
+        stem_tex = rf"{_int(p, r)} + {_int(r, q)}"
+        rule = "The pieces join at the limit they share."
+    else:
+        stem_tex = rf"{_int(p, r)} - {_int(q, r)}"
+        rule = "Swapping the limits of the second piece turns its sign, and then the two join."
+    key = _int(p, q)
+    # One of the two pieces, either way round, so neither end of the key is the odd one.
+    which, one, two = rng.choice((("first", p, r), ("second", r, q)))
+    wrong = [
+        (_int(q, p), "The limits are the wrong way round.", PIECES),
+        (_int(one, two), f"This covers the {which} piece alone.", PIECES),
+        (_int(two, one), f"This covers the {which} piece alone, backwards.", PIECES),
+    ]
+    stem = [math(stem_tex, display=True), paragraph("Which of these is equal to it?")]
+    return options(stem, key, wrong, rule, work(rule, rf"{stem_tex} = {key}"))
 
 
 # -- t2 medium --------------------------------------------------------------
 
 
 def _equal(rng: Random) -> Draft:
-    """The integral of kf + c: the factor and the constant can each go wrong."""
-    a = rng.randint(1, 4)
+    """The integral of kf + c as p times the integral of f plus q."""
+    a = rng.randint(-3, 4)
     b = a + rng.randint(2, 6)
     k = rng.choice((2, 3, 4, 5))
     c = nonzero(rng, -7, 7)
     body = rf"\left({k} f(x) {'+' if c > 0 else '-'} {abs(c)}\right)"
-    whole = _int(a, b)
     width = b - a
-
-    def form(front: str, tail: int) -> str:
-        return _joined(front, str(tail))
-
-    scaled, added = f"{k} {whole}", rf"{whole} + {k}"
-    factor = "The factor multiplies the integral. It is not added to it."
-    constant = rf"The constant is integrated from {a} to {b}, which gives {c * width}."
-    key = form(scaled, c * width)
-    # The other constant term is now smaller and now larger than the right one.
-    other, said = rng.choice(
-        (
-            (c, constant),
-            (c, constant),
-            (c, constant),
-            (c * b, f"{constant} The upper limit alone is not the width."),
-            (k * c * width, f"The {k} multiplies f(x) only, not the constant."),
-        )
+    key = k + c * width
+    given = (
+        rf"For every continuous \(f\), this integral equals \(p {_int(a, b)} + q\) with "
+        rf"numbers \(p\) and \(q\)."
     )
-    wrong = [
-        (form(scaled, other), said, CONSTANT),
-        (form(added, c * width), factor, CONSTANT),
-        (form(added, other), f"{factor} {said}", CONSTANT),
+    stem = [
+        math(_int(a, b, body), display=True),
+        paragraph(given),
+        paragraph(r"What is \(p + q\)?"),
     ]
-    stem = [math(_int(a, b, body), display=True), paragraph("Which of these is equal to it?")]
-    return options(
+    wrong = [
+        (k + c, "The constant is integrated over the interval.", CONSTANT),
+        (1 + c * width, f"The factor {k} is p.", CONSTANT),
+        (k + k * c * width, f"The {k} multiplies f(x) only.", CONSTANT),
+        (k - c * width, "Keep the sign of the constant.", CONSTANT),
+    ]
+    return value_typed(
         stem,
         key,
-        wrong,
-        "The factor comes out, and the constant is integrated over the interval.",
-        work("Split the sum.", rf"{_int(a, b, body)} = {key}"),
+        [row for row in wrong if row[0] != key],
+        work(
+            "The factor comes out, and the constant is integrated over the interval.",
+            rf"p = {k}, \quad q = ({c}) \cdot {width} = {c * width}",
+        ),
+        printed=f"{a} {b} {k} {abs(c)}",
     )
 
 
 def _shifted(rng: Random) -> Draft:
     """Which integral has the value of the given one after a shift."""
-    a = rng.randint(1, 4)
+    a = rng.randint(-6, 6)
     b = a + rng.randint(2, 5)
-    h = rng.choice((1, 2, 3, 5))
-    way = rng.choice((1, -1))  # the sign of h in x - h
-    d = way * h
+    d = rng.choice((1, 2, 3, 5)) * rng.choice((1, -1))  # the right side is f(x - d)
+    moved = rng.choice((0, 2 * d))  # limits left in place, or moved twice
 
-    def form(shift: int, move: int) -> str:
-        inner = mathwrite.shift("x", shift) if shift else "x"
-        return _int(a + move, b + move, rf"f\left({inner}\right)")
+    def form(inner: int, move: int) -> str:
+        return _int(a + move, b + move, rf"f\left({mathwrite.shift('x', inner)}\right)")
 
-    key = form(d, d)
-    low, high = a + d, b + d
-    feeds = rf"Here f is fed numbers from {a} to {b} only if the limits move the other way."
-    pool = [
-        (
-            form(d, -d),
-            rf"f is fed numbers from {a - 2 * d} to {b - 2 * d}, not {a} to {b}.",
-            PIECES,
-        ),
-        (form(-d, d), rf"f is fed numbers from {a + 2 * d} to {b + 2 * d}.", PIECES),
-        (
-            form(0, d),
-            rf"f is fed numbers from {low} to {high}: the inside was not shifted.",
-            PIECES,
-        ),
-        (form(d, 0), rf"The inside moved and the limits did not: {feeds}", PIECES),
-        (form(-d, 0), rf"f is fed numbers from {a + d} to {b + d}.", PIECES),
-    ]
-    wrong = three(rng, key, pool)
-    seldom(rng, key, [row[0] for row in wrong], "shared", "longest", odds=0.75)
+    key, wrong = two_by_two(
+        form,
+        (d, -d, rf"The inside must undo the move of the limits: x minus {d}.", PIECES),
+        (d, moved, rf"The limits move by {d}, as far as the graph does.", PIECES),
+    )
     stem = [
         math(_int(a, b), display=True),
         paragraph("Which of these has the same value for every continuous f?"),
@@ -438,107 +457,43 @@ def _shifted(rng: Random) -> Draft:
         key,
         wrong,
         rf"f is fed the numbers from {a} to {b}, as before.",
-        work(
-            "Read off what f is fed at each limit.",
-            rf"{key} = {_int(a, b)}",
-        ),
+        work("Read off what f is fed at each limit.", rf"{key} = {_int(a, b)}"),
     )
 
 
 # -- t2 hard ----------------------------------------------------------------
 
 
-def _determine(rng: Random) -> Draft:
-    """A value that follows from one integral of f, or does not."""
-    a = rng.randint(0, 2)
-    b = a + rng.randint(2, 4)
-    value = nonzero(rng, -9, 12)
-    k, c = rng.choice((2, 3)), nonzero(rng, -4, 4)
+def _find_constant(rng: Random) -> Draft:
+    """The constant that gives an integral written backwards a stated value."""
+    a = rng.randint(-3, 3)
+    b = a + rng.randint(2, 5)
+    value, key = nonzero(rng, -9, 12), nonzero(rng, -6, 6)
     width = b - a
-    known = rng.random() < 0.75
-    sign = "+" if c > 0 else "-"
-    if known:
-        kind = rng.choice(("back", "linear", "shift"))
-        if kind == "back":
-            body, lo, hi = rf"{k} f(x)", b, a
-            key = -k * value
-            slips = [k * value, -value, value + k, -value - k, -k * value * width]
-        elif kind == "linear":
-            body, lo, hi = rf"\left(f(x) {sign} {abs(c)}\right)", a, b
-            key = value + c * width
-            slips = [value + c, value, value - c * width, value + c * b, k * value]
-        else:
-            h = rng.choice((1, 2, 3))
-            body, lo, hi = rf"f\left(x - {h}\right)", a + h, b + h
-            key = value
-            slips = [value - h * width, value + h * width, value - h, value + h, -value]
-        asked = _int(lo, hi, body)
-    else:
-        kind = rng.choice(("square", "shift", "times", "abs", "double"))
-        body, lo, hi, slips = {
-            "square": (
-                r"\left(f(x)\right)^{2}",
-                a,
-                b,
-                [value**2, 2 * value, value, value**2 * width],
-            ),
-            "shift": (
-                r"f\left(x + 1\right)",
-                a,
-                b,
-                [value + width, value, value - width, value + 1],
-            ),
-            "times": (r"x f(x)", a, b, [value * b, value * width, value * a + value, value]),
-            "abs": (r"\left|f(x)\right|", a, b, [abs(value), -value, value, 2 * abs(value)]),
-            "double": (r"f\left(2x\right)", a, b, [2 * value, value, -value, value * width]),
-        }[kind]
-        asked = _int(lo, hi, body)
-        key = None
-    numbers = list(dict.fromkeys(n for n in slips if n != key))
-    rows = []
-    if known:
-        if len(numbers) < 2:
-            raise Reject("too few slips")
-        words = {
-            "back": "Swapping the limits changes the sign, and the factor multiplies.",
-            "linear": "The constant is integrated over the interval and added.",
-            "shift": "The graph and the interval move together.",
-        }[kind]
-        for n in rng.sample(numbers, 2):
-            rows.append((rf"It equals \({n}\).", f"{words} Check both.", CONSTANT))
-        rows.append((UNKNOWN, f"It can be found. {words}", FALSE))
-        right = rf"It equals \({key}\)."
-    else:
-        if len(numbers) < 3:
-            raise Reject("too few slips")
-        for n in rng.sample(numbers, 3):
-            rows.append(
-                (
-                    rf"It equals \({n}\).",
-                    "No rule of integrals gives this from what is given.",
-                    FALSE,
-                )
-            )
-        right = UNKNOWN
-    stem = [
-        paragraph(rf"The function \(f\) is continuous and \({_int(a, b)} = {value}\)."),
-        math(asked, display=True),
-        paragraph("What can be said about this integral?"),
+    result = -(value + key * width)
+    if result in (0, value, -value):
+        raise Reject("a result that gives the constant away")
+    given = (
+        _given((_int(a, b), value))
+        + rf" The number \(k\) is such that \({_int(b, a, r'\left(f(x) + k\right)')} = {result}\)."
+    )
+    stem = [paragraph(given), paragraph(r"What is \(k\)?")]
+    wrong = [
+        (Fraction(result - value, width), "The limits run downward, so the sign changes.", PIECES),
+        (-result - value, "The constant is integrated over the whole interval.", CONSTANT),
+        (-key, "Check the sign after swapping the limits.", PIECES),
+        (Fraction(value - result, width), "Swapping the limits turns both signs.", PIECES),
+        (Fraction(-result, width), "The integral of f is still in this.", CONSTANT),
     ]
-    return options(
+    return value_typed(
         stem,
-        right,
-        rows,
-        "This follows from what is given."
-        if known
-        else "Two functions with the given integral can differ here.",
+        key,
+        [row for row in wrong if row[0] != key],
         work(
-            "Ask whether the integral can be rewritten as the given one with constants."
-            if known
-            else "The integral cannot be rewritten as the given one, so f itself is needed.",
-            asked,
+            "Swap the limits, split the integral and solve for k.",
+            rf"-\left({value} + {width}k\right) = {result}, \quad k = {key}",
         ),
-        words=True,
+        printed=given,
     )
 
 
@@ -578,13 +533,11 @@ def _absolute(rng: Random) -> Draft:
         (str(abs(second)), rf"This is only the piece from {b} to {c}.", PIECES),
         (str(abs(first)), rf"This is only the piece from {a} to {b}.", PIECES),
     ]
-    mistakes = [row for row in mistakes if int(row[0]) not in (0, key)]
-    return chosen(
-        rng,
+    mistakes = [(int(value), words, trap) for value, words, trap in mistakes]
+    return value_typed(
         [paragraph(said), math(_int(a, c, r"\left|f(x)\right|"), display=True), paragraph(VALUE)],
-        str(key),
-        mistakes,
-        "Each piece counts with its size.",
+        key,
+        [row for row in mistakes if row[0] not in (0, key)],
         work(
             "Find the second piece, then add the sizes of the two.",
             rf"{_int(b, c)} = {whole} - ({first}) = {second}",
@@ -601,9 +554,9 @@ T1 = {
     "hard": (_parity, _shift),
 }
 T2 = {
-    "easy": (_always,),
+    "easy": (_always, _pieces),
     "medium": (_equal, _shifted),
-    "hard": (_determine, _absolute),
+    "hard": (_find_constant, _absolute),
 }
 
 
@@ -654,8 +607,6 @@ def _holds(statement: str) -> bool:
     left, right = statement.split(" = ")
     for f, g in PAIRS:
         one, two = _substituted(left, f, g), _substituted(right, f, g)
-        if "x " in two and "int" in two and re.match(r"x \\int", two):
-            return False  # x stands outside the integral, so the two sides are not one number
         if abs(_value(one) - _value(two)) > mpmath.mpf("1e-6") * max(1, abs(_value(one))):
             return False
     return True
@@ -726,6 +677,8 @@ def solve_typed(q: Printed) -> mpmath.mpf:
 
 def _typed_value_of(q: Printed) -> mpmath.mpf:
     said = plain_text(q.stem[:1])
+    if "|f(x)" in q.stem[1]["tex"].replace(r"\left|", "|").replace(r"\right|", "|"):
+        return _solve_absolute(q)
     parity = ""
     if found := re.match(r"The function \\\(f\\\) is (even|odd)\. ", said):
         parity, said = found[1], said[found.end() :]
@@ -743,52 +696,6 @@ def _typed_value_of(q: Printed) -> mpmath.mpf:
     if any(abs(v - values[0]) > mpmath.mpf("1e-6") * max(1, abs(v)) for v in values):
         raise ValueError("the givens do not decide this")
     return mpmath.nint(values[0] * 10**6) / 10**6
-
-
-def _solve_determine(q: Printed) -> list[str]:
-    said = plain_text(q.stem[:1])
-    given = re.fullmatch(
-        r"The function \\\(f\\\) is continuous and \\\((.*?) = (-?\d+)\\\)\.", said
-    )
-    low, high, _ = _parts(given[1])
-    values = [_asked_any(q.stem[1]["tex"], f) for f in _fits([(low, high, int(given[2]))], "")]
-    fixed = all(abs(v - values[0]) < mpmath.mpf("1e-6") * max(1, abs(v)) for v in values)
-    right = []
-    for name, content in q.options:
-        text = plain_text(content)
-        if text == UNKNOWN:
-            if not fixed:
-                right.append(name)
-        else:
-            stated = re.fullmatch(r"It equals \\\((-?\d+)\\\)\.", text)
-            if fixed and abs(values[0] - int(stated[1])) < mpmath.mpf("1e-6"):
-                right.append(name)
-    return right
-
-
-def _asked_any(tex: str, f) -> mpmath.mpf:
-    """The integral of a formula in x and f, f a given function."""
-    low, high, body = _parts(tex)
-    factor = 1
-    if found := re.fullmatch(r"(\d+) f\(x\)", body):
-        factor, body = int(found[1]), "f(x)"
-    shapes = {
-        "f(x)": lambda x: f(x),
-        r"\left(f(x)\right)^{2}": lambda x: f(x) ** 2,
-        r"x f(x)": lambda x: x * f(x),
-        r"\left|f(x)\right|": lambda x: abs(f(x)),
-        r"f\left(2x\right)": lambda x: f(2 * x),
-    }
-    if found := re.fullmatch(r"f\\left\(x ([+-]) (\d+)\\right\)", body):
-        step = int(found[2]) * (1 if found[1] == "+" else -1)
-        inner = lambda x: f(x + step)  # noqa: E731
-    elif found := re.fullmatch(r"\\left\(f\(x\) ([+-]) (\d+)\\right\)", body):
-        step = int(found[2]) * (1 if found[1] == "+" else -1)
-        inner = lambda x: f(x) + step  # noqa: E731
-    else:
-        inner = shapes[body]
-    with mpmath.workdps(20):
-        return factor * mpmath.quad(inner, mpmath.linspace(low, high, 9))
 
 
 def _solve_absolute(q: Printed) -> mpmath.mpf:
@@ -826,6 +733,32 @@ def _solve_absolute(q: Printed) -> mpmath.mpf:
     return total
 
 
+def _solve_parts(q: Printed) -> mpmath.mpf:
+    """p and q from two functions with different integrals, then their sum."""
+    low, high, body = _parts(q.stem[0]["tex"])
+    values = []
+    for f, _ in PAIRS[:2]:
+        whole = _value(_substituted(_int(low, high), f, f))
+        values.append((whole, _value(_substituted(q.stem[0]["tex"], f, f))))
+    (one, first), (two, second) = values
+    p = (first - second) / (one - two)
+    return mpmath.nint((p + first - p * one) * 10**6) / 10**6
+
+
+def _solve_constant(q: Printed) -> mpmath.mpf:
+    """The integral on a function with the given value, at k = 0 and k = 1."""
+    said = re.fullmatch(
+        r"Suppose that \\\(\\int_\{(-?\d+)\}\^\{(-?\d+)\} f\(x\)\\,dx = (-?\d+)\\\)\. The "
+        r"number \\\(k\\\) is such that \\\((.*) = (-?\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    a, b, value = int(said[1]), int(said[2]), int(said[3])
+    low, high, _ = _parts(said[4])
+    mean = mpmath.mpf(value) / (b - a)
+    at = [mpmath.quad(lambda x, k=k: mean + k, [low, high]) for k in (0, 1)]
+    return mpmath.nint((int(said[5]) - at[0]) / (at[1] - at[0]) * 10**6) / 10**6
+
+
 def solve_choice(q: Printed):
     question = plain_text(q.stem[-1:])
     if question == "Which of these is true for every such pair?":
@@ -835,10 +768,12 @@ def solve_choice(q: Printed):
             if _holds(tex):
                 right.append(name)
         return right
-    if question == "What can be said about this integral?":
-        return _solve_determine(q)
+    if question == r"What is \(p + q\)?":
+        return _solve_parts(q)
+    if question == r"What is \(k\)?":
+        return _solve_constant(q)
     if question == VALUE:
-        return _solve_absolute(q)
+        return solve_typed(q)
     target = q.stem[0]["tex"]
     right = []
     for name, content in q.options:
