@@ -2100,3 +2100,213 @@ items:
     explanation: [{type: paragraph, text: "Text 1 reads paying as owning and building. Text 2 shows that the obligation could pass to a newcomer with the land."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s101
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Sleeping late at the weekend undoes a week of short nights. A few long mornings and the debt is paid."}
+      - {type: paragraph, text: "Text 2: I slept till noon every Saturday for a year while working early shifts. I woke pleased with myself and was yawning at my desk again by Monday afternoon, with Sunday night’s sleep wrecked besides."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim made in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It matches my experience, since I woke on Saturdays feeling pleased with myself."}], feedback: "The pleasure did not last: the tiredness was back by Monday.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is wrong, because short nights during the week do a person no lasting harm."}], feedback: "Text 2 complains of the tiredness and never calls it harmless.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It does not match my experience, in which the long mornings repaid very little."}], feedback: "Text 2 was tired again by Monday and slept badly on Sunday."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It would be true for people who go to bed early on Sunday nights."}], feedback: "Text 2 gives no condition under which the claim would hold.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 says the debt can be paid off. Text 2 reports paying every Saturday and still being short by Monday."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s102
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Each year the share of adults who tell surveys that they read a book in the past month grows smaller. We are turning into a people who do not read."}
+      - {type: paragraph, text: "Text 2: The fall in books is real and worth regretting. But the same adults spend hours a day reading messages, instructions, arguments and news on their screens. A count of books cannot show that reading has stopped, only that it has moved."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the final sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It goes too far, since the count leaves out most of what people now read."}], feedback: "Text 2 accepts the fall in books and says the survey misses reading done elsewhere."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right, since what people read on screens does not count as reading."}], feedback: "Text 2 treats it as reading that has moved.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is mistaken, since adults in fact read more books than the surveys record."}], feedback: "Text 2 says that the fall in books is real.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right, and the screens are what have turned people against books."}], feedback: "Text 2 does not say why books have lost ground.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 moves from fewer books to no reading. Text 2 grants the first and blocks the second."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s103
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: When the steel sculpture went up in the station square, letters called it a heap of scrap. Twenty years on, people arrange to meet under it, and a plan to move it drew a petition. Those who chose it have been proved right, and the next committee need not fear an outcry."}
+      - {type: paragraph, text: "Text 2: I signed that petition. I would have signed one for the old kiosk, too, or for anything I had walked past on so many mornings. Fondness grows on whatever stays put, so ours tells us little about whether the choice was a good one."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the lesson that Text 1 draws from the petition?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The committee chose badly, as the letters said when the sculpture was put up."}], feedback: "Text 2 says that fondness cannot settle the question; it does not call the choice bad.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The petition shows that people have come to see the sculpture’s artistic merit."}], feedback: "Text 2 puts the fondness down to familiarity, not to merit.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Affection gained over time cannot show that the work was well chosen."}], feedback: "Text 2 shares the affection and says that any long-standing object would have earned it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The sculpture should be moved, since people care for it no more than for a kiosk."}], feedback: "Text 2 signed the petition to keep it.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 treats later affection as a verdict on the choice. Text 2 has the affection and denies that it is a verdict."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s104
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Our town’s fireworks night is a fine tradition, and I would hate to lose it. I shut my old dog in the bathroom with the radio on, and she shakes until the last bang."}
+      - {type: paragraph, text: "Text 2: The fireworks should end. Every year the farm beside the green has to bring its sheep indoors, and they still crowd into a corner and will not feed until morning."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Fireworks trouble farm animals more than they trouble pets."}], feedback: "Neither writer compares the two.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The town should give up its yearly fireworks night."}], feedback: "Text 1 would hate to lose it.", trap: swapped}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Keeping animals indoors is enough to protect them from the noise."}], feedback: "Both report animals that are indoors and still distressed.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The noise of the fireworks frightens some animals."}], feedback: "A dog that shakes and sheep that will not feed show it, though the writers disagree about the event."}
+    explanation: [{type: paragraph, text: "What the two share is a fact about fear, not a view about what should be done."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s105
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: I stopped putting grades on first drafts and wrote comments only. Pupils who used to glance at the mark and drop the page now read what I wrote and change their work."}
+      - {type: paragraph, text: "Text 2: I tried comments without grades for a term. My pupils were unsure whether a remark meant a small slip or a serious failing, and several who most needed to revise decided that they were doing fine."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the experience reported in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It confirms that pupils ignore comments unless a grade is written beside them."}], feedback: "The author of Text 1 found that pupils read the comments when the grade was gone.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Grades should return on every draft, since comments alone never lead to revision."}], feedback: "The author of Text 1 has seen comments alone lead to changes.", trap: swapped}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Comments given without grades may need to show pupils plainly how much is at stake."}], feedback: "The approach worked for Text 1’s author, and the trouble in Text 2 is that pupils could not judge the remarks."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It shows that the weaker pupils were right to think that they were doing fine."}], feedback: "Text 2 says these pupils most needed to revise.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The author of Text 1 has seen the method work, so a likely reply looks for what was missing: a clear sense of how serious each remark was."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s106
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A phone can now turn a menu, a sign or a letter from a foreign language into ours in a second, and usually well. Schools may as well give up teaching languages. The problem they were solving has been solved."}
+      - {type: paragraph, text: "Text 2: The machines are good, and getting better. But I did not learn Greek to read menus. I learned it and found that there were questions I had never thought to ask, because my own language sorts the world another way. No phone can have that surprise on my behalf."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It assumes that translating is the only reason to learn a language."}], feedback: "Text 2 grants that the machines translate well and names a benefit they cannot supply."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right about most languages, though Greek is too difficult for a machine."}], feedback: "Text 2 mentions Greek as what the writer learned, not as a limit on machines.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It overrates the machines, which are still too poor to be relied on for translation."}], feedback: "Text 2 calls them good and getting better.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right for schools, since the surprise of a new language comes only to adults."}], feedback: "Text 2 says nothing about the age at which the surprise can come.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 says the problem is solved. Text 2 replies that it was not the only problem, or even the one that mattered to this learner."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s107
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The burnt grain from the village ovens is nearly all barley. We can say with confidence that these people lived on barley and ate little else."}
+      - {type: paragraph, text: "Text 2: Grain turns up because it was dried over fire, and some of it charred and was swept aside. Beans boiled in a pot or greens eaten raw leave almost nothing to find. The barley tells us that they had barley."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is false, since the villagers lived mainly on beans and raw greens instead."}], feedback: "Text 2 says that such foods would leave little trace, not that they were the main diet.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is sound, since any food that was eaten often would have charred often."}], feedback: "Boiled and raw foods, says Text 2, leave almost nothing.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is doubtful, since the burnt grain may not really be barley at all."}], feedback: "Text 2 ends by accepting that the villagers had barley.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It mistakes what happened to be preserved for the whole of what was eaten."}], feedback: "Text 2 explains that some foods leave traces and others do not."}
+    explanation: [{type: paragraph, text: "What is found depends on how food met fire. Absence from the ovens is not absence from the table."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s108
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: We gave our workshop a four-day week for three months with no loss of pay. Output held steady and sick days fell. We are making the change permanent."}
+      - {type: paragraph, text: "Text 2: I would not count on those three months. People who have been handed a free Friday will work hard to keep it while they know that they are being watched. The test is what output looks like once the arrangement feels ordinary."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the doubt raised in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It confirms the decision, as staff who are watched will go on being watched."}], feedback: "Text 2 doubts that the effort will last once the arrangement feels ordinary.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It is a fair question, which figures from after the trial could help to settle."}], feedback: "The doubt is about whether the result lasts, and only later figures can show that."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It does not matter, since the fall in sick days shows that output will rise."}], feedback: "Text 1 reports steady output and forecasts no rise.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is mistaken, since output had already held for some years under the new week."}], feedback: "The trial lasted three months.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 does not deny the trial’s figures. It asks whether they will hold, which is a matter for later measurement."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s109
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: One morning a week, our supermarket dims the lights and turns off the music. My son, who cannot bear noise, can now come shopping with me."}
+      - {type: paragraph, text: "Text 2: I went to the quiet morning by accident. I am seventy-eight and hard of hearing, and for once I could follow what the woman at the cheese counter was saying. I have gone on that morning ever since."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the practice described in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It is welcome, and it helps people other than those like the writer’s son."}], feedback: "Text 2 reports a benefit of a different kind to a different shopper."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It should run every morning, so that nobody is troubled by music again."}], feedback: "Text 2 attends one morning and asks for no more.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is of little use, since dim lights make it hard to follow what people say."}], feedback: "Text 2 could follow speech better on that morning.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is welcome for children, but it makes shopping harder for older people."}], feedback: "Text 2’s author is older and finds shopping easier.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 found the same change useful for another reason, so it extends the good that Text 1 describes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s110
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: For three hundred years visitors have loved these ancient statues as pure white marble, and painters and poets have learned from them in that form. To show painted copies beside them is to spoil a thing of proven worth."}
+      - {type: paragraph, text: "Text 2: That long love is real, and it has made fine things. It is a history of the people who looked, though, and not of the people who carved. Traces of red and blue in the folds show that the sculptors did not think their work finished while it was white."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection to painted copies in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is right that white statues are what the sculptors meant their viewers to see."}], feedback: "The traces of color show the opposite.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It could be met by painting the ancient statues themselves instead of the copies."}], feedback: "Text 2 speaks of traces and makes no proposal to repaint the originals.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is wrong to say that people have long admired the statues as white marble."}], feedback: "Text 2 calls that long love real.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It values what later viewers made of the statues over what their makers intended."}], feedback: "Text 2 grants the later admiration and sets it apart from the sculptors’ own purpose."}
+    explanation: [{type: paragraph, text: "Text 1 appeals to a long tradition of viewing. Text 2 accepts the tradition and asks whose work is being displayed."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
